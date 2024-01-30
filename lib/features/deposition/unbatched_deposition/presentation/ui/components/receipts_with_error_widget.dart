@@ -1,4 +1,5 @@
 import "package:flutter/material.dart";
+import "../../../../../../core/extensions/enum_extensions.dart";
 import "receipt_error_group_widget.dart";
 
 import "../../../domain/entities/unbatched_payment_entity.dart";
@@ -23,7 +24,7 @@ class ReceiptsWithErrorWidget extends StatelessWidget {
               paymentModeLabel:
               unBatchedPaymentListEntity
                   ?.receiptsWithError?.keys
-                  .toList()[index] ??
+                  .toList()[index].name.capitalize()??
                   "",
               receiptDataEntityList:
               unBatchedPaymentListEntity

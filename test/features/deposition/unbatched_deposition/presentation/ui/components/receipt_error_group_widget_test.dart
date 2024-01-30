@@ -1,4 +1,5 @@
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/presentation/ui/components/receipts_with_error_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
@@ -21,7 +22,7 @@ void main() {
             ReceiptsWithErrorWidget(
               unBatchedPaymentListEntity:
                   UnBatchedPaymentTypeEntity(receiptsWithError: {
-                "Cash": [
+                  DepositionChipFilterType.cash: [
                   ReceiptDataEntity(
                       receiptDate: "2023-06-19",
                       receiptAmount: 10000,

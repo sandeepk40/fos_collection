@@ -1,8 +1,6 @@
 import "package:equatable/equatable.dart";
 
 import "../../../../../core/collection_enums.dart";
-import "../../../../../core/constants/app_strings.dart";
-
 class UnBatchedPaymentEntity extends Equatable {
   UnBatchedPaymentEntity({
     this.cashListDetails,
@@ -45,20 +43,20 @@ class UnBatchedPaymentEntity extends Equatable {
       case DepositionChipFilterType.cheque:
         return chequeListDetails;
       case DepositionChipFilterType.receiptsWithError:
-        Map<String, List<ReceiptDataEntity>>? receiptsWithError = {};
+        Map<DepositionChipFilterType, List<ReceiptDataEntity>>? receiptsWithError = {};
         if (_getReceiptsWithErrorSortedList(cashListDetails?.paymentTypeList)
             .isNotEmpty) {
-          receiptsWithError[kCash] =
+          receiptsWithError[DepositionChipFilterType.cash] =
               _getReceiptsWithErrorSortedList(cashListDetails?.paymentTypeList);
         }
         if (_getReceiptsWithErrorSortedList(dDListDetails?.paymentTypeList)
             .isNotEmpty) {
-          receiptsWithError[kDD] =
+          receiptsWithError[DepositionChipFilterType.dD] =
               _getReceiptsWithErrorSortedList(dDListDetails?.paymentTypeList);
         }
         if (_getReceiptsWithErrorSortedList(chequeListDetails?.paymentTypeList)
             .isNotEmpty) {
-          receiptsWithError[kCheque] = _getReceiptsWithErrorSortedList(
+          receiptsWithError[DepositionChipFilterType.cheque] = _getReceiptsWithErrorSortedList(
               chequeListDetails?.paymentTypeList);
         }
         return UnBatchedPaymentTypeEntity(receiptsWithError: receiptsWithError);
@@ -113,7 +111,7 @@ class ReceiptDataEntity extends Equatable {
 
 class UnBatchedPaymentTypeEntity extends Equatable {
   final List<ReceiptDataEntity>? paymentTypeList;
-  final Map<String, List<ReceiptDataEntity>>? receiptsWithError;
+  final Map<DepositionChipFilterType, List<ReceiptDataEntity>>? receiptsWithError;
   final double? totalAmount;
   final int? totalReceipts;
 

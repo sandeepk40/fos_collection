@@ -106,8 +106,8 @@ class MockPISDetailsActions extends Mock implements PISDetailsActions {
   }
 
   @override
-  Future<void> onDepositPayInSlipTap(BuildContext context,
-      PISDetailsState state, bool isHaveRejectedPIS) async {
+  Future<void> onDepositPayInSlipTap(
+      BuildContext context, PISDetailsState state) async {
     collectionGlobalNavigatorKey.currentState?.push(bankBranchDepositionScreen);
   }
 }

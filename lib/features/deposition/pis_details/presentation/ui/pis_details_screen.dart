@@ -18,6 +18,7 @@ import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
+import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../common/components/deposition_card_widget.dart";
 import "../../../view_pay_in_slip/domain/entities/view_pay_in_slip_entity.dart";
 import "../bloc/pis_details_bloc.dart";
@@ -322,8 +323,12 @@ class PISDetailsScreen extends StatelessWidget {
                           .depositPayInSlipText,
                       width: Constants.kSize150,
                       onButtonPress: () {
-                        pisDetailsActions?.onDepositPayInSlipTap(
-                            context, state, isHaveRejectedPIS);
+                        if (isHaveRejectedPIS) {
+                          _showErrorDialog(context);
+                        } else {
+                          pisDetailsActions?.onDepositPayInSlipTap(
+                              context, state);
+                        }
                       },
                     ),
                 ],
@@ -346,5 +351,36 @@ class PISDetailsScreen extends StatelessWidget {
         },
       ),
     );
+  }
+
+  void _showErrorDialog(BuildContext context) {
+    showDialog(
+        context: context,
+        builder: (context) {
+          return CustomDialogBoxWidget(
+            title: context
+                .dispositionAndDepositionLocalization.rejectedPISErrorTitle,
+            primaryButtonTitle:
+                context.dispositionAndDepositionLocalization.rectifyNow,
+            image: AppAsset.document_failed,
+            isCloseButtonVisible: true,
+            onCloseButtonClick: () {
+              Navigator.pop(context);
+            },
+            onPrimaryButtonClick: () {
+              // TODO: Redirect to the PIS details with rejected status
+              Navigator.pop(context);
+            },
+            subTitle: RichText(
+              textAlign: TextAlign.center,
+              text: TextSpan(
+                  text: context.dispositionAndDepositionLocalization
+                      .rejectedPISErrorMessage,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      fontSize: Constants.kSize14,
+                      color: context.getColor(AppColor.primary_black))),
+            ),
+          );
+        });
   }
 }

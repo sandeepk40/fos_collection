@@ -798,6 +798,12 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'Rectify Now'**
   String get rectifyNow;
+
+  /// No description provided for @pleaseComeOnlineMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Please come online to perform deposition.'**
+  String get pleaseComeOnlineMsg;
 }
 
 class _DispositionAndDepositionLocalizationsDelegate extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {

@@ -91,7 +91,7 @@ class ViewPayInSlipScreen extends StatelessWidget {
                       left: Constants.kPadding10,
                       bottom: Constants.kPadding10),
                   child: ApplicationChipWidget<ViewPayInSlipType>(
-                    title: "Chips",
+                    title: "",
                     isMandatory: false,
                     spacing: Constants.kPadding8,
                     options: ViewPayInSlipType.values,

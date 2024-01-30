@@ -116,5 +116,6 @@
   "paymentReceiptGeneratedAndMOMRecordedSuccessfully":"Payment receipt generated and MOM recorded successfully",
   "rejectedPISErrorTitle":"Please resolve rejected receipts to proceed",
   "rejectedPISErrorMessage": "Fresh deposition is not allowed until you rectify the rejected Pay-in slips.",
-  "rectifyNow": "Rectify Now"
+  "rectifyNow": "Rectify Now",
+  "pleaseComeOnlineMsg":"Please come online to perform deposition."
 }

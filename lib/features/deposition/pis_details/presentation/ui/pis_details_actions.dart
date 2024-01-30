@@ -26,59 +26,25 @@ class PISDetailsActions {
     collectionGlobalNavigatorKey.currentState?.pop();
   }
 
-  Future<void> onDepositPayInSlipTap(BuildContext context,
-      PISDetailsState state, bool isHaveRejectedPIS) async {
-    if (isHaveRejectedPIS) {
-      _showErrorDialog(context);
-    } else {
-      if (state.pisDetailsEntity != null) {
-        collectionGlobalNavigatorKey.currentState?.push(
-          MaterialPageRoute(
-            builder: (context) {
-              return BankBranchDepositionScreen(
-                bankBranchDepositionEntity: BankBranchDepositionEntity(
-                    payInSlipNo: state.pisDetailsEntity?.payInSlipNo ?? "",
-                    paymentMode: state.pisDetailsEntity?.paymentMode ?? "",
-                    totalNoOfReceipts:
-                        state.pisDetailsEntity?.receiptDataEntity?.length ?? 0,
-                    payInSlipAmount: state.pisDetailsEntity?.totalAmount ?? 0.0,
-                    receiptDetails:
-                        state.pisDetailsEntity?.receiptDataEntity ?? []),
-              );
-            },
-          ),
-        );
-      }
+  Future<void> onDepositPayInSlipTap(
+      BuildContext context, PISDetailsState state) async {
+    if (state.pisDetailsEntity != null) {
+      collectionGlobalNavigatorKey.currentState?.push(
+        MaterialPageRoute(
+          builder: (context) {
+            return BankBranchDepositionScreen(
+              bankBranchDepositionEntity: BankBranchDepositionEntity(
+                  payInSlipNo: state.pisDetailsEntity?.payInSlipNo ?? "",
+                  paymentMode: state.pisDetailsEntity?.paymentMode ?? "",
+                  totalNoOfReceipts:
+                      state.pisDetailsEntity?.receiptDataEntity?.length ?? 0,
+                  payInSlipAmount: state.pisDetailsEntity?.totalAmount ?? 0.0,
+                  receiptDetails:
+                      state.pisDetailsEntity?.receiptDataEntity ?? []),
+            );
+          },
+        ),
+      );
     }
-  }
-
-  void _showErrorDialog(BuildContext context) {
-    showDialog(
-        context: context,
-        builder: (context) {
-          return CustomDialogBoxWidget(
-            title: context
-                .dispositionAndDepositionLocalization.rejectedPISErrorTitle,
-            primaryButtonTitle:
-                context.dispositionAndDepositionLocalization.rectifyNow,
-            image: AppAsset.document_failed,
-            isCloseButtonVisible: true,
-            onCloseButtonClick: () {
-              Navigator.pop(context);
-            },
-            onPrimaryButtonClick: () {
-              Navigator.pop(context);
-            },
-            subTitle: RichText(
-              textAlign: TextAlign.center,
-              text: TextSpan(
-                  text: context.dispositionAndDepositionLocalization
-                      .rejectedPISErrorMessage,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      fontSize: Constants.kSize14,
-                      color: context.getColor(AppColor.primary_black))),
-            ),
-          );
-        });
   }
 }

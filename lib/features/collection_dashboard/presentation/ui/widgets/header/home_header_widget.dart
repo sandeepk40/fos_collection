@@ -1,10 +1,14 @@
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/app_asset_context_extension.dart";
 import "package:dls/assets/constants.dart";
+import "package:dls/assets/f_o_s_icons_icons.dart";
+import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_colors.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "package:flutter/widgets.dart";
 import "package:url_launcher/url_launcher.dart";
+import "package:fos_mobile_common/fos_mobile_common.dart";
 
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 
@@ -31,7 +35,10 @@ class HomeHeaderWidget extends StatelessWidget {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.all(Constants.kPadding16),
+              padding: const EdgeInsets.only(
+                  left: Constants.kPadding16,
+                  top: Constants.kPadding16,
+                  bottom: Constants.kPadding16),
               child: Row(
                 children: [
                   Expanded(
@@ -67,20 +74,30 @@ class HomeHeaderWidget extends StatelessWidget {
                       ],
                     ),
                   ),
-                  //TODO: Add XOXODAY Image
                   InkWell(
                     onTap: () {
                       _launchXOXOURL(context, xoXoDayUrl);
                     },
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(
-                          0, Constants.kPadding10, 0, 0),
-                      child: Text(
-                        "XOXOIMAGE",
-                        style: TextStyle(
-                          fontSize: Constants.kSize14,
+                    child: Container(
+                      decoration: BoxDecoration(
                           color: AppColors.primaryWhite,
-                          fontWeight: FontWeight.w400,
+                          borderRadius: BorderRadius.only(
+                              topLeft: Radius.circular(14),
+                              bottomLeft: Radius.circular(14))),
+                      child: Padding(
+                        padding: const EdgeInsets.all(Constants.kPadding6),
+                        child: Row(
+                          children: [
+                            Image.asset(
+                              context.getAsset(AppAsset.xoxo_day_img),
+                              package: "dls",
+                            ),
+                            Icon(
+                              FOSIcons.up_arrow_right,
+                              color: context.getColor(AppColor.primary_black),
+                              size: Constants.kSize16,
+                            ),
+                          ],
                         ),
                       ),
                     ),
@@ -95,7 +112,8 @@ class HomeHeaderWidget extends StatelessWidget {
   Future<void> _launchXOXOURL(BuildContext context, String xoXoURL) async {
     final Uri url = Uri.parse(xoXoURL);
     String exceptionText = context.collectionCommonLocalization.couldNotLaunch;
-    if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
+    if (!await URLLauncherHelper()
+        .launchUri(url, mode: LaunchMode.externalApplication)) {
       throw Exception("$exceptionText $url");
     }
   }

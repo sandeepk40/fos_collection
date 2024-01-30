@@ -8,13 +8,16 @@ import "../../../../../../core/extensions/collection_localization_extension.dart
 import "../../../../domain/entities/collection_summary_entity.dart";
 
 class CollectionToggleButtonWidget extends StatefulWidget {
+  final CollectionSummaryType selected;
+  final List<CollectionSummaryType> items;
+
   final Function(CollectionSummaryType type)? onToggleSelectionCallback;
-  List<bool> selectedToggle;
   CollectionToggleButtonWidget({
     super.key,
+    required this.items,
+    CollectionSummaryType? initial,
     this.onToggleSelectionCallback,
-    this.selectedToggle = const [true, false],
-  });
+  }) : selected = initial ?? CollectionSummaryType.ftd;
 
   @override
   State<CollectionToggleButtonWidget> createState() =>
@@ -23,6 +26,14 @@ class CollectionToggleButtonWidget extends StatefulWidget {
 
 class _CollectionToggleButtonWidgetState
     extends State<CollectionToggleButtonWidget> {
+  late CollectionSummaryType selected;
+
+  @override
+  void initState() {
+    super.initState();
+    selected = widget.selected;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Center(
@@ -41,28 +52,52 @@ class _CollectionToggleButtonWidgetState
         borderRadius: BorderRadius.circular(Constants.kSize6),
         onPressed: (int index) {
           setState(() {
-            if (index == 0) {
-              widget.selectedToggle = [true, false];
-            } else {
-              widget.selectedToggle = [false, true];
+            switch (index) {
+              case 0:
+                selected = CollectionSummaryType.ftd;
+                widget.onToggleSelectionCallback!(CollectionSummaryType.ftd);
+                break;
+              case 1:
+                selected = CollectionSummaryType.mtd;
+                widget.onToggleSelectionCallback!(CollectionSummaryType.mtd);
+                break;
+              default:
+                selected = CollectionSummaryType.ftd;
+                widget.onToggleSelectionCallback!(CollectionSummaryType.ftd);
+                break;
             }
-            widget.onToggleSelectionCallback!(index == 0
-                ? CollectionSummaryType.ftd
-                : CollectionSummaryType.mtd);
           });
         },
-        isSelected: widget.selectedToggle,
-        children: <Widget>[
-          Text(context.collectionCommonLocalization.ftdText,
-              style: AppFonts.georamaSemiBold10
-                ..copyWith(fontWeight: FontWeight.w400)),
-          Text(
-            context.collectionCommonLocalization.mtdText,
-            style: AppFonts.georamaSemiBold10
-              ..copyWith(fontWeight: FontWeight.w400),
-          )
-        ],
+        isSelected: getSelectedToggle(widget.items, selected),
+        children: getItems(context, widget.items),
       ),
     );
+  }
+
+  List<bool> getSelectedToggle(
+      List<CollectionSummaryType> items, CollectionSummaryType selected) {
+    return items.map((e) {
+      return selected == e;
+    }).toList();
+  }
+
+  List<Widget> getItems(
+      BuildContext context, List<CollectionSummaryType> items) {
+    return items.map((e) {
+      return Text(mapToTitle(context, e),
+          style: AppFonts.georamaSemiBold10
+            ..copyWith(fontWeight: FontWeight.w400));
+    }).toList();
+  }
+
+  String mapToTitle(BuildContext context, CollectionSummaryType type) {
+    switch (type) {
+      case CollectionSummaryType.ftd:
+        return context.collectionCommonLocalization.ftdText;
+      case CollectionSummaryType.mtd:
+        return context.collectionCommonLocalization.mtdText;
+      case CollectionSummaryType.undefined:
+        return context.collectionCommonLocalization.undefined;
+    }
   }
 }

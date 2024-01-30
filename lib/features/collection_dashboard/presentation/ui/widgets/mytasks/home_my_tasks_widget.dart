@@ -24,7 +24,7 @@ class HomeMyTasksWidget extends StatelessWidget {
               padding: const EdgeInsets.only(
                   top: Constants.kSize8, bottom: Constants.kSize12),
               child: HeaderTitleWidget(
-                iconData: FOSIcons.assignment,
+                iconData: FOSIcons.pending_actions,
                 title: context.collectionCommonLocalization.myTasks,
               ),
             ),
@@ -34,8 +34,6 @@ class HomeMyTasksWidget extends StatelessWidget {
                 scrollDirection: Axis.horizontal,
                 itemCount: myTasksEntityList.length,
                 itemBuilder: (context, index) {
-                  double opacity =
-                      (1.0 - 0.2 * index) < 0 ? 0 : (1.0 - 0.2 * index);
                   return HomeMyTasksItem(
                     title:
                         "${myTasksEntityList[index].value} ${myTasksEntityList[index].unit}",
@@ -44,7 +42,7 @@ class HomeMyTasksWidget extends StatelessWidget {
                     constraints: constraints,
                     tileColor: context
                         .getColor(AppColor.primary_light_red1)
-                        .withOpacity(opacity),
+                        .withOpacity(_getColorOpacity(index)),
                   );
                 },
               ),
@@ -53,6 +51,11 @@ class HomeMyTasksWidget extends StatelessWidget {
         );
       },
     );
+  }
+
+  double _getColorOpacity(int index) {
+    double opacity = (1.0 - 0.2 * index) < 0 ? 0 : (1.0 - 0.2 * index);
+    return opacity;
   }
 
   String mapToSubTitle(BuildContext context, MyTaskType type) {

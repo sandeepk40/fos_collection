@@ -23,12 +23,10 @@ class HomeCollectionSummaryWidget extends StatefulWidget {
 class _HomeCollectionSummaryWidgetState
     extends State<HomeCollectionSummaryWidget> {
   CollectionSummaryEntity? collectionSummaryEntity;
-  CollectionSummaryType? selectedToggleType;
 
   @override
   void initState() {
     super.initState();
-    selectedToggleType = CollectionSummaryType.ftd;
   }
 
   @override
@@ -47,7 +45,7 @@ class _HomeCollectionSummaryWidgetState
           padding: const EdgeInsets.only(
               top: Constants.kSize8, bottom: Constants.kSize12),
           child: HeaderTitleWidget(
-            iconData: FOSIcons.assignment,
+            iconData: FOSIcons.collection_summary,
             title: context.collectionCommonLocalization.collectionSummary,
           ),
         ),
@@ -68,46 +66,50 @@ class _HomeCollectionSummaryWidgetState
                     padding: const EdgeInsets.only(
                         right: Constants.kSize12, top: Constants.kSize8),
                     child: CollectionToggleButtonWidget(
-                      onToggleSelectionCallback: (val) {
-                        setState(() {
-                          if (widget.myCollectionSummary.isNotEmpty) {
-                            selectedToggleType = val;
-                            collectionSummaryEntity = widget.myCollectionSummary
-                                .firstWhere((element) => element.type == val);
-                          }
-                        });
-                      },
-                      selectedToggle: [
-                        selectedToggleType == CollectionSummaryType.ftd,
-                        selectedToggleType == CollectionSummaryType.mtd
-                      ],
-                    ),
+                        onToggleSelectionCallback: (val) {
+                          setState(() {
+                            if (widget.myCollectionSummary.isNotEmpty) {
+                              collectionSummaryEntity = widget
+                                  .myCollectionSummary
+                                  .firstWhere((element) => element.type == val);
+                            }
+                          });
+                        },
+                        items: widget.myCollectionSummary
+                            .map((e) => e.type)
+                            .toList()),
                   ),
                 ],
               ),
-              Container(
-                height: MediaQuery.of(context).size.height * 0.07,
-                margin: EdgeInsets.only(
-                    left: Constants.kSize12,
-                    top: Constants.kSize8,
-                    right: Constants.kSize12),
-                child: ListView.builder(
-                  itemCount:
-                      collectionSummaryEntity?.collectionSummaryMetrics.length,
-                  scrollDirection: Axis.horizontal,
-                  itemBuilder: (context, index) {
-                    return HomeCollectionSummaryItem(
-                      title:
-                          "${collectionSummaryEntity?.collectionSummaryMetrics[index].value} ${collectionSummaryEntity?.collectionSummaryMetrics[index].unit}",
-                      subTitle: mapToSubTitle(
-                          context,
-                          collectionSummaryEntity
-                                  ?.collectionSummaryMetrics[index].type ??
-                              CollectionSummaryMetricsType.undefined),
-                    );
-                  },
-                ),
-              ),
+              (collectionSummaryEntity?.collectionSummaryMetrics.length ?? 0) >
+                      0
+                  ? Container(
+                      height: MediaQuery.of(context).size.height * 0.07,
+                      margin: EdgeInsets.only(
+                          left: Constants.kSize12,
+                          top: Constants.kSize8,
+                          right: Constants.kSize12),
+                      child: ListView.builder(
+                        shrinkWrap: true,
+                        itemCount: collectionSummaryEntity
+                                ?.collectionSummaryMetrics.length ??
+                            0,
+                        scrollDirection: Axis.horizontal,
+                        itemBuilder: (context, index) {
+                          return HomeCollectionSummaryItem(
+                            title:
+                                "${collectionSummaryEntity?.collectionSummaryMetrics[index].value} ${collectionSummaryEntity?.collectionSummaryMetrics[index].unit}",
+                            subTitle: mapToSubTitle(
+                                context,
+                                collectionSummaryEntity
+                                        ?.collectionSummaryMetrics[index]
+                                        .type ??
+                                    CollectionSummaryMetricsType.undefined),
+                          );
+                        },
+                      ),
+                    )
+                  : SizedBox(),
               const Divider(
                 thickness: Constants.kSize1,
               ),

@@ -25,11 +25,9 @@ class HomeScreenSearchActions {
     Navigator.pop(context);
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
-      return BlocProvider(
-        create: (context) => RecordPtpBloc()
-          ..add(GetAllocatedAccountEvent(
-              hpaNumber: hpaNumber, isAllocatedUser: false)),
-        child: RecordPtpScreen(),
+      return RecordPtpPage(
+        hpaNumber: hpaNumber ?? "",
+        isAllocatedUser: false,
       );
     }));
   }
@@ -40,15 +38,11 @@ class HomeScreenSearchActions {
     collectionGlobalNavigatorKey.currentState?.push(
       MaterialPageRoute(
         builder: (context) {
-          return BlocProvider(
-            create: (context) => RecordPtpBloc()
-              ..add(GetAllocatedAccountEvent(
-                  hpaNumber: hpaNumber,
-                  isAllocatedUser: false,
-                  isSendPaymentLinkStatus: false,
-                  isCollectPaymentStatus: true)),
-            child: RecordPtpScreen(),
-          );
+          return RecordPtpPage(
+              hpaNumber: hpaNumber ?? "",
+              isAllocatedUser: false,
+              isSendPaymentLinkStatus: false,
+              isCollectPaymentStatus: true);
         },
       ),
     );

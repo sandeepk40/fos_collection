@@ -264,10 +264,10 @@ class _CollectionBottomNavigationViewState
 
   UtilitiesWidget getBottomSheetWidget({required bool? isOffline}) {
     final List<IconData> utilitiesFirstPage = [
-      FOSIcons.do_insurance_icon,
+      FOSIcons.suggested_route_plan,
       FOSIcons.support_agent_black,
       FOSIcons.content_paste_black,
-      FOSIcons.download_icon,
+      FOSIcons.content_lib,
       FOSIcons.handshake_black,
       FOSIcons.link,
     ];
@@ -281,7 +281,7 @@ class _CollectionBottomNavigationViewState
       context.collectionCommonLocalization.quickLink,
     ];
 
-    final List<IconData> utilitiesSecondPage = [Icons.file_upload_outlined];
+    final List<IconData> utilitiesSecondPage = [FOSIcons.upload_icon];
 
     final List<String> gridSecondFirstTitleList = [
       context.collectionCommonLocalization.uploadDebugText,

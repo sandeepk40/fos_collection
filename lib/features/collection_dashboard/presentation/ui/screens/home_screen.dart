@@ -12,6 +12,8 @@ import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accoun
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../notifications/presentation/ui/notification_listing_screen.dart";
+import "../../bloc/collection_dashboard_bloc.dart";
+import "home_screen_search.dart";
 import "../../../../widgets/offline_widget.dart";
 import "../../bloc/home/home_screen_bloc.dart";
 import "../widgets/collection_summary/home_collection_summary_widget.dart";
@@ -19,7 +21,6 @@ import "../widgets/header/home_header_widget.dart";
 import "../widgets/home_quick_utilities.dart";
 import "../widgets/mytasks/home_my_tasks_widget.dart";
 import "../widgets/performance/home_performance_widget.dart";
-import "home_screen_search.dart";
 
 class HomeScreen extends StatelessWidget {
   final Function(int) onToggleButtonTapped;
@@ -86,12 +87,15 @@ class _HomeScreenViewState extends State<HomeScreenView> {
           key: const ValueKey("k_home_screen_app_bar"),
           hasSearchIcon: true,
           onSearchIconClick: () {
+            context.read<HomeScreenBloc>().add(HomeSearchIconTapEvent());
             collectionGlobalNavigatorKey.currentState
-                ?.push(MaterialPageRoute(builder: (context) {
-              return BlocProvider(
-                  create: (context) =>
-                      HomeScreenBloc()..add(HomeSearchIconTapEvent()),
-                  child: HomeScreenSearch());
+                ?.push(MaterialPageRoute(builder: (bContext) {
+              return MultiBlocProvider(providers: [
+                BlocProvider.value(
+                    value: BlocProvider.of<CollectionDashboardBloc>(context)),
+                BlocProvider.value(
+                    value: BlocProvider.of<HomeScreenBloc>(context)),
+              ], child: HomeScreenSearch());
             }));
           },
           onlineVisibility: true,
@@ -196,7 +200,8 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                               state.homeScreenEntity?.myTasksList ?? []),
                       HomeCollectionSummaryWidget(
                           myCollectionSummary:
-                          state.homeScreenEntity?.myCollectionSummary ?? []),
+                              state.homeScreenEntity?.myCollectionSummary ??
+                                  []),
                       Column(
                         children: [
                           const SizedBox(height: Constants.kSize16),

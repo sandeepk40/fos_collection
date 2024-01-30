@@ -463,3 +463,9 @@ const String kQrCodeUrl =
 const String kSetting = "Setting";
 const String kCallStarted = "STARTED";
 const String kCallCompleted = "COMPLETED";
+
+const String kLastVisitAddressTitle = "Last visit address";
+const String kLastReceiptGeneratedAddressTitle = "Last receipt generation address";
+const String kViewOnMap = "View on map";
+const String kNoNavigationAppTitle = "Navigation App not found";
+const String kNoNavigationAppMessage = "Please install any navigation application to proceed further.";

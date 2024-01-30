@@ -44,14 +44,11 @@ class PaymentScreenActions {
       required AllocatedAccountEntity allocatedAccountEntity}) async {
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
-      return BlocProvider(
-        create: (context) => RecordPtpBloc()
-          ..add(GetAllocatedAccountEvent(
-              hpaNumber: allocatedAccountEntity.loanAccountNumber,
-              isAllocatedUser: allocatedAccountEntity.allocatedUser ?? true,
-              isSendPaymentLinkStatus: isSendPayment,
-              isCollectPaymentStatus: isCollectPayment)),
-        child: RecordPtpScreen(),
+      return RecordPtpPage(
+        hpaNumber: allocatedAccountEntity.loanAccountNumber,
+        isAllocatedUser: allocatedAccountEntity.allocatedUser ?? true,
+        isSendPaymentLinkStatus: isSendPayment,
+        isCollectPaymentStatus: isCollectPayment,
       );
     }));
   }

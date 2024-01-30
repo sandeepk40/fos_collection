@@ -71,6 +71,9 @@ class AccountDetailsData {
   @JsonKey(name: "vehicleDetails")
   VehicleDetails? vehicleDetails;
 
+  @JsonKey(name: "locationHistory")
+  LocationHistory? locationHistory;
+
   AccountDetailsData(
       {this.loanAccountNumber,
       this.accountType,
@@ -80,7 +83,7 @@ class AccountDetailsData {
       this.guarantors,
       this.linkedLoanDetails,
       this.bureauHistory,
-      this.vehicleDetails});
+      this.vehicleDetails,this.locationHistory});
 
   factory AccountDetailsData.fromJson(Map<String, dynamic> json) =>
       _$AccountDetailsDataFromJson(json);
@@ -563,3 +566,41 @@ class VehicleDetails {
 
   Map<String, dynamic> toJson() => _$VehicleDetailsToJson(this);
 }
+
+@JsonSerializable()
+class LocationHistory {
+  @JsonKey(name: "lastVisitedAddress")
+  late LocationHistoryDetails? lastVisitedAddress;
+
+  @JsonKey(name: "lastReceiptGenerationAddress")
+  late LocationHistoryDetails? lastReceiptGenerationAddress;
+
+  LocationHistory(
+      {this.lastVisitedAddress,this.lastReceiptGenerationAddress});
+
+  factory LocationHistory.fromJson(Map<String, dynamic> json) =>
+      _$LocationHistoryFromJson(json);
+
+  Map<String, dynamic> toJson() => _$LocationHistoryToJson(this);
+}
+
+@JsonSerializable()
+class LocationHistoryDetails {
+  @JsonKey(name: "contactAddress",defaultValue: "")
+  late String? contactAddress;
+
+  @JsonKey(name: "latitude", defaultValue: 0.0)
+  late double? latitude;
+
+  @JsonKey(name: "longitude", defaultValue: 0.0)
+  late double? longitude;
+
+  LocationHistoryDetails(
+      {this.contactAddress,this.latitude,this.longitude});
+
+  factory LocationHistoryDetails.fromJson(Map<String, dynamic> json) =>
+      _$LocationHistoryDetailsFromJson(json);
+
+  Map<String, dynamic> toJson() => _$LocationHistoryDetailsToJson(this);
+}
+

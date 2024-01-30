@@ -825,7 +825,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   bool validateCollectPaymentWithCash() {
     return (recordPtpMomEntity.selectSubDispositionEntity?.name == kCash &&
-            ((recordPtpMomEntity.allocatedAccountEntity?.currentDemand ?? 0) >=
+            ((recordPtpMomEntity.allocatedAccountEntity?.currentDemand ?? 0) >
                 DispositionConfig.kDailyCashCollectionLimit))
         ? false
         : true;

@@ -1,4 +1,4 @@
-part of 'collection_dashboard_bloc.dart';
+part of "collection_dashboard_bloc.dart";
 
 abstract class CollectionDashboardEvent extends Equatable {
   const CollectionDashboardEvent();
@@ -18,4 +18,9 @@ class StartAccountSyncEvent extends CollectionDashboardEvent {
   @override
   List<Object?> get props => [];
 }
+class UploadDebugEvent extends CollectionDashboardEvent {
+  @override
+  List<Object?> get props => [];
+}
+
 

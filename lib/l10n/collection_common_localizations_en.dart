@@ -262,6 +262,18 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get ageing4to12FF => 'Ageing 4-12 FF';
 
   @override
+  String get debugSuccessTitle => 'Log information uploaded successfully';
+
+  @override
+  String get debugSuccessSubTitle => 'Issue will be resolved shortly';
+
+  @override
+  String get noLogFound => 'No debug log is found !';
+
+  @override
+  String get uploading => 'Uploading...';
+
+  @override
   String get fiAssigned => 'FI Assigned';
 
   @override

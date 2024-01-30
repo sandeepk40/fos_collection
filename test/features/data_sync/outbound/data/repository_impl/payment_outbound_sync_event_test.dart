@@ -25,7 +25,6 @@ void main() {
   late MockFileSystem mockFileSystem;
   setUp(() {
     registerFallbackValue(FakeResponse());
-
     mockRecordPtpApi = MockRecordPtpApi();
     mockCollectPaymentApi = MockCollectPaymentApi();
     mockDBSource = MockOutboundSyncEventDBSource();
@@ -151,7 +150,7 @@ void main() {
     when(() => mockRecordPtpApi.createRecordPtpUniqueIdempotentId(
             requestType: "disposition"))
         .thenAnswer((_) => Future.value(idempotentIdFailureResponse));
-    when(() => mockCommonServiceRepository.sendErrorApiDetails(
+    when(() => mockCommonServiceRepository.saveErrorApiDetailsIntoDB(
           requestBody: any(named: "requestBody"),
           response: any(named: "response"),
           page: ApiPageConstants.collectPaymentPage,
@@ -194,7 +193,7 @@ void main() {
                 that: containsPair(RecordPtpRequestMapper.hpaNo,
                     collectPaymentDB.recordPtpDB!.hpaNumber))))
         .thenAnswer((_) => Future.value(collectPaymentFailureResponse));
-    when(() => mockCommonServiceRepository.sendErrorApiDetails(
+    when(() => mockCommonServiceRepository.saveErrorApiDetailsIntoDB(
           requestBody: any(named: "requestBody"),
           response: any(named: "response"),
           page: ApiPageConstants.collectPaymentPage,

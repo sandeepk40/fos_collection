@@ -206,6 +206,37 @@ void main() {
     await tester.pumpWidget(widget);
   });
 
+  testWidgets("Ptp Mom History With Api Failure", (WidgetTester tester) async {
+    final PtpMomHistoryRepositoryImpl ptpMomHistoryRepositoryImpl =
+    PtpMomHistoryRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfoConnected(),
+        ptpMomHistoryApi: MockPtpMomHistoryApiFailure());
+
+    final PtpMomHistoryBloc accountsBloc =
+    PtpMomHistoryBloc(ptpMomHistoryRepo: ptpMomHistoryRepositoryImpl);
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<PtpMomHistoryBloc>(
+        create: (_) => accountsBloc..add(PtpMomHistoryApiEvent(hpaNumber: "5382242",isSearch: true)),
+        child:
+        PtpMomHistoryScreen(ptpMomHistoryActions: mockPtpMomHistoryActions),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    expect(find.byKey(PtpMomHistoryWidgetKeys.scaffold), findsOneWidget);
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    expect(find.byKey(PtpMomHistoryWidgetKeys.searchWidget), findsOneWidget);
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    expect(find.byKey(PtpMomHistoryWidgetKeys.failureSnakbar), findsOneWidget);
+    await tester.pumpWidget(widget);
+  });
+
   testWidgets("Ptp Mom History With Search Failure, Empty List", (WidgetTester tester) async {
     final PtpMomHistoryRepositoryImpl ptpMomHistoryRepositoryImpl =
     PtpMomHistoryRepositoryImpl(

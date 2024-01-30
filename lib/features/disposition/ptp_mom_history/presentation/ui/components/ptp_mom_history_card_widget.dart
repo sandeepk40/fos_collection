@@ -9,7 +9,6 @@ import "package:flutter/material.dart";
 
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../../core/utils/date_time_helper.dart";
-import "../../../../../../l10n/disposition_deposition_localizations.dart";
 import "../../../domain/entities/ptp_mom_history_entity.dart";
 
 class PtpMomHistoryCardWidget extends StatelessWidget {
@@ -50,7 +49,7 @@ class PtpMomHistoryCardWidget extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      ptpMomHistoryEntity.referenceNumber ?? "",
+                      "${context.dispositionAndDepositionLocalization.ref}${ptpMomHistoryEntity.referenceNumber}",
                       style: AppFonts.georamaSemiBold14.copyWith(
                           fontWeight: FontWeight.w600,
                           color: AppColors.primaryDarkGrey),
@@ -95,26 +94,31 @@ class PtpMomHistoryCardWidget extends StatelessWidget {
                             ),
                           ],
                         ),
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              "${context.dispositionAndDepositionLocalization.disposition}:",
-                              style: AppFonts.georamaRegular12.copyWith(
-                                  fontWeight: FontWeight.w400,
-                                  color: AppColors.primaryDarkGrey),
-                            ),
-                            Padding(
-                              padding:
-                                  const EdgeInsets.only(left: Constants.kSize3),
-                              child: Text(
-                                "${ptpMomHistoryEntity.disposition ?? ""}",
-                                style: AppFonts.georamaMedium12.copyWith(
-                                    fontWeight: FontWeight.w500,
+                        Visibility(
+                          visible: ptpMomHistoryEntity.disposition.isNotEmpty
+                              ? true
+                              : false,
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                "${context.dispositionAndDepositionLocalization.disposition}:",
+                                style: AppFonts.georamaRegular12.copyWith(
+                                    fontWeight: FontWeight.w400,
                                     color: AppColors.primaryDarkGrey),
                               ),
-                            ),
-                          ],
+                              Padding(
+                                padding: const EdgeInsets.only(
+                                    left: Constants.kSize3),
+                                child: Text(
+                                  "${ptpMomHistoryEntity.disposition ?? ""}",
+                                  style: AppFonts.georamaMedium12.copyWith(
+                                      fontWeight: FontWeight.w500,
+                                      color: AppColors.primaryDarkGrey),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                         Visibility(
                           visible: ptpMomHistoryEntity.subDisposition.isNotEmpty

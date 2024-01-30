@@ -33,6 +33,30 @@ final ptpMomHistroySucsessResponse =
         "creationDate": "2023-12-15",
         "disposition": "Call back/Follow up",
         "subDisposition": "Customer is out of station",
+        "actionCode": "PTP_WALKIN_BR"
+      },
+      {
+        "referenceNumber": "LOREM13176",
+        "modeOfContact": "Call",
+        "creationDate": "2023-12-15",
+        "disposition": "Call back/Follow up",
+        "subDisposition": "Customer is out of station",
+        "actionCode": "PTP_WALKIN_BR"
+      },
+      {
+        "referenceNumber": "LOREM13176",
+        "modeOfContact": "Call",
+        "creationDate": "2023-12-15",
+        "disposition": "Call back/Follow up",
+        "subDisposition": "Customer is out of station",
+        "actionCode": "MOM"
+      },
+      {
+        "referenceNumber": "LOREM13176",
+        "modeOfContact": "Call",
+        "creationDate": "2023-12-15",
+        "disposition": "Call back/Follow up",
+        "subDisposition": "Customer is out of station",
         "actionCode": "MOM"
       }
       ]
@@ -42,11 +66,18 @@ final ptpMomHistroySucsessResponseListEmpty =
     json.decode('''{"status":"success","data":{"dispositionHistory":[]
     }}''');
 
+final ptpMomHistroyFailureResponse =
+json.decode('''{"status":"failure","data":{"dispositionHistory":[]
+    }}''');
+
 PtpMomHistoryDataEntity ptpMomHistoryDataEntity =
     PtpMomHistoryDataEntity(ptpMomHistory: []);
 
 PtpMomHistoryRespModel ptpMomHistorySuccessRes =
     PtpMomHistoryRespModel.fromJson(ptpMomHistroySucsessResponse);
+
+PtpMomHistoryRespModel ptpMomHistoryFailureRes =
+PtpMomHistoryRespModel.fromJson(ptpMomHistroyFailureResponse);
 
 PtpMomHistoryRespModel ptpMomHistorySuccessResListempty =
 PtpMomHistoryRespModel.fromJson(ptpMomHistroySucsessResponseListEmpty);
@@ -62,6 +93,13 @@ class MockPtpMomHistoryApiEmptyList extends Mock implements PtpMomHistoryApi {
   @override
   Future<PtpMomHistoryRespModel> fetchPtpMomHistory(String? hpaNumber) async {
     return ptpMomHistorySuccessResListempty;
+  }
+}
+
+class MockPtpMomHistoryApiFailure extends Mock implements PtpMomHistoryApi {
+  @override
+  Future<PtpMomHistoryRespModel> fetchPtpMomHistory(String? hpaNumber) async {
+    return ptpMomHistoryFailureRes;
   }
 }
 

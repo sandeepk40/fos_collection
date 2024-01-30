@@ -816,6 +816,12 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'Disposition'**
   String get disposition;
+
+  /// No description provided for @ref.
+  ///
+  /// In en, this message translates to:
+  /// **'REF#'**
+  String get ref;
 }
 
 class _DispositionAndDepositionLocalizationsDelegate extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {

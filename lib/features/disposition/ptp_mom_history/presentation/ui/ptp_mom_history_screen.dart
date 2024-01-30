@@ -84,7 +84,7 @@ class PtpMomHistoryView extends StatelessWidget {
         listener: (context, state) {
           if (state.ptpMomHistoryStatus ==
               PtpMomHistoryStatus.ptpMomHistoryFailure) {
-            context.showSnackBarView(state.errorMessage ??
+            context.showSnackBarView(key: PtpMomHistoryWidgetKeys.failureSnakbar,state.errorMessage ??
                 context.collectionCommonLocalization.failureText);
           }
         },
@@ -120,6 +120,7 @@ class PtpMomHistoryView extends StatelessWidget {
                           left: Constants.kPadding8,
                           right: Constants.kPadding8),
                       child: ApplicationChipWidget<PtpMomHistoryFilterType>(
+                        key: PtpMomHistoryWidgetKeys.chipList,
                         title: "",
                         isMandatory: false,
                         spacing: Constants.kPadding8,

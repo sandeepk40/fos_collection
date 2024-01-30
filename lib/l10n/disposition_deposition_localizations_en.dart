@@ -350,6 +350,9 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   String get paymentReceiptGeneratedAndMOMRecordedSuccessfully => 'Payment receipt generated and MOM recorded successfully';
 
   @override
+  String get pleaseComeOnlineMsg => 'Please come online to perform deposition.';
+
+  @override
   String get ptpMomHistory => 'PTP/MOM history';
 
   @override
@@ -365,5 +368,5 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   String get disposition => 'Disposition';
 
   @override
-  String get pleaseComeOnlineMsg => 'Please come online to perform deposition.';
+  String get ref => 'REF#';
 }

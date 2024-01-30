@@ -37,6 +37,7 @@ class PtpMomHistoryWidgetKeys {
   static final listRecord = Key("list_records");
   static final ptpHistory = Key("ptp_history");
   static final allMom = Key("all_mom");
+  static final failureSnakbar = Key("snackbar");
 }
 
 class CollectPaymentWidgetKeys {

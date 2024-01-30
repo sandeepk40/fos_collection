@@ -29,25 +29,18 @@ class PtpMomHistoryRepositoryImpl extends PtpMomHistoryRepository {
     if (await networkInfo.isConnected() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
-    //TODO: Will remove when api will deploy
-    return Result.success(mapPtpMomHistoryEntity(
-        PtpMomHistoryDataResp.fromJson(ptpMomHistroySucsessResponse)
-            .dispositionHistory));
-    //TODO: Will uncomment when api will deploy
-    // try {
-    //   PtpMomHistoryRespModel response =
-    //       await _ptpMomHistoryApi.fetchPtpMomHistory(hpaNumber);
-    //   switch (checkResponseStatus(response.status.toLowerCase())) {
-    //     case APIStatus.success:
-    //       return Result.success(mapPtpMomHistoryEntity(
-    //           PtpMomHistoryDataResp.fromJson(ptpMomHistroySucsessResponse)
-    //               .dispositionHistory));
-    //     case APIStatus.failure:
-    //       return Result.failure(response.errorResponse);
-    //   }
-    // } catch (e) {
-    //   return Result.apiFailure(e);
-    // }
+    try {
+      PtpMomHistoryRespModel response =
+          await _ptpMomHistoryApi.fetchPtpMomHistory(hpaNumber);
+      switch (checkResponseStatus(response.status.toLowerCase())) {
+        case APIStatus.success:
+          return Result.success(mapPtpMomHistoryEntity(response.data));
+        case APIStatus.failure:
+          return Result.failure(response.errorResponse);
+      }
+    } catch (e) {
+      return Result.apiFailure(e);
+    }
   }
 
   PtpMomHistoryDataEntity mapPtpMomHistoryEntity(
@@ -55,45 +48,13 @@ class PtpMomHistoryRepositoryImpl extends PtpMomHistoryRepository {
     return PtpMomHistoryDataEntity(
         ptpMomHistory: dispositionHistory
                 ?.map((obj) => PtpMomHistoryEntity(
-                      referenceNumber: obj.referenceNumber,
-                      creationDate: obj.creationDate,
-                      modeOfContact: obj.modeOfContact,
-                      disposition: obj.disposition,
-                      subDisposition: obj.subDisposition ?? "",
-                      filterType: obj.actionCode.toLowerCase() == "ptp"
-                          ? PtpMomHistoryFilterType.ptpHistory
-                          : PtpMomHistoryFilterType.allMom,
-                    ))
+                    referenceNumber: obj.referenceNumber,
+                    creationDate: obj.creationDate,
+                    modeOfContact: obj.modeOfContact,
+                    disposition: obj.disposition,
+                    subDisposition: obj.subDisposition ?? "",
+                    actionCode: obj.actionCode))
                 .toList() ??
             []);
   }
-
-  //TODO: Will remove when api will deploy
-  final ptpMomHistroySucsessResponse = json.decode('''{"dispositionHistory":[
-    {
-        "referenceNumber": "LOREM15687",
-        "modeOfContact": "Visit",
-        "creationDate": "2023-12-25",
-        "disposition": "Non-contactable",
-        "subDisposition": "Door locked",
-        "actionCode": "PTP"
-      },
-      {
-        "referenceNumber": "LOREM13176",
-        "modeOfContact": "Call",
-        "creationDate": "2023-12-15",
-        "disposition": "Call back/Follow up",
-        "subDisposition": "Customer is out of station",
-        "actionCode": "MOM"
-      },
-      {
-        "referenceNumber": "LOREM13176",
-        "modeOfContact": "Call",
-        "creationDate": "2023-12-15",
-        "disposition": "Call back/Follow up",
-        "subDisposition": "Customer is out of station",
-        "actionCode": "PTP"
-      }
-      ]
-    }''');
 }

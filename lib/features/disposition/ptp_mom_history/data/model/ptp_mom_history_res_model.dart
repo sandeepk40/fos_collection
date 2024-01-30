@@ -8,8 +8,8 @@ class PtpMomHistoryRespModel {
   @JsonKey(name: "status", defaultValue: "")
   late String status;
 
-  @JsonKey(name: "data")
-  late PtpMomHistoryDataResp? data;
+  @JsonKey(name: "data", defaultValue: [])
+  late List<PtpMomHistoryModel>? data;
 
   @JsonKey(name: "errorCode", defaultValue: "")
   late String? errorCode;
@@ -28,19 +28,6 @@ class PtpMomHistoryRespModel {
       _$PtpMomHistoryRespModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$PtpMomHistoryRespModelToJson(this);
-}
-
-@JsonSerializable()
-class PtpMomHistoryDataResp {
-  @JsonKey(name: "dispositionHistory", defaultValue: [])
-  late List<PtpMomHistoryModel>? dispositionHistory;
-
-  PtpMomHistoryDataResp(this.dispositionHistory);
-
-  factory PtpMomHistoryDataResp.fromJson(Map<String, dynamic> json) =>
-      _$PtpMomHistoryDataRespFromJson(json);
-
-  Map<String, dynamic> toJson() => _$PtpMomHistoryDataRespToJson(this);
 }
 
 @JsonSerializable()

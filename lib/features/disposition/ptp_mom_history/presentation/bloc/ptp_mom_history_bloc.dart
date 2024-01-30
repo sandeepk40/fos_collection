@@ -39,12 +39,11 @@ class PtpMomHistoryBloc
       PtpMomHistoryFilterType ptpMomHistoryFilterType) {
     return ptpMomHistoryFilterType == PtpMomHistoryFilterType.ptpHistory
         ? ptpMomHistoryDataEntity?.ptpMomHistory
-            .where(
-                (obj) => obj.filterType == PtpMomHistoryFilterType.ptpHistory)
+            .where((obj) =>
+                obj.actionCode == PtpMomHistoryActionCodes.PTP.name ||
+                obj.actionCode == PtpMomHistoryActionCodes.PTP_WALKIN_BR.name)
             .toList()
-        : ptpMomHistoryDataEntity?.ptpMomHistory
-            .where((obj) => obj.filterType == PtpMomHistoryFilterType.allMom)
-            .toList();
+        : ptpMomHistoryDataEntity?.ptpMomHistory.take(6).toList();
   }
 
   FutureOr<void> _filterPtpMomHistory(OnTapPtpMomChipFilterTypeEvent event,

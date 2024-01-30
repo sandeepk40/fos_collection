@@ -10,10 +10,11 @@ PtpMomHistoryRespModel _$PtpMomHistoryRespModelFromJson(
         Map<String, dynamic> json) =>
     PtpMomHistoryRespModel(
       status: json['status'] as String? ?? '',
-      data: json['data'] == null
-          ? null
-          : PtpMomHistoryDataResp.fromJson(
-              json['data'] as Map<String, dynamic>),
+      data: (json['data'] as List<dynamic>?)
+              ?.map(
+                  (e) => PtpMomHistoryModel.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          [],
       errorCode: json['errorCode'] as String? ?? '',
       errorResponse: json['errorMessages'] == null
           ? null
@@ -28,22 +29,6 @@ Map<String, dynamic> _$PtpMomHistoryRespModelToJson(
       'data': instance.data,
       'errorCode': instance.errorCode,
       'errorMessages': instance.errorResponse,
-    };
-
-PtpMomHistoryDataResp _$PtpMomHistoryDataRespFromJson(
-        Map<String, dynamic> json) =>
-    PtpMomHistoryDataResp(
-      (json['dispositionHistory'] as List<dynamic>?)
-              ?.map(
-                  (e) => PtpMomHistoryModel.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          [],
-    );
-
-Map<String, dynamic> _$PtpMomHistoryDataRespToJson(
-        PtpMomHistoryDataResp instance) =>
-    <String, dynamic>{
-      'dispositionHistory': instance.dispositionHistory,
     };
 
 PtpMomHistoryModel _$PtpMomHistoryModelFromJson(Map<String, dynamic> json) =>

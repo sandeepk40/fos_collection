@@ -43,7 +43,7 @@ class CustomerDetailsEntity {
       ContactActionItemEntity(
           iconData: FOSIcons.navigation,
           label: kLocation,
-          isEnabled: !isOffline,
+          //isEnabled: !isOffline,
           contactActionItemType: ContactActionItemType.location),
       ContactActionItemEntity(
           iconData: FOSIcons.assignment,

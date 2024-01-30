@@ -1,0 +1,196 @@
+import "package:dls/assets/constants.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_colors.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
+import "package:flutter/material.dart";
+
+import "../../../../../../core/components/custom_button.dart";
+import "../../../../../../core/components/custom_radio_button.dart";
+import "../../../../../../core/constants/app_colors.dart";
+import "../../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../domain/entities/contact_address_entity.dart";
+
+class AddressListBottomSheet extends StatelessWidget {
+  AddressListBottomSheet(
+      {super.key,
+      this.contactAddressListEntity,
+      this.onNavigateButtonTap,
+      this.selectedContactAddress = "",
+      this.isEnable});
+
+  final List<ContactAddressEntity>? contactAddressListEntity;
+  final Function(String? selectedAddress)? onNavigateButtonTap;
+  String? selectedContactAddress;
+  final bool? isEnable;
+
+  @override
+  Widget build(BuildContext context) {
+    if (contactAddressListEntity?.length == 1) {
+      return Wrap(
+        children: [
+          GetTitleWidget(),
+          AddressListWidget(
+              contactAddressListEntity: contactAddressListEntity,
+              selectContactFromList: (selectedContact) {
+                selectedContactAddress = selectedContact;
+              }),
+          NavigateButtonWidget(
+            onNavigateButtonTap: () {
+              if (selectedContactAddress?.isNotEmpty ?? false) {
+                onNavigateButtonTap!(selectedContactAddress);
+              }
+            },
+            isEnable: isEnable,
+          )
+        ],
+      );
+    } else {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          GetTitleWidget(),
+          Expanded(
+              child: AddressListWidget(
+                  contactAddressListEntity: contactAddressListEntity,
+                  selectContactFromList: (selectedContact) {
+                    selectedContactAddress = selectedContact;
+                  })),
+          NavigateButtonWidget(
+            onNavigateButtonTap: () {
+              if (selectedContactAddress?.isNotEmpty ?? false) {
+                onNavigateButtonTap!(selectedContactAddress);
+              }
+            },
+            isEnable: isEnable,
+          )
+        ],
+      );
+    }
+  }
+}
+
+class GetTitleWidget extends StatelessWidget {
+  const GetTitleWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(Constants.kSize12),
+      child: Row(
+        children: [
+          Text(
+            context.allocatedAccountLocalization.selectAddress,
+            style: TextStyle(
+                color: context.getColor(AppColor.primary_black),
+                fontWeight: FontWeight.w600,
+                fontSize: Constants.kSize18),
+          ),
+          Spacer(),
+          IconButton(
+            icon: Icon(
+              Icons.close,
+              color: AppColors.primaryDarkGrey,
+              size: Constants.kSize24,
+            ),
+            onPressed: () {
+              Navigator.pop(context);
+            },
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class AddressListWidget extends StatelessWidget {
+  AddressListWidget(
+      {super.key,
+      this.contactAddressListEntity,
+      this.selectContactFromList,
+      this.selectedcontactAddressNotifier,
+      this.id = ""});
+
+  final List<ContactAddressEntity>? contactAddressListEntity;
+  final Function(String? selectOneContact)? selectContactFromList;
+  late ValueNotifier<String>? selectedcontactAddressNotifier;
+  String? id;
+
+  @override
+  Widget build(BuildContext context) {
+    selectedcontactAddressNotifier = ValueNotifier<String>("");
+    if (contactAddressListEntity != null) {
+      return ValueListenableBuilder<String>(
+          valueListenable: selectedcontactAddressNotifier!,
+          builder: (context, value, child) {
+            return ListView.builder(
+                shrinkWrap: true,
+                itemCount: contactAddressListEntity?.length,
+                itemBuilder: (BuildContext context, int index) {
+                  ContactAddressEntity entity =
+                      contactAddressListEntity![index];
+                  return Wrap(
+                    children: [
+                      CustomRadioButton(
+                        actualValue: entity.type ?? "",
+                        label: "${entity.type}\n\n ${entity.address()}",
+                        fontSize: Constants.kSize18,
+                        group: id ?? "",
+                        radioColor: context.getColor(AppColor.primary_black),
+                        textColor: context.getColor(AppColor.primary_black),
+                        onPressed: () => {
+                          selectedcontactAddressNotifier?.value =
+                              entity.type ?? "",
+                          selectContactFromList!(entity.address()),
+                          id = entity.type ?? ""
+                        },
+                      ),
+                      const Padding(
+                        padding: const EdgeInsets.all(Constants.kSize10),
+                        child: Divider(
+                          thickness: Constants.kSize1,
+                          color: kLightGreyColor,
+                        ),
+                      ),
+                    ],
+                  );
+                });
+          });
+    }
+    return SizedBox();
+  }
+}
+
+class NavigateButtonWidget extends StatelessWidget {
+  NavigateButtonWidget(
+      {super.key, this.onNavigateButtonTap, this.isEnable = true});
+
+  final Function? onNavigateButtonTap;
+  final bool? isEnable;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(Constants.kSize16),
+      child: SizedBox(
+        width: double.infinity,
+        child: CustomButton(
+          borderColor: kLightGreyColor,
+          label: context.allocatedAccountLocalization.navigate,
+          style: TextStyle(
+              color: context.getColor((isEnable ?? false)
+                  ? AppColor.primary_white
+                  : AppColor.primary_background_light_grey)),
+          backgroundColor: MaterialStateColor.resolveWith((states) =>
+              context.getColor((isEnable ?? false)
+                  ? AppColor.primary_red
+                  : AppColor.primary_light_grey1)),
+          onPressed: () {
+            if (isEnable ?? false) {
+              onNavigateButtonTap!();
+            }
+          },
+        ),
+      ),
+    );
+  }
+}

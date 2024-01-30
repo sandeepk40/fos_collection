@@ -11,6 +11,7 @@ import "package:dls/assets/app_asset.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_mobile_plugin/flutter_bluetooth_vt97_printer_plugin.dart";
 import "package:localization/localization.dart";
+import "package:url_launcher/url_launcher.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/components/contact_list_bottom_sheet.dart";
 import "../../../../../core/constants/app_constants.dart";
@@ -23,10 +24,12 @@ import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../data/model/account_details_request_model.dart";
+import "../../domain/entities/contact_address_entity.dart";
 import "../../domain/entities/payment_history_entity.dart";
 import "../bloc/account_details_bloc.dart";
 import "../../../../../core/utils/PrinterUtils.dart";
 import "components/account_details_accordions_widget.dart";
+import "components/address_list_bottom_sheet.dart";
 import "components/customer_details_widget.dart";
 import "components/wrong_single_contact_widget.dart";
 
@@ -238,7 +241,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                   ),
                 ),
                 BlocConsumer<AccountDetailsBloc, AccountDetailsDataState>(
-                  listener: (context, state) {
+                  listener: (context, state) async {
                     var msg = "";
                     if (state.status == AccountDetailStatus.onlineCallSuccess) {
                       msg = context.allocatedAccountLocalization
@@ -248,6 +251,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       msg = state.errorMessage ?? ""; //"Failed to place call";
                     } else if (state.status ==
                         AccountDetailStatus.noContactFound) {
+                      msg = state.errorMessage ?? "";
+                    } else if (state.status ==
+                        AccountDetailStatus.latLongFailure) {
                       msg = state.errorMessage ?? "";
                     }
                     if (msg != "") {
@@ -310,6 +316,16 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                             AccountDetailStatus.resendReceiptFailure) {
                       Navigator.pop(context);
                       _resendReceiptDialogPopup(state.accountDetailsAlert);
+                    } else if (state.status ==
+                        AccountDetailStatus.latLongLoading) {
+                    } else if (state.status ==
+                        AccountDetailStatus.latLongSuccess) {
+                      Navigator.pop(context);
+                      String googleUrl =
+                          "https://www.google.com/maps/search/?api=1&query=${state.latitude},${state.longitude}";
+                      if (await canLaunch(googleUrl)) {
+                        await launch(googleUrl);
+                      }
                     }
                   },
                   buildWhen: (preState, currentState) {
@@ -319,7 +335,13 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                             currentState.status ==
                                 AccountDetailStatus.resendReceiptSuccess ||
                             currentState.status ==
-                                AccountDetailStatus.resendReceiptFailure));
+                                AccountDetailStatus.resendReceiptFailure ||
+                            currentState.status ==
+                                AccountDetailStatus.latLongLoading ||
+                            currentState.status ==
+                                AccountDetailStatus.latLongSuccess ||
+                            currentState.status ==
+                                AccountDetailStatus.latLongFailure));
                   },
                   builder: (context, state) {
                     if (state.status == AccountDetailStatus.loading ||
@@ -378,7 +400,14 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                     // TODO: Handle this case.
                                     break;
                                   case ContactActionItemType.location:
-                                    // TODO: Handle this case.
+                                    performActionOnClick(
+                                        actionType, context, widget.hpaNumber,
+                                        contactAddressListEntity: state
+                                            .accountDetailsEntity
+                                            ?.borrowerDetailsEntity
+                                            ?.contactAddress,
+                                        isOffline: state
+                                            .accountDetailsEntity?.isOffline);
                                     break;
                                   case ContactActionItemType.viewStatCard:
                                     // TODO: Handle this case.
@@ -512,14 +541,44 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     );
   }
 
+  void _showAddressListBottomSheet(BuildContext buildContext,
+      List<ContactAddressEntity>? contactAddressListEntity, bool? isOffline) {
+    showModalBottomSheet(
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(15), topRight: Radius.circular(15)),
+      ),
+      context: buildContext,
+      builder: (context) {
+        return AddressListBottomSheet(
+          isEnable: !(isOffline ?? false),
+          contactAddressListEntity: contactAddressListEntity,
+          onNavigateButtonTap: (selectedAddress) {
+            if (selectedAddress?.isNotEmpty ?? false) {
+              buildContext
+                  .read<AccountDetailsBloc>()
+                  .add(GetLatLongEvent(address: selectedAddress ?? ""));
+            }
+          },
+        );
+      },
+    );
+  }
+
   Future<dynamic>? performActionOnClick(ContactActionItemType? actionItemType,
       BuildContext buildContext, String? hpaNumber,
-      {List<ContactNumberEntity>? listContactNumberEntity}) {
+      {List<ContactNumberEntity>? listContactNumberEntity,
+      List<ContactAddressEntity>? contactAddressListEntity,
+      bool? isOffline}) {
     switch (actionItemType) {
       case ContactActionItemType.sms:
       case ContactActionItemType.whatsApp:
       case ContactActionItemType.call:
         _showContactListBottomSheet(buildContext, listContactNumberEntity);
+        break;
+      case ContactActionItemType.location:
+        _showAddressListBottomSheet(
+            buildContext, contactAddressListEntity, isOffline);
         break;
       case ContactActionItemType.recordPTPMOM:
         return collectionGlobalNavigatorKey.currentState

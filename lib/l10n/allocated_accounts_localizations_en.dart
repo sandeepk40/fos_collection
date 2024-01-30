@@ -600,4 +600,10 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get bdDateText => 'BD Date';
+
+  @override
+  String get selectAddress => 'Select Address';
+
+  @override
+  String get navigate => 'Navigate';
 }

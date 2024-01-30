@@ -197,6 +197,8 @@
   "callInProgressText":"Call In Progress",
   "printReceiptText":"Print receipt",
   "resendReceiptText":"Resend receipt",
-  "bdDateText": "BD Date"
+  "bdDateText": "BD Date",
+  "selectAddress": "Select Address",
+  "navigate": "Navigate"
 
 }

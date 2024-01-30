@@ -111,9 +111,10 @@ class PaymentLinkScreen extends StatelessWidget {
                 }
               },
               builder: (context, state) {
-                overdueAmountController.text =
-                    CommonUtils.computeTotalOverDueAmount(state.recordPtpEntity)
-                        .toString();
+                overdueAmountController.text = CommonUtils.roundValue(
+                        CommonUtils.computeTotalOverDueAmount(
+                            state.recordPtpEntity))
+                    .toString();
                 return Container(
                   color: AppColors.primaryBackgroundWhite,
                   child: Stack(
@@ -152,18 +153,22 @@ class PaymentLinkScreen extends StatelessWidget {
                                               ?.loanAccountNumber ??
                                           "",
                                       isDisableSearch: true,
-                                      label: context.collectionCommonLocalization.hpaText,
+                                      label: context
+                                          .collectionCommonLocalization.hpaText,
                                       isOutLinedSearchBox: true,
                                     ),
                                     GestureDetector(
                                       child: OutlinedTextFieldWidgetV2(
-                                        labelText: context.dispositionAndDepositionLocalization.totalOverdueAmountText,
+                                        labelText: context
+                                            .dispositionAndDepositionLocalization
+                                            .totalOverdueAmountText,
                                         hintText: "",
                                         textEditingController:
                                             overdueAmountController,
-                                        inputText: CommonUtils
-                                                .computeTotalOverDueAmount(
-                                                    state.recordPtpEntity)
+                                        inputText: CommonUtils.roundValue(
+                                                CommonUtils
+                                                    .computeTotalOverDueAmount(
+                                                        state.recordPtpEntity))
                                             .toString(),
                                         readOnly: true,
                                         editEnabled: false,
@@ -178,12 +183,10 @@ class PaymentLinkScreen extends StatelessWidget {
                                       },
                                     ),
                                     if ((state.showInfoView ?? false) &&
-                                        (state
-                                                    .recordPtpEntity
-                                                    ?.allocatedAccountEntity
-                                                    ?.totalOverdue ??
-                                                0) >
-                                            0) ...[
+                                        (CommonUtils.roundValue(CommonUtils
+                                                .computeTotalOverDueAmount(
+                                                    state.recordPtpEntity)) >
+                                            0)) ...[
                                       OverDueDetailWidget(
                                           recordPtpEntity:
                                               state.recordPtpEntity),
@@ -373,16 +376,18 @@ class OverDueDetailWidget extends StatelessWidget {
                           0) >
                       0,
               child: OverDueDetailKeyValueWidget(
-                  keyString: context.dispositionAndDepositionLocalization.currentDemandText,
+                  keyString: context
+                      .dispositionAndDepositionLocalization.currentDemandText,
                   valueString:
-                      " $kRupees ${recordPtpEntity?.allocatedAccountEntity?.currentDemand.toString()}"),
+                      " $kRupees ${CommonUtils.roundValue(recordPtpEntity?.allocatedAccountEntity?.currentDemand ?? 0).toString()}"),
             ),
             Visibility(
               visible: (CommonUtils.convertAmount(
                       recordPtpEntity?.allocatedAccountEntity?.amount ?? "0")) >
                   0,
               child: OverDueDetailKeyValueWidget(
-                  keyString: context.dispositionAndDepositionLocalization.overdueDemandText,
+                  keyString: context
+                      .dispositionAndDepositionLocalization.overdueDemandText,
                   valueString:
                       " $kRupees ${CommonUtils.convertAmount(recordPtpEntity?.allocatedAccountEntity?.amount ?? "0")}"),
             ),
@@ -391,16 +396,17 @@ class OverDueDetailWidget extends StatelessWidget {
               child: OverDueDetailKeyValueWidget(
                   keyString: kAIC,
                   valueString:
-                      " $kRupees ${recordPtpEntity?.allocatedAccountEntity?.aic.toString()}"),
+                      " $kRupees ${CommonUtils.roundValue(recordPtpEntity?.allocatedAccountEntity?.aic ?? 0).toString()}"),
             ),
             Visibility(
               visible:
                   (recordPtpEntity?.allocatedAccountEntity?.legalCharges ?? 0) >
                       0,
               child: OverDueDetailKeyValueWidget(
-                  keyString: context.dispositionAndDepositionLocalization.legalChargesText,
+                  keyString: context
+                      .dispositionAndDepositionLocalization.legalChargesText,
                   valueString:
-                      " $kRupees ${recordPtpEntity?.allocatedAccountEntity?.legalCharges.toString()}"),
+                      " $kRupees ${CommonUtils.roundValue(recordPtpEntity?.allocatedAccountEntity?.legalCharges ?? 0).toString()}"),
             ),
             Visibility(
               visible: (recordPtpEntity
@@ -408,9 +414,10 @@ class OverDueDetailWidget extends StatelessWidget {
                       0) >
                   0,
               child: OverDueDetailKeyValueWidget(
-                  keyString: context.dispositionAndDepositionLocalization.chequeReturnChargesText,
+                  keyString: context.dispositionAndDepositionLocalization
+                      .chequeReturnChargesText,
                   valueString:
-                      " $kRupees ${recordPtpEntity?.allocatedAccountEntity?.chequeReturnCharges ?? 0}"),
+                      " $kRupees ${CommonUtils.roundValue(recordPtpEntity?.allocatedAccountEntity?.chequeReturnCharges ?? 0).toString()}"),
             ),
             Visibility(
               visible: (recordPtpEntity
@@ -420,7 +427,7 @@ class OverDueDetailWidget extends StatelessWidget {
               child: OverDueDetailKeyValueWidget(
                   keyString: kVehicleReleaseCharges,
                   valueString:
-                      " $kRupees ${recordPtpEntity?.allocatedAccountEntity?.vehicleReleaseCharges.toString()}"),
+                      " $kRupees ${CommonUtils.roundValue(recordPtpEntity?.allocatedAccountEntity?.vehicleReleaseCharges ?? 0).toString()}"),
             ),
             Visibility(
               visible: (recordPtpEntity
@@ -428,9 +435,10 @@ class OverDueDetailWidget extends StatelessWidget {
                       0) >
                   0,
               child: OverDueDetailKeyValueWidget(
-                  keyString: context.dispositionAndDepositionLocalization.cashHandlingChargesText,
+                  keyString: context.dispositionAndDepositionLocalization
+                      .cashHandlingChargesText,
                   valueString:
-                      " $kRupees ${recordPtpEntity?.allocatedAccountEntity?.cashHandlingCharges.toString()}"),
+                      " $kRupees ${CommonUtils.roundValue(recordPtpEntity?.allocatedAccountEntity?.cashHandlingCharges ?? 0).toString()}"),
             ),
           ],
         ),

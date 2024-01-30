@@ -2,6 +2,7 @@ import "dart:async";
 import "package:bloc/bloc.dart";
 import "package:connectivity_plus/connectivity_plus.dart";
 import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
+import "package:database/collection/undeposited_payments/undeposited_payments_db_source_impl.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
@@ -82,6 +83,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   late AllocatedAccountsRepository allocatedAccountsRepository;
   late AccountDetailsRepository accountDetailsRepository;
   late UnDepositedPaymentsRepository unDepositedPaymentsRepository;
+  late Storage storage;
   RecordPtpEntity recordPtpMomEntity = RecordPtpEntity();
   List<UnDepositedPaymentsEntity> unDepositedPaymentsListEntity = [];
   PtpMomFieldError? fieldError;
@@ -94,6 +96,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     AccountDetailsRepository? accountDetailsRepository,
     UnDepositedPaymentsRepository? unDepositedPaymentsRepository,
     SystemStatusManager? systemStatusManager,
+    Storage? storage,
   }) : super(RecordPtpDataState()) {
     this.allocatedAccountsRepository = allocatedAccountsRepository ??
         AllocatedAccountsRepositoryImpl(
@@ -117,8 +120,11 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     this.unDepositedPaymentsRepository = unDepositedPaymentsRepository ??
         UnDepositedPaymentsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
+            dataSource: UnDepositedPaymentsDbDataSourceImpl(
+                buildNumber: databaseSchemaVersion),
             unDepositedPaymentsApi:
                 UnDepositedPaymentsApi(CollectionNetworkClient().dio));
+    this.storage = storage ?? Storage.localManager;
 
     this.systemStatusManager = systemStatusManager ??
         SystemStatusManagerImpl(
@@ -144,13 +150,10 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
                 timeZoneProvider: DateTimeZoneProviderImpl(
                     platformWrapper: SystemPlatformWrapper(),
                     datetimeSettingWrapper: DatetimeSettingWrapper())));
-    on<RecordPtpMasterDataEvent>(_getMasterData);
     on<RecordPtpFieldChangeEvent>(_getFieldChange);
     on<RecordPtpFieldSubmitEvent>(_onCheckAllDeniedRestriction);
-    on<RecordPtpGetLocationDetailsEvent>(_getLocationDetails);
     on<GetAllocatedAccountEvent>(_getAllocatedAccounts);
     on<RecordPtpCollectPaymentProceedEvent>(_collectPaymentProceed);
-    on<GetNetworkStatusEvent>(_getNetworkStatus);
   }
   FutureOr<void> _onCheckAllDeniedRestriction(
       RecordPtpFieldSubmitEvent event, Emitter<RecordPtpDataState> emit) async {
@@ -169,8 +172,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     return counter;
   }
 
-  FutureOr<void> _getMasterData(
-      RecordPtpMasterDataEvent event, Emitter<RecordPtpDataState> emit) async {
+  FutureOr<void> _getMasterData(Emitter<RecordPtpDataState> emit) async {
     emit(state.copyWith(showLoader: true));
     Result<dynamic> result = await masterDataRepository.fetchPtpMomMasterData();
     if (result is Success<PTPMOMMasterDataOfflineEntity>) {
@@ -215,10 +217,12 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));
     }
+
+    await _getLocationDetails(emit);
+    await _getNetworkStatus(emit);
   }
 
-  FutureOr<void> _getLocationDetails(RecordPtpGetLocationDetailsEvent event,
-      Emitter<RecordPtpDataState> emit) async {
+  FutureOr<void> _getLocationDetails(Emitter<RecordPtpDataState> emit) async {
     CommonUtils.getCurrentPosition().then((position) {
       if (position != null) {
         recordPtpMomEntity.latitude = position.latitude;
@@ -238,8 +242,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     ));
   }
 
-  FutureOr<void> _getNetworkStatus(
-      GetNetworkStatusEvent event, Emitter<RecordPtpDataState> emit) async {
+  FutureOr<void> _getNetworkStatus(Emitter<RecordPtpDataState> emit) async {
     await NetworkConnectivityInfo().isConnected().then((value) {
       recordPtpMomEntity.isOffline = !value;
       _updateUIBasedOnFields(emit,
@@ -249,7 +252,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   FutureOr<void> _getAllocatedAccounts(
       GetAllocatedAccountEvent event, Emitter<RecordPtpDataState> emit) async {
-    recordPtpMomEntity.userId = await Storage.localManager.getItem(key: userID);
+    recordPtpMomEntity.userId = await storage.getItem(key: userID);
     recordPtpMomEntity.selectAddressEntity = null;
     recordPtpMomEntity.selectContactEntity = null;
     recordPtpMomEntity.isSendPaymentLinkStatus = event.isSendPaymentLinkStatus;
@@ -264,6 +267,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     } else {
       await getAccountDetailsApi(event.hpaNumber ?? "", emit);
     }
+    await _getMasterData(emit);
     await getSuperVisorVisitDetails(event.hpaNumber ?? "", emit);
     await getCustomerTraceableDetails(event.hpaNumber ?? "", emit);
     await getUnDepositedPayments(emit);
@@ -286,7 +290,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           CommonUtils.getSuperVisorStatusType(recordPtpMomEntity
                   .allocatedAccountEntity?.superVisorVisitStatus ??
               "");
-      ;
     }
   }
 
@@ -307,15 +310,13 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   FutureOr<void> getUnDepositedPayments(
       Emitter<RecordPtpDataState> emit) async {
-    if (await recordPtpMomRepository.checkOnline() == true) {
-      //Calling UnDepositedPayments Api
-      final Result<List<UnDepositedPaymentsEntity>> result =
-          await unDepositedPaymentsRepository.fetchUnDepositedPayments();
-      if (result is Success<List<UnDepositedPaymentsEntity>>) {
-        unDepositedPaymentsListEntity = result.data;
-      } else if (result is Fail) {
-        emit(state.copyWith(showLoader: false));
-      }
+    //Calling UnDepositedPayments Api
+    final Result<List<UnDepositedPaymentsEntity>> result =
+        await unDepositedPaymentsRepository.fetchUnDepositedPayments();
+    if (result is Success<List<UnDepositedPaymentsEntity>>) {
+      unDepositedPaymentsListEntity = result.data;
+    } else if (result is Fail) {
+      emit(state.copyWith(showLoader: false));
     }
   }
 
@@ -478,7 +479,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             case kDdActionCode:
               await _restrictNonDigitalPayment(emit);
               break;
-
             default:
               break;
           }
@@ -825,7 +825,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   bool validateCollectPaymentWithCash() {
     return (recordPtpMomEntity.selectSubDispositionEntity?.name == kCash &&
-            ((recordPtpMomEntity.allocatedAccountEntity?.currentDemand ?? 0) >=
+            ((recordPtpMomEntity.allocatedAccountEntity?.currentDemand ?? 0) >
                 DispositionConfig.kDailyCashCollectionLimit))
         ? false
         : true;

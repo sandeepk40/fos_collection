@@ -102,8 +102,10 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
           title: collectPaymentDataState.paymentEntity!.recordPtpEntity
                   .selectSubDispositionEntity!.name
                   .contains(kDynamicQR)
-              ? context.dispositionAndDepositionLocalization.momRecordedSuccessfullyText
-              : context.dispositionAndDepositionLocalization.paymentReceiptGeneratedAndMOMRecordedSuccessfully,
+              ? context.dispositionAndDepositionLocalization
+                  .momRecordedSuccessfullyText
+              : context.dispositionAndDepositionLocalization
+                  .paymentReceiptGeneratedAndMOMRecordedSuccessfully,
           subTitle: collectPaymentDataState.paymentEntity!.recordPtpEntity
                   .selectSubDispositionEntity!.name
                   .contains(kDynamicQR)
@@ -111,7 +113,8 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
               : RichText(
                   textAlign: TextAlign.center,
                   text: TextSpan(
-                      text: "${context.dispositionAndDepositionLocalization.receiptNumberText} $receiptNumber",
+                      text:
+                          "${context.dispositionAndDepositionLocalization.receiptNumberText} $receiptNumber",
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           fontSize: Constants.kSize14,
                           color: context.getColor(AppColor.primary_black))),
@@ -238,7 +241,8 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                   return snapshot.requireData
                       ? const SizedBox()
                       : OfflineWidget(
-                          subTitle: context.collectionCommonLocalization.dataWillBeUploadedWhenYouAreOnlineText,
+                          subTitle: context.collectionCommonLocalization
+                              .dataWillBeUploadedWhenYouAreOnlineText,
                           localStorage: Storage.localManager);
                 }
               },
@@ -267,10 +271,10 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                   }
                 },
                 builder: (context, state) {
-                  overdueAmountController.text =
-                      CommonUtils.computeTotalOverDueAmount(
-                                  state.paymentEntity?.recordPtpEntity)
-                              .toString();
+                  overdueAmountController.text = CommonUtils.roundValue(
+                          CommonUtils.computeTotalOverDueAmount(
+                              state.paymentEntity?.recordPtpEntity))
+                      .toString();
                   notesAndCoinsCollectController.text =
                       "${state.paymentEntity?.totalNoteAndCoins ?? 0}";
                   receivedAmountController.text =
@@ -318,22 +322,27 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                                 ?.loanAccountNumber ??
                                             "",
                                         isDisableSearch: true,
-                                        label: context.collectionCommonLocalization.hpaText,
+                                        label: context
+                                            .collectionCommonLocalization
+                                            .hpaText,
                                         isOutLinedSearchBox: true,
                                       ),
                                       GestureDetector(
                                         child: OutlinedTextFieldWidgetV2(
                                           key: CollectPaymentWidgetKeys
                                               .totalOverdueAmount,
-                                          labelText: context.dispositionAndDepositionLocalization.totalOverdueAmountText,
+                                          labelText: context
+                                              .dispositionAndDepositionLocalization
+                                              .totalOverdueAmountText,
                                           hintText: "",
                                           prefixText: kRupees,
                                           textEditingController:
                                               overdueAmountController,
-                                          inputText: CommonUtils
-                                                  .computeTotalOverDueAmount(
-                                                      state.paymentEntity
-                                                          ?.recordPtpEntity)
+                                          inputText: CommonUtils.roundValue(
+                                                  CommonUtils
+                                                      .computeTotalOverDueAmount(
+                                                          state.paymentEntity
+                                                              ?.recordPtpEntity))
                                               .toString(),
                                           readOnly: true,
                                           editEnabled: false,
@@ -347,7 +356,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                               PaymentOverDueInfoTappedEvent());
                                         },
                                       ),
-                                      if (state.showInfoView ?? false)...[
+                                      if (state.showInfoView ?? false) ...[
                                         OverDueDetailWidget(
                                             recordPtpEntity: state.paymentEntity
                                                 ?.recordPtpEntity),
@@ -429,6 +438,8 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                         transactionList: state.paymentEntity
                                                 ?.transactionList ??
                                             [],
+                                        recordPtpEntity: state
+                                            .paymentEntity?.recordPtpEntity,
                                         onValueChanged: () {
                                           context.read<CollectPaymentBloc>().add(
                                               CollectPaymentFieldChangeEvent(
@@ -564,7 +575,8 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                                     SubmitCollectPaymentEvent());
                                           }
                                         : null,
-                                    title: context.collectionCommonLocalization.submitText,
+                                    title: context.collectionCommonLocalization
+                                        .submitText,
                                   );
                                 },
                               ),
@@ -659,14 +671,16 @@ class PaymentCashWidgets extends StatelessWidget {
           ),
         ),
         OutlinedTextFieldWidgetV2(
-          labelText: context.dispositionAndDepositionLocalization.totalNoOfNotesCoinsText,
+          labelText: context
+              .dispositionAndDepositionLocalization.totalNoOfNotesCoinsText,
           hintText: "",
           textEditingController: notesAndCoinsCollectController,
           readOnly: true,
           editEnabled: false,
         ),
         OutlinedTextFieldWidgetV2(
-          labelText: context.dispositionAndDepositionLocalization.totalReceivedAmountText,
+          labelText: context
+              .dispositionAndDepositionLocalization.totalReceivedAmountText,
           hintText: "",
           prefixText: kRupees,
           textEditingController: receivedAmountController,
@@ -677,11 +691,13 @@ class PaymentCashWidgets extends StatelessWidget {
           helperText: (paymentEntity?.totalReceivedAmount ?? 0) <
                       (paymentEntity?.totalTransactionAmount ?? 0) &&
                   (paymentEntity?.totalReceivedAmount ?? 0) > 0
-              ? context.dispositionAndDepositionLocalization.totalReceivedAmountLessErrorText
+              ? context.dispositionAndDepositionLocalization
+                  .totalReceivedAmountLessErrorText
               : "",
         ),
         OutlinedTextFieldWidgetV2(
-          labelText: context.dispositionAndDepositionLocalization.totalTransactionAmountText,
+          labelText: context
+              .dispositionAndDepositionLocalization.totalTransactionAmountText,
           isError: fieldErrorExist(
               collectPaymentDataState.listCollectionPaymentFieldError,
               CollectPaymentEnum.totalTransactionAmount),
@@ -695,7 +711,8 @@ class PaymentCashWidgets extends StatelessWidget {
           editEnabled: false,
         ),
         OutlinedTextFieldWidgetV2(
-          labelText: context.dispositionAndDepositionLocalization.amountToBeReturnedText,
+          labelText: context
+              .dispositionAndDepositionLocalization.amountToBeReturnedText,
           hintText: "",
           prefixText: kRupees,
           textEditingController: amountToBeReturnedController,
@@ -807,7 +824,8 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
           ),
         ),
         OutlinedTextFieldWidgetV2(
-          labelText: context.dispositionAndDepositionLocalization.accountHolderNameText,
+          labelText: context
+              .dispositionAndDepositionLocalization.accountHolderNameText,
           isMandatory: true,
           hintText: "",
           textEditingController: accountHolderNameTextController,
@@ -826,7 +844,8 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
               CollectPaymentEnum.accountNumber),
           obscureText: true,
           obscuringCharacter: kObscuringCharacterX,
-          labelText: context.dispositionAndDepositionLocalization.accountNumberText,
+          labelText:
+              context.dispositionAndDepositionLocalization.accountNumberText,
           maxLines: 1,
           isMandatory: true,
           hintText: "",
@@ -842,7 +861,8 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
           helperText: fieldErrorHelperText(
               collectPaymentDataState.listCollectionPaymentFieldError,
               CollectPaymentEnum.confirmAccountNumber),
-          labelText: context.dispositionAndDepositionLocalization.confirmAccountNumberText,
+          labelText: context
+              .dispositionAndDepositionLocalization.confirmAccountNumberText,
           isMandatory: true,
           hintText: "",
           textEditingController: confirmAccountNumberTextController,
@@ -851,8 +871,9 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
         ),
         OutlinedTextFieldWidgetV2(
           maxLines: 1,
-          labelText:
-              subDispositionType.contains(kCheque) ? context.dispositionAndDepositionLocalization.chequeNumberText : context.dispositionAndDepositionLocalization.ddNumberText,
+          labelText: subDispositionType.contains(kCheque)
+              ? context.dispositionAndDepositionLocalization.chequeNumberText
+              : context.dispositionAndDepositionLocalization.ddNumberText,
           isMandatory: true,
           hintText: "",
           keyBoardType: TextInputType.number,
@@ -862,9 +883,12 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
           ],
         ),
         OutlinedTextFieldDatePickerWidget(
-          title: subDispositionType.contains(kCheque) ? context.dispositionAndDepositionLocalization.chequeDateText : context.dispositionAndDepositionLocalization.ddDateText,
-          subtitle:
-              subDispositionType.contains(kCheque) ? context.dispositionAndDepositionLocalization.chequeDateText : context.dispositionAndDepositionLocalization.ddDateText,
+          title: subDispositionType.contains(kCheque)
+              ? context.dispositionAndDepositionLocalization.chequeDateText
+              : context.dispositionAndDepositionLocalization.ddDateText,
+          subtitle: subDispositionType.contains(kCheque)
+              ? context.dispositionAndDepositionLocalization.chequeDateText
+              : context.dispositionAndDepositionLocalization.ddDateText,
           isMandatory: true,
           isEditable: true,
           fieldLength: 12,
@@ -915,7 +939,8 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
           ),
         ),
         OutlinedTextFieldWidgetV2(
-          labelText: context.dispositionAndDepositionLocalization.totalTransactionAmountText,
+          labelText: context
+              .dispositionAndDepositionLocalization.totalTransactionAmountText,
           isMandatory: true,
           hintText: "",
           prefixText: "$kRupees ",

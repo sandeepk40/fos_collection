@@ -18,6 +18,7 @@ import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/utils/timer_service.dart";
+import "../../../../collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
 import "../../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../../widgets/offline_widget.dart";
@@ -34,25 +35,34 @@ import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 
 class AllocatedAccountsPage extends StatelessWidget {
   const AllocatedAccountsPage(
-      {this.allocatedAccountsActions, this.hpaNumbers = ""});
+      {this.allocatedAccountsActions,
+      this.hpaNumbers = "",
+      this.isNavigatedFromHome = false});
   final AllocatedAccountsActions? allocatedAccountsActions;
   final String hpaNumbers;
+  final bool isNavigatedFromHome;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: BlocProvider(
         create: (context) => AllocatedAccountsBloc(),
         child: AllocatedAccountsView(
-            allocatedAccountsActions: allocatedAccountsActions, hpaNumbers: hpaNumbers),
+            allocatedAccountsActions: allocatedAccountsActions,
+            hpaNumbers: hpaNumbers,
+            isNavigatedFromHome: isNavigatedFromHome),
       ),
     );
   }
 }
 
 class AllocatedAccountsView extends StatefulWidget {
-  AllocatedAccountsView({this.allocatedAccountsActions, this.hpaNumbers = ""});
+  AllocatedAccountsView(
+      {this.allocatedAccountsActions,
+      this.hpaNumbers = "",
+      this.isNavigatedFromHome = false});
   final AllocatedAccountsActions? allocatedAccountsActions;
   final String hpaNumbers;
+  final bool isNavigatedFromHome;
   @override
   State<AllocatedAccountsView> createState() => _AllocatedAccountsViewState();
 }
@@ -99,11 +109,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
   void _navigateToRecordPTP(String hpaNumber) {
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
-      return BlocProvider(
-        create: (context) => RecordPtpBloc()
-          ..add(GetAllocatedAccountEvent(hpaNumber: hpaNumber)),
-        child: RecordPtpScreen(),
-      );
+      return RecordPtpPage(hpaNumber: hpaNumber);
     }));
   }
 
@@ -132,7 +138,8 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
         AllocatedAccountsWithFilterDataState>(listener: (context, state) {
       if (state.status == AllocatedAccountsStatus.failure ||
           state.status == AllocatedAccountsStatus.callFailure) {
-        context.showSnackBarView(state.message ??  context.collectionCommonLocalization.failureText);
+        context.showSnackBarView(
+            state.message ?? context.collectionCommonLocalization.failureText);
       } else if (state.status == AllocatedAccountsStatus.noDataFound) {
         context.showSnackBarView(state.message.toString());
       } else if (state.status ==
@@ -181,8 +188,8 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                 ? SearchWidget(
                     searchTextMaxLength:
                         AllocatedAccountsConstants.kMaxLength15,
-                    searchFieldHintText:
-                        context.collectionCommonLocalization.searchFieldHintTextText,
+                    searchFieldHintText: context
+                        .collectionCommonLocalization.searchFieldHintTextText,
                     searchRegXText: AllocatedAccountsConstants.kSearchRegXText,
                     onClickSearchIcon: (searchText) {
                       context
@@ -242,6 +249,11 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                       .read<AllocatedAccountsBloc>()
                       .add(GetAllocatedAccountsEvent());
                 } else {
+                  if (widget.isNavigatedFromHome) {
+                    context
+                        .read<CollectionDashboardBloc>()
+                        .add(FetchNotificationEvent());
+                  }
                   //Handle Back and reload list
                   widget.allocatedAccountsActions?.onBackTap(context);
                 }

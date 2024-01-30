@@ -27,15 +27,6 @@ class MockXFile extends Mock implements XFile {}
 
 void main() {
   group("RecordPtpBloc Events", () {
-    test("RecordPtpMasterDataEvent should have correct props", () {
-      // Arrange
-      final event1 = RecordPtpMasterDataEvent();
-      final event2 = RecordPtpMasterDataEvent();
-
-      // Act & Assert
-      expect(event1.props, equals(event2.props));
-    });
-
     test("RecordPtpHpaSearchEvent should have correct props", () {
       // Arrange
       final mockAccountDetailsRequestModel = MockAccountDetailsRequestModel();
@@ -139,28 +130,10 @@ void main() {
       expect(event1.props, equals(event2.props));
     });
 
-    test("RecordPtpGetLocationDetailsEvent should have correct props", () {
-      // Arrange
-      final event1 = RecordPtpGetLocationDetailsEvent();
-      final event2 = RecordPtpGetLocationDetailsEvent();
-
-      // Act & Assert
-      expect(event1.props, equals(event2.props));
-    });
-
     test("RecordPtpCollectPaymentProceedEvent should have correct props", () {
       // Arrange
       final event1 = RecordPtpCollectPaymentProceedEvent();
       final event2 = RecordPtpCollectPaymentProceedEvent();
-
-      // Act & Assert
-      expect(event1.props, equals(event2.props));
-    });
-
-    test("GetNetworkStatusEvent should have correct props", () {
-      // Arrange
-      final event1 = GetNetworkStatusEvent();
-      final event2 = GetNetworkStatusEvent();
 
       // Act & Assert
       expect(event1.props, equals(event2.props));

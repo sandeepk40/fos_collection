@@ -113,5 +113,6 @@
   "confirmAccountNumberText":"Confirm account number",
   "chequeDateText":"Cheque date",
   "ddDateText":"DD date",
-  "paymentReceiptGeneratedAndMOMRecordedSuccessfully":"Payment receipt generated and MOM recorded successfully"
+  "paymentReceiptGeneratedAndMOMRecordedSuccessfully":"Payment receipt generated and MOM recorded successfully",
+  "pleaseComeOnlineMsg":"Please come online to perform deposition."
 }

@@ -356,12 +356,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                               PaymentOverDueInfoTappedEvent());
                                         },
                                       ),
-                                      if ((state.showInfoView ?? false) &&
-                                          (CommonUtils.roundValue(CommonUtils
-                                                  .computeTotalOverDueAmount(
-                                                      state.paymentEntity
-                                                          ?.recordPtpEntity)) >
-                                              0)) ...[
+                                      if (state.showInfoView ?? false) ...[
                                         OverDueDetailWidget(
                                             recordPtpEntity: state.paymentEntity
                                                 ?.recordPtpEntity),

@@ -4,11 +4,6 @@ abstract class RecordPtpEvent extends Equatable {
   const RecordPtpEvent();
 }
 
-class RecordPtpMasterDataEvent extends RecordPtpEvent {
-  @override
-  List<Object?> get props => [];
-}
-
 class RecordPtpHpaSearchEvent extends RecordPtpEvent {
   final AccountDetailsRequestModel? accountDetailsRequestModel;
 
@@ -129,17 +124,7 @@ class RecordPtpFieldSubmitEvent extends RecordPtpEvent {
   List<Object?> get props => [];
 }
 
-class RecordPtpGetLocationDetailsEvent extends RecordPtpEvent {
-  @override
-  List<Object?> get props => [];
-}
-
 class RecordPtpCollectPaymentProceedEvent extends RecordPtpEvent {
-  @override
-  List<Object?> get props => [];
-}
-
-class GetNetworkStatusEvent extends RecordPtpEvent {
   @override
   List<Object?> get props => [];
 }

@@ -129,7 +129,6 @@ class CommonUtils {
     return "${fileName.split('.').last}";
   }
 
-
   static PTPMoMFields getPtpMomFieldNames(String name) {
     switch (name) {
       case kAmount:
@@ -448,6 +447,10 @@ class CommonUtils {
 
   static double convertAmount(String amount) {
     return (double.parse(amount.substring(2).replaceAll(",", "")));
+  }
+
+  static double roundValue(double value) {
+    return value.roundToDouble();
   }
 
   static double computeTotalOverDueAmount(RecordPtpEntity? recordPtpEntity) {

@@ -14,12 +14,16 @@ class HelpDeskLoadedState extends Equatable {
     final RaiseATicketData? data,
     final Key? state_key,
     RecordPtpAlert? alert,
+    bool? isShowLoader,
+    bool? isReset,
   }) {
     return HelpDeskLoadedState(
       state_key: state_key ?? this.state_key,
       data: data ?? this.data,
       status: status ?? this.status,
       alert: alert?.copyWith() ?? null,
+      isShowLoader: isShowLoader ?? this.isShowLoader,
+      isReset: isReset ?? this.isReset,
     );
   }
 
@@ -27,8 +31,15 @@ class HelpDeskLoadedState extends Equatable {
   final HelpDeskCreateTicketStatus? status;
   final Key? state_key;
   final RecordPtpAlert? alert;
+  final bool? isShowLoader;
+  final bool? isReset;
   const HelpDeskLoadedState(
-      {this.data, this.state_key, this.status, this.alert});
+      {this.data,
+      this.state_key,
+      this.status,
+      this.alert,
+      this.isShowLoader,
+      this.isReset = false});
   @override
-  List<Object?> get props => [data, state_key, status];
+  List<Object?> get props => [data, state_key, status, isShowLoader, isReset];
 }

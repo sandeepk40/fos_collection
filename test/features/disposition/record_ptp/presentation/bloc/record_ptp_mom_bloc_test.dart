@@ -1,6 +1,8 @@
 import "package:dls/assets/app_asset.dart";
 import "package:flutter/foundation.dart";
+import "package:flutter/services.dart";
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/extensions/number_extensions.dart";
 import "package:fos_collection/core/utils/date_time_helper.dart"
@@ -15,18 +17,22 @@ import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mo
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_response_model.dart";
+import "package:fos_collection/features/disposition/record_ptp/domain/entities/customer_traceable_entity.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_entity.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_enums.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_hpa_search_entity.dart";
+import "package:fos_collection/features/disposition/record_ptp/domain/entities/supervisor_visit_entity.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/repositories/record_ptp_repository.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/repositories/undeposited_payments_repository.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:image_picker/image_picker.dart";
 import "package:mocktail/mocktail.dart";
+import "package:network/assets/constants.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
+import "package:storage/storage_manager.dart";
 
 class MockRecordPtpMomRepository extends Mock implements RecordPtpRepository {}
 
@@ -47,6 +53,8 @@ class MockUnDepositedPaymentsRepository extends Mock
 
 class MockSystemStatusManager extends Mock implements SystemStatusManagerImpl {}
 
+class MockStorage extends Mock implements Storage {}
+
 void main() {
   late MockRecordPtpMomRepository mockRecordPtpMomRepository;
   late RecordPtpBloc recordPtpMomBloc;
@@ -55,6 +63,7 @@ void main() {
   late MockAccountDetailsRepository mockAccountDetailsRepository;
   late MockUnDepositedPaymentsRepository mockUnDepositedPaymentsRepository;
   late MockSystemStatusManager mockSystemStatusManager;
+  late MockStorage mockStorage;
 
   List<DispositionDataOfflineModelEntity> dispositionDataEntity = [];
   List<ConfigurationsDataCommonEntity> personContactedDataEntity = [];
@@ -123,6 +132,34 @@ void main() {
 
   List<ConfigurationsDataEntity>? configDataEntity = [];
 
+  void locationPluginMethod() {
+    MethodChannel("flutter.baseflow.com/geolocator")
+        .setMockMethodCallHandler((MethodCall methodCall) async {
+      if (methodCall.method == "getCurrentPosition") {
+        return true; // set initial values here if desired
+      }
+      return null;
+    });
+  }
+
+  void checkNetwork() {
+    MethodChannel("dev.fluttercommunity.plus/connectivity")
+        .setMockMethodCallHandler((MethodCall methodCall) async {
+      if (methodCall.method == "isConnected") {
+        return true; // set initial values here if desired
+      }
+      return null;
+    });
+
+    MethodChannel("dev.fluttercommunity.plus/NetworkConnectivityInfo")
+        .setMockMethodCallHandler((MethodCall methodCall) async {
+      if (methodCall.method == "isConnected") {
+        return true; // set initial values here if desired
+      }
+      return null;
+    });
+  }
+
   setUp(() {
     mockRecordPtpMomRepository = MockRecordPtpMomRepository();
     mockPTPMOMMasterDataRepository = MockPTPMOMMasterDataRepository();
@@ -130,13 +167,16 @@ void main() {
     mockAccountDetailsRepository = MockAccountDetailsRepository();
     mockUnDepositedPaymentsRepository = MockUnDepositedPaymentsRepository();
     mockSystemStatusManager = MockSystemStatusManager();
+    mockStorage = MockStorage();
     recordPtpMomBloc = RecordPtpBloc(
-        recordPtpMomRepository: mockRecordPtpMomRepository,
-        masterDataRepositoryObj: mockPTPMOMMasterDataRepository,
-        accountDetailsRepository: mockAccountDetailsRepository,
-        allocatedAccountsRepository: mockAllocatedAccountsRepository,
-        unDepositedPaymentsRepository: mockUnDepositedPaymentsRepository,
-        systemStatusManager: mockSystemStatusManager);
+      recordPtpMomRepository: mockRecordPtpMomRepository,
+      masterDataRepositoryObj: mockPTPMOMMasterDataRepository,
+      accountDetailsRepository: mockAccountDetailsRepository,
+      allocatedAccountsRepository: mockAllocatedAccountsRepository,
+      unDepositedPaymentsRepository: mockUnDepositedPaymentsRepository,
+      systemStatusManager: mockSystemStatusManager,
+      storage: mockStorage,
+    );
     recordPtpMomBloc.recordPtpMomEntity = RecordPtpEntity();
     recordPtpMomBloc.recordPtpMomEntity.addressEntities = addressEntities;
     recordPtpMomBloc.recordPtpMomEntity.contactEntities = contactEntities;
@@ -164,6 +204,8 @@ void main() {
     recordPtpMomBloc.recordPtpMomEntity.selectedFIRImages = selectedFIRImages;
     recordPtpMomBloc.recordPtpMomEntity.personContactedEntities =
         personContactedDataEntity;
+    locationPluginMethod();
+    checkNetwork();
   });
 
   tearDown(() {
@@ -245,6 +287,20 @@ void main() {
           .thenAnswer((_) => Future.value(
                 Success(PTPMOMMasterDataOfflineEntity(dispositionDataEntity)),
               ));
+      when(() => mockStorage.getItem(key: userID))
+          .thenAnswer((_) => Future.value(""));
+      when(() => mockRecordPtpMomRepository.getSuperVisorVisitDetails(
+              hpaNumber: ""))
+          .thenAnswer((_) => Future.value(Success(SuperVisorVisitEntity())));
+      when(() => mockRecordPtpMomRepository.getCustomerTraceableDetails(
+              hpaNumber: "",
+              dispositionType: kCustomerNonContactble,
+              contactMode: kVisit))
+          .thenAnswer((_) => Future.value(Success(CustomerTraceableEntity())));
+      when(() => mockRecordPtpMomRepository.checkOnline())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockUnDepositedPaymentsRepository.fetchUnDepositedPayments())
+          .thenAnswer((_) => Future.value(Success([])));
       when(() => mockPTPMOMMasterDataRepository.fetchPtpMomConfigurationsData())
           .thenAnswer((_) => Future.value(
                 Success(PTPMOMConfigCollectionsDataEntity(
@@ -252,7 +308,7 @@ void main() {
                     proofOfVisitDataEntity: proofOfVisitDataEntity,
                     vehicleWithDataEntity: vehicleWithDataEntity)),
               ));
-      recordPtpMomBloc.add(RecordPtpMasterDataEvent());
+      recordPtpMomBloc.add(GetAllocatedAccountEvent());
       await untilCalled(
           () => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData());
       await untilCalled(
@@ -266,13 +322,27 @@ void main() {
     test(
         "emit RecordPtpDataState when RecordPtpMasterDataEvent is added "
         "with success result", () async {
+      recordPtpMomBloc.recordPtpMomEntity.isOffline = true;
       when(() => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData())
           .thenAnswer((_) => Future.value(
                 Success(PTPMOMMasterDataOfflineEntity(
                   dispositionDataEntity,
                 )),
               ));
-
+      when(() => mockStorage.getItem(key: userID))
+          .thenAnswer((_) => Future.value(""));
+      when(() => mockRecordPtpMomRepository.getSuperVisorVisitDetails(
+              hpaNumber: ""))
+          .thenAnswer((_) => Future.value(Success(SuperVisorVisitEntity())));
+      when(() => mockRecordPtpMomRepository.getCustomerTraceableDetails(
+              hpaNumber: "",
+              dispositionType: kCustomerNonContactble,
+              contactMode: kVisit))
+          .thenAnswer((_) => Future.value(Success(CustomerTraceableEntity())));
+      when(() => mockRecordPtpMomRepository.checkOnline())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockUnDepositedPaymentsRepository.fetchUnDepositedPayments())
+          .thenAnswer((_) => Future.value(Success([])));
       when(() => mockPTPMOMMasterDataRepository.fetchPtpMomConfigurationsData())
           .thenAnswer((_) => Future.value(Success(
               PTPMOMConfigCollectionsDataEntity(
@@ -281,7 +351,7 @@ void main() {
                   proofOfVisitDataEntity: proofOfVisitDataEntity,
                   vehicleWithDataEntity: vehicleWithDataEntity))));
 
-      recordPtpMomBloc.add(RecordPtpMasterDataEvent());
+      recordPtpMomBloc.add(GetAllocatedAccountEvent());
       await untilCalled(
           () => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData());
       await untilCalled(
@@ -291,8 +361,8 @@ void main() {
             ptpMomState: RecordPtpStateStatus.updateField,
             fieldError: fieldError,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity,
-            showLoader: true,
-            stateCounter: 2),
+            showLoader: false,
+            stateCounter: 3),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -304,11 +374,25 @@ void main() {
           .thenAnswer((_) => Future.value(
                 Fail(ErrorResponse("", [""])),
               ));
+      when(() => mockStorage.getItem(key: userID))
+          .thenAnswer((_) => Future.value(""));
+      when(() => mockRecordPtpMomRepository.getSuperVisorVisitDetails(
+              hpaNumber: ""))
+          .thenAnswer((_) => Future.value(Success(SuperVisorVisitEntity())));
+      when(() => mockRecordPtpMomRepository.getCustomerTraceableDetails(
+              hpaNumber: "",
+              dispositionType: kCustomerNonContactble,
+              contactMode: kVisit))
+          .thenAnswer((_) => Future.value(Success(CustomerTraceableEntity())));
+      when(() => mockRecordPtpMomRepository.checkOnline())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockUnDepositedPaymentsRepository.fetchUnDepositedPayments())
+          .thenAnswer((_) => Future.value(Success([])));
       when(() => mockPTPMOMMasterDataRepository.fetchPtpMomConfigurationsData())
           .thenAnswer((_) => Future.value(
                 Fail(ErrorResponse("", [""])),
               ));
-      recordPtpMomBloc.add(RecordPtpMasterDataEvent());
+      recordPtpMomBloc.add(GetAllocatedAccountEvent());
       final expectedStates = [];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });

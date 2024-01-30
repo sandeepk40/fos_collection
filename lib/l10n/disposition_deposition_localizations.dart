@@ -781,41 +781,23 @@ abstract class DispositionAndDepositionLocalizations {
   /// **'Payment receipt generated and MOM recorded successfully'**
   String get paymentReceiptGeneratedAndMOMRecordedSuccessfully;
 
-  /// No description provided for @cashText.
+  /// No description provided for @rejectedPISErrorTitle.
   ///
   /// In en, this message translates to:
-  /// **'Cash'**
-  String get cashText;
+  /// **'Please resolve rejected receipts to proceed'**
+  String get rejectedPISErrorTitle;
 
-  /// No description provided for @ddText.
+  /// No description provided for @rejectedPISErrorMessage.
   ///
   /// In en, this message translates to:
-  /// **'DD'**
-  String get ddText;
+  /// **'Fresh deposition is not allowed until you rectify the rejected Pay-in slips.'**
+  String get rejectedPISErrorMessage;
 
-  /// No description provided for @chequeText.
+  /// No description provided for @rectifyNow.
   ///
   /// In en, this message translates to:
-  /// **'Cheque'**
-  String get chequeText;
-
-  /// No description provided for @receiptsWithErrorText.
-  ///
-  /// In en, this message translates to:
-  /// **'Receipts with error'**
-  String get receiptsWithErrorText;
-
-  /// No description provided for @reportedOnText.
-  ///
-  /// In en, this message translates to:
-  /// **'Reported on'**
-  String get reportedOnText;
-
-  /// No description provided for @sampel.
-  ///
-  /// In en, this message translates to:
-  /// **'Un Batched Screen'**
-  String get sampel;
+  /// **'Rectify Now'**
+  String get rectifyNow;
 
   /// No description provided for @pleaseComeOnlineMsg.
   ///

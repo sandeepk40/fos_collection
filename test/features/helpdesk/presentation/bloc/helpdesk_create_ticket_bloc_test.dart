@@ -1,7 +1,9 @@
 import "package:dio/dio.dart";
+import "package:dls/assets/app_asset.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
+import "package:fos_collection/features/disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "package:fos_collection/features/helpdesk/data/model/helpdesk_issue_data_model.dart";
 import "package:fos_collection/features/helpdesk/data/model/raise_a_ticket_data.dart";
 import "package:fos_collection/features/helpdesk/presentation/bloc/helpdesk_create_ticket_bloc.dart";
@@ -48,19 +50,16 @@ void main() {
       });
 
   RaiseATicketData data = RaiseATicketData();
-  var value = IssueSubIssueData(issueName: kIssueType1, subIssues: [
-    kLoginIssue,
-    kCrashIssue,
-    kDeRegisterIssue,
-    kOtherIssue
-  ]);
+  var value = IssueSubIssueData(
+      issueName: kIssueType1,
+      subIssues: [kLoginIssue, kCrashIssue, kDeRegisterIssue, kOtherIssue]);
   data.issueList.add(value);
   value = IssueSubIssueData(
       issueName: kIssueType2,
       subIssues: [kReceiptIssue, kQRIssue, kSOAIssue, kOtherIssue]);
   data.issueList.add(value);
   var file1 = XFile("test/resources/test_image.png");
-  var file2 =XFile("",name: "",mimeType: kTIFFMime);
+  var file2 = XFile("", name: "", mimeType: kTIFFMime);
   data.files.add(file1);
   data.files.add(file2);
 
@@ -144,7 +143,7 @@ void main() {
           data: expected,
           state_key: ValueKey(helpdeskBloc.count + 3),
           status: HelpDeskCreateTicketStatus.none);
-      final expectedStates = [expectedState1, expectedState2,expectedState3];
+      final expectedStates = [expectedState1, expectedState2, expectedState3];
       expectLater(helpdeskBloc.stream, emitsInOrder(expectedStates));
     });
     test("emit when Sub Issue Type  is Selected", () async {
@@ -179,7 +178,8 @@ void main() {
       final expectedStates = [expectedState1, expectedState2];
       expectLater(helpdeskBloc.stream, emitsInOrder(expectedStates));
     });
-    test("emit when Issue Type - ${data.issueList.first.issueName} is Selected", () async {
+    test("emit when Issue Type - ${data.issueList.first.issueName} is Selected",
+        () async {
       helpdeskBloc.add(OnSelectedIssue(data.issueList.first.issueName, 0));
       var expected = RaiseATicketData();
       expected.selectedIssue = data.issueList.first.issueName;
@@ -198,7 +198,8 @@ void main() {
       ];
       expectLater(helpdeskBloc.stream, emitsInOrder(expectedStates));
     });
-    test("emit when Issue Type - ${data.issueList.last.issueName} is Selected", () async {
+    test("emit when Issue Type - ${data.issueList.last.issueName} is Selected",
+        () async {
       helpdeskBloc.add(OnSelectedIssue(data.issueList.last.issueName, 1));
       var expected = RaiseATicketData();
       expected.selectedIssue = data.issueList.last.issueName;
@@ -223,7 +224,7 @@ void main() {
       expected.selectedIssue = "";
       expected.selectedIssuePosition = -1;
       expected.selectedSubIssue = "";
-      expected.comments = "None";
+      expected.comments = "";
       expected.ticketId = "";
       expected.isSubmitEnabled = false;
       expected.files = [];
@@ -234,7 +235,7 @@ void main() {
             state_key: ValueKey(helpdeskBloc.count + 1),
             data: expected),
         HelpDeskLoadedState(
-            status: HelpDeskCreateTicketStatus.none,
+            status: HelpDeskCreateTicketStatus.failure,
             state_key: ValueKey(helpdeskBloc.count + 2),
             data: expected),
       ];

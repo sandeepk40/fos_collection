@@ -1,6 +1,9 @@
 import "dart:io";
 import "package:app_settings/app_settings.dart";
 import "package:dls/assets/app_asset.dart";
+import "package:dls/assets/constants.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:geolocator/geolocator.dart";
@@ -13,16 +16,31 @@ class UserRestrictionsDialogHelper {
       required RestrictionType restrictionType}) {
     switch (restrictionType) {
       case RestrictionType.autoTimeZone:
-        _showPopup(buildContext, buildContext.collectionCommonLocalization.pleaseEnableAutomaticDateAndTimeText, restrictionType);
+        _showPopup(
+            buildContext,
+            buildContext.collectionCommonLocalization
+                .pleaseEnableAutomaticDateAndTimeText,
+            restrictionType);
         break;
       case RestrictionType.gps:
-        _showPopup(buildContext, buildContext.collectionCommonLocalization.pleaseEnableGPSText, restrictionType);
+        _showPopup(
+            buildContext,
+            buildContext.collectionCommonLocalization.pleaseEnableGPSText,
+            restrictionType);
         break;
       case RestrictionType.airplane:
-        _showPopup(buildContext, buildContext.collectionCommonLocalization.pleaseConnectToMobileDataText, restrictionType);
+        _showPopup(
+            buildContext,
+            buildContext
+                .collectionCommonLocalization.pleaseConnectToMobileDataText,
+            restrictionType);
         break;
       case RestrictionType.network:
-        _showPopup(buildContext, buildContext.collectionCommonLocalization.pleaseConnectToMobileDataText, restrictionType);
+        _showPopup(
+            buildContext,
+            buildContext
+                .collectionCommonLocalization.pleaseConnectToMobileDataText,
+            restrictionType);
         break;
       default:
         break;
@@ -37,7 +55,8 @@ class UserRestrictionsDialogHelper {
         return CustomDialogBoxWidget(
             image: AppAsset.technical_error,
             title: textError,
-            primaryButtonTitle: context.collectionCommonLocalization.settingText,
+            primaryButtonTitle:
+                context.collectionCommonLocalization.settingText,
             onPrimaryButtonClick: () {
               Navigator.pop(context);
               if (Platform.isIOS) {
@@ -61,6 +80,32 @@ class UserRestrictionsDialogHelper {
                     break;
                 }
               }
+            });
+      },
+      barrierDismissible: false,
+    );
+  }
+
+  static void showPopupForMoreScreen(
+      BuildContext buildContext, String title, String subTitle) {
+    showDialog(
+      context: buildContext,
+      builder: (BuildContext context) {
+        return CustomDialogBoxWidget(
+            image: AppAsset.document_success,
+            title: title,
+            subTitle: RichText(
+              textAlign: TextAlign.center,
+              text: TextSpan(
+                  text: subTitle,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      fontSize: Constants.kSize14,
+                      color: context.getColor(AppColor.primary_black))),
+            ),
+            primaryButtonTitle:
+                context.dispositionAndDepositionLocalization.okText,
+            onPrimaryButtonClick: () {
+              Navigator.pop(context);
             });
       },
       barrierDismissible: false,

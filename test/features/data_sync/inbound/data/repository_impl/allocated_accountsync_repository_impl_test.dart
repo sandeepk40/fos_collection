@@ -139,10 +139,10 @@ void main() {
   test("clearOutDatedAccountsFromDB", () async {
     // Arrange
     when(() => mockDBSource.clearAllocatedAccountsOldThan(any()))
-        .thenAnswer((_) => true);
+        .thenAnswer((_) => Future.value(true));
 
     // Act
-    bool result = repositoryImpl.clearOutDatedAccountsFromDB(DateTime.now());
+    bool result = await repositoryImpl.clearOutDatedAccountsFromDB(DateTime.now());
     // Expect
     verify(() => mockDBSource.clearAllocatedAccountsOldThan(any()));
     expect(result, true);

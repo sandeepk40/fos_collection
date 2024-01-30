@@ -121,7 +121,7 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
   Future<void> _finishedAccountSync(DateTime currentDate) async {
     currentPageNumber = 0;
     // Save lastSyncDate to currentDate
-    _clearOutDatedAccountsFromDB(currentDate);
+    await _clearOutDatedAccountsFromDB(currentDate);
     await storage.setItem(
         key: LocalStorageKey.lastAllocAccSyncDate, value: currentDate);
     await storage.setItem(
@@ -133,9 +133,9 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
     isStartAccountSync = false;
   }
 
-  void _clearOutDatedAccountsFromDB(DateTime currentDate) {
+  Future<void> _clearOutDatedAccountsFromDB(DateTime currentDate) async {
     // Clear the database
-    accountSyncRepository
+    await accountSyncRepository
         .clearOutDatedAccountsFromDB(DateTimeHelper.dayOfDate(currentDate));
   }
 

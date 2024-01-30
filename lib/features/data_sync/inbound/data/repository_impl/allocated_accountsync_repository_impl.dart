@@ -75,7 +75,7 @@ class AllocatedAccountSyncRepositoryImpl
   }
 
   @override
-  bool clearOutDatedAccountsFromDB(DateTime lastSyncDate) {
+  Future<bool> clearOutDatedAccountsFromDB(DateTime lastSyncDate) {
     return _accountSyncDb.clearAllocatedAccountsOldThan(lastSyncDate);
   }
 

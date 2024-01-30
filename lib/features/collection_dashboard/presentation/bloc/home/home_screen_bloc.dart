@@ -54,7 +54,10 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
             accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
             allocatedAccountApi:
                 AllocatedAccountApi(CollectionNetworkClient().dio));
-    notificationsRepository = notificationsRepo ?? NotificationsRepositoryImpl(notificationsDbDataSource: NotificationsDbDataSourceImpl(buildNumber: databaseSchemaVersion));
+    notificationsRepository = notificationsRepo ??
+        NotificationsRepositoryImpl(
+            notificationsDbDataSource: NotificationsDbDataSourceImpl(
+                buildNumber: databaseSchemaVersion));
 
     on<GetLandingCollectionsEvent>(_getUserInfo);
     on<HomeSearchIconTapEvent>(_homeScreenSearchIconTap);
@@ -135,7 +138,8 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
     //TODO - moved to Singleton class
     loggedInUserMobileNumber = userInfoEntity?.mobileNo;
     loggedInUserEmail = userInfoEntity?.emailId;
-    int notificationCount = await notificationsRepository.getUnReadNotificationCount() ?? 0;
+    int notificationCount =
+        await notificationsRepository.getUnReadNotificationCount() ?? 0;
     emit(state.copyWith(
         listAccounts: listAccounts,
         isSearched: isSearchEnabled,

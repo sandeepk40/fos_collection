@@ -463,3 +463,6 @@ const String kQrCodeUrl =
 const String kSetting = "Setting";
 const String kCallStarted = "STARTED";
 const String kCallCompleted = "COMPLETED";
+const String kMahindraNumber = "(27366843287473847)";
+const String kEvolutePrefix = "ES";
+

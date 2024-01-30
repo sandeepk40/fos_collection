@@ -264,4 +264,19 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get couldNotLaunch => 'Could not launch';
+
+  @override
+  String get suggestedRoutePlan => 'Suggested route plan';
+
+  @override
+  String get fiAssigned => 'FI Assigned';
+
+  @override
+  String get contentLibrary => 'Content Library';
+
+  @override
+  String get referToWin => 'Refer to Win';
+
+  @override
+  String get quickLink => 'Quick Links';
 }

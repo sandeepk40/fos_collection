@@ -3,11 +3,10 @@ import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_colors.dart";
-import "package:dls/widgets/more_utilities/utilities_grid.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
-import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:dls/widgets/more_utilities/utilities_widget.dart";
 import "../../../../../core/components/bottom_navigation_bar.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/section_container.dart";
@@ -39,6 +38,7 @@ class _CollectionBottomNavigationViewState
   late TabController _tabController;
   final _currentPageNotifier = ValueNotifier<int>(0);
   late double screenSizeWidth;
+  late bool? isOffline;
   int previousTabIndex = 0;
   final GlobalKey<ScaffoldState> _key = GlobalKey<ScaffoldState>();
   PersistentBottomSheetController? sheetController;
@@ -59,15 +59,20 @@ class _CollectionBottomNavigationViewState
     _getBottomListItems(context);
   }
 
-
   @override
   Widget build(BuildContext context) {
     screenSizeWidth = MediaQuery.of(context).size.width;
     return BlocConsumer<CollectionDashboardBloc, CollectionDashboardDataState>(
       listener: (context, state) {
+        isOffline = state.isOffline;
         if (state.tabIndex == 3) {
           _currentPageNotifier.value = state.tabIndex;
           _tabController.animateTo(state.tabIndex);
+        }
+        if (state.tabIndex == 4) {
+          showMoreUtilities(isOffline: isOffline);
+        } else {
+          sheetController?.close();
         }
       },
       builder: (context, state) {
@@ -125,16 +130,11 @@ class _CollectionBottomNavigationViewState
                           bottomListItems: bottomList,
                           selectedIndex: _currentPageNotifier.value,
                           onTapped: (index) {
-                            if (state.isOffline != null &&
-                                !state.isOffline! &&
+                            context.read<CollectionDashboardBloc>().add(TabChangeEvent(tabIndex: index));
+                            if (isOffline != null &&
+                                !isOffline! &&
                                 index == 3) {
                               return;
-                            }
-
-                            if (index == 4) {
-                              showMoreUtilities();
-                            } else {
-                              sheetController?.close();
                             }
 
                             previousTabIndex = _currentPageNotifier.value;
@@ -175,15 +175,23 @@ class _CollectionBottomNavigationViewState
     );
   }
 
-  void showMoreUtilities() {
+  void showMoreUtilities({required bool? isOffline}) {
     sheetController = _key.currentState?.showBottomSheet(
       constraints: BoxConstraints(
-        maxHeight:  MediaQuery.of(context).size.height > Constants.kMinHeightMobile
-                ? Constants.kSize200
-                : Constants.kSize180,
-        minHeight: MediaQuery.of(context).size.height > Constants.kMinHeightMobile
-                ? Constants.kSize200
-                : Constants.kSize180,
+        maxHeight: Platform.isAndroid
+            ? MediaQuery.of(context).size.height > Constants.kMinHeightMobile
+                ? Constants.kSiz350
+                : Constants.kSize280
+            : MediaQuery.of(context).size.height > Constants.kMinHeightMobile
+                ? Constants.kSiz380
+                : Constants.kSiz340,
+        minHeight: Platform.isAndroid
+            ? MediaQuery.of(context).size.height > Constants.kMinHeightMobile
+                ? Constants.kSiz350
+                : Constants.kSize280
+            : MediaQuery.of(context).size.height > Constants.kMinHeightMobile
+                ? Constants.kSiz380
+                : Constants.kSiz340,
       ),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
@@ -191,84 +199,7 @@ class _CollectionBottomNavigationViewState
           topRight: Radius.circular(Constants.kBorderRadius16),
         ),
       ),
-      (context) => ClipRRect(
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(Constants.kSize16),
-          topRight: Radius.circular(Constants.kSize16),
-        ),
-        child: Container(
-          decoration: BoxDecoration(
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(Constants.kBorderOpacity01),
-                blurRadius: Constants.kBorderRadius4,
-                offset: Offset(Constants.kElevation0, -Constants.kSize2),
-              ),
-            ],
-            color: context.getColor(AppColor.primary_white),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              vertical: Constants.kPadding10,
-              horizontal: Constants.kPadding28,
-            ),
-            child: Column(
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      context.collectionCommonLocalization.utilitiesText,
-                      style: AppFonts.georamaRegular20
-                          .copyWith(fontWeight: FontWeight.w600),
-                    ),
-                    IconButton(
-                      onPressed: () {
-                        _currentPageNotifier.value = previousTabIndex;
-                        Navigator.pop(context);
-                        _tabController.animateTo(previousTabIndex);
-                      },
-                      icon: Icon(
-                        Icons.clear,
-                        size: Constants.kSize28,
-                        color: context.getColor(AppColor.primary_black),
-                      ),
-                    )
-                  ],
-                ),
-                const SizedBox(
-                  height: Constants.kSize4,
-                ),
-                Expanded(
-                  child: UtilitiesGrid(
-                    gridFirstTitle: [context.collectionCommonLocalization.raiseATicketText, context.collectionCommonLocalization.uploadDebugText,
-                      // context.collectionCommonLocalization.logoutText
-                    ],
-                    gridOneIconList: [
-                      Icons.support_agent,
-                      Icons.file_upload_outlined,
-                      // Icons.power_settings_new
-                    ],
-                    onTap: (index) {
-                      switch (index) {
-                        case 0:
-                          {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) =>
-                                      const RaiseATicketScreen()),
-                            );
-                          }
-                      }
-                    },
-                  ),
-                )
-              ],
-            ),
-          ),
-        ),
-      ),
+      (context) => getBottomSheetWidget(isOffline: isOffline),
     );
     sheetController?.closed.then((value) {
       // Navigator.pop(context);
@@ -324,9 +255,61 @@ class _CollectionBottomNavigationViewState
       ];
     }
   }
+
   @override
   void dispose() {
     _tabController.dispose();
     super.dispose();
+  }
+
+  UtilitiesWidget getBottomSheetWidget({required bool? isOffline}) {
+    final List<IconData> utilitiesFirstPage = [
+      FOSIcons.suggested_route_plan,
+      FOSIcons.support_agent_black,
+      FOSIcons.content_paste_black,
+      FOSIcons.content_lib,
+      FOSIcons.handshake_black,
+      FOSIcons.link,
+    ];
+
+    final List<String> gridFirstTitleList = [
+      context.collectionCommonLocalization.suggestedRoutePlan,
+      context.collectionCommonLocalization.helpdeskText,
+      context.collectionCommonLocalization.fiAssigned,
+      context.collectionCommonLocalization.contentLibrary,
+      context.collectionCommonLocalization.referToWin,
+      context.collectionCommonLocalization.quickLink,
+    ];
+
+    final List<IconData> utilitiesSecondPage = [FOSIcons.upload_icon];
+
+    final List<String> gridSecondFirstTitleList = [
+      context.collectionCommonLocalization.uploadDebugText,
+    ];
+    return UtilitiesWidget(
+      onClose: () {
+        _currentPageNotifier.value = previousTabIndex;
+        Navigator.pop(context);
+        _tabController.animateTo(previousTabIndex);
+      },
+      utilitiesFirstGridIcon: utilitiesFirstPage,
+      utilitiesFirstGridTitle: gridFirstTitleList,
+      utilitiesSecondGridIcon: utilitiesSecondPage,
+      utilitiesSecondGridTitle: gridSecondFirstTitleList,
+      heading: context.collectionCommonLocalization.utilitiesText,
+      onTapGridFirst: (int index) {
+        switch(index){
+          case 1: {
+            isOffline?? false ? Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (context) =>
+                  const RaiseATicketScreen()),
+            ) : null;
+          }
+        }
+      },
+      onTapGridTwo: (int index) {},
+    );
   }
 }

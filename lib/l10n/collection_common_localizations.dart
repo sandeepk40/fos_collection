@@ -612,6 +612,36 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'Could not launch'**
   String get couldNotLaunch;
+
+  /// No description provided for @suggestedRoutePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested route plan'**
+  String get suggestedRoutePlan;
+
+  /// No description provided for @fiAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'FI Assigned'**
+  String get fiAssigned;
+
+  /// No description provided for @contentLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Content Library'**
+  String get contentLibrary;
+
+  /// No description provided for @referToWin.
+  ///
+  /// In en, this message translates to:
+  /// **'Refer to Win'**
+  String get referToWin;
+
+  /// No description provided for @quickLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Links'**
+  String get quickLink;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

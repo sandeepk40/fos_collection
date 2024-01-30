@@ -82,8 +82,12 @@
   "ageing2FF": "Ageing 2 FF",
   "unpaidCCCases": "Unpaid CC cases",
   "ageing4to12FF": "Ageing 4-12 FF",
-  "fiAssigned": "FI Assigned",
   "repoStock": "Repo stock",
   "undefined": "Undefined",
   "couldNotLaunch": "Could not launch"
+  "suggestedRoutePlan": "Suggested route plan",
+  "fiAssigned": "FI Assigned",
+  "contentLibrary": "Content Library",
+  "referToWin": "Refer to Win",
+  "quickLink": "Quick Links"
 }

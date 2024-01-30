@@ -5,7 +5,7 @@ abstract class CollectionDashboardState extends Equatable {
 }
 
 enum CollectionDashboardStatus {
-  intial,
+  initial,
   loading,
   loaded,
   failure,

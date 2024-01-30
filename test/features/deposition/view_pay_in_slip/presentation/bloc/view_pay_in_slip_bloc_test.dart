@@ -79,6 +79,19 @@ void main() {
     ),
   ];
 
+  Map<ViewPayInSlipType, int> getPisTypeCount() {
+    final Map<ViewPayInSlipType, int> pisTypeCount = {};
+    for (var pisType in ViewPayInSlipType.values) {
+      pisTypeCount[pisType] = (pisType == ViewPayInSlipType.all
+              ? listViewPayInSlipEntity
+              : listViewPayInSlipEntity
+                  .where((e) => e.statusType == pisType)
+                  .toList())
+          .length;
+    }
+    return pisTypeCount;
+  }
+
   group("View Pay In Slip Bloc Testing", () {
     test(
         "emits ViewPayInSlipLoadedState when GetViewPaySlipEvent is added and verify function called",
@@ -105,7 +118,7 @@ void main() {
       //assert Later
       final expectedStates = [
         ViewPayInSlipInitialState(),
-        ViewPayInSlipLoadedState(listViewPayInSlipEntity),
+        ViewPayInSlipLoadedState(listViewPayInSlipEntity, getPisTypeCount()),
       ];
       expectLater(viewPayInSlipBloc.stream, emitsInOrder(expectedStates));
 
@@ -146,9 +159,9 @@ void main() {
       //assert Later
       final expectedStates = [
         ViewPayInSlipInitialState(),
-        ViewPayInSlipLoadedState(listViewPayInSlipEntity),
+        ViewPayInSlipLoadedState(listViewPayInSlipEntity, getPisTypeCount()),
         ViewPayInSlipInitialState(),
-        ViewPayInSlipLoadedState(pendingViewPayInSlipEntity),
+        ViewPayInSlipLoadedState(pendingViewPayInSlipEntity, getPisTypeCount()),
       ];
       expectLater(viewPayInSlipBloc.stream, emitsInOrder(expectedStates));
 
@@ -171,9 +184,9 @@ void main() {
       //assert Later
       final expectedStates = [
         ViewPayInSlipInitialState(),
-        ViewPayInSlipLoadedState(listViewPayInSlipEntity),
+        ViewPayInSlipLoadedState(listViewPayInSlipEntity, getPisTypeCount()),
         ViewPayInSlipInitialState(),
-        ViewPayInSlipLoadedState(listViewPayInSlipEntity),
+        ViewPayInSlipLoadedState(listViewPayInSlipEntity, getPisTypeCount()),
       ];
       expectLater(viewPayInSlipBloc.stream, emitsInOrder(expectedStates));
 

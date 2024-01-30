@@ -600,4 +600,19 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get bdDateText => 'BD Date';
+
+  @override
+  String get lastVisitAddressTitle => 'Last visit address';
+
+  @override
+  String get lastReceiptGeneratedAddressTitle => 'Last receipt generation address';
+
+  @override
+  String get viewOnMap => 'View on map';
+
+  @override
+  String get noNavigationAppTitle => 'Navigation App not found';
+
+  @override
+  String get noNavigationAppMessage => 'Please install any navigation application to proceed further.';
 }

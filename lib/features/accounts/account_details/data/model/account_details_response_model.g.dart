@@ -73,6 +73,10 @@ AccountDetailsData _$AccountDetailsDataFromJson(Map<String, dynamic> json) =>
           ? null
           : VehicleDetails.fromJson(
               json['vehicleDetails'] as Map<String, dynamic>),
+      locationHistory: json['locationHistory'] == null
+          ? null
+          : LocationHistory.fromJson(
+              json['locationHistory'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$AccountDetailsDataToJson(AccountDetailsData instance) =>
@@ -86,6 +90,7 @@ Map<String, dynamic> _$AccountDetailsDataToJson(AccountDetailsData instance) =>
       'linkedLoans': instance.linkedLoanDetails,
       'bureau': instance.bureauHistory,
       'vehicleDetails': instance.vehicleDetails,
+      'locationHistory': instance.locationHistory,
     };
 
 PrimaryBorrower _$PrimaryBorrowerFromJson(Map<String, dynamic> json) =>
@@ -390,4 +395,38 @@ Map<String, dynamic> _$VehicleDetailsToJson(VehicleDetails instance) =>
       'rcUpdated': instance.rcUpdated,
       'vehicleColour': instance.vehicleColour,
       'vehicleManufacturingYear': instance.vehicleManufacturingYear,
+    };
+
+LocationHistory _$LocationHistoryFromJson(Map<String, dynamic> json) =>
+    LocationHistory(
+      lastVisitedAddress: json['lastVisitedAddress'] == null
+          ? null
+          : LocationHistoryDetails.fromJson(
+              json['lastVisitedAddress'] as Map<String, dynamic>),
+      lastReceiptGenerationAddress: json['lastReceiptGenerationAddress'] == null
+          ? null
+          : LocationHistoryDetails.fromJson(
+              json['lastReceiptGenerationAddress'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$LocationHistoryToJson(LocationHistory instance) =>
+    <String, dynamic>{
+      'lastVisitedAddress': instance.lastVisitedAddress,
+      'lastReceiptGenerationAddress': instance.lastReceiptGenerationAddress,
+    };
+
+LocationHistoryDetails _$LocationHistoryDetailsFromJson(
+        Map<String, dynamic> json) =>
+    LocationHistoryDetails(
+      contactAddress: json['contactAddress'] as String? ?? '',
+      latitude: (json['latitude'] as num?)?.toDouble() ?? 0.0,
+      longitude: (json['longitude'] as num?)?.toDouble() ?? 0.0,
+    );
+
+Map<String, dynamic> _$LocationHistoryDetailsToJson(
+        LocationHistoryDetails instance) =>
+    <String, dynamic>{
+      'contactAddress': instance.contactAddress,
+      'latitude': instance.latitude,
+      'longitude': instance.longitude,
     };

@@ -90,11 +90,11 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
         return;
       }
 
-      currentPageNumber += pageSize;
+      currentPageNumber += 1;
       await _updateInProgressCurrentSync(currentDate);
       // Current Page Number to fetch from api got accessed from total record on server.
       // Terminal condition: end of synchronization
-      if (currentPageNumber >= totalCount!) {
+      if ((currentPageNumber - 1) * pageSize >= totalCount!) {
         await _finishedAccountSync(currentDate);
         return;
       }
@@ -167,7 +167,7 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
     // Simulate an API call for the current batch
     List<Future<Result<void>>> paymentHistoryRes = [];
     for (var i = 0;
-        i < (totalBatchInSingleCall.length / numberOfGetPaymentHistory).round();
+        i < (totalBatchInSingleCall.length / numberOfGetPaymentHistory).ceil();
         i++) {
       final startIndex = i * numberOfGetPaymentHistory;
       var endIndex = startIndex + numberOfGetPaymentHistory;

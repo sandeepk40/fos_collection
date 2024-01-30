@@ -55,7 +55,8 @@ class AllocatedAccountSyncRepositoryImpl
           final accountsForDb =
               AllocatedAccountOfflineEntityMapper.mapToDbModel(
                   response.offlineData?.allocatedAccounts ?? []);
-          final result = _accountSyncDb.storeAllocatedAccounts(accountsForDb);
+          final result =
+              await _accountSyncDb.storeAllocatedAccounts(accountsForDb);
           if (!result) {
             return Result.apiFailure("Storage Failure");
           }

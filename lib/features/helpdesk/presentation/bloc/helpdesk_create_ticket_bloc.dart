@@ -45,6 +45,7 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
     on<UpdateMediaList>(_setMediaList);
     on<OnMediaItemRemoved>(_removeMediaItem);
     on<OnSubmitEvent>(_submitEvent);
+    on<ResetDataEvent>(_resetData);
   }
 
   Future<void> _getInitialValues(
@@ -102,6 +103,20 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
         status: HelpDeskCreateTicketStatus.none));
   }
 
+  Future<void> _resetData(
+      ResetDataEvent event, Emitter<HelpDeskLoadedState> emit) async {
+    state.data?.selectedIssue = "";
+    state.data?.selectedSubIssue = "";
+    state.data?.comments = "";
+    state.data?.files = [];
+    state.data?.isSubmitEnabled = false;
+    emit(state.copyWith(
+        data: data,
+        isReset: true,
+        state_key: ValueKey(count),
+        status: HelpDeskCreateTicketStatus.none));
+  }
+
   Future<void> _removeMediaItem(
       OnMediaItemRemoved event, Emitter<HelpDeskLoadedState> emit) async {
     count++;
@@ -116,7 +131,9 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
       OnSubmitEvent event, Emitter<HelpDeskLoadedState> emit) async {
     count++;
     emit(state.copyWith(
+        isShowLoader: true,
         data: data,
+        isReset: false,
         state_key: ValueKey(count),
         status: HelpDeskCreateTicketStatus.loading));
     var attachment;
@@ -183,6 +200,7 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
     _checkSubmitValid();
     emit(state.copyWith(
         data: data,
+        isShowLoader: false,
         alert: RecordPtpAlert(
             image: AppAsset.document_failed,
             title: kRaiseTicketSubmitFailureMessage,
@@ -199,6 +217,7 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
     _checkSubmitValid();
     emit(state.copyWith(
         data: data,
+        isShowLoader: false,
         alert: RecordPtpAlert(
             image: AppAsset.application_success,
             title: kRaiseTicketSubmitSuccessMessage,

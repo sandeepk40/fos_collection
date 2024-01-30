@@ -219,7 +219,12 @@ void main() {
               rcUpdated: true,
               serialNumber: "",
               vehicleColour: "",
-              vehicleManufacturingYear: 0));
+              vehicleManufacturingYear: 0),
+      locationHistory: LocationHistory(
+        lastVisitedAddress: LocationHistoryDetails(),
+        lastReceiptGenerationAddress: LocationHistoryDetails()
+      )
+      );
       dataList.add(responseModel);
       var response = AccountDetailsResponseModel(
           status: "success",

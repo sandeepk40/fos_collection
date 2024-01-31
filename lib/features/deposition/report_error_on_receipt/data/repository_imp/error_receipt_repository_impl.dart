@@ -44,8 +44,11 @@ class ErrorReceiptRepositoryImpl extends ErrorReceiptRepository {
   ReceiptDataEntity mapReceiptDataEntity(ErrorReceiptData? errorReceiptData) {
     return ReceiptDataEntity(
         accountType: errorReceiptData?.accountType,
-        receiptDate: DateTimeHelper.changeDateFormatPaymentHistory(
-            errorReceiptData?.receiptDate ?? ""),
+        receiptDate: (errorReceiptData?.receiptDate != null &&
+                errorReceiptData!.receiptDate!.isNotEmpty)
+            ? DateTimeHelper.changeDateFormatPaymentHistory(
+                errorReceiptData.receiptDate!)
+            : "",
         customerName: errorReceiptData?.customerName,
         branch: errorReceiptData?.branch,
         receiptAmount: errorReceiptData?.receiptAmount,

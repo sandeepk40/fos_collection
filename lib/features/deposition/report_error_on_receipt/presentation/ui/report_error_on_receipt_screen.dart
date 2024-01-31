@@ -7,11 +7,11 @@ import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../../core/constants/deposition_widget_keys.dart";
 import "report_error_on_receipt_actions.dart";
 
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
-import "../../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";

@@ -3,6 +3,7 @@ import "package:flutter/material.dart";
 class UnBatchedDepositionWidgetKeys {
   static final dialogKey = Key("dialog_key");
 }
+
 class ViewPayInSlipWidgetKeys {
   static final chipFilter = Key("chip_filter");
   static final loadingIndicator = Key("loading_indicator");
@@ -13,4 +14,8 @@ class ViewPayInSlipWidgetKeys {
 class BankBranchDepositionWidgetKeys {
   static final backButton = Key("back_button");
   static final ackSlip = Key("ack_slip");
+}
+
+class ReportErrOnReceiptWidgetKeys {
+  static final backButton = Key("back_button");
 }

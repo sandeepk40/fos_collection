@@ -3,7 +3,7 @@ import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dart";
+import "package:fos_collection/core/constants/deposition_widget_keys.dart";
 import "package:fos_collection/features/deposition/common/components/deposition_card_widget.dart";
 import "package:fos_collection/features/deposition/report_error_on_receipt/data/repository_imp/error_receipt_repository_impl.dart";
 import "package:fos_collection/features/deposition/report_error_on_receipt/data/repository_imp/report_error_receipt_repository_impl.dart";

@@ -7,6 +7,7 @@ import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "report_error_on_receipt_actions.dart";
 
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
@@ -14,12 +15,15 @@ import "../../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
-import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../common/components/deposition_card_widget.dart";
 import "../bloc/report_error_on_receipt_bloc.dart";
 
 class ReportErrorOnReceiptScreen extends StatelessWidget {
-  const ReportErrorOnReceiptScreen({Key? key}) : super(key: key);
+  ReportErrorOnReceiptScreen({Key? key, ReportErrOnReceiptActions? actions})
+      : super(key: key) {
+    reportErrOnReceiptActions = actions ?? ReportErrOnReceiptActions();
+  }
+  ReportErrOnReceiptActions? reportErrOnReceiptActions;
 
   @override
   Widget build(BuildContext context) {
@@ -41,10 +45,7 @@ class ReportErrorOnReceiptScreen extends StatelessWidget {
               onItemSelected: (value) {
                 switch (value) {
                   case 0:
-                    collectionGlobalNavigatorKey.currentState
-                        ?.push(MaterialPageRoute(builder: (context) {
-                      return RaiseATicketScreen();
-                    }));
+                    reportErrOnReceiptActions?.onHelpDeskKebabMenuTap();
                     break;
                 }
               })
@@ -58,7 +59,7 @@ class ReportErrorOnReceiptScreen extends StatelessWidget {
             semanticLabel: "backButton",
           ),
           onPressed: () {
-            collectionGlobalNavigatorKey.currentState?.pop();
+            reportErrOnReceiptActions?.onBackButtonTap();
           },
         ),
       ),

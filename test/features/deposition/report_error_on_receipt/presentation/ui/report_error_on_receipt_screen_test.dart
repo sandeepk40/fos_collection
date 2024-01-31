@@ -30,15 +30,19 @@ void main() {
   late MockErrorReceiptSuccessApi mockErrorReceiptSuccessApi;
   late MockErrorReceiptFailureApi mockErrorReceiptFailureApi;
   late MockReportErrReceiptSuccessApi mockReportErrReceiptSuccessApi;
+  late MockReportErrReceiptFailureApi mockReportErrReceiptFailureApi;
   late MockNavigatorObserver mockNavigatorObserver;
+  late MockReportErrReceiptActions mockActions;
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     registerFallbackValue(FakeRoute());
     WidgetsFlutterBinding.ensureInitialized();
+    mockActions = MockReportErrReceiptActions();
     mockErrorReceiptSuccessApi = MockErrorReceiptSuccessApi();
     mockErrorReceiptFailureApi = MockErrorReceiptFailureApi();
     mockReportErrReceiptSuccessApi = MockReportErrReceiptSuccessApi();
+    mockReportErrReceiptFailureApi = MockReportErrReceiptFailureApi();
   });
 
   testWidgets("Report error On receipt Screen - Initial Setup with Go Back Tap",
@@ -47,9 +51,12 @@ void main() {
       networkInfo: MockNetworkConnectivityInfo(),
       errorReceiptApi: mockErrorReceiptSuccessApi,
     );
-
+    reportErrReceiptRepositoryImpl = ReportErrReceiptRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        reportErrReceiptApi: mockReportErrReceiptSuccessApi);
     ReportErrorOnReceiptBloc reportErrorOnReceiptBloc =
-        ReportErrorOnReceiptBloc(errorReceiptRepositoryImpl);
+        ReportErrorOnReceiptBloc(
+            errorReceiptRepositoryImpl, reportErrReceiptRepositoryImpl);
     mockNavigatorObserver = MockNavigatorObserver();
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -57,7 +64,7 @@ void main() {
       childWidget: BlocProvider<ReportErrorOnReceiptBloc>(
         create: (_) =>
             reportErrorOnReceiptBloc..add(GetReportErrorOnReceiptsEvent()),
-        child: ReportErrorOnReceiptScreen(),
+        child: ReportErrorOnReceiptScreen(actions: mockActions),
       ),
     );
     await tester.pumpWidget(widget);
@@ -66,7 +73,7 @@ void main() {
 
     // Check initial key value widget available
     expect(
-        find.byType(DepositionCardWidget, skipOffstage: false), findsWidgets);
+        find.byType(DepositionCardWidget, skipOffstage: false), findsOneWidget);
 
     final backButton = find.byKey(ReportErrOnReceiptWidgetKeys.backButton);
     await tester.tap(backButton, warnIfMissed: false);
@@ -74,15 +81,19 @@ void main() {
   });
 
   testWidgets(
-      "Bank Branch Deposition Screen - Initial Setup with Kabab Menu Click",
+      "Report error On receipt Screen - Initial Setup with Kabab Menu Click",
       (WidgetTester tester) async {
     errorReceiptRepositoryImpl = ErrorReceiptRepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       errorReceiptApi: mockErrorReceiptSuccessApi,
     );
+    reportErrReceiptRepositoryImpl = ReportErrReceiptRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        reportErrReceiptApi: mockReportErrReceiptSuccessApi);
 
     ReportErrorOnReceiptBloc reportErrorOnReceiptBloc =
-        ReportErrorOnReceiptBloc(errorReceiptRepositoryImpl);
+        ReportErrorOnReceiptBloc(
+            errorReceiptRepositoryImpl, reportErrReceiptRepositoryImpl);
     mockNavigatorObserver = MockNavigatorObserver();
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -90,7 +101,7 @@ void main() {
       childWidget: BlocProvider<ReportErrorOnReceiptBloc>(
         create: (_) =>
             reportErrorOnReceiptBloc..add(GetReportErrorOnReceiptsEvent()),
-        child: ReportErrorOnReceiptScreen(),
+        child: ReportErrorOnReceiptScreen(actions: mockActions),
       ),
     );
     await tester.pumpWidget(widget);
@@ -111,9 +122,12 @@ void main() {
       networkInfo: MockNetworkConnectivityInfo(),
       errorReceiptApi: mockErrorReceiptFailureApi,
     );
-
+    reportErrReceiptRepositoryImpl = ReportErrReceiptRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        reportErrReceiptApi: mockReportErrReceiptFailureApi);
     ReportErrorOnReceiptBloc reportErrorOnReceiptBloc =
-        ReportErrorOnReceiptBloc(errorReceiptRepositoryImpl);
+        ReportErrorOnReceiptBloc(
+            errorReceiptRepositoryImpl, reportErrReceiptRepositoryImpl);
     mockNavigatorObserver = MockNavigatorObserver();
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -121,7 +135,7 @@ void main() {
       childWidget: BlocProvider<ReportErrorOnReceiptBloc>(
         create: (_) =>
             reportErrorOnReceiptBloc..add(GetReportErrorOnReceiptsEvent()),
-        child: ReportErrorOnReceiptScreen(),
+        child: ReportErrorOnReceiptScreen(actions: mockActions),
       ),
     );
     await tester.pumpWidget(widget);
@@ -154,7 +168,7 @@ void main() {
       childWidget: BlocProvider<ReportErrorOnReceiptBloc>(
         create: (_) =>
             reportErrorOnReceiptBloc..add(GetReportErrorOnReceiptsEvent()),
-        child: ReportErrorOnReceiptScreen(),
+        child: ReportErrorOnReceiptScreen(actions: mockActions),
       ),
     );
     await tester.pumpWidget(widget);

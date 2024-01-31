@@ -1,10 +1,15 @@
 import "dart:convert";
+import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/features/deposition/report_error_on_receipt/data/datasource/remote/error_receipt_api.dart";
 import "package:fos_collection/features/deposition/report_error_on_receipt/data/datasource/remote/report_error_receipt_api.dart";
 import "package:fos_collection/features/deposition/report_error_on_receipt/data/model/error_receipt_response_model.dart";
 import "package:fos_collection/features/deposition/report_error_on_receipt/data/model/report_error_receipt_response_model.dart";
 import "package:fos_collection/features/deposition/report_error_on_receipt/data/model/report_error_request_model.dart";
+import "package:fos_collection/features/deposition/report_error_on_receipt/presentation/ui/report_error_on_receipt_actions.dart";
 import "package:mocktail/mocktail.dart";
+import "package:network/endpoints/common/error_response.dart";
+
+import "../../../common/testable_widget_wrapper.dart";
 
 final errReceiptSuccessResponse = json.decode('''
 {
@@ -73,5 +78,33 @@ class MockReportErrReceiptSuccessApi extends Mock
             receiptAmount: 9087.0,
             errorReportedDate: "24 Jan 2024",
             hasError: true)));
+  }
+}
+
+class MockReportErrReceiptFailureApi extends Mock
+    implements ReportErrReceiptApi {
+  ReportErrRequestModel reportErrRequestModel =
+      ReportErrRequestModel(receiptNo: "5550000000123");
+  @override
+  Future<ReportErrReceiptResponseModel> reportErrReceiptService(
+      {required ReportErrRequestModel reportErrRequestModel}) async {
+    return Future.value(ReportErrReceiptResponseModel(
+      status: "failure",
+      receiptData: null,
+      errorResponse: ErrorResponse("400", ["Technical error occurred"]),
+    ));
+  }
+}
+
+class MockReportErrReceiptActions extends Mock
+    implements ReportErrOnReceiptActions {
+  @override
+  Future<void> onHelpDeskKebabMenuTap() async {
+    collectionGlobalNavigatorKey.currentState?.push(raiseATicketScreen);
+  }
+
+  @override
+  void onBackButtonTap() {
+    collectionGlobalNavigatorKey.currentState?.pop();
   }
 }

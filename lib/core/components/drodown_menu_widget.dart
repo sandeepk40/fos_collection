@@ -15,6 +15,7 @@ class DropdownMenuWidget<T> extends StatelessWidget {
       this.errorText = "",
       this.width,
       this.errorIcon,
+      this.enable = true,
       this.enableSearch = false,
       required this.onSelected})
       : super(key: key);
@@ -27,6 +28,7 @@ class DropdownMenuWidget<T> extends StatelessWidget {
   final double? width;
   final IconData? errorIcon;
   final bool enableSearch;
+  final bool enable;
   final Function(T selectedValue) onSelected;
   @override
   Widget build(BuildContext context) {
@@ -39,6 +41,7 @@ class DropdownMenuWidget<T> extends StatelessWidget {
         errorText: errorText,
         width: width,
         errorIcon: errorIcon,
+        enable: enable,
         enableSearch: enableSearch,
         onSelected: onSelected);
   }
@@ -55,6 +58,7 @@ class _DropdownWidget<T> extends StatefulWidget {
       this.errorText = "",
       this.width,
       this.errorIcon,
+      this.enable = true,
       this.enableSearch = false,
       required this.onSelected})
       : super(key: key);
@@ -67,6 +71,7 @@ class _DropdownWidget<T> extends StatefulWidget {
   final double? width;
   final IconData? errorIcon;
   final bool enableSearch;
+  final bool enable;
   final Function(T selectedValue) onSelected;
 
   @override
@@ -96,10 +101,17 @@ class _DropdownWidgetState<T> extends State<_DropdownWidget<T>> {
             },
             child: DropdownMenu<T>(
               key: ValueKey(Object.hashAll(widget.dropdownItems)),
+              enabled: widget.enable,
               width: widget.width ??
                   MediaQuery.of(context).size.width -
                       72, //72- is to align with screen, pass the width from ui
               inputDecorationTheme: InputDecorationTheme(
+                filled: !widget.enable,
+                fillColor: context.getColor(AppColor.primary_light_grey2),
+                disabledBorder: OutlineInputBorder(
+                  borderSide: BorderSide(
+                      color: context.getColor(AppColor.primary_disabled_grey)),
+                ),
                 enabledBorder: OutlineInputBorder(
                   borderSide: BorderSide(
                       color: widget.hasError
@@ -118,7 +130,9 @@ class _DropdownWidgetState<T> extends State<_DropdownWidget<T>> {
                 ),
               ),
               textStyle: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    color: context.getColor(AppColor.primary_dark_grey),
+                    color: !widget.enable
+                        ? context.getColor(AppColor.primary_disabled_grey)
+                        : context.getColor(AppColor.primary_dark_grey),
                   ),
               trailingIcon: Icon(
                 FOSIcons.drop_down_down_arrow,
@@ -135,7 +149,10 @@ class _DropdownWidgetState<T> extends State<_DropdownWidget<T>> {
               },
               label: (widget.hintText != null)
                   ? _LabelTextWidget(
-                      text: widget.hintText!, isRequired: widget.isMandatory)
+                      text: widget.hintText!,
+                      isRequired: widget.isMandatory,
+                      isEnabled: widget.enable,
+                    )
                   : null,
               dropdownMenuEntries:
                   widget.dropdownItems.map<DropdownMenuEntry<T>>((T item) {
@@ -178,10 +195,15 @@ class _DropdownWidgetState<T> extends State<_DropdownWidget<T>> {
 }
 
 class _LabelTextWidget extends StatelessWidget {
-  const _LabelTextWidget({Key? key, this.text = "", this.isRequired = false})
+  const _LabelTextWidget(
+      {Key? key,
+      this.text = "",
+      this.isRequired = false,
+      this.isEnabled = true})
       : super(key: key);
   final String text;
   final bool isRequired;
+  final bool isEnabled;
   @override
   Widget build(BuildContext context) {
     return Text.rich(
@@ -191,7 +213,9 @@ class _LabelTextWidget extends StatelessWidget {
               child: Text(
             text,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  color: context.getColor(AppColor.primary_dark_grey),
+                  color: isEnabled
+                      ? context.getColor(AppColor.primary_dark_grey)
+                      : context.getColor(AppColor.primary_disabled_grey),
                 ),
           )),
           if (isRequired)

@@ -32,10 +32,13 @@ class HomeHeaderWidget extends StatelessWidget {
           children: [
             Padding(
               padding: EdgeInsets.all(Constants.kPadding16),
-              child: Image.asset(
-                context.getAsset(AppAsset.black_background_header),
-                package: "dls",
-                alignment: Alignment.centerLeft,
+              child: Visibility(
+                visible: false, // TODO: Remove after below image is replaced or uploaded
+                child: Image.asset(
+                  context.getAsset(AppAsset.black_background_header),
+                  package: "dls",
+                  alignment: Alignment.centerLeft,
+                ),
               ),
             ),
             Padding(

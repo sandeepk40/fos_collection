@@ -5,7 +5,6 @@ import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
-import "../../../../../core/utils/network_helper.dart";
 import "../../../../../network/network_service.dart";
 import "../../../unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
 import "../../data/datasource/remote/error_receipt_api.dart";
@@ -32,7 +31,6 @@ class ReportErrorOnReceiptBloc
         ErrorReceiptRepositoryImpl(
           networkInfo: NetworkConnectivityInfo(),
           errorReceiptApi: ErrorReceiptApi(CollectionNetworkClient().dio),
-          //errorReceiptApi: ErrorReceiptApi(DioHelper.getDioClientMockoon()),
         );
 
     reportErrReceiptRepository = reportErrReceiptRepo ??
@@ -40,8 +38,6 @@ class ReportErrorOnReceiptBloc
           networkInfo: NetworkConnectivityInfo(),
           reportErrReceiptApi:
               ReportErrReceiptApi(CollectionNetworkClient().dio),
-          // reportErrReceiptApi:
-          //     ReportErrReceiptApi(DioHelper.getDioClientMockoon()),
         );
 
     on<GetReportErrorOnReceiptsEvent>(_getReportErrorOnReceiptsEvent);

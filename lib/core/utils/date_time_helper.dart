@@ -3,9 +3,18 @@ import "package:intl/intl.dart";
 
 import "../constants/app_constants.dart";
 import "../extensions/date_time_extensions.dart";
+import "functions_utils.dart";
 
 class DateTimeHelper {
   static const String dateFormat_ddMMMyyyy = "dd MMM yyyy";
+
+  static String changeDateFormatPtpMomHistory(String inputDate) {
+    final inputFormat = DateFormat("yyyy-MM-dd");
+    final outputFormat = DateFormat("dd MMM yyyy");
+    final parsedDate = inputFormat.parse(inputDate);
+    final formattedDate = outputFormat.format(parsedDate);
+    return formattedDate;
+  }
 
   static String changeDateFormatAllocatedAccount(String inputDate) {
     final inputFormat = DateFormat("ddMMyyyy");
@@ -105,7 +114,8 @@ class DateTimeHelper {
 
   static DateTime dayOfToday() {
     DateTime currentDate = DateTime.now();
-    return DateTime(currentDate.year, currentDate.month, currentDate.day).toLocal();
+    return DateTime(currentDate.year, currentDate.month, currentDate.day)
+        .toLocal();
   }
 
   static bool isSameDay(DateTime date1, DateTime date2) {
@@ -129,11 +139,15 @@ class DateTimeHelper {
     return false;
   }
 
-  static String changeDateFormatPaymentHistory(String inputDate) {
-    final inputFormat = DateFormat(DateFormater.yyyyMMdd);
-    final outputFormat = DateFormat(DateFormater.ddMMMyyyy);
-    final parsedDate = inputFormat.parse(inputDate);
-    final formattedDate = outputFormat.format(parsedDate);
-    return formattedDate;
+  static String? changeDateFormatPaymentHistory(String? inputDate) {
+    if (inputDate != null && inputDate.isNotEmpty) {
+      final inputFormat = DateFormat(DateFormater.yyyyMMdd);
+      final outputFormat = DateFormat(DateFormater.ddMMMyyyy);
+      final parsedDate = tryFunction(() => inputFormat.parse(inputDate));
+      if (parsedDate != null) {
+        return outputFormat.format(parsedDate);
+      }
+    }
+    return null;
   }
 }

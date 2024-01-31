@@ -27,11 +27,11 @@ import "pis_details_actions.dart";
 
 class PISDetailsScreen extends StatelessWidget {
   final ViewPayInSlipEntity viewPayInSlipEntity;
-  late bool isHaveRejectedPIS = false;
+  late bool isRejectedPIS = false;
   PISDetailsScreen({
     super.key,
     required this.viewPayInSlipEntity,
-    required this.isHaveRejectedPIS,
+    required this.isRejectedPIS,
     PISDetailsActions? actions,
   }) : super() {
     pisDetailsActions = actions ?? PISDetailsActions();
@@ -323,7 +323,7 @@ class PISDetailsScreen extends StatelessWidget {
                           .depositPayInSlipText,
                       width: Constants.kSize150,
                       onButtonPress: () {
-                        if (isHaveRejectedPIS) {
+                        if (isRejectedPIS) {
                           _showErrorDialog(context);
                         } else {
                           pisDetailsActions?.onDepositPayInSlipTap(

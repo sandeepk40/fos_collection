@@ -1,3 +1,4 @@
+import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
@@ -8,10 +9,8 @@ import "package:fos_collection/features/disposition/record_ptp/data/repository_i
 import "package:fos_collection/features/payment/data/repository_impl/payment_repository_impl.dart";
 import "package:fos_collection/features/payment/domain/entities/collect_payment_enum.dart";
 import "package:fos_collection/features/payment/presentation/bloc/collect_payment_bloc.dart";
-import "package:fos_collection/features/payment/presentation/bloc/dynamic_qr_code_bloc.dart";
 import "package:fos_collection/features/payment/presentation/ui/collect_payment_screen.dart";
 import "package:bloc_test/bloc_test.dart" as bloc_test;
-import "package:fos_collection/features/payment/presentation/ui/components/dynamic_qr_code_widget.dart";
 import "package:mocktail/mocktail.dart";
 
 import "../../../common/testable_widget_wrapper.dart";
@@ -25,9 +24,14 @@ class MockNavigatorObserver extends Mock implements NavigatorObserver {}
 
 class MockBuildContext extends Mock implements BuildContext {}
 
+class MockAllocatedAccountSyncDBSource extends Mock
+    implements AllocatedAccountSyncDBSource {}
+
 void main() {
+  late MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource;
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
+    mockAllocatedAccountSyncDBSource = MockAllocatedAccountSyncDBSource();
   });
 
   Widget makeTestableWidget({required Widget child, required CollectPaymentBloc bloc}) {
@@ -55,6 +59,7 @@ void main() {
       masterDataRepository: MockPTPMOMMasterDataRepository(),
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
+      accountSyncDb: mockAllocatedAccountSyncDBSource,
     );
 
     final CollectPaymentBloc accountsBloc = CollectPaymentBloc(
@@ -93,6 +98,7 @@ void main() {
       masterDataRepository: MockPTPMOMMasterDataRepository(),
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
+      accountSyncDb: mockAllocatedAccountSyncDBSource,
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -158,6 +164,7 @@ void main() {
       masterDataRepository: MockPTPMOMMasterDataRepositoryFailure(),
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
+      accountSyncDb: mockAllocatedAccountSyncDBSource,
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -215,6 +222,7 @@ void main() {
       masterDataRepository: MockPTPMOMMasterDataRepository(),
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
+      accountSyncDb: mockAllocatedAccountSyncDBSource,
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -272,6 +280,7 @@ void main() {
       masterDataRepository: MockPTPMOMMasterDataRepository(),
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
+      accountSyncDb: mockAllocatedAccountSyncDBSource,
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -329,6 +338,7 @@ void main() {
       masterDataRepository: MockPTPMOMMasterDataRepository(),
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
+      accountSyncDb: mockAllocatedAccountSyncDBSource,
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -385,6 +395,7 @@ void main() {
       masterDataRepository: MockPTPMOMMasterDataRepository(),
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
+      accountSyncDb: mockAllocatedAccountSyncDBSource,
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -464,6 +475,7 @@ void main() {
       masterDataRepository: MockPTPMOMMasterDataRepository(),
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
+      accountSyncDb: mockAllocatedAccountSyncDBSource,
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -550,6 +562,7 @@ void main() {
       masterDataRepository: MockPTPMOMMasterDataRepository(),
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
+      accountSyncDb: mockAllocatedAccountSyncDBSource,
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -609,6 +622,7 @@ void main() {
       masterDataRepository: MockPTPMOMMasterDataRepository(),
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
+      accountSyncDb: mockAllocatedAccountSyncDBSource,
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,

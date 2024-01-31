@@ -115,6 +115,7 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
   }
 
   Future<void> _stoppedAccountSync(DateTime currentDate) async {
+    await fetchHPANumbersAndUserInfo();
     isStartAccountSync = false;
   }
 

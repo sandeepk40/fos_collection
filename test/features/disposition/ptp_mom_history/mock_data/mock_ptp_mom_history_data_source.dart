@@ -17,8 +17,7 @@ import "package:retrofit/retrofit.dart";
 
 import "../../../common/testable_widget_wrapper.dart";
 
-final ptpMomHistroySucsessResponse =
-    json.decode('''{"status":"success","data":{"dispositionHistory":[
+final ptpMomHistroySucsessResponse = json.decode('''{"status":"success","data":[
     {
         "referenceNumber": "LOREM15687",
         "modeOfContact": "Visit",
@@ -60,15 +59,15 @@ final ptpMomHistroySucsessResponse =
         "actionCode": "MOM"
       }
       ]
-    }}''');
+    }''');
 
 final ptpMomHistroySucsessResponseListEmpty =
-    json.decode('''{"status":"success","data":{"dispositionHistory":[]
-    }}''');
+    json.decode('''{"status":"success","data":[]
+    }''');
 
 final ptpMomHistroyFailureResponse =
-json.decode('''{"status":"failure","data":{"dispositionHistory":[]
-    }}''');
+    json.decode('''{"status":"failure","data":[]
+    }''');
 
 PtpMomHistoryDataEntity ptpMomHistoryDataEntity =
     PtpMomHistoryDataEntity(ptpMomHistory: []);
@@ -77,10 +76,10 @@ PtpMomHistoryRespModel ptpMomHistorySuccessRes =
     PtpMomHistoryRespModel.fromJson(ptpMomHistroySucsessResponse);
 
 PtpMomHistoryRespModel ptpMomHistoryFailureRes =
-PtpMomHistoryRespModel.fromJson(ptpMomHistroyFailureResponse);
+    PtpMomHistoryRespModel.fromJson(ptpMomHistroyFailureResponse);
 
 PtpMomHistoryRespModel ptpMomHistorySuccessResListempty =
-PtpMomHistoryRespModel.fromJson(ptpMomHistroySucsessResponseListEmpty);
+    PtpMomHistoryRespModel.fromJson(ptpMomHistroySucsessResponseListEmpty);
 
 class MockPtpMomHistoryApi extends Mock implements PtpMomHistoryApi {
   @override

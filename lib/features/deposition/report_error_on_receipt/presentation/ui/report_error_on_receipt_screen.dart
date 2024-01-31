@@ -83,7 +83,7 @@ class ReportErrorOnReceiptScreen extends StatelessWidget {
                       ReportErrorOnReceiptStatus.initial
                   ? Container(
                       padding: const EdgeInsets.only(bottom: kToolbarHeight),
-                      key: ValueKey("k_showLoader_ImageViewWidget"),
+                      key: ReportErrOnReceiptWidgetKeys.showLoader,
                       color: Colors.transparent,
                       child: Center(
                         child: CustomLoadingIndicator(),
@@ -146,7 +146,9 @@ class ReportErrorOnReceiptScreen extends StatelessWidget {
                                 BorderRadius.circular(Constants.kSize10),
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.grey.withOpacity(0.13),
+                                color: context
+                                    .getColor(AppColor.primary_background_grey)
+                                    .withOpacity(0.13),
                                 spreadRadius: 2,
                                 blurRadius: 5,
                                 offset: Offset(0, 0),

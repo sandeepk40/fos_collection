@@ -19,7 +19,6 @@ part "report_error_on_receipt_state.dart";
 
 class ReportErrorOnReceiptBloc
     extends Bloc<ReportErrorOnReceiptEvent, ReportErrorOnReceiptState> {
-  ReceiptDataEntity? receiptDataEntity;
   late ErrorReceiptRepository errorReceiptRepository;
   late ReportErrReceiptRepository reportErrReceiptRepository;
 
@@ -52,7 +51,6 @@ class ReportErrorOnReceiptBloc
     final Result<ReceiptDataEntity> result =
         await errorReceiptRepository.fetchErrorReceiptDetails();
     if (result is Success<ReceiptDataEntity>) {
-      receiptDataEntity = result.data;
       _handleSuccess(emit, result.data);
     } else if (result is Fail) {
       _handleFailure(emit, result as Fail);

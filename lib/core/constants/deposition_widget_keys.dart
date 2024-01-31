@@ -18,4 +18,5 @@ class BankBranchDepositionWidgetKeys {
 
 class ReportErrOnReceiptWidgetKeys {
   static final backButton = Key("back_button");
+  static final showLoader = Key("k_showLoader_ImageViewWidget");
 }

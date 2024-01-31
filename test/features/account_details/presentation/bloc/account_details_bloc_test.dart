@@ -849,17 +849,17 @@ void main() {
         "If multilple numbers or one invalid mobile number available ", () {
       accountDetailsBloc.contactNumberListEntity = [
         ContactNumberEntity(
-            type: "primaryNumber",
-            phoneNumber: "12334667890",
-            id: 1,
-            isContactNumberValid: true,
-            isMobileNo: true),
+          type: "primaryNumber",
+          phoneNumber: "12334667890",
+          id: 1,
+          isContactNumberValid: true,
+        ),
         ContactNumberEntity(
-            type: "alternateNumber",
-            phoneNumber: "12334667890",
-            id: 2,
-            isContactNumberValid: true,
-            isMobileNo: true)
+          type: "alternateNumber",
+          phoneNumber: "12334667890",
+          id: 2,
+          isContactNumberValid: true,
+        )
       ];
       accountDetailsBloc.add(ContactApplicationClickEvent(
           contactActionItemType: ContactActionItemType.sms));

@@ -455,7 +455,7 @@ class AccountDetailsBloc
   }
 
   Future<PaymentReceiptEntity> onPrintReceipt(
-      FlutterBluetoothVt97PrinterPlugin flutterBluetoothVt97PrinterPlugin,
+      FlutterBluetoothVt97PrinterPlugin _flutterBluetoothVt97PrinterPlugin,
       PaymentHistoryEntity paymentHistoryEntity,
       PaymentHistoryItemEntity paymentHistoryItemEntity) async {
     UserInfoEntity userInfoEntity = await userInfoRepository.getUserInfo();
@@ -553,15 +553,15 @@ class AccountDetailsBloc
     filterContactNumberListEntity.addAll(contactNumberListEntity);
 
     filterContactNumberListEntity.retainWhere((element) =>
-        (element.phoneNumber?.isNotEmpty ?? false) ||
-        (element.isMobileNo == false));
+        (element.phoneNumber?.isNotEmpty ?? false) &&
+        (element.isMobileNo == true));
   }
 
   int _checkNumberOfMobileContacts() {
     int mobileContactCount = 0;
     if (filterContactNumberListEntity.isNotEmpty) {
       for (var list in filterContactNumberListEntity) {
-        if (list.phoneNumber?.isNotEmpty == true || list.isMobileNo == true) {
+        if (list.phoneNumber?.isNotEmpty == true && list.isMobileNo == true) {
           mobileContactCount++;
         }
       }

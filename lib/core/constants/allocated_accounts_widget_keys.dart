@@ -46,6 +46,10 @@ class PaymentScreenWidgetKeys {
   static final collectPaymentButton = Key("collect_payment_button");
 }
 
+class UnBatchedDepositionWidgetKeys {
+  static final dialogKey = Key("dialog_key");
+}
+
 class ReportErrOnReceiptWidgetKeys {
   static final backButton = Key("back_button");
 }

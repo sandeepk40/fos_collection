@@ -621,4 +621,10 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get navigate => 'Navigate';
+
+  @override
+  String get loadingText => 'Loading';
+
+  @override
+  String get noaddressforBorrower => 'No address details exists for Borrower';
 }

@@ -1,3 +1,5 @@
+import "dart:io";
+
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
@@ -100,7 +102,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         });
       });
     });
-        }
+  }
+
   @override
   void initState() {
     super.initState();
@@ -264,6 +267,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                     } else if (state.status ==
                         AccountDetailStatus.latLongFailure) {
                       msg = state.errorMessage ?? "";
+                      Navigator.pop(context);
                     }
                     if (msg != "") {
                       var snackBar = SnackBar(content: Text(msg));
@@ -327,14 +331,13 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       _resendReceiptDialogPopup(state.accountDetailsAlert);
                     } else if (state.status ==
                         AccountDetailStatus.latLongLoading) {
+                      _showCallInProgress(
+                          context.allocatedAccountLocalization.loadingText);
                     } else if (state.status ==
                         AccountDetailStatus.latLongSuccess) {
                       Navigator.pop(context);
-                      String googleUrl =
-                          "https://www.google.com/maps/search/?api=1&query=${state.latitude},${state.longitude}";
-                      if (await canLaunch(googleUrl)) {
-                        await launch(googleUrl);
-                      }
+                      openMap(context, state.latitude ?? 0.0,
+                          state.longitude ?? 0.0);
                     }
                   },
                   buildWhen: (preState, currentState) {
@@ -572,6 +575,31 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         );
       },
     );
+  }
+
+  Future<void> openMap(BuildContext context, double lat, double lng) async {
+    String url = "";
+    String urlAppleMaps = "";
+    if (Platform.isAndroid) {
+      url = "https://www.google.com/maps/search/?api=1&query=$lat,$lng";
+      if (await canLaunchUrl(Uri.parse(url))) {
+        await launchUrl(Uri.parse(url));
+      } else {
+        url = "https://play.google.com/store/apps/details?id=com.google.android.apps.maps";
+        await launchUrl(Uri.parse(url));
+      }
+    } else {
+      urlAppleMaps = "https://maps.apple.com/?q=$lat,$lng";
+      url = "comgooglemaps://?saddr=&daddr=$lat,$lng&directionsmode=driving";
+      if (await canLaunchUrl(Uri.parse(url))) {
+        await launchUrl(Uri.parse(url));
+      } else if (await canLaunchUrl(Uri.parse(urlAppleMaps))) {
+        await launchUrl(Uri.parse(urlAppleMaps));
+      } else {
+        url = "https://apps.apple.com/us/app/google-maps/id585027354";
+        await launchUrl(Uri.parse(url));
+      }
+    }
   }
 
   Future<dynamic>? performActionOnClick(ContactActionItemType? actionItemType,

@@ -487,7 +487,7 @@ class AccountDetailsBloc
     emit(state.copyWith(status: AccountDetailStatus.latLongLoading));
     final Result<dynamic> result =
         await latLongRepository.fetchLatLong(address: event.address);
-    if (result is Success<LocationData>) {
+    if (result is Success<dynamic> && result.data is LocationData) {
       emit(state.copyWith(
           status: AccountDetailStatus.latLongSuccess,
           latitude: result.data.lat,

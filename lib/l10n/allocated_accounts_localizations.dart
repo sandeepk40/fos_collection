@@ -1326,6 +1326,18 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'Navigate'**
   String get navigate;
+
+  /// No description provided for @loadingText.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get loadingText;
+
+  /// No description provided for @noaddressforBorrower.
+  ///
+  /// In en, this message translates to:
+  /// **'No address details exists for Borrower'**
+  String get noaddressforBorrower;
 }
 
 class _AllocatedAccountLocalizationsDelegate extends LocalizationsDelegate<AllocatedAccountLocalizations> {

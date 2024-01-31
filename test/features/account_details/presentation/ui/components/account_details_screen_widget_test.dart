@@ -12,6 +12,7 @@ import "package:fos_collection/features/accounts/account_details/data/model/acco
 import "package:fos_collection/features/accounts/account_details/data/repository_imp/account_details_repository_impl.dart";
 import "package:fos_collection/features/accounts/account_details/data/repository_imp/payment_history_repository_impl.dart";
 import "package:fos_collection/features/accounts/account_details/domain/entities/account_details_entity.dart";
+import "package:fos_collection/features/accounts/account_details/domain/repositories/lat_long_repository.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/resend_receipt_repository.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/bloc/account_details_bloc.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/accounts_details_screen.dart";
@@ -61,6 +62,8 @@ class MockResendReceiptRepository extends Mock
 class MockAllocatedAccountSyncDBSource extends Mock
     implements AllocatedAccountSyncDBSource {}
 
+class MockLatLongRepository extends Mock implements LatLongRepository{}
+
 void main() {
   late AccountDetailsRepositoryImpl accountDetailsRepositoryImpl;
   late OnlineCallRepositoryImpl onlineCallRepositoryImpl;
@@ -81,6 +84,7 @@ void main() {
   late MockResendReceiptRepository mockResendReceiptRepository;
   late UserInfoDataDBSource userInfoDataDBSource;
   late MockNavigatorObserver mockNavigatorObserver;
+  late MockLatLongRepository mockLatLongRepository;
 
   setUpAll(() {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -97,6 +101,7 @@ void main() {
     mockAllocatedAccountSyncDBSource = MockAllocatedAccountSyncDBSource();
     mockUserInfoRepository = MockUserInfoRepository();
     mockResendReceiptRepository = MockResendReceiptRepository();
+    mockLatLongRepository = MockLatLongRepository();
     allocatedAccountsDbDataSource =
         AllocatedAccountsDbDataSourceImpl(dbSource: mockAllocatedAccountSyncDBSource);
     userInfoDataDBSource = MockUserInfoDataDBSourceImpl();
@@ -129,7 +134,8 @@ void main() {
         accountDetailsRepo: accountDetailsRepositoryImpl,
         onlineCallRepo: onlineCallRepositoryImpl,
         paymentHistoryRepo: paymentHistoryRepositoryImpl,
-        allocatedAccountsRepository: mockAllocatedAccountsRepository);
+        allocatedAccountsRepository: mockAllocatedAccountsRepository,
+        latLongRepo: mockLatLongRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<AccountDetailsBloc>(
@@ -160,6 +166,7 @@ void main() {
         accountDetailsRepo: accountDetailsRepositoryImpl,
         onlineCallRepo: onlineCallRepositoryImpl,
         paymentHistoryRepo: paymentHistoryRepositoryImpl,
+        latLongRepo: mockLatLongRepository,
         allocatedAccountsRepository: mockAllocatedAccountsRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -189,6 +196,7 @@ void main() {
         accountDetailsRepo: accountDetailsRepositoryImpl,
         onlineCallRepo: onlineCallRepositoryImpl,
         paymentHistoryRepo: paymentHistoryRepositoryImpl,
+        latLongRepo: mockLatLongRepository,
         allocatedAccountsRepository: mockAllocatedAccountsRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -217,6 +225,7 @@ void main() {
         accountDetailsRepo: accountDetailsRepositoryImpl,
         onlineCallRepo: onlineCallRepositoryImpl,
         paymentHistoryRepo: paymentHistoryRepositoryImpl,
+        latLongRepo: mockLatLongRepository,
         allocatedAccountsRepository: mockAllocatedAccountsRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -248,6 +257,7 @@ void main() {
             accountDetailsRepo: accountDetailsRepositoryImpl,
             onlineCallRepo: onlineCallRepositoryImpl,
             paymentHistoryRepo: paymentHistoryRepositoryImpl,
+            latLongRepo: mockLatLongRepository,
             allocatedAccountsRepository: mockAllocatedAccountsRepository);
 
         final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -278,6 +288,7 @@ void main() {
             accountDetailsRepo: accountDetailsRepositoryImpl,
             onlineCallRepo: onlineCallRepositoryImpl,
             paymentHistoryRepo: paymentHistoryRepositoryImpl,
+            latLongRepo: mockLatLongRepository,
             allocatedAccountsRepository: mockAllocatedAccountsRepository);
 
         final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -310,6 +321,7 @@ void main() {
   //           accountDetailsRepo: accountDetailsRepositoryImpl,
   //           onlineCallRepo: onlineCallRepositoryImpl,
   //           paymentHistoryRepo: paymentHistoryRepositoryImpl,
+  //               latLongRepo: mockLatLongRepository,
   //           allocatedAccountsRepository: mockAllocatedAccountsRepository);
   //       accountDetailsBloc.accountDetailsEntity = AccountDetailsEntity();
   //       accountDetailsBloc.accountDetailsEntity =
@@ -360,6 +372,7 @@ void main() {
   //           accountDetailsRepo: accountDetailsRepositoryImpl,
   //           onlineCallRepo: onlineCallRepositoryImpl,
   //           paymentHistoryRepo: paymentHistoryRepositoryImpl,
+  //               latLongRepo: mockLatLongRepository,
   //           allocatedAccountsRepository: mockAllocatedAccountsRepository);
   //       accountDetailsBloc.accountDetailsEntity = AccountDetailsEntity();
   //       accountDetailsBloc.accountDetailsEntity =
@@ -401,6 +414,7 @@ void main() {
   //           accountDetailsRepo: accountDetailsRepositoryImpl,
   //           onlineCallRepo: onlineCallRepositoryImpl,
   //           paymentHistoryRepo: paymentHistoryRepositoryImpl,
+  //               latLongRepo: mockLatLongRepository,
   //           allocatedAccountsRepository: mockAllocatedAccountsRepository);
   //       accountDetailsBloc.accountDetailsEntity = AccountDetailsEntity();
   //       accountDetailsBloc.accountDetailsEntity =
@@ -441,6 +455,7 @@ void main() {
   //           accountDetailsRepo: accountDetailsRepositoryImpl,
   //           onlineCallRepo: onlineCallRepositoryImpl,
   //           paymentHistoryRepo: paymentHistoryRepositoryImpl,
+  //               latLongRepo: mockLatLongRepository,
   //           allocatedAccountsRepository: mockAllocatedAccountsRepository);
   //       accountDetailsBloc.accountDetailsEntity = AccountDetailsEntity();
   //       accountDetailsBloc.accountDetailsEntity =

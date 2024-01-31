@@ -44,7 +44,7 @@ class AddressListBottomSheet extends StatelessWidget {
           )
         ],
       );
-    } else {
+    } else if ((contactAddressListEntity?.length ?? 0) > 1) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -64,6 +64,10 @@ class AddressListBottomSheet extends StatelessWidget {
             isEnable: isEnable,
           )
         ],
+      );
+    } else {
+      return Center(
+        child: Text(context.allocatedAccountLocalization.noaddressforBorrower),
       );
     }
   }

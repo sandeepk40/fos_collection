@@ -148,6 +148,7 @@ ContactNumber _$ContactNumberFromJson(Map<String, dynamic> json) =>
           json['primaryBorrowerContactNumberId'] as int? ?? 0,
       phoneNumber: json['phoneNumber'] as String? ?? '',
       type: json['type'] as String? ?? '',
+      isMobileNo: json['isMobileNo'] as bool? ?? false,
       isContactNumberValid: json['invalidContactNumber'] as bool? ?? false,
     );
 
@@ -157,6 +158,7 @@ Map<String, dynamic> _$ContactNumberToJson(ContactNumber instance) =>
       'phoneNumber': instance.phoneNumber,
       'type': instance.type,
       'invalidContactNumber': instance.isContactNumberValid,
+      'isMobileNo': instance.isMobileNo,
     };
 
 Address _$AddressFromJson(Map<String, dynamic> json) => Address(

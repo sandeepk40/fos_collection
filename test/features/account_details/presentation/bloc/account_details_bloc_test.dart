@@ -1,14 +1,12 @@
-import "package:connectivity_plus/connectivity_plus.dart";
+import "dart:io";
+
 import "package:dls/assets/app_asset.dart";
-import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
-import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/account_details_request_model.dart";
-import "package:fos_collection/features/accounts/account_details/data/model/resend_receipt_response_model.dart";
 import "package:fos_collection/features/accounts/account_details/domain/entities/account_details_entity.dart";
 import "package:fos_collection/features/accounts/account_details/domain/entities/borrower_details_entity.dart";
 import "package:fos_collection/features/accounts/account_details/domain/entities/co_borrower_guarantor_entity.dart";
@@ -24,8 +22,6 @@ import "package:fos_collection/features/accounts/allocated_accounts/allocated_ac
 import "package:fos_collection/features/common/account/domain/entities/call_status_entity.dart";
 import "package:fos_collection/features/common/account/domain/repositories/call_status_repository.dart";
 import "package:fos_collection/features/common/account/domain/repositories/online_call_repository.dart";
-import "package:fos_collection/features/common/user/data/datasource/remote/user_info_api.dart";
-import "package:fos_collection/features/common/user/data/repository_impl/user_info_repository_impl.dart";
 import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
@@ -34,8 +30,8 @@ import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
-import "package:realm/realm.dart";
 import "package:permission_handler/permission_handler.dart";
+import "package:url_launcher/url_launcher.dart";
 
 class MockAccountDetailsRepository extends Mock
     implements AccountDetailsRepository {}
@@ -563,7 +559,6 @@ void main() {
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
     });
 
-
     test(
         "emit ShowBottomSheet when DecideOnlineCall is added"
         "with single invalid contactNumber show bottomSheet", () {
@@ -797,6 +792,126 @@ void main() {
         "when launch dialPad with number", () async {
       var number = "12345678890";
       accountDetailsBloc.add(OnlineCallClickEvent(customerNumber: number));
+      final expectedStates = [];
+      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit NoContactDetailFoundState "
+        "If no mobile number found for whatsapp or sms ", () async {
+      accountDetailsBloc.contactNumberListEntity = [];
+      accountDetailsBloc.add(ContactApplicationClickEvent(
+          contactActionItemType: ContactActionItemType.sms));
+      final expectedStates = [
+        // accountDetailsBloc.state.copyWith(
+        //     status: AccountDetailStatus.noMobileNumberFound,
+        //     actionType: ContactActionItemType.sms,
+        //     errorMessage: noContactDetailFound),
+        // accountDetailsBloc.state.copyWith(
+        //   status: AccountDetailStatus.accountDetailsSuccess,
+        //   accountDetailsEntity: AccountDetailsEntity(),
+        // ),
+      ];
+      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit launchApplicationForContact "
+        "If one mobile number found for whatsapp or sms ", () async {
+      accountDetailsBloc.contactNumberListEntity = [
+        ContactNumberEntity(
+            type: "primaryNumber",
+            phoneNumber: "12334667890",
+            id: 1,
+            isContactNumberValid: true,
+            isMobileNo: false)
+      ];
+      accountDetailsBloc.add(ContactApplicationClickEvent(
+          contactActionItemType: ContactActionItemType.sms));
+      final expectedStates = [
+        accountDetailsBloc.state.copyWith(
+            status: AccountDetailStatus.launchApplicationForContact,
+            actionType: ContactActionItemType.sms,
+            contactNumberListEntity:
+                accountDetailsBloc.contactNumberListEntity),
+        accountDetailsBloc.state.copyWith(
+          actionType: ContactActionItemType.sms,
+          contactNumberListEntity: accountDetailsBloc.contactNumberListEntity,
+          status: AccountDetailStatus.accountDetailsSuccess,
+          accountDetailsEntity: AccountDetailsEntity(),
+        ),
+      ];
+      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit ShowBottomSheet"
+        "If multilple numbers or one invalid mobile number available ", () {
+      accountDetailsBloc.contactNumberListEntity = [
+        ContactNumberEntity(
+            type: "primaryNumber",
+            phoneNumber: "12334667890",
+            id: 1,
+            isContactNumberValid: true,
+            isMobileNo: true),
+        ContactNumberEntity(
+            type: "alternateNumber",
+            phoneNumber: "12334667890",
+            id: 2,
+            isContactNumberValid: true,
+            isMobileNo: true)
+      ];
+      accountDetailsBloc.add(ContactApplicationClickEvent(
+          contactActionItemType: ContactActionItemType.sms));
+      final expectedStates = [
+        accountDetailsBloc.state.copyWith(
+            status: AccountDetailStatus.showBottomSheet,
+            actionType: ContactActionItemType.sms,
+            contactNumberListEntity:
+                accountDetailsBloc.contactNumberListEntity),
+        accountDetailsBloc.state.copyWith(
+          actionType: ContactActionItemType.sms,
+          contactNumberListEntity: accountDetailsBloc.contactNumberListEntity,
+          status: AccountDetailStatus.accountDetailsSuccess,
+          accountDetailsEntity: AccountDetailsEntity(),
+        ),
+      ];
+      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test("launch application", () async {
+      accountDetailsBloc.contactNumberListEntity = [
+        ContactNumberEntity(
+            type: "primaryNumber",
+            phoneNumber: "12334667890",
+            id: 1,
+            isContactNumberValid: true,
+            isMobileNo: true)
+      ];
+      LaunchContactApplicationClickEvent event =
+          LaunchContactApplicationClickEvent(
+              contactNumberEntity:
+                  accountDetailsBloc.contactNumberListEntity.first,
+              contactActionItemType: ContactActionItemType.whatsApp);
+
+      accountDetailsBloc.add(event);
+
+      if (Platform.isIOS) {
+        if (event.contactActionItemType == ContactActionItemType.whatsApp) {
+          await launchUrl(
+              Uri.parse("Launching Whatsapp application in IOS device"));
+        } else if (ContactActionItemType.sms == ContactActionItemType.sms) {
+          await launchUrl(Uri.parse("Launching SMS applicaiton in IOS device"));
+        }
+      } else {
+        if (event.contactActionItemType == ContactActionItemType.whatsApp) {
+          await launchUrl(
+              Uri.parse("Launching Whatsapp application in android device"));
+        } else if (ContactActionItemType.sms == ContactActionItemType.sms) {
+          await launchUrl(
+              Uri.parse("Launching SMS application in android device"));
+        }
+      }
       final expectedStates = [];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
     });

@@ -23,6 +23,8 @@ enum AccountDetailStatus {
   onlineCallFailure,
   selectedCustomerNumber,
   none,
+  launchApplicationForContact,
+  noMobileNumberFound
 }
 
 class AccountDetailsAlert extends Equatable {
@@ -65,7 +67,8 @@ class AccountDetailsDataState extends Equatable {
       this.customerNumber,
       this.actionType,
       this.errorMessage,
-      this.callStatusEntity,this.stateCounter=0});
+      this.callStatusEntity,
+      this.stateCounter = 0});
 
   final String? callerId;
   final AccountDetailStatus? status;
@@ -99,25 +102,25 @@ class AccountDetailsDataState extends Equatable {
       ContactActionItemType? actionType,
       List<ContactNumberEntity>? listContactNumberEntity,
       String? errorMessage,
-      CallStatusEntity? callStatusEntity,int? stateCounter}) {
+      CallStatusEntity? callStatusEntity,
+      int? stateCounter}) {
     return AccountDetailsDataState(
-      callerId: callerId ?? this.callerId,
-      status: status ?? this.status,
-      hpaNumber: hpaNumber ?? this.hpaNumber,
-      key: key ?? this.key,
-      hasMultipleContactNumbers:
-          hasMultipleContactNumbers ?? this.hasMultipleContactNumbers,
-      contactNumberListEntity:
-          contactNumberListEntity ?? this.contactNumberListEntity,
-      accountDetailsEntity: accountDetailsEntity ?? this.accountDetailsEntity,
-      accountDetailsAlert: accountDetailsAlert ?? this.accountDetailsAlert,
-      receiptEntity: receiptEntity ?? this.receiptEntity,
-      customerNumber: customerNumber ?? this.customerNumber,
-      actionType: actionType ?? this.actionType,
-      errorMessage: errorMessage ?? this.errorMessage,
-      callStatusEntity: callStatusEntity ?? this.callStatusEntity,
-      stateCounter: stateCounter ?? this.stateCounter
-    );
+        callerId: callerId ?? this.callerId,
+        status: status ?? this.status,
+        hpaNumber: hpaNumber ?? this.hpaNumber,
+        key: key ?? this.key,
+        hasMultipleContactNumbers:
+            hasMultipleContactNumbers ?? this.hasMultipleContactNumbers,
+        contactNumberListEntity:
+            contactNumberListEntity ?? this.contactNumberListEntity,
+        accountDetailsEntity: accountDetailsEntity ?? this.accountDetailsEntity,
+        accountDetailsAlert: accountDetailsAlert ?? this.accountDetailsAlert,
+        receiptEntity: receiptEntity ?? this.receiptEntity,
+        customerNumber: customerNumber ?? this.customerNumber,
+        actionType: actionType ?? this.actionType,
+        errorMessage: errorMessage ?? this.errorMessage,
+        callStatusEntity: callStatusEntity ?? this.callStatusEntity,
+        stateCounter: stateCounter ?? this.stateCounter);
   }
 
   @override

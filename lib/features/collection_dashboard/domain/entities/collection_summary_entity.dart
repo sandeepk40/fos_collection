@@ -24,7 +24,7 @@ class CollectionSummaryMetrics {
   CollectionSummaryMetrics({
     required this.type,
     required this.value,
-    this.unit = "",
+    this.unit = "₹",
   });
 }
 

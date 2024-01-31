@@ -102,7 +102,7 @@ class _HomeCollectionSummaryWidgetState
                                       .map((e) {
                                     return Expanded(
                                       child: HomeCollectionSummaryItem(
-                                        title: "${e.value} ${e.unit}",
+                                        title: "${e.unit}${e.value.toStringAsFixed(2)}",
                                         subTitle:
                                             mapToSubTitle(context, e.type),
                                       ),

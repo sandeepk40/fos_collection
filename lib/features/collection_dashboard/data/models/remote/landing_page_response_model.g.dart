@@ -60,7 +60,7 @@ Map<String, dynamic> _$CollectionDashboardToJson(
 
 IncentiveThisMonth _$IncentiveThisMonthFromJson(Map<String, dynamic> json) =>
     IncentiveThisMonth(
-      xoxodayIncentive: json['xoxodayIncentive'] as String? ?? '0.0',
+      xoxodayIncentive: json['xoxodayIncentive'] as num? ?? 0.0,
       xoxodayUrl: json['xoxodayUrl'] as String? ?? '',
     );
 

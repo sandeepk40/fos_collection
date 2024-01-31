@@ -55,8 +55,8 @@ class CollectionDashboard {
 
 @JsonSerializable()
 class IncentiveThisMonth {
-  @JsonKey(name: "xoxodayIncentive", defaultValue: "0.0")
-  String? xoxodayIncentive;
+  @JsonKey(name: "xoxodayIncentive", defaultValue: 0.0)
+  num? xoxodayIncentive;
   @JsonKey(name: "xoxodayUrl", defaultValue: "")
   String? xoxodayUrl;
 

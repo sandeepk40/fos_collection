@@ -454,6 +454,10 @@ class CommonUtils {
     return value.roundToDouble();
   }
 
+  static double getDropDownWidth(BuildContext context) {
+    return MediaQuery.of(context).size.width - 80;
+  }
+
   static double computeTotalOverDueAmount(RecordPtpEntity? recordPtpEntity) {
     try {
       return convertAmount(

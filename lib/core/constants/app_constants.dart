@@ -31,7 +31,7 @@ int kFontAlignCenter = 1;
 int kMaxTransactionsToShowPrintReceipt=3;
 int kPeriod=20;
 List<String> kShowPrintReceiptModes = ["cash","dd","cheque"];
-
+String kRequiredFieldMsg = "This field is required.";
 //Create Singleton class to hold app level data
 String? loggedInUserName = "";
 String? loggedInUserMobileNumber = "";

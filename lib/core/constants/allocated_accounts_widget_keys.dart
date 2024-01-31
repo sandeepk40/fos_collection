@@ -18,6 +18,18 @@ class AllocatedAccountsWidgetKeys {
   static final accountKebabMenuKey = GlobalKey();
 }
 
+class ViewPayInSlipWidgetKeys {
+  static final chipFilter = Key("chip_filter");
+  static final loadingIndicator = Key("loading_indicator");
+  static final scaffold = Key("scaffold");
+  static final listview = Key("listview");
+}
+
+class BankBranchDepositionWidgetKeys {
+  static final backButton = Key("back_button");
+  static final ackSlip = Key("ack_slip");
+}
+
 class CollectPaymentWidgetKeys {
   static final scaffold = Key("scaffold");
   static final submitButton = Key("submit_button");
@@ -32,4 +44,8 @@ class PaymentScreenWidgetKeys {
   static final accountCardKey = Key("account_card_key");
   static final sendPaymentButton = Key("send_payment_button");
   static final collectPaymentButton = Key("collect_payment_button");
+}
+
+class UnBatchedDepositionWidgetKeys {
+  static final dialogKey = Key("dialog_key");
 }

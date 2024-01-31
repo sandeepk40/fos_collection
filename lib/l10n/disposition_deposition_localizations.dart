@@ -835,6 +835,42 @@ abstract class DispositionAndDepositionLocalizations {
   /// **'Please come online to perform deposition.'**
   String get pleaseComeOnlineMsg;
 
+  /// No description provided for @ptpMomHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'PTP/MOM history'**
+  String get ptpMomHistory;
+
+  /// No description provided for @viewPtpMomHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'View PTP/MOM History'**
+  String get viewPtpMomHistory;
+
+  /// No description provided for @ptpHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'PTP history'**
+  String get ptpHistory;
+
+  /// No description provided for @allMom.
+  ///
+  /// In en, this message translates to:
+  /// **'All MOM'**
+  String get allMom;
+
+  /// No description provided for @disposition.
+  ///
+  /// In en, this message translates to:
+  /// **'Disposition'**
+  String get disposition;
+
+  /// No description provided for @ref.
+  ///
+  /// In en, this message translates to:
+  /// **'REF#'**
+  String get ref;
+
   /// No description provided for @reportErrorOnReceipt.
   ///
   /// In en, this message translates to:

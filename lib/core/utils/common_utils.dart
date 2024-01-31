@@ -513,17 +513,4 @@ class CommonUtils {
     }
     return "";
   }
-
-  static PtpMomHistoryFilterType getPtpMomHistoryFilterType(
-      String filterType, BuildContext context) {
-    if (filterType ==
-        context.dispositionAndDepositionLocalization.ptpMomHistory) {
-      return PtpMomHistoryFilterType.ptpHistory;
-    } else if (filterType ==
-        context.dispositionAndDepositionLocalization.allMom) {
-      return PtpMomHistoryFilterType.allMom;
-    } else {
-      return PtpMomHistoryFilterType.ptpHistory;
-    }
-  }
 }

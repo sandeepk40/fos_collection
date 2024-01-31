@@ -45,9 +45,9 @@ enum PTPMoMFields {
 
 enum DepositionChipFilterType { cash, dD, cheque,receiptsWithError}
 
-enum PtpMomHistoryFilterType { ptpHistory, allMom}
+enum DispositionHistoryFilterType { ptpHistory, allMom}
 
-enum PtpMomHistoryActionCodes { PTP, PTP_WALKIN_BR}
+enum DispositionHistoryActionCodes { PTP, PTP_WALKIN_BR}
 
 enum ViewPayInSlipType {
   all,

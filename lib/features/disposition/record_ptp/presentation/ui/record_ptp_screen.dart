@@ -26,8 +26,8 @@ import "../../../../payment/presentation/bloc/collect_payment_bloc.dart";
 import "../../../../payment/presentation/ui/collect_payment_screen.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
-import "../../../ptp_mom_history/presentation/bloc/ptp_mom_history_bloc.dart";
-import "../../../ptp_mom_history/presentation/ui/ptp_mom_history_screen.dart";
+import "../../../history/presentation/bloc/disposition_history_bloc.dart";
+import "../../../history/presentation/ui/disposition_history_screen.dart";
 import "../../domain/entities/record_ptp_entity.dart";
 import "../../domain/entities/record_ptp_enums.dart";
 import "../bloc/payment_link_bloc.dart";
@@ -46,6 +46,7 @@ class RecordPtpPage extends StatelessWidget {
       this.isSendPaymentLinkStatus,
       this.isCollectPaymentStatus,
       this.isAllocatedUser = true});
+
   final String hpaNumber;
   final bool? isSendPaymentLinkStatus;
   final bool? isCollectPaymentStatus;
@@ -74,6 +75,7 @@ class RecordPtpView extends StatefulWidget {
       this.isSendPaymentLinkStatus,
       this.isCollectPaymentStatus,
       this.isAllocatedUser = true});
+
   final String hpaNumber;
   final bool? isSendPaymentLinkStatus;
   final bool? isCollectPaymentStatus;
@@ -139,7 +141,7 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                       collectionGlobalNavigatorKey.currentState
                           ?.push(MaterialPageRoute(builder: (buildContext) {
                         return BlocProvider(
-                          create: (buildContext) => PtpMomHistoryBloc()
+                          create: (buildContext) => DispositionHistoryBloc()
                             ..add(IntialDataEvent(
                                 hpaNumber: context
                                         .read<RecordPtpBloc>()
@@ -147,7 +149,7 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                                         .allocatedAccountEntity
                                         ?.loanAccountNumber ??
                                     "")),
-                          child: PtpMomHistoryScreen(),
+                          child: DispositionHistoryScreen(),
                         );
                       }));
                       break;
@@ -227,8 +229,10 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                   );
                 }
                 return CustomDialogBoxWidget(
-                  title: context.dispositionAndDepositionLocalization.pleaseCompleteDepositionToProceedText,
-                  primaryButtonTitle: context.dispositionAndDepositionLocalization.depositNowText,
+                  title: context.dispositionAndDepositionLocalization
+                      .pleaseCompleteDepositionToProceedText,
+                  primaryButtonTitle: context
+                      .dispositionAndDepositionLocalization.depositNowText,
                   image: AppAsset.document_failed,
                   isCloseButtonVisible: true,
                   onCloseButtonClick: () {

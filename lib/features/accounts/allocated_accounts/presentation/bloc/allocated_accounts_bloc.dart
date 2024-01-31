@@ -32,6 +32,8 @@ import "../../allocated_accounts_constants.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
+import "../../filter_type.dart";
+
 part "allocated_accounts_event.dart";
 
 part "allocated_accounts_state.dart";
@@ -235,6 +237,21 @@ class AllocatedAccountsBloc
     AllocatedAccountsReqEntity reqEntity = AllocatedAccountsReqEntity();
     if (event.hpaNumbers.isNotEmpty) {
       reqEntity.searchText = event.hpaNumbers.toUpperCase();
+    }
+    if (event.selectedFilter != null) {
+      if (filterMasterList.isNotEmpty) {
+        var collectionStatus = filterMasterList.firstWhere((element) => element.type == kMapKeyCollectionStatus);
+        for (var value in collectionStatus.subCategories??[]) {
+          if (value.name == event.selectedFilter?.name) {
+              value.isApplied = true;
+              value.isOptionSelected = true;
+              selectedCollectionStatusList.add(value);
+            break;
+          }
+        }
+      }
+      _updateMasterFilterListFromCollectionChips(selectedCollectionStatusList);
+      reqEntity.filterSortAttributes = _getSelectedFilterData(filterMasterList);
     }
     await _fetchAllocatedAccounts(emit, reqEntity);
 

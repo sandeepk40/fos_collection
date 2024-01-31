@@ -84,4 +84,77 @@ class MapperCollectionSummaryEntity {
           ]),
     ];
   }
+
+  List<CollectionSummaryEntity> filterBasedOnUserType(
+      {required List<CollectionSummaryEntity> items,
+      required UserType userType}) {
+    for (var item in items) {
+      item.collectionSummaryMetrics = filterBasedMetricsOnUserType(
+              items: item.collectionSummaryMetrics, userType: userType)
+          .toList();
+      item.activityDetails = filterBasedActivityOnUserType(
+              items: item.activityDetails, userType: userType)
+          .toList();
+    }
+    return items;
+  }
+
+  List<CollectionSummaryMetrics> filterBasedMetricsOnUserType(
+      {required List<CollectionSummaryMetrics> items,
+      required UserType userType}) {
+    return items.where((value) {
+      switch (userType) {
+        case UserType.bau:
+        case UserType.bfe:
+        case UserType.blm:
+        case UserType.bre:
+        case UserType.bso:
+        case UserType.bcv:
+        case UserType.csb:
+        case UserType.chb:
+        case UserType.cnp:
+        case UserType.cbd:
+        case UserType.bdm:
+        case UserType.bpl:
+        case UserType.b2w:
+          return (value.type == CollectionSummaryMetricsType.totalCollection ||
+                  value.type ==
+                      CollectionSummaryMetricsType.cashDdChkCollection ||
+                  value.type == CollectionSummaryMetricsType.digitalCollection)
+              ? true
+              : false;
+      }
+    }).toList();
+  }
+
+  List<CollectionSummaryActivity> filterBasedActivityOnUserType(
+      {required List<CollectionSummaryActivity> items,
+      required UserType userType}) {
+    return items.where((value) {
+      switch (userType) {
+        case UserType.bau:
+        case UserType.bfe:
+        case UserType.blm:
+        case UserType.bre:
+        case UserType.bso:
+        case UserType.bcv:
+        case UserType.csb:
+        case UserType.chb:
+        case UserType.cnp:
+        case UserType.cbd:
+        case UserType.bdm:
+        case UserType.bpl:
+        case UserType.b2w:
+          return (value.type ==
+                      CollectionSummaryActivityType.customersContacted ||
+                  value.type ==
+                      CollectionSummaryActivityType.customersVisited ||
+                  value.type == CollectionSummaryActivityType.receiptsIssued ||
+                  value.type == CollectionSummaryActivityType.ptpCount ||
+                  value.type == CollectionSummaryActivityType.ptpDuevsBroken)
+              ? true
+              : false;
+      }
+    }).toList();
+  }
 }

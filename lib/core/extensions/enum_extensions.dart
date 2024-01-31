@@ -87,14 +87,8 @@ extension StringExtension on String {
   }
 }
 
-T enumFromString<T>(Iterable<T> values, String value,T defaultValue) {
-
+T enumFromString<T>(Iterable<T> values, String value, T defaultValue) {
   return values.firstWhere((type) {
-    if (kDebugMode) {
-      print("enumFromString>> ${type.toString().split(".").last == value} ${type.toString().split(".").last} value $value ");
-
-    }
     return type.toString().split(".").last == value;
-  },
-      orElse: () => defaultValue);
+  }, orElse: () => defaultValue);
 }

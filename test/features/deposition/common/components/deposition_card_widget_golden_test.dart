@@ -19,7 +19,7 @@ void main() {
             "Deposition Card",
             DepositionCardWidget(
               receiptDataEntity: ReceiptDataEntity(
-                  receiptDate: "2023-06-19",
+                  receiptDate: "19 Jun 2023",
                   receiptAmount: 10000,
                   customerName: "Sharad Dusane",
                   hpaNo: "6564050",

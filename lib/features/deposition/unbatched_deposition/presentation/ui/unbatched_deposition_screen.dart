@@ -67,17 +67,14 @@ class UnBatchedDepositionScreen extends StatelessWidget {
               onItemSelected: (value) {
                 switch (value) {
                   case 0:
-                    unbatchedDepositionActions?.onViewPISKebabMenuTap();
+                    unbatchedDepositionActions?.onReportErrorKebabMenuTap();
+
                     break;
                   case 1:
-                    unbatchedDepositionActions?.onReportErrorKebabMenuTap();
+                    unbatchedDepositionActions?.onViewPISKebabMenuTap();
                     break;
 
                   case 2:
-                    unbatchedDepositionActions?.onViewAllPisKebabMenuTap();
-                    break;
-
-                  case 3:
                     unbatchedDepositionActions?.onHelpDeskKebabMenuTap();
                     break;
                 }
@@ -135,7 +132,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                     onPrimaryButtonClick: () {
                       BlocProvider.of<DepositionBloc>(context)
                           .add(GetDepositionUnBatchedPaymentsEvent());
-                     unbatchedDepositionActions?.viewPISButtonClick(context);
+                      unbatchedDepositionActions?.viewPISButtonClick(context);
                     },
                     secondaryButtonTitle: context
                         .dispositionAndDepositionLocalization
@@ -210,7 +207,9 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                                     ?.receiptsWithError?.keys.isNotEmpty ??
                                 false)
                             ? Expanded(
-                                child: ReceiptsWithErrorWidget(unBatchedPaymentListEntity: unBatchedPaymentListEntity),
+                                child: ReceiptsWithErrorWidget(
+                                    unBatchedPaymentListEntity:
+                                        unBatchedPaymentListEntity),
                               )
                             : Center(child: NoDataFoundWidget())
                         : _isUnBatchedPaymentListValid(receiptsList)
@@ -355,8 +354,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                   )
               ],
             );
-          }
-          else if (state.depositionState == DepositionStatus.failure) {
+          } else if (state.depositionState == DepositionStatus.failure) {
             return Center(
               child: Text(
                 context.collectionCommonLocalization.failureText,

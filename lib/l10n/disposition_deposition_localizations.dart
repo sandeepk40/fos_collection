@@ -870,6 +870,18 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'REF#'**
   String get ref;
+
+  /// No description provided for @reportErrorOnReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Report error on receipt'**
+  String get reportErrorOnReceipt;
+
+  /// No description provided for @infoMsgForErrorOnReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Please note that for any receipts marked as error today, you have time until tomorrow to remove the error mark against that receipt and include it for deposition.'**
+  String get infoMsgForErrorOnReceipt;
 }
 
 class _DispositionAndDepositionLocalizationsDelegate extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {

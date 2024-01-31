@@ -6,9 +6,22 @@ import "../../../../../core/constants/app_route.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../view_pay_in_slip/presentation/bloc/view_pay_in_slip_bloc.dart";
 import "../../../view_pay_in_slip/presentation/ui/view_pay_in_slip_screen.dart";
+import "../../../report_error_on_receipt/presentation/bloc/report_error_on_receipt_bloc.dart";
+import "../../../report_error_on_receipt/presentation/ui/report_error_on_receipt_screen.dart";
 
 class UnbatchedDepositionActions {
   UnbatchedDepositionActions();
+
+  Future<void> onReportErrorKebabMenuTap() async {
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (context) {
+      return BlocProvider(
+        create: (context) =>
+            ReportErrorOnReceiptBloc()..add(GetReportErrorOnReceiptsEvent()),
+        child: ReportErrorOnReceiptScreen(),
+      );
+    }));
+  }
 
   Future<void> onHelpDeskKebabMenuTap() async {
     collectionGlobalNavigatorKey.currentState
@@ -20,12 +33,11 @@ class UnbatchedDepositionActions {
   Future<void> onViewPISKebabMenuTap() async {
     collectionGlobalNavigatorKey.currentState?.push(
       MaterialPageRoute(
-        settings:
-        RouteSettings(name: AppRouteNames.viewPayInSlip),
+        settings: RouteSettings(name: AppRouteNames.viewPayInSlip),
         builder: (context) {
           return BlocProvider(
             create: (context) =>
-            ViewPayInSlipBloc()..add(GetViewPaySlipEvent()),
+                ViewPayInSlipBloc()..add(GetViewPaySlipEvent()),
             child: ViewPayInSlipScreen(),
           );
         },
@@ -33,16 +45,15 @@ class UnbatchedDepositionActions {
     );
   }
 
-  Future<void>viewPISButtonClick(BuildContext context) async {
+  Future<void> viewPISButtonClick(BuildContext context) async {
     Navigator.pop(context);
     collectionGlobalNavigatorKey.currentState?.push(
       MaterialPageRoute(
-        settings:
-        RouteSettings(name: AppRouteNames.viewPayInSlip),
+        settings: RouteSettings(name: AppRouteNames.viewPayInSlip),
         builder: (context) {
           return BlocProvider(
-            create: (context) => ViewPayInSlipBloc()
-              ..add(GetViewPaySlipEvent()),
+            create: (context) =>
+                ViewPayInSlipBloc()..add(GetViewPaySlipEvent()),
             child: ViewPayInSlipScreen(),
           );
         },

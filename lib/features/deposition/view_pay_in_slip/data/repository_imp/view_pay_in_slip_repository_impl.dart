@@ -63,8 +63,6 @@ class ViewPayInSlipRepositoryImpl extends ViewPayInSlipRepository {
             reason: viewPayInSlip.reason ?? "",
           ),
         )
-        // Remove where condition if you want rejected pay in slips in the list
-        .where((element) => element.statusType != ViewPayInSlipType.rejected)
         .toList();
   }
 }

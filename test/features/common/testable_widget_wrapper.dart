@@ -14,6 +14,7 @@ class MockNavigatorObserver extends Mock implements NavigatorObserver {}
 // "Fake" routes used to verify the right route was pushed
 final raiseATicketScreen = MaterialPageRoute(builder: (_) => Container());
 final viewPayInSlipScreen = MaterialPageRoute(builder: (_) => Container());
+final pisDetailScreen = MaterialPageRoute(builder: (_) => Container());
 final bankBranchDepositionScreen =
     MaterialPageRoute(builder: (_) => Container());
 final recordPtpScreen = MaterialPageRoute(builder: (_) => Container());

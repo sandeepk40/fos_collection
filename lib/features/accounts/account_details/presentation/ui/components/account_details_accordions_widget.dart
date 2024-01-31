@@ -5,6 +5,7 @@ import "../../../../../../core/collection_enums.dart";
 import "../../../domain/entities/payment_history_entity.dart";
 import "linked_loan_details_widget.dart";
 import "loan_details_widget.dart";
+import "location_history_widget.dart";
 import "payment_history_widget.dart";
 import "vehicle_collateral_details_widget.dart";
 import "../../../domain/entities/accordion_entity.dart";
@@ -16,7 +17,8 @@ import "bureau_history_widget.dart";
 
 class AccountDetailsAccordionsWidget extends StatelessWidget {
   final AccountDetailsEntity entity;
-  AccountDetailsAccordionsWidget({super.key, required this.entity, required this.printData});
+  AccountDetailsAccordionsWidget(
+      {super.key, required this.entity, required this.printData});
   Function(PaymentHistoryItemEntity, PaymentHistoryEntity) printData;
 
   @override
@@ -89,8 +91,8 @@ class AccountDetailsAccordionsWidget extends StatelessWidget {
           printData: printData,
         );
       case AccAccordionType.locationHistory:
-        // TODO: Handle this case.
-        break;
+        return LocationHistoryWidget(
+            locationHistoryEntity: entity.locationHistoryEntity);
       case AccAccordionType.bureauHistory:
         return BureauHistoryWidget(
           bureauHistoryEntity: entity.bureauHistoryEntity,

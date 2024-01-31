@@ -33,9 +33,17 @@ class MapperHomeScreenEntity {
         xoxodayUrl: collectionDashboard.incentiveThisMonth?.xoxodayUrl,
         performanceMetricList:
             mapperPerformanceMetricEntity.filterBasedOnUserType(
-                items: performanceMetricList, userType: userType),
+          items: performanceMetricList,
+          userType: userType,
+        ),
         myTasksList: mapperMyTaskEntity.filterBasedOnUserType(
-            items: myTasksList, userType: userType),
-        myCollectionSummary: collectionSummaryList);
+          items: myTasksList,
+          userType: userType,
+        ),
+        myCollectionSummary:
+            mapperCollectionSummaryEntity.filterBasedOnUserType(
+          items: collectionSummaryList,
+          userType: userType,
+        ));
   }
 }

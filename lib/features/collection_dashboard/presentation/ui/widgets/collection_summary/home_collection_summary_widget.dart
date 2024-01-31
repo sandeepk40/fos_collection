@@ -28,11 +28,13 @@ class _HomeCollectionSummaryWidgetState
   @override
   void initState() {
     super.initState();
-  }
-
-  @override
-  void didUpdateWidget(covariant HomeCollectionSummaryWidget oldWidget) {
-    super.didUpdateWidget(oldWidget);
+    if (widget.myCollectionSummary.isNotEmpty) {
+      collectionSummaryEntity = collectionSummaryEntity =
+          widget.myCollectionSummary.firstWhere(
+              (element) =>
+                  element.type == widget.myCollectionSummary.first.type,
+              orElse: null);
+    }
   }
 
   @override
@@ -66,16 +68,6 @@ class _HomeCollectionSummaryWidgetState
                           padding: const EdgeInsets.only(
                               right: Constants.kSize12, top: Constants.kSize8),
                           child: CollectionToggleButtonWidget(
-                              onDataReady: (CollectionSummaryType selected) {
-                                /*setState(() {
-                                  if (widget.myCollectionSummary.isNotEmpty) {
-                                    collectionSummaryEntity =
-                                        widget.myCollectionSummary.firstWhere(
-                                                (element) => element.type == selected,
-                                            orElse: null);
-                                  }
-                                });*/
-                              },
                               onToggleSelectionCallback: (val) {
                                 setState(() {
                                   if (widget.myCollectionSummary.isNotEmpty) {
@@ -86,6 +78,7 @@ class _HomeCollectionSummaryWidgetState
                                   }
                                 });
                               },
+                              initial: collectionSummaryEntity?.type,
                               items: widget.myCollectionSummary
                                   .map((e) => e.type)
                                   .toList()),

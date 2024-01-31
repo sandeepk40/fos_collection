@@ -350,5 +350,53 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   String get paymentReceiptGeneratedAndMOMRecordedSuccessfully => 'Payment receipt generated and MOM recorded successfully';
 
   @override
+  String get cashText => 'Cash';
+
+  @override
+  String get ddText => 'DD';
+
+  @override
+  String get chequeText => 'Cheque';
+
+  @override
+  String get receiptsWithErrorText => 'Receipts with error';
+
+  @override
+  String get reportedOnText => 'Reported on';
+
+  @override
+  String get rejectedPISErrorTitle => 'Please resolve rejected receipts to proceed';
+
+  @override
+  String get rejectedPISErrorMessage => 'Fresh deposition is not allowed until you rectify the rejected Pay-in slips.';
+
+  @override
+  String get rectifyNow => 'Rectify Now';
+
+  @override
   String get pleaseComeOnlineMsg => 'Please come online to perform deposition.';
+
+  @override
+  String get ptpMomHistory => 'PTP/MOM history';
+
+  @override
+  String get viewPtpMomHistory => 'View PTP/MOM History';
+
+  @override
+  String get ptpHistory => 'PTP history';
+
+  @override
+  String get allMom => 'All MOM';
+
+  @override
+  String get disposition => 'Disposition';
+
+  @override
+  String get ref => 'REF#';
+
+  @override
+  String get reportErrorOnReceipt => 'Report error on receipt';
+
+  @override
+  String get infoMsgForErrorOnReceipt => 'Please note that for any receipts marked as error today, you have time until tomorrow to remove the error mark against that receipt and include it for deposition.';
 }

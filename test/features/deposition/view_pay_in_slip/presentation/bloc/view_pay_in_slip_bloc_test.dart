@@ -52,7 +52,8 @@ void main() {
       statusType: ViewPayInSlipType.pending,
       statusColor: ViewPayInSlipType.pending.color,
       totalAmount: 50000,
-      pisCreationDate: "24 May 2023",
+      pisCreationDate: "2023-04-01",
+      pisUpdatedDate: "2023-04-05",
       placeOfDeposit: "HDFC - CA - 002323223",
     ),
     ViewPayInSlipEntity(
@@ -61,7 +62,8 @@ void main() {
       statusType: ViewPayInSlipType.completed,
       statusColor: ViewPayInSlipType.completed.color,
       totalAmount: 88000,
-      pisCreationDate: "10 September 2023",
+      pisCreationDate: "2024-01-01",
+      pisUpdatedDate: "2024-01-05",
       placeOfDeposit: "KOTAK - CA - 002323223",
       reason: "",
     ),
@@ -74,10 +76,24 @@ void main() {
       statusType: ViewPayInSlipType.pending,
       statusColor: ViewPayInSlipType.pending.color,
       totalAmount: 50000,
-      pisCreationDate: "24 May 2023",
+      pisCreationDate: "2023-04-01",
+      pisUpdatedDate: "2023-04-05",
       placeOfDeposit: "HDFC - CA - 002323223",
     ),
   ];
+
+  Map<ViewPayInSlipType, int> getPisTypeCount() {
+    final Map<ViewPayInSlipType, int> pisTypeCount = {};
+    for (var pisType in ViewPayInSlipType.values) {
+      pisTypeCount[pisType] = (pisType == ViewPayInSlipType.all
+              ? listViewPayInSlipEntity
+              : listViewPayInSlipEntity
+                  .where((e) => e.statusType == pisType)
+                  .toList())
+          .length;
+    }
+    return pisTypeCount;
+  }
 
   group("View Pay In Slip Bloc Testing", () {
     test(
@@ -105,7 +121,7 @@ void main() {
       //assert Later
       final expectedStates = [
         ViewPayInSlipInitialState(),
-        ViewPayInSlipLoadedState(listViewPayInSlipEntity),
+        ViewPayInSlipLoadedState(listViewPayInSlipEntity, getPisTypeCount()),
       ];
       expectLater(viewPayInSlipBloc.stream, emitsInOrder(expectedStates));
 
@@ -146,9 +162,9 @@ void main() {
       //assert Later
       final expectedStates = [
         ViewPayInSlipInitialState(),
-        ViewPayInSlipLoadedState(listViewPayInSlipEntity),
+        ViewPayInSlipLoadedState(listViewPayInSlipEntity, getPisTypeCount()),
         ViewPayInSlipInitialState(),
-        ViewPayInSlipLoadedState(pendingViewPayInSlipEntity),
+        ViewPayInSlipLoadedState(pendingViewPayInSlipEntity, getPisTypeCount()),
       ];
       expectLater(viewPayInSlipBloc.stream, emitsInOrder(expectedStates));
 
@@ -171,9 +187,9 @@ void main() {
       //assert Later
       final expectedStates = [
         ViewPayInSlipInitialState(),
-        ViewPayInSlipLoadedState(listViewPayInSlipEntity),
+        ViewPayInSlipLoadedState(listViewPayInSlipEntity, getPisTypeCount()),
         ViewPayInSlipInitialState(),
-        ViewPayInSlipLoadedState(listViewPayInSlipEntity),
+        ViewPayInSlipLoadedState(listViewPayInSlipEntity, getPisTypeCount()),
       ];
       expectLater(viewPayInSlipBloc.stream, emitsInOrder(expectedStates));
 

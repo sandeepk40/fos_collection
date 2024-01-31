@@ -26,6 +26,8 @@ import "../../../../payment/presentation/bloc/collect_payment_bloc.dart";
 import "../../../../payment/presentation/ui/collect_payment_screen.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
+import "../../../history/presentation/bloc/disposition_history_bloc.dart";
+import "../../../history/presentation/ui/disposition_history_screen.dart";
 import "../../domain/entities/record_ptp_entity.dart";
 import "../../domain/entities/record_ptp_enums.dart";
 import "../bloc/payment_link_bloc.dart";
@@ -44,6 +46,7 @@ class RecordPtpPage extends StatelessWidget {
       this.isSendPaymentLinkStatus,
       this.isCollectPaymentStatus,
       this.isAllocatedUser = true});
+
   final String hpaNumber;
   final bool? isSendPaymentLinkStatus;
   final bool? isCollectPaymentStatus;
@@ -72,6 +75,7 @@ class RecordPtpView extends StatefulWidget {
       this.isSendPaymentLinkStatus,
       this.isCollectPaymentStatus,
       this.isAllocatedUser = true});
+
   final String hpaNumber;
   final bool? isSendPaymentLinkStatus;
   final bool? isCollectPaymentStatus;
@@ -126,16 +130,38 @@ class _RecordPtpViewState extends State<RecordPtpView> {
         trailingIcons: <Widget>[
           kebabMenuButton(
               key: GlobalKey(),
-              popList: [context.collectionCommonLocalization.raiseATicketText],
+              popList: [
+                context.dispositionAndDepositionLocalization.viewPtpMomHistory,
+                context.collectionCommonLocalization.raiseATicketText,
+              ],
               onItemSelected: (onItemSelected) {
                 switch (onItemSelected) {
                   case 0:
+                    {
+                      collectionGlobalNavigatorKey.currentState
+                          ?.push(MaterialPageRoute(builder: (buildContext) {
+                        return BlocProvider(
+                          create: (buildContext) => DispositionHistoryBloc()
+                            ..add(IntialDataEvent(
+                                hpaNumber: context
+                                        .read<RecordPtpBloc>()
+                                        .recordPtpMomEntity
+                                        .allocatedAccountEntity
+                                        ?.loanAccountNumber ??
+                                    "")),
+                          child: DispositionHistoryScreen(),
+                        );
+                      }));
+                      break;
+                    }
+                  case 1:
                     {
                       collectionGlobalNavigatorKey.currentState
                           ?.push(MaterialPageRoute(builder: (context) {
                         return RaiseATicketScreen();
                       }));
                     }
+                    break;
                 }
               }),
         ],

@@ -1,0 +1,189 @@
+import "package:dls/assets/constants.dart";
+import "package:dls/assets/f_o_s_icons_icons.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
+import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
+import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
+import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
+import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../../core/constants/deposition_widget_keys.dart";
+import "report_error_on_receipt_actions.dart";
+
+import "../../../../../core/components/custom_loading_indicator.dart";
+import "../../../../../core/components/no_data_found_widget.dart";
+import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../core/extensions/context_extensions.dart";
+import "../../../common/components/deposition_card_widget.dart";
+import "../bloc/report_error_on_receipt_bloc.dart";
+
+class ReportErrorOnReceiptScreen extends StatelessWidget {
+  ReportErrorOnReceiptScreen({Key? key, ReportErrOnReceiptActions? actions})
+      : super(key: key) {
+    reportErrOnReceiptActions = actions ?? ReportErrOnReceiptActions();
+  }
+  ReportErrOnReceiptActions? reportErrOnReceiptActions;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: context.getColor(AppColor.primary_background_white),
+      appBar: AppBarFullScreenWidget(
+        titleWidget: Text(
+          context.dispositionAndDepositionLocalization.reportErrorOnReceipt,
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        centerTitle: false,
+        automaticallyImplyLeading: false,
+        trailingIcons: <Widget>[
+          kebabMenuButton(
+              key: GlobalKey(),
+              popList: [
+                context.collectionCommonLocalization.helpdeskText,
+              ],
+              onItemSelected: (value) {
+                switch (value) {
+                  case 0:
+                    reportErrOnReceiptActions?.onHelpDeskKebabMenuTap();
+                    break;
+                }
+              })
+        ],
+        leadingIcon: IconButton(
+          key: ReportErrOnReceiptWidgetKeys.backButton,
+          icon: Icon(
+            FOSIcons.back_icon,
+            size: Constants.kSize16,
+            color: context.getColor(AppColor.primary_dark_grey),
+            semanticLabel: "backButton",
+          ),
+          onPressed: () {
+            reportErrOnReceiptActions?.onBackButtonTap();
+          },
+        ),
+      ),
+      body: BlocConsumer<ReportErrorOnReceiptBloc, ReportErrorOnReceiptState>(
+        listener: (context, state) {
+          if (state.reportErrorOnReceiptState ==
+              ReportErrorOnReceiptStatus.failure) {
+            context.showSnackBarView(state.errorMessage ??
+                context.collectionCommonLocalization.failureText);
+          }
+          if (state.reportErrorOnReceiptState ==
+              ReportErrorOnReceiptStatus.reportErrSuccess) {
+            //TODO: handle after success go to deposition page with selected filter
+            collectionGlobalNavigatorKey.currentState?.pop();
+          }
+        },
+        builder: (context, state) {
+          return Stack(
+            children: [
+              state.reportErrorOnReceiptState ==
+                      ReportErrorOnReceiptStatus.initial
+                  ? Container(
+                      padding: const EdgeInsets.only(bottom: kToolbarHeight),
+                      key: ReportErrOnReceiptWidgetKeys.showLoader,
+                      color: Colors.transparent,
+                      child: Center(
+                        child: CustomLoadingIndicator(),
+                      ),
+                    )
+                  : Column(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        state.reportErrorOnReceiptState ==
+                                    ReportErrorOnReceiptStatus.success &&
+                                (state.receiptDataEntity?.receiptNo
+                                        ?.isNotEmpty ??
+                                    false)
+                            ? Container(
+                                margin: const EdgeInsets.all(
+                                  Constants.kPadding16,
+                                ),
+                                child: DepositionCardWidget(
+                                  receiptDataEntity: state.receiptDataEntity,
+                                  isPaymentModeTag: true,
+                                ),
+                              )
+                            : Center(
+                                child: NoDataFoundWidget(),
+                              ),
+                        Spacer(),
+                        Padding(
+                          padding: const EdgeInsets.all(Constants.kSize16),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Icon(
+                                FOSIcons.info_blue,
+                                color:
+                                    context.getColor(AppColor.secondary_blue),
+                              ),
+                              SizedBox(
+                                width: Constants.kSize8,
+                              ),
+                              Expanded(
+                                child: Text(
+                                  context.dispositionAndDepositionLocalization
+                                      .infoMsgForErrorOnReceipt,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodySmall
+                                      ?.copyWith(
+                                        color: context.getColor(
+                                            AppColor.primary_prefilled_grey),
+                                      ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Container(
+                          decoration: BoxDecoration(
+                            color: context.getColor(AppColor.primary_white),
+                            borderRadius:
+                                BorderRadius.circular(Constants.kSize10),
+                            boxShadow: [
+                              BoxShadow(
+                                color: context
+                                    .getColor(AppColor.primary_background_grey)
+                                    .withOpacity(0.13),
+                                spreadRadius: 2,
+                                blurRadius: 5,
+                                offset: Offset(0, 0),
+                              ),
+                            ],
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.all(Constants.kSize16),
+                            child: FilledButtonWidget(
+                              onButtonPress: state.receiptDataEntity != null &&
+                                      (state.receiptDataEntity?.receiptNo
+                                              ?.isNotEmpty ??
+                                          false)
+                                  ? () {
+                                      BlocProvider.of<ReportErrorOnReceiptBloc>(
+                                              context)
+                                          .add(
+                                        ReportErrorReceiptEvent(
+                                            receiptNo: state
+                                                .receiptDataEntity!.receiptNo!),
+                                      );
+                                    }
+                                  : null,
+                              title: context
+                                  .dispositionAndDepositionLocalization
+                                  .reportErrorOnReceipt,
+                            ),
+                          ),
+                        )
+                      ],
+                    ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}

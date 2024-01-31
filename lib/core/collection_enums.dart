@@ -43,14 +43,18 @@ enum PTPMoMFields {
   none
 }
 
-enum DepositionChipFilterType { cash, dD, cheque }
+enum DepositionChipFilterType { cash, dD, cheque,receiptsWithError}
+
+enum DispositionHistoryFilterType { ptpHistory, allMom}
+
+enum DispositionHistoryActionCodes { PTP, PTP_WALKIN_BR}
 
 enum ViewPayInSlipType {
   all,
   created,
+  rejected,
   pending,
   completed,
-  rejected,
 }
 
 enum SuperVisorVisitStatusTypes {

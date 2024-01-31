@@ -47,6 +47,8 @@ class _SearchWidgetState extends State<SearchWidgetComponent> {
   @override
   Widget build(BuildContext context) {
     searchController?.text = widget.hpaNumber;
+    searchController?.selection =
+        TextSelection.collapsed(offset: searchController!.text.length);
     return !widget.isOutLinedSearchBox
         ? Container(
             margin: const EdgeInsets.only(right: Constants.kPadding12),

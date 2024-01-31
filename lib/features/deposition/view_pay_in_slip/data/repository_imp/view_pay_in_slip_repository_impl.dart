@@ -5,6 +5,7 @@ import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
+import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../../network/network_service.dart";
 import '../../domain/entities/view_pay_in_slip_entity.dart';
 import '../../domain/repositories/view_pay_in_slip_repository.dart';
@@ -58,13 +59,14 @@ class ViewPayInSlipRepositoryImpl extends ViewPayInSlipRepository {
                     viewPayInSlip.status.capitalizeWithLowercase())
                 .color,
             totalAmount: viewPayInSlip.totalAmount ?? 0.0,
-            pisCreationDate: viewPayInSlip.pisCreationDate ?? "",
+            pisCreationDate: DateTimeHelper.changeDateFormatPaymentHistory(
+                viewPayInSlip.pisCreationDate ?? ""),
+            pisUpdatedDate: DateTimeHelper.changeDateFormatPaymentHistory(
+                viewPayInSlip.pisUpdatedDate ?? ""),
             placeOfDeposit: viewPayInSlip.placeOfDeposit ?? "",
             reason: viewPayInSlip.reason ?? "",
           ),
         )
-        // Remove where condition if you want rejected pay in slips in the list
-        .where((element) => element.statusType != ViewPayInSlipType.rejected)
         .toList();
   }
 }

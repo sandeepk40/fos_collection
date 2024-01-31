@@ -7,6 +7,7 @@ import "package:flutter/material.dart";
 import "../../../../../../core/constants/app_colors.dart";
 import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../../core/utils/date_time_helper.dart";
 import "../../../../../widgets/key_value_widget.dart";
 import "../../../domain/entities/view_pay_in_slip_entity.dart";
 
@@ -70,7 +71,7 @@ class ViewPayInSlipCardWidget extends StatelessWidget {
                           right: Constants.kPadding20,
                         ),
                         child: Text(
-                          viewPayInSlipEntity.pisCreationDate ?? "",
+                          viewPayInSlipEntity.pisUpdatedDate ?? "",
                           style: AppFonts.georamaRegular12.copyWith(
                             fontSize: 10,
                             // color: context.getColor(AppColor.primary_dark_grey),

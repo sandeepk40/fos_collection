@@ -27,6 +27,7 @@ void main() {
         statusColor: type.color,
         totalAmount: 50000,
         pisCreationDate: "24 May 2023",
+        pisUpdatedDate: "28 May 2023",
         placeOfDeposit: placeOfDeposit,
         reason: reason,
       ),
@@ -44,14 +45,14 @@ void main() {
             placeOfDeposit: "",
           ),
         )
-        // ..addScenario(
-        //   "View Pay In Slip In Rejected Status",
-        //   getViewPayInSlipCardWidget(
-        //     ViewPayInSlipType.rejected,
-        //     reason:
-        //         "Reason: Pay-in slip & bank acknowledgement slip amount mismatch",
-        //   ),
-        // )
+        ..addScenario(
+          "View Pay In Slip In Rejected Status",
+          getViewPayInSlipCardWidget(
+            ViewPayInSlipType.rejected,
+            reason:
+                "Reason: Pay-in slip & bank acknowledgement slip amount mismatch",
+          ),
+        )
         ..addScenario(
           "View Pay In Slip In Pending Status",
           getViewPayInSlipCardWidget(ViewPayInSlipType.pending),
@@ -61,9 +62,7 @@ void main() {
           getViewPayInSlipCardWidget(ViewPayInSlipType.completed),
         );
       await tester.pumpWidgetBuilder(builder.build(),
-          wrapper: collectionMaterialWidgetWrapper(
-          ));
-      // await Future.delayed(const Duration(seconds: 1));
+          wrapper: collectionMaterialWidgetWrapper());
       await screenMatchesGolden(tester, "view_pay_in_slip_card_widget");
     },
   );

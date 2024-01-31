@@ -24,6 +24,7 @@ class CollectionPaymentEntity extends Equatable {
   String? ifsc;
   String? bankName;
   String? branchName;
+  String? branchId;
   String? contactNumber;
   bool? isSubmit = false;
   RecordPtpEntity recordPtpEntity;
@@ -45,6 +46,7 @@ class CollectionPaymentEntity extends Equatable {
       this.ddNumber = "",
       this.bankName = "",
       this.branchName = "",
+      this.branchId = "",
       this.chequeNumber = "",
       this.calenderDate = "",
       this.ifsc = "",
@@ -67,6 +69,7 @@ class CollectionPaymentEntity extends Equatable {
         ddNumber,
         bankName,
         branchName,
+        branchId,
         chequeNumber,
         calenderDate,
         ifsc,

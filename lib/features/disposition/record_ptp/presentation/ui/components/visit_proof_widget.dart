@@ -1,7 +1,12 @@
+import "package:dls/assets/constants.dart";
+import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../../../core/components/drodown_menu_widget.dart";
+import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../../core/utils/common_utils.dart";
 import "../../../../../data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "../../../domain/entities/record_ptp_enums.dart";
 import "../../bloc/record_ptp_bloc.dart";
@@ -13,28 +18,30 @@ class VisitProofWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DropdownWidget(
-      dropdownItems: state.recordPtpEntity?.proofOfVisitEntities
-              .map((e) => e.name ?? "")
-              .toList() ??
-          [],
-      selectedItem: state.recordPtpEntity?.selectProofOfVisitEntity?.name ?? "",
-      labelText: context.dispositionAndDepositionLocalization.proofOfVisitText,
-      jsonKey: "FC_VisitTypeProof",
-      isEditable: true,
-      isRemoveFloatingOverlay: true,
-      onDropDownSelection: (String? selection) {
-        ConfigurationsDataCommonEntity? selectedValue;
-        try {
-          selectedValue = state.recordPtpEntity?.proofOfVisitEntities
-              .firstWhere((element) => element.name == selection);
-        } catch (_) {}
-        context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
-              selectField: RecordPtpFieldSelect.proofOfVisit,
-              selectProofOfVisitEntity: selectedValue,
-            ));
-      },
-      isMandatory: true,
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: Constants.kPadding20),
+      child: DropdownMenuWidget(
+          hintText:
+              context.dispositionAndDepositionLocalization.proofOfVisitText,
+          isMandatory: true,
+          selectedItem:
+              state.recordPtpEntity?.selectProofOfVisitEntity?.name ?? "",
+          errorIcon: FOSIcons.error_icon,
+          errorText: kRequiredFieldMsg,
+          dropdownItems: state.recordPtpEntity?.proofOfVisitEntities
+                  .map((e) => e.name ?? "")
+                  .toList() ??
+              [""],
+          width: CommonUtils.getDropDownWidth(context),
+          onSelected: (String value) {
+            ConfigurationsDataCommonEntity? selectedValue = state
+                .recordPtpEntity?.proofOfVisitEntities
+                .firstWhere((element) => element.name == value);
+            context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
+                  selectField: RecordPtpFieldSelect.proofOfVisit,
+                  selectProofOfVisitEntity: selectedValue,
+                ));
+          }),
     );
   }
 }

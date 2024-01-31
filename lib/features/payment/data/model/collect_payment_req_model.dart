@@ -19,7 +19,8 @@ class CollectPaymentRequestMapper {
 
   static String transactionDetailsKey =
       "transactionDetails"; // transactionType, insuranceType, amountTobeCollected
-  static String transactionTypeKey = "transactionType";
+  static String transactionTypeCodeKey = "transactionTypeCode";
+  static String transactionTypeDescKey = "transactionTypeDesc";
   static String insuranceTypeKey = "insuranceType";
   static String amountTobeCollectedKey = "amountTobeCollected";
 
@@ -38,6 +39,7 @@ class CollectPaymentRequestMapper {
   static String bankNameKey = "bankName";
   static String receiptNoKey = "receiptNo";
   static String branchNameKey = "branchName";
+  static String branchIdKey = "branchId";
   static String ddNumberKey = "ddNumber";
   static String ddDateKey = "ddDate";
   static String loanAccountTypeKey = "loanAccountType";
@@ -90,13 +92,19 @@ class CollectPaymentRequestMapper {
       collectPaymentMap[ifscCodeKey] = paymentEntity.ifsc;
       collectPaymentMap[bankNameKey] = paymentEntity.bankName;
       collectPaymentMap[branchNameKey] = paymentEntity.branchName;
+      collectPaymentMap[branchIdKey] = paymentEntity.branchId;
     }
 
     List<Map<String, dynamic>> listTransactionDetails = [];
     paymentEntity.transactionList?.forEach(
       (element) {
         Map<String, dynamic> transactionDetail = {
-          transactionTypeKey: element.name,
+          transactionTypeCodeKey: CommonUtils.getTransactionCode(
+              type: element.name ?? "",
+              accountType: paymentEntity
+                      .recordPtpEntity.allocatedAccountEntity?.accountType ??
+                  ""),
+          transactionTypeDescKey: element.name,
           insuranceTypeKey: element.insurance,
           amountTobeCollectedKey: element.value,
         };
@@ -196,7 +204,8 @@ class CollectPaymentRequestMapper {
     List<Map<String, dynamic>> listTransactionDetails = [];
     for (var element in dbModel.transactions) {
       Map<String, dynamic> transactionDetail = {
-        transactionTypeKey: element.transactionType,
+        transactionTypeCodeKey: element.transactionTypeCode,
+        transactionTypeDescKey: element.transactionTypeDesc,
         insuranceTypeKey: element.insuranceType,
         amountTobeCollectedKey: element.transactionAmount,
       };
@@ -277,7 +286,8 @@ class CollectPaymentRequestMapper {
       transactionList.add(
         CollectPaymentTransactionDB(
           ObjectId(),
-          (map[transactionTypeKey] as String?) ?? "",
+          (map[transactionTypeDescKey] as String?) ?? "",
+          (map[transactionTypeCodeKey] as int?) ?? 0,
           (map[amountTobeCollectedKey] as double?) ?? 0,
           insuranceType: map[insuranceTypeKey] as String?,
         ),

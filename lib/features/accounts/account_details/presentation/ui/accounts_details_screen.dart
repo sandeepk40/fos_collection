@@ -138,11 +138,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   void _navigateToRecordPTP(String hpaNumber) {
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
-      return BlocProvider(
-        create: (context) => RecordPtpBloc()
-          ..add(GetAllocatedAccountEvent(hpaNumber: hpaNumber)),
-        child: RecordPtpScreen(),
-      );
+      return RecordPtpPage(hpaNumber: hpaNumber);
     }));
   }
 
@@ -537,11 +533,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       case ContactActionItemType.recordPTPMOM:
         return collectionGlobalNavigatorKey.currentState
             ?.push(MaterialPageRoute(builder: (context) {
-          return BlocProvider(
-            create: (context) => RecordPtpBloc()
-              ..add(GetAllocatedAccountEvent(hpaNumber: hpaNumber)),
-            child: RecordPtpScreen(),
-          );
+          return RecordPtpPage(hpaNumber: hpaNumber ?? "");
         })).then((value) {
           context.read<AccountDetailsBloc>().add(GetAccountDetailsEvent(
               listContactNumbers: widget.listContactNumber,
@@ -552,21 +544,17 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       case ContactActionItemType.collectPayment:
         return collectionGlobalNavigatorKey.currentState
             ?.push(MaterialPageRoute(builder: (context) {
-          return BlocProvider(
-            create: (context) => RecordPtpBloc()
-              ..add(GetAllocatedAccountEvent(
-                  isCollectPaymentStatus: true, hpaNumber: hpaNumber)),
-            child: RecordPtpScreen(),
+          return RecordPtpPage(
+            hpaNumber: hpaNumber ?? "",
+            isCollectPaymentStatus: true,
           );
         }));
       case ContactActionItemType.paymentLink:
         return collectionGlobalNavigatorKey.currentState
             ?.push(MaterialPageRoute(builder: (context) {
-          return BlocProvider(
-            create: (context) => RecordPtpBloc()
-              ..add(GetAllocatedAccountEvent(
-                  isSendPaymentLinkStatus: true, hpaNumber: hpaNumber)),
-            child: RecordPtpScreen(),
+          return RecordPtpPage(
+            hpaNumber: hpaNumber ?? "",
+            isSendPaymentLinkStatus: true,
           );
         }));
       default:

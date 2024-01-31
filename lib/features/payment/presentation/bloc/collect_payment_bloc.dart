@@ -125,7 +125,7 @@ class CollectPaymentBloc
       TransactionListEvent event, Emitter<CollectPaymentDataState> emit) async {
     if (event.isAdd) {
       state.paymentEntity?.transactionList
-          ?.add(TransactionType(event.value, 0, ""));
+          ?.add(TransactionType(name: event.value, value: 0));
     }
     if (event.isDelete) {
       paymentEntity.transactionList
@@ -224,6 +224,7 @@ class CollectPaymentBloc
       isValidIfsc = true;
       paymentEntity.bankName = bankMasterDB.bankName;
       paymentEntity.branchName = bankMasterDB.bankBranch;
+      paymentEntity.branchId = bankMasterDB.bankGroup;
     } else {
       isValidIfsc = false;
     }
@@ -240,29 +241,26 @@ class CollectPaymentBloc
             kAutofin) {
       paymentEntity.transactionList = [
         TransactionType(
-            kInstallmentAmount,
-            paymentEntity
+            name: kInstallmentAmount,
+            value: paymentEntity
                     .recordPtpEntity.allocatedAccountEntity?.currentDemand ??
-                0,
-            "")
+                0),
       ];
     } else {
       if (paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType ==
           kAutofin) {
         paymentEntity.transactionList = [
           TransactionType(
-              kInstallmentAmount,
-              CommonUtils.computeTotalOverDueAmount(
-                  paymentEntity.recordPtpEntity),
-              "")
+              name: kInstallmentAmount,
+              value: CommonUtils.computeTotalOverDueAmount(
+                  paymentEntity.recordPtpEntity)),
         ];
       } else {
         paymentEntity.transactionList = [
           TransactionType(
-              kTotalOverdueAmount,
-              CommonUtils.computeTotalOverDueAmount(
-                  paymentEntity.recordPtpEntity),
-              "")
+              name: kTotalOverdueAmount,
+              value: CommonUtils.computeTotalOverDueAmount(
+                  paymentEntity.recordPtpEntity)),
         ];
       }
     }
@@ -392,7 +390,8 @@ class CollectPaymentBloc
         isDataValid = false;
         CollectionPaymentFieldError collectionPaymentFieldError =
             CollectionPaymentFieldError(
-                errorMessage: DispositionConfig.kDailyCashLimitCollectPaymentErrorMessage,
+                errorMessage:
+                    DispositionConfig.kDailyCashLimitCollectPaymentErrorMessage,
                 collectPaymentEnum: CollectPaymentEnum.totalTransactionAmount);
         listCollectionPaymentFieldError.add(collectionPaymentFieldError);
       }

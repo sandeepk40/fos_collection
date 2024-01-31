@@ -1,8 +1,10 @@
 import "package:dls/assets/constants.dart";
-import "package:dls/widgets/drop_down/drop_down_widget.dart";
+import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 
+import "../../../../../../core/components/drodown_menu_widget.dart";
+import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/utils/common_utils.dart";
 import "../../../../../data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
@@ -23,56 +25,60 @@ class RecordPtpMomFieldWidget extends StatelessWidget {
       runSpacing: Constants.kPadding8,
       children: [
         if (state.recordPtpEntity?.selectModeOfContact == kVisit) ...[
-          DropdownWidget(
-            dropdownItems: _getPersonContactDropDownValues(),
-            selectedItem:
-                state.recordPtpEntity?.selectPersonContactedEntity?.name ?? "",
-            labelText: "Person contacted",
-            jsonKey: "FC_Person_contacted",
-            isEditable: true,
-            isRemoveFloatingOverlay: true,
-            onDropDownSelection: (String? selection) {
-              ConfigurationsDataCommonEntity? selectedValue;
-              try {
-                selectedValue = state.recordPtpEntity?.personContactedEntities
-                    .firstWhere((element) => element.name == selection);
-              } catch (_) {}
-              context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
-                    selectField: RecordPtpFieldSelect.personContacted,
-                    selectPersonContactedEntity: selectedValue,
-                  ));
-            },
-            isMandatory: true,
+          Padding(
+            padding:
+                const EdgeInsets.symmetric(horizontal: Constants.kPadding20),
+            child: DropdownMenuWidget(
+                hintText: "Person contacted",
+                isMandatory: true,
+                selectedItem:
+                    state.recordPtpEntity?.selectPersonContactedEntity?.name ??
+                        "",
+                errorIcon: FOSIcons.error_icon,
+                errorText: kRequiredFieldMsg,
+                dropdownItems: _getPersonContactDropDownValues(),
+                width: CommonUtils.getDropDownWidth(context),
+                onSelected: (String value) {
+                  ConfigurationsDataCommonEntity? selectedValue = state
+                      .recordPtpEntity?.personContactedEntities
+                      .firstWhere((element) => element.name == value);
+                  context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
+                        selectField: RecordPtpFieldSelect.personContacted,
+                        selectPersonContactedEntity: selectedValue,
+                      ));
+                }),
           ),
         ],
         // DropDownSummaryWidget
-        DropdownWidget(
-          dropdownItems: _getDispositionDropDownValues(),
-          selectedItem:
-              state.recordPtpEntity?.selectDispositionEntity?.name ?? "",
-          labelText: "Disposition",
-          jsonKey: "FC_Disposition",
-          isEditable: ((state.recordPtpEntity?.selectModeOfContact == kVisit &&
-                      state.recordPtpEntity?.selectPersonContactedEntity
-                              ?.name ==
-                          kNoContact) ||
-                  (state.recordPtpEntity?.isSendPaymentLinkStatus == true) ||
-                  (state.recordPtpEntity?.isCollectPaymentStatus == true))
-              ? false
-              : true,
-          isRemoveFloatingOverlay: true,
-          onDropDownSelection: (String? selection) {
-            DispositionDataOfflineModelEntity? selectedValue;
-            try {
-              selectedValue = state.recordPtpEntity?.dispositionEntities
-                  .firstWhere((element) => element.name == selection);
-            } catch (_) {}
-            context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
-                  selectField: RecordPtpFieldSelect.disposition,
-                  selectDispositionEntity: selectedValue,
-                ));
-          },
-          isMandatory: true,
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: Constants.kPadding20),
+          child: DropdownMenuWidget(
+              hintText: "Disposition",
+              isMandatory: true,
+              enable: ((state.recordPtpEntity?.selectModeOfContact == kVisit &&
+                          state.recordPtpEntity?.selectPersonContactedEntity
+                                  ?.name ==
+                              kNoContact) ||
+                      (state.recordPtpEntity?.isSendPaymentLinkStatus ==
+                          true) ||
+                      (state.recordPtpEntity?.isCollectPaymentStatus == true))
+                  ? false
+                  : true,
+              selectedItem:
+                  state.recordPtpEntity?.selectDispositionEntity?.name ?? "",
+              errorIcon: FOSIcons.error_icon,
+              errorText: kRequiredFieldMsg,
+              dropdownItems: _getDispositionDropDownValues(),
+              width: CommonUtils.getDropDownWidth(context),
+              onSelected: (String value) {
+                DispositionDataOfflineModelEntity? selectedValue = state
+                    .recordPtpEntity?.dispositionEntities
+                    .firstWhere((element) => element.name == value);
+                context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
+                      selectField: RecordPtpFieldSelect.disposition,
+                      selectDispositionEntity: selectedValue,
+                    ));
+              }),
         ),
         if (state.recordPtpEntity?.selectDispositionEntity?.name != null &&
             state.recordPtpEntity?.selectDispositionEntity?.name !=

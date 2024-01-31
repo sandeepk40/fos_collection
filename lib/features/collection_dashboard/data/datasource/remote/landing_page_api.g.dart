@@ -32,7 +32,7 @@ class _LandingPageApi implements LandingPageApi {
     )
             .compose(
               _dio.options,
-              'bff/user/dashboarddata',
+              'account/allocateduserdata',
               queryParameters: queryParameters,
               data: _data,
             )

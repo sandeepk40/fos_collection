@@ -1,10 +1,13 @@
-import "package:dls/widgets/drop_down/drop_down_widget.dart";
+import "package:dls/assets/constants.dart";
+import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../../../../../../core/collection_enums.dart";
+import "../../../../../../core/components/drodown_menu_widget.dart";
+import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../../core/constants/app_strings.dart";
-import "../../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../../core/utils/common_utils.dart";
 import "../../../../../common/ptp_disposition_constants.dart";
 import "../../../../../data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "../../../domain/entities/record_ptp_enums.dart";
@@ -17,45 +20,47 @@ class SubDispositionWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DropdownWidget(
-      dropdownItems: _getSubDispositionList(),
-      selectedItem:
-          state.recordPtpEntity?.selectSubDispositionEntity?.name ?? "",
-      labelText: context.dispositionAndDepositionLocalization.subDispositionText,
-      jsonKey: "FC_SubDisposition",
-      isEditable: (state.recordPtpEntity?.selectDispositionEntity?.name ==
-              kSendPaymentLink)
-          ? false
-          : true,
-      isRemoveFloatingOverlay: true,
-      helperText: (state.recordPtpEntity?.selectSubDispositionEntity?.name ==
-                  kCash &&
-              (state.recordPtpEntity?.allocatedAccountEntity?.currentDemand ??
-                      0) >
-                  DispositionConfig.kDailyCashCollectionLimit)
-          ? DispositionConfig.kDailyCashLimitErrorMessage
-          : "",
-      isError: (state.recordPtpEntity?.selectSubDispositionEntity?.name ==
-                  kCash &&
-              (state.recordPtpEntity?.allocatedAccountEntity?.currentDemand ??
-                      0) >
-                  DispositionConfig.kDailyCashCollectionLimit)
-          ? true
-          : false,
-      onDropDownSelection: (String? selection) {
-        SubDispositionDataOfflineModelEntity? selectedValue;
-        try {
-          selectedValue = state.recordPtpEntity?.subDispositionEntities
-              .firstWhere((element) => element.name == selection);
-        } catch (_) {}
-        context.read<RecordPtpBloc>().add(
-              RecordPtpFieldChangeEvent(
-                selectField: RecordPtpFieldSelect.subDisposition,
-                selectSubDispositionEntity: selectedValue,
-              ),
-            );
-      },
-      isMandatory: true,
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: Constants.kPadding20),
+      child: DropdownMenuWidget(
+          hintText: "Sub-Disposition",
+          isMandatory: true,
+          enable: (state.recordPtpEntity?.selectDispositionEntity?.name ==
+                  kSendPaymentLink)
+              ? false
+              : true,
+          selectedItem:
+              state.recordPtpEntity?.selectSubDispositionEntity?.name ?? "",
+          errorIcon: FOSIcons.error_icon,
+          hasError: (state.recordPtpEntity?.selectSubDispositionEntity?.name ==
+                      kCash &&
+                  (state.recordPtpEntity?.allocatedAccountEntity
+                              ?.currentDemand ??
+                          0) >
+                      DispositionConfig.kDailyCashCollectionLimit)
+              ? true
+              : false,
+          errorText: (state.recordPtpEntity?.selectSubDispositionEntity?.name ==
+                      kCash &&
+                  (state.recordPtpEntity?.allocatedAccountEntity
+                              ?.currentDemand ??
+                          0) >
+                      DispositionConfig.kDailyCashCollectionLimit)
+              ? DispositionConfig.kDailyCashLimitErrorMessage
+              : kRequiredFieldMsg,
+          dropdownItems: _getSubDispositionList(),
+          width: CommonUtils.getDropDownWidth(context),
+          onSelected: (String value) {
+            SubDispositionDataOfflineModelEntity? selectedValue = state
+                .recordPtpEntity?.subDispositionEntities
+                .firstWhere((element) => element.name == value);
+            context.read<RecordPtpBloc>().add(
+                  RecordPtpFieldChangeEvent(
+                    selectField: RecordPtpFieldSelect.subDisposition,
+                    selectSubDispositionEntity: selectedValue,
+                  ),
+                );
+          }),
     );
   }
 

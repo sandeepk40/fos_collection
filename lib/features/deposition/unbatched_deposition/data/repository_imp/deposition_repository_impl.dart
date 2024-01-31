@@ -54,7 +54,9 @@ class DepositionRepositoryImpl extends DepositionUnBatchedPaymentRepository {
                       customerName: e.customerName,
                       receiptAmount: e.receiptAmount,
                       accountType: e.accountType,
-                      receiptDate: e.receiptDate))
+                      receiptDate: e.receiptDate,
+                      errorReportedDate: e.errorReportedDate,
+                      hasError: e.hasError))
                   .toList(),
               totalAmount: depositionListData?.totalCashAmount,
               totalReceipts: depositionListData?.totalCashReceipts)
@@ -70,7 +72,9 @@ class DepositionRepositoryImpl extends DepositionUnBatchedPaymentRepository {
                         customerName: e.customerName,
                         receiptAmount: e.receiptAmount,
                         accountType: e.accountType,
-                        receiptDate: e.receiptDate),
+                        receiptDate: e.receiptDate,
+                        errorReportedDate: e.errorReportedDate,
+                        hasError: e.hasError),
                   )
                   .toList(),
               totalAmount: depositionListData?.totalDDAmount,
@@ -81,14 +85,15 @@ class DepositionRepositoryImpl extends DepositionUnBatchedPaymentRepository {
               paymentTypeList: depositionListData?.chequeList
                   ?.map(
                     (e) => ReceiptDataEntity(
-                      receiptNo: e.receiptNo,
-                      branch: e.branch,
-                      hpaNo: e.hpaNo,
-                      customerName: e.customerName,
-                      receiptAmount: e.receiptAmount,
-                      receiptDate: e.receiptDate,
-                      accountType: e.accountType,
-                    ),
+                        receiptNo: e.receiptNo,
+                        branch: e.branch,
+                        hpaNo: e.hpaNo,
+                        customerName: e.customerName,
+                        receiptAmount: e.receiptAmount,
+                        receiptDate: e.receiptDate,
+                        accountType: e.accountType,
+                        errorReportedDate: e.errorReportedDate,
+                        hasError: e.hasError),
                   )
                   .toList(),
               totalAmount: depositionListData?.totalChequeAmount,

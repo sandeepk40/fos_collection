@@ -37,6 +37,7 @@ class CollectionDashboard {
   Map<String, num?>? performance;
   @JsonKey(name: "myTasks", defaultValue: {})
   Map<String, num?>? myTasks;
+  @JsonKey(name:"collectionSummary")
   CollectionSummary? collectionSummary;
 
   CollectionDashboard({

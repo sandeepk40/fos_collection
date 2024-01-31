@@ -10,13 +10,16 @@ import "../../../../domain/entities/collection_summary_entity.dart";
 class CollectionToggleButtonWidget extends StatefulWidget {
   final CollectionSummaryType selected;
   final List<CollectionSummaryType> items;
+  final Function(CollectionSummaryType selected) onDataReady;
 
   final Function(CollectionSummaryType type)? onToggleSelectionCallback;
+
   CollectionToggleButtonWidget({
     super.key,
     required this.items,
     CollectionSummaryType? initial,
     this.onToggleSelectionCallback,
+    required this.onDataReady,
   }) : selected = initial ?? CollectionSummaryType.ftd;
 
   @override
@@ -32,6 +35,7 @@ class _CollectionToggleButtonWidgetState
   void initState() {
     super.initState();
     selected = widget.selected;
+    widget.onDataReady(selected);
   }
 
   @override

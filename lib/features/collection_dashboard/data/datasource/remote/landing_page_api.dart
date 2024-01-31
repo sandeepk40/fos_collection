@@ -9,6 +9,6 @@ part "landing_page_api.g.dart";
 abstract class LandingPageApi {
   factory LandingPageApi(Dio dio) = _LandingPageApi;
 
-  @GET("bff/user/dashboarddata")
+  @GET("account/allocateduserdata")
   Future<LandingPageResponseModel> fetchLandingPageDetails();
 }

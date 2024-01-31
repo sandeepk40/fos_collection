@@ -1,6 +1,6 @@
 import "dart:io";
-
 import "package:dls/assets/constants.dart";
+import "../../../../../core/constants/app_strings.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_colors.dart";
@@ -12,16 +12,16 @@ import "../../../../../core/components/bottom_navigation_bar.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/section_container.dart";
 import "../../../../../core/constants/app_constants.dart";
-import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
-import "../../../../../core/extensions/context_extensions.dart";
-import "../../../../../core/utils/user_restrictions_dialog_helper.dart";
 import "../../../../deposition/unbatched_deposition/presentation/bloc/deposition_bloc.dart";
 import "../../../../deposition/unbatched_deposition/presentation/ui/unbatched_deposition_screen.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../hpa_search/presentation/bloc/hpa_search_bloc.dart";
 import "../../../../hpa_search/presentation/ui/hpa_search_screen.dart";
 import "../../bloc/collection_dashboard_bloc.dart";
+import "../../../../../core/extensions/context_extensions.dart";
+import "../../../../../core/utils/user_restrictions_dialog_helper.dart";
+
 import "home_screen.dart";
 
 class CollectionBottomNavigationView extends StatefulWidget {
@@ -51,26 +51,16 @@ class _CollectionBottomNavigationViewState
   void initState() {
     super.initState();
     context.read<CollectionDashboardBloc>().add(TabChangeEvent(tabIndex: 0));
+    context.read<CollectionDashboardBloc>().add(StartAccountSyncEvent());
+
     _tabController = TabController(
         length: 5, vsync: this, initialIndex: _currentPageNotifier.value);
-    context.read<CollectionDashboardBloc>().add(StartAccountSyncEvent());
   }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     _getBottomListItems(context);
-  }
-
-  String getToastMessage(
-      {required CollectionDashboardToastMessage message,
-      required BuildContext context}) {
-    switch (message) {
-      case CollectionDashboardToastMessage.uploadPartialSuccess:
-        return context.collectionCommonLocalization.failureText;
-      case CollectionDashboardToastMessage.uploadFailure:
-        return context.collectionCommonLocalization.failureText;
-    }
   }
 
   @override
@@ -114,9 +104,16 @@ class _CollectionBottomNavigationViewState
                 children: [
                   SectionContainer(
                     navigatorKey: homeNavigatorKey,
-                    childWidget: HomeScreen(onToggleButtonTapped: (value) {
-                      widget.onCollectionToggleCallback(value);
-                    }),
+                    childWidget: MultiBlocProvider(
+                      providers: [
+                        BlocProvider.value(
+                            value: BlocProvider.of<CollectionDashboardBloc>(
+                                context))
+                      ],
+                      child: HomeScreen(onToggleButtonTapped: (value) {
+                        widget.onCollectionToggleCallback(value);
+                      }),
+                    ),
                   ),
                   SectionContainer(
                     navigatorKey: dispositionNavigatorKey,
@@ -159,6 +156,13 @@ class _CollectionBottomNavigationViewState
                           selectedIndex: _currentPageNotifier.value,
                           onTapped: (index) {
                             context.read<CollectionDashboardBloc>().add(TabChangeEvent(tabIndex: index));
+
+                            if (index == 0) {
+                              context
+                                  .read<CollectionDashboardBloc>()
+                                  .add(FetchNotificationEvent());
+                            }
+
                             if (isOffline != null &&
                                 !isOffline! &&
                                 index == 3) {
@@ -280,6 +284,17 @@ class _CollectionBottomNavigationViewState
           label: context.collectionCommonLocalization.moreBottomBarText,
         )
       ];
+    }
+  }
+
+  String getToastMessage(
+      {required CollectionDashboardToastMessage message,
+      required BuildContext context}) {
+    switch (message) {
+      case CollectionDashboardToastMessage.uploadPartialSuccess:
+        return context.collectionCommonLocalization.failureText;
+      case CollectionDashboardToastMessage.uploadFailure:
+        return context.collectionCommonLocalization.failureText;
     }
   }
 

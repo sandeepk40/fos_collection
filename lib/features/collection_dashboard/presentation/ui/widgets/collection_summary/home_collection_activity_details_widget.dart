@@ -9,6 +9,7 @@ import "home_collection_activity_details_item.dart";
 
 class HomeCollectionActivityDetailsWidget extends StatelessWidget {
   final List<CollectionSummaryActivity> myCollectionSummaryWidgetList;
+
   HomeCollectionActivityDetailsWidget(
       {super.key, required this.myCollectionSummaryWidgetList});
 
@@ -31,14 +32,14 @@ class HomeCollectionActivityDetailsWidget extends StatelessWidget {
           ),
         ),
         ListView.builder(
+          physics: NeverScrollableScrollPhysics(),
           padding: EdgeInsets.zero,
           shrinkWrap: true,
           itemBuilder: (context, index) {
+            final item = myCollectionSummaryWidgetList[index];
             return HomeCollectionActivityDetailsItem(
-              title: mapToSubTitle(
-                  context, myCollectionSummaryWidgetList[index].type),
-              count:
-                  "${myCollectionSummaryWidgetList[index].value} ${myCollectionSummaryWidgetList[index].unit}",
+              title: mapToSubTitle(context, item.type),
+              count: "${item.value} ${item.unit}",
             );
           },
           itemCount: myCollectionSummaryWidgetList.length,

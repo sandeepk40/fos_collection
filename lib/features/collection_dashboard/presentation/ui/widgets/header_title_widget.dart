@@ -17,7 +17,7 @@ class HeaderTitleWidget extends StatelessWidget {
         Icon(
           iconData,
           color: context.getColor(AppColor.primary_black),
-          size: Constants.kSize14,
+          size: Constants.kSize16,
         ),
         Expanded(
           child: Padding(

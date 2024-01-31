@@ -31,14 +31,14 @@ class SubDispositionWidget extends StatelessWidget {
       helperText: (state.recordPtpEntity?.selectSubDispositionEntity?.name ==
                   kCash &&
               (state.recordPtpEntity?.allocatedAccountEntity?.currentDemand ??
-                      0) >=
+                      0) >
                   DispositionConfig.kDailyCashCollectionLimit)
           ? DispositionConfig.kDailyCashLimitErrorMessage
           : "",
       isError: (state.recordPtpEntity?.selectSubDispositionEntity?.name ==
                   kCash &&
               (state.recordPtpEntity?.allocatedAccountEntity?.currentDemand ??
-                      0) >=
+                      0) >
                   DispositionConfig.kDailyCashCollectionLimit)
           ? true
           : false,

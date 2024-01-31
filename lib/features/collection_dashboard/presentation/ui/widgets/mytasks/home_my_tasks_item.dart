@@ -8,6 +8,7 @@ class HomeMyTasksItem extends StatelessWidget {
   Color tileColor;
   String title;
   String subTitle;
+
   HomeMyTasksItem(
       {super.key,
       required this.constraints,
@@ -23,50 +24,45 @@ class HomeMyTasksItem extends StatelessWidget {
         borderRadius: BorderRadius.circular(Constants.kSize8),
       ),
       child: SizedBox(
-        width: ((constraints.maxWidth - Constants.kSize30) / 3.5),
+        width: ((constraints.maxWidth - Constants.kSize30) / 4),
         child: Card(
             clipBehavior: Clip.antiAliasWithSaveLayer,
             elevation: 1,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(Constants.kSize4),
+              borderRadius: BorderRadius.circular(Constants.kSize8),
             ),
             color: context.getColor(AppColor.primary_white),
             margin: EdgeInsets.only(bottom: Constants.kSize5),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(
-                      left: Constants.kSize6,
-                      right: Constants.kSize6,
-                      top: Constants.kSize8),
-                  child: Text(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                  horizontal: Constants.kSize6, vertical: Constants.kSize8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
                     title,
                     style: TextStyle(
                         fontSize: Constants.kSize14,
                         fontWeight: FontWeight.w700,
                         color: context.getColor(AppColor.primary_dark_grey)),
                   ),
-                ),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.only(
-                        left: Constants.kSize6,
-                        right: Constants.kSize6,
-                        bottom: Constants.kSize8,
-                        top: Constants.kSize5),
-                    child: Text(
-                      subTitle,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                          fontSize: Constants.kSize14,
-                          fontWeight: FontWeight.w400,
-                          color: context.getColor(AppColor.primary_dark_grey)),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: Constants.kSize2),
+                      child: Text(
+                        subTitle,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                            fontSize: Constants.kSize12,
+                            fontWeight: FontWeight.w400,
+                            color: context.getColor(AppColor.primary_dark_grey)),
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             )),
       ),
     );

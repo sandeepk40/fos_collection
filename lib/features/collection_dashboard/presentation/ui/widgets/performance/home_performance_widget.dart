@@ -16,47 +16,51 @@ class HomePerformanceWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      clipBehavior: Clip.antiAliasWithSaveLayer,
-      elevation: 1,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(Constants.kSize10),
-      ),
-      color: context.getColor(AppColor.primary_white),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-            vertical: Constants.kPadding12, horizontal: Constants.kPadding20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            HeaderTitleWidget(
-              iconData: FOSIcons.increase_arrow_graph,
-              title: context.collectionCommonLocalization.performance,
-            ),
-            Padding(
-              padding: const EdgeInsets.only(top: Constants.kPadding12),
-              child: GridView.builder(
-                itemCount: performanceMetricList.length,
-                // Replaced by actual list
-                shrinkWrap: true,
-                primary: false,
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  childAspectRatio: 5,
-                  crossAxisCount: 2,
-                  mainAxisSpacing: Constants.kSize6,
-                  crossAxisSpacing: Constants.kSize6,
-                ),
-                itemBuilder: (BuildContext context, int index) {
-                  final listItem = performanceMetricList[index];
-                  return HomePerformanceItem(
-                    title:
-                        "${listItem.value.toStringAsFixed(2)}${listItem.unit}",
-                    subTitle: mapToSubTitle(context, listItem.type),
-                  );
-                },
+    return Padding(
+      padding: const EdgeInsets.only(
+          bottom: Constants.kSize12),
+      child: Card(
+        clipBehavior: Clip.antiAliasWithSaveLayer,
+        elevation: 4,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(Constants.kSize10),
+        ),
+        color: context.getColor(AppColor.primary_white),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+              vertical: Constants.kPadding12, horizontal: Constants.kPadding20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              HeaderTitleWidget(
+                iconData: FOSIcons.increase_arrow_graph,
+                title: context.collectionCommonLocalization.performance,
               ),
-            ),
-          ],
+              Padding(
+                padding: const EdgeInsets.only(top: Constants.kPadding12),
+                child: GridView.builder(
+                  itemCount: performanceMetricList.length,
+                  // Replaced by actual list
+                  shrinkWrap: true,
+                  primary: false,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    childAspectRatio: 5,
+                    crossAxisCount: 2,
+                    mainAxisSpacing: Constants.kSize6,
+                    crossAxisSpacing: Constants.kSize6,
+                  ),
+                  itemBuilder: (BuildContext context, int index) {
+                    final listItem = performanceMetricList[index];
+                    return HomePerformanceItem(
+                      title:
+                          "${listItem.value.toStringAsFixed(2)}${listItem.unit}",
+                      subTitle: mapToSubTitle(context, listItem.type),
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

@@ -233,10 +233,14 @@ void main() {
         HelpDeskLoadedState(
             status: HelpDeskCreateTicketStatus.loading,
             state_key: ValueKey(helpdeskBloc.count + 1),
+            isShowLoader: true,
+            isReset: false,
             data: expected),
         HelpDeskLoadedState(
             status: HelpDeskCreateTicketStatus.failure,
             state_key: ValueKey(helpdeskBloc.count + 2),
+            isShowLoader: false,
+            isReset: false,
             data: expected),
       ];
       expectLater(helpdeskBloc.stream, emitsInOrder(expectedStates));

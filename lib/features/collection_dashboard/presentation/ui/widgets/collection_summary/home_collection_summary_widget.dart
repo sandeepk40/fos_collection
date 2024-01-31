@@ -13,6 +13,7 @@ import "home_collection_summary_item.dart";
 
 class HomeCollectionSummaryWidget extends StatefulWidget {
   final List<CollectionSummaryEntity> myCollectionSummary;
+
   HomeCollectionSummaryWidget({required this.myCollectionSummary});
 
   @override
@@ -44,7 +45,7 @@ class _HomeCollectionSummaryWidgetState
             children: [
               Container(
                 padding: const EdgeInsets.only(
-                    top: Constants.kSize8, bottom: Constants.kSize12),
+                    top: Constants.kPadding24, bottom: Constants.kSize12),
                 child: HeaderTitleWidget(
                   iconData: FOSIcons.collection_summary,
                   title: context.collectionCommonLocalization.collectionSummary,
@@ -52,13 +53,13 @@ class _HomeCollectionSummaryWidgetState
               ),
               Card(
                 clipBehavior: Clip.antiAliasWithSaveLayer,
-                elevation: 1,
+                elevation: 3,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(Constants.kSize10),
                 ),
                 color: context.getColor(AppColor.primary_white),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Row(
@@ -84,29 +85,32 @@ class _HomeCollectionSummaryWidgetState
                       ],
                     ),
                     Container(
-                      height: MediaQuery.of(context).size.height * 0.07,
+                      height: MediaQuery.of(context).size.height * 0.065,
                       margin: EdgeInsets.only(
-                          left: Constants.kSize12,
-                          top: Constants.kSize8,
-                          right: Constants.kSize12),
-                      child: ListView.builder(
-                        shrinkWrap: true,
-                        itemCount: collectionSummaryEntity
-                                ?.collectionSummaryMetrics.length ??
-                            0,
-                        scrollDirection: Axis.horizontal,
-                        itemBuilder: (context, index) {
-                          return HomeCollectionSummaryItem(
-                            title:
-                                "${collectionSummaryEntity?.collectionSummaryMetrics[index].value} ${collectionSummaryEntity?.collectionSummaryMetrics[index].unit}",
-                            subTitle: mapToSubTitle(
-                                context,
-                                collectionSummaryEntity
-                                        ?.collectionSummaryMetrics[index]
-                                        .type ??
-                                    CollectionSummaryMetricsType.undefined),
-                          );
-                        },
+                          left: Constants.kSize12, right: Constants.kSize12),
+                      child: LayoutBuilder(
+                        builder: (p0, constraints) => SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Container(
+                            constraints:
+                                BoxConstraints(maxWidth: constraints.maxWidth),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                              children: collectionSummaryEntity
+                                      ?.collectionSummaryMetrics
+                                      .map((e) {
+                                    return Expanded(
+                                      child: HomeCollectionSummaryItem(
+                                        title: "${e.value} ${e.unit}",
+                                        subTitle:
+                                            mapToSubTitle(context, e.type),
+                                      ),
+                                    );
+                                  }).toList() ??
+                                  [],
+                            ),
+                          ),
+                        ),
                       ),
                     ),
                     const Divider(

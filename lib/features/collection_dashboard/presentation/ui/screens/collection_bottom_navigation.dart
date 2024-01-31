@@ -43,6 +43,7 @@ class _CollectionBottomNavigationViewState
   late double screenSizeWidth;
   late bool? isOffline;
   int previousTabIndex = 0;
+  int tabIndexOnChanged = 0;
   final GlobalKey<ScaffoldState> _key = GlobalKey<ScaffoldState>();
   PersistentBottomSheetController? sheetController;
   List<BottomNavigationBarItem> bottomList = <BottomNavigationBarItem>[];
@@ -87,11 +88,14 @@ class _CollectionBottomNavigationViewState
           UserRestrictionsDialogHelper.showPopupForMoreScreen(
               context, context.collectionCommonLocalization.noLogFound, "");
         }
-        if (state.tabIndex == 4) {
+        if (state.tabIndex == 4 && tabIndexOnChanged != 4) {
           showMoreUtilities(isOffline: isOffline);
-        } else {
-          sheetController?.close();
+        }else{
+          if(state.tabIndex != 4){
+            sheetController?.close();
+          }
         }
+        tabIndexOnChanged = state.tabIndex;
       },
       builder: (context, state) {
         return Stack(
@@ -169,8 +173,10 @@ class _CollectionBottomNavigationViewState
                               return;
                             }
 
-                            previousTabIndex = _currentPageNotifier.value;
-                            _currentPageNotifier.value = index;
+                            if (index != _currentPageNotifier.value) {
+                              previousTabIndex =_currentPageNotifier.value;
+                              _currentPageNotifier.value = index;
+                            }
                             _tabController.animateTo(index);
                           },
                         ),
@@ -330,6 +336,7 @@ class _CollectionBottomNavigationViewState
     ];
     return UtilitiesWidget(
       onClose: () {
+        tabIndexOnChanged = previousTabIndex;
         _currentPageNotifier.value = previousTabIndex;
         Navigator.pop(context);
         _tabController.animateTo(previousTabIndex);

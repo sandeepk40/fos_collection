@@ -38,7 +38,7 @@ class ViewPayInSlipActions {
               ),
             child: PISDetailsScreen(
                 viewPayInSlipEntity: state.viewPayInSlips[index],
-                isHaveRejectedPIS:
+                isRejectedPIS:
                     (state.pisTypeCount[ViewPayInSlipType.rejected] ?? 0) > 0),
           );
         },

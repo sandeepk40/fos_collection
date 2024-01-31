@@ -70,7 +70,7 @@ void main() {
           child: PISDetailsScreen(
             viewPayInSlipEntity: viewPayInSlipDataEntity,
             actions: mockActions,
-            isHaveRejectedPIS: false,
+            isRejectedPIS: false,
           )),
     );
     await tester.pumpWidget(widget);
@@ -102,7 +102,7 @@ void main() {
           child: PISDetailsScreen(
             viewPayInSlipEntity: viewPayInSlipDataEntity,
             actions: mockActions,
-            isHaveRejectedPIS: false,
+            isRejectedPIS: false,
           )),
     );
 
@@ -141,7 +141,7 @@ void main() {
           child: PISDetailsScreen(
             viewPayInSlipEntity: viewPayInSlipDataEntity,
             actions: mockActions,
-            isHaveRejectedPIS: false,
+            isRejectedPIS: false,
           )),
     );
 
@@ -180,7 +180,7 @@ void main() {
           child: PISDetailsScreen(
             viewPayInSlipEntity: viewPayInSlipDataEntity,
             actions: mockActions,
-            isHaveRejectedPIS: false,
+            isRejectedPIS: false,
           )),
     );
     await tester.pumpWidget(widget);

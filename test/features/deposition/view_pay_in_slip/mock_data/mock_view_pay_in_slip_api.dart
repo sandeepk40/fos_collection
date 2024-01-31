@@ -17,7 +17,8 @@ final viewPayInListSuccessResponse = json.decode('''{
         "payInSlipNo": "10000576320240117135757",
         "status": "CREATED",
         "totalAmount": 50000,
-        "pisCreationDate": "24 May 2023",
+        "pisCreationDate": "2024-01-04",
+        "pisUpdatedDate": "2024-01-07",
         "placeOfDeposit": "",
         "reason": ""
       },
@@ -25,7 +26,8 @@ final viewPayInListSuccessResponse = json.decode('''{
         "payInSlipNo": "76738889423937600",
         "status": "PENDING",
         "totalAmount": 75000,
-        "pisCreationDate": "24 May 2023",
+        "pisCreationDate": "2024-03-24",
+        "pisUpdatedDate": "2024-04-01",
         "placeOfDeposit": "HDFC - CA - 002323223",
         "reason": "Pay-in slip & bank acknowledgement slip amount mismatch"
       },
@@ -33,7 +35,8 @@ final viewPayInListSuccessResponse = json.decode('''{
         "payInSlipNo": "10000576320240104080433",
         "status": "REJECTED",
         "totalAmount": 5000,
-        "pisCreationDate": "25 June 2023",
+        "pisCreationDate": "2023-01-04",
+        "pisUpdatedDate": "2023-01-07",
         "placeOfDeposit": "HDFC - CA - 002323232",
         "reason": "Pay-in slip & bank acknowledgement slip amount mismatch"
       },
@@ -41,11 +44,11 @@ final viewPayInListSuccessResponse = json.decode('''{
         "payInSlipNo": "76738889423938654",
         "status": "PENDING",
         "totalAmount": 99000,
-        "pisCreationDate": "5 January 2023",
+        "pisCreationDate": "2023-01-05",
+        "pisUpdatedDate": "2023-01-15",
         "placeOfDeposit": "UCO - CA - 002323243",
         "reason": ""
       }
-      
     ]
   }
 }''');
@@ -58,7 +61,8 @@ final viewPayInListFailureResponse =
         "payInSlipNo": "76738889423937877",
         "status": "COMPLETED",
         "totalAmount": 88000,
-        "pisCreationDate": "10 September 2023",
+        "pisCreationDate": "2023-04-05",
+        "pisUpdatedDate": "2023-04-10",
         "placeOfDeposit": "KOTAK - CA - 002323223",
         "reason": ""
       },

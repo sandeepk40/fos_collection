@@ -39,7 +39,8 @@ void main() {
         payInSlipNo: "75628889423937490",
         status: "Created",
         totalAmount: 75000,
-        pisCreationDate: "24 May 2023",
+        pisCreationDate: "2023-04-01",
+        pisUpdatedDate: "2023-04-05",
         placeOfDeposit: "HDFC - CA - 002323223",
         reason: "Pay-in slip & bank acknowledgement slip amount mismatch",
       );

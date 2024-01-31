@@ -29,14 +29,14 @@ class HomeMyTasksWidget extends StatelessWidget {
               ),
             ),
             SizedBox(
-              height: Constants.kSize80,
+              height: Constants.kSize88,
               child: ListView.builder(
                 scrollDirection: Axis.horizontal,
                 itemCount: myTasksEntityList.length,
                 itemBuilder: (context, index) {
                   return HomeMyTasksItem(
                     title:
-                        "${myTasksEntityList[index].value} ${myTasksEntityList[index].unit}",
+                        "${myTasksEntityList[index].unit}${myTasksEntityList[index].value} ",
                     subTitle:
                         mapToSubTitle(context, myTasksEntityList[index].type),
                     constraints: constraints,

@@ -21,6 +21,7 @@ class MapperMyTaskEntity {
           return (value.type == MyTaskType.casesToday ||
                   value.type == MyTaskType.cashTobeDepositied ||
                   value.type == MyTaskType.ffContracts ||
+                  value.type == MyTaskType.is30Plus6MOBContracts ||
                   value.type == MyTaskType.is3PlusBrokenPTP)
               ? true
               : false;
@@ -28,6 +29,7 @@ class MapperMyTaskEntity {
           return (value.type == MyTaskType.casesToday ||
                   value.type == MyTaskType.cashTobeDepositied ||
                   value.type == MyTaskType.ffContracts ||
+                  value.type == MyTaskType.is30Plus6MOBContracts ||
                   value.type == MyTaskType.is3PlusBrokenPTP)
               ? true
               : false;
@@ -35,6 +37,7 @@ class MapperMyTaskEntity {
           return (value.type == MyTaskType.casesToday ||
                   value.type == MyTaskType.cashTobeDepositied ||
                   value.type == MyTaskType.ageing1FF ||
+                  value.type == MyTaskType.ageing3FF ||
                   value.type == MyTaskType.is3PlusBrokenPTP)
               ? true
               : false;
@@ -42,7 +45,7 @@ class MapperMyTaskEntity {
           return (value.type == MyTaskType.casesToday ||
                   value.type == MyTaskType.cashTobeDepositied ||
                   value.type == MyTaskType.ffContracts ||
-                  value.type == MyTaskType.is3PlusBrokenPTP ||
+                  value.type == MyTaskType.is30Plus6MOBContracts ||
                   value.type == MyTaskType.stage3Contracts ||
                   value.type == MyTaskType.is3PlusBrokenPTP)
               ? true
@@ -52,7 +55,7 @@ class MapperMyTaskEntity {
           return (value.type == MyTaskType.casesToday ||
                   value.type == MyTaskType.cashTobeDepositied ||
                   value.type == MyTaskType.ffContracts ||
-                  value.type == MyTaskType.is3PlusBrokenPTP ||
+                  value.type == MyTaskType.is30Plus6MOBContracts ||
                   value.type == MyTaskType.lastPlusCurrentMonthUnpaid ||
                   value.type == MyTaskType.is3PlusBrokenPTP)
               ? true

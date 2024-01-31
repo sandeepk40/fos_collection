@@ -28,8 +28,9 @@ class MapperHomeScreenEntity {
     final collectionSummaryList = mapperCollectionSummaryEntity.transform(
         item: collectionDashboard.collectionSummary!);
     return HomeScreenEntity(
-        xoxodayIncentive:
-            collectionDashboard.incentiveThisMonth?.xoxodayIncentive,
+        xoxodayIncentive: "₹${collectionDashboard
+            .incentiveThisMonth?.xoxodayIncentive
+            ?.toStringAsFixed(0).toString()}",
         xoxodayUrl: collectionDashboard.incentiveThisMonth?.xoxodayUrl,
         performanceMetricList:
             mapperPerformanceMetricEntity.filterBasedOnUserType(

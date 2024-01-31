@@ -69,7 +69,7 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
       var notificationDBList = notificationsDbDataSource.fetchReceivedNotifications(nDaysBeforeDate);
       return Result.success(_userNotificationList(notificationDBList));
     } else {
-     return fetchNotifications();
+     return await fetchNotifications();
     }
   }
 

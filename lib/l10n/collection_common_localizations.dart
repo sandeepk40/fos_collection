@@ -372,6 +372,30 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'Please enable automatic date and time to continue using the app'**
   String get pleaseEnableAutomaticDateAndTimeText;
+
+  /// No description provided for @debugSuccessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log information uploaded successfully'**
+  String get debugSuccessTitle;
+
+  /// No description provided for @debugSuccessSubTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue will be resolved shortly'**
+  String get debugSuccessSubTitle;
+
+  /// No description provided for @noLogFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No debug log is found !'**
+  String get noLogFound;
+
+  /// No description provided for @uploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading...'**
+  String get uploading;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

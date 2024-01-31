@@ -9,6 +9,7 @@ import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accoun
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../notifications/presentation/ui/notification_listing_screen.dart";
+import "../../bloc/collection_dashboard_bloc.dart";
 import "home_screen_search.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
@@ -78,19 +79,23 @@ class _HomeScreenViewState extends State<HomeScreenView> {
           key: const ValueKey("k_home_screen_app_bar"),
           hasSearchIcon: true,
           onSearchIconClick: () {
+            context.read<HomeScreenBloc>().add(HomeSearchIconTapEvent());
             collectionGlobalNavigatorKey.currentState
-                ?.push(MaterialPageRoute(builder: (context) {
-              return BlocProvider(
-                  create: (context) =>
-                      HomeScreenBloc()..add(HomeSearchIconTapEvent()),
-                  child: HomeScreenSearch());
+                ?.push(MaterialPageRoute(builder: (bContext) {
+              return MultiBlocProvider(providers: [
+                BlocProvider.value(
+                    value: BlocProvider.of<CollectionDashboardBloc>(context)),
+                BlocProvider.value(
+                    value: BlocProvider.of<HomeScreenBloc>(context)),
+              ], child: HomeScreenSearch());
             }));
           },
           onlineVisibility: true,
           isOnline: state.isNetworkStatus,
-          userLoggedInName:_getUserFullName(loggedInUserName, state.userInfoEntity?.name ),
+          userLoggedInName:
+              _getUserFullName(loggedInUserName, state.userInfoEntity?.name),
           hasBellIcon: true,
-          notificationCount: state.notificationCount??0,
+          notificationCount: state.notificationCount ?? 0,
           toggleVisibility:
               state.userInfoEntity?.userRole != UserRole.collections,
           selectedToggle: [false, true],
@@ -164,10 +169,18 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                   onPressedTile: (index) {
                     if (index == 0) {
                       collectionGlobalNavigatorKey.currentState
-                          ?.push(MaterialPageRoute(builder: (context) {
-                        return AllocatedAccountsPage(
-                            allocatedAccountsActions:
-                                AllocatedAccountsActions());
+                          ?.push(MaterialPageRoute(builder: (bContext) {
+                        return MultiBlocProvider(
+                            providers: [
+                              BlocProvider.value(
+                                  value:
+                                      BlocProvider.of<CollectionDashboardBloc>(
+                                          context)),
+                            ],
+                            child: AllocatedAccountsPage(
+                                allocatedAccountsActions:
+                                    AllocatedAccountsActions(),
+                                isNavigatedFromHome: true));
                       }));
                     }
                   },
@@ -184,7 +197,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
 }
 
 String _getUserFullName(String? fullName, String? userProfileName) {
-  if(userProfileName != null && userProfileName.isNotEmpty) {
+  if (userProfileName != null && userProfileName.isNotEmpty) {
     return userProfileName;
   } else {
     return fullName ?? "";
@@ -228,7 +241,8 @@ class HomePerformanceHeader extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      context.collectionCommonLocalization.collectionDashboardText,
+                      context
+                          .collectionCommonLocalization.collectionDashboardText,
                       style: TextStyle(
                           fontSize: 14,
                           color: AppColors.primaryWhite,

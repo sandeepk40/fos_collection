@@ -1,5 +1,6 @@
 import "dart:convert";
 
+import "package:database/collection/undeposited_payments/undeposited_payments_db_source_impl.dart";
 import "package:database/master/master_database_connector.dart";
 import "package:database/master/tables/bank_master.dart";
 import "package:flutter/material.dart";
@@ -13,6 +14,7 @@ import "package:fos_collection/features/deposition/bank_branch_deposition/domain
 import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/bloc/bank_branch_deposition_bloc.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/ui/bank_branch_deposition_actions.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
+import "package:fos_collection/features/disposition/record_ptp/data/datasource/remote/undeposited_payments_api.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:geolocator/geolocator.dart";
 import "package:mocktail/mocktail.dart";
@@ -122,6 +124,12 @@ class MockMasterDatabaseConnector extends Mock
   }
 }
 
+class MockUnDepositedPaymentsApi extends Mock
+    implements UnDepositedPaymentsApi {}
+
+class MockUnDepositedPaymentsDbDataSource extends Mock
+    implements UnDepositedPaymentsDbDataSource {}
+
 final position = Position(
     longitude: -122.406417,
     latitude: 37.785834,
@@ -175,6 +183,4 @@ class MockSystemStatusManagerNoData extends Mock
     // TODO: implement requestAllRestrictions
     return Future.value();
   }
-
-
 }

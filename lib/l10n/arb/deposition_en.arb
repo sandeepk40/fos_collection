@@ -113,5 +113,15 @@
   "confirmAccountNumberText":"Confirm account number",
   "chequeDateText":"Cheque date",
   "ddDateText":"DD date",
-  "paymentReceiptGeneratedAndMOMRecordedSuccessfully":"Payment receipt generated and MOM recorded successfully"
+  "paymentReceiptGeneratedAndMOMRecordedSuccessfully":"Payment receipt generated and MOM recorded successfully",
+  "cashText":"Cash",
+  "ddText":"DD",
+  "chequeText":"Cheque",
+  "receiptsWithErrorText":"Receipts with error",
+  "reportedOnText":"Reported on",
+  "sampel": "Un Batched Screen"
+  "rejectedPISErrorTitle":"Please resolve rejected receipts to proceed",
+  "rejectedPISErrorMessage": "Fresh deposition is not allowed until you rectify the rejected Pay-in slips.",
+  "rectifyNow": "Rectify Now",
+  "pleaseComeOnlineMsg":"Please come online to perform deposition."
 }

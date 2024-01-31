@@ -32,6 +32,7 @@ import "components/account_details_accordions_widget.dart";
 import "components/address_list_bottom_sheet.dart";
 import "components/customer_details_widget.dart";
 import "components/wrong_single_contact_widget.dart";
+import "package:flutter_blue_plus/flutter_blue_plus.dart";
 
 class AccountDetailsScreen extends StatelessWidget {
   final String hpaNumber;
@@ -82,18 +83,30 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   late ScrollController _scrollController;
   TimerService? timerService;
   late FlutterBluetoothVt97PrinterPlugin _flutterBluetoothVt97PrinterPlugin;
+  List<BluetoothDevice> devices = [];
 
+  Future<void> startScanning() async {
+    await FlutterBluePlus.bondedDevices.then((value) {
+      value.forEach((element) {
+        setState(() {
+          if (element.name.startsWith('97')) {
+            _flutterBluetoothVt97PrinterPlugin
+                .openDeviceConnection(element.id.toString())
+                .then((value) {
+              var snackBar = SnackBar(content: Text(" result $value"));
+              ScaffoldMessenger.of(context).showSnackBar(snackBar);
+            });
+          }
+        });
+      });
+    });
+        }
   @override
   void initState() {
     super.initState();
     try {
       _flutterBluetoothVt97PrinterPlugin = FlutterBluetoothVt97PrinterPlugin();
-      _flutterBluetoothVt97PrinterPlugin
-          .openDeviceConnection("5C:B6:CC:86:DF:26")
-          .then((value) {
-        var snackBar = SnackBar(content: Text(" result $value"));
-        ScaffoldMessenger.of(context).showSnackBar(snackBar);
-      });
+      startScanning();
     } catch (e) {
       debugPrint(e.toString());
     }
@@ -128,11 +141,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   void _navigateToRecordPTP(String hpaNumber) {
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
-      return BlocProvider(
-        create: (context) => RecordPtpBloc()
-          ..add(GetAllocatedAccountEvent(hpaNumber: hpaNumber)),
-        child: RecordPtpScreen(),
-      );
+      return RecordPtpPage(hpaNumber: hpaNumber);
     }));
   }
 
@@ -583,11 +592,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       case ContactActionItemType.recordPTPMOM:
         return collectionGlobalNavigatorKey.currentState
             ?.push(MaterialPageRoute(builder: (context) {
-          return BlocProvider(
-            create: (context) => RecordPtpBloc()
-              ..add(GetAllocatedAccountEvent(hpaNumber: hpaNumber)),
-            child: RecordPtpScreen(),
-          );
+          return RecordPtpPage(hpaNumber: hpaNumber ?? "");
         })).then((value) {
           context.read<AccountDetailsBloc>().add(GetAccountDetailsEvent(
               listContactNumbers: widget.listContactNumber,
@@ -598,21 +603,17 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       case ContactActionItemType.collectPayment:
         return collectionGlobalNavigatorKey.currentState
             ?.push(MaterialPageRoute(builder: (context) {
-          return BlocProvider(
-            create: (context) => RecordPtpBloc()
-              ..add(GetAllocatedAccountEvent(
-                  isCollectPaymentStatus: true, hpaNumber: hpaNumber)),
-            child: RecordPtpScreen(),
+          return RecordPtpPage(
+            hpaNumber: hpaNumber ?? "",
+            isCollectPaymentStatus: true,
           );
         }));
       case ContactActionItemType.paymentLink:
         return collectionGlobalNavigatorKey.currentState
             ?.push(MaterialPageRoute(builder: (context) {
-          return BlocProvider(
-            create: (context) => RecordPtpBloc()
-              ..add(GetAllocatedAccountEvent(
-                  isSendPaymentLinkStatus: true, hpaNumber: hpaNumber)),
-            child: RecordPtpScreen(),
+          return RecordPtpPage(
+            hpaNumber: hpaNumber ?? "",
+            isSendPaymentLinkStatus: true,
           );
         }));
       default:

@@ -148,7 +148,7 @@ class MediaUploadOutboundSyncEventImpl implements MediaUploadOutboundSyncEvent {
           return Result.success(uploadMediaResponseModel);
         case APIStatus.failure:
           if (responseModel.status?.toLowerCase() == NetworkConstants.error) {
-            await commonServiceRepository.sendErrorApiDetails(
+            await commonServiceRepository.saveErrorApiDetailsIntoDB(
                 requestBody: requestBody,
                 response: httpResponse.response,
                 page: ApiPageConstants.recordPtpPage);

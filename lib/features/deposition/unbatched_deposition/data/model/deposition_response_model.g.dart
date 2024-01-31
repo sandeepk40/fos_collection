@@ -72,6 +72,8 @@ ReceiptData _$ReceiptDataFromJson(Map<String, dynamic> json) => ReceiptData(
       customerName: json['customerName'] as String? ?? '',
       accountType: json['accountType'] as String? ?? '',
       branch: json['branch'] as String? ?? '',
+      hasError: json['hasError'] as bool? ?? false,
+      errorReportedDate: json['errorReportedDate'] as String? ?? '',
     );
 
 Map<String, dynamic> _$ReceiptDataToJson(ReceiptData instance) =>
@@ -83,4 +85,6 @@ Map<String, dynamic> _$ReceiptDataToJson(ReceiptData instance) =>
       'customerName': instance.customerName,
       'accountType': instance.accountType,
       'branch': instance.branch,
+      'errorReportedDate': instance.errorReportedDate,
+      'hasError': instance.hasError,
     };

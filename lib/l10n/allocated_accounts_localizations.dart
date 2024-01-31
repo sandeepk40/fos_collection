@@ -1285,6 +1285,36 @@ abstract class AllocatedAccountLocalizations {
   /// **'BD Date'**
   String get bdDateText;
 
+  /// No description provided for @lastVisitAddressTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Last visit address'**
+  String get lastVisitAddressTitle;
+
+  /// No description provided for @lastReceiptGeneratedAddressTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Last receipt generation address'**
+  String get lastReceiptGeneratedAddressTitle;
+
+  /// No description provided for @viewOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'View on map'**
+  String get viewOnMap;
+
+  /// No description provided for @noNavigationAppTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Navigation App not found'**
+  String get noNavigationAppTitle;
+
+  /// No description provided for @noNavigationAppMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Please install any navigation application to proceed further.'**
+  String get noNavigationAppMessage;
+
   /// No description provided for @selectAddress.
   ///
   /// In en, this message translates to:

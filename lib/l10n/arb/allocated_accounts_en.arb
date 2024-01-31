@@ -198,7 +198,11 @@
   "printReceiptText":"Print receipt",
   "resendReceiptText":"Resend receipt",
   "bdDateText": "BD Date",
+  "lastVisitAddressTitle": "Last visit address",
+  "lastReceiptGeneratedAddressTitle": "Last receipt generation address",
+  "viewOnMap": "View on map",
+  "noNavigationAppTitle": "Navigation App not found",
+  "noNavigationAppMessage": "Please install any navigation application to proceed further."
   "selectAddress": "Select Address",
   "navigate": "Navigate"
-
 }

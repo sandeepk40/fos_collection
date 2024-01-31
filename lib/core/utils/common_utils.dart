@@ -46,8 +46,8 @@ class CommonUtils {
         return ViewPayInSlipType.all;
       case kCreated:
         return ViewPayInSlipType.created;
-      // case kRejected:
-      //   return ViewPayInSlipType.rejected;
+      case kRejected:
+        return ViewPayInSlipType.rejected;
       case kPending:
         return ViewPayInSlipType.pending;
       case kCompleted:
@@ -128,7 +128,6 @@ class CommonUtils {
   static String getFileExtension(String fileName) {
     return "${fileName.split('.').last}";
   }
-
 
   static PTPMoMFields getPtpMomFieldNames(String name) {
     switch (name) {
@@ -448,6 +447,10 @@ class CommonUtils {
 
   static double convertAmount(String amount) {
     return (double.parse(amount.substring(2).replaceAll(",", "")));
+  }
+
+  static double roundValue(double value) {
+    return value.roundToDouble();
   }
 
   static double computeTotalOverDueAmount(RecordPtpEntity? recordPtpEntity) {

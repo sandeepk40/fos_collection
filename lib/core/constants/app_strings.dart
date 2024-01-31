@@ -26,7 +26,7 @@ const String kPaymentHistoryLabel = "Payment History";
 const String kLocationHistoryLabel = "Location History";
 const String kBureauHistoryLabel = "Bureau History";
 //TODO: Remove this string from bloc and repository_impl
- const String kFailedText = "Something went wrong !...";
+const String kFailedText = "Something went wrong !...";
 const String kStar = " *";
 const String kTime = "Time";
 const String kChooseAddress = "Choose Address";
@@ -314,6 +314,10 @@ const String noInternetConnection = "No Internet Connection";
 const String kPtpFailure = "PTP Failure.";
 const String kPtpSubmitFailureMessage =
     "Disposition could not be registered successfully. Please retry after some time or contact helpdesk.";
+const String kRaiseTicketSubmitFailureMessage =
+    "Raise ticket could not be registered successfully. Please retry after some time or contact helpdesk.";
+const String kRaiseTicketSubmitSuccessMessage =
+    "Your ticket has been raised successfully";
 const String kPtpRecordedSuccessfully = "PTP recorded successfully.";
 const String kConfigCollectionsDataStorageFailure =
     "Config CollectionsData Storage Failure";
@@ -454,7 +458,14 @@ const String kSubHead =
     "First Floor,Sri Das Foundation Building S 20/51 -5 & Sb 20/52-4 , CANTT, MALL RTT MALL ROAD, Above Ubi Bank, VARANASI M ";
 const String kDuplicateAccount = " DUPLICATE - ACCOUNT";
 const String kReceiptRegular = "RECEIPT (Regular)";
-const String kQrCodeUrl = "https://do_qr_uat.mahindrafs.com:8081/UI/ValidateQR.aspx?Flag=RT&QRCode=<key>";
+const String kQrCodeUrl =
+    "https://do_qr_uat.mahindrafs.com:8081/UI/ValidateQR.aspx?Flag=RT&QRCode=<key>";
 const String kSetting = "Setting";
 const String kCallStarted = "STARTED";
 const String kCallCompleted = "COMPLETED";
+
+const String kLastVisitAddressTitle = "Last visit address";
+const String kLastReceiptGeneratedAddressTitle = "Last receipt generation address";
+const String kViewOnMap = "View on map";
+const String kNoNavigationAppTitle = "Navigation App not found";
+const String kNoNavigationAppMessage = "Please install any navigation application to proceed further.";

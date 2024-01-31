@@ -5,6 +5,8 @@ import "package:fos_collection/features/deposition/bank_branch_deposition/presen
 import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:mocktail/mocktail.dart";
 
+import "../../../../disposition/record_ptp/presentation/bloc/record_ptp_mom_bloc_test.dart";
+
 class MockSystemStatusManager extends Mock implements SystemStatusManagerImpl {}
 
 class MockBankBranchDepositionRepository extends Mock
@@ -14,13 +16,16 @@ void main() {
   late BankBranchDepositionBloc bankBranchDepositionBloc;
   late MockSystemStatusManager mockSystemStatusManager;
   late MockBankBranchDepositionRepository mockBankBranchDepositionRepository;
+  late MockUnDepositedPaymentsRepository mockUnDepositedPaymentsRepository;
 
   setUp(() => {
         mockSystemStatusManager = MockSystemStatusManager(),
         mockBankBranchDepositionRepository =
             MockBankBranchDepositionRepository(),
+        mockUnDepositedPaymentsRepository = MockUnDepositedPaymentsRepository(),
         bankBranchDepositionBloc = BankBranchDepositionBloc(
             bankBranchDepositionRepository: mockBankBranchDepositionRepository,
+            unDepositedPaymentsRepository: mockUnDepositedPaymentsRepository,
             systemStatusManagerImp: mockSystemStatusManager)
       });
 

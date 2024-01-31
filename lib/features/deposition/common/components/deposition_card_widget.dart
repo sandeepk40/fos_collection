@@ -5,6 +5,7 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/utils/common_utils.dart";
+import "../../../../core/utils/date_time_helper.dart";
 import "../../unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
 
 class DepositionCardWidget extends StatelessWidget {
@@ -96,7 +97,7 @@ class DepositionCardWidget extends StatelessWidget {
                       Padding(
                         padding: const EdgeInsets.only(top: Constants.kSize2),
                         child: Text(
-                          "${receiptDataEntity?.receiptDate}",
+                          "${DateTimeHelper.changeDateFormatPaymentHistory(receiptDataEntity?.receiptDate??"")}",
                           style: Theme.of(context)
                               .textTheme
                               .bodySmall!

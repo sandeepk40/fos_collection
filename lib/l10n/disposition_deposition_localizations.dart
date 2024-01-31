@@ -780,6 +780,60 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'Payment receipt generated and MOM recorded successfully'**
   String get paymentReceiptGeneratedAndMOMRecordedSuccessfully;
+
+  /// No description provided for @cashText.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get cashText;
+
+  /// No description provided for @ddText.
+  ///
+  /// In en, this message translates to:
+  /// **'DD'**
+  String get ddText;
+
+  /// No description provided for @chequeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheque'**
+  String get chequeText;
+
+  /// No description provided for @receiptsWithErrorText.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipts with error'**
+  String get receiptsWithErrorText;
+
+  /// No description provided for @reportedOnText.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported on'**
+  String get reportedOnText;
+
+  /// No description provided for @rejectedPISErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Please resolve rejected receipts to proceed'**
+  String get rejectedPISErrorTitle;
+
+  /// No description provided for @rejectedPISErrorMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Fresh deposition is not allowed until you rectify the rejected Pay-in slips.'**
+  String get rejectedPISErrorMessage;
+
+  /// No description provided for @rectifyNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Rectify Now'**
+  String get rectifyNow;
+
+  /// No description provided for @pleaseComeOnlineMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Please come online to perform deposition.'**
+  String get pleaseComeOnlineMsg;
 }
 
 class _DispositionAndDepositionLocalizationsDelegate extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {

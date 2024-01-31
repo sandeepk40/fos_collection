@@ -224,6 +224,7 @@ class CollectPaymentBloc
       isValidIfsc = true;
       paymentEntity.bankName = bankMasterDB.bankName;
       paymentEntity.branchName = bankMasterDB.bankBranch;
+      paymentEntity.branchId = bankMasterDB.bankGroup;
     } else {
       isValidIfsc = false;
     }
@@ -241,6 +242,7 @@ class CollectPaymentBloc
       paymentEntity.transactionList = [
         TransactionType(
             kInstallmentAmount,
+            "",
             paymentEntity
                     .recordPtpEntity.allocatedAccountEntity?.currentDemand ??
                 0,

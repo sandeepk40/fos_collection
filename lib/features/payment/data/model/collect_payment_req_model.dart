@@ -20,6 +20,7 @@ class CollectPaymentRequestMapper {
   static String transactionDetailsKey =
       "transactionDetails"; // transactionType, insuranceType, amountTobeCollected
   static String transactionTypeKey = "transactionType";
+  static String transactionTypeDescKey = "transactionTypeDesc";
   static String insuranceTypeKey = "insuranceType";
   static String amountTobeCollectedKey = "amountTobeCollected";
 
@@ -38,6 +39,7 @@ class CollectPaymentRequestMapper {
   static String bankNameKey = "bankName";
   static String receiptNoKey = "receiptNo";
   static String branchNameKey = "branchName";
+  static String branchIdKey = "branchId";
   static String ddNumberKey = "ddNumber";
   static String ddDateKey = "ddDate";
   static String loanAccountTypeKey = "loanAccountType";
@@ -90,13 +92,15 @@ class CollectPaymentRequestMapper {
       collectPaymentMap[ifscCodeKey] = paymentEntity.ifsc;
       collectPaymentMap[bankNameKey] = paymentEntity.bankName;
       collectPaymentMap[branchNameKey] = paymentEntity.branchName;
+      collectPaymentMap[branchIdKey] = paymentEntity.branchName;
     }
 
     List<Map<String, dynamic>> listTransactionDetails = [];
     paymentEntity.transactionList?.forEach(
       (element) {
         Map<String, dynamic> transactionDetail = {
-          transactionTypeKey: element.name,
+          transactionTypeKey: element.type,
+          transactionTypeDescKey: element.name,
           insuranceTypeKey: element.insurance,
           amountTobeCollectedKey: element.value,
         };
@@ -278,6 +282,7 @@ class CollectPaymentRequestMapper {
         CollectPaymentTransactionDB(
           ObjectId(),
           (map[transactionTypeKey] as String?) ?? "",
+          (map[transactionTypeDescKey] as String?) ?? "",
           (map[amountTobeCollectedKey] as double?) ?? 0,
           insuranceType: map[insuranceTypeKey] as String?,
         ),

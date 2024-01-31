@@ -4,6 +4,8 @@ import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/extensions/enum_extensions.dart";
 import "package:fos_collection/core/utils/common_utils.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/allocated_accounts_constants.dart";
+import "package:fos_collection/features/collection_dashboard/domain/entities/home_screen_entity.dart";
+import "package:fos_collection/features/collection_dashboard/domain/repository/dashboard_repository.dart";
 import "package:fos_collection/features/collection_dashboard/presentation/bloc/home/home_screen_bloc.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_request_entity.dart";
@@ -27,22 +29,27 @@ class MockNetworkConnectivityInfo extends Mock
 class MockNotificationRepository extends Mock
     implements NotificationsRepository {}
 
+class MockDashboardRepository extends Mock implements DashboardRepository {}
+
 late MockAllocatedAccountsRepository mockAllocatedAccountsRepository;
 late MockUserInfoRepository mockUserInfoRepository;
 late HomeScreenBloc homeScreenBloc;
 late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
 late MockNotificationRepository mockNotificationRepository;
+late MockDashboardRepository mockDashboardRepository;
 
 void init() {
   mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
   mockUserInfoRepository = MockUserInfoRepository();
   mockAllocatedAccountsRepository = MockAllocatedAccountsRepository();
   mockNotificationRepository = MockNotificationRepository();
+  mockDashboardRepository = MockDashboardRepository();
   homeScreenBloc = HomeScreenBloc(
       networkConnectivityInfo: mockNetworkConnectivityInfo,
       accountListingRepo: mockAllocatedAccountsRepository,
       userInfoRepository: mockUserInfoRepository,
-      notificationsRepo: mockNotificationRepository);
+      notificationsRepo: mockNotificationRepository,
+      dashboardRepository: mockDashboardRepository);
 }
 
 void main() {
@@ -89,9 +96,10 @@ void main() {
     test("emits HomeScreenLoadedState when HomeSearchIconTapEvent is added",
         () async {
       // Act
-          when(() => mockNetworkConnectivityInfo.isConnected())
-              .thenAnswer((_) => Future.value(true));
-          when(() => mockNotificationRepository.getUnReadNotificationCount()).thenAnswer((_) => Future.value(2));
+      when(() => mockNetworkConnectivityInfo.isConnected())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockNotificationRepository.getUnReadNotificationCount())
+          .thenAnswer((_) => Future.value(2));
 
       homeScreenBloc.add(HomeSearchIconTapEvent());
       final expectedStates = [
@@ -104,9 +112,10 @@ void main() {
         "emits AllocatedAccountsLoadedState when GetLandingCollectionsEvent is added",
         () async {
       // Arrange
-          when(() => mockNetworkConnectivityInfo.isConnected())
-              .thenAnswer((_) => Future.value(true));
-          when(() => mockNotificationRepository.getUnReadNotificationCount()).thenAnswer((_) => Future.value(2));
+      when(() => mockNetworkConnectivityInfo.isConnected())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockNotificationRepository.getUnReadNotificationCount())
+          .thenAnswer((_) => Future.value(2));
 
       when(() => mockUserInfoRepository.getUserInfo()).thenAnswer(
         (_) => Future.value(UserInfoEntity(
@@ -116,14 +125,27 @@ void main() {
             emailId: userInfoEntity.emailId,
             mobileNo: userInfoEntity.mobileNo,
             empCode: userInfoEntity.empCode,
-            userRole: userInfoEntity.userRole)),
+            userRole: userInfoEntity.userRole,
+            userType: userInfoEntity.userType)),
+      );
+      when(() => mockDashboardRepository.fetchDashboardDetails(UserType.blm))
+          .thenAnswer(
+        (_) => Future.value(Success(HomeScreenEntity(
+            myCollectionSummary: [],
+            myTasksList: [],
+            performanceMetricList: [],
+            xoxodayIncentive: "",
+            xoxodayUrl: ""))),
       );
 
       // Act
       homeScreenBloc.add(GetLandingCollectionsEvent());
       await untilCalled(() => mockUserInfoRepository.getUserInfo());
+      await untilCalled(
+          () => mockDashboardRepository.fetchDashboardDetails(UserType.blm));
       // Assert
       verify(() => mockUserInfoRepository.getUserInfo());
+      verify(() => mockDashboardRepository.fetchDashboardDetails(UserType.blm));
     });
   });
 
@@ -131,9 +153,10 @@ void main() {
       "emits HomeScreenLoadedState when SearchScreenSearchIconTapEvent is added",
       () async {
     // Arrang
-        when(() => mockNetworkConnectivityInfo.isConnected())
-            .thenAnswer((_) => Future.value(true));
-        when(() => mockNotificationRepository.getUnReadNotificationCount()).thenAnswer((_) => Future.value(2));
+    when(() => mockNetworkConnectivityInfo.isConnected())
+        .thenAnswer((_) => Future.value(true));
+    when(() => mockNotificationRepository.getUnReadNotificationCount())
+        .thenAnswer((_) => Future.value(2));
 
     when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
         .thenAnswer(
@@ -154,9 +177,10 @@ void main() {
       "emits AllocatedAccountsLoadedState with Allocated Accounts List Empty when GetAllocatedAccountsEvent is added",
       () async {
     // Arrange
-        when(() => mockNetworkConnectivityInfo.isConnected())
-            .thenAnswer((_) => Future.value(true));
-        when(() => mockNotificationRepository.getUnReadNotificationCount()).thenAnswer((_) => Future.value(2));
+    when(() => mockNetworkConnectivityInfo.isConnected())
+        .thenAnswer((_) => Future.value(true));
+    when(() => mockNotificationRepository.getUnReadNotificationCount())
+        .thenAnswer((_) => Future.value(2));
 
     List<AllocatedAccountEntity> allocatedAccounts = [];
     when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
@@ -178,11 +202,11 @@ void main() {
   });
 
   test("Emit Error States Verify when OnSearchIconTapEvent is added", () async {
-
     when(() => mockNetworkConnectivityInfo.isConnected())
         .thenAnswer((_) => Future.value(true));
 
-    when(() => mockNotificationRepository.getUnReadNotificationCount()).thenAnswer((_) => Future.value(2));
+    when(() => mockNotificationRepository.getUnReadNotificationCount())
+        .thenAnswer((_) => Future.value(2));
 
     when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
         .thenAnswer((_) => Future.value(

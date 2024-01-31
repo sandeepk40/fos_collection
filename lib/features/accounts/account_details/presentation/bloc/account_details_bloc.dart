@@ -1,4 +1,5 @@
 import "dart:async";
+import "dart:io";
 import "package:bloc/bloc.dart";
 import "package:database/collection/user/user_info_data_db_source_impl.dart";
 import "package:dls/assets/app_asset.dart";
@@ -15,7 +16,6 @@ import "../../../../common/account/data/datasource/local/allocated_accounts_db_d
 import "../../../../common/account/data/datasource/remote/allocated_account_api.dart";
 import "../../../../common/account/data/datasource/remote/call_status_api.dart";
 import "../../../../common/account/data/datasource/remote/online_call_api.dart";
-import "../../../../common/account/data/model/online_call_model/online_call_response_model.dart";
 import "../../../../common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "../../../../common/account/data/repository_imp/call_status_repository_impl.dart";
 import "../../../../common/account/data/repository_imp/online_call_repository_impl.dart";
@@ -43,7 +43,6 @@ import "../../domain/entities/account_details_entity.dart";
 import "../../domain/entities/borrower_details_entity.dart";
 import "../../domain/entities/payment_history_entity.dart";
 import "../../domain/repositories/account_details_repository.dart";
-import "package:meta/meta.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../domain/repositories/payment_history_repository.dart";
@@ -130,6 +129,8 @@ class AccountDetailsBloc
     on<noContactDetailsPresent>(_noContactDetailsPresent);
     on<OnlineCallStatusEvent>(_onCallStatusMethod);
     on<ResendReceiptEvent>(_resendReceipt);
+    on<ContactApplicationClickEvent>(_selectApplicationForContact);
+    on<LaunchContactApplicationClickEvent>(launchContactApplication);
     on<GetLatLongEvent>(_getLatLong);
   }
 
@@ -466,7 +467,7 @@ class AccountDetailsBloc
   }
 
   Future<PaymentReceiptEntity> onPrintReceipt(
-      FlutterBluetoothVt97PrinterPlugin _flutterBluetoothVt97PrinterPlugin,
+      FlutterBluetoothVt97PrinterPlugin flutterBluetoothVt97PrinterPlugin,
       PaymentHistoryEntity paymentHistoryEntity,
       PaymentHistoryItemEntity paymentHistoryItemEntity) async {
     UserInfoEntity userInfoEntity = await userInfoRepository.getUserInfo();
@@ -497,5 +498,103 @@ class AccountDetailsBloc
           status: AccountDetailStatus.latLongFailure,
           errorMessage: result.errorMessage));
     }
+  }
+
+  FutureOr<void> _selectApplicationForContact(
+      ContactApplicationClickEvent event,
+      Emitter<AccountDetailsDataState> emit) async {
+    refineMobileNumberFromContactNumberEntityModel();
+    int numberOfContactNumber = _checkNumberOfMobileContacts();
+
+    if (numberOfContactNumber == 0) {
+      handleNoContactNumberError(emit, event.contactActionItemType);
+    } else if (numberOfContactNumber == 1 &&
+        filterContactNumberListEntity.first.isContactNumberValid == true) {
+      emit(state.copyWith(
+          status: AccountDetailStatus.launchApplicationForContact,
+          contactNumberListEntity: contactNumberListEntity,
+          actionType: event.contactActionItemType));
+    } else if (numberOfContactNumber >= 1) {
+      emit(state.copyWith(
+          status: AccountDetailStatus.showBottomSheet,
+          actionType: event.contactActionItemType,
+          contactNumberListEntity: filterContactNumberListEntity));
+    }
+
+    emit(state.copyWith(
+      status: AccountDetailStatus.accountDetailsSuccess,
+    ));
+  }
+
+  FutureOr<void> handleNoContactNumberError(
+      emit, ContactActionItemType? contactActionItemType) {
+    emit(state.copyWith(
+        errorMessage: noContactDetailFound,
+        status: AccountDetailStatus.noMobileNumberFound,
+        actionType: contactActionItemType));
+    emit(state.copyWith(
+      status: AccountDetailStatus.accountDetailsSuccess,
+    ));
+  }
+
+  FutureOr<void> launchContactApplication(
+      LaunchContactApplicationClickEvent event,
+      Emitter<AccountDetailsDataState> emit) async {
+    final appLink = Platform.isAndroid
+        ? "https://play.google.com/store/apps/details?id=com.whatsapp"
+        : "https://apps.apple.com/us/app/whatsapp-messenger/id310633997";
+
+    if (Platform.isAndroid) {
+      if (event.contactActionItemType == ContactActionItemType.whatsApp) {
+        String androidWhatsAppLink =
+            "https://api.whatsapp.com/send?phone=${event.contactNumberEntity?.phoneNumber}=${Uri.parse("Hii")}";
+        bool isAppInstalledOnAndroid =
+            await canLaunchUrl(Uri.parse(androidWhatsAppLink));
+        if (isAppInstalledOnAndroid) {
+          await launchUrl(Uri.parse(androidWhatsAppLink));
+        } else {
+          await launchUrl(Uri.parse(appLink));
+        }
+      } else if (event.contactActionItemType == ContactActionItemType.sms) {
+        await launchUrl(
+            Uri.parse("sms:${event.contactNumberEntity?.phoneNumber}?body="));
+      }
+    } else {
+      if (event.contactActionItemType == ContactActionItemType.whatsApp) {
+        String iosWhatsAppLink =
+            "https://wa.me/${event.contactNumberEntity?.phoneNumber}/?text=${Uri.parse("Hi")}";
+        bool isAppInstalledOnIos =
+            await canLaunchUrl(Uri.parse(iosWhatsAppLink));
+        if (isAppInstalledOnIos) {
+          await launchUrl(Uri.parse(iosWhatsAppLink));
+        } else {
+          await launchUrl(Uri.parse(appLink));
+        }
+      } else if (event.contactActionItemType == ContactActionItemType.sms) {
+        await launchUrl(
+            Uri.parse("sms:${event.contactNumberEntity?.phoneNumber}&body="));
+      }
+    }
+  }
+
+  void refineMobileNumberFromContactNumberEntityModel() {
+    filterContactNumberListEntity.clear();
+    filterContactNumberListEntity.addAll(contactNumberListEntity);
+
+    filterContactNumberListEntity.retainWhere((element) =>
+        (element.phoneNumber?.isNotEmpty ?? false) ||
+        (element.isMobileNo == false));
+  }
+
+  int _checkNumberOfMobileContacts() {
+    int mobileContactCount = 0;
+    if (filterContactNumberListEntity.isNotEmpty) {
+      for (var list in filterContactNumberListEntity) {
+        if (list.phoneNumber?.isNotEmpty == true || list.isMobileNo == true) {
+          mobileContactCount++;
+        }
+      }
+    }
+    return mobileContactCount;
   }
 }

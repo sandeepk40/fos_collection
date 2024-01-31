@@ -32,6 +32,16 @@ class OnlineCallClickEvent extends AccountDetailsEvent {
   const OnlineCallClickEvent({required this.customerNumber});
 }
 
+class LaunchContactApplicationClickEvent extends AccountDetailsEvent {
+  final int? selectedContactNumberIndex;
+  final ContactActionItemType? contactActionItemType;
+  final ContactNumberEntity? contactNumberEntity;
+  const LaunchContactApplicationClickEvent(
+      {this.selectedContactNumberIndex,
+      this.contactActionItemType,
+      this.contactNumberEntity});
+}
+
 class noContactDetailsPresent extends AccountDetailsEvent {
   const noContactDetailsPresent();
 }
@@ -49,6 +59,11 @@ class AccountAccordionExpandEvent extends AccountDetailsEvent {
 
 class GetSOAPdfEvent extends AccountDetailsEvent {
   const GetSOAPdfEvent();
+}
+
+class ContactApplicationClickEvent extends AccountDetailsEvent {
+  final ContactActionItemType? contactActionItemType;
+  const ContactApplicationClickEvent({required this.contactActionItemType});
 }
 
 class OnlineCallStatusEvent extends AccountDetailsEvent {

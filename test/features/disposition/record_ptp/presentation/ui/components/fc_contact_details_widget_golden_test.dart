@@ -1,7 +1,9 @@
 import "package:dls/theme/app_theme.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
-import 'package:fos_collection/core/entity/contact_number_entity.dart';
+import "package:fos_collection/core/collection_enums.dart";
+import "package:fos_collection/core/entity/contact_number_entity.dart";
+import "package:fos_collection/features/common/components/contact_numbers_widget.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/fc_contact_details_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
@@ -20,6 +22,7 @@ void main() {
       width: 300.0,
       height: 100.0,
       child: FcContactDetailsWidget(
+        contactActionItemType: ContactActionItemType.sms,
         contactEntity: contactEntity,
         itemIndex: 0,
       ),

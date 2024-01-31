@@ -23,6 +23,7 @@ import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/timer_service.dart";
+import "../../../../common/components/contact_number_list_widget.dart";
 import "../../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
@@ -36,6 +37,7 @@ import "../../../../../core/utils/PrinterUtils.dart";
 import "components/account_details_accordions_widget.dart";
 import "components/address_list_bottom_sheet.dart";
 import "components/customer_details_widget.dart";
+import "components/no_contact_number_found_bottomsheet.dart";
 import "components/wrong_single_contact_widget.dart";
 import "package:flutter_blue_plus/flutter_blue_plus.dart";
 
@@ -333,6 +335,16 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       Navigator.pop(context);
                       _resendReceiptDialogPopup(state.accountDetailsAlert);
                     } else if (state.status ==
+                        AccountDetailStatus.launchApplicationForContact) {
+                      context.read<AccountDetailsBloc>().add(
+                          LaunchContactApplicationClickEvent(
+                              contactNumberEntity:
+                                  state.contactNumberListEntity.first,
+                              contactActionItemType: state.actionType));
+                    } else if (state.status ==
+                        AccountDetailStatus.noMobileNumberFound) {
+                      noContactNumberBottomSheet(context, state.actionType);
+                    } else if (state.status ==
                         AccountDetailStatus.latLongLoading) {
                       _showCallInProgress(
                           context.allocatedAccountLocalization.loadingText);
@@ -409,10 +421,21 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                       break;
                                     }
                                   case ContactActionItemType.whatsApp:
-                                    // TODO: Handle this case.
+                                    {
+                                      context.read<AccountDetailsBloc>().add(
+                                          ContactApplicationClickEvent(
+                                              contactActionItemType:
+                                                  actionType));
+                                    }
                                     break;
                                   case ContactActionItemType.sms:
-                                    // TODO: Handle this case.
+                                    {
+                                      context.read<AccountDetailsBloc>().add(
+                                          ContactApplicationClickEvent(
+                                              contactActionItemType:
+                                                  actionType));
+                                    }
+
                                     break;
                                   case ContactActionItemType.location:
                                     performActionOnClick(
@@ -603,6 +626,50 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     }
   }
 
+  void noContactNumberBottomSheet(
+      BuildContext buildContext, ContactActionItemType? contactActionItemType) {
+    showModalBottomSheet<void>(
+      isDismissible: false,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(Constants.kSize12),
+        ),
+      ),
+      context: context,
+      builder: (BuildContext context) {
+        return NoContactBottomsheet(
+            contactActionItemType:
+                contactActionItemType ?? ContactActionItemType.whatsApp);
+      },
+    );
+  }
+
+  void listOfContactNumberBottomSheet(
+      BuildContext buildContext,
+      List<ContactNumberEntity>? contactNumberListEntity,
+      ContactActionItemType? contactActionItemType) {
+    showModalBottomSheet(
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(15), topRight: Radius.circular(15)),
+      ),
+      context: buildContext,
+      builder: (context) {
+        return ContactNumberListWidget(
+            contactActionItemType: contactActionItemType,
+            listContactEntity: contactNumberListEntity,
+            onTapContactItem: (contactNumberEntity, index) {
+              buildContext.read<AccountDetailsBloc>().add(
+                  LaunchContactApplicationClickEvent(
+                      selectedContactNumberIndex: index,
+                      contactNumberEntity: contactNumberEntity,
+                      contactActionItemType: contactActionItemType));
+            });
+      },
+    );
+  }
+
   Future<dynamic>? performActionOnClick(ContactActionItemType? actionItemType,
       BuildContext buildContext, String? hpaNumber,
       {List<ContactNumberEntity>? listContactNumberEntity,
@@ -610,7 +677,13 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       bool? isOffline}) {
     switch (actionItemType) {
       case ContactActionItemType.sms:
+        listOfContactNumberBottomSheet(
+            buildContext, listContactNumberEntity, actionItemType);
+        break;
       case ContactActionItemType.whatsApp:
+        listOfContactNumberBottomSheet(
+            buildContext, listContactNumberEntity, actionItemType);
+        break;
       case ContactActionItemType.call:
         _showContactListBottomSheet(buildContext, listContactNumberEntity);
         break;

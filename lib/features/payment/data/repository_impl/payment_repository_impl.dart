@@ -1,5 +1,7 @@
+import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
 import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
+import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:database/master/master_database_connector.dart";
 import "package:database/master/master_database_connector_impl.dart";
 import "package:database/master/tables/bank_master.dart";
@@ -32,6 +34,7 @@ class PaymentRepositoryImpl extends PaymentRepository {
   late PTPMOMMasterDataRepository masterDataRepository;
   late OutboundSyncEventDBSource _dataSource;
   late FileHandler _fileHandler;
+  late AllocatedAccountSyncDBSource _accountSyncDb;
 
   PaymentRepositoryImpl({
     required this.networkInfo,
@@ -41,6 +44,7 @@ class PaymentRepositoryImpl extends PaymentRepository {
     PTPMOMMasterDataRepository? masterDataRepository,
     OutboundSyncEventDBSource? dataSource,
     FileHandler? fileHandler,
+    AllocatedAccountSyncDBSource? accountSyncDb,
   }) {
     _recordPtpApi = recordPtpApi ?? RecordPtpApi(CollectionNetworkClient().dio);
     _paymentApi = paymentApi ?? CollectPaymentApi(DioHelper.getDioClient());
@@ -54,6 +58,8 @@ class PaymentRepositoryImpl extends PaymentRepository {
     _dataSource = dataSource ??
         OutboundSyncEventDBSourceImpl(buildNumber: databaseSchemaVersion);
     _fileHandler = fileHandler ?? FileHandler(fileSystem: FileSystem());
+    _accountSyncDb = accountSyncDb ??
+        AllocatedAccountSyncDBSourceImpl(buildNumber: databaseSchemaVersion);
   }
 
   @override
@@ -126,11 +132,29 @@ class PaymentRepositoryImpl extends PaymentRepository {
 
   Future<Result<CollectPaymentResponseModel>> collectPaymentInOffline(
       {required CollectionPaymentEntity paymentEntity}) async {
-    var dbModel = await CollectPaymentRequestMapper(fileHandler: _fileHandler)
-        .createCollectPayment(paymentEntity: paymentEntity);
+    CollectPaymentRequestMapper requestMapper =
+        CollectPaymentRequestMapper(fileHandler: _fileHandler);
+    var dbModel =
+        await requestMapper.createCollectPayment(paymentEntity: paymentEntity);
+    var receiptNo = dbModel.receiptNo;
     await _dataSource.addCollectPayment(dbModel: dbModel);
-    await _dataSource.updateReceiptNoToAssigned(
-        receiptNo: dbModel.receiptNo ?? "");
+    await _dataSource.updateReceiptNoToAssigned(receiptNo: receiptNo ?? "");
+
+    var hpaNumber = dbModel.recordPtpDB?.hpaNumber;
+    if (hpaNumber != null &&
+        hpaNumber.isNotEmpty &&
+        receiptNo != null &&
+        receiptNo.isNotEmpty) {
+      AllocatedAccountDB? allocatedAccountDB =
+          _accountSyncDb.findAllocatedAccount(hpaNumber);
+      if (allocatedAccountDB != null) {
+        var paymentHistoryDB =
+            await requestMapper.createPaymentHistory(collectPayment: dbModel);
+        await _accountSyncDb.addPaymentHistory(
+            allocatedAccount: allocatedAccountDB,
+            paymentHistoryDB: paymentHistoryDB);
+      }
+    }
     return Result.success(CollectPaymentResponseModel(
         status: "success",
         data:

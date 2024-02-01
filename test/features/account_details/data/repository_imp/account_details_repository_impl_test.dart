@@ -312,7 +312,7 @@ void main() {
               "",
               paymentHistoryDataDB:
                   PaymentHistoryDataDB("123", paymentHistory: [
-                PaymentHistoryDB(12),
+                PaymentHistoryDB("12"),
               ]),
             ),
           ]);

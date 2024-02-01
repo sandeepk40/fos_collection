@@ -65,7 +65,6 @@ class CollectPaymentRequestMapper {
           paymentEntity.totalReceivedAmount;
       collectPaymentMap[amountToBeReturnedKey] =
           paymentEntity.amountToBeReturned;
-
       List<Map<String, dynamic>> listDenominationDetails = [];
       paymentEntity.denominationList?.forEach(
         (element) {
@@ -94,8 +93,8 @@ class CollectPaymentRequestMapper {
       collectPaymentMap[ifscCodeKey] = paymentEntity.ifsc;
       collectPaymentMap[bankNameKey] = paymentEntity.bankName;
       collectPaymentMap[branchNameKey] = paymentEntity.branchName;
-      collectPaymentMap[branchIdKey] = paymentEntity.branchId;
     }
+    collectPaymentMap[branchIdKey] = paymentEntity.branchId;
 
     List<Map<String, dynamic>> listTransactionDetails = [];
     paymentEntity.transactionList?.forEach(

@@ -5,6 +5,8 @@ import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/utils/file_handler/file_system.dart";
+import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
+import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/record_ptp_repository_impl.dart";
 import "package:fos_collection/features/payment/data/repository_impl/payment_repository_impl.dart";
 import "package:fos_collection/features/payment/domain/entities/collect_payment_enum.dart";
@@ -24,6 +26,13 @@ class MockNavigatorObserver extends Mock implements NavigatorObserver {}
 
 class MockBuildContext extends Mock implements BuildContext {}
 
+class MockUserInfoRepository extends Mock implements UserInfoRepository {
+  @override
+  Future<UserInfoEntity> getUserInfo() {
+    return Future.value(UserInfoEntity());
+  }
+}
+
 class MockAllocatedAccountSyncDBSource extends Mock
     implements AllocatedAccountSyncDBSource {}
 
@@ -34,7 +43,8 @@ void main() {
     mockAllocatedAccountSyncDBSource = MockAllocatedAccountSyncDBSource();
   });
 
-  Widget makeTestableWidget({required Widget child, required CollectPaymentBloc bloc}) {
+  Widget makeTestableWidget(
+      {required Widget child, required CollectPaymentBloc bloc}) {
     return BlocProvider<CollectPaymentBloc>(
       create: (context) => bloc,
       child: TestableWidgetWrapper(childWidget: child),
@@ -64,6 +74,7 @@ void main() {
 
     final CollectPaymentBloc accountsBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
+        userInfoRepo: MockUserInfoRepository(),
         systemStatusManager: MockSystemStatusManager(),
         paymentRepository: paymentRepositoryImpl);
 
@@ -103,8 +114,8 @@ void main() {
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
         paymentRepository: paymentRepositoryImpl,
-        systemStatusManager: MockSystemStatusManager()
-    );
+        userInfoRepo: MockUserInfoRepository(),
+        systemStatusManager: MockSystemStatusManager());
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<CollectPaymentBloc>(
         create: (_) => collectPaymentBloc
@@ -168,6 +179,7 @@ void main() {
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
+        userInfoRepo: MockUserInfoRepository(),
         systemStatusManager: MockSystemStatusManager(),
         paymentRepository: paymentRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -226,6 +238,7 @@ void main() {
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
+        userInfoRepo: MockUserInfoRepository(),
         systemStatusManager: MockSystemStatusManager(),
         paymentRepository: paymentRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -284,6 +297,7 @@ void main() {
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
+        userInfoRepo: MockUserInfoRepository(),
         systemStatusManager: MockSystemStatusManager(),
         paymentRepository: paymentRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -342,6 +356,7 @@ void main() {
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
+        userInfoRepo: MockUserInfoRepository(),
         systemStatusManager: MockSystemStatusManager(),
         paymentRepository: paymentRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -399,6 +414,7 @@ void main() {
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
+        userInfoRepo: MockUserInfoRepository(),
         systemStatusManager: MockSystemStatusManager(),
         paymentRepository: paymentRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -479,6 +495,7 @@ void main() {
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
+        userInfoRepo: MockUserInfoRepository(),
         systemStatusManager: MockSystemStatusManager(),
         paymentRepository: paymentRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -566,6 +583,7 @@ void main() {
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
+        userInfoRepo: MockUserInfoRepository(),
         systemStatusManager: MockSystemStatusManager(),
         paymentRepository: paymentRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -626,6 +644,7 @@ void main() {
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
+        userInfoRepo: MockUserInfoRepository(),
         systemStatusManager: MockSystemStatusManager(),
         paymentRepository: paymentRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(

@@ -192,20 +192,40 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                   child: Column(
                     children: [
                       Visibility(
-                        visible: state.homeScreenEntity?.performanceMetricList.isNotEmpty ?? false,
+                        visible: state.homeScreenEntity?.performanceMetricList
+                                .isNotEmpty ??
+                            false,
                         child: HomePerformanceWidget(
                           performanceMetricList:
-                              state.homeScreenEntity?.performanceMetricList ?? [],
+                              state.homeScreenEntity?.performanceMetricList ??
+                                  [],
                         ),
                       ),
                       Visibility(
-                        visible: state.homeScreenEntity?.myTasksList.isNotEmpty ?? false,
+                        visible:
+                            state.homeScreenEntity?.myTasksList.isNotEmpty ??
+                                false,
                         child: HomeMyTasksWidget(
                             myTasksEntityList:
-                                state.homeScreenEntity?.myTasksList ?? []),
+                                state.homeScreenEntity?.myTasksList ?? [],
+                            onItemSelected: (type) {
+                              switch(type){
+                                case MyTaskType.is3PlusBrokenPTP:
+                                  {
+                                    collectionGlobalNavigatorKey.currentState?.push(
+                                        MaterialPageRoute(builder: (context) {
+                                          return AllocatedAccountsPage(
+                                            allocatedAccountsActions:
+                                            AllocatedAccountsActions(), selectedFilter: FilterType.brokenPTP,);
+                                        }));
+                                  }
+                              }
+                            }),
                       ),
                       Visibility(
-                        visible: state.homeScreenEntity?.myCollectionSummary.isNotEmpty ?? false,
+                        visible: state.homeScreenEntity?.myCollectionSummary
+                                .isNotEmpty ??
+                            false,
                         child: HomeCollectionSummaryWidget(
                             myCollectionSummary:
                                 state.homeScreenEntity?.myCollectionSummary ??

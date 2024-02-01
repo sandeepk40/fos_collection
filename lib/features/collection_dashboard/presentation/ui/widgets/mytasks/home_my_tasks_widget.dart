@@ -16,8 +16,9 @@ import "home_my_tasks_item.dart";
 
 class HomeMyTasksWidget extends StatelessWidget {
   final List<MyTaskEntity> myTasksEntityList;
+  final Function(MyTaskEntity) onItemSelected;
 
-  HomeMyTasksWidget({super.key, required this.myTasksEntityList});
+  HomeMyTasksWidget({super.key, required this.myTasksEntityList, required this.onItemSelected});
 
   @override
   Widget build(BuildContext context) {
@@ -51,14 +52,7 @@ class HomeMyTasksWidget extends StatelessWidget {
                           .withOpacity(_getColorOpacity(index)),
                     ),
                     onTap: (){
-                      if(myTasksEntityList[index].type == MyTaskType.is3PlusBrokenPTP){
-                        collectionGlobalNavigatorKey.currentState?.push(
-                            MaterialPageRoute(builder: (context) {
-                              return AllocatedAccountsPage(
-                                  allocatedAccountsActions:
-                                  AllocatedAccountsActions(), selectedFilter: FilterType.brokenPTP,);
-                            }));
-                      }
+                      onItemSelected(myTasksEntityList[index].type);
                     },
                   );
                 },

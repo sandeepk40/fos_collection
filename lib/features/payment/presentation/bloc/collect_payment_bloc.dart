@@ -397,7 +397,10 @@ class CollectPaymentBloc
       }
 
       if ((paymentEntity.totalReceivedAmount ?? 0) <
-          (paymentEntity.totalTransactionAmount ?? 0)) {
+              (paymentEntity.totalTransactionAmount ?? 0) &&
+          (paymentEntity.transactionList
+                  ?.any((element) => element.name == kTotalOverdueAmount) ==
+              false)) {
         isDataValid = false;
       }
     }
@@ -410,18 +413,10 @@ class CollectPaymentBloc
           break;
         }
         if (paymentEntity.transactionList![i].name == kTotalOverdueAmount &&
-            paymentEntity.transactionList![i].value <
-                CommonUtils.computeTotalOverDueAmount(
-                    paymentEntity.recordPtpEntity)) {
+            paymentEntity.transactionList![i].value < 0) {
           isDataValid = false;
           paymentEntity.transactionList![i].transactionErrorMessage =
               kTotalOverDueAmountErrorMessage;
-        } else if (paymentEntity.transactionList![i].name ==
-                kTotalOverdueAmount &&
-            paymentEntity.transactionList![i].value >=
-                CommonUtils.computeTotalOverDueAmount(
-                    paymentEntity.recordPtpEntity)) {
-          paymentEntity.transactionList![i].transactionErrorMessage = "";
         }
 
         if (paymentEntity.transactionList![i].name == kTravelDebt &&

@@ -1,3 +1,7 @@
+import'dart:io' show Platform;
+
+import "package:dls/assets/app_asset.dart";
+import "package:dls/assets/app_asset_context_extension.dart";
 import "dart:io";
 
 import "package:dls/assets/constants.dart";
@@ -654,7 +658,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     //_stopTimer();
     debugPrint("timerService Account Detail $timerService");
     _scrollController.dispose();
-    _flutterBluetoothVt97PrinterPlugin.disconnectDevice();
+    _flutterBluetoothVt97PrinterPlugin.disconnectVisiontekDevice();
     super.dispose();
   }
 

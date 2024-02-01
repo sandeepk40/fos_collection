@@ -7,9 +7,10 @@ import "package:meta/meta.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:url_launcher/url_launcher.dart";
+import "package:fos_mobile_common/fos_mobile_common.dart";
+
 
 import "../../../../../core/constants/app_constants.dart";
-import "../../../../../core/utils/url_launcher_helper.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../../../common/account/data/datasource/remote/allocated_account_api.dart";

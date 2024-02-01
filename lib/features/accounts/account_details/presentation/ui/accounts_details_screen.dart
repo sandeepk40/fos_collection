@@ -34,6 +34,7 @@ import "../bloc/account_details_bloc.dart";
 import "components/account_details_accordions_widget.dart";
 import "components/customer_details_widget.dart";
 import "components/wrong_single_contact_widget.dart";
+import "package:flutter_blue_plus/flutter_blue_plus.dart";
 
 class AccountDetailsScreen extends StatelessWidget {
   final String hpaNumber;
@@ -43,10 +44,10 @@ class AccountDetailsScreen extends StatelessWidget {
 
   const AccountDetailsScreen(
       {super.key,
-        required this.hpaNumber,
-        required this.contactNumbers,
-        this.userName,
-        required this.customerEmail});
+      required this.hpaNumber,
+      required this.contactNumbers,
+      this.userName,
+      required this.customerEmail});
 
   @override
   Widget build(BuildContext context) {
@@ -69,10 +70,10 @@ class AccountDetailsView extends StatefulWidget {
   final String customerEmail;
   const AccountDetailsView(
       {Key? key,
-        required this.hpaNumber,
-        required this.listContactNumber,
-        this.userName,
-        required this.customerEmail})
+      required this.hpaNumber,
+      required this.listContactNumber,
+      this.userName,
+      required this.customerEmail})
       : super(key: key);
 
   @override
@@ -103,7 +104,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         listContactNumbers: widget.listContactNumber,
         customerEmail: widget.customerEmail,
         accountDetailsRequestModel:
-        AccountDetailsRequestModel(hpaNumber: widget.hpaNumber)));
+            AccountDetailsRequestModel(hpaNumber: widget.hpaNumber)));
     _scrollController = ScrollController()
       ..addListener(() {
         double maxHeight = _scrollController.position.maxScrollExtent >= 100
@@ -129,11 +130,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   void _navigateToRecordPTP(String hpaNumber) {
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
-      return BlocProvider(
-        create: (context) => RecordPtpBloc()
-          ..add(GetAllocatedAccountEvent(hpaNumber: hpaNumber)),
-        child: RecordPtpScreen(),
-      );
+      return RecordPtpPage(hpaNumber: hpaNumber);
     }));
   }
 
@@ -169,17 +166,17 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       floatingActionButton: showBackToTopButton
           ? Container(
-        margin: EdgeInsets.only(right: Constants.kSize8),
-        child: FloatingActionButton(
-          onPressed: scrollToTop,
-          backgroundColor: context.getColor(AppColor.primary_white),
-          foregroundColor: context.getColor(AppColor.secondary_blue),
-          child: Icon(
-            FOSIcons.up_arrow_vector,
-            size: Constants.kSize14,
-          ),
-        ),
-      )
+              margin: EdgeInsets.only(right: Constants.kSize8),
+              child: FloatingActionButton(
+                onPressed: scrollToTop,
+                backgroundColor: context.getColor(AppColor.primary_white),
+                foregroundColor: context.getColor(AppColor.secondary_blue),
+                child: Icon(
+                  FOSIcons.up_arrow_vector,
+                  size: Constants.kSize14,
+                ),
+              ),
+            )
           : SizedBox(),
       appBar: AppBarFullScreenWidget(
         titleWidget: Text(
@@ -262,7 +259,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       performActionOnClick(
                           state.actionType, context, widget.hpaNumber,
                           listContactNumberEntity:
-                          state.contactNumberListEntity);
+                              state.contactNumberListEntity);
                     } else if (state.status ==
                         AccountDetailStatus.selectedCustomerNumber) {
                       if (state.actionType == ContactActionItemType.call) {
@@ -276,7 +273,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                         timerService = TimerService();
                       }
                       timerService?.startTimer(
-                              () => _timerCallBack(state.callerId),
+                          () => _timerCallBack(state.callerId),
                           AllocatedAccountsConstants.kFrequencyForPeriodicCall);
                       _showCallInProgress(context
                           .allocatedAccountLocalization.callInProgressText);
@@ -309,7 +306,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                         context.allocatedAccountLocalization.resendReceiptText,
                       );
                     } else if (state.status ==
-                        AccountDetailStatus.resendReceiptSuccess ||
+                            AccountDetailStatus.resendReceiptSuccess ||
                         state.status ==
                             AccountDetailStatus.resendReceiptFailure) {
                       Navigator.pop(context);
@@ -319,7 +316,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                   buildWhen: (preState, currentState) {
                     return !(currentState.status != null &&
                         (currentState.status ==
-                            AccountDetailStatus.resendReceiptLoading ||
+                                AccountDetailStatus.resendReceiptLoading ||
                             currentState.status ==
                                 AccountDetailStatus.resendReceiptSuccess ||
                             currentState.status ==
@@ -368,24 +365,24 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                       context
                                           .read<AccountDetailsBloc>()
                                           .add(DecideOnlineCall(
-                                        borrowerDetailsEntity: state
-                                            .accountDetailsEntity!
-                                            .borrowerDetailsEntity,
-                                        contactActionItemType: actionType,
-                                      ));
+                                            borrowerDetailsEntity: state
+                                                .accountDetailsEntity!
+                                                .borrowerDetailsEntity,
+                                            contactActionItemType: actionType,
+                                          ));
                                       break;
                                     }
                                   case ContactActionItemType.whatsApp:
-                                  // TODO: Handle this case.
+                                    // TODO: Handle this case.
                                     break;
                                   case ContactActionItemType.sms:
-                                  // TODO: Handle this case.
+                                    // TODO: Handle this case.
                                     break;
                                   case ContactActionItemType.location:
-                                  // TODO: Handle this case.
+                                    // TODO: Handle this case.
                                     break;
                                   case ContactActionItemType.viewStatCard:
-                                  // TODO: Handle this case.
+                                    // TODO: Handle this case.
                                     break;
                                   case ContactActionItemType.recordPTPMOM:
                                     performActionOnClick(
@@ -576,36 +573,28 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       case ContactActionItemType.recordPTPMOM:
         return collectionGlobalNavigatorKey.currentState
             ?.push(MaterialPageRoute(builder: (context) {
-          return BlocProvider(
-            create: (context) => RecordPtpBloc()
-              ..add(GetAllocatedAccountEvent(hpaNumber: hpaNumber)),
-            child: RecordPtpScreen(),
-          );
+          return RecordPtpPage(hpaNumber: hpaNumber ?? "");
         })).then((value) {
           context.read<AccountDetailsBloc>().add(GetAccountDetailsEvent(
               listContactNumbers: widget.listContactNumber,
               customerEmail: widget.customerEmail,
               accountDetailsRequestModel:
-              AccountDetailsRequestModel(hpaNumber: hpaNumber ?? "")));
+                  AccountDetailsRequestModel(hpaNumber: hpaNumber ?? "")));
         });
       case ContactActionItemType.collectPayment:
         return collectionGlobalNavigatorKey.currentState
             ?.push(MaterialPageRoute(builder: (context) {
-          return BlocProvider(
-            create: (context) => RecordPtpBloc()
-              ..add(GetAllocatedAccountEvent(
-                  isCollectPaymentStatus: true, hpaNumber: hpaNumber)),
-            child: RecordPtpScreen(),
+          return RecordPtpPage(
+            hpaNumber: hpaNumber ?? "",
+            isCollectPaymentStatus: true,
           );
         }));
       case ContactActionItemType.paymentLink:
         return collectionGlobalNavigatorKey.currentState
             ?.push(MaterialPageRoute(builder: (context) {
-          return BlocProvider(
-            create: (context) => RecordPtpBloc()
-              ..add(GetAllocatedAccountEvent(
-                  isSendPaymentLinkStatus: true, hpaNumber: hpaNumber)),
-            child: RecordPtpScreen(),
+          return RecordPtpPage(
+            hpaNumber: hpaNumber ?? "",
+            isSendPaymentLinkStatus: true,
           );
         }));
       default:

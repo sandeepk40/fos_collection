@@ -219,6 +219,9 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                             AllocatedAccountsActions(), selectedFilter: FilterType.brokenPTP,);
                                         }));
                                   }
+                                  break;
+                                default:
+                                  break;
                               }
                             }),
                       ),

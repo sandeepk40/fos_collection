@@ -166,8 +166,8 @@ class AllocatedAccountOfflineEntityMapper {
         gstinnumber: e.gstinnumber,
         paymentHistory: e.paymentHistory
                 ?.map((e) => PaymentHistoryDB(
-                      e.paymentId,
-                      receiptNo: e.receiptNo,
+                      e.receiptNo,
+                      paymentId: e.paymentId,
                       amount: e.amount,
                       paymentDate: e.paymentDate,
                       paymentMode: e.paymentMode,

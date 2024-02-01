@@ -3,6 +3,7 @@ import "package:intl/intl.dart";
 
 import "../constants/app_constants.dart";
 import "../extensions/date_time_extensions.dart";
+import "functions_utils.dart";
 
 class DateTimeHelper {
   static const String dateFormat_ddMMMyyyy = "dd MMM yyyy";
@@ -105,7 +106,8 @@ class DateTimeHelper {
 
   static DateTime dayOfToday() {
     DateTime currentDate = DateTime.now();
-    return DateTime(currentDate.year, currentDate.month, currentDate.day).toLocal();
+    return DateTime(currentDate.year, currentDate.month, currentDate.day)
+        .toLocal();
   }
 
   static bool isSameDay(DateTime date1, DateTime date2) {
@@ -134,6 +136,23 @@ class DateTimeHelper {
     final outputFormat = DateFormat(DateFormater.ddMMMyyyy);
     final parsedDate = inputFormat.parse(inputDate);
     final formattedDate = outputFormat.format(parsedDate);
+    return formattedDate;
+  }
+
+  static String? getFormatDateForCollectPaymentToPaymentHistoryDB(String? inputDate) {
+    if (inputDate == null) {
+      return null;
+    }
+    final parsedDate = tryFunction(() => DateFormat(DateFormater.ddMMyyyy).parse(inputDate));
+    return getFormatDateForPaymentHistoryDB(parsedDate);
+  }
+
+  static String? getFormatDateForPaymentHistoryDB(DateTime? parsedDate) {
+    if (parsedDate == null) {
+      return null;
+    }
+    final format = DateFormat(DateFormater.yyyyMMdd);
+    final formattedDate = format.format(parsedDate);
     return formattedDate;
   }
 }

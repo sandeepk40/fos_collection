@@ -1,3 +1,4 @@
+import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
 import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
 import "package:database/master/master_database_connector_impl.dart";
@@ -55,6 +56,9 @@ class MockPTPMOMMasterDataDBSourceImpl extends Mock
 
 class MockUserInfoRepository extends Mock implements UserInfoRepository {}
 
+class MockAllocatedAccountSyncDBSource extends Mock
+    implements AllocatedAccountSyncDBSource {}
+
 class MockMasterDatabaseConnectorImpl extends Mock
     implements MasterDatabaseConnectorImpl {
   @override
@@ -100,12 +104,14 @@ void main() {
         networkInfo: MockNetworkConnectivityInfo(),
         ptpMomMasterDataApi: mockPTPMOMMasterDataApi);
     paymentRepositoryImpl = PaymentRepositoryImpl(
-        networkInfo: MockNetworkConnectivityInfo(),
-        paymentApi: mockCollectPaymentApi,
-        dataSource: dataSource,
-        recordPtpApi: mockRecordPtpApi,
-        masterDataRepository: ptpmomMasterDataRepositoryImpl,
-        masterDatabaseConnector: mockMasterDatabaseConnectorImpl);
+      networkInfo: MockNetworkConnectivityInfo(),
+      paymentApi: mockCollectPaymentApi,
+      dataSource: dataSource,
+      recordPtpApi: mockRecordPtpApi,
+      masterDataRepository: ptpmomMasterDataRepositoryImpl,
+      masterDatabaseConnector: mockMasterDatabaseConnectorImpl,
+      accountSyncDb: MockAllocatedAccountSyncDBSource(),
+    );
     recordPtpRepositoryImpl = RecordPtpMomRepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       fileHandler: mockFileHandler,

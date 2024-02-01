@@ -1,3 +1,7 @@
+import'dart:io' show Platform;
+
+import "package:dls/assets/app_asset.dart";
+import "package:dls/assets/app_asset_context_extension.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
@@ -84,9 +88,11 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   void initState() {
     super.initState();
     try {
-      _flutterBluetoothVt97PrinterPlugin = FlutterBluetoothVt97PrinterPlugin();
-      _flutterBluetoothVt97PrinterPlugin
-          .openDeviceConnection("5C:B6:CC:86:DF:26")
+      if (Platform.isAndroid) {
+      _flutterBluetoothVt97PrinterPlugin =
+          FlutterBluetoothVt97PrinterPlugin();
+      }
+      _flutterBluetoothVt97PrinterPlugin.openVisiontekDeviceConnection("5C:B6:CC:86:DF:26")
           .then((value) {
         var snackBar = SnackBar(content: Text(" result $value"));
         ScaffoldMessenger.of(context).showSnackBar(snackBar);
@@ -567,7 +573,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     //_stopTimer();
     debugPrint("timerService Account Detail $timerService");
     _scrollController.dispose();
-    _flutterBluetoothVt97PrinterPlugin.disconnectDevice();
+    _flutterBluetoothVt97PrinterPlugin.disconnectVisiontekDevice();
     super.dispose();
   }
 

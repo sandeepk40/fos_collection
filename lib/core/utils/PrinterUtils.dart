@@ -9,7 +9,7 @@ class PrinterUtils{
   PrinterUtils();
 
   static String details = "", trans_details = "",bottom_details = "";
-
+  static String DASH_LINE = '------------------------------------------------------';
   static late StringBuffer receiptBuffer, transactionBuffer, bottomBuffer;
 
   static String formatString(String key, String value) {
@@ -38,13 +38,13 @@ class PrinterUtils{
 
       _flutterBluetoothVt97PrinterPlugin.printVisiontekData(kReceiptRegular, kFontNormal, kFontSize1, kFontAlignLeft);
       _flutterBluetoothVt97PrinterPlugin.printVisiontekData(
-          '------------------------------------------------------', kFontBold, kFontSize1, kFontAlignLeft);
+          DASH_LINE, kFontBold, kFontSize1, kFontAlignLeft);
       _flutterBluetoothVt97PrinterPlugin.printVisiontekData(details, kFontNormal, kFontSize1, kFontAlignLeft);
       _flutterBluetoothVt97PrinterPlugin.printVisiontekData(
-          '------------------------------------------------------', kFontBold, kFontSize1, kFontAlignLeft);
+          DASH_LINE, kFontBold, kFontSize1, kFontAlignLeft);
       _flutterBluetoothVt97PrinterPlugin.printVisiontekData(kTransactionDetails, kFontNormal, kFontSize1, kFontAlignCenter);
       _flutterBluetoothVt97PrinterPlugin.printVisiontekData(
-          '------------------------------------------------------', kFontBold, kFontSize1, kFontAlignLeft);
+          DASH_LINE, kFontBold, kFontSize1, kFontAlignLeft);
       _flutterBluetoothVt97PrinterPlugin.printVisiontekData(trans_details, kFontNormal, kFontSize1, kFontAlignLeft);
       _flutterBluetoothVt97PrinterPlugin.printVisiontekData(bottom_details, kFontNormal, kFontSize1, kFontAlignLeft);
 
@@ -74,13 +74,13 @@ class PrinterUtils{
 
       _flutterBluetoothVt97PrinterPlugin.printVisiontekData(kReceiptRegular, kFontNormal, kFontSize1, kFontAlignLeft);
       _flutterBluetoothVt97PrinterPlugin.printVisiontekData(
-          '------------------------------------------------------', kFontBold, kFontSize1, kFontAlignLeft);
+          DASH_LINE, kFontBold, kFontSize1, kFontAlignLeft);
       _flutterBluetoothVt97PrinterPlugin.printVisiontekData(details, kFontNormal, kFontSize1, kFontAlignLeft);
       _flutterBluetoothVt97PrinterPlugin.printVisiontekData(
-          '------------------------------------------------------', kFontBold, kFontSize1, kFontAlignLeft);
+          DASH_LINE, kFontBold, kFontSize1, kFontAlignLeft);
       _flutterBluetoothVt97PrinterPlugin.printVisiontekData(kTransactionDetails, kFontNormal, kFontSize1, kFontAlignCenter);
       _flutterBluetoothVt97PrinterPlugin.printVisiontekData(
-          '------------------------------------------------------', kFontBold, kFontSize1, kFontAlignLeft);
+          DASH_LINE, kFontBold, kFontSize1, kFontAlignLeft);
       _flutterBluetoothVt97PrinterPlugin.printVisiontekData(trans_details, kFontNormal, kFontSize1, kFontAlignLeft);
       _flutterBluetoothVt97PrinterPlugin.printVisiontekData(bottom_details, kFontNormal, kFontSize1, kFontAlignLeft);
 
@@ -118,13 +118,13 @@ class PrinterUtils{
 
       _flutterBluetoothVt97PrinterPlugin.printEvoluteData(kReceiptRegular, kFontSize1);
       _flutterBluetoothVt97PrinterPlugin.printEvoluteData(
-          '-----------------------------------------', kFontSize1);
+          DASH_LINE, kFontSize1);
       _flutterBluetoothVt97PrinterPlugin.printEvoluteData(details, kFontSize1);
       _flutterBluetoothVt97PrinterPlugin.printEvoluteData(
-          '-----------------------------------------', kFontSize1);
+          DASH_LINE, kFontSize1);
       _flutterBluetoothVt97PrinterPlugin.printEvoluteData(kTransactionDetails,  kFontSize1);
       _flutterBluetoothVt97PrinterPlugin.printEvoluteData(
-          '-----------------------------------------', kFontSize1);
+          DASH_LINE, kFontSize1);
       _flutterBluetoothVt97PrinterPlugin.printEvoluteData(trans_details, kFontSize1);
       _flutterBluetoothVt97PrinterPlugin.printEvoluteData(bottom_details, kFontSize1);
 
@@ -151,13 +151,13 @@ class PrinterUtils{
 
       _flutterBluetoothVt97PrinterPlugin.printEvoluteData(kReceiptRegular, kFontSize1);
       _flutterBluetoothVt97PrinterPlugin.printEvoluteData(
-          '-----------------------------------------', kFontSize1);
+          DASH_LINE, kFontSize1);
       _flutterBluetoothVt97PrinterPlugin.printEvoluteData(details, kFontSize1);
       _flutterBluetoothVt97PrinterPlugin.printEvoluteData(
-          '-----------------------------------------', kFontSize1);
+          DASH_LINE, kFontSize1);
       _flutterBluetoothVt97PrinterPlugin.printEvoluteData(kTransactionDetails, kFontSize1);
       _flutterBluetoothVt97PrinterPlugin.printEvoluteData(
-          '-----------------------------------------', kFontSize1);
+          DASH_LINE, kFontSize1);
       _flutterBluetoothVt97PrinterPlugin.printEvoluteData(trans_details, kFontSize1);
       _flutterBluetoothVt97PrinterPlugin.printEvoluteData(bottom_details, kFontSize1);
 

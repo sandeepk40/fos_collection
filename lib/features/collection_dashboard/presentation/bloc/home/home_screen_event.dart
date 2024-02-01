@@ -5,7 +5,6 @@ abstract class HomeScreenEvent extends Equatable {
   const HomeScreenEvent();
 }
 
-
 class GetLandingCollectionsEvent extends HomeScreenEvent {
   const GetLandingCollectionsEvent();
 
@@ -24,4 +23,11 @@ class SearchScreenSearchIconTapEvent extends HomeScreenEvent {
   const SearchScreenSearchIconTapEvent({this.searchText});
   @override
   List<Object?> get props => [searchText];
+}
+
+class XOXOUrlLaunchTapEvent extends HomeScreenEvent {
+  final String? url;
+  const XOXOUrlLaunchTapEvent({this.url});
+  @override
+  List<Object?> get props => [];
 }

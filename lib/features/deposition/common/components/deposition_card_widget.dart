@@ -112,7 +112,7 @@ class DepositionCardWidget extends StatelessWidget {
                             padding:
                                 const EdgeInsets.only(top: Constants.kSize2),
                             child: Text(
-                              "${receiptDataEntity?.receiptDate}",
+                              "${DateTimeHelper.changeDateFormatPaymentHistory(receiptDataEntity?.receiptDate)}",
                               style: Theme.of(context)
                                   .textTheme
                                   .bodySmall!

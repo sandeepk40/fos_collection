@@ -12,9 +12,9 @@ import "package:fos_mobile_common/fos_mobile_common.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
-import "../../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/constants/deposition_widget_keys.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
@@ -59,15 +59,22 @@ class UnBatchedDepositionScreen extends StatelessWidget {
           kebabMenuButton(
               key: GlobalKey(),
               popList: [
+                context
+                    .dispositionAndDepositionLocalization.reportErrorOnReceipt,
                 context.dispositionAndDepositionLocalization.viewPayInSlipText,
                 context.collectionCommonLocalization.helpdeskText,
               ],
               onItemSelected: (value) {
                 switch (value) {
                   case 0:
-                    unbatchedDepositionActions?.onViewPISKebabMenuTap();
+                    unbatchedDepositionActions?.onReportErrorKebabMenuTap();
+
                     break;
                   case 1:
+                    unbatchedDepositionActions?.onViewPISKebabMenuTap();
+                    break;
+
+                  case 2:
                     unbatchedDepositionActions?.onHelpDeskKebabMenuTap();
                     break;
                 }
@@ -125,7 +132,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                     onPrimaryButtonClick: () {
                       BlocProvider.of<DepositionBloc>(context)
                           .add(GetDepositionUnBatchedPaymentsEvent());
-                     unbatchedDepositionActions?.viewPISButtonClick(context);
+                      unbatchedDepositionActions?.viewPISButtonClick(context);
                     },
                     secondaryButtonTitle: context
                         .dispositionAndDepositionLocalization
@@ -200,7 +207,9 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                                     ?.receiptsWithError?.keys.isNotEmpty ??
                                 false)
                             ? Expanded(
-                                child: ReceiptsWithErrorWidget(unBatchedPaymentListEntity: unBatchedPaymentListEntity),
+                                child: ReceiptsWithErrorWidget(
+                                    unBatchedPaymentListEntity:
+                                        unBatchedPaymentListEntity),
                               )
                             : Center(child: NoDataFoundWidget())
                         : _isUnBatchedPaymentListValid(receiptsList)
@@ -345,8 +354,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                   )
               ],
             );
-          }
-          else if (state.depositionState == DepositionStatus.failure) {
+          } else if (state.depositionState == DepositionStatus.failure) {
             return Center(
               child: Text(
                 context.collectionCommonLocalization.failureText,

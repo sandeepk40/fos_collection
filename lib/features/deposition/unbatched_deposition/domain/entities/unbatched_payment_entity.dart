@@ -83,8 +83,9 @@ class ReceiptDataEntity extends Equatable {
       this.customerName,
       this.receiptAmount,
       this.accountType,
-      this.errorReportedDate,
-      this.hasError});
+      this.paymentMode,
+      this.hasError,
+      this.errorReportedDate});
   final String? receiptNo;
   final String? hpaNo;
   final double? receiptAmount;
@@ -92,9 +93,9 @@ class ReceiptDataEntity extends Equatable {
   final String? customerName;
   final String? branch;
   final String? accountType;
+  final String? paymentMode;
   final String? errorReportedDate;
   final bool? hasError;
-
   @override
   List<Object?> get props => [
         receiptNo,
@@ -104,8 +105,9 @@ class ReceiptDataEntity extends Equatable {
         customerName,
         receiptAmount,
         accountType,
-        errorReportedDate,
+        paymentMode,
         hasError,
+        errorReportedDate
       ];
 }
 

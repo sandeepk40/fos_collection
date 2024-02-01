@@ -19,6 +19,7 @@ class ViewPayInSlipEntity with EquatableMixin {
     required this.statusColor,
     this.totalAmount,
     this.pisCreationDate,
+    this.pisUpdatedDate,
     this.placeOfDeposit,
     this.reason,
   });
@@ -29,6 +30,7 @@ class ViewPayInSlipEntity with EquatableMixin {
   final Color statusColor;
   final double? totalAmount;
   final String? pisCreationDate;
+  final String? pisUpdatedDate;
   final String? placeOfDeposit;
   final String? reason;
 
@@ -39,6 +41,7 @@ class ViewPayInSlipEntity with EquatableMixin {
         status,
         totalAmount,
         pisCreationDate,
+        pisUpdatedDate,
         placeOfDeposit,
         reason,
       ];

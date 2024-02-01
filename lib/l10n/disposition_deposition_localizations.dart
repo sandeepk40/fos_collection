@@ -834,6 +834,54 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'Please come online to perform deposition.'**
   String get pleaseComeOnlineMsg;
+
+  /// No description provided for @ptpMomHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'PTP/MOM history'**
+  String get ptpMomHistory;
+
+  /// No description provided for @viewPtpMomHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'View PTP/MOM History'**
+  String get viewPtpMomHistory;
+
+  /// No description provided for @ptpHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'PTP history'**
+  String get ptpHistory;
+
+  /// No description provided for @allMom.
+  ///
+  /// In en, this message translates to:
+  /// **'All MOM'**
+  String get allMom;
+
+  /// No description provided for @disposition.
+  ///
+  /// In en, this message translates to:
+  /// **'Disposition'**
+  String get disposition;
+
+  /// No description provided for @ref.
+  ///
+  /// In en, this message translates to:
+  /// **'REF#'**
+  String get ref;
+
+  /// No description provided for @reportErrorOnReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Report error on receipt'**
+  String get reportErrorOnReceipt;
+
+  /// No description provided for @infoMsgForErrorOnReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Please note that for any receipts marked as error today, you have time until tomorrow to remove the error mark against that receipt and include it for deposition.'**
+  String get infoMsgForErrorOnReceipt;
 }
 
 class _DispositionAndDepositionLocalizationsDelegate extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {

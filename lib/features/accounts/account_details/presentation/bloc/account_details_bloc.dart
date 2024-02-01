@@ -457,7 +457,8 @@ class AccountDetailsBloc
   Future<PaymentReceiptEntity> onPrintReceipt(
       FlutterBluetoothVt97PrinterPlugin _flutterBluetoothVt97PrinterPlugin,
       PaymentHistoryEntity paymentHistoryEntity,
-      PaymentHistoryItemEntity paymentHistoryItemEntity) async {
+      PaymentHistoryItemEntity paymentHistoryItemEntity,
+      String printerName) async {
     UserInfoEntity userInfoEntity = await userInfoRepository.getUserInfo();
 
     AllocatedAccountEntity? result = allocatedAccountsRepository
@@ -468,6 +469,18 @@ class AccountDetailsBloc
         paymentHistoryItemEntity,
         result!,
         userInfoEntity);
+    if(printerName.startsWith("ES")) {
+      await PrinterUtils.printEvoluteReceipt(
+          _flutterBluetoothVt97PrinterPlugin, paymentHistoryEntity,
+          paymentHistoryItemEntity,
+          receiptEntity);
+    }
+    if(printerName.startsWith("97")) {
+      await PrinterUtils.printVisionTekReceipt(
+          _flutterBluetoothVt97PrinterPlugin, paymentHistoryEntity,
+          paymentHistoryItemEntity,
+          receiptEntity);
+    }
     return receiptEntity;
   }
 }

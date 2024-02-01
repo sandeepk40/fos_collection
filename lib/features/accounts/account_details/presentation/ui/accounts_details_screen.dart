@@ -1,3 +1,5 @@
+import'dart:io' show Platform;
+
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/app_asset_context_extension.dart";
 import "package:dls/assets/constants.dart";
@@ -23,7 +25,6 @@ import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/PrinterUtils.dart";
 import "../../../../../core/utils/timer_service.dart";
-import "../../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
@@ -34,7 +35,6 @@ import "../bloc/account_details_bloc.dart";
 import "components/account_details_accordions_widget.dart";
 import "components/customer_details_widget.dart";
 import "components/wrong_single_contact_widget.dart";
-import "package:flutter_blue_plus/flutter_blue_plus.dart";
 
 class AccountDetailsScreen extends StatelessWidget {
   final String hpaNumber;
@@ -90,9 +90,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   void initState() {
     super.initState();
     try {
+      if (Platform.isAndroid) {
       _flutterBluetoothVt97PrinterPlugin =
           FlutterBluetoothVt97PrinterPlugin();
-      if (Theme.of(context).platform == TargetPlatform.android) {
         FlutterBluePlus.turnOn();
       }
 
@@ -436,13 +436,18 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                         }
                                       },);
                                   },
-                                ).then((value){
+                                ).then((value) async {
                                   debugPrint(value);
-                                  if(value?.startsWith("ES") ?? false) {
-                                    startEvolutePrinting(
-                                        historyEntity, itemEntity);
-                                  }else if(value?.startsWith("97") ?? false){
-                                    startVisiontekPrinting(historyEntity, itemEntity,context);
+                                  if(value?.startsWith(kEvolutePrefix) ?? false) {
+                                    // showLoaderDialog(context);
+                                    PaymentReceiptEntity receiptEntity = await
+                                    context.read<AccountDetailsBloc>()
+                                        .onPrintReceipt(_flutterBluetoothVt97PrinterPlugin,historyEntity, itemEntity,value!);
+                                  }else if(value?.startsWith(kVisiontekPrefix) ?? false){
+                                    // showLoaderDialog(context);
+                                    PaymentReceiptEntity receiptEntity = await
+                                    context.read<AccountDetailsBloc>()
+                                        .onPrintReceipt(_flutterBluetoothVt97PrinterPlugin,historyEntity, itemEntity,value!);
                                   }else{
 
                                   }
@@ -466,25 +471,6 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         ),
       ),
     );
-  }
-
-  Future<void> startEvolutePrinting(PaymentHistoryEntity historyEntity, PaymentHistoryItemEntity itemEntity) async {
-
-    PaymentReceiptEntity receiptEntity = await
-    context.read<AccountDetailsBloc>()
-        .onPrintReceipt(_flutterBluetoothVt97PrinterPlugin,historyEntity, itemEntity);
-
-    await PrinterUtils.printEvoluteReceipt(_flutterBluetoothVt97PrinterPlugin, historyEntity, itemEntity, receiptEntity);
-  }
-
-  Future<void> startVisiontekPrinting(PaymentHistoryEntity historyEntity, PaymentHistoryItemEntity itemEntity, BuildContext context) async {
-
-    PaymentReceiptEntity receiptEntity = await
-    context.read<AccountDetailsBloc>()
-        .onPrintReceipt(_flutterBluetoothVt97PrinterPlugin,historyEntity, itemEntity);
-
-    await PrinterUtils.printVisionTekReceipt(_flutterBluetoothVt97PrinterPlugin, historyEntity, itemEntity, receiptEntity);
-
   }
 
   void _resendReceiptDialogPopup(AccountDetailsAlert? alert) {
@@ -609,14 +595,14 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     debugPrint("timerService Account Detail $timerService");
     _scrollController.dispose();
 
-      if (Theme.of(context).platform == TargetPlatform.android) {
-        try{
+    if (Platform.isAndroid) {
+      try{
           _flutterBluetoothVt97PrinterPlugin.disconnectEvoluteDevice();
-        }catch(_){}
+        }catch(e){debugPrint(e.toString());}
         try{
           _flutterBluetoothVt97PrinterPlugin.disconnectVisiontekDevice();
-        }catch(_){}
-        }
+        }catch(e){debugPrint(e.toString());}
+    }
 
    super.dispose();
 
@@ -720,6 +706,22 @@ class _DeviceListWidgetState extends State<DeviceListWidget> {
     FlutterBluePlus.stopScan();
     super.dispose();
   }
+}
+
+void showLoaderDialog(BuildContext context){
+  AlertDialog alert=AlertDialog(
+    content:  Row(
+      children: [
+        CircularProgressIndicator(),
+        Container(margin: EdgeInsets.only(left: 7),child:Text("Printing receipt..." )),
+      ],),
+  );
+  showDialog(barrierDismissible: false,
+    context:context,
+    builder:(BuildContext context){
+      return alert;
+    },
+  );
 }
 
 

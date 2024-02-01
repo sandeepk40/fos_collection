@@ -6,12 +6,10 @@ import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
-import "package:dls/assets/app_asset_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:flutter/material.dart";
 import "package:dls/colors/app_color.dart";
-import "package:dls/assets/app_asset.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_mobile_plugin/flutter_bluetooth_vt97_printer_plugin.dart";
 import "package:localization/localization.dart";
@@ -89,14 +87,15 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     super.initState();
     try {
       if (Platform.isAndroid) {
-      _flutterBluetoothVt97PrinterPlugin =
-          FlutterBluetoothVt97PrinterPlugin();
+        _flutterBluetoothVt97PrinterPlugin =
+            FlutterBluetoothVt97PrinterPlugin();
+        _flutterBluetoothVt97PrinterPlugin.openVisiontekDeviceConnection(
+            "5C:B6:CC:86:DF:26")
+            .then((value) {
+          var snackBar = SnackBar(content: Text(" result $value"));
+          ScaffoldMessenger.of(context).showSnackBar(snackBar);
+        });
       }
-      _flutterBluetoothVt97PrinterPlugin.openVisiontekDeviceConnection("5C:B6:CC:86:DF:26")
-          .then((value) {
-        var snackBar = SnackBar(content: Text(" result $value"));
-        ScaffoldMessenger.of(context).showSnackBar(snackBar);
-      });
     } catch (e) {
       debugPrint(e.toString());
     }
@@ -573,7 +572,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     //_stopTimer();
     debugPrint("timerService Account Detail $timerService");
     _scrollController.dispose();
-    _flutterBluetoothVt97PrinterPlugin.disconnectVisiontekDevice();
+    if (Platform.isAndroid) {
+      _flutterBluetoothVt97PrinterPlugin.disconnectVisiontekDevice();
+    }
     super.dispose();
   }
 

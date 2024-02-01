@@ -30,6 +30,7 @@ import "components/account_details_accordions_widget.dart";
 import "components/customer_details_widget.dart";
 import "components/wrong_single_contact_widget.dart";
 import "package:flutter_blue_plus/flutter_blue_plus.dart";
+import "dart:io";
 
 class AccountDetailsScreen extends StatelessWidget {
   final String hpaNumber;
@@ -97,13 +98,16 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         });
       });
     });
-        }
+  }
+
   @override
   void initState() {
     super.initState();
     try {
       _flutterBluetoothVt97PrinterPlugin = FlutterBluetoothVt97PrinterPlugin();
-      startScanning();
+      if (Platform.isAndroid) {
+        startScanning();
+      }
     } catch (e) {
       debugPrint(e.toString());
     }
@@ -565,17 +569,15 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
 
   @override
   void dispose() {
-    //_stopTimer();
     debugPrint("timerService Account Detail $timerService");
+    if (Platform.isAndroid) {
+      _flutterBluetoothVt97PrinterPlugin.disconnectDevice();
+    }
     _scrollController.dispose();
-    _flutterBluetoothVt97PrinterPlugin.disconnectDevice();
     super.dispose();
   }
 
   void _stopTimer() {
-    //TODO: Check how to cancel timer
-    // if (timerService != null) {
     timerService?.cancelTimer();
-    // }
   }
 }

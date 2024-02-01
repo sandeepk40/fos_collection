@@ -4,8 +4,12 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 
+import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../../core/utils/fos_number_formatter.dart";
+import "../../../../../accounts/allocated_accounts/filter_type.dart";
+import "../../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
+import "../../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
 import "../../../../domain/entities/my_task_entity.dart";
 import "../header_title_widget.dart";
 import "home_my_tasks_item.dart";
@@ -35,15 +39,27 @@ class HomeMyTasksWidget extends StatelessWidget {
                 scrollDirection: Axis.horizontal,
                 itemCount: myTasksEntityList.length,
                 itemBuilder: (context, index) {
-                  return HomeMyTasksItem(
-                    title:
-                        "${FosNumberFormatter.compactCurrency(myTasksEntityList[index].value, symbol: "${myTasksEntityList[index].unit}")}",
-                    subTitle:
-                        mapToSubTitle(context, myTasksEntityList[index].type),
-                    constraints: constraints,
-                    tileColor: context
-                        .getColor(AppColor.primary_light_red1)
-                        .withOpacity(_getColorOpacity(index)),
+                  return InkWell(
+                    child: HomeMyTasksItem(
+                      title:
+                      "${FosNumberFormatter.compactCurrency(myTasksEntityList[index].value, symbol: "${myTasksEntityList[index].unit}")}",
+                      subTitle:
+                      mapToSubTitle(context, myTasksEntityList[index].type),
+                      constraints: constraints,
+                      tileColor: context
+                          .getColor(AppColor.primary_light_red1)
+                          .withOpacity(_getColorOpacity(index)),
+                    ),
+                    onTap: (){
+                      if(myTasksEntityList[index].type == MyTaskType.is3PlusBrokenPTP){
+                        collectionGlobalNavigatorKey.currentState?.push(
+                            MaterialPageRoute(builder: (context) {
+                              return AllocatedAccountsPage(
+                                  allocatedAccountsActions:
+                                  AllocatedAccountsActions(), selectedFilter: FilterType.brokenPTP,);
+                            }));
+                      }
+                    },
                   );
                 },
               ),

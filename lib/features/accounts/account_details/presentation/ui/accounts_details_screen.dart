@@ -428,18 +428,27 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
 
                                         }else{
                                           await _flutterBluetoothVt97PrinterPlugin.openVisiontekDeviceConnection(
-                                              id);
-                                          PaymentReceiptEntity receiptEntity = await
-                                          context.read<AccountDetailsBloc>()
-                                              .onPrintReceipt(_flutterBluetoothVt97PrinterPlugin,historyEntity, itemEntity);
-                                          await PrinterUtils.printVisionTekReceipt(_flutterBluetoothVt97PrinterPlugin, historyEntity, itemEntity, receiptEntity);
+                                              id).then((value)  {
+                                            if(value?.contains("success") ==true){
+                                              Navigator.of(context).pop(name);
+                                            }else{
+                                          Navigator.of(context).pop("");
+                                          }
+                                          });
 
                                         }
                                       },);
                                   },
                                 ).then((value){
                                   debugPrint(value);
-                                  startPrinting(historyEntity,itemEntity);
+                                  if(value?.startsWith("ES") ?? false) {
+                                    startEvolutePrinting(
+                                        historyEntity, itemEntity);
+                                  }else if(value?.startsWith("97") ?? false){
+                                    startVisiontekPrinting(historyEntity, itemEntity,context);
+                                  }else{
+
+                                  }
                                 });
 
                               },
@@ -462,13 +471,22 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     );
   }
 
-  Future<void> startPrinting(PaymentHistoryEntity historyEntity, PaymentHistoryItemEntity itemEntity) async {
+  Future<void> startEvolutePrinting(PaymentHistoryEntity historyEntity, PaymentHistoryItemEntity itemEntity) async {
 
     PaymentReceiptEntity receiptEntity = await
     context.read<AccountDetailsBloc>()
         .onPrintReceipt(_flutterBluetoothVt97PrinterPlugin,historyEntity, itemEntity);
 
     await PrinterUtils.printEvoluteReceipt(_flutterBluetoothVt97PrinterPlugin, historyEntity, itemEntity, receiptEntity);
+  }
+
+  Future<void> startVisiontekPrinting(PaymentHistoryEntity historyEntity, PaymentHistoryItemEntity itemEntity, BuildContext context) async {
+
+    PaymentReceiptEntity receiptEntity = await
+    context.read<AccountDetailsBloc>()
+        .onPrintReceipt(_flutterBluetoothVt97PrinterPlugin,historyEntity, itemEntity);
+
+    await PrinterUtils.printVisionTekReceipt(_flutterBluetoothVt97PrinterPlugin, historyEntity, itemEntity, receiptEntity);
 
   }
 
@@ -603,10 +621,14 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     _scrollController.dispose();
 
       if (Theme.of(context).platform == TargetPlatform.android) {
+        try{
+          _flutterBluetoothVt97PrinterPlugin.disconnectEvoluteDevice();
+        }catch(_){}
+        try{
+          _flutterBluetoothVt97PrinterPlugin.disconnectVisiontekDevice();
+        }catch(_){}
+        }
 
-        _flutterBluetoothVt97PrinterPlugin.disconnectEvoluteDevice();
-        _flutterBluetoothVt97PrinterPlugin.disconnectVisiontekDevice();
-      }
    super.dispose();
 
   }
@@ -651,15 +673,16 @@ class _DeviceListWidgetState extends State<DeviceListWidget> {
       });
 
     });
-    FlutterBluePlus.isOn.then((value) {
-      if(!value){
-
-      }
-    });
   }
 
   @override
   Widget build(BuildContext context) {
+    FlutterBluePlus.isOn.then((value) {
+      if(!value){
+        var snackBar = SnackBar(content: Text("Bluetooth not enabled"));
+        ScaffoldMessenger.of(context).showSnackBar(snackBar);
+      }
+    });
     return Scaffold(
       body: Column(
         children: [

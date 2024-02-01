@@ -1,3 +1,4 @@
+import "dart:io";
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
@@ -73,14 +74,26 @@ class LocationHistoryWidget extends StatelessWidget {
         lastReceiptGenerationAddress?.longitude ?? 0.0);
   }
 
-  Future<void> openMap(
-      BuildContext context, double latitude, double longitude) async {
-    String googleUrl =
-        "https://www.google.com/maps/search/?api=1&query=$latitude,$longitude";
-    if (await canLaunch(googleUrl)) {
-      await launch(googleUrl);
+  Future<void> openMap(BuildContext context, double lat, double lng) async {
+    String url = "";
+    String urlAppleMaps = "";
+    if (Platform.isAndroid) {
+      url = "https://www.google.com/maps/search/?api=1&query=$lat,$lng";
+      if (await canLaunchUrl(Uri.parse(url))) {
+        await launchUrl(Uri.parse(url));
+      } else {
+        _noNavigationAppDialogPopup(context);
+      }
     } else {
-      _noNavigationAppDialogPopup(context);
+      urlAppleMaps = "https://maps.apple.com/?q=$lat,$lng";
+      url = "comgooglemaps://?saddr=&daddr=$lat,$lng&directionsmode=driving";
+      if (await canLaunchUrl(Uri.parse(url))) {
+        await launchUrl(Uri.parse(url));
+      } else if (await canLaunchUrl(Uri.parse(urlAppleMaps))) {
+        await launchUrl(Uri.parse(urlAppleMaps));
+      } else {
+        _noNavigationAppDialogPopup(context);
+      }
     }
   }
 

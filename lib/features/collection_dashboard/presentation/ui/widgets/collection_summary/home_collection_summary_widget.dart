@@ -2,9 +2,10 @@ import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
-import "package:flutter/cupertino.dart";
 import "package:flutter/material.dart";
+
 import "../../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../../core/utils/fos_number_formatter.dart";
 import "../../../../domain/entities/collection_summary_entity.dart";
 import "../header_title_widget.dart";
 import "collection_toggle_button_widget.dart";
@@ -102,7 +103,8 @@ class _HomeCollectionSummaryWidgetState
                                       .map((e) {
                                     return Expanded(
                                       child: HomeCollectionSummaryItem(
-                                        title: "${e.unit}${e.value.toStringAsFixed(2)}",
+                                        title:
+                                            "${FosNumberFormatter.compactCurrency(e.value, symbol: "${e.unit}")}",
                                         subTitle:
                                             mapToSubTitle(context, e.type),
                                       ),

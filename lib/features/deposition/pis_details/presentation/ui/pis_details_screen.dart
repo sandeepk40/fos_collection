@@ -18,6 +18,7 @@ import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
+import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../common/components/deposition_card_widget.dart";
 import "../../../view_pay_in_slip/domain/entities/view_pay_in_slip_entity.dart";
@@ -118,7 +119,8 @@ class PISDetailsScreen extends StatelessWidget {
                                       color: viewPayInSlipEntity.statusColor),
                             ),
                             Spacer(),
-                            Text("${state.pisDetailsEntity?.pisCreationDate}",
+                            Text(
+                                "${DateTimeHelper.changeDateFormatPaymentHistory(state.pisDetailsEntity?.pisCreationDate)}",
                                 style: Theme.of(context)
                                     .textTheme
                                     .bodySmall

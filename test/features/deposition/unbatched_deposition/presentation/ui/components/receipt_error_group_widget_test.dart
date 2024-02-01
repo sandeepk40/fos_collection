@@ -24,7 +24,7 @@ void main() {
                   UnBatchedPaymentTypeEntity(receiptsWithError: {
                   DepositionChipFilterType.cash: [
                   ReceiptDataEntity(
-                      receiptDate: "2023-06-19",
+                      receiptDate: "2023-06-19T00:00:00",
                       receiptAmount: 10000,
                       customerName: "Sharad Dusane",
                       hpaNo: "6564050",

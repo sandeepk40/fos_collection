@@ -1,7 +1,7 @@
 class CollectionSummaryEntity {
   final CollectionSummaryType type;
-  final List<CollectionSummaryMetrics> collectionSummaryMetrics;
-  final List<CollectionSummaryActivity> activityDetails;
+  List<CollectionSummaryMetrics> collectionSummaryMetrics;
+  List<CollectionSummaryActivity> activityDetails;
 
   CollectionSummaryEntity({
     required this.type,
@@ -24,7 +24,7 @@ class CollectionSummaryMetrics {
   CollectionSummaryMetrics({
     required this.type,
     required this.value,
-    this.unit = "L",
+    this.unit = "₹",
   });
 }
 

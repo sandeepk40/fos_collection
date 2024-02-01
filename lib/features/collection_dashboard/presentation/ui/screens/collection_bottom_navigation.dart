@@ -314,7 +314,7 @@ class _CollectionBottomNavigationViewState
     final List<IconData> utilitiesFirstPage = [
       FOSIcons.suggested_route_plan,
       FOSIcons.support_agent_black,
-      FOSIcons.content_paste_black,
+      FOSIcons.upload_icon,
       FOSIcons.content_lib,
       FOSIcons.handshake_black,
       FOSIcons.link,
@@ -323,16 +323,16 @@ class _CollectionBottomNavigationViewState
     final List<String> gridFirstTitleList = [
       context.collectionCommonLocalization.suggestedRoutePlan,
       context.collectionCommonLocalization.helpdeskText,
-      context.collectionCommonLocalization.fiAssigned,
+      context.collectionCommonLocalization.uploadDebugText,
       context.collectionCommonLocalization.contentLibrary,
       context.collectionCommonLocalization.referToWin,
       context.collectionCommonLocalization.quickLink,
     ];
 
-    final List<IconData> utilitiesSecondPage = [FOSIcons.upload_icon];
+    final List<IconData> utilitiesSecondPage = [FOSIcons.content_paste_black];
 
     final List<String> gridSecondFirstTitleList = [
-      context.collectionCommonLocalization.uploadDebugText,
+      context.collectionCommonLocalization.fiAssigned,
     ];
     return UtilitiesWidget(
       onClose: () {
@@ -356,11 +356,8 @@ class _CollectionBottomNavigationViewState
                   const RaiseATicketScreen()),
             ) : null;
           }
-        }
-      },
-      onTapGridTwo: (int index) {
-        switch(index){
-          case 0:
+          break;
+          case 2:
             {
               context
                   .read<CollectionDashboardBloc>()
@@ -368,6 +365,9 @@ class _CollectionBottomNavigationViewState
             }
             break;
         }
+      },
+      onTapGridTwo: (int index) {
+
       },
     );
   }

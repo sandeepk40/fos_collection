@@ -11,7 +11,6 @@ void main() {
   setUp(
     () => {builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 1)},
   );
-
   testGoldens(
     "Deposition Card widget Test",
     (tester) async {
@@ -20,16 +19,28 @@ void main() {
             "Deposition Card",
             DepositionCardWidget(
               receiptDataEntity: ReceiptDataEntity(
-                  receiptDate: "19 Jun 2023",
+                  receiptDate: "2023-06-19T00:00:00",
                   receiptAmount: 10000,
                   customerName: "Sharad Dusane",
                   hpaNo: "6564050",
                   branch: "JNP",
                   receiptNo: "1004260262"),
+            ))
+        ..addScenario(
+            "Deposition Card with payment mode tag",
+            DepositionCardWidget(
+              isPaymentModeTag: true,
+              receiptDataEntity: ReceiptDataEntity(
+                  receiptDate: "2023-06-19T00:00:00",
+                  receiptAmount: 10000,
+                  customerName: "Sharad Dusane",
+                  hpaNo: "6564050",
+                  branch: "JNP",
+                  paymentMode: "Cash",
+                  receiptNo: "1004260262"),
             ));
       await tester.pumpWidgetBuilder(builder.build(),
-          wrapper: collectionMaterialWidgetWrapper(
-          ));
+          wrapper: collectionMaterialWidgetWrapper());
       await screenMatchesGolden(tester, "deposition_card_widget_golden_test");
     },
   );

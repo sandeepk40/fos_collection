@@ -191,17 +191,26 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                       vertical: Constants.kPadding10),
                   child: Column(
                     children: [
-                      HomePerformanceWidget(
-                        performanceMetricList:
-                            state.homeScreenEntity?.performanceMetricList ?? [],
+                      Visibility(
+                        visible: state.homeScreenEntity?.performanceMetricList.isNotEmpty ?? false,
+                        child: HomePerformanceWidget(
+                          performanceMetricList:
+                              state.homeScreenEntity?.performanceMetricList ?? [],
+                        ),
                       ),
-                      HomeMyTasksWidget(
-                          myTasksEntityList:
-                              state.homeScreenEntity?.myTasksList ?? []),
-                      HomeCollectionSummaryWidget(
-                          myCollectionSummary:
-                              state.homeScreenEntity?.myCollectionSummary ??
-                                  []),
+                      Visibility(
+                        visible: state.homeScreenEntity?.myTasksList.isNotEmpty ?? false,
+                        child: HomeMyTasksWidget(
+                            myTasksEntityList:
+                                state.homeScreenEntity?.myTasksList ?? []),
+                      ),
+                      Visibility(
+                        visible: state.homeScreenEntity?.myCollectionSummary.isNotEmpty ?? false,
+                        child: HomeCollectionSummaryWidget(
+                            myCollectionSummary:
+                                state.homeScreenEntity?.myCollectionSummary ??
+                                    []),
+                      ),
                       Column(
                         children: [
                           const SizedBox(height: Constants.kSize16),

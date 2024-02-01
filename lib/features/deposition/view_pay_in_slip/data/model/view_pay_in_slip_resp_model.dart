@@ -60,6 +60,9 @@ class ViewPayInSlipModel {
   @JsonKey(name: "pisCreationDate", defaultValue: "")
   final String? pisCreationDate;
 
+  @JsonKey(name: "pisUpdatedDate", defaultValue: "")
+  final String? pisUpdatedDate;
+
   @JsonKey(name: "placeOfDeposit", defaultValue: "")
   final String? placeOfDeposit;
 
@@ -71,6 +74,7 @@ class ViewPayInSlipModel {
     required this.status,
     this.totalAmount,
     this.pisCreationDate,
+    this.pisUpdatedDate,
     this.placeOfDeposit,
     this.reason,
   });

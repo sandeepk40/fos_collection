@@ -98,6 +98,12 @@ class ReceiptData {
   @JsonKey(name: "branch", defaultValue: "")
   late String? branch;
 
+  @JsonKey(name: "errorReportedDate", defaultValue: "")
+  late String? errorReportedDate;
+
+  @JsonKey(name: "hasError", defaultValue: false)
+  late bool? hasError;
+
   ReceiptData(
       {this.receiptNo,
       this.hpaNo,
@@ -105,7 +111,9 @@ class ReceiptData {
       this.receiptDate,
       this.customerName,
       this.accountType,
-      this.branch});
+      this.branch,
+      this.hasError,
+      this.errorReportedDate});
 
   factory ReceiptData.fromJson(Map<String, dynamic> json) =>
       _$ReceiptDataFromJson(json);

@@ -12,11 +12,12 @@ class CollectionToggleButtonWidget extends StatefulWidget {
   final List<CollectionSummaryType> items;
 
   final Function(CollectionSummaryType type)? onToggleSelectionCallback;
+
   CollectionToggleButtonWidget({
     super.key,
     required this.items,
     CollectionSummaryType? initial,
-    this.onToggleSelectionCallback,
+    this.onToggleSelectionCallback
   }) : selected = initial ?? CollectionSummaryType.ftd;
 
   @override

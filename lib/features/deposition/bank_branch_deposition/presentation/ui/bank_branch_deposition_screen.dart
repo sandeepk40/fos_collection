@@ -3,7 +3,7 @@ import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
-import "../../../../../core/constants/allocated_accounts_widget_keys.dart";
+import "../../../../../core/constants/deposition_widget_keys.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/user_restrictions_dialog_helper.dart";
 import "package:dls/colors/app_color.dart";

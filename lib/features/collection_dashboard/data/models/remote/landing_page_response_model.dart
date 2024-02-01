@@ -37,6 +37,7 @@ class CollectionDashboard {
   Map<String, num?>? performance;
   @JsonKey(name: "myTasks", defaultValue: {})
   Map<String, num?>? myTasks;
+  @JsonKey(name:"collectionSummary")
   CollectionSummary? collectionSummary;
 
   CollectionDashboard({
@@ -54,8 +55,8 @@ class CollectionDashboard {
 
 @JsonSerializable()
 class IncentiveThisMonth {
-  @JsonKey(name: "xoxodayIncentive", defaultValue: "0.0")
-  String? xoxodayIncentive;
+  @JsonKey(name: "xoxodayIncentive", defaultValue: 0.0)
+  num? xoxodayIncentive;
   @JsonKey(name: "xoxodayUrl", defaultValue: "")
   String? xoxodayUrl;
 

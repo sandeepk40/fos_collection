@@ -5,6 +5,7 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 
 import "../../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../../core/utils/fos_number_formatter.dart";
 import "../../../../domain/entities/my_task_entity.dart";
 import "../header_title_widget.dart";
 import "home_my_tasks_item.dart";
@@ -29,14 +30,14 @@ class HomeMyTasksWidget extends StatelessWidget {
               ),
             ),
             SizedBox(
-              height: Constants.kSize80,
+              height: Constants.kSize88,
               child: ListView.builder(
                 scrollDirection: Axis.horizontal,
                 itemCount: myTasksEntityList.length,
                 itemBuilder: (context, index) {
                   return HomeMyTasksItem(
                     title:
-                        "${myTasksEntityList[index].value} ${myTasksEntityList[index].unit}",
+                        "${FosNumberFormatter.compactCurrency(myTasksEntityList[index].value, symbol: "${myTasksEntityList[index].unit}")}",
                     subTitle:
                         mapToSubTitle(context, myTasksEntityList[index].type),
                     constraints: constraints,

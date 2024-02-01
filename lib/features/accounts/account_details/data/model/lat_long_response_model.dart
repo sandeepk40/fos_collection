@@ -44,15 +44,28 @@ class ResultData {
 
 @JsonSerializable()
 class GeometryData {
-  @JsonKey(name: "location")
-  late LocationData? location;
+  @JsonKey(name: "geometry")
+  late Geometry? geometry;
 
-  GeometryData({this.location});
+  GeometryData({this.geometry});
 
   factory GeometryData.fromJson(Map<String, dynamic> json) =>
       _$GeometryDataFromJson(json);
 
   Map<String, dynamic> toJson() => _$GeometryDataToJson(this);
+}
+
+@JsonSerializable()
+class Geometry {
+  @JsonKey(name: "location")
+  late LocationData? location;
+
+  Geometry({this.location});
+
+  factory Geometry.fromJson(Map<String, dynamic> json) =>
+      _$GeometryFromJson(json);
+
+  Map<String, dynamic> toJson() => _$GeometryToJson(this);
 }
 
 @JsonSerializable()

@@ -26,7 +26,7 @@ class LatLongRepositoryImpl extends LatLongRepository {
           await _latLongApi.fetchLatLong(address: address);
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
-          return Result.success(response.resultData?.results?.first.location);
+          return Result.success(response.resultData?.results?.first.geometry?.location);
         case APIStatus.failure:
           return Result.failure(response.errorResponse);
       }

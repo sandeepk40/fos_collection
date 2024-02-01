@@ -42,13 +42,23 @@ Map<String, dynamic> _$ResultDataToJson(ResultData instance) =>
     };
 
 GeometryData _$GeometryDataFromJson(Map<String, dynamic> json) => GeometryData(
+      geometry: json['geometry'] == null
+          ? null
+          : Geometry.fromJson(json['geometry'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$GeometryDataToJson(GeometryData instance) =>
+    <String, dynamic>{
+      'geometry': instance.geometry,
+    };
+
+Geometry _$GeometryFromJson(Map<String, dynamic> json) => Geometry(
       location: json['location'] == null
           ? null
           : LocationData.fromJson(json['location'] as Map<String, dynamic>),
     );
 
-Map<String, dynamic> _$GeometryDataToJson(GeometryData instance) =>
-    <String, dynamic>{
+Map<String, dynamic> _$GeometryToJson(Geometry instance) => <String, dynamic>{
       'location': instance.location,
     };
 

@@ -59,7 +59,7 @@ void main() {
           Future.value(LatLongResponseModel(
               status: "success",
               resultData: ResultData(
-                  results: [GeometryData(location: LocationData())]))));
+                  results: [GeometryData(geometry: Geometry(location: LocationData()),)]))));
       final result = await latLongRepositoryImpl.fetchLatLong(address: "");
       expect(result.status, Status.Success);
     });

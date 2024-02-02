@@ -12,6 +12,7 @@ import "package:fos_collection/features/accounts/account_details/data/model/acco
 import "package:fos_collection/features/accounts/account_details/data/repository_imp/account_details_repository_impl.dart";
 import "package:fos_collection/features/accounts/account_details/data/repository_imp/payment_history_repository_impl.dart";
 import "package:fos_collection/features/accounts/account_details/domain/entities/account_details_entity.dart";
+import "package:fos_collection/features/accounts/account_details/presentation/ui/components/address_list_bottom_sheet.dart";
 import "package:fos_collection/features/common/latlong/domain/repositories/lat_long_repository.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/resend_receipt_repository.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/bloc/account_details_bloc.dart";
@@ -309,6 +310,39 @@ void main() {
         await tester.tap(find.byIcon(FOSIcons.phone_icon));
         await tester.pumpAndSettle();
         expect(find.byType(ContactListBottomSheet), findsOneWidget);
+      });
+
+  testWidgets("Account Details Screen - Location icon",
+          (WidgetTester tester) async {
+        AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+            resendReceiptRepo: mockResendReceiptRepository,
+            userInfoRepo: mockUserInfoRepository,
+            callStatusRepository: callStatusRepositoryImpl,
+            accountDetailsRepo: accountDetailsRepositoryImpl,
+            onlineCallRepo: onlineCallRepositoryImpl,
+            paymentHistoryRepo: paymentHistoryRepositoryImpl,
+            latLongRepo: mockLatLongRepository,
+            allocatedAccountsRepository: mockAllocatedAccountsRepository);
+
+        final TestableWidgetWrapper widget = TestableWidgetWrapper(
+          childWidget: BlocProvider<AccountDetailsBloc>(
+            create: (_) => accountDetailsBloc
+              ..add(GetAccountDetailsEvent(
+                  listContactNumbers: [], customerEmail: "",
+                  accountDetailsRequestModel:
+                  AccountDetailsRequestModel(hpaNumber: ""))),
+            child: AccountDetailsView(
+                hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
+          ),
+        );
+        await tester.pumpWidget(widget);
+        await tester.binding.setSurfaceSize(Size(1064, 768));
+        await tester.pump();
+        expect(find.byType(AccountDetailsAccordionsWidget, skipOffstage: false),
+            findsOneWidget);
+        await tester.tap(find.byIcon(FOSIcons.navigation));
+        await tester.pumpAndSettle();
+        expect(find.byType(AddressListBottomSheet), findsOneWidget);
       });
 
 

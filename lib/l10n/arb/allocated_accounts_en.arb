@@ -206,5 +206,6 @@
   "selectAddress": "Select Address",
   "navigate": "Navigate",
   "loadingText": "Loading",
-  "noaddressforBorrower": "No address details exists for Borrower"
+  "noaddressforBorrower": "No address details exists for Borrower",
+  "wrongContactAddress": "Wrong contact address."
 }

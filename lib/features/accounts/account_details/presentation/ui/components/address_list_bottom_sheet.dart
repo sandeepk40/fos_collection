@@ -135,6 +135,25 @@ class AddressListWidget extends StatelessWidget {
                   return Wrap(
                     children: [
                       CustomRadioButton(
+                        isSubtitleVisible: entity.isAddressValid == false,
+                        subTitleWidget: Padding(
+                          padding:
+                          const EdgeInsets.only(top: Constants.kPadding12),
+                          child: Row(
+                            children: [
+                              Icon(
+                                Icons.warning,
+                                color: AppColors.darkErrorRed,
+                              ),
+                              Text(
+                                context.allocatedAccountLocalization.wrongContactAddress,
+                                style: TextStyle(
+                                    color: AppColors.darkErrorRed,
+                                    fontWeight: FontWeight.bold),
+                              )
+                            ],
+                          ),
+                        ),
                         actualValue: entity.type ?? "",
                         label: "${entity.type}\n\n ${entity.address()}",
                         fontSize: Constants.kSize18,
@@ -160,7 +179,7 @@ class AddressListWidget extends StatelessWidget {
                 });
           });
     }
-    return SizedBox();
+    return IgnorePointer();
   }
 }
 

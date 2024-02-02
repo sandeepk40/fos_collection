@@ -1338,6 +1338,12 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'No address details exists for Borrower'**
   String get noaddressforBorrower;
+
+  /// No description provided for @wrongContactAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong contact address.'**
+  String get wrongContactAddress;
 }
 
 class _AllocatedAccountLocalizationsDelegate extends LocalizationsDelegate<AllocatedAccountLocalizations> {

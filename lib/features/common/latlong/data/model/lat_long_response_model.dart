@@ -1,6 +1,6 @@
 import "package:json_annotation/json_annotation.dart";
 import "package:network/endpoints/common/error_response.dart";
-part "lat_long_response_model.g.dart";
+part "../../../../common/latlong/data/model/lat_long_response_model.g.dart";
 
 @JsonSerializable()
 class LatLongResponseModel {

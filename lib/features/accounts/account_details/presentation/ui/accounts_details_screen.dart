@@ -17,6 +17,7 @@ import "package:url_launcher/url_launcher.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/components/contact_list_bottom_sheet.dart";
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/timer_service.dart";
@@ -581,23 +582,21 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     String url = "";
     String urlAppleMaps = "";
     if (Platform.isAndroid) {
-      url = "https://www.google.com/maps/search/?api=1&query=$lat,$lng";
+      url = "$kAndroidGoogleMapsUrl$lat,$lng";
       if (await canLaunchUrl(Uri.parse(url))) {
         await launchUrl(Uri.parse(url));
       } else {
-        url = "https://play.google.com/store/apps/details?id=com.google.android.apps.maps";
-        await launchUrl(Uri.parse(url));
+        await launchUrl(Uri.parse(kGoogleMapsPlayStoreUrl));
       }
     } else {
-      urlAppleMaps = "https://maps.apple.com/?q=$lat,$lng";
-      url = "comgooglemaps://?saddr=&daddr=$lat,$lng&directionsmode=driving";
+      urlAppleMaps = "$kAppleMapsUrl$lat,$lng";
+      url = "$kAppleGooleMapsUrl$lat,$lng";
       if (await canLaunchUrl(Uri.parse(url))) {
         await launchUrl(Uri.parse(url));
       } else if (await canLaunchUrl(Uri.parse(urlAppleMaps))) {
         await launchUrl(Uri.parse(urlAppleMaps));
       } else {
-        url = "https://apps.apple.com/us/app/google-maps/id585027354";
-        await launchUrl(Uri.parse(url));
+        await launchUrl(Uri.parse(kAppleGoolgeMapsAppStoreUrl));
       }
     }
   }

@@ -10,7 +10,7 @@ void main() {
   var builder;
 
   setUp(
-    () => {builder = GoldenBuilder.grid(columns: 3, widthToHeightRatio: 0.5)},
+    () => {builder = GoldenBuilder.grid(columns: 3, widthToHeightRatio: 0.5,)},
   );
 
   testGoldens(
@@ -18,19 +18,19 @@ void main() {
     (tester) async {
       builder
         ..addScenario(
-            "Address List BottomSheet Online",
+            "Address List",
             SizedBox(
               height: 400,
               child: AddressListBottomSheet(
                 contactAddressListEntity: [
                   ContactAddressEntity(
-                      type: "PERMANENT ADDRESS",
+                      type: "PERMANENT",
                       addressLine1: "33, Chakan MIDC",
                       addressLine2: "Pimpri-chinchwad",
                       state: "Maharashtra",
                       city: "Pune"),
                   ContactAddressEntity(
-                      type: "OFFICE ADDRESS",
+                      type: "OFFICE",
                       addressLine1: "Hinjewadi Phase 1",
                       addressLine2: "Hinjewadi",
                       state: "Maharashtra",
@@ -39,20 +39,42 @@ void main() {
                 isEnable: true,
               ),
             ))
+        // ..addScenario(
+        //   "Wrong contact address.",
+        //   SizedBox(
+        //     height: 400,
+        //     child: AddressListBottomSheet(
+        //       contactAddressListEntity: [
+        //         ContactAddressEntity(
+        //             type: "PERMANENT",
+        //             addressLine1: "33, Chakan MIDC",
+        //             addressLine2: "Pimpri-chinchwad",
+        //             state: "Maharashtra",
+        //             city: "Pune",isAddressValid: false),
+        //         ContactAddressEntity(
+        //             type: "OFFICE",
+        //             addressLine1: "Hinjewadi Phase 1",
+        //             addressLine2: "Hinjewadi",
+        //             state: "Maharashtra",
+        //             city: "Pune"),
+        //       ],
+        //       isEnable: true,
+        //     ),
+        //   ))
         ..addScenario(
-            "Address List BottomSheet Offline",
+            "Offline",
             SizedBox(
               height: 400,
               child: AddressListBottomSheet(
                 contactAddressListEntity: [
                   ContactAddressEntity(
-                      type: "PERMANENT ADDRESS",
+                      type: "PERMANENT",
                       addressLine1: "33, Chakan MIDC",
                       addressLine2: "Pimpri-chinchwad",
                       state: "Maharashtra",
                       city: "Pune"),
                   ContactAddressEntity(
-                      type: "OFFICE ADDRESS",
+                      type: "OFFICE",
                       addressLine1: "Hinjewadi Phase 1",
                       addressLine2: "Hinjewadi",
                       state: "Maharashtra",
@@ -62,9 +84,10 @@ void main() {
               ),
             ))
         ..addScenario(
-            "Address List BottomSheet No Data",
+            "No Data",
             SizedBox(
               height: 400,
+              width: 250,
               child: AddressListBottomSheet(
                 contactAddressListEntity: [],
               ),

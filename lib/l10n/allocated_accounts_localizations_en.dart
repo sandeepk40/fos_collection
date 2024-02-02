@@ -627,4 +627,7 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get noaddressforBorrower => 'No address details exists for Borrower';
+
+  @override
+  String get wrongContactAddress => 'Wrong contact address.';
 }

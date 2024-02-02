@@ -8,7 +8,7 @@ import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/account_details_request_model.dart";
-import "package:fos_collection/features/accounts/account_details/data/model/lat_long_response_model.dart";
+import 'package:fos_collection/features/common/latlong/data/model/lat_long_response_model.dart';
 import "package:fos_collection/features/accounts/account_details/data/model/resend_receipt_response_model.dart";
 import "package:fos_collection/features/accounts/account_details/domain/entities/account_details_entity.dart";
 import "package:fos_collection/features/accounts/account_details/domain/entities/borrower_details_entity.dart";
@@ -18,7 +18,7 @@ import "package:fos_collection/features/accounts/account_details/domain/entities
 import "package:fos_collection/features/accounts/account_details/domain/entities/guarantor_entity.dart";
 import "package:fos_collection/features/accounts/account_details/domain/entities/payment_history_entity.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/account_details_repository.dart";
-import "package:fos_collection/features/accounts/account_details/domain/repositories/lat_long_repository.dart";
+import 'package:fos_collection/features/common/latlong/domain/repositories/lat_long_repository.dart';
 import "package:fos_collection/features/accounts/account_details/domain/repositories/payment_history_repository.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/resend_receipt_repository.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/bloc/account_details_bloc.dart";

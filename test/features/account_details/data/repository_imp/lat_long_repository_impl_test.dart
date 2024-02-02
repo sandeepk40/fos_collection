@@ -1,8 +1,8 @@
 import "package:dio/dio.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/accounts/account_details/data/datasource/remote/lat_long_api.dart";
-import "package:fos_collection/features/accounts/account_details/data/model/lat_long_response_model.dart";
-import "package:fos_collection/features/accounts/account_details/data/repository_imp/lat_long_repository_impl.dart";
+import 'package:fos_collection/features/common/latlong/data/datasource/remote/lat_long_api.dart';
+import 'package:fos_collection/features/common/latlong/data/model/lat_long_response_model.dart';
+import 'package:fos_collection/features/common/latlong/data/repository_imp/lat_long_repository_impl.dart';
 import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";

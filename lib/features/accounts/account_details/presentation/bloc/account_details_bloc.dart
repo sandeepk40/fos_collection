@@ -28,14 +28,14 @@ import "../../../../common/user/data/repository_impl/user_info_repository_impl.d
 import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../common/user/domain/repository/user_info_repository.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
-import "../../data/datasource/remote/lat_long_api.dart";
+import "../../../../common/latlong/data/datasource/remote/lat_long_api.dart";
 import "../../data/datasource/remote/payment_history_api.dart";
 import "../../data/datasource/remote/account_details_api.dart";
 import "../../data/datasource/remote/resend_receipt_api.dart";
 import "../../data/model/account_details_request_model.dart";
-import "../../data/model/lat_long_response_model.dart";
+import "../../../../common/latlong/data/model/lat_long_response_model.dart";
 import "../../data/repository_imp/account_details_repository_impl.dart";
-import "../../data/repository_imp/lat_long_repository_impl.dart";
+import "../../../../common/latlong/data/repository_imp/lat_long_repository_impl.dart";
 import "../../data/repository_imp/payment_history_repository_impl.dart";
 import "../../data/repository_imp/resend_receipt_repository_impl.dart";
 import "../../domain/entities/accordion_entity.dart";
@@ -48,7 +48,7 @@ import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../domain/repositories/payment_history_repository.dart";
 import "../../domain/repositories/resend_receipt_repository.dart";
-import "../../domain/repositories/lat_long_repository.dart";
+import "../../../../common/latlong/domain/repositories/lat_long_repository.dart";
 import '../../../../../core/utils/PrinterUtils.dart';
 
 part "account_details_event.dart";

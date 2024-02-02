@@ -271,10 +271,10 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                   }
                 },
                 builder: (context, state) {
-                  overdueAmountController.text = CommonUtils.roundValue(
-                          CommonUtils.computeTotalOverDueAmount(
-                              state.paymentEntity?.recordPtpEntity))
-                      .toString();
+                  overdueAmountController.text =
+                      CommonUtils.computeTotalOverDueAmount(
+                              state.paymentEntity?.recordPtpEntity)
+                          .toString();
                   notesAndCoinsCollectController.text =
                       "${state.paymentEntity?.totalNoteAndCoins ?? 0}";
                   receivedAmountController.text =
@@ -338,11 +338,10 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                           prefixText: kRupees,
                                           textEditingController:
                                               overdueAmountController,
-                                          inputText: CommonUtils.roundValue(
-                                                  CommonUtils
-                                                      .computeTotalOverDueAmount(
-                                                          state.paymentEntity
-                                                              ?.recordPtpEntity))
+                                          inputText: CommonUtils
+                                                  .computeTotalOverDueAmount(
+                                                      state.paymentEntity
+                                                          ?.recordPtpEntity)
                                               .toString(),
                                           readOnly: true,
                                           editEnabled: false,

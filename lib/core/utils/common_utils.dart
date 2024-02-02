@@ -449,10 +449,6 @@ class CommonUtils {
     return (double.parse(amount.substring(2).replaceAll(",", "")));
   }
 
-  static double roundValue(double value) {
-    return value.roundToDouble();
-  }
-
   static double getDropDownWidth(BuildContext context) {
     return MediaQuery.of(context).size.width - 80;
   }

@@ -45,7 +45,7 @@ class HomePerformanceWidget extends StatelessWidget {
                   shrinkWrap: true,
                   primary: false,
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    childAspectRatio: 5,
+                    childAspectRatio: 4,
                     crossAxisCount: 2,
                     mainAxisSpacing: Constants.kSize6,
                     crossAxisSpacing: Constants.kSize6,

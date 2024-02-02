@@ -41,14 +41,6 @@ void main() {
       type: PerformanceMetricType.totalAmountCollected,
       value: 17.0,
     ),
-    PerformanceMetricEntity(
-      type: PerformanceMetricType.bdBook,
-      value: 17.0,
-    ),
-    PerformanceMetricEntity(
-      type: PerformanceMetricType.undefined,
-      value: 17.0,
-    ),
   ];
 
   setUp(

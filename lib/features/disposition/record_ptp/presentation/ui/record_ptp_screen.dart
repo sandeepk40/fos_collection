@@ -132,7 +132,7 @@ class _RecordPtpViewState extends State<RecordPtpView> {
               key: GlobalKey(),
               popList: [
                 context.dispositionAndDepositionLocalization.viewPtpMomHistory,
-                context.collectionCommonLocalization.raiseATicketText,
+                context.collectionCommonLocalization.helpdeskText,
               ],
               onItemSelected: (onItemSelected) {
                 switch (onItemSelected) {

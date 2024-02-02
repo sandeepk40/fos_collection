@@ -1,6 +1,6 @@
-import "collection_summary_entity.dart";
-import "my_task_entity.dart";
-import "performance_metric_entity.dart";
+import 'collection_summary/collection_summary_entity.dart';
+import 'my_task/my_task_entity.dart';
+import 'performance/performance_metric_entity.dart';
 
 class HomeScreenEntity {
   late String? xoxodayIncentive;

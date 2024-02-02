@@ -4,11 +4,12 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 
 import "../../../../../../core/extensions/collection_localization_extension.dart";
-import "../../../../domain/entities/collection_summary_entity.dart";
+import "../../../../domain/entities/collection_summary/collection_summary_activity_type.dart";
+import "../../../../domain/entities/collection_summary/collection_summary_entity.dart";
 import "home_collection_activity_details_item.dart";
 
 class HomeCollectionActivityDetailsWidget extends StatelessWidget {
-  final List<CollectionSummaryActivity> myCollectionSummaryWidgetList;
+  final List<CollectionSummaryActivityEntity> myCollectionSummaryWidgetList;
 
   HomeCollectionActivityDetailsWidget(
       {super.key, required this.myCollectionSummaryWidgetList});

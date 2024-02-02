@@ -9,6 +9,8 @@ import "../../../../core/components/search_widget_component.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/utils/common_utils.dart";
+import "../../../disposition/history/presentation/bloc/disposition_history_bloc.dart";
+import "../../../disposition/history/presentation/ui/disposition_history_screen.dart";
 import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../common/account/domain/entities/allocated_account_request_entity.dart";
 import "../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
@@ -45,18 +47,41 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
         centerTitle: false,
         automaticallyImplyLeading: false,
         trailingIcons: <Widget>[
-          kebabMenuButton(key: GlobalKey(),
-              popList: [context.collectionCommonLocalization.raiseATicketText],
+          kebabMenuButton(
+              key: GlobalKey(),
+              popList: widget.navigationFrom == NavigationFrom.ptpMomBottomTab
+                  ? [
+                      context.dispositionAndDepositionLocalization
+                          .viewPtpMomHistory,
+                      context.collectionCommonLocalization.helpdeskText
+                    ]
+                  : [context.collectionCommonLocalization.helpdeskText],
               onItemSelected: (onItemSelected) {
                 switch (onItemSelected) {
                   case 0:
                     {
-                      collectionGlobalNavigatorKey.currentState?.push(
-                          MaterialPageRoute(
-                              builder: (context) {
-                                return RaiseATicketScreen();
-                              }));
+                      widget.navigationFrom == NavigationFrom.ptpMomBottomTab
+                          ? collectionGlobalNavigatorKey.currentState
+                              ?.push(MaterialPageRoute(builder: (buildContext) {
+                              return BlocProvider(
+                                create: (buildContext) =>
+                                    DispositionHistoryBloc()
+                                      ..add(IntialDataEvent()),
+                                child: DispositionHistoryScreen(),
+                              );
+                            }))
+                          : collectionGlobalNavigatorKey.currentState
+                              ?.push(MaterialPageRoute(builder: (context) {
+                              return RaiseATicketScreen();
+                            }));
                     }
+                    break;
+                  case 1:
+                    collectionGlobalNavigatorKey.currentState
+                        ?.push(MaterialPageRoute(builder: (context) {
+                      return RaiseATicketScreen();
+                    }));
+                    break;
                 }
               }),
         ],
@@ -71,7 +96,8 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
             onClickSearchIcon: (value) {
               context.read<HpaSearchBloc>().add(HpaNumberSearchEvent(
                   allocatedAccountsReqEntity:
-                      AllocatedAccountsReqEntity(searchText: value), navigationFrom: widget.navigationFrom));
+                      AllocatedAccountsReqEntity(searchText: value),
+                  navigationFrom: widget.navigationFrom));
             },
           ),
           BlocConsumer<HpaSearchBloc, HpaSearchDataState>(

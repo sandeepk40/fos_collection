@@ -1,6 +1,7 @@
 import "../../../../core/extensions/enum_extensions.dart";
 import "../../../common/user/domain/entities/user_info_entity.dart";
-import "../entities/my_task_entity.dart";
+import "../entities/my_task/my_task_entity.dart";
+import "../entities/my_task/my_task_type.dart";
 
 class MapperMyTaskEntity {
   List<MyTaskEntity> transform({required Map<String, num?> items}) {

@@ -1,6 +1,9 @@
 import "../../../common/user/domain/entities/user_info_entity.dart";
 import "../../data/models/remote/landing_page_response_model.dart";
-import "../entities/collection_summary_entity.dart";
+import "../entities/collection_summary/collection_summary_activity_type.dart";
+import "../entities/collection_summary/collection_summary_entity.dart";
+import "../entities/collection_summary/collection_summary_metrics_type.dart";
+import "../entities/collection_summary/collection_summary_type.dart";
 
 class MapperCollectionSummaryEntity {
   List<CollectionSummaryEntity> transform({required CollectionSummary item}) {
@@ -8,36 +11,40 @@ class MapperCollectionSummaryEntity {
       CollectionSummaryEntity(
           type: CollectionSummaryType.ftd,
           collectionSummaryMetrics: [
-            CollectionSummaryMetrics(
+            CollectionSummaryMetricsEntity(
               type: CollectionSummaryMetricsType.totalCollection,
               value: item.totalCollectionFtd?.toDouble() ?? 0,
             ),
-            CollectionSummaryMetrics(
+            CollectionSummaryMetricsEntity(
               type: CollectionSummaryMetricsType.cashDdChkCollection,
               value: item.cashDDChkCollectionFtd?.toDouble() ?? 0,
             ),
-            CollectionSummaryMetrics(
+            CollectionSummaryMetricsEntity(
               type: CollectionSummaryMetricsType.digitalCollection,
               value: item.digitalCollectionFtd?.toDouble() ?? 0,
             )
           ],
           activityDetails: [
-            CollectionSummaryActivity(
+            CollectionSummaryActivityEntity(
                 type: CollectionSummaryActivityType.customersContacted,
-                value: item.activityDetails?.customerContactedFtd?.toStringAsFixed(0) ??
+                value: item.activityDetails?.customerContactedFtd
+                        ?.toStringAsFixed(0) ??
                     "0"),
-            CollectionSummaryActivity(
+            CollectionSummaryActivityEntity(
                 type: CollectionSummaryActivityType.customersVisited,
-                value: item.activityDetails?.customerVisitedFtd?.toStringAsFixed(0) ??
+                value: item.activityDetails?.customerVisitedFtd
+                        ?.toStringAsFixed(0) ??
                     "0"),
-            CollectionSummaryActivity(
+            CollectionSummaryActivityEntity(
                 type: CollectionSummaryActivityType.receiptsIssued,
-                value:
-                    item.activityDetails?.receiptsIssuedFtd?.toStringAsFixed(0) ?? "0"),
-            CollectionSummaryActivity(
+                value: item.activityDetails?.receiptsIssuedFtd
+                        ?.toStringAsFixed(0) ??
+                    "0"),
+            CollectionSummaryActivityEntity(
                 type: CollectionSummaryActivityType.ptpCount,
-                value: item.activityDetails?.ptpCountFtd?.toStringAsFixed(0) ?? "0"),
-            CollectionSummaryActivity(
+                value: item.activityDetails?.ptpCountFtd?.toStringAsFixed(0) ??
+                    "0"),
+            CollectionSummaryActivityEntity(
                 type: CollectionSummaryActivityType.ptpDuevsBroken,
                 value:
                     item.activityDetails?.ptpDuevsBrokenFtd?.toString() ?? "0")
@@ -45,36 +52,40 @@ class MapperCollectionSummaryEntity {
       CollectionSummaryEntity(
           type: CollectionSummaryType.mtd,
           collectionSummaryMetrics: [
-            CollectionSummaryMetrics(
+            CollectionSummaryMetricsEntity(
               type: CollectionSummaryMetricsType.totalCollection,
               value: item.totalCollectionMtd?.toDouble() ?? 0,
             ),
-            CollectionSummaryMetrics(
+            CollectionSummaryMetricsEntity(
               type: CollectionSummaryMetricsType.cashDdChkCollection,
               value: item.cashDDChkCollectionMtd?.toDouble() ?? 0,
             ),
-            CollectionSummaryMetrics(
+            CollectionSummaryMetricsEntity(
               type: CollectionSummaryMetricsType.digitalCollection,
               value: item.digitalCollectionMtd?.toDouble() ?? 0,
             )
           ],
           activityDetails: [
-            CollectionSummaryActivity(
+            CollectionSummaryActivityEntity(
                 type: CollectionSummaryActivityType.customersContacted,
-                value: item.activityDetails?.customerContactedMtd?.toStringAsFixed(0) ??
+                value: item.activityDetails?.customerContactedMtd
+                        ?.toStringAsFixed(0) ??
                     "0"),
-            CollectionSummaryActivity(
+            CollectionSummaryActivityEntity(
                 type: CollectionSummaryActivityType.customersVisited,
-                value: item.activityDetails?.customerVisitedMtd?.toStringAsFixed(0) ??
+                value: item.activityDetails?.customerVisitedMtd
+                        ?.toStringAsFixed(0) ??
                     "0"),
-            CollectionSummaryActivity(
+            CollectionSummaryActivityEntity(
                 type: CollectionSummaryActivityType.receiptsIssued,
-                value:
-                    item.activityDetails?.receiptsIssuedMtd?.toStringAsFixed(0) ?? "0"),
-            CollectionSummaryActivity(
+                value: item.activityDetails?.receiptsIssuedMtd
+                        ?.toStringAsFixed(0) ??
+                    "0"),
+            CollectionSummaryActivityEntity(
                 type: CollectionSummaryActivityType.ptpCount,
-                value: item.activityDetails?.ptpCountMtd?.toStringAsFixed(0) ?? "0"),
-            CollectionSummaryActivity(
+                value: item.activityDetails?.ptpCountMtd?.toStringAsFixed(0) ??
+                    "0"),
+            CollectionSummaryActivityEntity(
                 type: CollectionSummaryActivityType.ptpDuevsBroken,
                 value:
                     item.activityDetails?.ptpDuevsBrokenMtd?.toString() ?? "0")
@@ -96,8 +107,8 @@ class MapperCollectionSummaryEntity {
     return items;
   }
 
-  List<CollectionSummaryMetrics> filterBasedMetricsOnUserType(
-      {required List<CollectionSummaryMetrics> items,
+  List<CollectionSummaryMetricsEntity> filterBasedMetricsOnUserType(
+      {required List<CollectionSummaryMetricsEntity> items,
       required UserType userType}) {
     return items.where((value) {
       switch (userType) {
@@ -124,8 +135,8 @@ class MapperCollectionSummaryEntity {
     }).toList();
   }
 
-  List<CollectionSummaryActivity> filterBasedActivityOnUserType(
-      {required List<CollectionSummaryActivity> items,
+  List<CollectionSummaryActivityEntity> filterBasedActivityOnUserType(
+      {required List<CollectionSummaryActivityEntity> items,
       required UserType userType}) {
     return items.where((value) {
       switch (userType) {

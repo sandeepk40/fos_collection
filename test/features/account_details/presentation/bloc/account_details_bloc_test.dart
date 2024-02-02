@@ -520,7 +520,7 @@ void main() {
             accountDetailsAlert: AccountDetailsAlert(
                 image: AppAsset.document_success,
                 title: kResendReceiptSuccess,
-                description: kResendReceiptSuccessMsg ?? "")),
+                description: kResendReceiptSuccessMsg )),
       ];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
     });
@@ -799,8 +799,9 @@ void main() {
     test(
         "emit NoContactDetailFoundState "
         "If no mobile number found for whatsapp or sms ", () async {
-      accountDetailsBloc.contactNumberListEntity = [];
+      accountDetailsBloc.contactNumberListEntity = [ ];
       accountDetailsBloc.add(ContactApplicationClickEvent(
+          contactList: accountDetailsBloc.contactNumberListEntity,
           contactActionItemType: ContactActionItemType.sms));
       final expectedStates = [
         // accountDetailsBloc.state.copyWith(
@@ -824,9 +825,10 @@ void main() {
             phoneNumber: "12334667890",
             id: 1,
             isContactNumberValid: true,
-            isMobileNo: false)
+            isMobileNo: true)
       ];
       accountDetailsBloc.add(ContactApplicationClickEvent(
+          contactList: accountDetailsBloc.contactNumberListEntity,
           contactActionItemType: ContactActionItemType.sms));
       final expectedStates = [
         accountDetailsBloc.state.copyWith(
@@ -849,19 +851,20 @@ void main() {
         "If multilple numbers or one invalid mobile number available ", () {
       accountDetailsBloc.contactNumberListEntity = [
         ContactNumberEntity(
-          type: "primaryNumber",
-          phoneNumber: "12334667890",
-          id: 1,
-          isContactNumberValid: true,
-        ),
+            type: "primaryNumber",
+            phoneNumber: "12334667890",
+            id: 1,
+            isContactNumberValid: true,
+            isMobileNo: true),
         ContactNumberEntity(
-          type: "alternateNumber",
-          phoneNumber: "12334667890",
-          id: 2,
-          isContactNumberValid: true,
-        )
+            type: "alternateNumber",
+            phoneNumber: "12334667890",
+            id: 2,
+            isContactNumberValid: true,
+            isMobileNo: true)
       ];
       accountDetailsBloc.add(ContactApplicationClickEvent(
+          contactList: accountDetailsBloc.contactNumberListEntity,
           contactActionItemType: ContactActionItemType.sms));
       final expectedStates = [
         accountDetailsBloc.state.copyWith(

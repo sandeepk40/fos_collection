@@ -24,7 +24,7 @@ enum AccountDetailStatus {
   selectedCustomerNumber,
   none,
   launchApplicationForContact,
-  noMobileNumberFound
+  noMobileNumberFound,
 }
 
 class AccountDetailsAlert extends Equatable {

@@ -7,11 +7,9 @@ import "../../../../../common/testable_widget_wrapper.dart";
 
 void main() {
   var builder;
-
   setUp(
     () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},
   );
-
   Widget buildNoContactWidgetWidget() {
     return SizedBox(
       width: 300.0,

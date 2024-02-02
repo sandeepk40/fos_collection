@@ -62,7 +62,7 @@ void main() {
             width: 300.0,
             height: 500.0,
             child: ContactNumberListWidget(
-              contactActionItemType: ContactActionItemType.sms,
+              contactActionItemType: ContactActionItemType.call,
               listContactEntity: listContacts,
               onTapContactItem: (entity, selectedIndex) {},
             ),

@@ -1,6 +1,7 @@
 import "../../../../core/extensions/enum_extensions.dart";
 import "../../../common/user/domain/entities/user_info_entity.dart";
-import "../entities/performance_metric_entity.dart";
+import "../entities/performance/performance_metric_entity.dart";
+import "../entities/performance/performance_metric_type.dart";
 
 class MapperPerformanceMetricEntity {
   List<PerformanceMetricEntity> transform(

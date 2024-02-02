@@ -1,6 +1,9 @@
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/collection_dashboard/domain/entities/collection_summary_entity.dart";
+import "package:fos_collection/features/collection_dashboard/domain/entities/collection_summary/collection_summary_activity_type.dart";
+import "package:fos_collection/features/collection_dashboard/domain/entities/collection_summary/collection_summary_entity.dart";
+import "package:fos_collection/features/collection_dashboard/domain/entities/collection_summary/collection_summary_metrics_type.dart";
+import "package:fos_collection/features/collection_dashboard/domain/entities/collection_summary/collection_summary_type.dart";
 import "package:fos_collection/features/collection_dashboard/presentation/ui/widgets/collection_summary/home_collection_summary_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
@@ -18,34 +21,33 @@ void main() {
   CollectionSummaryEntity ftdEntity = CollectionSummaryEntity(
       type: CollectionSummaryType.ftd,
       collectionSummaryMetrics: [
-        CollectionSummaryMetrics(
+        CollectionSummaryMetricsEntity(
             value: 1000.00,
             type: CollectionSummaryMetricsType.digitalCollection),
-        CollectionSummaryMetrics(
+        CollectionSummaryMetricsEntity(
             value: 1000.00,
             type: CollectionSummaryMetricsType.cashDdChkCollection),
-        CollectionSummaryMetrics(
-            value: 1000.00,
-            type: CollectionSummaryMetricsType.totalCollection),
+        CollectionSummaryMetricsEntity(
+            value: 1000.00, type: CollectionSummaryMetricsType.totalCollection),
       ],
       activityDetails: [
-        CollectionSummaryActivity(
+        CollectionSummaryActivityEntity(
             unit: "%",
             type: CollectionSummaryActivityType.ptpCount,
             value: "1"),
-        CollectionSummaryActivity(
+        CollectionSummaryActivityEntity(
             unit: "%",
             type: CollectionSummaryActivityType.ptpDuevsBroken,
             value: "1"),
-        CollectionSummaryActivity(
+        CollectionSummaryActivityEntity(
             unit: "%",
             type: CollectionSummaryActivityType.receiptsIssued,
             value: "1"),
-        CollectionSummaryActivity(
+        CollectionSummaryActivityEntity(
             unit: "%",
             type: CollectionSummaryActivityType.customersVisited,
             value: "1"),
-        CollectionSummaryActivity(
+        CollectionSummaryActivityEntity(
             unit: "%",
             type: CollectionSummaryActivityType.customersContacted,
             value: "1"),
@@ -53,34 +55,33 @@ void main() {
   CollectionSummaryEntity mtdEntity = CollectionSummaryEntity(
       type: CollectionSummaryType.mtd,
       collectionSummaryMetrics: [
-        CollectionSummaryMetrics(
+        CollectionSummaryMetricsEntity(
             value: 1000.00,
             type: CollectionSummaryMetricsType.digitalCollection),
-        CollectionSummaryMetrics(
+        CollectionSummaryMetricsEntity(
             value: 100.00,
             type: CollectionSummaryMetricsType.cashDdChkCollection),
-        CollectionSummaryMetrics(
-            value: 1000.00,
-            type: CollectionSummaryMetricsType.totalCollection),
+        CollectionSummaryMetricsEntity(
+            value: 1000.00, type: CollectionSummaryMetricsType.totalCollection),
       ],
       activityDetails: [
-        CollectionSummaryActivity(
+        CollectionSummaryActivityEntity(
             unit: "%",
             type: CollectionSummaryActivityType.ptpCount,
             value: "1"),
-        CollectionSummaryActivity(
+        CollectionSummaryActivityEntity(
             unit: "%",
             type: CollectionSummaryActivityType.ptpDuevsBroken,
             value: "1"),
-        CollectionSummaryActivity(
+        CollectionSummaryActivityEntity(
             unit: "%",
             type: CollectionSummaryActivityType.receiptsIssued,
             value: "1"),
-        CollectionSummaryActivity(
+        CollectionSummaryActivityEntity(
             unit: "%",
             type: CollectionSummaryActivityType.customersVisited,
             value: "1"),
-        CollectionSummaryActivity(
+        CollectionSummaryActivityEntity(
             unit: "%",
             type: CollectionSummaryActivityType.customersContacted,
             value: "1"),
@@ -93,10 +94,10 @@ void main() {
         ..addScenario(
             "FTD/MTD Selection",
             SizedBox(
-              height: 500,
+                height: 500,
                 child: HomeCollectionSummaryWidget(
-              myCollectionSummary: [ftdEntity,mtdEntity],
-            )));
+                  myCollectionSummary: [ftdEntity, mtdEntity],
+                )));
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: collectionMaterialWidgetWrapper());
       await screenMatchesGolden(

@@ -5,7 +5,8 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 
 import "../../../../../../core/extensions/collection_localization_extension.dart";
-import "../../../../domain/entities/performance_metric_entity.dart";
+import "../../../../domain/entities/performance/performance_metric_entity.dart";
+import "../../../../domain/entities/performance/performance_metric_type.dart";
 import "../header_title_widget.dart";
 import "home_performance_item.dart";
 

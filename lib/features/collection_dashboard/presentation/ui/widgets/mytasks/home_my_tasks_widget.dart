@@ -6,7 +6,8 @@ import "package:flutter/material.dart";
 
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../../core/utils/fos_number_formatter.dart";
-import "../../../../domain/entities/my_task_entity.dart";
+import "../../../../domain/entities/my_task/my_task_entity.dart";
+import "../../../../domain/entities/my_task/my_task_type.dart";
 import "../header_title_widget.dart";
 import "home_my_tasks_item.dart";
 

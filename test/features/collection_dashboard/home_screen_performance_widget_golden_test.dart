@@ -1,6 +1,7 @@
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/collection_dashboard/domain/entities/performance_metric_entity.dart";
+import "package:fos_collection/features/collection_dashboard/domain/entities/performance/performance_metric_entity.dart";
+import "package:fos_collection/features/collection_dashboard/domain/entities/performance/performance_metric_type.dart";
 import "package:fos_collection/features/collection_dashboard/presentation/ui/widgets/performance/home_performance_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 import "../common/testable_widget_wrapper.dart";

@@ -1,6 +1,7 @@
 import "dart:async";
 import "package:bloc/bloc.dart";
 import "package:connectivity_plus/connectivity_plus.dart";
+import "package:database/collection/user/user_info_data_db_source_impl.dart";
 import "package:database/master/tables/bank_master.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
@@ -14,6 +15,9 @@ import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../../network/network_service.dart";
 import "../../../common/ptp_disposition_constants.dart";
+import "../../../common/user/data/repository_impl/user_info_repository_impl.dart";
+import "../../../common/user/domain/entities/user_info_entity.dart";
+import "../../../common/user/domain/repository/user_info_repository.dart";
 import "../../../disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "../../../disposition/record_ptp/data/model/record_ptp_response_model.dart";
 import "../../../disposition/record_ptp/data/repository_impl/record_ptp_repository_impl.dart";
@@ -40,10 +44,12 @@ class CollectPaymentBloc
   late PaymentRepository paymentRepository;
   bool isValidIfsc = false;
   late SystemStatusManager systemStatusManager;
+  late UserInfoRepository userInfoRepository;
 
   CollectPaymentBloc(
       {RecordPtpRepository? recordPtpMomRepository,
       PaymentRepository? paymentRepository,
+      UserInfoRepository? userInfoRepo,
       SystemStatusManager? systemStatusManager})
       : super(CollectPaymentDataState()) {
     on<InitialCollectPaymentEvent>(_initialSetup);
@@ -89,6 +95,10 @@ class CollectPaymentBloc
                 timeZoneProvider: DateTimeZoneProviderImpl(
                     platformWrapper: SystemPlatformWrapper(),
                     datetimeSettingWrapper: DatetimeSettingWrapper())));
+    userInfoRepository = userInfoRepo ??
+        UserInfoRepositoryImpl(
+            userInfoDataDBSource:
+                UserInfoDataDBSourceImpl(buildNumber: databaseSchemaVersion));
   }
 
   FutureOr<void> _onCheckAllDeniedRestriction(SubmitCollectPaymentEvent event,
@@ -147,6 +157,9 @@ class CollectPaymentBloc
 
   FutureOr<void> _submitCollectPayment(SubmitCollectPaymentEvent event,
       Emitter<CollectPaymentDataState> emit) async {
+    final UserInfoEntity userInfoEntity =
+        await userInfoRepository.getUserInfo();
+    paymentEntity.branchId = userInfoEntity.branchCode;
     if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
         .contains(kDynamicQR)) {
       if (event.callRecordMomApi) {
@@ -397,7 +410,10 @@ class CollectPaymentBloc
       }
 
       if ((paymentEntity.totalReceivedAmount ?? 0) <
-          (paymentEntity.totalTransactionAmount ?? 0)) {
+              (paymentEntity.totalTransactionAmount ?? 0) &&
+          (paymentEntity.transactionList
+                  ?.any((element) => element.name == kTotalOverdueAmount) ==
+              false)) {
         isDataValid = false;
       }
     }
@@ -410,18 +426,10 @@ class CollectPaymentBloc
           break;
         }
         if (paymentEntity.transactionList![i].name == kTotalOverdueAmount &&
-            paymentEntity.transactionList![i].value <
-                CommonUtils.computeTotalOverDueAmount(
-                    paymentEntity.recordPtpEntity)) {
+            paymentEntity.transactionList![i].value < 0) {
           isDataValid = false;
           paymentEntity.transactionList![i].transactionErrorMessage =
               kTotalOverDueAmountErrorMessage;
-        } else if (paymentEntity.transactionList![i].name ==
-                kTotalOverdueAmount &&
-            paymentEntity.transactionList![i].value >=
-                CommonUtils.computeTotalOverDueAmount(
-                    paymentEntity.recordPtpEntity)) {
-          paymentEntity.transactionList![i].transactionErrorMessage = "";
         }
 
         if (paymentEntity.transactionList![i].name == kTravelDebt &&

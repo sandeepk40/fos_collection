@@ -1,7 +1,9 @@
+import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:database/collection/data_sync/tables/collect_payment_db.dart";
 import "package:realm/realm.dart";
 
 import "../../../../core/constants/app_strings.dart";
+import "../../../../core/utils/date_time_helper.dart";
 import "../../../../core/utils/file_handler/file_handler.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../data_sync/outbound/data/models/record_ptp_request_mapper.dart";
@@ -63,7 +65,6 @@ class CollectPaymentRequestMapper {
           paymentEntity.totalReceivedAmount;
       collectPaymentMap[amountToBeReturnedKey] =
           paymentEntity.amountToBeReturned;
-
       List<Map<String, dynamic>> listDenominationDetails = [];
       paymentEntity.denominationList?.forEach(
         (element) {
@@ -92,8 +93,8 @@ class CollectPaymentRequestMapper {
       collectPaymentMap[ifscCodeKey] = paymentEntity.ifsc;
       collectPaymentMap[bankNameKey] = paymentEntity.bankName;
       collectPaymentMap[branchNameKey] = paymentEntity.branchName;
-      collectPaymentMap[branchIdKey] = paymentEntity.branchId;
     }
+    collectPaymentMap[branchIdKey] = paymentEntity.branchId;
 
     List<Map<String, dynamic>> listTransactionDetails = [];
     paymentEntity.transactionList?.forEach(
@@ -310,5 +311,57 @@ class CollectPaymentRequestMapper {
       );
     }
     return denominationList;
+  }
+
+  Future<PaymentHistoryDB> createPaymentHistory(
+      {required CollectPaymentDB collectPayment}) async {
+    String? instrumentNo;
+    String? instrumentDate;
+    var paymentMode = collectPayment.paymentMode;
+    if (paymentMode != null) {
+      if (paymentMode.toLowerCase() == kDD.toLowerCase()) {
+        instrumentNo = collectPayment.ddNumber;
+        instrumentDate =
+            DateTimeHelper.getFormatDateForCollectPaymentToPaymentHistoryDB(
+                collectPayment.ddDate);
+      } else if (paymentMode.toLowerCase() == kCheque.toLowerCase()) {
+        instrumentNo = collectPayment.chequeNumber;
+        instrumentDate =
+            DateTimeHelper.getFormatDateForCollectPaymentToPaymentHistoryDB(
+                collectPayment.chequeDate);
+      }
+    }
+    var paymentDateStr =
+        DateTimeHelper.getFormatDateForPaymentHistoryDB(DateTime.now());
+    return PaymentHistoryDB(
+      collectPayment.receiptNo,
+      // paymentId: null, // Don't have it in offline
+      amount: collectPayment.totalTransactionAmount,
+      paymentDate: paymentDateStr,
+      // Don't have it in offline
+      paymentMode: collectPayment.paymentMode?.toUpperCase(),
+      mobileNo: collectPayment.mobileNumber,
+      instrumentNo: instrumentNo,
+      instrumentDate: instrumentDate,
+      ifscCode: collectPayment.ifscCode,
+      denominationList: collectPayment.denominations
+          .toList()
+          .map((e) => PaymentDenominationDB(
+                e.id,
+                denominationValue: e.denominationValue,
+                quantity: e.quantity,
+                total: e.amount,
+              ))
+          .toList(),
+      transactionDetails: collectPayment.transactions
+          .toList()
+          .map((e) => PaymentTransactionDetailDB(
+                e.id,
+                transactionType: e.transactionTypeDesc,
+                transactionAmount: e.transactionAmount,
+                insurance: e.insuranceType,
+              ))
+          .toList(),
+    );
   }
 }

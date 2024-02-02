@@ -1,4 +1,4 @@
-import'dart:io' show Platform;
+import "dart:io" show Platform;
 
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/app_asset_context_extension.dart";
@@ -94,18 +94,18 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
 
   Future<void> startScanning() async {
     await FlutterBluePlus.bondedDevices.then((value) {
-      value.forEach((element) {
+      for (var element in value) {
         setState(() {
-          if (element.name.startsWith('97')) {
+          if (element.name.startsWith("97")) {
             _flutterBluetoothVt97PrinterPlugin
-                .openDeviceConnection(element.id.toString())
+                .openVisiontekDeviceConnection(element.id.toString())
                 .then((value) {
               var snackBar = SnackBar(content: Text(" result $value"));
               ScaffoldMessenger.of(context).showSnackBar(snackBar);
             });
           }
         });
-      });
+      }
     });
   }
 
@@ -424,6 +424,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                     {
                                       context.read<AccountDetailsBloc>().add(
                                           ContactApplicationClickEvent(
+                                              contactList:
+                                                  widget.listContactNumber,
                                               contactActionItemType:
                                                   actionType));
                                     }
@@ -432,6 +434,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                     {
                                       context.read<AccountDetailsBloc>().add(
                                           ContactApplicationClickEvent(
+                                              contactList:
+                                                  widget.listContactNumber,
                                               contactActionItemType:
                                                   actionType));
                                     }
@@ -662,7 +666,6 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
             onTapContactItem: (contactNumberEntity, index) {
               buildContext.read<AccountDetailsBloc>().add(
                   LaunchContactApplicationClickEvent(
-                      selectedContactNumberIndex: index,
                       contactNumberEntity: contactNumberEntity,
                       contactActionItemType: contactActionItemType));
             });

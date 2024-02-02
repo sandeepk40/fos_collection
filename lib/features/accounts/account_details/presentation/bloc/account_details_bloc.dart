@@ -49,6 +49,7 @@ import "../../domain/repositories/payment_history_repository.dart";
 import "../../domain/repositories/resend_receipt_repository.dart";
 import "../../../../common/latlong/domain/repositories/lat_long_repository.dart";
 import '../../../../../core/utils/PrinterUtils.dart';
+import "../account_details_constants.dart";
 
 part "account_details_event.dart";
 part "account_details_data_state.dart";
@@ -129,9 +130,9 @@ class AccountDetailsBloc
     on<noContactDetailsPresent>(_noContactDetailsPresent);
     on<OnlineCallStatusEvent>(_onCallStatusMethod);
     on<ResendReceiptEvent>(_resendReceipt);
-    on<ContactApplicationClickEvent>(_selectApplicationForContact);
     on<LaunchContactApplicationClickEvent>(launchContactApplication);
     on<GetLatLongEvent>(_getLatLong);
+    on<ContactApplicationClickEvent>(_selectApplicationForContact);
   }
 
   int uniqueStateCounter() {
@@ -454,7 +455,7 @@ class AccountDetailsBloc
           accountDetailsAlert: AccountDetailsAlert(
               image: AppAsset.document_success,
               title: kResendReceiptSuccess,
-              description: kResendReceiptSuccessMsg ?? "")));
+              description: kResendReceiptSuccessMsg)));
     } else if (result is Fail) {
       emit(state.copyWith(
         status: AccountDetailStatus.resendReceiptFailure,
@@ -467,7 +468,7 @@ class AccountDetailsBloc
   }
 
   Future<PaymentReceiptEntity> onPrintReceipt(
-      FlutterBluetoothVt97PrinterPlugin _flutterBluetoothVt97PrinterPlugin,
+      FlutterBluetoothVt97PrinterPlugin flutterBluetoothVt97PrinterPlugin,
       PaymentHistoryEntity paymentHistoryEntity,
       PaymentHistoryItemEntity paymentHistoryItemEntity) async {
     UserInfoEntity userInfoEntity = await userInfoRepository.getUserInfo();
@@ -503,7 +504,7 @@ class AccountDetailsBloc
   FutureOr<void> _selectApplicationForContact(
       ContactApplicationClickEvent event,
       Emitter<AccountDetailsDataState> emit) async {
-    refineMobileNumberFromContactNumberEntityModel();
+    refineMobileNumberFromContactNumberEntityModel(event.contactList);
     int numberOfContactNumber = _checkNumberOfMobileContacts();
 
     if (numberOfContactNumber == 0) {
@@ -512,7 +513,7 @@ class AccountDetailsBloc
         filterContactNumberListEntity.first.isContactNumberValid == true) {
       emit(state.copyWith(
           status: AccountDetailStatus.launchApplicationForContact,
-          contactNumberListEntity: contactNumberListEntity,
+          contactNumberListEntity: filterContactNumberListEntity,
           actionType: event.contactActionItemType));
     } else if (numberOfContactNumber >= 1) {
       emit(state.copyWith(
@@ -540,46 +541,43 @@ class AccountDetailsBloc
   FutureOr<void> launchContactApplication(
       LaunchContactApplicationClickEvent event,
       Emitter<AccountDetailsDataState> emit) async {
-    final appLink = Platform.isAndroid
-        ? "https://play.google.com/store/apps/details?id=com.whatsapp"
-        : "https://apps.apple.com/us/app/whatsapp-messenger/id310633997";
-
     if (Platform.isAndroid) {
       if (event.contactActionItemType == ContactActionItemType.whatsApp) {
-        String androidWhatsAppLink =
-            "https://api.whatsapp.com/send?phone=${event.contactNumberEntity?.phoneNumber}=${Uri.parse("Hii")}";
-        bool isAppInstalledOnAndroid =
-            await canLaunchUrl(Uri.parse(androidWhatsAppLink));
+        bool isAppInstalledOnAndroid = await canLaunchUrl(Uri.parse(
+            "${AccountDetailsConstant.kWhatAppAndroidUrl}${event.contactNumberEntity?.phoneNumber}"));
         if (isAppInstalledOnAndroid) {
-          await launchUrl(Uri.parse(androidWhatsAppLink));
+          await launchUrl(Uri.parse(
+              "${AccountDetailsConstant.kWhatAppAndroidUrl}${event.contactNumberEntity?.phoneNumber}"));
         } else {
-          await launchUrl(Uri.parse(appLink));
+          await launchUrl(
+              Uri.parse(AccountDetailsConstant.kwhatsAppPlayStoreUrl));
         }
       } else if (event.contactActionItemType == ContactActionItemType.sms) {
-        await launchUrl(
-            Uri.parse("sms:${event.contactNumberEntity?.phoneNumber}?body="));
+        await launchUrl(Uri.parse(
+            "${AccountDetailsConstant.kSmsConstant}${event.contactNumberEntity?.phoneNumber}"));
       }
     } else {
       if (event.contactActionItemType == ContactActionItemType.whatsApp) {
-        String iosWhatsAppLink =
-            "https://wa.me/${event.contactNumberEntity?.phoneNumber}/?text=${Uri.parse("Hi")}";
-        bool isAppInstalledOnIos =
-            await canLaunchUrl(Uri.parse(iosWhatsAppLink));
+        bool isAppInstalledOnIos = await canLaunchUrl(Uri.parse(
+            "${AccountDetailsConstant.kWhatAppIosUrl}${event.contactNumberEntity?.phoneNumber}"));
         if (isAppInstalledOnIos) {
-          await launchUrl(Uri.parse(iosWhatsAppLink));
+          await launchUrl(Uri.parse(
+              "${AccountDetailsConstant.kWhatAppIosUrl}${event.contactNumberEntity?.phoneNumber}"));
         } else {
-          await launchUrl(Uri.parse(appLink));
+          await launchUrl(
+              Uri.parse(AccountDetailsConstant.kwhatsAppAppStoreUrl));
         }
       } else if (event.contactActionItemType == ContactActionItemType.sms) {
-        await launchUrl(
-            Uri.parse("sms:${event.contactNumberEntity?.phoneNumber}&body="));
+        await launchUrl(Uri.parse(
+            "${AccountDetailsConstant.kSmsConstant}${event.contactNumberEntity?.phoneNumber}"));
       }
     }
   }
 
-  void refineMobileNumberFromContactNumberEntityModel() {
+  void refineMobileNumberFromContactNumberEntityModel(
+      List<ContactNumberEntity> listContactNumber) {
     filterContactNumberListEntity.clear();
-    filterContactNumberListEntity.addAll(contactNumberListEntity);
+    filterContactNumberListEntity.addAll(listContactNumber);
 
     filterContactNumberListEntity.retainWhere((element) =>
         (element.phoneNumber?.isNotEmpty ?? false) &&
@@ -590,7 +588,7 @@ class AccountDetailsBloc
     int mobileContactCount = 0;
     if (filterContactNumberListEntity.isNotEmpty) {
       for (var list in filterContactNumberListEntity) {
-        if (list.phoneNumber?.isNotEmpty == true && list.isMobileNo == true) {
+        if (list.isMobileNo == true) {
           mobileContactCount++;
         }
       }

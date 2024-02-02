@@ -4,7 +4,7 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/bottom_sheet/bottom_sheet_widget.dart";
 import "package:flutter/material.dart";
-import "package:fos_collection/core/collection_enums.dart";
+import "../../../../../../core/collection_enums.dart";
 
 class NoContactBottomsheet extends StatefulWidget {
   final ContactActionItemType contactActionItemType;
@@ -12,7 +12,6 @@ class NoContactBottomsheet extends StatefulWidget {
     super.key,
     required this.contactActionItemType,
   });
-
   @override
   State<NoContactBottomsheet> createState() => _NoContactBottomsheetState();
 }
@@ -20,9 +19,9 @@ class NoContactBottomsheet extends StatefulWidget {
 class _NoContactBottomsheetState extends State<NoContactBottomsheet> {
   String getErrorMessage(ContactActionItemType contactActionItemType) {
     if (ContactActionItemType.whatsApp.name == contactActionItemType.name) {
-      return "No mobile exists to contact borrower via whatsapp";
+      return "No mobile number exists to contact borrower via whatsapp";
     } else if (ContactActionItemType.sms.name == contactActionItemType.name) {
-      return "No mobile exists to contact borrower via sms";
+      return "No mobile number exists to contact borrower via sms";
     }
     return "No contact found";
   }

@@ -27,7 +27,7 @@ enum AccountDetailStatus {
   latLongFailure,
   none,
   launchApplicationForContact,
-  noMobileNumberFound
+  noMobileNumberFound,
 }
 
 class AccountDetailsAlert extends Equatable {

@@ -86,6 +86,7 @@ class CustomerDetailsWidget extends StatelessWidget {
                           onActionTap!(ContactActionItemType.whatsApp);
                         }
                         break;
+
                       case ContactActionItemType.sms:
                         {
                           onActionTap!(ContactActionItemType.sms);

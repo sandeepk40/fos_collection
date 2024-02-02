@@ -1,6 +1,6 @@
 import "package:equatable/equatable.dart";
 
-import '../constants/app_strings.dart';
+import "../constants/app_strings.dart";
 
 class ContactNumberEntity extends Equatable {
   int? id;
@@ -36,5 +36,6 @@ class ContactNumberEntity extends Equatable {
 
   @override
   // TODO: implement props
-  List<Object?> get props => [id, phoneNumber, type, isContactNumberValid];
+  List<Object?> get props =>
+      [id, phoneNumber, type, isContactNumberValid, isMobileNo];
 }

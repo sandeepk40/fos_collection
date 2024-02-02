@@ -42,7 +42,8 @@ class ContactNumberListWidget extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          context.collectionCommonLocalization.selectAContactText,
+                          context
+                              .collectionCommonLocalization.selectAContactText,
                           style: AppFonts.georamaSemiBold16,
                         ),
                       ],

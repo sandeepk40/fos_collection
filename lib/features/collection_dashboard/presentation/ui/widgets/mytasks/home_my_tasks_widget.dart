@@ -2,6 +2,7 @@ import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
+import "package:dls/widgets/cards/amount_formatter_extension.dart";
 import "package:flutter/material.dart";
 
 import "../../../../../../core/extensions/collection_localization_extension.dart";
@@ -37,8 +38,8 @@ class HomeMyTasksWidget extends StatelessWidget {
                 itemCount: myTasksEntityList.length,
                 itemBuilder: (context, index) {
                   return HomeMyTasksItem(
-                    title:
-                        "${FosNumberFormatter.compactCurrency(myTasksEntityList[index].value, symbol: "${myTasksEntityList[index].unit}")}",
+                    title: _formatValue(myTasksEntityList[index]),
+                    // "${FosNumberFormatter.formatAmount(myTasksEntityList[index].value, symbol: "${myTasksEntityList[index].unit}")}",
                     subTitle:
                         mapToSubTitle(context, myTasksEntityList[index].type),
                     constraints: constraints,
@@ -53,6 +54,16 @@ class HomeMyTasksWidget extends StatelessWidget {
         );
       },
     );
+  }
+
+  String _formatValue(MyTaskEntity myTasksEntityList) {
+    switch (myTasksEntityList.type) {
+      case MyTaskType.cashTobeDepositied:
+        return "${FosNumberFormatter.formatAmount(myTasksEntityList.value, symbol: "${myTasksEntityList.unit}")}";
+
+      default:
+        return myTasksEntityList.value.toStringAsFixed(0).toAmountWithCommas;
+    }
   }
 
   double _getColorOpacity(int index) {

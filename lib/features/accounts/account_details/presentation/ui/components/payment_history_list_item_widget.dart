@@ -4,7 +4,7 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:permission_handler/permission_handler.dart"
-as permission_package;
+    as permission_package;
 import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../../core/utils/common_utils.dart";
@@ -15,8 +15,11 @@ import "column_data_widget.dart";
 
 class PaymentHistoryListItemWidget extends StatefulWidget {
   PaymentHistoryListItemWidget(
-      {super.key, required this.paymentHistoryEntity, required this.itemEntity, required this.showPrintReceipt, required this.printData}
-      );
+      {super.key,
+      required this.paymentHistoryEntity,
+      required this.itemEntity,
+      required this.showPrintReceipt,
+      required this.printData});
   final PaymentHistoryItemEntity itemEntity;
   final bool showPrintReceipt;
   Function(PaymentHistoryItemEntity, PaymentHistoryEntity) printData;
@@ -29,17 +32,16 @@ class PaymentHistoryListItemWidget extends StatefulWidget {
 
 class _PaymentHistoryListItemWidgetState
     extends State<PaymentHistoryListItemWidget> {
-
-  Future<bool> askPermission(BuildContext context) async{
+  Future<bool> askPermission(BuildContext context) async {
     List<permission_package.Permission> permissions = [];
     permissions.add(permission_package.Permission.bluetoothScan);
     permissions.add(permission_package.Permission.bluetoothConnect);
 
     Map<permission_package.Permission, permission_package.PermissionStatus>
-    statuses = await permissions.request();
+        statuses = await permissions.request();
 
-    if(statuses.entries.first.value.isGranted == true){
-          widget.printData(widget.itemEntity,widget.paymentHistoryEntity);
+    if (statuses.entries.first.value.isGranted == true) {
+      widget.printData(widget.itemEntity, widget.paymentHistoryEntity);
     }
     return true;
   }
@@ -61,8 +63,8 @@ class _PaymentHistoryListItemWidgetState
         ],
         border: Border.all(
             color: context.getColor(
-              AppColor.primary_light_grey1,
-            )),
+          AppColor.primary_light_grey1,
+        )),
       ),
       child: Padding(
         padding: const EdgeInsets.all(Constants.kPadding10),
@@ -73,20 +75,21 @@ class _PaymentHistoryListItemWidgetState
               child: Row(
                 children: [
                   Expanded(
-                      child: Text("${context.collectionCommonLocalization.receiptNumberText} ${widget.itemEntity.receiptNo}",
+                      child: Text(
+                          "${context.collectionCommonLocalization.receiptNumberText} ${widget.itemEntity.receiptNo}",
                           style: Theme.of(context)
                               .textTheme
                               .labelMedium
                               ?.copyWith(
-                              color: context
-                                  .getColor(AppColor.primary_shadow_black),
-                              fontWeight: FontWeight.bold))),
+                                  color: context
+                                      .getColor(AppColor.primary_shadow_black),
+                                  fontWeight: FontWeight.bold))),
                   Text(
-                      "${DateTimeHelper.changeDateFormatPaymentHistory(widget.itemEntity.paymentDate ?? "")}",
+                      "${DateTimeHelper.changeDateFormatPaymentHistory(widget.itemEntity.paymentDate)}",
                       style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                        color:
-                        context.getColor(AppColor.primary_shadow_black),
-                      ))
+                            color:
+                                context.getColor(AppColor.primary_shadow_black),
+                          ))
                 ],
               ),
             ),
@@ -109,10 +112,13 @@ class _PaymentHistoryListItemWidgetState
                 ),
                 Expanded(
                     child: ColumnDataWidget(
-                        label: context.collectionCommonLocalization.modeText, data: widget.itemEntity.paymentMode ?? "")),
+                        label: context.collectionCommonLocalization.modeText,
+                        data: widget.itemEntity.paymentMode ?? "")),
                 Expanded(
                     child: ColumnDataWidget(
-                        label: context.allocatedAccountLocalization.mobileNumberText, data: widget.itemEntity.mobileNo ?? ""))
+                        label: context
+                            .allocatedAccountLocalization.mobileNumberText,
+                        data: widget.itemEntity.mobileNo ?? ""))
               ],
             ),
             SizedBox(
@@ -122,11 +128,12 @@ class _PaymentHistoryListItemWidgetState
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Visibility(
-                  visible: (widget.showPrintReceipt && Theme.of(context).platform == TargetPlatform.android),
+                  visible: (widget.showPrintReceipt &&
+                      Theme.of(context).platform == TargetPlatform.android),
                   child: Expanded(
                     child: InkWell(
                       onTap: () {
-                        if(isEnablePrintReceipt) {
+                        if (isEnablePrintReceipt) {
                           askPermission(context);
                         }
                       },
@@ -163,8 +170,8 @@ class _PaymentHistoryListItemWidgetState
                             .textTheme
                             .labelMedium
                             ?.copyWith(
-                          color: context.getColor(AppColor.secondary_blue),
-                        ),
+                              color: context.getColor(AppColor.secondary_blue),
+                            ),
                       ),
                     ),
                   ),

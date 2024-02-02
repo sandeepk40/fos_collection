@@ -1314,6 +1314,36 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'Please install any navigation application to proceed further.'**
   String get noNavigationAppMessage;
+
+  /// No description provided for @selectAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Address'**
+  String get selectAddress;
+
+  /// No description provided for @navigate.
+  ///
+  /// In en, this message translates to:
+  /// **'Navigate'**
+  String get navigate;
+
+  /// No description provided for @loadingText.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get loadingText;
+
+  /// No description provided for @noaddressforBorrower.
+  ///
+  /// In en, this message translates to:
+  /// **'No address details exists for Borrower'**
+  String get noaddressforBorrower;
+
+  /// No description provided for @wrongContactAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong contact address.'**
+  String get wrongContactAddress;
 }
 
 class _AllocatedAccountLocalizationsDelegate extends LocalizationsDelegate<AllocatedAccountLocalizations> {

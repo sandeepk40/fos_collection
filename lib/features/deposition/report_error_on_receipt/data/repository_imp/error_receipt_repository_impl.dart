@@ -4,7 +4,6 @@ import "package:network/utils/connectivity_info.dart";
 
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
-import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../../network/network_service.dart";
 import "../../../unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
 import "../../domain/repositories/error_receipt_repository.dart";
@@ -44,8 +43,7 @@ class ErrorReceiptRepositoryImpl extends ErrorReceiptRepository {
   ReceiptDataEntity mapReceiptDataEntity(ErrorReceiptData? errorReceiptData) {
     return ReceiptDataEntity(
         accountType: errorReceiptData?.accountType,
-        receiptDate: DateTimeHelper.changeDateFormatPaymentHistory(
-            errorReceiptData?.receiptDate),
+        receiptDate: errorReceiptData?.receiptDate,
         customerName: errorReceiptData?.customerName,
         branch: errorReceiptData?.branch,
         receiptAmount: errorReceiptData?.receiptAmount,

@@ -81,15 +81,15 @@ class LocationHistoryWidget extends StatelessWidget {
     String url = "";
     String urlAppleMaps = "";
     if (Platform.isAndroid) {
-      url = "https://www.google.com/maps/search/?api=1&query=$lat,$lng";
+      url = "$kAndroidGoogleMapsUrl$lat,$lng";
       if (await canLaunchUrl(Uri.parse(url))) {
         await launchUrl(Uri.parse(url));
       } else {
         _noNavigationAppDialogPopup(context);
       }
     } else {
-      urlAppleMaps = "https://maps.apple.com/?q=$lat,$lng";
-      url = "comgooglemaps://?saddr=&daddr=$lat,$lng&directionsmode=driving";
+      urlAppleMaps = "$kAppleMapsUrl$lat,$lng";
+      url = "$kAppleGooleMapsUrl$lat,$lng";
       if (await canLaunchUrl(Uri.parse(url))) {
         await launchUrl(Uri.parse(url));
       } else if (await canLaunchUrl(Uri.parse(urlAppleMaps))) {

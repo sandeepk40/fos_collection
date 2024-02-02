@@ -146,6 +146,15 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get pleaseEnableAutomaticDateAndTimeText => 'Please enable automatic date and time to continue using the app';
 
   @override
+  String get outboundSynchronizationStarted => 'Outbound synchronization started';
+
+  @override
+  String get outboundSynchronizationInProgress => 'Outbound synchronization is in progress...';
+
+  @override
+  String get outboundSynchronizationFinished => 'Outbound synchronization finished';
+
+  @override
   String get debugSuccessTitle => 'Log information uploaded successfully';
 
   @override

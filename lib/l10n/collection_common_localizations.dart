@@ -373,6 +373,24 @@ abstract class CollectionCommonLocalizations {
   /// **'Please enable automatic date and time to continue using the app'**
   String get pleaseEnableAutomaticDateAndTimeText;
 
+  /// No description provided for @outboundSynchronizationStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Outbound synchronization started'**
+  String get outboundSynchronizationStarted;
+
+  /// No description provided for @outboundSynchronizationInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Outbound synchronization is in progress...'**
+  String get outboundSynchronizationInProgress;
+
+  /// No description provided for @outboundSynchronizationFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Outbound synchronization finished'**
+  String get outboundSynchronizationFinished;
+
   /// No description provided for @debugSuccessTitle.
   ///
   /// In en, this message translates to:

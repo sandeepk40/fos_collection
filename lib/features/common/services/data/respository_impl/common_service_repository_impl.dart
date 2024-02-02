@@ -20,18 +20,14 @@ enum DBStatus {
 }
 
 class CommonServiceRepositoryImpl implements CommonServiceRepository {
-  late CommonServiceApi commonServiceApi;
-  late UploadDebugDbDataSource uploadDebugDbDataSource;
+  final CommonServiceApi commonServiceApi;
+  final UploadDebugDbDataSource uploadDebugDbDataSource;
   int batchSize = 5;
 
-  CommonServiceRepositoryImpl(
-      {CommonServiceApi? commonServiceApi,
-      UploadDebugDbDataSource? uploadDebugDbDataSource}) {
-    this.commonServiceApi =
-        commonServiceApi ?? CommonServiceApi(CollectionNetworkClient().dio);
-    this.uploadDebugDbDataSource = uploadDebugDbDataSource ??
-        UploadDebugDbDataSourceImpl(buildNumber: databaseSchemaVersion);
-  }
+  CommonServiceRepositoryImpl({
+    required this.commonServiceApi,
+    required this.uploadDebugDbDataSource,
+  });
 
   @override
   Future<bool> saveErrorApiDetailsIntoDB({

@@ -291,6 +291,14 @@ class _CollectionBottomNavigationViewState
                                       const RaiseATicketScreen()),
                             );
                           }
+                          break;
+                        case 1:
+                          {
+                            context
+                                .read<CollectionDashboardBloc>()
+                                .add(UploadDebugEvent());
+                          }
+                          break;
                       }
                     },
                   ),
@@ -360,6 +368,15 @@ class _CollectionBottomNavigationViewState
       {required CollectionDashboardToastMessage message,
       required BuildContext context}) {
     switch (message) {
+      case CollectionDashboardToastMessage.outboundSyncStarted:
+        return context
+            .collectionCommonLocalization.outboundSynchronizationStarted;
+      case CollectionDashboardToastMessage.outboundSyncInProgress:
+        return context
+            .collectionCommonLocalization.outboundSynchronizationInProgress;
+      case CollectionDashboardToastMessage.outboundSyncFinished:
+        return context
+            .collectionCommonLocalization.outboundSynchronizationFinished;
       case CollectionDashboardToastMessage.uploadPartialSuccess:
         return context.collectionCommonLocalization.failureText;
       case CollectionDashboardToastMessage.uploadFailure:

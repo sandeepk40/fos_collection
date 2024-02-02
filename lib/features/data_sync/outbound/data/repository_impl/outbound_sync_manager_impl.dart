@@ -11,8 +11,6 @@ class OutboundSyncManagerImpl implements OutboundSyncManager {
   late MediaUploadOutboundSyncEvent mediaUploadOutboundSyncEvent;
   late OutboundSyncEventDBSource dbSource;
 
-  // bool isStartSync = false;
-
   OutboundSyncManagerImpl({
     required this.ptpOutboundSyncEvent,
     required this.paymentOutboundSyncEvent,
@@ -21,14 +19,13 @@ class OutboundSyncManagerImpl implements OutboundSyncManager {
   });
 
   @override
-  Future<bool> execute() async {
-    return _startedSync();
-  }
-
-  Future<bool> _startedSync() async {
+  Future<bool> execute({Function(OutboundSyncStatus status)? sendInfo}) async {
     // check is there any pending event id available
     List<OutboundSyncEventDB> pendingSyncEvents =
         dbSource.getPendingSyncEvents();
+    if (pendingSyncEvents.isNotEmpty) {
+      sendInfo?.call(OutboundSyncStatus.started);
+    }
     await getMediaFilesFromDb(pendingSyncEvents);
     // start iteration to get event id
     var awaitCount = 5;
@@ -50,6 +47,7 @@ class OutboundSyncManagerImpl implements OutboundSyncManager {
         await Future.wait(awaitList);
         awaitList = [];
         if ((index + 1) == pendingSyncEvents.length) {
+          sendInfo?.call(OutboundSyncStatus.finished);
           return true;
         }
       }

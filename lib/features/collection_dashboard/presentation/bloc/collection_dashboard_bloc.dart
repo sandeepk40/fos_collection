@@ -30,19 +30,22 @@ part "collection_dashboard_event.dart";
 part "collection_dashboard_state.dart";
 
 class CollectionDashboardBloc
-    extends Bloc<CollectionDashboardEvent, CollectionDashboardDataState> {
+    extends Bloc<CollectionDashboardEvent, CollectionDashboardDataState>
+    implements IsolateOutboundSyncManagerDelegate {
   late AllocatedAccountSyncManager accountSyncManager;
   late NetworkConnectivityInfo connectivityInfo;
   late PTPMOMMasterDataRepository ptpmomMasterDataRepository;
   late NotificationsRepository notificationsRepository;
   late CommonServiceRepository commonServiceRepository;
-  CollectionDashboardBloc(
-      {NetworkConnectivityInfo? connectivityInfo,
-      AllocatedAccountSyncManager? accountSyncManager,
-      PTPMOMMasterDataRepository? ptpmomMasterDataRepository,
-      NotificationsRepository? notificationsRepository,
-      CommonServiceRepository? commonServiceRepository})
-      : super(const CollectionDashboardDataState(
+  late IsolateOutboundSyncManager isolateOutboundSyncManager;
+  CollectionDashboardBloc({
+    NetworkConnectivityInfo? connectivityInfo,
+    AllocatedAccountSyncManager? accountSyncManager,
+    PTPMOMMasterDataRepository? ptpmomMasterDataRepository,
+    NotificationsRepository? notificationsRepository,
+    CommonServiceRepository? commonServiceRepository,
+    IsolateOutboundSyncManager? isolateOutboundSyncManager,
+  }) : super(const CollectionDashboardDataState(
             tabIndex: 0, status: CollectionDashboardStatus.initial)) {
     this.connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo();
     this.accountSyncManager = accountSyncManager ??
@@ -67,6 +70,8 @@ class CollectionDashboardBloc
             uploadDebugDbDataSource: UploadDebugDbDataSourceImpl(
                 buildNumber: databaseSchemaVersion));
     //Events handling
+    this.isolateOutboundSyncManager =
+        isolateOutboundSyncManager ?? IsolateOutboundSyncManager.shared;
     on<TabChangeEvent>(_onTabChange);
     on<StartAccountSyncEvent>(_onDataSync);
     on<FetchNotificationEvent>(_onFetchNotification);
@@ -90,7 +95,8 @@ class CollectionDashboardBloc
       return;
     }
     emit(state.copyWith(status: CollectionDashboardStatus.loading));
-    await IsolateOutboundSyncManager.shared.executeOutbound();
+    this.isolateOutboundSyncManager.delegate = this;
+    this.isolateOutboundSyncManager.executeOutbound();
     await accountSyncManager.startAccountSync();
     await ptpmomMasterDataRepository.fetchPtpMomMasterData();
     await ptpmomMasterDataRepository.fetchPtpMomConfigurationsData();
@@ -137,5 +143,23 @@ class CollectionDashboardBloc
 
   Future<bool> getNetworkStatus() async {
     return NetworkConnectivityInfo().isConnected();
+  }
+
+  @override
+  void onSyncStarted() {
+    emit(state.copyWith(
+        toastMessage: CollectionDashboardToastMessage.outboundSyncStarted));
+  }
+
+  @override
+  void onSyncCompleted() {
+    emit(state.copyWith(
+        toastMessage: CollectionDashboardToastMessage.outboundSyncFinished));
+  }
+
+  @override
+  void onSyncInProgress() {
+    emit(state.copyWith(
+        toastMessage: CollectionDashboardToastMessage.outboundSyncInProgress));
   }
 }

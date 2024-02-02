@@ -130,7 +130,7 @@ class AccountDetailsBloc
     on<noContactDetailsPresent>(_noContactDetailsPresent);
     on<OnlineCallStatusEvent>(_onCallStatusMethod);
     on<ResendReceiptEvent>(_resendReceipt);
-    on<LaunchContactApplicationClickEvent>(launchContactApplication);
+    on<LaunchContactApplicationClickEvent>(_launchContactApplication);
     on<GetLatLongEvent>(_getLatLong);
     on<ContactApplicationClickEvent>(_selectApplicationForContact);
   }
@@ -508,7 +508,7 @@ class AccountDetailsBloc
     int numberOfContactNumber = _checkNumberOfMobileContacts();
 
     if (numberOfContactNumber == 0) {
-      handleNoContactNumberError(emit, event.contactActionItemType);
+      _handleNoContactNumberError(emit, event.contactActionItemType);
     } else if (numberOfContactNumber == 1 &&
         filterContactNumberListEntity.first.isContactNumberValid == true) {
       emit(state.copyWith(
@@ -527,7 +527,7 @@ class AccountDetailsBloc
     ));
   }
 
-  FutureOr<void> handleNoContactNumberError(
+  FutureOr<void> _handleNoContactNumberError(
       emit, ContactActionItemType? contactActionItemType) {
     emit(state.copyWith(
         errorMessage: noContactDetailFound,
@@ -538,7 +538,7 @@ class AccountDetailsBloc
     ));
   }
 
-  FutureOr<void> launchContactApplication(
+  FutureOr<void> _launchContactApplication(
       LaunchContactApplicationClickEvent event,
       Emitter<AccountDetailsDataState> emit) async {
     if (Platform.isAndroid) {

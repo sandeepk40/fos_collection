@@ -88,7 +88,7 @@ class CustomerDetailsWidget extends StatelessWidget {
                         // TODO: Handle this case.
                         break;
                       case ContactActionItemType.location:
-                        // TODO: Handle this case.
+                        onActionTap!(ContactActionItemType.location);
                         break;
                       case ContactActionItemType.viewStatCard:
                         // TODO: Handle this case.

@@ -62,3 +62,8 @@ class ResendReceiptEvent extends AccountDetailsEvent {
   final PaymentHistoryItemEntity paymentHistoryItemEntity;
   const ResendReceiptEvent({required this.paymentHistoryItemEntity});
 }
+
+class GetLatLongEvent extends AccountDetailsEvent {
+  final String address;
+  const GetLatLongEvent({required this.address});
+}

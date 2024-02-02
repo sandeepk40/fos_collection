@@ -615,4 +615,19 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get noNavigationAppMessage => 'Please install any navigation application to proceed further.';
+
+  @override
+  String get selectAddress => 'Select Address';
+
+  @override
+  String get navigate => 'Navigate';
+
+  @override
+  String get loadingText => 'Loading';
+
+  @override
+  String get noaddressforBorrower => 'No address details exists for Borrower';
+
+  @override
+  String get wrongContactAddress => 'Wrong contact address.';
 }

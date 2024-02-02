@@ -1,6 +1,7 @@
 import "../../../../core/extensions/enum_extensions.dart";
 import "../../../common/user/domain/entities/user_info_entity.dart";
-import "../entities/performance_metric_entity.dart";
+import "../entities/performance/performance_metric_entity.dart";
+import "../entities/performance/performance_metric_type.dart";
 
 class MapperPerformanceMetricEntity {
   List<PerformanceMetricEntity> transform(
@@ -35,7 +36,7 @@ class MapperPerformanceMetricEntity {
         case UserType.bso:
           return (value.type == PerformanceMetricType.collectionEfficiency ||
                   value.type == PerformanceMetricType.cdEfficiency ||
-                  value.type == PerformanceMetricType.ageing1FFPerf ||
+                  value.type == PerformanceMetricType.ageing1FFPercnet ||
                   value.type == PerformanceMetricType.pnpaCount)
               ? true
               : false;
@@ -43,7 +44,7 @@ class MapperPerformanceMetricEntity {
           return (value.type == PerformanceMetricType.collectionEfficiency ||
                   value.type == PerformanceMetricType.cdEfficiency ||
                   value.type == PerformanceMetricType.is30Plus6MOB ||
-                  value.type == PerformanceMetricType.nilODToLivePercent)
+                  value.type == PerformanceMetricType.nilOdPercent)
               ? true
               : false;
 

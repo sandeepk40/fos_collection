@@ -5,7 +5,7 @@ import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 
 import "../../../../../../core/extensions/collection_localization_extension.dart";
-import "../../../../domain/entities/collection_summary_entity.dart";
+import "../../../../domain/entities/collection_summary/collection_summary_type.dart";
 
 class CollectionToggleButtonWidget extends StatefulWidget {
   final CollectionSummaryType selected;

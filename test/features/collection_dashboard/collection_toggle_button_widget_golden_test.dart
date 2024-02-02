@@ -1,5 +1,5 @@
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/collection_dashboard/domain/entities/collection_summary_entity.dart";
+import "package:fos_collection/features/collection_dashboard/domain/entities/collection_summary/collection_summary_type.dart";
 import "package:fos_collection/features/collection_dashboard/presentation/ui/widgets/collection_summary/collection_toggle_button_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 import "../common/testable_widget_wrapper.dart";

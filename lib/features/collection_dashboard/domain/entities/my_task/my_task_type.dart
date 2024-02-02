@@ -1,15 +1,3 @@
-class MyTaskEntity {
-  final MyTaskType type;
-  final double value;
-  final String? unit;
-
-  MyTaskEntity({
-    required this.type,
-    required this.value,
-    this.unit = "",
-  });
-}
-
 enum MyTaskType {
   casesToday,
   cashTobeDepositied,

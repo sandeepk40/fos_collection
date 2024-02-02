@@ -1,6 +1,7 @@
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/collection_dashboard/domain/entities/my_task_entity.dart";
+import "package:fos_collection/features/collection_dashboard/domain/entities/my_task/my_task_entity.dart";
+import "package:fos_collection/features/collection_dashboard/domain/entities/my_task/my_task_type.dart";
 import "package:fos_collection/features/collection_dashboard/presentation/ui/widgets/mytasks/home_my_tasks_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 import "../common/testable_widget_wrapper.dart";

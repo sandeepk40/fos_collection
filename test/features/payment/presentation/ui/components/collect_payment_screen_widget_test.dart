@@ -126,7 +126,7 @@ void main() {
         accountType: kAutofin,
         contactNumberList: [
           ContactNumberEntity(
-              isContactNumberValid: true,
+              isInvalidContactNumber: true,
               type: kPrimaryNumber,
               phoneNumber: "123457891",
               id: 1)

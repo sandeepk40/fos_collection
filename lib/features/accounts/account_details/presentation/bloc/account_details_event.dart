@@ -18,20 +18,6 @@ class GetAccountDetailsEvent extends AccountDetailsEvent {
       this.customerEmail});
 }
 
-class DecideOnlineCall extends AccountDetailsEvent {
-  final BorrowerDetailsEntity? borrowerDetailsEntity;
-  final ContactActionItemType? contactActionItemType;
-  const DecideOnlineCall({
-    required this.borrowerDetailsEntity,
-    required this.contactActionItemType,
-  });
-}
-
-class OnlineCallClickEvent extends AccountDetailsEvent {
-  final String? customerNumber;
-  const OnlineCallClickEvent({required this.customerNumber});
-}
-
 class noContactDetailsPresent extends AccountDetailsEvent {
   const noContactDetailsPresent();
 }
@@ -49,13 +35,6 @@ class AccountAccordionExpandEvent extends AccountDetailsEvent {
 
 class GetSOAPdfEvent extends AccountDetailsEvent {
   const GetSOAPdfEvent();
-}
-
-class OnlineCallStatusEvent extends AccountDetailsEvent {
-  final String callerId;
-  const OnlineCallStatusEvent({required this.callerId});
-  @override
-  List<Object> get props => [callerId];
 }
 
 class ResendReceiptEvent extends AccountDetailsEvent {

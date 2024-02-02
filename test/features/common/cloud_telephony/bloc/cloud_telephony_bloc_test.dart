@@ -27,7 +27,7 @@ class MockNetworkConnectivityInfo extends Mock
 void main() {
   List<ContactNumberEntity> singleContactNumberEntity = [
     ContactNumberEntity(
-        isContactNumberValid: false,
+        isInvalidContactNumber: false,
         phoneNumber: "9199191919",
         type: "PRIMARYMOBILENO",
         id: 129)
@@ -35,7 +35,7 @@ void main() {
 
   List<ContactNumberEntity> singleContactInvalidNumberEntity = [
     ContactNumberEntity(
-        isContactNumberValid: true,
+        isInvalidContactNumber: true,
         phoneNumber: "9199191919",
         type: "PRIMARYMOBILENO",
         id: 129)
@@ -43,12 +43,12 @@ void main() {
 
   List<ContactNumberEntity> multipleContactNumberEntity = [
     ContactNumberEntity(
-        isContactNumberValid: false,
+        isInvalidContactNumber: false,
         phoneNumber: "9199191919",
         type: "PRIMARYMOBILENO",
         id: 129),
     ContactNumberEntity(
-        isContactNumberValid: false,
+        isInvalidContactNumber: false,
         phoneNumber: "82383812325",
         type: "ALTMOBILENO",
         id: 130)
@@ -186,8 +186,7 @@ void main() {
           hpaNumber: "8172928"));
       final expectedStates = [
         CloudTelephonyDataState(
-            key: ValueKey(0),
-            status: CloudTelephonyStateStatus.noDataFound),
+            key: ValueKey(0), status: CloudTelephonyStateStatus.noDataFound),
       ];
       expectLater(cloudTelephonyBloc.stream, emitsInOrder(expectedStates));
     });
@@ -200,8 +199,7 @@ void main() {
           .add(DecideOnlineCallEvent(contactNumberEntity: [], hpaNumber: ""));
       final expectedStates = [
         CloudTelephonyDataState(
-            key: ValueKey(0),
-            status: CloudTelephonyStateStatus.noDataFound),
+            key: ValueKey(0), status: CloudTelephonyStateStatus.noDataFound),
       ];
       expectLater(cloudTelephonyBloc.stream, emitsInOrder(expectedStates));
     });
@@ -252,10 +250,10 @@ void main() {
       var callFunctionLoadingState = cloudTelephonyBloc.state
           .copyWith(status: CloudTelephonyStateStatus.callFunctionLoading);
       var callStartedState = cloudTelephonyBloc.state.copyWith(
-          status: CloudTelephonyStateStatus.callStarted,
-          key: ValueKey(0),
-          callId: callerId,
-        );
+        status: CloudTelephonyStateStatus.callStarted,
+        key: ValueKey(0),
+        callId: callerId,
+      );
       var callInProgressState = cloudTelephonyBloc.state.copyWith(
           key: ValueKey(1),
           callId: callerId,
@@ -291,9 +289,9 @@ void main() {
       var callFunctionLoadingState = cloudTelephonyBloc.state
           .copyWith(status: CloudTelephonyStateStatus.callFunctionLoading);
       var callFailedState = cloudTelephonyBloc.state.copyWith(
-          key: ValueKey(0),
-          status: CloudTelephonyStateStatus.callFailure,
-         );
+        key: ValueKey(0),
+        status: CloudTelephonyStateStatus.callFailure,
+      );
 
       final expectedStates = [
         callFunctionLoadingState,
@@ -315,8 +313,7 @@ void main() {
           selectedContactNumber: customerNumber));
       final expectedStates = [
         CloudTelephonyDataState(
-            key: ValueKey(0),
-            status: CloudTelephonyStateStatus.noDataFound),
+            key: ValueKey(0), status: CloudTelephonyStateStatus.noDataFound),
       ];
       expectLater(cloudTelephonyBloc.stream, emitsInOrder(expectedStates));
     });
@@ -397,9 +394,9 @@ void main() {
       cloudTelephonyBloc.add(OnlineCallStatusEvent(callerId: callerId));
 
       var callFailedState = cloudTelephonyBloc.state.copyWith(
-          key: ValueKey(0),
-          status: CloudTelephonyStateStatus.callStatusFailure,
-        );
+        key: ValueKey(0),
+        status: CloudTelephonyStateStatus.callStatusFailure,
+      );
 
       final expectedStates = [
         callFailedState,

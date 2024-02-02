@@ -18,23 +18,19 @@ import "package:fos_mobile_plugin/flutter_bluetooth_vt97_printer_plugin.dart";
 import "package:localization/localization.dart";
 
 import "../../../../../core/collection_enums.dart";
-import "../../../../../core/components/contact_list_bottom_sheet.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
-import "../../../../../core/utils/PrinterUtils.dart";
 import "../../../../../core/utils/timer_service.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
-import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../data/model/account_details_request_model.dart";
 import "../../domain/entities/payment_history_entity.dart";
 import "../bloc/account_details_bloc.dart";
 import "components/account_details_accordions_widget.dart";
 import "components/customer_details_widget.dart";
-import "components/wrong_single_contact_widget.dart";
 
 class AccountDetailsScreen extends StatelessWidget {
   final String hpaNumber;
@@ -126,13 +122,6 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         duration: Duration(milliseconds: 500), curve: Curves.linear);
   }
 
-  void _navigateToRecordPTP(String hpaNumber) {
-    collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
-      return RecordPtpPage(hpaNumber: hpaNumber);
-    }));
-  }
-
   void _showCallInProgress(String message) {
     showDialog(
       useRootNavigator: false,
@@ -150,12 +139,6 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       },
       barrierDismissible: false,
     );
-  }
-
-  void _timerCallBack(String? callerId) {
-    context
-        .read<AccountDetailsBloc>()
-        .add(OnlineCallStatusEvent(callerId: callerId ?? ""));
   }
 
   @override
@@ -239,67 +222,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                 ),
                 BlocConsumer<AccountDetailsBloc, AccountDetailsDataState>(
                   listener: (context, state) {
-                    var msg = "";
-                    if (state.status == AccountDetailStatus.onlineCallSuccess) {
-                      msg = context.allocatedAccountLocalization
-                          .callSuccessfullyPlacedText;
-                    } else if (state.status ==
-                        AccountDetailStatus.onlineCallFailure) {
-                      msg = state.errorMessage ?? ""; //"Failed to place call";
-                    } else if (state.status ==
-                        AccountDetailStatus.noContactFound) {
-                      msg = state.errorMessage ?? "";
-                    }
-                    if (msg != "") {
-                      var snackBar = SnackBar(content: Text(msg));
-                      ScaffoldMessenger.of(context).showSnackBar(snackBar);
-                    } else if (state.status ==
-                        AccountDetailStatus.showBottomSheet) {
-                      performActionOnClick(
-                          state.actionType, context, widget.hpaNumber,
-                          listContactNumberEntity:
-                              state.contactNumberListEntity);
-                    } else if (state.status ==
-                        AccountDetailStatus.selectedCustomerNumber) {
-                      if (state.actionType == ContactActionItemType.call) {
-                        context.read<AccountDetailsBloc>().add(
-                            OnlineCallClickEvent(
-                                customerNumber: state.customerNumber));
-                      }
-                    } else if (state.status ==
-                        AccountDetailStatus.callStarted) {
-                      if (timerService == null) {
-                        timerService = TimerService();
-                      }
-                      timerService?.startTimer(
-                          () => _timerCallBack(state.callerId),
-                          AllocatedAccountsConstants.kFrequencyForPeriodicCall);
-                      _showCallInProgress(context
-                          .allocatedAccountLocalization.callInProgressText);
-                    } else if (state.status ==
-                        AccountDetailStatus.callInProgress) {
-                      // if (timerService != null &&
-                      //     !(timerService?.isActiveTimerStatus() ?? false)) {
-                      //   timerService?.startTimer(() => _timerCallBack(state.callId),
-                      //       AllocatedAccountsConstants.kFrequencyForPeriodicCall);
-                      //   _showCallInProgress(context.allocatedAccountLocalization.callInProgressText);
-                      // }
-                    } else if (state.status ==
-                        AccountDetailStatus.callCompleted) {
-                      _stopTimer();
-                      Navigator.pop(context);
-                      _navigateToRecordPTP(state.hpaNumber ?? "");
-                    } else if (state.status ==
-                        AccountDetailStatus.callStatusFailure) {
-                      _stopTimer();
-                      Navigator.pop(context);
-                      if (state.hasMultipleContactNumbers ?? false) {
-                        _showContactListBottomSheet(
-                            context, state.contactNumberListEntity);
-                      } else {
-                        _navigateToRecordPTP(state.hpaNumber ?? "");
-                      }
-                    } else if (state.status ==
+                    if (state.status ==
                         AccountDetailStatus.resendReceiptLoading) {
                       _showCallInProgress(
                         context.allocatedAccountLocalization.resendReceiptText,
@@ -357,20 +280,11 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                               accountDetailsEntity: state.accountDetailsEntity!,
                               hpaNumber: widget.hpaNumber,
                               userName: widget.userName,
+                              listContactNumber: widget.listContactNumber,
                               onActionTap: (actionType) {
                                 switch (actionType) {
                                   case ContactActionItemType.call:
-                                    {
-                                      context
-                                          .read<AccountDetailsBloc>()
-                                          .add(DecideOnlineCall(
-                                            borrowerDetailsEntity: state
-                                                .accountDetailsEntity!
-                                                .borrowerDetailsEntity,
-                                            contactActionItemType: actionType,
-                                          ));
-                                      break;
-                                    }
+                                    break;
                                   case ContactActionItemType.whatsApp:
                                     // TODO: Handle this case.
                                     break;
@@ -520,48 +434,6 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     }
   }
 
-  Future<dynamic>? showWrongContact(
-      BuildContext buildContext, String contactNumber) {
-    return showModalBottomSheet(
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(15), topRight: Radius.circular(15)),
-      ),
-      context: context,
-      builder: (context) {
-        return WrongSingleContactWidget(
-          contactNumber: contactNumber,
-          onCallTapped: (contactNumber) {
-            buildContext
-                .read<AccountDetailsBloc>()
-                .add(OnlineCallClickEvent(customerNumber: contactNumber));
-          },
-        );
-      },
-    );
-  }
-
-  void _showContactListBottomSheet(BuildContext buildContext,
-      List<ContactNumberEntity>? contactNumberListEntity) {
-    showModalBottomSheet(
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(15), topRight: Radius.circular(15)),
-      ),
-      context: buildContext,
-      builder: (context) {
-        return ContactListBottomSheet(
-          contactNumberListEntity: contactNumberListEntity,
-          onCallButtonTap: (selectContact) {
-            buildContext
-                .read<AccountDetailsBloc>()
-                .add(OnlineCallClickEvent(customerNumber: selectContact));
-          },
-        );
-      },
-    );
-  }
-
   Future<dynamic>? performActionOnClick(ContactActionItemType? actionItemType,
       BuildContext buildContext, String? hpaNumber,
       {List<ContactNumberEntity>? listContactNumberEntity}) {
@@ -569,7 +441,6 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       case ContactActionItemType.sms:
       case ContactActionItemType.whatsApp:
       case ContactActionItemType.call:
-        _showContactListBottomSheet(buildContext, listContactNumberEntity);
         break;
       case ContactActionItemType.recordPTPMOM:
         return collectionGlobalNavigatorKey.currentState

@@ -4,6 +4,7 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/constants/app_colors.dart";
+import "../../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../domain/entities/account_details_entity.dart";
 import "contact_action_item_widget.dart";
@@ -12,6 +13,7 @@ class CustomerDetailsWidget extends StatelessWidget {
   final AccountDetailsEntity accountDetailsEntity;
   final String? hpaNumber;
   final String? userName;
+  final List<ContactNumberEntity> listContactNumber;
   final Function(ContactActionItemType actionType)? onActionTap;
 
   const CustomerDetailsWidget(
@@ -19,6 +21,7 @@ class CustomerDetailsWidget extends StatelessWidget {
       required this.accountDetailsEntity,
       this.hpaNumber = "",
       this.userName = "",
+      required this.listContactNumber,
       this.onActionTap})
       : super(key: key);
 
@@ -64,6 +67,8 @@ class CustomerDetailsWidget extends StatelessWidget {
                     0, (index) {
               return Center(
                 child: ContactActionItemWidget(
+                  listContactNumber: listContactNumber,
+                  hpaNumber: hpaNumber ?? "",
                   contactActionItemType: accountDetailsEntity
                       .customerDetailsEntity
                       ?.contactActionItemModelList![index]

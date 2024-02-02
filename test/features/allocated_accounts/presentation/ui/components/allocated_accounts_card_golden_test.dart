@@ -32,6 +32,7 @@ void main() {
       dDate: "05 Jun 23",
       lastEmiDate: "05 Jun 23",
       caseType: caseType,
+      contactNumberEntity: [],
     );
   }
 
@@ -162,6 +163,7 @@ void main() {
         openingDPD: "10",
         currentDPD: "10",
         dDate: "05 Jun 23",
+        contactNumberEntity: [],
         caseType: CaseType.PD);
   }
 

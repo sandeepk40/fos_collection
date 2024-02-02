@@ -77,11 +77,11 @@ class HomePerformanceWidget extends StatelessWidget {
         return context.collectionCommonLocalization.forwardFlow;
       case PerformanceMetricType.is30Plus6MOB:
         return context.collectionCommonLocalization.thirtyPlusSixMOB;
-      case PerformanceMetricType.ageing1FFPerf:
+      case PerformanceMetricType.ageing1FFPercnet:
         return context.collectionCommonLocalization.ageing1FF;
       case PerformanceMetricType.pnpaCount:
         return context.collectionCommonLocalization.pnPaCountResolution;
-      case PerformanceMetricType.nilODToLivePercent:
+      case PerformanceMetricType.nilOdPercent:
         return context.collectionCommonLocalization.nilODToLiveCases;
       case PerformanceMetricType.totalAmountCollected:
         return context.collectionCommonLocalization.collected;

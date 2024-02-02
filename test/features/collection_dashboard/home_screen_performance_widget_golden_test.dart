@@ -26,7 +26,7 @@ void main() {
       value: 17.0,
     ),
     PerformanceMetricEntity(
-      type: PerformanceMetricType.ageing1FFPerf,
+      type: PerformanceMetricType.ageing1FFPercnet,
       value: 17.0,
     ),
     PerformanceMetricEntity(
@@ -34,7 +34,7 @@ void main() {
       value: 17.0,
     ),
     PerformanceMetricEntity(
-      type: PerformanceMetricType.nilODToLivePercent,
+      type: PerformanceMetricType.nilOdPercent,
       value: 17.0,
     ),
     PerformanceMetricEntity(

@@ -36,7 +36,7 @@ class MapperPerformanceMetricEntity {
         case UserType.bso:
           return (value.type == PerformanceMetricType.collectionEfficiency ||
                   value.type == PerformanceMetricType.cdEfficiency ||
-                  value.type == PerformanceMetricType.ageing1FFPerf ||
+                  value.type == PerformanceMetricType.ageing1FFPercnet ||
                   value.type == PerformanceMetricType.pnpaCount)
               ? true
               : false;
@@ -44,7 +44,7 @@ class MapperPerformanceMetricEntity {
           return (value.type == PerformanceMetricType.collectionEfficiency ||
                   value.type == PerformanceMetricType.cdEfficiency ||
                   value.type == PerformanceMetricType.is30Plus6MOB ||
-                  value.type == PerformanceMetricType.nilODToLivePercent)
+                  value.type == PerformanceMetricType.nilOdPercent)
               ? true
               : false;
 

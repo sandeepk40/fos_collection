@@ -22,8 +22,8 @@ class LocationHistoryWidget extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.all(Constants.kSize24),
       child: locationHistoryEntity != null &&
-              locationHistoryEntity?.lastVisitedAddress != null &&
-              locationHistoryEntity?.lastReceiptGenerationAddress != null
+              (locationHistoryEntity?.lastVisitedAddress != null ||
+                  locationHistoryEntity?.lastReceiptGenerationAddress != null)
           ? SingleChildScrollView(
               child: Column(
                 children: [
@@ -75,6 +75,9 @@ class LocationHistoryWidget extends StatelessWidget {
   }
 
   Future<void> openMap(BuildContext context, double lat, double lng) async {
+    if (lat == 0.0 && lng == 0.0) {
+      return;
+    }
     String url = "";
     String urlAppleMaps = "";
     if (Platform.isAndroid) {

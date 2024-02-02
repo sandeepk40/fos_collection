@@ -1,15 +1,17 @@
+import "dart:io" show Platform;
+
+import "package:dls/assets/app_asset.dart";
+import "package:dls/assets/app_asset_context_extension.dart";
 import "dart:io";
 
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
-import "package:dls/assets/app_asset_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:flutter/material.dart";
 import "package:dls/colors/app_color.dart";
-import "package:dls/assets/app_asset.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_mobile_plugin/flutter_bluetooth_vt97_printer_plugin.dart";
 import "package:localization/localization.dart";
@@ -21,6 +23,7 @@ import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/timer_service.dart";
+import "../../../../common/components/contact_number_list_widget.dart";
 import "../../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
@@ -34,6 +37,7 @@ import "../../../../../core/utils/PrinterUtils.dart";
 import "components/account_details_accordions_widget.dart";
 import "components/address_list_bottom_sheet.dart";
 import "components/customer_details_widget.dart";
+import "components/no_contact_number_found_bottomsheet.dart";
 import "components/wrong_single_contact_widget.dart";
 import "package:flutter_blue_plus/flutter_blue_plus.dart";
 
@@ -90,18 +94,18 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
 
   Future<void> startScanning() async {
     await FlutterBluePlus.bondedDevices.then((value) {
-      value.forEach((element) {
+      for (var element in value) {
         setState(() {
-          if (element.name.startsWith('97')) {
+          if (element.name.startsWith("97")) {
             _flutterBluetoothVt97PrinterPlugin
-                .openDeviceConnection(element.id.toString())
+                .openVisiontekDeviceConnection(element.id.toString())
                 .then((value) {
               var snackBar = SnackBar(content: Text(" result $value"));
               ScaffoldMessenger.of(context).showSnackBar(snackBar);
             });
           }
         });
-      });
+      }
     });
   }
 
@@ -331,6 +335,16 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       Navigator.pop(context);
                       _resendReceiptDialogPopup(state.accountDetailsAlert);
                     } else if (state.status ==
+                        AccountDetailStatus.launchApplicationForContact) {
+                      context.read<AccountDetailsBloc>().add(
+                          LaunchContactApplicationClickEvent(
+                              contactNumberEntity:
+                                  state.contactNumberListEntity.first,
+                              contactActionItemType: state.actionType));
+                    } else if (state.status ==
+                        AccountDetailStatus.noMobileNumberFound) {
+                      noContactNumberBottomSheet(context, state.actionType);
+                    } else if (state.status ==
                         AccountDetailStatus.latLongLoading) {
                       _showCallInProgress(
                           context.allocatedAccountLocalization.loadingText);
@@ -407,10 +421,25 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                       break;
                                     }
                                   case ContactActionItemType.whatsApp:
-                                    // TODO: Handle this case.
+                                    {
+                                      context.read<AccountDetailsBloc>().add(
+                                          ContactApplicationClickEvent(
+                                              contactList:
+                                                  widget.listContactNumber,
+                                              contactActionItemType:
+                                                  actionType));
+                                    }
                                     break;
                                   case ContactActionItemType.sms:
-                                    // TODO: Handle this case.
+                                    {
+                                      context.read<AccountDetailsBloc>().add(
+                                          ContactApplicationClickEvent(
+                                              contactList:
+                                                  widget.listContactNumber,
+                                              contactActionItemType:
+                                                  actionType));
+                                    }
+
                                     break;
                                   case ContactActionItemType.location:
                                     performActionOnClick(
@@ -601,6 +630,49 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     }
   }
 
+  void noContactNumberBottomSheet(
+      BuildContext buildContext, ContactActionItemType? contactActionItemType) {
+    showModalBottomSheet<void>(
+      isDismissible: false,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(Constants.kSize12),
+        ),
+      ),
+      context: context,
+      builder: (BuildContext context) {
+        return NoContactBottomsheet(
+            contactActionItemType:
+                contactActionItemType ?? ContactActionItemType.whatsApp);
+      },
+    );
+  }
+
+  void listOfContactNumberBottomSheet(
+      BuildContext buildContext,
+      List<ContactNumberEntity>? contactNumberListEntity,
+      ContactActionItemType? contactActionItemType) {
+    showModalBottomSheet(
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(15), topRight: Radius.circular(15)),
+      ),
+      context: buildContext,
+      builder: (context) {
+        return ContactNumberListWidget(
+            contactActionItemType: contactActionItemType,
+            listContactEntity: contactNumberListEntity,
+            onTapContactItem: (contactNumberEntity, index) {
+              buildContext.read<AccountDetailsBloc>().add(
+                  LaunchContactApplicationClickEvent(
+                      contactNumberEntity: contactNumberEntity,
+                      contactActionItemType: contactActionItemType));
+            });
+      },
+    );
+  }
+
   Future<dynamic>? performActionOnClick(ContactActionItemType? actionItemType,
       BuildContext buildContext, String? hpaNumber,
       {List<ContactNumberEntity>? listContactNumberEntity,
@@ -608,7 +680,13 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       bool? isOffline}) {
     switch (actionItemType) {
       case ContactActionItemType.sms:
+        listOfContactNumberBottomSheet(
+            buildContext, listContactNumberEntity, actionItemType);
+        break;
       case ContactActionItemType.whatsApp:
+        listOfContactNumberBottomSheet(
+            buildContext, listContactNumberEntity, actionItemType);
+        break;
       case ContactActionItemType.call:
         _showContactListBottomSheet(buildContext, listContactNumberEntity);
         break;
@@ -654,7 +732,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     //_stopTimer();
     debugPrint("timerService Account Detail $timerService");
     _scrollController.dispose();
-    _flutterBluetoothVt97PrinterPlugin.disconnectDevice();
+    if (Platform.isAndroid) {
+      _flutterBluetoothVt97PrinterPlugin.disconnectVisiontekDevice();
+    }
     super.dispose();
   }
 

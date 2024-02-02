@@ -32,6 +32,7 @@ class OnlineCallClickEvent extends AccountDetailsEvent {
   const OnlineCallClickEvent({required this.customerNumber});
 }
 
+
 class noContactDetailsPresent extends AccountDetailsEvent {
   const noContactDetailsPresent();
 }
@@ -51,6 +52,13 @@ class GetSOAPdfEvent extends AccountDetailsEvent {
   const GetSOAPdfEvent();
 }
 
+class ContactApplicationClickEvent extends AccountDetailsEvent {
+  final ContactActionItemType? contactActionItemType;
+  final List<ContactNumberEntity> contactList;
+  ContactApplicationClickEvent(
+      {required this.contactActionItemType, required this.contactList});
+}
+
 class OnlineCallStatusEvent extends AccountDetailsEvent {
   final String callerId;
   const OnlineCallStatusEvent({required this.callerId});
@@ -61,6 +69,13 @@ class OnlineCallStatusEvent extends AccountDetailsEvent {
 class ResendReceiptEvent extends AccountDetailsEvent {
   final PaymentHistoryItemEntity paymentHistoryItemEntity;
   const ResendReceiptEvent({required this.paymentHistoryItemEntity});
+}
+
+class LaunchContactApplicationClickEvent extends AccountDetailsEvent {
+  final ContactActionItemType? contactActionItemType;
+  final ContactNumberEntity? contactNumberEntity;
+  const LaunchContactApplicationClickEvent(
+      {this.contactActionItemType, this.contactNumberEntity});
 }
 
 class GetLatLongEvent extends AccountDetailsEvent {

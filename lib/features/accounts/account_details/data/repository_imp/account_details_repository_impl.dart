@@ -90,6 +90,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                   id: e.primaryBorrowerContactNumberId,
                   type: e.type,
                   phoneNumber: e.phoneNumber,
+                  isMobileNo: e.isMobileNo,
                   isContactNumberValid: e.isContactNumberValid))
               .toList(),
           isIndividual:

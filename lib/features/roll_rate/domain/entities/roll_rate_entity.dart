@@ -1,32 +1,23 @@
 import "package:equatable/equatable.dart";
 
 class RollRateEntity with EquatableMixin {
-  List<RollRateDataEntity>? rollRateDataEntity;
+  final String parameter;
+  final double noOfContracts;
+  final String ageing;
+  final String percentage;
 
-  RollRateEntity({this.rollRateDataEntity});
-  RollRateEntity copyWith({List<RollRateDataEntity>? rollRateDataEntity}) {
-    return RollRateEntity(
-        rollRateDataEntity: rollRateDataEntity ?? this.rollRateDataEntity);
-  }
+  RollRateEntity(
+      {required this.parameter,
+      required this.noOfContracts,
+      required this.ageing,
+      required this.percentage});
 
-  @override
-  List<Object?> get props => [rollRateDataEntity];
-}
-
-class RollRateDataEntity with EquatableMixin {
-  String? parameter;
-  double? noOfContracts;
-  String? ageing;
-  String? percentage;
-  RollRateDataEntity(
-      {this.parameter, this.noOfContracts, this.ageing, this.percentage});
-
-  RollRateDataEntity copyWith(
+  RollRateEntity copyWith(
       {String? parameter,
       double? noOfContracts,
       String? ageing,
       String? percentage}) {
-    return RollRateDataEntity(
+    return RollRateEntity(
         parameter: parameter ?? this.parameter,
         noOfContracts: noOfContracts ?? this.noOfContracts,
         ageing: ageing ?? this.ageing,

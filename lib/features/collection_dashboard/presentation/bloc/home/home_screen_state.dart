@@ -48,7 +48,8 @@ class HomeScreenCompletedState extends HomeScreenState {
       int? notificationCount,
       String? errorMessage,
       bool? isNetworkStatus,
-      HomeScreenStatus? status,HomeScreenEntity? homeScreenEntity}) {
+      HomeScreenStatus? status,
+      HomeScreenEntity? homeScreenEntity}) {
     return HomeScreenCompletedState(
         homeScreenEntity: homeScreenEntity ?? this.homeScreenEntity,
         listAccounts: listAccounts ?? this.listAccounts,

@@ -5,8 +5,8 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 
+import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/constants/app_colors.dart";
-import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 
@@ -14,9 +14,35 @@ class FcContactDetailsWidget extends StatelessWidget {
   final ContactNumberEntity contactEntity;
   final Function? onClickIcon;
   final int itemIndex;
+  final ContactActionItemType? contactActionItemType;
 
   FcContactDetailsWidget(
-      {required this.contactEntity, this.onClickIcon, required this.itemIndex});
+      {required this.contactEntity,
+      this.onClickIcon,
+      required this.itemIndex,
+      this.contactActionItemType});
+
+  Icon getContactIcon(
+      BuildContext context, ContactActionItemType contactActionItemType) {
+    if (ContactActionItemType.whatsApp.name == contactActionItemType.name) {
+      return Icon(
+          key: key,
+          FOSIcons.whatsapp_icon,
+          size: Constants.kSize20,
+          color: context.getColor(AppColor.primary_dark_grey));
+    } else if (ContactActionItemType.sms.name == contactActionItemType.name) {
+      return Icon(
+          key: key,
+          FOSIcons.sms,
+          size: Constants.kSize20,
+          color: context.getColor(AppColor.primary_dark_grey));
+    }
+    return Icon(
+        key: key,
+        FOSIcons.phone_icon,
+        size: Constants.kSize20,
+        color: context.getColor(AppColor.primary_dark_grey));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -30,11 +56,8 @@ class FcContactDetailsWidget extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               IconButton(
-                icon: Icon(
-                  FOSIcons.phone_icon,
-                  size: Constants.kSize16,
-                  color: context.getColor(AppColor.primary_dark_grey),
-                ),
+                icon: getContactIcon(context,
+                    contactActionItemType ?? ContactActionItemType.call),
                 onPressed: () {
                   onClickIcon?.call(itemIndex);
                 },
@@ -64,7 +87,8 @@ class FcContactDetailsWidget extends StatelessWidget {
                                         context.getColor(AppColor.primary_red)),
                                 SizedBox(width: Constants.kSize10),
                                 Text(
-                                  context.dispositionAndDepositionLocalization.wrongContactNumberText,
+                                  context.dispositionAndDepositionLocalization
+                                      .wrongContactNumberText,
                                   style: AppFonts.georamaRegular12.copyWith(
                                       color: context
                                           .getColor(AppColor.dark_error_red)),

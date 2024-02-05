@@ -22,7 +22,12 @@ enum AccountDetailStatus {
   onlineCallSuccess,
   onlineCallFailure,
   selectedCustomerNumber,
+  latLongLoading,
+  latLongSuccess,
+  latLongFailure,
   none,
+  launchApplicationForContact,
+  noMobileNumberFound,
 }
 
 class AccountDetailsAlert extends Equatable {
@@ -65,7 +70,10 @@ class AccountDetailsDataState extends Equatable {
       this.customerNumber,
       this.actionType,
       this.errorMessage,
-      this.callStatusEntity,this.stateCounter=0});
+      this.callStatusEntity,
+      this.stateCounter = 0,
+      this.latitude,
+      this.longitude});
 
   final String? callerId;
   final AccountDetailStatus? status;
@@ -85,6 +93,9 @@ class AccountDetailsDataState extends Equatable {
   final CallStatusEntity? callStatusEntity;
   final int stateCounter;
 
+  final double? latitude;
+  final double? longitude;
+
   AccountDetailsDataState copyWith(
       {String? callerId,
       AccountDetailStatus? status,
@@ -99,25 +110,29 @@ class AccountDetailsDataState extends Equatable {
       ContactActionItemType? actionType,
       List<ContactNumberEntity>? listContactNumberEntity,
       String? errorMessage,
-      CallStatusEntity? callStatusEntity,int? stateCounter}) {
+      CallStatusEntity? callStatusEntity,
+      int? stateCounter,
+      double? latitude,
+      double? longitude}) {
     return AccountDetailsDataState(
-      callerId: callerId ?? this.callerId,
-      status: status ?? this.status,
-      hpaNumber: hpaNumber ?? this.hpaNumber,
-      key: key ?? this.key,
-      hasMultipleContactNumbers:
-          hasMultipleContactNumbers ?? this.hasMultipleContactNumbers,
-      contactNumberListEntity:
-          contactNumberListEntity ?? this.contactNumberListEntity,
-      accountDetailsEntity: accountDetailsEntity ?? this.accountDetailsEntity,
-      accountDetailsAlert: accountDetailsAlert ?? this.accountDetailsAlert,
-      receiptEntity: receiptEntity ?? this.receiptEntity,
-      customerNumber: customerNumber ?? this.customerNumber,
-      actionType: actionType ?? this.actionType,
-      errorMessage: errorMessage ?? this.errorMessage,
-      callStatusEntity: callStatusEntity ?? this.callStatusEntity,
-      stateCounter: stateCounter ?? this.stateCounter
-    );
+        callerId: callerId ?? this.callerId,
+        status: status ?? this.status,
+        hpaNumber: hpaNumber ?? this.hpaNumber,
+        key: key ?? this.key,
+        hasMultipleContactNumbers:
+            hasMultipleContactNumbers ?? this.hasMultipleContactNumbers,
+        contactNumberListEntity:
+            contactNumberListEntity ?? this.contactNumberListEntity,
+        accountDetailsEntity: accountDetailsEntity ?? this.accountDetailsEntity,
+        accountDetailsAlert: accountDetailsAlert ?? this.accountDetailsAlert,
+        receiptEntity: receiptEntity ?? this.receiptEntity,
+        customerNumber: customerNumber ?? this.customerNumber,
+        actionType: actionType ?? this.actionType,
+        errorMessage: errorMessage ?? this.errorMessage,
+        callStatusEntity: callStatusEntity ?? this.callStatusEntity,
+        stateCounter: stateCounter ?? this.stateCounter,
+        latitude: latitude ?? this.latitude,
+        longitude: longitude ?? this.longitude);
   }
 
   @override
@@ -134,6 +149,8 @@ class AccountDetailsDataState extends Equatable {
         actionType,
         errorMessage,
         callStatusEntity,
-        stateCounter
+        stateCounter,
+        latitude,
+        longitude
       ];
 }

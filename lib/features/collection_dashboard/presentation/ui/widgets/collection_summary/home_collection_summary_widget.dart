@@ -106,7 +106,7 @@ class _HomeCollectionSummaryWidgetState
                                     return Expanded(
                                       child: HomeCollectionSummaryItem(
                                         title:
-                                            "${FosNumberFormatter.compactCurrency(e.value, symbol: "${e.unit}")}",
+                                            "${FosNumberFormatter.formatAmount(e.value, symbol: "${e.unit}")}",
                                         subTitle:
                                             mapToSubTitle(context, e.type),
                                       ),

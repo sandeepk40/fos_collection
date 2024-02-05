@@ -1,35 +1,47 @@
+import "dart:io" show Platform;
+import "package:dls/assets/app_asset.dart";
+import "package:dls/assets/app_asset_context_extension.dart";
+import "dart:io";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
-import "package:dls/assets/app_asset_context_extension.dart";
+import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
+import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:flutter/material.dart";
-import "package:dls/colors/app_color.dart";
-import "package:dls/assets/app_asset.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:flutter_blue_plus/flutter_blue_plus.dart";
 import "package:fos_mobile_plugin/flutter_bluetooth_vt97_printer_plugin.dart";
 import "package:localization/localization.dart";
+import "package:url_launcher/url_launcher.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/components/contact_list_bottom_sheet.dart";
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../core/utils/PrinterUtils.dart";
 import "../../../../../core/utils/timer_service.dart";
+import "../../../../common/components/contact_number_list_widget.dart";
 import "../../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../data/model/account_details_request_model.dart";
+import "../../domain/entities/contact_address_entity.dart";
 import "../../domain/entities/payment_history_entity.dart";
 import "../bloc/account_details_bloc.dart";
-import "../../../../../core/utils/PrinterUtils.dart";
+import "components/DeviceListWidget.dart";
 import "components/account_details_accordions_widget.dart";
+import "components/address_list_bottom_sheet.dart";
 import "components/customer_details_widget.dart";
+import "components/no_contact_number_found_bottomsheet.dart";
 import "components/wrong_single_contact_widget.dart";
-import "package:flutter_blue_plus/flutter_blue_plus.dart";
 
 class AccountDetailsScreen extends StatelessWidget {
   final String hpaNumber;
@@ -80,30 +92,35 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   late ScrollController _scrollController;
   TimerService? timerService;
   late FlutterBluetoothVt97PrinterPlugin _flutterBluetoothVt97PrinterPlugin;
-  List<BluetoothDevice> devices = [];
 
   Future<void> startScanning() async {
     await FlutterBluePlus.bondedDevices.then((value) {
-      value.forEach((element) {
+      for (var element in value) {
         setState(() {
-          if (element.name.startsWith('97')) {
+          if (element.name.startsWith("97")) {
             _flutterBluetoothVt97PrinterPlugin
-                .openDeviceConnection(element.id.toString())
+                .openVisiontekDeviceConnection(element.id.toString())
                 .then((value) {
               var snackBar = SnackBar(content: Text(" result $value"));
               ScaffoldMessenger.of(context).showSnackBar(snackBar);
             });
           }
         });
-      });
+      }
     });
-        }
+  }
+
+  String printerName = "";
+
   @override
   void initState() {
     super.initState();
     try {
-      _flutterBluetoothVt97PrinterPlugin = FlutterBluetoothVt97PrinterPlugin();
-      startScanning();
+      if (Platform.isAndroid) {
+        _flutterBluetoothVt97PrinterPlugin =
+            FlutterBluetoothVt97PrinterPlugin();
+        FlutterBluePlus.turnOn();
+      }
     } catch (e) {
       debugPrint(e.toString());
     }
@@ -247,7 +264,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                   ),
                 ),
                 BlocConsumer<AccountDetailsBloc, AccountDetailsDataState>(
-                  listener: (context, state) {
+                  listener: (context, state) async {
                     var msg = "";
                     if (state.status == AccountDetailStatus.onlineCallSuccess) {
                       msg = context.allocatedAccountLocalization
@@ -258,6 +275,10 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                     } else if (state.status ==
                         AccountDetailStatus.noContactFound) {
                       msg = state.errorMessage ?? "";
+                    } else if (state.status ==
+                        AccountDetailStatus.latLongFailure) {
+                      msg = state.errorMessage ?? "";
+                      Navigator.pop(context);
                     }
                     if (msg != "") {
                       var snackBar = SnackBar(content: Text(msg));
@@ -319,6 +340,25 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                             AccountDetailStatus.resendReceiptFailure) {
                       Navigator.pop(context);
                       _resendReceiptDialogPopup(state.accountDetailsAlert);
+                    } else if (state.status ==
+                        AccountDetailStatus.launchApplicationForContact) {
+                      context.read<AccountDetailsBloc>().add(
+                          LaunchContactApplicationClickEvent(
+                              contactNumberEntity:
+                                  state.contactNumberListEntity.first,
+                              contactActionItemType: state.actionType));
+                    } else if (state.status ==
+                        AccountDetailStatus.noMobileNumberFound) {
+                      noContactNumberBottomSheet(context, state.actionType);
+                    } else if (state.status ==
+                        AccountDetailStatus.latLongLoading) {
+                      _showCallInProgress(
+                          context.allocatedAccountLocalization.loadingText);
+                    } else if (state.status ==
+                        AccountDetailStatus.latLongSuccess) {
+                      Navigator.pop(context);
+                      openMap(context, state.latitude ?? 0.0,
+                          state.longitude ?? 0.0);
                     }
                   },
                   buildWhen: (preState, currentState) {
@@ -328,7 +368,13 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                             currentState.status ==
                                 AccountDetailStatus.resendReceiptSuccess ||
                             currentState.status ==
-                                AccountDetailStatus.resendReceiptFailure));
+                                AccountDetailStatus.resendReceiptFailure ||
+                            currentState.status ==
+                                AccountDetailStatus.latLongLoading ||
+                            currentState.status ==
+                                AccountDetailStatus.latLongSuccess ||
+                            currentState.status ==
+                                AccountDetailStatus.latLongFailure));
                   },
                   builder: (context, state) {
                     if (state.status == AccountDetailStatus.loading ||
@@ -381,13 +427,35 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                       break;
                                     }
                                   case ContactActionItemType.whatsApp:
-                                    // TODO: Handle this case.
+                                    {
+                                      context.read<AccountDetailsBloc>().add(
+                                          ContactApplicationClickEvent(
+                                              contactList:
+                                                  widget.listContactNumber,
+                                              contactActionItemType:
+                                                  actionType));
+                                    }
                                     break;
                                   case ContactActionItemType.sms:
-                                    // TODO: Handle this case.
+                                    {
+                                      context.read<AccountDetailsBloc>().add(
+                                          ContactApplicationClickEvent(
+                                              contactList:
+                                                  widget.listContactNumber,
+                                              contactActionItemType:
+                                                  actionType));
+                                    }
+
                                     break;
                                   case ContactActionItemType.location:
-                                    // TODO: Handle this case.
+                                    performActionOnClick(
+                                        actionType, context, widget.hpaNumber,
+                                        contactAddressListEntity: state
+                                            .accountDetailsEntity
+                                            ?.borrowerDetailsEntity
+                                            ?.contactAddress,
+                                        isOffline: state
+                                            .accountDetailsEntity?.isOffline);
                                     break;
                                   case ContactActionItemType.viewStatCard:
                                     // TODO: Handle this case.
@@ -415,18 +483,68 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                             AccountDetailsAccordionsWidget(
                               entity: state.accountDetailsEntity!,
                               printData: (itemEntity, historyEntity) async {
-                                PaymentReceiptEntity receiptEntity =
-                                    await context
-                                        .read<AccountDetailsBloc>()
-                                        .onPrintReceipt(
-                                            _flutterBluetoothVt97PrinterPlugin,
-                                            historyEntity,
-                                            itemEntity);
-                                await PrinterUtils.PrintReceipt(
-                                    _flutterBluetoothVt97PrinterPlugin,
-                                    historyEntity,
-                                    itemEntity,
-                                    receiptEntity);
+                                // open bottom sheet
+                                showModalBottomSheet<String>(
+                                  context: context,
+                                  builder: (BuildContext context) {
+                                    return DeviceListWidget(
+                                      flutterBluetoothVt97PrinterPlugin:
+                                          _flutterBluetoothVt97PrinterPlugin,
+                                      onDeviceSelected:
+                                          (name, id, context) async {
+                                        if (name.startsWith(kEvolutePrefix)) {
+                                          // var snackBar = SnackBar(content: Text(" result $value"));
+                                          // ScaffoldMessenger.of(context).showSnackBar(snackBar);
+                                          await _flutterBluetoothVt97PrinterPlugin
+                                              .openEvoluteDeviceConnection(id)
+                                              .then((value) {
+                                            if (value?.contains("success") ==
+                                                true) {
+                                              Navigator.of(context).pop(name);
+                                            }
+                                          });
+                                        } else {
+                                          await _flutterBluetoothVt97PrinterPlugin
+                                              .openVisiontekDeviceConnection(id)
+                                              .then((value) {
+                                            if (value?.contains("success") ==
+                                                true) {
+                                              Navigator.of(context).pop(name);
+                                            } else {
+                                              Navigator.of(context).pop("");
+                                            }
+                                          });
+                                        }
+                                      },
+                                    );
+                                  },
+                                ).then((value) async {
+                                  debugPrint(value);
+                                  if (value?.startsWith(kEvolutePrefix) ??
+                                      false) {
+                                    // showLoaderDialog(context);
+                                    PaymentReceiptEntity receiptEntity =
+                                        await context
+                                            .read<AccountDetailsBloc>()
+                                            .onPrintReceipt(
+                                                _flutterBluetoothVt97PrinterPlugin,
+                                                historyEntity,
+                                                itemEntity,
+                                                value!);
+                                  } else if (value
+                                          ?.startsWith(kVisiontekPrefix) ??
+                                      false) {
+                                    // showLoaderDialog(context);
+                                    PaymentReceiptEntity receiptEntity =
+                                        await context
+                                            .read<AccountDetailsBloc>()
+                                            .onPrintReceipt(
+                                                _flutterBluetoothVt97PrinterPlugin,
+                                                historyEntity,
+                                                itemEntity,
+                                                value!);
+                                  } else {}
+                                });
                               },
                             ),
                             const SizedBox(
@@ -521,14 +639,116 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     );
   }
 
+  void _showAddressListBottomSheet(BuildContext buildContext,
+      List<ContactAddressEntity>? contactAddressListEntity, bool? isOffline) {
+    showModalBottomSheet(
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(15), topRight: Radius.circular(15)),
+      ),
+      context: buildContext,
+      builder: (context) {
+        return AddressListBottomSheet(
+          isEnable: !(isOffline ?? false),
+          contactAddressListEntity: contactAddressListEntity,
+          onNavigateButtonTap: (selectedAddress) {
+            if (selectedAddress?.isNotEmpty ?? false) {
+              buildContext
+                  .read<AccountDetailsBloc>()
+                  .add(GetLatLongEvent(address: selectedAddress ?? ""));
+            }
+          },
+        );
+      },
+    );
+  }
+
+  Future<void> openMap(BuildContext context, double lat, double lng) async {
+    String url = "";
+    String urlAppleMaps = "";
+    if (Platform.isAndroid) {
+      url = "$kAndroidGoogleMapsUrl$lat,$lng";
+      if (await canLaunchUrl(Uri.parse(url))) {
+        await launchUrl(Uri.parse(url));
+      } else {
+        await launchUrl(Uri.parse(kGoogleMapsPlayStoreUrl));
+      }
+    } else {
+      urlAppleMaps = "$kAppleMapsUrl$lat,$lng";
+      url = "$kAppleGooleMapsUrl$lat,$lng";
+      if (await canLaunchUrl(Uri.parse(url))) {
+        await launchUrl(Uri.parse(url));
+      } else if (await canLaunchUrl(Uri.parse(urlAppleMaps))) {
+        await launchUrl(Uri.parse(urlAppleMaps));
+      } else {
+        await launchUrl(Uri.parse(kAppleGoolgeMapsAppStoreUrl));
+      }
+    }
+  }
+
+  void noContactNumberBottomSheet(
+      BuildContext buildContext, ContactActionItemType? contactActionItemType) {
+    showModalBottomSheet<void>(
+      isDismissible: false,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(Constants.kSize12),
+        ),
+      ),
+      context: context,
+      builder: (BuildContext context) {
+        return NoContactBottomsheet(
+            contactActionItemType:
+                contactActionItemType ?? ContactActionItemType.whatsApp);
+      },
+    );
+  }
+
+  void listOfContactNumberBottomSheet(
+      BuildContext buildContext,
+      List<ContactNumberEntity>? contactNumberListEntity,
+      ContactActionItemType? contactActionItemType) {
+    showModalBottomSheet(
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(15), topRight: Radius.circular(15)),
+      ),
+      context: buildContext,
+      builder: (context) {
+        return ContactNumberListWidget(
+            contactActionItemType: contactActionItemType,
+            listContactEntity: contactNumberListEntity,
+            onTapContactItem: (contactNumberEntity, index) {
+              buildContext.read<AccountDetailsBloc>().add(
+                  LaunchContactApplicationClickEvent(
+                      contactNumberEntity: contactNumberEntity,
+                      contactActionItemType: contactActionItemType));
+            });
+      },
+    );
+  }
+
   Future<dynamic>? performActionOnClick(ContactActionItemType? actionItemType,
       BuildContext buildContext, String? hpaNumber,
-      {List<ContactNumberEntity>? listContactNumberEntity}) {
+      {List<ContactNumberEntity>? listContactNumberEntity,
+      List<ContactAddressEntity>? contactAddressListEntity,
+      bool? isOffline}) {
     switch (actionItemType) {
       case ContactActionItemType.sms:
+        listOfContactNumberBottomSheet(
+            buildContext, listContactNumberEntity, actionItemType);
+        break;
       case ContactActionItemType.whatsApp:
+        listOfContactNumberBottomSheet(
+            buildContext, listContactNumberEntity, actionItemType);
+        break;
       case ContactActionItemType.call:
         _showContactListBottomSheet(buildContext, listContactNumberEntity);
+        break;
+      case ContactActionItemType.location:
+        _showAddressListBottomSheet(
+            buildContext, contactAddressListEntity, isOffline);
         break;
       case ContactActionItemType.recordPTPMOM:
         return collectionGlobalNavigatorKey.currentState
@@ -565,17 +785,25 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
 
   @override
   void dispose() {
-    //_stopTimer();
     debugPrint("timerService Account Detail $timerService");
     _scrollController.dispose();
-    _flutterBluetoothVt97PrinterPlugin.disconnectDevice();
+
+    if (Platform.isAndroid) {
+      try {
+        _flutterBluetoothVt97PrinterPlugin.disconnectEvoluteDevice();
+      } catch (e) {
+        debugPrint(e.toString());
+      }
+      try {
+        _flutterBluetoothVt97PrinterPlugin.disconnectVisiontekDevice();
+      } catch (e) {
+        debugPrint(e.toString());
+      }
+    }
     super.dispose();
   }
 
   void _stopTimer() {
-    //TODO: Check how to cancel timer
-    // if (timerService != null) {
     timerService?.cancelTimer();
-    // }
   }
 }

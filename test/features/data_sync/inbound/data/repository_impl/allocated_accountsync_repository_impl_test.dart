@@ -49,7 +49,7 @@ void main() {
     when(() => mockApi.fetchAllocatedAccountsForOffline(null, 0, 50))
         .thenAnswer((_) => Future.value(response));
     when(() => mockDBSource.storeAllocatedAccounts(any()))
-        .thenAnswer((_) => true);
+        .thenAnswer((_) => Future.value(true));
 
     // Act
     Result<AllocatedAccountOfflineDataEntity> result =
@@ -77,7 +77,7 @@ void main() {
     when(() => mockApi.fetchAllocatedAccountsForOffline(null, 0, 50))
         .thenAnswer((_) => Future.value(response));
     when(() => mockDBSource.storeAllocatedAccounts(any()))
-        .thenAnswer((_) => false);
+        .thenAnswer((_) => Future.value(false));
 
     // Act
     Result<AllocatedAccountOfflineDataEntity> result =
@@ -139,10 +139,10 @@ void main() {
   test("clearOutDatedAccountsFromDB", () async {
     // Arrange
     when(() => mockDBSource.clearAllocatedAccountsOldThan(any()))
-        .thenAnswer((_) => true);
+        .thenAnswer((_) => Future.value(true));
 
     // Act
-    bool result = repositoryImpl.clearOutDatedAccountsFromDB(DateTime.now());
+    bool result = await repositoryImpl.clearOutDatedAccountsFromDB(DateTime.now());
     // Expect
     verify(() => mockDBSource.clearAllocatedAccountsOldThan(any()));
     expect(result, true);

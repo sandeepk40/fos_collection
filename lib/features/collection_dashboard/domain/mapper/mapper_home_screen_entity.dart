@@ -1,3 +1,6 @@
+import "package:dls/widgets/cards/amount_formatter_extension.dart";
+
+import "../../../../core/utils/fos_number_formatter.dart";
 import "../../data/models/remote/landing_page_response_model.dart";
 import "../entities/home_screen_entity.dart";
 import "mapper_collection_summary_entity.dart";
@@ -28,9 +31,8 @@ class MapperHomeScreenEntity {
     final collectionSummaryList = mapperCollectionSummaryEntity.transform(
         item: collectionDashboard.collectionSummary!);
     return HomeScreenEntity(
-        xoxodayIncentive: "₹${collectionDashboard
-            .incentiveThisMonth?.xoxodayIncentive
-            ?.toStringAsFixed(0).toString()}",
+        xoxodayIncentive:
+            "${FosNumberFormatter.formatAmount(collectionDashboard.incentiveThisMonth?.xoxodayIncentive ?? 0, symbol: "₹")}",
         xoxodayUrl: collectionDashboard.incentiveThisMonth?.xoxodayUrl,
         performanceMetricList:
             mapperPerformanceMetricEntity.filterBasedOnUserType(

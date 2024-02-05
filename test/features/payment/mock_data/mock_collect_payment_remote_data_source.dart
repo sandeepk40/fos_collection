@@ -116,7 +116,7 @@ CollectPaymentFieldChangeEvent getCollectionFieldChangeEvent(
         DenominationEntity("500", 1, 500)
       ],
       transactionList: [
-        TransactionType("Insurance", 200, "MLS"),
+        TransactionType(name: "Insurance", value: 200, insurance: "MLS"),
       ]);
 }
 
@@ -255,7 +255,7 @@ HttpResponse<RecordPtpResponseModel> recordPtpSuccessResponse = HttpResponse(
   Response(requestOptions: RequestOptions()),
 );
 
-class MockSystemStatusManager extends Mock implements SystemStatusManager{
+class MockSystemStatusManager extends Mock implements SystemStatusManager {
   @override
   Future<void> requestAllRestrictions() {
     return Future.value();

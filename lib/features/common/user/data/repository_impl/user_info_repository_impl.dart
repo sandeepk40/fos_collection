@@ -2,6 +2,7 @@ import "package:database/collection/user/tables/user_info_data.dart";
 import "package:database/collection/user/user_info_data_db_source_impl.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:network/repository/models/result.dart";
+import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../network/network_service.dart";
 import "../../domain/entities/user_info_entity.dart";
@@ -13,10 +14,15 @@ import "../models/user_info_response_model.dart";
 class UserInfoRepositoryImpl extends UserInfoRepository {
   final NetworkConnectivityInfo? networkInfo;
   late UserInfoApi _userInfoApi;
-  late UserInfoDataDBSource? userInfoDataDBSource;
+  late UserInfoDataDBSource _userInfoDataDBSource;
 
-  UserInfoRepositoryImpl(
-      {this.networkInfo, this.userInfoDataDBSource, UserInfoApi? userInfoApi}) {
+  UserInfoRepositoryImpl({
+    this.networkInfo,
+    UserInfoDataDBSource? userInfoDataDBSource,
+    UserInfoApi? userInfoApi,
+  }) {
+    _userInfoDataDBSource = userInfoDataDBSource ??
+        UserInfoDataDBSourceImpl(buildNumber: databaseSchemaVersion);
     _userInfoApi = userInfoApi ?? UserInfoApi(CollectionNetworkClient().dio);
   }
 
@@ -29,7 +35,7 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
         case APIStatus.success:
           final userInfoDB = _mappingDataIntoUserInfoData(response.data);
           final userOfflineData =
-              await userInfoDataDBSource?.storeUserInfoData(userInfoDB);
+              await _userInfoDataDBSource.storeUserInfoData(userInfoDB);
           if (!userOfflineData!) {
             return Result.apiFailure(kUserDataStorageFailure);
           }
@@ -49,7 +55,7 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
 
   @override
   Future<UserInfoEntity> getUserInfo() async {
-    UserInfoData? userInfo = userInfoDataDBSource?.getUserInfoData();
+    UserInfoData? userInfo = _userInfoDataDBSource.getUserInfoData();
     if (userInfo != null) {
       return _fetchUserInfo(userInfo);
     }

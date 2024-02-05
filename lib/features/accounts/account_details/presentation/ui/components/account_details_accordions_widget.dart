@@ -105,6 +105,8 @@ class AccountDetailsAccordionsWidget extends StatelessWidget {
     switch (content) {
       case AccAccordionType.vehicleCollateralDetails:
         return 210;
+      case AccAccordionType.locationHistory:
+        return 120;
       default:
         return null;
     }

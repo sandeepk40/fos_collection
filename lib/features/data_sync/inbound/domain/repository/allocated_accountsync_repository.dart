@@ -7,7 +7,7 @@ abstract class AllocatedAccountSyncRepository {
   Future<Result<AllocatedAccountOfflineDataEntity>>
       fetchAllocatedAccountsForOffline(
           DateTime? lastSyncDate, int pageNumber, int pageSize);
-  bool clearOutDatedAccountsFromDB(DateTime lastSyncDate);
+  Future<bool> clearOutDatedAccountsFromDB(DateTime lastSyncDate);
   Future<Result<void>> fetchPaymentHistory(
       List<String> hpaNumbers, String branchCode);
 }

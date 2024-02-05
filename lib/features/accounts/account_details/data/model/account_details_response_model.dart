@@ -182,10 +182,14 @@ class ContactNumber {
   @JsonKey(name: "invalidContactNumber", defaultValue: false)
   late bool? isContactNumberValid;
 
+  @JsonKey(name: "isMobileNo", defaultValue: false)
+  late bool? isMobileNo;
+
   ContactNumber(
       {this.primaryBorrowerContactNumberId,
       this.phoneNumber,
       this.type,
+      this.isMobileNo,
       this.isContactNumberValid});
   factory ContactNumber.fromJson(Map<String, dynamic> json) =>
       _$ContactNumberFromJson(json);

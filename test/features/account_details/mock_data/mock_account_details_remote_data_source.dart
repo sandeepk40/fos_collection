@@ -23,7 +23,7 @@ final accountDetailsSuccessResponse = json.decode('''{
             {
               "addressLine1": "HNO 4-71-20_1519MEDIPALLI BRANCH POST OFFICEOPPOSITE GG GARDENSHARITHA VANAM COLONY, CHENGICHERLACHENGICHERLA  OG GHATKESAR TLKTELANGANA500098",
               "type": "PERMANENT",
-              "addressValid": false
+              "addressValid": true
             },
             {
               "addressLine1": "HNO 4-71-20_1519MEDIPALLI BRANCH POST OFFICEOPPOSITE GG GARDENSHARITHA VANAM COLONY, CHENGICHERLACHENGICHERLA  OG GHATKESAR TLKTELANGANA500098",
@@ -31,7 +31,7 @@ final accountDetailsSuccessResponse = json.decode('''{
               "city": "city",
               "state": "state",
               "type": "OFFICE",
-              "addressValid": false
+              "addressValid": true
             }
           ],
           "contactNumber": [

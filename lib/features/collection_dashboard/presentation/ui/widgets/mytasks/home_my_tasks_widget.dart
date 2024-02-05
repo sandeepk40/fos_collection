@@ -13,7 +13,6 @@ import "../../../../domain/entities/my_task/my_task_type.dart";
 import "../../../../../accounts/allocated_accounts/filter_type.dart";
 import "../../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
 import "../../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
-import "../../../../domain/entities/my_task_entity.dart";
 import "../header_title_widget.dart";
 import "home_my_tasks_item.dart";
 

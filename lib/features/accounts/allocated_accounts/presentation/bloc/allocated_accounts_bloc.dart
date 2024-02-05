@@ -257,6 +257,10 @@ class AllocatedAccountsBloc
     }
     await _fetchAllocatedAccounts(emit, reqEntity);
 
+    if(event.selectedFilter != null){
+
+    }
+
     _updateFilterAndAllocatedAccountsData(
         emit, AllocatedAccountsStatus.success);
   }

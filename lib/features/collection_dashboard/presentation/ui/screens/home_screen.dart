@@ -12,8 +12,10 @@ import "../../../../accounts/allocated_accounts/filter_type.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
+import "../../../../deposition/unbatched_deposition/presentation/bloc/deposition_bloc.dart";
+import "../../../../deposition/unbatched_deposition/presentation/ui/unbatched_deposition_screen.dart";
 import "../../../../notifications/presentation/ui/notification_listing_screen.dart";
-import "../../../domain/entities/my_task_entity.dart";
+import "../../../domain/entities/my_task/my_task_type.dart";
 import "../../bloc/collection_dashboard_bloc.dart";
 import "home_screen_search.dart";
 import "../../../../widgets/offline_widget.dart";
@@ -152,7 +154,6 @@ class _HomeScreenViewState extends State<HomeScreenView> {
             color: AppColors.primaryBlack,
             height: Constants.kSize20,
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
               children: <Widget>[
                 Container(
                   height: 20,
@@ -227,6 +228,14 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                 }
                                 case MyTaskType.cashTobeDepositied:
                                   {
+                                    collectionGlobalNavigatorKey.currentState?.push(
+                                        MaterialPageRoute(builder: (context) {
+                                          return BlocProvider(
+                                            create: (context) => DepositionBloc()
+                                              ..add(GetDepositionUnBatchedPaymentsEvent()),
+                                            child: UnBatchedDepositionScreen(),
+                                          );
+                                        }));
                                     break;
                                   }
                                 case MyTaskType.ffContracts:
@@ -337,10 +346,10 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                               if (index == 0) {
                                 collectionGlobalNavigatorKey.currentState?.push(
                                     MaterialPageRoute(builder: (context) {
-                                  return AllocatedAccountsPage(
-                                      allocatedAccountsActions:
-                                          AllocatedAccountsActions(),selectedFilter: FilterType.ageing4to12FF,);
-                                }));
+                                      return AllocatedAccountsPage(
+                                        allocatedAccountsActions:
+                                        AllocatedAccountsActions(),selectedFilter: FilterType.is30Plus6MOBContracts,);
+                                    }));
                               }
                             },
                           ),

@@ -370,8 +370,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                     MaterialPageRoute(builder: (context) {
                                       return AllocatedAccountsPage(
                                         allocatedAccountsActions:
-                                        AllocatedAccountsActions(),selectedFilter: FilterType(filterEnum: FilterEnum.ageing1FF,
-                                          show_in_filter_ui: false),);
+                                        AllocatedAccountsActions());
                                     }));
                               }
                             },

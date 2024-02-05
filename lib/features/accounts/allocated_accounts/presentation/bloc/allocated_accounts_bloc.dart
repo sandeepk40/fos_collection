@@ -240,17 +240,19 @@ class AllocatedAccountsBloc
     }
     if (event.selectedFilter != null) {
       if (filterMasterList.isNotEmpty) {
-        var collectionStatus = filterMasterList.firstWhere((element) => element.type == kMapKeyCollectionStatus);
-        for (var value in collectionStatus.subCategories??[]) {
-          if (value.name == event.selectedFilter?.name) {
-              value.isApplied = true;
-              value.isOptionSelected = true;
-              selectedCollectionStatusList.add(value);
-            break;
+        for (var fItem in filterMasterList) {
+          for (var subItem in fItem.subCategories ?? []) {
+            if (subItem.name == event.selectedFilter?.name) {
+              subItem.isApplied = true;
+              subItem.isOptionSelected = true;
+              fItem.filterSelectedCount++;
+              if (fItem.type == kMapKeyCollectionStatus) {
+                selectedCollectionStatusList.add(subItem);
+              }
+            }
           }
         }
       }
-      _updateMasterFilterListFromCollectionChips(selectedCollectionStatusList);
       reqEntity.filterSortAttributes = _getSelectedFilterData(filterMasterList);
     }
     await _fetchAllocatedAccounts(emit, reqEntity);

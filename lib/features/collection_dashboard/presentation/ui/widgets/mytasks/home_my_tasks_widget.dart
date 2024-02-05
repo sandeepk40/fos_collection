@@ -16,7 +16,7 @@ import "home_my_tasks_item.dart";
 
 class HomeMyTasksWidget extends StatelessWidget {
   final List<MyTaskEntity> myTasksEntityList;
-  final Function(MyTaskEntity) onItemSelected;
+  final Function(MyTaskType) onItemSelected;
 
   HomeMyTasksWidget({super.key, required this.myTasksEntityList, required this.onItemSelected});
 

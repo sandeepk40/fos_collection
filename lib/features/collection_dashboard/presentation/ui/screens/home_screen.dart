@@ -8,10 +8,12 @@ import "package:storage/storage_manager.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
+import "../../../../accounts/allocated_accounts/filter_type.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../notifications/presentation/ui/notification_listing_screen.dart";
+import "../../../domain/entities/my_task_entity.dart";
 import "../../bloc/collection_dashboard_bloc.dart";
 import "home_screen_search.dart";
 import "../../../../widgets/offline_widget.dart";
@@ -220,6 +222,97 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                         }));
                                   }
                                   break;
+                                case MyTaskType.casesToday:{
+                                  break;
+                                }
+                                case MyTaskType.cashTobeDepositied:
+                                  {
+                                    break;
+                                  }
+                                case MyTaskType.ffContracts:
+                                  {
+                                    collectionGlobalNavigatorKey.currentState?.push(
+                                        MaterialPageRoute(builder: (context) {
+                                          return AllocatedAccountsPage(
+                                            allocatedAccountsActions:
+                                            AllocatedAccountsActions(),selectedFilter: FilterType.ffContracts,);
+                                        }));
+                                    break;
+                                  }
+                                case MyTaskType.is30Plus6MOBContracts:
+                                  {
+                                    collectionGlobalNavigatorKey.currentState?.push(
+                                        MaterialPageRoute(builder: (context) {
+                                          return AllocatedAccountsPage(
+                                            allocatedAccountsActions:
+                                            AllocatedAccountsActions(),selectedFilter: FilterType.is30Plus6MOBContracts,);
+                                        }));
+                                    break;
+                                  }
+                                case MyTaskType.lastPlusCurrentMonthUnpaid:
+                                  {
+                                    break;
+                                  }
+                                case MyTaskType.ageing1FF:
+                                  {
+                                    collectionGlobalNavigatorKey.currentState?.push(
+                                        MaterialPageRoute(builder: (context) {
+                                          return AllocatedAccountsPage(
+                                            allocatedAccountsActions:
+                                            AllocatedAccountsActions(),selectedFilter: FilterType.ageing1FF,);
+                                        }));
+                                    break;
+                                  }
+                                case MyTaskType.ageing3FF:
+                                  {
+                                    collectionGlobalNavigatorKey.currentState?.push(
+                                        MaterialPageRoute(builder: (context) {
+                                          return AllocatedAccountsPage(
+                                            allocatedAccountsActions:
+                                            AllocatedAccountsActions(),selectedFilter: FilterType.ageing3FF,);
+                                        }));
+                                    break;
+                                  }
+                                case MyTaskType.stage3Contracts:
+                                  {
+                                    break;
+                                  }
+                                case MyTaskType.ageing2FF:
+                                  {
+                                    collectionGlobalNavigatorKey.currentState?.push(
+                                        MaterialPageRoute(builder: (context) {
+                                          return AllocatedAccountsPage(
+                                            allocatedAccountsActions:
+                                            AllocatedAccountsActions(),selectedFilter: FilterType.ageing2FF,);
+                                        }));
+                                    break;
+                                  }
+                                case MyTaskType.unpaidCCcases:
+                                  {
+                                    break;
+                                  }
+                                case MyTaskType.ageing4to12FF:
+                                  {
+                                    collectionGlobalNavigatorKey.currentState?.push(
+                                        MaterialPageRoute(builder: (context) {
+                                          return AllocatedAccountsPage(
+                                            allocatedAccountsActions:
+                                            AllocatedAccountsActions(),selectedFilter: FilterType.ageing4to12FF,);
+                                        }));
+                                    break;
+                                  }
+                                case MyTaskType.fiAssigned:
+                                  {
+                                    break;
+                                  }
+                                case MyTaskType.repoStock:
+                                  {
+                                    break;
+                                  }
+                                case MyTaskType.undefined:
+                                  {
+                                    break;
+                                  }
                                 default:
                                   break;
                               }
@@ -246,7 +339,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                     MaterialPageRoute(builder: (context) {
                                   return AllocatedAccountsPage(
                                       allocatedAccountsActions:
-                                          AllocatedAccountsActions());
+                                          AllocatedAccountsActions(),selectedFilter: FilterType.ageing4to12FF,);
                                 }));
                               }
                             },

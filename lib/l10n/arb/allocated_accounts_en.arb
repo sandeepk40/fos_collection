@@ -202,5 +202,10 @@
   "lastReceiptGeneratedAddressTitle": "Last receipt generation address",
   "viewOnMap": "View on map",
   "noNavigationAppTitle": "Navigation App not found",
-  "noNavigationAppMessage": "Please install any navigation application to proceed further."
+  "noNavigationAppMessage": "Please install any navigation application to proceed further.",
+  "selectAddress": "Select Address",
+  "navigate": "Navigate",
+  "loadingText": "Loading",
+  "noaddressforBorrower": "No address details exists for Borrower",
+  "wrongContactAddress": "Wrong contact address."
 }

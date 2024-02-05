@@ -82,13 +82,18 @@ class CustomerDetailsWidget extends StatelessWidget {
                         }
                         break;
                       case ContactActionItemType.whatsApp:
-                        // TODO: Handle this case.
+                        {
+                          onActionTap!(ContactActionItemType.whatsApp);
+                        }
                         break;
+
                       case ContactActionItemType.sms:
-                        // TODO: Handle this case.
+                        {
+                          onActionTap!(ContactActionItemType.sms);
+                        }
                         break;
                       case ContactActionItemType.location:
-                        // TODO: Handle this case.
+                        onActionTap!(ContactActionItemType.location);
                         break;
                       case ContactActionItemType.viewStatCard:
                         // TODO: Handle this case.

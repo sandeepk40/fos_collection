@@ -6,7 +6,8 @@ import "package:flutter/material.dart";
 
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../../core/utils/fos_number_formatter.dart";
-import "../../../../domain/entities/collection_summary_entity.dart";
+import "../../../../domain/entities/collection_summary/collection_summary_entity.dart";
+import "../../../../domain/entities/collection_summary/collection_summary_metrics_type.dart";
 import "../header_title_widget.dart";
 import "collection_toggle_button_widget.dart";
 import "home_collection_activity_details_widget.dart";
@@ -40,6 +41,7 @@ class _HomeCollectionSummaryWidgetState
 
   @override
   Widget build(BuildContext context) {
+    var height = MediaQuery.of(context).size.height;
     return widget.myCollectionSummary.isNotEmpty
         ? Column(
             children: [
@@ -87,7 +89,7 @@ class _HomeCollectionSummaryWidgetState
                       ],
                     ),
                     Container(
-                      height: MediaQuery.of(context).size.height * 0.065,
+                      height: height * 0.065,
                       margin: EdgeInsets.only(
                           left: Constants.kSize12, right: Constants.kSize12),
                       child: LayoutBuilder(
@@ -104,7 +106,7 @@ class _HomeCollectionSummaryWidgetState
                                     return Expanded(
                                       child: HomeCollectionSummaryItem(
                                         title:
-                                            "${FosNumberFormatter.compactCurrency(e.value, symbol: "${e.unit}")}",
+                                            "${FosNumberFormatter.formatAmount(e.value, symbol: "${e.unit}")}",
                                         subTitle:
                                             mapToSubTitle(context, e.type),
                                       ),

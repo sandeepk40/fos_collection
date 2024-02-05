@@ -4,6 +4,7 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
+import "../../../core/collection_enums.dart";
 import "../../../core/constants/app_colors.dart";
 import "../../../core/entity/contact_number_entity.dart";
 import "../../../core/extensions/collection_localization_extension.dart";
@@ -11,11 +12,13 @@ import "../../disposition/record_ptp/presentation/ui/components/fc_contact_detai
 
 class ContactNumberListWidget extends StatelessWidget {
   final List<ContactNumberEntity>? listContactEntity;
+  final ContactActionItemType? contactActionItemType;
   final Function(ContactNumberEntity contactNumberEntity, int selectedIndex)?
       onTapContactItem;
 
   const ContactNumberListWidget(
       {super.key,
+      this.contactActionItemType,
       required this.listContactEntity,
       required this.onTapContactItem});
 
@@ -39,7 +42,8 @@ class ContactNumberListWidget extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          context.collectionCommonLocalization.selectAContactText,
+                          context
+                              .collectionCommonLocalization.selectAContactText,
                           style: AppFonts.georamaSemiBold16,
                         ),
                       ],
@@ -76,6 +80,7 @@ class ContactNumberListWidget extends StatelessWidget {
                       },
                       child: FcContactDetailsWidget(
                         itemIndex: index,
+                        contactActionItemType: contactActionItemType,
                         contactEntity: listContactEntity![index],
                         onClickIcon: (index) {
                           _onContactNumberTap(index, context);

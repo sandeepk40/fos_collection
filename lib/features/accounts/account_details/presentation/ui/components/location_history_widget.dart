@@ -22,8 +22,8 @@ class LocationHistoryWidget extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.all(Constants.kSize24),
       child: locationHistoryEntity != null &&
-              locationHistoryEntity?.lastVisitedAddress != null &&
-              locationHistoryEntity?.lastReceiptGenerationAddress != null
+              (locationHistoryEntity?.lastVisitedAddress != null ||
+                  locationHistoryEntity?.lastReceiptGenerationAddress != null)
           ? SingleChildScrollView(
               child: Column(
                 children: [
@@ -75,18 +75,21 @@ class LocationHistoryWidget extends StatelessWidget {
   }
 
   Future<void> openMap(BuildContext context, double lat, double lng) async {
+    if (lat == 0.0 && lng == 0.0) {
+      return;
+    }
     String url = "";
     String urlAppleMaps = "";
     if (Platform.isAndroid) {
-      url = "https://www.google.com/maps/search/?api=1&query=$lat,$lng";
+      url = "$kAndroidGoogleMapsUrl$lat,$lng";
       if (await canLaunchUrl(Uri.parse(url))) {
         await launchUrl(Uri.parse(url));
       } else {
         _noNavigationAppDialogPopup(context);
       }
     } else {
-      urlAppleMaps = "https://maps.apple.com/?q=$lat,$lng";
-      url = "comgooglemaps://?saddr=&daddr=$lat,$lng&directionsmode=driving";
+      urlAppleMaps = "$kAppleMapsUrl$lat,$lng";
+      url = "$kAppleGooleMapsUrl$lat,$lng";
       if (await canLaunchUrl(Uri.parse(url))) {
         await launchUrl(Uri.parse(url));
       } else if (await canLaunchUrl(Uri.parse(urlAppleMaps))) {

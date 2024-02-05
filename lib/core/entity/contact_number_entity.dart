@@ -1,22 +1,27 @@
 import "package:equatable/equatable.dart";
 
-import '../constants/app_strings.dart';
+import "../constants/app_strings.dart";
 
-class ContactNumberEntity extends Equatable{
+class ContactNumberEntity extends Equatable {
   int? id;
   String? phoneNumber;
   String? type;
   bool? isContactNumberValid;
+  bool? isMobileNo;
 
   ContactNumberEntity(
-      {this.id, this.phoneNumber, this.type, this.isContactNumberValid});
+      {this.id,
+      this.phoneNumber,
+      this.type,
+      this.isContactNumberValid,
+      this.isMobileNo});
 
   ContactNumberEntity copyWith() {
     return ContactNumberEntity(
-      phoneNumber: phoneNumber,
-      type: type,
-      isContactNumberValid: isContactNumberValid,
-    );
+        phoneNumber: phoneNumber,
+        type: type,
+        isContactNumberValid: isContactNumberValid,
+        isMobileNo: isMobileNo);
   }
 
   String contactTypeName() {
@@ -31,5 +36,6 @@ class ContactNumberEntity extends Equatable{
 
   @override
   // TODO: implement props
-  List<Object?> get props => [id,phoneNumber,type,isContactNumberValid];
+  List<Object?> get props =>
+      [id, phoneNumber, type, isContactNumberValid, isMobileNo];
 }

@@ -33,17 +33,17 @@ class CustomerDetailsEntity {
       ContactActionItemEntity(
           iconData: FOSIcons.whatsapp_icon,
           label: kWhatsapp,
-          isEnabled: !isOffline,
+          //isEnabled: !isOffline,
           contactActionItemType: ContactActionItemType.whatsApp),
       ContactActionItemEntity(
           iconData: FOSIcons.sms,
           label: kSms,
-          isEnabled: !isOffline,
+          //isEnabled: !isOffline,
           contactActionItemType: ContactActionItemType.sms),
       ContactActionItemEntity(
           iconData: FOSIcons.navigation,
           label: kLocation,
-          isEnabled: !isOffline,
+          //isEnabled: !isOffline,
           contactActionItemType: ContactActionItemType.location),
       ContactActionItemEntity(
           iconData: FOSIcons.assignment,

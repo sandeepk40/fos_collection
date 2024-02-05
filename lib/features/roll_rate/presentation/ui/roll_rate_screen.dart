@@ -28,6 +28,7 @@ class RollRateScreen extends StatelessWidget {
 }
 
 class RollRateScreenView extends StatelessWidget {
+
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<RollRateScreenBloc, RollRateCompletedState>(
@@ -42,7 +43,8 @@ class RollRateScreenView extends StatelessWidget {
       },
       builder: (context, state) {
         var filters = state.data?.pageData.keys.toList() ?? [];
-        var tableData = state.data?.pageData["1"] ?? [];
+        var selectedFilter =  filters.firstOrNull;
+        var filteredData = state.data?.pageData[selectedFilter] ?? [];
         return Scaffold(
           appBar: AppBarFullScreenWidget(
             titleWidget: Text(
@@ -87,7 +89,10 @@ class RollRateScreenView extends StatelessWidget {
                   },
                   chipSuperScriptBuilder: (dynamic option) => null,
                   defaultSelection: filters.first,
-                  onChipSelection: (dynamic val) {},
+                  onChipSelection: (dynamic val) {
+                    selectedFilter = val;
+                    filteredData = state.data?.pageData[selectedFilter] ?? [];
+                  },
                 ),
               ),
               Padding(
@@ -104,7 +109,7 @@ class RollRateScreenView extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.all(Constants.kPadding16),
                 child: RollRateTableWidget(
-                  data: groupBy(tableData, (item) {
+                  data: groupBy(filteredData, (item) {
                     return item.parameter;
                   }),
                 ),

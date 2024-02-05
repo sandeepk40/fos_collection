@@ -476,3 +476,10 @@ const String kAppleGoolgeMapsAppStoreUrl = "https://apps.apple.com/us/app/google
 const String kMahindraNumber = "(27366843287473847)";
 const String kEvolutePrefix = "ES";
 const String kVisiontekPrefix = "97";
+
+const String kOneAsString = "1";
+const String kTwoAsString = "2";
+const String kThreeAsString = "3";
+const String kFourToTwelve = "4-12";
+const String kUnpaidLastAndCurrent = "Last + Current Month Unpaid";
+const String kStage3Contracts = "Stage 3 contracts";

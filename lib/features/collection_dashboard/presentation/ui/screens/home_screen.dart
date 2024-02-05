@@ -8,6 +8,7 @@ import "package:storage/storage_manager.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
+import "../../../../accounts/allocated_accounts/filter_enum.dart";
 import "../../../../accounts/allocated_accounts/filter_type.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
@@ -219,7 +220,8 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                         MaterialPageRoute(builder: (context) {
                                           return AllocatedAccountsPage(
                                             allocatedAccountsActions:
-                                            AllocatedAccountsActions(), selectedFilter: FilterType.brokenPTP,);
+                                            AllocatedAccountsActions(), selectedFilter: FilterType(filterEnum: FilterEnum.brokenPTP,
+                                          show_in_filter_ui: true),);
                                         }));
                                   }
                                   break;
@@ -244,7 +246,8 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                         MaterialPageRoute(builder: (context) {
                                           return AllocatedAccountsPage(
                                             allocatedAccountsActions:
-                                            AllocatedAccountsActions(),selectedFilter: FilterType.ffContracts,);
+                                            AllocatedAccountsActions(),selectedFilter: FilterType(filterEnum: FilterEnum.ffContracts,
+                                              show_in_filter_ui: true),);
                                         }));
                                     break;
                                   }
@@ -254,12 +257,20 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                         MaterialPageRoute(builder: (context) {
                                           return AllocatedAccountsPage(
                                             allocatedAccountsActions:
-                                            AllocatedAccountsActions(),selectedFilter: FilterType.is30Plus6MOBContracts,);
+                                            AllocatedAccountsActions(),selectedFilter: FilterType(filterEnum: FilterEnum.is30Plus6MOBContracts,
+                                              show_in_filter_ui: true),);
                                         }));
                                     break;
                                   }
                                 case MyTaskType.lastPlusCurrentMonthUnpaid:
                                   {
+                                    collectionGlobalNavigatorKey.currentState?.push(
+                                        MaterialPageRoute(builder: (context) {
+                                          return AllocatedAccountsPage(
+                                            allocatedAccountsActions:
+                                            AllocatedAccountsActions(),selectedFilter: FilterType(filterEnum: FilterEnum.lastPlusCurrentMonthUnpaid,
+                                              show_in_filter_ui: false),);
+                                        }));
                                     break;
                                   }
                                 case MyTaskType.ageing1FF:
@@ -268,7 +279,8 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                         MaterialPageRoute(builder: (context) {
                                           return AllocatedAccountsPage(
                                             allocatedAccountsActions:
-                                            AllocatedAccountsActions(),selectedFilter: FilterType.ageing1FF,);
+                                            AllocatedAccountsActions(),selectedFilter: FilterType(filterEnum: FilterEnum.ageing1FF,
+                                              show_in_filter_ui: false),);
                                         }));
                                     break;
                                   }
@@ -278,12 +290,20 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                         MaterialPageRoute(builder: (context) {
                                           return AllocatedAccountsPage(
                                             allocatedAccountsActions:
-                                            AllocatedAccountsActions(),selectedFilter: FilterType.ageing3FF,);
+                                            AllocatedAccountsActions(),selectedFilter: FilterType(filterEnum: FilterEnum.ageing3FF,
+                                              show_in_filter_ui: false),);
                                         }));
                                     break;
                                   }
                                 case MyTaskType.stage3Contracts:
                                   {
+                                    collectionGlobalNavigatorKey.currentState?.push(
+                                        MaterialPageRoute(builder: (context) {
+                                          return AllocatedAccountsPage(
+                                            allocatedAccountsActions:
+                                            AllocatedAccountsActions(),selectedFilter: FilterType(filterEnum: FilterEnum.stage3Contracts,
+                                              show_in_filter_ui: false),);
+                                        }));
                                     break;
                                   }
                                 case MyTaskType.ageing2FF:
@@ -292,7 +312,8 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                         MaterialPageRoute(builder: (context) {
                                           return AllocatedAccountsPage(
                                             allocatedAccountsActions:
-                                            AllocatedAccountsActions(),selectedFilter: FilterType.ageing2FF,);
+                                            AllocatedAccountsActions(),selectedFilter: FilterType(filterEnum: FilterEnum.ageing2FF,
+                                              show_in_filter_ui: false),);
                                         }));
                                     break;
                                   }
@@ -306,7 +327,8 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                         MaterialPageRoute(builder: (context) {
                                           return AllocatedAccountsPage(
                                             allocatedAccountsActions:
-                                            AllocatedAccountsActions(),selectedFilter: FilterType.ageing4to12FF,);
+                                            AllocatedAccountsActions(),selectedFilter: FilterType(filterEnum: FilterEnum.ageing4to12FF,
+                                              show_in_filter_ui: false),);
                                         }));
                                     break;
                                   }
@@ -348,7 +370,8 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                     MaterialPageRoute(builder: (context) {
                                       return AllocatedAccountsPage(
                                         allocatedAccountsActions:
-                                        AllocatedAccountsActions(),selectedFilter: FilterType.is30Plus6MOBContracts,);
+                                        AllocatedAccountsActions(),selectedFilter: FilterType(filterEnum: FilterEnum.ageing1FF,
+                                          show_in_filter_ui: false),);
                                     }));
                               }
                             },

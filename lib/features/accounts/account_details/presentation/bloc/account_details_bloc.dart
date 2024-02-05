@@ -484,13 +484,13 @@ class AccountDetailsBloc
         userInfoEntity);
     if(printerName.startsWith(kEvolutePrefix)) {
       await PrinterUtils.printEvoluteReceipt(
-          _flutterBluetoothVt97PrinterPlugin, paymentHistoryEntity,
+          flutterBluetoothVt97PrinterPlugin, paymentHistoryEntity,
           paymentHistoryItemEntity,
           receiptEntity);
     }
     if(printerName.startsWith(kVisiontekPrefix)) {
       await PrinterUtils.printVisionTekReceipt(
-          _flutterBluetoothVt97PrinterPlugin, paymentHistoryEntity,
+          flutterBluetoothVt97PrinterPlugin, paymentHistoryEntity,
           paymentHistoryItemEntity,
           receiptEntity);
     }

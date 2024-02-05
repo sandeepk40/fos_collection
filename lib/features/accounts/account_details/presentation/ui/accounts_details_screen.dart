@@ -36,6 +36,7 @@ import "../../data/model/account_details_request_model.dart";
 import "../../domain/entities/contact_address_entity.dart";
 import "../../domain/entities/payment_history_entity.dart";
 import "../bloc/account_details_bloc.dart";
+import "components/DeviceListWidget.dart";
 import "components/account_details_accordions_widget.dart";
 import "components/address_list_bottom_sheet.dart";
 import "components/customer_details_widget.dart";
@@ -91,8 +92,6 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   late ScrollController _scrollController;
   TimerService? timerService;
   late FlutterBluetoothVt97PrinterPlugin _flutterBluetoothVt97PrinterPlugin;
-<<<<<<< HEAD
-  List<BluetoothDevice> devices = [];
 
   Future<void> startScanning() async {
     await FlutterBluePlus.bondedDevices.then((value) {
@@ -111,9 +110,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     });
   }
 
-=======
   String printerName = "";
->>>>>>> mvp_release_latest
+
   @override
   void initState() {
     super.initState();
@@ -789,10 +787,6 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   void dispose() {
     debugPrint("timerService Account Detail $timerService");
     _scrollController.dispose();
-<<<<<<< HEAD
-    if (Platform.isAndroid) {
-      _flutterBluetoothVt97PrinterPlugin.disconnectVisiontekDevice();
-=======
 
     if (Platform.isAndroid) {
       try {
@@ -805,7 +799,6 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       } catch (e) {
         debugPrint(e.toString());
       }
->>>>>>> mvp_release_latest
     }
     super.dispose();
   }
@@ -813,117 +806,4 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   void _stopTimer() {
     timerService?.cancelTimer();
   }
-}
-
-class DeviceListWidget extends StatefulWidget {
-  FlutterBluetoothVt97PrinterPlugin flutterBluetoothVt97PrinterPlugin;
-  Function(String, String, BuildContext) onDeviceSelected;
-  DeviceListWidget(
-      {super.key,
-      required this.flutterBluetoothVt97PrinterPlugin,
-      required this.onDeviceSelected});
-
-  List<Map<String, Object>> list = [];
-  @override
-  State<DeviceListWidget> createState() => _DeviceListWidgetState();
-}
-
-class _DeviceListWidgetState extends State<DeviceListWidget> {
-  List<BluetoothDevice> devices = [];
-
-  @override
-  void initState() {
-    super.initState();
-    startScanning();
-  }
-
-  Future<void> startScanning() async {
-    await FlutterBluePlus.bondedDevices.then((value) {
-      value.forEach((element) {
-        setState(() {
-          if (element.name.startsWith('ES') || element.name.startsWith('97')) {
-            devices.add(element);
-          }
-        });
-      });
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    FlutterBluePlus.isOn.then((value) {
-      if (!value) {
-        var snackBar = SnackBar(content: Text("Bluetooth not enabled"));
-        ScaffoldMessenger.of(context).showSnackBar(snackBar);
-      }
-    });
-    return Scaffold(
-      body: Column(
-        children: [
-          Row(
-            children: [
-              Expanded(
-                  child: Center(
-                      child: Text(
-                key: Key("filter_and_sort_key"),
-                //key: Key(kFilterAndSort),
-                "Select Printer",
-                style: AppFonts.georamaSemiBold16,
-              ))),
-              IconButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                },
-                icon: const Icon(
-                  Icons.close,
-                  color: AppColors.primaryBlack,
-                ),
-              )
-            ],
-          ),
-          ListView.builder(
-            shrinkWrap: true,
-            itemCount: devices.length,
-            itemBuilder: (context, index) {
-              return GestureDetector(
-                onTap: () {
-                  widget.onDeviceSelected(devices[index].name,
-                      devices[index].id.toString(), context);
-                },
-                child: ListTile(
-                  title: Text(devices[index].name),
-                ),
-              );
-            },
-          ),
-        ],
-      ),
-    );
-  }
-
-  @override
-  void dispose() {
-    FlutterBluePlus.stopScan();
-    super.dispose();
-  }
-}
-
-void showLoaderDialog(BuildContext context) {
-  AlertDialog alert = AlertDialog(
-    content: Row(
-      children: [
-        CircularProgressIndicator(),
-        Container(
-            margin: EdgeInsets.only(left: 7),
-            child: Text("Printing receipt...")),
-      ],
-    ),
-  );
-  showDialog(
-    barrierDismissible: false,
-    context: context,
-    builder: (BuildContext context) {
-      return alert;
-    },
-  );
 }

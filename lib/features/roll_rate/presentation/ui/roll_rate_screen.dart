@@ -7,12 +7,13 @@ import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:dls/widgets/chips/applications_chip_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-
+import "package:collection/collection.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/extensions/enum_extensions.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../bloc/roll_rate_bloc.dart";
 import "../bloc/roll_rate_state.dart";
+import "widgets/roll_rate_table_widget.dart";
 
 class RollRateScreen extends StatelessWidget {
   RollRateScreen({super.key});
@@ -102,9 +103,11 @@ class RollRateScreenView extends StatelessWidget {
               ),
               Padding(
                 padding: const EdgeInsets.all(Constants.kPadding16),
-               /* child: RollRateTableWidget(
-                  keyValueHash: tableData,
-                ),*/
+                child: RollRateTableWidget(
+                  data: groupBy(tableData, (item) {
+                    return item.parameter;
+                  }),
+                ),
               ),
             ],
           ),

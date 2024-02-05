@@ -1,17 +1,23 @@
-import "dart:collection";
+import "package:collection/collection.dart";
+
 import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 
+import "../../../domain/entities/roll_rate_entity.dart";
+
 class RollRateTableWidget extends StatelessWidget {
-  final LinkedHashMap<String, List<TableCell>> keyValueHash;
-  RollRateTableWidget({required this.keyValueHash});
+
+  final Map<String,List<RollRateEntity>> data;
+  RollRateTableWidget({required this.data}){
+
+  }
 
   @override
   Widget build(BuildContext context) {
     late List<TableRow> tableRows = [];
-    keyValueHash.forEach((key, value) {
+    data.forEach((key, value) {
       tableRows.add(_buildTableRow(context, key, value));
       List<Widget> dividers = [];
       dividers.add(verticalDivider(context));
@@ -20,6 +26,15 @@ class RollRateTableWidget extends StatelessWidget {
       }
       tableRows.add(TableRow(children: dividers));
     });
+  /*  keyValueHash.forEach((key, value) {
+      tableRows.add(_buildTableRow(context, key, value));
+      List<Widget> dividers = [];
+      dividers.add(verticalDivider(context));
+      for (var element in value) {
+        dividers.add(verticalDivider(context));
+      }
+      tableRows.add(TableRow(children: dividers));
+    });*/
     return Card(
       elevation: 3,
       color: Colors.white,
@@ -32,6 +47,9 @@ class RollRateTableWidget extends StatelessWidget {
       ),
     );
   }
+
+
+
 
   Widget verticalDivider(BuildContext context,{double height = 12}) {
     return Container(
@@ -50,11 +68,11 @@ class RollRateTableWidget extends StatelessWidget {
 }
 
 TableRow _buildTableRow(
-    BuildContext context, String key, List<TableCell> values) {
+    BuildContext context, String key, List<RollRateTableCell> values) {
   List<Widget> tableCells = [];
   bool isHeader = false;
 
-  FontWeight fontWeight(TableCell value) {
+  FontWeight fontWeight(RollRateTableCell value) {
     if (value.isBoldText ?? false) {
       return FontWeight.bold;
     } else {
@@ -90,17 +108,17 @@ TableRow _buildTableRow(
   );
 }
 
-class TableCell {
+class RollRateTableCell {
   final Color? textColor;
   final String cellText;
   final bool? isBoldText;
   final bool? isHeader;
 
-  TableCell(
+  RollRateTableCell(
       {this.textColor, required this.cellText, this.isBoldText, this.isHeader});
 
-  TableCell copyWith({void Function(BuildContext)? onTap}) {
-    return TableCell(
+  RollRateTableCell copyWith({void Function(BuildContext)? onTap}) {
+    return RollRateTableCell(
         cellText: cellText,
         textColor: textColor,
         isBoldText: isBoldText,

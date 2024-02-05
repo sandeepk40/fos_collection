@@ -1,7 +1,10 @@
+import "package:collection/collection.dart";
+
+import "../../../../core/constants/app_strings.dart";
 import "../../data/model/roll_rate_response_model.dart";
+import "../entities/roll_rate_entity.dart";
 import "../entities/roll_rate_page_entity.dart";
 import "mapper_roll_rate_entity.dart";
-import "package:collection/collection.dart";
 
 class MapperRollRatePageEntity {
   final MapperRollRateEntity mapperRollRateEntity;
@@ -12,7 +15,28 @@ class MapperRollRatePageEntity {
 
   RollRatePageEntity transform(RollRateDataModel data) {
     final listData = mapperRollRateEntity.transform(data.rollRateData ?? []);
-    final groupedData = groupBy(listData, (e) => e.ageing);
-    return RollRatePageEntity(pageData: groupedData);
+    var groupedMasterMap = <String, List<RollRateEntity>>{};
+    final groupedByAgeingMap = groupBy(listData, (e) => e.ageing);
+    if (groupedByAgeingMap.keys.length > 1) {
+      final groupedByParameter = groupBy(listData, (e) => e.parameter);
+      List<RollRateEntity> result = groupedByParameter.entries.map((entry) {
+        var noOfContracts =
+            entry.value.fold(0, (previousValue, RollRateEntity element) {
+          return previousValue + element.noOfContracts;
+        });
+        var percentage =
+            entry.value.fold(0.0, (previousValue, RollRateEntity element) {
+          return previousValue + element.percentage;
+        });
+        return RollRateEntity(
+            parameter: entry.key,
+            noOfContracts: noOfContracts,
+            ageing: kFilterAll,
+            percentage: percentage);
+      }).toList();
+      groupedMasterMap.addAll({kFilterAll: result});
+    }
+    groupedMasterMap.addAll(groupedByAgeingMap);
+    return RollRatePageEntity(pageData: groupedMasterMap);
   }
 }

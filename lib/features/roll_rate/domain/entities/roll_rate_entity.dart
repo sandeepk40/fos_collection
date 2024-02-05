@@ -2,9 +2,9 @@ import "package:equatable/equatable.dart";
 
 class RollRateEntity with EquatableMixin {
   final String parameter;
-  final double noOfContracts;
+  final int noOfContracts;
   final String ageing;
-  final String percentage;
+  final double percentage;
 
   RollRateEntity(
       {required this.parameter,
@@ -14,9 +14,9 @@ class RollRateEntity with EquatableMixin {
 
   RollRateEntity copyWith(
       {String? parameter,
-      double? noOfContracts,
+      int? noOfContracts,
       String? ageing,
-      String? percentage}) {
+      double? percentage}) {
     return RollRateEntity(
         parameter: parameter ?? this.parameter,
         noOfContracts: noOfContracts ?? this.noOfContracts,

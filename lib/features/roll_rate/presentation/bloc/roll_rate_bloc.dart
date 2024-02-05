@@ -28,18 +28,9 @@ class RollRateScreenBloc extends Bloc<RollRateEvent, RollRateCompletedState> {
 
   Future<void> _getFilterSelectionData(RollRateFilterTapEvent event,
       Emitter<RollRateCompletedState> emit) async {
-    List<RollRateEntity>? totalList = [];
-    if (event.filterText == "ALL") {
-      Iterable<RollRateEntity>? iterableList = [];
-      for (var key in state.filtersChipList ?? []) {
-        iterableList = state.data?.pageData[key];
-        totalList.addAll(iterableList ?? []);
-      }
-    } else {
-      totalList = state.data?.pageData[event.filterText];
-    }
     emit(state.copyWith(
-        selectedFilter: event.filterText, filteredData: totalList ?? []));
+        selectedFilter: event.filterText,
+        filteredData: state.data?.pageData[event.filterText] ?? []));
   }
 
   Future<void> _getRollRateData(
@@ -49,24 +40,11 @@ class RollRateScreenBloc extends Bloc<RollRateEvent, RollRateCompletedState> {
         await roleRateRepository.fetchRollRateData();
     if (result is Success<RollRatePageEntity>) {
       var filters = result.data.pageData.keys.toList() ?? [];
-      if (filters.length > 1) {
-        filters.insert(0, "ALL");
-      }
-      List<RollRateEntity>? totalList = [];
-      if (filters.any((element) => element == "ALL")) {
-        Iterable<RollRateEntity>? iterableList = [];
-        for (var key in filters) {
-          iterableList = result.data.pageData[key];
-          totalList.addAll(iterableList ?? []);
-        }
-      } else {
-        totalList = result.data.pageData[filters.firstOrNull];
-      }
       emit(state.copyWith(
           filtersChipList: filters,
           data: result.data,
           selectedFilter: filters.first,
-          filteredData: totalList,
+          filteredData: result.data.pageData[filters.firstOrNull],
           status: RollRateStatus.success));
     } else if (result is Fail) {
       handleFailure(emit, result as Fail);

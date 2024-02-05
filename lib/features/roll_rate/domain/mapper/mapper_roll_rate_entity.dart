@@ -6,9 +6,9 @@ class MapperRollRateEntity {
     final listData = data
         .map((e) => RollRateEntity(
             parameter: e.parameter ?? "",
-            noOfContracts: e.noOfContracts?.toDouble() ?? 0,
+            noOfContracts: e.noOfContracts?.toInt() ?? 0,
             ageing: e.ageing ?? "",
-            percentage: e.percentage ?? "0"))
+            percentage: double.parse(e.percentage ?? "0") ?? 0.0))
         .toList();
     return listData;
   }

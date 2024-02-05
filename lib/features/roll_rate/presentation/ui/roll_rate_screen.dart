@@ -101,7 +101,11 @@ class RollRateScreenView extends StatelessWidget {
                           left: Constants.kPadding16,
                           top: Constants.kPadding16),
                       child: Text(
-                        "Total no. of contracts: 80",
+                        "Total no. of contracts: ${state.filteredData?.fold(
+                              0,
+                              (previousValue, element) =>
+                                  previousValue + element.noOfContracts,
+                            ) ?? 0}",
                         style: TextStyle(
                             fontSize: Constants.kSize14,
                             fontWeight: FontWeight.w600,

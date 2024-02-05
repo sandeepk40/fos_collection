@@ -1,5 +1,6 @@
 import "package:equatable/equatable.dart";
 
+import "../../domain/entities/roll_rate_entity.dart";
 import "../../domain/entities/roll_rate_page_entity.dart";
 
 enum RollRateStatus {
@@ -20,24 +21,37 @@ abstract class RollRateState extends Equatable {
 class RollRateCompletedState extends RollRateState {
   final RollRateStatus status;
   final String errorMessage;
+  final String selectedFilter;
   final RollRatePageEntity? data;
+  final List<RollRateEntity>? filteredData;
+  final List<String>? filtersChipList;
 
   const RollRateCompletedState(
       {this.status = RollRateStatus.none,
       this.errorMessage = "",
-      this.data});
+      this.selectedFilter = "",
+      this.data,
+      this.filteredData,
+      this.filtersChipList});
 
   RollRateCompletedState copyWith({
     String? errorMessage,
+    String? selectedFilter,
     RollRateStatus? status,
-    RollRatePageEntity? pageData,
+    RollRatePageEntity? data,
+    List<RollRateEntity>? filteredData,
+    List<String>? filtersChipList,
   }) {
     return RollRateCompletedState(
         errorMessage: errorMessage ?? this.errorMessage,
+        selectedFilter: selectedFilter ?? this.selectedFilter,
         status: status ?? this.status,
-        data: pageData ?? this.data);
+        data: data ?? this.data,
+        filteredData: filteredData ?? this.filteredData,
+        filtersChipList: filtersChipList ?? this.filtersChipList);
   }
 
   @override
-  List<Object?> get props => <Object?>[status, errorMessage, data];
+  List<Object?> get props =>
+      <Object?>[status, errorMessage, selectedFilter, data, filteredData,filtersChipList];
 }

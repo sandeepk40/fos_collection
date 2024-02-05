@@ -1,4 +1,5 @@
 import "package:network/repository/models/result.dart";
+import "../../../../core/utils/network_helper.dart";
 import "../../../../network/network_service.dart";
 import "../../domain/entities/roll_rate_page_entity.dart";
 import "../../domain/mapper/mapper_roll_rate_page_entity.dart";
@@ -15,8 +16,8 @@ class RollRateRepositoryImpl extends RollRateRepository {
       MapperRollRatePageEntity? mapperRollRatePageEntity}) {
     _rollRateApi = rollRateApi ??
         RollRateApi(
-          //DioHelper.getDioClientMockoon(),
-          CollectionNetworkClient().dio,
+          DioHelper.getDioClientMockoon(),
+         // CollectionNetworkClient().dio,
         );
     _mapperRollRatePageEntity =
         mapperRollRatePageEntity ?? MapperRollRatePageEntity();

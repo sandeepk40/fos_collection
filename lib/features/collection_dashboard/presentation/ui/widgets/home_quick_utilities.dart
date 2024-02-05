@@ -32,7 +32,7 @@ class QuickUtilitiesHeader extends StatelessWidget {
 class QuickUtilitiesDetails extends StatelessWidget {
   QuickUtilitiesDetails({super.key, required this.onPressedTile});
   final Function onPressedTile;
-    List<QuickUtilitiesModel>list=[];
+  List<QuickUtilitiesModel> list = [];
 
   @override
   Widget build(BuildContext context) {
@@ -75,15 +75,12 @@ class QuickUtilitiesDetails extends StatelessWidget {
   }
 
   void _getQuickUtilitiesList(BuildContext context) {
-    if(list.isEmpty) {
+    if (list.isEmpty) {
       list = [
         QuickUtilitiesModel(
             title: context.collectionCommonLocalization.myListOfAccountsText,
-            imageName: "note"),
-        //TODO: Phase 2 functionality
-        // QuickUtilitiesModel(
-        //     title: context.collectionCommonLocalization.feTrackingText,
-        //     imageName: "location"),
+            imageName: "accountList"),
+        QuickUtilitiesModel(title: "Roll rate", imageName: "rollRate"),
         // QuickUtilitiesModel(
         //     title: context.collectionCommonLocalization.myCalenderText,
         //     imageName: "calender",
@@ -110,14 +107,14 @@ class ImageTextWithColumnWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     var icon;
     switch (imageName) {
-      case "location":
+      case "accountList":
         {
-          icon = Icon(color: AppColors.primaryDarkBlack, Icons.location_on);
+          icon = Icon(color: AppColors.primaryDarkBlack, FOSIcons.outline_view_list);
           break;
         }
-      case "note":
+      case "rollRate":
         {
-          icon = Icon(color: AppColors.primaryDarkBlack, Icons.list_alt);
+          icon = Icon(color: AppColors.primaryDarkBlack, FOSIcons.roll_rate);
           break;
         }
       case "calender":

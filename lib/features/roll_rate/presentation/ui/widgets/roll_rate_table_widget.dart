@@ -1,5 +1,4 @@
-import "package:collection/collection.dart";
-
+import "dart:collection";
 import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
@@ -8,16 +7,14 @@ import "package:flutter/material.dart";
 import "../../../domain/entities/roll_rate_entity.dart";
 
 class RollRateTableWidget extends StatelessWidget {
+  List<RollRateEntity> tableData;
 
-  final Map<String,List<RollRateEntity>> data;
-  RollRateTableWidget({required this.data}){
-
-  }
+  RollRateTableWidget({required this.tableData});
 
   @override
   Widget build(BuildContext context) {
     late List<TableRow> tableRows = [];
-    data.forEach((key, value) {
+    getRollRateDetails(tableData).forEach((key, value) {
       tableRows.add(_buildTableRow(context, key, value));
       List<Widget> dividers = [];
       dividers.add(verticalDivider(context));
@@ -26,20 +23,12 @@ class RollRateTableWidget extends StatelessWidget {
       }
       tableRows.add(TableRow(children: dividers));
     });
-  /*  keyValueHash.forEach((key, value) {
-      tableRows.add(_buildTableRow(context, key, value));
-      List<Widget> dividers = [];
-      dividers.add(verticalDivider(context));
-      for (var element in value) {
-        dividers.add(verticalDivider(context));
-      }
-      tableRows.add(TableRow(children: dividers));
-    });*/
     return Card(
       elevation: 3,
       color: Colors.white,
       child: Container(
-        padding: const EdgeInsets.only(left: Constants.kPadding12,right: Constants.kPadding12),
+        padding: const EdgeInsets.only(
+            left: Constants.kPadding12, right: Constants.kPadding12),
         child: Table(
             textBaseline: TextBaseline.alphabetic,
             defaultVerticalAlignment: TableCellVerticalAlignment.middle,
@@ -48,10 +37,7 @@ class RollRateTableWidget extends StatelessWidget {
     );
   }
 
-
-
-
-  Widget verticalDivider(BuildContext context,{double height = 12}) {
+  Widget verticalDivider(BuildContext context, {double height = 12}) {
     return Container(
       height: height,
       decoration: BoxDecoration(
@@ -106,6 +92,23 @@ TableRow _buildTableRow(
       ...tableCells
     ],
   );
+}
+
+LinkedHashMap<String, List<RollRateTableCell>> getRollRateDetails(
+    List<RollRateEntity> tableData) {
+  LinkedHashMap<String, List<RollRateTableCell>> data = LinkedHashMap();
+  data["Parameters"] = [
+    RollRateTableCell(cellText: "No of cases", isHeader: true),
+    RollRateTableCell(cellText: "Percentage", isHeader: true),
+  ];
+
+  for (var rowData in tableData) {
+    data["${rowData.parameter}"] = [
+      RollRateTableCell(cellText: "${rowData.noOfContracts}", isBoldText: true),
+      RollRateTableCell(cellText: "${rowData.percentage}", isBoldText: true),
+    ];
+  }
+  return data;
 }
 
 class RollRateTableCell {

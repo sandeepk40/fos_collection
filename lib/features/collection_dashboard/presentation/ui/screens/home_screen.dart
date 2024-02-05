@@ -12,6 +12,7 @@ import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accoun
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../notifications/presentation/ui/notification_listing_screen.dart";
+import "../../../../roll_rate/presentation/ui/roll_rate_screen.dart";
 import "../../bloc/collection_dashboard_bloc.dart";
 import "home_screen_search.dart";
 import "../../../../widgets/offline_widget.dart";
@@ -192,20 +193,27 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                   child: Column(
                     children: [
                       Visibility(
-                        visible: state.homeScreenEntity?.performanceMetricList.isNotEmpty ?? false,
+                        visible: state.homeScreenEntity?.performanceMetricList
+                                .isNotEmpty ??
+                            false,
                         child: HomePerformanceWidget(
                           performanceMetricList:
-                              state.homeScreenEntity?.performanceMetricList ?? [],
+                              state.homeScreenEntity?.performanceMetricList ??
+                                  [],
                         ),
                       ),
                       Visibility(
-                        visible: state.homeScreenEntity?.myTasksList.isNotEmpty ?? false,
+                        visible:
+                            state.homeScreenEntity?.myTasksList.isNotEmpty ??
+                                false,
                         child: HomeMyTasksWidget(
                             myTasksEntityList:
                                 state.homeScreenEntity?.myTasksList ?? []),
                       ),
                       Visibility(
-                        visible: state.homeScreenEntity?.myCollectionSummary.isNotEmpty ?? false,
+                        visible: state.homeScreenEntity?.myCollectionSummary
+                                .isNotEmpty ??
+                            false,
                         child: HomeCollectionSummaryWidget(
                             myCollectionSummary:
                                 state.homeScreenEntity?.myCollectionSummary ??
@@ -224,6 +232,12 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                   return AllocatedAccountsPage(
                                       allocatedAccountsActions:
                                           AllocatedAccountsActions());
+                                }));
+                              }
+                              if (index == 1) {
+                                collectionGlobalNavigatorKey.currentState?.push(
+                                    MaterialPageRoute(builder: (context) {
+                                  return RollRateScreen();
                                 }));
                               }
                             },

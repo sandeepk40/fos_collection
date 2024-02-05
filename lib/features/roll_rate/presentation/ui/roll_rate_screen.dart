@@ -8,10 +8,12 @@ import "package:dls/widgets/chips/applications_chip_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:collection/collection.dart";
+import "../../../../core/components/custom_loading_indicator.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/extensions/enum_extensions.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../bloc/roll_rate_bloc.dart";
+import "../bloc/roll_rate_event.dart";
 import "../bloc/roll_rate_state.dart";
 import "widgets/roll_rate_table_widget.dart";
 
@@ -21,14 +23,13 @@ class RollRateScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => RollRateScreenBloc(),
+      create: (context) => RollRateScreenBloc()..add(RollRateInitialEvent()),
       child: RollRateScreenView(),
     );
   }
 }
 
 class RollRateScreenView extends StatelessWidget {
-
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<RollRateScreenBloc, RollRateCompletedState>(
@@ -42,9 +43,6 @@ class RollRateScreenView extends StatelessWidget {
         }
       },
       builder: (context, state) {
-        var filters = state.data?.pageData.keys.toList() ?? [];
-        var selectedFilter =  filters.firstOrNull;
-        var filteredData = state.data?.pageData[selectedFilter] ?? [];
         return Scaffold(
           appBar: AppBarFullScreenWidget(
             titleWidget: Text(
@@ -72,50 +70,51 @@ class RollRateScreenView extends StatelessWidget {
               },
             ),
           ),
-          body: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                    vertical: Constants.kPadding16,
-                    horizontal: Constants.kPadding8),
-                child: ApplicationChipWidget<dynamic>(
-                  title: "",
-                  isMandatory: false,
-                  spacing: Constants.kPadding8,
-                  options: filters ?? [],
-                  chipLabelBuilder: (dynamic name) {
-                    return name.toString().capitalize();
-                  },
-                  chipSuperScriptBuilder: (dynamic option) => null,
-                  defaultSelection: filters.first,
-                  onChipSelection: (dynamic val) {
-                    selectedFilter = val;
-                    filteredData = state.data?.pageData[selectedFilter] ?? [];
-                  },
+          body: state.status == RollRateStatus.loading
+              ? Center(child: CustomLoadingIndicator())
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: Constants.kPadding16,
+                          horizontal: Constants.kPadding8),
+                      child: ApplicationChipWidget<dynamic>(
+                        title: "",
+                        isMandatory: false,
+                        spacing: Constants.kPadding8,
+                        options: state.filtersChipList ?? [],
+                        chipLabelBuilder: (dynamic name) {
+                          return name.toString().capitalize();
+                        },
+                        chipSuperScriptBuilder: (dynamic option) => null,
+                        defaultSelection: state.selectedFilter,
+                        onChipSelection: (dynamic filterText) {
+                          context.read<RollRateScreenBloc>().add(
+                              RollRateFilterTapEvent(
+                                  filterText: filterText.toString()));
+                        },
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(
+                          left: Constants.kPadding16,
+                          top: Constants.kPadding16),
+                      child: Text(
+                        "Total no. of contracts: 80",
+                        style: TextStyle(
+                            fontSize: Constants.kSize14,
+                            fontWeight: FontWeight.w600,
+                            color: context.getColor(AppColor.primary_black)),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.all(Constants.kPadding16),
+                      child: RollRateTableWidget(
+                          tableData: state.filteredData ?? []),
+                    ),
+                  ],
                 ),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(
-                    left: Constants.kPadding16, top: Constants.kPadding16),
-                child: Text(
-                  "Total no. of contracts: 80",
-                  style: TextStyle(
-                      fontSize: Constants.kSize14,
-                      fontWeight: FontWeight.w600,
-                      color: context.getColor(AppColor.primary_black)),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(Constants.kPadding16),
-                child: RollRateTableWidget(
-                  data: groupBy(filteredData, (item) {
-                    return item.parameter;
-                  }),
-                ),
-              ),
-            ],
-          ),
         );
       },
     );

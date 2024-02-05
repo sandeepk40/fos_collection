@@ -90,11 +90,11 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
         return;
       }
 
-      currentPageNumber += pageSize;
+      currentPageNumber += 1;
       await _updateInProgressCurrentSync(currentDate);
       // Current Page Number to fetch from api got accessed from total record on server.
       // Terminal condition: end of synchronization
-      if (currentPageNumber >= totalCount!) {
+      if ((currentPageNumber - 1) * pageSize >= totalCount!) {
         await _finishedAccountSync(currentDate);
         return;
       }
@@ -115,13 +115,14 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
   }
 
   Future<void> _stoppedAccountSync(DateTime currentDate) async {
+    await fetchHPANumbersAndUserInfo();
     isStartAccountSync = false;
   }
 
   Future<void> _finishedAccountSync(DateTime currentDate) async {
     currentPageNumber = 0;
     // Save lastSyncDate to currentDate
-    _clearOutDatedAccountsFromDB(currentDate);
+    await _clearOutDatedAccountsFromDB(currentDate);
     await storage.setItem(
         key: LocalStorageKey.lastAllocAccSyncDate, value: currentDate);
     await storage.setItem(
@@ -133,9 +134,9 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
     isStartAccountSync = false;
   }
 
-  void _clearOutDatedAccountsFromDB(DateTime currentDate) {
+  Future<void> _clearOutDatedAccountsFromDB(DateTime currentDate) async {
     // Clear the database
-    accountSyncRepository
+    await accountSyncRepository
         .clearOutDatedAccountsFromDB(DateTimeHelper.dayOfDate(currentDate));
   }
 
@@ -167,7 +168,7 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
     // Simulate an API call for the current batch
     List<Future<Result<void>>> paymentHistoryRes = [];
     for (var i = 0;
-        i < (totalBatchInSingleCall.length / numberOfGetPaymentHistory).round();
+        i < (totalBatchInSingleCall.length / numberOfGetPaymentHistory).ceil();
         i++) {
       final startIndex = i * numberOfGetPaymentHistory;
       var endIndex = startIndex + numberOfGetPaymentHistory;

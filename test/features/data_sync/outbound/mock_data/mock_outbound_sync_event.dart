@@ -234,8 +234,8 @@ CollectionPaymentEntity createSampleCollectPaymentEntity({
   var collectPaymentEntity =
       CollectionPaymentEntity(recordPtpEntity: recordPtpEntity);
   collectPaymentEntity.transactionList = [
-    TransactionType("Installment amount", 100, null),
-    TransactionType("Insurance", 200, "MLS"),
+    TransactionType(name: "Installment amount", value: 100),
+    TransactionType(name: "Insurance", value: 200, insurance: "MLS"),
   ];
   collectPaymentEntity.denominationList = [DenominationEntity("500", 1, 500)];
   collectPaymentEntity.totalNoteAndCoins = 0;

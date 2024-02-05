@@ -205,10 +205,10 @@ class PaymentReceiptEntity {
       ) {
     return PaymentReceiptEntity(
       branch: paymentHistoryEntity.branch,
-      state: paymentHistoryEntity.status,
+      state: paymentHistoryEntity.state,
       hdrKey: "",
       macNo: "",
-      contractNo: itemEntity.mobileNo,
+      contractNo: paymentHistoryEntity.hpaNo,
       dateTime: itemEntity.paymentDate,
       receiptNo: itemEntity.receiptNo,
       receiptAmt: itemEntity.amount.toString(),

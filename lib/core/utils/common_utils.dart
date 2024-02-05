@@ -458,6 +458,33 @@ class CommonUtils {
     return MediaQuery.of(context).size.width - 80;
   }
 
+  static int getTransactionCode(
+      {required String type, required String accountType}) {
+    Map<String, int> autoFinDataMap = {
+      "CHEQUE RETURN CHARGES": 150,
+      "LEGAL CHARGES": 211,
+      "VEHICLE RELEASE CHARGES": 258,
+      "INSTALLMENT AMOUNT": 27,
+      "AIC": 5,
+      "CASH HANDLING CHARGES": 0,
+      "TRAVEL DEBT": 123,
+      "MLS": 39,
+      "MAS": 0,
+      "MOTOR": 0,
+    };
+
+    Map<String, int> finOneDataMap = {
+      "TRAVEL DEBT": 0,
+      "MLS": 0,
+      "MAS": 0,
+      "MOTOR": 0,
+      "TOTAL OVERDUE AMOUNT": 9,
+    };
+    return accountType == kAutofin
+        ? autoFinDataMap[type.toUpperCase()] ?? -1
+        : finOneDataMap[type.toUpperCase()] ?? -1;
+  }
+
   static double computeTotalOverDueAmount(RecordPtpEntity? recordPtpEntity) {
     try {
       return convertAmount(

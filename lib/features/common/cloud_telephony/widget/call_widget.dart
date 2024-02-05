@@ -87,28 +87,32 @@ class CallButtonWidget extends StatelessWidget {
       },
       builder: (context, state) {
         return isCircleCallButton
-            ? Positioned(
-                right: Constants.kPadding30,
-                top: Constants.kPadding16,
-                child: RawMaterialButton(
-                  shape: const CircleBorder(),
-                  fillColor: context.getColor(AppColor.primary_white),
-                  constraints: const BoxConstraints.tightFor(
-                    width: Constants.kSize36,
-                    height: Constants.kSize36,
+            ? Stack(
+                children: [
+                  Positioned(
+                    right: Constants.kPadding30,
+                    top: Constants.kPadding16,
+                    child: RawMaterialButton(
+                      shape: const CircleBorder(),
+                      fillColor: context.getColor(AppColor.primary_white),
+                      constraints: const BoxConstraints.tightFor(
+                        width: Constants.kSize36,
+                        height: Constants.kSize36,
+                      ),
+                      child: Icon(
+                        FOSIcons.phone_icon,
+                        color: context.getColor(AppColor.secondary_blue),
+                        size: Constants.kSize18,
+                      ),
+                      onPressed: () {
+                        context.read<CloudTelephonyBloc>().add(
+                            DecideOnlineCallEvent(
+                                contactNumberEntity: contactNumberEntity,
+                                hpaNumber: hpaNumber));
+                      },
+                    ),
                   ),
-                  child: Icon(
-                    FOSIcons.phone_icon,
-                    color: context.getColor(AppColor.secondary_blue),
-                    size: Constants.kSize18,
-                  ),
-                  onPressed: () {
-                    context.read<CloudTelephonyBloc>().add(
-                        DecideOnlineCallEvent(
-                            contactNumberEntity: contactNumberEntity,
-                            hpaNumber: hpaNumber));
-                  },
-                ),
+                ],
               )
             : InkWell(
                 onTap: () {

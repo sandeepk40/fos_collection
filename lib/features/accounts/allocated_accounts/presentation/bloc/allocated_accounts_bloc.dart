@@ -40,9 +40,7 @@ class AllocatedAccountsBloc
     extends Bloc<AllocatedAccountsEvent, AllocatedAccountsWithFilterDataState> {
   late AllocatedAccountsRepository accountListingRepository;
   late AllocatedAccountsFiltersRepository filterRepository;
-  late OnlineCallRepository onlineCallRepository;
   late NetworkConnectivityInfo connectivityInfo;
-  late CallStatusRepository callStatusRepository;
 
   int currentPage = 1;
   int counter = 0;
@@ -64,10 +62,6 @@ class AllocatedAccountsBloc
       : super(AllocatedAccountsWithFilterDataState(
             status: AllocatedAccountsStatus.initial)) {
     this.connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo();
-    onlineCallRepository = onlineCallRepo ??
-        OnlineCallRepositoryImpl(
-            networkInfo: NetworkConnectivityInfo(),
-            onlineCallApi: OnlineCallApi(CollectionNetworkClient().dio));
     accountListingRepository = accountListingRepo ??
         AllocatedAccountsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
@@ -79,10 +73,6 @@ class AllocatedAccountsBloc
             AllocatedAccountsFiltersDataSourceImpl(),
             AllocatedAccountsFiltersDbDataSourceImpl(
                 buildNumber: databaseSchemaVersion));
-    this.callStatusRepository = callStatusRepository ??
-        CallStatusRepositoryImpl(
-            networkInfo: NetworkConnectivityInfo(),
-            callStatusInfoApi: CallStatusApi(CollectionNetworkClient().dio));
 
     on<GetAllocatedAccountsEvent>(_onFetchAllocatedAccountsWithFilter);
     on<LoadMoreAllocatedAccountsEvent>(_onFetchLoadMoreAllocatedAccounts);

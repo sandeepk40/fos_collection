@@ -40,7 +40,7 @@ class BankBranchDepositionBloc
   BankBranchDepositionBloc(
       {BankBranchDepositionRepository? bankBranchDepositionRepository,
       UnDepositedPaymentsRepository? unDepositedPaymentsRepository,
-        UserInfoRepository? userInfoRepository,
+      UserInfoRepository? userInfoRepository,
       SystemStatusManager? systemStatusManagerImp})
       : super(BankBranchDepositionState(key: UniqueKey())) {
     this.bankBranchDepositionRepository = bankBranchDepositionRepository ??
@@ -55,10 +55,10 @@ class BankBranchDepositionBloc
           unDepositedPaymentsApi:
               UnDepositedPaymentsApi(CollectionNetworkClient().dio),
         );
-    this.userInfoRepository = userInfoRepository ?? UserInfoRepositoryImpl(
-        userInfoDataDBSource:
-        UserInfoDataDBSourceImpl(buildNumber: databaseSchemaVersion)
-    );
+    this.userInfoRepository = userInfoRepository ??
+        UserInfoRepositoryImpl(
+            userInfoDataDBSource:
+                UserInfoDataDBSourceImpl(buildNumber: databaseSchemaVersion));
     systemStatusManager = systemStatusManagerImp ??
         SystemStatusManagerImpl(
             completeRequestList: [
@@ -171,8 +171,8 @@ class BankBranchDepositionBloc
         bankBranchDepositionEntity: bankBranchDepositionEntity));
   }
 
-  Future<FutureOr<void>> _getInitialDetails(
-      GetInitialDetailsEvent event, Emitter<BankBranchDepositionState> emit) async {
+  Future<FutureOr<void>> _getInitialDetails(GetInitialDetailsEvent event,
+      Emitter<BankBranchDepositionState> emit) async {
     bankBranchDepositionEntity = event.bankBranchDepositionEntity;
     if (bankBranchDepositionEntity.paymentMode == kDD ||
         bankBranchDepositionEntity.paymentMode == kCheque.toUpperCase()) {
@@ -182,14 +182,15 @@ class BankBranchDepositionBloc
       add(GetBankListMappedToUserEvent());
     }
 
-    final UserInfoEntity userInfoEntity = await userInfoRepository.getUserInfo();
+    final UserInfoEntity userInfoEntity =
+        await userInfoRepository.getUserInfo();
     bankBranchDepositionEntity.executiveBranchCode = userInfoEntity.branchCode;
 
     emit(state.copyWith(
-        key: UniqueKey(),
-        isSubmitEnable: _validateData(),
-        depositionState: BankBranchDepositionStateStatus.initial,
-        bankBranchDepositionEntity: bankBranchDepositionEntity,
+      key: UniqueKey(),
+      isSubmitEnable: _validateData(),
+      depositionState: BankBranchDepositionStateStatus.initial,
+      bankBranchDepositionEntity: bankBranchDepositionEntity,
     ));
   }
 

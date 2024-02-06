@@ -12,24 +12,23 @@ import "../../presentation/bloc/bank_branch_deposition_bloc.dart";
 import "mapped_bank_detail_entity.dart";
 
 class BankBranchDepositionEntity with EquatableMixin {
-  BankBranchDepositionEntity({
-    required this.payInSlipNo,
-    required this.payInSlipAmount,
-    required this.totalNoOfReceipts,
-    required this.paymentMode,
-    this.bankBranch,
-    this.bankBranchCode,
-    this.placeOfDepositType,
-    this.listBankMasterDB,
-    this.listBankBranchAndCode,
-    this.selectedAcknowledgmentSlipImage,
-    this.receiptDetails,
-    this.listBankDetails,
-    this.selectedBankDetail,
-    this.latitude,
-    this.longitude,
-    this.executiveBranchCode
-  });
+  BankBranchDepositionEntity(
+      {required this.payInSlipNo,
+      required this.payInSlipAmount,
+      required this.totalNoOfReceipts,
+      required this.paymentMode,
+      this.bankBranch,
+      this.bankBranchCode,
+      this.placeOfDepositType,
+      this.listBankMasterDB,
+      this.listBankBranchAndCode,
+      this.selectedAcknowledgmentSlipImage,
+      this.receiptDetails,
+      this.listBankDetails,
+      this.selectedBankDetail,
+      this.latitude,
+      this.longitude,
+      this.executiveBranchCode});
 
   final String payInSlipNo;
   final double payInSlipAmount;

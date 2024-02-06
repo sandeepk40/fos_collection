@@ -98,17 +98,22 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
       builder: (BuildContext context) {
         return CustomDialogBoxWidget(
           key: CollectPaymentWidgetKeys.successAlert,
-          image: AppAsset.document_success,
-          title: collectPaymentDataState.paymentEntity!.recordPtpEntity
-                  .selectSubDispositionEntity!.name
-                  .contains(kDynamicQR)
-              ? context.dispositionAndDepositionLocalization
-                  .momRecordedSuccessfullyText
-              : context.dispositionAndDepositionLocalization
-                  .paymentReceiptGeneratedAndMOMRecordedSuccessfully,
+          image: collectPaymentDataState.succesAlert == true
+              ? AppAsset.document_success
+              : AppAsset.document_failed,
+          title: collectPaymentDataState.succesAlert == true
+              ? collectPaymentDataState.paymentEntity!.recordPtpEntity
+                      .selectSubDispositionEntity!.name
+                      .contains(kDynamicQR)
+                  ? context.dispositionAndDepositionLocalization
+                      .momRecordedSuccessfullyText
+                  : context.dispositionAndDepositionLocalization
+                      .paymentReceiptGeneratedAndMOMRecordedSuccessfully
+              : kPtpSubmitFailureMessage,
           subTitle: collectPaymentDataState.paymentEntity!.recordPtpEntity
-                  .selectSubDispositionEntity!.name
-                  .contains(kDynamicQR)
+                      .selectSubDispositionEntity!.name
+                      .contains(kDynamicQR) ||
+                  collectPaymentDataState.succesAlert == false
               ? null
               : RichText(
                   textAlign: TextAlign.center,
@@ -255,7 +260,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                     CommonUtils.showSnackBar(
                         state.showMessage.toString(), context);
                   }
-                  if (state.succesAlert == true) {
+                  if (state.succesAlert != null) {
                     _collectPaymentSuccessDialogPopup(
                         state.paymentEntity?.paymentReceiptNumber ?? "", state);
                   }

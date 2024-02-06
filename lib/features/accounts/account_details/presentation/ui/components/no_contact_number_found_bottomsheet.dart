@@ -5,25 +5,22 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/bottom_sheet/bottom_sheet_widget.dart";
 import "package:flutter/material.dart";
 import "../../../../../../core/collection_enums.dart";
+import "../../../../../../core/extensions/collection_localization_extension.dart";
 
-class NoContactBottomsheet extends StatefulWidget {
+class NoContactBottomsheet extends StatelessWidget {
   final ContactActionItemType contactActionItemType;
   const NoContactBottomsheet({
     super.key,
     required this.contactActionItemType,
   });
-  @override
-  State<NoContactBottomsheet> createState() => _NoContactBottomsheetState();
-}
-
-class _NoContactBottomsheetState extends State<NoContactBottomsheet> {
-  String getErrorMessage(ContactActionItemType contactActionItemType) {
+  String getErrorMessage(
+      ContactActionItemType contactActionItemType, BuildContext context) {
     if (ContactActionItemType.whatsApp.name == contactActionItemType.name) {
-      return "No mobile number exists to contact borrower via whatsapp";
+      return context.allocatedAccountLocalization.noMobileNumberforWhatsApp;
     } else if (ContactActionItemType.sms.name == contactActionItemType.name) {
-      return "No mobile number exists to contact borrower via sms";
+      return context.allocatedAccountLocalization.noMobileNumberforSms;
     }
-    return "No contact found";
+    return context.collectionCommonLocalization.noContactDetailFoundMessage;
   }
 
   @override
@@ -57,7 +54,7 @@ class _NoContactBottomsheetState extends State<NoContactBottomsheet> {
                   left: Constants.kPadding48,
                   right: Constants.kPadding48,
                   top: Constants.kPadding20),
-              child: Text(getErrorMessage(widget.contactActionItemType),
+              child: Text(getErrorMessage(contactActionItemType, context),
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.displayLarge?.copyWith(
                         fontSize: Constants.kSize20,
@@ -88,7 +85,9 @@ class _NoContactBottomsheetState extends State<NoContactBottomsheet> {
                         ),
                       ),
                       SizedBox(width: Constants.kSize10),
-                      Text("Add contact number",
+                      Text(
+                          context.allocatedAccountLocalization
+                              .addContactNumberText,
                           style: Theme.of(context)
                               .textTheme
                               .titleSmall

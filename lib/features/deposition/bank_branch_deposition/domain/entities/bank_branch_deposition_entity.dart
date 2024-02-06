@@ -28,6 +28,7 @@ class BankBranchDepositionEntity with EquatableMixin {
     this.selectedBankDetail,
     this.latitude,
     this.longitude,
+    this.executiveBranchCode
   });
 
   final String payInSlipNo;
@@ -45,6 +46,7 @@ class BankBranchDepositionEntity with EquatableMixin {
   MappedBankDetailEntity? selectedBankDetail;
   String? latitude;
   String? longitude;
+  String? executiveBranchCode;
 
   BankBranchDepositionEntity copyWith({
     String? payInSlipNo,
@@ -62,6 +64,7 @@ class BankBranchDepositionEntity with EquatableMixin {
     MappedBankDetailEntity? selectedBankDetail,
     String? latitude,
     String? longitude,
+    String? executiveBranchCode,
   }) {
     return BankBranchDepositionEntity(
         payInSlipNo: payInSlipNo ?? this.payInSlipNo,
@@ -80,7 +83,8 @@ class BankBranchDepositionEntity with EquatableMixin {
         listBankDetails: listBankDetails ?? this.listBankDetails,
         selectedBankDetail: selectedBankDetail ?? this.selectedBankDetail,
         latitude: latitude ?? this.latitude,
-        longitude: longitude ?? this.longitude);
+        longitude: longitude ?? this.longitude,
+        executiveBranchCode: executiveBranchCode ?? this.executiveBranchCode);
   }
 
   BankBranchDepositionRequestModel getRequestModel() {
@@ -91,13 +95,16 @@ class BankBranchDepositionEntity with EquatableMixin {
     requestModel.totalNoOfReceipts = totalNoOfReceipts;
     requestModel.paymentMode = paymentMode.toUpperCase();
     if (placeOfDepositType == PlaceOfDepositType.bank) {
+      requestModel.branchName = selectedBankDetail?.branchName;
       requestModel.tcCode = selectedBankDetail?.tcCode;
       requestModel.bankCode = selectedBankDetail?.branchKey;
       requestModel.acknowledgementSlip =
           CommonUtils.getImageToBase64(selectedAcknowledgmentSlipImage);
+      requestModel.execBranchCode = executiveBranchCode;
     } else if (placeOfDepositType == PlaceOfDepositType.mmfslBranch) {
       requestModel.branchName = bankBranch;
       requestModel.branchCode = bankBranchCode;
+      requestModel.execBranchCode = executiveBranchCode;
     }
     requestModel.placeOfDeposit =
         placeOfDepositType == PlaceOfDepositType.bank ? kBank : kMMFSL;
@@ -158,5 +165,6 @@ class BankBranchDepositionEntity with EquatableMixin {
         receiptDetails,
         listBankDetails,
         selectedBankDetail,
+        executiveBranchCode
       ];
 }

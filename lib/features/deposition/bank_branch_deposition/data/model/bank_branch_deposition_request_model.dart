@@ -17,6 +17,7 @@ class BankBranchDepositionRequestModel {
   String? longitude;
   String? latitude;
   String? custName;
+  String? execBranchCode;
   List<ReceiptDetailsRequestModel>? receiptDetails;
   String? acknowledgementSlip;
 
@@ -35,6 +36,7 @@ class BankBranchDepositionRequestModel {
     this.custName,
     this.receiptDetails,
     this.acknowledgementSlip,
+    this.execBranchCode
   });
 
   factory BankBranchDepositionRequestModel.fromJson(

@@ -42,7 +42,7 @@ class RollRateScreenBloc extends Bloc<RollRateEvent, RollRateCompletedState> {
       emit(state.copyWith(
           filtersChipList: filters,
           data: result.data,
-          selectedFilter: filters.first,
+          selectedFilter: filters.firstOrNull,
           filteredData: result.data.pageData[filters.firstOrNull],
           status: RollRateStatus.success));
     } else if (result is Fail) {

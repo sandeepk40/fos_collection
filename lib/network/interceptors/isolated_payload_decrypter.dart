@@ -6,7 +6,10 @@ import "package:convert/convert.dart";
 import "package:crypto/crypto.dart" as crypto;
 import "package:encrypt/encrypt.dart";
 import "package:flutter/cupertino.dart" as cupertino;
-// import "package:logger/logger.dart";
+import "package:logger/logger.dart";
+
+import "../utils/isolated_convert_to_string.dart";
+import "../isolated_logger.dart" as Logger;
 
 class IsolatedPayloadDecrypter {
   late String _aesKey;
@@ -17,15 +20,16 @@ class IsolatedPayloadDecrypter {
 
   Map<dynamic, dynamic>? decryptPayload(
       {required String payload,
-        Function(Map<dynamic, dynamic>)? completion,
-        bool isAsync = false}) {
-    // Logger.log(
-    //     level: FOSLogLevel.info,
-    //     module: "Payload Decryption",
-    //     message: "####### Payload Decryption Started ##########");
+      Function(Map<dynamic, dynamic>)? completion,
+      bool isAsync = false}) {
+    Logger.log(
+        level: FOSLogLevel.info,
+        module: "Payload Decryption",
+        message:
+            "####### Payload Decryption Started, Aes: $_aesKey ##########");
 
     final crypto.Digest aesDigest = crypto.sha256.convert(utf8.encode(_aesKey));
-    final res = aesDigest.toString();
+    final res = convertAesToString(aesDigest.bytes as Uint8List);
 
     String newAesKey = "";
     for (int i = 0; i < 32; i++) {

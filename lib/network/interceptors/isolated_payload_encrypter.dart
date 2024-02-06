@@ -8,9 +8,12 @@ import "package:crypto/crypto.dart" as crypto;
 import "package:encrypt/encrypt.dart" as encrypt;
 import "package:encrypt/encrypt.dart";
 import "package:flutter/material.dart";
-// import "package:logger/logger.dart";
+import "package:logger/logger.dart";
 import "package:pointycastle/asymmetric/pkcs1.dart";
 import "package:pointycastle/asymmetric/rsa.dart";
+
+import "../utils/isolated_convert_to_string.dart";
+import "../isolated_logger.dart" as Logger;
 
 class IsolatedPayloadEncrypter {
   late RSAPublicKey _rsaKey;
@@ -42,15 +45,14 @@ class IsolatedPayloadEncrypter {
       ..init(true, PublicKeyParameter<RSAPublicKey>(_rsaKey));
 
     final Uint8List res =
-    _processInBlocks(encryptor, Uint8List.fromList(_aesKey.codeUnits));
+        _processInBlocks(encryptor, Uint8List.fromList(_aesKey.codeUnits));
     final base64Str = base64Encode(res);
     return base64Str;
   }
 
   String _encryptPayload({required Map<dynamic, dynamic> payload}) {
     final crypto.Digest aesDigest = crypto.sha256.convert(utf8.encode(_aesKey));
-    final res = aesDigest.toString();
-
+    final res = convertAesToString(aesDigest.bytes as Uint8List);
     String newAesKey = "";
     for (int i = 0; i < 32; i++) {
       newAesKey = newAesKey + res[i];
@@ -60,11 +62,11 @@ class IsolatedPayloadEncrypter {
     final encrypter = encrypt.Encrypter(AES(key, mode: AESMode.cbc));
     String jsonString = json.encode(payload);
     final encrypted = encrypter.encrypt(jsonString, iv: _iv);
-    // Logger.log(
-    //     level: FOSLogLevel.info,
-    //     module: "NETWORK",
-    //     message:
-    //     "Payload size after encryption: ${encrypted.base64.length / (1024 * 1024)} mb");
+    Logger.log(
+        level: FOSLogLevel.info,
+        module: "NETWORK",
+        message:
+            "Payload size after encryption: ${encrypted.base64.length / (1024 * 1024)} mb");
     return encrypted.base64;
   }
 
@@ -86,7 +88,7 @@ class IsolatedPayloadEncrypter {
     final Uint8List bytes = Uint8List.fromList(
         List.generate(length, (index) => generator.nextInt(256)));
     String hexString =
-    bytes.map((e) => e.toRadixString(length).padLeft(2, "0")).join();
+        bytes.map((e) => e.toRadixString(length).padLeft(2, "0")).join();
     return hexString;
   }
 

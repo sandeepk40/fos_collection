@@ -1,10 +1,11 @@
 import "package:dio/dio.dart";
 import "package:firebase_analytics/firebase_analytics.dart";
-// import "package:logger/logger.dart";
-
+import "package:logger/logger.dart";
 import "package:network/assets/constants.dart";
+
 import "isolated_payload_decrypter.dart";
 import "isolated_payload_encrypter.dart";
+import "../isolated_logger.dart" as Logger;
 
 class IsolatedEncryptionInterceptor extends Interceptor {
   final String _rsaKey;
@@ -14,8 +15,8 @@ class IsolatedEncryptionInterceptor extends Interceptor {
 
   IsolatedEncryptionInterceptor(
       {required String rsaKey,
-        this.isEncryptionEnabled = true,
-        required this.analytics})
+      this.isEncryptionEnabled = true,
+      required this.analytics})
       : _rsaKey = rsaKey;
 
   bool cryptoEnabled() {
@@ -25,15 +26,15 @@ class IsolatedEncryptionInterceptor extends Interceptor {
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     var payload = options.data;
-    // Logger.log(
-    //     level: FOSLogLevel.info,
-    //     module: "NETWORK",
-    //     message: "===== Body (Un-Encrypted) =========");
+    Logger.log(
+        level: FOSLogLevel.info,
+        module: "Encryption",
+        message: "===== Body (Un-Encrypted) =========");
     dynamic logData = removeBase64DataForLogging(options.data);
-    // Logger.log(
-    //     level: FOSLogLevel.debug,
-    //     module: "NETWORK",
-    //     message: logData.toString());
+    Logger.log(
+        level: FOSLogLevel.debug,
+        module: "Encryption",
+        message: logData.toString());
     if (cryptoEnabled()) {
       var payloadEncrypter = IsolatedPayloadEncrypter(rsaKey: _rsaKey);
       options.extra[AES_KEY] = payloadEncrypter.unencryptedAESKey;
@@ -48,10 +49,11 @@ class IsolatedEncryptionInterceptor extends Interceptor {
       options.data = {"requestEncryptedData": payload};
     }
 
-    // Logger.log(
-    //     level: FOSLogLevel.debug,
-    //     module: "NETWORK",
-    //     message: "Encryption keys: ${options.headers.toString()}");
+    Logger.log(
+        level: FOSLogLevel.debug,
+        module: "Encryption",
+        message:
+            "Encryption keys: ${options.headers.toString()}, AES_KEY: $AES_KEY");
     super.onRequest(options, handler);
   }
 
@@ -65,6 +67,7 @@ class IsolatedEncryptionInterceptor extends Interceptor {
         bool isDocDownload =
             response.requestOptions.path.contains("/api/v1/documents") &&
                 response.requestOptions.method == "GET";
+
         final decryptedData = payloadDecrypter.decryptPayload(
             payload: response.data,
             completion: (map) {
@@ -74,31 +77,47 @@ class IsolatedEncryptionInterceptor extends Interceptor {
             },
             isAsync: isDocDownload);
         response.data = decryptedData;
-        // Logger.log(
-        //     level: FOSLogLevel.info,
-        //     module: "NETWORK",
-        //     message: "Payload decryption successful");
+        Logger.log(
+            level: FOSLogLevel.info,
+            module: "NETWORK",
+            message: "Payload decryption successful");
         if (isDocDownload == false) {
           super.onResponse(response, handler);
         }
-      } catch (e) {
-        // Logger.log(
-        //     level: FOSLogLevel.debug,
-        //     module: "NETWORK",
-        //     message:
-        //     "Payload decryption Failed with key: ${aesKey.toString()}");
-        //
-        // Logger.log(
-        //     level: FOSLogLevel.error,
-        //     module: "NETWORK",
-        //     message:
-        //     "UNENCRYPTED REQUEST BODY: ${response.requestOptions.extra[unencryptedPayload]}");
-        //
-        // Logger.log(
-        //     level: FOSLogLevel.error,
-        //     module: "NETWORK",
-        //     message:
-        //     "Payload decryption Failed on data: ${response.data.toString()}");
+      } catch (e, s) {
+        Logger.log(
+            level: FOSLogLevel.error,
+            module: "Decryption",
+            message:
+                "========= Payload Decryption Failure Started, AES: ${aesKey.toString()} =========");
+        Logger.log(
+            level: FOSLogLevel.error,
+            module: "Decryption",
+            message: "Catch error: ${e.toString()}");
+
+        Logger.log(
+            level: FOSLogLevel.error,
+            module: "Decryption",
+            message:
+                "Url: ${response.realUri.toString()}, Headers: ${response.requestOptions.headers.toString()}");
+
+        Logger.log(
+            level: FOSLogLevel.error,
+            module: "Decryption",
+            message:
+                "UNENCRYPTED REQUEST BODY: ${response.requestOptions.extra[unencryptedPayload]}");
+
+        Logger.log(
+            level: FOSLogLevel.error,
+            module: "Decryption",
+            message:
+                "ENCRYPTED REQUEST BODY: ${response.requestOptions.data?["requestEncryptedData"]}");
+
+        Logger.log(
+            level: FOSLogLevel.error,
+            module: "Decryption",
+            message:
+                "Payload decryption Failed on data: ${response.data.toString()}");
 
         analytics
             ?.logEvent(name: "NETWORK_SUCCESS_DECRYPTION_FAILED", parameters: {
@@ -106,8 +125,15 @@ class IsolatedEncryptionInterceptor extends Interceptor {
           "headers": response.requestOptions.headers.toString(),
           "http_status_code": response.statusCode,
           "user_id": response.requestOptions.extra["USER_ID"],
-          "error": e.toString()
+          "error": e.toString(),
+          "stacktrace": s.toString()
         });
+        Logger.log(
+            level: FOSLogLevel.error,
+            module: "Decryption",
+            message:
+                "========= Payload Decryption Failure Ended, AES: ${aesKey.toString()} =========");
+
         super.onResponse(response, handler);
       }
     }
@@ -127,7 +153,7 @@ class IsolatedEncryptionInterceptor extends Interceptor {
 
   Map<dynamic, dynamic> removeBase64(
       {required Map<dynamic, dynamic> mapData,
-        required Map<dynamic, dynamic> logData}) {
+      required Map<dynamic, dynamic> logData}) {
     for (MapEntry entry in mapData.entries) {
       if (entry.value is String) {
         String value = entry.value;
@@ -136,13 +162,14 @@ class IsolatedEncryptionInterceptor extends Interceptor {
         } else {
           logData[entry.key] = entry.value;
         }
-      }
-      // ^[a-zA-Z0-9+\r\n]+={0,2}$
-      if (entry.value is Map) {
+      } else if (entry.value is Map) {
         Map<dynamic, dynamic> subData = {};
         logData[entry.key] = subData;
         removeBase64(mapData: entry.value, logData: subData);
+      } else {
+        logData[entry.key] = entry.value;
       }
+// ^[a-zA-Z0-9+\r\n]+={0,2}$
     }
     return logData;
   }

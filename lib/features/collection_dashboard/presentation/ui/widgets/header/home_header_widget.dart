@@ -42,8 +42,8 @@ class HomeHeaderWidget extends StatelessWidget {
                       context.getAsset(AppAsset.star_img),
                       package: "dls",
                       alignment: Alignment.centerLeft,
-                      width: 25,
-                      height: 25,
+                      width: Constants.kSize24,
+                      height: Constants.kSize24,
                     ),
                     Padding(
                       padding:

@@ -88,10 +88,16 @@
  "ageing4to12FF": "Ageing 4-12 FF",
  "repoStock": "Repo stock",
  "undefined": "Undefined",
- "couldNotLaunch": "Could not launch"
+ "couldNotLaunch": "Could not launch",
  "suggestedRoutePlan": "Suggested route plan",
  "fiAssigned": "FI Assigned",
  "contentLibrary": "Content Library",
  "referToWin": "Refer to Win",
- "quickLink": "Quick Links"
+ "quickLink": "Quick Links",
+ "parameters": "Parameters",
+ "noOfCases": "No of cases",
+ "percentage": "Percentage",
+ "rollRateTitle": "Roll Rate",
+ "totalNoOfContracts": "Total no. of contracts",
+ "rollRate":"Roll rate"
 }

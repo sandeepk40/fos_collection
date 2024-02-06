@@ -7,7 +7,6 @@ import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:dls/widgets/chips/applications_chip_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:collection/collection.dart";
 import "../../../../core/components/custom_loading_indicator.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/extensions/enum_extensions.dart";
@@ -46,7 +45,7 @@ class RollRateScreenView extends StatelessWidget {
         return Scaffold(
           appBar: AppBarFullScreenWidget(
             titleWidget: Text(
-              "Roll Rate",
+              context.collectionCommonLocalization.rollRateTitle,
               style: Theme.of(context).textTheme.titleMedium,
             ),
             centerTitle: false,
@@ -101,7 +100,7 @@ class RollRateScreenView extends StatelessWidget {
                           left: Constants.kPadding16,
                           top: Constants.kPadding16),
                       child: Text(
-                        "Total no. of contracts: ${state.filteredData?.fold(
+                        "${context.collectionCommonLocalization.totalNoOfContracts}: ${state.filteredData?.fold(
                               0,
                               (previousValue, element) =>
                                   previousValue + element.noOfContracts,

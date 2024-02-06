@@ -4,6 +4,7 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 
+import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../domain/entities/roll_rate_entity.dart";
 
 class RollRateTableWidget extends StatelessWidget {
@@ -14,7 +15,7 @@ class RollRateTableWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     late List<TableRow> tableRows = [];
-    getRollRateDetails(tableData).forEach((key, value) {
+    getRollRateDetails(context, tableData).forEach((key, value) {
       tableRows.add(_buildTableRow(context, key, value));
       List<Widget> dividers = [];
       dividers.add(verticalDivider(context));
@@ -37,7 +38,7 @@ class RollRateTableWidget extends StatelessWidget {
     );
   }
 
-  Widget verticalDivider(BuildContext context, {double height = 12}) {
+  Widget verticalDivider(BuildContext context, {double height = Constants.kSize12}) {
     return Container(
       height: height,
       decoration: BoxDecoration(
@@ -95,17 +96,23 @@ TableRow _buildTableRow(
 }
 
 LinkedHashMap<String, List<RollRateTableCell>> getRollRateDetails(
-    List<RollRateEntity> tableData) {
+    BuildContext context, List<RollRateEntity> tableData) {
   LinkedHashMap<String, List<RollRateTableCell>> data = LinkedHashMap();
-  data["Parameters"] = [
-    RollRateTableCell(cellText: "No of cases", isHeader: true),
-    RollRateTableCell(cellText: "Percentage", isHeader: true),
+  data[context.collectionCommonLocalization.parameters] = [
+    RollRateTableCell(
+        cellText: context.collectionCommonLocalization.noOfCases,
+        isHeader: true),
+    RollRateTableCell(
+        cellText: context.collectionCommonLocalization.percentage,
+        isHeader: true),
   ];
 
   for (var rowData in tableData) {
     data["${rowData.parameter}"] = [
       RollRateTableCell(cellText: "${rowData.noOfContracts}", isBoldText: true),
-      RollRateTableCell(cellText: "${rowData.percentage}", isBoldText: true),
+      RollRateTableCell(
+          cellText: "${rowData.percentage.toStringAsFixed(0)}%",
+          isBoldText: true),
     ];
   }
   return data;

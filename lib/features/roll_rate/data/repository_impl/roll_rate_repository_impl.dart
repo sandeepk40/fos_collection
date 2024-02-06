@@ -16,8 +16,7 @@ class RollRateRepositoryImpl extends RollRateRepository {
       MapperRollRatePageEntity? mapperRollRatePageEntity}) {
     _rollRateApi = rollRateApi ??
         RollRateApi(
-          //DioHelper.getDioClientMockoon(),
-         CollectionNetworkClient().dio,
+          CollectionNetworkClient().dio,
         );
     _mapperRollRatePageEntity =
         mapperRollRatePageEntity ?? MapperRollRatePageEntity();

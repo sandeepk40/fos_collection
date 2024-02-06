@@ -226,19 +226,25 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                           const SizedBox(height: Constants.kSize16),
                           QuickUtilitiesDetails(
                             onPressedTile: (index) {
-                              if (index == 0) {
-                                collectionGlobalNavigatorKey.currentState?.push(
-                                    MaterialPageRoute(builder: (context) {
-                                  return AllocatedAccountsPage(
-                                      allocatedAccountsActions:
-                                          AllocatedAccountsActions());
-                                }));
-                              }
-                              if (index == 1) {
-                                collectionGlobalNavigatorKey.currentState?.push(
-                                    MaterialPageRoute(builder: (context) {
-                                  return RollRateScreen();
-                                }));
+                              switch (index) {
+                                case 0:
+                                  collectionGlobalNavigatorKey.currentState
+                                      ?.push(
+                                          MaterialPageRoute(builder: (context) {
+                                    return AllocatedAccountsPage(
+                                        allocatedAccountsActions:
+                                            AllocatedAccountsActions());
+                                  }));
+                                  break;
+                                case 1:
+                                  collectionGlobalNavigatorKey.currentState
+                                      ?.push(
+                                          MaterialPageRoute(builder: (context) {
+                                    return RollRateScreen();
+                                  }));
+                                  break;
+                                default:
+                                  break;
                               }
                             },
                           ),

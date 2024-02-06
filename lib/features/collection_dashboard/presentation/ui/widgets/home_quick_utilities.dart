@@ -2,6 +2,7 @@ import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:flutter/material.dart";
+import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../data/models/quick_utilities_model.dart";
 
@@ -15,7 +16,7 @@ class QuickUtilitiesHeader extends StatelessWidget {
     return Row(
       children: [
         const Icon(color: AppColors.primaryDarkBlack, FOSIcons.formkit_tools),
-        const SizedBox(width: 8),
+        const SizedBox(width: Constants.kPadding8),
         Text(
           context.collectionCommonLocalization.quickUtilitiesText,
           style: TextStyle(
@@ -38,19 +39,19 @@ class QuickUtilitiesDetails extends StatelessWidget {
   Widget build(BuildContext context) {
     _getQuickUtilitiesList(context);
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: Constants.kPadding10, vertical: Constants.kPadding10),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(Constants.kSize10),
         boxShadow: const [
           BoxShadow(
             color: Colors.grey,
-            blurRadius: 1.0,
+            blurRadius: Constants.kSize1,
           ),
         ],
       ),
       child: SizedBox(
-        height: 100,
+        height: Constants.kSize100,
         child: ListView.builder(
           scrollDirection: Axis.horizontal,
           itemCount: list.length,
@@ -60,7 +61,7 @@ class QuickUtilitiesDetails extends StatelessWidget {
                 onPressedTile(index);
               },
               child: SizedBox(
-                width: 100,
+                width: Constants.kSize100,
                 child: ImageTextWithColumnWidget(
                   imageName: list[index].imageName,
                   title: list[index].title,
@@ -79,8 +80,8 @@ class QuickUtilitiesDetails extends StatelessWidget {
       list = [
         QuickUtilitiesModel(
             title: context.collectionCommonLocalization.myListOfAccountsText,
-            imageName: "accountList"),
-        QuickUtilitiesModel(title: "Roll rate", imageName: "rollRate"),
+            imageName: kAccountList),
+        QuickUtilitiesModel(title: context.collectionCommonLocalization.rollRate, imageName: kRollRate),
         // QuickUtilitiesModel(
         //     title: context.collectionCommonLocalization.myCalenderText,
         //     imageName: "calender",
@@ -107,17 +108,17 @@ class ImageTextWithColumnWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     var icon;
     switch (imageName) {
-      case "accountList":
+      case kAccountList:
         {
           icon = Icon(color: AppColors.primaryDarkBlack, FOSIcons.outline_view_list);
           break;
         }
-      case "rollRate":
+      case kRollRate:
         {
           icon = Icon(color: AppColors.primaryDarkBlack, FOSIcons.roll_rate);
           break;
         }
-      case "calender":
+      case kCalender:
         {
           icon = Icon(color: AppColors.primaryDarkBlack, Icons.calendar_month);
           break;

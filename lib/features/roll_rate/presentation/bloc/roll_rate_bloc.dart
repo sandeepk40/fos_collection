@@ -2,7 +2,6 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:network/repository/models/result.dart";
 import "package:collection/collection.dart";
 import "../../data/repository_impl/roll_rate_repository_impl.dart";
-import "../../domain/entities/roll_rate_entity.dart";
 import "../../domain/entities/roll_rate_page_entity.dart";
 import "../../domain/repository/roll_rate_repository.dart";
 import "roll_rate_event.dart";

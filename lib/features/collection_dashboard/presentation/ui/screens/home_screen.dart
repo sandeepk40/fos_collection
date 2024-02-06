@@ -234,14 +234,19 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                     return AllocatedAccountsPage(
                                         allocatedAccountsActions:
                                             AllocatedAccountsActions());
-                                  }));
+                                  })).then((value) => context
+                                          .read<HomeScreenBloc>()
+                                          .add(GetLandingCollectionsEvent()));
                                   break;
                                 case 1:
                                   collectionGlobalNavigatorKey.currentState
                                       ?.push(
                                           MaterialPageRoute(builder: (context) {
                                     return RollRateScreen();
-                                  }));
+                                  })).then((value) => context
+                                          .read<HomeScreenBloc>()
+                                          .add(GetLandingCollectionsEvent()));
+                                  ;
                                   break;
                                 default:
                                   break;

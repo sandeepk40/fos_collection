@@ -26,91 +26,110 @@ class HomeHeaderWidget extends StatelessWidget {
     return Container(
         margin: EdgeInsets.only(top: Constants.kPadding32),
         color: AppColors.primaryBlack,
-        child: Stack(
-          children: [
-            Padding(
-              padding: EdgeInsets.all(Constants.kPadding16),
-              child: Visibility(
-                visible: false, // TODO: Remove after below image is replaced or uploaded
-                child: Image.asset(
-                  context.getAsset(AppAsset.black_background_header),
-                  package: "dls",
-                  alignment: Alignment.centerLeft,
+        child: Padding(
+          padding: const EdgeInsets.only(
+              left: Constants.kPadding16,
+              top: Constants.kPadding16,
+              bottom: Constants.kPadding16),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Image.asset(
+                      context.getAsset(AppAsset.star_img),
+                      package: "dls",
+                      alignment: Alignment.centerLeft,
+                      width: 25,
+                      height: 25,
+                    ),
+                    Padding(
+                      padding:
+                          const EdgeInsets.only(top: Constants.kPadding1,left: Constants.kPadding4),
+                      child: Text(
+                        xoXoDayIncentive,
+                        style: TextStyle(
+                          fontSize: Constants.kSize24,
+                          color: AppColors.primaryWhite,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                    Flexible(
+                      child: Row(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(
+                                top: Constants.kPadding1,
+                                right: Constants.kPadding4,left: Constants.kPadding4),
+                            child: Text(
+                              context.collectionCommonLocalization
+                                  .incentiveThisMonth,
+                              style: TextStyle(
+                                fontSize: Constants.kSize14,
+                                color: AppColors.primaryWhite,
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(
+                                bottom: Constants.kPadding10),
+                            child: Image.asset(
+                              context.getAsset(AppAsset.star_img),
+                              package: "dls",
+                              alignment: Alignment.centerLeft,
+                              width: Constants.kSize30,
+                              height: Constants.kSize30,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(
-                  left: Constants.kPadding16,
-                  top: Constants.kPadding16,
-                  bottom: Constants.kPadding16),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
+              InkWell(
+                onTap: () {
+                  onXOXOClick(xoXoDayUrl);
+                },
+                child: Container(
+                  decoration: BoxDecoration(
+                      color: AppColors.primaryWhite,
+                      borderRadius: BorderRadius.only(
+                          topLeft: Radius.circular(14),
+                          bottomLeft: Radius.circular(14))),
+                  child: Padding(
+                    padding: const EdgeInsets.all(Constants.kPadding6),
+                    child:  Row(
                       children: [
                         Padding(
-                          padding:
-                              const EdgeInsets.only(top: Constants.kPadding20),
-                          child: Text(
-                            xoXoDayIncentive,
-                            style: TextStyle(
-                              fontSize: Constants.kSize24,
-                              color: AppColors.primaryWhite,
-                              fontWeight: FontWeight.w600,
-                            ),
+                          padding: const EdgeInsets.only(
+                              left: Constants.kPadding4),
+                          child: Image.asset(
+                            context.getAsset(AppAsset.xoxo_day_img),
+                            package: "dls",
+                            height: Constants.kSize16,
                           ),
                         ),
                         Padding(
-                          padding:
-                              const EdgeInsets.only(top: Constants.kPadding10),
-                          child: Text(
-                            context.collectionCommonLocalization
-                                .incentiveThisMonth,
-                            style: TextStyle(
-                              fontSize: Constants.kSize14,
-                              color: AppColors.primaryWhite,
-                              fontWeight: FontWeight.w400,
-                            ),
+                          padding: const EdgeInsets.only(
+                              left: Constants.kPadding4),
+                          child: Icon(
+                            FOSIcons.up_arrow_right,
+                            color: context.getColor(AppColor.primary_black),
+                            size: Constants.kSize16,
                           ),
                         ),
                       ],
                     ),
                   ),
-                  InkWell(
-                    onTap: () {
-                      onXOXOClick(xoXoDayUrl);
-                    },
-                    child: Container(
-                      decoration: BoxDecoration(
-                          color: AppColors.primaryWhite,
-                          borderRadius: BorderRadius.only(
-                              topLeft: Radius.circular(14),
-                              bottomLeft: Radius.circular(14))),
-                      child: Padding(
-                        padding: const EdgeInsets.all(Constants.kPadding6),
-                        child: Row(
-                          children: [
-                            Image.asset(
-                              context.getAsset(AppAsset.xoxo_day_img),
-                              package: "dls",
-                            ),
-                            Icon(
-                              FOSIcons.up_arrow_right,
-                              color: context.getColor(AppColor.primary_black),
-                              size: Constants.kSize16,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ));
   }
 }

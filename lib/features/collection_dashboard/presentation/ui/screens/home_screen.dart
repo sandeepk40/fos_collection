@@ -130,6 +130,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
           backgroundColor: AppColors.primaryBlack,
           title: Container(
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(context
                     .collectionCommonLocalization.collectionDashboardText),

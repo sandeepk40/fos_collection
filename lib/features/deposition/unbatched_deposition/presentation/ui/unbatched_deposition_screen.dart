@@ -91,71 +91,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
               DepositionStatus.createPayInSlipSuccess) {
             createPayInSlipEntity = state.createPayInSlipEntity;
             if (createPayInSlipEntity?.status.toLowerCase() == kSuccess) {
-              bool isMultiplePis =
-                  (createPayInSlipEntity?.payInSlipNo?.length ?? 0) > 1;
-              showDialog(
-                context: collectionGlobalNavigatorKey.currentContext!,
-                builder: (dialogContext) {
-                  return CustomDialogBoxWidget(
-                    key: UnBatchedDepositionWidgetKeys.dialogKey,
-                    image: AppAsset.document_success,
-                    primaryButtonTitle: context
-                        .dispositionAndDepositionLocalization.viewPayInSlipText,
-                    isColumnButton: true,
-                    isCloseButtonVisible: true,
-                    primaryButtonWidth: Constants.kSize160,
-                    onCloseButtonClick: () {
-                      BlocProvider.of<DepositionBloc>(context)
-                          .add(GetDepositionUnBatchedPaymentsEvent());
-                      Navigator.pop(dialogContext);
-                    },
-                    onSecondaryButtonClick: () {
-                      Navigator.pop(dialogContext);
-                      collectionGlobalNavigatorKey.currentState
-                          ?.push(MaterialPageRoute(builder: (pageRouteContext) {
-                        final selectedFilterType =
-                            state.unBatchedPaymentEntity?.selectedFilterType ??
-                                DepositionChipFilterType.cash;
-                        final unBatchedPaymentEntity = state
-                            .unBatchedPaymentEntity
-                            ?.getUnBatchedPaymentTypeEntityByType(
-                                selectedFilterType);
-                        BlocProvider.of<DepositionBloc>(context)
-                            .add(GetDepositionUnBatchedPaymentsEvent());
-                        return BankBranchDepositionScreen(
-                          bankBranchDepositionEntity:
-                              BankBranchDepositionEntity(
-                            payInSlipNo: state.createPayInSlipEntity
-                                    ?.payInSlipNo?.first ??
-                                "",
-                            paymentMode: selectedFilterType.name.toUpperCase(),
-                            totalNoOfReceipts:
-                                unBatchedPaymentEntity?.totalReceipts ?? 0,
-                            payInSlipAmount:
-                                unBatchedPaymentEntity?.totalAmount ?? 0.0,
-                            receiptDetails:
-                                unBatchedPaymentEntity?.paymentTypeList ?? [],
-                          ),
-                        );
-                      }));
-                    },
-                    onPrimaryButtonClick: () {
-                      BlocProvider.of<DepositionBloc>(context)
-                          .add(GetDepositionUnBatchedPaymentsEvent());
-                      Navigator.pop(dialogContext);
-                      unbatchedDepositionActions?.viewPISButtonClick(context);
-                    },
-                    secondaryButtonTitle: isMultiplePis
-                        ? null
-                        : context.dispositionAndDepositionLocalization
-                            .depositPayInSlipText,
-                    title: isMultiplePis
-                        ? context.dispositionAndDepositionLocalization.twoPayInSlipsGeneratedSuccessfullyText
-                        : state.createPayInSlipEntity?.message ?? "",
-                  );
-                },
-                barrierDismissible: false,
-              );
+              _showCreatePisSuccessDialog(context, state);
             }
           } else if (state.depositionState ==
                   DepositionStatus.permissionCheck &&
@@ -210,12 +146,12 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                               (DepositionChipFilterType option) => null,
                           defaultSelection: selectedFilter,
                           onChipSelection: (DepositionChipFilterType? val) {
-                            BlocProvider.of<DepositionBloc>(context).add(
-                              OnTapDepositionChipFilterTypeEvent(
-                                depositionChipFilterType:
-                                    val ?? DepositionChipFilterType.cash,
-                              ),
-                            );
+                            context.read<DepositionBloc>().add(
+                                  OnTapDepositionChipFilterTypeEvent(
+                                    depositionChipFilterType:
+                                        val ?? DepositionChipFilterType.cash,
+                                  ),
+                                );
                           },
                         )),
                     selectedFilter == DepositionChipFilterType.receiptsWithError
@@ -387,6 +323,75 @@ class UnBatchedDepositionScreen extends StatelessWidget {
         },
       ),
     );
+  }
+
+  void _showCreatePisSuccessDialog(
+      BuildContext context, DepositionDataState state) {
+    bool isMultiplePis = (createPayInSlipEntity?.payInSlipNo?.length ?? 0) > 1;
+    showDialog(
+      context: collectionGlobalNavigatorKey.currentContext!,
+      builder: (dialogContext) {
+        return CustomDialogBoxWidget(
+          key: UnBatchedDepositionWidgetKeys.dialogKey,
+          image: AppAsset.document_success,
+          primaryButtonTitle:
+              context.dispositionAndDepositionLocalization.viewPayInSlipText,
+          isColumnButton: true,
+          isCloseButtonVisible: true,
+          primaryButtonWidth: Constants.kSize160,
+          onCloseButtonClick: () {
+            Navigator.pop(dialogContext);
+            context
+                .read<DepositionBloc>()
+                .add(GetDepositionUnBatchedPaymentsEvent());
+          },
+          onSecondaryButtonClick: () {
+            Navigator.pop(dialogContext);
+            context
+                .read<DepositionBloc>()
+                .add(GetDepositionUnBatchedPaymentsEvent());
+            _navigateToBankBranchDeposition(state);
+          },
+          onPrimaryButtonClick: () {
+            Navigator.pop(dialogContext);
+            context
+                .read<DepositionBloc>()
+                .add(GetDepositionUnBatchedPaymentsEvent());
+            unbatchedDepositionActions?.viewPISButtonClick(context);
+          },
+          secondaryButtonTitle: isMultiplePis
+              ? null
+              : context
+                  .dispositionAndDepositionLocalization.depositPayInSlipText,
+          title: isMultiplePis
+              ? context.dispositionAndDepositionLocalization
+                  .twoPayInSlipsGeneratedSuccessfullyText
+              : state.createPayInSlipEntity?.message ?? "",
+        );
+      },
+      barrierDismissible: false,
+    );
+  }
+
+  void _navigateToBankBranchDeposition(DepositionDataState state) {
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (pageRouteContext) {
+      final selectedFilterType =
+          state.unBatchedPaymentEntity?.selectedFilterType ??
+              DepositionChipFilterType.cash;
+      final unBatchedPaymentEntity = state.unBatchedPaymentEntity
+          ?.getUnBatchedPaymentTypeEntityByType(selectedFilterType);
+
+      return BankBranchDepositionScreen(
+        bankBranchDepositionEntity: BankBranchDepositionEntity(
+          payInSlipNo: state.createPayInSlipEntity?.payInSlipNo?.first ?? "",
+          paymentMode: selectedFilterType.name.toUpperCase(),
+          totalNoOfReceipts: unBatchedPaymentEntity?.totalReceipts ?? 0,
+          payInSlipAmount: unBatchedPaymentEntity?.totalAmount ?? 0.0,
+          receiptDetails: unBatchedPaymentEntity?.paymentTypeList ?? [],
+        ),
+      );
+    }));
   }
 
   bool _isUnBatchedPaymentListValid(List<ReceiptDataEntity>? receiptsList) {

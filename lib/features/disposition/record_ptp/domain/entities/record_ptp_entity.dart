@@ -322,6 +322,13 @@ class RecordPtpEntity with EquatableMixin {
       data["enableSRVisit"] = selectedSupervisorVisitStatus;
     }
 
+    ContactNumberEntity? contactNumberEntity =
+        allocatedAccountEntity?.contactNumberList?.firstWhere((element) =>
+            element.type?.toLowerCase() == kPrimaryNumber.toLowerCase());
+    if ((contactNumberEntity?.phoneNumber ?? "").isNotEmpty) {
+      data["contactNo"] = contactNumberEntity?.phoneNumber.toString();
+    }
+
     switch (whichCase) {
       case RecordPtpWhichForm.promiseToPayCall:
         data["ptpAmount"] = amount?.toDouble();
@@ -406,14 +413,16 @@ class RecordPtpEntity with EquatableMixin {
               selectedInsuranceClaimFormImages.isNotEmpty) {
             data["insuranceClaimFormImageData"] =
                 uploadedInsuranceClaimFormImages
-                    ?.map((e) => e.toMap())
-                    .toList() ?? [];
+                        ?.map((e) => e.toMap())
+                        .toList() ??
+                    [];
           }
         }
         if (selectSubDispositionEntity?.name == kVehicleTheftStolen) {
           if (selectedHaveSeenFIROption == kYes &&
               selectedFIRImages.isNotEmpty) {
-            data["firData"] = uploadedFIRImages?.map((e) => e.toMap()).toList() ?? [];
+            data["firData"] =
+                uploadedFIRImages?.map((e) => e.toMap()).toList() ?? [];
           }
         }
         if (selectedVehicleSeenOption == kYes &&
@@ -428,8 +437,10 @@ class RecordPtpEntity with EquatableMixin {
       case RecordPtpWhichForm.canNotPayCall:
         if (selectSubDispositionEntity?.name == kCustomerExpired) {
           if (selectedDeathCertificateImages.isNotEmpty) {
-            data["deathCertificateImageData"] =
-                uploadedDeathCertificateImages?.map((e) => e.toMap()).toList() ?? [];
+            data["deathCertificateImageData"] = uploadedDeathCertificateImages
+                    ?.map((e) => e.toMap())
+                    .toList() ??
+                [];
           }
         }
         break;
@@ -445,20 +456,24 @@ class RecordPtpEntity with EquatableMixin {
               selectedInsuranceClaimFormImages.isNotEmpty) {
             data["insuranceClaimFormImageData"] =
                 uploadedInsuranceClaimFormImages
-                    ?.map((e) => e.toMap())
-                    .toList() ?? [];
+                        ?.map((e) => e.toMap())
+                        .toList() ??
+                    [];
           }
         }
         if (selectSubDispositionEntity?.name == kVehicleTheftStolen) {
           if (selectedHaveSeenFIROption == kYes &&
               selectedFIRImages.isNotEmpty) {
-            data["firData"] = uploadedFIRImages?.map((e) => e.toMap()).toList() ?? [];
+            data["firData"] =
+                uploadedFIRImages?.map((e) => e.toMap()).toList() ?? [];
           }
         }
         if (selectSubDispositionEntity?.name == kCustomerExpired) {
           if (selectedDeathCertificateImages.isNotEmpty) {
-            data["deathCertificateImageData"] =
-                uploadedDeathCertificateImages?.map((e) => e.toMap()).toList() ?? [];
+            data["deathCertificateImageData"] = uploadedDeathCertificateImages
+                    ?.map((e) => e.toMap())
+                    .toList() ??
+                [];
           }
         }
         if (selectedVehicleSeenOption == kYes &&

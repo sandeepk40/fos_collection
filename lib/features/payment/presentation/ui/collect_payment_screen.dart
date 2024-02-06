@@ -165,9 +165,9 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                               ?.loanAccountNumber ??
                           "")
                       .toString(),
-                  mobileNumber:
-                      collectPaymentDataState.paymentEntity?.contactNumber ??
-                          "",
+                  mobileNumber: collectPaymentDataState
+                          .paymentEntity?.recordPtpEntity.contactNumberText ??
+                      "",
                   amount: (collectPaymentDataState
                               .paymentEntity!.totalTransactionAmount ??
                           0.0)

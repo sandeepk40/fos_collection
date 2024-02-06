@@ -91,6 +91,8 @@ class UnBatchedDepositionScreen extends StatelessWidget {
               DepositionStatus.createPayInSlipSuccess) {
             createPayInSlipEntity = state.createPayInSlipEntity;
             if (createPayInSlipEntity?.status.toLowerCase() == kSuccess) {
+              bool isMultiplePis =
+                  (createPayInSlipEntity?.payInSlipNo?.length ?? 0) > 1;
               showDialog(
                 context: collectionGlobalNavigatorKey.currentContext!,
                 builder: (dialogContext) {
@@ -100,6 +102,13 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                     primaryButtonTitle: context
                         .dispositionAndDepositionLocalization.viewPayInSlipText,
                     isColumnButton: true,
+                    isCloseButtonVisible: true,
+                    primaryButtonWidth: Constants.kSize160,
+                    onCloseButtonClick: () {
+                      BlocProvider.of<DepositionBloc>(context)
+                          .add(GetDepositionUnBatchedPaymentsEvent());
+                      Navigator.pop(dialogContext);
+                    },
                     onSecondaryButtonClick: () {
                       Navigator.pop(dialogContext);
                       collectionGlobalNavigatorKey.currentState
@@ -116,8 +125,9 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                         return BankBranchDepositionScreen(
                           bankBranchDepositionEntity:
                               BankBranchDepositionEntity(
-                            payInSlipNo:
-                                state.createPayInSlipEntity?.payInSlipNo ?? "",
+                            payInSlipNo: state.createPayInSlipEntity
+                                    ?.payInSlipNo?.first ??
+                                "",
                             paymentMode: selectedFilterType.name.toUpperCase(),
                             totalNoOfReceipts:
                                 unBatchedPaymentEntity?.totalReceipts ?? 0,
@@ -132,12 +142,16 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                     onPrimaryButtonClick: () {
                       BlocProvider.of<DepositionBloc>(context)
                           .add(GetDepositionUnBatchedPaymentsEvent());
+                      Navigator.pop(dialogContext);
                       unbatchedDepositionActions?.viewPISButtonClick(context);
                     },
-                    secondaryButtonTitle: context
-                        .dispositionAndDepositionLocalization
-                        .depositPayInSlipText,
-                    title: state.createPayInSlipEntity?.message ?? "",
+                    secondaryButtonTitle: isMultiplePis
+                        ? null
+                        : context.dispositionAndDepositionLocalization
+                            .depositPayInSlipText,
+                    title: isMultiplePis
+                        ? context.dispositionAndDepositionLocalization.twoPayInSlipsGeneratedSuccessfullyText
+                        : state.createPayInSlipEntity?.message ?? "",
                   );
                 },
                 barrierDismissible: false,
@@ -154,7 +168,9 @@ class UnBatchedDepositionScreen extends StatelessWidget {
         },
         builder: (context, state) {
           if (state.depositionState == DepositionStatus.unBatchedSuccess ||
-              state.depositionState == DepositionStatus.initial) {
+              state.depositionState == DepositionStatus.initial ||
+              state.depositionState ==
+                  DepositionStatus.createPayInSlipSuccess) {
             DepositionChipFilterType selectedFilter =
                 state.unBatchedPaymentEntity?.selectedFilterType ??
                     DepositionChipFilterType.cash;

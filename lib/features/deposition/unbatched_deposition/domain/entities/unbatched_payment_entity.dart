@@ -49,15 +49,15 @@ class UnBatchedPaymentEntity extends Equatable {
           receiptsWithError[DepositionChipFilterType.cash] =
               _getReceiptsWithErrorSortedList(cashListDetails?.paymentTypeList);
         }
-        if (_getReceiptsWithErrorSortedList(dDListDetails?.paymentTypeList)
-            .isNotEmpty) {
-          receiptsWithError[DepositionChipFilterType.dD] =
-              _getReceiptsWithErrorSortedList(dDListDetails?.paymentTypeList);
-        }
         if (_getReceiptsWithErrorSortedList(chequeListDetails?.paymentTypeList)
             .isNotEmpty) {
           receiptsWithError[DepositionChipFilterType.cheque] = _getReceiptsWithErrorSortedList(
               chequeListDetails?.paymentTypeList);
+        }
+        if (_getReceiptsWithErrorSortedList(dDListDetails?.paymentTypeList)
+            .isNotEmpty) {
+          receiptsWithError[DepositionChipFilterType.dD] =
+              _getReceiptsWithErrorSortedList(dDListDetails?.paymentTypeList);
         }
         return UnBatchedPaymentTypeEntity(receiptsWithError: receiptsWithError);
     }

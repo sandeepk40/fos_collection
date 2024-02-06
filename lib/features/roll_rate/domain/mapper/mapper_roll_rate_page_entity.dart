@@ -24,17 +24,22 @@ class MapperRollRatePageEntity {
             entry.value.fold(0, (previousValue, RollRateEntity element) {
           return previousValue + element.noOfContracts;
         });
-        var percentage =
-            entry.value.fold(0.0, (previousValue, RollRateEntity element) {
-          return previousValue + element.percentage;
-        });
         return RollRateEntity(
             parameter: entry.key,
             noOfContracts: noOfContracts,
             ageing: kFilterAll,
-            percentage: percentage);
+            percentage: 0);
       }).toList();
-      groupedMasterMap.addAll({kFilterAll: result});
+      var totalContracts = result.fold(
+        0,
+        (previousValue, element) => previousValue + element.noOfContracts,
+      );
+      var updatedList = result.map((e) {
+        e.percentage = (e.noOfContracts / totalContracts) * 100;
+        return e;
+      }).toList();
+
+      groupedMasterMap.addAll({kFilterAll: updatedList});
     }
     groupedMasterMap.addAll(groupedByAgeingMap);
     return RollRatePageEntity(pageData: groupedMasterMap);

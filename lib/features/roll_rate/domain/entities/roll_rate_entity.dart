@@ -4,7 +4,7 @@ class RollRateEntity with EquatableMixin {
   final String parameter;
   final int noOfContracts;
   final String ageing;
-  final double percentage;
+  late double percentage;
 
   RollRateEntity(
       {required this.parameter,

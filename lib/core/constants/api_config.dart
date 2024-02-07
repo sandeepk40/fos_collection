@@ -10,6 +10,8 @@ class CollectionAppConfig {
   static const String mobviParam = "mobvi";
   static const String amountParam = "amount";
   static const String sucessPayemntDynamicQRUrl = "Sucess.aspx";
+  static const String successDynamicQRUrl = "Success.aspx";
   static const String failurePayemntDynamicQRUrl = "Falil.aspx";
+  static const String failureDynamicQRUrl = "Fail.aspx";
   static const String requestHeaderValue = "application/x-www-form-urlencoded";
 }

@@ -476,3 +476,8 @@ const String kAppleGoolgeMapsAppStoreUrl = "https://apps.apple.com/us/app/google
 const String kMahindraNumber = "(27366843287473847)";
 const String kEvolutePrefix = "ES";
 const String kVisiontekPrefix = "97";
+
+const String kFilterAll = "All";
+const String kAccountList = "accountList";
+const String kRollRate = "rollRate";
+const String kCalender = "calender";

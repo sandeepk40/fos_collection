@@ -47,7 +47,7 @@ class CollectionDashboardDataState extends CollectionDashboardState {
   final int tabIndex;
   final CollectionDashboardStatus? status;
   final String? errorMessage;
-  final bool? isOffline;
+  final bool isOffline;
   final bool? isShowLoader;
   final CollectionDashboardToastMessage? toastMessage;
   final CollectionDashboardAlert? alert;
@@ -57,7 +57,7 @@ class CollectionDashboardDataState extends CollectionDashboardState {
       required this.tabIndex,
       required this.status,
       this.errorMessage,
-      this.isOffline,
+      this.isOffline=false,
       this.isShowLoader,
       this.toastMessage,
       this.alert});

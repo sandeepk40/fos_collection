@@ -62,10 +62,6 @@ class LocalStorageKey {
       "fe_inProgressAllocAccCurrentPageNumber";
 }
 
-class NetworkConstants {
-  static const String error = "error"; // from backend
-}
-
 class ApiParamsConstants {
   static const String finnOne = "FINNONE";
   static const String autoFin = "AUTOFIN";

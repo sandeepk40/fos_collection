@@ -6,6 +6,7 @@ import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/error/network_error_helper.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/file_handler/file_handler.dart";
 import "../../../../common/services/domain/repository/common_service_repository.dart";
@@ -101,16 +102,17 @@ class MediaUploadOutboundSyncEventImpl implements MediaUploadOutboundSyncEvent {
       }
     }
     if (uploadFiles.isNotEmpty) {
-      await _getMediaUploadDetails(uploadFiles: uploadFiles);
+      return await _getMediaUploadDetails(uploadFiles: uploadFiles);
     }
-    return false;
+    return true;
   }
 
-  Future<void> _getMediaUploadDetails(
+  Future<bool> _getMediaUploadDetails(
       {required List<UploadMediaModel> uploadFiles}) async {
-    List<Future<Result<UploadMediaResponseModel>>> uploadMedia = [];
+    List<Future<Result>> uploadMedia = [];
     for (var image in uploadFiles) {
-      String? base64String = await fileHandler.base64StringFromDocumentDir(lastFilePath: image.filePath ?? "");
+      String? base64String = await fileHandler.base64StringFromDocumentDir(
+          lastFilePath: image.filePath ?? "");
       String fileType = CommonUtils.getFileExtension(image.filePath ?? "");
       String fileName = basename(image.filePath ?? "");
       uploadMedia.add(getMediaUploadDetails(
@@ -120,6 +122,7 @@ class MediaUploadOutboundSyncEventImpl implements MediaUploadOutboundSyncEvent {
               extension: fileType,
               filePath: image.filePath)));
     }
+    bool anyFailure = false;
     await Future.wait([...uploadMedia]).then((results) async {
       for (var result in results) {
         if (result is Success<UploadMediaResponseModel>) {
@@ -128,9 +131,12 @@ class MediaUploadOutboundSyncEventImpl implements MediaUploadOutboundSyncEvent {
             s3Key: result.data.responseModel?.mediaUploadResponseData?.s3Key,
             fileName: result.data.responseModel?.mediaUploadResponseData?.name,
           );
+        } else if (result is Fail) {
+          anyFailure = true;
         }
       }
     });
+    return !anyFailure;
   }
 
   Future<Result<UploadMediaResponseModel>> getMediaUploadDetails(
@@ -147,7 +153,8 @@ class MediaUploadOutboundSyncEventImpl implements MediaUploadOutboundSyncEvent {
                   filePath: mediaModel?.filePath, responseModel: responseModel);
           return Result.success(uploadMediaResponseModel);
         case APIStatus.failure:
-          if (responseModel.status?.toLowerCase() == NetworkConstants.error) {
+          if (NetworkErrorHelper.isErrorFromBackendAndApigee(
+              responseModel.status)) {
             await commonServiceRepository.saveErrorApiDetailsIntoDB(
                 requestBody: requestBody,
                 response: httpResponse.response,

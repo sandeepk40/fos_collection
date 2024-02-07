@@ -7,8 +7,8 @@ import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/utils/file_handler/file_system.dart";
 import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
-import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/record_ptp_repository_impl.dart";
-import "package:fos_collection/features/payment/data/repository_impl/payment_repository_impl.dart";
+import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/record_ptp_repository_manager_impl.dart";
+import "package:fos_collection/features/payment/data/repository_impl/payment_repository_manager_impl.dart";
 import "package:fos_collection/features/payment/domain/entities/collect_payment_enum.dart";
 import "package:fos_collection/features/payment/presentation/bloc/collect_payment_bloc.dart";
 import "package:fos_collection/features/payment/presentation/ui/collect_payment_screen.dart";
@@ -38,6 +38,7 @@ class MockAllocatedAccountSyncDBSource extends Mock
 
 void main() {
   late MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource;
+
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     mockAllocatedAccountSyncDBSource = MockAllocatedAccountSyncDBSource();
@@ -53,15 +54,17 @@ void main() {
 
   testWidgets("Collect Payment Screen Intial State",
       (WidgetTester tester) async {
-    final RecordPtpMomRepositoryImpl recordPtpMomRepositoryImpl =
-        RecordPtpMomRepositoryImpl(
+    final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
+        RecordPtpRepositoryManagerImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpMomApi: MockRecordPtpApi(),
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
+      uploadRepository: MockCloudUploadRepository(),
     );
 
-    final PaymentRepositoryImpl paymentRepositoryImpl = PaymentRepositoryImpl(
+    final PaymentRepositoryManagerImpl paymentRepositoryImpl =
+        PaymentRepositoryManagerImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpApi: MockRecordPtpApi(),
       paymentApi: MockCollectPaymentApi(),
@@ -70,6 +73,7 @@ void main() {
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
       accountSyncDb: mockAllocatedAccountSyncDBSource,
+      uploadRepository: MockCloudUploadRepository(),
     );
 
     final CollectPaymentBloc accountsBloc = CollectPaymentBloc(
@@ -93,15 +97,17 @@ void main() {
   testWidgets(
       "renders CollectPaymentDataState State with CASH flow - Account Type AUTOFIN",
       (WidgetTester tester) async {
-    final RecordPtpMomRepositoryImpl recordPtpMomRepositoryImpl =
-        RecordPtpMomRepositoryImpl(
+    final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
+        RecordPtpRepositoryManagerImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpMomApi: MockRecordPtpApi(),
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
+      uploadRepository: MockCloudUploadRepository(),
     );
 
-    final PaymentRepositoryImpl paymentRepositoryImpl = PaymentRepositoryImpl(
+    final PaymentRepositoryManagerImpl paymentRepositoryImpl =
+        PaymentRepositoryManagerImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpApi: MockRecordPtpApi(),
       paymentApi: MockCollectPaymentApi(),
@@ -110,6 +116,7 @@ void main() {
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
       accountSyncDb: mockAllocatedAccountSyncDBSource,
+      uploadRepository: MockCloudUploadRepository(),
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -159,15 +166,17 @@ void main() {
   testWidgets(
       "renders CollectPaymentDataState State with CASH flow - Receipt Number Not found",
       (WidgetTester tester) async {
-    final RecordPtpMomRepositoryImpl recordPtpMomRepositoryImpl =
-        RecordPtpMomRepositoryImpl(
+    final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
+        RecordPtpRepositoryManagerImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpMomApi: MockRecordPtpApiFailure(),
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
+      uploadRepository: MockCloudUploadRepository(),
     );
 
-    final PaymentRepositoryImpl paymentRepositoryImpl = PaymentRepositoryImpl(
+    final PaymentRepositoryManagerImpl paymentRepositoryImpl =
+        PaymentRepositoryManagerImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpApi: MockRecordPtpApiFailure(),
       paymentApi: MockCollectPaymentApiFailue(),
@@ -176,6 +185,7 @@ void main() {
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
       accountSyncDb: mockAllocatedAccountSyncDBSource,
+      uploadRepository: MockCloudUploadRepository(),
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -218,15 +228,17 @@ void main() {
   testWidgets(
       "renders CollectPaymentDataState State with CASH flow - Id Deponent Not found",
       (WidgetTester tester) async {
-    final RecordPtpMomRepositoryImpl recordPtpMomRepositoryImpl =
-        RecordPtpMomRepositoryImpl(
+    final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
+        RecordPtpRepositoryManagerImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpMomApi: MockRecordPtpApiFailure(),
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
+      uploadRepository: MockCloudUploadRepository(),
     );
 
-    final PaymentRepositoryImpl paymentRepositoryImpl = PaymentRepositoryImpl(
+    final PaymentRepositoryManagerImpl paymentRepositoryImpl =
+        PaymentRepositoryManagerImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpApi: MockRecordPtpApiFailure(),
       paymentApi: MockCollectPaymentApiFailue(),
@@ -235,6 +247,7 @@ void main() {
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
       accountSyncDb: mockAllocatedAccountSyncDBSource,
+      uploadRepository: MockCloudUploadRepository(),
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -282,15 +295,17 @@ void main() {
   testWidgets(
       "renders CollectPaymentDataState State with CASH flow - Submit api Failure",
       (WidgetTester tester) async {
-    final RecordPtpMomRepositoryImpl recordPtpMomRepositoryImpl =
-        RecordPtpMomRepositoryImpl(
+    final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
+        RecordPtpRepositoryManagerImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpMomApi: MockRecordPtpApi(),
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
+      uploadRepository: MockCloudUploadRepository(),
     );
 
-    final PaymentRepositoryImpl paymentRepositoryImpl = PaymentRepositoryImpl(
+    final PaymentRepositoryManagerImpl paymentRepositoryImpl =
+        PaymentRepositoryManagerImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpApi: MockRecordPtpApi(),
       paymentApi: MockCollectPaymentApiFailue(),
@@ -299,6 +314,7 @@ void main() {
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
       accountSyncDb: mockAllocatedAccountSyncDBSource,
+      uploadRepository: MockCloudUploadRepository(),
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -346,15 +362,17 @@ void main() {
   testWidgets(
       "renders CollectPaymentDataState State with CASH flow - Internet Not Connected",
       (WidgetTester tester) async {
-    final RecordPtpMomRepositoryImpl recordPtpMomRepositoryImpl =
-        RecordPtpMomRepositoryImpl(
+    final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
+        RecordPtpRepositoryManagerImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpMomApi: MockRecordPtpApi(),
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
+      uploadRepository: MockCloudUploadRepository(),
     );
 
-    final PaymentRepositoryImpl paymentRepositoryImpl = PaymentRepositoryImpl(
+    final PaymentRepositoryManagerImpl paymentRepositoryImpl =
+        PaymentRepositoryManagerImpl(
       networkInfo: MockNetworkConnectivityInfoNotConnected(),
       recordPtpApi: MockRecordPtpApi(),
       paymentApi: MockCollectPaymentApiFailue(),
@@ -363,6 +381,7 @@ void main() {
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
       accountSyncDb: mockAllocatedAccountSyncDBSource,
+      uploadRepository: MockCloudUploadRepository(),
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -404,15 +423,17 @@ void main() {
 
   testWidgets("renders CollectPaymentDataState State with Cheque flow",
       (WidgetTester tester) async {
-    final RecordPtpMomRepositoryImpl recordPtpMomRepositoryImpl =
-        RecordPtpMomRepositoryImpl(
+    final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
+        RecordPtpRepositoryManagerImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpMomApi: MockRecordPtpApi(),
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
+      uploadRepository: MockCloudUploadRepository(),
     );
 
-    final PaymentRepositoryImpl paymentRepositoryImpl = PaymentRepositoryImpl(
+    final PaymentRepositoryManagerImpl paymentRepositoryImpl =
+        PaymentRepositoryManagerImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpApi: MockRecordPtpApi(),
       paymentApi: MockCollectPaymentApi(),
@@ -421,6 +442,7 @@ void main() {
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
       accountSyncDb: mockAllocatedAccountSyncDBSource,
+      uploadRepository: MockCloudUploadRepository(),
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -485,15 +507,17 @@ void main() {
 
   testWidgets("renders CollectPaymentDataState State with DD flow",
       (WidgetTester tester) async {
-    final RecordPtpMomRepositoryImpl recordPtpMomRepositoryImpl =
-        RecordPtpMomRepositoryImpl(
+    final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
+        RecordPtpRepositoryManagerImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpMomApi: MockRecordPtpApi(),
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
+      uploadRepository: MockCloudUploadRepository(),
     );
 
-    final PaymentRepositoryImpl paymentRepositoryImpl = PaymentRepositoryImpl(
+    final PaymentRepositoryManagerImpl paymentRepositoryImpl =
+        PaymentRepositoryManagerImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpApi: MockRecordPtpApi(),
       paymentApi: MockCollectPaymentApi(),
@@ -502,6 +526,7 @@ void main() {
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
       accountSyncDb: mockAllocatedAccountSyncDBSource,
+      uploadRepository: MockCloudUploadRepository(),
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -573,15 +598,17 @@ void main() {
 
   testWidgets("renders CollectPaymentDataState State with Dynamic Qr flow",
       (WidgetTester tester) async {
-    final RecordPtpMomRepositoryImpl recordPtpMomRepositoryImpl =
-        RecordPtpMomRepositoryImpl(
+    final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
+        RecordPtpRepositoryManagerImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpMomApi: MockRecordPtpApi(),
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
+      uploadRepository: MockCloudUploadRepository(),
     );
 
-    final PaymentRepositoryImpl paymentRepositoryImpl = PaymentRepositoryImpl(
+    final PaymentRepositoryManagerImpl paymentRepositoryImpl =
+        PaymentRepositoryManagerImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpApi: MockRecordPtpApi(),
       paymentApi: MockCollectPaymentApi(),
@@ -590,6 +617,7 @@ void main() {
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
       accountSyncDb: mockAllocatedAccountSyncDBSource,
+      uploadRepository: MockCloudUploadRepository(),
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -634,15 +662,17 @@ void main() {
   });
 
   testWidgets("Tap Total OverDue Amount Info", (WidgetTester tester) async {
-    final RecordPtpMomRepositoryImpl recordPtpMomRepositoryImpl =
-        RecordPtpMomRepositoryImpl(
+    final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
+        RecordPtpRepositoryManagerImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpMomApi: MockRecordPtpApi(),
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
+      uploadRepository: MockCloudUploadRepository(),
     );
 
-    final PaymentRepositoryImpl paymentRepositoryImpl = PaymentRepositoryImpl(
+    final PaymentRepositoryManagerImpl paymentRepositoryImpl =
+        PaymentRepositoryManagerImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpApi: MockRecordPtpApi(),
       paymentApi: MockCollectPaymentApi(),
@@ -651,6 +681,7 @@ void main() {
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
       accountSyncDb: mockAllocatedAccountSyncDBSource,
+      uploadRepository: MockCloudUploadRepository(),
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,

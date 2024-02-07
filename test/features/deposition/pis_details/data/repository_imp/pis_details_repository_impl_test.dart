@@ -45,7 +45,8 @@ void main() {
             pisCreationDate: "24 May 2023",
             totalAmount: 20000,
             imgSlip: "",
-            placeOfDeposit: "HDFC - CA - 57500000466620",
+            placeOfDeposit: "Bank",
+            branch: "HDFC - CA - 57500000466620",
             imgSlipName: "img1",
             receiptDetails: [
               ReceiptDetails(

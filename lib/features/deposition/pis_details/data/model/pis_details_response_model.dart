@@ -49,6 +49,9 @@ class PISData {
   @JsonKey(name: "placeOfDeposit", defaultValue: "")
   late String? placeOfDeposit;
 
+  @JsonKey(name: "branch", defaultValue: "")
+  late String? branch;
+
   @JsonKey(name: "imgSlip", defaultValue: "")
   late String? imgSlip;
 
@@ -67,6 +70,7 @@ class PISData {
       this.paymentMode,
       this.pisCreationDate,
       this.placeOfDeposit,
+      this.branch,
       this.receiptDetails});
 
   factory PISData.fromJson(Map<String, dynamic> json) =>

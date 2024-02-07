@@ -1,7 +1,5 @@
 import "package:equatable/equatable.dart";
-
 import "../../domain/entities/roll_rate_entity.dart";
-import "../../domain/entities/roll_rate_page_entity.dart";
 
 enum RollRateStatus {
   initial,
@@ -22,7 +20,7 @@ class RollRateCompletedState extends RollRateState {
   final RollRateStatus status;
   final String errorMessage;
   final String selectedFilter;
-  final RollRatePageEntity? data;
+  final Map<String, List<RollRateEntity>?>? data;
   final List<RollRateEntity>? filteredData;
   final List<String>? filtersChipList;
 
@@ -38,7 +36,7 @@ class RollRateCompletedState extends RollRateState {
     String? errorMessage,
     String? selectedFilter,
     RollRateStatus? status,
-    RollRatePageEntity? data,
+    Map<String, List<RollRateEntity>?>? data,
     List<RollRateEntity>? filteredData,
     List<String>? filtersChipList,
   }) {
@@ -52,6 +50,12 @@ class RollRateCompletedState extends RollRateState {
   }
 
   @override
-  List<Object?> get props =>
-      <Object?>[status, errorMessage, selectedFilter, data, filteredData,filtersChipList];
+  List<Object?> get props => <Object?>[
+        status,
+        errorMessage,
+        selectedFilter,
+        data,
+        filteredData,
+        filtersChipList
+      ];
 }

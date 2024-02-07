@@ -1,15 +1,15 @@
+import "package:collection/collection.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:network/repository/models/result.dart";
-import "package:collection/collection.dart";
 import "../../data/repository_impl/roll_rate_repository_impl.dart";
-import "../../domain/entities/roll_rate_page_entity.dart";
+import "../../domain/entities/roll_rate_entity.dart";
 import "../../domain/repository/roll_rate_repository.dart";
 import "roll_rate_event.dart";
 import "roll_rate_state.dart";
 
 class RollRateScreenBloc extends Bloc<RollRateEvent, RollRateCompletedState> {
   late RollRateRepository roleRateRepository;
-  late RollRatePageEntity rollRateData = RollRatePageEntity(pageData: {});
+  late Map<String, List<RollRateEntity>?> rollRateData = {};
 
   RollRateScreenBloc({
     RollRateRepository? roleRateRepository,
@@ -29,21 +29,21 @@ class RollRateScreenBloc extends Bloc<RollRateEvent, RollRateCompletedState> {
       Emitter<RollRateCompletedState> emit) async {
     emit(state.copyWith(
         selectedFilter: event.filterText,
-        filteredData: state.data?.pageData[event.filterText] ?? []));
+        filteredData: state.data?[event.filterText] ?? []));
   }
 
   Future<void> _getRollRateData(
       RollRateInitialEvent event, Emitter<RollRateCompletedState> emit) async {
     emit(state.copyWith(status: RollRateStatus.loading));
-    final Result<RollRatePageEntity> result =
+    final Result<Map<String, List<RollRateEntity>?>> result =
         await roleRateRepository.fetchRollRateData();
-    if (result is Success<RollRatePageEntity>) {
-      var filters = result.data.pageData.keys.toList() ?? [];
+    if (result is Success<Map<String, List<RollRateEntity>?>>) {
+      var filters = result.data.keys.toList() ?? [];
       emit(state.copyWith(
           filtersChipList: filters,
           data: result.data,
           selectedFilter: filters.firstOrNull,
-          filteredData: result.data.pageData[filters.firstOrNull],
+          filteredData: result.data[filters.firstOrNull],
           status: RollRateStatus.success));
     } else if (result is Fail) {
       handleFailure(emit, result as Fail);

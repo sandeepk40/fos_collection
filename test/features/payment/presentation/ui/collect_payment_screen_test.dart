@@ -272,6 +272,11 @@ void main() {
         getCollectionFieldChangeEvent(CollectPaymentEnum.denominationList));
 
     collectPaymentBloc.add(SubmitCollectPaymentEvent());
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    expect(find.byKey(CollectPaymentWidgetKeys.successAlert), findsOneWidget);
   });
 
   testWidgets(
@@ -331,6 +336,11 @@ void main() {
         getCollectionFieldChangeEvent(CollectPaymentEnum.denominationList));
 
     collectPaymentBloc.add(SubmitCollectPaymentEvent());
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    expect(find.byKey(CollectPaymentWidgetKeys.successAlert), findsOneWidget);
   });
 
   testWidgets(

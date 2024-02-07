@@ -1344,6 +1344,24 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'Wrong contact address.'**
   String get wrongContactAddress;
+
+  /// No description provided for @accountHolderNameCannotMoreThan255Digits.
+  ///
+  /// In en, this message translates to:
+  /// **'Account holder name cannot be more than 255 digits.'**
+  String get accountHolderNameCannotMoreThan255Digits;
+
+  /// No description provided for @noMobileNumberforWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'No mobile number exists to contact borrower via WhatsApp'**
+  String get noMobileNumberforWhatsApp;
+
+  /// No description provided for @noMobileNumberforSms.
+  ///
+  /// In en, this message translates to:
+  /// **'No mobile number exists to contact borrower via SMS'**
+  String get noMobileNumberforSms;
 }
 
 class _AllocatedAccountLocalizationsDelegate extends LocalizationsDelegate<AllocatedAccountLocalizations> {

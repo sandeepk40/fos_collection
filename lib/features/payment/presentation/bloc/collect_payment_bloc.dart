@@ -173,11 +173,7 @@ class CollectPaymentBloc
   }
 
   FutureOr<void> callRecordMom(Emitter<CollectPaymentDataState> emit) async {
-    emit(state.copyWith(
-        key: UniqueKey(),
-        showLoader: true,
-        succesAlert: false,
-        showMessage: ""));
+    emit(state.copyWith(key: UniqueKey(), showLoader: true, showMessage: ""));
     paymentEntity.recordPtpEntity.transactionType =
         paymentEntity.transactionList;
     final Result result = await recordPtpMomRepository.recordPtpMom(
@@ -200,11 +196,7 @@ class CollectPaymentBloc
   }
 
   FutureOr<void> callSubmitApi(Emitter<CollectPaymentDataState> emit) async {
-    emit(state.copyWith(
-        key: UniqueKey(),
-        showLoader: true,
-        succesAlert: false,
-        showMessage: ""));
+    emit(state.copyWith(key: UniqueKey(), showLoader: true, showMessage: ""));
     final Result result =
         await paymentRepository.submitCollectPayment(paymentEntity);
     if (result is Success<CollectPaymentResponseModel>) {
@@ -216,7 +208,8 @@ class CollectPaymentBloc
 
   FutureOr<void> handleCollectPaymentFailure(
       Emitter<CollectPaymentDataState> emit, String errorMessage) async {
-    emit(state.copyWith(key: UniqueKey(), showMessage: errorMessage));
+    emit(state.copyWith(
+        key: UniqueKey(), succesAlert: false, showMessage: errorMessage));
   }
 
   FutureOr<void> handleCollectPaymentSuccess(
@@ -450,13 +443,23 @@ class CollectPaymentBloc
             .contains(kCheque) ||
         paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
             .contains(kDD)) {
-      String accountNumber = paymentEntity.accountNumber ?? "";
-      if (accountNumber.isNotEmpty && accountNumber.length > kMaxLength16) {
+      String confirmAccountNumber = paymentEntity.confirmAccountNumber ?? "";
+      if (confirmAccountNumber.isNotEmpty && confirmAccountNumber.length > kMaxLength16) {
         isDataValid = false;
         CollectionPaymentFieldError collectionPaymentFieldError =
-            CollectionPaymentFieldError(
-                errorMessage: kAccountNumberCannotMoreThan16Digit,
-                collectPaymentEnum: CollectPaymentEnum.accountNumber);
+        CollectionPaymentFieldError(
+            errorMessage: kAccountNumberCannotMoreThan16Digit,
+            collectPaymentEnum: CollectPaymentEnum.confirmAccountNumber);
+        listCollectionPaymentFieldError.add(collectionPaymentFieldError);
+      }
+
+      String accountHolderName = paymentEntity.accountHolderName ?? "";
+      if (accountHolderName.isNotEmpty && accountHolderName.length > kMaxLength255) {
+        isDataValid = false;
+        CollectionPaymentFieldError collectionPaymentFieldError =
+        CollectionPaymentFieldError(
+            errorMessage: "",
+            collectPaymentEnum: CollectPaymentEnum.accountHolderName);
         listCollectionPaymentFieldError.add(collectionPaymentFieldError);
       }
 

@@ -253,6 +253,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                     type: e.primaryBorrowerContactNumberType,
                     isContactNumberValid: e.invalidContactNumber ?? true,
                     phoneNumber: e.contactNumber,
+                    isMobileNo: e.isMobileNo
                   ),
                 )
                 .toList()))

@@ -630,4 +630,13 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get wrongContactAddress => 'Wrong contact address.';
+
+  @override
+  String get noMobileNumberforWhatsApp => 'No mobile number exists to contact borrower via WhatsApp';
+
+  @override
+  String get noMobileNumberforSms => 'No mobile number exists to contact borrower via SMS';
+
+  @override
+  String get accountHolderNameCannotMoreThan255Digits => 'Account holder name cannot be more than 255 digits.';
 }

@@ -138,7 +138,7 @@ RecordPtpEntity getRecordPtpEntity(
         ContactNumberEntity(
             id: 1,
             phoneNumber: "1234566789",
-            type: "",
+            type: kPrimaryNumber,
             isContactNumberValid: true)
       ],
       riskRatingColor:

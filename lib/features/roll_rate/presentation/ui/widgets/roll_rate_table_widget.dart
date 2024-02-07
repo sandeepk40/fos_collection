@@ -14,16 +14,6 @@ class RollRateTableWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    late List<TableRow> tableRows = [];
-    getRollRateDetails(context, tableData).forEach((key, value) {
-      tableRows.add(_buildTableRow(context, key, value));
-      List<Widget> dividers = [];
-      dividers.add(verticalDivider(context));
-      for (var element in value) {
-        dividers.add(verticalDivider(context));
-      }
-      tableRows.add(TableRow(children: dividers));
-    });
     return Card(
       elevation: 3,
       color: Colors.white,
@@ -33,24 +23,23 @@ class RollRateTableWidget extends StatelessWidget {
         child: Table(
             textBaseline: TextBaseline.alphabetic,
             defaultVerticalAlignment: TableCellVerticalAlignment.middle,
-            children: tableRows),
+            children: _getTableRows(context)),
       ),
     );
   }
 
-  Widget verticalDivider(BuildContext context, {double height = Constants.kSize12}) {
-    return Container(
-      height: height,
-      decoration: BoxDecoration(
-        border: Border(
-          bottom: BorderSide(
-            color: context.getColor(
-              AppColor.primary_light_grey1,
-            ),
-          ),
-        ),
-      ),
-    );
+  List<TableRow> _getTableRows(BuildContext context) {
+    late List<TableRow> tableRows = [];
+    _getRollRateDetails(context, tableData).forEach((key, value) {
+      tableRows.add(_buildTableRow(context, key, value));
+      List<Widget> dividers = [];
+      dividers.add(VerticalDividerWidget());
+      for (var element in value) {
+        dividers.add(VerticalDividerWidget());
+      }
+      tableRows.add(TableRow(children: dividers));
+    });
+    return tableRows;
   }
 }
 
@@ -95,7 +84,7 @@ TableRow _buildTableRow(
   );
 }
 
-LinkedHashMap<String, List<RollRateTableCell>> getRollRateDetails(
+LinkedHashMap<String, List<RollRateTableCell>> _getRollRateDetails(
     BuildContext context, List<RollRateEntity> tableData) {
   LinkedHashMap<String, List<RollRateTableCell>> data = LinkedHashMap();
   data[context.collectionCommonLocalization.parameters] = [
@@ -116,6 +105,26 @@ LinkedHashMap<String, List<RollRateTableCell>> getRollRateDetails(
     ];
   }
   return data;
+}
+
+class VerticalDividerWidget extends StatelessWidget {
+  VerticalDividerWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: Constants.kSize12,
+      decoration: BoxDecoration(
+        border: Border(
+          bottom: BorderSide(
+            color: context.getColor(
+              AppColor.primary_light_grey1,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class RollRateTableCell {

@@ -9,7 +9,6 @@ import "../model/roll_rate_response_model.dart";
 
 class RollRateRepositoryImpl extends RollRateRepository {
   late final RollRateApi _rollRateApi;
-  late Map<String, List<RollRateEntity>?> pageData = {};
 
   RollRateRepositoryImpl({
     RollRateApi? rollRateApi,

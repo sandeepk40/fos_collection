@@ -7,33 +7,32 @@ import "../../domain/repository/roll_rate_repository.dart";
 import "roll_rate_event.dart";
 import "roll_rate_state.dart";
 
-class RollRateScreenBloc extends Bloc<RollRateEvent, RollRateCompletedState> {
+class RollRateScreenBloc extends Bloc<RollRateEvent, RollRateState> {
   late RollRateRepository roleRateRepository;
-  late Map<String, List<RollRateEntity>?> rollRateData = {};
 
   RollRateScreenBloc({
     RollRateRepository? roleRateRepository,
-  }) : super(RollRateCompletedState(status: RollRateStatus.initial)) {
+  }) : super(RollRateState(status: RollRateStatus.initial)) {
     this.roleRateRepository = roleRateRepository ?? RollRateRepositoryImpl();
     on<RollRateInitialEvent>(_getRollRateData);
     on<RollRateFilterTapEvent>(_getFilterSelectionData);
   }
 
-  void handleFailure(Emitter<RollRateCompletedState> emit, Fail failure) {
+  void handleFailure(Emitter<RollRateState> emit, Fail failure) {
     emit(state.copyWith(
         errorMessage: failure.errorMessage ?? "",
         status: RollRateStatus.failure));
   }
 
   Future<void> _getFilterSelectionData(RollRateFilterTapEvent event,
-      Emitter<RollRateCompletedState> emit) async {
+      Emitter<RollRateState> emit) async {
     emit(state.copyWith(
         selectedFilter: event.filterText,
         filteredData: state.data?[event.filterText] ?? []));
   }
 
   Future<void> _getRollRateData(
-      RollRateInitialEvent event, Emitter<RollRateCompletedState> emit) async {
+      RollRateInitialEvent event, Emitter<RollRateState> emit) async {
     emit(state.copyWith(status: RollRateStatus.loading));
     final Result<Map<String, List<RollRateEntity>?>> result =
         await roleRateRepository.fetchRollRateData();

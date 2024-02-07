@@ -31,7 +31,7 @@ class RollRateScreen extends StatelessWidget {
 class RollRateScreenView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<RollRateScreenBloc, RollRateCompletedState>(
+    return BlocConsumer<RollRateScreenBloc, RollRateState>(
       listener: (context, state) {
         switch (state.status) {
           case RollRateStatus.failure:

@@ -9,14 +9,7 @@ enum RollRateStatus {
   none,
 }
 
-abstract class RollRateState extends Equatable {
-  const RollRateState();
-
-  @override
-  List<Object?> get props => <Object?>[];
-}
-
-class RollRateCompletedState extends RollRateState {
+class RollRateState extends Equatable {
   final RollRateStatus status;
   final String errorMessage;
   final String selectedFilter;
@@ -24,7 +17,7 @@ class RollRateCompletedState extends RollRateState {
   final List<RollRateEntity>? filteredData;
   final List<String>? filtersChipList;
 
-  const RollRateCompletedState(
+  const RollRateState(
       {this.status = RollRateStatus.none,
       this.errorMessage = "",
       this.selectedFilter = "",
@@ -32,7 +25,7 @@ class RollRateCompletedState extends RollRateState {
       this.filteredData,
       this.filtersChipList});
 
-  RollRateCompletedState copyWith({
+  RollRateState copyWith({
     String? errorMessage,
     String? selectedFilter,
     RollRateStatus? status,
@@ -40,7 +33,7 @@ class RollRateCompletedState extends RollRateState {
     List<RollRateEntity>? filteredData,
     List<String>? filtersChipList,
   }) {
-    return RollRateCompletedState(
+    return RollRateState(
         errorMessage: errorMessage ?? this.errorMessage,
         selectedFilter: selectedFilter ?? this.selectedFilter,
         status: status ?? this.status,

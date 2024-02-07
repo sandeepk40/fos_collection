@@ -443,13 +443,23 @@ class CollectPaymentBloc
             .contains(kCheque) ||
         paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
             .contains(kDD)) {
-      String accountNumber = paymentEntity.accountNumber ?? "";
-      if (accountNumber.isNotEmpty && accountNumber.length > kMaxLength16) {
+      String confirmAccountNumber = paymentEntity.confirmAccountNumber ?? "";
+      if (confirmAccountNumber.isNotEmpty && confirmAccountNumber.length > kMaxLength16) {
         isDataValid = false;
         CollectionPaymentFieldError collectionPaymentFieldError =
-            CollectionPaymentFieldError(
-                errorMessage: kAccountNumberCannotMoreThan16Digit,
-                collectPaymentEnum: CollectPaymentEnum.accountNumber);
+        CollectionPaymentFieldError(
+            errorMessage: kAccountNumberCannotMoreThan16Digit,
+            collectPaymentEnum: CollectPaymentEnum.confirmAccountNumber);
+        listCollectionPaymentFieldError.add(collectionPaymentFieldError);
+      }
+
+      String accountHolderName = paymentEntity.accountHolderName ?? "";
+      if (accountHolderName.isNotEmpty && accountHolderName.length > kMaxLength255) {
+        isDataValid = false;
+        CollectionPaymentFieldError collectionPaymentFieldError =
+        CollectionPaymentFieldError(
+            errorMessage: "",
+            collectPaymentEnum: CollectPaymentEnum.accountHolderName);
         listCollectionPaymentFieldError.add(collectionPaymentFieldError);
       }
 

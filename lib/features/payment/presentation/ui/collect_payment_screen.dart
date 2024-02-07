@@ -834,6 +834,14 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
           ),
         ),
         OutlinedTextFieldWidgetV2(
+          isError: fieldErrorExist(
+              collectPaymentDataState.listCollectionPaymentFieldError,
+              CollectPaymentEnum.accountHolderName),
+          helperText: fieldErrorExist(
+              collectPaymentDataState.listCollectionPaymentFieldError,
+              CollectPaymentEnum.accountHolderName) ?
+          context.allocatedAccountLocalization.accountHolderNameCannotMoreThan255Digits:
+          "",
           labelText: context
               .dispositionAndDepositionLocalization.accountHolderNameText,
           isMandatory: true,

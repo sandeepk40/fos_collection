@@ -209,5 +209,6 @@
   "noaddressforBorrower": "No address details exists for Borrower",
   "wrongContactAddress": "Wrong contact address.",
   "noMobileNumberforWhatsApp":"No mobile number exists to contact borrower via WhatsApp",
-  "noMobileNumberforSms":"No mobile number exists to contact borrower via SMS"
+  "noMobileNumberforSms":"No mobile number exists to contact borrower via SMS",
+  "accountHolderNameCannotMoreThan255Digits": "Account holder name cannot be more than 255 digits."
 }

@@ -636,4 +636,7 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get noMobileNumberforSms => 'No mobile number exists to contact borrower via SMS';
+
+  @override
+  String get accountHolderNameCannotMoreThan255Digits => 'Account holder name cannot be more than 255 digits.';
 }

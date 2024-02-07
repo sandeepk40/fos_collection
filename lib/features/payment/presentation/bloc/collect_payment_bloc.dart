@@ -173,11 +173,7 @@ class CollectPaymentBloc
   }
 
   FutureOr<void> callRecordMom(Emitter<CollectPaymentDataState> emit) async {
-    emit(state.copyWith(
-        key: UniqueKey(),
-        showLoader: true,
-        succesAlert: false,
-        showMessage: ""));
+    emit(state.copyWith(key: UniqueKey(), showLoader: true, showMessage: ""));
     paymentEntity.recordPtpEntity.transactionType =
         paymentEntity.transactionList;
     final Result result = await recordPtpMomRepository.recordPtpMom(
@@ -200,11 +196,7 @@ class CollectPaymentBloc
   }
 
   FutureOr<void> callSubmitApi(Emitter<CollectPaymentDataState> emit) async {
-    emit(state.copyWith(
-        key: UniqueKey(),
-        showLoader: true,
-        succesAlert: false,
-        showMessage: ""));
+    emit(state.copyWith(key: UniqueKey(), showLoader: true, showMessage: ""));
     final Result result =
         await paymentRepository.submitCollectPayment(paymentEntity);
     if (result is Success<CollectPaymentResponseModel>) {
@@ -216,7 +208,8 @@ class CollectPaymentBloc
 
   FutureOr<void> handleCollectPaymentFailure(
       Emitter<CollectPaymentDataState> emit, String errorMessage) async {
-    emit(state.copyWith(key: UniqueKey(), showMessage: errorMessage));
+    emit(state.copyWith(
+        key: UniqueKey(), succesAlert: false, showMessage: errorMessage));
   }
 
   FutureOr<void> handleCollectPaymentSuccess(

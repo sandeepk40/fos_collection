@@ -1,3 +1,4 @@
+import "package:database/collection/user/user_info_data_db_source_impl.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -5,6 +6,8 @@ import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/constants/deposition_widget_keys.dart";
+import "package:fos_collection/features/common/user/data/datasource/remote/user_info_api.dart";
+import "package:fos_collection/features/common/user/data/repository_impl/user_info_repository_impl.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/data/repository_imp/bank_branch_deposition_repository_impl.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/bloc/bank_branch_deposition_bloc.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/ui/bank_branch_deposition_screen.dart";
@@ -18,7 +21,9 @@ import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
 
 import "../../../../common/testable_widget_wrapper.dart";
+import "../../../../common/user/data/repository_imp/user_info_repository_impl_test.dart";
 import "../../mock_data/mock_bank_branch_deposition_remote_data_source.dart";
+import "../bloc/bank_branch_deposition_bloc_test.dart";
 
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {
@@ -40,6 +45,8 @@ void main() {
   late MockSystemStatusManagerNoData mockSystemStatusManagerNoData;
   late MockSystemStatusManagerData mockSystemStatusManagerData;
   late MockUnDepositedPaymentsDbDataSource mockUnDepositedPaymentsDbDataSource;
+  late UserInfoRepositoryImpl mockUserInfoRepositoryImpl;
+  late UserInfoDataDBSource mockUserInfoDataDBSource;
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -59,11 +66,17 @@ void main() {
         unDepositedPaymentsApi: mockUnDepositedPaymentsApi,
         dataSource: mockUnDepositedPaymentsDbDataSource);
   });
+  mockUserInfoDataDBSource = MockUserInfoDataDBSource();
 
   testWidgets("Bank Branch Deposition Screen - Initial Setup with Go Back Tap",
       (WidgetTester tester) async {
     // By default passing paymentMode to DD
     bankBranchDepositionEntity.paymentMode = kDD;
+
+    mockUserInfoRepositoryImpl = UserInfoRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        userInfoApi: MockUserInfoApi(MockDio()),
+        userInfoDataDBSource: mockUserInfoDataDBSource);
 
     bankBranchDepositionRepositoryImpl = BankBranchDepositionRepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),
@@ -74,7 +87,8 @@ void main() {
     BankBranchDepositionBloc bankBranchDepositionBloc =
         BankBranchDepositionBloc(
             bankBranchDepositionRepository: bankBranchDepositionRepositoryImpl,
-            unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl);
+            unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
+            userInfoRepository: mockUserInfoRepositoryImpl);
     mockNavigatorObserver = MockNavigatorObserver();
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -119,7 +133,8 @@ void main() {
     BankBranchDepositionBloc bankBranchDepositionBloc =
         BankBranchDepositionBloc(
             bankBranchDepositionRepository: bankBranchDepositionRepositoryImpl,
-            unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl);
+            unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
+            userInfoRepository: mockUserInfoRepositoryImpl);
     mockNavigatorObserver = MockNavigatorObserver();
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -167,7 +182,8 @@ void main() {
     BankBranchDepositionBloc bankBranchDepositionBloc =
         BankBranchDepositionBloc(
             bankBranchDepositionRepository: bankBranchDepositionRepositoryImpl,
-            unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl);
+            unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
+            userInfoRepository: mockUserInfoRepositoryImpl);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<BankBranchDepositionBloc>(
@@ -233,7 +249,8 @@ void main() {
     BankBranchDepositionBloc bankBranchDepositionBloc =
         BankBranchDepositionBloc(
             bankBranchDepositionRepository: bankBranchDepositionRepositoryImpl,
-            unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl);
+            unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
+            userInfoRepository: mockUserInfoRepositoryImpl);
     mockNavigatorObserver = MockNavigatorObserver();
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -267,7 +284,8 @@ void main() {
         BankBranchDepositionBloc(
             bankBranchDepositionRepository: bankBranchDepositionRepositoryImpl,
             unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
-            systemStatusManagerImp: mockSystemStatusManagerNoData);
+            systemStatusManagerImp: mockSystemStatusManagerNoData,
+            userInfoRepository: mockUserInfoRepositoryImpl);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       mockObserver: mockNavigatorObserver,
@@ -368,7 +386,8 @@ void main() {
     BankBranchDepositionBloc bankBranchDepositionBloc =
         BankBranchDepositionBloc(
             bankBranchDepositionRepository: bankBranchDepositionRepositoryImpl,
-            unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl);
+            unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
+            userInfoRepository: mockUserInfoRepositoryImpl);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       mockObserver: mockNavigatorObserver,

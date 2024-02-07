@@ -38,6 +38,7 @@ PISData _$PISDataFromJson(Map<String, dynamic> json) => PISData(
       paymentMode: json['paymentMode'] as String? ?? '',
       pisCreationDate: json['pisCreationDate'] as String? ?? '',
       placeOfDeposit: json['placeOfDeposit'] as String? ?? '',
+      branch: json['branch'] as String? ?? '',
       receiptDetails: (json['receiptDetails'] as List<dynamic>?)
               ?.map((e) => ReceiptDetails.fromJson(e as Map<String, dynamic>))
               .toList() ??
@@ -51,6 +52,7 @@ Map<String, dynamic> _$PISDataToJson(PISData instance) => <String, dynamic>{
       'totalAmount': instance.totalAmount,
       'paymentMode': instance.paymentMode,
       'placeOfDeposit': instance.placeOfDeposit,
+      'branch': instance.branch,
       'imgSlip': instance.imgSlip,
       'imgSlipName': instance.imgSlipName,
       'receiptDetails': instance.receiptDetails,

@@ -377,6 +377,9 @@ class _CollectionBottomNavigationViewState
       case CollectionDashboardToastMessage.outboundSyncFinished:
         return context
             .collectionCommonLocalization.outboundSynchronizationFinished;
+      case CollectionDashboardToastMessage.outboundSyncFailed:
+        return context
+            .collectionCommonLocalization.outboundSynchronizationFailed;
       case CollectionDashboardToastMessage.uploadPartialSuccess:
         return context.collectionCommonLocalization.failureText;
       case CollectionDashboardToastMessage.uploadFailure:

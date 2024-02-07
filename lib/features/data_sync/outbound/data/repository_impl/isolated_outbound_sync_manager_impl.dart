@@ -75,6 +75,9 @@ class IsolateOutboundSyncManagerImpl implements IsolateOutboundSyncManager {
             case OutboundSyncStatus.finished:
               delegate?.onSyncCompleted();
               break;
+            case OutboundSyncStatus.failed:
+              delegate?.onSyncFailed();
+              break;
           }
         }
         if (message is bool) {

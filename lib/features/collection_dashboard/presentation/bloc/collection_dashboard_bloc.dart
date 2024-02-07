@@ -25,6 +25,7 @@ import "../../../../network/network_service.dart";
 import "../../../common/services/data/datasource/common_service_api.dart";
 import "../../../common/services/data/respository_impl/common_service_repository_impl.dart";
 import "../../../common/services/domain/repository/common_service_repository.dart";
+
 part "collection_dashboard_event.dart";
 
 part "collection_dashboard_state.dart";
@@ -38,6 +39,7 @@ class CollectionDashboardBloc
   late NotificationsRepository notificationsRepository;
   late CommonServiceRepository commonServiceRepository;
   late IsolateOutboundSyncManager isolateOutboundSyncManager;
+
   CollectionDashboardBloc({
     NetworkConnectivityInfo? connectivityInfo,
     AllocatedAccountSyncManager? accountSyncManager,
@@ -95,8 +97,8 @@ class CollectionDashboardBloc
       return;
     }
     emit(state.copyWith(status: CollectionDashboardStatus.loading));
-    this.isolateOutboundSyncManager.delegate = this;
-    this.isolateOutboundSyncManager.executeOutbound();
+    isolateOutboundSyncManager.delegate = this;
+    isolateOutboundSyncManager.executeOutbound();
     await accountSyncManager.startAccountSync();
     await ptpmomMasterDataRepository.fetchPtpMomMasterData();
     await ptpmomMasterDataRepository.fetchPtpMomConfigurationsData();
@@ -161,5 +163,11 @@ class CollectionDashboardBloc
   void onSyncInProgress() {
     emit(state.copyWith(
         toastMessage: CollectionDashboardToastMessage.outboundSyncInProgress));
+  }
+
+  @override
+  void onSyncFailed() {
+    emit(state.copyWith(
+        toastMessage: CollectionDashboardToastMessage.outboundSyncFailed));
   }
 }

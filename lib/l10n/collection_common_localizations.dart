@@ -391,6 +391,12 @@ abstract class CollectionCommonLocalizations {
   /// **'Outbound synchronization finished'**
   String get outboundSynchronizationFinished;
 
+  /// No description provided for @outboundSynchronizationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Outbound synchronization failed'**
+  String get outboundSynchronizationFailed;
+
   /// No description provided for @debugSuccessTitle.
   ///
   /// In en, this message translates to:

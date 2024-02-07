@@ -6,6 +6,8 @@ mixin IsolateOutboundSyncManagerDelegate {
   void onSyncInProgress();
 
   void onSyncCompleted();
+
+  void onSyncFailed();
 }
 
 abstract class IsolateOutboundSyncManager {

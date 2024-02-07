@@ -49,6 +49,7 @@
  "outboundSynchronizationStarted" : "Outbound synchronization started",
  "outboundSynchronizationInProgress" : "Outbound synchronization is in progress...",
  "outboundSynchronizationFinished" : "Outbound synchronization finished",
+ "outboundSynchronizationFailed" : "Outbound synchronization failed",
  "debugSuccessTitle" : "Log information uploaded successfully",
  "debugSuccessSubTitle" : "Issue will be resolved shortly",
  "noLogFound" : "No debug log is found !",

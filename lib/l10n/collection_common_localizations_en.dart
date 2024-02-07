@@ -155,6 +155,9 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get outboundSynchronizationFinished => 'Outbound synchronization finished';
 
   @override
+  String get outboundSynchronizationFailed => 'Outbound synchronization failed';
+
+  @override
   String get debugSuccessTitle => 'Log information uploaded successfully';
 
   @override

@@ -7,7 +7,6 @@ import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/file_handler/file_handler.dart";
 import "../../../../disposition/record_ptp/domain/entities/media_upload_entity.dart";
 import "../../../../disposition/record_ptp/domain/entities/record_ptp_entity.dart";
-import "../../../../payment/data/model/collect_payment_req_model.dart";
 
 class RecordPtpRequestMapper {
   late FileHandler fileHandler;
@@ -31,18 +30,29 @@ class RecordPtpRequestMapper {
   static const String personContacted = "personContacted";
   static const String isVehicleSeen = "isVehicleSeen";
   static const String vehicleIsWith = "vehicleIsWith";
-  static const String vehicleImage = "vehicleImageData";
+  static const String vehicleImageData = "vehicleImageData";
   static const String subDisposition = "subDisposition";
   static const String isInsuranceClaimSeen = "isInsuranceClaimSeen";
-  static const String insuranceClaimFormImage = "insuranceClaimFormImageData";
+  static const String insuranceClaimFormImageData = "insuranceClaimFormImageData";
   static const String isFIRSeen = "isFIRSeen";
-  static const String fir = "firData";
-  static const String deathCertificateImage = "deathCertificateImageData";
+  static const String firData = "firData";
+  static const String deathCertificateImageData = "deathCertificateImageData";
   static const String visitTypeProof = "visitTypeProof";
-  static const String imageProof = "imageProofData";
+  static const String imageProofData = "imageProofData";
   static const String mentionText = "mentionText";
   static const String longitude = "longitude";
   static const String latitude = "latitude";
+  static const String allocatedUser = "allocatedUser"; // String?
+  static const String autoFollowupDays = "autoFollowupDays"; // int
+  static const String autoFollowupUnpaid = "autoFollowupUnpaid"; // bool
+  static const String autoFollowupMonthEnd = "autoFollowupMonthEnd"; // bool
+  static const String enableSupervisorVisitFlag =
+      "enableSupervisorVisitFlag"; // bool
+  static const String enableSRVisit = "enableSRVisit"; // bool?
+  static const String transactionTypeDesc = "transactionTypeDesc"; // String
+  static const String transactionAmount = "transactionAmount"; // double
+  static const String transactionDetails =
+      "transactionDetails"; // List<Map<String, dynamic>>
 
   Future<Map<String, dynamic>> toJson({required RecordPtpDB dbModel}) async {
     Map<String, dynamic> data = {
@@ -86,7 +96,7 @@ class RecordPtpRequestMapper {
     }
     var vehicleImageList =
         _createUploadFileRecords(fileRecords: dbModel.vehicleImages);
-    data[vehicleImage] = vehicleImageList;
+    data[vehicleImageData] = vehicleImageList;
 
     if (dbModel.subDisposition != null) {
       data[subDisposition] = dbModel.subDisposition;
@@ -96,17 +106,17 @@ class RecordPtpRequestMapper {
     }
     var insuranceClaimFormImageList =
         _createUploadFileRecords(fileRecords: dbModel.insuranceClaimFormImages);
-    data[insuranceClaimFormImage] = insuranceClaimFormImageList;
+    data[insuranceClaimFormImageData] = insuranceClaimFormImageList;
 
     if (dbModel.isFIRSeen != null) {
       data[isFIRSeen] = dbModel.isFIRSeen;
     }
     var firImageList = _createUploadFileRecords(fileRecords: dbModel.firImages);
-    data[fir] = firImageList;
+    data[firData] = firImageList;
 
     var deathCertificateImageList =
         _createUploadFileRecords(fileRecords: dbModel.deathCertificateImages);
-    data[deathCertificateImage] = deathCertificateImageList;
+    data[deathCertificateImageData] = deathCertificateImageList;
 
     if (dbModel.visitTypeProof != null) {
       data[visitTypeProof] = dbModel.visitTypeProof;
@@ -114,7 +124,7 @@ class RecordPtpRequestMapper {
 
     var visitProofImageList =
         _createUploadFileRecords(fileRecords: dbModel.visitProofImages);
-    data[imageProof] = visitProofImageList;
+    data[imageProofData] = visitProofImageList;
 
     if (dbModel.mentionText != null) {
       data[mentionText] = dbModel.mentionText;
@@ -125,7 +135,37 @@ class RecordPtpRequestMapper {
     if (dbModel.longitude != null) {
       data[longitude] = dbModel.longitude;
     }
+    if (dbModel.allocatedUser != null) {
+      data[allocatedUser] = dbModel.allocatedUser;
+    }
+    if (dbModel.autoFollowupDays != null) {
+      data[autoFollowupDays] = dbModel.autoFollowupDays;
+    }
+    if (dbModel.autoFollowupUnpaid != null) {
+      data[autoFollowupUnpaid] = dbModel.autoFollowupUnpaid;
+    }
+    if (dbModel.autoFollowupMonthEnd != null) {
+      data[autoFollowupMonthEnd] = dbModel.autoFollowupMonthEnd;
+    }
+    if (dbModel.enableSupervisorVisitFlag != null) {
+      data[enableSupervisorVisitFlag] = dbModel.enableSupervisorVisitFlag;
+    }
+    if (dbModel.enableSRVisit != null) {
+      data[enableSRVisit] = dbModel.enableSRVisit;
+    }
+    data[transactionDetails] = _createTransactionDetails(
+        transactionDetails: dbModel.transactionDetails);
     return data;
+  }
+
+  List<Map<String, dynamic>> _createTransactionDetails(
+      {required List<RecordPtpTransactionDetailDB> transactionDetails}) {
+    return transactionDetails
+        .map((e) => {
+              transactionTypeDesc: e.transactionTypeDesc,
+              transactionAmount: e.transactionAmount,
+            })
+        .toList();
   }
 
   List<Map<String, dynamic>> _createUploadFileRecords(
@@ -146,44 +186,52 @@ class RecordPtpRequestMapper {
       {required RecordPtpEntity recordPtpEntity}) async {
     Map<String, dynamic> json = recordPtpEntity.toJson();
     List<RecordPtpFileDB> vehicleImageList = [];
-    if ((json[vehicleImage] as List<dynamic>?) != null) {
+    if ((json[vehicleImageData] as List<dynamic>?) != null) {
       vehicleImageList = await _createFiles(
           files: recordPtpEntity.selectedVehicleImages,
           fileHandler: fileHandler);
     }
     List<RecordPtpFileDB> insuranceClaimFormImageList = [];
-    if ((json[insuranceClaimFormImage] as List<dynamic>?) != null) {
+    if ((json[insuranceClaimFormImageData] as List<dynamic>?) != null) {
       insuranceClaimFormImageList = await _createFiles(
           files: recordPtpEntity.selectedInsuranceClaimFormImages,
           fileHandler: fileHandler);
     }
     List<RecordPtpFileDB> firImageList = [];
-    if ((json[fir] as List<dynamic>?) != null) {
+    if ((json[firData] as List<dynamic>?) != null) {
       firImageList = await _createFiles(
           files: recordPtpEntity.selectedFIRImages, fileHandler: fileHandler);
     }
     List<RecordPtpFileDB> deathCertificateImageList = [];
-    if ((json[deathCertificateImage] as List<dynamic>?) != null) {
+    if ((json[deathCertificateImageData] as List<dynamic>?) != null) {
       deathCertificateImageList = await _createFiles(
           files: recordPtpEntity.selectedDeathCertificateImages,
           fileHandler: fileHandler);
     }
     List<RecordPtpFileDB> imageProofList = [];
-    if ((json[imageProof] as List<dynamic>?) != null) {
+    if ((json[imageProofData] as List<dynamic>?) != null) {
       imageProofList = await _createFiles(
           files: recordPtpEntity.selectedProofOfImages,
           fileHandler: fileHandler);
     }
 
+    var transactionDetailsMap =
+        json[transactionDetails] as List<Map<String, dynamic>>?;
+    List<RecordPtpTransactionDetailDB> transactionDetailList = [];
+    if (transactionDetailsMap != null) {
+      transactionDetailList = _createTransactionDetailsDB(
+          transactionDetails: transactionDetailsMap);
+    }
+
     return RecordPtpDB(
       ObjectId().toString(),
-      json[hpaNo] as String? ?? "",
-      json[contactMode] as String? ?? "",
-      json[disposition] as String? ?? "",
-      json[actionCode] as String? ?? "",
-      json[customerEmail] as String? ?? "",
-      json[clusterId] as String? ?? "",
-      json[customerName] as String? ?? "",
+      hpaNumber: json[hpaNo] as String? ?? "",
+      contactMode: json[contactMode] as String? ?? "",
+      disposition: json[disposition] as String? ?? "",
+      actionCode: json[actionCode] as String? ?? "",
+      customerEmail: json[customerEmail] as String? ?? "",
+      clusterId: json[clusterId] as String? ?? "",
+      customerName: json[customerName] as String? ?? "",
       ptpAmount: json[ptpAmount] as double?,
       ptpDate: json[ptpDate] as String?,
       time: json[time] as String?,
@@ -206,6 +254,13 @@ class RecordPtpRequestMapper {
       mentionText: json[mentionText] as String?,
       latitude: json[latitude] as String?,
       longitude: json[longitude] as String?,
+      allocatedUser: json[allocatedUser] as String?,
+      autoFollowupDays: json[autoFollowupDays] as int?,
+      autoFollowupUnpaid: json[autoFollowupUnpaid] as bool?,
+      autoFollowupMonthEnd: json[autoFollowupMonthEnd] as bool?,
+      enableSupervisorVisitFlag: json[enableSupervisorVisitFlag] as bool?,
+      enableSRVisit: json[enableSRVisit] as bool?,
+      transactionDetails: transactionDetailList,
     );
   }
 
@@ -218,5 +273,16 @@ class RecordPtpRequestMapper {
       records.add(RecordPtpFileDB(filePath));
     }
     return records;
+  }
+
+  List<RecordPtpTransactionDetailDB> _createTransactionDetailsDB(
+      {required List<Map<String, dynamic>> transactionDetails}) {
+    return transactionDetails
+        .map((e) => RecordPtpTransactionDetailDB(
+              ObjectId(),
+              transactionTypeDesc: e[transactionTypeDesc] as String?,
+              transactionAmount: e[transactionAmount] as double?,
+            ))
+        .toList();
   }
 }

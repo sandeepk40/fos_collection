@@ -5,6 +5,7 @@ import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/error/network_error_helper.dart";
 import "../../../../../core/utils/file_handler/file_handler.dart";
 import "../../../../common/services/domain/repository/common_service_repository.dart";
 import "../../../../disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
@@ -50,8 +51,7 @@ class PtpOutboundSyncEventImpl implements PtpOutboundSyncEvent {
         );
         return true;
       } else if (result is Fail) {
-        if (result.errorCode == NetworkConstants.error) {
-          // should be "error", not "interceptor error" or "ERROR"
+        if (NetworkErrorHelper.isErrorFromBackend(result.errorCode)) {
           await dbSource.updateSyncEvent(
             id: id,
             syncStatus: OutboundSyncEventDBConstants.failed,
@@ -73,7 +73,8 @@ class PtpOutboundSyncEventImpl implements PtpOutboundSyncEvent {
         case APIStatus.success:
           return Result.success(responseModel.data?.idempotenetId);
         case APIStatus.failure:
-          if (responseModel.status?.toLowerCase() == NetworkConstants.error) {
+          if (NetworkErrorHelper.isErrorFromBackendAndApigee(
+              responseModel.status)) {
             await commonServiceRepository.saveErrorApiDetailsIntoDB(
                 response: httpResponse.response,
                 page: ApiPageConstants.recordPtpPage);
@@ -98,7 +99,8 @@ class PtpOutboundSyncEventImpl implements PtpOutboundSyncEvent {
         case APIStatus.success:
           return Result.success(responseModel);
         case APIStatus.failure:
-          if (responseModel.status?.toLowerCase() == NetworkConstants.error) {
+          if (NetworkErrorHelper.isErrorFromBackendAndApigee(
+              responseModel.status)) {
             await commonServiceRepository.saveErrorApiDetailsIntoDB(
                 requestBody: requestBody,
                 response: httpResponse.response,

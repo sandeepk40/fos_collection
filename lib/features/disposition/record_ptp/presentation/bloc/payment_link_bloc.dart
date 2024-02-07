@@ -4,31 +4,31 @@ import "package:dls/assets/app_asset.dart";
 import "package:flutter/cupertino.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
-import "../../domain/entities/record_ptp_enums.dart";
 import "record_ptp_bloc.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
+
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../network/network_service.dart";
 import "../../data/datasource/remote/record_ptp_api.dart";
 import "../../data/model/record_ptp_response_model.dart";
-import "../../data/repository_impl/record_ptp_repository_impl.dart";
+import "../../data/repository_impl/record_ptp_repository_manager_impl.dart";
 import "../../domain/entities/record_ptp_entity.dart";
-import "../../domain/repositories/record_ptp_repository.dart";
+import "../../domain/repositories/record_ptp_repository_manager.dart";
 import "payment_link_event.dart";
 import "payment_link_state.dart";
 
 class PaymentLinkBloc extends Bloc<PaymentLinkEvent, PaymentLinkDataState> {
   RecordPtpEntity? ptpEntity;
-  late RecordPtpRepository recordPtpMomRepository;
+  late RecordPtpRepositoryManager recordPtpMomRepository;
   late SystemStatusManager systemStatusManager;
 
   PaymentLinkBloc({
-    RecordPtpRepository? recordPtpMomRepository,
+    RecordPtpRepositoryManager? recordPtpMomRepository,
     SystemStatusManager? systemStatusManager,
   }) : super(PaymentLinkDataState()) {
     this.recordPtpMomRepository = recordPtpMomRepository ??
-        RecordPtpMomRepositoryImpl(
+        RecordPtpRepositoryManagerImpl(
             networkInfo: NetworkConnectivityInfo(),
             recordPtpMomApi: RecordPtpApi(CollectionNetworkClient().dio));
     this.systemStatusManager = systemStatusManager ??
@@ -60,15 +60,14 @@ class PaymentLinkBloc extends Bloc<PaymentLinkEvent, PaymentLinkDataState> {
     on<PaymentLinkSubmitEvent>(_onCheckAllDeniedRestriction);
     on<PaymentLinkOverDueInfoTappedEvent>(_infoButtonClicked);
   }
+
   FutureOr<void> _onCheckAllDeniedRestriction(
       PaymentLinkSubmitEvent event, Emitter<PaymentLinkDataState> emit) async {
     await systemStatusManager.requestAllRestrictions();
     final deniedRestrictions =
         systemStatusManager.permanentlyDeniedMandatoryRestrictions();
     if (deniedRestrictions.isNotEmpty) {
-      emit(state.copyWith(
-          restriction: deniedRestrictions,
-          key: UniqueKey()));
+      emit(state.copyWith(restriction: deniedRestrictions, key: UniqueKey()));
     } else {
       await _submitButtonClicked(event, emit);
     }

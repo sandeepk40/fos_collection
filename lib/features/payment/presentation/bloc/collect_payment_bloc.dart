@@ -9,6 +9,7 @@ import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:meta/meta.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
+
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/entity/contact_number_entity.dart";
@@ -20,18 +21,18 @@ import "../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../common/user/domain/repository/user_info_repository.dart";
 import "../../../disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "../../../disposition/record_ptp/data/model/record_ptp_response_model.dart";
-import "../../../disposition/record_ptp/data/repository_impl/record_ptp_repository_impl.dart";
+import "../../../disposition/record_ptp/data/repository_impl/record_ptp_repository_manager_impl.dart";
 import "../../../disposition/record_ptp/domain/entities/record_ptp_entity.dart";
 import "../../../disposition/record_ptp/domain/entities/record_ptp_enums.dart";
-import "../../../disposition/record_ptp/domain/repositories/record_ptp_repository.dart";
+import "../../../disposition/record_ptp/domain/repositories/record_ptp_repository_manager.dart";
 import "../../data/datasource/remote/collect_payment_api.dart";
 import "../../data/model/collect_payment_res_model.dart";
-import "../../data/repository_impl/payment_repository_impl.dart";
+import "../../data/repository_impl/payment_repository_manager_impl.dart";
 import "../../domain/entities/collect_payment_entity.dart";
 import "../../domain/entities/collect_payment_enum.dart";
 import "../../domain/entities/denomination_entity.dart";
 import "../../domain/entities/transaction_type_entity.dart";
-import "../../domain/repositories/payment_repository.dart";
+import "../../domain/repositories/payment_repository_manager.dart";
 
 part "collect_payment_event.dart";
 
@@ -40,15 +41,15 @@ part "collect_payment_state.dart";
 class CollectPaymentBloc
     extends Bloc<CollectPaymentEvent, CollectPaymentDataState> {
   late CollectionPaymentEntity paymentEntity;
-  late RecordPtpRepository recordPtpMomRepository;
-  late PaymentRepository paymentRepository;
+  late RecordPtpRepositoryManager recordPtpMomRepository;
+  late PaymentRepositoryManager paymentRepository;
   bool isValidIfsc = false;
   late SystemStatusManager systemStatusManager;
   late UserInfoRepository userInfoRepository;
 
   CollectPaymentBloc(
-      {RecordPtpRepository? recordPtpMomRepository,
-      PaymentRepository? paymentRepository,
+      {RecordPtpRepositoryManager? recordPtpMomRepository,
+      PaymentRepositoryManager? paymentRepository,
       UserInfoRepository? userInfoRepo,
       SystemStatusManager? systemStatusManager})
       : super(CollectPaymentDataState()) {
@@ -61,13 +62,13 @@ class CollectPaymentBloc
     on<FailurePaymentEvent>(_failurePayment);
     on<PaymentOverDueInfoTappedEvent>(_infoButtonClicked);
     this.paymentRepository = paymentRepository ??
-        PaymentRepositoryImpl(
+        PaymentRepositoryManagerImpl(
           networkInfo: NetworkConnectivityInfo(),
           paymentApi: CollectPaymentApi(CollectionNetworkClient().dio),
         );
 
     this.recordPtpMomRepository = recordPtpMomRepository ??
-        RecordPtpMomRepositoryImpl(
+        RecordPtpRepositoryManagerImpl(
           networkInfo: NetworkConnectivityInfo(),
           recordPtpMomApi: RecordPtpApi(CollectionNetworkClient().dio),
         );
@@ -173,11 +174,7 @@ class CollectPaymentBloc
   }
 
   FutureOr<void> callRecordMom(Emitter<CollectPaymentDataState> emit) async {
-    emit(state.copyWith(
-        key: UniqueKey(),
-        showLoader: true,
-        succesAlert: false,
-        showMessage: ""));
+    emit(state.copyWith(key: UniqueKey(), showLoader: true, showMessage: ""));
     paymentEntity.recordPtpEntity.transactionType =
         paymentEntity.transactionList;
     final Result result = await recordPtpMomRepository.recordPtpMom(
@@ -200,11 +197,7 @@ class CollectPaymentBloc
   }
 
   FutureOr<void> callSubmitApi(Emitter<CollectPaymentDataState> emit) async {
-    emit(state.copyWith(
-        key: UniqueKey(),
-        showLoader: true,
-        succesAlert: false,
-        showMessage: ""));
+    emit(state.copyWith(key: UniqueKey(), showLoader: true, showMessage: ""));
     final Result result =
         await paymentRepository.submitCollectPayment(paymentEntity);
     if (result is Success<CollectPaymentResponseModel>) {
@@ -216,7 +209,8 @@ class CollectPaymentBloc
 
   FutureOr<void> handleCollectPaymentFailure(
       Emitter<CollectPaymentDataState> emit, String errorMessage) async {
-    emit(state.copyWith(key: UniqueKey(), showMessage: errorMessage));
+    emit(state.copyWith(
+        key: UniqueKey(), succesAlert: false, showMessage: errorMessage));
   }
 
   FutureOr<void> handleCollectPaymentSuccess(

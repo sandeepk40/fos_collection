@@ -26,7 +26,9 @@ class OutboundSyncManagerImpl implements OutboundSyncManager {
     if (pendingSyncEvents.isNotEmpty) {
       sendInfo?.call(OutboundSyncStatus.started);
     }
-    await getMediaFilesFromDb(pendingSyncEvents);
+    if (await getMediaFilesFromDb(pendingSyncEvents) == false) {
+      return false;
+    }
     // start iteration to get event id
     var awaitCount = 5;
     List<Future<void>> awaitList = [];
@@ -60,21 +62,30 @@ class OutboundSyncManagerImpl implements OutboundSyncManager {
   Future<bool> getMediaFilesFromDb(
       List<OutboundSyncEventDB> pendingSyncEvents) async {
     var awaitCount = 5;
-    List<Future<void>> awaitList = [];
+    List<Future<bool>> awaitList = [];
+    bool anyFailure = false;
     for (var index = 0; index < pendingSyncEvents.length; index++) {
       var syncEvent = pendingSyncEvents[index];
-      Future<void> value = mediaUploadOutboundSyncEvent.execute(
+      Future<bool> value = mediaUploadOutboundSyncEvent.execute(
           id: syncEvent.id, recordType: syncEvent.recordType);
       awaitList.add(value);
       if (awaitList.length == awaitCount ||
           (index + 1) == pendingSyncEvents.length) {
-        await Future.wait(awaitList);
+        await Future.wait(awaitList).then((values) {
+          if (values.any((e) => e == false)) {
+            anyFailure = true;
+          }
+        });
         awaitList = [];
         if ((index + 1) == pendingSyncEvents.length) {
-          return true;
+          if (anyFailure) {
+            return false;
+          } else {
+            return true;
+          }
         }
       }
     }
-    return false;
+    return true;
   }
 }

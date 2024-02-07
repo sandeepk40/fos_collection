@@ -1,7 +1,7 @@
 import "package:dio/dio.dart";
 import "package:retrofit/retrofit.dart";
 import "../../model/lat_long_response_model.dart";
-part "../../../../../common/latlong/data/datasource/remote/lat_long_api.g.dart";
+part "lat_long_api.g.dart";
 
 @RestApi()
 abstract class LatLongApi {

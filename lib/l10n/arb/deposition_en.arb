@@ -113,20 +113,16 @@
   "confirmAccountNumberText":"Confirm account number",
   "chequeDateText":"Cheque date",
   "ddDateText":"DD date",
-  "paymentReceiptGeneratedAndMOMRecordedSuccessfully":"Payment receipt generated and MOM recorded successfully",
   "cashText":"Cash",
   "ddText":"DD",
   "chequeText":"Cheque",
   "receiptsWithErrorText":"Receipts with error",
   "reportedOnText":"Reported on",
-  "sampel": "Un Batched Screen"
   "rejectedPISErrorTitle":"Please resolve rejected receipts to proceed",
   "rejectedPISErrorMessage": "Fresh deposition is not allowed until you rectify the rejected Pay-in slips.",
   "rectifyNow": "Rectify Now",
-  "pleaseComeOnlineMsg":"Please come online to perform deposition."
-  "paymentReceiptGeneratedAndMOMRecordedSuccessfully":"Payment receipt generated and MOM recorded successfully",
   "reportErrorOnReceipt":"Report error on receipt",
-  "infoMsgForErrorOnReceipt":"Please note that for any receipts marked as error today, you have time until tomorrow to remove the error mark against that receipt and include it for deposition."
+  "infoMsgForErrorOnReceipt":"Please note that for any receipts marked as error today, you have time until tomorrow to remove the error mark against that receipt and include it for deposition.",
   "pleaseComeOnlineMsg":"Please come online to perform deposition.",
   "paymentReceiptGeneratedAndMOMRecordedSuccessfully":"Payment receipt generated and MOM recorded successfully",
   "ptpMomHistory":"PTP/MOM history",
@@ -134,5 +130,6 @@
   "ptpHistory":"PTP history",
   "allMom":"All MOM",
   "disposition":"Disposition",
-  "ref":"REF#"
+  "ref":"REF#",
+  "twoPayInSlipsGeneratedSuccessfullyText": "2 pay-in slips generated successfully"
 }

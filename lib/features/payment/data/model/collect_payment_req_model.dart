@@ -200,6 +200,9 @@ class CollectPaymentRequestMapper {
     if (dbModel.bankName != null) {
       collectPaymentMap[bankNameKey] = dbModel.bankName;
     }
+    if (dbModel.branchId != null) {
+      collectPaymentMap[branchIdKey] = dbModel.branchId;
+    }
     if (dbModel.branchName != null) {
       collectPaymentMap[branchNameKey] = dbModel.branchName;
     }
@@ -264,6 +267,7 @@ class CollectPaymentRequestMapper {
       chequeDate: collectPaymentMap[chequeDateKey] as String?,
       ifscCode: collectPaymentMap[ifscCodeKey] as String?,
       bankName: collectPaymentMap[bankNameKey] as String?,
+      branchId: collectPaymentMap[branchIdKey] as String?,
       branchName: collectPaymentMap[branchNameKey] as String?,
       ddNumber: collectPaymentMap[ddNumberKey] as String?,
       ddDate: collectPaymentMap[ddDateKey] as String?,

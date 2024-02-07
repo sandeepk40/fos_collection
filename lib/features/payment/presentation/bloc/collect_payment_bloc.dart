@@ -121,7 +121,7 @@ class CollectPaymentBloc
     emit(state.copyWith(
         key: UniqueKey(),
         showLoader: false,
-        showMessage: event.errorMessage,
+        showMessage: "",
         succesAlert: false));
   }
 
@@ -208,8 +208,7 @@ class CollectPaymentBloc
 
   FutureOr<void> handleCollectPaymentFailure(
       Emitter<CollectPaymentDataState> emit, String errorMessage) async {
-    emit(state.copyWith(
-        key: UniqueKey(), succesAlert: false, showMessage: errorMessage));
+    emit(state.copyWith(key: UniqueKey(), succesAlert: false, showMessage: ""));
   }
 
   FutureOr<void> handleCollectPaymentSuccess(

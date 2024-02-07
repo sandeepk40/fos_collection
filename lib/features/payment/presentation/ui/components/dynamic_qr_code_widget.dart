@@ -76,12 +76,17 @@ class DynamicQrCodeWidget extends StatelessWidget {
                       },
                       onLoadStop: (controller, url) async {
                         String urlString = url.toString();
-                        if (urlString.contains(
-                            CollectionAppConfig.sucessPayemntDynamicQRUrl)) {
+                        if (urlString.contains(CollectionAppConfig
+                                .sucessPayemntDynamicQRUrl) ||
+                            urlString.contains(
+                                CollectionAppConfig.successDynamicQRUrl)) {
                           Navigator.of(context).pop();
                           onSuccessPayment("");
-                        } else if (urlString.contains(
-                            CollectionAppConfig.failurePayemntDynamicQRUrl)) {
+                        } else if (urlString.contains(CollectionAppConfig
+                                .failurePayemntDynamicQRUrl) ||
+                            urlString.contains(
+                                CollectionAppConfig.failureDynamicQRUrl)) {
+                          Navigator.of(context).pop();
                           onFailurePayment("");
                         }
                       },

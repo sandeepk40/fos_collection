@@ -101,7 +101,9 @@ class CollectPaymentRequestMapper {
       (element) {
         Map<String, dynamic> transactionDetail = {
           transactionTypeCodeKey: CommonUtils.getTransactionCode(
-              type: element.name ?? "",
+              type: element.name == kInsurance
+                  ? element.insurance ?? ""
+                  : element.name,
               accountType: paymentEntity
                       .recordPtpEntity.allocatedAccountEntity?.accountType ??
                   ""),

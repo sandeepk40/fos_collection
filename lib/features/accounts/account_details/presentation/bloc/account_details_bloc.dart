@@ -540,6 +540,6 @@ class AccountDetailsBloc
         debugPrint(e.toString());
       }
     }
-    super.close();
+   return super.close();
   }
 }

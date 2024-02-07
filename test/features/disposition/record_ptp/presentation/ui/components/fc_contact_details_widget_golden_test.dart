@@ -7,6 +7,8 @@ import "package:fos_collection/features/common/components/contact_numbers_widget
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/fc_contact_details_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
+import "../../../../../common/testable_widget_wrapper.dart";
+
 void main() {
   var builder;
 
@@ -41,11 +43,9 @@ void main() {
           "Contact Details without valid number",
           buildContactDetailsWidget(true, false),
         );
-      await tester.pumpWidgetBuilder(builder.build(),
-          wrapper: materialAppWrapper(
-            theme: AppTheme.lightTheme,
-          ));
       // await Future.delayed(const Duration(seconds: 1));
+      await tester.pumpWidgetBuilder(builder.build(),
+          wrapper: collectionMaterialWidgetWrapper());
       await screenMatchesGolden(tester, "contact_details_widget_golden_test");
     },
   );

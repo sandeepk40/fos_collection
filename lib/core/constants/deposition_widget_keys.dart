@@ -11,6 +11,10 @@ class ViewPayInSlipWidgetKeys {
   static final listview = Key("listview");
 }
 
+class CancelPayInSlipWidgetKeys {
+  static final loadingIndicator = Key("loading_indicator");
+}
+
 class BankBranchDepositionWidgetKeys {
   static final backButton = Key("back_button");
   static final ackSlip = Key("ack_slip");

@@ -12,18 +12,6 @@ class RollRateEntity with EquatableMixin {
       required this.ageing,
       required this.percentage});
 
-  RollRateEntity copyWith(
-      {String? parameter,
-      int? noOfContracts,
-      String? ageing,
-      double? percentage}) {
-    return RollRateEntity(
-        parameter: parameter ?? this.parameter,
-        noOfContracts: noOfContracts ?? this.noOfContracts,
-        ageing: ageing ?? this.ageing,
-        percentage: percentage ?? this.percentage);
-  }
-
   @override
   List<Object?> get props => [parameter, noOfContracts, ageing, percentage];
 }

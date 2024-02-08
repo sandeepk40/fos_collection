@@ -1,5 +1,3 @@
-import "dart:ffi";
-
 import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
 
@@ -22,6 +20,7 @@ class ViewPayInSlipEntity with EquatableMixin {
     this.pisUpdatedDate,
     this.placeOfDeposit,
     this.reason,
+    this.isSelected = false,
   });
 
   final String payInSlipNo;
@@ -33,6 +32,7 @@ class ViewPayInSlipEntity with EquatableMixin {
   final String? pisUpdatedDate;
   final String? placeOfDeposit;
   final String? reason;
+  bool isSelected;
 
   @override
   // TODO: implement props
@@ -44,5 +44,6 @@ class ViewPayInSlipEntity with EquatableMixin {
         pisUpdatedDate,
         placeOfDeposit,
         reason,
+        isSelected
       ];
 }

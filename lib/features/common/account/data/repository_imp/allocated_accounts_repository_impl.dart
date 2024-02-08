@@ -83,6 +83,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
           await _allocatedAccountApi.fetchAllocatedAccounts(
               pageNumber: accountListingReqModel?.pageNumber,
               pageSize: accountListingReqModel?.pageSize,
+              calendarDate: accountListingReqModel?.calendarDate,
               collectionStatus: valueCollectionStatus,
               ageing: valueAgeing,
               rollRate: valueRollRate,
@@ -244,6 +245,9 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             totalOutstanding: account.totalOutstanding,
             accountType: account.accountType,
             isIndividual: account.isIndividual,
+            isFollowup: account.isFollowup,
+            isPTP: account.isPTP,
+            isCycleDue: account.isCycleDue,
             entityName: account.entityName,
             clusterId: account.clusterId,
             contactNumberList: account.contactNumberList

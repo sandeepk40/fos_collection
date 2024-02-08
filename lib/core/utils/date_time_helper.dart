@@ -16,6 +16,14 @@ class DateTimeHelper {
     return formattedDate;
   }
 
+  static String getSelectedDateCalendar(DateTime datetime) {
+    return DateFormat('dd MMM').format(datetime);
+  }
+
+  static String changeDateFormatCalendarDate(DateTime datetime) {
+    return DateFormat(DateFormater.yyyyMMdd).format(datetime);;
+  }
+
   static String changeDateFormatAllocatedAccount(String inputDate) {
     final inputFormat = DateFormat("ddMMyyyy");
     final outputFormat = DateFormat("dd MMM yyyy");

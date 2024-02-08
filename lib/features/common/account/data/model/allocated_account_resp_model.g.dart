@@ -83,6 +83,9 @@ AllocatedAccountModel _$AllocatedAccountModelFromJson(
       aic: (json['aic'] as num?)?.toDouble() ?? 0.0,
       entityName: json['entityName'] as String? ?? '',
       isIndividual: json['isIndivdual'] as bool? ?? true,
+      isFollowup: json['isFollowup'] as bool? ?? false,
+      isPTP: json['isPTP'] as bool? ?? false,
+      isCycleDue: json['isCycleDue'] as bool? ?? false,
       clusterId: json['clusterId'] as String? ?? '',
       contactNumberList: (json['contactNumber'] as List<dynamic>?)
               ?.map((e) =>
@@ -121,6 +124,9 @@ Map<String, dynamic> _$AllocatedAccountModelToJson(
       'disposalLossDate': instance.disposalLossDate,
       'isAllocatedUser': instance.allocatedUser,
       'isIndivdual': instance.isIndividual,
+      'isFollowup': instance.isFollowup,
+      'isPTP': instance.isPTP,
+      'isCycleDue': instance.isCycleDue,
       'entityName': instance.entityName,
       'clusterId': instance.clusterId,
       'contactNumber': instance.contactNumberList,

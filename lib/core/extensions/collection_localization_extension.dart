@@ -8,11 +8,14 @@ extension AllocatedAccountLocalizationsExtension on BuildContext {
   AllocatedAccountLocalizations get allocatedAccountLocalization =>
       AllocatedAccountLocalizations.of(this);
 }
+
 extension CollectionCommonLocalizationsExtension on BuildContext {
   CollectionCommonLocalizations get collectionCommonLocalization =>
       CollectionCommonLocalizations.of(this);
 }
+
 extension DispositionAndDepositionLocalizationsExtension on BuildContext {
-  DispositionAndDepositionLocalizations get dispositionAndDepositionLocalization =>
-      DispositionAndDepositionLocalizations.of(this);
+  DispositionAndDepositionLocalizations
+      get dispositionAndDepositionLocalization =>
+          DispositionAndDepositionLocalizations.of(this);
 }

@@ -132,6 +132,8 @@ class _RecordPtpViewState extends State<RecordPtpView> {
               key: GlobalKey(),
               popList: [
                 context.dispositionAndDepositionLocalization.viewPtpMomHistory,
+                context.dispositionAndDepositionLocalization.addContactNumber,
+                context.dispositionAndDepositionLocalization.addAddress,
                 context.collectionCommonLocalization.helpdeskText,
               ],
               onItemSelected: (onItemSelected) {
@@ -154,7 +156,7 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                       }));
                       break;
                     }
-                  case 1:
+                  case 3:
                     {
                       collectionGlobalNavigatorKey.currentState
                           ?.push(MaterialPageRoute(builder: (context) {

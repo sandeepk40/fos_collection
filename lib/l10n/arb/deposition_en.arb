@@ -131,5 +131,12 @@
   "allMom":"All MOM",
   "disposition":"Disposition",
   "ref":"REF#",
-  "twoPayInSlipsGeneratedSuccessfullyText": "2 pay-in slips generated successfully"
+  "twoPayInSlipsGeneratedSuccessfullyText": "2 pay-in slips generated successfully",
+  "cancelPayInSlipsText": "Cancel Pay-In Slips",
+  "cancelPayInSlipText": "Cancel Pay-In Slip(s)",
+  "selectAllText":  "Select All",
+  "yesCancel":  "Yes, Cancel",
+  "cancelPisConfirmationText":  "Are you sure you want to cancel pay-in slip(s)?",
+  "addContactNumber": "Add Contact Number",
+  "addAddress": "Add Address"
 }

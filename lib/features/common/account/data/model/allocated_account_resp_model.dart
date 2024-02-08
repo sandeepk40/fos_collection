@@ -133,6 +133,15 @@ class AllocatedAccountModel {
   @JsonKey(name: "isIndivdual", defaultValue: true)
   final bool? isIndividual;
 
+  @JsonKey(name: "isFollowup", defaultValue: false)
+  final bool? isFollowup;
+
+  @JsonKey(name: "isPTP", defaultValue: false)
+  final bool? isPTP;
+
+  @JsonKey(name: "isCycleDue", defaultValue: false)
+  final bool? isCycleDue;
+
   @JsonKey(name: "entityName", defaultValue: "")
   final String? entityName;
 
@@ -171,6 +180,9 @@ class AllocatedAccountModel {
       this.aic,
       this.entityName,
       this.isIndividual,
+      this.isFollowup,
+      this.isPTP,
+      this.isCycleDue,
       this.clusterId,
       this.contactNumberList});
 

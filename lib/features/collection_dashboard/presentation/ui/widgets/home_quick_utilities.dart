@@ -32,6 +32,7 @@ class QuickUtilitiesHeader extends StatelessWidget {
 
 class QuickUtilitiesDetails extends StatelessWidget {
   QuickUtilitiesDetails({super.key, required this.onPressedTile});
+
   final Function onPressedTile;
   List<QuickUtilitiesModel> list = [];
 
@@ -39,7 +40,8 @@ class QuickUtilitiesDetails extends StatelessWidget {
   Widget build(BuildContext context) {
     _getQuickUtilitiesList(context);
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: Constants.kPadding10, vertical: Constants.kPadding10),
+      padding: const EdgeInsets.symmetric(
+          horizontal: Constants.kPadding10, vertical: Constants.kPadding10),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(Constants.kSize10),
@@ -81,11 +83,13 @@ class QuickUtilitiesDetails extends StatelessWidget {
         QuickUtilitiesModel(
             title: context.collectionCommonLocalization.myListOfAccountsText,
             imageName: kAccountList),
-        QuickUtilitiesModel(title: context.collectionCommonLocalization.rollRate, imageName: kRollRate),
-        // QuickUtilitiesModel(
-        //     title: context.collectionCommonLocalization.myCalenderText,
-        //     imageName: "calender",
-        //     badgeCount: "5"),
+        QuickUtilitiesModel(
+            title: context.collectionCommonLocalization.rollRate,
+            imageName: kRollRate),
+        QuickUtilitiesModel(
+          title: context.collectionCommonLocalization.myCalenderText,
+          imageName: "calender",
+        ),
       ];
     }
   }
@@ -99,6 +103,7 @@ class ImageTextWithColumnWidget extends StatelessWidget {
       required this.imageName,
       required this.title,
       this.badgeCount});
+
   final double imageWidth, imageHeight;
   final String imageName;
   final String title;
@@ -110,7 +115,8 @@ class ImageTextWithColumnWidget extends StatelessWidget {
     switch (imageName) {
       case kAccountList:
         {
-          icon = Icon(color: AppColors.primaryDarkBlack, FOSIcons.outline_view_list);
+          icon = Icon(
+              color: AppColors.primaryDarkBlack, FOSIcons.outline_view_list);
           break;
         }
       case kRollRate:

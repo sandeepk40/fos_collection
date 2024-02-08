@@ -1,5 +1,7 @@
 import "package:collection/collection.dart";
+import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
+import "package:network/utils/connectivity_info.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../network/network_service.dart";
 import "../../domain/entities/roll_rate_entity.dart";
@@ -9,8 +11,10 @@ import "../model/roll_rate_response_model.dart";
 
 class RollRateRepositoryImpl extends RollRateRepository {
   late final RollRateApi _rollRateApi;
+  final NetworkConnectivityInfo networkInfo;
 
   RollRateRepositoryImpl({
+    required this.networkInfo,
     RollRateApi? rollRateApi,
   }) {
     _rollRateApi = rollRateApi ??
@@ -21,6 +25,9 @@ class RollRateRepositoryImpl extends RollRateRepository {
 
   @override
   Future<Result<Map<String, List<RollRateEntity>?>>> fetchRollRateData() async {
+    if (await networkInfo.isInternetAvailable() == false) {
+      return Result.failure(ErrorResponse("", [noInternetConnection]));
+    }
     try {
       RollRateResponseModel response = await _rollRateApi.getRollRateDetails();
       switch (checkResponseStatus(response.status.toLowerCase())) {

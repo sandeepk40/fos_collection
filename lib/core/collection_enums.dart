@@ -43,11 +43,30 @@ enum PTPMoMFields {
   none
 }
 
-enum DepositionChipFilterType { cash, dD, cheque,receiptsWithError}
+enum DepositionChipFilterType { cash, dD, cheque, receiptsWithError }
 
-enum DispositionHistoryFilterType { ptpHistory, allMom}
+enum DispositionHistoryFilterType { ptpHistory, allMom }
 
-enum DispositionHistoryActionCodes { PTP, PTP_WALKIN_BR}
+enum DispositionHistoryActionCodes { PTP, PTP_WALKIN_BR }
+
+enum CalendarEventType {
+  highRisk,
+  mediumRisk,
+  lowRisk,
+  noRisk,
+}
+
+enum CalendarWeekDay {
+  monday,
+  tuesday,
+  wednesday,
+  thursday,
+  friday,
+  saturday,
+  sunday
+}
+
+enum CalendarNudgeType { highActivity, lowActivity, none }
 
 enum ViewPayInSlipType {
   all,

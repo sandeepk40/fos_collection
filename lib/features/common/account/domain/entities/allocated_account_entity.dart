@@ -46,6 +46,9 @@ class AllocatedAccountEntity with EquatableMixin {
       this.totalOutstanding,
       this.accountType,
       this.isIndividual,
+      this.isFollowup,
+      this.isPTP,
+      this.isCycleDue,
       this.entityName,
       this.assetClassificationNPA,
       this.superVisorVisitStatus,
@@ -87,6 +90,9 @@ class AllocatedAccountEntity with EquatableMixin {
   final bool? thirtyPlusSixtyOnBooks;
   final String? accountType;
   final bool? isIndividual;
+  final bool? isFollowup;
+  final bool? isPTP;
+  final bool? isCycleDue;
   final String? entityName;
   final String? superVisorVisitStatus;
 
@@ -124,6 +130,9 @@ class AllocatedAccountEntity with EquatableMixin {
       bool? thirtyPlusSixtyOnBooks,
       String? accountType,
       bool? isIndividual,
+      bool? isFollowup,
+      bool? isPTP,
+      bool? isCycleDue,
       String? entityName,
       String? superVisorVisitStatus,
       bool? isCustomerVehicleTracebleStatus,
@@ -165,6 +174,9 @@ class AllocatedAccountEntity with EquatableMixin {
         accountType: accountType ?? this.accountType,
         entityName: entityName ?? this.entityName,
         isIndividual: isIndividual ?? this.isIndividual,
+        isFollowup: isFollowup ?? this.isFollowup,
+        isPTP: isPTP ?? this.isPTP,
+        isCycleDue: isCycleDue ?? this.isCycleDue,
         superVisorVisitStatus:
             superVisorVisitStatus ?? this.superVisorVisitStatus,
         thirtyPlusSixtyOnBooks:
@@ -202,5 +214,8 @@ class AllocatedAccountEntity with EquatableMixin {
         superVisorVisitStatus,
         totalOverdue,
         addressEntity,
+        isFollowup,
+        isPTP,
+        isCycleDue
       ];
 }

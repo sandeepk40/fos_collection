@@ -53,6 +53,9 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
                   ? [
                       context.dispositionAndDepositionLocalization
                           .viewPtpMomHistory,
+                      context.dispositionAndDepositionLocalization
+                          .addContactNumber,
+                      context.dispositionAndDepositionLocalization.addAddress,
                       context.collectionCommonLocalization.helpdeskText
                     ]
                   : [context.collectionCommonLocalization.helpdeskText],
@@ -76,7 +79,7 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
                             }));
                     }
                     break;
-                  case 1:
+                  case 3:
                     collectionGlobalNavigatorKey.currentState
                         ?.push(MaterialPageRoute(builder: (context) {
                       return RaiseATicketScreen();

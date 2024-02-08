@@ -13,6 +13,7 @@ import "package:fos_collection/features/disposition/history/presentation/ui/disp
 import "package:mocktail/mocktail.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
+import "package:realm/realm.dart";
 
 import "../../../common/testable_widget_wrapper.dart";
 
@@ -153,5 +154,9 @@ class MockDispositionHistoryActions extends Mock
   @override
   void onTapSearchHpa(BuildContext context, {String hpaNumber = ""}) {}
 }
+
+class MockRealm extends Mock implements Realm {}
+
+class MockRealmResults<T> extends Mock implements RealmResults<T> {}
 
 class MockDio extends Mock implements Dio {}

@@ -397,6 +397,72 @@ abstract class CollectionCommonLocalizations {
   /// **'Uploading...'**
   String get uploading;
 
+  /// No description provided for @myCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'My Calendar'**
+  String get myCalendar;
+
+  /// No description provided for @day.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get day;
+
+  /// No description provided for @week.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get week;
+
+  /// No description provided for @lowActivityToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Low activity today'**
+  String get lowActivityToday;
+
+  /// No description provided for @highActivityToday.
+  ///
+  /// In en, this message translates to:
+  /// **'High activity today'**
+  String get highActivityToday;
+
+  /// No description provided for @mediumActivityToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium activity today'**
+  String get mediumActivityToday;
+
+  /// No description provided for @all.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get all;
+
+  /// No description provided for @ptp.
+  ///
+  /// In en, this message translates to:
+  /// **'PTP'**
+  String get ptp;
+
+  /// No description provided for @cycleDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle Due'**
+  String get cycleDue;
+
+  /// No description provided for @followUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow up'**
+  String get followUp;
+
+  /// No description provided for @total.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get total;
+
   /// No description provided for @performance.
   ///
   /// In en, this message translates to:

@@ -482,10 +482,3 @@ const String kFilterAll = "All";
 const String kAccountList = "accountList";
 const String kRollRate = "rollRate";
 const String kCalender = "calender";
-
-const String kAgeing1FF = "Ageing_1FF";
-const String kAgeing2FF = "Ageing_2FF";
-const String kAgeing3FF = "Ageing_3FF";
-const String kAgeing4to12FF = "Ageing_4-12FF";
-const String kUnpaidLastAndCurrent = "Last + Current Month Unpaid";
-const String kStage3Contracts = "Stage 3 contracts";

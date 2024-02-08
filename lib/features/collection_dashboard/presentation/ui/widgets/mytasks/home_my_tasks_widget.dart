@@ -20,7 +20,10 @@ class HomeMyTasksWidget extends StatelessWidget {
   final List<MyTaskEntity> myTasksEntityList;
   final Function(MyTaskType) onItemSelected;
 
-  HomeMyTasksWidget({super.key, required this.myTasksEntityList, required this.onItemSelected});
+  HomeMyTasksWidget(
+      {super.key,
+      required this.myTasksEntityList,
+      required this.onItemSelected});
 
   @override
   Widget build(BuildContext context) {
@@ -42,19 +45,18 @@ class HomeMyTasksWidget extends StatelessWidget {
                 scrollDirection: Axis.horizontal,
                 itemCount: myTasksEntityList.length,
                 itemBuilder: (context, index) {
-                  return InkWell(
-                    child: HomeMyTasksItem(
-                      title:_formatValue(myTasksEntityList[index]),
-                      // "${FosNumberFormatter.compactCurrency(myTasksEntityList[index].value, symbol: "${myTasksEntityList[index].unit}")}",
-                      subTitle:
-                      mapToSubTitle(context, myTasksEntityList[index].type),
-                      constraints: constraints,
-                      tileColor: context
-                          .getColor(AppColor.primary_light_red1)
-                          .withOpacity(_getColorOpacity(index)),
-                    ),
-                    onTap: (){
-                      onItemSelected(myTasksEntityList[index].type);
+                  return HomeMyTasksItem(
+                    title: _formatValue(myTasksEntityList[index]),
+                    // "${FosNumberFormatter.compactCurrency(myTasksEntityList[index].value, symbol: "${myTasksEntityList[index].unit}")}",
+                    subTitle:
+                        mapToSubTitle(context, myTasksEntityList[index].type),
+                    constraints: constraints,
+                    myTaskType: myTasksEntityList[index].type,
+                    tileColor: context
+                        .getColor(AppColor.primary_light_red1)
+                        .withOpacity(_getColorOpacity(index)),
+                    onItemSelected: (taskType) {
+                      onItemSelected(taskType);
                     },
                   );
                 },

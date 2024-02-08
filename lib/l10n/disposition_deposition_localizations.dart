@@ -877,6 +877,108 @@ abstract class DispositionAndDepositionLocalizations {
   /// **'Disposition'**
   String get disposition;
 
+  /// No description provided for @ptpMomDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'PTP/MOM detail'**
+  String get ptpMomDetail;
+
+  /// No description provided for @hpa.
+  ///
+  /// In en, this message translates to:
+  /// **'HPA'**
+  String get hpa;
+
+  /// No description provided for @personContacted.
+  ///
+  /// In en, this message translates to:
+  /// **'Person contacted'**
+  String get personContacted;
+
+  /// No description provided for @subDispositionHistoryDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Sub-disposition '**
+  String get subDispositionHistoryDetails;
+
+  /// No description provided for @comments.
+  ///
+  /// In en, this message translates to:
+  /// **'Comments'**
+  String get comments;
+
+  /// No description provided for @deathCertificate.
+  ///
+  /// In en, this message translates to:
+  /// **'Death Certificate'**
+  String get deathCertificate;
+
+  /// No description provided for @ptpAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'PTP Amount'**
+  String get ptpAmount;
+
+  /// No description provided for @ptpTime.
+  ///
+  /// In en, this message translates to:
+  /// **'PTP Time'**
+  String get ptpTime;
+
+  /// No description provided for @insuranceImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance Image'**
+  String get insuranceImage;
+
+  /// No description provided for @firImage.
+  ///
+  /// In en, this message translates to:
+  /// **'FIR Image'**
+  String get firImage;
+
+  /// No description provided for @numberContacted.
+  ///
+  /// In en, this message translates to:
+  /// **'Number contacted'**
+  String get numberContacted;
+
+  /// No description provided for @ptpDate.
+  ///
+  /// In en, this message translates to:
+  /// **'PTP Date'**
+  String get ptpDate;
+
+  /// No description provided for @yes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get yes;
+
+  /// No description provided for @no.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get no;
+
+  /// No description provided for @na.
+  ///
+  /// In en, this message translates to:
+  /// **'NA'**
+  String get na;
+
+  /// No description provided for @addressVisited.
+  ///
+  /// In en, this message translates to:
+  /// **'Address visited'**
+  String get addressVisited;
+
+  /// No description provided for @requestForSupervisorVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Request for supervisor visit'**
+  String get requestForSupervisorVisit;
+
   /// No description provided for @ref.
   ///
   /// In en, this message translates to:

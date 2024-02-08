@@ -24,6 +24,18 @@ enum AccAccordionType {
   bureauHistory
 }
 
+enum PTPMoMHistoryFields {
+  ptpAmount,
+  followUpDate,
+  contactNumber,
+  contactAddress,
+  comments,
+  deathCertificate,
+  isVehicleSeen,
+  fir,
+  none
+}
+
 enum PTPMoMFields {
   amount,
   ptpDate,
@@ -44,6 +56,14 @@ enum PTPMoMFields {
 }
 
 enum DepositionChipFilterType { cash, dD, cheque, receiptsWithError }
+
+enum PtpMomHistoryAttachmentTypes {
+  deathCertificate,
+  fir,
+  vehicleDocument,
+  insuranceClaim,
+  imageProof
+}
 
 enum DispositionHistoryFilterType { ptpHistory, allMom }
 
@@ -67,6 +87,8 @@ enum CalendarWeekDay {
 }
 
 enum CalendarNudgeType { highActivity, lowActivity, none }
+
+enum FileType { pdf, image }
 
 enum ViewPayInSlipType {
   all,

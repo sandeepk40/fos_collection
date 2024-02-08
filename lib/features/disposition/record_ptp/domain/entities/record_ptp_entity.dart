@@ -72,6 +72,7 @@ class RecordPtpEntity with EquatableMixin {
     this.superVisorVisitStatus,
     this.customerTraceableStatusTypes,
   });
+
   AllocatedAccountEntity? allocatedAccountEntity;
   List<String> modeOfContact;
   String? selectModeOfContact;
@@ -128,6 +129,7 @@ class RecordPtpEntity with EquatableMixin {
   String? userId;
   SuperVisorVisitStatusTypes? superVisorVisitStatus;
   CustomerTraceableStatusTypes? customerTraceableStatusTypes;
+
   @override
   List<Object?> get props => [
         modeOfContact,

@@ -42,11 +42,11 @@ import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../data/datasource/remote/record_ptp_api.dart";
 import "../../data/model/record_ptp_response_model.dart";
-import "../../data/repository_impl/record_ptp_repository_impl.dart";
+import "../../data/repository_impl/record_ptp_repository_manager_impl.dart";
 import "../../domain/entities/record_ptp_entity.dart";
 import "../../domain/entities/supervisor_visit_entity.dart";
 import "../../domain/entities/undeposited_payments_entity.dart";
-import "../../domain/repositories/record_ptp_repository.dart";
+import "../../domain/repositories/record_ptp_repository_manager.dart";
 import "../../domain/repositories/undeposited_payments_repository.dart";
 part "record_ptp_event.dart";
 part "record_ptp_state.dart";
@@ -78,7 +78,7 @@ class RecordPtpAlert extends Equatable {
 }
 
 class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
-  late RecordPtpRepository recordPtpMomRepository;
+  late RecordPtpRepositoryManager recordPtpMomRepository;
   late PTPMOMMasterDataRepository masterDataRepository;
   late AllocatedAccountsRepository allocatedAccountsRepository;
   late AccountDetailsRepository accountDetailsRepository;
@@ -90,7 +90,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   int counter = 0;
   late SystemStatusManager systemStatusManager;
   RecordPtpBloc({
-    RecordPtpRepository? recordPtpMomRepository,
+    RecordPtpRepositoryManager? recordPtpMomRepository,
     PTPMOMMasterDataRepository? masterDataRepositoryObj,
     AllocatedAccountsRepository? allocatedAccountsRepository,
     AccountDetailsRepository? accountDetailsRepository,
@@ -109,7 +109,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             dataSource: PTPMOMMasterDataDBSourceImpl(
                 buildNumber: databaseSchemaVersion));
     this.recordPtpMomRepository = recordPtpMomRepository ??
-        RecordPtpMomRepositoryImpl(
+        RecordPtpRepositoryManagerImpl(
             networkInfo: NetworkConnectivityInfo(),
             recordPtpMomApi: RecordPtpApi(CollectionNetworkClient().dio));
     this.accountDetailsRepository = accountDetailsRepository ??

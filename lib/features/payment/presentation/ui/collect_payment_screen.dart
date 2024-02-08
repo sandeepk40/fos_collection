@@ -109,7 +109,11 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                       .momRecordedSuccessfullyText
                   : context.dispositionAndDepositionLocalization
                       .paymentReceiptGeneratedAndMOMRecordedSuccessfully
-              : kPtpSubmitFailureMessage,
+              : collectPaymentDataState.paymentEntity!.recordPtpEntity
+                      .selectSubDispositionEntity!.name
+                      .contains(kDynamicQR)
+                  ? kPaymentFailedMessage
+                  : kPtpSubmitFailureMessage,
           subTitle: collectPaymentDataState.paymentEntity!.recordPtpEntity
                       .selectSubDispositionEntity!.name
                       .contains(kDynamicQR) ||
@@ -185,7 +189,11 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                     .read<CollectPaymentBloc>()
                     .add(SubmitCollectPaymentEvent(callRecordMomApi: true));
               },
-              onFailurePayment: (error) {},
+              onFailurePayment: (error) {
+                buildContext
+                    .read<CollectPaymentBloc>()
+                    .add(FailurePaymentEvent(errorMessage: ""));
+              },
             ),
           ),
         );

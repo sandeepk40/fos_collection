@@ -1,8 +1,8 @@
 import "package:flutter/foundation.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
-import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/record_ptp_repository_impl.dart";
-import "package:fos_collection/features/payment/data/repository_impl/payment_repository_impl.dart";
+import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/record_ptp_repository_manager_impl.dart";
+import "package:fos_collection/features/payment/data/repository_impl/payment_repository_manager_impl.dart";
 import "package:fos_collection/features/payment/presentation/bloc/collect_payment_bloc.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:mocktail/mocktail.dart";
@@ -10,9 +10,9 @@ import "package:mocktail/mocktail.dart";
 class MockSystemStatusManager extends Mock implements SystemStatusManagerImpl {}
 
 class MockRecordPtpRepository extends Mock
-    implements RecordPtpMomRepositoryImpl {}
+    implements RecordPtpRepositoryManagerImpl {}
 
-class MockPaymentRepository extends Mock implements PaymentRepositoryImpl {}
+class MockPaymentRepository extends Mock implements PaymentRepositoryManagerImpl {}
 
 class MockUserInfoRepository extends Mock implements UserInfoRepository {}
 

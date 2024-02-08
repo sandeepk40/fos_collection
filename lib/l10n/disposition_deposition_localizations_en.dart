@@ -404,6 +404,21 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   String get twoPayInSlipsGeneratedSuccessfullyText => '2 pay-in slips generated successfully';
 
   @override
+  String get cancelPayInSlipsText => 'Cancel Pay-In Slips';
+
+  @override
+  String get cancelPayInSlipText => 'Cancel Pay-In Slip(s)';
+
+  @override
+  String get selectAllText => 'Select All';
+
+  @override
+  String get yesCancel => 'Yes, Cancel';
+
+  @override
+  String get cancelPisConfirmationText => 'Are you sure you want to cancel pay-in slip(s)?';
+
+  @override
   String get addContactNumber => 'Add Contact Number';
 
   @override

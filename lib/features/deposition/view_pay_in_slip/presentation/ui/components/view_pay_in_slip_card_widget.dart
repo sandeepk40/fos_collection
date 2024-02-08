@@ -7,7 +7,6 @@ import "package:flutter/material.dart";
 import "../../../../../../core/constants/app_colors.dart";
 import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
-import "../../../../../../core/utils/date_time_helper.dart";
 import "../../../../../widgets/key_value_widget.dart";
 import "../../../domain/entities/view_pay_in_slip_entity.dart";
 
@@ -16,10 +15,12 @@ class ViewPayInSlipCardWidget extends StatelessWidget {
     super.key,
     required this.viewPayInSlipEntity,
     this.onTapCard,
+    this.showHorizontalMargin = true,
   });
 
   final Function()? onTapCard;
   final ViewPayInSlipEntity viewPayInSlipEntity;
+  final bool showHorizontalMargin;
 
   @override
   Widget build(BuildContext context) {
@@ -32,8 +33,8 @@ class ViewPayInSlipCardWidget extends StatelessWidget {
                 left: Constants.kPadding20,
                 top: Constants.kPadding16,
                 bottom: Constants.kPadding16),
-            margin: const EdgeInsets.symmetric(
-                horizontal: Constants.kPadding20,
+            margin: EdgeInsets.symmetric(
+                horizontal: showHorizontalMargin ? Constants.kPadding20 : Constants.kPadding0,
                 vertical: Constants.kPadding10),
             decoration: _getCardDecoration(context),
             child: Column(

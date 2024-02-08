@@ -85,7 +85,7 @@ void main() {
           Flexible(
               child: SizedBox(
             width: 400,
-            child: HomeMyTasksWidget(myTasksEntityList: myTasksList),
+            child: HomeMyTasksWidget(myTasksEntityList: myTasksList, onItemSelected: (MyTaskType ) {  }, ),
           )));
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: collectionMaterialWidgetWrapper());

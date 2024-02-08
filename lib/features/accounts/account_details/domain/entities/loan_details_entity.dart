@@ -120,10 +120,10 @@ class LoanDetailsEntity {
     ];
     data[kContractStatus] = [TableCell(cellText: contractStatus ?? "")];
     data[kOpeningDPD] = [
-      TableCell(cellText: "${openingDPD ?? ""}(${openingAgeing ?? 0})")
+      TableCell(cellText: "${openingDPD ?? ""} (${openingAgeing ?? 0})")
     ];
     data[kCurrentDPD] = [
-      TableCell(cellText: "${currentDPD ?? ""}(${currentAgeing ?? 0})")
+      TableCell(cellText: "${currentDPD ?? ""} (${currentAgeing ?? 0})")
     ];
     data[kPeakAgeing] = [TableCell(cellText: "${peakAgeing ?? 0}")];
     data[kAmountCollectedTillDate] = [

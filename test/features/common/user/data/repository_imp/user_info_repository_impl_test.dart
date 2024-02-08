@@ -12,6 +12,7 @@ import "package:network/utils/connectivity_info.dart";
 class MockUserInfoApi extends Mock implements UserInfoApi {
   MockUserInfoApi(MockDio mockDio);
 }
+
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}
 
@@ -97,11 +98,11 @@ void main() {
     when(() => mockUserInfoApi.fetchLandingCollectionsData())
         .thenAnswer((_) => Future.value(expectedResponse));
     final result = await userInfoRepositoryImpl.fetchUserInfoData();
-    expect(result.status,
-        Status.Success
-      /// TODO- Skipped failure case until QA server is available.
-      /// uncomment & replace with below once available
-      //    Status.Failure
-    );
+    expect(result.status, Status.Failure
+
+        /// TODO- Skipped failure case until QA server is available.
+        /// uncomment & replace with below once available
+        //    Status.Failure
+        );
   });
 }

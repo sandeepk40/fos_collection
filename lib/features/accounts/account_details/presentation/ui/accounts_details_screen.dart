@@ -5,12 +5,9 @@ import "dart:io";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
-import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
-import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
-import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -24,17 +21,14 @@ import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
-import "../../../../../core/utils/PrinterUtils.dart";
 import "../../../../../core/utils/timer_service.dart";
 import "../../../../common/components/contact_number_list_widget.dart";
-import "../../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../data/model/account_details_request_model.dart";
 import "../../domain/entities/contact_address_entity.dart";
-import "../../domain/entities/payment_history_entity.dart";
 import "../bloc/account_details_bloc.dart";
 import "components/DeviceListWidget.dart";
 import "components/account_details_accordions_widget.dart";
@@ -335,6 +329,11 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       Navigator.pop(context);
                       _resendReceiptDialogPopup(state.accountDetailsAlert);
                     } else if (state.status ==
+                        AccountDetailStatus.printReceiptLoading) {
+                      _showCallInProgress(
+                        "Printing receipt",
+                      );
+                    } else if (state.status ==
                         AccountDetailStatus.printReceiptSuccess ) {
                       Navigator.pop(context);
                     } else if (state.status ==
@@ -356,7 +355,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       Navigator.pop(context);
                       openMap(context, state.latitude ?? 0.0,
                           state.longitude ?? 0.0);
-                        AccountDetailStatus.printReceiptLoading) {
+                    } else if (state.status ==  AccountDetailStatus.printReceiptLoading) {
                       _showCallInProgress(
                         "Printing receipt",
                       );
@@ -370,9 +369,10 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                 AccountDetailStatus.resendReceiptSuccess ||
                             currentState.status ==
                                 AccountDetailStatus.resendReceiptFailure ||
-                                currentState.status == AccountDetailStatus.printReceiptLoading ||
-                                currentState.status ==
-                    AccountDetailStatus.printReceiptSuccess ||
+                            currentState.status ==
+                                AccountDetailStatus.printReceiptLoading ||
+                            currentState.status ==
+                                AccountDetailStatus.printReceiptSuccess ||
                             currentState.status ==
                                 AccountDetailStatus.latLongLoading ||
                             currentState.status ==

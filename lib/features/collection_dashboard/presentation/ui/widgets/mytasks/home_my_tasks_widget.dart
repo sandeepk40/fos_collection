@@ -42,7 +42,6 @@ class HomeMyTasksWidget extends StatelessWidget {
                 itemBuilder: (context, index) {
                   return HomeMyTasksItem(
                     title: _formatValue(myTasksEntityList[index]),
-                    // "${FosNumberFormatter.compactCurrency(myTasksEntityList[index].value, symbol: "${myTasksEntityList[index].unit}")}",
                     subTitle:
                         mapToSubTitle(context, myTasksEntityList[index].type),
                     constraints: constraints,

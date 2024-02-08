@@ -218,16 +218,6 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                 state.homeScreenEntity?.myTasksList ?? [],
                             onItemSelected: (type) {
                               switch(type){
-                                case MyTaskType.is3PlusBrokenPTP:
-                                  {
-                                    collectionGlobalNavigatorKey.currentState?.push(
-                                        MaterialPageRoute(builder: (context) {
-                                          return AllocatedAccountsPage(
-                                            allocatedAccountsActions:
-                                            AllocatedAccountsActions(), selectedFilter: FilterType.brokenPTP,);
-                                        }));
-                                  }
-                                  break;
                                 case MyTaskType.casesToday:{
                                   break;
                                 }
@@ -243,80 +233,16 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                         }));
                                     break;
                                   }
+                                case MyTaskType.is3PlusBrokenPTP:
                                 case MyTaskType.ffContracts:
-                                  {
-                                    collectionGlobalNavigatorKey.currentState?.push(
-                                        MaterialPageRoute(builder: (context) {
-                                          return AllocatedAccountsPage(
-                                            allocatedAccountsActions:
-                                            AllocatedAccountsActions(),selectedFilter: FilterType.ffContracts,);
-                                        }));
-                                    break;
-                                  }
                                 case MyTaskType.is30Plus6MOBContracts:
-                                  {
-                                    collectionGlobalNavigatorKey.currentState?.push(
-                                        MaterialPageRoute(builder: (context) {
-                                          return AllocatedAccountsPage(
-                                            allocatedAccountsActions:
-                                            AllocatedAccountsActions(),selectedFilter: FilterType.is30Plus6MOBContracts,);
-                                        }));
-                                    break;
-                                  }
+                                  navigateToAllocatedAccounts(type);
+                                  break;
                                 case MyTaskType.lastPlusCurrentMonthUnpaid:
-                                  {
-                                    // collectionGlobalNavigatorKey.currentState?.push(
-                                    //     MaterialPageRoute(builder: (context) {
-                                    //       return AllocatedAccountsPage(
-                                    //         allocatedAccountsActions:
-                                    //         AllocatedAccountsActions());
-                                    //     }));
-                                    break;
-                                  }
                                 case MyTaskType.ageing1FF:
-                                  {
-                                    // collectionGlobalNavigatorKey.currentState?.push(
-                                    //     MaterialPageRoute(builder: (context) {
-                                    //       return AllocatedAccountsPage(
-                                    //         allocatedAccountsActions:
-                                    //         AllocatedAccountsActions());
-                                    //     }));
-                                    break;
-                                  }
                                 case MyTaskType.ageing3FF:
-                                  {
-                                    // collectionGlobalNavigatorKey.currentState?.push(
-                                    //     MaterialPageRoute(builder: (context) {
-                                    //       return AllocatedAccountsPage(
-                                    //         allocatedAccountsActions:
-                                    //         AllocatedAccountsActions());
-                                    //     }));
-                                    break;
-                                  }
                                 case MyTaskType.stage3Contracts:
-                                  {
-                                    // collectionGlobalNavigatorKey.currentState?.push(
-                                    //     MaterialPageRoute(builder: (context) {
-                                    //       return AllocatedAccountsPage(
-                                    //         allocatedAccountsActions:
-                                    //         AllocatedAccountsActions());
-                                    //     }));
-                                    break;
-                                  }
                                 case MyTaskType.ageing2FF:
-                                  {
-                                    // collectionGlobalNavigatorKey.currentState?.push(
-                                    //     MaterialPageRoute(builder: (context) {
-                                    //       return AllocatedAccountsPage(
-                                    //         allocatedAccountsActions:
-                                    //         AllocatedAccountsActions());
-                                    //     }));
-                                    break;
-                                  }
-                                case MyTaskType.unpaidCCcases:
-                                  {
-                                    break;
-                                  }
                                 case MyTaskType.ageing4to12FF:
                                   {
                                     // collectionGlobalNavigatorKey.currentState?.push(
@@ -327,18 +253,10 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                     //     }));
                                     break;
                                   }
+                                case MyTaskType.unpaidCCcases:
                                 case MyTaskType.fiAssigned:
-                                  {
-                                    break;
-                                  }
                                 case MyTaskType.repoStock:
-                                  {
-                                    break;
-                                  }
                                 case MyTaskType.undefined:
-                                  {
-                                    break;
-                                  }
                                 default:
                                   break;
                               }
@@ -415,5 +333,26 @@ class _HomeScreenViewState extends State<HomeScreenView> {
     } else {
       return fullName ?? "";
     }
+  }
+
+  void navigateToAllocatedAccounts(MyTaskType type) {
+    FilterType? filterType;
+    switch(type){
+      case MyTaskType.is3PlusBrokenPTP:
+        filterType = FilterType.brokenPTP;
+        break;
+      case MyTaskType.ffContracts:
+        filterType = FilterType.ffContracts;
+        break;
+      case MyTaskType.is30Plus6MOBContracts:
+        filterType = FilterType.is30Plus6MOBContracts;
+        break;
+    }
+      collectionGlobalNavigatorKey.currentState?.push(
+          MaterialPageRoute(builder: (context) {
+            return AllocatedAccountsPage(
+              allocatedAccountsActions:
+              AllocatedAccountsActions(),selectedFilter: filterType,);
+          }));
   }
 }

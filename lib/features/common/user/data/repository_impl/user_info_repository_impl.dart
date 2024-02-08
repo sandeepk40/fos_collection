@@ -42,11 +42,7 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
           final userEntity = await getUserInfo();
           return Result.success(userEntity);
         case APIStatus.failure:
-          final userEntity = await getUserInfo();
-          return Result.success(userEntity);
-          /// TODO- Skipped failure case until QA server is available.
-          /// uncomment & replace with below once available
-          //return Result.failure(response.errorResponse);
+          return Result.failure(response.errorResponse);
       }
     } catch (e) {
       return Result.apiFailure(e);
@@ -67,7 +63,8 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
     UserType userType =
         _getUserType(responseData?.userData?.verticalCode ?? "BLM");
     String userRole = userType.userStatus.name;
-    String verticalCode = responseData?.userData?.verticalCode?.toLowerCase() ?? UserType.blm.name;
+    String verticalCode = responseData?.userData?.verticalCode?.toLowerCase() ??
+        UserType.blm.name;
 
     return UserInfoData(
       responseData?.userData?.empCode ?? "",
@@ -85,11 +82,12 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
   UserInfoEntity _fetchUserInfo(UserInfoData userData) {
     UserRole? userRole;
     UserType? userType;
-    if(UserRole.values.any((element) => element.name == userData.userRole)){
+    if (UserRole.values.any((element) => element.name == userData.userRole)) {
       userRole = UserRole.values
           .firstWhere((element) => element.name == userData.userRole);
     }
-    if(UserType.values.any((element) => element.name == userData.verticalCode)){
+    if (UserType.values
+        .any((element) => element.name == userData.verticalCode)) {
       userType = UserType.values
           .firstWhere((element) => element.name == userData.verticalCode);
     }

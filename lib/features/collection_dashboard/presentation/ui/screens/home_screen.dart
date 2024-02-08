@@ -262,52 +262,52 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                   }
                                 case MyTaskType.lastPlusCurrentMonthUnpaid:
                                   {
-                                    collectionGlobalNavigatorKey.currentState?.push(
-                                        MaterialPageRoute(builder: (context) {
-                                          return AllocatedAccountsPage(
-                                            allocatedAccountsActions:
-                                            AllocatedAccountsActions(),selectedFilter: FilterType.lastPlusCurrentMonthUnpaid,);
-                                        }));
+                                    // collectionGlobalNavigatorKey.currentState?.push(
+                                    //     MaterialPageRoute(builder: (context) {
+                                    //       return AllocatedAccountsPage(
+                                    //         allocatedAccountsActions:
+                                    //         AllocatedAccountsActions());
+                                    //     }));
                                     break;
                                   }
                                 case MyTaskType.ageing1FF:
                                   {
-                                    collectionGlobalNavigatorKey.currentState?.push(
-                                        MaterialPageRoute(builder: (context) {
-                                          return AllocatedAccountsPage(
-                                            allocatedAccountsActions:
-                                            AllocatedAccountsActions());
-                                        }));
+                                    // collectionGlobalNavigatorKey.currentState?.push(
+                                    //     MaterialPageRoute(builder: (context) {
+                                    //       return AllocatedAccountsPage(
+                                    //         allocatedAccountsActions:
+                                    //         AllocatedAccountsActions());
+                                    //     }));
                                     break;
                                   }
                                 case MyTaskType.ageing3FF:
                                   {
-                                    collectionGlobalNavigatorKey.currentState?.push(
-                                        MaterialPageRoute(builder: (context) {
-                                          return AllocatedAccountsPage(
-                                            allocatedAccountsActions:
-                                            AllocatedAccountsActions());
-                                        }));
+                                    // collectionGlobalNavigatorKey.currentState?.push(
+                                    //     MaterialPageRoute(builder: (context) {
+                                    //       return AllocatedAccountsPage(
+                                    //         allocatedAccountsActions:
+                                    //         AllocatedAccountsActions());
+                                    //     }));
                                     break;
                                   }
                                 case MyTaskType.stage3Contracts:
                                   {
-                                    collectionGlobalNavigatorKey.currentState?.push(
-                                        MaterialPageRoute(builder: (context) {
-                                          return AllocatedAccountsPage(
-                                            allocatedAccountsActions:
-                                            AllocatedAccountsActions());
-                                        }));
+                                    // collectionGlobalNavigatorKey.currentState?.push(
+                                    //     MaterialPageRoute(builder: (context) {
+                                    //       return AllocatedAccountsPage(
+                                    //         allocatedAccountsActions:
+                                    //         AllocatedAccountsActions());
+                                    //     }));
                                     break;
                                   }
                                 case MyTaskType.ageing2FF:
                                   {
-                                    collectionGlobalNavigatorKey.currentState?.push(
-                                        MaterialPageRoute(builder: (context) {
-                                          return AllocatedAccountsPage(
-                                            allocatedAccountsActions:
-                                            AllocatedAccountsActions());
-                                        }));
+                                    // collectionGlobalNavigatorKey.currentState?.push(
+                                    //     MaterialPageRoute(builder: (context) {
+                                    //       return AllocatedAccountsPage(
+                                    //         allocatedAccountsActions:
+                                    //         AllocatedAccountsActions());
+                                    //     }));
                                     break;
                                   }
                                 case MyTaskType.unpaidCCcases:
@@ -316,12 +316,12 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                   }
                                 case MyTaskType.ageing4to12FF:
                                   {
-                                    collectionGlobalNavigatorKey.currentState?.push(
-                                        MaterialPageRoute(builder: (context) {
-                                          return AllocatedAccountsPage(
-                                            allocatedAccountsActions:
-                                            AllocatedAccountsActions());
-                                        }));
+                                    // collectionGlobalNavigatorKey.currentState?.push(
+                                    //     MaterialPageRoute(builder: (context) {
+                                    //       return AllocatedAccountsPage(
+                                    //         allocatedAccountsActions:
+                                    //         AllocatedAccountsActions());
+                                    //     }));
                                     break;
                                   }
                                 case MyTaskType.fiAssigned:

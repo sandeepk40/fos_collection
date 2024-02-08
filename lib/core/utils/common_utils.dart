@@ -165,8 +165,127 @@ class CommonUtils {
     }
   }
 
+  static List<String> getFieldsHistoryDetails(
+      String modeofContact, String disposition, String subDisposition) {
+    if (modeofContact.toLowerCase() == kVisit.toLowerCase()) {
+      return getFieldsVisit(disposition, subDisposition);
+    } else {
+      return getFieldsCall(disposition, subDisposition);
+    }
+  }
+
+  static List<String> getFieldsCall(String disposition, String subDisposition) {
+    final List<String> uiControlsFields = [];
+    uiControlsFields.add(kDisposition);
+    if (disposition == kPromiseToPay ||
+        disposition == kPromiseToPayBranch ||
+        disposition == kFollowUp) {
+      if (disposition == kPromiseToPay) {
+        uiControlsFields.add(kAmount);
+        uiControlsFields.add(kPtpDate);
+        uiControlsFields.add(kTime);
+        uiControlsFields.add(kChooseAddress);
+      }
+      if (disposition == kPromiseToPayBranch) {
+        uiControlsFields.add(kAmount);
+        uiControlsFields.add(kPtpDate);
+      }
+      if (disposition == kFollowUp) {
+        uiControlsFields.add(kPtpDate);
+        uiControlsFields.add(kConatctNumber);
+      }
+      uiControlsFields.add(kAddComments);
+      uiControlsFields.add(kRequestSuperVisorVisit);
+    } else {
+      uiControlsFields.add(kSubDisposition);
+
+      if (subDisposition == kCustomerExpired) {
+        uiControlsFields.add(kRequestSuperVisorVisit);
+        uiControlsFields.add(kDeathCertificateText);
+      }
+      uiControlsFields.add(kAddComments);
+    }
+    if (subDisposition == kCanNotPay ||
+        subDisposition == kWillNotPay ||
+        subDisposition == kCustomerNonContactble) {
+      uiControlsFields.add(kRequestSuperVisorVisit);
+    }
+    return uiControlsFields;
+  }
+
+  static List<String> getFieldsVisit(
+      String disposition, String subDisposition) {
+    final List<String> uiControlsFields = [];
+    uiControlsFields.add(kPersonContacted);
+    uiControlsFields.add(kDisposition);
+    if (disposition == kPromiseToPay ||
+        disposition == kPromiseToPayBranch ||
+        disposition == kFollowUp) {
+      if (disposition == kPromiseToPay) {
+        uiControlsFields.add(kAmount);
+        uiControlsFields.add(kPtpDate);
+        uiControlsFields.add(kTime);
+        uiControlsFields.add(kChooseAddress);
+      }
+      if (disposition == kPromiseToPayBranch) {
+        uiControlsFields.add(kAmount);
+        uiControlsFields.add(kPtpDate);
+      }
+      if (disposition == kFollowUp) {
+        uiControlsFields.add(kPtpDate);
+        uiControlsFields.add(kChooseAddress);
+      }
+      uiControlsFields.add(kAddComments);
+      uiControlsFields.add(kRequestSuperVisorVisit);
+      uiControlsFields.add(kHaveYouSeenVehicle);
+    } else {
+      uiControlsFields.add(kSubDisposition);
+      if (disposition == kCustomerNonContactble) {
+        uiControlsFields.add(kChooseAddress);
+      }
+      uiControlsFields.add(kAddComments);
+
+      if (subDisposition == kCanNotPay ||
+          subDisposition == kWillNotPay ||
+          subDisposition == kCustomerNonContactble) {
+        uiControlsFields.add(kRequestSuperVisorVisit);
+      }
+
+      if (subDisposition == kDoorLocked) {
+        uiControlsFields.add(kProofOfVisitType);
+        uiControlsFields.add(kImageProof);
+      }
+
+      if (subDisposition == kCustomerExpired) {
+        uiControlsFields.add(kRequestSuperVisorVisit);
+        uiControlsFields.add(kDeathCertificateText);
+      }
+      if (subDisposition == kInsuranceClaimPending) {
+        uiControlsFields.add(kSeenInsuranceClaimForm);
+      }
+      if (subDisposition != kVehicleSeized ||
+          subDisposition != kCustomerNonContactble ||
+          subDisposition != kCustomerShifted ||
+          subDisposition != kVehicleTheftStolen) {
+        uiControlsFields.add(kHaveYouSeenVehicle);
+      }
+
+      if (disposition == kWillNotPay && subDisposition == kVehicleTheftStolen) {
+        uiControlsFields.add(kHaveYouSeenFIR);
+      }
+
+      if (disposition == kCanNotPay && subDisposition == kVehicleTheftStolen) {
+        uiControlsFields.add(kHaveYouSeenVehicle);
+      }
+    }
+    return uiControlsFields;
+  }
+
   static Map<String, dynamic> recordPTPUIControlsList(
-      RecordPtpDataState state) {
+      String selectModeOfContact,
+      String selectDispositionEntity,
+      String contractStatus,
+      String repoStatus) {
     final Map<String, dynamic> uiControls = <String, dynamic>{};
     uiControls[kPromiseToPay + kCallText] = [
       kAmount,
@@ -176,26 +295,17 @@ class CommonUtils {
       kAddComments,
       kRequestSuperVisorVisit,
     ];
-    if ((state.recordPtpEntity?.selectModeOfContact == kVisit &&
-            state.recordPtpEntity?.selectDispositionEntity?.name ==
-                kPromiseToPay &&
-            state.recordPtpEntity?.allocatedAccountEntity?.contractStatus ==
-                kDL) ||
-        (state.recordPtpEntity?.selectModeOfContact == kVisit &&
-            state.recordPtpEntity?.selectDispositionEntity?.name ==
-                kPromiseToPay &&
-            (state.recordPtpEntity?.allocatedAccountEntity?.repoStatus ==
-                    kRepossessionAndPoliceIntimation ||
-                state.recordPtpEntity?.allocatedAccountEntity?.repoStatus ==
-                    kRepossessionPostIntimationToCustomer ||
-                state.recordPtpEntity?.allocatedAccountEntity?.repoStatus ==
-                    kRepossessionVehicleDisposed ||
-                state.recordPtpEntity?.allocatedAccountEntity?.repoStatus ==
-                    kSurrenderRepossessionAndPoliceIntimation ||
-                state.recordPtpEntity?.allocatedAccountEntity?.repoStatus ==
-                    kSurrenderPostIntimationToCustomer ||
-                state.recordPtpEntity?.allocatedAccountEntity?.repoStatus ==
-                    kSurrenderVehicleDisposed))) {
+    if ((selectModeOfContact == kVisit &&
+            selectDispositionEntity == kPromiseToPay &&
+            contractStatus == kDL) ||
+        (selectModeOfContact == kVisit &&
+            selectDispositionEntity == kPromiseToPay &&
+            (repoStatus == kRepossessionAndPoliceIntimation ||
+                repoStatus == kRepossessionPostIntimationToCustomer ||
+                repoStatus == kRepossessionVehicleDisposed ||
+                repoStatus == kSurrenderRepossessionAndPoliceIntimation ||
+                repoStatus == kSurrenderPostIntimationToCustomer ||
+                repoStatus == kSurrenderVehicleDisposed))) {
       uiControls[kPromiseToPay + kVisitText] = [
         kAmount,
         kPtpDate,
@@ -422,7 +532,25 @@ class CommonUtils {
   }
 
   static List<String> getControlsList(String key, RecordPtpDataState state) {
-    Map<String, dynamic> uiControls = recordPTPUIControlsList(state);
+    Map<String, dynamic> uiControls = recordPTPUIControlsList(
+        state.recordPtpEntity?.selectModeOfContact ?? "",
+        state.recordPtpEntity?.selectDispositionEntity?.name ?? "",
+        state.recordPtpEntity?.allocatedAccountEntity?.contractStatus ?? "",
+        state.recordPtpEntity?.allocatedAccountEntity?.repoStatus ?? "");
+    return uiControls[key]?.cast<String>() ?? [];
+  }
+
+  static List<String> getControlsListView(
+      String key,
+      String? selectModeOfContact,
+      String? selectDispositionEntity,
+      String? contractStatus,
+      String? repoStatus) {
+    Map<String, dynamic> uiControls = recordPTPUIControlsList(
+        selectModeOfContact ?? "",
+        selectDispositionEntity ?? "",
+        contractStatus ?? "",
+        repoStatus ?? "");
     return uiControls[key]?.cast<String>() ?? [];
   }
 

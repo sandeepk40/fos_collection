@@ -10,7 +10,7 @@ class DateTimeHelper {
 
   static String changeDateFormatPtpMomHistory(String inputDate) {
     final inputFormat = DateFormat("yyyy-MM-dd");
-    final outputFormat = DateFormat("dd MMM yyyy");
+    final outputFormat = DateFormat("dd MMM yy");
     final parsedDate = inputFormat.parse(inputDate);
     final formattedDate = outputFormat.format(parsedDate);
     return formattedDate;

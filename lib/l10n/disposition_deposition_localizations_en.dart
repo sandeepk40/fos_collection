@@ -398,6 +398,57 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   String get disposition => 'Disposition';
 
   @override
+  String get ptpMomDetail => 'PTP/MOM detail';
+
+  @override
+  String get hpa => 'HPA';
+
+  @override
+  String get personContacted => 'Person contacted';
+
+  @override
+  String get subDispositionHistoryDetails => 'Sub-disposition ';
+
+  @override
+  String get comments => 'Comments';
+
+  @override
+  String get deathCertificate => 'Death Certificate';
+
+  @override
+  String get ptpAmount => 'PTP Amount';
+
+  @override
+  String get ptpTime => 'PTP Time';
+
+  @override
+  String get insuranceImage => 'Insurance Image';
+
+  @override
+  String get firImage => 'FIR Image';
+
+  @override
+  String get numberContacted => 'Number contacted';
+
+  @override
+  String get ptpDate => 'PTP Date';
+
+  @override
+  String get yes => 'Yes';
+
+  @override
+  String get no => 'No';
+
+  @override
+  String get na => 'NA';
+
+  @override
+  String get addressVisited => 'Address visited';
+
+  @override
+  String get requestForSupervisorVisit => 'Request for supervisor visit';
+
+  @override
   String get ref => 'REF#';
 
   @override

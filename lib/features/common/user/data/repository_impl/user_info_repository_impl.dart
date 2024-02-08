@@ -36,11 +36,7 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
           final userEntity = await getUserInfo();
           return Result.success(userEntity);
         case APIStatus.failure:
-          final userEntity = await getUserInfo();
-          return Result.success(userEntity);
-          /// TODO- Skipped failure case until QA server is available.
-          /// uncomment & replace with below once available
-          //return Result.failure(response.errorResponse);
+          return Result.failure(response.errorResponse);
       }
     } catch (e) {
       return Result.apiFailure(e);

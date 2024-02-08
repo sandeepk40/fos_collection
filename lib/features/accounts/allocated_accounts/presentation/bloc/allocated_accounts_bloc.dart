@@ -242,7 +242,7 @@ class AllocatedAccountsBloc
       if (filterMasterList.isNotEmpty) {
         for (var fItem in filterMasterList) {
           for (var subItem in fItem.subCategories ?? []) {
-            if (subItem.name == event.selectedFilter?.filterEnum?.name) {
+            if (subItem.name == event.selectedFilter?.name) {
               subItem.isApplied = true;
               subItem.isOptionSelected = true;
               fItem.filterSelectedCount++;
@@ -256,18 +256,6 @@ class AllocatedAccountsBloc
       reqEntity.filterSortAttributes = _getSelectedFilterData(filterMasterList);
     }
     await _fetchAllocatedAccounts(emit, reqEntity);
-
-    if (event.selectedFilter != null) {
-      if (event.selectedFilter?.show_in_filter_ui ?? false == false) {
-        for (var fItem in filterMasterList) {
-          for (var subItem in fItem.subCategories ?? []) {
-            subItem.isApplied = false;
-            subItem.isOptionSelected = false;
-            fItem.filterSelectedCount = 0;
-          }
-        }
-      }
-    }
 
     _updateFilterAndAllocatedAccountsData(
         emit, AllocatedAccountsStatus.success);

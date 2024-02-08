@@ -164,7 +164,14 @@ class PtpMomHistoryView extends StatelessWidget {
                               bottom: Constants.kPadding20),
                           child: DispositionHistoryCardWidget(
                               index: index,
-                              onTapCard: (index) {},
+                              onTapCard: (index) {
+                                dispositionHistoryActions
+                                    ?.onTapPtpMomHistoryCard(
+                                        context,
+                                        state.hpaNumber,
+                                        state.dispositionHistoryEntity![index]
+                                            .referenceNumber);
+                              },
                               ptpMomHistoryEntity:
                                   state.dispositionHistoryEntity![index]),
                         );

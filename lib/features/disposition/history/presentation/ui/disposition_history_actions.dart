@@ -5,6 +5,8 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "../../../history_details/presentation/bloc/disposition_history_details_bloc.dart";
+import "../../../history_details/presentation/ui/disposition_history_details_screen.dart";
 import "../bloc/disposition_history_bloc.dart";
 
 class DispositionHistoryActions {
@@ -18,6 +20,19 @@ class DispositionHistoryActions {
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
       return RaiseATicketScreen();
+    }));
+  }
+
+  Future<void> onTapPtpMomHistoryCard(
+      BuildContext context, String hpaNumber, String refrenceNumber) async {
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (context) {
+      return BlocProvider(
+        create: (context) => DispositionHistoryDetailsBloc()
+          ..add(IntialDataHistoryDetailsEvent(
+              hpaNumber: hpaNumber, refrenceNumber: refrenceNumber)),
+        child: DispositionHistoryDetailsScreen(),
+      );
     }));
   }
 

@@ -224,7 +224,9 @@ const String kCashLimitExceededMsg =
 const String kLimitExceeded = "Limit Exceeded";
 const String kDynamicQRCodeNotAvailableInOffline =
     "Dynamic QR payment option is not available in offline mode. Please come online to use dynamic QR payment option";
-
+const String kTypeOfInsurance = "Type of Insurance";
+const String kPaymentFailedMessage =
+    "Payment failed. MOM not recorded. Please retry.";
 //Address Types:
 const String kOfficeAddressType = "OFFICE";
 const String kPermanentAddressType = "PERMANENT";
@@ -476,7 +478,6 @@ const String kAppleGoolgeMapsAppStoreUrl = "https://apps.apple.com/us/app/google
 const String kMahindraNumber = "(27366843287473847)";
 const String kEvolutePrefix = "ES";
 const String kVisiontekPrefix = "97";
-
 const String kFilterAll = "All";
 const String kAccountList = "accountList";
 const String kRollRate = "rollRate";

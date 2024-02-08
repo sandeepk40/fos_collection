@@ -92,34 +92,28 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   late ScrollController _scrollController;
   TimerService? timerService;
   late FlutterBluetoothVt97PrinterPlugin _flutterBluetoothVt97PrinterPlugin;
+  List<BluetoothDevice> deviceList =[];
+  String printerName = "";
 
   Future<void> startScanning() async {
     await FlutterBluePlus.bondedDevices.then((value) {
       for (var element in value) {
         setState(() {
-          if (element.name.startsWith("97")) {
-            _flutterBluetoothVt97PrinterPlugin
-                .openVisiontekDeviceConnection(element.id.toString())
-                .then((value) {
-              var snackBar = SnackBar(content: Text(" result $value"));
-              ScaffoldMessenger.of(context).showSnackBar(snackBar);
-            });
+          if (element.name.startsWith(kVisiontekPrefix) || element.name.startsWith(kEvolutePrefix)) {
+            deviceList.add(element);
           }
         });
       }
     });
   }
 
-  String printerName = "";
-
   @override
   void initState() {
     super.initState();
     try {
       if (Platform.isAndroid) {
-        _flutterBluetoothVt97PrinterPlugin =
-            FlutterBluetoothVt97PrinterPlugin();
         FlutterBluePlus.turnOn();
+        startScanning();
       }
     } catch (e) {
       debugPrint(e.toString());
@@ -341,6 +335,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       Navigator.pop(context);
                       _resendReceiptDialogPopup(state.accountDetailsAlert);
                     } else if (state.status ==
+                        AccountDetailStatus.printReceiptSuccess ) {
+                      Navigator.pop(context);
+                    } else if (state.status ==
                         AccountDetailStatus.launchApplicationForContact) {
                       context.read<AccountDetailsBloc>().add(
                           LaunchContactApplicationClickEvent(
@@ -359,6 +356,10 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       Navigator.pop(context);
                       openMap(context, state.latitude ?? 0.0,
                           state.longitude ?? 0.0);
+                        AccountDetailStatus.printReceiptLoading) {
+                      _showCallInProgress(
+                        "Printing receipt",
+                      );
                     }
                   },
                   buildWhen: (preState, currentState) {
@@ -369,13 +370,16 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                 AccountDetailStatus.resendReceiptSuccess ||
                             currentState.status ==
                                 AccountDetailStatus.resendReceiptFailure ||
+                                currentState.status == AccountDetailStatus.printReceiptLoading ||
+                                currentState.status ==
+                    AccountDetailStatus.printReceiptSuccess ||
                             currentState.status ==
                                 AccountDetailStatus.latLongLoading ||
                             currentState.status ==
                                 AccountDetailStatus.latLongSuccess ||
                             currentState.status ==
                                 AccountDetailStatus.latLongFailure));
-                  },
+                    },
                   builder: (context, state) {
                     if (state.status == AccountDetailStatus.loading ||
                         state.status == AccountDetailStatus.initial) {
@@ -482,69 +486,51 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                             ),
                             AccountDetailsAccordionsWidget(
                               entity: state.accountDetailsEntity!,
-                              printData: (itemEntity, historyEntity) async {
-                                // open bottom sheet
-                                showModalBottomSheet<String>(
-                                  context: context,
-                                  builder: (BuildContext context) {
-                                    return DeviceListWidget(
-                                      flutterBluetoothVt97PrinterPlugin:
-                                          _flutterBluetoothVt97PrinterPlugin,
-                                      onDeviceSelected:
-                                          (name, id, context) async {
-                                        if (name.startsWith(kEvolutePrefix)) {
-                                          // var snackBar = SnackBar(content: Text(" result $value"));
-                                          // ScaffoldMessenger.of(context).showSnackBar(snackBar);
-                                          await _flutterBluetoothVt97PrinterPlugin
-                                              .openEvoluteDeviceConnection(id)
-                                              .then((value) {
-                                            if (value?.contains("success") ==
-                                                true) {
-                                              Navigator.of(context).pop(name);
-                                            }
-                                          });
-                                        } else {
-                                          await _flutterBluetoothVt97PrinterPlugin
-                                              .openVisiontekDeviceConnection(id)
-                                              .then((value) {
-                                            if (value?.contains("success") ==
-                                                true) {
-                                              Navigator.of(context).pop(name);
-                                            } else {
-                                              Navigator.of(context).pop("");
-                                            }
-                                          });
-                                        }
-                                      },
+                              printData: (itemEntity,
+                                  historyEntity) async {
+
+                                if(deviceList.isNotEmpty) {
+                                  if( deviceList.length == 1) {
+                                    BlocProvider.of<AccountDetailsBloc>(context)
+                                        .add(PrintDataEvent(
+                                        printerName: deviceList.first.name,
+                                        printerId: deviceList.first.id.toString(),
+                                        historyEntity: historyEntity,
+                                        itemEntity: itemEntity)
                                     );
-                                  },
-                                ).then((value) async {
-                                  debugPrint(value);
-                                  if (value?.startsWith(kEvolutePrefix) ??
-                                      false) {
-                                    // showLoaderDialog(context);
-                                    PaymentReceiptEntity receiptEntity =
-                                        await context
-                                            .read<AccountDetailsBloc>()
-                                            .onPrintReceipt(
-                                                _flutterBluetoothVt97PrinterPlugin,
-                                                historyEntity,
-                                                itemEntity,
-                                                value!);
-                                  } else if (value
-                                          ?.startsWith(kVisiontekPrefix) ??
-                                      false) {
-                                    // showLoaderDialog(context);
-                                    PaymentReceiptEntity receiptEntity =
-                                        await context
-                                            .read<AccountDetailsBloc>()
-                                            .onPrintReceipt(
-                                                _flutterBluetoothVt97PrinterPlugin,
-                                                historyEntity,
-                                                itemEntity,
-                                                value!);
-                                  } else {}
-                                });
+
+                                  }
+                                  else{
+                                    //open bottom sheet
+                                    showModalBottomSheet<String>(
+                                      context: context,
+                                      builder: (BuildContext context) {
+                                        return DeviceListWidget(
+                                          deviceList: deviceList,
+                                          onDeviceSelected:
+                                              (name, id, context)  {
+                                            Navigator.of(context).pop(name);
+                                          },
+                                        );
+                                      },
+                                    ).then((value) async {
+                                      debugPrint(value);
+                                      if (value!=null) {
+
+                                        BlocProvider.of<AccountDetailsBloc>(context)
+                                            .add(PrintDataEvent(
+                                            printerName: deviceList.firstWhere((element) => element.name.contains(value)).name,
+                                            printerId: deviceList.firstWhere((element) => element.name.contains(value)).id.toString(), historyEntity: historyEntity, itemEntity: itemEntity));
+
+                                      } else {}
+                                    });
+                                  }
+                                }else{
+                                  var snackBar = SnackBar(
+                                      content: Text(" Printer not paired"));
+                                  ScaffoldMessenger.of(context)
+                                      .showSnackBar(snackBar);
+                                }
                               },
                             ),
                             const SizedBox(
@@ -787,19 +773,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   void dispose() {
     debugPrint("timerService Account Detail $timerService");
     _scrollController.dispose();
-
-    if (Platform.isAndroid) {
-      try {
-        _flutterBluetoothVt97PrinterPlugin.disconnectEvoluteDevice();
-      } catch (e) {
-        debugPrint(e.toString());
-      }
-      try {
-        _flutterBluetoothVt97PrinterPlugin.disconnectVisiontekDevice();
-      } catch (e) {
-        debugPrint(e.toString());
-      }
-    }
+    FlutterBluePlus.stopScan();
     super.dispose();
   }
 

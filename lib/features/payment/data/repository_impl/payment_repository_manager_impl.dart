@@ -11,22 +11,23 @@ import "package:network/repository/models/result.dart";
 
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
+import "../../../../core/error/network_error_helper.dart";
 import "../../../../core/utils/file_handler/file_handler.dart";
 import "../../../../core/utils/file_handler/file_system.dart";
-import "../../../../core/utils/network_helper.dart";
 import "../../../../network/network_service.dart";
 import "../../../data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
 import "../../../data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
-
 import "../../../disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "../../../disposition/record_ptp/data/model/record_ptp_idempotent_res_model.dart";
+import "../../../disposition/record_ptp/data/repository_impl/cloud _upload_repository_impl.dart";
+import "../../../disposition/record_ptp/domain/repositories/cloud _upload_repository.dart";
 import "../../domain/entities/collect_payment_entity.dart";
-import "../../domain/repositories/payment_repository.dart";
+import "../../domain/repositories/payment_repository_manager.dart";
 import "../datasource/remote/collect_payment_api.dart";
 import "../model/collect_payment_req_model.dart";
 import "../model/collect_payment_res_model.dart";
 
-class PaymentRepositoryImpl extends PaymentRepository {
+class PaymentRepositoryManagerImpl extends PaymentRepositoryManager {
   final NetworkConnectivityInfo networkInfo;
   late RecordPtpApi _recordPtpApi;
   late CollectPaymentApi _paymentApi;
@@ -35,8 +36,9 @@ class PaymentRepositoryImpl extends PaymentRepository {
   late OutboundSyncEventDBSource _dataSource;
   late FileHandler _fileHandler;
   late AllocatedAccountSyncDBSource _accountSyncDb;
+  late CloudUploadRepository _uploadRepository;
 
-  PaymentRepositoryImpl({
+  PaymentRepositoryManagerImpl({
     required this.networkInfo,
     RecordPtpApi? recordPtpApi,
     CollectPaymentApi? paymentApi,
@@ -45,9 +47,11 @@ class PaymentRepositoryImpl extends PaymentRepository {
     OutboundSyncEventDBSource? dataSource,
     FileHandler? fileHandler,
     AllocatedAccountSyncDBSource? accountSyncDb,
+    CloudUploadRepository? uploadRepository,
   }) {
     _recordPtpApi = recordPtpApi ?? RecordPtpApi(CollectionNetworkClient().dio);
-    _paymentApi = paymentApi ?? CollectPaymentApi(DioHelper.getDioClient());
+    _paymentApi =
+        paymentApi ?? CollectPaymentApi(CollectionNetworkClient().dio);
     _masterDatabaseConnector = masterDatabaseConnector ??
         MasterDatabaseConnectorImpl(buildNumber: databaseSchemaVersion);
 
@@ -60,6 +64,7 @@ class PaymentRepositoryImpl extends PaymentRepository {
     _fileHandler = fileHandler ?? FileHandler(fileSystem: FileSystem());
     _accountSyncDb = accountSyncDb ??
         AllocatedAccountSyncDBSourceImpl(buildNumber: databaseSchemaVersion);
+    _uploadRepository = uploadRepository ?? CloudUploadRepositoryImpl();
   }
 
   @override
@@ -86,9 +91,19 @@ class PaymentRepositoryImpl extends PaymentRepository {
             [receiptNumberResult.errorMessage ?? ""]));
       }
 
-      if (await networkInfo.isConnected() == false) {
+      if (await networkInfo.isInternetAvailable() == false) {
         return collectPaymentInOffline(paymentEntity: collectionPaymentEntity);
-        // return Result.failure(ErrorResponse("", [noInternetConnection]));
+      }
+
+      Result result = await _uploadRepository
+          .uploadMediaToS3(collectionPaymentEntity.recordPtpEntity);
+      if (result is Fail) {
+        if (NetworkErrorHelper.isErrorFromFrontendAndApigee(result.errorCode)) {
+          return await collectPaymentInOffline(
+              paymentEntity: collectionPaymentEntity);
+        }
+        return Result.failure(
+            ErrorResponse(result.errorCode ?? "", [result.errorMessage ?? ""]));
       }
 
       int? idempotentId;
@@ -103,6 +118,11 @@ class PaymentRepositoryImpl extends PaymentRepository {
           idempotentId = idempotentIdResponseModel.data?.idempotenetId ?? 0;
           break;
         case APIStatus.failure:
+          if (NetworkErrorHelper.isErrorFromFrontendAndApigee(
+              idempotentIdResponseModel.status)) {
+            return await collectPaymentInOffline(
+                paymentEntity: collectionPaymentEntity);
+          }
           return Result.failure(idempotentIdResponseModel.errorResponse);
       }
 
@@ -118,9 +138,9 @@ class PaymentRepositoryImpl extends PaymentRepository {
                   collectionPaymentEntity.paymentReceiptNumber ?? "");
           return Result.success(response);
         case APIStatus.failure:
-          if (response.status != NetworkConstants.error) {
-            // error from backend and ERROR from apigee
-            return collectPaymentInOffline(
+          if (NetworkErrorHelper.isErrorFromFrontendAndApigee(
+              response.status)) {
+            return await collectPaymentInOffline(
                 paymentEntity: collectionPaymentEntity);
           }
           return Result.failure(response.errorResponse);

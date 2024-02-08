@@ -162,7 +162,7 @@ class PISDetailsScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: Constants.kSize4),
                           Text(
-                            "${context.dispositionAndDepositionLocalization.bankText}: ${state.pisDetailsEntity?.placeOfDeposit}",
+                            "${state.pisDetailsEntity?.placeOfDeposit}: ${state.pisDetailsEntity?.branchOfDeposit}",
                             style: Theme.of(context).textTheme.bodyMedium,
                           ),
                           const SizedBox(height: Constants.kSize20),

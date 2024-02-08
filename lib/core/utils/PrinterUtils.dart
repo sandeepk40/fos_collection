@@ -214,9 +214,9 @@ class PrinterUtils{
     bottomBuffer.write(formatString(kCustState, receiptEntity.state ?? ""));
     bottomBuffer.write(formatString(kOutStand, receiptEntity.outstanding ?? "" ));
     bottomBuffer.write(formatString(kAsOnDate, receiptEntity.asOnDate ?? ""));
-    bottomBuffer.write(formatString(kReceptNo, "---------------------"));
-    bottomBuffer.write(formatString(kRcptAmt, "---------------------"));
-    bottomBuffer.write(formatString(kContNo, "---------------------"));
+    bottomBuffer.write("$kReceptNo    : -----------------------------\n");
+    bottomBuffer.write( "$kRcptAmt    : -----------------------------\n");
+    bottomBuffer.write( "$kContNo     : -----------------------------\n");
     bottomBuffer.write("  ");
 
     trans_details = transactionBuffer.toString();

@@ -1,8 +1,6 @@
 import "package:flutter/foundation.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/deposition/bank_branch_deposition/data/repository_imp/bank_branch_deposition_repository_impl.dart";
-import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/bloc/bank_branch_deposition_bloc.dart";
-import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/record_ptp_repository_impl.dart";
+import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/record_ptp_repository_manager_impl.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/bloc/payment_link_bloc.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/bloc/payment_link_event.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
@@ -11,7 +9,7 @@ import "package:mocktail/mocktail.dart";
 class MockSystemStatusManager extends Mock implements SystemStatusManagerImpl {}
 
 class MockRecordPtpRepository extends Mock
-    implements RecordPtpMomRepositoryImpl {}
+    implements RecordPtpRepositoryManagerImpl {}
 
 void main() {
   late PaymentLinkBloc paymentLinkBloc;

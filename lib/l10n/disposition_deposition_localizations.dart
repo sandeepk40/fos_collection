@@ -888,6 +888,48 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'2 pay-in slips generated successfully'**
   String get twoPayInSlipsGeneratedSuccessfullyText;
+
+  /// No description provided for @cancelPayInSlipsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel Pay-In Slips'**
+  String get cancelPayInSlipsText;
+
+  /// No description provided for @cancelPayInSlipText.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel Pay-In Slip(s)'**
+  String get cancelPayInSlipText;
+
+  /// No description provided for @selectAllText.
+  ///
+  /// In en, this message translates to:
+  /// **'Select All'**
+  String get selectAllText;
+
+  /// No description provided for @yesCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, Cancel'**
+  String get yesCancel;
+
+  /// No description provided for @cancelPisConfirmationText.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to cancel pay-in slip(s)?'**
+  String get cancelPisConfirmationText;
+
+  /// No description provided for @addContactNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Contact Number'**
+  String get addContactNumber;
+
+  /// No description provided for @addAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Address'**
+  String get addAddress;
 }
 
 class _DispositionAndDepositionLocalizationsDelegate extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {

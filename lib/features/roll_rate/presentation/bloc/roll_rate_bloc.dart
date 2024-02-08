@@ -1,6 +1,7 @@
 import "package:collection/collection.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:network/repository/models/result.dart";
+import "package:network/utils/connectivity_info.dart";
 import "../../data/repository_impl/roll_rate_repository_impl.dart";
 import "../../domain/entities/roll_rate_entity.dart";
 import "../../domain/repository/roll_rate_repository.dart";
@@ -13,7 +14,8 @@ class RollRateScreenBloc extends Bloc<RollRateEvent, RollRateState> {
   RollRateScreenBloc({
     RollRateRepository? roleRateRepository,
   }) : super(RollRateState(status: RollRateStatus.initial)) {
-    this.roleRateRepository = roleRateRepository ?? RollRateRepositoryImpl();
+    this.roleRateRepository = roleRateRepository ??
+        RollRateRepositoryImpl(networkInfo: NetworkConnectivityInfo());
     on<RollRateInitialEvent>(_getRollRateData);
     on<RollRateFilterTapEvent>(_getFilterSelectionData);
   }
@@ -24,8 +26,8 @@ class RollRateScreenBloc extends Bloc<RollRateEvent, RollRateState> {
         status: RollRateStatus.failure));
   }
 
-  Future<void> _getFilterSelectionData(RollRateFilterTapEvent event,
-      Emitter<RollRateState> emit) async {
+  Future<void> _getFilterSelectionData(
+      RollRateFilterTapEvent event, Emitter<RollRateState> emit) async {
     emit(state.copyWith(
         selectedFilter: event.filterText,
         filteredData: state.data?[event.filterText] ?? []));

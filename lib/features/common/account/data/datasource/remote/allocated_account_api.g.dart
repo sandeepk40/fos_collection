@@ -31,6 +31,7 @@ class _AllocatedAccountApi implements AllocatedAccountApi {
     String? riskRating,
     String? sortBy,
     String? sortOrder,
+    String? calendarDate,
     String? searchText,
     bool? globalSearch,
   }) async {
@@ -47,6 +48,7 @@ class _AllocatedAccountApi implements AllocatedAccountApi {
       r'riskRating': riskRating,
       r'sortBy': sortBy,
       r'sortOrder': sortOrder,
+      r'calendarDate': calendarDate,
       r'searchText': searchText,
       r'globalSearch': globalSearch,
     };

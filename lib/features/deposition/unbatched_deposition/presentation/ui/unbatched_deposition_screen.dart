@@ -62,19 +62,22 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                 context
                     .dispositionAndDepositionLocalization.reportErrorOnReceipt,
                 context.dispositionAndDepositionLocalization.viewPayInSlipText,
+                context
+                    .dispositionAndDepositionLocalization.cancelPayInSlipsText,
                 context.collectionCommonLocalization.helpdeskText,
               ],
               onItemSelected: (value) {
                 switch (value) {
                   case 0:
                     unbatchedDepositionActions?.onReportErrorKebabMenuTap();
-
                     break;
                   case 1:
                     unbatchedDepositionActions?.onViewPISKebabMenuTap();
                     break;
-
                   case 2:
+                    unbatchedDepositionActions?.onCancelPISKebabMenuTap(context);
+                    break;
+                  case 3:
                     unbatchedDepositionActions?.onHelpDeskKebabMenuTap();
                     break;
                 }

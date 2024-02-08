@@ -312,6 +312,12 @@ class LoanDetails {
   @JsonKey(name: "overdueDemand", defaultValue: 0.00)
   late double? overdueDemand;
 
+  @JsonKey(name: "openingAgeing", defaultValue: 0)
+  late int? openingAgeing;
+
+  @JsonKey(name: "currentAgeing", defaultValue: 0)
+  late int? currentAgeing;
+
   @JsonKey(name: "chequeReturnCharges", defaultValue: 0.00)
   late double? chequeReturnCharges;
 
@@ -399,6 +405,8 @@ class LoanDetails {
       this.totalOverdue,
       this.currentDemand,
       this.overdueDemand,
+      this.currentAgeing,
+      this.openingAgeing,
       this.vehicleReleaseCharges,
       this.repoStatus});
   factory LoanDetails.fromJson(Map<String, dynamic> json) =>

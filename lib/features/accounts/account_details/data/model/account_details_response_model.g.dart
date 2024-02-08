@@ -239,6 +239,8 @@ LoanDetails _$LoanDetailsFromJson(Map<String, dynamic> json) => LoanDetails(
       totalOverdue: (json['totalOverdue'] as num?)?.toDouble() ?? 0.0,
       currentDemand: (json['currentDemand'] as num?)?.toDouble() ?? 0.0,
       overdueDemand: (json['overdueDemand'] as num?)?.toDouble() ?? 0.0,
+      currentAgeing: json['currentAgeing'] as int? ?? 0,
+      openingAgeing: json['openingAgeing'] as int? ?? 0,
       vehicleReleaseCharges:
           (json['vehicleReleaseCharges'] as num?)?.toDouble() ?? 0.0,
       repoStatus: json['repoStatus'] as String? ?? '',
@@ -266,6 +268,8 @@ Map<String, dynamic> _$LoanDetailsToJson(LoanDetails instance) =>
       'totalOverdue': instance.totalOverdue,
       'currentDemand': instance.currentDemand,
       'overdueDemand': instance.overdueDemand,
+      'openingAgeing': instance.openingAgeing,
+      'currentAgeing': instance.currentAgeing,
       'chequeReturnCharges': instance.chequeReturnCharges,
       'aic': instance.aic,
       'legalCharges': instance.legalCharges,

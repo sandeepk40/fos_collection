@@ -402,4 +402,10 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
 
   @override
   String get twoPayInSlipsGeneratedSuccessfullyText => '2 pay-in slips generated successfully';
+
+  @override
+  String get addContactNumber => 'Add Contact Number';
+
+  @override
+  String get addAddress => 'Add Address';
 }

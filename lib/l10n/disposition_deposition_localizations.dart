@@ -888,6 +888,18 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'2 pay-in slips generated successfully'**
   String get twoPayInSlipsGeneratedSuccessfullyText;
+
+  /// No description provided for @addContactNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Contact Number'**
+  String get addContactNumber;
+
+  /// No description provided for @addAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Address'**
+  String get addAddress;
 }
 
 class _DispositionAndDepositionLocalizationsDelegate extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {

@@ -158,6 +158,39 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get uploading => 'Uploading...';
 
   @override
+  String get myCalendar => 'My Calendar';
+
+  @override
+  String get day => 'Day';
+
+  @override
+  String get week => 'Week';
+
+  @override
+  String get lowActivityToday => 'Low activity today';
+
+  @override
+  String get highActivityToday => 'High activity today';
+
+  @override
+  String get mediumActivityToday => 'Medium activity today';
+
+  @override
+  String get all => 'All';
+
+  @override
+  String get ptp => 'PTP';
+
+  @override
+  String get cycleDue => 'Cycle Due';
+
+  @override
+  String get followUp => 'Follow up';
+
+  @override
+  String get total => 'Total';
+
+  @override
   String get performance => 'Performance';
 
   @override

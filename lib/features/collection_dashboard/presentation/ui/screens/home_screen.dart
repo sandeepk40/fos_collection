@@ -11,6 +11,8 @@ import "../../../../../core/utils/common_utils.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
+import "../../../../my_calendar/presentation/bloc/my_calendar_bloc.dart";
+import "../../../../my_calendar/presentation/ui/my_calendar_screen.dart";
 import "../../../../notifications/presentation/ui/notification_listing_screen.dart";
 import "../../../../roll_rate/presentation/ui/roll_rate_screen.dart";
 import "../../bloc/collection_dashboard_bloc.dart";
@@ -247,6 +249,14 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                   })).then((value) => context
                                           .read<HomeScreenBloc>()
                                           .add(GetLandingCollectionsEvent()));
+                                  ;
+                                  break;
+                                case 2:
+                                  collectionGlobalNavigatorKey.currentState
+                                      ?.push(
+                                          MaterialPageRoute(builder: (context) {
+                                    return MyCalendarScreen();
+                                  }));
                                   ;
                                   break;
                                 default:

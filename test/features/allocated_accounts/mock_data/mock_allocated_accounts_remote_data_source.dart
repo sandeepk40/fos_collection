@@ -91,6 +91,7 @@ class MockAllocatedAccountSuccessApiWithSingleContact extends Mock
     implements AllocatedAccountApi {
   @override
   Future<AllocatedAccountRespModel> fetchAllocatedAccounts({
+    String? calendarDate,
     DateTime? lastSyncDate,
     int? pageNumber,
     int? pageSize,
@@ -115,6 +116,7 @@ class MockAllocatedAccountSuccessApiWithMultipleContacts extends Mock
     implements AllocatedAccountApi {
   @override
   Future<AllocatedAccountRespModel> fetchAllocatedAccounts({
+    String? calendarDate,
     DateTime? lastSyncDate,
     int? pageNumber,
     int? pageSize,
@@ -139,6 +141,7 @@ class MockAllocatedAccountSuccessApi extends Mock
     implements AllocatedAccountApi {
   @override
   Future<AllocatedAccountRespModel> fetchAllocatedAccounts({
+    String? calendarDate,
     DateTime? lastSyncDate,
     int? pageNumber,
     int? pageSize,
@@ -162,6 +165,7 @@ class MockAllocatedAccountNoSearchResponseApi extends Mock
     implements AllocatedAccountApi {
   @override
   Future<AllocatedAccountRespModel> fetchAllocatedAccounts({
+    String? calendarDate,
     DateTime? lastSyncDate,
     int? pageNumber,
     int? pageSize,
@@ -186,6 +190,7 @@ class MockAllocatedAccountSearchResponseApi extends Mock
     implements AllocatedAccountApi {
   @override
   Future<AllocatedAccountRespModel> fetchAllocatedAccounts({
+    String? calendarDate,
     DateTime? lastSyncDate,
     int? pageNumber,
     int? pageSize,
@@ -331,6 +336,7 @@ class MockAllocatedAccountNoResponseApi extends Mock
     implements AllocatedAccountApi {
   @override
   Future<AllocatedAccountRespModel> fetchAllocatedAccounts({
+    String? calendarDate,
     DateTime? lastSyncDate,
     int? pageNumber,
     int? pageSize,
@@ -361,6 +367,7 @@ class MockAllocatedAccountsActions extends Mock
       String? customerEmail) async {
     //return nothing
   }
+
   @override
   Future<void> onHelpDeskKebabMenuTap() async {
     //return nothing

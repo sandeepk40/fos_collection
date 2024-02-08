@@ -131,5 +131,7 @@
   "allMom":"All MOM",
   "disposition":"Disposition",
   "ref":"REF#",
-  "twoPayInSlipsGeneratedSuccessfullyText": "2 pay-in slips generated successfully"
+  "twoPayInSlipsGeneratedSuccessfullyText": "2 pay-in slips generated successfully",
+  "addContactNumber": "Add Contact Number",
+  "addAddress": "Add Address"
 }

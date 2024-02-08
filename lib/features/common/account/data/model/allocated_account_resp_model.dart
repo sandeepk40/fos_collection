@@ -194,11 +194,15 @@ class ContactNumberListModel {
   @JsonKey(name: "invalidContactNumber", defaultValue: false)
   final bool? invalidContactNumber;
 
+   @JsonKey(name: "isMobileNo", defaultValue: false,)
+  final bool? isMobileNo;
+
   ContactNumberListModel({
     this.primaryBorrowerContactNumberId,
     this.primaryBorrowerContactNumberType,
     this.contactNumber,
     this.invalidContactNumber,
+    this.isMobileNo
   });
 
   factory ContactNumberListModel.fromJson(Map<String, dynamic> json) =>

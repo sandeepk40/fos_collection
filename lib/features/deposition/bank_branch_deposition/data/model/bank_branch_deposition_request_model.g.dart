@@ -26,6 +26,7 @@ BankBranchDepositionRequestModel _$BankBranchDepositionRequestModelFromJson(
               ReceiptDetailsRequestModel.fromJson(e as Map<String, dynamic>))
           .toList(),
       acknowledgementSlip: json['acknowledgementSlip'] as String?,
+      execBranchCode: json['execBranchCode'] as String?,
     );
 
 Map<String, dynamic> _$BankBranchDepositionRequestModelToJson(
@@ -43,6 +44,7 @@ Map<String, dynamic> _$BankBranchDepositionRequestModelToJson(
       'longitude': instance.longitude,
       'latitude': instance.latitude,
       'custName': instance.custName,
+      'execBranchCode': instance.execBranchCode,
       'receiptDetails':
           instance.receiptDetails?.map((e) => e.toJson()).toList(),
       'acknowledgementSlip': instance.acknowledgementSlip,

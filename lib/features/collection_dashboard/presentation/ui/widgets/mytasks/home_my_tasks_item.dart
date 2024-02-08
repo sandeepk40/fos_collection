@@ -24,7 +24,7 @@ class HomeMyTasksItem extends StatelessWidget {
         borderRadius: BorderRadius.circular(Constants.kSize8),
       ),
       child: SizedBox(
-        width: ((constraints.maxWidth - Constants.kSize30) / 3.7),
+        width: ((constraints.maxWidth - Constants.kSize30) / 3.5),
         child: Card(
             clipBehavior: Clip.antiAliasWithSaveLayer,
             elevation: 1,

@@ -91,7 +91,8 @@ class PaymentLinkScreen extends StatelessWidget {
                 return snapshot.requireData
                     ? const SizedBox()
                     : OfflineWidget(
-                        subTitle: context.collectionCommonLocalization.dataWillBeUploadedWhenYouAreOnlineText,
+                        subTitle: context.collectionCommonLocalization
+                            .dataWillBeUploadedWhenYouAreOnlineText,
                         localStorage: Storage.localManager);
               }
             },
@@ -111,10 +112,9 @@ class PaymentLinkScreen extends StatelessWidget {
                 }
               },
               builder: (context, state) {
-                overdueAmountController.text = CommonUtils.roundValue(
-                        CommonUtils.computeTotalOverDueAmount(
-                            state.recordPtpEntity))
-                    .toString();
+                overdueAmountController.text =
+                    CommonUtils.computeTotalOverDueAmount(state.recordPtpEntity)
+                        .toString();
                 return Container(
                   color: AppColors.primaryBackgroundWhite,
                   child: Stack(
@@ -165,10 +165,9 @@ class PaymentLinkScreen extends StatelessWidget {
                                         hintText: "",
                                         textEditingController:
                                             overdueAmountController,
-                                        inputText: CommonUtils.roundValue(
-                                                CommonUtils
-                                                    .computeTotalOverDueAmount(
-                                                        state.recordPtpEntity))
+                                        inputText: CommonUtils
+                                                .computeTotalOverDueAmount(
+                                                    state.recordPtpEntity)
                                             .toString(),
                                         readOnly: true,
                                         editEnabled: false,
@@ -183,9 +182,8 @@ class PaymentLinkScreen extends StatelessWidget {
                                       },
                                     ),
                                     if ((state.showInfoView ?? false) &&
-                                        (CommonUtils.roundValue(CommonUtils
-                                                .computeTotalOverDueAmount(
-                                                    state.recordPtpEntity)) >
+                                        (CommonUtils.computeTotalOverDueAmount(
+                                                state.recordPtpEntity) >
                                             0)) ...[
                                       OverDueDetailWidget(
                                           recordPtpEntity:
@@ -198,7 +196,9 @@ class PaymentLinkScreen extends StatelessWidget {
                                         isEnabled: false,
                                         key: ValueKey(state.recordPtpEntity
                                             ?.selectModeOfContact),
-                                        title: context.dispositionAndDepositionLocalization.modeOfContactText,
+                                        title: context
+                                            .dispositionAndDepositionLocalization
+                                            .modeOfContactText,
                                         isMandatory: true,
                                         titleTextStyle:
                                             AppFonts.georamaRegular14,
@@ -268,7 +268,8 @@ class PaymentLinkScreen extends StatelessWidget {
                                               .add(PaymentLinkSubmitEvent());
                                         }
                                       : null,
-                                  title: context.collectionCommonLocalization.submitText,
+                                  title: context
+                                      .collectionCommonLocalization.submitText,
                                 );
                               },
                             ),
@@ -379,7 +380,7 @@ class OverDueDetailWidget extends StatelessWidget {
                   keyString: context
                       .dispositionAndDepositionLocalization.currentDemandText,
                   valueString:
-                      " $kRupees ${CommonUtils.roundValue(recordPtpEntity?.allocatedAccountEntity?.currentDemand ?? 0).toString()}"),
+                      " $kRupees ${(recordPtpEntity?.allocatedAccountEntity?.currentDemand ?? 0).toString()}"),
             ),
             Visibility(
               visible: (CommonUtils.convertAmount(
@@ -396,7 +397,7 @@ class OverDueDetailWidget extends StatelessWidget {
               child: OverDueDetailKeyValueWidget(
                   keyString: kAIC,
                   valueString:
-                      " $kRupees ${CommonUtils.roundValue(recordPtpEntity?.allocatedAccountEntity?.aic ?? 0).toString()}"),
+                      " $kRupees ${(recordPtpEntity?.allocatedAccountEntity?.aic ?? 0).toString()}"),
             ),
             Visibility(
               visible:
@@ -406,7 +407,7 @@ class OverDueDetailWidget extends StatelessWidget {
                   keyString: context
                       .dispositionAndDepositionLocalization.legalChargesText,
                   valueString:
-                      " $kRupees ${CommonUtils.roundValue(recordPtpEntity?.allocatedAccountEntity?.legalCharges ?? 0).toString()}"),
+                      " $kRupees ${(recordPtpEntity?.allocatedAccountEntity?.legalCharges ?? 0).toString()}"),
             ),
             Visibility(
               visible: (recordPtpEntity
@@ -417,7 +418,7 @@ class OverDueDetailWidget extends StatelessWidget {
                   keyString: context.dispositionAndDepositionLocalization
                       .chequeReturnChargesText,
                   valueString:
-                      " $kRupees ${CommonUtils.roundValue(recordPtpEntity?.allocatedAccountEntity?.chequeReturnCharges ?? 0).toString()}"),
+                      " $kRupees ${(recordPtpEntity?.allocatedAccountEntity?.chequeReturnCharges ?? 0).toString()}"),
             ),
             Visibility(
               visible: (recordPtpEntity
@@ -427,7 +428,7 @@ class OverDueDetailWidget extends StatelessWidget {
               child: OverDueDetailKeyValueWidget(
                   keyString: kVehicleReleaseCharges,
                   valueString:
-                      " $kRupees ${CommonUtils.roundValue(recordPtpEntity?.allocatedAccountEntity?.vehicleReleaseCharges ?? 0).toString()}"),
+                      " $kRupees ${(recordPtpEntity?.allocatedAccountEntity?.vehicleReleaseCharges ?? 0).toString()}"),
             ),
             Visibility(
               visible: (recordPtpEntity
@@ -438,7 +439,7 @@ class OverDueDetailWidget extends StatelessWidget {
                   keyString: context.dispositionAndDepositionLocalization
                       .cashHandlingChargesText,
                   valueString:
-                      " $kRupees ${CommonUtils.roundValue(recordPtpEntity?.allocatedAccountEntity?.cashHandlingCharges ?? 0).toString()}"),
+                      " $kRupees ${(recordPtpEntity?.allocatedAccountEntity?.cashHandlingCharges ?? 0).toString()}"),
             ),
           ],
         ),

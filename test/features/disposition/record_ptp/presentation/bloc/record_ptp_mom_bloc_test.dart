@@ -22,7 +22,7 @@ import "package:fos_collection/features/disposition/record_ptp/domain/entities/r
 import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_enums.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_hpa_search_entity.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/entities/supervisor_visit_entity.dart";
-import "package:fos_collection/features/disposition/record_ptp/domain/repositories/record_ptp_repository.dart";
+import "package:fos_collection/features/disposition/record_ptp/domain/repositories/record_ptp_repository_manager.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/repositories/undeposited_payments_repository.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
@@ -34,7 +34,7 @@ import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
 
-class MockRecordPtpMomRepository extends Mock implements RecordPtpRepository {}
+class MockRecordPtpMomRepository extends Mock implements RecordPtpRepositoryManager {}
 
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}

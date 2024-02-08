@@ -265,6 +265,7 @@ class _TransactionRowState extends State<_TransactionRow> {
           labelText:
               context.dispositionAndDepositionLocalization.transactionTypeText,
           jsonKey: "fc_denomination",
+          isMandatory: true,
           isEditable:
               (widget.subDispostion.contains(kDynamicQR) ? false : true) &&
                   widget.isEditable,
@@ -292,10 +293,10 @@ class _TransactionRowState extends State<_TransactionRow> {
                           ? widget.insurancelist.indexOf(
                               widget.transactionTypeEntity.insurance ?? "")
                           : 0],
-              labelText: context
-                  .dispositionAndDepositionLocalization.transactionTypeText,
+              labelText: kTypeOfInsurance,
               jsonKey: "fc_denomination",
               isEditable: true,
+              isMandatory: true,
               onDropDownSelection: (value) {
                 if (value != null) {
                   setState(() {

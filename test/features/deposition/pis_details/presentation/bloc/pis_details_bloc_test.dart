@@ -47,7 +47,8 @@ void main() {
       });
 
   PISDetailsEntity pisDetailsEntity = PISDetailsEntity(
-      placeOfDeposit: "HDFC - CA - 57500000466620",
+      placeOfDeposit: "Bank",
+      branchOfDeposit: "HDFC - CA - 57500000466620",
       pisCreationDate: "24 May 2023",
       payInSlipNo: "75628889423176129",
       imgSlip: "",

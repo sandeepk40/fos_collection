@@ -46,7 +46,6 @@ class UnbatchedDepositionActions {
   }
 
   Future<void> viewPISButtonClick(BuildContext context) async {
-    Navigator.pop(context);
     collectionGlobalNavigatorKey.currentState?.push(
       MaterialPageRoute(
         settings: RouteSettings(name: AppRouteNames.viewPayInSlip),

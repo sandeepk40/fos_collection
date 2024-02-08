@@ -14,6 +14,7 @@ int kAddMentionTextMinLength = 1;
 int kMaxLines1 = 1;
 int kMaxLength15 = 15;
 int kMaxLength16 = 16;
+int kMaxLength255 = 255;
 int kIfscCodeLength11 = 11;
 String kSearchRegXText = "[0-9a-zA-Z]";
 String kNoHpaFound = "COL10019";
@@ -60,10 +61,6 @@ class LocalStorageKey {
       "fe_inProgressAllocAccSyncDate";
   static const String inProgressAllocAccCurrentPageNumber =
       "fe_inProgressAllocAccCurrentPageNumber";
-}
-
-class NetworkConstants {
-  static const String error = "error"; // from backend
 }
 
 class ApiParamsConstants {

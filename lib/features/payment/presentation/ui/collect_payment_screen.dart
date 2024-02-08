@@ -98,17 +98,26 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
       builder: (BuildContext context) {
         return CustomDialogBoxWidget(
           key: CollectPaymentWidgetKeys.successAlert,
-          image: AppAsset.document_success,
-          title: collectPaymentDataState.paymentEntity!.recordPtpEntity
-                  .selectSubDispositionEntity!.name
-                  .contains(kDynamicQR)
-              ? context.dispositionAndDepositionLocalization
-                  .momRecordedSuccessfullyText
-              : context.dispositionAndDepositionLocalization
-                  .paymentReceiptGeneratedAndMOMRecordedSuccessfully,
+          image: collectPaymentDataState.succesAlert == true
+              ? AppAsset.document_success
+              : AppAsset.document_failed,
+          title: collectPaymentDataState.succesAlert == true
+              ? collectPaymentDataState.paymentEntity!.recordPtpEntity
+                      .selectSubDispositionEntity!.name
+                      .contains(kDynamicQR)
+                  ? context.dispositionAndDepositionLocalization
+                      .momRecordedSuccessfullyText
+                  : context.dispositionAndDepositionLocalization
+                      .paymentReceiptGeneratedAndMOMRecordedSuccessfully
+              : collectPaymentDataState.paymentEntity!.recordPtpEntity
+                      .selectSubDispositionEntity!.name
+                      .contains(kDynamicQR)
+                  ? kPaymentFailedMessage
+                  : kPtpSubmitFailureMessage,
           subTitle: collectPaymentDataState.paymentEntity!.recordPtpEntity
-                  .selectSubDispositionEntity!.name
-                  .contains(kDynamicQR)
+                      .selectSubDispositionEntity!.name
+                      .contains(kDynamicQR) ||
+                  collectPaymentDataState.succesAlert == false
               ? null
               : RichText(
                   textAlign: TextAlign.center,
@@ -165,9 +174,9 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                               ?.loanAccountNumber ??
                           "")
                       .toString(),
-                  mobileNumber:
-                      collectPaymentDataState.paymentEntity?.contactNumber ??
-                          "",
+                  mobileNumber: collectPaymentDataState
+                          .paymentEntity?.recordPtpEntity.contactNumberText ??
+                      "",
                   amount: (collectPaymentDataState
                               .paymentEntity!.totalTransactionAmount ??
                           0.0)
@@ -180,7 +189,11 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                     .read<CollectPaymentBloc>()
                     .add(SubmitCollectPaymentEvent(callRecordMomApi: true));
               },
-              onFailurePayment: (error) {},
+              onFailurePayment: (error) {
+                buildContext
+                    .read<CollectPaymentBloc>()
+                    .add(FailurePaymentEvent(errorMessage: ""));
+              },
             ),
           ),
         );
@@ -255,7 +268,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                     CommonUtils.showSnackBar(
                         state.showMessage.toString(), context);
                   }
-                  if (state.succesAlert == true) {
+                  if (state.succesAlert != null) {
                     _collectPaymentSuccessDialogPopup(
                         state.paymentEntity?.paymentReceiptNumber ?? "", state);
                   }
@@ -271,10 +284,10 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                   }
                 },
                 builder: (context, state) {
-                  overdueAmountController.text = CommonUtils.roundValue(
-                          CommonUtils.computeTotalOverDueAmount(
-                              state.paymentEntity?.recordPtpEntity))
-                      .toString();
+                  overdueAmountController.text =
+                      CommonUtils.computeTotalOverDueAmount(
+                              state.paymentEntity?.recordPtpEntity)
+                          .toString();
                   notesAndCoinsCollectController.text =
                       "${state.paymentEntity?.totalNoteAndCoins ?? 0}";
                   receivedAmountController.text =
@@ -338,11 +351,10 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                           prefixText: kRupees,
                                           textEditingController:
                                               overdueAmountController,
-                                          inputText: CommonUtils.roundValue(
-                                                  CommonUtils
-                                                      .computeTotalOverDueAmount(
-                                                          state.paymentEntity
-                                                              ?.recordPtpEntity))
+                                          inputText: CommonUtils
+                                                  .computeTotalOverDueAmount(
+                                                      state.paymentEntity
+                                                          ?.recordPtpEntity)
                                               .toString(),
                                           readOnly: true,
                                           editEnabled: false,
@@ -830,6 +842,14 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
           ),
         ),
         OutlinedTextFieldWidgetV2(
+          isError: fieldErrorExist(
+              collectPaymentDataState.listCollectionPaymentFieldError,
+              CollectPaymentEnum.accountHolderName),
+          helperText: fieldErrorExist(
+              collectPaymentDataState.listCollectionPaymentFieldError,
+              CollectPaymentEnum.accountHolderName) ?
+          context.allocatedAccountLocalization.accountHolderNameCannotMoreThan255Digits:
+          "",
           labelText: context
               .dispositionAndDepositionLocalization.accountHolderNameText,
           isMandatory: true,

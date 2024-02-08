@@ -347,9 +347,6 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   String get ddDateText => 'DD date';
 
   @override
-  String get paymentReceiptGeneratedAndMOMRecordedSuccessfully => 'Payment receipt generated and MOM recorded successfully';
-
-  @override
   String get cashText => 'Cash';
 
   @override
@@ -374,7 +371,16 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   String get rectifyNow => 'Rectify Now';
 
   @override
+  String get reportErrorOnReceipt => 'Report error on receipt';
+
+  @override
+  String get infoMsgForErrorOnReceipt => 'Please note that for any receipts marked as error today, you have time until tomorrow to remove the error mark against that receipt and include it for deposition.';
+
+  @override
   String get pleaseComeOnlineMsg => 'Please come online to perform deposition.';
+
+  @override
+  String get paymentReceiptGeneratedAndMOMRecordedSuccessfully => 'Payment receipt generated and MOM recorded successfully';
 
   @override
   String get ptpMomHistory => 'PTP/MOM history';
@@ -395,8 +401,5 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   String get ref => 'REF#';
 
   @override
-  String get reportErrorOnReceipt => 'Report error on receipt';
-
-  @override
-  String get infoMsgForErrorOnReceipt => 'Please note that for any receipts marked as error today, you have time until tomorrow to remove the error mark against that receipt and include it for deposition.';
+  String get twoPayInSlipsGeneratedSuccessfullyText => '2 pay-in slips generated successfully';
 }

@@ -34,7 +34,7 @@ class CreatePayInSlipRepositoryImpl extends CreatePayInSlipRepository {
           return Result.success(CreatePayInSlipEntity(
               status: response.status,
               message: response.data.message ?? "",
-              payInSlipNo: response.data.payInSlipNo ?? ""));
+              payInSlipNo: response.data.payInSlipNo ?? []));
         case APIStatus.failure:
           return Result.failure(response.errorResponse);
       }

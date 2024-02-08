@@ -34,8 +34,8 @@ class Data {
   @JsonKey(name: "message", defaultValue: "")
   late String? message;
 
-  @JsonKey(name: "payInSlipNo", defaultValue: "")
-  late String? payInSlipNo;
+  @JsonKey(name: "payInSlipNo", defaultValue: [])
+  late List<String>? payInSlipNo;
 
   Data({this.message, this.payInSlipNo});
 

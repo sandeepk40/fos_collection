@@ -156,6 +156,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
             color: AppColors.primaryBlack,
             height: Constants.kSize20,
             child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
               children: <Widget>[
                 Container(
                   height: 20,

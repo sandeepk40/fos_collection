@@ -12,8 +12,6 @@ class CustomLoadingIndicator extends StatelessWidget {
       child: Center(
         child: ImageViewWidget(
           asset: AppAsset.circular_loader,
-          height: 60,
-          width: 60,
         ),
       ),
     );

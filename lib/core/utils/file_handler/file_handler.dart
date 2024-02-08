@@ -1,5 +1,6 @@
 import "dart:io";
-import "package:path/path.dart";
+import "package:path/path.dart" as path;
+import "package:uuid/uuid.dart";
 
 import "file_system.dart";
 
@@ -8,16 +9,29 @@ class FileHandler {
 
   FileHandler({required this.fileSystem});
 
-  Future<String> copyToDocumentsFolder(
-      String temporaryFilePath, String folderPath) async {
+  Future<String> copyToDocumentsFolderWithUniqueFileName(
+      {required String sourceFilePath, required String folderPath}) async {
+    String newFileName = generateUniqueFileName(filePath: sourceFilePath);
+    return _copyToDocumentsFolder(
+      sourceFilePath: sourceFilePath,
+      folderPath: folderPath,
+      newFileName: newFileName,
+    );
+  }
+
+  Future<String> _copyToDocumentsFolder({
+    required String sourceFilePath,
+    required String folderPath,
+    String? newFileName,
+  }) async {
     Directory documentsDir = await fileSystem.getDocumentsDirectory();
-    String documentsPath = join(documentsDir.path, folderPath);
+    String documentsPath = path.join(documentsDir.path, folderPath);
     await fileSystem.createDirectoryIfNotExist(documentsPath);
 
-    var fileName = basename(temporaryFilePath);
+    var fileName = newFileName ?? path.basename(sourceFilePath);
     String destinationFilePath = "$documentsPath/$fileName";
 
-    await fileSystem.copyFile(temporaryFilePath, destinationFilePath);
+    await fileSystem.copyFile(sourceFilePath, destinationFilePath);
     return destinationFilePath.replaceFirst("${documentsDir.path}/", "");
   }
 
@@ -34,15 +48,21 @@ class FileHandler {
     }
   }
 
-  // Future<bool> deleteFileFromDocumentDir({required String lastFilePath}) async {
-  //   try {
-  //     Directory documentsDir = await fileSystem.getDocumentsDirectory();
-  //     var filePath = "${documentsDir.path}/$lastFilePath";
-  //     File file = File(filePath);
-  //     await fileSystem.deleteFile(file);
-  //     return true;
-  //   } catch (err) {
-  //     return false;
-  //   }
-  // }
+  static String generateUniqueFileName({required String filePath}) {
+    String extension = path.extension(filePath);
+    String filName = "file_${Uuid().v1()}$extension";
+    return filName;
+  }
+
+// Future<bool> deleteFileFromDocumentDir({required String lastFilePath}) async {
+//   try {
+//     Directory documentsDir = await fileSystem.getDocumentsDirectory();
+//     var filePath = "${documentsDir.path}/$lastFilePath";
+//     File file = File(filePath);
+//     await fileSystem.deleteFile(file);
+//     return true;
+//   } catch (err) {
+//     return false;
+//   }
+// }
 }

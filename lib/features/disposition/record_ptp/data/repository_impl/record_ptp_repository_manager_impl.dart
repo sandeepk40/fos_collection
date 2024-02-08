@@ -204,11 +204,16 @@ class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
       {required RecordPtpEntity recordPtpEntity}) async {
     var dbModel = await RecordPtpRequestMapper(fileHandler: _fileHandler)
         .createRecordPtp(recordPtpEntity: recordPtpEntity);
-    await _dataSource.addPtpRecord(dbModel: dbModel);
-    return Result.success(RecordPtpResponseModel(
-        status: "success",
-        recordPtpMomResponseData:
-            RecordPtpMomResponseData(message: kPtpRecordedSuccessfully)));
+    bool isRecordSaved = await _dataSource.addPtpRecord(dbModel: dbModel);
+    if (isRecordSaved) {
+      return Result.success(RecordPtpResponseModel(
+          status: "success",
+          recordPtpMomResponseData:
+              RecordPtpMomResponseData(message: kPtpRecordedSuccessfully)));
+    } else {
+      return Result.failure(
+          ErrorResponse("db error", ["can not able to save database record"]));
+    }
   }
 
   @override

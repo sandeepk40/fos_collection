@@ -33,7 +33,8 @@ class RecordPtpRequestMapper {
   static const String vehicleImageData = "vehicleImageData";
   static const String subDisposition = "subDisposition";
   static const String isInsuranceClaimSeen = "isInsuranceClaimSeen";
-  static const String insuranceClaimFormImageData = "insuranceClaimFormImageData";
+  static const String insuranceClaimFormImageData =
+      "insuranceClaimFormImageData";
   static const String isFIRSeen = "isFIRSeen";
   static const String firData = "firData";
   static const String deathCertificateImageData = "deathCertificateImageData";
@@ -268,8 +269,10 @@ class RecordPtpRequestMapper {
       {required List<XFile> files, required FileHandler fileHandler}) async {
     List<RecordPtpFileDB> records = [];
     for (var file in files) {
-      String filePath = await fileHandler.copyToDocumentsFolder(
-          file.path, FileConstants.recordPtpImagePath);
+      String filePath =
+          await fileHandler.copyToDocumentsFolderWithUniqueFileName(
+              sourceFilePath: file.path,
+              folderPath: FileConstants.recordPtpImagePath);
       records.add(RecordPtpFileDB(filePath));
     }
     return records;

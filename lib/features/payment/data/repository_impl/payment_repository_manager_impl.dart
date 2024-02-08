@@ -157,11 +157,12 @@ class PaymentRepositoryManagerImpl extends PaymentRepositoryManager {
     var dbModel =
         await requestMapper.createCollectPayment(paymentEntity: paymentEntity);
     var receiptNo = dbModel.receiptNo;
-    await _dataSource.addCollectPayment(dbModel: dbModel);
+    bool isRecordSaved = await _dataSource.addCollectPayment(dbModel: dbModel);
     await _dataSource.updateReceiptNoToAssigned(receiptNo: receiptNo ?? "");
 
     var hpaNumber = dbModel.recordPtpDB?.hpaNumber;
-    if (hpaNumber != null &&
+    if (isRecordSaved &&
+        hpaNumber != null &&
         hpaNumber.isNotEmpty &&
         receiptNo != null &&
         receiptNo.isNotEmpty) {
@@ -175,9 +176,14 @@ class PaymentRepositoryManagerImpl extends PaymentRepositoryManager {
             paymentHistoryDB: paymentHistoryDB);
       }
     }
-    return Result.success(CollectPaymentResponseModel(
-        status: "success",
-        data:
-            CollectPaymentResponseData(message: kPaymentReciptGeneratedTitle)));
+    if (isRecordSaved) {
+      return Result.success(CollectPaymentResponseModel(
+          status: "success",
+          data: CollectPaymentResponseData(
+              message: kPaymentReciptGeneratedTitle)));
+    } else {
+      return Result.failure(
+          ErrorResponse("db error", ["can not able to save database record"]));
+    }
   }
 }

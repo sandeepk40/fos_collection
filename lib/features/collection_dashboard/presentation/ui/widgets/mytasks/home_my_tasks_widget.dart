@@ -4,7 +4,6 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/cards/amount_formatter_extension.dart";
 import "package:flutter/material.dart";
-
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../../core/utils/fos_number_formatter.dart";
 import "../../../../domain/entities/my_task/my_task_entity.dart";
@@ -14,8 +13,12 @@ import "home_my_tasks_item.dart";
 
 class HomeMyTasksWidget extends StatelessWidget {
   final List<MyTaskEntity> myTasksEntityList;
+  final Function(MyTaskType) onItemSelected;
 
-  HomeMyTasksWidget({super.key, required this.myTasksEntityList});
+  HomeMyTasksWidget(
+      {super.key,
+      required this.myTasksEntityList,
+      required this.onItemSelected});
 
   @override
   Widget build(BuildContext context) {
@@ -39,13 +42,16 @@ class HomeMyTasksWidget extends StatelessWidget {
                 itemBuilder: (context, index) {
                   return HomeMyTasksItem(
                     title: _formatValue(myTasksEntityList[index]),
-                    // "${FosNumberFormatter.formatAmount(myTasksEntityList[index].value, symbol: "${myTasksEntityList[index].unit}")}",
                     subTitle:
                         mapToSubTitle(context, myTasksEntityList[index].type),
                     constraints: constraints,
+                    myTaskType: myTasksEntityList[index].type,
                     tileColor: context
                         .getColor(AppColor.primary_light_red1)
                         .withOpacity(_getColorOpacity(index)),
+                    onItemSelected: (taskType) {
+                      onItemSelected(taskType);
+                    },
                   );
                 },
               ),

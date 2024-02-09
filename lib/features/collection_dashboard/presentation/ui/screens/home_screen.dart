@@ -8,12 +8,16 @@ import "package:storage/storage_manager.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
+import "../../../../accounts/allocated_accounts/filter_type.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../my_calendar/presentation/bloc/my_calendar_bloc.dart";
 import "../../../../my_calendar/presentation/ui/my_calendar_screen.dart";
+import "../../../../deposition/unbatched_deposition/presentation/bloc/deposition_bloc.dart";
+import "../../../../deposition/unbatched_deposition/presentation/ui/unbatched_deposition_screen.dart";
 import "../../../../notifications/presentation/ui/notification_listing_screen.dart";
+import "../../../domain/entities/my_task/my_task_type.dart";
 import "../../../../roll_rate/presentation/ui/roll_rate_screen.dart";
 import "../../bloc/collection_dashboard_bloc.dart";
 import "home_screen_search.dart";
@@ -207,7 +211,52 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                 false,
                         child: HomeMyTasksWidget(
                             myTasksEntityList:
-                                state.homeScreenEntity?.myTasksList ?? []),
+                                state.homeScreenEntity?.myTasksList ?? [],
+                            onItemSelected: (type) {
+                              switch(type){
+                                case MyTaskType.casesToday:{
+                                  break;
+                                }
+                                case MyTaskType.cashTobeDepositied:
+                                  {
+                                    collectionGlobalNavigatorKey.currentState?.push(
+                                        MaterialPageRoute(builder: (context) {
+                                          return BlocProvider(
+                                            create: (context) => DepositionBloc()
+                                              ..add(GetDepositionUnBatchedPaymentsEvent()),
+                                            child: UnBatchedDepositionScreen(),
+                                          );
+                                        }));
+                                    break;
+                                  }
+                                case MyTaskType.is3PlusBrokenPTP:
+                                case MyTaskType.ffContracts:
+                                case MyTaskType.is30Plus6MOBContracts:
+                                  navigateToAllocatedAccounts(type);
+                                  break;
+                                case MyTaskType.lastPlusCurrentMonthUnpaid:
+                                case MyTaskType.ageing1FF:
+                                case MyTaskType.ageing3FF:
+                                case MyTaskType.stage3Contracts:
+                                case MyTaskType.ageing2FF:
+                                case MyTaskType.ageing4to12FF:
+                                  {
+                                    // collectionGlobalNavigatorKey.currentState?.push(
+                                    //     MaterialPageRoute(builder: (context) {
+                                    //       return AllocatedAccountsPage(
+                                    //         allocatedAccountsActions:
+                                    //         AllocatedAccountsActions());
+                                    //     }));
+                                    break;
+                                  }
+                                case MyTaskType.unpaidCCcases:
+                                case MyTaskType.fiAssigned:
+                                case MyTaskType.repoStock:
+                                case MyTaskType.undefined:
+                                default:
+                                  break;
+                              }
+                            }),
                       ),
                       Visibility(
                         visible: state.homeScreenEntity?.myCollectionSummary
@@ -280,5 +329,26 @@ class _HomeScreenViewState extends State<HomeScreenView> {
     } else {
       return fullName ?? "";
     }
+  }
+
+  void navigateToAllocatedAccounts(MyTaskType type) {
+    FilterType? filterType;
+    switch(type){
+      case MyTaskType.is3PlusBrokenPTP:
+        filterType = FilterType.brokenPTP;
+        break;
+      case MyTaskType.ffContracts:
+        filterType = FilterType.ffContracts;
+        break;
+      case MyTaskType.is30Plus6MOBContracts:
+        filterType = FilterType.is30Plus6MOBContracts;
+        break;
+    }
+      collectionGlobalNavigatorKey.currentState?.push(
+          MaterialPageRoute(builder: (context) {
+            return AllocatedAccountsPage(
+              allocatedAccountsActions:
+              AllocatedAccountsActions(),selectedFilter: filterType,);
+          }));
   }
 }

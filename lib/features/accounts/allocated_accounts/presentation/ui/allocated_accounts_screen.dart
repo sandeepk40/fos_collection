@@ -19,11 +19,13 @@ import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/utils/timer_service.dart";
 import "../../../../collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
+import "../../../../common/account/domain/entities/filter_category_entity.dart";
 import "../../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../../widgets/offline_widget.dart";
 import "../../../account_filter/domain/entities/category_entity.dart";
 import "../../allocated_accounts_constants.dart";
+import "../../filter_type.dart";
 import "../bloc/allocated_accounts_bloc.dart";
 import "allocated_accounts_actions.dart";
 import "components/account_count_widget.dart";
@@ -37,9 +39,11 @@ class AllocatedAccountsPage extends StatelessWidget {
   const AllocatedAccountsPage(
       {this.allocatedAccountsActions,
       this.hpaNumbers = "",
+      this.selectedFilter,
       this.isNavigatedFromHome = false});
   final AllocatedAccountsActions? allocatedAccountsActions;
   final String hpaNumbers;
+  final FilterType? selectedFilter;
   final bool isNavigatedFromHome;
   @override
   Widget build(BuildContext context) {
@@ -49,6 +53,7 @@ class AllocatedAccountsPage extends StatelessWidget {
         child: AllocatedAccountsView(
             allocatedAccountsActions: allocatedAccountsActions,
             hpaNumbers: hpaNumbers,
+            selectedFilter : selectedFilter,
             isNavigatedFromHome: isNavigatedFromHome),
       ),
     );
@@ -59,9 +64,11 @@ class AllocatedAccountsView extends StatefulWidget {
   AllocatedAccountsView(
       {this.allocatedAccountsActions,
       this.hpaNumbers = "",
+      this.selectedFilter,
       this.isNavigatedFromHome = false});
   final AllocatedAccountsActions? allocatedAccountsActions;
   final String hpaNumbers;
+  final FilterType? selectedFilter;
   final bool isNavigatedFromHome;
   @override
   State<AllocatedAccountsView> createState() => _AllocatedAccountsViewState();
@@ -76,7 +83,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
     super.initState();
     context
         .read<AllocatedAccountsBloc>()
-        .add(GetAllocatedAccountsEvent(hpaNumbers: widget.hpaNumbers));
+        .add(GetAllocatedAccountsEvent(hpaNumbers: widget.hpaNumbers,selectedFilter: widget.selectedFilter));
     _scrollController.addListener(_loadMoreData);
   }
 

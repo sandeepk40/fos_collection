@@ -89,6 +89,7 @@ AllocatedAccountModel _$AllocatedAccountModelFromJson(
                   ContactNumberListModel.fromJson(e as Map<String, dynamic>))
               .toList() ??
           [],
+      loanAccountBranchCode: json['branchCode'] as String? ?? '',
     );
 
 Map<String, dynamic> _$AllocatedAccountModelToJson(
@@ -124,6 +125,7 @@ Map<String, dynamic> _$AllocatedAccountModelToJson(
       'entityName': instance.entityName,
       'clusterId': instance.clusterId,
       'contactNumber': instance.contactNumberList,
+      'branchCode': instance.loanAccountBranchCode,
     };
 
 ContactNumberListModel _$ContactNumberListModelFromJson(

@@ -69,6 +69,8 @@ AccountDetailsData _$AccountDetailsDataFromJson(Map<String, dynamic> json) =>
       bureauHistory: json['bureau'] == null
           ? null
           : BureauHistory.fromJson(json['bureau'] as Map<String, dynamic>),
+      loanAccountBranchCode: json['branchCode'] as String? ?? '',
+      allocatedUser: json['allocatedUser'] as String? ?? '',
       vehicleDetails: json['vehicleDetails'] == null
           ? null
           : VehicleDetails.fromJson(
@@ -86,6 +88,8 @@ Map<String, dynamic> _$AccountDetailsDataToJson(AccountDetailsData instance) =>
       'linkedLoans': instance.linkedLoanDetails,
       'bureau': instance.bureauHistory,
       'vehicleDetails': instance.vehicleDetails,
+      'branchCode': instance.loanAccountBranchCode,
+      'allocatedUser': instance.allocatedUser,
     };
 
 PrimaryBorrower _$PrimaryBorrowerFromJson(Map<String, dynamic> json) =>
@@ -176,6 +180,7 @@ CoBorrowers _$CoBorrowersFromJson(Map<String, dynamic> json) => CoBorrowers(
       firstName: json['firstName'] as String? ?? '',
       lastName: json['lastName'] as String? ?? '',
       middleName: json['middleName'] as String? ?? '',
+      mobileNumber: json['mobileNumber'] as String? ?? '',
       contactNumber: (json['contactNumber'] as List<dynamic>?)
               ?.map((e) => ContactNumber.fromJson(e as Map<String, dynamic>))
               .toList() ??
@@ -193,6 +198,7 @@ Map<String, dynamic> _$CoBorrowersToJson(CoBorrowers instance) =>
       'middleName': instance.middleName,
       'contactAddress': instance.contactAddress,
       'contactNumber': instance.contactNumber,
+      'mobileNumber': instance.mobileNumber,
     };
 
 LoanDetails _$LoanDetailsFromJson(Map<String, dynamic> json) => LoanDetails(
@@ -307,6 +313,7 @@ Guarantors _$GuarantorsFromJson(Map<String, dynamic> json) => Guarantors(
       firstName: json['firstName'] as String? ?? '',
       middleName: json['middleName'] as String? ?? '',
       lastName: json['lastName'] as String? ?? '',
+      mobileNumber: json['mobileNumber'] as String? ?? '',
       contactAddress: (json['contactAddress'] as List<dynamic>?)
               ?.map((e) => Address.fromJson(e as Map<String, dynamic>))
               .toList() ??
@@ -324,6 +331,7 @@ Map<String, dynamic> _$GuarantorsToJson(Guarantors instance) =>
       'middleName': instance.middleName,
       'contactAddress': instance.contactAddress,
       'contactNumber': instance.contactNumber,
+      'mobileNumber': instance.mobileNumber,
     };
 
 LinkedLoanDetails _$LinkedLoanDetailsFromJson(Map<String, dynamic> json) =>

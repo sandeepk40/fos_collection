@@ -30,9 +30,9 @@ class AllocatedAccountOfflineEntityMapper {
             ? e.disposalLossAmount ?? 0.0
             : e.overdueDemand ?? 0.0,
         e.riskRating,
+        e.loanAccountNumber,
         currentDate,
         e.accountStatus,
-        e.loanAccountNumber,
         middleName: e.middleName,
         currentDemand: e.currentDemand,
         dDate: caseType == CaseType.DL
@@ -86,6 +86,7 @@ class AllocatedAccountOfflineEntityMapper {
         totalOverdue: e.totalOverdue,
         entityName: e.entityName,
         isIndividual: e.isIndividual,
+        loanAccountBranchCode: e.loanAccountBranchCode,
         contactAddressDBList: e.contactAddressList
                 ?.map((e) => ContactAddressListDB(e.primaryBorrowerAddressId,
                     primaryBorrowerAddressType: e.primaryBorrowerAddressType,
@@ -166,7 +167,8 @@ class AllocatedAccountOfflineEntityMapper {
         gstinnumber: e.gstinnumber,
         paymentHistory: e.paymentHistory
                 ?.map((e) => PaymentHistoryDB(
-                      e.receiptNo,
+                      ObjectId(),
+                      receiptNo: e.receiptNo,
                       paymentId: e.paymentId,
                       amount: e.amount,
                       paymentDate: e.paymentDate,

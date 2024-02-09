@@ -142,6 +142,9 @@ class AllocatedAccountModel {
   @JsonKey(name: "contactNumber", defaultValue: [])
   final List<ContactNumberListModel>? contactNumberList;
 
+  @JsonKey(name: "branchCode", defaultValue: "")
+  late String? loanAccountBranchCode;
+
   AllocatedAccountModel(
       {required this.loanAccountNumber,
       required this.accountType,
@@ -172,7 +175,9 @@ class AllocatedAccountModel {
       this.entityName,
       this.isIndividual,
       this.clusterId,
-      this.contactNumberList});
+      this.contactNumberList,
+      this.loanAccountBranchCode
+      });
 
   factory AllocatedAccountModel.fromJson(Map<String, dynamic> json) =>
       _$AllocatedAccountModelFromJson(json);

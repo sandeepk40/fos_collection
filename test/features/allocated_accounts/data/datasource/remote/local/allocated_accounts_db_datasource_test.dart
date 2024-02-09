@@ -6,7 +6,8 @@ import "package:fos_collection/features/common/account/domain/entities/allocated
 import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:mocktail/mocktail.dart";
 
-class MockAllocatedAccountSyncDBSource extends Mock implements AllocatedAccountSyncDBSource {}
+class MockAllocatedAccountSyncDBSource extends Mock
+    implements AllocatedAccountSyncDBSource {}
 
 class MockAllocatedAccountsDbDataSource extends Mock
     implements AllocatedAccountsDbDataSource {}
@@ -22,8 +23,7 @@ void main() {
     setUp(() {
       mockDBSource = MockAllocatedAccountSyncDBSource();
       mockResults = <AllocatedAccountDB>[];
-      dataSource =
-          AllocatedAccountsDbDataSourceImpl(dbSource: mockDBSource);
+      dataSource = AllocatedAccountsDbDataSourceImpl(dbSource: mockDBSource);
     });
 
     test("fetchAccountListing should return a list of AllocatedAccountDB", () {
@@ -73,8 +73,8 @@ void main() {
         () {
       // Arrange
       final mockAccountList = [
-        AllocatedAccountDB("", "", 10, "", DateTime.now(), "", "PD"),
-        AllocatedAccountDB("", "", 20, "", DateTime.now(), "", "BD")
+        AllocatedAccountDB("", "", 10, "", "", DateTime.now(), "PD"),
+        AllocatedAccountDB("", "", 20, "", "", DateTime.now(), "BD")
       ];
       // Act
       final result = dataSource.sortByDateAmount(mockAccountList);

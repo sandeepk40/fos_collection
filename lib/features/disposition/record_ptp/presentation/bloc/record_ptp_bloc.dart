@@ -344,6 +344,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   void handleAccountDetailsSuccess(Emitter<RecordPtpDataState> emit,
       AccountDetailsEntity accountDetailsEntity) {
+    recordPtpMomEntity.userId = accountDetailsEntity.allocatedUser;
     recordPtpMomEntity.allocatedAccountEntity =
         _mapToAllocatedAccountEntity(accountDetailsEntity);
     _updateUIBasedOnFields(emit);
@@ -372,6 +373,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       clusterId: accountDetailsEntity.customerDetailsEntity?.clusterId,
       isIndividual: accountDetailsEntity.borrowerDetailsEntity?.isIndividual,
       entityName: accountDetailsEntity.borrowerDetailsEntity?.entityName,
+      loanAccountBranchCode: accountDetailsEntity.loanAccountBranchCode ?? "",
       contactNumberList:
           accountDetailsEntity.borrowerDetailsEntity?.contactNumbers
               ?.map(

@@ -66,6 +66,8 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
       AccountDetailsData accountDetailsData) {
     return AccountDetailsEntity(
       hpaNumber: accountDetailsData.loanAccountNumber,
+      loanAccountBranchCode: accountDetailsData.loanAccountBranchCode,
+      allocatedUser: accountDetailsData.allocatedUser,
       accountType: accountDetailsData.accountType,
       isOffline: false,
       customerDetailsEntity: CustomerDetailsEntity(
@@ -115,6 +117,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
               lastName: e.lastName,
               middleName: e.middleName,
               title: kCoBorrowerTitle,
+              mobileNumber: e.mobileNumber,
               contactAddresses: e.contactAddress
                   ?.map((e) => ContactAddressEntity(
                       type: e.type,
@@ -134,6 +137,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
               firstName: e.firstName,
               middleName: e.middleName,
               lastName: e.lastName,
+              mobileNumber: e.mobileNumber,
               contactAddresses: e.contactAddress
                   ?.map((e) => ContactAddressEntity(
                       type: e.type,

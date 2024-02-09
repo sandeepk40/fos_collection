@@ -10,6 +10,7 @@ class PISDetailsEntity extends Equatable {
     double? totalAmount,
     String? paymentMode,
     String? placeOfDeposit,
+    String? branchOfDeposit,
     String? imgSlip,
     String? imgSlipName,
     List<ReceiptDataEntity>? receiptDataEntity,
@@ -23,6 +24,7 @@ class PISDetailsEntity extends Equatable {
         payInSlipNo: payInSlipNo ?? this.payInSlipNo,
         pisCreationDate: pisCreationDate ?? this.pisCreationDate,
         placeOfDeposit: placeOfDeposit ?? this.placeOfDeposit,
+        branchOfDeposit: branchOfDeposit ?? this.branchOfDeposit,
         receiptDataEntity: receiptDataEntity ?? this.receiptDataEntity);
   }
 
@@ -32,6 +34,7 @@ class PISDetailsEntity extends Equatable {
   final double? totalAmount;
   final String? paymentMode;
   final String? placeOfDeposit;
+  final String? branchOfDeposit;
   final String? imgSlip;
   final String? imgSlipName;
   final List<ReceiptDataEntity>? receiptDataEntity;
@@ -41,6 +44,7 @@ class PISDetailsEntity extends Equatable {
       this.imgSlip,
       this.imgSlipName,
       this.placeOfDeposit,
+      this.branchOfDeposit,
       this.paymentMode,
       this.totalAmount,
       this.pisCreationDate,
@@ -54,6 +58,7 @@ class PISDetailsEntity extends Equatable {
         totalAmount,
         paymentMode,
         placeOfDeposit,
+        branchOfDeposit,
         imgSlip,
         imgSlipName,
         receiptDataEntity

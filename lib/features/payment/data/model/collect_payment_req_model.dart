@@ -345,7 +345,8 @@ class CollectPaymentRequestMapper {
     var paymentDateStr =
         DateTimeHelper.getFormatDateForPaymentHistoryDB(DateTime.now());
     return PaymentHistoryDB(
-      collectPayment.receiptNo,
+      ObjectId(),
+      receiptNo: collectPayment.receiptNo,
       // paymentId: null, // Don't have it in offline
       amount: collectPayment.totalTransactionAmount,
       paymentDate: paymentDateStr,

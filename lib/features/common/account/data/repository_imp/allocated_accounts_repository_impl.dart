@@ -166,6 +166,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             isIndividual: account.isIndividual,
             entityName: account.entityName,
             superVisorVisitStatus: account.superVisorVisitStatus,
+            loanAccountBranchCode: account.loanAccountBranchCode,
             contactNumberList: account.contactNumberDBList
                 .map(
                   (e) => ContactNumberEntity(
@@ -250,6 +251,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             isCycleDue: account.isCycleDue,
             entityName: account.entityName,
             clusterId: account.clusterId,
+            loanAccountBranchCode: account.loanAccountBranchCode,
             contactNumberList: account.contactNumberList
                 ?.map(
                   (e) => ContactNumberEntity(

@@ -1,4 +1,4 @@
-T? tryFunction<T>(T Function() fx) {
+T? tryFunction<T>(T? Function() fx) {
   try {
     return fx();
   } catch (e) {

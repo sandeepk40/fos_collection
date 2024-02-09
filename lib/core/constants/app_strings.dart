@@ -272,6 +272,7 @@ const String kColumnDueDate = "dDate";
 const String kColumnDueDay = "dDay";
 const String kColumnAmount = "amount";
 const String kColumnCcReferred = "ccReferred";
+const String kColumnBranchCode = "loanAccountBranchCode";
 
 const String kRollback = "Rollback";
 const String kOpenPTP = "Open PTP";

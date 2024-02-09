@@ -49,6 +49,7 @@ class CollectPaymentRequestMapper {
   static String totalReceivedAmountKey = "totalReceivedAmount";
   static String totalTransactionAmountKey = "totalTransactionAmount";
   static String amountToBeReturnedKey = "amountToBeReturned";
+  static String loanAccountBranchCode = "branchCode";
 
   // Need to confirm
   static String totalOverdueAmountKey = "totalOverdueAmount";
@@ -95,6 +96,8 @@ class CollectPaymentRequestMapper {
       collectPaymentMap[branchNameKey] = paymentEntity.branchName;
     }
     collectPaymentMap[branchIdKey] = paymentEntity.branchId;
+    collectPaymentMap[loanAccountBranchCode] = paymentEntity
+        .recordPtpEntity.allocatedAccountEntity?.loanAccountBranchCode;
 
     List<Map<String, dynamic>> listTransactionDetails = [];
     paymentEntity.transactionList?.forEach(
@@ -283,6 +286,8 @@ class CollectPaymentRequestMapper {
               []),
       paymentMode: collectPaymentMap[paymentModeKey] as String?,
       receiptNo: (collectPaymentMap[receiptNoKey] as int?)?.toString() ?? null,
+      loanAccountBranchCode:
+          collectPaymentMap[loanAccountBranchCode] as String?,
     );
   }
 
@@ -340,7 +345,8 @@ class CollectPaymentRequestMapper {
     var paymentDateStr =
         DateTimeHelper.getFormatDateForPaymentHistoryDB(DateTime.now());
     return PaymentHistoryDB(
-      collectPayment.receiptNo,
+      ObjectId(),
+      receiptNo: collectPayment.receiptNo,
       // paymentId: null, // Don't have it in offline
       amount: collectPayment.totalTransactionAmount,
       paymentDate: paymentDateStr,

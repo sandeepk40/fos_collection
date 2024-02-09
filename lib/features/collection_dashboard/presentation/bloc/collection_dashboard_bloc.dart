@@ -25,6 +25,7 @@ import "../../../../network/network_service.dart";
 import "../../../common/services/data/datasource/common_service_api.dart";
 import "../../../common/services/data/respository_impl/common_service_repository_impl.dart";
 import "../../../common/services/domain/repository/common_service_repository.dart";
+
 part "collection_dashboard_event.dart";
 
 part "collection_dashboard_state.dart";
@@ -36,6 +37,7 @@ class CollectionDashboardBloc
   late PTPMOMMasterDataRepository ptpmomMasterDataRepository;
   late NotificationsRepository notificationsRepository;
   late CommonServiceRepository commonServiceRepository;
+
   CollectionDashboardBloc(
       {NetworkConnectivityInfo? connectivityInfo,
       AllocatedAccountSyncManager? accountSyncManager,
@@ -91,12 +93,13 @@ class CollectionDashboardBloc
     }
     emit(state.copyWith(status: CollectionDashboardStatus.loading));
     await IsolateOutboundSyncManager.shared.executeOutbound();
-    await accountSyncManager.startAccountSync();
-    await ptpmomMasterDataRepository.fetchPtpMomMasterData();
-    await ptpmomMasterDataRepository.fetchPtpMomConfigurationsData();
-    await ptpmomMasterDataRepository.getReceiptNumbers();
-    await notificationsRepository.fetchStoredUserNotification();
-
+    await Future.wait([
+      accountSyncManager.startAccountSync(),
+      ptpmomMasterDataRepository.fetchPtpMomMasterData(),
+      ptpmomMasterDataRepository.fetchPtpMomConfigurationsData(),
+      ptpmomMasterDataRepository.getReceiptNumbers(),
+      notificationsRepository.fetchStoredUserNotification(),
+    ]);
     emit(state.copyWith(status: CollectionDashboardStatus.loaded));
   }
 

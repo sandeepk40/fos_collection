@@ -30,28 +30,29 @@ class CollectionPaymentEntity extends Equatable {
   RecordPtpEntity recordPtpEntity;
   CollectionPaymentFieldError? collectionPaymentFieldError;
 
-  CollectionPaymentEntity(
-      {this.transactionList,
-      this.denominationList,
-      this.totalNoteAndCoins = 0,
-      this.totalReceivedAmount = 0,
-      this.totalTransactionAmount = 0,
-      this.amountToBeReturned,
-      this.paymentReceiptNumber,
-      this.isSubmit,
-      required this.recordPtpEntity,
-      this.accountHolderName = "",
-      this.accountNumber = "",
-      this.confirmAccountNumber = "",
-      this.ddNumber = "",
-      this.bankName = "",
-      this.branchName = "",
-      this.branchId = "",
-      this.chequeNumber = "",
-      this.calenderDate = "",
-      this.ifsc = "",
-      this.contactNumber,
-      this.collectionPaymentFieldError});
+  CollectionPaymentEntity({
+    this.transactionList,
+    this.denominationList,
+    this.totalNoteAndCoins = 0,
+    this.totalReceivedAmount = 0,
+    this.totalTransactionAmount = 0,
+    this.amountToBeReturned,
+    this.paymentReceiptNumber,
+    this.isSubmit,
+    required this.recordPtpEntity,
+    this.accountHolderName = "",
+    this.accountNumber = "",
+    this.confirmAccountNumber = "",
+    this.ddNumber = "",
+    this.bankName = "",
+    this.branchName = "",
+    this.branchId = "",
+    this.chequeNumber = "",
+    this.calenderDate = "",
+    this.ifsc = "",
+    this.contactNumber,
+    this.collectionPaymentFieldError,
+  });
 
   @override
   List<Object?> get props => [
@@ -75,7 +76,7 @@ class CollectionPaymentEntity extends Equatable {
         ifsc,
         paymentReceiptNumber,
         contactNumber,
-        collectionPaymentFieldError
+        collectionPaymentFieldError,
       ];
 }
 

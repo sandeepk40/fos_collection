@@ -30,13 +30,13 @@ class _HomeCollectionSummaryWidgetState
   @override
   void initState() {
     super.initState();
-    if (widget.myCollectionSummary.isNotEmpty) {
-      collectionSummaryEntity = collectionSummaryEntity =
-          widget.myCollectionSummary.firstWhere(
-              (element) =>
-                  element.type == widget.myCollectionSummary.first.type,
-              orElse: null);
-    }
+    updateUI();
+  }
+
+  @override
+  void didUpdateWidget(covariant HomeCollectionSummaryWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    updateUI();
   }
 
   @override
@@ -131,6 +131,16 @@ class _HomeCollectionSummaryWidgetState
             ],
           )
         : SizedBox();
+  }
+
+  void updateUI() {
+    if (widget.myCollectionSummary.isNotEmpty) {
+      collectionSummaryEntity = collectionSummaryEntity =
+          widget.myCollectionSummary.firstWhere(
+              (element) =>
+                  element.type == widget.myCollectionSummary.first.type,
+              orElse: null);
+    }
   }
 
   String mapToSubTitle(

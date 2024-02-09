@@ -131,13 +131,9 @@ class _HomeScreenViewState extends State<HomeScreenView> {
           expandedHeight: 150,
           backgroundColor: AppColors.primaryBlack,
           title: Container(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(context
-                    .collectionCommonLocalization.collectionDashboardText),
-              ],
-            ),
+            alignment: Alignment.topLeft,
+            child: Text(
+                context.collectionCommonLocalization.collectionDashboardText),
           ),
           flexibleSpace: HomeHeaderWidget(
             xoXoDayIncentive: state.homeScreenEntity?.xoxodayIncentive ?? "",

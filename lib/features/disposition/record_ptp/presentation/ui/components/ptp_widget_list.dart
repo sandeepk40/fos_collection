@@ -50,7 +50,9 @@ class PTPWidgetList extends StatelessWidget {
           break;
         case PTPMoMFields.ptpDate:
           if (state.recordPtpEntity?.allocatedAccountEntity?.lineOfBusiness ==
-              kBFE) {
+                  kBFE &&
+              state.recordPtpEntity?.selectDispositionEntity?.name ==
+                  kFollowUp) {
             widgetList.add(FollowUpDateCalenderWidget(
               calenderDate: state.recordPtpEntity?.calenderDate,
             ));

@@ -473,7 +473,8 @@ class CommonUtils {
 
     if (subDisposition == kCustomerOutOFStation ||
         subDisposition == kCustomerNotAvailableAddress ||
-        subDisposition == kCustomerNotTrackableAndVehicleTraceable) {
+        subDisposition == kCustomerNotTrackableAndVehicleTraceable ||
+        subDisposition == kCustomerNotTraceableAndVehicleTraceable) {
       uiControls[kCustomerNonContactble + kVisitText] = [
         kChooseAddress,
         kAddComments,

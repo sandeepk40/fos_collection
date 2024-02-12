@@ -266,7 +266,6 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                           const QuickUtilitiesHeader(),
                           const SizedBox(height: Constants.kSize16),
                           QuickUtilitiesDetails(
-                            isOnline : state.isNetworkStatus,
                             onPressedTile: (index) {
                               switch (index) {
                                 case 0:

@@ -31,10 +31,9 @@ class QuickUtilitiesHeader extends StatelessWidget {
 }
 
 class QuickUtilitiesDetails extends StatelessWidget {
-  QuickUtilitiesDetails({super.key, required this.onPressedTile, this.isOnline=true});
+  QuickUtilitiesDetails({super.key, required this.onPressedTile});
 
   final Function onPressedTile;
-  bool isOnline;
   List<QuickUtilitiesModel> list = [];
 
   @override
@@ -61,12 +60,11 @@ class QuickUtilitiesDetails extends StatelessWidget {
           itemBuilder: (context, index) {
             return InkWell(
               onTap: () {
-                (index == 1 && !isOnline) ? null : onPressedTile(index);
+                onPressedTile(index);
               },
               child: SizedBox(
                 width: Constants.kSize100,
                 child: ImageTextWithColumnWidget(
-                  isOnline : isOnline,
                   imageName: list[index].imageName,
                   title: list[index].title,
                   badgeCount: list[index].badgeCount,
@@ -102,7 +100,6 @@ class ImageTextWithColumnWidget extends StatelessWidget {
       {super.key,
       this.imageWidth = 44.0,
       this.imageHeight = 44.0,
-      this.isOnline = false,
       required this.imageName,
       required this.title,
       this.badgeCount});
@@ -110,7 +107,6 @@ class ImageTextWithColumnWidget extends StatelessWidget {
   final double imageWidth, imageHeight;
   final String imageName;
   final String title;
-  final bool isOnline;
   final String? badgeCount;
 
   @override
@@ -125,7 +121,7 @@ class ImageTextWithColumnWidget extends StatelessWidget {
         }
       case kRollRate:
         {
-          icon = Icon(color: isOnline ? AppColors.primaryDarkBlack : AppColors.primaryDisabledGrey , FOSIcons.roll_rate);
+          icon = Icon(color: AppColors.primaryDarkBlack, FOSIcons.roll_rate);
           break;
         }
       case kCalender:

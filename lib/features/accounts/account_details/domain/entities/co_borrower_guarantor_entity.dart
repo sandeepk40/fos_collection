@@ -52,7 +52,7 @@ class CoBorrowerEntity {
     permanentAddress =
         getAddress(contactAddresses ?? [], kPermanentAddressType);
     currentAddress = getAddress(contactAddresses ?? [], kCurrentAddressType);
-    mobileNumber = getMobile(contactNumbers ?? [], kPrimaryNumber);
+    //mobileNumber = getMobile(contactNumbers ?? [], kPrimaryNumber);
   }
 
   ContactAddressEntity getAddress(

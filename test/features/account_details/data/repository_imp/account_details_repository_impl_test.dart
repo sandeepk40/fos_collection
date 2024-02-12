@@ -1,7 +1,6 @@
 import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:database/collection/user/user_info_data_db_source_impl.dart";
 import "package:dio/dio.dart";
-import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/accounts/account_details/data/datasource/remote/account_details_api.dart";
@@ -307,12 +306,12 @@ void main() {
               "",
               0.0,
               "",
-              DateTime.now(),
               "",
+              DateTime.now(),
               "",
               paymentHistoryDataDB:
                   PaymentHistoryDataDB("123", paymentHistory: [
-                PaymentHistoryDB("12"),
+                PaymentHistoryDB(ObjectId(), receiptNo: "12"),
               ]),
             ),
           ]);

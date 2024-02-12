@@ -51,38 +51,6 @@ class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
     _uploadRepository = uploadRepository ?? CloudUploadRepositoryImpl();
   }
 
-  RecordPtpHpaSearchEntity mapAccountDetailsEntity(
-      AccountDetailsData? accountData) {
-    return RecordPtpHpaSearchEntity(
-      hpaNumber: accountData?.loanAccountNumber,
-      accountType: accountData?.accountType,
-      overDueAmount: accountData?.loanDetails?.totalOverdue.toString(),
-      lineOfBusiness: accountData?.loanDetails?.lineOfBusiness,
-      contractStatus: accountData?.loanDetails?.contractStatus,
-      repoStatus: accountData?.loanDetails?.repoStatus,
-      aic: accountData?.loanDetails?.aic,
-      legalCharges: accountData?.loanDetails?.legalCharges,
-      vehicleReleaseCharges: accountData?.loanDetails?.vehicleReleaseCharges,
-      cashHandlingCharges: accountData?.loanDetails?.cashHandlingCharges,
-      currentDemand: accountData?.loanDetails?.currentDemand,
-      overdueDemand: accountData?.loanDetails?.overdueDemand,
-      chequeReturnCharges: accountData?.loanDetails?.chequeReturnCharges,
-      contactAddressEntity: accountData?.primaryBorrower?.contactAddress
-          ?.map((e) => ContactAddressEntity(
-              type: e.type,
-              state: e.state,
-              city: e.city,
-              addressLine2: e.addressLine2,
-              addressLine1: e.addressLine1))
-          .toList(),
-      contactNumberEntity: accountData?.primaryBorrower?.contactNumber
-          ?.map((e) =>
-              ContactNumberEntity(type: e.type, phoneNumber: e.phoneNumber))
-          .toList(),
-      legalInitiated: "", //TODO: need to add from server
-    );
-  }
-
   @override
   Future<Result<RecordPtpResponseModel>> recordPtpMom(
       {RecordPtpEntity? recordPtpEntity}) async {
@@ -94,16 +62,6 @@ class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
       return recordPtpInOffline(recordPtpEntity: recordPtpEntity);
     }
 
-    Result result = await _uploadRepository.uploadMediaToS3(recordPtpEntity);
-    if (result is Fail) {
-      if (NetworkErrorHelper.isErrorFromFrontendAndApigee(result.errorCode)) {
-        return await recordPtpInOffline(recordPtpEntity: recordPtpEntity);
-      }
-      return Result.failure(
-          ErrorResponse(result.errorCode ?? "", [result.errorMessage ?? ""]));
-    }
-
-    var requestBody = recordPtpEntity.toJson();
     try {
       int? idempotentId;
       var idempotentIdResponse = await _recordPtpMomApi
@@ -124,6 +82,16 @@ class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
           return Result.failure(idempotentIdResponseModel.errorResponse);
       }
 
+      Result result = await _uploadRepository.uploadMediaToS3(recordPtpEntity);
+      if (result is Fail) {
+        if (NetworkErrorHelper.isErrorFromFrontendAndApigee(result.errorCode)) {
+          return await recordPtpInOffline(recordPtpEntity: recordPtpEntity);
+        }
+        return Result.failure(
+            ErrorResponse(result.errorCode ?? "", [result.errorMessage ?? ""]));
+      }
+
+      var requestBody = recordPtpEntity.toJson();
       var httpResponse = await _recordPtpMomApi.recordPtp(
           idempotencyId: idempotentId, requestValues: requestBody);
       RecordPtpResponseModel responseModel = httpResponse.data;

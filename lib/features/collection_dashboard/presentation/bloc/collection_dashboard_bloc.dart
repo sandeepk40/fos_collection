@@ -99,12 +99,13 @@ class CollectionDashboardBloc
     emit(state.copyWith(status: CollectionDashboardStatus.loading));
     isolateOutboundSyncManager.delegate = this;
     isolateOutboundSyncManager.executeOutbound();
-    await accountSyncManager.startAccountSync();
-    await ptpmomMasterDataRepository.fetchPtpMomMasterData();
-    await ptpmomMasterDataRepository.fetchPtpMomConfigurationsData();
-    await ptpmomMasterDataRepository.getReceiptNumbers();
-    await notificationsRepository.fetchStoredUserNotification();
-
+    await Future.wait([
+      accountSyncManager.startAccountSync(),
+      ptpmomMasterDataRepository.fetchPtpMomMasterData(),
+      ptpmomMasterDataRepository.fetchPtpMomConfigurationsData(),
+      ptpmomMasterDataRepository.getReceiptNumbers(),
+      notificationsRepository.fetchStoredUserNotification(),
+    ]);
     emit(state.copyWith(status: CollectionDashboardStatus.loaded));
   }
 

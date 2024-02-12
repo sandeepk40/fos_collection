@@ -71,6 +71,12 @@ class AccountDetailsData {
   @JsonKey(name: "vehicleDetails")
   VehicleDetails? vehicleDetails;
 
+  @JsonKey(name: "branchCode", defaultValue: "")
+  late String? loanAccountBranchCode;
+
+  @JsonKey(name: "allocatedUser", defaultValue: "")
+  String? allocatedUser;
+
   AccountDetailsData(
       {this.loanAccountNumber,
       this.accountType,
@@ -80,6 +86,8 @@ class AccountDetailsData {
       this.guarantors,
       this.linkedLoanDetails,
       this.bureauHistory,
+      this.loanAccountBranchCode,
+      this.allocatedUser,
       this.vehicleDetails});
 
   factory AccountDetailsData.fromJson(Map<String, dynamic> json) =>
@@ -236,11 +244,14 @@ class CoBorrowers {
   late List<Address>? contactAddress;
   @JsonKey(name: "contactNumber", defaultValue: [])
   late List<ContactNumber>? contactNumber;
+  @JsonKey(name: "mobileNumber", defaultValue: "")
+  late String? mobileNumber;
 
   CoBorrowers(
       {this.firstName,
       this.lastName,
       this.middleName,
+      this.mobileNumber,
       this.contactNumber,
       this.contactAddress});
 
@@ -311,6 +322,12 @@ class LoanDetails {
 
   @JsonKey(name: "overdueDemand", defaultValue: 0.00)
   late double? overdueDemand;
+
+  @JsonKey(name: "openingAgeing", defaultValue: 0)
+  late int? openingAgeing;
+
+  @JsonKey(name: "currentAgeing", defaultValue: 0)
+  late int? currentAgeing;
 
   @JsonKey(name: "chequeReturnCharges", defaultValue: 0.00)
   late double? chequeReturnCharges;
@@ -399,6 +416,8 @@ class LoanDetails {
       this.totalOverdue,
       this.currentDemand,
       this.overdueDemand,
+      this.currentAgeing,
+      this.openingAgeing,
       this.vehicleReleaseCharges,
       this.repoStatus});
   factory LoanDetails.fromJson(Map<String, dynamic> json) =>
@@ -445,10 +464,14 @@ class Guarantors {
   @JsonKey(name: "contactNumber", defaultValue: [])
   late List<ContactNumber>? contactNumber;
 
+  @JsonKey(name: "mobileNumber", defaultValue: "")
+  late String? mobileNumber;
+
   Guarantors(
       {this.firstName,
       this.middleName,
       this.lastName,
+      this.mobileNumber,
       this.contactAddress,
       this.contactNumber});
 

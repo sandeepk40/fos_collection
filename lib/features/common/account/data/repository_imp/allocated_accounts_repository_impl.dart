@@ -170,11 +170,11 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             contactNumberList: account.contactNumberDBList
                 .map(
                   (e) => ContactNumberEntity(
-                    id: e.primaryBorrowerContactNumberId,
-                    type: e.primaryBorrowerContactNumberType,
-                    isContactNumberValid: e.invalidContactNumber ?? true,
-                    phoneNumber: e.contactNumber,
-                  ),
+                      id: e.primaryBorrowerContactNumberId,
+                      type: e.primaryBorrowerContactNumberType,
+                      isContactNumberValid: e.invalidContactNumber ?? true,
+                      phoneNumber: e.contactNumber,
+                      isMobileNo: e.isMobileNo),
                 )
                 .toList(),
             addressEntity: account.contactAddressDBList
@@ -255,12 +255,11 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             contactNumberList: account.contactNumberList
                 ?.map(
                   (e) => ContactNumberEntity(
-                    id: e.primaryBorrowerContactNumberId,
-                    type: e.primaryBorrowerContactNumberType,
-                    isContactNumberValid: e.invalidContactNumber ?? true,
-                    phoneNumber: e.contactNumber,
-                    isMobileNo: e.isMobileNo
-                  ),
+                      id: e.primaryBorrowerContactNumberId,
+                      type: e.primaryBorrowerContactNumberType,
+                      isContactNumberValid: e.invalidContactNumber ?? true,
+                      phoneNumber: e.contactNumber,
+                      isMobileNo: e.isMobileNo),
                 )
                 .toList()))
         .toList();

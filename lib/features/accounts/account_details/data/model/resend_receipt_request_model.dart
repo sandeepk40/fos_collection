@@ -1,3 +1,4 @@
+import "../../../../../core/utils/date_time_helper.dart";
 import "../../domain/entities/payment_history_entity.dart";
 
 class ResendReceiptRequestMapper {
@@ -18,7 +19,7 @@ class ResendReceiptRequestMapper {
     request[receiptNoKey] = paymentEntity?.receiptNo ?? "";
     request[amountKey] = paymentEntity?.amount ?? 0.0;
     request[recipientMobileKey] = paymentEntity?.mobileNo ?? "";
-    request[receivedDateKey] = "${paymentEntity?.paymentDate} 00:00:00" ?? "";
+    request[receivedDateKey] = paymentEntity?.paymentDate ?? "";
     return request;
   }
 }

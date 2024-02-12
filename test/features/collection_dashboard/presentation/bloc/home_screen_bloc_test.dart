@@ -1,4 +1,5 @@
 import "package:database/collection/notifications/notifications_db_datasourse.dart";
+import "package:flutter/services.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/extensions/enum_extensions.dart";
@@ -13,6 +14,7 @@ import "package:fos_collection/features/common/account/domain/repositories/alloc
 import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/notifications/domain/repositories/notifications_repository.dart";
+import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
@@ -37,26 +39,40 @@ late HomeScreenBloc homeScreenBloc;
 late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
 late MockNotificationRepository mockNotificationRepository;
 late MockDashboardRepository mockDashboardRepository;
-
+late URLLauncherHelper urlLauncherHelper;
 void init() {
   mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
   mockUserInfoRepository = MockUserInfoRepository();
   mockAllocatedAccountsRepository = MockAllocatedAccountsRepository();
   mockNotificationRepository = MockNotificationRepository();
   mockDashboardRepository = MockDashboardRepository();
+  urlLauncherHelper = URLLauncherHelper();
   homeScreenBloc = HomeScreenBloc(
       networkConnectivityInfo: mockNetworkConnectivityInfo,
       accountListingRepo: mockAllocatedAccountsRepository,
       userInfoRepository: mockUserInfoRepository,
       notificationsRepo: mockNotificationRepository,
-      dashboardRepository: mockDashboardRepository);
+      dashboardRepository: mockDashboardRepository,
+      urlLauncherHelper: urlLauncherHelper);
 }
 
 void main() {
+  void launchUri(bool canLaunch) {
+    MethodChannel("plugins.flutter.io/url_launcher")
+        .setMockMethodCallHandler((MethodCall methodCall) async {
+      if (methodCall.method == "canLaunch") {
+        return Future.value(canLaunch); // set initial values here if desired
+      }
+      if (methodCall.method == "launch") {
+        return Future.value(canLaunch);// set initial values here if desired
+      }
+      return null;
+    });
+  }
+
   setUp(() {
     init();
   });
-
   tearDown(() {
     homeScreenBloc.close();
   });
@@ -137,7 +153,6 @@ void main() {
             xoxodayIncentive: "",
             xoxodayUrl: ""))),
       );
-
       // Act
       homeScreenBloc.add(GetLandingCollectionsEvent());
       await untilCalled(() => mockUserInfoRepository.getUserInfo());
@@ -149,6 +164,112 @@ void main() {
     });
   });
 
+  test("emits FetchUserData when GetLandingCollectionsEvent is added",
+      () async {
+    // Arrange
+    when(() => mockNetworkConnectivityInfo.isConnected())
+        .thenAnswer((_) => Future.value(true));
+    when(() => mockNotificationRepository.getUnReadNotificationCount())
+        .thenAnswer((_) => Future.value(2));
+
+    when(() => mockUserInfoRepository.getUserInfo()).thenAnswer(
+      (_) => Future.value(UserInfoEntity(
+          name: "",
+          branchCode: userInfoEntity.branchCode,
+          designationCode: userInfoEntity.designationCode,
+          emailId: userInfoEntity.emailId,
+          mobileNo: userInfoEntity.mobileNo,
+          empCode: userInfoEntity.empCode,
+          userRole: userInfoEntity.userRole,
+          userType: userInfoEntity.userType)),
+    );
+    when(() => mockDashboardRepository.fetchDashboardDetails(UserType.blm))
+        .thenAnswer(
+      (_) => Future.value(Success(HomeScreenEntity(
+          myCollectionSummary: [],
+          myTasksList: [],
+          performanceMetricList: [],
+          xoxodayIncentive: "",
+          xoxodayUrl: ""))),
+    );
+
+    when(() => mockUserInfoRepository.fetchUserInfoData()).thenAnswer(
+      (_) => Future.value(Success(UserInfoEntity(
+          name: userInfoEntity.name,
+          branchCode: userInfoEntity.branchCode,
+          designationCode: userInfoEntity.designationCode,
+          emailId: userInfoEntity.emailId,
+          mobileNo: userInfoEntity.mobileNo,
+          empCode: userInfoEntity.empCode,
+          userRole: userInfoEntity.userRole,
+          userType: userInfoEntity.userType))),
+    );
+
+    // Act
+    homeScreenBloc.add(GetLandingCollectionsEvent());
+    await untilCalled(() => mockUserInfoRepository.getUserInfo());
+    await untilCalled(() => mockUserInfoRepository.fetchUserInfoData());
+    await untilCalled(
+        () => mockDashboardRepository.fetchDashboardDetails(UserType.blm));
+    // Assert
+    verify(() => mockUserInfoRepository.getUserInfo());
+    verify(() => mockUserInfoRepository.fetchUserInfoData());
+    verify(() => mockDashboardRepository.fetchDashboardDetails(UserType.blm));
+  });
+
+  test("Emit Error States User Data", () async {
+    when(() => mockNetworkConnectivityInfo.isConnected())
+        .thenAnswer((_) => Future.value(true));
+
+    when(() => mockNotificationRepository.getUnReadNotificationCount())
+        .thenAnswer((_) => Future.value(2));
+
+    when(() => mockUserInfoRepository.getUserInfo()).thenAnswer(
+      (_) => Future.value(UserInfoEntity(
+          name: "",
+          branchCode: userInfoEntity.branchCode,
+          designationCode: userInfoEntity.designationCode,
+          emailId: userInfoEntity.emailId,
+          mobileNo: userInfoEntity.mobileNo,
+          empCode: userInfoEntity.empCode,
+          userRole: userInfoEntity.userRole,
+          userType: userInfoEntity.userType)),
+    );
+    when(() => mockDashboardRepository.fetchDashboardDetails(UserType.blm))
+        .thenAnswer(
+      (_) => Future.value(Success(HomeScreenEntity(
+          myCollectionSummary: [],
+          myTasksList: [],
+          performanceMetricList: [],
+          xoxodayIncentive: "",
+          xoxodayUrl: ""))),
+    );
+
+    when(() => mockUserInfoRepository.fetchUserInfoData())
+        .thenAnswer((_) => Future.value(
+              Fail(ErrorResponse("", [""])),
+            ));
+    // Act
+    homeScreenBloc.add(GetLandingCollectionsEvent());
+    await untilCalled(() => mockUserInfoRepository.getUserInfo());
+    await untilCalled(() => mockUserInfoRepository.fetchUserInfoData());
+    await untilCalled(
+        () => mockDashboardRepository.fetchDashboardDetails(UserType.blm));
+    // Assert
+    verify(() => mockUserInfoRepository.getUserInfo());
+    verify(() => mockUserInfoRepository.fetchUserInfoData());
+    verify(() => mockDashboardRepository.fetchDashboardDetails(UserType.blm));
+  });
+
+  test("emits XOXOUrlLaunchTapState when XOXOUrlLaunchTapEvent is added", () async {
+    launchUri(true);
+    homeScreenBloc.add(XOXOUrlLaunchTapEvent(url: "https://www.google.com/"));
+  });
+
+  test("emits XOXOUrlLaunchTapState when XOXOUrlLaunchTapEvent With Error State", () async {
+    launchUri(false);
+    homeScreenBloc.add(XOXOUrlLaunchTapEvent(url: "https://www.google.com/"));
+  });
   test(
       "emits HomeScreenLoadedState when SearchScreenSearchIconTapEvent is added",
       () async {

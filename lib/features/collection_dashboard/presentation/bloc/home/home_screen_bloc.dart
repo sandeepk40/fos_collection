@@ -9,7 +9,6 @@ import "package:network/utils/connectivity_info.dart";
 import "package:url_launcher/url_launcher.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 
-
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
@@ -67,7 +66,10 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
         NotificationsRepositoryImpl(
             notificationsDbDataSource: NotificationsDbDataSourceImpl(
                 buildNumber: databaseSchemaVersion));
-    this.dashboardRepository = dashboardRepository ?? DashboardRepositoryImpl();
+    this.dashboardRepository = dashboardRepository ??
+        DashboardRepositoryImpl(
+          networkInfo: this.networkConnectivityInfo,
+        );
     on<GetLandingCollectionsEvent>(_getUserInfo);
     on<HomeSearchIconTapEvent>(_homeScreenSearchIconTap);
     on<SearchScreenSearchIconTapEvent>(_onFetchAllocatedAccountsOnSearch);

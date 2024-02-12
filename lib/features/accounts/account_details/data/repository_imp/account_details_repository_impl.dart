@@ -68,6 +68,8 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
     return AccountDetailsEntity(
         hpaNumber: accountDetailsData.loanAccountNumber,
         accountType: accountDetailsData.accountType,
+        loanAccountBranchCode: accountDetailsData.loanAccountBranchCode,
+        allocatedUser: accountDetailsData.allocatedUser,
         isOffline: false,
         customerDetailsEntity: CustomerDetailsEntity(
             photo: accountDetailsData.primaryBorrower?.photo ?? "",
@@ -118,6 +120,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                 lastName: e.lastName,
                 middleName: e.middleName,
                 title: kCoBorrowerTitle,
+                mobileNumber: e.mobileNumber,
                 contactAddresses: e.contactAddress
                     ?.map((e) => ContactAddressEntity(
                         type: e.type,
@@ -137,6 +140,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                 firstName: e.firstName,
                 middleName: e.middleName,
                 lastName: e.lastName,
+                mobileNumber: e.mobileNumber,
                 contactAddresses: e.contactAddress
                     ?.map((e) => ContactAddressEntity(
                         type: e.type,
@@ -203,6 +207,8 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                 totalOverdue: accountDetailsData.loanDetails?.totalOverdue,
                 currentDemand: accountDetailsData.loanDetails?.currentDemand,
                 overdueDemand: accountDetailsData.loanDetails?.overdueDemand,
+                currentAgeing: accountDetailsData.loanDetails?.currentAgeing,
+                openingAgeing: accountDetailsData.loanDetails?.openingAgeing,
                 vehicleReleaseCharges:
                     accountDetailsData.loanDetails?.vehicleReleaseCharges,
                 hpa: accountDetailsData.loanAccountNumber,

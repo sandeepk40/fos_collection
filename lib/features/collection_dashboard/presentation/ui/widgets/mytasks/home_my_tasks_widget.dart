@@ -45,6 +45,7 @@ class HomeMyTasksWidget extends StatelessWidget {
                     subTitle:
                         mapToSubTitle(context, myTasksEntityList[index].type),
                     constraints: constraints,
+                    unit: myTasksEntityList[index].unit,
                     myTaskType: myTasksEntityList[index].type,
                     tileColor: context
                         .getColor(AppColor.primary_light_red1)

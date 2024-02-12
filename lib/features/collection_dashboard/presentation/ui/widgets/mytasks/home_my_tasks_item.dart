@@ -10,6 +10,7 @@ class HomeMyTasksItem extends StatelessWidget {
   Color tileColor;
   String title;
   String subTitle;
+  String? unit;
   MyTaskType myTaskType;
   final Function(MyTaskType) onItemSelected;
 
@@ -18,6 +19,7 @@ class HomeMyTasksItem extends StatelessWidget {
       required this.constraints,
       required this.tileColor,
       required this.title,
+      this.unit,
       required this.myTaskType,
       required this.onItemSelected,
       required this.subTitle});
@@ -52,7 +54,9 @@ class HomeMyTasksItem extends StatelessWidget {
                       style: TextStyle(
                           fontSize: Constants.kSize14,
                           fontWeight: FontWeight.w700,
-                          color: context.getColor(AppColor.primary_dark_grey)),
+                          color: (title == "0" || title == unit! + "0")
+                              ? context.getColor(AppColor.primary_disabled_grey)
+                              : context.getColor(AppColor.primary_dark_grey)),
                     ),
                     Expanded(
                       child: Padding(
@@ -64,7 +68,11 @@ class HomeMyTasksItem extends StatelessWidget {
                           style: TextStyle(
                               fontSize: Constants.kSize12,
                               fontWeight: FontWeight.w400,
-                              color: context.getColor(AppColor.primary_dark_grey)),
+                              color: (title == "0" || title == unit! + "0")
+                                  ? context
+                                      .getColor(AppColor.primary_disabled_grey)
+                                  : context
+                                      .getColor(AppColor.primary_dark_grey)),
                         ),
                       ),
                     ),
@@ -73,8 +81,10 @@ class HomeMyTasksItem extends StatelessWidget {
               )),
         ),
       ),
-      onTap: (){
-        onItemSelected(myTaskType);
+      onTap: () {
+        (title == "0" || title == unit! + "0")
+            ? null
+            : onItemSelected(myTaskType);
       },
     );
   }

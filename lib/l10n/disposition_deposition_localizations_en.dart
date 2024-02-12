@@ -122,9 +122,6 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   String get bankText => 'Bank';
 
   @override
-  String get mmfslBranchText => 'MMFSL Branch';
-
-  @override
   String get reasonText => 'Reason';
 
   @override

@@ -325,12 +325,6 @@ abstract class DispositionAndDepositionLocalizations {
   /// **'Bank'**
   String get bankText;
 
-  /// No description provided for @mmfslBranchText.
-  ///
-  /// In en, this message translates to:
-  /// **'MMFSL Branch'**
-  String get mmfslBranchText;
-
   /// No description provided for @reasonText.
   ///
   /// In en, this message translates to:

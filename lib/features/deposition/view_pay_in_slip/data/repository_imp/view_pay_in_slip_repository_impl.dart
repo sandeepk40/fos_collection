@@ -60,7 +60,6 @@ class ViewPayInSlipRepositoryImpl extends ViewPayInSlipRepository {
             totalAmount: viewPayInSlip.totalAmount ?? 0.0,
             pisCreationDate: viewPayInSlip.pisCreationDate ?? "",
             placeOfDeposit: viewPayInSlip.placeOfDeposit ?? "",
-            branch: viewPayInSlip.branch ?? "",
             reason: viewPayInSlip.reason ?? "",
           ),
         )

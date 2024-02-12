@@ -20,7 +20,6 @@ class ViewPayInSlipEntity with EquatableMixin {
     this.totalAmount,
     this.pisCreationDate,
     this.placeOfDeposit,
-    this.branch,
     this.reason,
   });
 
@@ -31,8 +30,8 @@ class ViewPayInSlipEntity with EquatableMixin {
   final double? totalAmount;
   final String? pisCreationDate;
   final String? placeOfDeposit;
-  final String? branch;
   final String? reason;
+
   @override
   // TODO: implement props
   List<Object?> get props => [
@@ -41,7 +40,6 @@ class ViewPayInSlipEntity with EquatableMixin {
         totalAmount,
         pisCreationDate,
         placeOfDeposit,
-        branch,
         reason,
       ];
 }

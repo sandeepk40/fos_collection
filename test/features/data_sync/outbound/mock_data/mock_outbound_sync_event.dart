@@ -1,5 +1,6 @@
 import "dart:convert";
 import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
+import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/media_upload_response_model.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_idempotent_res_model.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_response_model.dart";
@@ -165,6 +166,13 @@ RecordPtpEntity createSampleRecordPtpEntity({
     clusterId: "cluster_id",
     customerName: "customerName",
     accountType: "AUTOFIN",
+    contactNumberList: [
+      ContactNumberEntity(
+          id: 1,
+          phoneNumber: "1234566789",
+          type: kPrimaryNumber,
+          isInvalidContactNumber: true)
+    ],
   );
   recordPtpEntity.selectModeOfContact = modeOfContact;
   recordPtpEntity.selectPersonContactedEntity =

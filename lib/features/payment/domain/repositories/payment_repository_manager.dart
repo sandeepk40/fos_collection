@@ -3,7 +3,7 @@ import "package:network/repository/models/result.dart";
 import "../../data/model/collect_payment_res_model.dart";
 import "../entities/collect_payment_entity.dart";
 
-abstract class PaymentRepository {
+abstract class PaymentRepositoryManager {
   Future<BankMasterDB?> getBankInBankMasterDb(String searchString);
 
   Future<Result<CollectPaymentResponseModel>> submitCollectPayment(

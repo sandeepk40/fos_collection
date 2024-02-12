@@ -6,15 +6,17 @@ import "../entities/record_ptp_entity.dart";
 import "../../data/model/record_ptp_response_model.dart";
 import "../entities/supervisor_visit_entity.dart";
 
-abstract class RecordPtpRepository {
+abstract class RecordPtpRepositoryManager {
   Future<Result<RecordPtpResponseModel>> recordPtpMom(
       {RecordPtpEntity? recordPtpEntity});
+
   Future<Result<SuperVisorVisitEntity>> getSuperVisorVisitDetails(
       {String? hpaNumber});
+
   Future<Result<CustomerTraceableEntity>> getCustomerTraceableDetails(
       {String? hpaNumber, String? dispositionType, String? contactMode});
+
   Future<Result<void>> offlineRestriction();
+
   Future<bool> checkOnline();
-  Future<Result<MediaUploadEntity>> getMediaUploadDetails(
-      {MediaUploadRequestEntity? mediaUploadRequestEntity});
 }

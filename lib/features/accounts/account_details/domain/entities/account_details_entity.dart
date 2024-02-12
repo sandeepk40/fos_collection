@@ -19,6 +19,8 @@ import "payment_history_entity.dart";
 
 class AccountDetailsEntity extends Equatable {
   String? hpaNumber;
+  String? loanAccountBranchCode;
+  String? allocatedUser;
   String? accountType;
   CustomerDetailsEntity? customerDetailsEntity;
   PaymentHistoryEntity? paymentHistoryEntity;
@@ -36,6 +38,8 @@ class AccountDetailsEntity extends Equatable {
 
   AccountDetailsEntity(
       {this.hpaNumber,
+      this.loanAccountBranchCode,
+      this.allocatedUser,
       this.accountType,
       this.customerDetailsEntity,
       this.paymentHistoryEntity,
@@ -61,6 +65,8 @@ class AccountDetailsEntity extends Equatable {
       bool? isOffline}) {
     return AccountDetailsEntity(
         hpaNumber: hpaNumber ?? "",
+        loanAccountBranchCode: loanAccountBranchCode ?? "",
+        allocatedUser: allocatedUser ?? "",
         accountType: accountType ?? "",
         isOffline: isOffline ?? this.isOffline,
         borrowerDetailsEntity: borrowerDetailsEntity,

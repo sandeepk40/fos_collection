@@ -7,6 +7,8 @@ enum AccountDetailStatus {
   accountDetailsFailure,
   contactNumberBottomSheet,
   resendReceiptLoading,
+  printReceiptLoading,
+  printReceiptSuccess,
   resendReceiptSuccess,
   printReceipt,
   resendReceiptFailure,

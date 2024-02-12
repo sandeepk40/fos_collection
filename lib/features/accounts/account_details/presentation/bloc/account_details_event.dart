@@ -7,6 +7,18 @@ abstract class AccountDetailsEvent extends Equatable {
   @override
   List<Object> get props => [];
 }
+class PrintDataEvent extends AccountDetailsEvent {
+  final String printerName;
+  final String printerId;
+  final PaymentHistoryItemEntity itemEntity;
+  final PaymentHistoryEntity historyEntity;
+
+  const PrintDataEvent({required this.printerName,
+    required this.printerId,
+    required this.historyEntity,
+    required this.itemEntity});
+}
+
 
 class GetAccountDetailsEvent extends AccountDetailsEvent {
   final AccountDetailsRequestModel accountDetailsRequestModel;

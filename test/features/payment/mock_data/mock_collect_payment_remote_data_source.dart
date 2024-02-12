@@ -22,15 +22,15 @@ import "package:fos_collection/features/disposition/record_ptp/data/datasource/r
 import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_idempotent_res_model.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_response_model.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_entity.dart";
-import "package:fos_collection/features/disposition/record_ptp/domain/repositories/record_ptp_repository.dart";
+import "package:fos_collection/features/disposition/record_ptp/domain/repositories/cloud%20_upload_repository.dart";
+import "package:fos_collection/features/disposition/record_ptp/domain/repositories/record_ptp_repository_manager.dart";
 import "package:fos_collection/features/payment/data/datasource/remote/collect_payment_api.dart";
 import "package:fos_collection/features/payment/data/model/collect_payment_res_model.dart";
 import "package:fos_collection/features/payment/data/model/receipt_number_res_model.dart";
-import "package:fos_collection/features/payment/domain/entities/collect_payment_entity.dart";
 import "package:fos_collection/features/payment/domain/entities/collect_payment_enum.dart";
 import "package:fos_collection/features/payment/domain/entities/denomination_entity.dart";
 import "package:fos_collection/features/payment/domain/entities/transaction_type_entity.dart";
-import "package:fos_collection/features/payment/domain/repositories/payment_repository.dart";
+import "package:fos_collection/features/payment/domain/repositories/payment_repository_manager.dart";
 import "package:fos_collection/features/payment/presentation/bloc/collect_payment_bloc.dart";
 import "package:fos_collection/features/payment/presentation/ui/payment_screen_actions.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
@@ -138,7 +138,7 @@ RecordPtpEntity getRecordPtpEntity(
         ContactNumberEntity(
             id: 1,
             phoneNumber: "1234566789",
-            type: "",
+            type: kPrimaryNumber,
             isInvalidContactNumber: true)
       ],
       riskRatingColor:
@@ -155,8 +155,8 @@ RecordPtpEntity getRecordPtpEntity(
 
 class MockCollectPaymentBloc extends Mock implements CollectPaymentBloc {
   MockCollectPaymentBloc(
-      {RecordPtpRepository? recordPtpMomRepository,
-      PaymentRepository? paymentRepository});
+      {RecordPtpRepositoryManager? recordPtpMomRepository,
+      PaymentRepositoryManager? paymentRepository});
 }
 
 class MockDio extends Mock implements Dio {}
@@ -167,12 +167,22 @@ class MockNetworkConnectivityInfoNotConnected extends Mock
   Future<bool> isConnected() async {
     return false;
   }
+
+  @override
+  Future<bool> isInternetAvailable() async {
+    return false;
+  }
 }
 
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {
   @override
   Future<bool> isConnected() async {
+    return true;
+  }
+
+  @override
+  Future<bool> isInternetAvailable() async {
     return true;
   }
 }
@@ -336,5 +346,12 @@ class MockPTPMOMMasterDataApi extends Mock implements PTPMOMMasterDataApi {
   Future<ReceiptNumberResponseModel> getReceiptNumbers({String? accountType}) {
     final value = ReceiptNumberResponseModel.fromJson(receiptNumberResponse);
     return Future.value(value);
+  }
+}
+
+class MockCloudUploadRepository extends Mock implements CloudUploadRepository {
+  @override
+  Future<Result> uploadMediaToS3(RecordPtpEntity recordPtpMomEntity) {
+    return Future.value(Result.success(null));
   }
 }

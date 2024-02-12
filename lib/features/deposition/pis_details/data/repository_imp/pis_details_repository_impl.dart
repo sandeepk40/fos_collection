@@ -44,6 +44,7 @@ class PISDetailsRepositoryImpl extends PISDetailsRepository {
   PISDetailsEntity mapPISDetailsEntity(PISData? pisDetailsData) {
     return PISDetailsEntity(
         placeOfDeposit: pisDetailsData?.placeOfDeposit,
+        branchOfDeposit: pisDetailsData?.branch,
         pisCreationDate: pisDetailsData?.pisCreationDate,
         payInSlipNo: pisDetailsData?.payInSlipNo,
         imgSlip: pisDetailsData?.imgSlip,

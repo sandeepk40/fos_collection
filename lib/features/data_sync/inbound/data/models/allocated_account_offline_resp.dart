@@ -243,6 +243,9 @@ class AllocatedAccountOfflineModel {
   @JsonKey(name: "paymentHistory", defaultValue: [])
   late List<PaymentHistoryOfflineModel>? paymentHistory;
 
+  @JsonKey(name: "branchCode", defaultValue: "")
+  late String? loanAccountBranchCode;
+
   AllocatedAccountOfflineModel(
       {required this.firstName,
       this.middleName,
@@ -307,7 +310,9 @@ class AllocatedAccountOfflineModel {
       this.isIndividual,
       this.contactNumberList,
       this.contactAddressList,
-      this.paymentHistory});
+      this.paymentHistory,
+      this.loanAccountBranchCode
+      });
 
   factory AllocatedAccountOfflineModel.fromJson(Map<String, dynamic> json) =>
       _$AllocatedAccountOfflineModelFromJson(json);

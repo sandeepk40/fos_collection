@@ -224,7 +224,9 @@ const String kCashLimitExceededMsg =
 const String kLimitExceeded = "Limit Exceeded";
 const String kDynamicQRCodeNotAvailableInOffline =
     "Dynamic QR payment option is not available in offline mode. Please come online to use dynamic QR payment option";
-
+const String kTypeOfInsurance = "Type of Insurance";
+const String kPaymentFailedMessage =
+    "Payment failed. MOM not recorded. Please retry.";
 //Address Types:
 const String kOfficeAddressType = "OFFICE";
 const String kPermanentAddressType = "PERMANENT";
@@ -262,6 +264,7 @@ const String kColumnDueDate = "dDate";
 const String kColumnDueDay = "dDay";
 const String kColumnAmount = "amount";
 const String kColumnCcReferred = "ccReferred";
+const String kColumnBranchCode = "loanAccountBranchCode";
 
 const String kRollback = "Rollback";
 const String kOpenPTP = "Open PTP";
@@ -466,4 +469,3 @@ const String kCallCompleted = "COMPLETED";
 const String kMahindraNumber = "(27366843287473847)";
 const String kEvolutePrefix = "ES";
 const String kVisiontekPrefix = "97";
-

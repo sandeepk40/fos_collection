@@ -1,11 +1,10 @@
 import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
 import "package:database/collection/data_sync/tables/collect_payment_db.dart";
-import "package:flutter/foundation.dart";
-import "package:image_picker/image_picker.dart";
 
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
+import "../../../../../core/error/network_error_helper.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/file_handler/file_handler.dart";
 import "../../../../../core/utils/file_handler/file_system.dart";
@@ -15,71 +14,41 @@ import "../../../../accounts/account_details/domain/entities/contact_address_ent
 import "../../../../common/ptp_disposition_constants.dart";
 import "../../../../data_sync/outbound/data/models/record_ptp_request_mapper.dart";
 import "../../domain/entities/customer_traceable_entity.dart";
-import "../../domain/entities/media_upload_entity.dart";
-import "../../domain/entities/media_upload_request_entity.dart";
 import "../../domain/entities/record_ptp_entity.dart";
-import "../../domain/entities/record_ptp_enums.dart";
 import "../../domain/entities/record_ptp_hpa_search_entity.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../domain/entities/supervisor_visit_entity.dart";
-import "../../domain/repositories/record_ptp_repository.dart";
+import "../../domain/repositories/cloud _upload_repository.dart";
+import "../../domain/repositories/record_ptp_repository_manager.dart";
 import "../datasource/remote/record_ptp_api.dart";
 import "../model/cutsomer_traceable_response_model.dart";
-import "../model/media_upload_response_model.dart";
 import "../model/record_ptp_idempotent_res_model.dart";
 import "../model/record_ptp_response_model.dart";
 import "../model/supervisor_visit_response_model.dart";
+import "cloud _upload_repository_impl.dart";
 
-class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
+class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
   final NetworkConnectivityInfo networkInfo;
   late RecordPtpApi _recordPtpMomApi;
   late OutboundSyncEventDBSource _dataSource;
   late FileHandler _fileHandler;
+  late CloudUploadRepository _uploadRepository;
 
-  RecordPtpMomRepositoryImpl(
-      {required this.networkInfo,
-      RecordPtpApi? recordPtpMomApi,
-      OutboundSyncEventDBSource? dataSource,
-      FileHandler? fileHandler}) {
+  RecordPtpRepositoryManagerImpl({
+    required this.networkInfo,
+    RecordPtpApi? recordPtpMomApi,
+    OutboundSyncEventDBSource? dataSource,
+    FileHandler? fileHandler,
+    CloudUploadRepository? uploadRepository,
+  }) {
     _recordPtpMomApi = recordPtpMomApi ??
         RecordPtpApi(CollectionNetworkClient().dio); //DioHelper.getDioClient()
     _dataSource = dataSource ??
         OutboundSyncEventDBSourceImpl(buildNumber: databaseSchemaVersion);
     _fileHandler = fileHandler ?? FileHandler(fileSystem: FileSystem());
-  }
-
-  RecordPtpHpaSearchEntity mapAccountDetailsEntity(
-      AccountDetailsData? accountData) {
-    return RecordPtpHpaSearchEntity(
-      hpaNumber: accountData?.loanAccountNumber,
-      accountType: accountData?.accountType,
-      overDueAmount: accountData?.loanDetails?.totalOverdue.toString(),
-      lineOfBusiness: accountData?.loanDetails?.lineOfBusiness,
-      contractStatus: accountData?.loanDetails?.contractStatus,
-      repoStatus: accountData?.loanDetails?.repoStatus,
-      aic: accountData?.loanDetails?.aic,
-      legalCharges: accountData?.loanDetails?.legalCharges,
-      vehicleReleaseCharges: accountData?.loanDetails?.vehicleReleaseCharges,
-      cashHandlingCharges: accountData?.loanDetails?.cashHandlingCharges,
-      currentDemand: accountData?.loanDetails?.currentDemand,
-      overdueDemand: accountData?.loanDetails?.overdueDemand,
-      chequeReturnCharges: accountData?.loanDetails?.chequeReturnCharges,
-      contactAddressEntity: accountData?.primaryBorrower?.contactAddress
-          ?.map((e) => ContactAddressEntity(
-              type: e.type,
-              state: e.state,
-              city: e.city,
-              addressLine2: e.addressLine2,
-              addressLine1: e.addressLine1))
-          .toList(),
-      contactNumberEntity: accountData?.primaryBorrower?.contactNumber
-          ?.map((e) =>
-              ContactNumberEntity(type: e.type, phoneNumber: e.phoneNumber))
-          .toList(),
-      legalInitiated: "", //TODO: need to add from server
-    );
+    _uploadRepository = uploadRepository ?? CloudUploadRepositoryImpl();
   }
 
   @override
@@ -88,12 +57,11 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
     if (recordPtpEntity == null) {
       return Result.failure(ErrorResponse("", [kPtpFailure]));
     }
-    if (await networkInfo.isConnected() == false) {
+
+    if (await networkInfo.isInternetAvailable() == false) {
       return recordPtpInOffline(recordPtpEntity: recordPtpEntity);
-      // return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
-    await _uploadMediaToS3(recordPtpEntity);
-    var requestBody = recordPtpEntity.toJson();
+
     try {
       int? idempotentId;
       var idempotentIdResponse = await _recordPtpMomApi
@@ -107,9 +75,23 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
           idempotentId = idempotentIdResponseModel.data?.idempotenetId ?? 0;
           break;
         case APIStatus.failure:
+          if (NetworkErrorHelper.isErrorFromFrontendAndApigee(
+              idempotentIdResponseModel.status)) {
+            return await recordPtpInOffline(recordPtpEntity: recordPtpEntity);
+          }
           return Result.failure(idempotentIdResponseModel.errorResponse);
       }
 
+      Result result = await _uploadRepository.uploadMediaToS3(recordPtpEntity);
+      if (result is Fail) {
+        if (NetworkErrorHelper.isErrorFromFrontendAndApigee(result.errorCode)) {
+          return await recordPtpInOffline(recordPtpEntity: recordPtpEntity);
+        }
+        return Result.failure(
+            ErrorResponse(result.errorCode ?? "", [result.errorMessage ?? ""]));
+      }
+
+      var requestBody = recordPtpEntity.toJson();
       var httpResponse = await _recordPtpMomApi.recordPtp(
           idempotencyId: idempotentId, requestValues: requestBody);
       RecordPtpResponseModel responseModel = httpResponse.data;
@@ -117,46 +99,11 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
         case APIStatus.success:
           return Result.success(responseModel);
         case APIStatus.failure:
-          if (responseModel.status != NetworkConstants.error) {
-            // error from backend and ERROR from apigee
+          if (NetworkErrorHelper.isErrorFromFrontendAndApigee(
+              responseModel.status)) {
             return await recordPtpInOffline(recordPtpEntity: recordPtpEntity);
           }
           return Result.failure(responseModel.errorResponse);
-      }
-    } catch (e) {
-      return Result.apiFailure(e);
-    }
-  }
-
-  @override
-  Future<Result<MediaUploadEntity>> getMediaUploadDetails(
-      {MediaUploadRequestEntity? mediaUploadRequestEntity}) async {
-    if (mediaUploadRequestEntity == null) {
-      return Result.failure(ErrorResponse("", [kPtpFailure]));
-    }
-    var requestBody = mediaUploadRequestEntity.toJson();
-    if (await networkInfo.isConnected() == false) {
-      return Result.failure(ErrorResponse("", [noInternetConnection]));
-    }
-    try {
-      var responseModel = await _recordPtpMomApi.uploadMediaFilesToS3(
-          requestValues: requestBody);
-      MediaUploadResponseModel mediaUploadResponseModel = responseModel.data;
-      switch (checkResponseStatus(
-          mediaUploadResponseModel.status?.toLowerCase() ?? "")) {
-        case APIStatus.success:
-          MediaUploadEntity mediaUploadEntity = MediaUploadEntity();
-          mediaUploadEntity.imageExtension =
-              mediaUploadResponseModel.mediaUploadResponseData?.extension;
-          mediaUploadEntity.imageName =
-              mediaUploadResponseModel.mediaUploadResponseData?.name;
-          mediaUploadEntity.imageS3key =
-              mediaUploadResponseModel.mediaUploadResponseData?.s3Key;
-          return Result.success(mediaUploadEntity);
-        case APIStatus.failure:
-          return Result.failure(ErrorResponse(
-              mediaUploadResponseModel.errorResponse?.code ?? "",
-              mediaUploadResponseModel.errorResponse?.messages ?? []));
       }
     } catch (e) {
       return Result.apiFailure(e);
@@ -262,46 +209,5 @@ class RecordPtpMomRepositoryImpl extends RecordPtpRepository {
   @override
   Future<bool> checkOnline() async {
     return networkInfo.isConnected();
-  }
-
-  Future<void> _uploadMediaToS3(RecordPtpEntity recordPtpMomEntity) async {
-    List<UploadMediaS3Model> mediaFilesList =
-        recordPtpMomEntity.getMediaFiles();
-    List<Future<Map<UploadMediaType, List<MediaUploadEntity>>>>
-        typeofMediaFiles = [];
-    for (var mediaFiles in mediaFilesList) {
-      typeofMediaFiles.add(_uploadMediaFiles(
-          imagesList: mediaFiles.mediaFilesList,
-          mediaType: mediaFiles.uploadMediaType));
-    }
-    await Future.wait([...typeofMediaFiles]).then((results) {
-      for (var result in results) {
-        recordPtpMomEntity.setMediaFilesToEntity(result);
-      }
-    });
-  }
-
-  Future<Map<UploadMediaType, List<MediaUploadEntity>>> _uploadMediaFiles(
-      {required List<XFile> imagesList,
-      required UploadMediaType mediaType}) async {
-    List<MediaUploadEntity> uploadedMediaEntity = [];
-    List<Future<Result<MediaUploadEntity>>> uploadMedia = [];
-    for (var image in imagesList) {
-      String base64Url = CommonUtils.getImageToBase64(image);
-      String? fileType = CommonUtils.getFileExtension(image.path);
-      String fileName = image.name;
-      uploadMedia.add(getMediaUploadDetails(
-          mediaUploadRequestEntity: MediaUploadRequestEntity(
-              name: fileName, content: base64Url, extension: fileType)));
-    }
-
-    await Future.wait([...uploadMedia])
-        .then((results) => results.forEach((result) {
-              if (result is Success<MediaUploadEntity>) {
-                uploadedMediaEntity.add(result.data);
-              }
-            }));
-
-    return {mediaType: uploadedMediaEntity};
   }
 }

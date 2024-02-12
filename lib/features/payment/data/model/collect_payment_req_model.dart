@@ -49,6 +49,7 @@ class CollectPaymentRequestMapper {
   static String totalReceivedAmountKey = "totalReceivedAmount";
   static String totalTransactionAmountKey = "totalTransactionAmount";
   static String amountToBeReturnedKey = "amountToBeReturned";
+  static String loanAccountBranchCode = "branchCode";
 
   // Need to confirm
   static String totalOverdueAmountKey = "totalOverdueAmount";
@@ -95,13 +96,17 @@ class CollectPaymentRequestMapper {
       collectPaymentMap[branchNameKey] = paymentEntity.branchName;
     }
     collectPaymentMap[branchIdKey] = paymentEntity.branchId;
+    collectPaymentMap[loanAccountBranchCode] = paymentEntity
+        .recordPtpEntity.allocatedAccountEntity?.loanAccountBranchCode;
 
     List<Map<String, dynamic>> listTransactionDetails = [];
     paymentEntity.transactionList?.forEach(
       (element) {
         Map<String, dynamic> transactionDetail = {
           transactionTypeCodeKey: CommonUtils.getTransactionCode(
-              type: element.name ?? "",
+              type: element.name == kInsurance
+                  ? element.insurance ?? ""
+                  : element.name,
               accountType: paymentEntity
                       .recordPtpEntity.allocatedAccountEntity?.accountType ??
                   ""),
@@ -198,6 +203,9 @@ class CollectPaymentRequestMapper {
     if (dbModel.bankName != null) {
       collectPaymentMap[bankNameKey] = dbModel.bankName;
     }
+    if (dbModel.branchId != null) {
+      collectPaymentMap[branchIdKey] = dbModel.branchId;
+    }
     if (dbModel.branchName != null) {
       collectPaymentMap[branchNameKey] = dbModel.branchName;
     }
@@ -262,6 +270,7 @@ class CollectPaymentRequestMapper {
       chequeDate: collectPaymentMap[chequeDateKey] as String?,
       ifscCode: collectPaymentMap[ifscCodeKey] as String?,
       bankName: collectPaymentMap[bankNameKey] as String?,
+      branchId: collectPaymentMap[branchIdKey] as String?,
       branchName: collectPaymentMap[branchNameKey] as String?,
       ddNumber: collectPaymentMap[ddNumberKey] as String?,
       ddDate: collectPaymentMap[ddDateKey] as String?,
@@ -277,6 +286,8 @@ class CollectPaymentRequestMapper {
               []),
       paymentMode: collectPaymentMap[paymentModeKey] as String?,
       receiptNo: (collectPaymentMap[receiptNoKey] as int?)?.toString() ?? null,
+      loanAccountBranchCode:
+          collectPaymentMap[loanAccountBranchCode] as String?,
     );
   }
 
@@ -334,7 +345,8 @@ class CollectPaymentRequestMapper {
     var paymentDateStr =
         DateTimeHelper.getFormatDateForPaymentHistoryDB(DateTime.now());
     return PaymentHistoryDB(
-      collectPayment.receiptNo,
+      ObjectId(),
+      receiptNo: collectPayment.receiptNo,
       // paymentId: null, // Don't have it in offline
       amount: collectPayment.totalTransactionAmount,
       paymentDate: paymentDateStr,

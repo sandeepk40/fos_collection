@@ -12,23 +12,23 @@ import "../../presentation/bloc/bank_branch_deposition_bloc.dart";
 import "mapped_bank_detail_entity.dart";
 
 class BankBranchDepositionEntity with EquatableMixin {
-  BankBranchDepositionEntity({
-    required this.payInSlipNo,
-    required this.payInSlipAmount,
-    required this.totalNoOfReceipts,
-    required this.paymentMode,
-    this.bankBranch,
-    this.bankBranchCode,
-    this.placeOfDepositType,
-    this.listBankMasterDB,
-    this.listBankBranchAndCode,
-    this.selectedAcknowledgmentSlipImage,
-    this.receiptDetails,
-    this.listBankDetails,
-    this.selectedBankDetail,
-    this.latitude,
-    this.longitude,
-  });
+  BankBranchDepositionEntity(
+      {required this.payInSlipNo,
+      required this.payInSlipAmount,
+      required this.totalNoOfReceipts,
+      required this.paymentMode,
+      this.bankBranch,
+      this.bankBranchCode,
+      this.placeOfDepositType,
+      this.listBankMasterDB,
+      this.listBankBranchAndCode,
+      this.selectedAcknowledgmentSlipImage,
+      this.receiptDetails,
+      this.listBankDetails,
+      this.selectedBankDetail,
+      this.latitude,
+      this.longitude,
+      this.executiveBranchCode});
 
   final String payInSlipNo;
   final double payInSlipAmount;
@@ -45,6 +45,7 @@ class BankBranchDepositionEntity with EquatableMixin {
   MappedBankDetailEntity? selectedBankDetail;
   String? latitude;
   String? longitude;
+  String? executiveBranchCode;
 
   BankBranchDepositionEntity copyWith({
     String? payInSlipNo,
@@ -62,6 +63,7 @@ class BankBranchDepositionEntity with EquatableMixin {
     MappedBankDetailEntity? selectedBankDetail,
     String? latitude,
     String? longitude,
+    String? executiveBranchCode,
   }) {
     return BankBranchDepositionEntity(
         payInSlipNo: payInSlipNo ?? this.payInSlipNo,
@@ -80,7 +82,8 @@ class BankBranchDepositionEntity with EquatableMixin {
         listBankDetails: listBankDetails ?? this.listBankDetails,
         selectedBankDetail: selectedBankDetail ?? this.selectedBankDetail,
         latitude: latitude ?? this.latitude,
-        longitude: longitude ?? this.longitude);
+        longitude: longitude ?? this.longitude,
+        executiveBranchCode: executiveBranchCode ?? this.executiveBranchCode);
   }
 
   BankBranchDepositionRequestModel getRequestModel() {
@@ -91,13 +94,16 @@ class BankBranchDepositionEntity with EquatableMixin {
     requestModel.totalNoOfReceipts = totalNoOfReceipts;
     requestModel.paymentMode = paymentMode.toUpperCase();
     if (placeOfDepositType == PlaceOfDepositType.bank) {
+      requestModel.branchName = selectedBankDetail?.branchName;
       requestModel.tcCode = selectedBankDetail?.tcCode;
       requestModel.bankCode = selectedBankDetail?.branchKey;
       requestModel.acknowledgementSlip =
           CommonUtils.getImageToBase64(selectedAcknowledgmentSlipImage);
+      requestModel.execBranchCode = executiveBranchCode;
     } else if (placeOfDepositType == PlaceOfDepositType.mmfslBranch) {
       requestModel.branchName = bankBranch;
       requestModel.branchCode = bankBranchCode;
+      requestModel.execBranchCode = executiveBranchCode;
     }
     requestModel.placeOfDeposit =
         placeOfDepositType == PlaceOfDepositType.bank ? kBank : kMMFSL;
@@ -158,5 +164,6 @@ class BankBranchDepositionEntity with EquatableMixin {
         receiptDetails,
         listBankDetails,
         selectedBankDetail,
+        executiveBranchCode
       ];
 }

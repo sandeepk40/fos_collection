@@ -19,11 +19,12 @@ import "package:fos_collection/features/common/user/domain/repository/user_info_
 import "package:fos_collection/features/data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
-import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/record_ptp_repository_impl.dart";
+import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/record_ptp_repository_manager_impl.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_entity.dart";
+import "package:fos_collection/features/disposition/record_ptp/domain/repositories/cloud%20_upload_repository.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/fc_contact_details_widget.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/payment_link_screen.dart";
-import "package:fos_collection/features/payment/data/repository_impl/payment_repository_impl.dart";
+import "package:fos_collection/features/payment/data/repository_impl/payment_repository_manager_impl.dart";
 import "package:fos_collection/features/payment/presentation/bloc/collect_payment_bloc.dart";
 import "package:fos_collection/features/payment/presentation/ui/collect_payment_screen.dart";
 import "package:fos_collection/features/payment/presentation/ui/components/denomination_widget.dart";
@@ -72,9 +73,11 @@ class MockMasterDatabaseConnectorImpl extends Mock
   }
 }
 
+class MockCloudUploadRepository extends Mock implements CloudUploadRepository {}
+
 void main() {
-  late PaymentRepositoryImpl paymentRepositoryImpl;
-  late RecordPtpMomRepositoryImpl recordPtpRepositoryImpl;
+  late PaymentRepositoryManagerImpl paymentRepositoryImpl;
+  late RecordPtpRepositoryManagerImpl recordPtpRepositoryImpl;
   late RecordPtpEntity recordPtpEntity;
   late MockRecordPtpApi mockRecordPtpApi;
   late MockCollectPaymentApi mockCollectPaymentApi;
@@ -103,7 +106,7 @@ void main() {
         dataSource: ptpmomMasterDataDBSource,
         networkInfo: MockNetworkConnectivityInfo(),
         ptpMomMasterDataApi: mockPTPMOMMasterDataApi);
-    paymentRepositoryImpl = PaymentRepositoryImpl(
+    paymentRepositoryImpl = PaymentRepositoryManagerImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       paymentApi: mockCollectPaymentApi,
       dataSource: dataSource,
@@ -111,12 +114,14 @@ void main() {
       masterDataRepository: ptpmomMasterDataRepositoryImpl,
       masterDatabaseConnector: mockMasterDatabaseConnectorImpl,
       accountSyncDb: MockAllocatedAccountSyncDBSource(),
+      uploadRepository: MockCloudUploadRepository(),
     );
-    recordPtpRepositoryImpl = RecordPtpMomRepositoryImpl(
+    recordPtpRepositoryImpl = RecordPtpRepositoryManagerImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       fileHandler: mockFileHandler,
       recordPtpMomApi: mockRecordPtpApi,
       dataSource: dataSource,
+      uploadRepository: MockCloudUploadRepository(),
     );
     recordPtpEntity = RecordPtpEntity();
     recordPtpEntity.allocatedAccountEntity = AllocatedAccountEntity(

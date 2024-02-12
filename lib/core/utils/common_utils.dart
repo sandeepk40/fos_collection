@@ -362,7 +362,8 @@ class CommonUtils {
 
     if (subDisposition == kCustomerOutOFStation ||
         subDisposition == kCustomerNotAvailableAddress ||
-        subDisposition == kCustomerNotTrackableAndVehicleTraceable) {
+        subDisposition == kCustomerNotTrackableAndVehicleTraceable ||
+        subDisposition == kCustomerNotTraceableAndVehicleTraceable) {
       uiControls[kCustomerNonContactble + kVisitText] = [
         kChooseAddress,
         kAddComments,
@@ -447,10 +448,6 @@ class CommonUtils {
 
   static double convertAmount(String amount) {
     return (double.parse(amount.substring(2).replaceAll(",", "")));
-  }
-
-  static double roundValue(double value) {
-    return value.roundToDouble();
   }
 
   static double getDropDownWidth(BuildContext context) {

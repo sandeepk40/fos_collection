@@ -1,18 +1,20 @@
 import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
 import "package:database/collection/data_sync/tables/collect_payment_db.dart";
+import "package:database/collection/data_sync/tables/record_ptp_db.dart";
 import "package:dio/dio.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/utils/file_handler/file_handler.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_response_model.dart";
-import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/record_ptp_repository_impl.dart";
+import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/record_ptp_repository_manager_impl.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_entity.dart";
+import "package:fos_collection/features/disposition/record_ptp/domain/repositories/cloud%20_upload_repository.dart";
 import "package:mocktail/mocktail.dart";
+import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
 import "../../../../data_sync/outbound/mock_data/mock_outbound_sync_event.dart";
-
 
 class MockRecordPtpMomApi extends Mock implements RecordPtpApi {
   MockRecordPtpMomApi(MockDio mockDio);
@@ -28,30 +30,38 @@ class MockOutboundSyncEventDBSource extends Mock
 
 class MockFileHandler extends Mock implements FileHandler {}
 
+class MockCloudUploadRepository extends Mock implements CloudUploadRepository {}
+
+class FakeRecordPtpDB extends Fake implements RecordPtpDB {}
+
 void main() {
   late MockRecordPtpMomApi mockRecordPtpMomApi;
-  late RecordPtpMomRepositoryImpl recordPtpMomRepositoryImpl;
+  late RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl;
   late MockOutboundSyncEventDBSource mockOutboundSyncEventDBSource;
   late MockFileHandler mockFileHandler;
   late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
+  late MockCloudUploadRepository mockCloudUploadRepository;
   late MockDio mockDio;
   String hpaNumber = "123";
   String success = "success";
   String failure = "failure";
   RecordPtpEntity recordPtpEntity = RecordPtpEntity();
 
-  setUp(() => {
-        mockDio = MockDio(),
-        mockRecordPtpMomApi = MockRecordPtpMomApi(mockDio),
-        mockOutboundSyncEventDBSource = MockOutboundSyncEventDBSource(),
-        mockFileHandler = MockFileHandler(),
-        mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
-        recordPtpMomRepositoryImpl = RecordPtpMomRepositoryImpl(
-            networkInfo: mockNetworkConnectivityInfo,
-            dataSource: mockOutboundSyncEventDBSource,
-            fileHandler: mockFileHandler,
-            recordPtpMomApi: mockRecordPtpMomApi)
-      });
+  setUp(() {
+    registerFallbackValue(FakeRecordPtpDB());
+    mockDio = MockDio();
+    mockRecordPtpMomApi = MockRecordPtpMomApi(mockDio);
+    mockOutboundSyncEventDBSource = MockOutboundSyncEventDBSource();
+    mockFileHandler = MockFileHandler();
+    mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
+    mockCloudUploadRepository = MockCloudUploadRepository();
+    recordPtpMomRepositoryImpl = RecordPtpRepositoryManagerImpl(
+        networkInfo: mockNetworkConnectivityInfo,
+        dataSource: mockOutboundSyncEventDBSource,
+        fileHandler: mockFileHandler,
+        recordPtpMomApi: mockRecordPtpMomApi,
+        uploadRepository: mockCloudUploadRepository);
+  });
 
   //TODO: Need to Fix
   group("Record PTP MOM", () {
@@ -70,9 +80,10 @@ void main() {
     });
 
     test("RecordPtpMom Idempotent Success Response ", () async {
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
-
+      when(() => mockCloudUploadRepository.uploadMediaToS3(recordPtpEntity))
+          .thenAnswer((_) => Future.value(Result.success(null)));
       when(() => mockRecordPtpMomApi.createRecordPtpUniqueIdempotentId(
               requestType: "disposition"))
           .thenAnswer((_) => Future.value(idempotentIdSuccessResponse));
@@ -89,8 +100,10 @@ void main() {
     });
 
     test("RecordPtpMom Failure Response", () async {
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
+      when(() => mockCloudUploadRepository.uploadMediaToS3(recordPtpEntity))
+          .thenAnswer((_) => Future.value(Result.success(null)));
       when(() => mockRecordPtpMomApi
               .recordPtp(idempotencyId: 0, requestValues: {}))
           .thenAnswer((_) => Future.value(recordPtpFailureResponse));
@@ -98,6 +111,30 @@ void main() {
       Result<RecordPtpResponseModel> result = await recordPtpMomRepositoryImpl
           .recordPtpMom(recordPtpEntity: recordPtpEntity);
       expect(result.status, Status.Failure);
+    });
+
+    test("RecordPtpMom Failure Response from s3 image upload", () async {
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockCloudUploadRepository.uploadMediaToS3(recordPtpEntity))
+          .thenAnswer(
+              (_) => Future.value(Result.failure(ErrorResponse("error", []))));
+
+      Result<RecordPtpResponseModel> result = await recordPtpMomRepositoryImpl
+          .recordPtpMom(recordPtpEntity: recordPtpEntity);
+      expect(result.status, Status.Failure);
+    });
+
+    test("RecordPtpMom Success Response when user not connected to internet",
+        () async {
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
+          .thenAnswer((_) => Future.value(false));
+      when(() => mockOutboundSyncEventDBSource.addPtpRecord(
+              dbModel: any(named: "dbModel")))
+          .thenAnswer((_) => Future.value(true));
+      Result<RecordPtpResponseModel> result = await recordPtpMomRepositoryImpl
+          .recordPtpMom(recordPtpEntity: recordPtpEntity);
+      expect(result.status, Status.Success);
     });
 
     // test("RecordPtpMom Failure noInternetConnection Response", () async {

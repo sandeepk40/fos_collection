@@ -138,6 +138,7 @@ void main() {
       var callStartedState = cloudTelephonyBloc.state.copyWith(
           status: CloudTelephonyStateStatus.callStarted,
           key: ValueKey(0),
+          message:"Call successfully placed",
           callId: callerId);
       var callInProgressState = cloudTelephonyBloc.state.copyWith(
           key: ValueKey(1),
@@ -186,7 +187,9 @@ void main() {
           hpaNumber: "8172928"));
       final expectedStates = [
         CloudTelephonyDataState(
-            key: ValueKey(0), status: CloudTelephonyStateStatus.noDataFound),
+            key: ValueKey(0),
+            message: noAgentDetailFound,
+            status: CloudTelephonyStateStatus.noDataFound),
       ];
       expectLater(cloudTelephonyBloc.stream, emitsInOrder(expectedStates));
     });
@@ -249,9 +252,11 @@ void main() {
 
       var callFunctionLoadingState = cloudTelephonyBloc.state
           .copyWith(status: CloudTelephonyStateStatus.callFunctionLoading);
+
       var callStartedState = cloudTelephonyBloc.state.copyWith(
         status: CloudTelephonyStateStatus.callStarted,
         key: ValueKey(0),
+        message: "Call successfully placed",
         callId: callerId,
       );
       var callInProgressState = cloudTelephonyBloc.state.copyWith(
@@ -290,6 +295,7 @@ void main() {
           .copyWith(status: CloudTelephonyStateStatus.callFunctionLoading);
       var callFailedState = cloudTelephonyBloc.state.copyWith(
         key: ValueKey(0),
+        message: "Something went wrong !...",
         status: CloudTelephonyStateStatus.callFailure,
       );
 
@@ -313,7 +319,9 @@ void main() {
           selectedContactNumber: customerNumber));
       final expectedStates = [
         CloudTelephonyDataState(
-            key: ValueKey(0), status: CloudTelephonyStateStatus.noDataFound),
+            key: ValueKey(0),
+            message: "Agent mobile number is not found. Please check.",
+            status: CloudTelephonyStateStatus.noDataFound),
       ];
       expectLater(cloudTelephonyBloc.stream, emitsInOrder(expectedStates));
     });
@@ -395,6 +403,7 @@ void main() {
 
       var callFailedState = cloudTelephonyBloc.state.copyWith(
         key: ValueKey(0),
+        message: "Something went wrong !...",
         status: CloudTelephonyStateStatus.callStatusFailure,
       );
 

@@ -160,6 +160,10 @@ class _DropdownWidgetState<T> extends State<_DropdownWidget<T>> {
                   value: item,
                   label: item.toString(),
                   style: ButtonStyle(
+                    foregroundColor: MaterialStateProperty.resolveWith<Color?>(
+                        (Set<MaterialState> states) {
+                      return context.getColor(AppColor.primary_dark_grey);
+                    }),
                     textStyle: MaterialStateProperty.resolveWith<TextStyle?>(
                       (Set<MaterialState> states) {
                         return Theme.of(context)

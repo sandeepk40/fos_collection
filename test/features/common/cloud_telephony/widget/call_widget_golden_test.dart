@@ -51,23 +51,7 @@ void main() async {
                 contactNumberEntity: [],
                 isCircleCallButton: false,
               ),
-            )
-
-            /* BlocProvider(
-            create: (context) => CloudTelephonyBloc(
-                onlineCallRepo: MockOnlineCallRepository(),
-                callStatusRepository: MockCallStatusRepository()),
-            child: SizedBox(
-              height: 100,
-              width: 100,
-              child: CallButtonWidget(
-                contactNumberEntity: [],
-                hpaNumber: "",
-                isCircleCallButton: false,
-              ),
-            ),
-          ),*/
-            );
+            ));
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: materialAppWrapper(
             theme: AppTheme.lightTheme,

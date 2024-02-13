@@ -473,7 +473,8 @@ class CommonUtils {
 
     if (subDisposition == kCustomerOutOFStation ||
         subDisposition == kCustomerNotAvailableAddress ||
-        subDisposition == kCustomerNotTrackableAndVehicleTraceable) {
+        subDisposition == kCustomerNotTrackableAndVehicleTraceable ||
+        subDisposition == kCustomerNotTraceableAndVehicleTraceable) {
       uiControls[kCustomerNonContactble + kVisitText] = [
         kChooseAddress,
         kAddComments,
@@ -663,5 +664,9 @@ class CommonUtils {
       return " $text";
     }
     return "";
+  }
+
+  static Uint8List uint8ListFromBase64String(String base64String) {
+    return base64Decode(base64String);
   }
 }

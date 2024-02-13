@@ -64,6 +64,7 @@ class ViewPayInSlipRepositoryImpl extends ViewPayInSlipRepository {
             pisUpdatedDate: DateTimeHelper.changeDateFormatPaymentHistory(
                 viewPayInSlip.pisUpdatedDate ?? ""),
             placeOfDeposit: viewPayInSlip.placeOfDeposit ?? "",
+            branch: viewPayInSlip.branch ?? "",
             reason: viewPayInSlip.reason ?? "",
           ),
         )

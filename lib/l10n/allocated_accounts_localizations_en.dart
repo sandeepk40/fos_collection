@@ -639,4 +639,13 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get accountHolderNameCannotMoreThan255Digits => 'Account holder name cannot be more than 255 digits.';
+
+  @override
+  String get loanRecallNoticeText => 'Loan recall notice';
+
+  @override
+  String get demandNoticeText => 'Demand notice';
+
+  @override
+  String get arbitrationNoticeText => 'Arbitration Notice';
 }

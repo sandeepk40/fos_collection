@@ -3,6 +3,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../../core/collection_enums.dart";
 import "../../../domain/entities/payment_history_entity.dart";
+import "legal_history_widget.dart";
 import "linked_loan_details_widget.dart";
 import "loan_details_widget.dart";
 import "location_history_widget.dart";
@@ -82,8 +83,9 @@ class AccountDetailsAccordionsWidget extends StatelessWidget {
       case AccAccordionType.linkedLoanDetails:
         return LinkedLoanDetailsWidget(accountDetailsEntity: entity);
       case AccAccordionType.legalHistory:
-        // TODO: Handle this case.
-        break;
+        return LegalHistoryWidget(
+          legalHistoryEntity: entity.legalHistoryEntity,
+        );
       case AccAccordionType.paymentHistory:
         return PaymentHistoryWidget(
           paymentHistoryEntity: entity.paymentHistoryEntity,
@@ -98,7 +100,7 @@ class AccountDetailsAccordionsWidget extends StatelessWidget {
           bureauHistoryEntity: entity.bureauHistoryEntity,
         );
     }
-    return const SizedBox();
+    return const IgnorePointer();
   }
 
   double? setContentHeight(AccAccordionType content) {
@@ -107,6 +109,8 @@ class AccountDetailsAccordionsWidget extends StatelessWidget {
         return 210;
       case AccAccordionType.locationHistory:
         return 120;
+      case AccAccordionType.legalHistory:
+        return 210;
       default:
         return null;
     }

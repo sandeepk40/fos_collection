@@ -10,6 +10,7 @@ import "package:fos_collection/features/accounts/account_details/data/model/acco
 import "package:fos_collection/features/accounts/account_details/data/repository_imp/account_details_repository_impl.dart";
 import "package:fos_collection/features/accounts/account_details/data/repository_imp/payment_history_repository_impl.dart";
 import "package:fos_collection/features/accounts/account_details/domain/entities/account_details_entity.dart";
+import "package:fos_collection/features/accounts/account_details/domain/repositories/legal_history_repository.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/address_list_bottom_sheet.dart";
 import "package:fos_collection/features/common/latlong/domain/repositories/lat_long_repository.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/resend_receipt_repository.dart";
@@ -56,6 +57,8 @@ class MockAllocatedAccountSyncDBSource extends Mock
 
 class MockLatLongRepository extends Mock implements LatLongRepository {}
 
+class MockLegalHistoryRepository extends Mock implements LegalHistoryRepository{}
+
 void main() {
   late AccountDetailsRepositoryImpl accountDetailsRepositoryImpl;
   late OnlineCallRepositoryImpl onlineCallRepositoryImpl;
@@ -77,6 +80,7 @@ void main() {
   late UserInfoDataDBSource userInfoDataDBSource;
   late MockNavigatorObserver mockNavigatorObserver;
   late MockLatLongRepository mockLatLongRepository;
+  late MockLegalHistoryRepository mockLegalHistoryRepository;
 
   setUpAll(() {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -94,6 +98,7 @@ void main() {
     mockUserInfoRepository = MockUserInfoRepository();
     mockResendReceiptRepository = MockResendReceiptRepository();
     mockLatLongRepository = MockLatLongRepository();
+    mockLegalHistoryRepository = MockLegalHistoryRepository();
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     userInfoDataDBSource = MockUserInfoDataDBSourceImpl();
@@ -120,6 +125,7 @@ void main() {
         networkInfo: MockNetworkConnectivityInfo(),
         accountDetailsApi: mockAccountDetailsFailureApi);
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+        legalHistoryRepo: mockLegalHistoryRepository,
         resendReceiptRepo: mockResendReceiptRepository,
         userInfoRepo: mockUserInfoRepository,
         callStatusRepository: callStatusRepositoryImpl,
@@ -138,6 +144,8 @@ void main() {
               accountDetailsRequestModel:
                   AccountDetailsRequestModel(hpaNumber: ""))),
         child: AccountDetailsView(
+          contactAddresses: [],
+          legalInitiated: false,
           hpaNumber: hpaNumber,
           listContactNumber: [],
           customerEmail: "",
@@ -153,6 +161,7 @@ void main() {
   testWidgets("Account Details Screen - Initial Setup",
       (WidgetTester tester) async {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+        legalHistoryRepo: mockLegalHistoryRepository,
         resendReceiptRepo: mockResendReceiptRepository,
         userInfoRepo: mockUserInfoRepository,
         callStatusRepository: callStatusRepositoryImpl,
@@ -171,6 +180,8 @@ void main() {
               accountDetailsRequestModel:
                   AccountDetailsRequestModel(hpaNumber: ""))),
         child: AccountDetailsView(
+            contactAddresses: [],
+            legalInitiated: false,
             hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
       ),
     );
@@ -184,6 +195,7 @@ void main() {
   testWidgets("Account Details Screen - Tap on Customer Details Call",
       (WidgetTester tester) async {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+        legalHistoryRepo: mockLegalHistoryRepository,
         resendReceiptRepo: mockResendReceiptRepository,
         userInfoRepo: mockUserInfoRepository,
         callStatusRepository: callStatusRepositoryImpl,
@@ -202,6 +214,8 @@ void main() {
               accountDetailsRequestModel:
                   AccountDetailsRequestModel(hpaNumber: ""))),
         child: AccountDetailsView(
+            contactAddresses: [],
+            legalInitiated: false,
             hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
       ),
     );
@@ -214,6 +228,7 @@ void main() {
   testWidgets("Account Details Screen - Tap on Borrower/CoBorrower/Guarantor",
       (WidgetTester tester) async {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+        legalHistoryRepo: mockLegalHistoryRepository,
         resendReceiptRepo: mockResendReceiptRepository,
         userInfoRepo: mockUserInfoRepository,
         callStatusRepository: callStatusRepositoryImpl,
@@ -232,6 +247,8 @@ void main() {
               accountDetailsRequestModel:
                   AccountDetailsRequestModel(hpaNumber: ""))),
         child: AccountDetailsView(
+            contactAddresses: [],
+            legalInitiated: false,
             hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
       ),
     );
@@ -247,6 +264,7 @@ void main() {
   testWidgets("Account Details Screen - onback pressed",
       (WidgetTester tester) async {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+        legalHistoryRepo: mockLegalHistoryRepository,
         resendReceiptRepo: mockResendReceiptRepository,
         userInfoRepo: mockUserInfoRepository,
         callStatusRepository: callStatusRepositoryImpl,
@@ -265,6 +283,8 @@ void main() {
               accountDetailsRequestModel:
                   AccountDetailsRequestModel(hpaNumber: ""))),
         child: AccountDetailsView(
+            contactAddresses: [],
+            legalInitiated: false,
             hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
       ),
     );
@@ -279,6 +299,7 @@ void main() {
   testWidgets("Account Details Screen - Tap on customer card call icon",
       (WidgetTester tester) async {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+        legalHistoryRepo: mockLegalHistoryRepository,
         resendReceiptRepo: mockResendReceiptRepository,
         userInfoRepo: mockUserInfoRepository,
         callStatusRepository: callStatusRepositoryImpl,
@@ -297,6 +318,8 @@ void main() {
               accountDetailsRequestModel:
                   AccountDetailsRequestModel(hpaNumber: ""))),
         child: AccountDetailsView(
+            contactAddresses: [],
+            legalInitiated: false,
             hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
       ),
     );
@@ -312,6 +335,7 @@ void main() {
   testWidgets("Account Details Screen - Location icon",
       (WidgetTester tester) async {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+        legalHistoryRepo: mockLegalHistoryRepository,
         resendReceiptRepo: mockResendReceiptRepository,
         userInfoRepo: mockUserInfoRepository,
         callStatusRepository: callStatusRepositoryImpl,
@@ -330,6 +354,8 @@ void main() {
               accountDetailsRequestModel:
                   AccountDetailsRequestModel(hpaNumber: ""))),
         child: AccountDetailsView(
+            contactAddresses: [],
+            legalInitiated: false,
             hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
       ),
     );
@@ -346,6 +372,7 @@ void main() {
   // testWidgets("Account Details Screen - Tap on raise a ticket",
   //         (WidgetTester tester) async {
   //       AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+  //       legalHistoryRepo: mockLegalHistoryRepository,
   //           resendReceiptRepo: mockResendReceiptRepository,
   //           userInfoRepo: mockUserInfoRepository,
   //           callStatusRepository: callStatusRepositoryImpl,
@@ -371,6 +398,8 @@ void main() {
   //                 accountDetailsRequestModel:
   //                 AccountDetailsRequestModel(hpaNumber: hpaNumber))),
   //           child: AccountDetailsView(
+  // contactAddresses: [],
+  // legalInitiated: false,
   //               hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
   //         ),
   //       );
@@ -397,6 +426,7 @@ void main() {
   // testWidgets("Account Details Screen - Tap on customer card recordptp icon",
   //         (WidgetTester tester) async {
   //       AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+  //       legalHistoryRepo: mockLegalHistoryRepository,
   //           resendReceiptRepo: mockResendReceiptRepository,
   //           userInfoRepo: mockUserInfoRepository,
   //           callStatusRepository: callStatusRepositoryImpl,
@@ -422,6 +452,8 @@ void main() {
   //                 accountDetailsRequestModel:
   //                 AccountDetailsRequestModel(hpaNumber: hpaNumber))),
   //           child: AccountDetailsView(
+  // contactAddresses: [],
+  // legalInitiated: false,
   //               hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
   //         ),
   //       );
@@ -439,6 +471,7 @@ void main() {
   // testWidgets("Account Details Screen - Tap on customer card collect payment icon",
   //         (WidgetTester tester) async {
   //       AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+  //       legalHistoryRepo: mockLegalHistoryRepository,
   //           resendReceiptRepo: mockResendReceiptRepository,
   //           userInfoRepo: mockUserInfoRepository,
   //           callStatusRepository: callStatusRepositoryImpl,
@@ -464,6 +497,8 @@ void main() {
   //                 accountDetailsRequestModel:
   //                 AccountDetailsRequestModel(hpaNumber: hpaNumber))),
   //           child: AccountDetailsView(
+  // contactAddresses: [],
+  // legalInitiated: false,
   //               hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
   //         ),
   //       );
@@ -480,6 +515,7 @@ void main() {
   // testWidgets("Account Details Screen - Tap on customer card payment link icon",
   //         (WidgetTester tester) async {
   //       AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+  //       legalHistoryRepo: mockLegalHistoryRepository,
   //           resendReceiptRepo: mockResendReceiptRepository,
   //           userInfoRepo: mockUserInfoRepository,
   //           callStatusRepository: callStatusRepositoryImpl,
@@ -505,6 +541,8 @@ void main() {
   //                 accountDetailsRequestModel:
   //                 AccountDetailsRequestModel(hpaNumber: hpaNumber))),
   //           child: AccountDetailsView(
+  // contactAddresses: [],
+  // legalInitiated: false,
   //               hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
   //         ),
   //       );

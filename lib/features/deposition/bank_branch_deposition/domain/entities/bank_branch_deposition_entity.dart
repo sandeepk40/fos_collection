@@ -130,9 +130,9 @@ class BankBranchDepositionEntity with EquatableMixin {
 
   List<String> getPlaceOfDepositList() {
     if (paymentMode == kCheque.toUpperCase() || paymentMode == kDD) {
-      return [kMFFSLBranch];
+      return [kMMFSLBranch];
     } else {
-      return [kBank, kMFFSLBranch];
+      return [kBank, kMMFSLBranch];
     }
   }
 
@@ -140,7 +140,7 @@ class BankBranchDepositionEntity with EquatableMixin {
     if (placeOfDepositType == PlaceOfDepositType.bank) {
       return kBank;
     } else if (placeOfDepositType == PlaceOfDepositType.mmfslBranch) {
-      return kMFFSLBranch;
+      return kMMFSLBranch;
     } else {
       return "";
     }

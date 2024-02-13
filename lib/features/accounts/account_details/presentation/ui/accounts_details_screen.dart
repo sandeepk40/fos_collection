@@ -22,6 +22,7 @@ import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/timer_service.dart";
+import "../../../../common/account/domain/entities/contact_address_entity.dart";
 import "../../../../common/components/contact_number_list_widget.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
@@ -36,19 +37,24 @@ import "components/address_list_bottom_sheet.dart";
 import "components/customer_details_widget.dart";
 import "components/no_contact_number_found_bottomsheet.dart";
 import "components/wrong_single_contact_widget.dart";
+import "view_legal_history_screen.dart";
 
 class AccountDetailsScreen extends StatelessWidget {
   final String hpaNumber;
   final List<ContactNumberEntity> contactNumbers;
+  final List<AddressEntity> contactAddresses;
   final String? userName;
   final String customerEmail;
+  final bool legalInitiated;
 
   const AccountDetailsScreen(
       {super.key,
       required this.hpaNumber,
       required this.contactNumbers,
       this.userName,
-      required this.customerEmail});
+      required this.customerEmail,
+      required this.contactAddresses,
+      required this.legalInitiated});
 
   @override
   Widget build(BuildContext context) {
@@ -59,6 +65,8 @@ class AccountDetailsScreen extends StatelessWidget {
         listContactNumber: contactNumbers,
         userName: userName,
         customerEmail: customerEmail,
+        contactAddresses: contactAddresses,
+        legalInitiated: legalInitiated,
       ),
     );
   }
@@ -67,14 +75,18 @@ class AccountDetailsScreen extends StatelessWidget {
 class AccountDetailsView extends StatefulWidget {
   final String hpaNumber;
   final List<ContactNumberEntity> listContactNumber;
+  final List<AddressEntity> contactAddresses;
   final String? userName;
   final String customerEmail;
+  final bool legalInitiated;
   const AccountDetailsView(
       {Key? key,
       required this.hpaNumber,
       required this.listContactNumber,
+      required this.legalInitiated,
       this.userName,
-      required this.customerEmail})
+      required this.customerEmail,
+      required this.contactAddresses})
       : super(key: key);
 
   @override
@@ -86,14 +98,15 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   late ScrollController _scrollController;
   TimerService? timerService;
   late FlutterBluetoothVt97PrinterPlugin _flutterBluetoothVt97PrinterPlugin;
-  List<BluetoothDevice> deviceList =[];
+  List<BluetoothDevice> deviceList = [];
   String printerName = "";
 
   Future<void> startScanning() async {
     await FlutterBluePlus.bondedDevices.then((value) {
       for (var element in value) {
         setState(() {
-          if (element.name.startsWith(kVisiontekPrefix) || element.name.startsWith(kEvolutePrefix)) {
+          if (element.name.startsWith(kVisiontekPrefix) ||
+              element.name.startsWith(kEvolutePrefix)) {
             deviceList.add(element);
           }
         });
@@ -267,6 +280,10 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                         AccountDetailStatus.latLongFailure) {
                       msg = state.errorMessage ?? "";
                       Navigator.pop(context);
+                    } else if (state.status ==
+                        AccountDetailStatus.legalHistoryFailure) {
+                      msg = state.errorMessage ?? "";
+                      Navigator.pop(context);
                     }
                     if (msg != "") {
                       var snackBar = SnackBar(content: Text(msg));
@@ -334,7 +351,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                         "Printing receipt",
                       );
                     } else if (state.status ==
-                        AccountDetailStatus.printReceiptSuccess ) {
+                        AccountDetailStatus.printReceiptSuccess) {
                       Navigator.pop(context);
                     } else if (state.status ==
                         AccountDetailStatus.launchApplicationForContact) {
@@ -351,35 +368,44 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       _showCallInProgress(
                           context.allocatedAccountLocalization.loadingText);
                     } else if (state.status ==
+                        AccountDetailStatus.legalHistoryLoading) {
+                      _showCallInProgress(
+                          context.allocatedAccountLocalization.loadingText);
+                    } else if (state.status ==
                         AccountDetailStatus.latLongSuccess) {
                       Navigator.pop(context);
                       openMap(context, state.latitude ?? 0.0,
                           state.longitude ?? 0.0);
-                    } else if (state.status ==  AccountDetailStatus.printReceiptLoading) {
+                    } else if (state.status ==
+                        AccountDetailStatus.printReceiptLoading) {
                       _showCallInProgress(
                         "Printing receipt",
                       );
+                    } else if (state.status ==
+                        AccountDetailStatus.legalHistorySuccess) {
+                      Navigator.pop(context);
+                      collectionGlobalNavigatorKey.currentState
+                          ?.push(MaterialPageRoute(builder: (context) {
+                        return ViewLegalHistoryScreen(
+                          fileDataList: state.legalHistoryDocs,
+                          legalHistoryTitle: state.docSubType ??
+                              context.allocatedAccountLocalization
+                                  .legalHistoryLabelText,
+                        );
+                      }));
                     }
                   },
                   buildWhen: (preState, currentState) {
-                    return !(currentState.status != null &&
+                    return (currentState.status != null &&
                         (currentState.status ==
-                                AccountDetailStatus.resendReceiptLoading ||
+                                AccountDetailStatus.accountDetailsSuccess ||
                             currentState.status ==
-                                AccountDetailStatus.resendReceiptSuccess ||
+                                AccountDetailStatus.loading ||
                             currentState.status ==
-                                AccountDetailStatus.resendReceiptFailure ||
+                                AccountDetailStatus.initial ||
                             currentState.status ==
-                                AccountDetailStatus.printReceiptLoading ||
-                            currentState.status ==
-                                AccountDetailStatus.printReceiptSuccess ||
-                            currentState.status ==
-                                AccountDetailStatus.latLongLoading ||
-                            currentState.status ==
-                                AccountDetailStatus.latLongSuccess ||
-                            currentState.status ==
-                                AccountDetailStatus.latLongFailure));
-                    },
+                                AccountDetailStatus.accountDetailsFailure));
+                  },
                   builder: (context, state) {
                     if (state.status == AccountDetailStatus.loading ||
                         state.status == AccountDetailStatus.initial) {
@@ -486,21 +512,17 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                             ),
                             AccountDetailsAccordionsWidget(
                               entity: state.accountDetailsEntity!,
-                              printData: (itemEntity,
-                                  historyEntity) async {
-
-                                if(deviceList.isNotEmpty) {
-                                  if( deviceList.length == 1) {
+                              printData: (itemEntity, historyEntity) async {
+                                if (deviceList.isNotEmpty) {
+                                  if (deviceList.length == 1) {
                                     BlocProvider.of<AccountDetailsBloc>(context)
                                         .add(PrintDataEvent(
-                                        printerName: deviceList.first.name,
-                                        printerId: deviceList.first.id.toString(),
-                                        historyEntity: historyEntity,
-                                        itemEntity: itemEntity)
-                                    );
-
-                                  }
-                                  else{
+                                            printerName: deviceList.first.name,
+                                            printerId:
+                                                deviceList.first.id.toString(),
+                                            historyEntity: historyEntity,
+                                            itemEntity: itemEntity));
+                                  } else {
                                     //open bottom sheet
                                     showModalBottomSheet<String>(
                                       context: context,
@@ -508,24 +530,34 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                         return DeviceListWidget(
                                           deviceList: deviceList,
                                           onDeviceSelected:
-                                              (name, id, context)  {
+                                              (name, id, context) {
                                             Navigator.of(context).pop(name);
                                           },
                                         );
                                       },
                                     ).then((value) async {
                                       debugPrint(value);
-                                      if (value!=null) {
-
-                                        BlocProvider.of<AccountDetailsBloc>(context)
+                                      if (value != null) {
+                                        BlocProvider.of<AccountDetailsBloc>(
+                                                context)
                                             .add(PrintDataEvent(
-                                            printerName: deviceList.firstWhere((element) => element.name.contains(value)).name,
-                                            printerId: deviceList.firstWhere((element) => element.name.contains(value)).id.toString(), historyEntity: historyEntity, itemEntity: itemEntity));
-
+                                                printerName: deviceList
+                                                    .firstWhere((element) =>
+                                                        element.name
+                                                            .contains(value))
+                                                    .name,
+                                                printerId: deviceList
+                                                    .firstWhere((element) =>
+                                                        element.name
+                                                            .contains(value))
+                                                    .id
+                                                    .toString(),
+                                                historyEntity: historyEntity,
+                                                itemEntity: itemEntity));
                                       } else {}
                                     });
                                   }
-                                }else{
+                                } else {
                                   var snackBar = SnackBar(
                                       content: Text(" Printer not paired"));
                                   ScaffoldMessenger.of(context)
@@ -627,6 +659,21 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
 
   void _showAddressListBottomSheet(BuildContext buildContext,
       List<ContactAddressEntity>? contactAddressListEntity, bool? isOffline) {
+    List<ContactAddressEntity> addressList = [];
+    if (isOffline ?? false) {
+      addressList = widget.contactAddresses
+          .map((e) => ContactAddressEntity(
+              type: e.primaryBorrowerAddressType,
+              addressLine1: e.addressLine1,
+              addressLine2: e.addressLine2,
+              city: e.city,
+              state: e.state,
+              isAddressValid: e.isAddressValid))
+          .toList();
+    } else {
+      addressList = contactAddressListEntity ?? [];
+    }
+
     showModalBottomSheet(
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
@@ -636,7 +683,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       builder: (context) {
         return AddressListBottomSheet(
           isEnable: !(isOffline ?? false),
-          contactAddressListEntity: contactAddressListEntity,
+          contactAddressListEntity: addressList,
           onNavigateButtonTap: (selectedAddress) {
             if (selectedAddress?.isNotEmpty ?? false) {
               buildContext
@@ -744,6 +791,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
           context.read<AccountDetailsBloc>().add(GetAccountDetailsEvent(
               listContactNumbers: widget.listContactNumber,
               customerEmail: widget.customerEmail,
+              legalInitiated: widget.legalInitiated,
               accountDetailsRequestModel:
                   AccountDetailsRequestModel(hpaNumber: hpaNumber ?? "")));
         });

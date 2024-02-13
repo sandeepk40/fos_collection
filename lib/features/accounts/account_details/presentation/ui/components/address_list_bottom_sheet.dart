@@ -30,6 +30,7 @@ class AddressListBottomSheet extends StatelessWidget {
         children: [
           GetTitleWidget(),
           AddressListWidget(
+              isEnable: isEnable,
               contactAddressListEntity: contactAddressListEntity,
               selectContactFromList: (selectedContact) {
                 selectedContactAddress = selectedContact;
@@ -51,6 +52,7 @@ class AddressListBottomSheet extends StatelessWidget {
           GetTitleWidget(),
           Expanded(
               child: AddressListWidget(
+                  isEnable: isEnable,
                   contactAddressListEntity: contactAddressListEntity,
                   selectContactFromList: (selectedContact) {
                     selectedContactAddress = selectedContact;
@@ -66,8 +68,14 @@ class AddressListBottomSheet extends StatelessWidget {
         ],
       );
     } else {
-      return Center(
-        child: Text(context.allocatedAccountLocalization.noaddressforBorrower),
+      return Column(
+        children: [
+          GetTitleWidget(),
+          Expanded(
+              child: Center(
+                  child: Text(context
+                      .allocatedAccountLocalization.noaddressforBorrower))),
+        ],
       );
     }
   }
@@ -112,12 +120,14 @@ class AddressListWidget extends StatelessWidget {
       this.contactAddressListEntity,
       this.selectContactFromList,
       this.selectedcontactAddressNotifier,
-      this.id = ""});
+      this.id = "",
+      this.isEnable});
 
   final List<ContactAddressEntity>? contactAddressListEntity;
   final Function(String? selectOneContact)? selectContactFromList;
   late ValueNotifier<String>? selectedcontactAddressNotifier;
   String? id;
+  final bool? isEnable;
 
   @override
   Widget build(BuildContext context) {
@@ -132,49 +142,58 @@ class AddressListWidget extends StatelessWidget {
                 itemBuilder: (BuildContext context, int index) {
                   ContactAddressEntity entity =
                       contactAddressListEntity![index];
-                  return Wrap(
-                    children: [
-                      CustomRadioButton(
-                        isSubtitleVisible: entity.isAddressValid == false,
-                        subTitleWidget: Padding(
-                          padding:
-                          const EdgeInsets.only(top: Constants.kPadding12),
-                          child: Row(
-                            children: [
-                              Icon(
-                                Icons.warning,
-                                color: AppColors.darkErrorRed,
-                              ),
-                              Text(
-                                context.allocatedAccountLocalization.wrongContactAddress,
-                                style: TextStyle(
-                                    color: AppColors.darkErrorRed,
-                                    fontWeight: FontWeight.bold),
-                              )
-                            ],
+                  return IgnorePointer(
+                    ignoring: !(isEnable ?? true),
+                    child: Wrap(
+                      children: [
+                        CustomRadioButton(
+                          isSubtitleVisible: entity.isAddressValid == false,
+                          subTitleWidget: Padding(
+                            padding: const EdgeInsets.only(
+                                top: Constants.kPadding12),
+                            child: Row(
+                              children: [
+                                Icon(
+                                  Icons.warning,
+                                  color: AppColors.darkErrorRed,
+                                ),
+                                Text(
+                                  context.allocatedAccountLocalization
+                                      .wrongContactAddress,
+                                  style: TextStyle(
+                                      color: AppColors.darkErrorRed,
+                                      fontWeight: FontWeight.bold),
+                                )
+                              ],
+                            ),
+                          ),
+                          actualValue: entity.type ?? "",
+                          label: "${entity.addessTypeName()}",
+                          captionText: "${entity.address()}",
+                          fontSize: Constants.kSize18,
+                          group: id ?? "",
+                          radioColor: context.getColor((isEnable ?? true)
+                              ? AppColor.primary_black
+                              : AppColor.primary_disabled_grey),
+                          textColor: context.getColor((isEnable ?? true)
+                              ? AppColor.primary_black
+                              : AppColor.primary_disabled_grey),
+                          onPressed: () => {
+                            selectedcontactAddressNotifier?.value =
+                                entity.type ?? "",
+                            selectContactFromList!(entity.address()),
+                            id = entity.type ?? ""
+                          },
+                        ),
+                        const Padding(
+                          padding: const EdgeInsets.all(Constants.kSize10),
+                          child: Divider(
+                            thickness: Constants.kSize1,
+                            color: kLightGreyColor,
                           ),
                         ),
-                        actualValue: entity.type ?? "",
-                        label: "${entity.type}\n\n ${entity.address()}",
-                        fontSize: Constants.kSize18,
-                        group: id ?? "",
-                        radioColor: context.getColor(AppColor.primary_black),
-                        textColor: context.getColor(AppColor.primary_black),
-                        onPressed: () => {
-                          selectedcontactAddressNotifier?.value =
-                              entity.type ?? "",
-                          selectContactFromList!(entity.address()),
-                          id = entity.type ?? ""
-                        },
-                      ),
-                      const Padding(
-                        padding: const EdgeInsets.all(Constants.kSize10),
-                        child: Divider(
-                          thickness: Constants.kSize1,
-                          color: kLightGreyColor,
-                        ),
-                      ),
-                    ],
+                      ],
+                    ),
                   );
                 });
           });
@@ -197,6 +216,9 @@ class NavigateButtonWidget extends StatelessWidget {
       child: SizedBox(
         width: double.infinity,
         child: CustomButton(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(5.0),
+          ),
           borderColor: kLightGreyColor,
           label: context.allocatedAccountLocalization.navigate,
           style: TextStyle(

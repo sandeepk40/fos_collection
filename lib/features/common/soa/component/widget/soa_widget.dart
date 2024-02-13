@@ -61,7 +61,9 @@ class SOAWidget extends StatelessWidget {
                                 ),
                               );
                         } else if (urlString
-                            .contains(PtpConfig.viewSOAContractNotExist)) {
+                                .contains(PtpConfig.viewSOAContractNotExist) ||
+                            urlString
+                                .contains(PtpConfig.viewSOAUnderMaintenance)) {
                           context.read<SOABloc>().add(NoContractExitEvent());
                         }
                       },

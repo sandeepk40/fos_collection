@@ -10,6 +10,7 @@ import "calendar_event_marker_widget.dart";
 
 class CalendarWidget extends StatefulWidget {
   final CalendarFormat calendarFormat;
+  final CalendarFormat selectedCalendarFormat;
   final Map<CalendarFormat, String> availableFormats;
   Function(DateTime?, DateTime?)? onRangeSelection;
   Function(DateTime?)? onSingleDaySelection;
@@ -20,6 +21,7 @@ class CalendarWidget extends StatefulWidget {
   CalendarWidget(
       {Key? key,
       required this.calendarFormat,
+      required this.selectedCalendarFormat,
       required this.availableFormats,
       this.highRiskMarkerColor,
       this.onRangeSelection,
@@ -40,6 +42,7 @@ class _CalendarWidgetState extends State<CalendarWidget> {
   DateTime? _rangeEnd;
   DateTime? _focusedDay;
   static DateTime kToday = DateTime.now();
+  CalendarFormat currentSelectedCalendarFormat = CalendarFormat.week;
 
   DateTime getLastDayCalendar() {
     DateTime now = DateTime.now();
@@ -51,7 +54,7 @@ class _CalendarWidgetState extends State<CalendarWidget> {
   }
 
   RangeSelectionMode getRangeModeSelection() {
-    return widget.calendarFormat == CalendarFormat.week
+    return widget.selectedCalendarFormat == CalendarFormat.week
         ? RangeSelectionMode.toggledOff
         : RangeSelectionMode
             .toggledOn; // Can be toggled on/off by longpressing a date
@@ -66,11 +69,13 @@ class _CalendarWidgetState extends State<CalendarWidget> {
 
   void _onDaySelected(DateTime selectedDay, DateTime focusedDay) {
     if (!isSameDay(_selectedDay, selectedDay)) {
-      _selectedDay = selectedDay;
-      _focusedDay = focusedDay;
-      _rangeStart = null; // Important to clean those
-      _rangeEnd = null;
-      widget.onSingleDaySelection?.call(selectedDay);
+      setState(() {
+        _selectedDay = selectedDay;
+        _focusedDay = focusedDay;
+        _rangeStart = null; // Important to clean those
+        _rangeEnd = null;
+        widget.onSingleDaySelection?.call(selectedDay);
+      });
     }
   }
 
@@ -151,13 +156,21 @@ class _CalendarWidgetState extends State<CalendarWidget> {
 
   @override
   Widget build(BuildContext context) {
+    if (currentSelectedCalendarFormat != widget.selectedCalendarFormat) {
+      _rangeStart = null;
+      _rangeEnd = null;
+      _selectedDay = null;
+      _focusedDay = DateTime.now();
+      currentSelectedCalendarFormat = widget.selectedCalendarFormat;
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
           padding: const EdgeInsets.only(bottom: Constants.kSize16),
           child: Text(
-            widget.calendarFormat == CalendarFormat.week
+            widget.selectedCalendarFormat == CalendarFormat.week
                 ? DateTimeHelper.getSelectedDateCalendar(
                     _selectedDay ?? DateTime.now())
                 : DateTimeHelper.getSelectedDateCalendar(DateTime.now()),
@@ -172,11 +185,12 @@ class _CalendarWidgetState extends State<CalendarWidget> {
           focusedDay: _focusedDay ?? DateTime.now(),
           headerVisible: false,
           selectedDayPredicate: (day) => isSameDay(_selectedDay, day),
-          rangeStartDay: widget.calendarFormat == CalendarFormat.month
+          rangeStartDay: widget.selectedCalendarFormat == CalendarFormat.month
               ? _rangeStart
               : null,
-          rangeEndDay:
-              widget.calendarFormat == CalendarFormat.month ? _rangeEnd : null,
+          rangeEndDay: widget.selectedCalendarFormat == CalendarFormat.month
+              ? _rangeEnd
+              : null,
           calendarFormat: widget.calendarFormat,
           availableCalendarFormats: widget.availableFormats,
           rangeSelectionMode: getRangeModeSelection(),

@@ -16,7 +16,8 @@ void main() {
 
   ViewPayInSlipCardWidget getViewPayInSlipCardWidget(
     ViewPayInSlipType type, {
-    String placeOfDeposit = "HDFC - CA - 002323223",
+    String placeOfDeposit = "",
+    String branch = "",
     String reason = "",
   }) {
     return ViewPayInSlipCardWidget(
@@ -28,6 +29,7 @@ void main() {
         totalAmount: 50000,
         pisCreationDate: "24 May 2023",
         placeOfDeposit: placeOfDeposit,
+        branch: branch,
         reason: reason,
       ),
     );
@@ -41,7 +43,6 @@ void main() {
           "View Pay In Slip In Crated Status",
           getViewPayInSlipCardWidget(
             ViewPayInSlipType.created,
-            placeOfDeposit: "",
           ),
         )
         // ..addScenario(
@@ -54,15 +55,22 @@ void main() {
         // )
         ..addScenario(
           "View Pay In Slip In Pending Status",
-          getViewPayInSlipCardWidget(ViewPayInSlipType.pending),
+          getViewPayInSlipCardWidget(
+            ViewPayInSlipType.pending,
+            placeOfDeposit: "MFFSL",
+            branch: "THANE",
+          ),
         )
         ..addScenario(
           "View Pay In Slip In Completed Status",
-          getViewPayInSlipCardWidget(ViewPayInSlipType.completed),
+          getViewPayInSlipCardWidget(
+            ViewPayInSlipType.completed,
+            placeOfDeposit: "Bank",
+            branch: "HDFC - CA - 002323223",
+          ),
         );
       await tester.pumpWidgetBuilder(builder.build(),
-          wrapper: collectionMaterialWidgetWrapper(
-          ));
+          wrapper: collectionMaterialWidgetWrapper());
       // await Future.delayed(const Duration(seconds: 1));
       await screenMatchesGolden(tester, "view_pay_in_slip_card_widget");
     },

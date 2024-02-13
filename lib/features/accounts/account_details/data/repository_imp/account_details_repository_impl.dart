@@ -70,8 +70,6 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
         loanAccountBranchCode: accountDetailsData.loanAccountBranchCode,
         allocatedUser: accountDetailsData.allocatedUser,
         accountType: accountDetailsData.accountType,
-        loanAccountBranchCode: accountDetailsData.loanAccountBranchCode,
-        allocatedUser: accountDetailsData.allocatedUser,
         isOffline: false,
         customerDetailsEntity: CustomerDetailsEntity(
             photo: accountDetailsData.primaryBorrower?.photo ?? "",

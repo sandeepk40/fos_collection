@@ -665,4 +665,8 @@ class CommonUtils {
     }
     return "";
   }
+
+  static Uint8List uint8ListFromBase64String(String base64String) {
+    return base64Decode(base64String);
+  }
 }

@@ -49,7 +49,8 @@ class AllocatedAccountsListWidget extends StatelessWidget {
                 listAccounts[index].contactNumberList,
                 listAccounts[index].addressEntity,
                 listAccounts[index].accountName,
-                listAccounts[index].customerEmail);
+                listAccounts[index].customerEmail,
+                listAccounts[index].legalInitiated);
           },
           onCallIconTap: () {
             if (listAccounts[index].contactNumberList != null) {

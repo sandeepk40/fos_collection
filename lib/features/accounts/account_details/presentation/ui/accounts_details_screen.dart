@@ -37,6 +37,7 @@ import "components/address_list_bottom_sheet.dart";
 import "components/customer_details_widget.dart";
 import "components/no_contact_number_found_bottomsheet.dart";
 import "components/wrong_single_contact_widget.dart";
+import "view_legal_history_screen.dart";
 
 class AccountDetailsScreen extends StatelessWidget {
   final String hpaNumber;
@@ -44,6 +45,7 @@ class AccountDetailsScreen extends StatelessWidget {
   final List<AddressEntity> contactAddresses;
   final String? userName;
   final String customerEmail;
+  final bool legalInitiated;
 
   const AccountDetailsScreen(
       {super.key,
@@ -51,7 +53,8 @@ class AccountDetailsScreen extends StatelessWidget {
       required this.contactNumbers,
       this.userName,
       required this.customerEmail,
-      required this.contactAddresses});
+      required this.contactAddresses,
+      required this.legalInitiated});
 
   @override
   Widget build(BuildContext context) {
@@ -63,6 +66,7 @@ class AccountDetailsScreen extends StatelessWidget {
         userName: userName,
         customerEmail: customerEmail,
         contactAddresses: contactAddresses,
+        legalInitiated: legalInitiated,
       ),
     );
   }
@@ -74,10 +78,12 @@ class AccountDetailsView extends StatefulWidget {
   final List<AddressEntity> contactAddresses;
   final String? userName;
   final String customerEmail;
+  final bool legalInitiated;
   const AccountDetailsView(
       {Key? key,
       required this.hpaNumber,
       required this.listContactNumber,
+      required this.legalInitiated,
       this.userName,
       required this.customerEmail,
       required this.contactAddresses})
@@ -274,6 +280,10 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                         AccountDetailStatus.latLongFailure) {
                       msg = state.errorMessage ?? "";
                       Navigator.pop(context);
+                    } else if (state.status ==
+                        AccountDetailStatus.legalHistoryFailure) {
+                      msg = state.errorMessage ?? "";
+                      Navigator.pop(context);
                     }
                     if (msg != "") {
                       var snackBar = SnackBar(content: Text(msg));
@@ -358,6 +368,10 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       _showCallInProgress(
                           context.allocatedAccountLocalization.loadingText);
                     } else if (state.status ==
+                        AccountDetailStatus.legalHistoryLoading) {
+                      _showCallInProgress(
+                          context.allocatedAccountLocalization.loadingText);
+                    } else if (state.status ==
                         AccountDetailStatus.latLongSuccess) {
                       Navigator.pop(context);
                       openMap(context, state.latitude ?? 0.0,
@@ -367,26 +381,30 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       _showCallInProgress(
                         "Printing receipt",
                       );
+                    } else if (state.status ==
+                        AccountDetailStatus.legalHistorySuccess) {
+                      Navigator.pop(context);
+                      collectionGlobalNavigatorKey.currentState
+                          ?.push(MaterialPageRoute(builder: (context) {
+                        return ViewLegalHistoryScreen(
+                          fileDataList: state.legalHistoryDocs,
+                          legalHistoryTitle: state.docSubType ??
+                              context.allocatedAccountLocalization
+                                  .legalHistoryLabelText,
+                        );
+                      }));
                     }
                   },
                   buildWhen: (preState, currentState) {
-                    return !(currentState.status != null &&
+                    return (currentState.status != null &&
                         (currentState.status ==
-                                AccountDetailStatus.resendReceiptLoading ||
+                                AccountDetailStatus.accountDetailsSuccess ||
                             currentState.status ==
-                                AccountDetailStatus.resendReceiptSuccess ||
+                                AccountDetailStatus.loading ||
                             currentState.status ==
-                                AccountDetailStatus.resendReceiptFailure ||
+                                AccountDetailStatus.initial ||
                             currentState.status ==
-                                AccountDetailStatus.printReceiptLoading ||
-                            currentState.status ==
-                                AccountDetailStatus.printReceiptSuccess ||
-                            currentState.status ==
-                                AccountDetailStatus.latLongLoading ||
-                            currentState.status ==
-                                AccountDetailStatus.latLongSuccess ||
-                            currentState.status ==
-                                AccountDetailStatus.latLongFailure));
+                                AccountDetailStatus.accountDetailsFailure));
                   },
                   builder: (context, state) {
                     if (state.status == AccountDetailStatus.loading ||
@@ -773,6 +791,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
           context.read<AccountDetailsBloc>().add(GetAccountDetailsEvent(
               listContactNumbers: widget.listContactNumber,
               customerEmail: widget.customerEmail,
+              legalInitiated: widget.legalInitiated,
               accountDetailsRequestModel:
                   AccountDetailsRequestModel(hpaNumber: hpaNumber ?? "")));
         });

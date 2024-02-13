@@ -7,27 +7,30 @@ abstract class AccountDetailsEvent extends Equatable {
   @override
   List<Object> get props => [];
 }
+
 class PrintDataEvent extends AccountDetailsEvent {
   final String printerName;
   final String printerId;
   final PaymentHistoryItemEntity itemEntity;
   final PaymentHistoryEntity historyEntity;
 
-  const PrintDataEvent({required this.printerName,
-    required this.printerId,
-    required this.historyEntity,
-    required this.itemEntity});
+  const PrintDataEvent(
+      {required this.printerName,
+      required this.printerId,
+      required this.historyEntity,
+      required this.itemEntity});
 }
-
 
 class GetAccountDetailsEvent extends AccountDetailsEvent {
   final AccountDetailsRequestModel accountDetailsRequestModel;
   final List<ContactNumberEntity>? listContactNumbers;
   final String? customerEmail;
+  final bool? legalInitiated;
   const GetAccountDetailsEvent(
       {required this.accountDetailsRequestModel,
       this.listContactNumbers,
-      this.customerEmail});
+      this.customerEmail,
+      this.legalInitiated});
 }
 
 class DecideOnlineCall extends AccountDetailsEvent {
@@ -43,7 +46,6 @@ class OnlineCallClickEvent extends AccountDetailsEvent {
   final String? customerNumber;
   const OnlineCallClickEvent({required this.customerNumber});
 }
-
 
 class noContactDetailsPresent extends AccountDetailsEvent {
   const noContactDetailsPresent();
@@ -93,4 +95,9 @@ class LaunchContactApplicationClickEvent extends AccountDetailsEvent {
 class GetLatLongEvent extends AccountDetailsEvent {
   final String address;
   const GetLatLongEvent({required this.address});
+}
+
+class GetLegalHistoryEvent extends AccountDetailsEvent {
+  final DocSubTypes docSubTypes;
+  const GetLegalHistoryEvent({required this.docSubTypes});
 }

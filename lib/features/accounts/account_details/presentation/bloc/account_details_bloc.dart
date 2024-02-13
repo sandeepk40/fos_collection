@@ -1,4 +1,5 @@
 import "dart:async";
+import "dart:convert";
 import "dart:io" show Platform;
 import "package:bloc/bloc.dart";
 import "package:database/collection/user/user_info_data_db_source_impl.dart";
@@ -11,6 +12,7 @@ import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
+import "../../../../../core/utils/common_utils.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../../../common/account/data/datasource/remote/allocated_account_api.dart";
@@ -29,27 +31,35 @@ import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../common/user/domain/repository/user_info_repository.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../../../common/latlong/data/datasource/remote/lat_long_api.dart";
+import "../../data/datasource/remote/legal_history_api.dart";
 import "../../data/datasource/remote/payment_history_api.dart";
 import "../../data/datasource/remote/account_details_api.dart";
 import "../../data/datasource/remote/resend_receipt_api.dart";
 import "../../data/model/account_details_request_model.dart";
 import "../../../../common/latlong/data/model/lat_long_response_model.dart";
+import "../../data/model/legal_history_request_model.dart";
+import "../../data/model/legal_history_response_model.dart" as legalHistoryRes;
 import "../../data/repository_imp/account_details_repository_impl.dart";
 import "../../../../common/latlong/data/repository_imp/lat_long_repository_impl.dart";
+import "../../data/repository_imp/legal_history_repository_impl.dart";
 import "../../data/repository_imp/payment_history_repository_impl.dart";
 import "../../data/repository_imp/resend_receipt_repository_impl.dart";
 import "../../domain/entities/accordion_entity.dart";
 import "../../domain/entities/account_details_entity.dart";
 import "../../domain/entities/borrower_details_entity.dart";
+import "../../domain/entities/customer_details_entity.dart";
+import "../../domain/entities/legal_history_entity.dart";
 import "../../domain/entities/payment_history_entity.dart";
 import "../../domain/repositories/account_details_repository.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
+import "../../domain/repositories/legal_history_repository.dart";
 import "../../domain/repositories/payment_history_repository.dart";
 import "../../domain/repositories/resend_receipt_repository.dart";
 import "../../../../common/latlong/domain/repositories/lat_long_repository.dart";
 import "../../../../../core/utils/PrinterUtils.dart";
 import "../account_details_constants.dart";
+import "../ui/components/doc_sub_type_enum_extensions.dart";
 
 part "account_details_event.dart";
 part "account_details_data_state.dart";
@@ -75,6 +85,8 @@ class AccountDetailsBloc
   late LatLongRepository latLongRepository;
   UserInfoEntity? userInfoEntity;
   PaymentReceiptEntity? receiptEntity;
+  late bool legalInitiated;
+  late LegalHistoryRepository legalHistoryRepository;
 
   AccountDetailsBloc(
       {AccountDetailsRepository? accountDetailsRepo,
@@ -84,7 +96,8 @@ class AccountDetailsBloc
       UserInfoRepository? userInfoRepo,
       ResendReceiptRepository? resendReceiptRepo,
       AllocatedAccountsRepository? allocatedAccountsRepository,
-      LatLongRepository? latLongRepo})
+      LatLongRepository? latLongRepo,
+      LegalHistoryRepository? legalHistoryRepo})
       : super(AccountDetailsDataState(
             status: AccountDetailStatus.initial,
             accountDetailsEntity: AccountDetailsEntity())) {
@@ -130,6 +143,10 @@ class AccountDetailsBloc
         LatLongRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
             latLongApi: LatLongApi(CollectionNetworkClient().dio));
+    legalHistoryRepository = legalHistoryRepo ??
+        LegalHistoryRepositoryImpl(
+            networkInfo: NetworkConnectivityInfo(),
+            legalHistoryApi: LegalHistoryApi(CollectionNetworkClient().dio));
 
     on<GetAccountDetailsEvent>(_getAccountDetails);
     on<AccountAccordionExpandEvent>(_onExpansionChanged);
@@ -142,6 +159,7 @@ class AccountDetailsBloc
     on<LaunchContactApplicationClickEvent>(_launchContactApplication);
     on<GetLatLongEvent>(_getLatLong);
     on<ContactApplicationClickEvent>(_selectApplicationForContact);
+    on<GetLegalHistoryEvent>(_getLegalHistory);
   }
 
   int uniqueStateCounter() {
@@ -153,6 +171,7 @@ class AccountDetailsBloc
       Emitter<AccountDetailsDataState> emit) async {
     contactNumberListEntity = event.listContactNumbers ?? [];
     customerEmail = event.customerEmail ?? "";
+    legalInitiated = event.legalInitiated ?? false;
     emit(state.copyWith(
       status: AccountDetailStatus.loading,
     ));
@@ -380,14 +399,20 @@ class AccountDetailsBloc
 
   void _handleAccountDetailsSuccess(
       Emitter<AccountDetailsDataState> emit, AccountDetailsEntity accEntity) {
-    var accountDetailsEntity = accEntity;
+    AccountDetailsEntity accountDetailsEntity = accEntity;
     contactNumberListEntity =
         accEntity.borrowerDetailsEntity?.contactNumbers ?? [];
-    var customerDetailsEntity = accountDetailsEntity.customerDetailsEntity;
+    CustomerDetailsEntity? customerDetailsEntity =
+        accountDetailsEntity.customerDetailsEntity;
     customerDetailsEntity = customerDetailsEntity?.copyWith(
         contactActionItemModelList: customerDetailsEntity.getContactActionItems(
             isOffline: accountDetailsEntity.isOffline ?? false));
+    LegalHistoryEntity? legalHistoryEntity = accEntity.legalHistoryEntity;
+    legalHistoryEntity =
+        legalHistoryEntity?.copyWith(legalInitiated: legalInitiated) ??
+            LegalHistoryEntity(legalInitiated: legalInitiated);
     accountDetailsEntity = accountDetailsEntity.copyWith(
+        legalHistoryEntity: legalHistoryEntity,
         customerDetailsEntity: customerDetailsEntity,
         accordionsEntity: accountDetailsEntity.getAccordions(),
         borrowerCoBorrowerTabs:
@@ -678,6 +703,41 @@ class AccountDetailsBloc
       }
     }
     return mobileContactCount;
+  }
+
+  FutureOr<void> _getLegalHistory(
+      GetLegalHistoryEvent event, Emitter<AccountDetailsDataState> emit) async {
+    emit(state.copyWith(status: AccountDetailStatus.legalHistoryLoading));
+
+    final Result<dynamic> result = await legalHistoryRepository.getLegalHistory(
+        legalHistoryRequestModel: LegalHistoryRequestModel(
+            containerKey: kLegalFilesContainerKey,
+            hpaNumber: hpaNumber,
+            docSubType: event.docSubTypes.subType));
+    if (result is Success<dynamic> &&
+        result.data is legalHistoryRes.LegalHistoryResult) {
+      List<Uint8List> legalHistoryDocs = [];
+      legalHistoryRes.LegalHistoryResult legalHistory =
+          result.data as legalHistoryRes.LegalHistoryResult;
+      if ((legalHistory.result?.length ?? 0) > 0) {
+        legalHistory.result?.forEach((legalFile) {
+          if (legalFile.fileData != null && legalFile.fileData!.isNotEmpty) {
+            legalHistoryDocs.add(
+                CommonUtils.uint8ListFromBase64String(legalFile.fileData!));
+          }
+        });
+        emit(state.copyWith(
+            status: AccountDetailStatus.legalHistorySuccess,
+            legalHistoryDocs: legalHistoryDocs,
+            docSubType: event.docSubTypes.subType));
+      } else {
+        emit(state.copyWith(status: AccountDetailStatus.legalHistoryFailure));
+      }
+    } else if (result is Fail) {
+      emit(state.copyWith(
+          status: AccountDetailStatus.legalHistoryFailure,
+          errorMessage: result.errorMessage));
+    }
   }
 
   @override

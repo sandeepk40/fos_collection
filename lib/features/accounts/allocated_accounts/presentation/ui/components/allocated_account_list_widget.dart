@@ -47,6 +47,7 @@ class AllocatedAccountsListWidget extends StatelessWidget {
             allocatedAccountsActions?.onCardTap(
                 listAccounts[index].loanAccountNumber,
                 listAccounts[index].contactNumberList,
+                listAccounts[index].addressEntity,
                 listAccounts[index].accountName,
                 listAccounts[index].customerEmail);
           },

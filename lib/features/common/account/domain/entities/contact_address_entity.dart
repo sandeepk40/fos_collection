@@ -10,6 +10,7 @@ class AddressEntity with EquatableMixin {
   final String? addressLine3;
   final String? city;
   final String? state;
+  final bool? isAddressValid;
 
   AddressEntity(
       {this.primaryBorrowerAddressId,
@@ -18,18 +19,19 @@ class AddressEntity with EquatableMixin {
       this.addressLine2,
       this.addressLine3,
       this.city,
-      this.state});
+      this.state,
+      this.isAddressValid});
 
   AddressEntity copyWith() {
     return AddressEntity(
-      primaryBorrowerAddressId: primaryBorrowerAddressId,
-      primaryBorrowerAddressType: primaryBorrowerAddressType,
-      addressLine1: addressLine1,
-      addressLine2: addressLine2,
-      addressLine3: addressLine3,
-      city: city,
-      state: state,
-    );
+        primaryBorrowerAddressId: primaryBorrowerAddressId,
+        primaryBorrowerAddressType: primaryBorrowerAddressType,
+        addressLine1: addressLine1,
+        addressLine2: addressLine2,
+        addressLine3: addressLine3,
+        city: city,
+        state: state,
+        isAddressValid: isAddressValid);
   }
 
   @override
@@ -40,7 +42,8 @@ class AddressEntity with EquatableMixin {
         addressLine2,
         addressLine3,
         city,
-        state
+        state,
+        isAddressValid
       ];
 
   String addessTypeName() {

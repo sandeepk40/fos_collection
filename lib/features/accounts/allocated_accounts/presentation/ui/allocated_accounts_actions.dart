@@ -3,7 +3,9 @@ import "package:flutter/material.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_route.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
+import "../../../../common/account/domain/entities/contact_address_entity.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "../../../account_details/domain/entities/contact_address_entity.dart";
 import "../../../account_details/presentation/ui/accounts_details_screen.dart";
 
 class AllocatedAccountsActions {
@@ -23,6 +25,7 @@ class AllocatedAccountsActions {
   Future<void> onCardTap(
       String loanAccountNumber,
       List<ContactNumberEntity>? contactNumberList,
+      List<AddressEntity>? contactAddressList,
       String? userName,
       String? customerEmail) async {
     collectionGlobalNavigatorKey.currentState?.push(MaterialPageRoute(
@@ -33,6 +36,7 @@ class AllocatedAccountsActions {
             contactNumbers: contactNumberList ?? [],
             userName: userName,
             customerEmail: customerEmail ?? "",
+              contactAddresses:contactAddressList ?? []
           );
         }));
   }

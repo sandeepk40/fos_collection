@@ -35,6 +35,7 @@ class PaymentScreenActions {
             contactNumbers: allocatedAccountEntity.contactNumberList ?? [],
             userName: allocatedAccountEntity.accountName,
             customerEmail: allocatedAccountEntity.customerEmail ?? "",
+            contactAddresses: allocatedAccountEntity.addressEntity ?? [],
           );
         }));
   }

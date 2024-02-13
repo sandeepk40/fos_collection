@@ -197,6 +197,7 @@ class AccountsListSearchWidget extends StatelessWidget {
                     contactNumbers: listAccounts[index].contactNumberList ?? [],
                     userName: listAccounts[index].accountName,
                     customerEmail: listAccounts[index].customerEmail ?? "",
+                    contactAddresses: listAccounts[index].addressEntity ?? [],
                   );
                 }));
               }

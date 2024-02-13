@@ -1,26 +1,38 @@
-import "package:fos_collection/features/collection_dashboard/data/datasource/remote/landing_page_api.dart";
+import "package:database/collection/landing_page/landing_page_db_source_impl.dart";
+import "package:database/collection/landing_page/tables/landing_page_data.dart";
+import "package:collection/collection.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
-
+import "../../../core/constants/app_constants.dart";
 import "../../../core/constants/app_strings.dart";
-import "../../../core/utils/network_helper.dart";
 import "../../../network/network_service.dart";
 import "../../common/user/domain/entities/user_info_entity.dart";
+import "../domain/entities/collection_summary/collection_summary_activity_type.dart";
+import "../domain/entities/collection_summary/collection_summary_entity.dart";
+import "../domain/entities/collection_summary/collection_summary_metrics_type.dart";
+import "../domain/entities/collection_summary/collection_summary_type.dart";
 import "../domain/entities/home_screen_entity.dart";
+import "../domain/entities/my_task/my_task_entity.dart";
+import "../domain/entities/my_task/my_task_type.dart";
+import "../domain/entities/performance/performance_metric_entity.dart";
+import "../domain/entities/performance/performance_metric_type.dart";
 import "../domain/mapper/mapper_home_screen_entity.dart";
 import "../domain/repository/dashboard_repository.dart";
+import "datasource/remote/landing_page_api.dart";
 import "models/remote/landing_page_response_model.dart";
 
 class DashboardRepositoryImpl extends DashboardRepository {
   late final LandingPageApi _landingPageApi;
   late final MapperHomeScreenEntity _mapperHomeScreenEntity;
   final NetworkConnectivityInfo networkInfo;
+  late LandingPageDataDBSource _landingPageDataDBSource;
 
   DashboardRepositoryImpl(
       {required this.networkInfo,
       LandingPageApi? landingPageApi,
-      MapperHomeScreenEntity? mapperHomeScreenEntity}) {
+      MapperHomeScreenEntity? mapperHomeScreenEntity,
+      LandingPageDataDBSource? landingPageDataDBSource}) {
     _landingPageApi = landingPageApi ??
         LandingPageApi(
           //DioHelper.getDioClientMockoon(),
@@ -28,12 +40,20 @@ class DashboardRepositoryImpl extends DashboardRepository {
         );
     _mapperHomeScreenEntity =
         mapperHomeScreenEntity ?? MapperHomeScreenEntity();
+    _landingPageDataDBSource = landingPageDataDBSource ??
+        LandingPageDataDBSourceImpl(buildNumber: databaseSchemaVersion);
   }
 
   @override
   Future<Result<HomeScreenEntity>> fetchDashboardDetails(
-      UserType userType) async {
+      UserType userType, String empId) async {
     if (await networkInfo.isInternetAvailable() == false) {
+      LandingPageData? landingPageData =
+          _landingPageDataDBSource.getLandingPageData();
+      if (landingPageData != null) {
+        final homeScreenEntity = _getDataFromLandingPageDB(landingPageData);
+        return Result.success(homeScreenEntity);
+      }
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
@@ -44,6 +64,13 @@ class DashboardRepositoryImpl extends DashboardRepository {
           if (response.data != null) {
             final homeScreenEntity =
                 _mapperHomeScreenEntity.transform(response.data!, userType);
+            final dashboardDBData =
+                _mappingDataIntoLandingPageDB(homeScreenEntity, empId);
+            final dashBoardOfflineData = await _landingPageDataDBSource
+                .storeLandingPageData(dashboardDBData);
+            if (!dashBoardOfflineData) {
+              return Result.apiFailure(kDashBoardStorageFailure);
+            }
             return Result.success(homeScreenEntity);
           } else {
             return Result.apiFailure("No Data");
@@ -54,5 +81,126 @@ class DashboardRepositoryImpl extends DashboardRepository {
     } catch (e) {
       return Result.apiFailure(e);
     }
+  }
+
+  LandingPageData _mappingDataIntoLandingPageDB(
+      HomeScreenEntity homeScreenEntity, String empId) {
+    List<CommonMetricDB> performanceList = [];
+    List<CommonMetricDB> myTasksList = [];
+    List<CollectionSummaryDB> myCollectionSummaryList = [];
+
+    performanceList = homeScreenEntity.performanceMetricList.map((e) {
+      return CommonMetricDB(
+        e.value,
+        e.type.name,
+        unit: e.unit,
+      );
+    }).toList();
+
+    myTasksList = homeScreenEntity.myTasksList.map((e) {
+      return CommonMetricDB(
+        e.value,
+        e.type.name,
+        unit: e.unit,
+      );
+    }).toList();
+
+    myCollectionSummaryList =
+        homeScreenEntity.myCollectionSummary.map((collectionSummaryList) {
+      return CollectionSummaryDB(
+        collectionSummaryList.type.name,
+        collectionSummaryMetricsDBList: collectionSummaryList
+            .collectionSummaryMetrics
+            .map((collectionSummaryMetricsList) {
+          return CommonMetricDB(
+            collectionSummaryMetricsList.value,
+            collectionSummaryMetricsList.type.name,
+            unit: collectionSummaryMetricsList.unit,
+          );
+        }).toList(),
+        activityDetailsDBList:
+            collectionSummaryList.activityDetails.map((activityDetailsList) {
+          return ActivityDetailsDB(
+            activityDetailsList.value,
+            activityDetailsList.type.name,
+            unit: activityDetailsList.unit,
+          );
+        }).toList(),
+      );
+    }).toList();
+
+    return LandingPageData(
+      empId,
+      xoxodayIncentive: homeScreenEntity.xoxodayIncentive ?? "",
+      xoxodayUrl: homeScreenEntity.xoxodayUrl ?? "",
+      performanceMetricDBList: performanceList,
+      myTasksDBList: myTasksList,
+      myCollectionSummaryDBList: myCollectionSummaryList,
+    );
+  }
+
+  HomeScreenEntity _getDataFromLandingPageDB(LandingPageData landingPageData) {
+    List<PerformanceMetricEntity> performanceMetricList = [];
+    List<MyTaskEntity> myTasksList = [];
+    List<CollectionSummaryEntity> myCollectionSummary = [];
+
+    performanceMetricList = landingPageData.performanceMetricDBList.map((e) {
+      return PerformanceMetricEntity(
+        value: e.value,
+        unit: e.unit,
+        type: PerformanceMetricType.values
+                .firstWhereOrNull((element) => element.name == e.type) ??
+            PerformanceMetricType.undefined,
+      );
+    }).toList();
+
+    myTasksList = landingPageData.myTasksDBList.map((e) {
+      return MyTaskEntity(
+        value: e.value,
+        unit: e.unit,
+        type: MyTaskType.values
+                .firstWhereOrNull((element) => element.name == e.type) ??
+            MyTaskType.undefined,
+      );
+    }).toList();
+
+    myCollectionSummary = landingPageData.myCollectionSummaryDBList
+        .map((collectionSummaryDBList) {
+      return CollectionSummaryEntity(
+        type: CollectionSummaryType.values.firstWhereOrNull(
+                (element) => element.name == collectionSummaryDBList.type) ??
+            CollectionSummaryType.undefined,
+        collectionSummaryMetrics: collectionSummaryDBList
+            .collectionSummaryMetricsDBList
+            .map((collectionSummaryMetricsDBList) {
+          return CollectionSummaryMetricsEntity(
+            value: collectionSummaryMetricsDBList.value,
+            unit: collectionSummaryMetricsDBList.unit,
+            type: CollectionSummaryMetricsType.values.firstWhereOrNull(
+                    (element) =>
+                        element.name == collectionSummaryMetricsDBList.type) ??
+                CollectionSummaryMetricsType.undefined,
+          );
+        }).toList(),
+        activityDetails: collectionSummaryDBList.activityDetailsDBList
+            .map((activityDetailsDBList) {
+          return CollectionSummaryActivityEntity(
+              value: activityDetailsDBList.value,
+              unit: activityDetailsDBList.unit,
+              type: CollectionSummaryActivityType.values.firstWhereOrNull(
+                      (element) =>
+                          element.name == activityDetailsDBList.type) ??
+                  CollectionSummaryActivityType.undefined);
+        }).toList(),
+      );
+    }).toList();
+
+    return HomeScreenEntity(
+      xoxodayIncentive: landingPageData.xoxodayIncentive,
+      xoxodayUrl: landingPageData.xoxodayUrl,
+      performanceMetricList: performanceMetricList,
+      myTasksList: myTasksList,
+      myCollectionSummary: myCollectionSummary,
+    );
   }
 }

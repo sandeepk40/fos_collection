@@ -491,3 +491,4 @@ const String kFilterAll = "All";
 const String kAccountList = "accountList";
 const String kRollRate = "rollRate";
 const String kCalender = "calender";
+const String kDashBoardStorageFailure = "DashBoardDataStorageFailure";

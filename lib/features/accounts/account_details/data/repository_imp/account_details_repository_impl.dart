@@ -209,7 +209,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
               vehicleReleaseCharges:
                   accountDetailsData.loanDetails?.vehicleReleaseCharges,
               hpa: accountDetailsData.loanAccountNumber,
-              installmentAmount: 0.00,
+              installmentAmount: accountDetailsData.loanDetails?.nextInstallmentAmount,
               repoStatus: accountDetailsData.loanDetails?.repoStatus,
             )
           : null,

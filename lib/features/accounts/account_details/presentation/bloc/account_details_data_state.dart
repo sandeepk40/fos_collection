@@ -58,7 +58,8 @@ class AccountDetailsDataState extends Equatable {
       this.actionType,
       this.errorMessage,
       this.callStatusEntity,
-      this.stateCounter = 0});
+      this.stateCounter = 0,
+      this.isPrinterConnected = false});
 
   final String? callerId;
   final AccountDetailStatus? status;
@@ -77,6 +78,7 @@ class AccountDetailsDataState extends Equatable {
   final String? errorMessage;
   final CallStatusEntity? callStatusEntity;
   final int stateCounter;
+  bool? isPrinterConnected;
 
   AccountDetailsDataState copyWith(
       {String? callerId,
@@ -93,7 +95,8 @@ class AccountDetailsDataState extends Equatable {
       List<ContactNumberEntity>? listContactNumberEntity,
       String? errorMessage,
       CallStatusEntity? callStatusEntity,
-      int? stateCounter}) {
+      int? stateCounter,
+      bool isPrinterConnected = false}) {
     return AccountDetailsDataState(
         callerId: callerId ?? this.callerId,
         status: status ?? this.status,
@@ -110,7 +113,8 @@ class AccountDetailsDataState extends Equatable {
         actionType: actionType ?? this.actionType,
         errorMessage: errorMessage ?? this.errorMessage,
         callStatusEntity: callStatusEntity ?? this.callStatusEntity,
-        stateCounter: stateCounter ?? this.stateCounter);
+        stateCounter: stateCounter ?? this.stateCounter,
+        isPrinterConnected: isPrinterConnected ?? this.isPrinterConnected);
   }
 
   @override
@@ -127,6 +131,7 @@ class AccountDetailsDataState extends Equatable {
         actionType,
         errorMessage,
         callStatusEntity,
-        stateCounter
+        stateCounter,
+        isPrinterConnected
       ];
 }

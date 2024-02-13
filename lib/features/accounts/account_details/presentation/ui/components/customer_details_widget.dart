@@ -40,12 +40,7 @@ class CustomerDetailsWidget extends StatelessWidget {
             tileColor: kLightGreyColor,
             leading: const CircleAvatar(child: Icon(Icons.person)),
             title: Text(
-              accountDetailsEntity.isOffline ?? false
-                  ? userName.toString()
-                  : accountDetailsEntity.borrowerDetailsEntity?.isIndividual ??
-                          false
-                      ? "${accountDetailsEntity.customerDetailsEntity?.name()}"
-                      : "${accountDetailsEntity.borrowerDetailsEntity?.entityName}",
+              userName.toString(),
               style: Theme.of(context).textTheme.displayLarge?.copyWith(
                   fontWeight: FontWeight.w600,
                   fontSize: Constants.kSize16,

@@ -1,5 +1,6 @@
 import "dart:convert";
 import "dart:typed_data";
+import "package:config/config.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
@@ -33,7 +34,8 @@ class SOAWidget extends StatelessWidget {
                   Expanded(
                     child: InAppWebView(
                       initialUrlRequest: URLRequest(
-                          url: Uri.parse(SOAConstants.kSoaWebConfigURL),
+                          url: Uri.parse(Config.manager.getStringConfig(
+                              key: ConfigKeys.collectionSOAUrl)),
                           method: SOAConstants.kPostMethod,
                           body: Uint8List.fromList(
                             utf8.encode(
@@ -59,7 +61,9 @@ class SOAWidget extends StatelessWidget {
                                 ),
                               );
                         } else if (urlString
-                            .contains(PtpConfig.viewSOAContractNotExist)) {
+                                .contains(PtpConfig.viewSOAContractNotExist) ||
+                            urlString
+                                .contains(PtpConfig.viewSOAUnderMaintenance)) {
                           context.read<SOABloc>().add(NoContractExitEvent());
                         }
                       },

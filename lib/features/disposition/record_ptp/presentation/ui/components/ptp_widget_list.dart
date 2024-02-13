@@ -1,10 +1,10 @@
-import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/supervisor_visit_widget.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../domain/entities/record_ptp_enums.dart";
+import "../../../utils/disposition_utils.dart";
 import "add_comment_widget.dart";
 import "../../../../../common/components/contact_address_widget.dart";
 import "../../../../../common/components/contact_numbers_widget.dart";
@@ -42,7 +42,7 @@ class PTPWidgetList extends StatelessWidget {
     List<Widget> widgetList = [];
 
     for (String control in listOfControls) {
-      switch (CommonUtils.getPtpMomFieldNames(control)) {
+      switch (DispositionUtils.getPtpMomFieldNames(control)) {
         case PTPMoMFields.amount:
           widgetList.add(AmountFieldWidget(
             amount: state.recordPtpEntity?.amount,

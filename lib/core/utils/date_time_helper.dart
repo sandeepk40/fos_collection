@@ -21,7 +21,13 @@ class DateTimeHelper {
   }
 
   static String changeDateFormatCalendarDate(DateTime datetime) {
-    return DateFormat(DateFormater.yyyyMMdd).format(datetime);;
+    return DateFormat(DateFormater.yyyyMMdd).format(datetime);
+    ;
+  }
+
+  static String getCurrentCreationDate() {
+    return DateFormat(DateFormater.yyyyMMddTHHmmss).format(DateTime.now());
+    ;
   }
 
   static String changeDateFormatAllocatedAccount(String inputDate) {
@@ -159,11 +165,13 @@ class DateTimeHelper {
     return null;
   }
 
-  static String? getFormatDateForCollectPaymentToPaymentHistoryDB(String? inputDate) {
+  static String? getFormatDateForCollectPaymentToPaymentHistoryDB(
+      String? inputDate) {
     if (inputDate == null) {
       return null;
     }
-    final parsedDate = tryFunction(() => DateFormat(DateFormater.ddMMyyyy).parse(inputDate));
+    final parsedDate =
+        tryFunction(() => DateFormat(DateFormater.ddMMyyyy).parse(inputDate));
     return getFormatDateForPaymentHistoryDB(parsedDate);
   }
 

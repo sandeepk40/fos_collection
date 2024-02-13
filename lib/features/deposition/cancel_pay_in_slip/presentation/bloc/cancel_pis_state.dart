@@ -23,7 +23,7 @@ class CancelPISDataState extends Equatable {
       cancelPisStateStatus: cancelPisStateStatus ?? this.cancelPisStateStatus,
       errorMessage: errorMessage ?? this.errorMessage,
       cancelPISEntity: cancelPISEntity ?? this.cancelPISEntity,
-      payInSlipsList: payInSlips ?? this.payInSlipsList,
+      payInSlips: payInSlips ?? this.payInSlips,
       isSelectAll: isSelectAll ?? this.isSelectAll,
       enableCancelPisButton:
           enableCancelPisButton ?? this.enableCancelPisButton,
@@ -36,18 +36,18 @@ class CancelPISDataState extends Equatable {
   final CancelPISEntity? cancelPISEntity;
   final bool? isSelectAll;
   final bool? enableCancelPisButton;
-  final List<ViewPayInSlipEntity>? payInSlipsList;
+  final List<ViewPayInSlipEntity>? payInSlips;
 
   const CancelPISDataState(
       {this.cancelPisStateStatus = CancelPISStateStatus.initial,
       this.key,
       this.errorMessage,
       this.cancelPISEntity,
-      this.payInSlipsList,
+      this.payInSlips,
       this.isSelectAll = false,
       this.enableCancelPisButton = false});
 
   @override
   List<Object?> get props =>
-      [cancelPisStateStatus, key, errorMessage, payInSlipsList, isSelectAll,enableCancelPisButton,cancelPISEntity];
+      [cancelPisStateStatus, key, errorMessage, payInSlips, isSelectAll,enableCancelPisButton,cancelPISEntity];
 }

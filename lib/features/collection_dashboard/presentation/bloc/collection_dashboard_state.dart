@@ -9,6 +9,7 @@ enum CollectionDashboardStatus {
   loading,
   loaded,
   failure,
+  notificationsFetched
 }
 
 enum CollectionDashboardToastMessage {

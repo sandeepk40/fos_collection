@@ -5,6 +5,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/components/section_container.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../bloc/collection_dashboard_bloc.dart";
+import "../../bloc/home/home_screen_bloc.dart";
 import "collection_bottom_navigation.dart";
 
 class CollectionDashboard extends StatelessWidget {
@@ -15,8 +16,8 @@ class CollectionDashboard extends StatelessWidget {
   const CollectionDashboard(
       {Key? key,
       this.appBuildNumber,
-        this.userName = "",
-        this.onCollectionToggleCallback})
+      this.userName = "",
+      this.onCollectionToggleCallback})
       : super(key: key);
 
   void updateAppInfo() {
@@ -24,7 +25,7 @@ class CollectionDashboard extends StatelessWidget {
     loggedInUserName = userName;
   }
 
-  @override
+  /*@override
   Widget build(BuildContext context) {
     updateAppInfo();
     return CollectionDashboardWidget(
@@ -36,6 +37,23 @@ class CollectionDashboard extends StatelessWidget {
               onCollectionToggleCallback!(val) ;
             }
           }),
+    ));
+  }*/
+
+  @override
+  Widget build(BuildContext context) {
+    updateAppInfo();
+    return CollectionDashboardWidget(
+        childWidget: MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => HomeScreenBloc()),
+        BlocProvider(create: (_) => CollectionDashboardBloc()),
+      ],
+      child: CollectionBottomNavigationView(onCollectionToggleCallback: (val) {
+        if (onCollectionToggleCallback != null) {
+          onCollectionToggleCallback!(val);
+        }
+      }),
     ));
   }
 }

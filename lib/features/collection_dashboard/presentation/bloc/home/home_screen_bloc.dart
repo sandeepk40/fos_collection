@@ -21,6 +21,7 @@ import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../common/user/domain/repository/user_info_repository.dart";
 import "package:database/collection/notifications/notifications_db_datasourse.dart";
 import "../../../../notifications/data/repository_impl/notifications_repository_impl.dart";
+import "../../../../notifications/domain/entities/notification_entity.dart";
 import "../../../../notifications/domain/repositories/notifications_repository.dart";
 import "../../../domain/entities/home_screen_entity.dart";
 
@@ -139,19 +140,19 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
     //TODO - moved to Singleton class
     loggedInUserMobileNumber = userInfoEntity?.mobileNo;
     loggedInUserEmail = userInfoEntity?.emailId;
+    int? unReadNotificationCount = await notificationsRepository.getUnReadNotificationCount();
     emit(state.copyWith(
         listAccounts: listAccounts,
         isSearched: isSearchEnabled,
         status: status,
+        notificationCount: unReadNotificationCount,
         isNetworkStatus: isNetworkStatus,
         userInfoEntity: userInfoEntity,
         searchText: searchText));
   }
 
   FutureOr<void> _updateNotificationCount(UpdateNotificationCountEvent event, Emitter<HomeScreenCompletedState> emit) async {
-    int notificationCount = await notificationsRepository.getUnReadNotificationCount() ?? 0;
-    debugPrint("notification count -> $notificationCount");
-    emit(state.copyWith(notificationCount: notificationCount));
+    _updateHomeScreenData(emit, HomeScreenStatus.success);
   }
 
   Future<bool> _getNetworkStatus() async {

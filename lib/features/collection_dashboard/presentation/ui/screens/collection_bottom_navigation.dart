@@ -67,7 +67,6 @@ class _CollectionBottomNavigationViewState
   @override
   Widget build(BuildContext context) {
     screenSizeWidth = MediaQuery.of(context).size.width;
-    HomeScreenBloc _homeScreenBloc = BlocProvider.of<HomeScreenBloc>(context);
     return BlocConsumer<CollectionDashboardBloc, CollectionDashboardDataState>(
       listener: (context, state) {
         if (state.tabIndex == 3) {
@@ -105,7 +104,9 @@ class _CollectionBottomNavigationViewState
                         BlocProvider.value(
                             value: BlocProvider.of<CollectionDashboardBloc>(
                                 context)),
-                        BlocProvider.value(value: _homeScreenBloc)
+                        BlocProvider.value(
+                            value: BlocProvider.of<HomeScreenBloc>(
+                                context))
                       ],
                       child: HomeScreen(onToggleButtonTapped: (value) {
                         widget.onCollectionToggleCallback(value);

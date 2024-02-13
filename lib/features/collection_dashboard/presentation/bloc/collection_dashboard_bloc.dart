@@ -106,6 +106,7 @@ class CollectionDashboardBloc
   FutureOr<void> _onFetchNotification(FetchNotificationEvent event,
       Emitter<CollectionDashboardDataState> emit) async {
     await notificationsRepository.fetchStoredUserNotification();
+    emit(state.copyWith(status: CollectionDashboardStatus.notificationsFetched));
   }
 
   FutureOr<void> _onUploadDebug(UploadDebugEvent event,

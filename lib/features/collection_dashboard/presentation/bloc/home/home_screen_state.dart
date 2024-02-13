@@ -25,7 +25,7 @@ class HomeScreenCompletedState extends HomeScreenState {
       this.userInfoEntity,
       this.errorMessage = "",
       this.isNetworkStatus = false,
-      this.notificationCount =0,
+      this.notificationCount = 0,
       this.status = HomeScreenStatus.none});
   final List<AllocatedAccountEntity> listAccounts;
   final bool isSearched;

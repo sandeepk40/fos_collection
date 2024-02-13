@@ -43,9 +43,23 @@ class HomeScreen extends StatelessWidget {
       listeners: [
         BlocListener<CollectionDashboardBloc, CollectionDashboardState>(
           listener: (context, state) {
-            if( state is CollectionDashboardDataState) {
-              context.read<HomeScreenBloc>().add(UpdateNotificationCountEvent());
+            if(state is CollectionDashboardDataState && state.status == CollectionDashboardStatus.loaded){
+              context
+                  .read<CollectionDashboardBloc>()
+                  .add(FetchNotificationEvent());
             }
+            if(state is CollectionDashboardDataState && state.status == CollectionDashboardStatus.notificationsFetched) {
+              context
+                  .read<HomeScreenBloc>()
+                  .add(UpdateNotificationCountEvent());
+            }
+          },
+        ),
+        BlocListener<HomeScreenBloc, HomeScreenCompletedState>(
+          listener: (context, state) {
+              context
+                  .read<HomeScreenBloc>()
+                  .add(UpdateNotificationCountEvent());
           },
         )
       ],

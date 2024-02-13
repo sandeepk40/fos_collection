@@ -9,8 +9,8 @@ class DateTimeHelper {
   static const String dateFormat_ddMMMyyyy = "dd MMM yyyy";
 
   static String changeDateFormatPtpMomHistory(String inputDate) {
-    final inputFormat = DateFormat("yyyy-MM-dd");
-    final outputFormat = DateFormat("dd MMM yy");
+    final inputFormat = DateFormat(DateFormater.yyyyMMddTHHmmss);
+    final outputFormat = DateFormat(DateFormater.ddMMMyy);
     final parsedDate = inputFormat.parse(inputDate);
     final formattedDate = outputFormat.format(parsedDate);
     return formattedDate;

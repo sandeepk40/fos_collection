@@ -366,7 +366,8 @@ class MockAllocatedAccountsActions extends Mock
       List<ContactNumberEntity>? contactNumberList,
       List<AddressEntity>? addressList,
       String? userName,
-      String? customerEmail) async {
+      String? customerEmail,
+      bool? legalInitiated) async {
     //return nothing
   }
 

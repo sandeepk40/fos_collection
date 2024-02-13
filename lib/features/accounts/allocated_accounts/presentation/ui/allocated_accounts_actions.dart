@@ -27,11 +27,13 @@ class AllocatedAccountsActions {
       List<ContactNumberEntity>? contactNumberList,
       List<AddressEntity>? contactAddressList,
       String? userName,
-      String? customerEmail) async {
+      String? customerEmail,
+      bool? legalInitiated) async {
     collectionGlobalNavigatorKey.currentState?.push(MaterialPageRoute(
         settings: RouteSettings(name: AppRouteNames.accountDetails),
         builder: (context) {
           return AccountDetailsScreen(
+            legalInitiated: legalInitiated ?? false,
             hpaNumber: loanAccountNumber,
             contactNumbers: contactNumberList ?? [],
             userName: userName,

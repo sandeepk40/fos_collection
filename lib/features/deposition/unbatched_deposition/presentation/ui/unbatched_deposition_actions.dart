@@ -24,13 +24,15 @@ class UnbatchedDepositionActions {
         child: ReportErrorOnReceiptScreen(),
       );
     })).then((value) {
-      ctx.read<DepositionBloc>().add(
-        OnTapDepositionChipFilterTypeEvent(
-          depositionChipFilterType:
-          DepositionChipFilterType.receiptsWithError,
-        ),
-      );
-      ctx.read<DepositionBloc>().add(GetDepositionUnBatchedPaymentsEvent());
+      if (value != null && (value is bool)) {
+        ctx.read<DepositionBloc>().add(
+              OnTapDepositionChipFilterTypeEvent(
+                depositionChipFilterType:
+                    DepositionChipFilterType.receiptsWithError,
+              ),
+            );
+        ctx.read<DepositionBloc>().add(GetDepositionUnBatchedPaymentsEvent());
+      }
     });
   }
 

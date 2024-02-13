@@ -7,6 +7,7 @@ import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/account_details_request_model.dart";
+import "package:fos_collection/features/accounts/account_details/domain/repositories/legal_history_repository.dart";
 import 'package:fos_collection/features/common/latlong/data/model/lat_long_response_model.dart';
 import "package:fos_collection/features/accounts/account_details/data/model/resend_receipt_response_model.dart";
 import "package:fos_collection/features/accounts/account_details/domain/entities/account_details_entity.dart";
@@ -59,6 +60,9 @@ class MockAllocatedAccountsRepository extends Mock
 
 class MockLatLongRepository extends Mock implements LatLongRepository {}
 
+class MockLegalHistoryRepository extends Mock
+    implements LegalHistoryRepository {}
+
 void main() {
   late MockAccountDetailsRepository mockAccountDetailsRepository;
   late MockOnlineCallRepository mockOnlineCallRepository;
@@ -70,6 +74,7 @@ void main() {
   late MockUserInfoRepository mockUserInfoRepository;
   late MockAllocatedAccountsRepository mockAllocatedAccountsRepository;
   late MockLatLongRepository mockLatLongRepository;
+  late MockLegalHistoryRepository mockLegalHistoryRepository;
 
   AccountDetailsRequestModel accountDetailsRequestModel =
       AccountDetailsRequestModel(hpaNumber: "12345");
@@ -310,7 +315,7 @@ void main() {
     mockUserInfoRepository = MockUserInfoRepository();
     mockAllocatedAccountsRepository = MockAllocatedAccountsRepository();
     mockLatLongRepository = MockLatLongRepository();
-
+    mockLegalHistoryRepository = MockLegalHistoryRepository();
     setupPermissions(<int, int>{
       Permission.bluetooth.value: PermissionStatus.granted.index,
     });
@@ -326,7 +331,8 @@ void main() {
         resendReceiptRepo: mockResendReceiptRepository,
         userInfoRepo: mockUserInfoRepository,
         allocatedAccountsRepository: mockAllocatedAccountsRepository,
-        latLongRepo: mockLatLongRepository);
+        latLongRepo: mockLatLongRepository,
+        legalHistoryRepo: mockLegalHistoryRepository);
     accountDetailsEntity = getAccountDetails();
     accountDetailsEntity = accountDetailsEntity.copyWith(
         accordionsEntity: accountDetailsEntity.getAccordions());
@@ -528,7 +534,7 @@ void main() {
             accountDetailsAlert: AccountDetailsAlert(
                 image: AppAsset.document_success,
                 title: kResendReceiptSuccess,
-                description: kResendReceiptSuccessMsg )),
+                description: kResendReceiptSuccessMsg)),
       ];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
     });
@@ -807,7 +813,7 @@ void main() {
     test(
         "emit NoContactDetailFoundState "
         "If no mobile number found for whatsapp or sms ", () async {
-      accountDetailsBloc.contactNumberListEntity = [ ];
+      accountDetailsBloc.contactNumberListEntity = [];
       accountDetailsBloc.add(ContactApplicationClickEvent(
           contactList: accountDetailsBloc.contactNumberListEntity,
           contactActionItemType: ContactActionItemType.sms));
@@ -934,8 +940,7 @@ void main() {
       double lat = 123233.0;
       double lng = -44466576.0;
       when(() => mockLatLongRepository.fetchLatLong(address: "")).thenAnswer(
-          (_) =>
-              Future.value(Success(LocationData(lat: lat, lng: lng))));
+          (_) => Future.value(Success(LocationData(lat: lat, lng: lng))));
       accountDetailsBloc.add(GetLatLongEvent(address: ""));
       final expectedStates = [
         accountDetailsBloc.state
@@ -950,21 +955,18 @@ void main() {
 
     test(
         "emit AccountDetailsDataState "
-            "when GetLatLongEvent is added "
-            "when getLatLong with failure", () async {
+        "when GetLatLongEvent is added "
+        "when getLatLong with failure", () async {
       when(() => mockLatLongRepository.fetchLatLong(address: "")).thenAnswer(
-              (_) =>
-              Future.value(Result.failure(ErrorResponse("",[]))));
+          (_) => Future.value(Result.failure(ErrorResponse("", []))));
       accountDetailsBloc.add(GetLatLongEvent(address: ""));
       final expectedStates = [
         accountDetailsBloc.state
             .copyWith(status: AccountDetailStatus.latLongLoading),
         accountDetailsBloc.state.copyWith(
-            status: AccountDetailStatus.latLongFailure,
-            errorMessage: ""),
+            status: AccountDetailStatus.latLongFailure, errorMessage: ""),
       ];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
     });
-
   });
 }

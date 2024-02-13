@@ -1,3 +1,4 @@
+import "dart:collection";
 import "dart:io";
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
@@ -10,7 +11,7 @@ import "package:localization/localization.dart";
 import "package:url_launcher/url_launcher.dart";
 import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../widgets/custom_dialog_box_widget.dart";
-import "table_widget.dart";
+import "table_widget.dart" as table;
 import "../../../domain/entities/location_history_entity.dart";
 
 class LocationHistoryWidget extends StatelessWidget {
@@ -27,9 +28,8 @@ class LocationHistoryWidget extends StatelessWidget {
           ? SingleChildScrollView(
               child: Column(
                 children: [
-                  TableWidget(
-                    keyValueHash:
-                        locationHistoryEntity!.locationHistoryDetails(context),
+                  table.TableWidget(
+                    keyValueHash: locationHistoryDetails(context),
                     callBacksMap: getCallBacksMap(),
                   ),
                 ],
@@ -37,6 +37,22 @@ class LocationHistoryWidget extends StatelessWidget {
             )
           : NoDataFoundWidget(),
     );
+  }
+
+  LinkedHashMap<String, List<table.TableCell>> locationHistoryDetails(
+      BuildContext context) {
+    LinkedHashMap<String, List<table.TableCell>> data = LinkedHashMap();
+    data[kLastVisitAddressTitle] = [
+      table.TableCell(
+          cellText: context.allocatedAccountLocalization.viewOnMap,
+          isHyperLink: true)
+    ];
+    data[kLastReceiptGeneratedAddressTitle] = [
+      table.TableCell(
+          cellText: context.allocatedAccountLocalization.viewOnMap,
+          isHyperLink: true)
+    ];
+    return data;
   }
 
   Map<String, Map<int, void Function(BuildContext)>?>? getCallBacksMap() {

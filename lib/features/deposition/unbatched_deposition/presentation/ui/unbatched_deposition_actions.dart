@@ -1,6 +1,6 @@
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-
+import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_route.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
@@ -15,7 +15,7 @@ import "../bloc/deposition_bloc.dart";
 class UnbatchedDepositionActions {
   UnbatchedDepositionActions();
 
-  Future<void> onReportErrorKebabMenuTap() async {
+  Future<void> onReportErrorKebabMenuTap(BuildContext ctx) async {
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
       return BlocProvider(
@@ -23,7 +23,17 @@ class UnbatchedDepositionActions {
             ReportErrorOnReceiptBloc()..add(GetReportErrorOnReceiptsEvent()),
         child: ReportErrorOnReceiptScreen(),
       );
-    }));
+    })).then((value) {
+      if (value != null && (value is bool)) {
+        ctx.read<DepositionBloc>().add(
+              OnTapDepositionChipFilterTypeEvent(
+                depositionChipFilterType:
+                    DepositionChipFilterType.receiptsWithError,
+              ),
+            );
+        ctx.read<DepositionBloc>().add(GetDepositionUnBatchedPaymentsEvent());
+      }
+    });
   }
 
   Future<void> onHelpDeskKebabMenuTap() async {

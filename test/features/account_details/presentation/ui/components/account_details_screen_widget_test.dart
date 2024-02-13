@@ -20,9 +20,12 @@ import "package:fos_collection/features/common/account/data/datasource/remote/ca
 import "package:fos_collection/features/common/account/data/datasource/remote/online_call_api.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
+import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
+import "package:get_it/get_it.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
+import "../../../../allocated_accounts/mock_data/mock_allocated_accounts_remote_data_source.dart";
 import "../../../../collection_dashboard/presentation/bloc/home_screen_bloc_test.dart";
 import "../../../../common/testable_widget_wrapper.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -51,7 +54,7 @@ class MockResendReceiptRepository extends Mock
 class MockAllocatedAccountSyncDBSource extends Mock
     implements AllocatedAccountSyncDBSource {}
 
-void main() {
+void main() async{
   late AccountDetailsRepositoryImpl accountDetailsRepositoryImpl;
   late OnlineCallRepositoryImpl onlineCallRepositoryImpl;
   late PaymentHistoryRepositoryImpl paymentHistoryRepositoryImpl;
@@ -71,6 +74,16 @@ void main() {
   late MockResendReceiptRepository mockResendReceiptRepository;
   late UserInfoDataDBSource userInfoDataDBSource;
   late MockNavigatorObserver mockNavigatorObserver;
+
+  final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
+      onlineCallRepo: OnlineCallRepositoryImpl(
+          networkInfo: MockNetworkConnectivityInfo(),
+          onlineCallApi: MockOnlineCallApi()),
+      callStatusRepository: CallStatusRepositoryImpl(
+          networkInfo: MockNetworkConnectivityInfo(),
+          callStatusInfoApi: MockCallStatusCompletedApi()));
+  await GetIt.instance.reset();
+  GetIt.instance.registerFactory<CloudTelephonyBloc>(() => cloudTelephonyBloc);
 
   setUpAll(() {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -263,8 +276,8 @@ void main() {
         findsOneWidget);
     await tester.tap(find.byIcon(FOSIcons.back_icon));
   });
-
-  testWidgets("Account Details Screen - Tap on customer card call icon",
+  // test shifted to call widget
+  /*testWidgets("Account Details Screen - Tap on customer card call icon",
       (WidgetTester tester) async {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
         resendReceiptRepo: mockResendReceiptRepository,
@@ -294,7 +307,7 @@ void main() {
     await tester.tap(find.byIcon(FOSIcons.phone_icon));
     await tester.pumpAndSettle();
     expect(find.byType(ContactListBottomSheet), findsOneWidget);
-  });
+  });*/
 
   // testWidgets("Account Details Screen - Tap on raise a ticket",
   //         (WidgetTester tester) async {

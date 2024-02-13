@@ -13,6 +13,7 @@ import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/extensions/context_extensions.dart";
 import "../../../../core/utils/timer_service.dart";
+import "../../../../injection_container.dart";
 import "../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../bloc/cloud_telephony_bloc.dart";
@@ -30,7 +31,7 @@ class CallWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => CloudTelephonyBloc(),
+     create: (context) => sl<CloudTelephonyBloc>(),
       child: CallButtonWidget(
         contactNumberEntity: contactNumberEntity,
         hpaNumber: hpaNumber,

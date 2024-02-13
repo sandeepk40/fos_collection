@@ -4,14 +4,31 @@ import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/constants/app_colors.dart";
 import "package:fos_collection/core/extensions/enum_extensions.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/presentation/ui/components/allocated_account_card.dart";
+import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
+import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
+import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
+import "package:get_it/get_it.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
+import "package:mocktail/mocktail.dart";
 import "../../../../common/testable_widget_wrapper.dart";
+import "../../../mock_data/mock_allocated_accounts_remote_data_source.dart";
 
-void main() {
+void main() async {
   var builder;
+  final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
+      onlineCallRepo: OnlineCallRepositoryImpl(
+          networkInfo: MockNetworkConnectivityInfo(),
+          onlineCallApi: MockOnlineCallApi()),
+      callStatusRepository: CallStatusRepositoryImpl(
+          networkInfo: MockNetworkConnectivityInfo(),
+          callStatusInfoApi: MockCallStatusCompletedApi()));
+  await GetIt.instance.reset();
+  GetIt.instance.registerFactory<CloudTelephonyBloc>(() => cloudTelephonyBloc);
 
   setUp(
-    () => {builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 1)},
+    () {
+      builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 1);
+    },
   );
 
   Widget accountListingNPCBDDLCard(

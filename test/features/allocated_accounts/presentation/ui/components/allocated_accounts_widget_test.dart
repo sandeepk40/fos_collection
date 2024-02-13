@@ -14,6 +14,8 @@ import "package:fos_collection/features/accounts/allocated_accounts/presentation
 import "package:fos_collection/features/common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
+import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
+import "package:get_it/get_it.dart";
 import "package:mocktail/mocktail.dart";
 import "../../../../common/testable_widget_wrapper.dart";
 import "../../../data/datasource/remote/local/allocated_accounts_db_datasource_test.dart";
@@ -23,7 +25,7 @@ class MockNavigatorObserver extends Mock implements NavigatorObserver {}
 
 class MockBuildContext extends Mock implements BuildContext {}
 
-void main() {
+void main() async {
   late AllocatedAccountsFiltersRemoteDataSource filterApi;
   late AllocatedAccountsFiltersRepositoryImpl filterRepositoryImpl;
   late MockAllocatedAccountsFiltersDbDataSource mockFiltersDbDataSource;
@@ -31,6 +33,16 @@ void main() {
   late MockAllocatedAccountsActions mockActions;
   late MockNavigatorObserver mockNavigatorObserver;
   late MockBuildContext mockBuildContext;
+
+  final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
+      onlineCallRepo: OnlineCallRepositoryImpl(
+          networkInfo: MockNetworkConnectivityInfo(),
+          onlineCallApi: MockOnlineCallApi()),
+      callStatusRepository: CallStatusRepositoryImpl(
+          networkInfo: MockNetworkConnectivityInfo(),
+          callStatusInfoApi: MockCallStatusCompletedApi()));
+  await GetIt.instance.reset();
+  GetIt.instance.registerFactory<CloudTelephonyBloc>(() => cloudTelephonyBloc);
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -702,8 +714,8 @@ void main() {
     await tester.tap(callIcon);
     await tester.pumpAndSettle();
   });
-
-  testWidgets("OnlineCallIconTap - CallIcon Case", (WidgetTester tester) async {
+  // test shifted to callwidget
+/*  testWidgets("OnlineCallIconTap - CallIcon Case", (WidgetTester tester) async {
     final MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi =
         MockAllocatedAccountSuccessApi();
     final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
@@ -735,9 +747,10 @@ void main() {
     expect(callIcon, findsOneWidget);
     await tester.tap(callIcon);
     await tester.pumpAndSettle();
-  });
+  });*/
+  // test shifted to callwidget
 
-  testWidgets("OnlineCallBottomSheetCase - Call BottomSheet Case",
+/*  testWidgets("OnlineCallBottomSheetCase - Call BottomSheet Case",
       (WidgetTester tester) async {
     final MockAllocatedAccountSuccessApiWithMultipleContacts
         mockAllocatedAccountSuccessApiWithMultipleContacts =
@@ -773,8 +786,9 @@ void main() {
     await tester.tap(callIcon);
     await tester.pumpAndSettle();
   });
-
-  testWidgets("OnlineCallFailureCase - Call Failure Case",
+  */
+  // test shifted to callwidget
+/*  testWidgets("OnlineCallFailureCase - Call Failure Case",
       (WidgetTester tester) async {
     loggedInUserMobileNumber = "9112121212";
     final MockOnlineCallFailureApi mockOnlineCallFailureApi =
@@ -818,7 +832,7 @@ void main() {
     expect(callIcon, findsOneWidget);
     await tester.tap(callIcon);
     await tester.pumpAndSettle();
-  });
+  });*/
 
   testWidgets("OnlineCallSuccessCase - Call Success Case",
       (WidgetTester tester) async {

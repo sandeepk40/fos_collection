@@ -13,15 +13,17 @@ import "package:fos_collection/features/accounts/allocated_accounts/presentation
 import "package:fos_collection/features/common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
+import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "package:fos_collection/features/helpdesk/presentation/ui/RaiseHelpDeskMenuItemAction.dart";
 import "package:fos_collection/features/helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "package:get_it/get_it.dart";
 import "package:mocktail/mocktail.dart";
 import '../../../../account_filter/presentation/ui/filter_screen_test.dart';
 import "../../../../common/testable_widget_wrapper.dart";
 import "../../../data/datasource/remote/local/allocated_accounts_db_datasource_test.dart";
 import "../../../mock_data/mock_allocated_accounts_remote_data_source.dart";
 
-void main() {
+void main() async{
   late AllocatedAccountsActions allocatedAccountsActions;
   late MockOnlineCallApi mockOnlineCallApi;
   late OnlineCallRepositoryImpl onlineCallRepositoryImpl;
@@ -34,6 +36,17 @@ void main() {
   late MockCallStatusCompletedApi mockCallStatusCompletedApi;
   late CallStatusRepositoryImpl callStatusRepositoryImpl;
   late MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource;
+
+  final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
+      onlineCallRepo: OnlineCallRepositoryImpl(
+          networkInfo: MockNetworkConnectivityInfo(),
+          onlineCallApi: MockOnlineCallApi()),
+      callStatusRepository: CallStatusRepositoryImpl(
+          networkInfo: MockNetworkConnectivityInfo(),
+          callStatusInfoApi: MockCallStatusCompletedApi()));
+  await GetIt.instance.reset();
+  GetIt.instance.registerFactory<CloudTelephonyBloc>(() => cloudTelephonyBloc);
+
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     registerFallbackValue(FakeRoute());

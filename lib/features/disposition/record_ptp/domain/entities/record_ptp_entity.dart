@@ -510,11 +510,14 @@ class RecordPtpEntity with EquatableMixin {
         if (selectSubDispositionEntity?.name == kCustomerNotAvailableAddress ||
             selectSubDispositionEntity?.name == kCustomerOutOFStation ||
             selectSubDispositionEntity?.name ==
-                kCustomerNotTrackableAndVehicleTraceable) {
+                kCustomerNotTrackableAndVehicleTraceable ||
+            selectSubDispositionEntity?.name ==
+                kCustomerNotTraceableAndVehicleTraceable) {
           data[RecordPtpRequestMapper.isVehicleSeen] =
               selectedVehicleSeenOption == kYes ? true : false;
           if (selectedVehicleSeenOption == kYes) {
-            data[RecordPtpRequestMapper.vehicleIsWith] = selectVehicleWithEntity?.name ?? "";
+            data[RecordPtpRequestMapper.vehicleIsWith] =
+                selectVehicleWithEntity?.name ?? "";
             if (selectedVehicleImages.isNotEmpty) {
               data[RecordPtpRequestMapper.vehicleImageData] =
                   uploadedVehicleImages?.map((e) => e.toMap()).toList() ?? [];
@@ -677,7 +680,9 @@ class RecordPtpEntity with EquatableMixin {
         if (selectSubDispositionEntity?.name == kCustomerNotAvailableAddress ||
             selectSubDispositionEntity?.name == kCustomerOutOFStation ||
             selectSubDispositionEntity?.name ==
-                kCustomerNotTrackableAndVehicleTraceable) {
+                kCustomerNotTrackableAndVehicleTraceable ||
+            selectSubDispositionEntity?.name ==
+                kCustomerNotTraceableAndVehicleTraceable) {
           if (selectedVehicleImages.isNotEmpty) {
             uploadFiles.add(UploadMediaS3Model(
                 mediaFilesList: selectedVehicleImages,

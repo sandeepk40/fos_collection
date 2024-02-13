@@ -40,7 +40,8 @@ void main() {
         status: "Created",
         totalAmount: 75000,
         pisCreationDate: "24 May 2023",
-        placeOfDeposit: "HDFC - CA - 002323223",
+        placeOfDeposit: "Bank",
+        branch: "HDFC - CA - 002323223",
         reason: "Pay-in slip & bank acknowledgement slip amount mismatch",
       );
       ViewPayInSlipRespModel viewPayInSlipRespModel = ViewPayInSlipRespModel(

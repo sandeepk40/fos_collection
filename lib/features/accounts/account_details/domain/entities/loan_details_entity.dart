@@ -103,7 +103,7 @@ class LoanDetailsEntity {
     data[kInstallmentAmount] = [
       TableCell(
           cellText:
-              "${CommonUtils.formatAmountWithCommas(vehicleReleaseCharges ?? 0.00)}")
+              "${CommonUtils.formatAmountWithCommas(installmentAmount ?? 0.00)}")
     ];
     data[kDueDate] = [TableCell(cellText: dueDate ?? "")];
     data[kNextInstallmentAmount] = [

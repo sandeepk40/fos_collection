@@ -30,12 +30,15 @@ int kFontAlignLeft = 0;
 int kFontAlignCenter = 1;
 int kMaxTransactionsToShowPrintReceipt=3;
 int kPeriod=20;
+const int kOutboundSynPeriodInSecond = 60;
+
 List<String> kShowPrintReceiptModes = ["cash","dd","cheque"];
 String kRequiredFieldMsg = "This field is required.";
 //Create Singleton class to hold app level data
 String? loggedInUserName = "";
 String? loggedInUserMobileNumber = "";
 String? loggedInUserEmail = "";
+
 final GlobalKey<NavigatorState> homeNavigatorKey =
     GlobalKey<NavigatorState>(debugLabel: "homeNavigatorKey");
 final GlobalKey<NavigatorState> dispositionNavigatorKey =

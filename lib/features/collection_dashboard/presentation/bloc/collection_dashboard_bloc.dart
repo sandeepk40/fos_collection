@@ -80,6 +80,12 @@ class CollectionDashboardBloc
     on<UploadDebugEvent>(_onUploadDebug);
   }
 
+  @override
+  Future<void> close() async {
+    isolateOutboundSyncManager.delegate = null;
+    super.close();
+  }
+
   FutureOr<void> _onTabChange(
       TabChangeEvent event, Emitter<CollectionDashboardDataState> emit) async {
     emit(state.copyWith(

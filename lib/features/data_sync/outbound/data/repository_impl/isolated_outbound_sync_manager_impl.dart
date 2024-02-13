@@ -1,11 +1,12 @@
+import "dart:async";
 import "dart:isolate";
-import "dart:ui";
 
 import "package:config/config.dart";
 import "package:database/collection/upload_debug/upload_debug_db_datasource.dart";
 import "package:flutter/services.dart";
 import "package:network/assets/constants.dart";
 import "package:network/authentication/apigee/apigee_auth.dart";
+import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage.dart";
 import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
 
@@ -26,15 +27,66 @@ import "payment_outbound_sync_event.dart";
 import "ptp_outbound_sync_event.dart";
 
 class IsolateOutboundSyncManagerImpl implements IsolateOutboundSyncManager {
+  final NetworkConnectivityInfo _networkConnectivityInfo;
+  final Future<void> Function(List<dynamic> args) _isolatedOutboundSyncCall;
+
   @override
   bool isIsolateRunning = false;
 
   @override
   IsolateOutboundSyncManagerDelegate? delegate;
 
+  late Timer? _scheduleTimer;
+
+  final int _schedulerPeriodInSecond;
+
+  IsolateOutboundSyncManagerImpl({
+    required NetworkConnectivityInfo networkConnectivityInfo,
+    int? schedulerPeriodInSecond,
+    required Future<void> Function(List<dynamic> args) isolatedOutboundSyncCall,
+  })  : _networkConnectivityInfo = networkConnectivityInfo,
+        _schedulerPeriodInSecond =
+            schedulerPeriodInSecond ?? kOutboundSynPeriodInSecond,
+        _isolatedOutboundSyncCall = isolatedOutboundSyncCall {
+    _startOutboundSyncScheduler();
+
+    bool isConnectivityListenFirstTime = true;
+    _networkConnectivityInfo.listen((isOnline) {
+      if (isConnectivityListenFirstTime) {
+        isConnectivityListenFirstTime = false;
+        return;
+      }
+      if (isOnline) {
+        executeOutbound();
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _stopOutboundSyncScheduler();
+    _networkConnectivityInfo.dispose();
+  }
+
+  void _startOutboundSyncScheduler() {
+    _scheduleTimer = Timer.periodic(
+      Duration(seconds: _schedulerPeriodInSecond),
+      (Timer timer) {
+        executeOutbound();
+      },
+    );
+  }
+
+  void _stopOutboundSyncScheduler() {
+    _scheduleTimer?.cancel();
+    _scheduleTimer = null;
+  }
+
   @override
   Future<void> executeOutbound() async {
     if (!isIsolateRunning) {
+      isIsolateRunning = true;
+
       var config = Config.manager;
       var localManager = Storage.localManager;
       String? userId = await localManager.getItem(key: userID);
@@ -59,12 +111,11 @@ class IsolateOutboundSyncManagerImpl implements IsolateOutboundSyncManager {
       RootIsolateToken rootIsolateToken = RootIsolateToken.instance!;
 
       ReceivePort receivePort = ReceivePort();
-      await Isolate.spawn(InitiateOutboundSync.executeOutboundStart, [
+      await Isolate.spawn(_isolatedOutboundSyncCall, [
         receivePort.sendPort,
         configModel.toJson(),
         rootIsolateToken,
       ]);
-      isIsolateRunning = true;
 
       receivePort.listen((message) {
         if (message is OutboundSyncStatus) {

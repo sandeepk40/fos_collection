@@ -49,7 +49,7 @@ class CancelPayInSlipScreen extends StatelessWidget {
               })
         ],
         leadingIcon: IconButton(
-          key: BankBranchDepositionWidgetKeys.backButton,
+          key: CancelPayInSlipWidgetKeys.backButton,
           icon: Icon(
             FOSIcons.back_icon,
             size: Constants.kSize16,
@@ -79,7 +79,7 @@ class CancelPayInSlipScreen extends StatelessWidget {
           if (_showView(state)) {
             return Stack(
               children: [
-                (state.payInSlipsList?.isNotEmpty ?? false)
+                (state.payInSlips?.isNotEmpty ?? false)
                     ? Padding(
                         padding: const EdgeInsets.only(
                             left: Constants.kPadding8,
@@ -89,6 +89,7 @@ class CancelPayInSlipScreen extends StatelessWidget {
                           children: [
                             Row(children: [
                               Checkbox(
+                                key: CancelPayInSlipWidgetKeys.selectAllCheckbox,
                                 value: state.isSelectAll,
                                 activeColor:
                                     context.getColor(AppColor.secondary_blue),
@@ -107,7 +108,7 @@ class CancelPayInSlipScreen extends StatelessWidget {
                             Expanded(
                               child: ListView.builder(
                                 key: ViewPayInSlipWidgetKeys.listview,
-                                itemCount: state.payInSlipsList?.length,
+                                itemCount: state.payInSlips?.length,
                                 shrinkWrap: true,
                                 itemBuilder: (BuildContext context, int index) {
                                   return Row(
@@ -116,7 +117,7 @@ class CancelPayInSlipScreen extends StatelessWidget {
                                     children: [
                                       Checkbox(
                                         value: state
-                                            .payInSlipsList![index].isSelected,
+                                            .payInSlips![index].isSelected,
                                         activeColor: context
                                             .getColor(AppColor.secondary_blue),
                                         onChanged: (selectedValue) {
@@ -129,12 +130,12 @@ class CancelPayInSlipScreen extends StatelessWidget {
                                       Expanded(
                                         child: ViewPayInSlipCardWidget(
                                           viewPayInSlipEntity:
-                                              state.payInSlipsList![index],
+                                              state.payInSlips![index],
                                           showHorizontalMargin: false,
                                           onTapCard: () {
                                             cancelPayInSlipActions
                                                 ?.onPayInSlipCardTap(state
-                                                    .payInSlipsList![index]);
+                                                    .payInSlips![index]);
                                           },
                                         ),
                                       ),

@@ -38,6 +38,7 @@
   "customerNameText": "Customer name",
   "receiptDateText": "Receipt date",
   "bankText": "Bank",
+  "mmfslBranchText": "MMFSL Branch",
   "reasonText": "Reason",
   "receiptsText":"Receipts",
   "depositPayInSlipText":"Deposit pay-in slip",

@@ -72,8 +72,7 @@ class ReportErrorOnReceiptScreen extends StatelessWidget {
           }
           if (state.reportErrorOnReceiptState ==
               ReportErrorOnReceiptStatus.reportErrSuccess) {
-            //TODO: handle after success go to deposition page with selected filter
-            collectionGlobalNavigatorKey.currentState?.pop();
+            collectionGlobalNavigatorKey.currentState?.pop(true);
           }
         },
         builder: (context, state) {

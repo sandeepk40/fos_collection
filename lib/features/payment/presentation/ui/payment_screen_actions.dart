@@ -32,8 +32,10 @@ class PaymentScreenActions {
         builder: (context) {
           return AccountDetailsScreen(
             hpaNumber: allocatedAccountEntity.loanAccountNumber,
-            contactNumbers: [],
+            contactNumbers: allocatedAccountEntity.contactNumberList ?? [],
+            userName: allocatedAccountEntity.accountName,
             customerEmail: allocatedAccountEntity.customerEmail ?? "",
+            contactAddresses: allocatedAccountEntity.addressEntity ?? [],
           );
         }));
   }

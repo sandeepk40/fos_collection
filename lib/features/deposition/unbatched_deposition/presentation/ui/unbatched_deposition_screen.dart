@@ -69,7 +69,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
               onItemSelected: (value) {
                 switch (value) {
                   case 0:
-                    unbatchedDepositionActions?.onReportErrorKebabMenuTap();
+                    unbatchedDepositionActions?.onReportErrorKebabMenuTap(context);
                     break;
                   case 1:
                     unbatchedDepositionActions?.onViewPISKebabMenuTap();

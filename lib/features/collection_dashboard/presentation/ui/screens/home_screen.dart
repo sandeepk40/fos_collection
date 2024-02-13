@@ -27,7 +27,7 @@ class HomeScreen extends StatelessWidget {
 
   HomeScreen({Key? key, required this.onToggleButtonTapped}) : super(key: key);
 
-  @override
+/*  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: BlocProvider(
@@ -35,7 +35,29 @@ class HomeScreen extends StatelessWidget {
         child: HomeScreenView(onToggleButtonTapped: onToggleButtonTapped),
       ),
     );
+  }*/
+
+  @override
+  Widget build(BuildContext context) {
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<CollectionDashboardBloc, CollectionDashboardState>(
+          listener: (context, state) {
+            if( state is CollectionDashboardDataState) {
+              context.read<HomeScreenBloc>().add(UpdateNotificationCountEvent());
+            }
+          },
+        )
+      ],
+      child:Scaffold(
+        body: BlocProvider(
+          create: (context) => HomeScreenBloc(),
+          child: HomeScreenView(onToggleButtonTapped: onToggleButtonTapped),
+        ),
+      ),
+    );
   }
+
 }
 
 class HomeScreenView extends StatefulWidget {
@@ -63,7 +85,6 @@ class _HomeScreenViewState extends State<HomeScreenView> {
   void initState() {
     super.initState();
     context.read<HomeScreenBloc>().add(GetLandingCollectionsEvent());
-    context.read<HomeScreenBloc>().add(UpdateNotificationCountEvent());
   }
 
   @override

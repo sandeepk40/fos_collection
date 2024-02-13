@@ -23,6 +23,7 @@ import "../../bloc/collection_dashboard_bloc.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/utils/user_restrictions_dialog_helper.dart";
 
+import "../../bloc/home/home_screen_bloc.dart";
 import "home_screen.dart";
 
 class CollectionBottomNavigationView extends StatefulWidget {
@@ -66,6 +67,7 @@ class _CollectionBottomNavigationViewState
   @override
   Widget build(BuildContext context) {
     screenSizeWidth = MediaQuery.of(context).size.width;
+    HomeScreenBloc _homeScreenBloc = BlocProvider.of<HomeScreenBloc>(context);
     return BlocConsumer<CollectionDashboardBloc, CollectionDashboardDataState>(
       listener: (context, state) {
         if (state.tabIndex == 3) {
@@ -102,7 +104,8 @@ class _CollectionBottomNavigationViewState
                       providers: [
                         BlocProvider.value(
                             value: BlocProvider.of<CollectionDashboardBloc>(
-                                context))
+                                context)),
+                        BlocProvider.value(value: _homeScreenBloc)
                       ],
                       child: HomeScreen(onToggleButtonTapped: (value) {
                         widget.onCollectionToggleCallback(value);

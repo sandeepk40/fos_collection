@@ -1362,6 +1362,24 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'No mobile number exists to contact borrower via SMS'**
   String get noMobileNumberforSms;
+
+  /// No description provided for @loanRecallNoticeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan recall notice'**
+  String get loanRecallNoticeText;
+
+  /// No description provided for @demandNoticeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Demand notice'**
+  String get demandNoticeText;
+
+  /// No description provided for @arbitrationNoticeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Arbitration Notice'**
+  String get arbitrationNoticeText;
 }
 
 class _AllocatedAccountLocalizationsDelegate extends LocalizationsDelegate<AllocatedAccountLocalizations> {

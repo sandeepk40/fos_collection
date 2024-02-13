@@ -491,4 +491,5 @@ const String kFilterAll = "All";
 const String kAccountList = "accountList";
 const String kRollRate = "rollRate";
 const String kCalender = "calender";
+const String kLegalFilesContainerKey = "legal_files";
 const String kDashBoardStorageFailure = "DashBoardDataStorageFailure";

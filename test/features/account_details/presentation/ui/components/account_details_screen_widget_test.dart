@@ -137,7 +137,8 @@ void main() {
               customerEmail: "",
               accountDetailsRequestModel:
                   AccountDetailsRequestModel(hpaNumber: ""))),
-        child: AccountDetailsView(
+          child: AccountDetailsView(
+          contactAddresses: [],
           hpaNumber: hpaNumber,
           listContactNumber: [],
           customerEmail: "",
@@ -171,6 +172,7 @@ void main() {
               accountDetailsRequestModel:
                   AccountDetailsRequestModel(hpaNumber: ""))),
         child: AccountDetailsView(
+          contactAddresses: [],
             hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
       ),
     );
@@ -202,6 +204,7 @@ void main() {
               accountDetailsRequestModel:
                   AccountDetailsRequestModel(hpaNumber: ""))),
         child: AccountDetailsView(
+          contactAddresses: [],
             hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
       ),
     );
@@ -232,6 +235,7 @@ void main() {
               accountDetailsRequestModel:
                   AccountDetailsRequestModel(hpaNumber: ""))),
         child: AccountDetailsView(
+          contactAddresses: [],
             hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
       ),
     );
@@ -265,6 +269,7 @@ void main() {
               accountDetailsRequestModel:
                   AccountDetailsRequestModel(hpaNumber: ""))),
         child: AccountDetailsView(
+          contactAddresses: [],
             hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
       ),
     );
@@ -297,6 +302,7 @@ void main() {
               accountDetailsRequestModel:
                   AccountDetailsRequestModel(hpaNumber: ""))),
         child: AccountDetailsView(
+          contactAddresses: [],
             hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
       ),
     );
@@ -330,6 +336,7 @@ void main() {
               accountDetailsRequestModel:
                   AccountDetailsRequestModel(hpaNumber: ""))),
         child: AccountDetailsView(
+          contactAddresses: [],
             hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
       ),
     );
@@ -371,6 +378,7 @@ void main() {
   //                 accountDetailsRequestModel:
   //                 AccountDetailsRequestModel(hpaNumber: hpaNumber))),
   //           child: AccountDetailsView(
+  //         contactAddresses: [],
   //               hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
   //         ),
   //       );
@@ -422,6 +430,7 @@ void main() {
   //                 accountDetailsRequestModel:
   //                 AccountDetailsRequestModel(hpaNumber: hpaNumber))),
   //           child: AccountDetailsView(
+  //         contactAddresses: [],
   //               hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
   //         ),
   //       );
@@ -464,6 +473,7 @@ void main() {
   //                 accountDetailsRequestModel:
   //                 AccountDetailsRequestModel(hpaNumber: hpaNumber))),
   //           child: AccountDetailsView(
+  //         contactAddresses: [],
   //               hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
   //         ),
   //       );
@@ -505,6 +515,7 @@ void main() {
   //                 accountDetailsRequestModel:
   //                 AccountDetailsRequestModel(hpaNumber: hpaNumber))),
   //           child: AccountDetailsView(
+  //         contactAddresses: [],
   //               hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
   //         ),
   //       );

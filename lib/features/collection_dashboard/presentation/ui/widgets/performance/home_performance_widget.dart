@@ -34,7 +34,7 @@ class HomePerformanceWidget extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               HeaderTitleWidget(
-                iconData: FOSIcons.increase_arrow_graph,
+                iconData: FOSIcons.performance_icon,
                 title: context.collectionCommonLocalization.performance,
               ),
               Padding(

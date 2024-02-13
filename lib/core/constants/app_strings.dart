@@ -395,7 +395,7 @@ const String kTIFFMime = "image/tiff";
 const String kPDFMime = "application/pdf";
 const String kTicketId = "Ticket ID:";
 
-const String kMFFSLBranch = "$kMMFSL Branch";
+const String kMMFSLBranch = "$kMMFSL Branch";
 const String kMMFSL = "MMFSL";
 const String kOutboundSynchronizationInProgressMsg =
     "Outbound synchronization is in progress...";

@@ -67,9 +67,9 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
       AccountDetailsData accountDetailsData) {
     return AccountDetailsEntity(
         hpaNumber: accountDetailsData.loanAccountNumber,
-        accountType: accountDetailsData.accountType,
         loanAccountBranchCode: accountDetailsData.loanAccountBranchCode,
         allocatedUser: accountDetailsData.allocatedUser,
+        accountType: accountDetailsData.accountType,
         isOffline: false,
         customerDetailsEntity: CustomerDetailsEntity(
             photo: accountDetailsData.primaryBorrower?.photo ?? "",
@@ -92,7 +92,6 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                   id: e.primaryBorrowerContactNumberId,
                   type: e.type,
                   phoneNumber: e.phoneNumber,
-                  isMobileNo: e.isMobileNo,
                   isContactNumberValid: e.isContactNumberValid))
               .toList(),
           isIndividual:
@@ -212,7 +211,8 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                 vehicleReleaseCharges:
                     accountDetailsData.loanDetails?.vehicleReleaseCharges,
                 hpa: accountDetailsData.loanAccountNumber,
-                installmentAmount: 0.00,
+                installmentAmount:
+                    accountDetailsData.loanDetails?.nextInstallmentAmount,
                 repoStatus: accountDetailsData.loanDetails?.repoStatus,
               )
             : null,

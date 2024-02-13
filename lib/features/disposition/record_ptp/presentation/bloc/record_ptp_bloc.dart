@@ -357,6 +357,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       accountName:
           "${accountDetailsEntity.customerDetailsEntity?.firstName.toString()} ${(accountDetailsEntity.customerDetailsEntity?.middleName.toString())} ${accountDetailsEntity.customerDetailsEntity?.lastName.toString()}",
       currentDemand: accountDetailsEntity.loanDetailsEntity?.currentDemand,
+      customerEmail:
+          accountDetailsEntity.borrowerDetailsEntity?.representativeEmailId,
       lineOfBusiness: accountDetailsEntity.loanDetailsEntity?.lineOfBusiness,
       contractStatus: accountDetailsEntity.loanDetailsEntity?.contractStatus,
       repoStatus: accountDetailsEntity.loanDetailsEntity?.repoStatus,

@@ -34,7 +34,9 @@ class ViewPayInSlipCardWidget extends StatelessWidget {
                 top: Constants.kPadding16,
                 bottom: Constants.kPadding16),
             margin: EdgeInsets.symmetric(
-                horizontal: showHorizontalMargin ? Constants.kPadding20 : Constants.kPadding0,
+                horizontal: showHorizontalMargin
+                    ? Constants.kPadding20
+                    : Constants.kPadding0,
                 vertical: Constants.kPadding10),
             decoration: _getCardDecoration(context),
             child: Column(
@@ -84,8 +86,8 @@ class ViewPayInSlipCardWidget extends StatelessWidget {
                 if ((viewPayInSlipEntity.placeOfDeposit ?? "").isNotEmpty) ...[
                   const SizedBox(height: Constants.kPadding4),
                   KeyValueWidget(
-                      "${context.dispositionAndDepositionLocalization.bankText}: ",
-                      viewPayInSlipEntity.placeOfDeposit ?? ""),
+                      "${viewPayInSlipEntity.placeOfDeposit == kBank ? context.dispositionAndDepositionLocalization.bankText : context.dispositionAndDepositionLocalization.mmfslBranchText}:",
+                      " ${viewPayInSlipEntity.branch ?? ""}"),
                 ],
                 if ((viewPayInSlipEntity.reason ?? "").isNotEmpty) ...[
                   const SizedBox(height: Constants.kPadding4),

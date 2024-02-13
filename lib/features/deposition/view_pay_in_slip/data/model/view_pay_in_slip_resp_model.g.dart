@@ -54,6 +54,7 @@ ViewPayInSlipModel _$ViewPayInSlipModelFromJson(Map<String, dynamic> json) =>
       pisCreationDate: json['pisCreationDate'] as String? ?? '',
       pisUpdatedDate: json['pisUpdatedDate'] as String? ?? '',
       placeOfDeposit: json['placeOfDeposit'] as String? ?? '',
+      branch: json['branch'] as String? ?? '',
       reason: json['reason'] as String? ?? '',
     );
 
@@ -65,5 +66,6 @@ Map<String, dynamic> _$ViewPayInSlipModelToJson(ViewPayInSlipModel instance) =>
       'pisCreationDate': instance.pisCreationDate,
       'pisUpdatedDate': instance.pisUpdatedDate,
       'placeOfDeposit': instance.placeOfDeposit,
+      'branch': instance.branch,
       'reason': instance.reason,
     };

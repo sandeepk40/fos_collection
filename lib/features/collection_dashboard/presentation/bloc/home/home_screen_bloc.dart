@@ -62,6 +62,7 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
     on<GetLandingCollectionsEvent>(_getUserInfo);
     on<HomeSearchIconTapEvent>(_homeScreenSearchIconTap);
     on<SearchScreenSearchIconTapEvent>(_onFetchAllocatedAccountsOnSearch);
+    on<UpdateNotificationCountEvent>(_updateNotificationCount);
   }
 
   FutureOr<void> _onFetchAllocatedAccountsOnSearch(
@@ -138,16 +139,19 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
     //TODO - moved to Singleton class
     loggedInUserMobileNumber = userInfoEntity?.mobileNo;
     loggedInUserEmail = userInfoEntity?.emailId;
-    int notificationCount =
-        await notificationsRepository.getUnReadNotificationCount() ?? 0;
     emit(state.copyWith(
         listAccounts: listAccounts,
         isSearched: isSearchEnabled,
         status: status,
-        notificationCount: notificationCount,
         isNetworkStatus: isNetworkStatus,
         userInfoEntity: userInfoEntity,
         searchText: searchText));
+  }
+
+  FutureOr<void> _updateNotificationCount(UpdateNotificationCountEvent event, Emitter<HomeScreenCompletedState> emit) async {
+    int notificationCount = await notificationsRepository.getUnReadNotificationCount() ?? 0;
+    debugPrint("notification count -> $notificationCount");
+    emit(state.copyWith(notificationCount: notificationCount));
   }
 
   Future<bool> _getNetworkStatus() async {

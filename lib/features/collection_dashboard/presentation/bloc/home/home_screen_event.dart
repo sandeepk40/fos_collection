@@ -25,3 +25,10 @@ class SearchScreenSearchIconTapEvent extends HomeScreenEvent {
   @override
   List<Object?> get props => [searchText];
 }
+
+class UpdateNotificationCountEvent extends HomeScreenEvent {
+  final int? notificationCount;
+  const UpdateNotificationCountEvent({this.notificationCount});
+  @override
+  List<Object?> get props => [notificationCount];
+}

@@ -388,6 +388,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                           ?.push(MaterialPageRoute(builder: (context) {
                         return ViewLegalHistoryScreen(
                           fileDataList: state.legalHistoryDocs,
+                          pdfFileDataList: state.legalHistoryPDFDocs,
                           legalHistoryTitle: state.docSubType ??
                               context.allocatedAccountLocalization
                                   .legalHistoryLabelText,

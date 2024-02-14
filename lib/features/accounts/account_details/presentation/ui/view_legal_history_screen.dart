@@ -1,3 +1,4 @@
+import "dart:convert";
 import "dart:io";
 import "dart:typed_data";
 import "package:dls/assets/constants.dart";
@@ -9,12 +10,14 @@ import "package:flutter/services.dart";
 import "package:flutter_pdfview/flutter_pdfview.dart";
 import "package:path_provider/path_provider.dart";
 import "package:pdf/widgets.dart" as pw;
+import "package:pdf_merger/pdf_merger.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 
 class ViewLegalHistoryScreen extends StatefulWidget {
   ViewLegalHistoryScreen(
-      {super.key, required this.fileDataList, required this.legalHistoryTitle});
+      {super.key, required this.fileDataList, required this.pdfFileDataList, required this.legalHistoryTitle});
   final List<Uint8List> fileDataList;
+  final List<Uint8List> pdfFileDataList;
   final String legalHistoryTitle;
 
   @override
@@ -100,8 +103,32 @@ class _ViewLegalHistoryScreenState extends State<ViewLegalHistoryScreen> {
     final path = "${dir.path}/${DateTime.now().millisecondsSinceEpoch}.pdf";
     await File(path).writeAsBytes(await pdf.save()).then((value) async {
       //debugPrint("-------file---${value.path}---");
-      filePath = value.path;
-      setState(() {});
+      //filePath = value.path;
+
+      final directoryPath = await getTemporaryDirectory();
+      int fileIndex=0;
+      List<String> filePaths=[];
+      for (var element in widget.pdfFileDataList) {
+        fileIndex++;
+        final pdfFilePath = File("${directoryPath.path}/PDF${fileIndex}.pdf");
+        await pdfFilePath.writeAsBytes(element);
+        filePaths.add(pdfFilePath.path);
+      }
+
+      MergeMultiplePDFResponse response = await PdfMerger.mergeMultiplePDF(
+          paths: [...filePaths, path],
+          outputDirPath: "${dir.path}/pdfname2.pdf");
+
+      if (response.status == "success") {
+        //debugPrint("-------response.response---${response.response}---");
+        filePath = response.response ?? "";
+        //response.response for output path  in String
+        //response.message for success message  in String
+        setState(() {});
+      } else {
+        //debugPrint("-------else.response---$response---");
+        setState(() {});
+      }
     });
   }
 }

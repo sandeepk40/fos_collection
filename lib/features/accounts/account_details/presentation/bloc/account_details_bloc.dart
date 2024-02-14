@@ -6,6 +6,7 @@ import "package:database/collection/user/user_info_data_db_source_impl.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/foundation.dart";
+import "package:fos_collection/features/accounts/account_details/domain/entities/const.dart";
 import "package:fos_mobile_plugin/flutter_bluetooth_vt97_printer_plugin.dart";
 import "package:url_launcher/url_launcher.dart";
 import "../../../../../core/collection_enums.dart";
@@ -171,7 +172,8 @@ class AccountDetailsBloc
       Emitter<AccountDetailsDataState> emit) async {
     contactNumberListEntity = event.listContactNumbers ?? [];
     customerEmail = event.customerEmail ?? "";
-    legalInitiated = event.legalInitiated ?? false;
+    //legalInitiated = event.legalInitiated ?? false;
+    legalInitiated = true;
     emit(state.copyWith(
       status: AccountDetailStatus.loading,
     ));
@@ -709,35 +711,54 @@ class AccountDetailsBloc
       GetLegalHistoryEvent event, Emitter<AccountDetailsDataState> emit) async {
     emit(state.copyWith(status: AccountDetailStatus.legalHistoryLoading));
 
-    final Result<dynamic> result = await legalHistoryRepository.getLegalHistory(
-        legalHistoryRequestModel: LegalHistoryRequestModel(
-            containerKey: kLegalFilesContainerKey,
-            hpaNumber: hpaNumber,
-            docSubType: event.docSubTypes.subType));
-    if (result is Success<dynamic> &&
-        result.data is legalHistoryRes.LegalHistoryResult) {
-      List<Uint8List> legalHistoryDocs = [];
-      legalHistoryRes.LegalHistoryResult legalHistory =
-          result.data as legalHistoryRes.LegalHistoryResult;
-      if ((legalHistory.result?.length ?? 0) > 0) {
-        legalHistory.result?.forEach((legalFile) {
-          if (legalFile.fileData != null && legalFile.fileData!.isNotEmpty) {
-            legalHistoryDocs.add(
-                CommonUtils.uint8ListFromBase64String(legalFile.fileData!));
-          }
-        });
-        emit(state.copyWith(
-            status: AccountDetailStatus.legalHistorySuccess,
-            legalHistoryDocs: legalHistoryDocs,
-            docSubType: event.docSubTypes.subType));
-      } else {
-        emit(state.copyWith(status: AccountDetailStatus.legalHistoryFailure));
-      }
-    } else if (result is Fail) {
-      emit(state.copyWith(
-          status: AccountDetailStatus.legalHistoryFailure,
-          errorMessage: result.errorMessage));
-    }
+    List<Uint8List>? tempList = [];
+    List<Uint8List>? tempPDFList = [];
+    tempList.add(CommonUtils.uint8ListFromBase64String(Const.image1));
+    tempList.add(CommonUtils.uint8ListFromBase64String(Const.image2));
+    tempList.add(CommonUtils.uint8ListFromBase64String(Const.image3));
+    tempPDFList.add(CommonUtils.uint8ListFromBase64String(Const.pdf1));
+    emit(state.copyWith(
+        status: AccountDetailStatus.legalHistorySuccess,
+        legalHistoryDocs: tempList,
+        legalHistoryPDFDocs: tempPDFList,
+        docSubType: event.docSubTypes.subType));
+
+    // final Result<dynamic> result = await legalHistoryRepository.getLegalHistory(
+    //     legalHistoryRequestModel: LegalHistoryRequestModel(
+    //         containerKey: kLegalFilesContainerKey,
+    //         hpaNumber: hpaNumber,
+    //         docSubType: event.docSubTypes.subType));
+    // if (result is Success<dynamic> &&
+    //     result.data is legalHistoryRes.LegalHistoryResult) {
+    //   List<Uint8List> legalHistoryDocs = [];
+    //   List<Uint8List> legalHistoryPDFDocs = [];
+    //   legalHistoryRes.LegalHistoryResult legalHistory =
+    //       result.data as legalHistoryRes.LegalHistoryResult;
+    //   if ((legalHistory.result?.length ?? 0) > 0) {
+    //     legalHistory.result?.forEach((legalFile) {
+    //       if (legalFile.fileData != null && legalFile.fileData!.isNotEmpty) {
+    //         if(legalFile.fileName?.contains(".pdf") ?? false){
+    //           legalHistoryPDFDocs.add(
+    //               CommonUtils.uint8ListFromBase64String(legalFile.fileData!));
+    //         }else{
+    //           legalHistoryDocs.add(
+    //               CommonUtils.uint8ListFromBase64String(legalFile.fileData!));
+    //         }
+    //       }
+    //     });
+    //     emit(state.copyWith(
+    //         status: AccountDetailStatus.legalHistorySuccess,
+    //         legalHistoryDocs: legalHistoryDocs,
+    //         legalHistoryPDFDocs: legalHistoryPDFDocs,
+    //         docSubType: event.docSubTypes.subType));
+    //   } else {
+    //     emit(state.copyWith(status: AccountDetailStatus.legalHistoryFailure));
+    //   }
+    // } else if (result is Fail) {
+    //   emit(state.copyWith(
+    //       status: AccountDetailStatus.legalHistoryFailure,
+    //       errorMessage: result.errorMessage));
+    // }
   }
 
   @override

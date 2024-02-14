@@ -41,51 +41,48 @@ class CalendarView extends StatelessWidget {
   // DateTime _focusedDay = DateTime.now();
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<MyCalendarBloc, MyCalendarDataState>(
-      listener: (context, state) {},
-      builder: (context, state) {
-        return Scaffold(
-          key: MyCalendarWidgetKeys.scaffold,
-          backgroundColor: context.getColor(AppColor.primary_background_white),
-          appBar: AppBarFullScreenWidget(
-            titleWidget: Padding(
-              padding: const EdgeInsets.only(left: Constants.kPadding16),
-              child: Text(
-                context.collectionCommonLocalization.myCalendar,
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-            ),
-            centerTitle: false,
-            automaticallyImplyLeading: false,
-            leadingIcon: IconButton(
-              icon: Icon(
-                FOSIcons.back_icon,
-                size: Constants.kSize16,
-                color: context.getColor(AppColor.primary_dark_grey),
-              ),
-              onPressed: () {
-                calendarScreenActions?.onBackButtonTap();
+    return Scaffold(
+      key: MyCalendarWidgetKeys.scaffold,
+      backgroundColor: context.getColor(AppColor.primary_background_white),
+      appBar: AppBarFullScreenWidget(
+        titleWidget: Padding(
+          padding: const EdgeInsets.only(left: Constants.kPadding16),
+          child: Text(
+            context.collectionCommonLocalization.myCalendar,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+        ),
+        centerTitle: false,
+        automaticallyImplyLeading: false,
+        leadingIcon: IconButton(
+          icon: Icon(
+            FOSIcons.back_icon,
+            size: Constants.kSize16,
+            color: context.getColor(AppColor.primary_dark_grey),
+          ),
+          onPressed: () {
+            calendarScreenActions?.onBackButtonTap();
+          },
+        ),
+        trailingIcons: <Widget>[
+          Padding(
+            padding: const EdgeInsets.only(right: Constants.kSize20),
+            child: ToggleButtonCalendarWidget(
+              onToggleSelectioncallback: (value) {
+                calendarScreenActions?.onChangeCalendarFormat(
+                    context: context,
+                    toggleCalendarformat: value == 0
+                        ? CalendarFormat.week
+                        : CalendarFormat.month);
               },
             ),
-            trailingIcons: <Widget>[
-              Padding(
-                padding: const EdgeInsets.only(right: Constants.kSize20),
-                child: ToggleButtonCalendarWidget(
-                  selectedToggle: state.calendarFormat == CalendarFormat.week
-                      ? [true, false]
-                      : [false, true],
-                  onToggleSelectioncallback: (value) {
-                    calendarScreenActions?.onTapCalendarFormat(
-                        context,
-                        value == 0
-                            ? CalendarFormat.week
-                            : CalendarFormat.month);
-                  },
-                ),
-              )
-            ],
-          ),
-          body: Container(
+          )
+        ],
+      ),
+      body: BlocConsumer<MyCalendarBloc, MyCalendarDataState>(
+        listener: (context, state) {},
+        builder: (context, state) {
+          return Container(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -103,30 +100,32 @@ class CalendarView extends StatelessWidget {
                           context,
                           startDate: selectedDate);
                     },
-                    calendarFormat: state.calendarFormat,
+                    calendarFormat: state.currentCalendarFormat,
                     availableFormats: {
                       CalendarFormat.week:
                           context.collectionCommonLocalization.day,
                       CalendarFormat.month:
                           context.collectionCommonLocalization.week,
                     },
+                    selectedCalendarFormat: state.toggleCalendarFormat,
                   ),
                 ),
                 Expanded(
                   child: CalendarAccountsListWidget(
-                    calendarFormat: state.calendarFormat,
+                    calendarFormat: state.currentCalendarFormat,
                     onFormatChanged: (calendarFormat) {
-                      calendarScreenActions?.onTapCalendarFormat(
-                          context, calendarFormat);
+                      calendarScreenActions?.onChangeCalendarFormat(
+                          context: context,
+                          currentCalendarFormat: calendarFormat);
                     },
                   ),
                   // child: _PeopleDraggableSheet(onFormatChanged: onFormatChanged),
                 ),
               ],
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 }

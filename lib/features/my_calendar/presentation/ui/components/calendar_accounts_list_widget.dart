@@ -189,34 +189,62 @@ class _CalendarAccountsListWidgetState extends State<CalendarAccountsListWidget>
                               "${context.collectionCommonLocalization.followUp} (${state.followUpAllocatedAccounts?.length ?? 0})",
                             ],
                             tabContent: [
-                              AllocatedAccountsListWidget(
-                                  listAccounts:
-                                      state.allAllocatedAccounts ?? [],
-                                  scrollController: ScrollController(),
-                                  loadMore: false,
-                                  allocatedAccountsActions:
-                                      AllocatedAccountsActions()),
-                              AllocatedAccountsListWidget(
-                                  listAccounts:
-                                      state.ptpAllocatedAccounts ?? [],
-                                  scrollController: ScrollController(),
-                                  loadMore: false,
-                                  allocatedAccountsActions:
-                                      AllocatedAccountsActions()),
-                              AllocatedAccountsListWidget(
-                                  listAccounts:
-                                      state.cycleDueAllocatedAccounts ?? [],
-                                  scrollController: ScrollController(),
-                                  loadMore: false,
-                                  allocatedAccountsActions:
-                                      AllocatedAccountsActions()),
-                              AllocatedAccountsListWidget(
-                                  listAccounts:
-                                      state.followUpAllocatedAccounts ?? [],
-                                  scrollController: ScrollController(),
-                                  loadMore: false,
-                                  allocatedAccountsActions:
-                                      AllocatedAccountsActions()),
+                              Padding(
+                                padding: EdgeInsets.only(
+                                    bottom: state.calendarNudgeType !=
+                                            CalendarNudgeType.none
+                                        ? Constants.kSize48
+                                        : 0.0),
+                                child: AllocatedAccountsListWidget(
+                                    listAccounts:
+                                        state.allAllocatedAccounts ?? [],
+                                    scrollController: ScrollController(),
+                                    loadMore: false,
+                                    allocatedAccountsActions:
+                                        AllocatedAccountsActions()),
+                              ),
+                              Padding(
+                                padding: EdgeInsets.only(
+                                    bottom: state.calendarNudgeType !=
+                                            CalendarNudgeType.none
+                                        ? Constants.kSize48
+                                        : 0.0),
+                                child: AllocatedAccountsListWidget(
+                                    listAccounts:
+                                        state.ptpAllocatedAccounts ?? [],
+                                    scrollController: ScrollController(),
+                                    loadMore: false,
+                                    allocatedAccountsActions:
+                                        AllocatedAccountsActions()),
+                              ),
+                              Padding(
+                                padding: EdgeInsets.only(
+                                    bottom: state.calendarNudgeType !=
+                                            CalendarNudgeType.none
+                                        ? Constants.kSize48
+                                        : 0.0),
+                                child: AllocatedAccountsListWidget(
+                                    listAccounts:
+                                        state.cycleDueAllocatedAccounts ?? [],
+                                    scrollController: ScrollController(),
+                                    loadMore: false,
+                                    allocatedAccountsActions:
+                                        AllocatedAccountsActions()),
+                              ),
+                              Padding(
+                                padding: EdgeInsets.only(
+                                    bottom: state.calendarNudgeType !=
+                                            CalendarNudgeType.none
+                                        ? Constants.kSize48
+                                        : 0.0),
+                                child: AllocatedAccountsListWidget(
+                                    listAccounts:
+                                        state.followUpAllocatedAccounts ?? [],
+                                    scrollController: ScrollController(),
+                                    loadMore: false,
+                                    allocatedAccountsActions:
+                                        AllocatedAccountsActions()),
+                              ),
                             ],
                           ))
                         ],

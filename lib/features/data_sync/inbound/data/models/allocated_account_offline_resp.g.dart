@@ -135,6 +135,7 @@ AllocatedAccountOfflineModel _$AllocatedAccountOfflineModelFromJson(
                   e as Map<String, dynamic>))
               .toList() ??
           [],
+      loanAccountBranchCode: json['branchCode'] as String? ?? '',
     );
 
 Map<String, dynamic> _$AllocatedAccountOfflineModelToJson(
@@ -204,6 +205,7 @@ Map<String, dynamic> _$AllocatedAccountOfflineModelToJson(
       'contactNumbers': instance.contactNumberList,
       'contactAddress': instance.contactAddressList,
       'paymentHistory': instance.paymentHistory,
+      'branchCode': instance.loanAccountBranchCode,
     };
 
 ContactNumberListModel _$ContactNumberListModelFromJson(

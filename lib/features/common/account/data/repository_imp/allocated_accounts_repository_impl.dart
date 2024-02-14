@@ -125,7 +125,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
         .map(
           (account) => AllocatedAccountEntity(
             loanAccountNumber: account.hpaNumber,
-            accountName: account.isIndividual ?? true
+            accountName: account.firstName.toString().isNotEmpty
                 ? '${account.firstName.toString()} ${(account.middleName ?? "")} ${account.lastName}'
                 : account.entityName ?? "",
             amount: CommonUtils.formatAmountWithCommas(account.amount),
@@ -166,14 +166,16 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             isIndividual: account.isIndividual,
             entityName: account.entityName,
             superVisorVisitStatus: account.superVisorVisitStatus,
+            loanAccountBranchCode: account.loanAccountBranchCode,
+            allocatedUser: true,
             contactNumberList: account.contactNumberDBList
                 .map(
                   (e) => ContactNumberEntity(
-                    id: e.primaryBorrowerContactNumberId,
-                    type: e.primaryBorrowerContactNumberType,
-                    isContactNumberValid: e.invalidContactNumber ?? true,
-                    phoneNumber: e.contactNumber,
-                  ),
+                      id: e.primaryBorrowerContactNumberId,
+                      type: e.primaryBorrowerContactNumberType,
+                      isContactNumberValid: e.invalidContactNumber ?? true,
+                      phoneNumber: e.contactNumber,
+                      isMobileNo: e.isMobileNo),
                 )
                 .toList(),
             addressEntity: account.contactAddressDBList
@@ -198,7 +200,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
     return accountListing
         .map((account) => AllocatedAccountEntity(
             loanAccountNumber: account.loanAccountNumber,
-            accountName: account.isIndividual ?? true
+            accountName: account.firstName.toString().isNotEmpty
                 ? (account.firstName.toString().trim() +
                     CommonUtils.appendLeadingSpace(
                         (account.middleName?.trim() ?? "")) +
@@ -250,15 +252,15 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             isCycleDue: account.isCycleDue,
             entityName: account.entityName,
             clusterId: account.clusterId,
+            loanAccountBranchCode: account.loanAccountBranchCode,
             contactNumberList: account.contactNumberList
                 ?.map(
                   (e) => ContactNumberEntity(
-                    id: e.primaryBorrowerContactNumberId,
-                    type: e.primaryBorrowerContactNumberType,
-                    isContactNumberValid: e.invalidContactNumber ?? true,
-                    phoneNumber: e.contactNumber,
-                    isMobileNo: e.isMobileNo
-                  ),
+                      id: e.primaryBorrowerContactNumberId,
+                      type: e.primaryBorrowerContactNumberType,
+                      isContactNumberValid: e.invalidContactNumber ?? true,
+                      phoneNumber: e.contactNumber,
+                      isMobileNo: e.isMobileNo),
                 )
                 .toList()))
         .toList();

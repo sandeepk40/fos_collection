@@ -172,7 +172,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     return counter;
   }
 
-  FutureOr<void> _getMasterData(Emitter<RecordPtpDataState> emit) async {
+  Future<void> _getMasterData(Emitter<RecordPtpDataState> emit) async {
     emit(state.copyWith(showLoader: true));
     Result<dynamic> result = await masterDataRepository.fetchPtpMomMasterData();
     if (result is Success<PTPMOMMasterDataOfflineEntity>) {
@@ -267,13 +267,15 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     } else {
       await getAccountDetailsApi(event.hpaNumber ?? "", emit);
     }
-    await _getMasterData(emit);
-    await getSuperVisorVisitDetails(event.hpaNumber ?? "", emit);
-    await getCustomerTraceableDetails(event.hpaNumber ?? "", emit);
-    await getUnDepositedPayments(emit);
+    await Future.wait([
+      _getMasterData(emit),
+      _getSuperVisorVisitDetails(event.hpaNumber ?? "", emit),
+      _getCustomerTraceableDetails(event.hpaNumber ?? "", emit),
+      _getUnDepositedPayments(emit),
+    ]);
   }
 
-  Future<void> getSuperVisorVisitDetails(
+  Future<void> _getSuperVisorVisitDetails(
       String hpaNumber, Emitter<RecordPtpDataState> emit) async {
     final Result<SuperVisorVisitEntity> result = await recordPtpMomRepository
         .getSuperVisorVisitDetails(hpaNumber: hpaNumber);
@@ -293,7 +295,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     }
   }
 
-  Future<void> getCustomerTraceableDetails(
+  Future<void> _getCustomerTraceableDetails(
       String hpaNumber, Emitter<RecordPtpDataState> emit) async {
     final Result<CustomerTraceableEntity> result =
         await recordPtpMomRepository.getCustomerTraceableDetails(
@@ -308,8 +310,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     }
   }
 
-  FutureOr<void> getUnDepositedPayments(
-      Emitter<RecordPtpDataState> emit) async {
+  Future<void> _getUnDepositedPayments(Emitter<RecordPtpDataState> emit) async {
     //Calling UnDepositedPayments Api
     final Result<List<UnDepositedPaymentsEntity>> result =
         await unDepositedPaymentsRepository.fetchUnDepositedPayments();
@@ -344,6 +345,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   void handleAccountDetailsSuccess(Emitter<RecordPtpDataState> emit,
       AccountDetailsEntity accountDetailsEntity) {
+    recordPtpMomEntity.userId = accountDetailsEntity.allocatedUser;
     recordPtpMomEntity.allocatedAccountEntity =
         _mapToAllocatedAccountEntity(accountDetailsEntity);
     _updateUIBasedOnFields(emit);
@@ -356,6 +358,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       accountName:
           "${accountDetailsEntity.customerDetailsEntity?.firstName.toString()} ${(accountDetailsEntity.customerDetailsEntity?.middleName.toString())} ${accountDetailsEntity.customerDetailsEntity?.lastName.toString()}",
       currentDemand: accountDetailsEntity.loanDetailsEntity?.currentDemand,
+      customerEmail:
+          accountDetailsEntity.borrowerDetailsEntity?.representativeEmailId,
       lineOfBusiness: accountDetailsEntity.loanDetailsEntity?.lineOfBusiness,
       contractStatus: accountDetailsEntity.loanDetailsEntity?.contractStatus,
       repoStatus: accountDetailsEntity.loanDetailsEntity?.repoStatus,
@@ -372,6 +376,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       clusterId: accountDetailsEntity.customerDetailsEntity?.clusterId,
       isIndividual: accountDetailsEntity.borrowerDetailsEntity?.isIndividual,
       entityName: accountDetailsEntity.borrowerDetailsEntity?.entityName,
+      loanAccountBranchCode: accountDetailsEntity.loanAccountBranchCode ?? "",
       contactNumberList:
           accountDetailsEntity.borrowerDetailsEntity?.contactNumbers
               ?.map(

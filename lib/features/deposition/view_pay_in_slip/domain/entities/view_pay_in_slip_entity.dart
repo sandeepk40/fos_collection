@@ -19,6 +19,7 @@ class ViewPayInSlipEntity with EquatableMixin {
     this.pisCreationDate,
     this.pisUpdatedDate,
     this.placeOfDeposit,
+    this.branch,
     this.reason,
     this.isSelected = false,
   });
@@ -31,6 +32,7 @@ class ViewPayInSlipEntity with EquatableMixin {
   final String? pisCreationDate;
   final String? pisUpdatedDate;
   final String? placeOfDeposit;
+  final String? branch;
   final String? reason;
   bool isSelected;
 
@@ -43,6 +45,7 @@ class ViewPayInSlipEntity with EquatableMixin {
         pisCreationDate,
         pisUpdatedDate,
         placeOfDeposit,
+        branch,
         reason,
         isSelected
       ];

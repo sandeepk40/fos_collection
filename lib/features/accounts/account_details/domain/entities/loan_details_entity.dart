@@ -25,6 +25,8 @@ class LoanDetailsEntity {
   double? totalOverdue;
   double? currentDemand;
   double? overdueDemand;
+  int? openingAgeing;
+  int? currentAgeing;
   double? chequeReturnCharges;
   double? aic;
   double? legalCharges;
@@ -65,6 +67,8 @@ class LoanDetailsEntity {
       this.totalOverdue,
       this.currentDemand,
       this.overdueDemand,
+      this.currentAgeing,
+      this.openingAgeing,
       this.chequeReturnCharges,
       this.aic,
       this.legalCharges,
@@ -99,7 +103,7 @@ class LoanDetailsEntity {
     data[kInstallmentAmount] = [
       TableCell(
           cellText:
-              "${CommonUtils.formatAmountWithCommas(vehicleReleaseCharges ?? 0.00)}")
+              "${CommonUtils.formatAmountWithCommas(installmentAmount ?? 0.00)}")
     ];
     data[kDueDate] = [TableCell(cellText: dueDate ?? "")];
     data[kNextInstallmentAmount] = [
@@ -115,8 +119,12 @@ class LoanDetailsEntity {
           cellText: "${CommonUtils.formatAmountWithCommas(futureSOH ?? 0.00)}")
     ];
     data[kContractStatus] = [TableCell(cellText: contractStatus ?? "")];
-    data[kOpeningDPD] = [TableCell(cellText: openingDPD ?? "")];
-    data[kCurrentDPD] = [TableCell(cellText: currentDPD ?? "")];
+    data[kOpeningDPD] = [
+      TableCell(cellText: "${openingDPD ?? ""} (${openingAgeing ?? 0})")
+    ];
+    data[kCurrentDPD] = [
+      TableCell(cellText: "${currentDPD ?? ""} (${currentAgeing ?? 0})")
+    ];
     data[kPeakAgeing] = [TableCell(cellText: "${peakAgeing ?? 0}")];
     data[kAmountCollectedTillDate] = [
       TableCell(

@@ -721,6 +721,18 @@ abstract class AllocatedAccountLocalizations {
   /// **'OFFICE'**
   String get officeAddressTypeText;
 
+  /// No description provided for @permanentAddressTypeText.
+  ///
+  /// In en, this message translates to:
+  /// **'PERMANENT'**
+  String get permanentAddressTypeText;
+
+  /// No description provided for @currentAddressTypeText.
+  ///
+  /// In en, this message translates to:
+  /// **'CURRENT'**
+  String get currentAddressTypeText;
+
   /// No description provided for @filterAndSortText.
   ///
   /// In en, this message translates to:
@@ -1345,12 +1357,6 @@ abstract class AllocatedAccountLocalizations {
   /// **'Wrong contact address.'**
   String get wrongContactAddress;
 
-  /// No description provided for @accountHolderNameCannotMoreThan255Digits.
-  ///
-  /// In en, this message translates to:
-  /// **'Account holder name cannot be more than 255 digits.'**
-  String get accountHolderNameCannotMoreThan255Digits;
-
   /// No description provided for @noMobileNumberforWhatsApp.
   ///
   /// In en, this message translates to:
@@ -1362,6 +1368,48 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'No mobile number exists to contact borrower via SMS'**
   String get noMobileNumberforSms;
+
+  /// No description provided for @accountHolderNameCannotMoreThan255Digits.
+  ///
+  /// In en, this message translates to:
+  /// **'Account holder name cannot be more than 255 digits.'**
+  String get accountHolderNameCannotMoreThan255Digits;
+
+  /// No description provided for @loanRecallNoticeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan recall notice'**
+  String get loanRecallNoticeText;
+
+  /// No description provided for @demandNoticeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Demand notice'**
+  String get demandNoticeText;
+
+  /// No description provided for @arbitrationNoticeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Arbitration Notice'**
+  String get arbitrationNoticeText;
+
+  /// No description provided for @permanentAddressLabelText.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanent Address'**
+  String get permanentAddressLabelText;
+
+  /// No description provided for @currentAddressLabelText.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Address'**
+  String get currentAddressLabelText;
+
+  /// No description provided for @officeAddressLabelText.
+  ///
+  /// In en, this message translates to:
+  /// **'Office Address'**
+  String get officeAddressLabelText;
 }
 
 class _AllocatedAccountLocalizationsDelegate extends LocalizationsDelegate<AllocatedAccountLocalizations> {

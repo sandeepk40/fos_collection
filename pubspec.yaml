@@ -51,6 +51,9 @@ dependencies:
   flutter_blue_plus: ^1.31.12
   table_calendar: ^3.0.8
 
+  pdf: ^3.10.1  #image to pdf
+  path_provider: ^2.1.1 #file path
+
 dev_dependencies:
   golden_toolkit: 0.15.0
   flutter_test:

@@ -1,0 +1,231 @@
+import "package:dio/dio.dart";
+import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/features/collection_dashboard/data/dashboard_repository.dart";
+import "package:fos_collection/features/collection_dashboard/data/datasource/remote/landing_page_api.dart";
+import "package:fos_collection/features/collection_dashboard/data/models/remote/landing_page_response_model.dart";
+import "package:fos_collection/features/collection_dashboard/domain/entities/home_screen_entity.dart";
+import "package:fos_collection/features/collection_dashboard/domain/mapper/mapper_collection_summary_entity.dart";
+import "package:fos_collection/features/collection_dashboard/domain/mapper/mapper_home_screen_entity.dart";
+import "package:fos_collection/features/collection_dashboard/domain/mapper/mapper_my_task_entity.dart";
+import "package:fos_collection/features/collection_dashboard/domain/mapper/mapper_performance_metric_entity.dart";
+import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
+import "package:mocktail/mocktail.dart";
+import "package:network/repository/models/result.dart";
+import "package:network/utils/connectivity_info.dart";
+
+class MockLandingPageApi extends Mock implements LandingPageApi {
+  MockLandingPageApi(MockDio mockDio);
+}
+
+class MockNetworkConnectivityInfo extends Mock
+    implements NetworkConnectivityInfo {}
+
+class MockDio extends Mock implements Dio {}
+
+void main() {
+  late MockLandingPageApi mockLandingPageApi;
+  late DashboardRepositoryImpl dashboardRepositoryImpl;
+  late MapperHomeScreenEntity mapperHomeScreenEntity;
+  late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
+  late MockDio mockDio;
+
+  setUp(() => {
+        mockDio = MockDio(),
+        mockLandingPageApi = MockLandingPageApi(mockDio),
+        mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
+    mapperHomeScreenEntity = MapperHomeScreenEntity(),
+        dashboardRepositoryImpl = DashboardRepositoryImpl(
+            networkInfo: mockNetworkConnectivityInfo,
+            landingPageApi: mockLandingPageApi,
+            mapperHomeScreenEntity: mapperHomeScreenEntity)
+      });
+
+  group("Dashboard Result", () {
+    LandingPageResponseModel landingPageResponseModel =
+        LandingPageResponseModel(
+            status: "success",
+            data: CollectionDashboard(
+                incentiveThisMonth: IncentiveThisMonth(
+                    xoxodayUrl: "https://www.google.com/",
+                    xoxodayIncentive: 10000.0),
+                performance: {
+                  "collectionEfficiency": 35.0,
+                  "cdEfficiency": 22,
+                  "forwardFlowCases": 67.0,
+                  "is30Plus6MOB": 3.0,
+                  "ageing1FFPercnet": 23.0,
+                  "pnpaCount": 2,
+                  "nilOdPercent": 22.0,
+                  "cdDueCount": 22,
+                  "ageing0PerfPercent": 38.0,
+                  "earlyDelinquency": 45.0,
+                  "ageing2FF": 2,
+                  "ageing3FF": 3,
+                  "npaResolution": 23.0,
+                  "collected": 20000.0
+                },
+                myTasks: {
+                  "casesToday": 0,
+                  "cashTobeDepositied": 0.0,
+                  "ffContracts": 7.0,
+                  "is30Plus6MOBContracts": 3.0,
+                  "lastPlusCurrentMonthUnpaid": 334.0,
+                  "ageing1FF": 1,
+                  "ageing3FF": 3,
+                  "stage3Contracts": 34.0,
+                  "is3PlusBrokenPTP": 3.0,
+                  "ageing2FF": 2,
+                  "unpaidCCcases": 12,
+                  "ageing4to12FF": 5
+                },
+                collectionSummary: CollectionSummary(
+                    totalCollectionMtd: 3.0,
+                    cashDDChkCollectionMtd: 33.0,
+                    digitalCollectionMtd: 21.0,
+                    totalCollectionFtd: 0.0,
+                    cashDDChkCollectionFtd: 0.0,
+                    digitalCollectionFtd: 0.0,
+                    activityDetails: ActivityDetails(
+                        customerContactedMtd: 45.0,
+                        customerVisitedMtd: 2.0,
+                        receiptsIssuedMtd: 23.0,
+                        ptpCountMtd: 2.0,
+                        ptpDuevsBrokenMtd: "10/20",
+                        customerContactedFtd: 0.0,
+                        customerVisitedFtd: 0.0,
+                        receiptsIssuedFtd: 0.0,
+                        ptpCountFtd: 0.0,
+                        ptpDuevsBrokenFtd: "10/20"))));
+
+    ///UserType BLM
+    test("LandingPage API Success Response", () async {
+      // Stub the `sound` method.
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockLandingPageApi.fetchLandingPageDetails())
+          .thenAnswer((_) => Future.value(landingPageResponseModel));
+      // act
+      Result<HomeScreenEntity> result =
+          await dashboardRepositoryImpl.fetchDashboardDetails(UserType.blm);
+      //Assert
+      expect(result.status, Status.Success);
+    });
+
+    ///UserType BAU
+    test("LandingPage API Success Response", () async {
+      // Stub the `sound` method.
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockLandingPageApi.fetchLandingPageDetails())
+          .thenAnswer((_) => Future.value(landingPageResponseModel));
+      // act
+      Result<HomeScreenEntity> result =
+      await dashboardRepositoryImpl.fetchDashboardDetails(UserType.bau);
+      //Assert
+      expect(result.status, Status.Success);
+    });
+
+    ///UserType BSO
+    test("LandingPage API Success Response", () async {
+      // Stub the `sound` method.
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockLandingPageApi.fetchLandingPageDetails())
+          .thenAnswer((_) => Future.value(landingPageResponseModel));
+      // act
+      Result<HomeScreenEntity> result =
+      await dashboardRepositoryImpl.fetchDashboardDetails(UserType.bso);
+      //Assert
+      expect(result.status, Status.Success);
+    });
+
+    ///UserType BFE
+    test("LandingPage API Success Response", () async {
+      // Stub the `sound` method.
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockLandingPageApi.fetchLandingPageDetails())
+          .thenAnswer((_) => Future.value(landingPageResponseModel));
+      // act
+      Result<HomeScreenEntity> result =
+      await dashboardRepositoryImpl.fetchDashboardDetails(UserType.bfe);
+      //Assert
+      expect(result.status, Status.Success);
+    });
+
+    ///UserType BRE
+    test("LandingPage API Success Response", () async {
+      // Stub the `sound` method.
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockLandingPageApi.fetchLandingPageDetails())
+          .thenAnswer((_) => Future.value(landingPageResponseModel));
+      // act
+      Result<HomeScreenEntity> result =
+      await dashboardRepositoryImpl.fetchDashboardDetails(UserType.bre);
+      //Assert
+      expect(result.status, Status.Success);
+    });
+
+    test("LandingPage API With no data ", () async {
+      var expectedResponse = LandingPageResponseModel(
+          status: "success",
+          data: null);
+      // Stub the `sound` method.
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockLandingPageApi.fetchLandingPageDetails())
+          .thenAnswer((_) => Future.value(expectedResponse));
+      final result =
+      await dashboardRepositoryImpl.fetchDashboardDetails(UserType.blm);
+      expect(result.status, Status.Failure);
+
+    });
+    test("LandingPage API when Network is not connected", () async {
+      LandingPageResponseModel landingPageResponseModel =
+          LandingPageResponseModel(status: "failure", data: null);
+      // Stub the `sound` method.
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
+          .thenAnswer((_) => Future.value(false));
+      when(() => mockLandingPageApi.fetchLandingPageDetails())
+          .thenAnswer((_) => Future.value(landingPageResponseModel));
+      // act
+      Result<HomeScreenEntity> result =
+          await dashboardRepositoryImpl.fetchDashboardDetails(UserType.blm);
+      //Assert
+      expect(result.status, Status.Failure);
+    });
+
+    test("LandingPage API Failure Status", () async {
+      var expectedResponse = LandingPageResponseModel(
+          status: "failure",
+          data: CollectionDashboard(
+              incentiveThisMonth: null,
+              performance: null,
+              myTasks: null,
+              collectionSummary: null));
+      // Stub the `sound` method.
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockLandingPageApi.fetchLandingPageDetails())
+          .thenAnswer((_) => Future.value(expectedResponse));
+      final result =
+          await dashboardRepositoryImpl.fetchDashboardDetails(UserType.blm);
+      expect(result.status, Status.Failure);
+    });
+    test("LandingPage API failure, failure => Api Error", () async {
+      // Arrange
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockLandingPageApi.fetchLandingPageDetails())
+          .thenAnswer((_) => throw Exception("Api Error"));
+
+      // Act
+      final result =
+          await dashboardRepositoryImpl.fetchDashboardDetails(UserType.blm);
+      // Expect
+      expect((result as Fail<HomeScreenEntity>).errorMessage,
+          "Exception: Api Error");
+    });
+  });
+}

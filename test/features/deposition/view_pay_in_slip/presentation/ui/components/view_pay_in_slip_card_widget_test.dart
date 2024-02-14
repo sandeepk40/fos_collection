@@ -16,7 +16,8 @@ void main() {
 
   ViewPayInSlipCardWidget getViewPayInSlipCardWidget(
     ViewPayInSlipType type, {
-    String placeOfDeposit = "HDFC - CA - 002323223",
+    String placeOfDeposit = "",
+    String branch = "",
     String reason = "",
   }) {
     return ViewPayInSlipCardWidget(
@@ -29,6 +30,7 @@ void main() {
         pisCreationDate: "24 May 2023",
         pisUpdatedDate: "28 May 2023",
         placeOfDeposit: placeOfDeposit,
+        branch: branch,
         reason: reason,
       ),
     );
@@ -42,24 +44,33 @@ void main() {
           "View Pay In Slip In Crated Status",
           getViewPayInSlipCardWidget(
             ViewPayInSlipType.created,
-            placeOfDeposit: "",
           ),
         )
         ..addScenario(
           "View Pay In Slip In Rejected Status",
           getViewPayInSlipCardWidget(
             ViewPayInSlipType.rejected,
+            placeOfDeposit: "Bank",
+            branch: "HDFC - CA - 002323223",
             reason:
                 "Reason: Pay-in slip & bank acknowledgement slip amount mismatch",
           ),
         )
         ..addScenario(
           "View Pay In Slip In Pending Status",
-          getViewPayInSlipCardWidget(ViewPayInSlipType.pending),
+          getViewPayInSlipCardWidget(
+            ViewPayInSlipType.pending,
+            placeOfDeposit: "MFFSL",
+            branch: "THANE",
+          ),
         )
         ..addScenario(
           "View Pay In Slip In Completed Status",
-          getViewPayInSlipCardWidget(ViewPayInSlipType.completed),
+          getViewPayInSlipCardWidget(
+            ViewPayInSlipType.completed,
+            placeOfDeposit: "Bank",
+            branch: "HDFC - CA - 002323223",
+          ),
         );
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: collectionMaterialWidgetWrapper());

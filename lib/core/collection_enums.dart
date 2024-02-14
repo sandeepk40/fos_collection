@@ -105,3 +105,5 @@ enum SuperVisorVisitStatusTypes {
 }
 
 enum CustomerTraceableStatusTypes { customerTraceable, customerNotTraceable }
+
+enum DocSubTypes { recallNotice, demandNotice, arbNotice }

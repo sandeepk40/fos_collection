@@ -20,6 +20,8 @@ import "payment_history_entity.dart";
 
 class AccountDetailsEntity extends Equatable {
   String? hpaNumber;
+  String? loanAccountBranchCode;
+  String? allocatedUser;
   String? accountType;
   CustomerDetailsEntity? customerDetailsEntity;
   PaymentHistoryEntity? paymentHistoryEntity;
@@ -38,6 +40,8 @@ class AccountDetailsEntity extends Equatable {
 
   AccountDetailsEntity(
       {this.hpaNumber,
+      this.loanAccountBranchCode,
+      this.allocatedUser,
       this.accountType,
       this.customerDetailsEntity,
       this.paymentHistoryEntity,
@@ -51,7 +55,8 @@ class AccountDetailsEntity extends Equatable {
       this.bureauHistoryEntity,
       this.borrowerCoBorrowerTabs,
       this.accordionsEntity,
-      this.isOffline,this.locationHistoryEntity});
+      this.isOffline,
+      this.locationHistoryEntity});
 
   AccountDetailsEntity copyWith(
       {CustomerDetailsEntity? customerDetailsEntity,
@@ -61,9 +66,12 @@ class AccountDetailsEntity extends Equatable {
       List<GuarantorEntity>? guarantorEntity,
       PaymentHistoryEntity? paymentHistoryEntity,
       LocationHistoryEntity? locationHistoryEntity,
+      LegalHistoryEntity? legalHistoryEntity,
       bool? isOffline}) {
     return AccountDetailsEntity(
         hpaNumber: hpaNumber ?? "",
+        loanAccountBranchCode: loanAccountBranchCode ?? "",
+        allocatedUser: allocatedUser ?? "",
         accountType: accountType ?? "",
         isOffline: isOffline ?? this.isOffline,
         borrowerDetailsEntity: borrowerDetailsEntity,
@@ -75,12 +83,13 @@ class AccountDetailsEntity extends Equatable {
         collateralDetailsEntity: collateralDetailsEntity,
         customerDetailsEntity:
             customerDetailsEntity ?? this.customerDetailsEntity,
-        legalHistoryEntity: legalHistoryEntity,
+        legalHistoryEntity: legalHistoryEntity ?? this.legalHistoryEntity,
         linkedLoanEntity: linkedLoanEntity,
         loanDetailsEntity: loanDetailsEntity,
         paymentHistoryEntity: paymentHistoryEntity ?? this.paymentHistoryEntity,
         accordionsEntity: accordionsEntity ?? this.accordionsEntity,
-        locationHistoryEntity: locationHistoryEntity ?? this.locationHistoryEntity);
+        locationHistoryEntity:
+            locationHistoryEntity ?? this.locationHistoryEntity);
   }
 
   List<AccordionEntity>? getAccordions() {
@@ -105,11 +114,11 @@ class AccountDetailsEntity extends Equatable {
           isExpanded: false,
           title: kLinkedLoanDetailsLabel,
           accordionType: AccAccordionType.linkedLoanDetails),
-      // AccordionEntity(
-      //     isEnable: false,
-      //     isExpanded: false,
-      //     title: kLegalHistoryLabel,
-      //     accordionType: AccAccordionType.legalHistory),
+      AccordionEntity(
+          isEnable: true,
+          isExpanded: false,
+          title: kLegalHistoryLabel,
+          accordionType: AccAccordionType.legalHistory),
       AccordionEntity(
           isEnable: true,
           isExpanded: false,

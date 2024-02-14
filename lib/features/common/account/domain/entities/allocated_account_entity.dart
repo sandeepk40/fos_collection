@@ -52,6 +52,7 @@ class AllocatedAccountEntity with EquatableMixin {
       this.entityName,
       this.assetClassificationNPA,
       this.superVisorVisitStatus,
+      this.loanAccountBranchCode,
       this.contactNumberList = const [],
       this.addressEntity = const []});
 
@@ -95,6 +96,7 @@ class AllocatedAccountEntity with EquatableMixin {
   final bool? isCycleDue;
   final String? entityName;
   final String? superVisorVisitStatus;
+  final String? loanAccountBranchCode;
 
   AllocatedAccountEntity copyWith(
       {String? accountName,
@@ -136,6 +138,7 @@ class AllocatedAccountEntity with EquatableMixin {
       String? entityName,
       String? superVisorVisitStatus,
       bool? isCustomerVehicleTracebleStatus,
+      String? loanAccountBranchCode,
       List<ContactNumberEntity>? contactNumberList,
       List<AddressEntity>? addressEntity}) {
     return AllocatedAccountEntity(
@@ -181,6 +184,8 @@ class AllocatedAccountEntity with EquatableMixin {
             superVisorVisitStatus ?? this.superVisorVisitStatus,
         thirtyPlusSixtyOnBooks:
             thirtyPlusSixtyOnBooks ?? this.thirtyPlusSixtyOnBooks,
+        loanAccountBranchCode:
+            loanAccountBranchCode ?? this.loanAccountBranchCode,
         contactNumberList: contactNumberList ?? this.contactNumberList,
         addressEntity: addressEntity ?? this.addressEntity);
   }
@@ -203,6 +208,7 @@ class AllocatedAccountEntity with EquatableMixin {
         riskRatingColor,
         allocatedUser,
         contactNumberList,
+        loanAccountBranchCode,
         vehicleRegNumber,
         legalInitiated,
         lineOfBusiness,

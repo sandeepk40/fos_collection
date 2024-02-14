@@ -320,6 +320,12 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get officeAddressTypeText => 'OFFICE';
 
   @override
+  String get permanentAddressTypeText => 'PERMANENT';
+
+  @override
+  String get currentAddressTypeText => 'CURRENT';
+
+  @override
   String get filterAndSortText => 'Filter & Sort';
 
   @override
@@ -639,4 +645,22 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get accountHolderNameCannotMoreThan255Digits => 'Account holder name cannot be more than 255 digits.';
+
+  @override
+  String get loanRecallNoticeText => 'Loan recall notice';
+
+  @override
+  String get demandNoticeText => 'Demand notice';
+
+  @override
+  String get arbitrationNoticeText => 'Arbitration Notice';
+
+  @override
+  String get permanentAddressLabelText => 'Permanent Address';
+
+  @override
+  String get currentAddressLabelText => 'Current Address';
+
+  @override
+  String get officeAddressLabelText => 'Office Address';
 }

@@ -47,46 +47,69 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
         centerTitle: false,
         automaticallyImplyLeading: false,
         trailingIcons: <Widget>[
-          kebabMenuButton(
-              key: GlobalKey(),
-              popList: widget.navigationFrom == NavigationFrom.ptpMomBottomTab
-                  ? [
-                      context.dispositionAndDepositionLocalization
-                          .viewPtpMomHistory,
-                      context.dispositionAndDepositionLocalization
-                          .addContactNumber,
-                      context.dispositionAndDepositionLocalization.addAddress,
-                      context.collectionCommonLocalization.helpdeskText
-                    ]
-                  : [context.collectionCommonLocalization.helpdeskText],
-              onItemSelected: (onItemSelected) {
-                switch (onItemSelected) {
-                  case 0:
-                    {
+          FutureBuilder<bool>(
+            future: CommonUtils.getNetworkStatus(),
+            builder: (BuildContext context, AsyncSnapshot<bool> snapshot) {
+              return kebabMenuButton(
+                  key: GlobalKey(),
+                  menuOptions:
                       widget.navigationFrom == NavigationFrom.ptpMomBottomTab
-                          ? collectionGlobalNavigatorKey.currentState
-                              ?.push(MaterialPageRoute(builder: (buildContext) {
-                              return BlocProvider(
-                                create: (buildContext) =>
-                                    DispositionHistoryBloc()
-                                      ..add(IntialDataEvent()),
-                                child: DispositionHistoryScreen(),
-                              );
-                            }))
-                          : collectionGlobalNavigatorKey.currentState
-                              ?.push(MaterialPageRoute(builder: (context) {
-                              return RaiseATicketScreen();
-                            }));
+                          ? [
+                              MenuOptionModel(
+                                  menuType: MenuOptions.viewPtpMomHistory,
+                                  isEnabled: snapshot.data ?? false,
+                                  index: 0),
+                              MenuOptionModel(
+                                  menuType: MenuOptions.addContactNumber,
+                                  isEnabled: snapshot.data ?? false,
+                                  index: 1),
+                              MenuOptionModel(
+                                  menuType: MenuOptions.addAddress,
+                                  isEnabled: snapshot.data ?? false,
+                                  index: 2),
+                              MenuOptionModel(
+                                  menuType: MenuOptions.helpDesk,
+                                  isEnabled: true,
+                                  index: 3),
+                            ]
+                          : [
+                              MenuOptionModel(
+                                  menuType: MenuOptions.helpDesk,
+                                  isEnabled: true,
+                                  index: 0),
+                            ],
+                  popList: [],
+                  onItemSelected: (onItemSelected) {
+                    switch (onItemSelected) {
+                      case 0:
+                        {
+                          widget.navigationFrom ==
+                                  NavigationFrom.ptpMomBottomTab
+                              ? collectionGlobalNavigatorKey.currentState?.push(
+                                  MaterialPageRoute(builder: (buildContext) {
+                                  return BlocProvider(
+                                    create: (buildContext) =>
+                                        DispositionHistoryBloc()
+                                          ..add(IntialDataEvent()),
+                                    child: DispositionHistoryScreen(),
+                                  );
+                                }))
+                              : collectionGlobalNavigatorKey.currentState
+                                  ?.push(MaterialPageRoute(builder: (context) {
+                                  return RaiseATicketScreen();
+                                }));
+                        }
+                        break;
+                      case 3:
+                        collectionGlobalNavigatorKey.currentState
+                            ?.push(MaterialPageRoute(builder: (context) {
+                          return RaiseATicketScreen();
+                        }));
+                        break;
                     }
-                    break;
-                  case 3:
-                    collectionGlobalNavigatorKey.currentState
-                        ?.push(MaterialPageRoute(builder: (context) {
-                      return RaiseATicketScreen();
-                    }));
-                    break;
-                }
-              }),
+                  });
+            },
+          ),
         ],
       ),
       body: Column(

@@ -47,8 +47,12 @@ class AllocatedAccountSyncRepositoryImpl
       String? dateString = lastSyncDate != null
           ? DateFormat("dd/MM/yyyy").format(lastSyncDate)
           : null;
-      AllocatedAccountOfflineResp response = await _accountSyncApi
-          .fetchAllocatedAccountsForOffline(dateString, pageNumber, pageSize);
+      AllocatedAccountOfflineResp response =
+          await _accountSyncApi.fetchAllocatedAccountsForOffline(
+              lastSyncDate: dateString,
+              pageNumber: pageNumber,
+              pageSize: pageSize,
+              isOffline: true);
       switch (checkResponseStatus(response.status?.toLowerCase() ?? "")) {
         case APIStatus.success:
           // Save into database

@@ -8,7 +8,7 @@ import "../../../../../../core/utils/date_time_helper.dart";
 abstract class AllocatedAccountsDbDataSource {
   List<AllocatedAccountDB> fetchAccountListing(
       int currentPage, int itemsPerPage, Map? filterSortSearch,
-      {String? searchText});
+      {String? searchText, String? calendarDate});
 }
 
 class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
@@ -48,7 +48,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
   @override
   List<AllocatedAccountDB> fetchAccountListing(
       int currentPage, int itemsPerPage, Map? query,
-      {String? searchText}) {
+      {String? searchText, String? calendarDate}) {
     if (query != null && query.isNotEmpty) {
       var formedQuery = buildQuery(query);
       if (formedQuery?.isNotEmpty ?? false) {
@@ -64,6 +64,15 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
       );
       return filteredResult;
     }
+
+    if (calendarDate != null && calendarDate.isNotEmpty) {
+      final filteredResult = dbSource
+          .getAllocatedAccountsAccordingDate(
+              DateTimeHelper.getCalendarDateFromString(calendarDate))
+          .toList();
+      return filteredResult;
+    }
+
     return buildSortDefaultQuery();
   }
 
@@ -173,15 +182,6 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
         buildQuery += sortBy(valueOfSortBy);
       }
     }
-
-    var valueCalendarDate = query?["calendarDate"] as String?;
-    if (valueCalendarDate!= null && valueCalendarDate.isNotEmpty) {
-      DateTime calendarDate = DateTimeHelper.getCalendarDateFromString(valueCalendarDate);
-      buildQuery += " $kColumnDueDate == $calendarDate OR $kColumnPtpDate == $calendarDate OR $kColumnFollowUpDate == $calendarDate";
-      buildQuery += " $kColumnDueDate = $calendarDate";
-      // buildQuery += "dDate = DateTime(${calendarDate.year}, ${calendarDate.month}, ${calendarDate.day}) OR ptpDate = DateTime(${calendarDate.year}, ${calendarDate.month}, ${calendarDate.day}) OR followupDate = DateTime(${calendarDate.year}, ${calendarDate.month}, ${calendarDate.day})";
-    }
-
     return buildQuery.trim();
   }
 

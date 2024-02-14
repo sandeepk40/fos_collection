@@ -50,12 +50,6 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
         state.copyWith(myCalendarScreenStatus: MyCalendarScreenStatus.loading));
     AllocatedAccountsReqEntity allocatedAccountsReqEntity =
         AllocatedAccountsReqEntity();
-    Map<String, String?> mapFilter = <String, String?>{};
-    mapFilter.putIfAbsent(
-        "calendarDate",
-        () =>
-            DateTimeHelper.getCalendarDate(event.startDate ?? DateTime.now()));
-    allocatedAccountsReqEntity.filterSortAttributes = mapFilter;
     allocatedAccountsReqEntity.calendarDate =
         DateTimeHelper.changeDateFormatCalendarDate(
             event.startDate ?? DateTime.now());

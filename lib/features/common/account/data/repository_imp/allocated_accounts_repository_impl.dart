@@ -49,7 +49,9 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             accountListingReqModel?.pageSize ??
                 AllocatedAccountsConstants.kPageSize,
             query,
-            searchText: accountListingReqModel?.searchText);
+            searchText: accountListingReqModel?.searchText,
+            calendarDate: accountListingReqModel?.calendarDate ?? ""
+        );
 
     List<AllocatedAccountEntity> accountListEntity =
         mapAccountListingOfflineEntity(accountList);

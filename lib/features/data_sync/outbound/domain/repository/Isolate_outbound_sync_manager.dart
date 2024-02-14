@@ -1,5 +1,6 @@
 import "dart:async";
 
+import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:network/utils/connectivity_info.dart";
 
 import "../../data/repository_impl/isolated_outbound_sync_manager_impl.dart";
@@ -17,7 +18,7 @@ mixin IsolateOutboundSyncManagerDelegate {
 abstract class IsolateOutboundSyncManager {
   static IsolateOutboundSyncManager shared = IsolateOutboundSyncManagerImpl(
     networkConnectivityInfo:
-        NetworkConnectivityInfo(streamController: StreamController()),
+        ConnectivityHelperImpl(streamController: StreamController()),
     isolatedOutboundSyncCall: InitiateOutboundSync.executeOutboundStart,
   );
 

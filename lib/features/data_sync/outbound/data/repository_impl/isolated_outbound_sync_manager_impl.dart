@@ -4,9 +4,9 @@ import "dart:isolate";
 import "package:config/config.dart";
 import "package:database/collection/upload_debug/upload_debug_db_datasource.dart";
 import "package:flutter/services.dart";
+import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:network/assets/constants.dart";
 import "package:network/authentication/apigee/apigee_auth.dart";
-import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage.dart";
 import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
 
@@ -27,7 +27,7 @@ import "payment_outbound_sync_event.dart";
 import "ptp_outbound_sync_event.dart";
 
 class IsolateOutboundSyncManagerImpl implements IsolateOutboundSyncManager {
-  final NetworkConnectivityInfo _networkConnectivityInfo;
+  final ConnectivityHelper _networkConnectivityInfo;
   final Future<void> Function(List<dynamic> args) _isolatedOutboundSyncCall;
 
   @override
@@ -41,7 +41,7 @@ class IsolateOutboundSyncManagerImpl implements IsolateOutboundSyncManager {
   final int _schedulerPeriodInSecond;
 
   IsolateOutboundSyncManagerImpl({
-    required NetworkConnectivityInfo networkConnectivityInfo,
+    required ConnectivityHelper networkConnectivityInfo,
     int? schedulerPeriodInSecond,
     required Future<void> Function(List<dynamic> args) isolatedOutboundSyncCall,
   })  : _networkConnectivityInfo = networkConnectivityInfo,
@@ -51,7 +51,7 @@ class IsolateOutboundSyncManagerImpl implements IsolateOutboundSyncManager {
     _startOutboundSyncScheduler();
 
     bool isConnectivityListenFirstTime = true;
-    _networkConnectivityInfo.listen((isOnline) {
+    _networkConnectivityInfo.listenConnectivity((isOnline) {
       if (isConnectivityListenFirstTime) {
         isConnectivityListenFirstTime = false;
         return;
@@ -63,16 +63,18 @@ class IsolateOutboundSyncManagerImpl implements IsolateOutboundSyncManager {
   }
 
   @override
-  void dispose() {
+  Future<void> dispose() async {
     _stopOutboundSyncScheduler();
-    _networkConnectivityInfo.dispose();
+    await _networkConnectivityInfo.dispose();
   }
 
   void _startOutboundSyncScheduler() {
     _scheduleTimer = Timer.periodic(
       Duration(seconds: _schedulerPeriodInSecond),
-      (Timer timer) {
-        executeOutbound();
+      (Timer timer) async {
+        if (await _networkConnectivityInfo.isNetworkConnected()) {
+          executeOutbound();
+        }
       },
     );
   }

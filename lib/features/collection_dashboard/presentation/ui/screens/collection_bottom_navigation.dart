@@ -1,6 +1,5 @@
 import "dart:io";
 import "package:dls/assets/constants.dart";
-import "../../../../../core/constants/app_strings.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_colors.dart";
@@ -9,7 +8,6 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:dls/widgets/more_utilities/utilities_widget.dart";
 import "../../../../../core/components/bottom_navigation_bar.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/section_container.dart";
@@ -161,6 +159,9 @@ class _CollectionBottomNavigationViewState
                           bottomListItems: bottomList,
                           selectedIndex: _currentPageNotifier.value,
                           onTapped: (index) {
+                            if (isOnline != null && !isOnline && index == 3) {
+                              return;
+                            }
                             context
                                 .read<CollectionDashboardBloc>()
                                 .add(TabChangeEvent(tabIndex: index));
@@ -169,10 +170,6 @@ class _CollectionBottomNavigationViewState
                               context
                                   .read<CollectionDashboardBloc>()
                                   .add(FetchNotificationEvent());
-                            }
-
-                            if (isOnline != null && !isOnline && index == 3) {
-                              return;
                             }
 
                             if (index != _currentPageNotifier.value) {

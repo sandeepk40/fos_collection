@@ -7,19 +7,17 @@ import "package:fos_collection/features/collection_dashboard/data/dashboard_repo
 import "package:fos_collection/features/collection_dashboard/data/datasource/remote/landing_page_api.dart";
 import "package:fos_collection/features/collection_dashboard/data/models/remote/landing_page_response_model.dart";
 import "package:fos_collection/features/collection_dashboard/domain/entities/collection_summary/collection_summary_activity_type.dart";
-import "package:fos_collection/features/collection_dashboard/domain/entities/collection_summary/collection_summary_entity.dart";
 import "package:fos_collection/features/collection_dashboard/domain/entities/collection_summary/collection_summary_metrics_type.dart";
 import "package:fos_collection/features/collection_dashboard/domain/entities/collection_summary/collection_summary_type.dart";
 import "package:fos_collection/features/collection_dashboard/domain/entities/home_screen_entity.dart";
-import "package:fos_collection/features/collection_dashboard/domain/entities/my_task/my_task_entity.dart";
 import "package:fos_collection/features/collection_dashboard/domain/entities/my_task/my_task_type.dart";
-import "package:fos_collection/features/collection_dashboard/domain/entities/performance/performance_metric_entity.dart";
 import "package:fos_collection/features/collection_dashboard/domain/entities/performance/performance_metric_type.dart";
 import "package:fos_collection/features/collection_dashboard/domain/mapper/mapper_home_screen_entity.dart";
 import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
+import "package:realm/realm.dart";
 
 class MockLandingPageApi extends Mock implements LandingPageApi {
   MockLandingPageApi(MockDio mockDio);
@@ -122,72 +120,96 @@ void main() {
         xoxodayUrl: "https://www.google.com/",
         xoxodayIncentive: "₹10,000",
         performanceMetricDBList: [
-          CommonMetricDB(35.0, PerformanceMetricType.collectionEfficiency.name,
+          LandingPageCommonMetricDB(ObjectId(),
+              value: 35.0,
+              type: PerformanceMetricType.collectionEfficiency.name,
               unit: "%"),
-          CommonMetricDB(22, PerformanceMetricType.cdEfficiency.name,
+          LandingPageCommonMetricDB(ObjectId(),
+              value: 22,
+              type: PerformanceMetricType.cdEfficiency.name,
               unit: "%"),
         ],
         myTasksDBList: [
-          CommonMetricDB(0, MyTaskType.casesToday.name, unit: ""),
-          CommonMetricDB(0, MyTaskType.cashTobeDepositied.name, unit: "₹"),
+          LandingPageCommonMetricDB(ObjectId(),
+              value: 0, type: MyTaskType.casesToday.name, unit: ""),
+          LandingPageCommonMetricDB(ObjectId(),
+              value: 0, type: MyTaskType.cashTobeDepositied.name, unit: "₹"),
         ],
         myCollectionSummaryDBList: [
-          CollectionSummaryDB(CollectionSummaryType.ftd.name,
+          LandingPageCollectionSummaryDB(ObjectId(),
+              type: CollectionSummaryType.ftd.name,
               collectionSummaryMetricsDBList: [
-                CommonMetricDB(
-                    0.0, CollectionSummaryMetricsType.totalCollection.name,
+                LandingPageCommonMetricDB(ObjectId(),
+                    value: 0.0,
+                    type: CollectionSummaryMetricsType.totalCollection.name,
                     unit: "₹"),
-                CommonMetricDB(
-                    0.0, CollectionSummaryMetricsType.cashDdChkCollection.name,
+                LandingPageCommonMetricDB(ObjectId(),
+                    value: 0.0,
+                    type: CollectionSummaryMetricsType.cashDdChkCollection.name,
                     unit: "₹"),
-                CommonMetricDB(
-                    0.0, CollectionSummaryMetricsType.digitalCollection.name,
+                LandingPageCommonMetricDB(ObjectId(),
+                    value: 0.0,
+                    type: CollectionSummaryMetricsType.digitalCollection.name,
                     unit: "₹")
               ],
               activityDetailsDBList: [
-                ActivityDetailsDB(
-                    "0", CollectionSummaryActivityType.customersContacted.name,
+                LandingPageActivityDetailsDB(ObjectId(),
+                    value: "0",
+                    type: CollectionSummaryActivityType.customersContacted.name,
                     unit: ""),
-                ActivityDetailsDB(
-                    "0", CollectionSummaryActivityType.customersVisited.name,
+                LandingPageActivityDetailsDB(ObjectId(),
+                    value: "0",
+                    type: CollectionSummaryActivityType.customersVisited.name,
                     unit: ""),
-                ActivityDetailsDB(
-                    "0", CollectionSummaryActivityType.receiptsIssued.name,
+                LandingPageActivityDetailsDB(ObjectId(),
+                    value: "0",
+                    type: CollectionSummaryActivityType.receiptsIssued.name,
                     unit: ""),
-                ActivityDetailsDB(
-                    "0", CollectionSummaryActivityType.ptpCount.name,
+                LandingPageActivityDetailsDB(ObjectId(),
+                    value: "0",
+                    type: CollectionSummaryActivityType.ptpCount.name,
                     unit: ""),
-                ActivityDetailsDB(
-                    "10/20", CollectionSummaryActivityType.ptpDuevsBroken.name,
+                LandingPageActivityDetailsDB(ObjectId(),
+                    value: "10/20",
+                    type: CollectionSummaryActivityType.ptpDuevsBroken.name,
                     unit: ""),
               ]),
-          CollectionSummaryDB(CollectionSummaryType.mtd.name,
+          LandingPageCollectionSummaryDB(ObjectId(),
+              type: CollectionSummaryType.mtd.name,
               collectionSummaryMetricsDBList: [
-                CommonMetricDB(
-                    3.0, CollectionSummaryMetricsType.totalCollection.name,
+                LandingPageCommonMetricDB(ObjectId(),
+                    value: 3.0,
+                    type: CollectionSummaryMetricsType.totalCollection.name,
                     unit: "₹"),
-                CommonMetricDB(
-                    33.0, CollectionSummaryMetricsType.cashDdChkCollection.name,
+                LandingPageCommonMetricDB(ObjectId(),
+                    value: 33.0,
+                    type: CollectionSummaryMetricsType.cashDdChkCollection.name,
                     unit: "₹"),
-                CommonMetricDB(
-                    21.0, CollectionSummaryMetricsType.digitalCollection.name,
+                LandingPageCommonMetricDB(ObjectId(),
+                    value: 21.0,
+                    type: CollectionSummaryMetricsType.digitalCollection.name,
                     unit: "₹")
               ],
               activityDetailsDBList: [
-                ActivityDetailsDB(
-                    "45", CollectionSummaryActivityType.customersContacted.name,
+                LandingPageActivityDetailsDB(ObjectId(),
+                    value: "45",
+                    type: CollectionSummaryActivityType.customersContacted.name,
                     unit: ""),
-                ActivityDetailsDB(
-                    "2", CollectionSummaryActivityType.customersVisited.name,
+                LandingPageActivityDetailsDB(ObjectId(),
+                    value: "2",
+                    type: CollectionSummaryActivityType.customersVisited.name,
                     unit: ""),
-                ActivityDetailsDB(
-                    "23", CollectionSummaryActivityType.receiptsIssued.name,
+                LandingPageActivityDetailsDB(ObjectId(),
+                    value: "23",
+                    type: CollectionSummaryActivityType.receiptsIssued.name,
                     unit: ""),
-                ActivityDetailsDB(
-                    "2", CollectionSummaryActivityType.ptpCount.name,
+                LandingPageActivityDetailsDB(ObjectId(),
+                    value: "2",
+                    type: CollectionSummaryActivityType.ptpCount.name,
                     unit: ""),
-                ActivityDetailsDB(
-                    "10/20", CollectionSummaryActivityType.ptpDuevsBroken.name,
+                LandingPageActivityDetailsDB(ObjectId(),
+                    value: "10/20",
+                    type: CollectionSummaryActivityType.ptpDuevsBroken.name,
                     unit: ""),
               ]),
         ]);
@@ -290,7 +312,7 @@ void main() {
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(false));
-      when(() => mockLandingPageDataDBSource.getLandingPageData())
+      when(() => mockLandingPageDataDBSource.getLandingPageData(empId))
           .thenAnswer((_) => landingPageData);
       // act
       Result<HomeScreenEntity> result = await dashboardRepositoryImpl

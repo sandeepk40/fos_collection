@@ -32,7 +32,7 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get hpaText => 'HPA';
 
   @override
-  String get quickUtilitiesText => 'Quick Utilities';
+  String get quickUtilitiesText => 'Quick utilities';
 
   @override
   String get raiseATicketText => 'Raise a Ticket';
@@ -339,4 +339,7 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get rollRate => 'Roll rate';
+
+  @override
+  String get myCalender => 'My calender';
 }

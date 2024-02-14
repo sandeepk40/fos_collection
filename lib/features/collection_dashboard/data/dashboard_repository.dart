@@ -4,6 +4,7 @@ import "package:collection/collection.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
+import "package:realm/realm.dart";
 import "../../../core/constants/app_constants.dart";
 import "../../../core/constants/app_strings.dart";
 import "../../../network/network_service.dart";
@@ -49,7 +50,7 @@ class DashboardRepositoryImpl extends DashboardRepository {
       UserType userType, String empId) async {
     if (await networkInfo.isInternetAvailable() == false) {
       LandingPageData? landingPageData =
-          _landingPageDataDBSource.getLandingPageData();
+          _landingPageDataDBSource.getLandingPageData(empId);
       if (landingPageData != null) {
         final homeScreenEntity = _getDataFromLandingPageDB(landingPageData);
         return Result.success(homeScreenEntity);
@@ -85,44 +86,49 @@ class DashboardRepositoryImpl extends DashboardRepository {
 
   LandingPageData _mappingDataIntoLandingPageDB(
       HomeScreenEntity homeScreenEntity, String empId) {
-    List<CommonMetricDB> performanceList = [];
-    List<CommonMetricDB> myTasksList = [];
-    List<CollectionSummaryDB> myCollectionSummaryList = [];
+    List<LandingPageCommonMetricDB> performanceList = [];
+    List<LandingPageCommonMetricDB> myTasksList = [];
+    List<LandingPageCollectionSummaryDB> myCollectionSummaryList = [];
 
     performanceList = homeScreenEntity.performanceMetricList.map((e) {
-      return CommonMetricDB(
-        e.value,
-        e.type.name,
+      return LandingPageCommonMetricDB(
+        ObjectId(),
+        value: e.value,
+        type: e.type.name,
         unit: e.unit,
       );
     }).toList();
 
     myTasksList = homeScreenEntity.myTasksList.map((e) {
-      return CommonMetricDB(
-        e.value,
-        e.type.name,
+      return LandingPageCommonMetricDB(
+        ObjectId(),
+        value: e.value,
+        type: e.type.name,
         unit: e.unit,
       );
     }).toList();
 
     myCollectionSummaryList =
         homeScreenEntity.myCollectionSummary.map((collectionSummaryList) {
-      return CollectionSummaryDB(
-        collectionSummaryList.type.name,
+      return LandingPageCollectionSummaryDB(
+        ObjectId(),
+        type: collectionSummaryList.type.name,
         collectionSummaryMetricsDBList: collectionSummaryList
             .collectionSummaryMetrics
             .map((collectionSummaryMetricsList) {
-          return CommonMetricDB(
-            collectionSummaryMetricsList.value,
-            collectionSummaryMetricsList.type.name,
+          return LandingPageCommonMetricDB(
+            ObjectId(),
+            value: collectionSummaryMetricsList.value,
+            type: collectionSummaryMetricsList.type.name,
             unit: collectionSummaryMetricsList.unit,
           );
         }).toList(),
         activityDetailsDBList:
             collectionSummaryList.activityDetails.map((activityDetailsList) {
-          return ActivityDetailsDB(
-            activityDetailsList.value,
-            activityDetailsList.type.name,
+          return LandingPageActivityDetailsDB(
+            ObjectId(),
+            value: activityDetailsList.value,
+            type: activityDetailsList.type.name,
             unit: activityDetailsList.unit,
           );
         }).toList(),
@@ -146,7 +152,7 @@ class DashboardRepositoryImpl extends DashboardRepository {
 
     performanceMetricList = landingPageData.performanceMetricDBList.map((e) {
       return PerformanceMetricEntity(
-        value: e.value,
+        value: e.value ?? 0.0,
         unit: e.unit,
         type: PerformanceMetricType.values
                 .firstWhereOrNull((element) => element.name == e.type) ??
@@ -156,7 +162,7 @@ class DashboardRepositoryImpl extends DashboardRepository {
 
     myTasksList = landingPageData.myTasksDBList.map((e) {
       return MyTaskEntity(
-        value: e.value,
+        value: e.value ?? 0.0,
         unit: e.unit,
         type: MyTaskType.values
                 .firstWhereOrNull((element) => element.name == e.type) ??
@@ -174,7 +180,7 @@ class DashboardRepositoryImpl extends DashboardRepository {
             .collectionSummaryMetricsDBList
             .map((collectionSummaryMetricsDBList) {
           return CollectionSummaryMetricsEntity(
-            value: collectionSummaryMetricsDBList.value,
+            value: collectionSummaryMetricsDBList.value ?? 0.0,
             unit: collectionSummaryMetricsDBList.unit,
             type: CollectionSummaryMetricsType.values.firstWhereOrNull(
                     (element) =>
@@ -185,7 +191,7 @@ class DashboardRepositoryImpl extends DashboardRepository {
         activityDetails: collectionSummaryDBList.activityDetailsDBList
             .map((activityDetailsDBList) {
           return CollectionSummaryActivityEntity(
-              value: activityDetailsDBList.value,
+              value: activityDetailsDBList.value ?? "0",
               unit: activityDetailsDBList.unit,
               type: CollectionSummaryActivityType.values.firstWhereOrNull(
                       (element) =>

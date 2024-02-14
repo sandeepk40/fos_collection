@@ -148,7 +148,7 @@ abstract class CollectionCommonLocalizations {
   /// No description provided for @quickUtilitiesText.
   ///
   /// In en, this message translates to:
-  /// **'Quick Utilities'**
+  /// **'Quick utilities'**
   String get quickUtilitiesText;
 
   /// No description provided for @raiseATicketText.
@@ -762,6 +762,12 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'Roll rate'**
   String get rollRate;
+
+  /// No description provided for @myCalender.
+  ///
+  /// In en, this message translates to:
+  /// **'My calender'**
+  String get myCalender;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

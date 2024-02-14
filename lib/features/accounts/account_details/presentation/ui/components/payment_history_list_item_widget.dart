@@ -186,7 +186,7 @@ class _PaymentHistoryListItemWidgetState
     if (itemEntity.paymentDate == null) {
       return false;
     } else {
-      DateTime thirtyDaysFromNow = DateTime.now().subtract(Duration(days: 30));
+      DateTime thirtyDaysFromNow = DateTime.now().subtract(Duration(days: kNextOneMonth));
       bool isReceiptDateLesserThan30Days =
           DateTime.parse(itemEntity.paymentDate!).isAfter(thirtyDaysFromNow);
       bool isPaymentModePrintEligible = kShowPrintReceiptModes

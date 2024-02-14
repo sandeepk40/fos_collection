@@ -241,6 +241,7 @@ const String kPermanentAddressType = "PERMANENT";
 const String kCurrentAddressType = "CURRENT";
 
 const String kSortByKey = "sortby";
+const String kCalendarDate = "calendarDate";
 //allocated_accounts_db_datasource.dart
 const String kColumnAIC = "aic";
 const String kColumnRollBack = "rollBack";
@@ -269,6 +270,8 @@ const String kColumnHPANumber = "hpaNumber";
 const String kColumnVehicleRegNumber = "vehicleRegNumber";
 const String kColumnRiskRating = "riskRating";
 const String kColumnDueDate = "dDate";
+const String kColumnPtpDate = "ptpDate";
+const String kColumnFollowUpDate = "followupDate";
 const String kColumnDueDay = "dDay";
 const String kColumnAmount = "amount";
 const String kColumnCcReferred = "ccReferred";

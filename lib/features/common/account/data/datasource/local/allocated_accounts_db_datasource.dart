@@ -3,6 +3,8 @@ import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../../core/constants/app_strings.dart";
 import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 
+import "../../../../../../core/utils/date_time_helper.dart";
+
 abstract class AllocatedAccountsDbDataSource {
   List<AllocatedAccountDB> fetchAccountListing(
       int currentPage, int itemsPerPage, Map? filterSortSearch,
@@ -148,6 +150,8 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
             buildQuery += formRange("$kKeyAgeing", elementValue);
           } else if (key.toString().toLowerCase() == "$kSortByKey") {
             // ignore
+          } else if (key.toString().toLowerCase() == "$kCalendarDate") {
+            // ignore
           } else {
             if (dbEntries.contains(elementValue)) {
               var columName = dbColumnName(elementValue);
@@ -169,6 +173,15 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
         buildQuery += sortBy(valueOfSortBy);
       }
     }
+
+    var valueCalendarDate = query?["calendarDate"] as String?;
+    if (valueCalendarDate!= null && valueCalendarDate.isNotEmpty) {
+      DateTime calendarDate = DateTimeHelper.getCalendarDateFromString(valueCalendarDate);
+      buildQuery += " $kColumnDueDate == $calendarDate OR $kColumnPtpDate == $calendarDate OR $kColumnFollowUpDate == $calendarDate";
+      buildQuery += " $kColumnDueDate = $calendarDate";
+      // buildQuery += "dDate = DateTime(${calendarDate.year}, ${calendarDate.month}, ${calendarDate.day}) OR ptpDate = DateTime(${calendarDate.year}, ${calendarDate.month}, ${calendarDate.day}) OR followupDate = DateTime(${calendarDate.year}, ${calendarDate.month}, ${calendarDate.day})";
+    }
+
     return buildQuery.trim();
   }
 

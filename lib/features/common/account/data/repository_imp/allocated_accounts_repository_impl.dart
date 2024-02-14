@@ -168,6 +168,11 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             superVisorVisitStatus: account.superVisorVisitStatus,
             loanAccountBranchCode: account.loanAccountBranchCode,
             allocatedUser: true,
+            isFollowup: account.isFollowup,
+            ptpDate: account.ptpDate,
+            followupDate: account.followupDate,
+            isCycleDue: account.isCycleDue,
+            isPTP: account.isPTP,
             contactNumberList: account.contactNumberDBList
                 .map(
                   (e) => ContactNumberEntity(

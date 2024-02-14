@@ -213,11 +213,10 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                             myTasksEntityList:
                                 state.homeScreenEntity?.myTasksList ?? [],
                             onItemSelected: (type) {
-                              switch (type) {
-                                case MyTaskType.casesToday:
-                                  {
-                                    break;
-                                  }
+                              switch(type){
+                                case MyTaskType.casesToday:{
+                                  break;
+                                }
                                 case MyTaskType.cashTobeDepositied:
                                   {
                                     _navigateToDeposition();
@@ -267,7 +266,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                           const QuickUtilitiesHeader(),
                           const SizedBox(height: Constants.kSize16),
                           QuickUtilitiesDetails(
-                            isOnline: state.isNetworkStatus,
+                            isOnline : state.isNetworkStatus,
                             onPressedTile: (index) {
                               switch (index) {
                                 case 0:
@@ -328,7 +327,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
 
   void navigateToAllocatedAccounts(MyTaskType type) {
     FilterType? filterType;
-    switch (type) {
+    switch(type){
       case MyTaskType.is3PlusBrokenPTP:
         filterType = FilterType.brokenPTP;
         break;
@@ -339,14 +338,14 @@ class _HomeScreenViewState extends State<HomeScreenView> {
         filterType = FilterType.is30Plus6MOBContracts;
         break;
     }
-    collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
-      return AllocatedAccountsPage(
-        allocatedAccountsActions: AllocatedAccountsActions(),
-        selectedFilter: filterType,
-      );
-    }));
+      collectionGlobalNavigatorKey.currentState?.push(
+          MaterialPageRoute(builder: (context) {
+            return AllocatedAccountsPage(
+              allocatedAccountsActions:
+              AllocatedAccountsActions(),selectedFilter: filterType,);
+          }));
   }
+
 
   void _navigateToDeposition() {
     homeNavigatorKey.currentContext

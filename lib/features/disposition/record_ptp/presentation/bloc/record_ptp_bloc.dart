@@ -48,6 +48,7 @@ import "../../domain/entities/supervisor_visit_entity.dart";
 import "../../domain/entities/undeposited_payments_entity.dart";
 import "../../domain/repositories/record_ptp_repository_manager.dart";
 import "../../domain/repositories/undeposited_payments_repository.dart";
+import "../../utils/disposition_utils.dart";
 part "record_ptp_event.dart";
 part "record_ptp_state.dart";
 
@@ -172,7 +173,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     return counter;
   }
 
-  FutureOr<void> _getMasterData(Emitter<RecordPtpDataState> emit) async {
+  Future<void> _getMasterData(Emitter<RecordPtpDataState> emit) async {
     emit(state.copyWith(showLoader: true));
     Result<dynamic> result = await masterDataRepository.fetchPtpMomMasterData();
     if (result is Success<PTPMOMMasterDataOfflineEntity>) {
@@ -267,13 +268,15 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     } else {
       await getAccountDetailsApi(event.hpaNumber ?? "", emit);
     }
-    await _getMasterData(emit);
-    await getSuperVisorVisitDetails(event.hpaNumber ?? "", emit);
-    await getCustomerTraceableDetails(event.hpaNumber ?? "", emit);
-    await getUnDepositedPayments(emit);
+    await Future.wait([
+      _getMasterData(emit),
+      _getSuperVisorVisitDetails(event.hpaNumber ?? "", emit),
+      _getCustomerTraceableDetails(event.hpaNumber ?? "", emit),
+      _getUnDepositedPayments(emit),
+    ]);
   }
 
-  Future<void> getSuperVisorVisitDetails(
+  Future<void> _getSuperVisorVisitDetails(
       String hpaNumber, Emitter<RecordPtpDataState> emit) async {
     final Result<SuperVisorVisitEntity> result = await recordPtpMomRepository
         .getSuperVisorVisitDetails(hpaNumber: hpaNumber);
@@ -287,13 +290,13 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         (recordPtpMomEntity.allocatedAccountEntity?.superVisorVisitStatus ?? "")
             .isNotEmpty) {
       recordPtpMomEntity.superVisorVisitStatus =
-          CommonUtils.getSuperVisorStatusType(recordPtpMomEntity
+          DispositionUtils.getSuperVisorStatusType(recordPtpMomEntity
                   .allocatedAccountEntity?.superVisorVisitStatus ??
               "");
     }
   }
 
-  Future<void> getCustomerTraceableDetails(
+  Future<void> _getCustomerTraceableDetails(
       String hpaNumber, Emitter<RecordPtpDataState> emit) async {
     final Result<CustomerTraceableEntity> result =
         await recordPtpMomRepository.getCustomerTraceableDetails(
@@ -308,8 +311,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     }
   }
 
-  FutureOr<void> getUnDepositedPayments(
-      Emitter<RecordPtpDataState> emit) async {
+  Future<void> _getUnDepositedPayments(Emitter<RecordPtpDataState> emit) async {
     //Calling UnDepositedPayments Api
     final Result<List<UnDepositedPaymentsEntity>> result =
         await unDepositedPaymentsRepository.fetchUnDepositedPayments();

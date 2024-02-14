@@ -30,7 +30,8 @@ void main() {
       statusColor: ViewPayInSlipType.pending.color,
       totalAmount: 50000,
       pisCreationDate: "24 May 2023",
-      placeOfDeposit: "HDFC - CA - 002323223",
+      placeOfDeposit: "Bank",
+      branch: "HDFC - CA - 002323223",
     ),
     ViewPayInSlipEntity(
       payInSlipNo: "76738889423937877",
@@ -39,12 +40,14 @@ void main() {
       statusColor: ViewPayInSlipType.pending.color,
       totalAmount: 88000,
       pisCreationDate: "10 September 2023",
-      placeOfDeposit: "KOTAK - CA - 002323223",
+      placeOfDeposit: "MMFSL",
+      branch: "KOTAK - CA - THANE",
       reason: "",
     ),
   ];
 
-  Widget makeTestableWidget({required Widget child, required ViewPayInSlipBloc bloc}) {
+  Widget makeTestableWidget(
+      {required Widget child, required ViewPayInSlipBloc bloc}) {
     return BlocProvider<ViewPayInSlipBloc>(
       create: (context) => bloc,
       child: TestableWidgetWrapper(childWidget: child),

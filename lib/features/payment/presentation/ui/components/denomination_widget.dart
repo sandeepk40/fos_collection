@@ -9,6 +9,8 @@ import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:localization/localization.dart";
 
+import "../../../../../core/components/drodown_menu_widget.dart";
+import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
@@ -43,7 +45,8 @@ class DenominationWidget extends StatelessWidget {
                     left: Constants.kPadding16,
                     top: Constants.kPadding16),
                 child: Text(
-                  context.dispositionAndDepositionLocalization.denominationDetailsText,
+                  context.dispositionAndDepositionLocalization
+                      .denominationDetailsText,
                   style: AppFonts.georamaRegular14,
                 ),
               ),
@@ -200,7 +203,7 @@ class _DenominationRowState extends State<_DenominationRow> {
     totalAmountController.text = "$total";
     widget.denominationEntity.total = total;
     widget.denominationEntity.quantity = int.parse(
-            amountController.text.isNotEmpty ? amountController.text : "0");
+        amountController.text.isNotEmpty ? amountController.text : "0");
     widget.onValueChanged.call();
   }
 
@@ -220,24 +223,26 @@ class _DenominationRowState extends State<_DenominationRow> {
     return Wrap(children: [
       Row(
         children: [
-          SizedBox(
-            width: Constants.kSize160,
-            child: DropdownWidget(
-                dropdownItems: list,
+          Padding(
+            padding:
+                const EdgeInsets.symmetric(horizontal: Constants.kPadding20),
+            child: DropdownMenuWidget(
+                hintText:
+                    context.dispositionAndDepositionLocalization.valueText,
+                enable: isDenominationEditable,
                 selectedItem: kRupees + widget.denominationEntity.value,
-                labelText: context.dispositionAndDepositionLocalization.valueText,
-                jsonKey: "fc_denomination",
-                isEditable: isDenominationEditable,
-                onDropDownSelection: (value) {
-                  if (value != null) {
-                    widget.denominationEntity.value = value;
-                    updateFieldValues();
-                  }
+                errorIcon: FOSIcons.error_icon,
+                errorText: kRequiredFieldMsg,
+                dropdownItems: list,
+                width: Constants.kSize160,
+                onSelected: (String value) {
+                  widget.denominationEntity.value = value;
+                  updateFieldValues();
                 }),
           ),
           Expanded(
             child: OutlinedTextFieldWidgetV2(
-              padding: EdgeInsets.only(top: Constants.kSize20),
+              padding: EdgeInsets.only(top: Constants.kSize6),
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
               key: ValueKey("k_denomination_count${widget.index}"),
               hintText: "",
@@ -248,19 +253,20 @@ class _DenominationRowState extends State<_DenominationRow> {
             ),
           ),
           Padding(
-            padding: EdgeInsets.only(
-                top: Constants.kSize14, right: Constants.kSize4),
-            child: IconButton(
-              key: ValueKey("k_delete_button"),
-              icon: Icon(
-                FOSIcons.delete,
-                size: Constants.kSize20,
-                color: Colors.black,
-                semanticLabel: "deleteButton",
+            padding: const EdgeInsets.only(right: Constants.kSize4),
+            child: Center(
+              child: IconButton(
+                key: ValueKey("k_delete_button"),
+                icon: Icon(
+                  FOSIcons.delete,
+                  size: Constants.kSize20,
+                  color: Colors.black,
+                  semanticLabel: "deleteButton",
+                ),
+                onPressed: () {
+                  _onDeleteButtonPopup();
+                },
               ),
-              onPressed: () {
-                _onDeleteButtonPopup();
-              },
             ),
           ),
         ],
@@ -270,7 +276,7 @@ class _DenominationRowState extends State<_DenominationRow> {
       ),
       OutlinedTextFieldWidgetV2(
         hintText: "",
-        labelText:  context.collectionCommonLocalization.amountText,
+        labelText: context.collectionCommonLocalization.amountText,
         textEditingController: totalAmountController,
         editEnabled: false,
         prefixText: kRupees,
@@ -291,7 +297,8 @@ class _DenominationRowState extends State<_DenominationRow> {
           subTitle: RichText(
             textAlign: TextAlign.center,
             text: TextSpan(
-                text: context.dispositionAndDepositionLocalization.doYouWantToDeleteThisRecordText,
+                text: context.dispositionAndDepositionLocalization
+                    .doYouWantToDeleteThisRecordText,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     fontSize: Constants.kSize14,
                     color: context.getColor(AppColor.primary_black))),

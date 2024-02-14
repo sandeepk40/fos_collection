@@ -1,27 +1,22 @@
 import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
 import "package:database/collection/data_sync/tables/collect_payment_db.dart";
-
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
-import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/error/network_error_helper.dart";
-import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/file_handler/file_handler.dart";
 import "../../../../../core/utils/file_handler/file_system.dart";
 import "../../../../../network/network_service.dart";
-import "../../../../accounts/account_details/data/model/account_details_response_model.dart";
-import "../../../../accounts/account_details/domain/entities/contact_address_entity.dart";
 import "../../../../common/ptp_disposition_constants.dart";
 import "../../../../data_sync/outbound/data/models/record_ptp_request_mapper.dart";
 import "../../domain/entities/customer_traceable_entity.dart";
 import "../../domain/entities/record_ptp_entity.dart";
-import "../../domain/entities/record_ptp_hpa_search_entity.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../domain/entities/supervisor_visit_entity.dart";
 import "../../domain/repositories/cloud _upload_repository.dart";
 import "../../domain/repositories/record_ptp_repository_manager.dart";
+import "../../utils/disposition_utils.dart";
 import "../datasource/remote/record_ptp_api.dart";
 import "../model/cutsomer_traceable_response_model.dart";
 import "../model/record_ptp_idempotent_res_model.dart";
@@ -128,7 +123,7 @@ class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
           CustomerTraceableEntity customerTraceableEntity =
               CustomerTraceableEntity();
           customerTraceableEntity.status =
-              CommonUtils.getCustomerTraceableStatus(
+              DispositionUtils.getCustomerTraceableStatus(
                   customerTraceableResponseModel.data ?? "");
           return Result.success(customerTraceableEntity);
         case APIStatus.failure:
@@ -155,8 +150,9 @@ class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
           superVisorVisitResponseModel.status?.toLowerCase() ?? "")) {
         case APIStatus.success:
           SuperVisorVisitEntity superVisorVisitEntity = SuperVisorVisitEntity();
-          superVisorVisitEntity.status = CommonUtils.getSuperVisorStatusType(
-              superVisorVisitResponseModel.data ?? "");
+          superVisorVisitEntity.status =
+              DispositionUtils.getSuperVisorStatusType(
+                  superVisorVisitResponseModel.data ?? "");
           return Result.success(superVisorVisitEntity);
         case APIStatus.failure:
           return Result.failure(ErrorResponse(

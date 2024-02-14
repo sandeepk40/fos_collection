@@ -20,7 +20,7 @@ class PrinterUtils{
       PaymentHistoryEntity paymentHistoryEntity,
       PaymentHistoryItemEntity paymentHistoryItemEntity,
       PaymentReceiptEntity receiptEntity) async {
-    fetchDetails(receiptEntity);
+    fetchDetails(receiptEntity,paymentHistoryItemEntity);
     try {
 
       _flutterBluetoothVt97PrinterPlugin.printVisiontekData("    ", kFontBold, kFontSize1, kFontAlignCenter);
@@ -102,7 +102,7 @@ class PrinterUtils{
       PaymentHistoryEntity paymentHistoryEntity,
       PaymentHistoryItemEntity paymentHistoryItemEntity,
       PaymentReceiptEntity receiptEntity) async {
-    fetchDetails(receiptEntity);
+    fetchDetails(receiptEntity,paymentHistoryItemEntity);
     try {
 
       String title = "    \n     \n    $kMahindraFINANCE \n";
@@ -175,7 +175,7 @@ class PrinterUtils{
     }
   }
 
-  static void fetchDetails(PaymentReceiptEntity receiptEntity) {
+  static void fetchDetails(PaymentReceiptEntity receiptEntity,PaymentHistoryItemEntity itemEntity) {
     receiptBuffer = StringBuffer();
     receiptBuffer.write(formatString(kState, receiptEntity.state ?? ""));
     receiptBuffer.write(formatString( kContractNo, receiptEntity.contractNo ?? ""));
@@ -201,10 +201,12 @@ class PrinterUtils{
     }
     transactionBuffer.write('------------------------------------------------------\n');
 
-    transactionBuffer.write(formatString(kInstallment, receiptEntity.txtInstallment?? "0"));
-    transactionBuffer.write(formatString(kTxtTotal, receiptEntity.txtTotal ?? "0"));
-    transactionBuffer.write(
-        formatString(kPymtType, receiptEntity.pymtType ?? ""));
+    itemEntity.transactionDetails?.forEach((element) {
+      transactionBuffer.write(formatString(kInstallment, receiptEntity.txtInstallment?? "0"));
+      transactionBuffer.write(formatString(kTxtTotal, receiptEntity.txtTotal ?? "0"));
+      transactionBuffer.write(
+          formatString(kPymtType, receiptEntity.pymtType ?? ""));
+    });
     transactionBuffer.write('------------------------------------------------------');
     bottomBuffer = StringBuffer();
     bottomBuffer.write(formatString(kCustName,receiptEntity.custName ?? ""));

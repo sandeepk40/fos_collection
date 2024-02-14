@@ -168,7 +168,7 @@ class AddressListWidget extends StatelessWidget {
                             ),
                           ),
                           actualValue: entity.type ?? "",
-                          label: "${entity.addessTypeName()}",
+                          label: "${addressTypeLabel(context, entity.type)}",
                           captionText: "${entity.address()}",
                           fontSize: Constants.kSize18,
                           group: id ?? "",
@@ -199,6 +199,24 @@ class AddressListWidget extends StatelessWidget {
           });
     }
     return IgnorePointer();
+  }
+
+  String addressTypeLabel(BuildContext context, String? type) {
+    if (type?.toLowerCase() ==
+        context.allocatedAccountLocalization.officeAddressTypeText
+            .toLowerCase()) {
+      return context.allocatedAccountLocalization.officeAddressLabelText;
+    } else if (type?.toLowerCase() ==
+        context.allocatedAccountLocalization.permanentAddressTypeText
+            .toLowerCase()) {
+      return context.allocatedAccountLocalization.permanentAddressLabelText;
+    } else if (type?.toLowerCase() ==
+        context.allocatedAccountLocalization.currentAddressTypeText
+            .toLowerCase()) {
+      return context.allocatedAccountLocalization.currentAddressLabelText;
+    } else {
+      return type.toString();
+    }
   }
 }
 

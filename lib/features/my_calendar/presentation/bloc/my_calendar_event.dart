@@ -4,9 +4,12 @@ part of 'my_calendar_bloc.dart';
 abstract class MyCalendarEvent {}
 
 class ChangeCalendarFormat extends MyCalendarEvent {
-  CalendarFormat calendarFormat;
+  CalendarFormat? currentCalendarFormat;
+  CalendarFormat? toggleCalendarFormat;
 
-  ChangeCalendarFormat({required this.calendarFormat});
+  ChangeCalendarFormat(
+      {required this.currentCalendarFormat,
+      required this.toggleCalendarFormat});
 }
 
 class AllocatedAccountsApiEvent extends MyCalendarEvent {

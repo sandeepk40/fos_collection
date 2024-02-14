@@ -104,6 +104,8 @@
   "whatsappNowText": "Whatsapp Now",
   "phoneCallActionText": "tel://",
   "officeAddressTypeText": "OFFICE",
+  "permanentAddressTypeText": "PERMANENT",
+  "currentAddressTypeText": "CURRENT",
   "filterAndSortText": "Filter & Sort",
   "applyText": "Apply",
   "rollbackText": "Rollback",
@@ -213,5 +215,8 @@
   "accountHolderNameCannotMoreThan255Digits": "Account holder name cannot be more than 255 digits.",
   "loanRecallNoticeText": "Loan recall notice",
   "demandNoticeText": "Demand notice",
-  "arbitrationNoticeText": "Arbitration Notice"
+  "arbitrationNoticeText": "Arbitration Notice",
+  "permanentAddressLabelText": "Permanent Address",
+  "currentAddressLabelText": "Current Address",
+  "officeAddressLabelText": "Office Address"
 }

@@ -12,7 +12,8 @@ enum MyCalendarScreenStatus {
 
 class MyCalendarDataState extends Equatable {
   MyCalendarDataState(
-      {required this.calendarFormat,
+      {required this.toggleCalendarFormat,
+      required this.currentCalendarFormat,
       this.key,
       this.errorMessage,
       this.calendarNudgeType,
@@ -23,7 +24,8 @@ class MyCalendarDataState extends Equatable {
       this.followUpAllocatedAccounts,
       this.myCalendarScreenStatus});
 
-  CalendarFormat calendarFormat;
+  CalendarFormat toggleCalendarFormat;
+  CalendarFormat currentCalendarFormat;
   MyCalendarScreenStatus? myCalendarScreenStatus;
   DateTime? selectedDate;
   final Key? key;
@@ -36,7 +38,8 @@ class MyCalendarDataState extends Equatable {
 
   MyCalendarDataState copyWith({
     Key? key,
-    final CalendarFormat? calendarFormat,
+    final CalendarFormat? toggleCalendarFormat,
+    final CalendarFormat? currentCalendarFormat,
     final CalendarNudgeType? calendarNudgeType,
     final MyCalendarScreenStatus? myCalendarScreenStatus,
     final List<AllocatedAccountEntity>? allAllocatedAccounts,
@@ -49,7 +52,9 @@ class MyCalendarDataState extends Equatable {
     return MyCalendarDataState(
       key: key ?? this.key,
       errorMessage: errorMessage ?? this.errorMessage,
-      calendarFormat: calendarFormat ?? this.calendarFormat,
+      toggleCalendarFormat: toggleCalendarFormat ?? this.toggleCalendarFormat,
+      currentCalendarFormat:
+          currentCalendarFormat ?? this.currentCalendarFormat,
       calendarNudgeType: calendarNudgeType ?? this.calendarNudgeType,
       allAllocatedAccounts: allAllocatedAccounts ?? this.allAllocatedAccounts,
       ptpAllocatedAccounts: ptpAllocatedAccounts ?? this.ptpAllocatedAccounts,
@@ -65,7 +70,8 @@ class MyCalendarDataState extends Equatable {
 
   @override
   List<Object?> get props => [
-        calendarFormat,
+        toggleCalendarFormat,
+        currentCalendarFormat,
         key,
         selectedDate,
         myCalendarScreenStatus,

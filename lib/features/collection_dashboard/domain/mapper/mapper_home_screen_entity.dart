@@ -32,7 +32,7 @@ class MapperHomeScreenEntity {
         item: collectionDashboard.collectionSummary!);
     return HomeScreenEntity(
         xoxodayIncentive:
-            "${FosNumberFormatter.formatAmount(collectionDashboard.incentiveThisMonth?.xoxodayIncentive ?? 0, symbol: "₹")}",
+            "${FosNumberFormatter.formatAmount(collectionDashboard.incentiveThisMonth?.xoxodayIncentive ?? 0, symbol: "₹ ")}",
         xoxodayUrl: collectionDashboard.incentiveThisMonth?.xoxodayUrl,
         performanceMetricList:
             mapperPerformanceMetricEntity.filterBasedOnUserType(

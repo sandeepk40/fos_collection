@@ -311,7 +311,7 @@ class LoanDetails {
   @JsonKey(name: "amountCollectedTillDate", defaultValue: 0.00)
   late double? amountCollectedTillDate;
 
-  @JsonKey(name: "noOfInstallmentsPaid", defaultValue: 0)
+  @JsonKey(name: "noOfInstallmentPaid", defaultValue: 0)
   late int? noOfInstallmentsPaid;
 
   @JsonKey(name: "totalOverdue", defaultValue: 0.00)

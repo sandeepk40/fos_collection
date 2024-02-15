@@ -9,7 +9,6 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
-import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_date_picker_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
@@ -21,6 +20,7 @@ import "package:intl/intl.dart";
 import "package:localization/localization.dart";
 import "package:storage/storage_manager.dart";
 
+import "../../../../core/components/drodown_menu_widget.dart";
 import "../../../../core/components/no_leading_space_formatter.dart";
 import "../../../../core/components/search_widget_component.dart";
 import "../../../../core/constants/allocated_accounts_widget_keys.dart";
@@ -373,26 +373,35 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                             recordPtpEntity: state.paymentEntity
                                                 ?.recordPtpEntity),
                                       ],
-                                      DropdownWidget(
-                                        dropdownItems: [
-                                          state
-                                                  .paymentEntity
-                                                  ?.recordPtpEntity
-                                                  .selectSubDispositionEntity
-                                                  ?.name ??
-                                              ""
-                                        ],
-                                        selectedItem: state
-                                                .paymentEntity
-                                                ?.recordPtpEntity
-                                                .selectSubDispositionEntity
-                                                ?.name ??
-                                            "",
-                                        labelText: kPaymentMode,
-                                        jsonKey: "FC_PaymentMode",
-                                        isEditable: false,
-                                        isMandatory: true,
-                                        onDropDownSelection: (p0) {},
+                                      Padding(
+                                        padding: const EdgeInsets.only(
+                                          left: Constants.kPadding20,
+                                          right: Constants.kPadding20,
+                                          top: Constants.kPadding10,
+                                        ),
+                                        child: DropdownMenuWidget(
+                                            hintText: kPaymentMode,
+                                            isMandatory: true,
+                                            enable: false,
+                                            selectedItem: state
+                                                    .paymentEntity
+                                                    ?.recordPtpEntity
+                                                    .selectSubDispositionEntity
+                                                    ?.name ??
+                                                "",
+                                            errorIcon: FOSIcons.error_icon,
+                                            errorText: kRequiredFieldMsg,
+                                            dropdownItems: [
+                                              state
+                                                      .paymentEntity
+                                                      ?.recordPtpEntity
+                                                      .selectSubDispositionEntity
+                                                      ?.name ??
+                                                  ""
+                                            ],
+                                            width: CommonUtils.getDropDownWidth(
+                                                context),
+                                            onSelected: (_) {}),
                                       ),
                                       ContactNumbersWidget(
                                         hintText: kMobileNumber,

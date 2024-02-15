@@ -10,6 +10,7 @@ import "../../../../../../core/utils/common_utils.dart";
 import "../../../../../data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "../../../../../data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "../../../domain/entities/record_ptp_enums.dart";
+import "../../../utils/disposition_utils.dart";
 import "../../bloc/record_ptp_bloc.dart";
 import "../record_ptp_screen.dart";
 import "ptp_widget_list.dart";
@@ -94,14 +95,14 @@ class RecordPtpMomFieldWidget extends StatelessWidget {
                           .recordPtpEntity?.selectSubDispositionEntity?.name ??
                       "")
                   .isNotEmpty
-              ? CommonUtils.getControllerListWithSubDisposition(
+              ? DispositionUtils.getControllerListWithSubDisposition(
                   handleDispositionChange(
                       state.recordPtpEntity?.selectDispositionEntity?.name ??
                           "",
                       state.recordPtpEntity?.selectModeOfContact ?? kCall),
                   state.recordPtpEntity?.selectSubDispositionEntity?.name ?? "",
                   state.recordPtpEntity?.selectProofOfVisitEntity?.name ?? "")
-              : CommonUtils.getControlsList(
+              : DispositionUtils.getControlsList(
                   handleDispositionChange(
                       state.recordPtpEntity?.selectDispositionEntity?.name ??
                           "",

@@ -8,7 +8,7 @@
  "offlineMessage": "Currently you are in an Offline Mode.",
  "lastSyncOnText": "Last Sync on",
  "hpaText": "HPA",
- "quickUtilitiesText": "Quick Utilities",
+ "quickUtilitiesText": "Quick utilities",
  "raiseATicketText":"Raise a Ticket",
  "failureText": "Something went wrong !...",
  "receiptNumberText": "Receipt no.",
@@ -111,5 +111,6 @@
  "percentage": "Percentage",
  "rollRateTitle": "Roll Rate",
  "totalNoOfContracts": "Total no. of contracts",
- "rollRate":"Roll rate"
+ "rollRate":"Roll rate",
+ "myCalender": "My calender"
 }

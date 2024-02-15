@@ -138,7 +138,7 @@ void main() {
       var callStartedState = cloudTelephonyBloc.state.copyWith(
           status: CloudTelephonyStateStatus.callStarted,
           key: ValueKey(0),
-          message:"Call successfully placed",
+          message: "Call successfully placed",
           callId: callerId);
       var callInProgressState = cloudTelephonyBloc.state.copyWith(
           key: ValueKey(1),
@@ -296,7 +296,7 @@ void main() {
       var callFailedState = cloudTelephonyBloc.state.copyWith(
         key: ValueKey(0),
         message: "Something went wrong !...",
-        status: CloudTelephonyStateStatus.callFailure,
+        status: CloudTelephonyStateStatus.noDataFound,
       );
 
       final expectedStates = [

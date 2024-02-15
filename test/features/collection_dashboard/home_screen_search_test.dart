@@ -34,8 +34,7 @@ void main() async {
       callStatusRepository: CallStatusRepositoryImpl(
           networkInfo: MockNetworkConnectivityInfo(),
           callStatusInfoApi: MockCallStatusCompletedApi()));
-  await GetIt.instance.reset();
-  GetIt.instance.registerFactory<CloudTelephonyBloc>(() => cloudTelephonyBloc);
+
   Widget makeTestableWidget({
     required Widget child,
     required HomeScreenBloc bloc,

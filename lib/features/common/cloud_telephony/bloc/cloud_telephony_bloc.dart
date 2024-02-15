@@ -81,60 +81,7 @@ class CloudTelephonyBloc
           contactNumberListEntity: validPhoneNumberList,
           status: CloudTelephonyStateStatus.contactListBottomSheet));
     }
-
-    /*bool hasMultipleContactNumbers1 =
-        _checkForNumberOfContacts(event.contactNumberEntity) > 1;
-    if (_checkForNumberOfContacts(event.contactNumberEntity) == 1) {
-      var selectedValue = event.contactNumberEntity
-          .firstWhere((element) => element.phoneNumber?.isNotEmpty == true)
-          .phoneNumber;
-      if (event.contactNumberEntity
-          .any((element) => element.isInvalidContactNumber ?? false)) {
-        _updateContactNumberListEntity(event);
-        emit(state.copyWith(
-            key: ValueKey(counter++),
-            hpaNumber: event.hpaNumber,
-            hasMultipleContactNumbers: hasMultipleContactNumbers,
-            contactNumberListEntity: contactNumberListEntity,
-            status: CloudTelephonyStateStatus.contactListBottomSheet));
-        return;
-      }
-      await _selectOnlineOfflineCallType(selectedValue!, emit);
-    } else if (hasMultipleContactNumbers) {
-      _updateContactNumberListEntity(event);
-      emit(state.copyWith(
-          key: ValueKey(counter++),
-          hpaNumber: event.hpaNumber,
-          hasMultipleContactNumbers: hasMultipleContactNumbers,
-          contactNumberListEntity: contactNumberListEntity,
-          status: CloudTelephonyStateStatus.contactListBottomSheet));
-    } else {
-      emit(state.copyWith(
-          key: ValueKey(counter++),
-          hpaNumber: event.hpaNumber,
-          contactNumberListEntity: contactNumberListEntity,
-          status: CloudTelephonyStateStatus.noDataFound));
-    }*/
   }
-
-  /*void _updateContactNumberListEntity(DecideOnlineCallEvent event) {
-    contactNumberListEntity.clear();
-    List<ContactNumberEntity> tempContactList = [];
-    tempContactList.addAll(event.contactNumberEntity);
-    tempContactList
-        .retainWhere((element) => element.phoneNumber?.isNotEmpty ?? false);
-    contactNumberListEntity.addAll(tempContactList);
-  }
-
-  int _checkForNumberOfContacts(List<ContactNumberEntity> contactNumberEntity) {
-    int contactCount = 0;
-    for (var list in contactNumberEntity) {
-      if (list.phoneNumber?.isNotEmpty == true) {
-        contactCount++;
-      }
-    }
-    return contactCount;
-  }*/
 
   FutureOr<void> _selectOnlineOfflineCallType(
       String contactNumber, Emitter<CloudTelephonyDataState> emit) async {
@@ -170,7 +117,7 @@ class CloudTelephonyBloc
       emit(state.copyWith(
           key: ValueKey(counter++),
           message: kFailedText,
-          status: CloudTelephonyStateStatus.callFailure));
+          status: CloudTelephonyStateStatus.noDataFound));
     }
   }
 

@@ -11,7 +11,6 @@ import "package:fos_collection/features/common/account/data/repository_imp/call_
 import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
 import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "package:fos_collection/features/payment/presentation/ui/payment_screen.dart";
-import "package:get_it/get_it.dart";
 import "package:mocktail/mocktail.dart";
 import "../../../common/testable_widget_wrapper.dart";
 import "../../../payments/mock_data/mock_payment_remote_data.dart";
@@ -52,7 +51,6 @@ void main() {
     callStatusRepositoryFailImpl = CallStatusRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
         callStatusInfoApi: mockCallStatusFailureApi);
-
   });
 
   group("Payment Screen Test", () {
@@ -61,14 +59,15 @@ void main() {
       final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
           onlineCallRepo: onlineCallRepositoryImpl,
           callStatusRepository: callStatusRepositoryImpl);
-      await GetIt.instance.reset();
-      GetIt.instance
-          .registerFactory<CloudTelephonyBloc>(() => cloudTelephonyBloc);
+
       final TestableWidgetWrapper widget = TestableWidgetWrapper(
         mockObserver: mockNavigatorObserver,
-        childWidget: PaymentScreenView(
-          allocatedAccountEntity: allocatedAccountEntity,
-          paymentScreenActions: mockPaymentScreenActions,
+        childWidget: BlocProvider<CloudTelephonyBloc>(
+          create: (_) => cloudTelephonyBloc,
+          child: PaymentScreenView(
+            allocatedAccountEntity: allocatedAccountEntity,
+            paymentScreenActions: mockPaymentScreenActions,
+          ),
         ),
       );
 
@@ -83,15 +82,14 @@ void main() {
       final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
           onlineCallRepo: onlineCallRepositoryImpl,
           callStatusRepository: callStatusRepositoryImpl);
-      await GetIt.instance.reset();
-      GetIt.instance
-          .registerFactory<CloudTelephonyBloc>(() => cloudTelephonyBloc);
-
       final TestableWidgetWrapper widget = TestableWidgetWrapper(
           mockObserver: mockNavigatorObserver,
-          childWidget: PaymentScreenView(
-            allocatedAccountEntity: allocatedAccountEntity,
-            paymentScreenActions: mockPaymentScreenActions,
+          childWidget: BlocProvider<CloudTelephonyBloc>(
+            create: (context) => cloudTelephonyBloc,
+            child: PaymentScreenView(
+              allocatedAccountEntity: allocatedAccountEntity,
+              paymentScreenActions: mockPaymentScreenActions,
+            ),
           ));
       await tester.pumpWidget(widget);
       await tester.binding.setSurfaceSize(Size(1064, 768));
@@ -111,15 +109,14 @@ void main() {
       final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
           onlineCallRepo: onlineCallRepositoryImpl,
           callStatusRepository: callStatusRepositoryImpl);
-      await GetIt.instance.reset();
-      GetIt.instance
-          .registerFactory<CloudTelephonyBloc>(() => cloudTelephonyBloc);
-
       final TestableWidgetWrapper widget = TestableWidgetWrapper(
           mockObserver: mockNavigatorObserver,
-          childWidget: PaymentScreenView(
-            allocatedAccountEntity: allocatedAccountEntity,
-            paymentScreenActions: mockPaymentScreenActions,
+          childWidget: BlocProvider<CloudTelephonyBloc>(
+            create: (context) => cloudTelephonyBloc,
+            child: PaymentScreenView(
+              allocatedAccountEntity: allocatedAccountEntity,
+              paymentScreenActions: mockPaymentScreenActions,
+            ),
           ));
       await tester.pumpWidget(widget);
       await tester.binding.setSurfaceSize(Size(1064, 768));
@@ -133,7 +130,7 @@ void main() {
       verify(() => mockNavigatorObserver.didPush(accountDetailsScreen, any()));
     });
 
-/*    testWidgets(
+    testWidgets(
         "Shows snackbar on CloudTelephonyStateStatus.failure or CloudTelephonyStateStatus.callFailure",
         (WidgetTester tester) async {
       mockNavigatorObserver = MockNavigatorObserver();
@@ -141,29 +138,28 @@ void main() {
       final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
           onlineCallRepo: onlineCallRepositoryFailImpl,
           callStatusRepository: callStatusRepositoryFailImpl);
-      await GetIt.instance.reset();
-      GetIt.instance
-          .registerFactory<CloudTelephonyBloc>(() => cloudTelephonyBloc);
-
 
       // Act
       final TestableWidgetWrapper widget = TestableWidgetWrapper(
           mockObserver: mockNavigatorObserver,
-          childWidget: PaymentScreenView(
-            allocatedAccountEntity: allocatedAccountEntity,
-            paymentScreenActions: mockPaymentScreenActions,
+          childWidget: BlocProvider<CloudTelephonyBloc>(
+            create: (context) => cloudTelephonyBloc,
+            child: PaymentScreenView(
+              allocatedAccountEntity: allocatedAccountEntity,
+              paymentScreenActions: mockPaymentScreenActions,
+            ),
           ));
       await tester.pumpWidget(widget);
 
       cloudTelephonyBloc.emit(CloudTelephonyDataState(
-          status: CloudTelephonyStateStatus.failure, message: kFailedText));
+          status: CloudTelephonyStateStatus.noDataFound, message: kFailedText));
       // Wait for animations to complete
       await tester.pumpAndSettle();
       // Assert
       expect(find.text(kFailedText), findsOneWidget);
-    });*/
- // CloudTelephonyStateStatus.noAgentNumberFound are not emmited from call widget
- /*   testWidgets("Shows snackbar on CloudTelephonyStateStatus.noDataFound",
+    });
+
+    testWidgets("Shows snackbar on CloudTelephonyStateStatus.noDataFound",
         (WidgetTester tester) async {
       mockNavigatorObserver = MockNavigatorObserver();
 
@@ -171,23 +167,22 @@ void main() {
       final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
           onlineCallRepo: onlineCallRepositoryFailImpl,
           callStatusRepository: callStatusRepositoryFailImpl);
-      await GetIt.instance.reset();
-      GetIt.instance
-          .registerFactory<CloudTelephonyBloc>(() => cloudTelephonyBloc);
-
       loggedInUserMobileNumber = "";
       // Act
       final TestableWidgetWrapper widget = TestableWidgetWrapper(
           mockObserver: mockNavigatorObserver,
-          childWidget: PaymentScreenView(
-            allocatedAccountEntity: allocatedAccountEntity,
-            paymentScreenActions: mockPaymentScreenActions,
+          childWidget: BlocProvider<CloudTelephonyBloc>(
+            create: (context) => cloudTelephonyBloc,
+            child: PaymentScreenView(
+              allocatedAccountEntity: allocatedAccountEntity,
+              paymentScreenActions: mockPaymentScreenActions,
+            ),
           ));
       await tester.pumpWidget(widget);
 
       // Trigger the noDataFound state
       cloudTelephonyBloc.emit(CloudTelephonyDataState(
-          status: CloudTelephonyStateStatus.noAgentNumberFound,
+          status: CloudTelephonyStateStatus.noDataFound,
           message: noAgentDetailFound));
 
       await tester.pump();
@@ -195,7 +190,7 @@ void main() {
 
       // Assert
       expect(find.text(noAgentDetailFound), findsOneWidget);
-    });*/
+    });
 
     testWidgets(
         "Shows contact list bottom sheet on CloudTelephonyStateStatus.contactListBottomSheet",
@@ -207,17 +202,15 @@ void main() {
       final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
           onlineCallRepo: onlineCallRepositoryFailImpl,
           callStatusRepository: callStatusRepositoryFailImpl);
-      await GetIt.instance.reset();
-      GetIt.instance
-          .registerFactory<CloudTelephonyBloc>(() => cloudTelephonyBloc);
-
-
       // Act
       final TestableWidgetWrapper widget = TestableWidgetWrapper(
           mockObserver: mockNavigatorObserver,
-          childWidget: PaymentScreenView(
-            allocatedAccountEntity: allocatedAccountEntity,
-            paymentScreenActions: mockPaymentScreenActions,
+          childWidget: BlocProvider<CloudTelephonyBloc>(
+            create: (context) => cloudTelephonyBloc,
+            child: PaymentScreenView(
+              allocatedAccountEntity: allocatedAccountEntity,
+              paymentScreenActions: mockPaymentScreenActions,
+            ),
           ));
 
       await tester.pumpWidget(widget);

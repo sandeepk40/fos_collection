@@ -31,8 +31,7 @@ void main() async {
       callStatusRepository: CallStatusRepositoryImpl(
           networkInfo: MockNetworkConnectivityInfo(),
           callStatusInfoApi: MockCallStatusCompletedApi()));
-  await GetIt.instance.reset();
-  GetIt.instance.registerFactory<CloudTelephonyBloc>(() => cloudTelephonyBloc);
+
   setUp(
     () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},
   );

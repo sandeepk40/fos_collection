@@ -4,9 +4,7 @@ import "package:dls/assets/app_asset_context_extension.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
-import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
-import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
@@ -17,14 +15,18 @@ import "package:fos_mobile_plugin/flutter_bluetooth_vt97_printer_plugin.dart";
 import "package:localization/localization.dart";
 
 import "../../../../../core/collection_enums.dart";
+import "../../../../../core/components/contact_list_bottom_sheet.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/utils/timer_service.dart";
+import "../../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
+import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../data/model/account_details_request_model.dart";
 import "../../domain/entities/payment_history_entity.dart";
 import "../bloc/account_details_bloc.dart";
@@ -47,8 +49,11 @@ class AccountDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => AccountDetailsBloc(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (context) => AccountDetailsBloc()),
+        BlocProvider(create: (context) => CloudTelephonyBloc()),
+      ],
       child: AccountDetailsView(
         hpaNumber: hpaNumber,
         listContactNumber: contactNumbers,
@@ -81,12 +86,13 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   late ScrollController _scrollController;
   TimerService? timerService;
   late FlutterBluetoothVt97PrinterPlugin _flutterBluetoothVt97PrinterPlugin;
-  List<BluetoothDevice> deviceList =[];
+  List<BluetoothDevice> deviceList = [];
   Future<void> startScanning() async {
     await FlutterBluePlus.bondedDevices.then((value) {
       for (var element in value) {
         setState(() {
-          if (element.name.startsWith(kVisiontekPrefix) || element.name.startsWith(kEvolutePrefix)) {
+          if (element.name.startsWith(kVisiontekPrefix) ||
+              element.name.startsWith(kEvolutePrefix)) {
             deviceList.add(element);
           }
         });
@@ -152,6 +158,48 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       barrierDismissible: false,
     );
   }
+
+  // Note:- Call functionality Start
+  void showContactListBottomSheet(BuildContext buildContext,
+      List<ContactNumberEntity> contactNumberListEntity) {
+    showModalBottomSheet(
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(Constants.kPadding16),
+            topRight: Radius.circular(Constants.kPadding16)),
+      ),
+      context: buildContext,
+      builder: (context) {
+        return ContactListBottomSheet(
+          contactNumberListEntity: contactNumberListEntity,
+          onCallButtonTap: (selectContact) {
+            buildContext.read<CloudTelephonyBloc>().add(
+                OnlineOfflineContactsCallEvent(
+                    selectedContactNumber: selectContact.toString()));
+          },
+        );
+      },
+    );
+  }
+
+  void _timerCallBack({required BuildContext buildContext, String? callerId}) {
+    buildContext
+        .read<CloudTelephonyBloc>()
+        .add(OnlineCallStatusEvent(callerId: callerId ?? ""));
+  }
+
+  void _navigateToRecordPTP(String hpaNumber) {
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (context) {
+      return RecordPtpPage(hpaNumber: hpaNumber);
+    }));
+  }
+
+  void _stopTimer() {
+    debugPrint("timerService Allocated Account $timerService");
+    timerService?.cancelTimer();
+  }
+  // Note:- Call functionality End
 
   @override
   Widget build(BuildContext context) {
@@ -232,173 +280,231 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                     ),
                   ),
                 ),
-                BlocConsumer<AccountDetailsBloc, AccountDetailsDataState>(
-                  listener: (context, state) {
-                    if (state.status ==
-                        AccountDetailStatus.resendReceiptLoading) {
-                      _showCallInProgress(
-                        context.allocatedAccountLocalization.resendReceiptText,
-                      );
-                    } else if (state.status ==
-                            AccountDetailStatus.resendReceiptSuccess ||
-                        state.status ==
-                            AccountDetailStatus.resendReceiptFailure) {
-                      Navigator.pop(context);
-                      _resendReceiptDialogPopup(state.accountDetailsAlert);
-                    } else if (state.status ==
-                        AccountDetailStatus.printReceiptLoading) {
-                      _showCallInProgress(
-                        "Printing receipt",
-                      );
-                    } else if (state.status ==
-                        AccountDetailStatus.printReceiptSuccess ) {
-                      Navigator.pop(context);
-                    }
-                  },
-                  buildWhen: (preState, currentState) {
-                    return !(currentState.status != null &&
-                        (currentState.status ==
-                                AccountDetailStatus.resendReceiptLoading ||
-                            currentState.status ==
-                                AccountDetailStatus.resendReceiptSuccess ||
-                            currentState.status ==
-                                AccountDetailStatus.resendReceiptFailure ||
-                            currentState.status ==
-                                AccountDetailStatus.printReceiptLoading ||
-                            currentState.status ==
-                                AccountDetailStatus.printReceiptSuccess));
-                  },
-                  builder: (context, state) {
-                    if (state.status == AccountDetailStatus.loading ||
-                        state.status == AccountDetailStatus.initial) {
-                      return Positioned.fill(
-                        child: Container(
-                          height: double.infinity,
+                MultiBlocListener(
+                  listeners: [
+                    BlocListener<AccountDetailsBloc, AccountDetailsDataState>(
+                        listener: (context, state) {
+                      if (state.status ==
+                          AccountDetailStatus.resendReceiptLoading) {
+                        _showCallInProgress(
+                          context
+                              .allocatedAccountLocalization.resendReceiptText,
+                        );
+                      } else if (state.status ==
+                              AccountDetailStatus.resendReceiptSuccess ||
+                          state.status ==
+                              AccountDetailStatus.resendReceiptFailure) {
+                        Navigator.pop(context);
+                        _resendReceiptDialogPopup(state.accountDetailsAlert);
+                      } else if (state.status ==
+                          AccountDetailStatus.printReceiptLoading) {
+                        _showCallInProgress(
+                          "Printing receipt",
+                        );
+                      } else if (state.status ==
+                          AccountDetailStatus.printReceiptSuccess) {
+                        Navigator.pop(context);
+                      }
+                    }),
+                    BlocListener<CloudTelephonyBloc, CloudTelephonyDataState>(
+                      listener: (context, state) {
+                        if (state.status ==
+                            CloudTelephonyStateStatus.contactListBottomSheet) {
+                          showContactListBottomSheet(
+                              context, state.contactNumberListEntity);
+                        } else if (state.status ==
+                            CloudTelephonyStateStatus.noDataFound) {
+                          context.showSnackBarView(state.message.toString());
+                        } else if (state.status ==
+                            CloudTelephonyStateStatus.callStarted) {
+                          if (timerService == null) {
+                            timerService = TimerService();
+                          }
+                          timerService?.startTimer(
+                              () => _timerCallBack(
+                                  buildContext: context,
+                                  callerId: state.callId),
+                              AllocatedAccountsConstants
+                                  .kFrequencyForPeriodicCall);
+                          _showCallInProgress(context
+                              .allocatedAccountLocalization.callInProgressText);
+                        } else if (state.status ==
+                            CloudTelephonyStateStatus.callInProgress) {
+                        } else if (state.status ==
+                            CloudTelephonyStateStatus.callCompleted) {
+                          _stopTimer();
+                          Navigator.pop(context);
+                          _navigateToRecordPTP(state.hpaNumber ?? "");
+                        } else if (state.status ==
+                            CloudTelephonyStateStatus.callStatusFailure) {
+                          _stopTimer();
+                          Navigator.pop(context);
+                          if (state.hasMultipleContactNumbers ?? false) {
+                            showContactListBottomSheet(
+                                context, state.contactNumberListEntity);
+                          } else {
+                            _navigateToRecordPTP(state.hpaNumber ?? "");
+                          }
+                        }
+                      },
+                    ),
+                  ],
+                  child:
+                      BlocBuilder<AccountDetailsBloc, AccountDetailsDataState>(
+                    buildWhen: (preState, currentState) {
+                      return !(currentState.status != null &&
+                          (currentState.status ==
+                                  AccountDetailStatus.resendReceiptLoading ||
+                              currentState.status ==
+                                  AccountDetailStatus.resendReceiptSuccess ||
+                              currentState.status ==
+                                  AccountDetailStatus.resendReceiptFailure ||
+                              currentState.status ==
+                                  AccountDetailStatus.printReceiptLoading ||
+                              currentState.status ==
+                                  AccountDetailStatus.printReceiptSuccess));
+                    },
+                    builder: (BuildContext context, state) {
+                      if (state.status == AccountDetailStatus.loading ||
+                          state.status == AccountDetailStatus.initial) {
+                        return Positioned.fill(
+                          child: Container(
+                            height: double.infinity,
+                            padding: const EdgeInsets.all(Constants.kSize24),
+                            child: const Center(
+                              child: CircularProgressIndicator(),
+                            ),
+                          ),
+                        );
+                      } else if (state.status ==
+                          AccountDetailStatus.accountDetailsFailure) {
+                        return Positioned.fill(
+                          child: Center(
+                            child: Text(
+                              context.collectionCommonLocalization.failureText,
+                              style: TextStyle(
+                                  color: context.getColor(
+                                    AppColor.primary_disabled_grey,
+                                  ),
+                                  fontSize: Constants.kSize16),
+                            ),
+                          ),
+                        );
+                      } else if (state.status ==
+                          AccountDetailStatus.accountDetailsSuccess) {
+                        return Container(
                           padding: const EdgeInsets.all(Constants.kSize24),
-                          child: const Center(
-                            child: CircularProgressIndicator(),
-                          ),
-                        ),
-                      );
-                    } else if (state.status ==
-                        AccountDetailStatus.accountDetailsFailure) {
-                      return Positioned.fill(
-                        child: Center(
-                          child: Text(
-                            context.collectionCommonLocalization.failureText,
-                            style: TextStyle(
-                                color: context.getColor(
-                                  AppColor.primary_disabled_grey,
-                                ),
-                                fontSize: Constants.kSize16),
-                          ),
-                        ),
-                      );
-                    } else if (state.status ==
-                        AccountDetailStatus.accountDetailsSuccess) {
-                      return Container(
-                        padding: const EdgeInsets.all(Constants.kSize24),
-                        child: Column(
-                          children: [
-                            CustomerDetailsWidget(
-                              accountDetailsEntity: state.accountDetailsEntity!,
-                              hpaNumber: widget.hpaNumber,
-                              userName: widget.userName,
-                              listContactNumber: widget.listContactNumber,
-                              onActionTap: (actionType) {
-                                switch (actionType) {
-                                  case ContactActionItemType.call:
-                                    break;
-                                  case ContactActionItemType.whatsApp:
-                                    // TODO: Handle this case.
-                                    break;
-                                  case ContactActionItemType.sms:
-                                    // TODO: Handle this case.
-                                    break;
-                                  case ContactActionItemType.location:
-                                    // TODO: Handle this case.
-                                    break;
-                                  case ContactActionItemType.viewStatCard:
-                                    // TODO: Handle this case.
-                                    break;
-                                  case ContactActionItemType.recordPTPMOM:
-                                    performActionOnClick(
-                                        actionType, context, widget.hpaNumber);
-                                    break;
-                                  case ContactActionItemType.collectPayment:
-                                    performActionOnClick(
-                                        actionType, context, widget.hpaNumber);
-                                    break;
-                                  case ContactActionItemType.paymentLink:
-                                    performActionOnClick(
-                                        actionType, context, widget.hpaNumber);
-                                    break;
-                                  default:
-                                    break;
-                                }
-                              },
-                            ),
-                            const SizedBox(
-                              height: Constants.kPadding24,
-                            ),
-                            AccountDetailsAccordionsWidget(
-                              entity: state.accountDetailsEntity!,
-                              printData: (itemEntity,
-                                  historyEntity) async {
-
-                                if(deviceList.isNotEmpty) {
-                                  if( deviceList.length == 1) {
-                                    BlocProvider.of<AccountDetailsBloc>(context)
-                                        .add(PrintDataEvent(
-                                        printerName: deviceList.first.name,
-                                        printerId: deviceList.first.id.toString(),
-                                        historyEntity: historyEntity,
-                                        itemEntity: itemEntity)
-                                    );
-
+                          child: Column(
+                            children: [
+                              CustomerDetailsWidget(
+                                accountDetailsEntity:
+                                    state.accountDetailsEntity!,
+                                hpaNumber: widget.hpaNumber,
+                                userName: widget.userName,
+                                listContactNumber: widget.listContactNumber,
+                                onActionTap: (actionType) {
+                                  switch (actionType) {
+                                    case ContactActionItemType.call:
+                                      break;
+                                    case ContactActionItemType.whatsApp:
+                                      // TODO: Handle this case.
+                                      break;
+                                    case ContactActionItemType.sms:
+                                      // TODO: Handle this case.
+                                      break;
+                                    case ContactActionItemType.location:
+                                      // TODO: Handle this case.
+                                      break;
+                                    case ContactActionItemType.viewStatCard:
+                                      // TODO: Handle this case.
+                                      break;
+                                    case ContactActionItemType.recordPTPMOM:
+                                      performActionOnClick(actionType, context,
+                                          widget.hpaNumber);
+                                      break;
+                                    case ContactActionItemType.collectPayment:
+                                      performActionOnClick(actionType, context,
+                                          widget.hpaNumber);
+                                      break;
+                                    case ContactActionItemType.paymentLink:
+                                      performActionOnClick(actionType, context,
+                                          widget.hpaNumber);
+                                      break;
+                                    default:
+                                      break;
                                   }
-                                  else{
-                                    //open bottom sheet
-                                    showModalBottomSheet<String>(
-                                      context: context,
-                                      builder: (BuildContext context) {
-                                        return DeviceListWidget(
-                                          deviceList: deviceList,
-                                          onDeviceSelected:
-                                              (name, id, context)  {
-                                            Navigator.of(context).pop(name);
-                                          },
-                                        );
-                                      },
-                                    ).then((value) async {
-                                      debugPrint(value);
-                                      if (value!=null) {
-
-                                        BlocProvider.of<AccountDetailsBloc>(context)
-                                            .add(PrintDataEvent(
-                                            printerName: deviceList.firstWhere((element) => element.name.contains(value)).name,
-                                            printerId: deviceList.firstWhere((element) => element.name.contains(value)).id.toString(), historyEntity: historyEntity, itemEntity: itemEntity));
-
-                                      } else {}
-                                    });
+                                },
+                              ),
+                              const SizedBox(
+                                height: Constants.kPadding24,
+                              ),
+                              AccountDetailsAccordionsWidget(
+                                entity: state.accountDetailsEntity!,
+                                printData: (itemEntity, historyEntity) async {
+                                  if (deviceList.isNotEmpty) {
+                                    if (deviceList.length == 1) {
+                                      BlocProvider.of<AccountDetailsBloc>(
+                                              context)
+                                          .add(PrintDataEvent(
+                                              printerName:
+                                                  deviceList.first.name,
+                                              printerId: deviceList.first.id
+                                                  .toString(),
+                                              historyEntity: historyEntity,
+                                              itemEntity: itemEntity));
+                                    } else {
+                                      //open bottom sheet
+                                      showModalBottomSheet<String>(
+                                        context: context,
+                                        builder: (BuildContext context) {
+                                          return DeviceListWidget(
+                                            deviceList: deviceList,
+                                            onDeviceSelected:
+                                                (name, id, context) {
+                                              Navigator.of(context).pop(name);
+                                            },
+                                          );
+                                        },
+                                      ).then((value) async {
+                                        debugPrint(value);
+                                        if (value != null) {
+                                          BlocProvider.of<AccountDetailsBloc>(
+                                                  context)
+                                              .add(PrintDataEvent(
+                                                  printerName: deviceList
+                                                      .firstWhere((element) =>
+                                                          element.name
+                                                              .contains(value))
+                                                      .name,
+                                                  printerId: deviceList
+                                                      .firstWhere((element) =>
+                                                          element.name
+                                                              .contains(value))
+                                                      .id
+                                                      .toString(),
+                                                  historyEntity: historyEntity,
+                                                  itemEntity: itemEntity));
+                                        } else {}
+                                      });
+                                    }
+                                  } else {
+                                    var snackBar = SnackBar(
+                                        content: Text(" Printer not paired"));
+                                    ScaffoldMessenger.of(context)
+                                        .showSnackBar(snackBar);
                                   }
-                                }else{
-                                  var snackBar = SnackBar(
-                                      content: Text(" Printer not paired"));
-                                  ScaffoldMessenger.of(context)
-                                      .showSnackBar(snackBar);
-                                }
-                              },
-                            ),
-                            const SizedBox(
-                              height: Constants.kSize48,
-                            ),
-                          ],
-                        ),
-                      );
-                    }
-                    return SizedBox();
-                  },
+                                },
+                              ),
+                              const SizedBox(
+                                height: Constants.kSize48,
+                              ),
+                            ],
+                          ),
+                        );
+                      }
+                      return SizedBox();
+                    },
+                  ),
                 ),
               ],
             ),
@@ -483,13 +589,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
 
   @override
   void dispose() {
-    debugPrint("timerService Account Detail $timerService");
     _scrollController.dispose();
     FlutterBluePlus.stopScan();
     super.dispose();
-  }
-
-  void _stopTimer() {
-    timerService?.cancelTimer();
   }
 }

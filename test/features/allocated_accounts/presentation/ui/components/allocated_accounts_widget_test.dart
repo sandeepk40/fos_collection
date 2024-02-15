@@ -1,9 +1,7 @@
-import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dart";
-import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/features/accounts/account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
 import "package:fos_collection/features/accounts/account_filter/data/repository_imp/allocated_accounts_filters_repository_impl.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/allocated_accounts_constants.dart";
@@ -15,7 +13,6 @@ import "package:fos_collection/features/common/account/data/repository_imp/alloc
 import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
 import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
-import "package:get_it/get_it.dart";
 import "package:mocktail/mocktail.dart";
 import "../../../../common/testable_widget_wrapper.dart";
 import "../../../data/datasource/remote/local/allocated_accounts_db_datasource_test.dart";
@@ -41,8 +38,6 @@ void main() async {
       callStatusRepository: CallStatusRepositoryImpl(
           networkInfo: MockNetworkConnectivityInfo(),
           callStatusInfoApi: MockCallStatusCompletedApi()));
-  await GetIt.instance.reset();
-  GetIt.instance.registerFactory<CloudTelephonyBloc>(() => cloudTelephonyBloc);
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -75,12 +70,15 @@ void main() async {
       accountListingRepo: accountsRepositoryImpl,
       filterRepositoryRepo: filterRepositoryImpl,
     );
+
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: BlocProvider<AllocatedAccountsBloc>(
-        create: (_) => accountsBloc,
-        child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
-      ),
-    );
+        childWidget: MultiBlocProvider(
+      providers: [
+        BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
+        BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+      ],
+      child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
+    ));
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
@@ -125,11 +123,13 @@ void main() async {
       filterRepositoryRepo: filterRepositoryImpl,
     );
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: BlocProvider<AllocatedAccountsBloc>(
-        create: (_) => accountsBloc,
-        child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
-      ),
-    );
+        childWidget: MultiBlocProvider(
+      providers: [
+        BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
+        BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+      ],
+      child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
+    ));
     await tester.pumpWidget(widget);
     await tester.pumpAndSettle(const Duration(milliseconds: 200));
     expect(
@@ -154,11 +154,13 @@ void main() async {
         accountListingRepo: accountsRepositoryImpl,
         filterRepositoryRepo: filterRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: BlocProvider<AllocatedAccountsBloc>(
-        create: (_) => accountsBloc,
-        child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
-      ),
-    );
+        childWidget: MultiBlocProvider(
+      providers: [
+        BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
+        BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+      ],
+      child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
+    ));
     await tester.pumpWidget(widget);
     await tester.pumpAndSettle(const Duration(milliseconds: 200));
     //Look for ChipFilterWidget
@@ -201,11 +203,13 @@ void main() async {
       filterRepositoryRepo: filterRepositoryImpl,
     );
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: BlocProvider<AllocatedAccountsBloc>(
-        create: (_) => accountsBloc,
-        child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
-      ),
-    );
+        childWidget: MultiBlocProvider(
+      providers: [
+        BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
+        BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+      ],
+      child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
+    ));
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
@@ -268,11 +272,13 @@ void main() async {
         accountListingRepo: accountsRepositoryImpl,
         filterRepositoryRepo: filterRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: BlocProvider<AllocatedAccountsBloc>(
-        create: (_) => accountsBloc,
-        child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
-      ),
-    );
+        childWidget: MultiBlocProvider(
+      providers: [
+        BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
+        BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+      ],
+      child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
+    ));
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
@@ -314,11 +320,13 @@ void main() async {
       filterRepositoryRepo: filterRepositoryImpl,
     );
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: BlocProvider<AllocatedAccountsBloc>(
-        create: (_) => accountsBloc,
-        child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
-      ),
-    );
+        childWidget: MultiBlocProvider(
+      providers: [
+        BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
+        BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+      ],
+      child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
+    ));
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
@@ -348,11 +356,13 @@ void main() async {
       filterRepositoryRepo: filterRepositoryImpl,
     );
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: BlocProvider<AllocatedAccountsBloc>(
-        create: (_) => accountsBloc,
-        child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
-      ),
-    );
+        childWidget: MultiBlocProvider(
+      providers: [
+        BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
+        BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+      ],
+      child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
+    ));
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
@@ -383,11 +393,13 @@ void main() async {
       filterRepositoryRepo: filterRepositoryImpl,
     );
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: BlocProvider<AllocatedAccountsBloc>(
-        create: (_) => accountsBloc,
-        child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
-      ),
-    );
+        childWidget: MultiBlocProvider(
+      providers: [
+        BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
+        BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+      ],
+      child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
+    ));
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
@@ -454,11 +466,13 @@ void main() async {
       filterRepositoryRepo: filterRepositoryImpl,
     );
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: BlocProvider<AllocatedAccountsBloc>(
-        create: (_) => accountsBloc,
-        child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
-      ),
-    );
+        childWidget: MultiBlocProvider(
+      providers: [
+        BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
+        BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+      ],
+      child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
+    ));
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
@@ -530,11 +544,13 @@ void main() async {
       filterRepositoryRepo: filterRepositoryImpl,
     );
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: BlocProvider<AllocatedAccountsBloc>(
-        create: (_) => accountsBloc,
-        child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
-      ),
-    );
+        childWidget: MultiBlocProvider(
+      providers: [
+        BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
+        BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+      ],
+      child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
+    ));
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
@@ -574,11 +590,13 @@ void main() async {
       filterRepositoryRepo: filterRepositoryImpl,
     );
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: BlocProvider<AllocatedAccountsBloc>(
-        create: (_) => accountsBloc,
-        child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
-      ),
-    );
+        childWidget: MultiBlocProvider(
+      providers: [
+        BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
+        BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+      ],
+      child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
+    ));
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
@@ -650,11 +668,13 @@ void main() async {
       filterRepositoryRepo: filterRepositoryImpl,
     );
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: BlocProvider<AllocatedAccountsBloc>(
-        create: (_) => accountsBloc,
-        child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
-      ),
-    );
+        childWidget: MultiBlocProvider(
+      providers: [
+        BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
+        BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+      ],
+      child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
+    ));
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
@@ -699,11 +719,13 @@ void main() async {
       filterRepositoryRepo: filterRepositoryImpl,
     );
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: BlocProvider<AllocatedAccountsBloc>(
-        create: (_) => accountsBloc,
-        child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
-      ),
-    );
+        childWidget: MultiBlocProvider(
+      providers: [
+        BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
+        BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+      ],
+      child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
+    ));
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
@@ -713,165 +735,5 @@ void main() async {
     expect(callIcon, findsOneWidget);
     await tester.tap(callIcon);
     await tester.pumpAndSettle();
-  });
-  // test shifted to callwidget
-/*  testWidgets("OnlineCallIconTap - CallIcon Case", (WidgetTester tester) async {
-    final MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi =
-        MockAllocatedAccountSuccessApi();
-    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
-        MockAllocatedAccountsDbSource();
-    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
-        MockAllocatedAccountSyncDBSource();
-    final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
-        AllocatedAccountsRepositoryImpl(
-            networkInfo: MockNetworkConnectivityInfo(),
-            allocatedAccountApi: mockAllocatedAccountSuccessApi,
-            dbSource: mockAllocatedAccountSyncDBSource,
-            accountListingDbDataSource: mockAllocatedAccountsDbSource);
-
-    final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
-      accountListingRepo: accountsRepositoryImpl,
-      filterRepositoryRepo: filterRepositoryImpl,
-    );
-    final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: BlocProvider<AllocatedAccountsBloc>(
-        create: (_) => accountsBloc,
-        child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
-      ),
-    );
-    await tester.pumpWidget(widget);
-    await tester.binding.setSurfaceSize(Size(1064, 768));
-    await tester.pumpAndSettle(const Duration(milliseconds: 400));
-    final callIcon =
-        find.byIcon(FOSIcons.phone_icon, skipOffstage: false).first;
-    expect(callIcon, findsOneWidget);
-    await tester.tap(callIcon);
-    await tester.pumpAndSettle();
-  });*/
-  // test shifted to callwidget
-
-/*  testWidgets("OnlineCallBottomSheetCase - Call BottomSheet Case",
-      (WidgetTester tester) async {
-    final MockAllocatedAccountSuccessApiWithMultipleContacts
-        mockAllocatedAccountSuccessApiWithMultipleContacts =
-        MockAllocatedAccountSuccessApiWithMultipleContacts();
-    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
-        MockAllocatedAccountsDbSource();
-    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
-        MockAllocatedAccountSyncDBSource();
-    final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
-        AllocatedAccountsRepositoryImpl(
-            networkInfo: MockNetworkConnectivityInfo(),
-            allocatedAccountApi:
-                mockAllocatedAccountSuccessApiWithMultipleContacts,
-            dbSource: mockAllocatedAccountSyncDBSource,
-            accountListingDbDataSource: mockAllocatedAccountsDbSource);
-
-    final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
-      accountListingRepo: accountsRepositoryImpl,
-      filterRepositoryRepo: filterRepositoryImpl,
-    );
-    final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: BlocProvider<AllocatedAccountsBloc>(
-        create: (_) => accountsBloc,
-        child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
-      ),
-    );
-    await tester.pumpWidget(widget);
-    await tester.binding.setSurfaceSize(Size(1064, 768));
-    await tester.pumpAndSettle(const Duration(milliseconds: 400));
-    final callIcon =
-        find.byIcon(FOSIcons.phone_icon, skipOffstage: false).first;
-    expect(callIcon, findsOneWidget);
-    await tester.tap(callIcon);
-    await tester.pumpAndSettle();
-  });
-  */
-  // test shifted to callwidget
-/*  testWidgets("OnlineCallFailureCase - Call Failure Case",
-      (WidgetTester tester) async {
-    loggedInUserMobileNumber = "9112121212";
-    final MockOnlineCallFailureApi mockOnlineCallFailureApi =
-        MockOnlineCallFailureApi();
-    var onlineCallFailureRepositoryImpl = OnlineCallRepositoryImpl(
-        networkInfo: MockNetworkConnectivityInfo(),
-        onlineCallApi: mockOnlineCallFailureApi);
-    final MockAllocatedAccountSuccessApiWithSingleContact
-        mockAllocatedAccountSuccessApiWithSingleContact =
-        MockAllocatedAccountSuccessApiWithSingleContact();
-    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
-        MockAllocatedAccountsDbSource();
-    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
-        MockAllocatedAccountSyncDBSource();
-    final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
-        AllocatedAccountsRepositoryImpl(
-            networkInfo: MockNetworkConnectivityInfo(),
-            allocatedAccountApi:
-                mockAllocatedAccountSuccessApiWithSingleContact,
-            dbSource: mockAllocatedAccountSyncDBSource,
-            accountListingDbDataSource: mockAllocatedAccountsDbSource);
-
-    final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
-      accountListingRepo: accountsRepositoryImpl,
-      filterRepositoryRepo: filterRepositoryImpl,
-      onlineCallRepo: onlineCallFailureRepositoryImpl,
-      connectivityInfo: MockNetworkConnectivityInfo(),
-    );
-
-    final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: BlocProvider<AllocatedAccountsBloc>(
-        create: (_) => accountsBloc,
-        child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
-      ),
-    );
-    await tester.pumpWidget(widget);
-    await tester.binding.setSurfaceSize(Size(1064, 768));
-    await tester.pumpAndSettle(const Duration(milliseconds: 400));
-    final callIcon =
-        find.byIcon(FOSIcons.phone_icon, skipOffstage: false).first;
-    expect(callIcon, findsOneWidget);
-    await tester.tap(callIcon);
-    await tester.pumpAndSettle();
-  });*/
-
-  testWidgets("OnlineCallSuccessCase - Call Success Case",
-      (WidgetTester tester) async {
-    loggedInUserMobileNumber = "9112121212";
-    final MockAllocatedAccountSuccessApiWithSingleContact
-        mockAllocatedAccountSuccessApiWithSingleContact =
-        MockAllocatedAccountSuccessApiWithSingleContact();
-    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
-        MockAllocatedAccountsDbSource();
-    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
-        MockAllocatedAccountSyncDBSource();
-    final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
-        AllocatedAccountsRepositoryImpl(
-            networkInfo: MockNetworkConnectivityInfo(),
-            allocatedAccountApi:
-                mockAllocatedAccountSuccessApiWithSingleContact,
-            dbSource: mockAllocatedAccountSyncDBSource,
-            accountListingDbDataSource: mockAllocatedAccountsDbSource);
-
-    final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
-      accountListingRepo: accountsRepositoryImpl,
-      filterRepositoryRepo: filterRepositoryImpl,
-      connectivityInfo: MockNetworkConnectivityInfo(),
-    );
-
-    final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: BlocProvider<AllocatedAccountsBloc>(
-        create: (_) => accountsBloc,
-        child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
-      ),
-    );
-    await tester.pumpWidget(widget);
-    await tester.binding.setSurfaceSize(Size(1064, 768));
-    await tester.pumpAndSettle(const Duration(milliseconds: 400));
-    final callIcon =
-        find.byIcon(FOSIcons.phone_icon, skipOffstage: false).first;
-    expect(callIcon, findsOneWidget);
-    // TODO: Need to check later on Ram or Indrajeet
-    // await tester.tap(callIcon);
-    // await tester.pumpAndSettle();
   });
 }

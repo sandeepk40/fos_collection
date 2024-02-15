@@ -391,10 +391,7 @@ class CollectPaymentBloc
       }
 
       if ((paymentEntity.totalReceivedAmount ?? 0) <
-              (paymentEntity.totalTransactionAmount ?? 0) &&
-          (paymentEntity.transactionList
-                  ?.any((element) => element.name == kTotalOverdueAmount) ==
-              false)) {
+          (paymentEntity.totalTransactionAmount ?? 0)) {
         isDataValid = false;
       }
     }
@@ -405,12 +402,6 @@ class CollectPaymentBloc
         if (paymentEntity.transactionList![i].value == 0) {
           isDataValid = false;
           break;
-        }
-        if (paymentEntity.transactionList![i].name == kTotalOverdueAmount &&
-            paymentEntity.transactionList![i].value < 0) {
-          isDataValid = false;
-          paymentEntity.transactionList![i].transactionErrorMessage =
-              kTotalOverDueAmountErrorMessage;
         }
 
         if (paymentEntity.transactionList![i].name == kTravelDebt &&

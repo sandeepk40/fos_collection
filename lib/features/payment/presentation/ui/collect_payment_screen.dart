@@ -374,8 +374,11 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                                 ?.recordPtpEntity),
                                       ],
                                       Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: Constants.kPadding20),
+                                        padding: const EdgeInsets.only(
+                                          left: Constants.kPadding20,
+                                          right: Constants.kPadding20,
+                                          top: Constants.kPadding10,
+                                        ),
                                         child: DropdownMenuWidget(
                                             hintText: kPaymentMode,
                                             isMandatory: true,

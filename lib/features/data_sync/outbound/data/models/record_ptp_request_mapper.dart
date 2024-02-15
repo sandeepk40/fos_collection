@@ -43,9 +43,9 @@ class RecordPtpRequestMapper {
   static const String longitude = "longitude";
   static const String latitude = "latitude";
   static const String allocatedUser = "allocatedUser"; // String?
-  static const String autoFollowupDays = "autoFollowupDays"; // int
-  static const String autoFollowupUnpaid = "autoFollowupUnpaid"; // bool
-  static const String autoFollowupMonthEnd = "autoFollowupMonthEnd"; // bool
+  static const String autoFollowupDays = "autoFollowUpDays"; // int
+  static const String autoFollowupUnpaid = "autoFollowUpUnpaid"; // bool
+  static const String autoFollowupMonthEnd = "autoFollowUpMonthEnd"; // bool
   static const String enableSupervisorVisitFlag =
       "enableSupervisorVisitFlag"; // bool
   static const String enableSRVisit = "enableSRVisit"; // bool?

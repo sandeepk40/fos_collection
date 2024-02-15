@@ -241,10 +241,8 @@ class CollectPaymentBloc
       Emitter<CollectPaymentDataState> emit) async {
     paymentEntity =
         CollectionPaymentEntity(recordPtpEntity: event.recordPtpEntity!);
-    if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
-            .contains(kDynamicQR) &&
-        paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType ==
-            kAutofin) {
+    if (paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType ==
+        kAutofin) {
       paymentEntity.transactionList = [
         TransactionType(
             name: kInstallmentAmount,
@@ -253,22 +251,12 @@ class CollectPaymentBloc
                 0),
       ];
     } else {
-      if (paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType ==
-          kAutofin) {
-        paymentEntity.transactionList = [
-          TransactionType(
-              name: kInstallmentAmount,
-              value: CommonUtils.computeTotalOverDueAmount(
-                  paymentEntity.recordPtpEntity)),
-        ];
-      } else {
-        paymentEntity.transactionList = [
-          TransactionType(
-              name: kTotalOverdueAmount,
-              value: CommonUtils.computeTotalOverDueAmount(
-                  paymentEntity.recordPtpEntity)),
-        ];
-      }
+      paymentEntity.transactionList = [
+        TransactionType(
+            name: kTotalOverdueAmount,
+            value: CommonUtils.computeTotalOverDueAmount(
+                paymentEntity.recordPtpEntity)),
+      ];
     }
 
     paymentEntity.denominationList = [DenominationEntity("500", 0, 0)];

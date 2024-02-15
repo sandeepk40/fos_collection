@@ -415,7 +415,9 @@ class CollectPaymentBloc
           isDataValid = false;
           break;
         }
-        if (paymentEntity.transactionList![i].name == kTotalOverdueAmount &&
+
+        //NOTE: The Customer shall pay any amount lesser than overdue amount
+        /*if (paymentEntity.transactionList![i].name == kTotalOverdueAmount &&
             paymentEntity.transactionList![i].value <
                 CommonUtils.computeTotalOverDueAmount(
                     paymentEntity.recordPtpEntity)) {
@@ -428,7 +430,7 @@ class CollectPaymentBloc
                 CommonUtils.computeTotalOverDueAmount(
                     paymentEntity.recordPtpEntity)) {
           paymentEntity.transactionList![i].transactionErrorMessage = "";
-        }
+        }*/
 
         if (paymentEntity.transactionList![i].name == kTravelDebt &&
             paymentEntity.transactionList![i].value > 500) {

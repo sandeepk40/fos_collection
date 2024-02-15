@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:bloc/bloc.dart';
-import "package:database/collection/data_sync/allocated_accounts_filters_db_datasource.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
 import 'package:meta/meta.dart';
@@ -13,21 +12,12 @@ import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/utils/date_time_helper.dart";
 import "../../../../network/network_service.dart";
-import "../../../accounts/account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
-import "../../../accounts/account_filter/data/repository_imp/allocated_accounts_filters_repository_impl.dart";
-import "../../../accounts/account_filter/domain/repositories/allocated_accounts_filters_repository.dart";
 import "../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../../common/account/data/datasource/remote/allocated_account_api.dart";
-import "../../../common/account/data/datasource/remote/call_status_api.dart";
-import "../../../common/account/data/datasource/remote/online_call_api.dart";
 import "../../../common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
-import "../../../common/account/data/repository_imp/call_status_repository_impl.dart";
-import "../../../common/account/data/repository_imp/online_call_repository_impl.dart";
 import "../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../common/account/domain/entities/allocated_account_request_entity.dart";
 import "../../../common/account/domain/repositories/allocated_accounts_repository.dart";
-import "../../../common/account/domain/repositories/call_status_repository.dart";
-import "../../../common/account/domain/repositories/online_call_repository.dart";
 
 part 'my_calendar_event.dart';
 
@@ -40,7 +30,9 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
   MyCalendarBloc(
       {AllocatedAccountsRepository? accountListingRepo,
       NetworkConnectivityInfo? connectivityInfo})
-      : super(MyCalendarDataState(calendarFormat: CalendarFormat.week)) {
+      : super(MyCalendarDataState(
+            toggleCalendarFormat: CalendarFormat.week,
+            currentCalendarFormat: CalendarFormat.week)) {
     this.connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo();
     accountListingRepository = accountListingRepo ??
         AllocatedAccountsRepositoryImpl(
@@ -144,6 +136,9 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
 
   FutureOr<void> _changeCalendarFormat(
       ChangeCalendarFormat event, Emitter<MyCalendarDataState> emit) async {
-    emit(state.copyWith(calendarFormat: event.calendarFormat));
+    emit(state.copyWith(
+      currentCalendarFormat: event.currentCalendarFormat,
+      toggleCalendarFormat: event.toggleCalendarFormat,
+    ));
   }
 }

@@ -307,11 +307,6 @@ void main() {
           .fetchAccountListing(0, AllocatedAccountsConstants.kPageSize, query,
               searchText: hpaNo)).thenAnswer((_) => [
             AllocatedAccountDB(
-              "",
-              "",
-              0.0,
-              "",
-              "",
               DateTime.now(),
               "",
               paymentHistoryDataDB:

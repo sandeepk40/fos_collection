@@ -136,8 +136,8 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
 
     if (userInfoEntity.userType != null) {
       final Result<HomeScreenEntity> resultHomeScreenData =
-          await dashboardRepository
-              .fetchDashboardDetails(userInfoEntity.userType!);
+          await dashboardRepository.fetchDashboardDetails(
+              userInfoEntity.userType!, userInfoEntity.empCode ?? "");
       if (resultHomeScreenData is Success<HomeScreenEntity>) {
         var homeScreenEntity = resultHomeScreenData.data;
         await _updateHomeScreenData(emit, HomeScreenStatus.success,

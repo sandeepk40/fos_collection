@@ -302,6 +302,7 @@ class AccountDetailsBloc
 
             receiptEntity = PaymentReceiptEntity().copy(event.historyEntity,
                 event.itemEntity, result!, userInfoEntity ?? UserInfoEntity());
+            await Future.delayed(Duration(seconds: 4));
             emit(state.copyWith(
                 status: AccountDetailStatus.printReceiptSuccess,
                 stateCounter: uniqueStateCounter(),

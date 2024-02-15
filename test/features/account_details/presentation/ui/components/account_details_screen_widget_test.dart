@@ -3,7 +3,6 @@ import "package:database/collection/data_sync/allocated_accountsync_db_source_im
 import "package:database/collection/user/user_info_data_db_source_impl.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/core/components/contact_list_bottom_sheet.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/utils/timer_service.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/account_details_request_model.dart";
@@ -22,7 +21,6 @@ import "package:fos_collection/features/common/account/data/repository_imp/call_
 import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
 import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
-import "package:get_it/get_it.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../allocated_accounts/mock_data/mock_allocated_accounts_remote_data_source.dart";

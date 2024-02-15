@@ -13,7 +13,6 @@ import "package:fos_collection/features/common/account/data/repository_imp/call_
 import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
 import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
-import "package:get_it/get_it.dart";
 import "package:mocktail/mocktail.dart";
 import "package:mocktail/mocktail.dart" as mocktail;
 

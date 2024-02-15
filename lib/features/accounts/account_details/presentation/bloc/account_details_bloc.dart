@@ -493,6 +493,7 @@ class AccountDetailsBloc
                 event.itemEntity,
                 result!,
                 userInfoEntity ?? UserInfoEntity());
+            await Future.delayed(Duration(seconds: 4));
             emit(state.copyWith(status: AccountDetailStatus.printReceiptSuccess,
                 stateCounter: uniqueStateCounter(),
                 isPrinterConnected: true));

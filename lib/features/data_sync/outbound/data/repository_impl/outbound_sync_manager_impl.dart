@@ -11,8 +11,6 @@ class OutboundSyncManagerImpl implements OutboundSyncManager {
   late MediaUploadOutboundSyncEvent mediaUploadOutboundSyncEvent;
   late OutboundSyncEventDBSource dbSource;
 
-  // bool isStartSync = false;
-
   OutboundSyncManagerImpl({
     required this.ptpOutboundSyncEvent,
     required this.paymentOutboundSyncEvent,
@@ -21,47 +19,61 @@ class OutboundSyncManagerImpl implements OutboundSyncManager {
   });
 
   @override
-  Future<bool> execute() async {
-    return _startedSync();
-  }
-
-  Future<bool> _startedSync() async {
+  Future<bool> execute({Function(OutboundSyncStatus status)? sendInfo}) async {
     // check is there any pending event id available
     List<OutboundSyncEventDB> pendingSyncEvents =
         dbSource.getPendingSyncEvents();
-    if (await getMediaFilesFromDb(pendingSyncEvents) == false) {
+    if (pendingSyncEvents.isNotEmpty) {
+      sendInfo?.call(OutboundSyncStatus.started);
+    } else {
+      sendInfo?.call(OutboundSyncStatus.alreadySynced);
+      return true;
+    }
+    if (await _getMediaFilesFromDb(pendingSyncEvents) == false) {
+      sendInfo?.call(OutboundSyncStatus.failed);
       return false;
     }
     // start iteration to get event id
     var awaitCount = 5;
-    List<Future<void>> awaitList = [];
+    List<Future<bool>> awaitList = [];
+    bool anyFailure = false;
     for (var index = 0; index < pendingSyncEvents.length; index++) {
       var syncEvent = pendingSyncEvents[index];
 
       // start all ptp sync for specific hpa number
       if (syncEvent.recordType == OutboundSyncEventDBConstants.ptp) {
         // start all payment sync for specific hpa number
-        Future<void> value = ptpOutboundSyncEvent.execute(id: syncEvent.id);
+        Future<bool> value = ptpOutboundSyncEvent.execute(id: syncEvent.id);
         awaitList.add(value);
       } else if (syncEvent.recordType == OutboundSyncEventDBConstants.payment) {
-        Future<void> value = paymentOutboundSyncEvent.execute(id: syncEvent.id);
+        Future<bool> value = paymentOutboundSyncEvent.execute(id: syncEvent.id);
         awaitList.add(value);
       }
       if (awaitList.length == awaitCount ||
           (index + 1) == pendingSyncEvents.length) {
-        await Future.wait(awaitList);
+        await Future.wait(awaitList).then((values) {
+          if (values.any((e) => e == false)) {
+            anyFailure = true;
+          }
+        });
         awaitList = [];
         if ((index + 1) == pendingSyncEvents.length) {
-          return true;
+          if (anyFailure) {
+            sendInfo?.call(OutboundSyncStatus.failed);
+            return false;
+          } else {
+            sendInfo?.call(OutboundSyncStatus.finished);
+            return true;
+          }
         }
       }
     }
-    return false;
+    return true;
     // end iteration to get event id
     // debugPrint("startedSync: end");
   }
 
-  Future<bool> getMediaFilesFromDb(
+  Future<bool> _getMediaFilesFromDb(
       List<OutboundSyncEventDB> pendingSyncEvents) async {
     var awaitCount = 5;
     List<Future<bool>> awaitList = [];

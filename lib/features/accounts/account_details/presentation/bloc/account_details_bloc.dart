@@ -527,10 +527,13 @@ class AccountDetailsBloc
             AllocatedAccountEntity? result = allocatedAccountsRepository
                 .fetchAccountForSelectedHPA(event.historyEntity.hpaNo);
 
-            receiptEntity = PaymentReceiptEntity().copy(event.historyEntity,
-                event.itemEntity, result!, userInfoEntity ?? UserInfoEntity());
-            emit(state.copyWith(
-                status: AccountDetailStatus.printReceiptSuccess,
+            receiptEntity = PaymentReceiptEntity().copy(
+                event.historyEntity,
+                event.itemEntity,
+                result!,
+                userInfoEntity ?? UserInfoEntity());
+            await Future.delayed(Duration(seconds: 4));
+            emit(state.copyWith(status: AccountDetailStatus.printReceiptSuccess,
                 stateCounter: uniqueStateCounter(),
                 isPrinterConnected: true));
             if (receiptEntity != null) {

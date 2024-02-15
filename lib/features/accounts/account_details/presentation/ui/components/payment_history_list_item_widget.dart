@@ -48,8 +48,7 @@ class _PaymentHistoryListItemWidgetState
 
   @override
   Widget build(BuildContext context) {
-    bool isEnablePrintReceipt =
-        enablePrintReceipt(widget.itemEntity.paymentMode ?? "");
+    bool isEnablePrintReceipt = enablePrintReceipt(widget.itemEntity);
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(Constants.kBorderRadius4),
@@ -190,8 +189,16 @@ class _PaymentHistoryListItemWidgetState
         .add(ResendReceiptEvent(paymentHistoryItemEntity: widget.itemEntity));
   }
 
-  bool enablePrintReceipt(String paymentMode) {
-    return kShowPrintReceiptModes
-        .any((mode) => mode.toLowerCase() == paymentMode.toLowerCase());
+  bool enablePrintReceipt(PaymentHistoryItemEntity itemEntity) {
+    if (itemEntity.paymentDate == null) {
+      return false;
+    } else {
+      DateTime thirtyDaysFromNow = DateTime.now().subtract(Duration(days: kNextOneMonth));
+      bool isReceiptDateLesserThan30Days =
+          DateTime.parse(itemEntity.paymentDate!).isAfter(thirtyDaysFromNow);
+      bool isPaymentModePrintEligible = kShowPrintReceiptModes
+          .any((mode) => mode.toLowerCase() == itemEntity.paymentMode?.toLowerCase());
+      return isReceiptDateLesserThan30Days && isPaymentModePrintEligible;
+    }
   }
 }

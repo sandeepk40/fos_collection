@@ -374,8 +374,11 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                                 ?.recordPtpEntity),
                                       ],
                                       Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: Constants.kPadding20),
+                                        padding: const EdgeInsets.only(
+                                          left: Constants.kPadding20,
+                                          right: Constants.kPadding20,
+                                          top: Constants.kPadding10,
+                                        ),
                                         child: DropdownMenuWidget(
                                             hintText: kPaymentMode,
                                             isMandatory: true,
@@ -704,17 +707,11 @@ class PaymentCashWidgets extends StatelessWidget {
           textEditingController: receivedAmountController,
           readOnly: true,
           editEnabled: false,
-          isError: ((paymentEntity?.totalReceivedAmount ?? 0) <
-                  (paymentEntity?.totalTransactionAmount ?? 0)) &&
-              (paymentEntity?.transactionList
-                      ?.any((element) => element.name == kTotalOverdueAmount) ==
-                  false),
+          isError: (paymentEntity?.totalReceivedAmount ?? 0) <
+              (paymentEntity?.totalTransactionAmount ?? 0),
           helperText: (paymentEntity?.totalReceivedAmount ?? 0) <
                       (paymentEntity?.totalTransactionAmount ?? 0) &&
-                  (paymentEntity?.totalReceivedAmount ?? 0) > 0 &&
-                  (paymentEntity?.transactionList?.any(
-                          (element) => element.name == kTotalOverdueAmount) ==
-                      false)
+                  (paymentEntity?.totalReceivedAmount ?? 0) > 0
               ? context.dispositionAndDepositionLocalization
                   .totalReceivedAmountLessErrorText
               : "",

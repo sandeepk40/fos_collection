@@ -128,7 +128,8 @@ class CommonUtils {
   }
 
   static double convertAmount(String amount) {
-    return (double.parse(amount.substring(2).replaceAll(",", "")));
+    double value = double.parse(amount.substring(2).replaceAll(",", ""));
+    return amount.startsWith("-") ? -value : value;
   }
 
   static double getDropDownWidth(BuildContext context) {

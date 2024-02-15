@@ -11,7 +11,7 @@ class PrinterUtils{
   static String details = "", trans_details = "",bottom_details = "";
   static String DASH_LINE = '------------------------------------------------------';
   static late StringBuffer receiptBuffer, transactionBuffer, bottomBuffer;
-
+  static String qrCodeQueryStr  = "";
   static String formatString(String key, String value) {
     return '${key.padRight(30 - key.length, ' ')}: ${value}\n';
   }
@@ -27,8 +27,6 @@ class PrinterUtils{
       _flutterBluetoothVt97PrinterPlugin.printVisiontekData("    ", kFontBold, kFontSize1, kFontAlignCenter);
       _flutterBluetoothVt97PrinterPlugin.printVisiontekData(kMahindraFINANCE, kFontBold, kFontSize1, kFontAlignCenter);
       _flutterBluetoothVt97PrinterPlugin.printVisiontekData(" ", kFontBold, kFontSize1, kFontAlignCenter);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData(
-          kDuplicateAccount, kFontNormal, kFontSize1, kFontAlignLeft);
       _flutterBluetoothVt97PrinterPlugin.printVisiontekData(
           "$kMahindraFINANCE : $kMahindraNumber ", kFontNormal, kFontSize1, kFontAlignLeft);
       _flutterBluetoothVt97PrinterPlugin.printVisiontekData(kSubHead, kFontNormal, kFontSize1, kFontAlignLeft);
@@ -55,7 +53,7 @@ class PrinterUtils{
       _flutterBluetoothVt97PrinterPlugin.printVisiontekData(formatString(kGSTINNo,receiptEntity.gstinNo ?? ""), kFontNormal, kFontSize1, kFontAlignLeft);
       _flutterBluetoothVt97PrinterPlugin.printVisiontekData( kDeclaration, kFontNormal, kFontSize1, kFontAlignLeft);
       _flutterBluetoothVt97PrinterPlugin.printVisiontekData("    ", kFontBold, kFontSize1, kFontAlignCenter);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekQRCode(kQrCodeUrl);
+      _flutterBluetoothVt97PrinterPlugin.printVisiontekQRCode(kQrCodeUrl+qrCodeQueryStr);
 
 
       ///second print
@@ -91,7 +89,7 @@ class PrinterUtils{
       _flutterBluetoothVt97PrinterPlugin.printVisiontekData(formatString(kGSTINNo,receiptEntity.gstinNo ?? ""), kFontNormal, kFontSize1, kFontAlignLeft);
       _flutterBluetoothVt97PrinterPlugin.printVisiontekData( kDeclaration, kFontNormal, kFontSize1, kFontAlignLeft);
       _flutterBluetoothVt97PrinterPlugin.printVisiontekData("    ", kFontBold, kFontSize1, kFontAlignCenter);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekQRCode(kQrCodeUrl);
+      _flutterBluetoothVt97PrinterPlugin.printVisiontekQRCode(kQrCodeUrl+qrCodeQueryStr);
 
     }catch(e){
       debugPrint(e.toString());
@@ -107,8 +105,6 @@ class PrinterUtils{
 
       String title = "    \n     \n    $kMahindraFINANCE \n";
       _flutterBluetoothVt97PrinterPlugin.printEvoluteData(title, kFontSize2);
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData(
-          kDuplicateAccount, kFontSize1);
       _flutterBluetoothVt97PrinterPlugin.printEvoluteData(
           "$kMahindraFINANCE : $kMahindraNumber ", kFontSize1);
       _flutterBluetoothVt97PrinterPlugin.printEvoluteData(kSubHead, kFontSize1);
@@ -135,7 +131,7 @@ class PrinterUtils{
       _flutterBluetoothVt97PrinterPlugin.printEvoluteData(formatString(kGSTINNo,receiptEntity.gstinNo ?? ""), kFontSize1);
       _flutterBluetoothVt97PrinterPlugin.printEvoluteData( kDeclaration, kFontSize1);
       _flutterBluetoothVt97PrinterPlugin.printEvoluteData("    ", kFontSize2);
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteQRCode(kQrCodeUrl);
+      _flutterBluetoothVt97PrinterPlugin.printEvoluteQRCode(kQrCodeUrl+qrCodeQueryStr);
 
 
       ///second print
@@ -168,7 +164,7 @@ class PrinterUtils{
       _flutterBluetoothVt97PrinterPlugin.printEvoluteData(formatString(kGSTINNo,receiptEntity.gstinNo ?? ""), kFontSize1);
       _flutterBluetoothVt97PrinterPlugin.printEvoluteData( kDeclaration, kFontSize1);
       _flutterBluetoothVt97PrinterPlugin.printEvoluteData("    ", kFontSize2);
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteQRCode(kQrCodeUrl);
+      _flutterBluetoothVt97PrinterPlugin.printEvoluteQRCode(kQrCodeUrl+qrCodeQueryStr);
 
     }catch(e){
       debugPrint(e.toString());
@@ -176,6 +172,9 @@ class PrinterUtils{
   }
 
   static void fetchDetails(PaymentReceiptEntity receiptEntity,PaymentHistoryItemEntity itemEntity) {
+
+    qrCodeQueryStr  = "{\"RefType\":\"RT\",\"RefNo\":\"${receiptEntity.receiptNo}\",\"HeaderKey\":\"B+<HeaderKey>\"}";
+
     receiptBuffer = StringBuffer();
     receiptBuffer.write(formatString(kState, receiptEntity.state ?? ""));
     receiptBuffer.write(formatString( kContractNo, receiptEntity.contractNo ?? ""));
@@ -199,15 +198,15 @@ class PrinterUtils{
       transactionBuffer.write(formatString(kTotalRcptAmt, receiptEntity.txtTotal?? "0"));
 
     }
-    transactionBuffer.write('------------------------------------------------------\n');
+    transactionBuffer.write('--------------------------------------------\n');
 
     itemEntity.transactionDetails?.forEach((element) {
-      transactionBuffer.write(formatString(kInstallment, receiptEntity.txtInstallment?? "0"));
-      transactionBuffer.write(formatString(kTxtTotal, receiptEntity.txtTotal ?? "0"));
-      transactionBuffer.write(
-          formatString(kPymtType, receiptEntity.pymtType ?? ""));
+      transactionBuffer.write(formatString(element.name, element.value.toString()));
     });
-    transactionBuffer.write('------------------------------------------------------');
+    transactionBuffer.write(formatString(kTxtTotal, receiptEntity.txtTotal ?? "0"));
+    transactionBuffer.write(
+        formatString(kPymtType, receiptEntity.pymtType ?? ""));
+    transactionBuffer.write('-------------------------------------------');
     bottomBuffer = StringBuffer();
     bottomBuffer.write(formatString(kCustName,receiptEntity.custName ?? ""));
     bottomBuffer.write(formatString(kMobile,receiptEntity.custMobile ?? ""));
@@ -217,7 +216,7 @@ class PrinterUtils{
     bottomBuffer.write(formatString(kOutStand, receiptEntity.outstanding ?? "" ));
     bottomBuffer.write(formatString(kAsOnDate, receiptEntity.asOnDate ?? ""));
     bottomBuffer.write("$kReceptNo    : -----------------------------\n");
-    bottomBuffer.write( "$kRcptAmt    : -----------------------------\n");
+    bottomBuffer.write( "$kRcptAmt   : ----------------------------\n");
     bottomBuffer.write( "$kContNo     : -----------------------------\n");
     bottomBuffer.write("  ");
 

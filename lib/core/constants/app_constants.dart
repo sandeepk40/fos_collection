@@ -51,6 +51,7 @@ final GlobalKey<NavigatorState> moreNavigatorKey =
     GlobalKey<NavigatorState>(debugLabel: "moreNavigatorKey");
 final GlobalKey<NavigatorState> collectionGlobalNavigatorKey =
     GlobalKey<NavigatorState>(debugLabel: "collectionGlobalNavigatorKey");
+final GlobalKey addressListBottomSheetScaffoldKey = GlobalKey();
 
 enum NavigationFrom {
   paymentBottomTab,

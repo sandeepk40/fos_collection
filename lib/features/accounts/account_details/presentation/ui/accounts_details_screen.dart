@@ -101,7 +101,6 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   late FlutterBluetoothVt97PrinterPlugin _flutterBluetoothVt97PrinterPlugin;
   List<BluetoothDevice> deviceList = [];
   String printerName = "";
-  final GlobalKey _bottomSheetScaffoldKey = GlobalKey();
 
   Future<void> startScanning() async {
     await FlutterBluePlus.bondedDevices.then((value) {
@@ -281,7 +280,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                     } else if (state.status ==
                         AccountDetailStatus.latLongFailure) {
                       Navigator.pop(context);
-                      _bottomSheetScaffoldKey.currentState?.context
+                      addressListBottomSheetScaffoldKey.currentState?.context
                           .showSnackBarView(state.errorMessage ?? "");
                     } else if (state.status ==
                         AccountDetailStatus.legalHistoryFailure) {
@@ -685,7 +684,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       context: buildContext,
       builder: (context) {
         return Scaffold(
-          key: _bottomSheetScaffoldKey,
+          key: addressListBottomSheetScaffoldKey,
           body: AddressListBottomSheet(
             isEnable: !(isOffline ?? false),
             contactAddressListEntity: addressList,

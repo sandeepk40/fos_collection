@@ -18,6 +18,7 @@ import "package:dio/dio.dart";
 import "package:fos_collection/features/data_sync/inbound/data/datasource/ptp_mom_master_data_api.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
+import "package:fos_collection/features/data_sync/outbound/domain/repository/Isolate_outbound_sync_manager.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_idempotent_res_model.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_response_model.dart";
@@ -354,4 +355,10 @@ class MockCloudUploadRepository extends Mock implements CloudUploadRepository {
   Future<Result> uploadMediaToS3(RecordPtpEntity recordPtpMomEntity) {
     return Future.value(Result.success(null));
   }
+}
+
+class MockIsolateOutboundSyncManager extends Mock
+    implements IsolateOutboundSyncManager {
+  @override
+  void startOutboundSyncScheduler() {}
 }

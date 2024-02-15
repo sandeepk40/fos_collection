@@ -67,7 +67,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
 
     if (calendarDate != null && calendarDate.isNotEmpty) {
       final filteredResult = dbSource
-          .getAllocatedAccountsAccordingDate(
+          .getAllocatedAccountsForCalenderDate(
               DateTimeHelper.getCalendarDateFromString(calendarDate))
           .toList();
       return filteredResult;

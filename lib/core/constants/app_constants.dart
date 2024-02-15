@@ -90,5 +90,7 @@ class DateFormater {
   static const String yyyyMMdd = "yyyy-MM-dd";
   static const String ddMMMyyyy = "dd MMM yyyy";
   static const String ddMMMyy = "dd MMM yy";
+  static const String MMM = "MMM";
+  static const String dd = "dd";
   static const String yyyyMMddTHHmmss = "yyyy-MM-dd'T'HH:mm:ss";
 }

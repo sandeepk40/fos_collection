@@ -16,6 +16,7 @@ class MyCalendarDataState extends Equatable {
       required this.currentCalendarFormat,
       this.key,
       this.errorMessage,
+      this.activitiesCalendar,
       this.calendarNudgeType,
       this.selectedDate,
       this.allAllocatedAccounts,
@@ -35,6 +36,7 @@ class MyCalendarDataState extends Equatable {
   List<AllocatedAccountEntity>? ptpAllocatedAccounts;
   List<AllocatedAccountEntity>? cycleDueAllocatedAccounts;
   List<AllocatedAccountEntity>? followUpAllocatedAccounts;
+  List<ActivitiesCalendarEntity>? activitiesCalendar;
 
   MyCalendarDataState copyWith({
     Key? key,
@@ -46,12 +48,14 @@ class MyCalendarDataState extends Equatable {
     final List<AllocatedAccountEntity>? ptpAllocatedAccounts,
     final List<AllocatedAccountEntity>? cycleDueAllocatedAccounts,
     final List<AllocatedAccountEntity>? followUpAllocatedAccounts,
+    List<ActivitiesCalendarEntity>? activitiesCalendar,
     final DateTime? selectedDate,
     final String? errorMessage,
   }) {
     return MyCalendarDataState(
       key: key ?? this.key,
       errorMessage: errorMessage ?? this.errorMessage,
+      activitiesCalendar: activitiesCalendar ?? this.activitiesCalendar,
       toggleCalendarFormat: toggleCalendarFormat ?? this.toggleCalendarFormat,
       currentCalendarFormat:
           currentCalendarFormat ?? this.currentCalendarFormat,
@@ -81,5 +85,6 @@ class MyCalendarDataState extends Equatable {
         followUpAllocatedAccounts,
         calendarNudgeType,
         errorMessage,
+        activitiesCalendar,
       ];
 }

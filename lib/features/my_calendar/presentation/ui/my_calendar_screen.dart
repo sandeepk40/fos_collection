@@ -24,7 +24,7 @@ class MyCalendarScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => MyCalendarBloc()
-        ..add(AllocatedAccountsApiEvent(startDate: DateTime.now())),
+        ..add(AllocatedAccountsApiEvent(date: DateTime.now())),
       child: CalendarView(
         calendarScreenActions:
             calendarScreenActions ?? MyCalendarScreenActions(),
@@ -90,7 +90,7 @@ class CalendarView extends StatelessWidget {
                   padding: const EdgeInsets.all(Constants.kSize20),
                   child: CalendarWidget(
                     onRangeSelection: (startDate, endDate) {
-                      calendarScreenActions?.callAllocatedAccountApiEvent(
+                      calendarScreenActions?.callActivitiesCalendarApiEvent(
                           context,
                           startDate: startDate,
                           endDate: endDate);
@@ -98,7 +98,7 @@ class CalendarView extends StatelessWidget {
                     onSingleDaySelection: (selectedDate) {
                       calendarScreenActions?.callAllocatedAccountApiEvent(
                           context,
-                          startDate: selectedDate);
+                          date: selectedDate);
                     },
                     calendarFormat: state.currentCalendarFormat,
                     availableFormats: {

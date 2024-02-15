@@ -12,10 +12,15 @@ class MyCalendarScreenActions {
     collectionGlobalNavigatorKey.currentState?.pop();
   }
 
-  void callAllocatedAccountApiEvent(BuildContext context,
+  void callActivitiesCalendarApiEvent(BuildContext context,
       {DateTime? startDate, DateTime? endDate}) {
+    BlocProvider.of<MyCalendarBloc>(context).add(
+        ActivitiesCalendarApiEvent(startDate: startDate, endDate: endDate));
+  }
+
+  void callAllocatedAccountApiEvent(BuildContext context, {DateTime? date}) {
     BlocProvider.of<MyCalendarBloc>(context)
-        .add(AllocatedAccountsApiEvent(startDate: startDate, endDate: endDate));
+        .add(AllocatedAccountsApiEvent(date: date));
   }
 
   void onChangeCalendarFormat(

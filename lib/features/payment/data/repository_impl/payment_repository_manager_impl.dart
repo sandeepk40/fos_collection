@@ -17,6 +17,7 @@ import "../../../../core/utils/file_handler/file_system.dart";
 import "../../../../network/network_service.dart";
 import "../../../data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
 import "../../../data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
+import "../../../data_sync/outbound/domain/repository/Isolate_outbound_sync_manager.dart";
 import "../../../disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "../../../disposition/record_ptp/data/model/record_ptp_idempotent_res_model.dart";
 import "../../../disposition/record_ptp/data/repository_impl/cloud _upload_repository_impl.dart";
@@ -37,6 +38,7 @@ class PaymentRepositoryManagerImpl extends PaymentRepositoryManager {
   late FileHandler _fileHandler;
   late AllocatedAccountSyncDBSource _accountSyncDb;
   late CloudUploadRepository _uploadRepository;
+  final IsolateOutboundSyncManager _isolateOutboundSyncManager;
 
   PaymentRepositoryManagerImpl({
     required this.networkInfo,
@@ -48,7 +50,9 @@ class PaymentRepositoryManagerImpl extends PaymentRepositoryManager {
     FileHandler? fileHandler,
     AllocatedAccountSyncDBSource? accountSyncDb,
     CloudUploadRepository? uploadRepository,
-  }) {
+    IsolateOutboundSyncManager? isolateOutboundSyncManager,
+  }) : _isolateOutboundSyncManager =
+            isolateOutboundSyncManager ?? IsolateOutboundSyncManager.shared {
     _recordPtpApi = recordPtpApi ?? RecordPtpApi(CollectionNetworkClient().dio);
     _paymentApi =
         paymentApi ?? CollectPaymentApi(CollectionNetworkClient().dio);
@@ -158,6 +162,10 @@ class PaymentRepositoryManagerImpl extends PaymentRepositoryManager {
         await requestMapper.createCollectPayment(paymentEntity: paymentEntity);
     var receiptNo = dbModel.receiptNo;
     bool isRecordSaved = await _dataSource.addCollectPayment(dbModel: dbModel);
+    if (!isRecordSaved) {
+      return Result.failure(
+          ErrorResponse("db error", ["can not able to save database record"]));
+    }
     await _dataSource.updateReceiptNoToAssigned(receiptNo: receiptNo ?? "");
 
     var hpaNumber = dbModel.recordPtpDB?.hpaNumber;
@@ -176,14 +184,11 @@ class PaymentRepositoryManagerImpl extends PaymentRepositoryManager {
             paymentHistoryDB: paymentHistoryDB);
       }
     }
-    if (isRecordSaved) {
-      return Result.success(CollectPaymentResponseModel(
-          status: "success",
-          data: CollectPaymentResponseData(
-              message: kPaymentReciptGeneratedTitle)));
-    } else {
-      return Result.failure(
-          ErrorResponse("db error", ["can not able to save database record"]));
-    }
+    _isolateOutboundSyncManager.startOutboundSyncScheduler();
+
+    return Result.success(CollectPaymentResponseModel(
+        status: "success",
+        data:
+            CollectPaymentResponseData(message: kPaymentReciptGeneratedTitle)));
   }
 }

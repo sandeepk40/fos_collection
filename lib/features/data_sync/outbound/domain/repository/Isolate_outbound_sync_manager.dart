@@ -28,5 +28,7 @@ abstract class IsolateOutboundSyncManager {
 
   Future<void> executeOutbound();
 
+  void startOutboundSyncScheduler();
+
   void dispose();
 }

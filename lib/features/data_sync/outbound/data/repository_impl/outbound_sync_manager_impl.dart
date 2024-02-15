@@ -25,6 +25,9 @@ class OutboundSyncManagerImpl implements OutboundSyncManager {
         dbSource.getPendingSyncEvents();
     if (pendingSyncEvents.isNotEmpty) {
       sendInfo?.call(OutboundSyncStatus.started);
+    } else {
+      sendInfo?.call(OutboundSyncStatus.alreadySynced);
+      return true;
     }
     if (await _getMediaFilesFromDb(pendingSyncEvents) == false) {
       sendInfo?.call(OutboundSyncStatus.failed);

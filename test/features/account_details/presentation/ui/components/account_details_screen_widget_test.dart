@@ -37,10 +37,6 @@ class MockNetworkConnectivityInfo extends Mock
   }
 }
 
-class MockOnlineCallApi extends Mock implements OnlineCallApi {}
-
-class MockCallStatusApi extends Mock implements CallStatusApi {}
-
 class MockUserInfoDataDBSourceImpl extends Mock
     implements UserInfoDataDBSourceImpl {}
 
@@ -54,24 +50,17 @@ class MockAllocatedAccountSyncDBSource extends Mock
 
 void main() async {
   late AccountDetailsRepositoryImpl accountDetailsRepositoryImpl;
-  late OnlineCallRepositoryImpl onlineCallRepositoryImpl;
   late PaymentHistoryRepositoryImpl paymentHistoryRepositoryImpl;
-  late CallStatusRepositoryImpl callStatusRepositoryImpl;
-  late MockOnlineCallApi mockOnlineCallApi;
   late MockAccountDetailsApi mockAccountDetailsApi;
   late MockAccountDetailsFailureApi mockAccountDetailsFailureApi;
-  late MockPaymentHistoryFailureApi mockPaymentHistoryFailureApi;
   late MockPaymentHistoryApi mockPaymentHistoryApi;
   late MockUserInfoRepository mockUserInfoRepository;
   late MockAllocatedAccountsRepository mockAllocatedAccountsRepository;
-  late MockCallStatusApi mockCallStatusApi;
   final String hpaNumber = "1234";
   late AllocatedAccountsDbDataSource allocatedAccountsDbDataSource;
   late MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource;
-  late TimerService timerService;
   late MockResendReceiptRepository mockResendReceiptRepository;
   late UserInfoDataDBSource userInfoDataDBSource;
-  late MockNavigatorObserver mockNavigatorObserver;
 
   final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
       onlineCallRepo: OnlineCallRepositoryImpl(
@@ -86,13 +75,9 @@ void main() async {
     WidgetsFlutterBinding.ensureInitialized();
     mockAccountDetailsApi = MockAccountDetailsApi();
     mockAccountDetailsFailureApi = MockAccountDetailsFailureApi();
-    mockPaymentHistoryFailureApi = MockPaymentHistoryFailureApi();
     mockAllocatedAccountsRepository = MockAllocatedAccountsRepository();
-    mockOnlineCallApi = MockOnlineCallApi();
     mockUserInfoRepository = MockUserInfoRepository();
     mockPaymentHistoryApi = MockPaymentHistoryApi();
-    mockCallStatusApi = MockCallStatusApi();
-    mockNavigatorObserver = MockNavigatorObserver();
     mockAllocatedAccountSyncDBSource = MockAllocatedAccountSyncDBSource();
     mockUserInfoRepository = MockUserInfoRepository();
     mockResendReceiptRepository = MockResendReceiptRepository();
@@ -102,18 +87,11 @@ void main() async {
     accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
         accountDetailsApi: mockAccountDetailsApi);
-    onlineCallRepositoryImpl = OnlineCallRepositoryImpl(
-        networkInfo: MockNetworkConnectivityInfo(),
-        onlineCallApi: mockOnlineCallApi);
     paymentHistoryRepositoryImpl = PaymentHistoryRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
         paymentHistoryApi: mockPaymentHistoryApi,
         userInfoDataDBSource: userInfoDataDBSource,
         accountListingDbDataSource: allocatedAccountsDbDataSource);
-    timerService = TimerService();
-    callStatusRepositoryImpl = CallStatusRepositoryImpl(
-        networkInfo: MockNetworkConnectivityInfo(),
-        callStatusInfoApi: mockCallStatusApi);
   });
 
   testWidgets("Account Details Screen - Something went wrong",
@@ -124,9 +102,7 @@ void main() async {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
         resendReceiptRepo: mockResendReceiptRepository,
         userInfoRepo: mockUserInfoRepository,
-        callStatusRepository: callStatusRepositoryImpl,
         accountDetailsRepo: accountDetailsRepositoryImpl,
-        onlineCallRepo: onlineCallRepositoryImpl,
         paymentHistoryRepo: paymentHistoryRepositoryImpl,
         allocatedAccountsRepository: mockAllocatedAccountsRepository);
 
@@ -164,9 +140,7 @@ void main() async {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
         resendReceiptRepo: mockResendReceiptRepository,
         userInfoRepo: mockUserInfoRepository,
-        callStatusRepository: callStatusRepositoryImpl,
         accountDetailsRepo: accountDetailsRepositoryImpl,
-        onlineCallRepo: onlineCallRepositoryImpl,
         paymentHistoryRepo: paymentHistoryRepositoryImpl,
         allocatedAccountsRepository: mockAllocatedAccountsRepository);
 
@@ -204,9 +178,7 @@ void main() async {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
         resendReceiptRepo: mockResendReceiptRepository,
         userInfoRepo: mockUserInfoRepository,
-        callStatusRepository: callStatusRepositoryImpl,
         accountDetailsRepo: accountDetailsRepositoryImpl,
-        onlineCallRepo: onlineCallRepositoryImpl,
         paymentHistoryRepo: paymentHistoryRepositoryImpl,
         allocatedAccountsRepository: mockAllocatedAccountsRepository);
 
@@ -243,9 +215,7 @@ void main() async {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
         resendReceiptRepo: mockResendReceiptRepository,
         userInfoRepo: mockUserInfoRepository,
-        callStatusRepository: callStatusRepositoryImpl,
         accountDetailsRepo: accountDetailsRepositoryImpl,
-        onlineCallRepo: onlineCallRepositoryImpl,
         paymentHistoryRepo: paymentHistoryRepositoryImpl,
         allocatedAccountsRepository: mockAllocatedAccountsRepository);
 
@@ -285,9 +255,7 @@ void main() async {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
         resendReceiptRepo: mockResendReceiptRepository,
         userInfoRepo: mockUserInfoRepository,
-        callStatusRepository: callStatusRepositoryImpl,
         accountDetailsRepo: accountDetailsRepositoryImpl,
-        onlineCallRepo: onlineCallRepositoryImpl,
         paymentHistoryRepo: paymentHistoryRepositoryImpl,
         allocatedAccountsRepository: mockAllocatedAccountsRepository);
 

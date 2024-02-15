@@ -103,7 +103,6 @@ class CloudTelephonyBloc
 
   FutureOr<void> _onlineCallClick(String customerNumber, String agentNumber,
       Emitter<CloudTelephonyDataState> emit) async {
-    emit(state.copyWith(status: CloudTelephonyStateStatus.callFunctionLoading));
     final result = await onlineCallRepository.requestOnlineCall(
         customerNumber: customerNumber, agentNumber: agentNumber);
     if (result is Success<CallStatusEntity>) {
@@ -131,7 +130,8 @@ class CloudTelephonyBloc
     final Result<CallStatusEntity> result =
         await callStatusRepository.getCallStatus(callerId: callerId);
     if (result is Success<CallStatusEntity>) {
-      if (result.data.status == kCallStarted) {
+      if (result.data.status == kCallStarted ||
+          result.data.status == kCallNotStarted) {
         emit(state.copyWith(
             key: ValueKey(counter++),
             message: result.data.message,

@@ -465,6 +465,7 @@ const String kQrCodeUrl =
     "https://do_qr_uat.mahindrafs.com:8081/UI/ValidateQR.aspx?Flag=RT&QRCode=";
 const String kSetting = "Setting";
 const String kCallStarted = "STARTED";
+const String kCallNotStarted = "Not Connected";
 const String kCallCompleted = "COMPLETED";
 const String kMahindraNumber = "(27366843287473847)";
 const String kEvolutePrefix = "ES";

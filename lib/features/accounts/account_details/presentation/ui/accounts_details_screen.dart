@@ -589,6 +589,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
 
   @override
   void dispose() {
+    debugPrint("timerService Account Detail $timerService");
     _scrollController.dispose();
     FlutterBluePlus.stopScan();
     super.dispose();

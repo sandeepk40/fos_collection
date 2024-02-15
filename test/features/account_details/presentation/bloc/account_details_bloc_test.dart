@@ -43,12 +43,8 @@ class MockAccountDetailsRepository extends Mock
 class MockPaymentHistoryRepository extends Mock
     implements PaymentHistoryRepository {}
 
-class MockOnlineCallRepository extends Mock implements OnlineCallRepository {}
-
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}
-
-class MockCallStatusRepository extends Mock implements CallStatusRepository {}
 
 class MockResendReceiptRepository extends Mock
     implements ResendReceiptRepository {}
@@ -60,11 +56,9 @@ class MockAllocatedAccountsRepository extends Mock
 
 void main() {
   late MockAccountDetailsRepository mockAccountDetailsRepository;
-  late MockOnlineCallRepository mockOnlineCallRepository;
   late MockPaymentHistoryRepository mockPaymentHistoryRepository;
   late AccountDetailsBloc accountDetailsBloc;
   late AccountDetailsEntity accountDetailsEntity;
-  late MockCallStatusRepository mockCallStatusRepository;
   late MockResendReceiptRepository mockResendReceiptRepository;
   late MockUserInfoRepository mockUserInfoRepository;
   late MockAllocatedAccountsRepository mockAllocatedAccountsRepository;
@@ -302,8 +296,6 @@ void main() {
   setUp(() {
     mockAccountDetailsRepository = MockAccountDetailsRepository();
     mockPaymentHistoryRepository = MockPaymentHistoryRepository();
-    mockOnlineCallRepository = MockOnlineCallRepository();
-    mockCallStatusRepository = MockCallStatusRepository();
     mockResendReceiptRepository = MockResendReceiptRepository();
     mockUserInfoRepository = MockUserInfoRepository();
     mockAllocatedAccountsRepository = MockAllocatedAccountsRepository();
@@ -317,9 +309,7 @@ void main() {
 
     accountDetailsBloc = AccountDetailsBloc(
         accountDetailsRepo: mockAccountDetailsRepository,
-        onlineCallRepo: mockOnlineCallRepository,
         paymentHistoryRepo: mockPaymentHistoryRepository,
-        callStatusRepository: mockCallStatusRepository,
         resendReceiptRepo: mockResendReceiptRepository,
         userInfoRepo: mockUserInfoRepository,
         allocatedAccountsRepository: mockAllocatedAccountsRepository);

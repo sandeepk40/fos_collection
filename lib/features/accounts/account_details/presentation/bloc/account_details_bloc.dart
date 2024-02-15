@@ -55,10 +55,8 @@ class AccountDetailsBloc
   late PaymentHistoryRepository paymentHistoryRepository;
   late String hpaNumber;
   late bool hasMultipleContactNumbers;
-  late OnlineCallRepository onlineCallRepository;
   late List<ContactNumberEntity> contactNumberListEntity;
   List<ContactNumberEntity> filterContactNumberListEntity = [];
-  late CallStatusRepository callStatusRepository;
   late ResendReceiptRepository resendReceiptRepository;
   late String customerEmail;
   late AllocatedAccountsRepository allocatedAccountsRepository;
@@ -70,8 +68,6 @@ class AccountDetailsBloc
   AccountDetailsBloc({
     AccountDetailsRepository? accountDetailsRepo,
     PaymentHistoryRepository? paymentHistoryRepo,
-    CallStatusRepository? callStatusRepository,
-    OnlineCallRepository? onlineCallRepo,
     UserInfoRepository? userInfoRepo,
     ResendReceiptRepository? resendReceiptRepo,
     AllocatedAccountsRepository? allocatedAccountsRepository,
@@ -98,20 +94,12 @@ class AccountDetailsBloc
             networkInfo: NetworkConnectivityInfo(),
             accountDetailsApi:
                 AccountDetailsApi(CollectionNetworkClient().dio));
-    onlineCallRepository = onlineCallRepo ??
-        OnlineCallRepositoryImpl(
-            networkInfo: NetworkConnectivityInfo(),
-            onlineCallApi: OnlineCallApi(CollectionNetworkClient().dio));
     paymentHistoryRepository = paymentHistoryRepo ??
         PaymentHistoryRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
             accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
             paymentHistoryApi:
                 PaymentHistoryApi(CollectionNetworkClient().dio));
-    this.callStatusRepository = callStatusRepository ??
-        CallStatusRepositoryImpl(
-            networkInfo: NetworkConnectivityInfo(),
-            callStatusInfoApi: CallStatusApi(CollectionNetworkClient().dio));
     resendReceiptRepository = resendReceiptRepo ??
         ResendReceiptRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),

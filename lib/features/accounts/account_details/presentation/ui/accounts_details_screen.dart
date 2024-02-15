@@ -21,6 +21,7 @@ import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/utils/timer_service.dart";
 import "../../../../common/account/domain/entities/contact_address_entity.dart";
 import "../../../../common/components/contact_number_list_widget.dart";
@@ -278,8 +279,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       msg = state.errorMessage ?? "";
                     } else if (state.status ==
                         AccountDetailStatus.latLongFailure) {
-                      msg = state.errorMessage ?? "";
                       Navigator.pop(context);
+                      addressListBottomSheetScaffoldKey.currentState?.context
+                          .showSnackBarView(state.errorMessage ?? "");
                     } else if (state.status ==
                         AccountDetailStatus.legalHistoryFailure) {
                       msg = state.errorMessage ?? "";
@@ -681,16 +683,19 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       ),
       context: buildContext,
       builder: (context) {
-        return AddressListBottomSheet(
-          isEnable: !(isOffline ?? false),
-          contactAddressListEntity: addressList,
-          onNavigateButtonTap: (selectedAddress) {
-            if (selectedAddress?.isNotEmpty ?? false) {
-              buildContext
-                  .read<AccountDetailsBloc>()
-                  .add(GetLatLongEvent(address: selectedAddress ?? ""));
-            }
-          },
+        return Scaffold(
+          key: addressListBottomSheetScaffoldKey,
+          body: AddressListBottomSheet(
+            isEnable: !(isOffline ?? false),
+            contactAddressListEntity: addressList,
+            onNavigateButtonTap: (selectedAddress) {
+              if (selectedAddress?.isNotEmpty ?? false) {
+                buildContext
+                    .read<AccountDetailsBloc>()
+                    .add(GetLatLongEvent(address: selectedAddress ?? ""));
+              }
+            },
+          ),
         );
       },
     );

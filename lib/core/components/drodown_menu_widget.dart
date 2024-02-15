@@ -2,6 +2,7 @@ import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
+import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 
 class DropdownMenuWidget<T> extends StatelessWidget {
@@ -116,17 +117,17 @@ class _DropdownWidgetState<T> extends State<_DropdownWidget<T>> {
                   borderSide: BorderSide(
                       color: widget.hasError
                           ? context.getColor(AppColor.dark_error_red)
-                          : context.getColor(AppColor.primary_dark_grey)),
+                          : context.getColor(AppColor.primary_grey)),
                 ),
                 border: OutlineInputBorder(
                   borderSide: BorderSide(
                       color: widget.hasError
                           ? context.getColor(AppColor.dark_error_red)
-                          : context.getColor(AppColor.primary_dark_grey)),
+                          : context.getColor(AppColor.primary_grey)),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderSide: BorderSide(
-                      color: context.getColor(AppColor.primary_dark_grey)),
+                      color: context.getColor(AppColor.primary_grey)),
                 ),
               ),
               textStyle: Theme.of(context).textTheme.titleMedium?.copyWith(
@@ -166,14 +167,7 @@ class _DropdownWidgetState<T> extends State<_DropdownWidget<T>> {
                     }),
                     textStyle: MaterialStateProperty.resolveWith<TextStyle?>(
                       (Set<MaterialState> states) {
-                        return Theme.of(context)
-                            .textTheme
-                            .titleMedium
-                            ?.copyWith(
-                              color: context
-                                  .getColor(AppColor.primary_light_grey1)
-                                  .withAlpha(1),
-                            );
+                        return AppFonts.georamaRegular16;
                       },
                     ),
                   ),

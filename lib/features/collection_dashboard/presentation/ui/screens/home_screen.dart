@@ -219,14 +219,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                 }
                                 case MyTaskType.cashTobeDepositied:
                                   {
-                                    collectionGlobalNavigatorKey.currentState?.push(
-                                        MaterialPageRoute(builder: (context) {
-                                          return BlocProvider(
-                                            create: (context) => DepositionBloc()
-                                              ..add(GetDepositionUnBatchedPaymentsEvent()),
-                                            child: UnBatchedDepositionScreen(),
-                                          );
-                                        }));
+                                    _navigateToDeposition();
                                     break;
                                   }
                                 case MyTaskType.is3PlusBrokenPTP:
@@ -273,6 +266,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                           const QuickUtilitiesHeader(),
                           const SizedBox(height: Constants.kSize16),
                           QuickUtilitiesDetails(
+                            isOnline : state.isNetworkStatus,
                             onPressedTile: (index) {
                               switch (index) {
                                 case 0:
@@ -350,5 +344,12 @@ class _HomeScreenViewState extends State<HomeScreenView> {
               allocatedAccountsActions:
               AllocatedAccountsActions(),selectedFilter: filterType,);
           }));
+  }
+
+
+  void _navigateToDeposition() {
+    homeNavigatorKey.currentContext
+        ?.read<CollectionDashboardBloc>()
+        .add(TabChangeEvent(tabIndex: 3));
   }
 }

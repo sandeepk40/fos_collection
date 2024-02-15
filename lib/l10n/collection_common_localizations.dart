@@ -148,7 +148,7 @@ abstract class CollectionCommonLocalizations {
   /// No description provided for @quickUtilitiesText.
   ///
   /// In en, this message translates to:
-  /// **'Quick Utilities'**
+  /// **'Quick utilities'**
   String get quickUtilitiesText;
 
   /// No description provided for @raiseATicketText.
@@ -532,13 +532,13 @@ abstract class CollectionCommonLocalizations {
   /// No description provided for @collectionSummary.
   ///
   /// In en, this message translates to:
-  /// **'Collection Summary'**
+  /// **'Collection summary'**
   String get collectionSummary;
 
   /// No description provided for @totalCollections.
   ///
   /// In en, this message translates to:
-  /// **'Total Collections'**
+  /// **'Total collections'**
   String get totalCollections;
 
   /// No description provided for @cashDDCheque.
@@ -550,7 +550,7 @@ abstract class CollectionCommonLocalizations {
   /// No description provided for @digitalPayments.
   ///
   /// In en, this message translates to:
-  /// **'Digital Payments'**
+  /// **'Digital payments'**
   String get digitalPayments;
 
   /// No description provided for @cashInHand.
@@ -616,7 +616,7 @@ abstract class CollectionCommonLocalizations {
   /// No description provided for @casesToday.
   ///
   /// In en, this message translates to:
-  /// **'Cases Today'**
+  /// **'Cases today'**
   String get casesToday;
 
   /// No description provided for @cashTobeDeposited.
@@ -640,7 +640,7 @@ abstract class CollectionCommonLocalizations {
   /// No description provided for @ffContracts.
   ///
   /// In en, this message translates to:
-  /// **'FF Contracts'**
+  /// **'FF contracts'**
   String get ffContracts;
 
   /// No description provided for @threeBrokenPtp.
@@ -762,6 +762,12 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'Roll rate'**
   String get rollRate;
+
+  /// No description provided for @myCalender.
+  ///
+  /// In en, this message translates to:
+  /// **'My calender'**
+  String get myCalender;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

@@ -83,7 +83,7 @@ void main() {
     List<ContactNumberEntity>? contactNumberList = [];
     //Tap on Account Card
     allocatedAccountsActions.onCardTap(
-        "123456", contactNumberList, "Testing", "");
+        "123456", contactNumberList, [],"Testing", "",false);
     await tester.pumpAndSettle();
     expect(find.byType(AccountDetailsScreen), findsNothing);
   });

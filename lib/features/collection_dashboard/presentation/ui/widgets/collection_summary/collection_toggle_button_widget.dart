@@ -13,12 +13,12 @@ class CollectionToggleButtonWidget extends StatefulWidget {
 
   final Function(CollectionSummaryType type)? onToggleSelectionCallback;
 
-  CollectionToggleButtonWidget({
-    super.key,
-    required this.items,
-    CollectionSummaryType? initial,
-    this.onToggleSelectionCallback
-  }) : selected = initial ?? CollectionSummaryType.ftd;
+  CollectionToggleButtonWidget(
+      {super.key,
+      required this.items,
+      CollectionSummaryType? initial,
+      this.onToggleSelectionCallback})
+      : selected = initial ?? CollectionSummaryType.ftd;
 
   @override
   State<CollectionToggleButtonWidget> createState() =>
@@ -86,8 +86,10 @@ class _CollectionToggleButtonWidgetState
       BuildContext context, List<CollectionSummaryType> items) {
     return items.map((e) {
       return Text(mapToTitle(context, e),
-          style: AppFonts.georamaSemiBold10
-            ..copyWith(fontWeight: FontWeight.w400));
+          style: TextStyle(
+            fontWeight: FontWeight.w500,
+            fontSize: 12,
+          ));
     }).toList();
   }
 

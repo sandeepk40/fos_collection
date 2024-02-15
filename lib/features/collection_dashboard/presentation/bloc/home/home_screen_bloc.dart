@@ -112,7 +112,7 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
   FutureOr<void> _getUserInfo(GetLandingCollectionsEvent event,
       Emitter<HomeScreenCompletedState> emit) async {
     late UserInfoEntity userInfoEntity;
-    emit(state.copyWith(status: HomeScreenStatus.loading));
+    emit(state.copyWith(status: HomeScreenStatus.loading, isNetworkStatus: await _getNetworkStatus()));
     userInfoEntity = await userInfoRepository.getUserInfo();
     if (userInfoEntity.name != null &&
         (userInfoEntity.name?.isNotEmpty ?? false) &&
@@ -136,8 +136,8 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
 
     if (userInfoEntity.userType != null) {
       final Result<HomeScreenEntity> resultHomeScreenData =
-          await dashboardRepository
-              .fetchDashboardDetails(userInfoEntity.userType!);
+          await dashboardRepository.fetchDashboardDetails(
+              userInfoEntity.userType!, userInfoEntity.empCode ?? "");
       if (resultHomeScreenData is Success<HomeScreenEntity>) {
         var homeScreenEntity = resultHomeScreenData.data;
         await _updateHomeScreenData(emit, HomeScreenStatus.success,

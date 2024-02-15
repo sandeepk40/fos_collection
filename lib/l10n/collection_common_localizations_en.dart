@@ -32,7 +32,7 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get hpaText => 'HPA';
 
   @override
-  String get quickUtilitiesText => 'Quick Utilities';
+  String get quickUtilitiesText => 'Quick utilities';
 
   @override
   String get raiseATicketText => 'Raise a Ticket';
@@ -224,16 +224,16 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get bdBooked => 'BD Booked';
 
   @override
-  String get collectionSummary => 'Collection Summary';
+  String get collectionSummary => 'Collection summary';
 
   @override
-  String get totalCollections => 'Total Collections';
+  String get totalCollections => 'Total collections';
 
   @override
   String get cashDDCheque => 'Cash/DD/Cheque';
 
   @override
-  String get digitalPayments => 'Digital Payments';
+  String get digitalPayments => 'Digital payments';
 
   @override
   String get cashInHand => 'Cash in hand';
@@ -266,7 +266,7 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get myTasks => 'My tasks';
 
   @override
-  String get casesToday => 'Cases Today';
+  String get casesToday => 'Cases today';
 
   @override
   String get cashTobeDeposited => 'Cash to be deposited';
@@ -278,7 +278,7 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get thirtyPlus6mobContracts => '30+6 MOB contracts';
 
   @override
-  String get ffContracts => 'FF Contracts';
+  String get ffContracts => 'FF contracts';
 
   @override
   String get threeBrokenPtp => '3 Broken PTP';
@@ -339,4 +339,7 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get rollRate => 'Roll rate';
+
+  @override
+  String get myCalender => 'My calender';
 }

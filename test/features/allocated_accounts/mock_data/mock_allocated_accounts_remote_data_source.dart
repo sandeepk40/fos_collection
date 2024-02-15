@@ -14,6 +14,7 @@ import "package:fos_collection/features/common/account/data/model/allocated_acco
 import "package:fos_collection/features/common/account/data/model/call_status_resp_model.dart";
 import "package:fos_collection/features/common/account/data/model/online_call_model/online_call_request_model.dart";
 import "package:fos_collection/features/common/account/data/model/online_call_model/online_call_response_model.dart";
+import "package:fos_collection/features/common/account/domain/entities/contact_address_entity.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:realm/realm.dart";
@@ -363,8 +364,10 @@ class MockAllocatedAccountsActions extends Mock
   Future<void> onCardTap(
       String loanAccountNumber,
       List<ContactNumberEntity>? contactNumberList,
+      List<AddressEntity>? addressList,
       String? userName,
-      String? customerEmail) async {
+      String? customerEmail,
+      bool? legalInitiated) async {
     //return nothing
   }
 

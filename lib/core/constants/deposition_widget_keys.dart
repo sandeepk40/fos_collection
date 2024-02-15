@@ -13,6 +13,8 @@ class ViewPayInSlipWidgetKeys {
 
 class CancelPayInSlipWidgetKeys {
   static final loadingIndicator = Key("loading_indicator");
+  static final backButton = Key("back_button");
+  static final selectAllCheckbox = Key("select_all_checkbox");
 }
 
 class BankBranchDepositionWidgetKeys {

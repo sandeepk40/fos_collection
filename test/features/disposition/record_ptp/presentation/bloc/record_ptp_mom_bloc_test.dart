@@ -34,7 +34,8 @@ import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
 
-class MockRecordPtpMomRepository extends Mock implements RecordPtpRepositoryManager {}
+class MockRecordPtpMomRepository extends Mock
+    implements RecordPtpRepositoryManager {}
 
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}
@@ -362,7 +363,7 @@ void main() {
             fieldError: fieldError,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity,
             showLoader: false,
-            stateCounter: 3),
+            stateCounter: 5),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });

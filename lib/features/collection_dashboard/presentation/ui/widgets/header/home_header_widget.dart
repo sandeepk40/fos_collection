@@ -29,8 +29,8 @@ class HomeHeaderWidget extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.only(
               left: Constants.kPadding16,
-              top: Constants.kPadding16,
-              bottom: Constants.kPadding16),
+              top: Constants.kPadding24,
+              bottom: Constants.kPadding12),
           child: Row(
             children: [
               Expanded(

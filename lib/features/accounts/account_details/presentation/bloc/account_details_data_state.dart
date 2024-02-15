@@ -30,6 +30,9 @@ enum AccountDetailStatus {
   none,
   launchApplicationForContact,
   noMobileNumberFound,
+  legalHistoryLoading,
+  legalHistorySuccess,
+  legalHistoryFailure,
 }
 
 class AccountDetailsAlert extends Equatable {
@@ -75,7 +78,10 @@ class AccountDetailsDataState extends Equatable {
       this.callStatusEntity,
       this.stateCounter = 0,
       this.latitude,
-      this.longitude});
+      this.longitude,
+      this.isPrinterConnected = false,
+      this.legalHistoryDocs = const [],
+      this.docSubType});
 
   final String? callerId;
   final AccountDetailStatus? status;
@@ -94,9 +100,13 @@ class AccountDetailsDataState extends Equatable {
   final String? errorMessage;
   final CallStatusEntity? callStatusEntity;
   final int stateCounter;
+  bool? isPrinterConnected;
 
   final double? latitude;
   final double? longitude;
+
+  final List<Uint8List> legalHistoryDocs;
+  final String? docSubType;
 
   AccountDetailsDataState copyWith(
       {String? callerId,
@@ -115,7 +125,10 @@ class AccountDetailsDataState extends Equatable {
       CallStatusEntity? callStatusEntity,
       int? stateCounter,
       double? latitude,
-      double? longitude}) {
+      double? longitude,
+      bool isPrinterConnected = false,
+      List<Uint8List>? legalHistoryDocs,
+      String? docSubType}) {
     return AccountDetailsDataState(
         callerId: callerId ?? this.callerId,
         status: status ?? this.status,
@@ -134,7 +147,10 @@ class AccountDetailsDataState extends Equatable {
         callStatusEntity: callStatusEntity ?? this.callStatusEntity,
         stateCounter: stateCounter ?? this.stateCounter,
         latitude: latitude ?? this.latitude,
-        longitude: longitude ?? this.longitude);
+        longitude: longitude ?? this.longitude,
+        isPrinterConnected: isPrinterConnected ?? this.isPrinterConnected,
+        legalHistoryDocs: legalHistoryDocs ?? this.legalHistoryDocs,
+        docSubType: docSubType ?? this.docSubType);
   }
 
   @override
@@ -153,6 +169,9 @@ class AccountDetailsDataState extends Equatable {
         callStatusEntity,
         stateCounter,
         latitude,
-        longitude
+        longitude,
+        isPrinterConnected,
+        legalHistoryDocs,
+        docSubType
       ];
 }

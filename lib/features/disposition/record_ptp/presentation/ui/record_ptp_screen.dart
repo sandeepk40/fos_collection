@@ -12,6 +12,7 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_collection/features/disposition/record_ptp/utils/disposition_utils.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 import "../../../../../core/components/search_widget_component.dart";
 import "../../../../../core/constants/app_constants.dart";
@@ -380,7 +381,7 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                           String? hpaNo = state.recordPtpEntity
                               ?.allocatedAccountEntity?.loanAccountNumber;
                           String? buttonTitle =
-                              CommonUtils.getRecordPTPButtonTitle(state
+                              DispositionUtils.getRecordPTPButtonTitle(state
                                       .recordPtpEntity
                                       ?.selectDispositionEntity
                                       ?.name ??

@@ -193,12 +193,12 @@ class AccountsListSearchWidget extends StatelessWidget {
               } else {
                 Navigator.push(context, MaterialPageRoute(builder: (context) {
                   return AccountDetailsScreen(
+                    legalInitiated: listAccounts[index].legalInitiated ?? false,
                     hpaNumber: listAccounts[index].loanAccountNumber,
                     contactNumbers: listAccounts[index].contactNumberList ?? [],
-                    userName: listAccounts[index].isIndividual ?? false
-                        ? listAccounts[index].accountName
-                        : listAccounts[index].entityName,
+                    userName: listAccounts[index].accountName,
                     customerEmail: listAccounts[index].customerEmail ?? "",
+                    contactAddresses: listAccounts[index].addressEntity ?? [],
                   );
                 }));
               }

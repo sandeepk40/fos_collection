@@ -209,6 +209,7 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
         ));
       } else {
         emit(state.copyWith(
+          myCalendarScreenStatus: MyCalendarScreenStatus.none,
           currentCalendarFormat: event.currentCalendarFormat,
           toggleCalendarFormat: event.toggleCalendarFormat,
           calendarNudgeType: CalendarNudgeType.none,
@@ -221,6 +222,7 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
       }
     } else {
       emit(state.copyWith(
+        myCalendarScreenStatus: MyCalendarScreenStatus.none,
         currentCalendarFormat: event.currentCalendarFormat,
         toggleCalendarFormat: event.toggleCalendarFormat,
         calendarNudgeType: CalendarNudgeType.none,

@@ -112,5 +112,6 @@
  "rollRateTitle": "Roll Rate",
  "totalNoOfContracts": "Total no. of contracts",
  "rollRate":"Roll rate",
- "myCalender": "My calender"
+ "myCalender": "My calender",
+ "dayWiseSummary": "Day-wise Summary"
 }

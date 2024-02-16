@@ -768,6 +768,12 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'My calender'**
   String get myCalender;
+
+  /// No description provided for @dayWiseSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Day-wise Summary'**
+  String get dayWiseSummary;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

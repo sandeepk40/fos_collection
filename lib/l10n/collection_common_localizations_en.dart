@@ -342,4 +342,7 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get myCalender => 'My calender';
+
+  @override
+  String get dayWiseSummary => 'Day-wise Summary';
 }

@@ -193,33 +193,50 @@ class _CalendarAccountsListWidgetState extends State<CalendarAccountsListWidget>
                                             CalendarNudgeType.none
                                         ? Constants.kSize48
                                         : 0.0),
-                                child: ListView.builder(
-                                  shrinkWrap: true,
-                                  controller: ScrollController(),
-                                  itemCount: state.activitiesCalendar?.length,
-                                  padding: EdgeInsets.only(
-                                      bottom: Constants.kSize24),
-                                  itemBuilder:
-                                      (BuildContext context, int index) {
-                                    return ActivityCalendarCardWidget(
-                                      index: index,
-                                      onTapCard:
-                                          (activitiesCalendarEntity, index) {
-                                        widget.myCalendarScreenActions
-                                            ?.onChangeCalendarFormat(
-                                                dateSelected: DateTimeHelper
-                                                    .getSelectedCalendarDateFromString(
-                                                        activitiesCalendarEntity
-                                                            .date),
-                                                context: context,
-                                                isToggle: true,
-                                                toggleCalendarformat:
-                                                    CalendarFormat.week);
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Padding(
+                                        padding: EdgeInsets.only(
+                                          left: Constants.kSize20,
+                                          right: Constants.kSize20,
+                                          top: Constants.kSize10,
+                                          bottom: Constants.kSize10,
+                                        ),
+                                        child: Text(
+                                            context.collectionCommonLocalization
+                                                .dayWiseSummary,
+                                            style: AppFonts.georamaMedium14)),
+                                    ListView.builder(
+                                      shrinkWrap: true,
+                                      controller: ScrollController(),
+                                      itemCount:
+                                          state.activitiesCalendar?.length,
+                                      padding: EdgeInsets.only(
+                                          bottom: Constants.kSize24),
+                                      itemBuilder:
+                                          (BuildContext context, int index) {
+                                        return ActivityCalendarCardWidget(
+                                          index: index,
+                                          onTapCard: (activitiesCalendarEntity,
+                                              index) {
+                                            widget.myCalendarScreenActions
+                                                ?.onChangeCalendarFormat(
+                                                    dateSelected: DateTimeHelper
+                                                        .getSelectedCalendarDateFromString(
+                                                            activitiesCalendarEntity
+                                                                .date),
+                                                    context: context,
+                                                    isToggle: true,
+                                                    toggleCalendarformat:
+                                                        CalendarFormat.week);
+                                          },
+                                          activitiesCalendarEntity:
+                                              state.activitiesCalendar![index],
+                                        );
                                       },
-                                      activitiesCalendarEntity:
-                                          state.activitiesCalendar![index],
-                                    );
-                                  },
+                                    ),
+                                  ],
                                 ),
                               ),
                             )

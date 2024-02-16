@@ -82,17 +82,13 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
 
   FutureOr<void> filterListAllocatedAccounts(
       AllocatedAccountDataEntity allocatedAccountDataEntity) {
-    // List<AllocatedAccountEntity> allAllocatedAccounts =
-    //     allocatedAccountDataEntity.allocatedAccounts
-    //         .where((obj) =>
-    //             obj.isPTP == true ||
-    //             obj.isFollowup == true ||
-    //             obj.isCycleDue == true)
-    //         .toList();
-
     List<AllocatedAccountEntity> allAllocatedAccounts =
-        allocatedAccountDataEntity.allocatedAccounts;
-
+        allocatedAccountDataEntity.allocatedAccounts
+            .where((obj) =>
+                obj.isPTP == true ||
+                obj.isFollowup == true ||
+                obj.isCycleDue == true)
+            .toList();
     if (allAllocatedAccounts.isNotEmpty) {
       CalendarNudgeType calendarNudgeType = CalendarNudgeType.none;
       if (allAllocatedAccounts.length >= kMaximumThresHold) {

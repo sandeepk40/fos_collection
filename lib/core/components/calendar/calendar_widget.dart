@@ -18,6 +18,8 @@ class CalendarWidget extends StatefulWidget {
   Color? mediumRiskMarkerColor;
   Color? lowRiskMarkerColor;
   DateTime? selectedDate;
+  DateTime? rangeStartDate;
+  DateTime? rangeEndDate;
 
   CalendarWidget(
       {Key? key,
@@ -29,6 +31,8 @@ class CalendarWidget extends StatefulWidget {
       this.onSingleDaySelection,
       this.mediumRiskMarkerColor,
       this.selectedDate,
+      this.rangeStartDate,
+      this.rangeEndDate,
       this.lowRiskMarkerColor})
       : super(key: key);
 
@@ -159,8 +163,12 @@ class _CalendarWidgetState extends State<CalendarWidget> {
   @override
   Widget build(BuildContext context) {
     if (currentSelectedCalendarFormat != widget.selectedCalendarFormat) {
-      _rangeStart = null;
-      _rangeEnd = null;
+      _rangeStart = widget.selectedCalendarFormat == CalendarFormat.month
+          ? widget.rangeStartDate
+          : null;
+      _rangeEnd = widget.selectedCalendarFormat == CalendarFormat.month
+          ? widget.rangeEndDate
+          : null;
       _selectedDay = widget.selectedCalendarFormat == CalendarFormat.week
           ? widget.selectedDate
           : null;

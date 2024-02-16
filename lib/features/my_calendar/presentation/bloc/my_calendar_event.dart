@@ -24,8 +24,15 @@ class ChangeCalendarFormat extends MyCalendarEvent {
 class ActivitiesCalendarApiEvent extends MyCalendarEvent {
   DateTime? startDate;
   DateTime? endDate;
+  CalendarFormat? currentCalendarFormat;
+  CalendarFormat? toggleCalendarFormat;
 
-  ActivitiesCalendarApiEvent({this.startDate, this.endDate});
+  ActivitiesCalendarApiEvent({
+    this.startDate,
+    this.endDate,
+    this.currentCalendarFormat,
+    this.toggleCalendarFormat,
+  });
 }
 
 class AllocatedAccountsApiEvent extends MyCalendarEvent {

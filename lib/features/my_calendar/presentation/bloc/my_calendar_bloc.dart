@@ -60,6 +60,10 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
     emit(state.copyWith(
       myCalendarScreenStatus: MyCalendarScreenStatus.loading,
       calendarNudgeType: CalendarNudgeType.none,
+      currentCalendarFormat: event.currentCalendarFormat,
+      toggleCalendarFormat: event.toggleCalendarFormat,
+      rangeStartDate: event.startDate,
+      rangeEndDate: event.endDate,
     ));
     final Result<List<ActivitiesCalendarEntity>> result =
         await _myCalendarRepository.fetchCalendarActivities(
@@ -208,29 +212,18 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
           toggleCalendarFormat: event.toggleCalendarFormat,
         ));
       } else {
-        emit(state.copyWith(
-          myCalendarScreenStatus: MyCalendarScreenStatus.none,
+        add(ActivitiesCalendarApiEvent(
+          startDate: DateTime.now(),
+          endDate: DateTime(DateTime.now().year, DateTime.now().month,
+              (DateTime.now().day) + DateTimeHelper.getDaysLeftTillSaturday()),
           currentCalendarFormat: event.currentCalendarFormat,
           toggleCalendarFormat: event.toggleCalendarFormat,
-          calendarNudgeType: CalendarNudgeType.none,
-          allAllocatedAccounts: [],
-          followUpAllocatedAccounts: [],
-          cycleDueAllocatedAccounts: [],
-          ptpAllocatedAccounts: [],
-          activitiesCalendar: [],
         ));
       }
     } else {
       emit(state.copyWith(
-        myCalendarScreenStatus: MyCalendarScreenStatus.none,
         currentCalendarFormat: event.currentCalendarFormat,
         toggleCalendarFormat: event.toggleCalendarFormat,
-        calendarNudgeType: CalendarNudgeType.none,
-        allAllocatedAccounts: [],
-        followUpAllocatedAccounts: [],
-        cycleDueAllocatedAccounts: [],
-        ptpAllocatedAccounts: [],
-        activitiesCalendar: [],
       ));
     }
   }

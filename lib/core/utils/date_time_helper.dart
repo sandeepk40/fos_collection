@@ -16,6 +16,14 @@ class DateTimeHelper {
     return formattedDate;
   }
 
+  static int getDaysLeftTillSaturday() {
+    DateTime now = DateTime.now();
+    int currentWeekDays = now.weekday;
+    int daysUntilSaturday = DateTime.saturday - currentWeekDays;
+    return daysUntilSaturday;
+  }
+
+
   static DateTime getSelectedCalendarDateFromString(String? dateString) {
     if (dateString == null) {
       return DateTime.now();

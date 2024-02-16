@@ -100,6 +100,8 @@ class CalendarView extends StatelessWidget {
                   padding: const EdgeInsets.all(Constants.kSize20),
                   child: CalendarWidget(
                     selectedDate: state.selectedDate,
+                    rangeStartDate: state.rangeStartDate,
+                    rangeEndDate: state.rangeEndDate,
                     onRangeSelection: (startDate, endDate) {
                       calendarScreenActions?.callActivitiesCalendarApiEvent(
                           context,

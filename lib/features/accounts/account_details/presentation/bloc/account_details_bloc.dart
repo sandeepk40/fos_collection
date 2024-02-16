@@ -7,6 +7,7 @@ import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/foundation.dart";
 import "package:fos_mobile_plugin/flutter_bluetooth_vt97_printer_plugin.dart";
+import "package:url_launcher/url_launcher.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
@@ -88,7 +89,7 @@ class AccountDetailsBloc
   AccountDetailsBloc(
       {AccountDetailsRepository? accountDetailsRepo,
       PaymentHistoryRepository? paymentHistoryRepo,
-       UserInfoRepository? userInfoRepo,
+      UserInfoRepository? userInfoRepo,
       ResendReceiptRepository? resendReceiptRepo,
       AllocatedAccountsRepository? allocatedAccountsRepository,
       LatLongRepository? latLongRepo,
@@ -422,7 +423,7 @@ class AccountDetailsBloc
     if (numberOfContactNumber == 0) {
       _handleNoContactNumberError(emit, event.contactActionItemType);
     } else if (numberOfContactNumber == 1 &&
-        filterContactNumberListEntity.first.isContactNumberValid == true) {
+        filterContactNumberListEntity.first.isInvalidContactNumber == false) {
       emit(state.copyWith(
           status: AccountDetailStatus.launchApplicationForContact,
           contactNumberListEntity: filterContactNumberListEntity,

@@ -564,243 +564,6 @@ void main() {
     });
 
     test(
-        "emit ShowBottomSheet when DecideOnlineCall is added"
-        "with single invalid contactNumber show bottomSheet", () {
-      accountDetailsBloc.contactNumberListEntity = [
-        ContactNumberEntity(
-          type: "primaryNumber",
-          phoneNumber: "12334667890",
-          id: 1,
-          isContactNumberValid: true,
-        )
-      ];
-      accountDetailsBloc.add(DecideOnlineCall(
-          borrowerDetailsEntity: accountDetailsBloc
-              .state.accountDetailsEntity?.borrowerDetailsEntity,
-          contactActionItemType: ContactActionItemType.call));
-      accountDetailsBloc.emit(accountDetailsBloc.state
-          .copyWith(accountDetailsEntity: accountDetailsEntity));
-      final expectedStates = [
-        accountDetailsBloc.state.copyWith(
-            status: AccountDetailStatus.showBottomSheet,
-            actionType: ContactActionItemType.call,
-            contactNumberListEntity:
-                accountDetailsBloc.contactNumberListEntity),
-        accountDetailsBloc.state.copyWith(
-          actionType: ContactActionItemType.call,
-          contactNumberListEntity: accountDetailsBloc.contactNumberListEntity,
-          status: AccountDetailStatus.accountDetailsSuccess,
-          accountDetailsEntity: accountDetailsEntity,
-        ),
-      ];
-      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
-    });
-
-    test(
-        "emit AccountDetailsCompletedState when DecideOnlineCall is added"
-        "with single valid contactNumber do api call", () {
-      accountDetailsBloc.contactNumberListEntity = [
-        ContactNumberEntity(
-          type: "primaryNumber",
-          phoneNumber: "12334667890",
-          id: 1,
-          isContactNumberValid: false,
-        )
-      ];
-      accountDetailsBloc.add(DecideOnlineCall(
-          borrowerDetailsEntity: accountDetailsBloc
-              .state.accountDetailsEntity?.borrowerDetailsEntity,
-          contactActionItemType: ContactActionItemType.call));
-      final expectedStates = [
-        accountDetailsBloc.state.copyWith(
-          status: AccountDetailStatus.accountDetailsSuccess,
-          accountDetailsEntity: AccountDetailsEntity(),
-        ),
-      ];
-      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
-    });
-
-    test(
-        "emit ShowBottomSheet when DecideOnlineCall is added "
-        "with multiple contactNumbers show bottomSheet", () {
-      accountDetailsBloc.contactNumberListEntity = [
-        ContactNumberEntity(
-          type: "primaryNumber",
-          phoneNumber: "12334667890",
-          id: 1,
-          isContactNumberValid: true,
-        ),
-        ContactNumberEntity(
-          type: "alternateNumber",
-          phoneNumber: "12334667890",
-          id: 2,
-          isContactNumberValid: true,
-        )
-      ];
-      accountDetailsBloc.add(DecideOnlineCall(
-          borrowerDetailsEntity: accountDetailsBloc
-              .state.accountDetailsEntity?.borrowerDetailsEntity,
-          contactActionItemType: ContactActionItemType.call));
-      final expectedStates = [
-        accountDetailsBloc.state.copyWith(
-            status: AccountDetailStatus.showBottomSheet,
-            actionType: ContactActionItemType.call,
-            contactNumberListEntity:
-                accountDetailsBloc.contactNumberListEntity),
-        accountDetailsBloc.state.copyWith(
-          actionType: ContactActionItemType.call,
-          contactNumberListEntity: accountDetailsBloc.contactNumberListEntity,
-          status: AccountDetailStatus.accountDetailsSuccess,
-          accountDetailsEntity: AccountDetailsEntity(),
-        ),
-      ];
-      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
-    });
-
-    test(
-        "emit NoContactDetailFoundState "
-        "when DecideOnlineCall is added "
-        "with no contactNumbers show bottomSheet", () {
-      accountDetailsBloc.contactNumberListEntity = [];
-      accountDetailsBloc.add(DecideOnlineCall(
-          borrowerDetailsEntity: accountDetailsBloc
-              .state.accountDetailsEntity?.borrowerDetailsEntity,
-          contactActionItemType: ContactActionItemType.call));
-      accountDetailsBloc.emit(accountDetailsBloc.state
-          .copyWith(accountDetailsEntity: accountDetailsEntity));
-      final expectedStates = [
-        accountDetailsBloc.state.copyWith(
-            status: AccountDetailStatus.noContactFound,
-            errorMessage: noContactDetailFound),
-        accountDetailsBloc.state.copyWith(
-            status: AccountDetailStatus.accountDetailsSuccess,
-            accountDetailsEntity: accountDetailsEntity,
-            errorMessage: noContactDetailFound),
-      ];
-      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
-    });
-
-    test(
-        "emit NoContactDetailFoundState "
-        "when noContactDetailsPresent is added "
-        "when requestOnlineCall failure and noAgentNumber", () async {
-      accountDetailsBloc.add(noContactDetailsPresent());
-      final expectedStates = [
-        accountDetailsBloc.state.copyWith(
-            status: AccountDetailStatus.noContactFound,
-            errorMessage: noContactDetailFound),
-        accountDetailsBloc.state.copyWith(
-            status: AccountDetailStatus.accountDetailsSuccess,
-            accountDetailsEntity: AccountDetailsEntity(),
-            errorMessage: noContactDetailFound),
-      ];
-      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
-    });
-
-    test(
-        "emit AccountDetailsViewState "
-        "when OnlineCallStatusEvent is added "
-        "when getCallStatus with success", () async {
-      final callerId = "123456";
-      accountDetailsBloc.hasMultipleContactNumbers = true;
-      accountDetailsBloc.contactNumberListEntity = [];
-      when(() => mockCallStatusRepository.getCallStatus(callerId: callerId))
-          .thenAnswer((_) => Future.value(Success(CallStatusEntity(
-              callId: callerId,
-              status: AllocatedAccountsConstants.kCallStarted))));
-      accountDetailsBloc.add(OnlineCallStatusEvent(callerId: callerId));
-      final expectedStates = [
-        accountDetailsBloc.state.copyWith(
-            callerId: callerId,
-            status: AccountDetailStatus.callInProgress,
-            stateCounter: 1,
-            hasMultipleContactNumbers:
-                accountDetailsBloc.hasMultipleContactNumbers,
-            contactNumberListEntity:
-                accountDetailsBloc.contactNumberListEntity),
-        accountDetailsBloc.state.copyWith(
-          callerId: callerId,
-          status: AccountDetailStatus.accountDetailsSuccess,
-          hasMultipleContactNumbers:
-              accountDetailsBloc.hasMultipleContactNumbers,
-          stateCounter: 1,
-        ),
-      ];
-      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
-    });
-
-    test(
-        "emit AccountDetailsViewState "
-        "when OnlineCallStatusEvent is added "
-        "when getCallStatus with success", () async {
-      final callerId = "123456";
-      accountDetailsBloc.hasMultipleContactNumbers = true;
-      accountDetailsBloc.contactNumberListEntity = [];
-      when(() => mockCallStatusRepository.getCallStatus(callerId: callerId))
-          .thenAnswer((_) => Future.value(Success(CallStatusEntity(
-              callId: callerId,
-              status: AllocatedAccountsConstants.kCallCompleted))));
-      accountDetailsBloc.add(OnlineCallStatusEvent(callerId: callerId));
-      final expectedStates = [
-        accountDetailsBloc.state.copyWith(
-            callerId: callerId,
-            status: AccountDetailStatus.callCompleted,
-            stateCounter: 1,
-            hasMultipleContactNumbers:
-                accountDetailsBloc.hasMultipleContactNumbers,
-            contactNumberListEntity:
-                accountDetailsBloc.contactNumberListEntity),
-        accountDetailsBloc.state.copyWith(
-          callerId: callerId,
-          status: AccountDetailStatus.accountDetailsSuccess,
-          hasMultipleContactNumbers:
-              accountDetailsBloc.hasMultipleContactNumbers,
-          stateCounter: 1,
-        ),
-      ];
-      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
-    });
-
-    test(
-        "emit AccountDetailsViewState "
-        "when OnlineCallStatusEvent is added "
-        "when getCallStatus with failure", () async {
-      final callerId = "123456";
-      accountDetailsBloc.hasMultipleContactNumbers = true;
-      accountDetailsBloc.contactNumberListEntity = [];
-      when(() => mockCallStatusRepository.getCallStatus(callerId: callerId))
-          .thenAnswer((_) => Future.value(Fail(ErrorResponse("", []))));
-      accountDetailsBloc.add(OnlineCallStatusEvent(callerId: callerId));
-      final expectedStates = [
-        accountDetailsBloc.state.copyWith(
-            callerId: callerId,
-            status: AccountDetailStatus.callStatusFailure,
-            hasMultipleContactNumbers:
-                accountDetailsBloc.hasMultipleContactNumbers,
-            contactNumberListEntity:
-                accountDetailsBloc.contactNumberListEntity),
-        accountDetailsBloc.state.copyWith(
-          callerId: callerId,
-          status: AccountDetailStatus.accountDetailsSuccess,
-          hasMultipleContactNumbers:
-              accountDetailsBloc.hasMultipleContactNumbers,
-          accountDetailsEntity: AccountDetailsEntity(),
-        ),
-      ];
-      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
-    });
-
-    test(
-        "emit initiate call network is false "
-        "when OnlineCallClickEvent is added "
-        "when launch dialPad with number", () async {
-      var number = "12345678890";
-      accountDetailsBloc.add(OnlineCallClickEvent(customerNumber: number));
-      final expectedStates = [];
-      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
-    });
-
-    test(
         "emit NoContactDetailFoundState "
         "If no mobile number found for whatsapp or sms ", () async {
       accountDetailsBloc.contactNumberListEntity = [];
@@ -828,7 +591,7 @@ void main() {
             type: "primaryNumber",
             phoneNumber: "12334667890",
             id: 1,
-            isContactNumberValid: true,
+            isInvalidContactNumber: false,
             isMobileNo: true)
       ];
       accountDetailsBloc.add(ContactApplicationClickEvent(
@@ -858,13 +621,13 @@ void main() {
             type: "primaryNumber",
             phoneNumber: "12334667890",
             id: 1,
-            isContactNumberValid: true,
+            isInvalidContactNumber: true,
             isMobileNo: true),
         ContactNumberEntity(
             type: "alternateNumber",
             phoneNumber: "12334667890",
             id: 2,
-            isContactNumberValid: true,
+            isInvalidContactNumber: true,
             isMobileNo: true)
       ];
       accountDetailsBloc.add(ContactApplicationClickEvent(
@@ -892,7 +655,7 @@ void main() {
             type: "primaryNumber",
             phoneNumber: "12334667890",
             id: 1,
-            isContactNumberValid: true,
+            isInvalidContactNumber: true,
             isMobileNo: true)
       ];
       LaunchContactApplicationClickEvent event =

@@ -20,8 +20,8 @@ class AllocatedAccountOfflineEntityMapper {
       DateTime? bdDate = parseDateFromString(e.badDebtDate ?? "");
       DateTime? dueDate = parseDateFromString(e.dueDate ?? "");
       DateTime? lastEMIDate = parseDateFromString(e.lastEMIDate ?? "");
-      DateTime? ptpDate = parseDate(e.lastEMIDate ?? "");
-      DateTime? followUpDate = parseDate(e.lastEMIDate ?? "");
+      DateTime? ptpDate = parseDate(e.ptpDate ?? "");
+      DateTime? followUpDate = parseDate(e.followupDate ?? "");
       // DateTime? allocationDate = parseDateFromString(e.allocationDate);
       // DateTime? lastRecieptDate = parseDateFromString(e.lastRecieptDate);
       // DateTime? ccReferredDate = parseDateFromString(e.ccReferredDate);

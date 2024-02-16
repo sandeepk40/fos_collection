@@ -20,6 +20,7 @@ import "../../account/domain/repositories/call_status_repository.dart";
 import "../../account/domain/repositories/online_call_repository.dart";
 
 part "cloud_telephony_event.dart";
+
 part "cloud_telephony_state.dart";
 
 class CloudTelephonyBloc

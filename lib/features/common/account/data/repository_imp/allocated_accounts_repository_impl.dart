@@ -50,11 +50,12 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                 AllocatedAccountsConstants.kPageSize,
             query,
             searchText: accountListingReqModel?.searchText,
-            calendarDate: accountListingReqModel?.calendarDate ?? ""
-        );
+            calendarDate: accountListingReqModel?.calendarDate);
 
     List<AllocatedAccountEntity> accountListEntity =
-        mapAccountListingOfflineEntity(accountList);
+        mapAccountListingOfflineEntity(
+            accountListing: accountList,
+            calendarDate: accountListingReqModel?.calendarDate);
     return AllocatedAccountDataEntity(accountListEntity, accountList.length);
   }
 
@@ -117,12 +118,13 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
         .fetchAccountListing(1, AllocatedAccountsConstants.kPageSize, {},
             searchText: hpaNumber);
     List<AllocatedAccountEntity> accountListEntity =
-        mapAccountListingOfflineEntity(account);
+        mapAccountListingOfflineEntity(accountListing: account);
     return accountListEntity.isNotEmpty ? accountListEntity.first : null;
   }
 
   List<AllocatedAccountEntity> mapAccountListingOfflineEntity(
-      List<AllocatedAccountDB> accountListing) {
+      {required List<AllocatedAccountDB> accountListing,
+      String? calendarDate}) {
     return accountListing
         .map(
           (account) => AllocatedAccountEntity(
@@ -135,7 +137,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             riskType: CommonUtils.getRiskType(account.riskRating ?? ""),
             dDate: account.dDate != null
                 ? DateFormat(DateTimeHelper.dateFormat_ddMMMyyyy)
-                    .format(account.dDate!)
+                    .format(account.dDate!.toLocal())
                 : "",
             ccReferred: account.ccReferred ?? false,
             openingDPD: account.openingDpd.toString(),
@@ -170,11 +172,35 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             superVisorVisitStatus: account.superVisorVisitStatus,
             loanAccountBranchCode: account.loanAccountBranchCode,
             allocatedUser: true,
-            isFollowup: account.isFollowup,
+            isFollowup: (calendarDate != null && calendarDate.isNotEmpty)
+                ? account.followupDate != null
+                    ? account.followupDate?.toLocal() ==
+                            DateTimeHelper.getCalendarDateFromString(
+                                calendarDate)
+                        ? true
+                        : false
+                    : false
+                : false,
             ptpDate: account.ptpDate,
             followupDate: account.followupDate,
-            isCycleDue: account.isCycleDue,
-            isPTP: account.isPTP,
+            isCycleDue: (calendarDate != null && calendarDate.isNotEmpty)
+                ? account.dDate != null
+                    ? account.dDate?.toLocal() ==
+                            DateTimeHelper.getCalendarDateFromString(
+                                calendarDate)
+                        ? true
+                        : false
+                    : false
+                : false,
+            isPTP: (calendarDate != null && calendarDate.isNotEmpty)
+                ? account.ptpDate != null
+                    ? account.ptpDate?.toLocal() ==
+                            DateTimeHelper.getCalendarDateFromString(
+                                calendarDate)
+                        ? true
+                        : false
+                    : false
+                : false,
             contactNumberList: account.contactNumberDBList
                 .map(
                   (e) => ContactNumberEntity(

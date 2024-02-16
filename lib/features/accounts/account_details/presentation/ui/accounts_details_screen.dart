@@ -303,6 +303,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                   listeners: [
                     BlocListener<AccountDetailsBloc, AccountDetailsDataState>(
                         listener: (context, state) {
+                      var msg = "";
                       if (state.status ==
                           AccountDetailStatus.resendReceiptLoading) {
                         _showCallInProgress(
@@ -323,12 +324,12 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       } else if (state.status ==
                           AccountDetailStatus.printReceiptSuccess) {
                         Navigator.pop(context);
-                      }  else if (state.status ==
+                      } else if (state.status ==
                           AccountDetailStatus.launchApplicationForContact) {
                         context.read<AccountDetailsBloc>().add(
                             LaunchContactApplicationClickEvent(
                                 contactNumberEntity:
-                                state.contactNumberListEntity.first,
+                                    state.contactNumberListEntity.first,
                                 contactActionItemType: state.actionType));
                       } else if (state.status ==
                           AccountDetailStatus.noMobileNumberFound) {
@@ -346,8 +347,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                         Navigator.pop(context);
                         openMap(context, state.latitude ?? 0.0,
                             state.longitude ?? 0.0);
-                      }
-                      else if (state.status ==
+                      } else if (state.status ==
                           AccountDetailStatus.latLongFailure) {
                         Navigator.pop(context);
                         addressListBottomSheetScaffoldKey.currentState?.context
@@ -364,8 +364,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                     .legalHistoryLabelText,
                           );
                         }));
-                      }
-                      else if (state.status ==
+                      } else if (state.status ==
                           AccountDetailStatus.legalHistoryFailure) {
                         msg = state.errorMessage ?? "";
                         Navigator.pop(context);
@@ -480,125 +479,127 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                   switch (actionType) {
                                     case ContactActionItemType.call:
                                       break;
-                                    }
-                                  case ContactActionItemType.whatsApp:
-                                    {
-                                      context.read<AccountDetailsBloc>().add(
-                                          ContactApplicationClickEvent(
-                                              contactList:
-                                                  widget.listContactNumber,
-                                              contactActionItemType:
-                                                  actionType));
-                                    }
-                                    break;
-                                  case ContactActionItemType.sms:
-                                    {
-                                      context.read<AccountDetailsBloc>().add(
-                                          ContactApplicationClickEvent(
-                                              contactList:
-                                                  widget.listContactNumber,
-                                              contactActionItemType:
-                                                  actionType));
-                                    }
+                                    case ContactActionItemType.whatsApp:
+                                      {
+                                        context.read<AccountDetailsBloc>().add(
+                                            ContactApplicationClickEvent(
+                                                contactList:
+                                                    widget.listContactNumber,
+                                                contactActionItemType:
+                                                    actionType));
+                                      }
+                                      break;
+                                    case ContactActionItemType.sms:
+                                      {
+                                        context.read<AccountDetailsBloc>().add(
+                                            ContactApplicationClickEvent(
+                                                contactList:
+                                                    widget.listContactNumber,
+                                                contactActionItemType:
+                                                    actionType));
+                                      }
 
-                                    break;
-                                  case ContactActionItemType.location:
-                                    performActionOnClick(
-                                        actionType, context, widget.hpaNumber,
-                                        contactAddressListEntity: state
-                                            .accountDetailsEntity
-                                            ?.borrowerDetailsEntity
-                                            ?.contactAddress,
-                                        isOffline: state
-                                            .accountDetailsEntity?.isOffline);
-                                    break;
-                                  case ContactActionItemType.viewStatCard:
-                                    // TODO: Handle this case.
-                                    break;
-                                  case ContactActionItemType.recordPTPMOM:
-                                    performActionOnClick(
-                                        actionType, context, widget.hpaNumber);
-                                    break;
-                                  case ContactActionItemType.collectPayment:
-                                    performActionOnClick(
-                                        actionType, context, widget.hpaNumber);
-                                    break;
-                                  case ContactActionItemType.paymentLink:
-                                    performActionOnClick(
-                                        actionType, context, widget.hpaNumber);
-                                    break;
-                                  default:
-                                    break;
-                                }
-                              },
-                            ),
-                            const SizedBox(
-                              height: Constants.kPadding24,
-                            ),
-                            AccountDetailsAccordionsWidget(
-                              entity: state.accountDetailsEntity!,
-                              printData: (itemEntity, historyEntity) async {
-                                if (deviceList.isNotEmpty) {
-                                  if (deviceList.length == 1) {
-                                    BlocProvider.of<AccountDetailsBloc>(context)
-                                        .add(PrintDataEvent(
-                                            printerName: deviceList.first.name,
-                                            printerId:
-                                                deviceList.first.id.toString(),
-                                            historyEntity: historyEntity,
-                                            itemEntity: itemEntity));
-                                  } else {
-                                    //open bottom sheet
-                                    showModalBottomSheet<String>(
-                                      context: context,
-                                      builder: (BuildContext context) {
-                                        return DeviceListWidget(
-                                          deviceList: deviceList,
-                                          onDeviceSelected:
-                                              (name, id, context) {
-                                            Navigator.of(context).pop(name);
-                                          },
-                                        );
-                                      },
-                                    ).then((value) async {
-                                      debugPrint(value);
-                                      if (value != null) {
-                                        BlocProvider.of<AccountDetailsBloc>(
-                                                context)
-                                            .add(PrintDataEvent(
-                                                printerName: deviceList
-                                                    .firstWhere((element) =>
-                                                        element.name
-                                                            .contains(value))
-                                                    .name,
-                                                printerId: deviceList
-                                                    .firstWhere((element) =>
-                                                        element.name
-                                                            .contains(value))
-                                                    .id
-                                                    .toString(),
-                                                historyEntity: historyEntity,
-                                                itemEntity: itemEntity));
-                                      } else {}
-                                    });
+                                      break;
+                                    case ContactActionItemType.location:
+                                      performActionOnClick(
+                                          actionType, context, widget.hpaNumber,
+                                          contactAddressListEntity: state
+                                              .accountDetailsEntity
+                                              ?.borrowerDetailsEntity
+                                              ?.contactAddress,
+                                          isOffline: state
+                                              .accountDetailsEntity?.isOffline);
+                                      break;
+                                    case ContactActionItemType.viewStatCard:
+                                      // TODO: Handle this case.
+                                      break;
+                                    case ContactActionItemType.recordPTPMOM:
+                                      performActionOnClick(actionType, context,
+                                          widget.hpaNumber);
+                                      break;
+                                    case ContactActionItemType.collectPayment:
+                                      performActionOnClick(actionType, context,
+                                          widget.hpaNumber);
+                                      break;
+                                    case ContactActionItemType.paymentLink:
+                                      performActionOnClick(actionType, context,
+                                          widget.hpaNumber);
+                                      break;
+                                    default:
+                                      break;
                                   }
-                                } else {
-                                  var snackBar = SnackBar(
-                                      content: Text(" Printer not paired"));
-                                  ScaffoldMessenger.of(context)
-                                      .showSnackBar(snackBar);
-                                }
-                              },
-                            ),
-                            const SizedBox(
-                              height: Constants.kSize48,
-                            ),
-                          ],
-                        ),
-                      );
-                    }
-                    return SizedBox();
-                  },
+                                },
+                              ),
+                              const SizedBox(
+                                height: Constants.kPadding24,
+                              ),
+                              AccountDetailsAccordionsWidget(
+                                entity: state.accountDetailsEntity!,
+                                printData: (itemEntity, historyEntity) async {
+                                  if (deviceList.isNotEmpty) {
+                                    if (deviceList.length == 1) {
+                                      BlocProvider.of<AccountDetailsBloc>(
+                                              context)
+                                          .add(PrintDataEvent(
+                                              printerName:
+                                                  deviceList.first.name,
+                                              printerId: deviceList.first.id
+                                                  .toString(),
+                                              historyEntity: historyEntity,
+                                              itemEntity: itemEntity));
+                                    } else {
+                                      //open bottom sheet
+                                      showModalBottomSheet<String>(
+                                        context: context,
+                                        builder: (BuildContext context) {
+                                          return DeviceListWidget(
+                                            deviceList: deviceList,
+                                            onDeviceSelected:
+                                                (name, id, context) {
+                                              Navigator.of(context).pop(name);
+                                            },
+                                          );
+                                        },
+                                      ).then((value) async {
+                                        debugPrint(value);
+                                        if (value != null) {
+                                          BlocProvider.of<AccountDetailsBloc>(
+                                                  context)
+                                              .add(PrintDataEvent(
+                                                  printerName: deviceList
+                                                      .firstWhere((element) =>
+                                                          element.name
+                                                              .contains(value))
+                                                      .name,
+                                                  printerId: deviceList
+                                                      .firstWhere((element) =>
+                                                          element.name
+                                                              .contains(value))
+                                                      .id
+                                                      .toString(),
+                                                  historyEntity: historyEntity,
+                                                  itemEntity: itemEntity));
+                                        } else {}
+                                      });
+                                    }
+                                  } else {
+                                    var snackBar = SnackBar(
+                                        content: Text(" Printer not paired"));
+                                    ScaffoldMessenger.of(context)
+                                        .showSnackBar(snackBar);
+                                  }
+                                },
+                              ),
+                              const SizedBox(
+                                height: Constants.kSize48,
+                              ),
+                            ],
+                          ),
+                        );
+                      }
+                      return SizedBox();
+                    },
+                  ),
                 ),
               ],
             ),
@@ -640,6 +641,111 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     }
   }
 
+  void _showAddressListBottomSheet(BuildContext buildContext,
+      List<ContactAddressEntity>? contactAddressListEntity, bool? isOffline) {
+    List<ContactAddressEntity> addressList = [];
+    if (isOffline ?? false) {
+      addressList = widget.contactAddresses
+          .map((e) => ContactAddressEntity(
+              type: e.primaryBorrowerAddressType,
+              addressLine1: e.addressLine1,
+              addressLine2: e.addressLine2,
+              city: e.city,
+              state: e.state,
+              isAddressValid: e.isAddressValid))
+          .toList();
+    } else {
+      addressList = contactAddressListEntity ?? [];
+    }
+
+    showModalBottomSheet(
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(15), topRight: Radius.circular(15)),
+      ),
+      context: buildContext,
+      builder: (context) {
+        return AddressListBottomSheet(
+          isEnable: !(isOffline ?? false),
+          contactAddressListEntity: addressList,
+          onNavigateButtonTap: (selectedAddress) {
+            if (selectedAddress?.isNotEmpty ?? false) {
+              buildContext
+                  .read<AccountDetailsBloc>()
+                  .add(GetLatLongEvent(address: selectedAddress ?? ""));
+            }
+          },
+        );
+      },
+    );
+  }
+
+  Future<void> openMap(BuildContext context, double lat, double lng) async {
+    String url = "";
+    String urlAppleMaps = "";
+    if (Platform.isAndroid) {
+      url = "$kAndroidGoogleMapsUrl$lat,$lng";
+      if (await canLaunchUrl(Uri.parse(url))) {
+        await launchUrl(Uri.parse(url));
+      } else {
+        await launchUrl(Uri.parse(kGoogleMapsPlayStoreUrl));
+      }
+    } else {
+      urlAppleMaps = "$kAppleMapsUrl$lat,$lng";
+      url = "$kAppleGooleMapsUrl$lat,$lng";
+      if (await canLaunchUrl(Uri.parse(url))) {
+        await launchUrl(Uri.parse(url));
+      } else if (await canLaunchUrl(Uri.parse(urlAppleMaps))) {
+        await launchUrl(Uri.parse(urlAppleMaps));
+      } else {
+        await launchUrl(Uri.parse(kAppleGoolgeMapsAppStoreUrl));
+      }
+    }
+  }
+
+  void noContactNumberBottomSheet(
+      BuildContext buildContext, ContactActionItemType? contactActionItemType) {
+    showModalBottomSheet<void>(
+      isDismissible: false,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(Constants.kSize12),
+        ),
+      ),
+      context: context,
+      builder: (BuildContext context) {
+        return NoContactBottomsheet(
+            contactActionItemType:
+                contactActionItemType ?? ContactActionItemType.whatsApp);
+      },
+    );
+  }
+
+  void listOfContactNumberBottomSheet(
+      BuildContext buildContext,
+      List<ContactNumberEntity>? contactNumberListEntity,
+      ContactActionItemType? contactActionItemType) {
+    showModalBottomSheet(
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(15), topRight: Radius.circular(15)),
+      ),
+      context: buildContext,
+      builder: (context) {
+        return ContactNumberListWidget(
+            contactActionItemType: contactActionItemType,
+            listContactEntity: contactNumberListEntity,
+            onTapContactItem: (contactNumberEntity, index) {
+              buildContext.read<AccountDetailsBloc>().add(
+                  LaunchContactApplicationClickEvent(
+                      contactNumberEntity: contactNumberEntity,
+                      contactActionItemType: contactActionItemType));
+            });
+      },
+    );
+  }
+
   Future<dynamic>? performActionOnClick(ContactActionItemType? actionItemType,
       BuildContext buildContext, String? hpaNumber,
       {List<ContactNumberEntity>? listContactNumberEntity,
@@ -655,7 +761,6 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
             buildContext, listContactNumberEntity, actionItemType);
         break;
       case ContactActionItemType.call:
-        _showContactListBottomSheet(buildContext, listContactNumberEntity);
         break;
       case ContactActionItemType.location:
         _showAddressListBottomSheet(

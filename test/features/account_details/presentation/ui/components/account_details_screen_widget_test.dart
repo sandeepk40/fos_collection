@@ -1,10 +1,10 @@
+import "package:database/user/user_account_database_connector.dart";
+import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
-import "package:database/collection/user/user_info_data_db_source_impl.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
-import "package:fos_collection/core/utils/timer_service.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/accounts/account_details/data/repository_imp/account_details_repository_impl.dart";
 import "package:fos_collection/features/accounts/account_details/data/repository_imp/payment_history_repository_impl.dart";
@@ -15,8 +15,6 @@ import "package:fos_collection/features/accounts/account_details/presentation/ui
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/borrower_coborrower_widget.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/customer_details_widget.dart";
 import "package:fos_collection/features/common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
-import "package:fos_collection/features/common/account/data/datasource/remote/call_status_api.dart";
-import "package:fos_collection/features/common/account/data/datasource/remote/online_call_api.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
 import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
@@ -38,7 +36,7 @@ class MockNetworkConnectivityInfo extends Mock
 }
 
 class MockUserInfoDataDBSourceImpl extends Mock
-    implements UserInfoDataDBSourceImpl {}
+    implements UserAccountDatabaseConnectorImpl {}
 
 class MockUserInfoRepository extends Mock implements UserInfoRepository {}
 
@@ -60,7 +58,7 @@ void main() async {
   late AllocatedAccountsDbDataSource allocatedAccountsDbDataSource;
   late MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource;
   late MockResendReceiptRepository mockResendReceiptRepository;
-  late UserInfoDataDBSource userInfoDataDBSource;
+  late UserAccountDatabaseConnector userInfoDataDBSource;
 
   final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
       onlineCallRepo: OnlineCallRepositoryImpl(

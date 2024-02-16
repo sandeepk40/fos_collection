@@ -365,6 +365,9 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       contractStatus: accountDetailsEntity.loanDetailsEntity?.contractStatus,
       repoStatus: accountDetailsEntity.loanDetailsEntity?.repoStatus,
       totalOverdue: accountDetailsEntity.loanDetailsEntity?.totalOverdue,
+      amount:
+          accountDetailsEntity.loanDetailsEntity?.overdueDemand.toString() ??
+              "",
       aic: accountDetailsEntity.loanDetailsEntity?.aic,
       legalCharges: accountDetailsEntity.loanDetailsEntity?.legalCharges,
       cashHandlingCharges:

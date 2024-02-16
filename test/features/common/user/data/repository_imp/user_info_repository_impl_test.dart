@@ -1,4 +1,3 @@
-import "package:database/collection/user/user_info_data_db_source_impl.dart";
 import "package:database/user/user_account_database_connector.dart";
 import "package:dio/dio.dart";
 import "package:flutter_test/flutter_test.dart";

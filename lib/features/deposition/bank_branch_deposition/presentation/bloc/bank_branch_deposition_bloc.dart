@@ -2,11 +2,11 @@ import "dart:async";
 import "package:bloc/bloc.dart";
 import "package:connectivity_plus/connectivity_plus.dart";
 import "package:database/collection/user/user_info_data_db_source_impl.dart";
-import "package:database/master/tables/bank_master.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:image_picker/image_picker.dart";
+import "package:network/networkmanager/dio_network_manager.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/constants/app_constants.dart";
@@ -24,6 +24,7 @@ import "../../data/model/bank_branch_deposition_response_model.dart";
 import "../../data/repository_imp/bank_branch_deposition_repository_impl.dart";
 import "../../domain/entities/bank_branch_deposition_entity.dart";
 import "../../domain/entities/mapped_bank_detail_entity.dart";
+import "../../domain/entities/mmfsl_branch_detail_entity.dart";
 import "../../domain/repositories/bank_branch_deposition_repository.dart";
 
 part "bank_branch_deposition_event.dart";
@@ -36,6 +37,7 @@ class BankBranchDepositionBloc
   late UnDepositedPaymentsRepository unDepositedPaymentsRepository;
   late UserInfoRepository userInfoRepository;
   late SystemStatusManager systemStatusManager;
+  late List<MMFSLBranchDetailEntity> listMMFSLBranchDetailEntity = [];
 
   BankBranchDepositionBloc(
       {BankBranchDepositionRepository? bankBranchDepositionRepository,
@@ -46,8 +48,13 @@ class BankBranchDepositionBloc
     this.bankBranchDepositionRepository = bankBranchDepositionRepository ??
         BankBranchDepositionRepositoryImpl(
           networkInfo: NetworkConnectivityInfo(),
-          bankBranchDepositionApi:
-              BankBranchDepositionApi(CollectionNetworkClient().dio),
+          bankBranchDepositionApi: BankBranchDepositionApi(
+            // DioHelper.getDioClientMockoon(),
+            CollectionNetworkClient().dio,
+          ),
+          bankBranchDepositionBusinessApi: BankBranchDepositionApi(
+            DioClient().dio,
+          ),
         );
     this.unDepositedPaymentsRepository = unDepositedPaymentsRepository ??
         UnDepositedPaymentsRepositoryImpl(
@@ -87,6 +94,7 @@ class BankBranchDepositionBloc
     on<SelectBankBranchAndCodeEvent>(_selectBankBranchAndCode);
     on<SubmitBankBranchDepositionEvent>(_onCheckAllDeniedRestriction);
     on<GetBankListMappedToUserEvent>(_getBankListMappedToUser);
+    on<GetMMFSLBranchesEvent>(_getMMFSLBranches);
     on<ClearBankBranchAndCodeEvent>(_clearBankBranchAndCode);
     on<SelectBankAccountEvent>(_selectBankAccount);
     on<GetLocationDetailsEvent>(_getLocationDetails);
@@ -114,9 +122,18 @@ class BankBranchDepositionBloc
     if (event.placeOfDepositType == PlaceOfDepositType.bank) {
       bankBranchDepositionEntity.bankBranch = null;
       bankBranchDepositionEntity.bankBranchCode = null;
+      if (bankBranchDepositionEntity.listBankDetails == null ||
+          (bankBranchDepositionEntity.listBankDetails?.isEmpty ?? false)) {
+        add(GetBankListMappedToUserEvent());
+      }
     } else if (event.placeOfDepositType == PlaceOfDepositType.mmfslBranch) {
       bankBranchDepositionEntity.selectedBankDetail = null;
       bankBranchDepositionEntity.selectedAcknowledgmentSlipImage = null;
+      if (bankBranchDepositionEntity.listMMFSLBranchDetailEntity == null ||
+          (bankBranchDepositionEntity.listMMFSLBranchDetailEntity?.isEmpty ??
+              false)) {
+        add(GetMMFSLBranchesEvent());
+      }
     }
     emit(state.copyWith(
       key: UniqueKey(),
@@ -145,12 +162,17 @@ class BankBranchDepositionBloc
 
   FutureOr<void> _searchBankBranchAndCode(SearchBankBranchAndCode event,
       Emitter<BankBranchDepositionState> emit) async {
-    final List<BankMasterDB> listBankBranchAndCode =
-        bankBranchDepositionRepository
-            .getBankBranchAndCodeListInMasterDb(event.searchString);
-    bankBranchDepositionEntity.listBankMasterDB = listBankBranchAndCode;
-    bankBranchDepositionEntity.listBankBranchAndCode = listBankBranchAndCode
-        .map((e) => "${e.bankBranch ?? ""} - ${e.bankBranchCode ?? ""}")
+    final searchStr = event.searchString.toLowerCase();
+    final List<MMFSLBranchDetailEntity> searchedMMFSLBranches =
+        listMMFSLBranchDetailEntity
+            .where((e) =>
+                e.name!.toLowerCase().contains(searchStr) ||
+                e.code!.toLowerCase().contains(searchStr))
+            .toList();
+    bankBranchDepositionEntity.listMMFSLBranchDetailEntity =
+        searchedMMFSLBranches;
+    bankBranchDepositionEntity.listBankBranchAndCode = searchedMMFSLBranches
+        .map((e) => "${e.name ?? ""} - ${e.code ?? ""}")
         .toList();
     emit(state.copyWith(
       key: UniqueKey(),
@@ -179,8 +201,10 @@ class BankBranchDepositionBloc
       bankBranchDepositionEntity.placeOfDepositType =
           PlaceOfDepositType.mmfslBranch;
     } else {
-      add(GetBankListMappedToUserEvent());
+      // add(GetBankListMappedToUserEvent());
     }
+
+    // add(GetMMFSLBranchesEvent());
 
     final UserInfoEntity userInfoEntity =
         await userInfoRepository.getUserInfo();
@@ -216,13 +240,14 @@ class BankBranchDepositionBloc
 
   FutureOr<void> _selectBankBranchAndCode(SelectBankBranchAndCodeEvent event,
       Emitter<BankBranchDepositionState> emit) {
-    if (bankBranchDepositionEntity.listBankMasterDB?.isEmpty ?? true) {
+    if (bankBranchDepositionEntity.listMMFSLBranchDetailEntity?.isEmpty ??
+        true) {
       return false;
     }
-    final bankMasterDB =
-        bankBranchDepositionEntity.listBankMasterDB![event.index ?? 0];
-    bankBranchDepositionEntity.bankBranch = bankMasterDB.bankBranch;
-    bankBranchDepositionEntity.bankBranchCode = bankMasterDB.bankBranchCode;
+    final mmfslBranchDetailEntity = bankBranchDepositionEntity
+        .listMMFSLBranchDetailEntity![event.index ?? 0];
+    bankBranchDepositionEntity.bankBranch = mmfslBranchDetailEntity.name;
+    bankBranchDepositionEntity.bankBranchCode = mmfslBranchDetailEntity.code;
     emit(state.copyWith(
         key: UniqueKey(),
         isSubmitEnable: _validateData(),
@@ -293,8 +318,37 @@ class BankBranchDepositionBloc
     if (result is Success<List<MappedBankDetailEntity>>) {
       bankBranchDepositionEntity.listBankDetails = result.data;
       emit(state.copyWith(
-          key: UniqueKey(),
-          depositionState: BankBranchDepositionStateStatus.loaded));
+        key: UniqueKey(),
+        depositionState: BankBranchDepositionStateStatus.loaded,
+        bankBranchDepositionEntity: bankBranchDepositionEntity,
+      ));
+    } else if (result is Fail) {
+      emit(
+        state.copyWith(
+            key: UniqueKey(),
+            depositionState: BankBranchDepositionStateStatus.failure,
+            errorMessage: (result as Fail).errorMessage),
+      );
+    }
+  }
+
+  FutureOr<void> _getMMFSLBranches(GetMMFSLBranchesEvent event,
+      Emitter<BankBranchDepositionState> emit) async {
+    emit(state.copyWith(
+        depositionState: BankBranchDepositionStateStatus.loading));
+
+    Result<List<MMFSLBranchDetailEntity>> result =
+        await bankBranchDepositionRepository.getMMFSLBranches();
+
+    if (result is Success<List<MMFSLBranchDetailEntity>>) {
+      listMMFSLBranchDetailEntity = result.data;
+      bankBranchDepositionEntity.listMMFSLBranchDetailEntity = result.data;
+      add(SearchBankBranchAndCode(""));
+      emit(state.copyWith(
+        key: UniqueKey(),
+        depositionState: BankBranchDepositionStateStatus.loaded,
+        bankBranchDepositionEntity: bankBranchDepositionEntity,
+      ));
     } else if (result is Fail) {
       emit(
         state.copyWith(

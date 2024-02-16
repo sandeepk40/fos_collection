@@ -31,63 +31,24 @@ void main() {
   late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
   late BankBranchDepositionRepository bankBranchDepositionRepositoryImpl;
   late MockBankBranchDepositionApi mockBankBranchDepositionApi;
-  late MockMasterDatabaseConnector mockMasterDatabaseConnector;
+  late MockBankBranchDepositionApi mockBankBranchDepositionBusinessApi;
   late MockDio mockDio;
 
   setUp(() => {
         mockDio = MockDio(),
         mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
         mockBankBranchDepositionApi = MockBankBranchDepositionApi(mockDio),
-        mockMasterDatabaseConnector =
-            MockMasterDatabaseConnector(databaseSchemaVersion),
+        mockBankBranchDepositionBusinessApi =
+            MockBankBranchDepositionApi(mockDio),
         bankBranchDepositionRepositoryImpl = BankBranchDepositionRepositoryImpl(
           networkInfo: mockNetworkConnectivityInfo,
           bankBranchDepositionApi: mockBankBranchDepositionApi,
-          masterDatabaseConnector: mockMasterDatabaseConnector,
+          bankBranchDepositionBusinessApi: mockBankBranchDepositionBusinessApi,
         )
       });
 
   group("Bank Branch Depositions", () {
-    group('Search MMFSL Branch List', () {
-      test("Get list of Bank & Branch when Search string matched", () {
-        // Stub the `sound` method.
-        when(() => mockMasterDatabaseConnector
-                .queryBankBranchAndCodeListInMaster(searchString: searchString))
-            .thenAnswer((_) => listBankMasterDB);
-        // act
-        List<BankMasterDB> result = bankBranchDepositionRepositoryImpl
-            .getBankBranchAndCodeListInMasterDb(searchString);
-        //Assert
-        expect(result.length, greaterThan(0));
-      });
-
-      test("Get zero result of Bank & Branch when Search string not matched",
-          () {
-        // Stub the `sound` method.
-        when(() => mockMasterDatabaseConnector
-                .queryBankBranchAndCodeListInMaster(searchString: searchString))
-            .thenAnswer((_) => []);
-        // act
-        List<BankMasterDB> result = bankBranchDepositionRepositoryImpl
-            .getBankBranchAndCodeListInMasterDb(searchString);
-        //Assert
-        expect(result.length, equals(0));
-      });
-
-      test("Get list of Bank & Branch with throws an exception", () {
-        // Stub the `sound` method.
-        when(() => mockMasterDatabaseConnector
-                .queryBankBranchAndCodeListInMaster(searchString: searchString))
-            .thenThrow(NotFoundFailure());
-        // act
-        List<BankMasterDB> result = bankBranchDepositionRepositoryImpl
-            .getBankBranchAndCodeListInMasterDb(searchString);
-        //Assert
-        expect(result.length, equals(0));
-      });
-    });
-
-    group('Get User Mapped Bank List', () {
+    group("Get User Mapped Bank List", () {
       test(
           "Get accounts mapped to the user with success response when network is available",
           () async {

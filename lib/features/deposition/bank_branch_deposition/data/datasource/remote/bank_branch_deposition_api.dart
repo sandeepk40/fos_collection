@@ -1,8 +1,8 @@
 import "package:dio/dio.dart";
 import "package:retrofit/http.dart";
 
-import "../../model/bank_branch_deposition_request_model.dart";
 import "../../model/bank_branch_deposition_response_model.dart";
+import "../../model/mmfsl_branch_response_model.dart";
 import "../../model/user_mapped_bank_response_model.dart";
 
 part "bank_branch_deposition_api.g.dart";
@@ -18,4 +18,7 @@ abstract class BankBranchDepositionApi {
 
   @GET("users/userBankDetails")
   Future<UserMappedBankResponseModel> getBankListMappedToUser();
+
+  @GET("universal-master-service/v1/branches")
+  Future<MMFSLBranchResponseModel> getMMFSLBranches();
 }

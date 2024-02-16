@@ -1,4 +1,4 @@
-import "package:database/collection/user/user_info_data_db_source_impl.dart";
+import "package:database/user/user_account_database_connector.dart";
 import "package:dio/dio.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/common/user/data/datasource/remote/user_info_api.dart";
@@ -18,7 +18,7 @@ class MockNetworkConnectivityInfo extends Mock
 
 class MockDio extends Mock implements Dio {}
 
-class MockUserInfoDataDBSource extends Mock implements UserInfoDataDBSource {}
+class MockUserInfoDataDBSource extends Mock implements UserAccountDatabaseConnector {}
 
 void main() {
   late MockUserInfoApi mockUserInfoApi;
@@ -32,7 +32,7 @@ void main() {
         mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
         userInfoRepositoryImpl = UserInfoRepositoryImpl(
             networkInfo: mockNetworkConnectivityInfo,
-            userInfoDataDBSource: MockUserInfoDataDBSource(),
+            userAccountDatabaseConnector: MockUserInfoDataDBSource(),
             userInfoApi: mockUserInfoApi)
       });
 

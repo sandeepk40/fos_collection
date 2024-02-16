@@ -1,10 +1,9 @@
 import "package:database/collection/data_sync/tables/allocated_account_db.dart";
-import "package:database/collection/user/user_info_data_db_source_impl.dart";
-import "package:intl/intl.dart";
+import "package:database/user/user_account_database_connector.dart";
+import "package:database/user/user_account_database_connectorImpl.dart";
 
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
-import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
@@ -19,7 +18,7 @@ class PaymentHistoryRepositoryImpl extends PaymentHistoryRepository {
   final NetworkConnectivityInfo networkInfo;
   late final PaymentHistoryApi _paymentHistoryApi;
   final AllocatedAccountsDbDataSource accountListingDbDataSource;
-  late UserInfoDataDBSource? userInfoDataDBSource;
+  late UserAccountDatabaseConnector? userInfoDataDBSource;
   PaymentHistoryRepositoryImpl(
       {required this.networkInfo,
       this.userInfoDataDBSource,
@@ -28,7 +27,7 @@ class PaymentHistoryRepositoryImpl extends PaymentHistoryRepository {
     _paymentHistoryApi =
         paymentHistoryApi ?? PaymentHistoryApi(CollectionNetworkClient().dio);
     userInfoDataDBSource = userInfoDataDBSource ??
-        UserInfoDataDBSourceImpl(buildNumber: databaseSchemaVersion);
+        UserAccountDatabaseConnectorImpl(buildNumber: databaseSchemaVersion);
   }
 
   @override

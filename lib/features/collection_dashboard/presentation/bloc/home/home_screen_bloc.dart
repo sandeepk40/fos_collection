@@ -1,6 +1,7 @@
 import "dart:async";
 
 import "package:bloc/bloc.dart";
+import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
 import "package:meta/meta.dart";
@@ -17,7 +18,6 @@ import "../../../../common/account/data/repository_imp/allocated_accounts_reposi
 import "../../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../../common/account/domain/entities/allocated_account_request_entity.dart";
 import "../../../../common/account/domain/repositories/allocated_accounts_repository.dart";
-import "package:database/collection/user/user_info_data_db_source_impl.dart";
 import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../common/user/domain/repository/user_info_repository.dart";
@@ -54,8 +54,8 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
         networkConnectivityInfo ?? NetworkConnectivityInfo();
     this.userInfoRepository = userInfoRepository ??
         UserInfoRepositoryImpl(
-            userInfoDataDBSource:
-                UserInfoDataDBSourceImpl(buildNumber: databaseSchemaVersion));
+            userAccountDatabaseConnector: UserAccountDatabaseConnectorImpl(
+                buildNumber: databaseSchemaVersion));
     accountListingRepository = accountListingRepo ??
         AllocatedAccountsRepositoryImpl(
             networkInfo: this.networkConnectivityInfo,
@@ -114,9 +114,7 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
     late UserInfoEntity userInfoEntity;
     emit(state.copyWith(status: HomeScreenStatus.loading, isNetworkStatus: await _getNetworkStatus()));
     userInfoEntity = await userInfoRepository.getUserInfo();
-    if (userInfoEntity.name != null &&
-        (userInfoEntity.name?.isNotEmpty ?? false) &&
-        userInfoEntity.branchCode != null &&
+    if (userInfoEntity.branchCode != null &&
         (userInfoEntity.branchCode?.isNotEmpty ?? false) &&
         userInfoEntity.mobileNo != null &&
         (userInfoEntity.mobileNo?.isNotEmpty ?? false)) {

@@ -1,8 +1,8 @@
 import "dart:async";
 import "package:bloc/bloc.dart";
 import "package:connectivity_plus/connectivity_plus.dart";
-import "package:database/collection/user/user_info_data_db_source_impl.dart";
 import "package:database/master/tables/bank_master.dart";
+import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
@@ -98,8 +98,8 @@ class CollectPaymentBloc
                     datetimeSettingWrapper: DatetimeSettingWrapper())));
     userInfoRepository = userInfoRepo ??
         UserInfoRepositoryImpl(
-            userInfoDataDBSource:
-                UserInfoDataDBSourceImpl(buildNumber: databaseSchemaVersion));
+            userAccountDatabaseConnector:
+            UserAccountDatabaseConnectorImpl(buildNumber: databaseSchemaVersion));
   }
 
   FutureOr<void> _onCheckAllDeniedRestriction(SubmitCollectPaymentEvent event,

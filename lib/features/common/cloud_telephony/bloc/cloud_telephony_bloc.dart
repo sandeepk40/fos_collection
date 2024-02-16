@@ -130,8 +130,7 @@ class CloudTelephonyBloc
     final Result<CallStatusEntity> result =
         await callStatusRepository.getCallStatus(callerId: callerId);
     if (result is Success<CallStatusEntity>) {
-      if (result.data.status == kCallStarted ||
-          result.data.status == kCallNotStarted) {
+      if (result.data.status == kCallStarted) {
         emit(state.copyWith(
             key: ValueKey(counter++),
             message: result.data.message,
@@ -141,6 +140,11 @@ class CloudTelephonyBloc
             key: ValueKey(counter++),
             message: result.data.message,
             status: CloudTelephonyStateStatus.callCompleted));
+      } else if (result.data.status == kCallNotConnected) {
+        emit(state.copyWith(
+            key: ValueKey(counter++),
+            message: kCallNotConnectedText,
+            status: CloudTelephonyStateStatus.callNotConnected));
       }
     } else if (result is Fail) {
       emit(state.copyWith(

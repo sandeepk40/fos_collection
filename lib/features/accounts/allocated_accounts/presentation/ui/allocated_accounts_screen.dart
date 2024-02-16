@@ -188,15 +188,20 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
               if (timerService == null) {
                 timerService = TimerService();
               }
+              _showCallInProgress(
+                  context.allocatedAccountLocalization.callInProgressText,
+                  context);
               timerService?.startTimer(
                   () => _timerCallBack(
                       buildContext: context, callerId: state.callId),
                   AllocatedAccountsConstants.kFrequencyForPeriodicCall);
-              _showCallInProgress(
-                  context.allocatedAccountLocalization.callInProgressText,
-                  context);
             } else if (state.status ==
                 CloudTelephonyStateStatus.callInProgress) {
+            } else if (state.status ==
+                CloudTelephonyStateStatus.callNotConnected) {
+              _stopTimer();
+              Navigator.pop(context);
+              context.showSnackBarView(state.message.toString());
             } else if (state.status ==
                 CloudTelephonyStateStatus.callCompleted) {
               _stopTimer();

@@ -6,6 +6,7 @@ import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
+import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
@@ -21,9 +22,11 @@ import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/utils/timer_service.dart";
 import "../../../../common/account/domain/entities/contact_address_entity.dart";
 import "../../../../common/components/contact_number_list_widget.dart";
+import "../../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
@@ -58,8 +61,11 @@ class AccountDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => AccountDetailsBloc(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (context) => AccountDetailsBloc()),
+        BlocProvider(create: (context) => CloudTelephonyBloc()),
+      ],
       child: AccountDetailsView(
         hpaNumber: hpaNumber,
         listContactNumber: contactNumbers,
@@ -153,13 +159,6 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         duration: Duration(milliseconds: 500), curve: Curves.linear);
   }
 
-  void _navigateToRecordPTP(String hpaNumber) {
-    collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
-      return RecordPtpPage(hpaNumber: hpaNumber);
-    }));
-  }
-
   void _showCallInProgress(String message) {
     showDialog(
       useRootNavigator: false,
@@ -179,11 +178,47 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     );
   }
 
-  void _timerCallBack(String? callerId) {
-    context
-        .read<AccountDetailsBloc>()
+  // Note:- Call functionality Start
+  void showContactListBottomSheet(BuildContext buildContext,
+      List<ContactNumberEntity> contactNumberListEntity) {
+    showModalBottomSheet(
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(Constants.kPadding16),
+            topRight: Radius.circular(Constants.kPadding16)),
+      ),
+      context: buildContext,
+      builder: (context) {
+        return ContactListBottomSheet(
+          contactNumberListEntity: contactNumberListEntity,
+          onCallButtonTap: (selectContact) {
+            buildContext.read<CloudTelephonyBloc>().add(
+                OnlineOfflineContactsCallEvent(
+                    selectedContactNumber: selectContact.toString()));
+          },
+        );
+      },
+    );
+  }
+
+  void _timerCallBack({required BuildContext buildContext, String? callerId}) {
+    buildContext
+        .read<CloudTelephonyBloc>()
         .add(OnlineCallStatusEvent(callerId: callerId ?? ""));
   }
+
+  void _navigateToRecordPTP(String hpaNumber) {
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (context) {
+      return RecordPtpPage(hpaNumber: hpaNumber);
+    }));
+  }
+
+  void _stopTimer() {
+    debugPrint("timerService Allocated Account $timerService");
+    timerService?.cancelTimer();
+  }
+  // Note:- Call functionality End
 
   @override
   Widget build(BuildContext context) {
@@ -264,196 +299,186 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                     ),
                   ),
                 ),
-                BlocConsumer<AccountDetailsBloc, AccountDetailsDataState>(
-                  listener: (context, state) async {
-                    var msg = "";
-                    if (state.status == AccountDetailStatus.onlineCallSuccess) {
-                      msg = context.allocatedAccountLocalization
-                          .callSuccessfullyPlacedText;
-                    } else if (state.status ==
-                        AccountDetailStatus.onlineCallFailure) {
-                      msg = state.errorMessage ?? ""; //"Failed to place call";
-                    } else if (state.status ==
-                        AccountDetailStatus.noContactFound) {
-                      msg = state.errorMessage ?? "";
-                    } else if (state.status ==
-                        AccountDetailStatus.latLongFailure) {
-                      msg = state.errorMessage ?? "";
-                      Navigator.pop(context);
-                    } else if (state.status ==
-                        AccountDetailStatus.legalHistoryFailure) {
-                      msg = state.errorMessage ?? "";
-                      Navigator.pop(context);
-                    }
-                    if (msg != "") {
-                      var snackBar = SnackBar(content: Text(msg));
-                      ScaffoldMessenger.of(context).showSnackBar(snackBar);
-                    } else if (state.status ==
-                        AccountDetailStatus.showBottomSheet) {
-                      performActionOnClick(
-                          state.actionType, context, widget.hpaNumber,
-                          listContactNumberEntity:
-                              state.contactNumberListEntity);
-                    } else if (state.status ==
-                        AccountDetailStatus.selectedCustomerNumber) {
-                      if (state.actionType == ContactActionItemType.call) {
-                        context.read<AccountDetailsBloc>().add(
-                            OnlineCallClickEvent(
-                                customerNumber: state.customerNumber));
-                      }
-                    } else if (state.status ==
-                        AccountDetailStatus.callStarted) {
-                      if (timerService == null) {
-                        timerService = TimerService();
-                      }
-                      timerService?.startTimer(
-                          () => _timerCallBack(state.callerId),
-                          AllocatedAccountsConstants.kFrequencyForPeriodicCall);
-                      _showCallInProgress(context
-                          .allocatedAccountLocalization.callInProgressText);
-                    } else if (state.status ==
-                        AccountDetailStatus.callInProgress) {
-                      // if (timerService != null &&
-                      //     !(timerService?.isActiveTimerStatus() ?? false)) {
-                      //   timerService?.startTimer(() => _timerCallBack(state.callId),
-                      //       AllocatedAccountsConstants.kFrequencyForPeriodicCall);
-                      //   _showCallInProgress(context.allocatedAccountLocalization.callInProgressText);
-                      // }
-                    } else if (state.status ==
-                        AccountDetailStatus.callCompleted) {
-                      _stopTimer();
-                      Navigator.pop(context);
-                      _navigateToRecordPTP(state.hpaNumber ?? "");
-                    } else if (state.status ==
-                        AccountDetailStatus.callStatusFailure) {
-                      _stopTimer();
-                      Navigator.pop(context);
-                      if (state.hasMultipleContactNumbers ?? false) {
-                        _showContactListBottomSheet(
-                            context, state.contactNumberListEntity);
-                      } else {
-                        _navigateToRecordPTP(state.hpaNumber ?? "");
-                      }
-                    } else if (state.status ==
-                        AccountDetailStatus.resendReceiptLoading) {
-                      _showCallInProgress(
-                        context.allocatedAccountLocalization.resendReceiptText,
-                      );
-                    } else if (state.status ==
-                            AccountDetailStatus.resendReceiptSuccess ||
-                        state.status ==
-                            AccountDetailStatus.resendReceiptFailure) {
-                      Navigator.pop(context);
-                      _resendReceiptDialogPopup(state.accountDetailsAlert);
-                    } else if (state.status ==
-                        AccountDetailStatus.printReceiptLoading) {
-                      _showCallInProgress(
-                        "Printing receipt",
-                      );
-                    } else if (state.status ==
-                        AccountDetailStatus.printReceiptSuccess) {
-                      Navigator.pop(context);
-                    } else if (state.status ==
-                        AccountDetailStatus.launchApplicationForContact) {
-                      context.read<AccountDetailsBloc>().add(
-                          LaunchContactApplicationClickEvent(
-                              contactNumberEntity:
-                                  state.contactNumberListEntity.first,
-                              contactActionItemType: state.actionType));
-                    } else if (state.status ==
-                        AccountDetailStatus.noMobileNumberFound) {
-                      noContactNumberBottomSheet(context, state.actionType);
-                    } else if (state.status ==
-                        AccountDetailStatus.latLongLoading) {
-                      _showCallInProgress(
-                          context.allocatedAccountLocalization.loadingText);
-                    } else if (state.status ==
-                        AccountDetailStatus.legalHistoryLoading) {
-                      _showCallInProgress(
-                          context.allocatedAccountLocalization.loadingText);
-                    } else if (state.status ==
-                        AccountDetailStatus.latLongSuccess) {
-                      Navigator.pop(context);
-                      openMap(context, state.latitude ?? 0.0,
-                          state.longitude ?? 0.0);
-                    } else if (state.status ==
-                        AccountDetailStatus.printReceiptLoading) {
-                      _showCallInProgress(
-                        "Printing receipt",
-                      );
-                    } else if (state.status ==
-                        AccountDetailStatus.legalHistorySuccess) {
-                      Navigator.pop(context);
-                      collectionGlobalNavigatorKey.currentState
-                          ?.push(MaterialPageRoute(builder: (context) {
-                        return ViewLegalHistoryScreen(
-                          fileDataList: state.legalHistoryDocs,
-                          legalHistoryTitle: state.docSubType ??
-                              context.allocatedAccountLocalization
-                                  .legalHistoryLabelText,
+                MultiBlocListener(
+                  listeners: [
+                    BlocListener<AccountDetailsBloc, AccountDetailsDataState>(
+                        listener: (context, state) {
+                      if (state.status ==
+                          AccountDetailStatus.resendReceiptLoading) {
+                        _showCallInProgress(
+                          context
+                              .allocatedAccountLocalization.resendReceiptText,
                         );
-                      }));
-                    }
-                  },
-                  buildWhen: (preState, currentState) {
-                    return (currentState.status != null &&
-                        (currentState.status ==
-                                AccountDetailStatus.accountDetailsSuccess ||
-                            currentState.status ==
-                                AccountDetailStatus.loading ||
-                            currentState.status ==
-                                AccountDetailStatus.initial ||
-                            currentState.status ==
-                                AccountDetailStatus.accountDetailsFailure));
-                  },
-                  builder: (context, state) {
-                    if (state.status == AccountDetailStatus.loading ||
-                        state.status == AccountDetailStatus.initial) {
-                      return Positioned.fill(
-                        child: Container(
-                          height: double.infinity,
+                      } else if (state.status ==
+                              AccountDetailStatus.resendReceiptSuccess ||
+                          state.status ==
+                              AccountDetailStatus.resendReceiptFailure) {
+                        Navigator.pop(context);
+                        _resendReceiptDialogPopup(state.accountDetailsAlert);
+                      } else if (state.status ==
+                          AccountDetailStatus.printReceiptLoading) {
+                        _showCallInProgress(
+                          "Printing receipt",
+                        );
+                      } else if (state.status ==
+                          AccountDetailStatus.printReceiptSuccess) {
+                        Navigator.pop(context);
+                      }  else if (state.status ==
+                          AccountDetailStatus.launchApplicationForContact) {
+                        context.read<AccountDetailsBloc>().add(
+                            LaunchContactApplicationClickEvent(
+                                contactNumberEntity:
+                                state.contactNumberListEntity.first,
+                                contactActionItemType: state.actionType));
+                      } else if (state.status ==
+                          AccountDetailStatus.noMobileNumberFound) {
+                        noContactNumberBottomSheet(context, state.actionType);
+                      } else if (state.status ==
+                          AccountDetailStatus.latLongLoading) {
+                        _showCallInProgress(
+                            context.allocatedAccountLocalization.loadingText);
+                      } else if (state.status ==
+                          AccountDetailStatus.legalHistoryLoading) {
+                        _showCallInProgress(
+                            context.allocatedAccountLocalization.loadingText);
+                      } else if (state.status ==
+                          AccountDetailStatus.latLongSuccess) {
+                        Navigator.pop(context);
+                        openMap(context, state.latitude ?? 0.0,
+                            state.longitude ?? 0.0);
+                      }
+                      else if (state.status ==
+                          AccountDetailStatus.latLongFailure) {
+                        Navigator.pop(context);
+                        addressListBottomSheetScaffoldKey.currentState?.context
+                            .showSnackBarView(state.errorMessage ?? "");
+                      } else if (state.status ==
+                          AccountDetailStatus.legalHistorySuccess) {
+                        Navigator.pop(context);
+                        collectionGlobalNavigatorKey.currentState
+                            ?.push(MaterialPageRoute(builder: (context) {
+                          return ViewLegalHistoryScreen(
+                            fileDataList: state.legalHistoryDocs,
+                            legalHistoryTitle: state.docSubType ??
+                                context.allocatedAccountLocalization
+                                    .legalHistoryLabelText,
+                          );
+                        }));
+                      }
+                      else if (state.status ==
+                          AccountDetailStatus.legalHistoryFailure) {
+                        msg = state.errorMessage ?? "";
+                        Navigator.pop(context);
+                      }
+                      if (msg != "") {
+                        var snackBar = SnackBar(content: Text(msg));
+                        ScaffoldMessenger.of(context).showSnackBar(snackBar);
+                      }
+                    }),
+                    BlocListener<CloudTelephonyBloc, CloudTelephonyDataState>(
+                      listener: (context, state) {
+                        if (state.status ==
+                            CloudTelephonyStateStatus.contactListBottomSheet) {
+                          showContactListBottomSheet(
+                              context, state.contactNumberListEntity);
+                        } else if (state.status ==
+                            CloudTelephonyStateStatus.noDataFound) {
+                          context.showSnackBarView(state.message.toString());
+                        } else if (state.status ==
+                            CloudTelephonyStateStatus.callStarted) {
+                          if (timerService == null) {
+                            timerService = TimerService();
+                          }
+                          _showCallInProgress(context
+                              .allocatedAccountLocalization.callInProgressText);
+                          timerService?.startTimer(
+                              () => _timerCallBack(
+                                  buildContext: context,
+                                  callerId: state.callId),
+                              AllocatedAccountsConstants
+                                  .kFrequencyForPeriodicCall);
+                        } else if (state.status ==
+                            CloudTelephonyStateStatus.callInProgress) {
+                        } else if (state.status ==
+                            CloudTelephonyStateStatus.callNotConnected) {
+                          _stopTimer();
+                          Navigator.pop(context);
+                          context.showSnackBarView(state.message.toString());
+                        } else if (state.status ==
+                            CloudTelephonyStateStatus.callCompleted) {
+                          _stopTimer();
+                          Navigator.pop(context);
+                          _navigateToRecordPTP(state.hpaNumber ?? "");
+                        } else if (state.status ==
+                            CloudTelephonyStateStatus.callStatusFailure) {
+                          _stopTimer();
+                          Navigator.pop(context);
+                          if (state.hasMultipleContactNumbers ?? false) {
+                            showContactListBottomSheet(
+                                context, state.contactNumberListEntity);
+                          } else {
+                            _navigateToRecordPTP(state.hpaNumber ?? "");
+                          }
+                        }
+                      },
+                    ),
+                  ],
+                  child:
+                      BlocBuilder<AccountDetailsBloc, AccountDetailsDataState>(
+                    buildWhen: (preState, currentState) {
+                      return !(currentState.status != null &&
+                          (currentState.status ==
+                                  AccountDetailStatus.resendReceiptLoading ||
+                              currentState.status ==
+                                  AccountDetailStatus.resendReceiptSuccess ||
+                              currentState.status ==
+                                  AccountDetailStatus.resendReceiptFailure ||
+                              currentState.status ==
+                                  AccountDetailStatus.printReceiptLoading ||
+                              currentState.status ==
+                                  AccountDetailStatus.printReceiptSuccess));
+                    },
+                    builder: (BuildContext context, state) {
+                      if (state.status == AccountDetailStatus.loading ||
+                          state.status == AccountDetailStatus.initial) {
+                        return Positioned.fill(
+                          child: Container(
+                            height: double.infinity,
+                            padding: const EdgeInsets.all(Constants.kSize24),
+                            child: const Center(
+                              child: CircularProgressIndicator(),
+                            ),
+                          ),
+                        );
+                      } else if (state.status ==
+                          AccountDetailStatus.accountDetailsFailure) {
+                        return Positioned.fill(
+                          child: Center(
+                            child: Text(
+                              context.collectionCommonLocalization.failureText,
+                              style: TextStyle(
+                                  color: context.getColor(
+                                    AppColor.primary_disabled_grey,
+                                  ),
+                                  fontSize: Constants.kSize16),
+                            ),
+                          ),
+                        );
+                      } else if (state.status ==
+                          AccountDetailStatus.accountDetailsSuccess) {
+                        return Container(
                           padding: const EdgeInsets.all(Constants.kSize24),
-                          child: const Center(
-                            child: CircularProgressIndicator(),
-                          ),
-                        ),
-                      );
-                    } else if (state.status ==
-                        AccountDetailStatus.accountDetailsFailure) {
-                      return Positioned.fill(
-                        child: Center(
-                          child: Text(
-                            context.collectionCommonLocalization.failureText,
-                            style: TextStyle(
-                                color: context.getColor(
-                                  AppColor.primary_disabled_grey,
-                                ),
-                                fontSize: Constants.kSize16),
-                          ),
-                        ),
-                      );
-                    } else if (state.status ==
-                        AccountDetailStatus.accountDetailsSuccess) {
-                      return Container(
-                        padding: const EdgeInsets.all(Constants.kSize24),
-                        child: Column(
-                          children: [
-                            CustomerDetailsWidget(
-                              accountDetailsEntity: state.accountDetailsEntity!,
-                              hpaNumber: widget.hpaNumber,
-                              userName: widget.userName,
-                              onActionTap: (actionType) {
-                                switch (actionType) {
-                                  case ContactActionItemType.call:
-                                    {
-                                      context
-                                          .read<AccountDetailsBloc>()
-                                          .add(DecideOnlineCall(
-                                            borrowerDetailsEntity: state
-                                                .accountDetailsEntity!
-                                                .borrowerDetailsEntity,
-                                            contactActionItemType: actionType,
-                                          ));
+                          child: Column(
+                            children: [
+                              CustomerDetailsWidget(
+                                accountDetailsEntity:
+                                    state.accountDetailsEntity!,
+                                hpaNumber: widget.hpaNumber,
+                                userName: widget.userName,
+                                listContactNumber: widget.listContactNumber,
+                                onActionTap: (actionType) {
+                                  switch (actionType) {
+                                    case ContactActionItemType.call:
                                       break;
                                     }
                                   case ContactActionItemType.whatsApp:
@@ -615,153 +640,6 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     }
   }
 
-  Future<dynamic>? showWrongContact(
-      BuildContext buildContext, String contactNumber) {
-    return showModalBottomSheet(
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(15), topRight: Radius.circular(15)),
-      ),
-      context: context,
-      builder: (context) {
-        return WrongSingleContactWidget(
-          contactNumber: contactNumber,
-          onCallTapped: (contactNumber) {
-            buildContext
-                .read<AccountDetailsBloc>()
-                .add(OnlineCallClickEvent(customerNumber: contactNumber));
-          },
-        );
-      },
-    );
-  }
-
-  void _showContactListBottomSheet(BuildContext buildContext,
-      List<ContactNumberEntity>? contactNumberListEntity) {
-    showModalBottomSheet(
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(15), topRight: Radius.circular(15)),
-      ),
-      context: buildContext,
-      builder: (context) {
-        return ContactListBottomSheet(
-          contactNumberListEntity: contactNumberListEntity,
-          onCallButtonTap: (selectContact) {
-            buildContext
-                .read<AccountDetailsBloc>()
-                .add(OnlineCallClickEvent(customerNumber: selectContact));
-          },
-        );
-      },
-    );
-  }
-
-  void _showAddressListBottomSheet(BuildContext buildContext,
-      List<ContactAddressEntity>? contactAddressListEntity, bool? isOffline) {
-    List<ContactAddressEntity> addressList = [];
-    if (isOffline ?? false) {
-      addressList = widget.contactAddresses
-          .map((e) => ContactAddressEntity(
-              type: e.primaryBorrowerAddressType,
-              addressLine1: e.addressLine1,
-              addressLine2: e.addressLine2,
-              city: e.city,
-              state: e.state,
-              isAddressValid: e.isAddressValid))
-          .toList();
-    } else {
-      addressList = contactAddressListEntity ?? [];
-    }
-
-    showModalBottomSheet(
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(15), topRight: Radius.circular(15)),
-      ),
-      context: buildContext,
-      builder: (context) {
-        return AddressListBottomSheet(
-          isEnable: !(isOffline ?? false),
-          contactAddressListEntity: addressList,
-          onNavigateButtonTap: (selectedAddress) {
-            if (selectedAddress?.isNotEmpty ?? false) {
-              buildContext
-                  .read<AccountDetailsBloc>()
-                  .add(GetLatLongEvent(address: selectedAddress ?? ""));
-            }
-          },
-        );
-      },
-    );
-  }
-
-  Future<void> openMap(BuildContext context, double lat, double lng) async {
-    String url = "";
-    String urlAppleMaps = "";
-    if (Platform.isAndroid) {
-      url = "$kAndroidGoogleMapsUrl$lat,$lng";
-      if (await canLaunchUrl(Uri.parse(url))) {
-        await launchUrl(Uri.parse(url));
-      } else {
-        await launchUrl(Uri.parse(kGoogleMapsPlayStoreUrl));
-      }
-    } else {
-      urlAppleMaps = "$kAppleMapsUrl$lat,$lng";
-      url = "$kAppleGooleMapsUrl$lat,$lng";
-      if (await canLaunchUrl(Uri.parse(url))) {
-        await launchUrl(Uri.parse(url));
-      } else if (await canLaunchUrl(Uri.parse(urlAppleMaps))) {
-        await launchUrl(Uri.parse(urlAppleMaps));
-      } else {
-        await launchUrl(Uri.parse(kAppleGoolgeMapsAppStoreUrl));
-      }
-    }
-  }
-
-  void noContactNumberBottomSheet(
-      BuildContext buildContext, ContactActionItemType? contactActionItemType) {
-    showModalBottomSheet<void>(
-      isDismissible: false,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(Constants.kSize12),
-        ),
-      ),
-      context: context,
-      builder: (BuildContext context) {
-        return NoContactBottomsheet(
-            contactActionItemType:
-                contactActionItemType ?? ContactActionItemType.whatsApp);
-      },
-    );
-  }
-
-  void listOfContactNumberBottomSheet(
-      BuildContext buildContext,
-      List<ContactNumberEntity>? contactNumberListEntity,
-      ContactActionItemType? contactActionItemType) {
-    showModalBottomSheet(
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(15), topRight: Radius.circular(15)),
-      ),
-      context: buildContext,
-      builder: (context) {
-        return ContactNumberListWidget(
-            contactActionItemType: contactActionItemType,
-            listContactEntity: contactNumberListEntity,
-            onTapContactItem: (contactNumberEntity, index) {
-              buildContext.read<AccountDetailsBloc>().add(
-                  LaunchContactApplicationClickEvent(
-                      contactNumberEntity: contactNumberEntity,
-                      contactActionItemType: contactActionItemType));
-            });
-      },
-    );
-  }
-
   Future<dynamic>? performActionOnClick(ContactActionItemType? actionItemType,
       BuildContext buildContext, String? hpaNumber,
       {List<ContactNumberEntity>? listContactNumberEntity,
@@ -823,9 +701,5 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     _scrollController.dispose();
     FlutterBluePlus.stopScan();
     super.dispose();
-  }
-
-  void _stopTimer() {
-    timerService?.cancelTimer();
   }
 }

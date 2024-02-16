@@ -180,7 +180,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                   (e) => ContactNumberEntity(
                       id: e.primaryBorrowerContactNumberId,
                       type: e.primaryBorrowerContactNumberType,
-                      isContactNumberValid: e.invalidContactNumber ?? true,
+                      isInvalidContactNumber: e.invalidContactNumber ?? true,
                       phoneNumber: e.contactNumber,
                       isMobileNo: e.isMobileNo),
                 )
@@ -265,7 +265,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                   (e) => ContactNumberEntity(
                       id: e.primaryBorrowerContactNumberId,
                       type: e.primaryBorrowerContactNumberType,
-                      isContactNumberValid: e.invalidContactNumber ?? true,
+                      isInvalidContactNumber: e.invalidContactNumber ?? true,
                       phoneNumber: e.contactNumber,
                       isMobileNo: e.isMobileNo),
                 )

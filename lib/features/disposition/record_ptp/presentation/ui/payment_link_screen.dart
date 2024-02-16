@@ -374,7 +374,7 @@ class OverDueDetailWidget extends StatelessWidget {
             Visibility(
               visible:
                   (recordPtpEntity?.allocatedAccountEntity?.currentDemand ??
-                          0) >
+                          0) !=
                       0,
               child: OverDueDetailKeyValueWidget(
                   keyString: context
@@ -384,7 +384,8 @@ class OverDueDetailWidget extends StatelessWidget {
             ),
             Visibility(
               visible: (CommonUtils.convertAmount(
-                      recordPtpEntity?.allocatedAccountEntity?.amount ?? "0")) >
+                      recordPtpEntity?.allocatedAccountEntity?.amount ??
+                          "0")) !=
                   0,
               child: OverDueDetailKeyValueWidget(
                   keyString: context

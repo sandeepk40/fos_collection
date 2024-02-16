@@ -108,7 +108,7 @@ class GetContactListWidget extends StatelessWidget {
                 return Wrap(
                   children: [
                     CustomRadioButton(
-                      isSubtitleVisible: entity.isContactNumberValid == true,
+                      isSubtitleVisible: entity.isInvalidContactNumber == true,
                       subTitleWidget: Padding(
                         padding:
                             const EdgeInsets.only(top: Constants.kPadding12),
@@ -119,7 +119,8 @@ class GetContactListWidget extends StatelessWidget {
                               color: AppColors.darkErrorRed,
                             ),
                             Text(
-                              context.allocatedAccountLocalization.wrongContactNumberText,
+                              context.allocatedAccountLocalization
+                                  .wrongContactNumberText,
                               style: TextStyle(
                                   color: AppColors.darkErrorRed,
                                   fontWeight: FontWeight.bold),

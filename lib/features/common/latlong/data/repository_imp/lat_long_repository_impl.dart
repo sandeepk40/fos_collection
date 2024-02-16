@@ -27,7 +27,7 @@ class LatLongRepositoryImpl extends LatLongRepository {
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           if (response.resultData != null &&
-              response.resultData!.results != null) {
+              response.resultData!.results != null && (response.resultData!.results?.isNotEmpty ?? false)) {
             return Result.success(
                 response.resultData?.results?.first.geometry?.location);
           } else {

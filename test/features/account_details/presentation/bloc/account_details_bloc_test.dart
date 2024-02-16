@@ -43,12 +43,8 @@ class MockAccountDetailsRepository extends Mock
 class MockPaymentHistoryRepository extends Mock
     implements PaymentHistoryRepository {}
 
-class MockOnlineCallRepository extends Mock implements OnlineCallRepository {}
-
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}
-
-class MockCallStatusRepository extends Mock implements CallStatusRepository {}
 
 class MockResendReceiptRepository extends Mock
     implements ResendReceiptRepository {}
@@ -65,11 +61,9 @@ class MockLegalHistoryRepository extends Mock
 
 void main() {
   late MockAccountDetailsRepository mockAccountDetailsRepository;
-  late MockOnlineCallRepository mockOnlineCallRepository;
   late MockPaymentHistoryRepository mockPaymentHistoryRepository;
   late AccountDetailsBloc accountDetailsBloc;
   late AccountDetailsEntity accountDetailsEntity;
-  late MockCallStatusRepository mockCallStatusRepository;
   late MockResendReceiptRepository mockResendReceiptRepository;
   late MockUserInfoRepository mockUserInfoRepository;
   late MockAllocatedAccountsRepository mockAllocatedAccountsRepository;
@@ -140,12 +134,12 @@ void main() {
   List<ContactNumberEntity> listContactNumberEntity = [
     ContactNumberEntity(
         id: 650,
-        isContactNumberValid: false,
+        isInvalidContactNumber: false,
         phoneNumber: "8057575453",
         type: "PRIMARYMOBILENO"),
     ContactNumberEntity(
         id: 2044,
-        isContactNumberValid: false,
+        isInvalidContactNumber: false,
         phoneNumber: "8095770008",
         type: "ALTERNATEMOBILENO")
   ];
@@ -309,8 +303,6 @@ void main() {
   setUp(() {
     mockAccountDetailsRepository = MockAccountDetailsRepository();
     mockPaymentHistoryRepository = MockPaymentHistoryRepository();
-    mockOnlineCallRepository = MockOnlineCallRepository();
-    mockCallStatusRepository = MockCallStatusRepository();
     mockResendReceiptRepository = MockResendReceiptRepository();
     mockUserInfoRepository = MockUserInfoRepository();
     mockAllocatedAccountsRepository = MockAllocatedAccountsRepository();
@@ -325,9 +317,7 @@ void main() {
 
     accountDetailsBloc = AccountDetailsBloc(
         accountDetailsRepo: mockAccountDetailsRepository,
-        onlineCallRepo: mockOnlineCallRepository,
         paymentHistoryRepo: mockPaymentHistoryRepository,
-        callStatusRepository: mockCallStatusRepository,
         resendReceiptRepo: mockResendReceiptRepository,
         userInfoRepo: mockUserInfoRepository,
         allocatedAccountsRepository: mockAllocatedAccountsRepository,

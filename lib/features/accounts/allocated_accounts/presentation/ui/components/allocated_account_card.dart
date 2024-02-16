@@ -4,10 +4,14 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../../../core/constants/app_colors.dart";
+import "../../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
+import "../../../../../common/cloud_telephony/widget/call_widget.dart";
 import "../../../../../widgets/key_value_widget.dart";
 import "../../../allocated_accounts_constants.dart";
 import "risk_type_widget.dart";
@@ -28,10 +32,9 @@ class AllocatedAccountCard extends StatelessWidget {
       required this.caseType,
       required this.riskRatingText,
       required this.riskRatingColor,
-      this.onCallIconTap,
+      required this.contactNumberEntity,
       this.onTapCard});
 
-  final Function()? onCallIconTap;
   final Function()? onTapCard;
   final String accountName;
   final String loanAccountNumber;
@@ -46,6 +49,7 @@ class AllocatedAccountCard extends StatelessWidget {
   final bool ccReferred;
   final String riskRatingText;
   final Color riskRatingColor;
+  final List<ContactNumberEntity> contactNumberEntity;
 
   @override
   Widget build(BuildContext context) {
@@ -81,7 +85,8 @@ class AllocatedAccountCard extends StatelessWidget {
                 ),
                 const SizedBox(height: Constants.kPadding4),
                 KeyValueWidget(
-                    "${context.collectionCommonLocalization.hpaText}: ", loanAccountNumber),
+                    "${context.collectionCommonLocalization.hpaText}: ",
+                    loanAccountNumber),
                 const SizedBox(height: Constants.kPadding8),
                 Row(
                   children: [
@@ -135,22 +140,9 @@ class AllocatedAccountCard extends StatelessWidget {
               ],
             ),
           ),
-          Positioned(
-            right: Constants.kPadding30,
-            top: Constants.kPadding16,
-            child: RawMaterialButton(
-                shape: const CircleBorder(),
-                fillColor: context.getColor(AppColor.primary_white),
-                constraints: const BoxConstraints.tightFor(
-                  width: Constants.kSize36,
-                  height: Constants.kSize36,
-                ),
-                child: Icon(
-                  FOSIcons.phone_icon,
-                  color: context.getColor(AppColor.secondary_blue),
-                  size: Constants.kSize18,
-                ),
-                onPressed: () => onCallIconTap!()),
+          CallWidget(
+            contactNumberEntity: contactNumberEntity,
+            hpaNumber: loanAccountNumber,
           ),
         ],
       ),
@@ -240,7 +232,8 @@ class _BottomDueDateSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _KeyValueColumn(
-            fieldKey: context.allocatedAccountLocalization.dueDateText, fieldValue: dDate),
+            fieldKey: context.allocatedAccountLocalization.dueDateText,
+            fieldValue: dDate),
         _KeyValueColumn(
             fieldKey: context.allocatedAccountLocalization.openingDPDText,
             fieldValue: openingDPD.toString()),

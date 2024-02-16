@@ -27,7 +27,6 @@ class CloudTelephonyBloc
   late OnlineCallRepository onlineCallRepository;
   late NetworkConnectivityInfo connectivityInfo;
   late CallStatusRepository callStatusRepository;
-  List<ContactNumberEntity> contactNumberListEntity = [];
   int counter = 0;
 
   CloudTelephonyBloc(
@@ -37,7 +36,7 @@ class CloudTelephonyBloc
       : super(CloudTelephonyDataState(
             status: CloudTelephonyStateStatus.initial)) {
     this.connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo();
-        onlineCallRepository = onlineCallRepo ??
+    onlineCallRepository = onlineCallRepo ??
         OnlineCallRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
             onlineCallApi: OnlineCallApi(CollectionNetworkClient().dio));
@@ -58,58 +57,30 @@ class CloudTelephonyBloc
 
   FutureOr<void> _selectContactsForCall(DecideOnlineCallEvent event,
       Emitter<CloudTelephonyDataState> emit) async {
-    bool hasMultipleContactNumbers =
-        _checkForNumberOfContacts(event.contactNumberEntity) > 1;
-    if (_checkForNumberOfContacts(event.contactNumberEntity) == 1) {
-      var selectedValue = event.contactNumberEntity
-          .firstWhere((element) => element.phoneNumber?.isNotEmpty == true)
-          .phoneNumber;
-      if (event.contactNumberEntity
-          .any((element) => element.isContactNumberValid ?? false)) {
-        _updateContactNumberListEntity(event);
-        emit(state.copyWith(
-            key: ValueKey(counter++),
-            hpaNumber: event.hpaNumber,
-            hasMultipleContactNumbers: hasMultipleContactNumbers,
-            contactNumberListEntity: contactNumberListEntity,
-            status: CloudTelephonyStateStatus.contactListBottomSheet));
-        return;
-      }
-      await _selectOnlineOfflineCallType(selectedValue!, emit);
-    } else if (hasMultipleContactNumbers) {
-      _updateContactNumberListEntity(event);
+    List<ContactNumberEntity> validPhoneNumberList = [];
+    validPhoneNumberList = event.contactNumberEntity
+        .where((element) => element.phoneNumber?.isNotEmpty == true)
+        .toList();
+    bool hasMultipleContactNumbers = validPhoneNumberList.length > 1;
+    if (validPhoneNumberList.isEmpty) {
       emit(state.copyWith(
           key: ValueKey(counter++),
           hpaNumber: event.hpaNumber,
-          hasMultipleContactNumbers: hasMultipleContactNumbers,
-          contactNumberListEntity: contactNumberListEntity,
-          status: CloudTelephonyStateStatus.contactListBottomSheet));
+          contactNumberListEntity: validPhoneNumberList,
+          status: CloudTelephonyStateStatus.noDataFound));
+    } else if ((validPhoneNumberList.length == 1) &&
+        !(validPhoneNumberList
+            .any((element) => element.isInvalidContactNumber ?? false))) {
+      await _selectOnlineOfflineCallType(
+          validPhoneNumberList[0].phoneNumber!, emit);
     } else {
       emit(state.copyWith(
           key: ValueKey(counter++),
           hpaNumber: event.hpaNumber,
-          contactNumberListEntity: contactNumberListEntity,
-          status: CloudTelephonyStateStatus.noDataFound));
+          hasMultipleContactNumbers: hasMultipleContactNumbers,
+          contactNumberListEntity: validPhoneNumberList,
+          status: CloudTelephonyStateStatus.contactListBottomSheet));
     }
-  }
-
-  void _updateContactNumberListEntity(DecideOnlineCallEvent event) {
-    contactNumberListEntity.clear();
-    List<ContactNumberEntity> tempContactList = [];
-    tempContactList.addAll(event.contactNumberEntity);
-    tempContactList
-        .retainWhere((element) => element.phoneNumber?.isNotEmpty ?? false);
-    contactNumberListEntity.addAll(tempContactList);
-  }
-
-  int _checkForNumberOfContacts(List<ContactNumberEntity> contactNumberEntity) {
-    int contactCount = 0;
-    for (var list in contactNumberEntity) {
-      if (list.phoneNumber?.isNotEmpty == true) {
-        contactCount++;
-      }
-    }
-    return contactCount;
   }
 
   FutureOr<void> _selectOnlineOfflineCallType(
@@ -124,6 +95,7 @@ class CloudTelephonyBloc
       } else {
         emit(state.copyWith(
             key: ValueKey(counter++),
+            message: noAgentDetailFound,
             status: CloudTelephonyStateStatus.noDataFound));
       }
     }
@@ -131,19 +103,20 @@ class CloudTelephonyBloc
 
   FutureOr<void> _onlineCallClick(String customerNumber, String agentNumber,
       Emitter<CloudTelephonyDataState> emit) async {
-    emit(state.copyWith(status: CloudTelephonyStateStatus.callFunctionLoading));
     final result = await onlineCallRepository.requestOnlineCall(
         customerNumber: customerNumber, agentNumber: agentNumber);
     if (result is Success<CallStatusEntity>) {
       emit(state.copyWith(
           key: ValueKey(counter++),
           callId: result.data.callId,
+          message: result.data.message ?? kCallPlaced,
           status: CloudTelephonyStateStatus.callStarted));
       await _getCallStatusApi(result.data.callId, emit);
     } else if (result is Fail) {
       emit(state.copyWith(
           key: ValueKey(counter++),
-          status: CloudTelephonyStateStatus.callFailure));
+          message: kFailedText,
+          status: CloudTelephonyStateStatus.noDataFound));
     }
   }
 
@@ -151,7 +124,6 @@ class CloudTelephonyBloc
       Emitter<CloudTelephonyDataState> emit) async {
     await _getCallStatusApi(event.callerId, emit);
   }
-
 
   FutureOr<void> _getCallStatusApi(
       String? callerId, Emitter<CloudTelephonyDataState> emit) async {
@@ -165,13 +137,19 @@ class CloudTelephonyBloc
             status: CloudTelephonyStateStatus.callInProgress));
       } else if (result.data.status == kCallCompleted) {
         emit(state.copyWith(
-            key:ValueKey(counter++),
+            key: ValueKey(counter++),
             message: result.data.message,
             status: CloudTelephonyStateStatus.callCompleted));
+      } else if (result.data.status == kCallNotConnected) {
+        emit(state.copyWith(
+            key: ValueKey(counter++),
+            message: kCallNotConnectedText,
+            status: CloudTelephonyStateStatus.callNotConnected));
       }
     } else if (result is Fail) {
       emit(state.copyWith(
           key: ValueKey(counter++),
+          message: kFailedText,
           status: CloudTelephonyStateStatus.callStatusFailure));
     }
   }

@@ -140,7 +140,7 @@ RecordPtpEntity getRecordPtpEntity(
             id: 1,
             phoneNumber: "1234566789",
             type: kPrimaryNumber,
-            isContactNumberValid: true)
+            isInvalidContactNumber: true)
       ],
       riskRatingColor:
           CommonUtils.getRiskType(AllocatedAccountsConstants.kVeryLowRisk)

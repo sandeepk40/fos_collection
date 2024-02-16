@@ -30,6 +30,7 @@ const String kFailedText = "Something went wrong !...";
 const String kStar = " *";
 const String kTime = "Time";
 const String kChooseAddress = "Choose Address";
+const String kCallNotConnectedText = "Call not connected";
 //loan_details_entity
 const String kHpa = "HPA";
 const String kLineOfBusiness = "Line of business";
@@ -473,6 +474,7 @@ const String kQrCodeUrl =
     "https://do_qr_uat.mahindrafs.com:8081/UI/ValidateQR.aspx?Flag=RT&QRCode=";
 const String kSetting = "Setting";
 const String kCallStarted = "STARTED";
+const String kCallNotConnected = "Not Connected";
 const String kCallCompleted = "COMPLETED";
 const String kLastVisitAddressTitle = "Last visit address";
 const String kLastReceiptGeneratedAddressTitle = "Last receipt generation address";

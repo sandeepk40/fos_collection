@@ -13,6 +13,7 @@ import "package:fos_collection/features/accounts/allocated_accounts/presentation
 import "package:fos_collection/features/common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
+import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "package:fos_collection/features/helpdesk/presentation/ui/RaiseHelpDeskMenuItemAction.dart";
 import "package:fos_collection/features/helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "package:mocktail/mocktail.dart";
@@ -21,7 +22,7 @@ import "../../../../common/testable_widget_wrapper.dart";
 import "../../../data/datasource/remote/local/allocated_accounts_db_datasource_test.dart";
 import "../../../mock_data/mock_allocated_accounts_remote_data_source.dart";
 
-void main() {
+void main() async {
   late AllocatedAccountsActions allocatedAccountsActions;
   late MockOnlineCallApi mockOnlineCallApi;
   late OnlineCallRepositoryImpl onlineCallRepositoryImpl;
@@ -34,6 +35,15 @@ void main() {
   late MockCallStatusCompletedApi mockCallStatusCompletedApi;
   late CallStatusRepositoryImpl callStatusRepositoryImpl;
   late MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource;
+
+  final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
+      onlineCallRepo: OnlineCallRepositoryImpl(
+          networkInfo: MockNetworkConnectivityInfo(),
+          onlineCallApi: MockOnlineCallApi()),
+      callStatusRepository: CallStatusRepositoryImpl(
+          networkInfo: MockNetworkConnectivityInfo(),
+          callStatusInfoApi: MockCallStatusCompletedApi()));
+
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     registerFallbackValue(FakeRoute());
@@ -68,8 +78,11 @@ void main() {
         onlineCallRepo: onlineCallRepositoryImpl,
         callStatusRepository: callStatusRepositoryImpl);
     final widget = TestableWidgetWrapperWithoutNavigator(
-      childWidget: BlocProvider<AllocatedAccountsBloc>(
-        create: (_) => accountsBloc,
+      childWidget: MultiBlocProvider(
+        providers: [
+          BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
+          BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        ],
         child: AllocatedAccountsView(
             allocatedAccountsActions: allocatedAccountsActions),
       ),
@@ -95,11 +108,15 @@ void main() {
         onlineCallRepo: onlineCallRepositoryImpl,
         callStatusRepository: callStatusRepositoryImpl);
     final widget = TestableWidgetWrapperWithoutNavigator(
-      childWidget: BlocProvider<AllocatedAccountsBloc>(
-        create: (_) => accountsBloc,
+      childWidget: MultiBlocProvider(
+        providers: [
+          BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
+          BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        ],
         child: AllocatedAccountsView(
             allocatedAccountsActions: allocatedAccountsActions),
       ),
+      // mockObserver: mockObserver,
     );
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
@@ -121,11 +138,15 @@ void main() {
         onlineCallRepo: onlineCallRepositoryImpl,
         callStatusRepository: callStatusRepositoryImpl);
     final widget = TestableWidgetWrapperWithoutNavigator(
-      childWidget: BlocProvider<AllocatedAccountsBloc>(
-        create: (_) => accountsBloc,
+      childWidget: MultiBlocProvider(
+        providers: [
+          BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
+          BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        ],
         child: AllocatedAccountsView(
             allocatedAccountsActions: allocatedAccountsActions),
       ),
+      // mockObserver: mockObserver,
     );
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));

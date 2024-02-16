@@ -184,6 +184,7 @@ class AccountsListSearchWidget extends StatelessWidget {
             caseType: listAccounts[index].caseType!,
             riskRatingText: listAccounts[index].riskRatingText,
             riskRatingColor: listAccounts[index].riskRatingColor!,
+            contactNumberEntity: listAccounts[index].contactNumberList ?? [],
             key: const ValueKey("k_home_screen_search_account_card"),
             onTapCard: () {
               if (listAccounts[index].allocatedUser != null &&

@@ -78,9 +78,8 @@ class FcContactDetailsWidget extends StatelessWidget {
                         style: AppFonts.georamaSemiBold16,
                       ),
                       SizedBox(height: Constants.kSize5),
-                      contactEntity.isContactNumberValid ?? false
-                          ? SizedBox()
-                          : Row(
+                      contactEntity.isInvalidContactNumber ?? false
+                          ? Row(
                               children: [
                                 Icon(FOSIcons.error_icon,
                                     size: Constants.kSize16,
@@ -95,7 +94,8 @@ class FcContactDetailsWidget extends StatelessWidget {
                                           .getColor(AppColor.dark_error_red)),
                                 ),
                               ],
-                            ),
+                            )
+                          : SizedBox(),
                     ],
                   ),
                 ),

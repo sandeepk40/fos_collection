@@ -2,7 +2,7 @@ import "dart:async";
 import "dart:convert";
 import "dart:io" show Platform;
 import "package:bloc/bloc.dart";
-import "package:database/collection/user/user_info_data_db_source_impl.dart";
+import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/foundation.dart";
@@ -109,8 +109,8 @@ class AccountDetailsBloc
 
     userInfoRepository = userInfoRepo ??
         UserInfoRepositoryImpl(
-            userInfoDataDBSource:
-                UserInfoDataDBSourceImpl(buildNumber: databaseSchemaVersion));
+            userAccountDatabaseConnector: UserAccountDatabaseConnectorImpl(
+                buildNumber: databaseSchemaVersion));
 
     accountDetailsRepository = accountDetailsRepo ??
         AccountDetailsRepositoryImpl(

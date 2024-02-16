@@ -1,6 +1,7 @@
+import "package:database/user/user_account_database_connector.dart";
+import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
-import "package:database/collection/user/user_info_data_db_source_impl.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
@@ -38,7 +39,7 @@ class MockNetworkConnectivityInfo extends Mock
 }
 
 class MockUserInfoDataDBSourceImpl extends Mock
-    implements UserInfoDataDBSourceImpl {}
+    implements UserAccountDatabaseConnectorImpl {}
 
 class MockUserInfoRepository extends Mock implements UserInfoRepository {}
 
@@ -65,7 +66,7 @@ void main() async {
   late AllocatedAccountsDbDataSource allocatedAccountsDbDataSource;
   late MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource;
   late MockResendReceiptRepository mockResendReceiptRepository;
-  late UserInfoDataDBSource userInfoDataDBSource;
+  late UserAccountDatabaseConnector userInfoDataDBSource;
 
   final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
       onlineCallRepo: OnlineCallRepositoryImpl(

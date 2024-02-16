@@ -128,7 +128,9 @@ class CommonUtils {
   }
 
   static double convertAmount(String amount) {
-    double value = double.parse(amount.substring(2).replaceAll(",", ""));
+    double value = amount.contains(kRupees)
+        ? double.parse(amount.substring(2).replaceAll(",", ""))
+        : double.parse(amount);
     return amount.startsWith("-") ? -value : value;
   }
 

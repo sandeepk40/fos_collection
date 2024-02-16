@@ -1,7 +1,7 @@
 import "dart:async";
 import "package:bloc/bloc.dart";
 import "package:connectivity_plus/connectivity_plus.dart";
-import "package:database/collection/user/user_info_data_db_source_impl.dart";
+import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
@@ -64,8 +64,8 @@ class BankBranchDepositionBloc
         );
     this.userInfoRepository = userInfoRepository ??
         UserInfoRepositoryImpl(
-            userInfoDataDBSource:
-                UserInfoDataDBSourceImpl(buildNumber: databaseSchemaVersion));
+            userAccountDatabaseConnector: UserAccountDatabaseConnectorImpl(
+                buildNumber: databaseSchemaVersion));
     systemStatusManager = systemStatusManagerImp ??
         SystemStatusManagerImpl(
             completeRequestList: [

@@ -138,8 +138,8 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
               userInfoEntity.userType!, userInfoEntity.empCode ?? "");
       if (resultHomeScreenData is Success<HomeScreenEntity>) {
         var homeScreenEntity = resultHomeScreenData.data;
-        await _updateHomeScreenData(emit, HomeScreenStatus.success,
-            homeScreenEntity: homeScreenEntity);
+        await _updateHomeScreenData(emit, HomeScreenStatus.landingPageDataLoaded,
+            homeScreenEntity: homeScreenEntity,userInfoEntity: userInfoEntity);
       }
     }
   }

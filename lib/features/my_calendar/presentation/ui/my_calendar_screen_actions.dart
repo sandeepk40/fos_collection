@@ -26,9 +26,13 @@ class MyCalendarScreenActions {
   void onChangeCalendarFormat(
       {required BuildContext context,
       CalendarFormat? currentCalendarFormat,
-      CalendarFormat? toggleCalendarformat}) {
+      CalendarFormat? toggleCalendarformat,
+      bool? isToggle,
+      DateTime? dateSelected}) {
     BlocProvider.of<MyCalendarBloc>(context).add(ChangeCalendarFormat(
         currentCalendarFormat: currentCalendarFormat,
-        toggleCalendarFormat: toggleCalendarformat));
+        toggleCalendarFormat: toggleCalendarformat,
+        date: dateSelected,
+        isToggleCalendar: isToggle ?? false));
   }
 }

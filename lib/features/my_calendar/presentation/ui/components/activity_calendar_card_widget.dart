@@ -13,122 +13,133 @@ import "nudge_activity_widget.dart";
 
 class ActivityCalendarCardWidget extends StatelessWidget {
   ActivitiesCalendarEntity activitiesCalendarEntity;
+  int index;
+  Function(ActivitiesCalendarEntity, int)? onTapCard;
 
   ActivityCalendarCardWidget(
-      {super.key, required this.activitiesCalendarEntity});
+      {super.key,
+      required this.activitiesCalendarEntity,
+      this.onTapCard,
+      required this.index});
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        Visibility(
-          visible: activitiesCalendarEntity.calendarNudgeType !=
-              CalendarNudgeType.none,
-          child: Padding(
-            padding: const EdgeInsets.only(
+    return InkWell(
+      onTap: () {
+        onTapCard?.call(activitiesCalendarEntity, index);
+      },
+      child: Stack(
+        children: [
+          Visibility(
+            visible: activitiesCalendarEntity.calendarNudgeType !=
+                CalendarNudgeType.none,
+            child: Padding(
+              padding: const EdgeInsets.only(
+                  left: Constants.kSize20,
+                  right: Constants.kSize20,
+                  bottom: Constants.kSize10),
+              child: Padding(
+                padding:
+                    EdgeInsets.only(top: Constants.kSize80 + Constants.kSize4),
+                child: NudgeActivityWidget(
+                  roundedBottom: true,
+                  roundedTop: false,
+                  height: Constants.kSize36,
+                  paddingTop: Constants.kSize6,
+                  nudgeTextColor: activitiesCalendarEntity.calendarNudgeType ==
+                          CalendarNudgeType.highActivity
+                      ? context.getColor(AppColor.dark_error_red)
+                      : context.getColor(AppColor.secondary_orange),
+                  nudgeText: activitiesCalendarEntity.calendarNudgeType ==
+                          CalendarNudgeType.highActivity
+                      ? context.collectionCommonLocalization.highActivityToday
+                      : context.collectionCommonLocalization.lowActivityToday,
+                  nudgeBackground: activitiesCalendarEntity.calendarNudgeType ==
+                          CalendarNudgeType.highActivity
+                      ? context.getColor(AppColor.primary_red_background2)
+                      : context.getColor(AppColor.secondary_orange_light),
+                ),
+              ),
+            ),
+          ),
+          Card(
+            margin: EdgeInsets.only(
                 left: Constants.kSize20,
                 right: Constants.kSize20,
-                bottom: Constants.kSize10),
-            child: Padding(
-              padding:
-                  EdgeInsets.only(top: Constants.kSize80 + Constants.kSize4),
-              child: NudgeActivityWidget(
-                roundedBottom: true,
-                roundedTop: false,
-                height: Constants.kSize36,
-                paddingTop: Constants.kSize6,
-                nudgeTextColor: activitiesCalendarEntity.calendarNudgeType ==
-                        CalendarNudgeType.highActivity
-                    ? context.getColor(AppColor.dark_error_red)
-                    : context.getColor(AppColor.secondary_orange),
-                nudgeText: activitiesCalendarEntity.calendarNudgeType ==
-                        CalendarNudgeType.highActivity
-                    ? context.collectionCommonLocalization.highActivityToday
-                    : context.collectionCommonLocalization.lowActivityToday,
-                nudgeBackground: activitiesCalendarEntity.calendarNudgeType ==
-                        CalendarNudgeType.highActivity
-                    ? context.getColor(AppColor.primary_red_background2)
-                    : context.getColor(AppColor.secondary_orange_light),
-              ),
+                top: Constants.kSize10,
+                bottom: activitiesCalendarEntity.calendarNudgeType ==
+                        CalendarNudgeType.none
+                    ? Constants.kSize10
+                    : 0),
+            // Define the shape of the card
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(Constants.kSize4),
             ),
-          ),
-        ),
-        Card(
-          margin: EdgeInsets.only(
-              left: Constants.kSize20,
-              right: Constants.kSize20,
-              top: Constants.kSize10,
-              bottom: activitiesCalendarEntity.calendarNudgeType ==
-                      CalendarNudgeType.none
-                  ? Constants.kSize10
-                  : 0),
-          // Define the shape of the card
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(Constants.kSize4),
-          ),
-          clipBehavior: Clip.antiAliasWithSaveLayer,
-          child: Container(
-            height: Constants.kSize80,
-            decoration: BoxDecoration(
-              color: context.getColor(AppColor.primary_background_white),
-              border: Border(
-                left: BorderSide(
-                  color: AppColors.secondaryBlue,
-                  width: Constants
-                      .kSize5, // Adjust the width of the blue line as needed
-                ),
-              ),
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        DateTimeHelper.getDayFromDate(
-                            activitiesCalendarEntity.date),
-                        style: AppFonts.georamaSemiBold16,
-                      ),
-                      Text(
-                        DateTimeHelper.getMonthFromDate(
-                            activitiesCalendarEntity.date),
-                        style: AppFonts.georamaSemiBold10.copyWith(
-                            color:
-                                context.getColor(AppColor.primary_dark_grey)),
-                      ),
-                    ],
+            clipBehavior: Clip.antiAliasWithSaveLayer,
+            child: Container(
+              height: Constants.kSize80,
+              decoration: BoxDecoration(
+                color: context.getColor(AppColor.primary_background_white),
+                border: Border(
+                  left: BorderSide(
+                    color: AppColors.secondaryBlue,
+                    width: Constants
+                        .kSize5, // Adjust the width of the blue line as needed
                   ),
                 ),
-                Expanded(
-                  child: DayCircularItem(
-                      label: context.collectionCommonLocalization.ptp,
-                      value: activitiesCalendarEntity.ptpCount.toString(),
-                      isSelected: true),
-                ),
-                Expanded(
-                  child: DayCircularItem(
-                      label: context.collectionCommonLocalization.cycleDue,
-                      value: activitiesCalendarEntity.cycleCount.toString(),
-                      isSelected: false),
-                ),
-                Expanded(
-                  child: DayCircularItem(
-                      label: context.collectionCommonLocalization.followUp,
-                      value: activitiesCalendarEntity.followupCount.toString(),
-                      isSelected: false),
-                ),
-                Expanded(
-                  child: DayCircularItem(
-                      label: context.collectionCommonLocalization.total,
-                      value: activitiesCalendarEntity.total.toString(),
-                      isSelected: true),
-                ),
-              ],
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          DateTimeHelper.getDayFromDate(
+                              activitiesCalendarEntity.date),
+                          style: AppFonts.georamaSemiBold16,
+                        ),
+                        Text(
+                          DateTimeHelper.getMonthFromDate(
+                              activitiesCalendarEntity.date),
+                          style: AppFonts.georamaSemiBold10.copyWith(
+                              color:
+                                  context.getColor(AppColor.primary_dark_grey)),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Expanded(
+                    child: DayCircularItem(
+                        label: context.collectionCommonLocalization.ptp,
+                        value: activitiesCalendarEntity.ptpCount.toString(),
+                        isSelected: true),
+                  ),
+                  Expanded(
+                    child: DayCircularItem(
+                        label: context.collectionCommonLocalization.cycleDue,
+                        value: activitiesCalendarEntity.cycleCount.toString(),
+                        isSelected: false),
+                  ),
+                  Expanded(
+                    child: DayCircularItem(
+                        label: context.collectionCommonLocalization.followUp,
+                        value:
+                            activitiesCalendarEntity.followupCount.toString(),
+                        isSelected: false),
+                  ),
+                  Expanded(
+                    child: DayCircularItem(
+                        label: context.collectionCommonLocalization.total,
+                        value: activitiesCalendarEntity.total.toString(),
+                        isSelected: true),
+                  ),
+                ],
+              ),
             ),
-          ),
-        )
-      ],
+          )
+        ],
+      ),
     );
   }
 }

@@ -57,8 +57,10 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
 
   FutureOr<void> _activitiesCalendarApi(ActivitiesCalendarApiEvent event,
       Emitter<MyCalendarDataState> emit) async {
-    emit(
-        state.copyWith(myCalendarScreenStatus: MyCalendarScreenStatus.loading));
+    emit(state.copyWith(
+      myCalendarScreenStatus: MyCalendarScreenStatus.loading,
+      calendarNudgeType: CalendarNudgeType.none,
+    ));
     final Result<List<ActivitiesCalendarEntity>> result =
         await _myCalendarRepository.fetchCalendarActivities(
             DateTimeHelper.changeDateFormatCalendarDate(
@@ -101,8 +103,12 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
 
   FutureOr<void> _allocatedAccountsApi(AllocatedAccountsApiEvent event,
       Emitter<MyCalendarDataState> emit) async {
-    emit(
-        state.copyWith(myCalendarScreenStatus: MyCalendarScreenStatus.loading));
+    emit(state.copyWith(
+        calendarNudgeType: CalendarNudgeType.none,
+        myCalendarScreenStatus: MyCalendarScreenStatus.loading,
+        currentCalendarFormat: event.currentCalendarFormat,
+        toggleCalendarFormat: event.toggleCalendarFormat,
+        selectedDate: event.date));
     AllocatedAccountsReqEntity allocatedAccountsReqEntity =
         AllocatedAccountsReqEntity();
     allocatedAccountsReqEntity.calendarDate =
@@ -194,9 +200,36 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
 
   FutureOr<void> _changeCalendarFormat(
       ChangeCalendarFormat event, Emitter<MyCalendarDataState> emit) async {
-    emit(state.copyWith(
-      currentCalendarFormat: event.currentCalendarFormat,
-      toggleCalendarFormat: event.toggleCalendarFormat,
-    ));
+    if (event.isToggleCalendar) {
+      if (event.toggleCalendarFormat == CalendarFormat.week) {
+        add(AllocatedAccountsApiEvent(
+          date: event.date,
+          currentCalendarFormat: event.currentCalendarFormat,
+          toggleCalendarFormat: event.toggleCalendarFormat,
+        ));
+      } else {
+        emit(state.copyWith(
+          currentCalendarFormat: event.currentCalendarFormat,
+          toggleCalendarFormat: event.toggleCalendarFormat,
+          calendarNudgeType: CalendarNudgeType.none,
+          allAllocatedAccounts: [],
+          followUpAllocatedAccounts: [],
+          cycleDueAllocatedAccounts: [],
+          ptpAllocatedAccounts: [],
+          activitiesCalendar: [],
+        ));
+      }
+    } else {
+      emit(state.copyWith(
+        currentCalendarFormat: event.currentCalendarFormat,
+        toggleCalendarFormat: event.toggleCalendarFormat,
+        calendarNudgeType: CalendarNudgeType.none,
+        allAllocatedAccounts: [],
+        followUpAllocatedAccounts: [],
+        cycleDueAllocatedAccounts: [],
+        ptpAllocatedAccounts: [],
+        activitiesCalendar: [],
+      ));
+    }
   }
 }

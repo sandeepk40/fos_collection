@@ -67,13 +67,23 @@ class CalendarView extends StatelessWidget {
         trailingIcons: <Widget>[
           Padding(
             padding: const EdgeInsets.only(right: Constants.kSize20),
-            child: ToggleButtonCalendarWidget(
-              onToggleSelectioncallback: (value) {
-                calendarScreenActions?.onChangeCalendarFormat(
-                    context: context,
-                    toggleCalendarformat: value == 0
-                        ? CalendarFormat.week
-                        : CalendarFormat.month);
+            child: BlocConsumer<MyCalendarBloc, MyCalendarDataState>(
+              listener: (context, state) {},
+              builder: (context, state) {
+                return ToggleButtonCalendarWidget(
+                  selectedToggle:
+                      state.toggleCalendarFormat == CalendarFormat.week
+                          ? [true, false]
+                          : [false, true],
+                  onToggleSelectioncallback: (value) {
+                    calendarScreenActions?.onChangeCalendarFormat(
+                        context: context,
+                        isToggle: true,
+                        toggleCalendarformat: value == 0
+                            ? CalendarFormat.week
+                            : CalendarFormat.month);
+                  },
+                );
               },
             ),
           )
@@ -89,6 +99,7 @@ class CalendarView extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.all(Constants.kSize20),
                   child: CalendarWidget(
+                    selectedDate: state.selectedDate,
                     onRangeSelection: (startDate, endDate) {
                       calendarScreenActions?.callActivitiesCalendarApiEvent(
                           context,
@@ -112,9 +123,11 @@ class CalendarView extends StatelessWidget {
                 ),
                 Expanded(
                   child: CalendarAccountsListWidget(
+                    myCalendarScreenActions: calendarScreenActions,
                     calendarFormat: state.currentCalendarFormat,
                     onFormatChanged: (calendarFormat) {
                       calendarScreenActions?.onChangeCalendarFormat(
+                          isToggle: false,
                           context: context,
                           currentCalendarFormat: calendarFormat);
                     },

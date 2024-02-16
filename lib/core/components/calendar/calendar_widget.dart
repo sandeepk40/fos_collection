@@ -17,6 +17,7 @@ class CalendarWidget extends StatefulWidget {
   Color? highRiskMarkerColor;
   Color? mediumRiskMarkerColor;
   Color? lowRiskMarkerColor;
+  DateTime? selectedDate;
 
   CalendarWidget(
       {Key? key,
@@ -27,6 +28,7 @@ class CalendarWidget extends StatefulWidget {
       this.onRangeSelection,
       this.onSingleDaySelection,
       this.mediumRiskMarkerColor,
+      this.selectedDate,
       this.lowRiskMarkerColor})
       : super(key: key);
 
@@ -159,7 +161,9 @@ class _CalendarWidgetState extends State<CalendarWidget> {
     if (currentSelectedCalendarFormat != widget.selectedCalendarFormat) {
       _rangeStart = null;
       _rangeEnd = null;
-      _selectedDay = null;
+      _selectedDay = widget.selectedCalendarFormat == CalendarFormat.week
+          ? widget.selectedDate
+          : null;
       _focusedDay = DateTime.now();
       currentSelectedCalendarFormat = widget.selectedCalendarFormat;
     }

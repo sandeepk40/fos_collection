@@ -13,19 +13,25 @@ import "../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
+import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/components/allocated_account_card.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/components/allocated_account_list_widget.dart";
 import "../../bloc/my_calendar_bloc.dart";
+import "../my_calendar_screen_actions.dart";
 import "activity_calendar_card_widget.dart";
 import "nudge_activity_widget.dart";
 
 class CalendarAccountsListWidget extends StatefulWidget {
   final Function(CalendarFormat) onFormatChanged;
   final CalendarFormat calendarFormat;
+  MyCalendarScreenActions? myCalendarScreenActions;
 
-  const CalendarAccountsListWidget(
-      {Key? key, required this.onFormatChanged, required this.calendarFormat})
+  CalendarAccountsListWidget(
+      {Key? key,
+      required this.onFormatChanged,
+      required this.calendarFormat,
+      this.myCalendarScreenActions})
       : super(key: key);
 
   @override
@@ -43,7 +49,6 @@ class _CalendarAccountsListWidgetState extends State<CalendarAccountsListWidget>
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
   }
 
@@ -197,6 +202,20 @@ class _CalendarAccountsListWidgetState extends State<CalendarAccountsListWidget>
                                   itemBuilder:
                                       (BuildContext context, int index) {
                                     return ActivityCalendarCardWidget(
+                                      index: index,
+                                      onTapCard:
+                                          (activitiesCalendarEntity, index) {
+                                        widget.myCalendarScreenActions
+                                            ?.onChangeCalendarFormat(
+                                                dateSelected: DateTimeHelper
+                                                    .getSelectedCalendarDateFromString(
+                                                        activitiesCalendarEntity
+                                                            .date),
+                                                context: context,
+                                                isToggle: true,
+                                                toggleCalendarformat:
+                                                    CalendarFormat.week);
+                                      },
                                       activitiesCalendarEntity:
                                           state.activitiesCalendar![index],
                                     );

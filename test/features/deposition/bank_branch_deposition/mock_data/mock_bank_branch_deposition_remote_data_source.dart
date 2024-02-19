@@ -1,18 +1,15 @@
 import "dart:convert";
 
 import "package:database/collection/undeposited_payments/undeposited_payments_db_source_impl.dart";
-import "package:database/master/master_database_connector.dart";
-import "package:database/master/tables/bank_master.dart";
 import "package:flutter/material.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
-import "package:fos_collection/core/utils/common_utils.dart";
-import "package:fos_collection/features/deposition/bank_branch_deposition/data/datasource/remote/bank_branch_deposition_api.dart";
+import "package:fos_collection/features/deposition/bank_branch_deposition/data/datasource/remote/mffsl_branch_list_api.dart";
+import "package:fos_collection/features/deposition/bank_branch_deposition/data/datasource/remote/submit_bank_branch_deposition_api.dart";
+import "package:fos_collection/features/deposition/bank_branch_deposition/data/datasource/remote/user_bank_list_api.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/data/model/bank_branch_deposition_response_model.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/data/model/mmfsl_branch_response_model.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/data/model/user_mapped_bank_response_model.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
-import "package:fos_collection/features/deposition/bank_branch_deposition/domain/entities/mapped_bank_detail_entity.dart";
-import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/bloc/bank_branch_deposition_bloc.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/ui/bank_branch_deposition_actions.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/datasource/remote/undeposited_payments_api.dart";
@@ -79,41 +76,48 @@ BankBranchDepositionResponseModel bankBranchDepositionFailureResponseModel =
     BankBranchDepositionResponseModel.fromJson(submitPISFailureResponse);
 
 class MockBankBranchDepositionSuccessApi extends Mock
-    implements BankBranchDepositionApi {
+    implements SubmitBankBranchDepositionApi {
   @override
   Future<BankBranchDepositionResponseModel> submitBankBranchDeposition(
       {required Map<String, dynamic> requestValues}) {
     return Future.value(bankBranchDepositionResponseModel);
   }
+}
 
-  @override
-  Future<UserMappedBankResponseModel> getBankListMappedToUser() {
-    return Future.value(userMappedBankResponseModel);
-  }
-
+class MockMffslBranchListSuccessApi extends Mock implements MffslBranchListApi {
   @override
   Future<MMFSLBranchResponseModel> getMMFSLBranches() {
-    // TODO: implement getMMFSLBranches
     return Future.value(mmfslBranchesResponseModel);
   }
 }
 
+class MockUserBankListSuccessApi extends Mock implements UserBankListApi {
+  @override
+  Future<UserMappedBankResponseModel> getBankListMappedToUser() {
+    return Future.value(userMappedBankResponseModel);
+  }
+}
+
 class MockBankBranchDepositionFailureApi extends Mock
-    implements BankBranchDepositionApi {
+    implements SubmitBankBranchDepositionApi {
   @override
   Future<BankBranchDepositionResponseModel> submitBankBranchDeposition(
       {required Map<String, dynamic> requestValues}) {
-    return Future.value(bankBranchDepositionResponseModel);
+    return Future.value(bankBranchDepositionFailureResponseModel);
   }
+}
 
-  @override
-  Future<UserMappedBankResponseModel> getBankListMappedToUser() {
-    return Future.value(userMappedBankFailureResponseModel);
-  }
-
+class MockMffslBranchListFailureApi extends Mock implements MffslBranchListApi {
   @override
   Future<MMFSLBranchResponseModel> getMMFSLBranches() {
     return Future.value(mmfslBranchesFailureResponseModel);
+  }
+}
+
+class MockUserBankListFailureApi extends Mock implements UserBankListApi {
+  @override
+  Future<UserMappedBankResponseModel> getBankListMappedToUser() {
+    return Future.value(userMappedBankFailureResponseModel);
   }
 }
 

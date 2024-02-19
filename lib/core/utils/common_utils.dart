@@ -167,8 +167,11 @@ class CommonUtils {
 
   static double computeTotalOverDueAmount(RecordPtpEntity? recordPtpEntity) {
     try {
-      return convertAmount(
-              recordPtpEntity?.allocatedAccountEntity?.amount ?? "0") +
+      String overDueDemand = "0";
+      if (recordPtpEntity?.allocatedAccountEntity?.caseType == CaseType.DL) {
+        overDueDemand = recordPtpEntity?.allocatedAccountEntity?.amount ?? "0";
+      }
+      return convertAmount(overDueDemand) +
           (recordPtpEntity?.allocatedAccountEntity?.aic ?? 0) +
           (recordPtpEntity?.allocatedAccountEntity?.currentDemand ?? 0) +
           (recordPtpEntity?.allocatedAccountEntity?.legalCharges ?? 0) +

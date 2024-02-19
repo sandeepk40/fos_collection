@@ -57,7 +57,8 @@ class MockAllocatedAccountSyncDBSource extends Mock
 
 class MockLatLongRepository extends Mock implements LatLongRepository {}
 
-class MockLegalHistoryRepository extends Mock implements LegalHistoryRepository{}
+class MockLegalHistoryRepository extends Mock
+    implements LegalHistoryRepository {}
 
 void main() {
   late AccountDetailsRepositoryImpl accountDetailsRepositoryImpl;
@@ -145,7 +146,6 @@ void main() {
                   AccountDetailsRequestModel(hpaNumber: ""))),
         child: AccountDetailsView(
           contactAddresses: [],
-          legalInitiated: false,
           hpaNumber: hpaNumber,
           listContactNumber: [],
           customerEmail: "",
@@ -181,8 +181,9 @@ void main() {
                   AccountDetailsRequestModel(hpaNumber: ""))),
         child: AccountDetailsView(
             contactAddresses: [],
-            legalInitiated: false,
-            hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
+            hpaNumber: hpaNumber,
+            listContactNumber: [],
+            customerEmail: ""),
       ),
     );
     await tester.pumpWidget(widget);
@@ -215,8 +216,9 @@ void main() {
                   AccountDetailsRequestModel(hpaNumber: ""))),
         child: AccountDetailsView(
             contactAddresses: [],
-            legalInitiated: false,
-            hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
+            hpaNumber: hpaNumber,
+            listContactNumber: [],
+            customerEmail: ""),
       ),
     );
     await tester.pumpWidget(widget);
@@ -248,8 +250,9 @@ void main() {
                   AccountDetailsRequestModel(hpaNumber: ""))),
         child: AccountDetailsView(
             contactAddresses: [],
-            legalInitiated: false,
-            hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
+            hpaNumber: hpaNumber,
+            listContactNumber: [],
+            customerEmail: ""),
       ),
     );
     await tester.pumpWidget(widget);
@@ -284,8 +287,9 @@ void main() {
                   AccountDetailsRequestModel(hpaNumber: ""))),
         child: AccountDetailsView(
             contactAddresses: [],
-            legalInitiated: false,
-            hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
+            hpaNumber: hpaNumber,
+            listContactNumber: [],
+            customerEmail: ""),
       ),
     );
     await tester.pumpWidget(widget);
@@ -319,8 +323,9 @@ void main() {
                   AccountDetailsRequestModel(hpaNumber: ""))),
         child: AccountDetailsView(
             contactAddresses: [],
-            legalInitiated: false,
-            hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
+            hpaNumber: hpaNumber,
+            listContactNumber: [],
+            customerEmail: ""),
       ),
     );
     await tester.pumpWidget(widget);
@@ -355,8 +360,9 @@ void main() {
                   AccountDetailsRequestModel(hpaNumber: ""))),
         child: AccountDetailsView(
             contactAddresses: [],
-            legalInitiated: false,
-            hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
+            hpaNumber: hpaNumber,
+            listContactNumber: [],
+            customerEmail: ""),
       ),
     );
     await tester.pumpWidget(widget);

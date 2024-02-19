@@ -365,6 +365,9 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       contractStatus: accountDetailsEntity.loanDetailsEntity?.contractStatus,
       repoStatus: accountDetailsEntity.loanDetailsEntity?.repoStatus,
       totalOverdue: accountDetailsEntity.loanDetailsEntity?.totalOverdue,
+      amount:
+          accountDetailsEntity.loanDetailsEntity?.overdueDemand.toString() ??
+              "",
       aic: accountDetailsEntity.loanDetailsEntity?.aic,
       legalCharges: accountDetailsEntity.loanDetailsEntity?.legalCharges,
       cashHandlingCharges:
@@ -384,7 +387,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
                 (e) => ContactNumberEntity(
                   id: e.id,
                   type: e.type,
-                  isContactNumberValid: e.isContactNumberValid ?? true,
+                  isInvalidContactNumber: e.isInvalidContactNumber ?? true,
                   phoneNumber: e.phoneNumber,
                 ),
               )
@@ -662,7 +665,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
                 ?.contactNumberList?[recordPtpMomEntity.selectedPhoneIndex!])
             : null;
     if (contactNumberList != null) {
-      if (contactNumberList.isContactNumberValid == false) {
+      if (contactNumberList.isInvalidContactNumber == false) {
         await allocatedAccountsRepository.updateAllocatedAccounts(
             hpaNumber:
                 recordPtpMomEntity.allocatedAccountEntity?.loanAccountNumber ??

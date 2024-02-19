@@ -87,7 +87,7 @@ class ViewPayInSlipCardWidget extends StatelessWidget {
                   const SizedBox(height: Constants.kPadding4),
                   KeyValueWidget(
                       "${viewPayInSlipEntity.placeOfDeposit == kBank ? context.dispositionAndDepositionLocalization.bankText : context.dispositionAndDepositionLocalization.mmfslBranchText}:",
-                      " ${viewPayInSlipEntity.branch ?? ""}"),
+                      " ${viewPayInSlipEntity.listPayInSlipBankDetailEntity?.isNotEmpty ?? false ? viewPayInSlipEntity.listPayInSlipBankDetailEntity?.first.branchName ?? "" : ""}"),
                 ],
                 if ((viewPayInSlipEntity.reason ?? "").isNotEmpty) ...[
                   const SizedBox(height: Constants.kPadding4),

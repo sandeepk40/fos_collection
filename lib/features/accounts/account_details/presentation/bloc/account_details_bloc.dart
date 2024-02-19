@@ -2,7 +2,7 @@ import "dart:async";
 import "dart:convert";
 import "dart:io" show Platform;
 import "package:bloc/bloc.dart";
-import "package:database/collection/user/user_info_data_db_source_impl.dart";
+import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/foundation.dart";
@@ -71,10 +71,8 @@ class AccountDetailsBloc
   late PaymentHistoryRepository paymentHistoryRepository;
   late String hpaNumber;
   late bool hasMultipleContactNumbers;
-  late OnlineCallRepository onlineCallRepository;
   late List<ContactNumberEntity> contactNumberListEntity;
   List<ContactNumberEntity> filterContactNumberListEntity = [];
-  late CallStatusRepository callStatusRepository;
   late ResendReceiptRepository resendReceiptRepository;
   late String customerEmail;
   late AllocatedAccountsRepository allocatedAccountsRepository;
@@ -91,8 +89,6 @@ class AccountDetailsBloc
   AccountDetailsBloc(
       {AccountDetailsRepository? accountDetailsRepo,
       PaymentHistoryRepository? paymentHistoryRepo,
-      CallStatusRepository? callStatusRepository,
-      OnlineCallRepository? onlineCallRepo,
       UserInfoRepository? userInfoRepo,
       ResendReceiptRepository? resendReceiptRepo,
       AllocatedAccountsRepository? allocatedAccountsRepository,
@@ -113,28 +109,20 @@ class AccountDetailsBloc
 
     userInfoRepository = userInfoRepo ??
         UserInfoRepositoryImpl(
-            userInfoDataDBSource:
-                UserInfoDataDBSourceImpl(buildNumber: databaseSchemaVersion));
+            userAccountDatabaseConnector: UserAccountDatabaseConnectorImpl(
+                buildNumber: databaseSchemaVersion));
 
     accountDetailsRepository = accountDetailsRepo ??
         AccountDetailsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
             accountDetailsApi:
                 AccountDetailsApi(CollectionNetworkClient().dio));
-    onlineCallRepository = onlineCallRepo ??
-        OnlineCallRepositoryImpl(
-            networkInfo: NetworkConnectivityInfo(),
-            onlineCallApi: OnlineCallApi(CollectionNetworkClient().dio));
     paymentHistoryRepository = paymentHistoryRepo ??
         PaymentHistoryRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
             accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
             paymentHistoryApi:
                 PaymentHistoryApi(CollectionNetworkClient().dio));
-    this.callStatusRepository = callStatusRepository ??
-        CallStatusRepositoryImpl(
-            networkInfo: NetworkConnectivityInfo(),
-            callStatusInfoApi: CallStatusApi(CollectionNetworkClient().dio));
     resendReceiptRepository = resendReceiptRepo ??
         ResendReceiptRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
@@ -150,10 +138,6 @@ class AccountDetailsBloc
 
     on<GetAccountDetailsEvent>(_getAccountDetails);
     on<AccountAccordionExpandEvent>(_onExpansionChanged);
-    on<OnlineCallClickEvent>(_onlineCallClick);
-    on<DecideOnlineCall>(_selectContactsForCall);
-    on<noContactDetailsPresent>(_noContactDetailsPresent);
-    on<OnlineCallStatusEvent>(_onCallStatusMethod);
     on<ResendReceiptEvent>(_resendReceipt);
     on<PrintDataEvent>(_onPrintReceipt);
     on<LaunchContactApplicationClickEvent>(_launchContactApplication);
@@ -183,187 +167,6 @@ class AccountDetailsBloc
       _handleAccountDetailsSuccess(emit, result.data);
     } else if (result is Fail) {
       _handleAccountDetailsFailure(emit, result as Fail);
-    }
-  }
-
-  FutureOr<void> _selectContactsForCall(
-      DecideOnlineCall event, Emitter<AccountDetailsDataState> emit) async {
-    hasMultipleContactNumbers =
-        _checkForNumberOfContacts(contactNumberListEntity) > 1 ? true : false;
-    if (_checkForNumberOfContacts(contactNumberListEntity) == 1) {
-      var selectedValue;
-      selectedValue = contactNumberListEntity
-          .firstWhere((element) => element.phoneNumber?.isNotEmpty == true)
-          .phoneNumber;
-      if (contactNumberListEntity
-          .any((element) => element.isContactNumberValid ?? false)) {
-        filterContactNumberListEntity.clear();
-        List<ContactNumberEntity> tempContactList = [];
-        tempContactList.addAll(contactNumberListEntity);
-        tempContactList
-            .retainWhere((element) => element.phoneNumber?.isNotEmpty ?? false);
-        filterContactNumberListEntity.addAll(tempContactList);
-        emit(state.copyWith(
-            status: AccountDetailStatus.showBottomSheet,
-            actionType: event.contactActionItemType,
-            contactNumberListEntity: filterContactNumberListEntity));
-        emit(state.copyWith(
-          status: AccountDetailStatus.accountDetailsSuccess,
-        ));
-        return;
-      }
-      await _selectOnlineOfflineCallType(selectedValue, event, emit);
-    } else if (_checkForNumberOfContacts(contactNumberListEntity) > 1) {
-      filterContactNumberListEntity.clear();
-      List<ContactNumberEntity> tempContactList = [];
-      tempContactList.addAll(contactNumberListEntity);
-      tempContactList
-          .retainWhere((element) => element.phoneNumber?.isNotEmpty ?? false);
-      filterContactNumberListEntity.addAll(tempContactList);
-      emit(state.copyWith(
-          status: AccountDetailStatus.showBottomSheet,
-          actionType: event.contactActionItemType,
-          contactNumberListEntity: filterContactNumberListEntity));
-    } else {
-      emit(state.copyWith(
-        errorMessage: noContactDetailFound,
-        status: AccountDetailStatus.noContactFound,
-      ));
-    }
-    emit(state.copyWith(
-      status: AccountDetailStatus.accountDetailsSuccess,
-    ));
-  }
-
-  int _checkForNumberOfContacts(List<ContactNumberEntity> contactNumberEntity) {
-    int contactCount = 0;
-    for (var list in contactNumberEntity) {
-      if (list.phoneNumber?.isNotEmpty == true) {
-        contactCount++;
-      }
-    }
-    return contactCount;
-  }
-
-  FutureOr<void> _onlineCallClick(
-      OnlineCallClickEvent event, Emitter<AccountDetailsDataState> emit) async {
-    var networkInfo = await _getNetworkStatus();
-    if (networkInfo == false) {
-      var parsedUrl = Uri.parse(kPhoneCallAction + event.customerNumber!);
-      await launchUrl(parsedUrl);
-      return;
-    }
-    if ((loggedInUserMobileNumber ?? "").isNotEmpty) {
-      final result = await onlineCallRepository.requestOnlineCall(
-          customerNumber: event.customerNumber,
-          agentNumber: loggedInUserMobileNumber);
-      if (result is Success<CallStatusEntity>) {
-        emit(state.copyWith(
-            callStatusEntity: result.data,
-            status: AccountDetailStatus.onlineCallSuccess));
-        emit(state.copyWith(
-          status: AccountDetailStatus.accountDetailsSuccess,
-        ));
-        emit(state.copyWith(
-            callerId: result.data.callId,
-            status: AccountDetailStatus.callStarted,
-            hasMultipleContactNumbers: hasMultipleContactNumbers,
-            contactNumberListEntity: contactNumberListEntity));
-        await getCallStatusApi(result.data.callId, emit);
-      } else if (result is Fail) {
-        emit(state.copyWith(
-            errorMessage: kFailedText,
-            status: AccountDetailStatus.onlineCallFailure));
-        emit(state.copyWith(
-          status: AccountDetailStatus.accountDetailsSuccess,
-        ));
-      }
-    } else {
-      emit(state.copyWith(
-          errorMessage: noAgentDetailFound,
-          status: AccountDetailStatus.noContactFound));
-      emit(state.copyWith(
-        status: AccountDetailStatus.accountDetailsSuccess,
-      ));
-    }
-  }
-
-  FutureOr<void> _onCallStatusMethod(OnlineCallStatusEvent event,
-      Emitter<AccountDetailsDataState> emit) async {
-    await getCallStatusApi(event.callerId, emit);
-  }
-
-  Future<void> getCallStatusApi(
-      String? callerId, Emitter<AccountDetailsDataState> emit) async {
-    final Result<CallStatusEntity> result =
-        await callStatusRepository.getCallStatus(callerId: callerId);
-    if (result is Success<CallStatusEntity>) {
-      if (result.data.status == AllocatedAccountsConstants.kCallStarted) {
-        emit(state.copyWith(
-            stateCounter: uniqueStateCounter(),
-            callerId: callerId,
-            status: AccountDetailStatus.callInProgress,
-            hasMultipleContactNumbers: hasMultipleContactNumbers,
-            contactNumberListEntity: contactNumberListEntity));
-        emit(state.copyWith(
-          status: AccountDetailStatus.accountDetailsSuccess,
-        ));
-      } else if (result.data.status ==
-          AllocatedAccountsConstants.kCallCompleted) {
-        emit(state.copyWith(
-            stateCounter: uniqueStateCounter(),
-            callerId: callerId,
-            status: AccountDetailStatus.callCompleted,
-            hasMultipleContactNumbers: hasMultipleContactNumbers,
-            contactNumberListEntity: contactNumberListEntity));
-        emit(state.copyWith(
-          status: AccountDetailStatus.accountDetailsSuccess,
-        ));
-      }
-    } else if (result is Fail) {
-      emit(state.copyWith(
-          callerId: callerId,
-          status: AccountDetailStatus.callStatusFailure,
-          hasMultipleContactNumbers: hasMultipleContactNumbers,
-          contactNumberListEntity: contactNumberListEntity));
-      emit(state.copyWith(
-        status: AccountDetailStatus.accountDetailsSuccess,
-      ));
-    }
-  }
-
-  FutureOr<void> _noContactDetailsPresent(noContactDetailsPresent event,
-      Emitter<AccountDetailsDataState> emit) async {
-    emit(state.copyWith(
-        errorMessage: noContactDetailFound,
-        status: AccountDetailStatus.noContactFound));
-    emit(state.copyWith(
-      status: AccountDetailStatus.accountDetailsSuccess,
-    ));
-  }
-
-  FutureOr<void> _selectOnlineOfflineCallType(
-    String contactNumber,
-    DecideOnlineCall event,
-    Emitter<AccountDetailsDataState> emit,
-  ) async {
-    var networkInfo = await _getNetworkStatus();
-    if (networkInfo == false) {
-      var parsedUrl = Uri.parse(kPhoneCallAction + contactNumber);
-      await launchUrl(parsedUrl);
-    } else {
-      if ((loggedInUserMobileNumber ?? "").isNotEmpty) {
-        emit(state.copyWith(
-            status: AccountDetailStatus.selectedCustomerNumber,
-            customerNumber: contactNumber,
-            actionType: event.contactActionItemType));
-        // await _onlineCallClick(contactNumber, loggedInUserMobileNumber!, emit);
-      } else {
-        emit(state.copyWith(
-            errorMessage: "Agent mobile number is not found. Please check.",
-            status: AccountDetailStatus.noContactFound));
-        emit(state.copyWith(status: AccountDetailStatus.accountDetailsSuccess));
-      }
     }
   }
 
@@ -529,6 +332,7 @@ class AccountDetailsBloc
 
             receiptEntity = PaymentReceiptEntity().copy(event.historyEntity,
                 event.itemEntity, result!, userInfoEntity ?? UserInfoEntity());
+            await Future.delayed(Duration(seconds: 4));
             emit(state.copyWith(
                 status: AccountDetailStatus.printReceiptSuccess,
                 stateCounter: uniqueStateCounter(),
@@ -619,7 +423,7 @@ class AccountDetailsBloc
     if (numberOfContactNumber == 0) {
       _handleNoContactNumberError(emit, event.contactActionItemType);
     } else if (numberOfContactNumber == 1 &&
-        filterContactNumberListEntity.first.isContactNumberValid == true) {
+        filterContactNumberListEntity.first.isInvalidContactNumber == false) {
       emit(state.copyWith(
           status: AccountDetailStatus.launchApplicationForContact,
           contactNumberListEntity: filterContactNumberListEntity,

@@ -11,8 +11,8 @@ abstract class AllocatedAccountSyncApi {
 
   @GET("account/allocatedaccountsforoffline")
   Future<AllocatedAccountOfflineResp> fetchAllocatedAccountsForOffline(
-    @Query("lastSynchDate") String? lastSyncDate,
-    @Query("pageNumber") int? pageNumber,
-    @Query("pageSize") int? pageSize,
-  );
+      {@Query("lastSynchDate") String? lastSyncDate,
+      @Query("pageNumber") int? pageNumber,
+      @Query("pageSize") int? pageSize,
+      @Query("isOffline") bool? isOffline});
 }

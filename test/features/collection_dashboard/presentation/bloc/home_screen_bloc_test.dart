@@ -176,8 +176,8 @@ void main() {
 
     when(() => mockUserInfoRepository.getUserInfo()).thenAnswer(
       (_) => Future.value(UserInfoEntity(
-          name: "",
-          branchCode: userInfoEntity.branchCode,
+          name: userInfoEntity.name,
+          branchCode: "",
           designationCode: userInfoEntity.designationCode,
           emailId: userInfoEntity.emailId,
           mobileNo: userInfoEntity.mobileNo,
@@ -230,8 +230,8 @@ void main() {
 
     when(() => mockUserInfoRepository.getUserInfo()).thenAnswer(
       (_) => Future.value(UserInfoEntity(
-          name: "",
-          branchCode: userInfoEntity.branchCode,
+          name: userInfoEntity.name,
+          branchCode: "",
           designationCode: userInfoEntity.designationCode,
           emailId: userInfoEntity.emailId,
           mobileNo: userInfoEntity.mobileNo,

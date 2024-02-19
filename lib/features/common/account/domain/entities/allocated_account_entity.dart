@@ -49,6 +49,8 @@ class AllocatedAccountEntity with EquatableMixin {
       this.isFollowup,
       this.isPTP,
       this.isCycleDue,
+      this.ptpDate,
+      this.followupDate,
       this.entityName,
       this.assetClassificationNPA,
       this.superVisorVisitStatus,
@@ -94,6 +96,8 @@ class AllocatedAccountEntity with EquatableMixin {
   final bool? isFollowup;
   final bool? isPTP;
   final bool? isCycleDue;
+  final DateTime? ptpDate;
+  final DateTime? followupDate;
   final String? entityName;
   final String? superVisorVisitStatus;
   final String? loanAccountBranchCode;
@@ -136,6 +140,8 @@ class AllocatedAccountEntity with EquatableMixin {
       bool? isPTP,
       bool? isCycleDue,
       String? entityName,
+      DateTime? ptpDate,
+      DateTime? followupDate,
       String? superVisorVisitStatus,
       bool? isCustomerVehicleTracebleStatus,
       String? loanAccountBranchCode,
@@ -180,6 +186,8 @@ class AllocatedAccountEntity with EquatableMixin {
         isFollowup: isFollowup ?? this.isFollowup,
         isPTP: isPTP ?? this.isPTP,
         isCycleDue: isCycleDue ?? this.isCycleDue,
+        followupDate: followupDate ?? this.followupDate,
+        ptpDate: ptpDate ?? this.ptpDate,
         superVisorVisitStatus:
             superVisorVisitStatus ?? this.superVisorVisitStatus,
         thirtyPlusSixtyOnBooks:
@@ -222,6 +230,8 @@ class AllocatedAccountEntity with EquatableMixin {
         addressEntity,
         isFollowup,
         isPTP,
-        isCycleDue
+        isCycleDue,
+        ptpDate,
+        followupDate
       ];
 }

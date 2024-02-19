@@ -345,7 +345,8 @@ class _TransactionRowState extends State<_TransactionRow> {
   double _getAmount(String transactionType) {
     switch (transactionType) {
       case kInstallmentAmount:
-        return CommonUtils.computeTotalOverDueAmount(widget.recordPtpEntity);
+        return widget.recordPtpEntity?.allocatedAccountEntity?.currentDemand ??
+            0;
       case kAIC:
         return widget.recordPtpEntity?.allocatedAccountEntity?.aic ?? 0;
       case kLegalCharges:

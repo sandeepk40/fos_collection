@@ -83,7 +83,8 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
             )),
         CustomRadioButton(
           actualValue: mobile_number,
-          label: "${context.allocatedAccountLocalization.primaryContactText}\n\n$mobile_number",
+          label:
+              "${context.allocatedAccountLocalization.primaryContactText}\n\n$mobile_number",
           fontSize: 18.0,
           group: selectedValue,
           radioColor: context.getColor(AppColor.primary_black),
@@ -98,7 +99,7 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
             visible: borrowerDetailsEntity.contactNumbers
                     ?.firstWhere(
                         (element) => element.phoneNumber == mobile_number)
-                    .isContactNumberValid ==
+                    .isInvalidContactNumber ==
                 true,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -124,7 +125,8 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
         ),
         CustomRadioButton(
           actualValue: alt_mobile_number,
-          label: "${context.allocatedAccountLocalization.alternateContactText}\n\n$alt_mobile_number",
+          label:
+              "${context.allocatedAccountLocalization.alternateContactText}\n\n$alt_mobile_number",
           fontSize: 18.0,
           group: selectedValue,
           radioColor: context.getColor(AppColor.primary_black),
@@ -139,7 +141,7 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
             visible: borrowerDetailsEntity.contactNumbers
                     ?.firstWhere(
                         (element) => element.phoneNumber == mobile_number)
-                    .isContactNumberValid ==
+                    .isInvalidContactNumber ==
                 true,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -198,11 +200,6 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
     }
     switch (actionItemType) {
       case ContactActionItemType.call:
-        {
-          context.read<AccountDetailsBloc>().add(DecideOnlineCall(
-              borrowerDetailsEntity: borrowerDetailsEntity,
-              contactActionItemType: actionItemType));
-        }
         break;
       case ContactActionItemType.whatsApp:
         // TODO: Handle this case.

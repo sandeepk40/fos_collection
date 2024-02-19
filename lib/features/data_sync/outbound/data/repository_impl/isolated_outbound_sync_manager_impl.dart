@@ -1,73 +1,204 @@
+import "dart:async";
+import "dart:isolate";
+import "dart:developer" as developer;
+
+import "package:config/config.dart";
+import "package:database/collection/upload_debug/upload_debug_db_datasource.dart";
+import "package:flutter/services.dart";
+import "package:fos_mobile_common/fos_mobile_common.dart";
+import "package:network/assets/constants.dart";
+import "package:network/authentication/apigee/apigee_auth.dart";
+import "package:storage/storage.dart";
+import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
+
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/utils/file_handler/file_handler.dart";
 import "../../../../../core/utils/file_handler/file_system.dart";
-import "../../../../../network/network_service.dart";
+import "../../../../../network/isolated_network_client.dart";
+import "../../../../common/services/data/datasource/common_service_api.dart";
 import "../../../../common/services/data/respository_impl/common_service_repository_impl.dart";
 import "../../../../disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "../../../../payment/data/datasource/remote/collect_payment_api.dart";
 import "../../domain/repository/Isolate_outbound_sync_manager.dart";
 import "../../domain/repository/outbound_sync_manager.dart";
-import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
+import "../models/isolated_network_config_model.dart";
 import "media_upload_outbound_sync_event.dart";
 import "outbound_sync_manager_impl.dart";
 import "payment_outbound_sync_event.dart";
 import "ptp_outbound_sync_event.dart";
 
 class IsolateOutboundSyncManagerImpl implements IsolateOutboundSyncManager {
-  Future<void>? previousInvokedAwait;
+  final ConnectivityHelper _networkConnectivityInfo;
+  final Future<void> Function(List<dynamic> args) _isolatedOutboundSyncCall;
 
   @override
-  bool isStartSync = false;
+  bool isIsolateRunning = false;
+
+  @override
+  IsolateOutboundSyncManagerDelegate? delegate;
+
+  late Timer? _scheduleTimer;
+
+  final int _schedulerPeriodInSecond;
+
+  IsolateOutboundSyncManagerImpl({
+    required ConnectivityHelper networkConnectivityInfo,
+    int? schedulerPeriodInSecond,
+    required Future<void> Function(List<dynamic> args) isolatedOutboundSyncCall,
+  })  : _networkConnectivityInfo = networkConnectivityInfo,
+        _schedulerPeriodInSecond =
+            schedulerPeriodInSecond ?? kOutboundSynPeriodInSecond,
+        _isolatedOutboundSyncCall = isolatedOutboundSyncCall {
+    startOutboundSyncScheduler();
+
+    bool isConnectivityListenFirstTime = true;
+    _networkConnectivityInfo.listenConnectivity((isOnline) {
+      if (isConnectivityListenFirstTime) {
+        isConnectivityListenFirstTime = false;
+        return;
+      }
+      if (isOnline) {
+        executeOutbound();
+      }
+    });
+  }
+
+  @override
+  Future<void> dispose() async {
+    _stopOutboundSyncScheduler();
+    await _networkConnectivityInfo.dispose();
+  }
+
+  @override
+  void startOutboundSyncScheduler() {
+    developer.log("Start scheduler", name: "Outbound Sync");
+    _scheduleTimer = Timer.periodic(
+      Duration(seconds: _schedulerPeriodInSecond),
+      (Timer timer) async {
+        if (await _networkConnectivityInfo.isNetworkConnected()) {
+          executeOutbound();
+        }
+      },
+    );
+  }
+
+  void _stopOutboundSyncScheduler() {
+    developer.log("Stop scheduler", name: "Outbound Sync");
+    _scheduleTimer?.cancel();
+    _scheduleTimer = null;
+  }
 
   @override
   Future<void> executeOutbound() async {
-    if (previousInvokedAwait == null) {
-      // final receivePort = ReceivePort();
-      // await Isolate.spawn(executeOutboundStart, [receivePort.sendPort]);
-      // receivePort.listen((message) {
-      //   isStartSync = false;
-      // });
-      previousInvokedAwait = executeOutboundStart([]);
-      isStartSync = true;
+    if (!isIsolateRunning) {
+      isIsolateRunning = true;
+
+      var config = Config.manager;
+      var localManager = Storage.localManager;
+      String? userId = await localManager.getItem(key: userID);
+
+      ApigeeAuth apigeeAuth = ApigeeAuthImpl();
+      String? accessToken = await apigeeAuth.accessToken;
+      String? accessTokenExpiry = await apigeeAuth.accessTokenExpiry;
+
+      var configModel = IsolatedNetworkConfigModel(
+        userId: userId,
+        collectionBaseUrl:
+            config.getStringConfig(key: ConfigKeys.collectionBaseUrl),
+        rsaKey: config.getStringConfig(key: ConfigKeys.rsaKey),
+        isEncryptionEnabled:
+            config.getBoolConfig(key: ConfigKeys.isEncryptionEnabled),
+        connectTimeOut: config.getIntConfig(key: ConfigKeys.connectTimeOut),
+        receiveTimeOut: config.getIntConfig(key: ConfigKeys.receiveTimeOut),
+        accessToken: accessToken,
+        accessTokenExpiry: accessTokenExpiry,
+        databaseVersion: databaseSchemaVersion,
+      );
+      RootIsolateToken rootIsolateToken = RootIsolateToken.instance!;
+
+      ReceivePort receivePort = ReceivePort();
+      await Isolate.spawn(_isolatedOutboundSyncCall, [
+        receivePort.sendPort,
+        configModel.toJson(),
+        rootIsolateToken,
+      ]);
+
+      receivePort.listen((message) {
+        if (message is OutboundSyncStatus) {
+          switch (message) {
+            case OutboundSyncStatus.started:
+              delegate?.onSyncStarted();
+              break;
+            case OutboundSyncStatus.finished:
+              delegate?.onSyncCompleted();
+              _stopOutboundSyncScheduler();
+              break;
+            case OutboundSyncStatus.failed:
+              delegate?.onSyncFailed();
+              break;
+            case OutboundSyncStatus.alreadySynced:
+              _stopOutboundSyncScheduler();
+              break;
+          }
+        }
+        if (message is bool) {
+          isIsolateRunning = false;
+        }
+      });
+    } else {
+      delegate?.onSyncInProgress();
     }
-
-    await previousInvokedAwait;
-    previousInvokedAwait = null;
-    isStartSync = false;
   }
+}
 
-  Future<void> executeOutboundStart(List<dynamic> args) async {
-    // SendPort sendPort = args[0];
+class InitiateOutboundSync {
+  static Future<void> executeOutboundStart(List<dynamic> args) async {
+    SendPort sendPort = args[0];
+    IsolatedNetworkConfigModel configModel =
+        IsolatedNetworkConfigModel.fromJson(args[1]);
+    RootIsolateToken rootIsolateToken = args[2];
+    // Register the background isolate with the root isolate.
+    BackgroundIsolateBinaryMessenger.ensureInitialized(rootIsolateToken);
 
     OutboundSyncEventDBSource dataSource =
-        OutboundSyncEventDBSourceImpl(buildNumber: databaseSchemaVersion);
-    var dio = CollectionNetworkClient().dio;
+        OutboundSyncEventDBSourceImpl(buildNumber: configModel.databaseVersion);
+    var dio = IsolatedNetworkClient(configModel).dio;
     RecordPtpApi recordPtpApi = RecordPtpApi(dio);
     CollectPaymentApi collectPaymentApi = CollectPaymentApi(dio);
     FileHandler fileHandler = FileHandler(fileSystem: FileSystem());
+    var commonServiceRepository = CommonServiceRepositoryImpl(
+        commonServiceApi: CommonServiceApi(dio),
+        uploadDebugDbDataSource: UploadDebugDbDataSourceImpl(
+            buildNumber: configModel.databaseVersion));
     OutboundSyncManager manager = OutboundSyncManagerImpl(
       dbSource: dataSource,
       mediaUploadOutboundSyncEvent: MediaUploadOutboundSyncEventImpl(
         dbSource: dataSource,
         recordPtpApi: recordPtpApi,
         fileHandler: fileHandler,
-        commonServiceRepository: CommonServiceRepositoryImpl(),
+        commonServiceRepository: commonServiceRepository,
       ),
       ptpOutboundSyncEvent: PtpOutboundSyncEventImpl(
         dbSource: dataSource,
         recordPtpApi: recordPtpApi,
         fileHandler: fileHandler,
-        commonServiceRepository: CommonServiceRepositoryImpl(),
+        commonServiceRepository: commonServiceRepository,
       ),
       paymentOutboundSyncEvent: PaymentOutboundSyncEventImpl(
         dbSource: dataSource,
         recordPtpApi: recordPtpApi,
         paymentApi: collectPaymentApi,
         fileHandler: fileHandler,
-        commonServiceRepository: CommonServiceRepositoryImpl(),
+        commonServiceRepository: commonServiceRepository,
       ),
     );
-    await manager.execute();
-    // sendPort.send(true);
+    developer.log("Start sync time = ${DateTime.now()}",
+        name: "Outbound Sync");
+    await manager.execute(sendInfo: (status) {
+      sendPort.send(status);
+    });
+    developer.log("End sync time = ${DateTime.now()}",
+        name: "Outbound Sync");
+    sendPort.send(true);
   }
 }

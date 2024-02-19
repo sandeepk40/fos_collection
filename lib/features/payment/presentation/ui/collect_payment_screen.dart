@@ -707,17 +707,11 @@ class PaymentCashWidgets extends StatelessWidget {
           textEditingController: receivedAmountController,
           readOnly: true,
           editEnabled: false,
-          isError: ((paymentEntity?.totalReceivedAmount ?? 0) <
-                  (paymentEntity?.totalTransactionAmount ?? 0)) &&
-              (paymentEntity?.transactionList
-                      ?.any((element) => element.name == kTotalOverdueAmount) ==
-                  false),
+          isError: (paymentEntity?.totalReceivedAmount ?? 0) <
+              (paymentEntity?.totalTransactionAmount ?? 0),
           helperText: (paymentEntity?.totalReceivedAmount ?? 0) <
                       (paymentEntity?.totalTransactionAmount ?? 0) &&
-                  (paymentEntity?.totalReceivedAmount ?? 0) > 0 &&
-                  (paymentEntity?.transactionList?.any(
-                          (element) => element.name == kTotalOverdueAmount) ==
-                      false)
+                  (paymentEntity?.totalReceivedAmount ?? 0) > 0
               ? context.dispositionAndDepositionLocalization
                   .totalReceivedAmountLessErrorText
               : "",

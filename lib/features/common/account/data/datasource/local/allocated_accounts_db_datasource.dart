@@ -3,10 +3,12 @@ import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../../core/constants/app_strings.dart";
 import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 
+import "../../../../../../core/utils/date_time_helper.dart";
+
 abstract class AllocatedAccountsDbDataSource {
   List<AllocatedAccountDB> fetchAccountListing(
       int currentPage, int itemsPerPage, Map? filterSortSearch,
-      {String? searchText});
+      {String? searchText, String? calendarDate});
 }
 
 class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
@@ -46,7 +48,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
   @override
   List<AllocatedAccountDB> fetchAccountListing(
       int currentPage, int itemsPerPage, Map? query,
-      {String? searchText}) {
+      {String? searchText, String? calendarDate}) {
     if (query != null && query.isNotEmpty) {
       var formedQuery = buildQuery(query);
       if (formedQuery?.isNotEmpty ?? false) {
@@ -62,6 +64,15 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
       );
       return filteredResult;
     }
+
+    if (calendarDate != null && calendarDate.isNotEmpty) {
+      final filteredResult = dbSource
+          .getAllocatedAccountsForCalenderDate(
+              DateTimeHelper.getCalendarDateFromString(calendarDate))
+          .toList();
+      return filteredResult;
+    }
+
     return buildSortDefaultQuery();
   }
 
@@ -147,6 +158,8 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
           } else if (key.toString().toLowerCase() == "$kKeyAgeing") {
             buildQuery += formRange("$kKeyAgeing", elementValue);
           } else if (key.toString().toLowerCase() == "$kSortByKey") {
+            // ignore
+          } else if (key.toString().toLowerCase() == "$kCalendarDate") {
             // ignore
           } else {
             if (dbEntries.contains(elementValue)) {

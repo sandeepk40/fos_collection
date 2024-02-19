@@ -55,18 +55,4 @@ class PaymentScreenActions {
       );
     }));
   }
-
-  void showCallInProgressDialog(String message, BuildContext context) {
-    showDialog(
-      useRootNavigator: false,
-      context: context,
-      builder: (BuildContext context) {
-        return DialogBoxWidget(
-          image: AppAsset.circular_loader,
-          title: message,
-        );
-      },
-      barrierDismissible: false,
-    );
-  }
 }

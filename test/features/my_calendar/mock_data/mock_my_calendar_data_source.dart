@@ -68,7 +68,8 @@ class MockAllocatedAccountFailure extends Mock implements AllocatedAccountApi {
   }
 }
 
-class MockAllocatedAccountSyncDBSourceImpl extends Mock implements AllocatedAccountSyncDBSourceImpl {
+class MockAllocatedAccountSyncDBSourceImpl extends Mock
+    implements AllocatedAccountSyncDBSourceImpl {
   MockAllocatedAccountSyncDBSourceImpl({required int buildNumber});
 }
 
@@ -99,19 +100,24 @@ class MockRealmResults<T> extends Mock implements RealmResults<T> {}
 class MockAllocatedAccountsDbSource extends Mock
     implements AllocatedAccountsDbDataSource {}
 
-class MockAllocatedAccountSyncDBSource extends Mock implements AllocatedAccountSyncDBSource {}
+class MockAllocatedAccountSyncDBSource extends Mock
+    implements AllocatedAccountSyncDBSource {}
 
 class MockMyCalendarActions extends Mock implements MyCalendarScreenActions {
   @override
   void onBackButtonTap() {}
 
   @override
-  void callAllocatedAccountApiEvent(BuildContext context,
+  void callActivitiesCalendarApiEvent(BuildContext context,
       {DateTime? startDate, DateTime? endDate}) {}
 
   @override
-  void onTapCalendarFormat(
-      BuildContext context, CalendarFormat calendarFormat) {}
+  void onChangeCalendarFormat(
+      {required BuildContext context,
+      currentCalendarFormat,
+      toggleCalendarformat,
+      bool? isToggle,
+      DateTime? dateSelected}) {}
 }
 
 class MockDio extends Mock implements Dio {}

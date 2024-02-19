@@ -19,7 +19,7 @@ class ViewPayInSlipEntity with EquatableMixin {
     this.pisCreationDate,
     this.pisUpdatedDate,
     this.placeOfDeposit,
-    this.branch,
+    this.listPayInSlipBankDetailEntity,
     this.reason,
     this.isSelected = false,
   });
@@ -32,7 +32,7 @@ class ViewPayInSlipEntity with EquatableMixin {
   final String? pisCreationDate;
   final String? pisUpdatedDate;
   final String? placeOfDeposit;
-  final String? branch;
+  final List<PayInSlipBankDetailEntity>? listPayInSlipBankDetailEntity;
   final String? reason;
   bool isSelected;
 
@@ -45,8 +45,28 @@ class ViewPayInSlipEntity with EquatableMixin {
         pisCreationDate,
         pisUpdatedDate,
         placeOfDeposit,
-        branch,
+        listPayInSlipBankDetailEntity,
         reason,
-        isSelected
+        isSelected,
+      ];
+}
+
+class PayInSlipBankDetailEntity with EquatableMixin {
+  PayInSlipBankDetailEntity({
+    this.branchCode,
+    this.branchName,
+    this.tcCode,
+  });
+
+  final String? branchCode;
+  final String? branchName;
+  final String? tcCode;
+
+  @override
+  // TODO: implement props
+  List<Object?> get props => [
+        branchCode,
+        branchName,
+        tcCode,
       ];
 }

@@ -61,6 +61,7 @@ void main() {
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
       uploadRepository: MockCloudUploadRepository(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
     );
 
     final PaymentRepositoryManagerImpl paymentRepositoryImpl =
@@ -74,6 +75,7 @@ void main() {
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
       accountSyncDb: mockAllocatedAccountSyncDBSource,
       uploadRepository: MockCloudUploadRepository(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
     );
 
     final CollectPaymentBloc accountsBloc = CollectPaymentBloc(
@@ -104,6 +106,7 @@ void main() {
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
       uploadRepository: MockCloudUploadRepository(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
     );
 
     final PaymentRepositoryManagerImpl paymentRepositoryImpl =
@@ -117,6 +120,7 @@ void main() {
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
       accountSyncDb: mockAllocatedAccountSyncDBSource,
       uploadRepository: MockCloudUploadRepository(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -173,6 +177,7 @@ void main() {
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
       uploadRepository: MockCloudUploadRepository(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
     );
 
     final PaymentRepositoryManagerImpl paymentRepositoryImpl =
@@ -186,6 +191,7 @@ void main() {
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
       accountSyncDb: mockAllocatedAccountSyncDBSource,
       uploadRepository: MockCloudUploadRepository(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -235,6 +241,7 @@ void main() {
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
       uploadRepository: MockCloudUploadRepository(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
     );
 
     final PaymentRepositoryManagerImpl paymentRepositoryImpl =
@@ -248,6 +255,7 @@ void main() {
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
       accountSyncDb: mockAllocatedAccountSyncDBSource,
       uploadRepository: MockCloudUploadRepository(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -302,6 +310,7 @@ void main() {
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
       uploadRepository: MockCloudUploadRepository(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
     );
 
     final PaymentRepositoryManagerImpl paymentRepositoryImpl =
@@ -315,6 +324,7 @@ void main() {
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
       accountSyncDb: mockAllocatedAccountSyncDBSource,
       uploadRepository: MockCloudUploadRepository(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -369,6 +379,7 @@ void main() {
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
       uploadRepository: MockCloudUploadRepository(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
     );
 
     final PaymentRepositoryManagerImpl paymentRepositoryImpl =
@@ -382,6 +393,7 @@ void main() {
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
       accountSyncDb: mockAllocatedAccountSyncDBSource,
       uploadRepository: MockCloudUploadRepository(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -430,6 +442,7 @@ void main() {
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
       uploadRepository: MockCloudUploadRepository(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
     );
 
     final PaymentRepositoryManagerImpl paymentRepositoryImpl =
@@ -443,6 +456,7 @@ void main() {
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
       accountSyncDb: mockAllocatedAccountSyncDBSource,
       uploadRepository: MockCloudUploadRepository(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -514,6 +528,7 @@ void main() {
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
       uploadRepository: MockCloudUploadRepository(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
     );
 
     final PaymentRepositoryManagerImpl paymentRepositoryImpl =
@@ -527,6 +542,7 @@ void main() {
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
       accountSyncDb: mockAllocatedAccountSyncDBSource,
       uploadRepository: MockCloudUploadRepository(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -605,6 +621,7 @@ void main() {
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
       uploadRepository: MockCloudUploadRepository(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
     );
 
     final PaymentRepositoryManagerImpl paymentRepositoryImpl =
@@ -618,6 +635,7 @@ void main() {
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
       accountSyncDb: mockAllocatedAccountSyncDBSource,
       uploadRepository: MockCloudUploadRepository(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -669,6 +687,7 @@ void main() {
       dataSource: MockOutboundSyncEventDBSourceImpl(),
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
       uploadRepository: MockCloudUploadRepository(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
     );
 
     final PaymentRepositoryManagerImpl paymentRepositoryImpl =
@@ -682,6 +701,7 @@ void main() {
       fileHandler: MockFileHandler(fileSystem: FileSystem()),
       accountSyncDb: mockAllocatedAccountSyncDBSource,
       uploadRepository: MockCloudUploadRepository(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
     );
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,

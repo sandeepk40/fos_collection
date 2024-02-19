@@ -16,6 +16,16 @@ class DateTimeHelper {
     return formattedDate;
   }
 
+  static DateTime getCalendarDateFromString(String datetime) {
+    final outputFormat = DateFormat(DateFormater.yyyyMMdd);
+    DateTime date = outputFormat.parse(datetime);
+    return date;
+  }
+
+  static String getCalendarDate(DateTime datetime) {
+    return DateFormat(DateFormater.yyyyMMdd).format(datetime);
+  }
+
   static int getDaysLeftTillSaturday() {
     DateTime now = DateTime.now();
     int currentWeekDays = now.weekday;

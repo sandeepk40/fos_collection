@@ -18,6 +18,7 @@ import "package:fos_collection/features/common/components/contact_numbers_widget
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
+import "package:fos_collection/features/data_sync/outbound/domain/repository/Isolate_outbound_sync_manager.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/record_ptp_repository_manager_impl.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_entity.dart";
@@ -75,6 +76,12 @@ class MockMasterDatabaseConnectorImpl extends Mock
 
 class MockCloudUploadRepository extends Mock implements CloudUploadRepository {}
 
+class MockIsolateOutboundSyncManager extends Mock
+    implements IsolateOutboundSyncManager {
+  @override
+  void startOutboundSyncScheduler() {}
+}
+
 void main() {
   late PaymentRepositoryManagerImpl paymentRepositoryImpl;
   late RecordPtpRepositoryManagerImpl recordPtpRepositoryImpl;
@@ -115,6 +122,7 @@ void main() {
       masterDatabaseConnector: mockMasterDatabaseConnectorImpl,
       accountSyncDb: MockAllocatedAccountSyncDBSource(),
       uploadRepository: MockCloudUploadRepository(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
     );
     recordPtpRepositoryImpl = RecordPtpRepositoryManagerImpl(
       networkInfo: MockNetworkConnectivityInfo(),
@@ -122,6 +130,7 @@ void main() {
       recordPtpMomApi: mockRecordPtpApi,
       dataSource: dataSource,
       uploadRepository: MockCloudUploadRepository(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
     );
     recordPtpEntity = RecordPtpEntity();
     recordPtpEntity.allocatedAccountEntity = AllocatedAccountEntity(
@@ -131,7 +140,7 @@ void main() {
         accountType: kAutofin,
         contactNumberList: [
           ContactNumberEntity(
-              isContactNumberValid: true,
+              isInvalidContactNumber: true,
               type: kPrimaryNumber,
               phoneNumber: "123457891",
               id: 1)

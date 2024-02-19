@@ -8,6 +8,7 @@ import "../../../../../core/utils/file_handler/file_system.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/ptp_disposition_constants.dart";
 import "../../../../data_sync/outbound/data/models/record_ptp_request_mapper.dart";
+import "../../../../data_sync/outbound/domain/repository/Isolate_outbound_sync_manager.dart";
 import "../../domain/entities/customer_traceable_entity.dart";
 import "../../domain/entities/record_ptp_entity.dart";
 import "package:network/endpoints/common/error_response.dart";
@@ -30,6 +31,7 @@ class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
   late OutboundSyncEventDBSource _dataSource;
   late FileHandler _fileHandler;
   late CloudUploadRepository _uploadRepository;
+  final IsolateOutboundSyncManager _isolateOutboundSyncManager;
 
   RecordPtpRepositoryManagerImpl({
     required this.networkInfo,
@@ -37,9 +39,11 @@ class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
     OutboundSyncEventDBSource? dataSource,
     FileHandler? fileHandler,
     CloudUploadRepository? uploadRepository,
-  }) {
-    _recordPtpMomApi = recordPtpMomApi ??
-        RecordPtpApi(CollectionNetworkClient().dio); //DioHelper.getDioClient()
+    IsolateOutboundSyncManager? isolateOutboundSyncManager,
+  }) : _isolateOutboundSyncManager =
+            isolateOutboundSyncManager ?? IsolateOutboundSyncManager.shared {
+    _recordPtpMomApi =
+        recordPtpMomApi ?? RecordPtpApi(CollectionNetworkClient().dio);
     _dataSource = dataSource ??
         OutboundSyncEventDBSourceImpl(buildNumber: databaseSchemaVersion);
     _fileHandler = fileHandler ?? FileHandler(fileSystem: FileSystem());
@@ -168,7 +172,13 @@ class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
       {required RecordPtpEntity recordPtpEntity}) async {
     var dbModel = await RecordPtpRequestMapper(fileHandler: _fileHandler)
         .createRecordPtp(recordPtpEntity: recordPtpEntity);
-    await _dataSource.addPtpRecord(dbModel: dbModel);
+    bool isRecordSaved = await _dataSource.addPtpRecord(dbModel: dbModel);
+    if (!isRecordSaved) {
+      return Result.failure(
+          ErrorResponse("db error", ["can not able to save database record"]));
+    }
+    _isolateOutboundSyncManager.startOutboundSyncScheduler();
+
     return Result.success(RecordPtpResponseModel(
         status: "success",
         recordPtpMomResponseData:

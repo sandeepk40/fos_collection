@@ -122,7 +122,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
             DateTime(2000); // Provide a default date if b.dDate is null
         return bDate.compareTo(aDate);
       });
-      list.sort((a, b) => b.amount.compareTo(a.amount));
+      list.sort((a, b) => (b.amount ?? 0).compareTo(a.amount ?? 0));
       list.reversed.toList();
       return list;
     } else {

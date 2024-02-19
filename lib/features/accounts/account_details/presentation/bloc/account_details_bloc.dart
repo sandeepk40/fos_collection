@@ -155,8 +155,9 @@ class AccountDetailsBloc
       Emitter<AccountDetailsDataState> emit) async {
     contactNumberListEntity = event.listContactNumbers ?? [];
     customerEmail = event.customerEmail ?? "";
-    //legalInitiated = event.legalInitiated ?? false;
-    legalInitiated = true;
+    AllocatedAccountEntity? allocatedAccountEntity = allocatedAccountsRepository
+        .fetchAccountForSelectedHPA(event.accountDetailsRequestModel.hpaNumber);
+    legalInitiated = allocatedAccountEntity?.legalInitiated ?? false;
     emit(state.copyWith(
       status: AccountDetailStatus.loading,
     ));

@@ -55,7 +55,7 @@ class _CalendarWidgetState extends State<CalendarWidget> {
     int daysInMonth = DateTime(now.year, now.month + 1, 0).day;
     int daysLeftInMonth = daysInMonth - now.day;
     DateTime lastDayCalendar =
-        DateTime(now.year, now.month + 2, now.day + daysLeftInMonth);
+        DateTime(now.year, now.month + 2, now.day + daysLeftInMonth + 1);
     return lastDayCalendar;
   }
 

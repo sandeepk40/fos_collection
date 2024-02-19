@@ -2,6 +2,7 @@ import "package:flutter/cupertino.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:table_calendar/table_calendar.dart";
 
+import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../bloc/my_calendar_bloc.dart";
 
@@ -28,11 +29,13 @@ class MyCalendarScreenActions {
       CalendarFormat? currentCalendarFormat,
       CalendarFormat? toggleCalendarformat,
       bool? isToggle,
+      CalendarActivityType? calendarActivityType,
       DateTime? dateSelected}) {
     BlocProvider.of<MyCalendarBloc>(context).add(ChangeCalendarFormat(
         currentCalendarFormat: currentCalendarFormat,
         toggleCalendarFormat: toggleCalendarformat,
         date: dateSelected,
+        calendarActivityType: calendarActivityType,
         isToggleCalendar: isToggle ?? false));
   }
 }

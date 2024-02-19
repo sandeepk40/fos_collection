@@ -123,7 +123,7 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
             .fetchAllocatedAccounts(allocatedAccountsReqEntity);
     if (result is Success<AllocatedAccountDataEntity>) {
       if (result.data.allocatedAccounts.isNotEmpty) {
-        filterListAllocatedAccounts(result.data);
+        filterListAllocatedAccounts(result.data, event.calendarActivityType);
       } else {
         emit(state.copyWith(
             allAllocatedAccounts: [],
@@ -148,7 +148,8 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
   }
 
   FutureOr<void> filterListAllocatedAccounts(
-      AllocatedAccountDataEntity allocatedAccountDataEntity) {
+      AllocatedAccountDataEntity allocatedAccountDataEntity,
+      CalendarActivityType? calendarActivityType) {
     List<AllocatedAccountEntity> allAllocatedAccounts =
         allocatedAccountDataEntity.allocatedAccounts
             .where((obj) =>
@@ -188,6 +189,7 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
           followUpAllocatedAccounts: followUpAllocatedAccounts,
           cycleDueAllocatedAccounts: cycleDueAllocatedAccounts,
           ptpAllocatedAccounts: ptpAllocatedAccounts,
+          calendarActivityType: calendarActivityType,
           myCalendarScreenStatus:
               MyCalendarScreenStatus.allocatedAccountsSuccess));
     } else {
@@ -207,10 +209,10 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
     if (event.isToggleCalendar) {
       if (event.toggleCalendarFormat == CalendarFormat.week) {
         add(AllocatedAccountsApiEvent(
-          date: event.date,
-          currentCalendarFormat: event.currentCalendarFormat,
-          toggleCalendarFormat: event.toggleCalendarFormat,
-        ));
+            date: event.date,
+            currentCalendarFormat: event.currentCalendarFormat,
+            toggleCalendarFormat: event.toggleCalendarFormat,
+            calendarActivityType: event.calendarActivityType));
       } else {
         add(ActivitiesCalendarApiEvent(
           startDate: DateTime.now(),

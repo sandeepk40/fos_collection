@@ -10,6 +10,7 @@ class ChangeCalendarFormat extends MyCalendarEvent {
   DateTime? startDate;
   DateTime? endDate;
   DateTime? date;
+  CalendarActivityType? calendarActivityType;
 
   ChangeCalendarFormat({
     required this.currentCalendarFormat,
@@ -18,6 +19,7 @@ class ChangeCalendarFormat extends MyCalendarEvent {
     this.startDate,
     this.endDate,
     this.date,
+    this.calendarActivityType,
   });
 }
 
@@ -39,10 +41,12 @@ class AllocatedAccountsApiEvent extends MyCalendarEvent {
   DateTime? date;
   CalendarFormat? currentCalendarFormat;
   CalendarFormat? toggleCalendarFormat;
+  CalendarActivityType? calendarActivityType;
 
   AllocatedAccountsApiEvent({
     this.date,
     this.currentCalendarFormat,
     this.toggleCalendarFormat,
+    this.calendarActivityType,
   });
 }

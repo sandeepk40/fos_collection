@@ -6,7 +6,6 @@ import "package:dls/widgets/tabs/tab_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:table_calendar/table_calendar.dart";
-
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
@@ -15,7 +14,6 @@ import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
-import "../../../../accounts/allocated_accounts/presentation/ui/components/allocated_account_card.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/components/allocated_account_list_widget.dart";
 import "../../bloc/my_calendar_bloc.dart";
 import "../my_calendar_screen_actions.dart";
@@ -50,6 +48,10 @@ class _CalendarAccountsListWidgetState extends State<CalendarAccountsListWidget>
   @override
   void initState() {
     super.initState();
+  }
+
+  Future<bool> getNetWorkStatus() async{
+    return CommonUtils.getNetworkStatus();
   }
 
   double calculateTopSpace(MyCalendarDataState state) {
@@ -219,7 +221,7 @@ class _CalendarAccountsListWidgetState extends State<CalendarAccountsListWidget>
                                         return ActivityCalendarCardWidget(
                                           index: index,
                                           onTapCard: (activitiesCalendarEntity,
-                                              index) {
+                                              index, activityType) {
                                             widget.myCalendarScreenActions
                                                 ?.onChangeCalendarFormat(
                                                     dateSelected: DateTimeHelper
@@ -229,7 +231,9 @@ class _CalendarAccountsListWidgetState extends State<CalendarAccountsListWidget>
                                                     context: context,
                                                     isToggle: true,
                                                     toggleCalendarformat:
-                                                        CalendarFormat.week);
+                                                        CalendarFormat.week,
+                                                    calendarActivityType:
+                                                        activityType);
                                           },
                                           activitiesCalendarEntity:
                                               state.activitiesCalendar![index],
@@ -245,6 +249,20 @@ class _CalendarAccountsListWidgetState extends State<CalendarAccountsListWidget>
                               CalendarFormat.week) ...[
                             Expanded(
                               child: TabWidget(
+                                selectedIndex: state.calendarActivityType !=
+                                        null
+                                    ? state.calendarActivityType ==
+                                            CalendarActivityType.ptp
+                                        ? 1
+                                        : state.calendarActivityType ==
+                                                CalendarActivityType.cycleDue
+                                            ? 2
+                                            : state.calendarActivityType ==
+                                                    CalendarActivityType
+                                                        .followUp
+                                                ? 3
+                                                : 0
+                                    : 0,
                                 tabController:
                                     TabController(length: 4, vsync: this),
                                 tabTitles: [

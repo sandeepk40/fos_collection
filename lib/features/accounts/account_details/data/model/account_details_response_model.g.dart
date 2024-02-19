@@ -69,16 +69,16 @@ AccountDetailsData _$AccountDetailsDataFromJson(Map<String, dynamic> json) =>
       bureauHistory: json['bureau'] == null
           ? null
           : BureauHistory.fromJson(json['bureau'] as Map<String, dynamic>),
+      locationHistory: json['locationHistory'] == null
+          ? null
+          : LocationHistory.fromJson(
+              json['locationHistory'] as Map<String, dynamic>),
       loanAccountBranchCode: json['branchCode'] as String? ?? '',
       allocatedUser: json['allocatedUser'] as String? ?? '',
       vehicleDetails: json['vehicleDetails'] == null
           ? null
           : VehicleDetails.fromJson(
               json['vehicleDetails'] as Map<String, dynamic>),
-      locationHistory: json['locationHistory'] == null
-          ? null
-          : LocationHistory.fromJson(
-              json['locationHistory'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$AccountDetailsDataToJson(AccountDetailsData instance) =>

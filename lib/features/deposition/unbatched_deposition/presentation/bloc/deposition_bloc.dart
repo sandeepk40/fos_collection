@@ -74,7 +74,7 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
         systemStatusManager.permanentlyDeniedMandatoryRestrictions();
     if (deniedRestrictions.isNotEmpty) {
       emit(state.copyWith(
-          depositionState:DepositionStatus.permissionCheck,
+          depositionState: DepositionStatus.permissionCheck,
           restriction: deniedRestrictions,
           key: UniqueKey()));
     } else {
@@ -90,7 +90,8 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
         await depositionUnBatchedPaymentRepository.fetchUnBatchedPayments();
     if (result is Success<UnBatchedPaymentEntity>) {
       result.data.selectedFilterType =
-          depositionUnBatchedPaymentEntity?.selectedFilterType;
+          depositionUnBatchedPaymentEntity?.selectedFilterType ??
+              DepositionChipFilterType.cash;
       depositionUnBatchedPaymentEntity = result.data;
       _handleDepositionSuccess(emit, result.data);
     } else if (result is Fail) {

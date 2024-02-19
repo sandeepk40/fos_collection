@@ -41,7 +41,18 @@ void main() {
         totalAmount: 75000,
         pisCreationDate: "2023-04-01",
         placeOfDeposit: "Bank",
-        branch: "HDFC - CA - 002323223",
+        payInSlipBankDetails: [
+          PayInSlipBankDetailModel(
+            branchCode: "10013197",
+            branchName: "HDFC - CA - 002323223",
+            tcCode: null,
+          ),
+          PayInSlipBankDetailModel(
+            branchCode: "1600",
+            branchName: "SCB-CMS-OBC-GUWAHATI",
+            tcCode: null,
+          ),
+        ],
         reason: "Pay-in slip & bank acknowledgement slip amount mismatch",
       );
       ViewPayInSlipRespModel viewPayInSlipRespModel = ViewPayInSlipRespModel(

@@ -4,6 +4,7 @@ import "package:realm/realm.dart";
 
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/utils/date_time_helper.dart";
+import "../../../../../core/utils/functions_utils.dart";
 import "../../../../accounts/account_details/data/model/payment_history_response_model.dart";
 import "../models/allocated_account_offline_resp.dart";
 
@@ -19,6 +20,8 @@ class AllocatedAccountOfflineEntityMapper {
       DateTime? bdDate = parseDateFromString(e.badDebtDate ?? "");
       DateTime? dueDate = parseDateFromString(e.dueDate ?? "");
       DateTime? lastEMIDate = parseDateFromString(e.lastEMIDate ?? "");
+      DateTime? ptpDate = parseDate(e.ptpDate ?? "");
+      DateTime? followUpDate = parseDate(e.followupDate ?? "");
       // DateTime? allocationDate = parseDateFromString(e.allocationDate);
       // DateTime? lastRecieptDate = parseDateFromString(e.lastRecieptDate);
       // DateTime? ccReferredDate = parseDateFromString(e.ccReferredDate);
@@ -107,8 +110,17 @@ class AllocatedAccountOfflineEntityMapper {
                     invalidContactNumber: e.invalidContactNumber))
                 .toList() ??
             [],
+        isPTP: e.isPTP,
+        isFollowup: e.isFollowup,
+        isCycleDue: e.isCycleDue,
+        ptpDate: ptpDate,
+        followupDate: followUpDate,
       );
     }).toList();
+  }
+
+  static DateTime? parseDate(String dateString) {
+    return tryFunction(() => DateFormat("yyyy-MM-dd").parse(dateString));
   }
 
   static DateTime? parseDateFromString(String dateString) {

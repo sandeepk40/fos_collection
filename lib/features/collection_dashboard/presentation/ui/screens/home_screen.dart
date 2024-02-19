@@ -215,6 +215,11 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                             onItemSelected: (type) {
                               switch(type){
                                 case MyTaskType.casesToday:{
+                                  collectionGlobalNavigatorKey.currentState
+                                      ?.push(
+                                      MaterialPageRoute(builder: (context) {
+                                        return MyCalendarScreen();
+                                      }));
                                   break;
                                 }
                                 case MyTaskType.cashTobeDepositied:
@@ -296,7 +301,6 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                           MaterialPageRoute(builder: (context) {
                                     return MyCalendarScreen();
                                   }));
-                                  ;
                                   break;
                                 default:
                                   break;

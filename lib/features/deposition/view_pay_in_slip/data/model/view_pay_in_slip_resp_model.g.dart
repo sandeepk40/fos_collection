@@ -54,7 +54,11 @@ ViewPayInSlipModel _$ViewPayInSlipModelFromJson(Map<String, dynamic> json) =>
       pisCreationDate: json['pisCreationDate'] as String? ?? '',
       pisUpdatedDate: json['pisUpdatedDate'] as String? ?? '',
       placeOfDeposit: json['placeOfDeposit'] as String? ?? '',
-      branch: json['branch'] as String? ?? '',
+      payInSlipBankDetails: (json['payInSlipBankDetails'] as List<dynamic>?)
+              ?.map((e) =>
+                  PayInSlipBankDetailModel.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          [],
       reason: json['reason'] as String? ?? '',
     );
 
@@ -66,6 +70,22 @@ Map<String, dynamic> _$ViewPayInSlipModelToJson(ViewPayInSlipModel instance) =>
       'pisCreationDate': instance.pisCreationDate,
       'pisUpdatedDate': instance.pisUpdatedDate,
       'placeOfDeposit': instance.placeOfDeposit,
-      'branch': instance.branch,
+      'payInSlipBankDetails': instance.payInSlipBankDetails,
       'reason': instance.reason,
+    };
+
+PayInSlipBankDetailModel _$PayInSlipBankDetailModelFromJson(
+        Map<String, dynamic> json) =>
+    PayInSlipBankDetailModel(
+      branchCode: json['branchCode'] as String? ?? '',
+      branchName: json['branchName'] as String? ?? '',
+      tcCode: json['tcCode'] as String? ?? '',
+    );
+
+Map<String, dynamic> _$PayInSlipBankDetailModelToJson(
+        PayInSlipBankDetailModel instance) =>
+    <String, dynamic>{
+      'branchCode': instance.branchCode,
+      'branchName': instance.branchName,
+      'tcCode': instance.tcCode,
     };

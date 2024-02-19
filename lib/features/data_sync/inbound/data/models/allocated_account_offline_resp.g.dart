@@ -136,6 +136,10 @@ AllocatedAccountOfflineModel _$AllocatedAccountOfflineModelFromJson(
               .toList() ??
           [],
       loanAccountBranchCode: json['branchCode'] as String? ?? '',
+      isCycleDue: json['isCycleDue'] as bool? ?? false,
+      isPTP: json['isPTP'] as bool? ?? false,
+      ptpDate: json['ptpDate'] as String? ?? '',
+      followupDate: json['followupDate'] as String? ?? '',
     );
 
 Map<String, dynamic> _$AllocatedAccountOfflineModelToJson(
@@ -206,6 +210,10 @@ Map<String, dynamic> _$AllocatedAccountOfflineModelToJson(
       'contactAddress': instance.contactAddressList,
       'paymentHistory': instance.paymentHistory,
       'branchCode': instance.loanAccountBranchCode,
+      'isPTP': instance.isPTP,
+      'isCycleDue': instance.isCycleDue,
+      'ptpDate': instance.ptpDate,
+      'followupDate': instance.followupDate,
     };
 
 ContactNumberListModel _$ContactNumberListModelFromJson(

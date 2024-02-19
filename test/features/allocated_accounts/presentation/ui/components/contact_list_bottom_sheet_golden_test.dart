@@ -21,11 +21,11 @@ void main() {
     contactNumberListEntity.add(ContactNumberEntity(
         phoneNumber: primaryContact,
         type: kPrimaryNumber,
-        isContactNumberValid: isContactNumberValid));
+        isInvalidContactNumber: isContactNumberValid));
     contactNumberListEntity.add(ContactNumberEntity(
         phoneNumber: altContact,
         type: "Alternate contact no.",
-        isContactNumberValid: isContactNumberValid));
+        isInvalidContactNumber: isContactNumberValid));
     return contactNumberListEntity;
   }
 
@@ -52,16 +52,16 @@ void main() {
           ),
         )
         ..addScenario(
-        "Contact list bottom sheet with valid contact true"
-            " and primary contact selected",
+          "Contact list bottom sheet with valid contact true"
+          " and primary contact selected",
           Expanded(
-          child: ContactListBottomSheet(
-            contactNumberListEntity:
-            getContactList(isContactNumberValid: false),
-            selectedContactNumber: primaryContact,
+            child: ContactListBottomSheet(
+              contactNumberListEntity:
+                  getContactList(isContactNumberValid: false),
+              selectedContactNumber: primaryContact,
+            ),
           ),
-        ),
-      );
+        );
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: collectionMaterialWidgetWrapper());
       await screenMatchesGolden(

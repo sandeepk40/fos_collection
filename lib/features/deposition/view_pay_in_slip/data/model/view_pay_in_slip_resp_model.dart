@@ -66,8 +66,8 @@ class ViewPayInSlipModel {
   @JsonKey(name: "placeOfDeposit", defaultValue: "")
   final String? placeOfDeposit;
 
-  @JsonKey(name: "branch", defaultValue: "")
-  final String? branch;
+  @JsonKey(name: "payInSlipBankDetails", defaultValue: [])
+  final List<PayInSlipBankDetailModel>? payInSlipBankDetails;
 
   @JsonKey(name: "reason", defaultValue: "")
   final String? reason;
@@ -79,7 +79,7 @@ class ViewPayInSlipModel {
     this.pisCreationDate,
     this.pisUpdatedDate,
     this.placeOfDeposit,
-    this.branch,
+    this.payInSlipBankDetails,
     this.reason,
   });
 
@@ -87,4 +87,27 @@ class ViewPayInSlipModel {
       _$ViewPayInSlipModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$ViewPayInSlipModelToJson(this);
+}
+
+@JsonSerializable()
+class PayInSlipBankDetailModel {
+  @JsonKey(name: "branchCode", defaultValue: "")
+  final String? branchCode;
+
+  @JsonKey(name: "branchName", defaultValue: "")
+  final String? branchName;
+
+  @JsonKey(name: "tcCode", defaultValue: "")
+  final String? tcCode;
+
+  PayInSlipBankDetailModel({
+    this.branchCode,
+    this.branchName,
+    this.tcCode,
+  });
+
+  factory PayInSlipBankDetailModel.fromJson(Map<String, dynamic> json) =>
+      _$PayInSlipBankDetailModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$PayInSlipBankDetailModelToJson(this);
 }

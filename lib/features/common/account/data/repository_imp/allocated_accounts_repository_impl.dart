@@ -127,9 +127,9 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             accountName: account.firstName.toString().isNotEmpty
                 ? '${account.firstName.toString()} ${(account.middleName ?? "")} ${account.lastName}'
                 : account.entityName ?? "",
-            amount: CommonUtils.formatAmountWithCommas(account.amount),
+            amount: CommonUtils.formatAmountWithCommas(account.amount ?? 0),
             currentDemand: account.currentDemand,
-            riskType: CommonUtils.getRiskType(account.riskRating),
+            riskType: CommonUtils.getRiskType(account.riskRating ?? ""),
             dDate: account.dDate != null
                 ? DateFormat(DateTimeHelper.dateFormat_ddMMMyyyy)
                     .format(account.dDate!)
@@ -143,9 +143,9 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                 : "",
             caseType: CaseType.values.byName(account.accountStatus.toString()),
             riskRatingText:
-                CommonUtils.getRiskType(account.riskRating).riskTypeText,
+                CommonUtils.getRiskType(account.riskRating ?? "").riskTypeText,
             riskRatingColor:
-                CommonUtils.getRiskType(account.riskRating).riskTypeColor,
+                CommonUtils.getRiskType(account.riskRating ?? "").riskTypeColor,
             legalInitiated: account.legalInitiated,
             vehicleRegNumber: account.vehicleRegNumber,
             lineOfBusiness: account.lineOfBusiness,

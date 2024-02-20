@@ -1,5 +1,6 @@
 import "package:database/collection/data_sync/tables/allocated_account_db.dart";
-import "package:database/collection/user/user_info_data_db_source_impl.dart";
+import "package:database/user/user_account_database_connector.dart";
+import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:dio/dio.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:flutter_test/flutter_test.dart";
@@ -46,7 +47,7 @@ class MockNetworkConnectivityInfo extends Mock
 class MockDio extends Mock implements Dio {}
 
 class MockUserInfoDataDBSourceImpl extends Mock
-    implements UserInfoDataDBSourceImpl {}
+    implements UserAccountDatabaseConnectorImpl {}
 
 void main() {
   late MockAccountDetailsApi mockAccountDetailsApi;
@@ -58,7 +59,7 @@ void main() {
   late MockPaymentHistoryApi mockPaymentHistoryApi;
   late MockUserInfoRepository mockUserInfoRepository;
   String hpaNo = "1234";
-  late UserInfoDataDBSource userInfoDataDBSource;
+  late UserAccountDatabaseConnector userInfoDataDBSource;
 
   setUp(() => {
         mockDio = MockDio(),
@@ -302,11 +303,6 @@ void main() {
           .fetchAccountListing(0, AllocatedAccountsConstants.kPageSize, query,
               searchText: hpaNo)).thenAnswer((_) => [
             AllocatedAccountDB(
-              "",
-              "",
-              0.0,
-              "",
-              "",
               DateTime.now(),
               "",
               paymentHistoryDataDB:

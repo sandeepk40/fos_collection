@@ -1,8 +1,8 @@
 import "dart:async";
 import "package:bloc/bloc.dart";
 import "package:connectivity_plus/connectivity_plus.dart";
-import "package:database/collection/user/user_info_data_db_source_impl.dart";
 import "package:database/master/tables/bank_master.dart";
+import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
@@ -98,8 +98,8 @@ class CollectPaymentBloc
                     datetimeSettingWrapper: DatetimeSettingWrapper())));
     userInfoRepository = userInfoRepo ??
         UserInfoRepositoryImpl(
-            userInfoDataDBSource:
-                UserInfoDataDBSourceImpl(buildNumber: databaseSchemaVersion));
+            userAccountDatabaseConnector:
+            UserAccountDatabaseConnectorImpl(buildNumber: databaseSchemaVersion));
   }
 
   FutureOr<void> _onCheckAllDeniedRestriction(SubmitCollectPaymentEvent event,
@@ -241,10 +241,8 @@ class CollectPaymentBloc
       Emitter<CollectPaymentDataState> emit) async {
     paymentEntity =
         CollectionPaymentEntity(recordPtpEntity: event.recordPtpEntity!);
-    if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
-            .contains(kDynamicQR) &&
-        paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType ==
-            kAutofin) {
+    if (paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType ==
+        kAutofin) {
       paymentEntity.transactionList = [
         TransactionType(
             name: kInstallmentAmount,
@@ -253,22 +251,12 @@ class CollectPaymentBloc
                 0),
       ];
     } else {
-      if (paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType ==
-          kAutofin) {
-        paymentEntity.transactionList = [
-          TransactionType(
-              name: kInstallmentAmount,
-              value: CommonUtils.computeTotalOverDueAmount(
-                  paymentEntity.recordPtpEntity)),
-        ];
-      } else {
-        paymentEntity.transactionList = [
-          TransactionType(
-              name: kTotalOverdueAmount,
-              value: CommonUtils.computeTotalOverDueAmount(
-                  paymentEntity.recordPtpEntity)),
-        ];
-      }
+      paymentEntity.transactionList = [
+        TransactionType(
+            name: kTotalOverdueAmount,
+            value: CommonUtils.computeTotalOverDueAmount(
+                paymentEntity.recordPtpEntity)),
+      ];
     }
 
     paymentEntity.denominationList = [DenominationEntity("500", 0, 0)];
@@ -403,10 +391,7 @@ class CollectPaymentBloc
       }
 
       if ((paymentEntity.totalReceivedAmount ?? 0) <
-              (paymentEntity.totalTransactionAmount ?? 0) &&
-          (paymentEntity.transactionList
-                  ?.any((element) => element.name == kTotalOverdueAmount) ==
-              false)) {
+          (paymentEntity.totalTransactionAmount ?? 0)) {
         isDataValid = false;
       }
     }
@@ -417,12 +402,6 @@ class CollectPaymentBloc
         if (paymentEntity.transactionList![i].value == 0) {
           isDataValid = false;
           break;
-        }
-        if (paymentEntity.transactionList![i].name == kTotalOverdueAmount &&
-            paymentEntity.transactionList![i].value < 0) {
-          isDataValid = false;
-          paymentEntity.transactionList![i].transactionErrorMessage =
-              kTotalOverDueAmountErrorMessage;
         }
 
         if (paymentEntity.transactionList![i].name == kTravelDebt &&

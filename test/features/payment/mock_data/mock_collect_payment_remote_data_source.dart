@@ -8,16 +8,17 @@ import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:fos_collection/core/extensions/enum_extensions.dart";
-import "package:fos_collection/core/utils/common_utils.dart";
 import "package:fos_collection/core/utils/file_handler/file_handler.dart";
 import "package:fos_collection/core/utils/file_handler/file_system.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "package:fos_collection/features/common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
 import "package:dio/dio.dart";
+import "package:fos_collection/features/common/account/utils/allocated_accounts_utils.dart";
 import "package:fos_collection/features/data_sync/inbound/data/datasource/ptp_mom_master_data_api.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
+import "package:fos_collection/features/data_sync/outbound/domain/repository/Isolate_outbound_sync_manager.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_idempotent_res_model.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_response_model.dart";
@@ -63,12 +64,12 @@ AllocatedAccountEntity allocatedAccountEntity = AllocatedAccountEntity(
     ccReferred: true,
     openingDPD: "10",
     currentDPD: "20",
-    riskRatingColor:
-        CommonUtils.getRiskType(AllocatedAccountsConstants.kVeryLowRisk)
-            .riskTypeColor,
-    riskRatingText:
-        CommonUtils.getRiskType(AllocatedAccountsConstants.kVeryLowRisk)
-            .riskTypeText,
+    riskRatingColor: AllocatedAccountsUtils.getRiskType(
+            AllocatedAccountsConstants.kVeryLowRisk)
+        .riskTypeColor,
+    riskRatingText: AllocatedAccountsUtils.getRiskType(
+            AllocatedAccountsConstants.kVeryLowRisk)
+        .riskTypeText,
     allocatedUser: true);
 
 final receiptNumberResponse =
@@ -139,14 +140,14 @@ RecordPtpEntity getRecordPtpEntity(
             id: 1,
             phoneNumber: "1234566789",
             type: kPrimaryNumber,
-            isContactNumberValid: true)
+            isInvalidContactNumber: true)
       ],
-      riskRatingColor:
-          CommonUtils.getRiskType(AllocatedAccountsConstants.kVeryLowRisk)
-              .riskTypeColor,
-      riskRatingText:
-          CommonUtils.getRiskType(AllocatedAccountsConstants.kVeryLowRisk)
-              .riskTypeText,
+      riskRatingColor: AllocatedAccountsUtils.getRiskType(
+              AllocatedAccountsConstants.kVeryLowRisk)
+          .riskTypeColor,
+      riskRatingText: AllocatedAccountsUtils.getRiskType(
+              AllocatedAccountsConstants.kVeryLowRisk)
+          .riskTypeText,
     ),
     selectSubDispositionEntity: SubDispositionDataOfflineModelEntity(
         type, "", "", 0, false, false, false),
@@ -354,4 +355,10 @@ class MockCloudUploadRepository extends Mock implements CloudUploadRepository {
   Future<Result> uploadMediaToS3(RecordPtpEntity recordPtpMomEntity) {
     return Future.value(Result.success(null));
   }
+}
+
+class MockIsolateOutboundSyncManager extends Mock
+    implements IsolateOutboundSyncManager {
+  @override
+  void startOutboundSyncScheduler() {}
 }

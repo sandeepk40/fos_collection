@@ -33,7 +33,8 @@ class RecordPtpRequestMapper {
   static const String vehicleImageData = "vehicleImageData";
   static const String subDisposition = "subDisposition";
   static const String isInsuranceClaimSeen = "isInsuranceClaimSeen";
-  static const String insuranceClaimFormImageData = "insuranceClaimFormImageData";
+  static const String insuranceClaimFormImageData =
+      "insuranceClaimFormImageData";
   static const String isFIRSeen = "isFIRSeen";
   static const String firData = "firData";
   static const String deathCertificateImageData = "deathCertificateImageData";
@@ -43,9 +44,9 @@ class RecordPtpRequestMapper {
   static const String longitude = "longitude";
   static const String latitude = "latitude";
   static const String allocatedUser = "allocatedUser"; // String?
-  static const String autoFollowupDays = "autoFollowupDays"; // int
-  static const String autoFollowupUnpaid = "autoFollowupUnpaid"; // bool
-  static const String autoFollowupMonthEnd = "autoFollowupMonthEnd"; // bool
+  static const String autoFollowupDays = "autoFollowUpDays"; // int
+  static const String autoFollowupUnpaid = "autoFollowUpUnpaid"; // bool
+  static const String autoFollowupMonthEnd = "autoFollowUpMonthEnd"; // bool
   static const String enableSupervisorVisitFlag =
       "enableSupervisorVisitFlag"; // bool
   static const String enableSRVisit = "enableSRVisit"; // bool?
@@ -268,8 +269,10 @@ class RecordPtpRequestMapper {
       {required List<XFile> files, required FileHandler fileHandler}) async {
     List<RecordPtpFileDB> records = [];
     for (var file in files) {
-      String filePath = await fileHandler.copyToDocumentsFolder(
-          file.path, FileConstants.recordPtpImagePath);
+      String filePath =
+          await fileHandler.copyToDocumentsFolderWithUniqueFileName(
+              sourceFilePath: file.path,
+              folderPath: FileConstants.recordPtpImagePath);
       records.add(RecordPtpFileDB(filePath));
     }
     return records;

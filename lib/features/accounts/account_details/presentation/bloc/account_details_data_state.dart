@@ -3,14 +3,6 @@ part of "account_details_bloc.dart";
 enum AccountDetailStatus {
   initial,
   loading,
-  callInProgress,
-  callStarted,
-  callCompleted,
-  callStatusFailure,
-  wrongContactNumber,
-  noContactFound,
-  cloudTelephonyCallStarted,
-  cloudTelephonyCallFailed,
   accountDetailsSuccess,
   accountDetailsFailure,
   contactNumberBottomSheet,
@@ -21,8 +13,6 @@ enum AccountDetailStatus {
   printReceipt,
   resendReceiptFailure,
   showBottomSheet,
-  onlineCallSuccess,
-  onlineCallFailure,
   selectedCustomerNumber,
   none,
 }
@@ -68,7 +58,7 @@ class AccountDetailsDataState extends Equatable {
       this.actionType,
       this.errorMessage,
       this.callStatusEntity,
-      this.stateCounter=0,
+      this.stateCounter = 0,
       this.isPrinterConnected = false});
 
   final String? callerId;
@@ -88,7 +78,7 @@ class AccountDetailsDataState extends Equatable {
   final String? errorMessage;
   final CallStatusEntity? callStatusEntity;
   final int stateCounter;
-   bool? isPrinterConnected;
+  bool? isPrinterConnected;
 
   AccountDetailsDataState copyWith(
       {String? callerId,
@@ -106,27 +96,25 @@ class AccountDetailsDataState extends Equatable {
       String? errorMessage,
       CallStatusEntity? callStatusEntity,
       int? stateCounter,
-      bool isPrinterConnected =false
-      }) {
+      bool isPrinterConnected = false}) {
     return AccountDetailsDataState(
-      callerId: callerId ?? this.callerId,
-      status: status ?? this.status,
-      hpaNumber: hpaNumber ?? this.hpaNumber,
-      key: key ?? this.key,
-      hasMultipleContactNumbers:
-          hasMultipleContactNumbers ?? this.hasMultipleContactNumbers,
-      contactNumberListEntity:
-          contactNumberListEntity ?? this.contactNumberListEntity,
-      accountDetailsEntity: accountDetailsEntity ?? this.accountDetailsEntity,
-      accountDetailsAlert: accountDetailsAlert ?? this.accountDetailsAlert,
-      receiptEntity: receiptEntity ?? this.receiptEntity,
-      customerNumber: customerNumber ?? this.customerNumber,
-      actionType: actionType ?? this.actionType,
-      errorMessage: errorMessage ?? this.errorMessage,
-      callStatusEntity: callStatusEntity ?? this.callStatusEntity,
-      stateCounter: stateCounter ?? this.stateCounter,
-      isPrinterConnected: isPrinterConnected ?? this.isPrinterConnected
-    );
+        callerId: callerId ?? this.callerId,
+        status: status ?? this.status,
+        hpaNumber: hpaNumber ?? this.hpaNumber,
+        key: key ?? this.key,
+        hasMultipleContactNumbers:
+            hasMultipleContactNumbers ?? this.hasMultipleContactNumbers,
+        contactNumberListEntity:
+            contactNumberListEntity ?? this.contactNumberListEntity,
+        accountDetailsEntity: accountDetailsEntity ?? this.accountDetailsEntity,
+        accountDetailsAlert: accountDetailsAlert ?? this.accountDetailsAlert,
+        receiptEntity: receiptEntity ?? this.receiptEntity,
+        customerNumber: customerNumber ?? this.customerNumber,
+        actionType: actionType ?? this.actionType,
+        errorMessage: errorMessage ?? this.errorMessage,
+        callStatusEntity: callStatusEntity ?? this.callStatusEntity,
+        stateCounter: stateCounter ?? this.stateCounter,
+        isPrinterConnected: isPrinterConnected ?? this.isPrinterConnected);
   }
 
   @override

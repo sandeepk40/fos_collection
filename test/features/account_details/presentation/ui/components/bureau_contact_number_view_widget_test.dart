@@ -1,4 +1,3 @@
-
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
@@ -11,16 +10,16 @@ import "../../../../common/testable_widget_wrapper.dart";
 void main() {
   final List<ContactNumberEntity>? bureauContactDetailsEntity = [
     ContactNumberEntity(
-      type: "primaryNumber",
-      isContactNumberValid: true,
-      id: 1,
-      phoneNumber: "123465675677"
-    )
+        type: "primaryNumber",
+        isInvalidContactNumber: true,
+        id: 1,
+        phoneNumber: "123465675677")
   ];
   testWidgets("Bureau Address View", (WidgetTester tester) async {
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
-        childWidget: BureauContactNumberView(bureauContactDetailsEntity: bureauContactDetailsEntity,
-        ));
+        childWidget: BureauContactNumberView(
+      bureauContactDetailsEntity: bureauContactDetailsEntity,
+    ));
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle();
@@ -28,14 +27,15 @@ void main() {
   });
 
   testWidgets("Bureau Address View on back pressed",
-          (WidgetTester tester) async {
-            final TestableWidgetWrapper widget = TestableWidgetWrapper(
-                childWidget: BureauContactNumberView(bureauContactDetailsEntity: bureauContactDetailsEntity,
-                ));
-        await tester.pumpWidget(widget);
-        await tester.binding.setSurfaceSize(Size(1064, 768));
-        await tester.pumpAndSettle();
-        expect(find.byType(BureauContactNumberWidget), findsOneWidget);
-        await tester.tap(find.byIcon(FOSIcons.back_icon));
-      });
+      (WidgetTester tester) async {
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+        childWidget: BureauContactNumberView(
+      bureauContactDetailsEntity: bureauContactDetailsEntity,
+    ));
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle();
+    expect(find.byType(BureauContactNumberWidget), findsOneWidget);
+    await tester.tap(find.byIcon(FOSIcons.back_icon));
+  });
 }

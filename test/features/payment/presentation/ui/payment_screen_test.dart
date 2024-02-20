@@ -16,7 +16,6 @@ import "../../../common/testable_widget_wrapper.dart";
 import "../../../payments/mock_data/mock_payment_remote_data.dart";
 import "../../mock_data/mock_collect_payment_remote_data_source.dart";
 
-
 class MockNavigatorObserver extends Mock implements NavigatorObserver {}
 
 void main() {
@@ -52,7 +51,6 @@ void main() {
     callStatusRepositoryFailImpl = CallStatusRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
         callStatusInfoApi: mockCallStatusFailureApi);
-
   });
 
   group("Payment Screen Test", () {
@@ -154,12 +152,11 @@ void main() {
       await tester.pumpWidget(widget);
 
       cloudTelephonyBloc.emit(CloudTelephonyDataState(
-          status: CloudTelephonyStateStatus.failure, message: kFailedText));
+          status: CloudTelephonyStateStatus.noDataFound, message: kFailedText));
       // Wait for animations to complete
       await tester.pumpAndSettle();
       // Assert
-      expect(find.text(kFailedText),
-          findsOneWidget);
+      expect(find.text(kFailedText), findsOneWidget);
     });
 
     testWidgets("Shows snackbar on CloudTelephonyStateStatus.noDataFound",
@@ -185,15 +182,14 @@ void main() {
 
       // Trigger the noDataFound state
       cloudTelephonyBloc.emit(CloudTelephonyDataState(
-          status: CloudTelephonyStateStatus.noAgentNumberFound,
+          status: CloudTelephonyStateStatus.noDataFound,
           message: noAgentDetailFound));
 
       await tester.pump();
       await tester.pumpAndSettle();
 
       // Assert
-      expect(find.text(noAgentDetailFound),
-          findsOneWidget);
+      expect(find.text(noAgentDetailFound), findsOneWidget);
     });
 
     testWidgets(
@@ -232,8 +228,6 @@ void main() {
       expect(find.byType(ContactListBottomSheet), findsOneWidget);
     });
   });
-  
-  tearDown(() {
 
-  });
+  tearDown(() {});
 }

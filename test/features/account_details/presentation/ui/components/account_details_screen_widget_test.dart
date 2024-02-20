@@ -1,11 +1,10 @@
+import "package:database/user/user_account_database_connector.dart";
+import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
-import "package:database/collection/user/user_info_data_db_source_impl.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/core/components/contact_list_bottom_sheet.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
-import "package:fos_collection/core/utils/timer_service.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/accounts/account_details/data/repository_imp/account_details_repository_impl.dart";
 import "package:fos_collection/features/accounts/account_details/data/repository_imp/payment_history_repository_impl.dart";
@@ -16,13 +15,13 @@ import "package:fos_collection/features/accounts/account_details/presentation/ui
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/borrower_coborrower_widget.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/customer_details_widget.dart";
 import "package:fos_collection/features/common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
-import "package:fos_collection/features/common/account/data/datasource/remote/call_status_api.dart";
-import "package:fos_collection/features/common/account/data/datasource/remote/online_call_api.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
+import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
+import "../../../../allocated_accounts/mock_data/mock_allocated_accounts_remote_data_source.dart";
 import "../../../../collection_dashboard/presentation/bloc/home_screen_bloc_test.dart";
 import "../../../../common/testable_widget_wrapper.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -36,12 +35,8 @@ class MockNetworkConnectivityInfo extends Mock
   }
 }
 
-class MockOnlineCallApi extends Mock implements OnlineCallApi {}
-
-class MockCallStatusApi extends Mock implements CallStatusApi {}
-
 class MockUserInfoDataDBSourceImpl extends Mock
-    implements UserInfoDataDBSourceImpl {}
+    implements UserAccountDatabaseConnectorImpl {}
 
 class MockUserInfoRepository extends Mock implements UserInfoRepository {}
 
@@ -51,39 +46,36 @@ class MockResendReceiptRepository extends Mock
 class MockAllocatedAccountSyncDBSource extends Mock
     implements AllocatedAccountSyncDBSource {}
 
-void main() {
+void main() async {
   late AccountDetailsRepositoryImpl accountDetailsRepositoryImpl;
-  late OnlineCallRepositoryImpl onlineCallRepositoryImpl;
   late PaymentHistoryRepositoryImpl paymentHistoryRepositoryImpl;
-  late CallStatusRepositoryImpl callStatusRepositoryImpl;
-  late MockOnlineCallApi mockOnlineCallApi;
   late MockAccountDetailsApi mockAccountDetailsApi;
   late MockAccountDetailsFailureApi mockAccountDetailsFailureApi;
-  late MockPaymentHistoryFailureApi mockPaymentHistoryFailureApi;
   late MockPaymentHistoryApi mockPaymentHistoryApi;
   late MockUserInfoRepository mockUserInfoRepository;
   late MockAllocatedAccountsRepository mockAllocatedAccountsRepository;
-  late MockCallStatusApi mockCallStatusApi;
   final String hpaNumber = "1234";
   late AllocatedAccountsDbDataSource allocatedAccountsDbDataSource;
   late MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource;
-  late TimerService timerService;
   late MockResendReceiptRepository mockResendReceiptRepository;
-  late UserInfoDataDBSource userInfoDataDBSource;
-  late MockNavigatorObserver mockNavigatorObserver;
+  late UserAccountDatabaseConnector userInfoDataDBSource;
+
+  final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
+      onlineCallRepo: OnlineCallRepositoryImpl(
+          networkInfo: MockNetworkConnectivityInfo(),
+          onlineCallApi: MockOnlineCallApi()),
+      callStatusRepository: CallStatusRepositoryImpl(
+          networkInfo: MockNetworkConnectivityInfo(),
+          callStatusInfoApi: MockCallStatusCompletedApi()));
 
   setUpAll(() {
     TestWidgetsFlutterBinding.ensureInitialized();
     WidgetsFlutterBinding.ensureInitialized();
     mockAccountDetailsApi = MockAccountDetailsApi();
     mockAccountDetailsFailureApi = MockAccountDetailsFailureApi();
-    mockPaymentHistoryFailureApi = MockPaymentHistoryFailureApi();
     mockAllocatedAccountsRepository = MockAllocatedAccountsRepository();
-    mockOnlineCallApi = MockOnlineCallApi();
     mockUserInfoRepository = MockUserInfoRepository();
     mockPaymentHistoryApi = MockPaymentHistoryApi();
-    mockCallStatusApi = MockCallStatusApi();
-    mockNavigatorObserver = MockNavigatorObserver();
     mockAllocatedAccountSyncDBSource = MockAllocatedAccountSyncDBSource();
     mockUserInfoRepository = MockUserInfoRepository();
     mockResendReceiptRepository = MockResendReceiptRepository();
@@ -93,18 +85,11 @@ void main() {
     accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
         accountDetailsApi: mockAccountDetailsApi);
-    onlineCallRepositoryImpl = OnlineCallRepositoryImpl(
-        networkInfo: MockNetworkConnectivityInfo(),
-        onlineCallApi: mockOnlineCallApi);
     paymentHistoryRepositoryImpl = PaymentHistoryRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
         paymentHistoryApi: mockPaymentHistoryApi,
         userInfoDataDBSource: userInfoDataDBSource,
         accountListingDbDataSource: allocatedAccountsDbDataSource);
-    timerService = TimerService();
-    callStatusRepositoryImpl = CallStatusRepositoryImpl(
-        networkInfo: MockNetworkConnectivityInfo(),
-        callStatusInfoApi: mockCallStatusApi);
   });
 
   testWidgets("Account Details Screen - Something went wrong",
@@ -115,27 +100,33 @@ void main() {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
         resendReceiptRepo: mockResendReceiptRepository,
         userInfoRepo: mockUserInfoRepository,
-        callStatusRepository: callStatusRepositoryImpl,
         accountDetailsRepo: accountDetailsRepositoryImpl,
-        onlineCallRepo: onlineCallRepositoryImpl,
         paymentHistoryRepo: paymentHistoryRepositoryImpl,
         allocatedAccountsRepository: mockAllocatedAccountsRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: BlocProvider<AccountDetailsBloc>(
-        create: (_) => accountDetailsBloc
-          ..add(GetAccountDetailsEvent(
-              listContactNumbers: [],
-              customerEmail: "",
-              accountDetailsRequestModel:
-                  AccountDetailsRequestModel(hpaNumber: ""))),
-        child: AccountDetailsView(
-          hpaNumber: hpaNumber,
-          listContactNumber: [],
-          customerEmail: "",
+        childWidget: MultiBlocProvider(
+      providers: [
+        BlocProvider<AccountDetailsBloc>(
+          create: (_) => accountDetailsBloc
+            ..add(
+              GetAccountDetailsEvent(
+                listContactNumbers: [],
+                customerEmail: "",
+                accountDetailsRequestModel:
+                    AccountDetailsRequestModel(hpaNumber: ""),
+              ),
+            ),
         ),
+        BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+      ],
+      child: AccountDetailsView(
+        hpaNumber: hpaNumber,
+        listContactNumber: [],
+        customerEmail: "",
       ),
-    );
+    ));
+
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle();
@@ -147,24 +138,32 @@ void main() {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
         resendReceiptRepo: mockResendReceiptRepository,
         userInfoRepo: mockUserInfoRepository,
-        callStatusRepository: callStatusRepositoryImpl,
         accountDetailsRepo: accountDetailsRepositoryImpl,
-        onlineCallRepo: onlineCallRepositoryImpl,
         paymentHistoryRepo: paymentHistoryRepositoryImpl,
         allocatedAccountsRepository: mockAllocatedAccountsRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: BlocProvider<AccountDetailsBloc>(
-        create: (_) => accountDetailsBloc
-          ..add(GetAccountDetailsEvent(
-              listContactNumbers: [],
-              customerEmail: "",
-              accountDetailsRequestModel:
-                  AccountDetailsRequestModel(hpaNumber: ""))),
-        child: AccountDetailsView(
-            hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
+        childWidget: MultiBlocProvider(
+      providers: [
+        BlocProvider<AccountDetailsBloc>(
+          create: (_) => accountDetailsBloc
+            ..add(
+              GetAccountDetailsEvent(
+                listContactNumbers: [],
+                customerEmail: "",
+                accountDetailsRequestModel:
+                    AccountDetailsRequestModel(hpaNumber: ""),
+              ),
+            ),
+        ),
+        BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+      ],
+      child: AccountDetailsView(
+        hpaNumber: hpaNumber,
+        listContactNumber: [],
+        customerEmail: "",
       ),
-    );
+    ));
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pump();
@@ -177,24 +176,32 @@ void main() {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
         resendReceiptRepo: mockResendReceiptRepository,
         userInfoRepo: mockUserInfoRepository,
-        callStatusRepository: callStatusRepositoryImpl,
         accountDetailsRepo: accountDetailsRepositoryImpl,
-        onlineCallRepo: onlineCallRepositoryImpl,
         paymentHistoryRepo: paymentHistoryRepositoryImpl,
         allocatedAccountsRepository: mockAllocatedAccountsRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: BlocProvider<AccountDetailsBloc>(
-        create: (_) => accountDetailsBloc
-          ..add(GetAccountDetailsEvent(
-              listContactNumbers: [],
-              customerEmail: "",
-              accountDetailsRequestModel:
-                  AccountDetailsRequestModel(hpaNumber: ""))),
-        child: AccountDetailsView(
-            hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
+        childWidget: MultiBlocProvider(
+      providers: [
+        BlocProvider<AccountDetailsBloc>(
+          create: (_) => accountDetailsBloc
+            ..add(
+              GetAccountDetailsEvent(
+                listContactNumbers: [],
+                customerEmail: "",
+                accountDetailsRequestModel:
+                    AccountDetailsRequestModel(hpaNumber: ""),
+              ),
+            ),
+        ),
+        BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+      ],
+      child: AccountDetailsView(
+        hpaNumber: hpaNumber,
+        listContactNumber: [],
+        customerEmail: "",
       ),
-    );
+    ));
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle();
@@ -206,24 +213,32 @@ void main() {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
         resendReceiptRepo: mockResendReceiptRepository,
         userInfoRepo: mockUserInfoRepository,
-        callStatusRepository: callStatusRepositoryImpl,
         accountDetailsRepo: accountDetailsRepositoryImpl,
-        onlineCallRepo: onlineCallRepositoryImpl,
         paymentHistoryRepo: paymentHistoryRepositoryImpl,
         allocatedAccountsRepository: mockAllocatedAccountsRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: BlocProvider<AccountDetailsBloc>(
-        create: (_) => accountDetailsBloc
-          ..add(GetAccountDetailsEvent(
-              listContactNumbers: [],
-              customerEmail: "",
-              accountDetailsRequestModel:
-                  AccountDetailsRequestModel(hpaNumber: ""))),
-        child: AccountDetailsView(
-            hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
+        childWidget: MultiBlocProvider(
+      providers: [
+        BlocProvider<AccountDetailsBloc>(
+          create: (_) => accountDetailsBloc
+            ..add(
+              GetAccountDetailsEvent(
+                listContactNumbers: [],
+                customerEmail: "",
+                accountDetailsRequestModel:
+                    AccountDetailsRequestModel(hpaNumber: ""),
+              ),
+            ),
+        ),
+        BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+      ],
+      child: AccountDetailsView(
+        hpaNumber: hpaNumber,
+        listContactNumber: [],
+        customerEmail: "",
       ),
-    );
+    ));
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pump();
@@ -238,62 +253,38 @@ void main() {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
         resendReceiptRepo: mockResendReceiptRepository,
         userInfoRepo: mockUserInfoRepository,
-        callStatusRepository: callStatusRepositoryImpl,
         accountDetailsRepo: accountDetailsRepositoryImpl,
-        onlineCallRepo: onlineCallRepositoryImpl,
         paymentHistoryRepo: paymentHistoryRepositoryImpl,
         allocatedAccountsRepository: mockAllocatedAccountsRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: BlocProvider<AccountDetailsBloc>(
-        create: (_) => accountDetailsBloc
-          ..add(GetAccountDetailsEvent(
-              listContactNumbers: [],
-              customerEmail: "",
-              accountDetailsRequestModel:
-                  AccountDetailsRequestModel(hpaNumber: ""))),
-        child: AccountDetailsView(
-            hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
+        childWidget: MultiBlocProvider(
+      providers: [
+        BlocProvider<AccountDetailsBloc>(
+          create: (_) => accountDetailsBloc
+            ..add(
+              GetAccountDetailsEvent(
+                listContactNumbers: [],
+                customerEmail: "",
+                accountDetailsRequestModel:
+                    AccountDetailsRequestModel(hpaNumber: ""),
+              ),
+            ),
+        ),
+        BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+      ],
+      child: AccountDetailsView(
+        hpaNumber: hpaNumber,
+        listContactNumber: [],
+        customerEmail: "",
       ),
-    );
+    ));
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pump();
     expect(find.byType(AccountDetailsAccordionsWidget, skipOffstage: false),
         findsOneWidget);
     await tester.tap(find.byIcon(FOSIcons.back_icon));
-  });
-
-  testWidgets("Account Details Screen - Tap on customer card call icon",
-      (WidgetTester tester) async {
-    AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
-        resendReceiptRepo: mockResendReceiptRepository,
-        userInfoRepo: mockUserInfoRepository,
-        callStatusRepository: callStatusRepositoryImpl,
-        accountDetailsRepo: accountDetailsRepositoryImpl,
-        onlineCallRepo: onlineCallRepositoryImpl,
-        paymentHistoryRepo: paymentHistoryRepositoryImpl,
-        allocatedAccountsRepository: mockAllocatedAccountsRepository);
-
-    final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: BlocProvider<AccountDetailsBloc>(
-        create: (_) => accountDetailsBloc
-          ..add(GetAccountDetailsEvent(
-              listContactNumbers: [],
-              customerEmail: "",
-              accountDetailsRequestModel:
-                  AccountDetailsRequestModel(hpaNumber: ""))),
-        child: AccountDetailsView(
-            hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
-      ),
-    );
-    await tester.pumpWidget(widget);
-    await tester.binding.setSurfaceSize(Size(1064, 768));
-    await tester.pump();
-    expect(find.byType(AccountDetailsAccordionsWidget), findsOneWidget);
-    await tester.tap(find.byIcon(FOSIcons.phone_icon));
-    await tester.pumpAndSettle();
-    expect(find.byType(ContactListBottomSheet), findsOneWidget);
   });
 
   // testWidgets("Account Details Screen - Tap on raise a ticket",

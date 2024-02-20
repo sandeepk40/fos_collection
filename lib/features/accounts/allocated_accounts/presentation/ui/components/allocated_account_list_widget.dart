@@ -43,19 +43,13 @@ class AllocatedAccountsListWidget extends StatelessWidget {
           caseType: listAccounts[index].caseType!,
           riskRatingText: listAccounts[index].riskRatingText,
           riskRatingColor: listAccounts[index].riskRatingColor!,
+          contactNumberEntity: listAccounts[index].contactNumberList ?? [],
           onTapCard: () {
             allocatedAccountsActions?.onCardTap(
                 listAccounts[index].loanAccountNumber,
                 listAccounts[index].contactNumberList,
                 listAccounts[index].accountName,
                 listAccounts[index].customerEmail);
-          },
-          onCallIconTap: () {
-            if (listAccounts[index].contactNumberList != null) {
-              context.read<AllocatedAccountsBloc>().add(DecideOnlineCallEvent(
-                  contactNumberEntity: listAccounts[index].contactNumberList!,
-                  hpaNumber: listAccounts[index].loanAccountNumber));
-            }
           },
         );
       },

@@ -13,6 +13,10 @@ enum CollectionDashboardStatus {
 }
 
 enum CollectionDashboardToastMessage {
+  outboundSyncStarted,
+  outboundSyncInProgress,
+  outboundSyncFinished,
+  outboundSyncFailed,
   uploadPartialSuccess,
   uploadFailure,
 }

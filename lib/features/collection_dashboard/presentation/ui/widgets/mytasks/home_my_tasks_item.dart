@@ -8,8 +8,6 @@ import "../../../../../../core/utils/fos_number_formatter.dart";
 import "../../../../domain/entities/my_task/my_task_entity.dart";
 import "../../../../domain/entities/my_task/my_task_type.dart";
 
-import "../../../../domain/entities/my_task/my_task_type.dart";
-
 class HomeMyTasksItem extends StatelessWidget {
   final BoxConstraints constraints;
   final MyTaskEntity myTaskEntity;

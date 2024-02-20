@@ -2,6 +2,7 @@ import "dart:collection";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
+import "../../../../common/account/utils/allocated_accounts_utils.dart";
 import "repayment_schedule_entity.dart";
 import "../../presentation/ui/components/table_widget.dart";
 
@@ -170,7 +171,8 @@ class LoanDetailsEntity {
       TableCell(
           cellText: collectionPropensity ?? "",
           textColor:
-              CommonUtils.getRiskType(collectionPropensity ?? "").riskTypeColor)
+              AllocatedAccountsUtils.getRiskType(collectionPropensity ?? "")
+                  .riskTypeColor)
     ];
     data[kRepaymentScheduleView] = [
       TableCell(cellText: kView, isHyperLink: true)

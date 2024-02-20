@@ -41,8 +41,8 @@ void main() {
   late MockBankBranchDepositionFailureApi
       mockBankBranchDepositionBusinessFailureApi;
 
-  late MockMffslBranchListFailureApi mockMffslBranchListFailureApi;
-  late MockMffslBranchListSuccessApi mockMffslBranchListSuccessApi;
+  late MockMmfslBranchListFailureApi mockMmfslBranchListFailureApi;
+  late MockMmfslBranchListSuccessApi mockMmfslBranchListSuccessApi;
   late MockUserBankListSuccessApi mockUserBankListSuccessApi;
   late MockUserBankListFailureApi mockUserBankListFailureApi;
 
@@ -62,8 +62,8 @@ void main() {
     mockActions = MockBankBranchDepositionActions();
     mockBankBranchDepositionSuccessApi = MockBankBranchDepositionSuccessApi();
     mockBankBranchDepositionFailureApi = MockBankBranchDepositionFailureApi();
-    mockMffslBranchListFailureApi = MockMffslBranchListFailureApi();
-    mockMffslBranchListSuccessApi = MockMffslBranchListSuccessApi();
+    mockMmfslBranchListFailureApi = MockMmfslBranchListFailureApi();
+    mockMmfslBranchListSuccessApi = MockMmfslBranchListSuccessApi();
     mockUserBankListFailureApi = MockUserBankListFailureApi();
     mockUserBankListSuccessApi = MockUserBankListSuccessApi();
     mockUserInfoRepositoryImpl = UserInfoRepositoryImpl(
@@ -104,7 +104,7 @@ void main() {
 
     mmfslBranchListRepositoryImpl = MMFSLBranchListRepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),
-      mffslBranchListApi: mockMffslBranchListSuccessApi,
+      mffslBranchListApi: mockMmfslBranchListSuccessApi,
     );
 
     BankBranchDepositionBloc bankBranchDepositionBloc =
@@ -179,7 +179,7 @@ void main() {
 
     mmfslBranchListRepositoryImpl = MMFSLBranchListRepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),
-      mffslBranchListApi: mockMffslBranchListSuccessApi,
+      mffslBranchListApi: mockMmfslBranchListSuccessApi,
     );
 
     BankBranchDepositionBloc bankBranchDepositionBloc =
@@ -285,7 +285,7 @@ void main() {
 
     mmfslBranchListRepositoryImpl = MMFSLBranchListRepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),
-      mffslBranchListApi: mockMffslBranchListSuccessApi,
+      mffslBranchListApi: mockMmfslBranchListSuccessApi,
     );
 
     BankBranchDepositionBloc bankBranchDepositionBloc =
@@ -343,7 +343,7 @@ void main() {
 
     mmfslBranchListRepositoryImpl = MMFSLBranchListRepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),
-      mffslBranchListApi: mockMffslBranchListSuccessApi,
+      mffslBranchListApi: mockMmfslBranchListSuccessApi,
     );
 
     BankBranchDepositionBloc bankBranchDepositionBloc =
@@ -391,7 +391,7 @@ void main() {
 
     mmfslBranchListRepositoryImpl = MMFSLBranchListRepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),
-      mffslBranchListApi: mockMffslBranchListSuccessApi,
+      mffslBranchListApi: mockMmfslBranchListSuccessApi,
     );
 
     BankBranchDepositionBloc bankBranchDepositionBloc =

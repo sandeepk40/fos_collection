@@ -19,7 +19,7 @@ import "../../../../common/user/domain/repository/user_info_repository.dart";
 import "../../../../disposition/record_ptp/data/datasource/remote/undeposited_payments_api.dart";
 import "../../../../disposition/record_ptp/data/repository_impl/undeposited_payments_repository_impl.dart";
 import "../../../../disposition/record_ptp/domain/repositories/undeposited_payments_repository.dart";
-import "../../data/datasource/remote/mffsl_branch_list_api.dart";
+import "../../data/datasource/remote/mmfsl_branch_list_api.dart";
 import "../../data/datasource/remote/submit_bank_branch_deposition_api.dart";
 import "../../data/datasource/remote/user_bank_list_api.dart";
 import "../../data/model/bank_branch_deposition_response_model.dart";
@@ -65,7 +65,7 @@ class BankBranchDepositionBloc
     this.mmfslBranchListRepository = mmfslBranchListRepository ??
         MMFSLBranchListRepositoryImpl(
           networkInfo: NetworkConnectivityInfo(),
-          mffslBranchListApi: MffslBranchListApi(
+          mffslBranchListApi: MmfslBranchListApi(
             DioClient().dio,
           ),
         );

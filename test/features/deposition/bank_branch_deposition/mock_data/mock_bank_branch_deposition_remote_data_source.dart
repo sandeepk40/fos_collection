@@ -3,7 +3,7 @@ import "dart:convert";
 import "package:database/collection/undeposited_payments/undeposited_payments_db_source_impl.dart";
 import "package:flutter/material.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
-import "package:fos_collection/features/deposition/bank_branch_deposition/data/datasource/remote/mffsl_branch_list_api.dart";
+import "package:fos_collection/features/deposition/bank_branch_deposition/data/datasource/remote/mmfsl_branch_list_api.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/data/datasource/remote/submit_bank_branch_deposition_api.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/data/datasource/remote/user_bank_list_api.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/data/model/bank_branch_deposition_response_model.dart";
@@ -84,7 +84,7 @@ class MockBankBranchDepositionSuccessApi extends Mock
   }
 }
 
-class MockMffslBranchListSuccessApi extends Mock implements MffslBranchListApi {
+class MockMmfslBranchListSuccessApi extends Mock implements MmfslBranchListApi {
   @override
   Future<MMFSLBranchResponseModel> getMMFSLBranches() {
     return Future.value(mmfslBranchesResponseModel);
@@ -107,7 +107,7 @@ class MockBankBranchDepositionFailureApi extends Mock
   }
 }
 
-class MockMffslBranchListFailureApi extends Mock implements MffslBranchListApi {
+class MockMmfslBranchListFailureApi extends Mock implements MmfslBranchListApi {
   @override
   Future<MMFSLBranchResponseModel> getMMFSLBranches() {
     return Future.value(mmfslBranchesFailureResponseModel);

@@ -5,19 +5,19 @@ import "../../../../../core/constants/app_strings.dart";
 import "package:network/repository/models/result.dart";
 import "../../domain/entities/mmfsl_branch_detail_entity.dart";
 import "../../domain/repositories/mffsl_branch_list_repository.dart";
-import "../datasource/remote/mffsl_branch_list_api.dart";
+import "../datasource/remote/mmfsl_branch_list_api.dart";
 import "../model/mmfsl_branch_response_model.dart";
 
 class MMFSLBranchListRepositoryImpl extends MMFSLBranchListRepository {
   final NetworkConnectivityInfo networkInfo;
-  late final MffslBranchListApi _mffslBranchListApi;
+  late final MmfslBranchListApi _mffslBranchListApi;
 
   MMFSLBranchListRepositoryImpl({
     required this.networkInfo,
-    MffslBranchListApi? mffslBranchListApi,
+    MmfslBranchListApi? mffslBranchListApi,
   }) {
     _mffslBranchListApi =
-        mffslBranchListApi ?? MffslBranchListApi(DioClient().dio);
+        mffslBranchListApi ?? MmfslBranchListApi(DioClient().dio);
   }
 
   @override

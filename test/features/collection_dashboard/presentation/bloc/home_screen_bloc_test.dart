@@ -1,13 +1,11 @@
-import "package:database/collection/notifications/notifications_db_datasourse.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/extensions/enum_extensions.dart";
-import "package:fos_collection/core/utils/common_utils.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "package:fos_collection/features/collection_dashboard/presentation/bloc/home/home_screen_bloc.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
-import "package:fos_collection/features/common/account/domain/entities/allocated_account_request_entity.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
+import "package:fos_collection/features/common/account/utils/allocated_accounts_utils.dart";
 import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/notifications/domain/repositories/notifications_repository.dart";
@@ -61,11 +59,8 @@ void main() {
       designationCode: "L4DH",
       empCode: "24004088",
       emailId: "AGARWALLA.ROHIT@MAHINDRA.COM",
-      mobileNo: "9678006780",
-      userRole: UserRole.businessAndCollections);
+      mobileNo: "9678006780");
   listUserInfoEntity.add(userInfoEntity);
-  AllocatedAccountsReqEntity accountListingReqModel =
-      AllocatedAccountsReqEntity(searchText: "123456", globalSearch: true);
   List<AllocatedAccountEntity> listAllocatedAccounts = [];
   AllocatedAccountEntity allocatedAccountEntity = AllocatedAccountEntity(
     accountName: "Balram",
@@ -76,12 +71,12 @@ void main() {
     ccReferred: true,
     openingDPD: "10",
     currentDPD: "20",
-    riskRatingColor:
-        CommonUtils.getRiskType(AllocatedAccountsConstants.kVeryLowRisk)
-            .riskTypeColor,
-    riskRatingText:
-        CommonUtils.getRiskType(AllocatedAccountsConstants.kVeryLowRisk)
-            .riskTypeText,
+    riskRatingColor: AllocatedAccountsUtils.getRiskType(
+            AllocatedAccountsConstants.kVeryLowRisk)
+        .riskTypeColor,
+    riskRatingText: AllocatedAccountsUtils.getRiskType(
+            AllocatedAccountsConstants.kVeryLowRisk)
+        .riskTypeText,
   );
   listAllocatedAccounts.add(allocatedAccountEntity);
 
@@ -89,9 +84,10 @@ void main() {
     test("emits HomeScreenLoadedState when HomeSearchIconTapEvent is added",
         () async {
       // Act
-          when(() => mockNetworkConnectivityInfo.isConnected())
-              .thenAnswer((_) => Future.value(true));
-          when(() => mockNotificationRepository.getUnReadNotificationCount()).thenAnswer((_) => Future.value(2));
+      when(() => mockNetworkConnectivityInfo.isConnected())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockNotificationRepository.getUnReadNotificationCount())
+          .thenAnswer((_) => Future.value(2));
 
       homeScreenBloc.add(HomeSearchIconTapEvent());
       final expectedStates = [
@@ -104,9 +100,10 @@ void main() {
         "emits AllocatedAccountsLoadedState when GetLandingCollectionsEvent is added",
         () async {
       // Arrange
-          when(() => mockNetworkConnectivityInfo.isConnected())
-              .thenAnswer((_) => Future.value(true));
-          when(() => mockNotificationRepository.getUnReadNotificationCount()).thenAnswer((_) => Future.value(2));
+      when(() => mockNetworkConnectivityInfo.isConnected())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockNotificationRepository.getUnReadNotificationCount())
+          .thenAnswer((_) => Future.value(2));
 
       when(() => mockUserInfoRepository.getUserInfo()).thenAnswer(
         (_) => Future.value(UserInfoEntity(
@@ -131,9 +128,10 @@ void main() {
       "emits HomeScreenLoadedState when SearchScreenSearchIconTapEvent is added",
       () async {
     // Arrang
-        when(() => mockNetworkConnectivityInfo.isConnected())
-            .thenAnswer((_) => Future.value(true));
-        when(() => mockNotificationRepository.getUnReadNotificationCount()).thenAnswer((_) => Future.value(2));
+    when(() => mockNetworkConnectivityInfo.isConnected())
+        .thenAnswer((_) => Future.value(true));
+    when(() => mockNotificationRepository.getUnReadNotificationCount())
+        .thenAnswer((_) => Future.value(2));
 
     when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
         .thenAnswer(
@@ -154,9 +152,10 @@ void main() {
       "emits AllocatedAccountsLoadedState with Allocated Accounts List Empty when GetAllocatedAccountsEvent is added",
       () async {
     // Arrange
-        when(() => mockNetworkConnectivityInfo.isConnected())
-            .thenAnswer((_) => Future.value(true));
-        when(() => mockNotificationRepository.getUnReadNotificationCount()).thenAnswer((_) => Future.value(2));
+    when(() => mockNetworkConnectivityInfo.isConnected())
+        .thenAnswer((_) => Future.value(true));
+    when(() => mockNotificationRepository.getUnReadNotificationCount())
+        .thenAnswer((_) => Future.value(2));
 
     List<AllocatedAccountEntity> allocatedAccounts = [];
     when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
@@ -178,11 +177,11 @@ void main() {
   });
 
   test("Emit Error States Verify when OnSearchIconTapEvent is added", () async {
-
     when(() => mockNetworkConnectivityInfo.isConnected())
         .thenAnswer((_) => Future.value(true));
 
-    when(() => mockNotificationRepository.getUnReadNotificationCount()).thenAnswer((_) => Future.value(2));
+    when(() => mockNotificationRepository.getUnReadNotificationCount())
+        .thenAnswer((_) => Future.value(2));
 
     when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
         .thenAnswer((_) => Future.value(
@@ -194,10 +193,7 @@ void main() {
     // Create an instance of Failure with the same message.
     final expectedStates = [
       HomeScreenCompletedState(
-          listAccounts: [],
-          searchText: "",
-          isSearched: false,
-          status: HomeScreenStatus.searchLoading),
+          listAccounts: [], status: HomeScreenStatus.searchLoading),
     ];
     expectLater(homeScreenBloc.stream, emitsInOrder(expectedStates));
   });

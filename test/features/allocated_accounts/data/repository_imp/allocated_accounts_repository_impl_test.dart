@@ -1,7 +1,6 @@
 import "package:dio/dio.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/extensions/enum_extensions.dart";
-import "package:fos_collection/core/utils/common_utils.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "package:fos_collection/features/common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "package:fos_collection/features/common/account/data/datasource/remote/allocated_account_api.dart";
@@ -10,6 +9,7 @@ import "package:fos_collection/features/common/account/data/repository_imp/alloc
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_request_entity.dart";
 import "package:database/collection/data_sync/tables/allocated_account_db.dart";
+import "package:fos_collection/features/common/account/utils/allocated_accounts_utils.dart";
 import "package:network/repository/models/result.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:mocktail/mocktail.dart";
@@ -61,12 +61,12 @@ void main() {
       ccReferred: true,
       openingDPD: "10",
       currentDPD: "20",
-      riskRatingColor:
-          CommonUtils.getRiskType(AllocatedAccountsConstants.kVeryLowRisk)
-              .riskTypeColor,
-      riskRatingText:
-          CommonUtils.getRiskType(AllocatedAccountsConstants.kVeryLowRisk)
-              .riskTypeText,
+      riskRatingColor: AllocatedAccountsUtils.getRiskType(
+              AllocatedAccountsConstants.kVeryLowRisk)
+          .riskTypeColor,
+      riskRatingText: AllocatedAccountsUtils.getRiskType(
+              AllocatedAccountsConstants.kVeryLowRisk)
+          .riskTypeText,
     );
     listAllocatedAccounts.add(allocatedAccountEntity);
 
@@ -74,7 +74,7 @@ void main() {
         {String searchText = ""}) {
       AllocatedAccountsReqEntity allocatedAccountsReqEntity =
           AllocatedAccountsReqEntity();
-      Map<String, String?> mapFilters = Map<String, String?>();
+      Map<String, String?> mapFilters = <String, String?>{};
       mapFilters.putIfAbsent("CollectionStatus".toLowerCase(), () => "");
       mapFilters.putIfAbsent("Ageing".toLowerCase(), () => "");
       mapFilters.putIfAbsent("Rollrate".toLowerCase(), () => "");
@@ -152,8 +152,7 @@ void main() {
               frequencyOfPayments: "",
               sortBy: "",
               searchText: "",
-              riskRating: "",
-              sortOrder: null))
+              riskRating: ""))
           .thenAnswer(
               (_) => Future.value(getSuccessResponseAccordingCaseType("DL")));
 
@@ -178,8 +177,7 @@ void main() {
               frequencyOfPayments: "",
               sortBy: "",
               searchText: "",
-              riskRating: "",
-              sortOrder: null))
+              riskRating: ""))
           .thenAnswer(
               (_) => Future.value(getSuccessResponseAccordingCaseType("BD")));
 
@@ -204,8 +202,7 @@ void main() {
               frequencyOfPayments: "",
               sortBy: "",
               searchText: "",
-              riskRating: "",
-              sortOrder: null))
+              riskRating: ""))
           .thenAnswer(
               (_) => Future.value(getSuccessResponseAccordingCaseType("PD")));
 
@@ -254,8 +251,7 @@ void main() {
           actions: "",
           frequencyOfPayments: "",
           sortBy: "",
-          riskRating: "",
-          sortOrder: null)).thenAnswer((_) => Future.value(response));
+          riskRating: "")).thenAnswer((_) => Future.value(response));
 
       Result<AllocatedAccountDataEntity> result =
           await allocatedAccountsRepositoryImpl.fetchAllocatedAccounts(
@@ -313,8 +309,7 @@ void main() {
               frequencyOfPayments: "",
               sortBy: "",
               searchText: "",
-              riskRating: "",
-              sortOrder: null))
+              riskRating: ""))
           .thenAnswer(
               (_) => Future.value(getSuccessResponseAccordingCaseType("PD")));
 
@@ -329,8 +324,6 @@ void main() {
       var response = AllocatedAccountRespModel(
           status: "failure",
           data: AllocatedAccountDataResp(allocatedAccounts: [], totalCount: 0));
-      AllocatedAccountsReqEntity allocatedAccountsReqEntity =
-          AllocatedAccountsReqEntity();
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));

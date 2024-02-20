@@ -19,13 +19,19 @@ import "../../../../common/user/domain/repository/user_info_repository.dart";
 import "../../../../disposition/record_ptp/data/datasource/remote/undeposited_payments_api.dart";
 import "../../../../disposition/record_ptp/data/repository_impl/undeposited_payments_repository_impl.dart";
 import "../../../../disposition/record_ptp/domain/repositories/undeposited_payments_repository.dart";
-import "../../data/datasource/remote/bank_branch_deposition_api.dart";
+import "../../data/datasource/remote/mmfsl_branch_list_api.dart";
+import "../../data/datasource/remote/submit_bank_branch_deposition_api.dart";
+import "../../data/datasource/remote/user_bank_list_api.dart";
 import "../../data/model/bank_branch_deposition_response_model.dart";
 import "../../data/repository_imp/bank_branch_deposition_repository_impl.dart";
+import "../../data/repository_imp/mmfsl_branch_list_repository_impl.dart";
+import "../../data/repository_imp/user_bank_list_repository_impl.dart";
 import "../../domain/entities/bank_branch_deposition_entity.dart";
 import "../../domain/entities/mapped_bank_detail_entity.dart";
 import "../../domain/entities/mmfsl_branch_detail_entity.dart";
 import "../../domain/repositories/bank_branch_deposition_repository.dart";
+import "../../domain/repositories/mffsl_branch_list_repository.dart";
+import "../../domain/repositories/user_bank_list_repository.dart";
 
 part "bank_branch_deposition_event.dart";
 part "bank_branch_deposition_state.dart";
@@ -34,6 +40,8 @@ class BankBranchDepositionBloc
     extends Bloc<BankBranchDepositionEvent, BankBranchDepositionState> {
   late BankBranchDepositionEntity bankBranchDepositionEntity;
   late BankBranchDepositionRepository bankBranchDepositionRepository;
+  late MMFSLBranchListRepository mmfslBranchListRepository;
+  late UserBankListRepository userBankListRepository;
   late UnDepositedPaymentsRepository unDepositedPaymentsRepository;
   late UserInfoRepository userInfoRepository;
   late SystemStatusManager systemStatusManager;
@@ -42,18 +50,30 @@ class BankBranchDepositionBloc
   BankBranchDepositionBloc(
       {BankBranchDepositionRepository? bankBranchDepositionRepository,
       UnDepositedPaymentsRepository? unDepositedPaymentsRepository,
+      MMFSLBranchListRepository? mmfslBranchListRepository,
+      UserBankListRepository? userBankListRepository,
       UserInfoRepository? userInfoRepository,
       SystemStatusManager? systemStatusManagerImp})
       : super(BankBranchDepositionState(key: UniqueKey())) {
     this.bankBranchDepositionRepository = bankBranchDepositionRepository ??
         BankBranchDepositionRepositoryImpl(
           networkInfo: NetworkConnectivityInfo(),
-          bankBranchDepositionApi: BankBranchDepositionApi(
-            // DioHelper.getDioClientMockoon(),
+          bankBranchDepositionApi: SubmitBankBranchDepositionApi(
             CollectionNetworkClient().dio,
           ),
-          bankBranchDepositionBusinessApi: BankBranchDepositionApi(
+        );
+    this.mmfslBranchListRepository = mmfslBranchListRepository ??
+        MMFSLBranchListRepositoryImpl(
+          networkInfo: NetworkConnectivityInfo(),
+          mffslBranchListApi: MmfslBranchListApi(
             DioClient().dio,
+          ),
+        );
+    this.userBankListRepository = userBankListRepository ??
+        UserBankListRepositoryImpl(
+          networkInfo: NetworkConnectivityInfo(),
+          userBankListApi: UserBankListApi(
+            CollectionNetworkClient().dio,
           ),
         );
     this.unDepositedPaymentsRepository = unDepositedPaymentsRepository ??
@@ -313,7 +333,7 @@ class BankBranchDepositionBloc
         depositionState: BankBranchDepositionStateStatus.loading));
 
     Result<List<MappedBankDetailEntity>> result =
-        await bankBranchDepositionRepository.getBankListMappedToUser();
+        await userBankListRepository.getBankListMappedToUser();
 
     if (result is Success<List<MappedBankDetailEntity>>) {
       bankBranchDepositionEntity.listBankDetails = result.data;
@@ -338,7 +358,7 @@ class BankBranchDepositionBloc
         depositionState: BankBranchDepositionStateStatus.loading));
 
     Result<List<MMFSLBranchDetailEntity>> result =
-        await bankBranchDepositionRepository.getMMFSLBranches();
+        await mmfslBranchListRepository.getMMFSLBranches();
 
     if (result is Success<List<MMFSLBranchDetailEntity>>) {
       listMMFSLBranchDetailEntity = result.data;

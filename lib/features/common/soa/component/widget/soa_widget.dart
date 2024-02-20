@@ -13,7 +13,7 @@ import "../bloc/soa_bloc.dart";
 import "../bloc/soa_event.dart";
 import "../bloc/soa_state.dart";
 import "../soa_constants.dart";
-import 'package:flutter_pdfview/flutter_pdfview.dart';
+import "package:flutter_pdfview/flutter_pdfview.dart";
 
 class SOAWidget extends StatelessWidget {
   const SOAWidget({super.key, this.contractNo, this.empCode});
@@ -39,7 +39,7 @@ class SOAWidget extends StatelessWidget {
                           method: SOAConstants.kPostMethod,
                           body: Uint8List.fromList(
                             utf8.encode(
-                                "${SOAConstants.kContractNoKey}=${contractNo}&${SOAConstants.kEmpcodeKey}=${empCode}&${SOAConstants.kFromDateKey}=${DateTimeHelper.getDateddMMMyyyyFormat(DateTime.now())}&${SOAConstants.kAppnNoKey}=${SOAConstants.kAppNoValue}&${SOAConstants.kSignatureKey}=${SOAConstants.kAppSignatureValue}"),
+                                "${SOAConstants.kContractNoKey}=$contractNo&${SOAConstants.kEmpcodeKey}=$empCode&${SOAConstants.kFromDateKey}=${DateTimeHelper.getDateddMMMyyyyFormat(DateTime.now())}&${SOAConstants.kAppnNoKey}=${SOAConstants.kAppNoValue}&${SOAConstants.kSignatureKey}=${SOAConstants.kAppSignatureValue}"),
                           ),
                           headers: {
                             SOAConstants.kSoaWebRequestHeaderKey:
@@ -82,28 +82,20 @@ class SOAWidget extends StatelessWidget {
                   Expanded(
                     child: PDFView(
                       filePath: state.filePath ?? "",
-                      enableSwipe: true,
-                      swipeHorizontal: false,
-                      autoSpacing: true,
-                      pageFling: true,
-                      pageSnap: true,
-                      defaultPage: 0,
                       fitPolicy: FitPolicy.BOTH,
-                      preventLinkNavigation:
-                          false, // if set to true the link is handled in flutter
-                      onRender: (_pages) {},
+                      onRender: (_) {},
                       onError: (error) {
                         debugPrint(error.toString());
                       },
                       onPageError: (page, error) {
-                        debugPrint('$page: ${error.toString()}');
+                        debugPrint("$page: ${error.toString()}");
                       },
                       onViewCreated: (PDFViewController pdfViewController) {
                         //_controller.complete(pdfViewController);
                       },
                       onLinkHandler: (String? uri) {},
                       onPageChanged: (int? page, int? total) {
-                        debugPrint('page change: $page/$total');
+                        debugPrint("page change: $page/$total");
                       },
                     ),
                   ),

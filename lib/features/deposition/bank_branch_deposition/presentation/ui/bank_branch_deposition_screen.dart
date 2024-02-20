@@ -2,7 +2,7 @@ import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
-import "../../../../../core/constants/allocated_accounts_widget_keys.dart";
+import "../../../../../core/constants/deposition_widget_keys.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/user_restrictions_dialog_helper.dart";
 import "package:dls/colors/app_color.dart";
@@ -71,6 +71,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
 
   @override
   void initState() {
+    super.initState();
     // TODO: implement initState
     context.read<BankBranchDepositionBloc>().add(GetInitialDetailsEvent(
         bankBranchDepositionEntity: widget.bankBranchDepositionEntity));
@@ -96,7 +97,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
     return GestureDetector(
       onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
       child: Scaffold(
-        key: const ValueKey("bank_branch_deposition_screen_scaffold"),
+        key:BankBranchDepositionWidgetKeys.bankBranchScaffold ,
         backgroundColor: context.getColor(AppColor.primary_background_white),
         appBar: AppBarFullScreenWidget(
           titleWidget: Text(
@@ -136,7 +137,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
               context.showSnackBarView(
                 state.errorMessage ??
                     context.collectionCommonLocalization.failureText,
-                key: ValueKey("snackbarview_bank_branch_deposition"),
+                key:BankBranchDepositionWidgetKeys.snackBar ,
               );
             } else if (state.depositionState ==
                 BankBranchDepositionStateStatus.submitDepositionSuccess) {
@@ -144,6 +145,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                 context: collectionGlobalNavigatorKey.currentContext!,
                 builder: (context) {
                   return CustomDialogBoxWidget(
+                    key:BankBranchDepositionWidgetKeys.dialogKey,
                     image: AppAsset.document_success,
                     primaryButtonTitle:
                         context.dispositionAndDepositionLocalization.okText,
@@ -414,7 +416,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                     BankBranchDepositionStateStatus.loading)
                   Container(
                     padding: const EdgeInsets.only(bottom: kToolbarHeight),
-                    key: ValueKey("k_showLoader_ImageViewWidget"),
+                    key: BankBranchDepositionWidgetKeys.loaderKey,
                     color: Colors.transparent,
                     child: Center(
                       child: ImageViewWidget(

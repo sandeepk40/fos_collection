@@ -122,6 +122,17 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
     return accountListEntity.isNotEmpty ? accountListEntity.first : null;
   }
 
+  bool checkCalendarDateSame(String? calendarDate, DateTime? date) {
+    return (calendarDate != null && calendarDate.isNotEmpty)
+        ? date != null
+            ? date.toLocal() ==
+                    DateTimeHelper.getCalendarDateFromString(calendarDate)
+                ? true
+                : false
+            : false
+        : false;
+  }
+
   List<AllocatedAccountEntity> mapAccountListingOfflineEntity(
       {required List<AllocatedAccountDB> accountListing,
       String? calendarDate}) {
@@ -172,35 +183,12 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             superVisorVisitStatus: account.superVisorVisitStatus,
             loanAccountBranchCode: account.loanAccountBranchCode,
             allocatedUser: true,
-            isFollowup: (calendarDate != null && calendarDate.isNotEmpty)
-                ? account.followupDate != null
-                    ? account.followupDate?.toLocal() ==
-                            DateTimeHelper.getCalendarDateFromString(
-                                calendarDate)
-                        ? true
-                        : false
-                    : false
-                : false,
+            isFollowup:
+                checkCalendarDateSame(calendarDate, account.followupDate),
             ptpDate: account.ptpDate,
             followupDate: account.followupDate,
-            isCycleDue: (calendarDate != null && calendarDate.isNotEmpty)
-                ? account.dDate != null
-                    ? account.dDate?.toLocal() ==
-                            DateTimeHelper.getCalendarDateFromString(
-                                calendarDate)
-                        ? true
-                        : false
-                    : false
-                : false,
-            isPTP: (calendarDate != null && calendarDate.isNotEmpty)
-                ? account.ptpDate != null
-                    ? account.ptpDate?.toLocal() ==
-                            DateTimeHelper.getCalendarDateFromString(
-                                calendarDate)
-                        ? true
-                        : false
-                    : false
-                : false,
+            isCycleDue: checkCalendarDateSame(calendarDate, account.dDate),
+            isPTP: checkCalendarDateSame(calendarDate, account.ptpDate),
             contactNumberList: account.contactNumberDBList
                 .map(
                   (e) => ContactNumberEntity(

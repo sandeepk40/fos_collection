@@ -15,6 +15,10 @@ class MyCalendarDataState extends Equatable {
       {required this.toggleCalendarFormat,
       required this.currentCalendarFormat,
       this.key,
+      this.allCount,
+      this.ptpCount,
+      this.cycleDueCount,
+      this.followUpCount,
       this.errorMessage,
       this.activitiesCalendar,
       this.calendarNudgeType,
@@ -36,6 +40,10 @@ class MyCalendarDataState extends Equatable {
   final DateTime? rangeEndDate;
   final Key? key;
   final String? errorMessage;
+  final int? allCount;
+  final int? ptpCount;
+  final int? cycleDueCount;
+  final int? followUpCount;
   final CalendarNudgeType? calendarNudgeType;
   List<AllocatedAccountEntity>? allAllocatedAccounts;
   List<AllocatedAccountEntity>? ptpAllocatedAccounts;
@@ -59,6 +67,10 @@ class MyCalendarDataState extends Equatable {
     final DateTime? rangeStartDate,
     final DateTime? rangeEndDate,
     final String? errorMessage,
+    final int? allCount,
+    final int? ptpCount,
+    final int? cycleDueCount,
+    final int? followUpCount,
     final CalendarActivityType? calendarActivityType,
   }) {
     return MyCalendarDataState(
@@ -81,6 +93,10 @@ class MyCalendarDataState extends Equatable {
       rangeStartDate: rangeStartDate ?? this.rangeStartDate,
       rangeEndDate: rangeEndDate ?? this.rangeEndDate,
       calendarActivityType: calendarActivityType ?? null,
+      ptpCount: ptpCount ?? 0,
+      cycleDueCount: cycleDueCount ?? 0,
+      followUpCount: followUpCount ?? 0,
+      allCount: allCount ?? 0,
     );
   }
 
@@ -101,5 +117,9 @@ class MyCalendarDataState extends Equatable {
         rangeStartDate,
         rangeEndDate,
         calendarActivityType,
+        allCount,
+        ptpCount,
+        cycleDueCount,
+        followUpCount,
       ];
 }

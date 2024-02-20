@@ -74,6 +74,14 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
     if (result is Success<List<ActivitiesCalendarEntity>>) {
       if (result.data.isNotEmpty) {
         emit(state.copyWith(
+            allCount:
+                result.data.fold(0, (sum, element) => sum! + element.total),
+            followUpCount: result.data
+                .fold(0, (sum, element) => sum! + element.followupCount),
+            cycleDueCount: result.data
+                .fold(0, (sum, element) => sum! + element.cycleCount),
+            ptpCount:
+                result.data.fold(0, (sum, element) => sum! + element.ptpCount),
             allAllocatedAccounts: [],
             followUpAllocatedAccounts: [],
             cycleDueAllocatedAccounts: [],

@@ -15,9 +15,11 @@ import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/components/allocated_account_list_widget.dart";
+import "../../../my_calendar_widget_keys.dart";
 import "../../bloc/my_calendar_bloc.dart";
 import "../my_calendar_screen_actions.dart";
-import "activity_calendar_card_widget.dart";
+import "day_wise_summary_card_widget.dart";
+import "day_wise_summary_header_widget.dart";
 import "nudge_activity_widget.dart";
 
 class CalendarAccountsListWidget extends StatefulWidget {
@@ -50,7 +52,7 @@ class _CalendarAccountsListWidgetState extends State<CalendarAccountsListWidget>
     super.initState();
   }
 
-  Future<bool> getNetWorkStatus() async{
+  Future<bool> getNetWorkStatus() async {
     return CommonUtils.getNetworkStatus();
   }
 
@@ -117,8 +119,10 @@ class _CalendarAccountsListWidgetState extends State<CalendarAccountsListWidget>
           listener: (context, state) {
             if (state.myCalendarScreenStatus ==
                 MyCalendarScreenStatus.allocatedAccountsFailure) {
-              context.showSnackBarView(state.errorMessage ??
-                  context.collectionCommonLocalization.failureText);
+              context.showSnackBarView(
+                  state.errorMessage ??
+                      context.collectionCommonLocalization.failureText,
+                  key: MyCalendarWidgetKeys.failureSnakbar);
             }
           },
           builder: (context, state) {
@@ -181,7 +185,9 @@ class _CalendarAccountsListWidgetState extends State<CalendarAccountsListWidget>
                         if (state.myCalendarScreenStatus ==
                             MyCalendarScreenStatus
                                 .allocatedAccountsNotFound) ...[
-                          Expanded(child: NoDataFoundWidget())
+                          Expanded(
+                              key: MyCalendarWidgetKeys.noDataFound,
+                              child: NoDataFoundWidget())
                         ],
                         if (state.myCalendarScreenStatus ==
                             MyCalendarScreenStatus
@@ -189,6 +195,7 @@ class _CalendarAccountsListWidgetState extends State<CalendarAccountsListWidget>
                           if (state.toggleCalendarFormat ==
                               CalendarFormat.month) ...[
                             Expanded(
+                              key: MyCalendarWidgetKeys.calendarWeekViewListing,
                               child: Padding(
                                 padding: EdgeInsets.only(
                                     bottom: state.calendarNudgeType !=
@@ -198,11 +205,18 @@ class _CalendarAccountsListWidgetState extends State<CalendarAccountsListWidget>
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
+                                    DayWiseSummaryHeaderWidget(
+                                      ptpCount: state.ptpCount.toString(),
+                                      cycleDueCount:
+                                          state.cycleDueCount.toString(),
+                                      followUpCount:
+                                          state.followUpCount.toString(),
+                                      totalCount: state.allCount.toString(),
+                                    ),
                                     Padding(
                                         padding: EdgeInsets.only(
                                           left: Constants.kSize20,
                                           right: Constants.kSize20,
-                                          top: Constants.kSize10,
                                           bottom: Constants.kSize10,
                                         ),
                                         child: Text(
@@ -218,7 +232,7 @@ class _CalendarAccountsListWidgetState extends State<CalendarAccountsListWidget>
                                           bottom: Constants.kSize24),
                                       itemBuilder:
                                           (BuildContext context, int index) {
-                                        return ActivityCalendarCardWidget(
+                                        return DayWiseSummaryCardWidget(
                                           index: index,
                                           onTapCard: (activitiesCalendarEntity,
                                               index, activityType) {
@@ -248,6 +262,7 @@ class _CalendarAccountsListWidgetState extends State<CalendarAccountsListWidget>
                           if (state.toggleCalendarFormat ==
                               CalendarFormat.week) ...[
                             Expanded(
+                              key: MyCalendarWidgetKeys.calendarDayViewListing,
                               child: TabWidget(
                                 selectedIndex: state.calendarActivityType !=
                                         null

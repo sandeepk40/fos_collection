@@ -93,12 +93,13 @@ class _CalendarViewState extends State<CalendarView> {
                 listener: (context, state) {},
                 builder: (context, state) {
                   return ToggleButtonCalendarWidget(
+                    key: MyCalendarWidgetKeys.toggleButton,
                     selectedToggle:
                         state.toggleCalendarFormat == CalendarFormat.week
                             ? [true, false]
                             : [false, true],
                     onToggleSelectioncallback: (value) async {
-                      if(await CommonUtils.getNetworkStatus()) {
+                      if (await CommonUtils.getNetworkStatus()) {
                         if (context != null && context.mounted) {
                           widget.calendarScreenActions?.onChangeCalendarFormat(
                               context: context,
@@ -191,6 +192,7 @@ class _CalendarViewState extends State<CalendarView> {
                           Padding(
                             padding: const EdgeInsets.all(Constants.kSize20),
                             child: CalendarWidget(
+                              key: MyCalendarWidgetKeys.calendarView,
                               selectedDate: state.selectedDate,
                               rangeStartDate: state.rangeStartDate,
                               rangeEndDate: state.rangeEndDate,
@@ -217,6 +219,7 @@ class _CalendarViewState extends State<CalendarView> {
                           ),
                           Expanded(
                             child: CalendarAccountsListWidget(
+                              key: MyCalendarWidgetKeys.calendarListingView,
                               myCalendarScreenActions:
                                   widget.calendarScreenActions,
                               calendarFormat: state.currentCalendarFormat,

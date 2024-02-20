@@ -33,7 +33,6 @@ class DateTimeHelper {
     return daysUntilSaturday;
   }
 
-
   static DateTime getSelectedCalendarDateFromString(String? dateString) {
     if (dateString == null) {
       return DateTime.now();
@@ -60,7 +59,7 @@ class DateTimeHelper {
   }
 
   static String getSelectedDateCalendar(DateTime datetime) {
-    return DateFormat('dd MMM').format(datetime);
+    return DateFormat(DateFormater.mmmyyyy).format(datetime);
   }
 
   static String changeDateFormatCalendarDate(DateTime datetime) {

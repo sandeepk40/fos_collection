@@ -1,0 +1,155 @@
+import "package:dls/assets/constants.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_colors.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
+import "package:dls/fonts/app_fonts.dart";
+import "package:flutter/material.dart";
+import "package:realm/realm.dart";
+
+import "../../../../../core/extensions/collection_localization_extension.dart";
+
+class DayWiseSummaryHeaderWidget extends StatelessWidget {
+  String ptpCount;
+  String cycleDueCount;
+  String followUpCount;
+  String totalCount;
+
+  DayWiseSummaryHeaderWidget(
+      {Key? key,
+      required this.ptpCount,
+      required this.cycleDueCount,
+      required this.totalCount,
+      required this.followUpCount})
+      : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(
+          left: Constants.kSize20,
+          right: Constants.kSize20,
+          top: Constants.kSize10,
+          bottom: Constants.kSize20),
+      child: Container(
+        decoration: ShapeDecoration(
+          color: context.getColor(AppColor.primary_white),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(
+              Constants.kSize4,
+            ),
+          ),
+          shadows: [
+            BoxShadow(
+              color: context.getColor(AppColor.primary_light_grey1),
+              blurRadius: Constants.kSize6,
+            )
+          ],
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(Constants.kSize14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "${context.collectionCommonLocalization.total} ($totalCount)",
+                style: AppFonts.georamaSemiBold14,
+              ),
+              Padding(
+                padding: const EdgeInsets.only(
+                    top: Constants.kSize12, bottom: Constants.kSize20),
+                child: Divider(
+                  color: context.getColor(AppColor.primary_light_grey1),
+                  thickness: Constants.kSize1,
+                  height: Constants.kSize1,
+                ),
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(left: Constants.kSize8),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          ptpCount,
+                          style: AppFonts.georamaSemiBold20,
+                        ),
+                        SizedBox(height: Constants.kSize4),
+                        Text(
+                          context.collectionCommonLocalization.ptp,
+                          style: AppFonts.georamaRegular14,
+                        ),
+                      ],
+                    ),
+                  ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        cycleDueCount,
+                        style: AppFonts.georamaSemiBold20,
+                      ),
+                      SizedBox(height: Constants.kSize4),
+                      Text(
+                        context.collectionCommonLocalization.cycleDue,
+                        style: AppFonts.georamaRegular14,
+                      ),
+                    ],
+                  ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        followUpCount,
+                        style: AppFonts.georamaSemiBold20,
+                      ),
+                      SizedBox(height: Constants.kSize4),
+                      Text(
+                        context.collectionCommonLocalization.followUp,
+                        style: AppFonts.georamaRegular14,
+                      ),
+                    ],
+                  ),
+                ],
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class KeyValueHeader extends StatelessWidget {
+  String headerKey;
+  String headerValue;
+  bool? isAlignStart;
+
+  KeyValueHeader(
+      {Key? key,
+      required this.headerKey,
+      required this.headerValue,
+      this.isAlignStart = true})
+      : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: isAlignStart == true
+          ? CrossAxisAlignment.start
+          : CrossAxisAlignment.center,
+      children: [
+        Text(
+          headerValue,
+          style: AppFonts.georamaSemiBold20,
+        ),
+        SizedBox(height: Constants.kSize4),
+        Text(
+          headerKey,
+          style: AppFonts.georamaRegular14,
+        ),
+      ],
+    );
+  }
+}

@@ -4,6 +4,7 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import 'package:flutter/material.dart';
 import 'package:dls/colors/app_colors.dart';
 import 'package:dls/fonts/app_fonts.dart';
+import "package:realm/realm.dart";
 
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
@@ -11,12 +12,12 @@ import "../../../../../core/utils/date_time_helper.dart";
 import "../../../domain/entities/activities_calendar_entity.dart";
 import "nudge_activity_widget.dart";
 
-class ActivityCalendarCardWidget extends StatelessWidget {
+class DayWiseSummaryCardWidget extends StatelessWidget {
   ActivitiesCalendarEntity activitiesCalendarEntity;
   int index;
   Function(ActivitiesCalendarEntity, int, CalendarActivityType)? onTapCard;
 
-  ActivityCalendarCardWidget(
+  DayWiseSummaryCardWidget(
       {super.key,
       required this.activitiesCalendarEntity,
       this.onTapCard,
@@ -58,8 +59,8 @@ class ActivityCalendarCardWidget extends StatelessWidget {
             ),
           ),
         ),
-        Card(
-          margin: EdgeInsets.only(
+        Padding(
+          padding: EdgeInsets.only(
               left: Constants.kSize20,
               right: Constants.kSize20,
               top: Constants.kSize10,
@@ -67,94 +68,104 @@ class ActivityCalendarCardWidget extends StatelessWidget {
                       CalendarNudgeType.none
                   ? Constants.kSize10
                   : 0),
-          // Define the shape of the card
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(Constants.kSize4),
-          ),
-          clipBehavior: Clip.antiAliasWithSaveLayer,
           child: Container(
-            height: Constants.kSize80,
-            decoration: BoxDecoration(
-              color: context.getColor(AppColor.primary_background_white),
-              border: Border(
-                left: BorderSide(
-                  color: AppColors.secondaryBlue,
-                  width: Constants
-                      .kSize5, // Adjust the width of the blue line as needed
+            decoration: ShapeDecoration(
+              color: context.getColor(AppColor.primary_white),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(
+                  Constants.kSize4,
                 ),
               ),
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        DateTimeHelper.getDayFromDate(
-                            activitiesCalendarEntity.date),
-                        style: AppFonts.georamaSemiBold16,
-                      ),
-                      Text(
-                        DateTimeHelper.getMonthFromDate(
-                            activitiesCalendarEntity.date),
-                        style: AppFonts.georamaSemiBold10.copyWith(
-                            color:
-                                context.getColor(AppColor.primary_dark_grey)),
-                      ),
-                    ],
-                  ),
-                ),
-                Expanded(
-                  child: InkWell(
-                    onTap: () {
-                      onTapCard?.call(activitiesCalendarEntity, index,
-                          CalendarActivityType.followUp);
-                    },
-                    child: DayCircularItem(
-                        label: context.collectionCommonLocalization.ptp,
-                        value: activitiesCalendarEntity.ptpCount.toString(),
-                        isSelected: false),
-                  ),
-                ),
-                Expanded(
-                  child: InkWell(
-                    onTap: () {
-                      onTapCard?.call(activitiesCalendarEntity, index,
-                          CalendarActivityType.cycleDue);
-                    },
-                    child: DayCircularItem(
-                        label: context.collectionCommonLocalization.cycleDue,
-                        value: activitiesCalendarEntity.cycleCount.toString(),
-                        isSelected: false),
-                  ),
-                ),
-                Expanded(
-                  child: InkWell(
-                    onTap: () {
-                      onTapCard?.call(activitiesCalendarEntity, index,
-                          CalendarActivityType.followUp);
-                    },
-                    child: DayCircularItem(
-                        label: context.collectionCommonLocalization.followUp,
-                        value:
-                            activitiesCalendarEntity.followupCount.toString(),
-                        isSelected: false),
-                  ),
-                ),
-                Expanded(
-                  child: InkWell(
-                    onTap: () {
-                      onTapCard?.call(activitiesCalendarEntity, index,
-                          CalendarActivityType.all);
-                    },
-                    child: DayCircularItem(
-                        label: context.collectionCommonLocalization.total,
-                        value: activitiesCalendarEntity.total.toString(),
-                        isSelected: false),
-                  ),
-                ),
+              shadows: [
+                BoxShadow(
+                  color: context.getColor(AppColor.primary_light_grey1),
+                  blurRadius: Constants.kSize6,
+                )
               ],
+            ),
+            child: Container(
+              height: Constants.kSize80,
+              decoration: BoxDecoration(
+                border: Border(
+                  left: BorderSide(
+                    color: AppColors.secondaryBlue,
+                    width: Constants
+                        .kSize5, // Adjust the width of the blue line as needed
+                  ),
+                ),
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          DateTimeHelper.getDayFromDate(
+                              activitiesCalendarEntity.date),
+                          style: AppFonts.georamaSemiBold16,
+                        ),
+                        Text(
+                          DateTimeHelper.getMonthFromDate(
+                              activitiesCalendarEntity.date),
+                          style: AppFonts.georamaSemiBold10.copyWith(
+                              color:
+                                  context.getColor(AppColor.primary_dark_grey)),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Expanded(
+                    child: InkWell(
+                      onTap: () {
+                        onTapCard?.call(activitiesCalendarEntity, index,
+                            CalendarActivityType.followUp);
+                      },
+                      child: DayCircularItem(
+                          label: context.collectionCommonLocalization.ptp,
+                          value: activitiesCalendarEntity.ptpCount.toString(),
+                          isSelected: false),
+                    ),
+                  ),
+                  Expanded(
+                    child: InkWell(
+                      onTap: () {
+                        onTapCard?.call(activitiesCalendarEntity, index,
+                            CalendarActivityType.cycleDue);
+                      },
+                      child: DayCircularItem(
+                          label: context.collectionCommonLocalization.cycleDue,
+                          value: activitiesCalendarEntity.cycleCount.toString(),
+                          isSelected: false),
+                    ),
+                  ),
+                  Expanded(
+                    child: InkWell(
+                      onTap: () {
+                        onTapCard?.call(activitiesCalendarEntity, index,
+                            CalendarActivityType.followUp);
+                      },
+                      child: DayCircularItem(
+                          label: context.collectionCommonLocalization.followUp,
+                          value:
+                              activitiesCalendarEntity.followupCount.toString(),
+                          isSelected: false),
+                    ),
+                  ),
+                  Expanded(
+                    child: InkWell(
+                      onTap: () {
+                        onTapCard?.call(activitiesCalendarEntity, index,
+                            CalendarActivityType.all);
+                      },
+                      child: DayCircularItem(
+                          label: context.collectionCommonLocalization.total,
+                          value: activitiesCalendarEntity.total.toString(),
+                          isSelected: false),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         )
@@ -187,8 +198,8 @@ class DayCircularItem extends StatelessWidget {
               color: isSelected
                   ? context.getColor(AppColor.primary_dark_grey)
                   : context.getColor(AppColor.primary_white),
-              border:
-                  Border.all(color: context.getColor(AppColor.primary_grey))),
+              border: Border.all(
+                  color: context.getColor(AppColor.primary_light_grey1))),
           child: Center(
               child: Text(value,
                   style: AppFonts.georamaRegular12.copyWith(

@@ -166,13 +166,15 @@ class AccountDetailsBloc
 
   void _handleAccountDetailsSuccess(
       Emitter<AccountDetailsDataState> emit, AccountDetailsEntity accEntity) {
+    //TODO: need to remove isMVPBuild changes these changes are for MVP (UDBTEY-8738)
+    bool isMVPBuild = true;
     var accountDetailsEntity = accEntity;
     contactNumberListEntity =
         accEntity.borrowerDetailsEntity?.contactNumbers ?? [];
     var customerDetailsEntity = accountDetailsEntity.customerDetailsEntity;
     customerDetailsEntity = customerDetailsEntity?.copyWith(
         contactActionItemModelList: customerDetailsEntity.getContactActionItems(
-            isOffline: accountDetailsEntity.isOffline ?? false));
+            isOffline: isMVPBuild || (accountDetailsEntity.isOffline ?? false)));
     accountDetailsEntity = accountDetailsEntity.copyWith(
         customerDetailsEntity: customerDetailsEntity,
         accordionsEntity: accountDetailsEntity.getAccordions(),

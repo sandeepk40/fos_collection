@@ -16,23 +16,6 @@ import "../collection_enums.dart";
 import "package:intl/intl.dart";
 
 class CommonUtils {
-  static RiskType getRiskType(String riskRating) {
-    switch (riskRating.toLowerCase()) {
-      case AllocatedAccountsConstants.kVeryLowRisk:
-        return RiskType.veryLowRisk;
-      case AllocatedAccountsConstants.kLowRisk:
-        return RiskType.lowRisk;
-      case AllocatedAccountsConstants.kMediumRisk:
-        return RiskType.mediumRisk;
-      case AllocatedAccountsConstants.kHighRisk:
-        return RiskType.highRisk;
-      case AllocatedAccountsConstants.kVeryHighRisk:
-        return RiskType.veryHighRisk;
-      default:
-        return RiskType.none;
-    }
-  }
-
   static ViewPayInSlipType getViewPayInSlipType(String type) {
     switch (type) {
       case kAll:

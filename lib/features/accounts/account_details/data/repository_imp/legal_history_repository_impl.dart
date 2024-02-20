@@ -38,7 +38,8 @@ class LegalHistoryRepositoryImpl extends LegalHistoryRepository {
               responseModel.data?.result != null) {
             return Result.success(responseModel.data!.result!);
           } else {
-            return Result.failure(ErrorResponse(kFail, []));
+            return Result.failure(
+                ErrorResponse(kFail, [kDocumentNotAvailableMsg]));
           }
         case APIStatus.failure:
           return Result.failure(responseModel.errorResponse);

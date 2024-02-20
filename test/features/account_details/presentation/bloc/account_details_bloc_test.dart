@@ -21,6 +21,7 @@ import "package:fos_collection/features/accounts/account_details/domain/reposito
 import "package:fos_collection/features/accounts/account_details/domain/repositories/resend_receipt_repository.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/bloc/account_details_bloc.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/allocated_accounts_constants.dart";
+import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
 import "package:fos_collection/features/common/account/domain/entities/call_status_entity.dart";
 import "package:fos_collection/features/common/account/domain/repositories/call_status_repository.dart";
 import "package:fos_collection/features/common/account/domain/repositories/online_call_repository.dart";
@@ -489,7 +490,8 @@ void main() {
         "emits AccountDetailsDataState when ResendReceiptEvent is added"
         "with resend receipt success response", () async {
       accountDetailsBloc.hpaNumber = hpaNo;
-      accountDetailsBloc.customerEmail = "test@testmail.com";
+      String customerEmail = "test@testmail.com";
+      String clusterId = "123456";
       var paymentItemEntity = PaymentHistoryItemEntity(
           mobileNo: "9845634567",
           paymentMode: "Cash",
@@ -498,10 +500,15 @@ void main() {
           paymentDate: "2024-01-09");
       when(() => mockResendReceiptRepository.resendReceipt(
               hpaNumber: hpaNo,
-              receiptEmail: accountDetailsBloc.customerEmail,
-              clusterId: "1244565645",
+              receiptEmail: customerEmail,
+              clusterId: clusterId,
               paymentItemEntity: paymentItemEntity))
           .thenAnswer((_) => Future.value(Success(true)));
+      when(() =>
+              mockAllocatedAccountsRepository.fetchAccountForSelectedHPA(hpaNo))
+          .thenAnswer((_) => AllocatedAccountEntity(
+        clusterId: clusterId,customerEmail: customerEmail));
+
       accountDetailsBloc
           .add(ResendReceiptEvent(paymentHistoryItemEntity: paymentItemEntity));
       accountDetailsBloc.emit(accountDetailsBloc.state
@@ -524,7 +531,8 @@ void main() {
         "emits AccountDetailsDataState when ResendReceiptEvent is added"
         "with resend receipt ErrorResponse response", () async {
       accountDetailsBloc.hpaNumber = hpaNo;
-      accountDetailsBloc.customerEmail = "test@testmail.com";
+      String customerEmail = "test@testmail.com";
+      String clusterId = "123456";
       var paymentItemEntity = PaymentHistoryItemEntity(
           mobileNo: "9845634567",
           paymentMode: "Cash",
@@ -533,10 +541,14 @@ void main() {
           paymentDate: "2024-01-09");
       when(() => mockResendReceiptRepository.resendReceipt(
               hpaNumber: hpaNo,
-              receiptEmail: accountDetailsBloc.customerEmail,
-              clusterId:  "1244565645",
+              receiptEmail: customerEmail,
+              clusterId: clusterId,
               paymentItemEntity: paymentItemEntity))
           .thenAnswer((_) => Future.value(Fail(ErrorResponse("", []))));
+      when(() =>
+          mockAllocatedAccountsRepository.fetchAccountForSelectedHPA(hpaNo))
+          .thenAnswer((_) => AllocatedAccountEntity(
+          clusterId: clusterId,customerEmail: customerEmail));
       accountDetailsBloc
           .add(ResendReceiptEvent(paymentHistoryItemEntity: paymentItemEntity));
       accountDetailsBloc.emit(accountDetailsBloc.state

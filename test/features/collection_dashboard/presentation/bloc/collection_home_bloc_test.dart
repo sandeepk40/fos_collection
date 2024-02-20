@@ -1,8 +1,10 @@
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
 import "package:fos_collection/features/common/services/data/respository_impl/common_service_repository_impl.dart";
+import "package:fos_collection/features/data_sync/inbound/data/repository_impl/config_master_data_repository_impl.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
+import "package:fos_collection/features/data_sync/inbound/domain/repository/config_master_data_repository.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
 import "package:fos_collection/features/data_sync/outbound/domain/repository/Isolate_outbound_sync_manager.dart";
 import "package:fos_collection/features/notifications/domain/repositories/notifications_repository.dart";
@@ -29,6 +31,9 @@ class MockCommonServiceRepository extends Mock
 class MockIsolateOutboundSyncManager extends Mock
     implements IsolateOutboundSyncManager {}
 
+class MockConfigMasterDataRepository extends Mock
+    implements ConfigMasterDataRepositoryImpl {}
+
 void main() {
   late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
   late MockAllocatedAccountSyncManager mockAllocatedAccountSyncManager;
@@ -37,6 +42,8 @@ void main() {
   late MockNotificationsRepository mockNotificationsRepository;
   late MockCommonServiceRepository mockCommonServiceRepository;
   late MockIsolateOutboundSyncManager mockIsolateOutboundSyncManager;
+  late MockConfigMasterDataRepository mockConfigMasterDataRepository;
+
 
   setUp(() {
     mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
@@ -45,6 +52,7 @@ void main() {
     mockCommonServiceRepository = MockCommonServiceRepository();
     mockPTPMOMMasterDataRepository = MockPTPMOMMasterDataRepository();
     mockIsolateOutboundSyncManager = MockIsolateOutboundSyncManager();
+    mockConfigMasterDataRepository = MockConfigMasterDataRepository();
     bloc = CollectionDashboardBloc(
       connectivityInfo: mockNetworkConnectivityInfo,
       accountSyncManager: mockAllocatedAccountSyncManager,
@@ -52,6 +60,7 @@ void main() {
       notificationsRepository: mockNotificationsRepository,
       commonServiceRepository: mockCommonServiceRepository,
       isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
+      configMasterDataRepository: mockConfigMasterDataRepository
     );
   });
 
@@ -79,6 +88,8 @@ void main() {
     when(() => mockPTPMOMMasterDataRepository.fetchPtpMomConfigurationsData())
         .thenAnswer((_) =>
             Future.value(Result.success(PTPMOMConfigCollectionsDataEntity())));
+    when(() => mockConfigMasterDataRepository.fetchMasterConfigData())
+        .thenAnswer((_) => Future.value(true));
     when(() => mockPTPMOMMasterDataRepository.getReceiptNumbers())
         .thenAnswer((_) => Future.value(Result.success("")));
     when(() => mockNotificationsRepository.fetchStoredUserNotification())
@@ -99,6 +110,8 @@ void main() {
         () => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData());
     await untilCalled(
         () => mockPTPMOMMasterDataRepository.fetchPtpMomConfigurationsData());
+    await untilCalled(
+            () => mockConfigMasterDataRepository.fetchMasterConfigData());
     await untilCalled(() => mockPTPMOMMasterDataRepository.getReceiptNumbers());
     await untilCalled(
         () => mockNotificationsRepository.fetchStoredUserNotification());
@@ -108,6 +121,8 @@ void main() {
     verify(() => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData());
     verify(
         () => mockPTPMOMMasterDataRepository.fetchPtpMomConfigurationsData());
+    verify(
+            () => mockConfigMasterDataRepository.fetchMasterConfigData());
   });
 
   test("bloc should emit outboundSyncStarted when invoke onSyncStarted",

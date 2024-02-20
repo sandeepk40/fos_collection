@@ -155,7 +155,9 @@ class AccountDetailsBloc
       Emitter<AccountDetailsDataState> emit) async {
     contactNumberListEntity = event.listContactNumbers ?? [];
     customerEmail = event.customerEmail ?? "";
-    legalInitiated = event.legalInitiated ?? false;
+    AllocatedAccountEntity? allocatedAccountEntity = allocatedAccountsRepository
+        .fetchAccountForSelectedHPA(event.accountDetailsRequestModel.hpaNumber);
+    legalInitiated = allocatedAccountEntity?.legalInitiated ?? false;
     emit(state.copyWith(
       status: AccountDetailStatus.loading,
     ));
@@ -521,18 +523,25 @@ class AccountDetailsBloc
     if (result is Success<dynamic> &&
         result.data is legalHistoryRes.LegalHistoryResult) {
       List<Uint8List> legalHistoryDocs = [];
+      List<Uint8List> legalHistoryPDFDocs = [];
       legalHistoryRes.LegalHistoryResult legalHistory =
           result.data as legalHistoryRes.LegalHistoryResult;
       if ((legalHistory.result?.length ?? 0) > 0) {
         legalHistory.result?.forEach((legalFile) {
           if (legalFile.fileData != null && legalFile.fileData!.isNotEmpty) {
-            legalHistoryDocs.add(
-                CommonUtils.uint8ListFromBase64String(legalFile.fileData!));
+            if(legalFile.fileName?.contains(".pdf") ?? false){
+              legalHistoryPDFDocs.add(
+                  CommonUtils.uint8ListFromBase64String(legalFile.fileData!));
+            }else{
+              legalHistoryDocs.add(
+                  CommonUtils.uint8ListFromBase64String(legalFile.fileData!));
+            }
           }
         });
         emit(state.copyWith(
             status: AccountDetailStatus.legalHistorySuccess,
             legalHistoryDocs: legalHistoryDocs,
+            legalHistoryPDFDocs: legalHistoryPDFDocs,
             docSubType: event.docSubTypes.subType));
       } else {
         emit(state.copyWith(status: AccountDetailStatus.legalHistoryFailure));

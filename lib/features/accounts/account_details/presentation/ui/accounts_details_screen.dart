@@ -15,6 +15,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_blue_plus/flutter_blue_plus.dart";
 import "package:fos_mobile_plugin/flutter_bluetooth_vt97_printer_plugin.dart";
 import "package:localization/localization.dart";
+import "package:path_provider/path_provider.dart";
 import "package:url_launcher/url_launcher.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/components/contact_list_bottom_sheet.dart";
@@ -48,16 +49,15 @@ class AccountDetailsScreen extends StatelessWidget {
   final List<AddressEntity> contactAddresses;
   final String? userName;
   final String customerEmail;
-  final bool legalInitiated;
 
-  const AccountDetailsScreen(
-      {super.key,
-      required this.hpaNumber,
-      required this.contactNumbers,
-      this.userName,
-      required this.customerEmail,
-      required this.contactAddresses,
-      required this.legalInitiated});
+  const AccountDetailsScreen({
+    super.key,
+    required this.hpaNumber,
+    required this.contactNumbers,
+    this.userName,
+    required this.customerEmail,
+    required this.contactAddresses,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -72,7 +72,6 @@ class AccountDetailsScreen extends StatelessWidget {
         userName: userName,
         customerEmail: customerEmail,
         contactAddresses: contactAddresses,
-        legalInitiated: legalInitiated,
       ),
     );
   }
@@ -84,12 +83,11 @@ class AccountDetailsView extends StatefulWidget {
   final List<AddressEntity> contactAddresses;
   final String? userName;
   final String customerEmail;
-  final bool legalInitiated;
+
   const AccountDetailsView(
       {Key? key,
       required this.hpaNumber,
       required this.listContactNumber,
-      required this.legalInitiated,
       this.userName,
       required this.customerEmail,
       required this.contactAddresses})
@@ -151,6 +149,19 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
           }
         });
       });
+    deleteLegalDocsFromCache();
+  }
+
+  Future<void> deleteLegalDocsFromCache() async {
+    try {
+      final dir = await getTemporaryDirectory();
+      final docsDir = Directory("${dir.path}/$kAccountDetailsDocFolder");
+      if (docsDir.existsSync()) {
+        await docsDir.delete(recursive: true);
+      }
+    } catch (e) {
+      debugPrint(e.toString());
+    }
   }
 
 // This function is triggered when the user presses the back-to-top button
@@ -359,6 +370,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                             ?.push(MaterialPageRoute(builder: (context) {
                           return ViewLegalHistoryScreen(
                             fileDataList: state.legalHistoryDocs,
+                            pdfFileDataList: state.legalHistoryPDFDocs,
                             legalHistoryTitle: state.docSubType ??
                                 context.allocatedAccountLocalization
                                     .legalHistoryLabelText,
@@ -425,17 +437,15 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                   child:
                       BlocBuilder<AccountDetailsBloc, AccountDetailsDataState>(
                     buildWhen: (preState, currentState) {
-                      return !(currentState.status != null &&
-                          (currentState.status ==
-                                  AccountDetailStatus.resendReceiptLoading ||
-                              currentState.status ==
-                                  AccountDetailStatus.resendReceiptSuccess ||
-                              currentState.status ==
-                                  AccountDetailStatus.resendReceiptFailure ||
-                              currentState.status ==
-                                  AccountDetailStatus.printReceiptLoading ||
-                              currentState.status ==
-                                  AccountDetailStatus.printReceiptSuccess));
+                    return (currentState.status != null &&
+                        (currentState.status ==
+                                AccountDetailStatus.accountDetailsSuccess ||
+                            currentState.status ==
+                                AccountDetailStatus.loading ||
+                            currentState.status ==
+                                AccountDetailStatus.initial ||
+                            currentState.status ==
+                                AccountDetailStatus.accountDetailsFailure));
                     },
                     builder: (BuildContext context, state) {
                       if (state.status == AccountDetailStatus.loading ||
@@ -774,7 +784,6 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
           context.read<AccountDetailsBloc>().add(GetAccountDetailsEvent(
               listContactNumbers: widget.listContactNumber,
               customerEmail: widget.customerEmail,
-              legalInitiated: widget.legalInitiated,
               accountDetailsRequestModel:
                   AccountDetailsRequestModel(hpaNumber: hpaNumber ?? "")));
         });

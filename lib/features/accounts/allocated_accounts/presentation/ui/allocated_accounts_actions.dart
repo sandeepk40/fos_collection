@@ -33,7 +33,6 @@ class AllocatedAccountsActions {
         settings: RouteSettings(name: AppRouteNames.accountDetails),
         builder: (context) {
           return AccountDetailsScreen(
-            legalInitiated: legalInitiated ?? false,
             hpaNumber: loanAccountNumber,
             contactNumbers: contactNumberList ?? [],
             userName: userName,

@@ -27,10 +27,10 @@ class LegalHistoryResponseModel {
 
 @JsonSerializable()
 class LegalHistoryData {
-  @JsonKey(name: "errorCode", defaultValue: "")
+  @JsonKey(name: "error_code", defaultValue: "")
   String? errorCode;
 
-  @JsonKey(name: "errorMsg", defaultValue: "")
+  @JsonKey(name: "error_msg", defaultValue: "")
   String? errorMsg;
 
   @JsonKey(name: "result")
@@ -96,13 +96,13 @@ class LegalHistoryResult {
 
 @JsonSerializable()
 class Result {
-  @JsonKey(name: "containerKey", defaultValue: "")
+  @JsonKey(name: "container_key", defaultValue: "")
   String? containerKey;
 
-  @JsonKey(name: "fileName", defaultValue: "")
+  @JsonKey(name: "file_name", defaultValue: "")
   String? fileName;
 
-  @JsonKey(name: "fileData", defaultValue: "")
+  @JsonKey(name: "file_data", defaultValue: "")
   String? fileData;
 
   @JsonKey(name: "metatags")
@@ -117,19 +117,19 @@ class Result {
 
 @JsonSerializable()
 class MetaTags {
-  @JsonKey(name: "fileData", defaultValue: "")
+  @JsonKey(name: "abs_doc_id", defaultValue: "")
   String? absDocId;
 
   @JsonKey(name: "active", defaultValue: "")
   String? active;
 
-  @JsonKey(name: "docCntrlNo", defaultValue: "")
+  @JsonKey(name: "doc_cntrl_no", defaultValue: "")
   String? docCntrlNo;
 
-  @JsonKey(name: "docSubType", defaultValue: "")
+  @JsonKey(name: "doc_sub_type", defaultValue: "")
   String? docSubType;
 
-  @JsonKey(name: "docType", defaultValue: "")
+  @JsonKey(name: "doc_type", defaultValue: "")
   String? docType;
 
   @JsonKey(name: "process", defaultValue: "")

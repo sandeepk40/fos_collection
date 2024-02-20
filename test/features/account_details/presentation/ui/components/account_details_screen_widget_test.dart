@@ -137,7 +137,6 @@ void main() async {
         ],
         child: AccountDetailsView(
           contactAddresses: [],
-          legalInitiated: false,
           hpaNumber: hpaNumber,
           listContactNumber: [],
           customerEmail: "",
@@ -180,7 +179,6 @@ void main() async {
         ],
         child: AccountDetailsView(
             contactAddresses: [],
-            legalInitiated: false,
             hpaNumber: hpaNumber,
             listContactNumber: [],
             customerEmail: ""),
@@ -222,7 +220,6 @@ void main() async {
         ],
         child: AccountDetailsView(
             contactAddresses: [],
-            legalInitiated: false,
             hpaNumber: hpaNumber,
             listContactNumber: [],
             customerEmail: ""),
@@ -263,7 +260,6 @@ void main() async {
         ],
         child: AccountDetailsView(
             contactAddresses: [],
-            legalInitiated: false,
             hpaNumber: hpaNumber,
             listContactNumber: [],
             customerEmail: ""),
@@ -304,13 +300,11 @@ void main() async {
             ),
         ),
         BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
-      ],
-      child: AccountDetailsView(
-        contactAddresses: [],
-        legalInitiated: false,
-        hpaNumber: hpaNumber,
-        listContactNumber: [],
-        customerEmail: "",
+      ],child: AccountDetailsView(
+            contactAddresses: [],
+            hpaNumber: hpaNumber,
+            listContactNumber: [],
+            customerEmail: "",
       ),
     ));
     await tester.pumpWidget(widget);
@@ -343,7 +337,6 @@ void main() async {
                   AccountDetailsRequestModel(hpaNumber: ""))),
         child: AccountDetailsView(
             contactAddresses: [],
-            legalInitiated: false,
             hpaNumber: hpaNumber,
             listContactNumber: [],
             customerEmail: ""),
@@ -378,7 +371,6 @@ void main() async {
                   AccountDetailsRequestModel(hpaNumber: ""))),
         child: AccountDetailsView(
             contactAddresses: [],
-            legalInitiated: false,
             hpaNumber: hpaNumber,
             listContactNumber: [],
             customerEmail: ""),

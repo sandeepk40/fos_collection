@@ -31,8 +31,8 @@ Map<String, dynamic> _$LegalHistoryResponseModelToJson(
 
 LegalHistoryData _$LegalHistoryDataFromJson(Map<String, dynamic> json) =>
     LegalHistoryData(
-      errorCode: json['errorCode'] as String? ?? '',
-      errorMsg: json['errorMsg'] as String? ?? '',
+      errorCode: json['error_code'] as String? ?? '',
+      errorMsg: json['error_msg'] as String? ?? '',
       result: json['result'] == null
           ? null
           : LegalHistoryResult.fromJson(json['result'] as Map<String, dynamic>),
@@ -40,8 +40,8 @@ LegalHistoryData _$LegalHistoryDataFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$LegalHistoryDataToJson(LegalHistoryData instance) =>
     <String, dynamic>{
-      'errorCode': instance.errorCode,
-      'errorMsg': instance.errorMsg,
+      'error_code': instance.errorCode,
+      'error_msg': instance.errorMsg,
       'result': instance.result,
     };
 
@@ -77,38 +77,38 @@ Map<String, dynamic> _$LegalHistoryResultToJson(LegalHistoryResult instance) =>
     };
 
 Result _$ResultFromJson(Map<String, dynamic> json) => Result(
-      containerKey: json['containerKey'] as String? ?? '',
-      fileName: json['fileName'] as String? ?? '',
-      fileData: json['fileData'] as String? ?? '',
+      containerKey: json['container_key'] as String? ?? '',
+      fileName: json['file_name'] as String? ?? '',
+      fileData: json['file_data'] as String? ?? '',
       metaTags: json['metatags'] == null
           ? null
           : MetaTags.fromJson(json['metatags'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$ResultToJson(Result instance) => <String, dynamic>{
-      'containerKey': instance.containerKey,
-      'fileName': instance.fileName,
-      'fileData': instance.fileData,
+      'container_key': instance.containerKey,
+      'file_name': instance.fileName,
+      'file_data': instance.fileData,
       'metatags': instance.metaTags,
     };
 
 MetaTags _$MetaTagsFromJson(Map<String, dynamic> json) => MetaTags(
-      absDocId: json['fileData'] as String? ?? '',
+      absDocId: json['abs_doc_id'] as String? ?? '',
       active: json['active'] as String? ?? '',
-      docCntrlNo: json['docCntrlNo'] as String? ?? '',
-      docSubType: json['docSubType'] as String? ?? '',
-      docType: json['docType'] as String? ?? '',
+      docCntrlNo: json['doc_cntrl_no'] as String? ?? '',
+      docSubType: json['doc_sub_type'] as String? ?? '',
+      docType: json['doc_type'] as String? ?? '',
       process: json['process'] as String? ?? '',
       product: json['product'] as String? ?? '',
       yyyymm: json['yyyymm'] as String? ?? '',
     );
 
 Map<String, dynamic> _$MetaTagsToJson(MetaTags instance) => <String, dynamic>{
-      'fileData': instance.absDocId,
+      'abs_doc_id': instance.absDocId,
       'active': instance.active,
-      'docCntrlNo': instance.docCntrlNo,
-      'docSubType': instance.docSubType,
-      'docType': instance.docType,
+      'doc_cntrl_no': instance.docCntrlNo,
+      'doc_sub_type': instance.docSubType,
+      'doc_type': instance.docType,
       'process': instance.process,
       'product': instance.product,
       'yyyymm': instance.yyyymm,

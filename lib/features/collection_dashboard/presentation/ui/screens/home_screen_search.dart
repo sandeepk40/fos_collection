@@ -194,7 +194,6 @@ class AccountsListSearchWidget extends StatelessWidget {
               } else {
                 Navigator.push(context, MaterialPageRoute(builder: (context) {
                   return AccountDetailsScreen(
-                    legalInitiated: listAccounts[index].legalInitiated ?? false,
                     hpaNumber: listAccounts[index].loanAccountNumber,
                     contactNumbers: listAccounts[index].contactNumberList ?? [],
                     userName: listAccounts[index].accountName,

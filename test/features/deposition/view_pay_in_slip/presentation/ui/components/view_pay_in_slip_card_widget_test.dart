@@ -15,7 +15,8 @@ void main() {
   );
 
   ViewPayInSlipCardWidget getViewPayInSlipCardWidget(
-    ViewPayInSlipType type, {
+    ViewPayInSlipType type,
+    List<PayInSlipBankDetailEntity> payInSlipBankDetailsEntity, {
     String placeOfDeposit = "",
     String branch = "",
     String reason = "",
@@ -30,7 +31,7 @@ void main() {
         pisCreationDate: "24 May 2023",
         pisUpdatedDate: "28 May 2023",
         placeOfDeposit: placeOfDeposit,
-        branch: branch,
+        listPayInSlipBankDetailEntity: payInSlipBankDetailsEntity,
         reason: reason,
       ),
     );
@@ -44,6 +45,7 @@ void main() {
           "View Pay In Slip In Crated Status",
           getViewPayInSlipCardWidget(
             ViewPayInSlipType.created,
+            [],
           ),
         )
         ..addScenario(
@@ -51,7 +53,13 @@ void main() {
           getViewPayInSlipCardWidget(
             ViewPayInSlipType.rejected,
             placeOfDeposit: "Bank",
-            branch: "HDFC - CA - 002323223",
+            [
+              PayInSlipBankDetailEntity(
+                branchName: "HDFC - CA - 002323223",
+                branchCode: "SAD",
+                tcCode: "12123",
+              ),
+            ],
             reason:
                 "Reason: Pay-in slip & bank acknowledgement slip amount mismatch",
           ),
@@ -61,7 +69,13 @@ void main() {
           getViewPayInSlipCardWidget(
             ViewPayInSlipType.pending,
             placeOfDeposit: "MFFSL",
-            branch: "THANE",
+            [
+              PayInSlipBankDetailEntity(
+                branchName: "THANE",
+                branchCode: "SAD",
+              ),
+            ],
+            branch: "",
           ),
         )
         ..addScenario(
@@ -69,7 +83,13 @@ void main() {
           getViewPayInSlipCardWidget(
             ViewPayInSlipType.completed,
             placeOfDeposit: "Bank",
-            branch: "HDFC - CA - 002323223",
+            [
+              PayInSlipBankDetailEntity(
+                branchName: "HDFC - CA - 002323223",
+                branchCode: "SAD",
+                tcCode: "12123",
+              ),
+            ],
           ),
         );
       await tester.pumpWidgetBuilder(builder.build(),

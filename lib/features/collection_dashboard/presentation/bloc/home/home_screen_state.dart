@@ -8,6 +8,7 @@ enum HomeScreenStatus {
   searchStarted,
   failure,
   urlRedirectFailure,
+  landingPageDataLoaded,
   none,
 }
 

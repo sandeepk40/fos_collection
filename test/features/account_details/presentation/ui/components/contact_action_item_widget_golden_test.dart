@@ -19,13 +19,15 @@ void main() {
       builder.addScenario(
           "Contact Action Item",
           SizedBox(
-            width: 60.0,
-            height: 60.0,
+            width: 80.0,
+            height: 80.0,
             child: ContactActionItemWidget(
-              iconData: FOSIcons.phone_icon,
+              hpaNumber: "",
+              listContactNumber: [],
+              iconData: FOSIcons.whatsapp_icon,
               onTap: (contactActionItemType) {},
-              label: "Call",
-              contactActionItemType: ContactActionItemType.call,
+              label: "Whatsapp",
+              contactActionItemType: ContactActionItemType.whatsApp,
             ),
           ));
 

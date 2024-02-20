@@ -8,6 +8,8 @@ import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:localization/localization.dart";
+import "../../../../../core/components/drodown_menu_widget.dart";
+import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
@@ -259,18 +261,21 @@ class _TransactionRowState extends State<_TransactionRow> {
         SizedBox(
           width: 1,
         ),
-      DropdownWidget(
-          dropdownItems: widget.list,
-          selectedItem: widget.transactionTypeEntity.name,
-          labelText:
-              context.dispositionAndDepositionLocalization.transactionTypeText,
-          jsonKey: "fc_denomination",
-          isMandatory: true,
-          isEditable:
-              (widget.subDispostion.contains(kDynamicQR) ? false : true) &&
-                  widget.isEditable,
-          onDropDownSelection: (value) {
-            if (value != null) {
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: Constants.kPadding20),
+        child: DropdownMenuWidget(
+            hintText: context
+                .dispositionAndDepositionLocalization.transactionTypeText,
+            isMandatory: true,
+            enable:
+                (widget.subDispostion.contains(kDynamicQR) ? false : true) &&
+                    widget.isEditable,
+            selectedItem: widget.transactionTypeEntity.name,
+            errorIcon: FOSIcons.error_icon,
+            errorText: kRequiredFieldMsg,
+            dropdownItems: widget.list,
+            width: CommonUtils.getDropDownWidth(context),
+            onSelected: (String value) {
               setState(() {
                 if (value == kInsurance) {
                   widget.transactionTypeEntity.insurance = kMls;
@@ -280,30 +285,37 @@ class _TransactionRowState extends State<_TransactionRow> {
                 widget.transactionTypeEntity.name = value;
                 amountController.text = _getAmount(value).round().toString();
               });
-            }
-          }),
+            }),
+      ),
       widget.transactionTypeEntity.name.contains(kInsurance) == true
-          ? DropdownWidget(
-              dropdownItems: widget.insurancelist,
-              selectedItem: widget.transactionTypeEntity.insurance != null &&
-                      widget.transactionTypeEntity.insurance!.isNotEmpty
-                  ? widget.transactionTypeEntity.insurance.toString()
-                  : widget.insurancelist[
-                      widget.transactionTypeEntity.insurance?.isNotEmpty == true
-                          ? widget.insurancelist.indexOf(
-                              widget.transactionTypeEntity.insurance ?? "")
-                          : 0],
-              labelText: kTypeOfInsurance,
-              jsonKey: "fc_denomination",
-              isEditable: true,
-              isMandatory: true,
-              onDropDownSelection: (value) {
-                if (value != null) {
-                  setState(() {
-                    widget.transactionTypeEntity.insurance = value;
-                  });
-                }
-              })
+          ? Padding(
+              padding: const EdgeInsets.only(
+                  left: Constants.kPadding20,
+                  right: Constants.kPadding20,
+                  top: Constants.kPadding10),
+              child: DropdownMenuWidget(
+                  hintText: kTypeOfInsurance,
+                  isMandatory: true,
+                  selectedItem: widget.transactionTypeEntity.insurance !=
+                              null &&
+                          widget.transactionTypeEntity.insurance!.isNotEmpty
+                      ? widget.transactionTypeEntity.insurance.toString()
+                      : widget.insurancelist[
+                          widget.transactionTypeEntity.insurance?.isNotEmpty ==
+                                  true
+                              ? widget.insurancelist.indexOf(
+                                  widget.transactionTypeEntity.insurance ?? "")
+                              : 0],
+                  errorIcon: FOSIcons.error_icon,
+                  errorText: kRequiredFieldMsg,
+                  dropdownItems: widget.insurancelist,
+                  width: CommonUtils.getDropDownWidth(context),
+                  onSelected: (String value) {
+                    setState(() {
+                      widget.transactionTypeEntity.insurance = value;
+                    });
+                  }),
+            )
           : SizedBox(
               height: 0,
             ),
@@ -333,7 +345,8 @@ class _TransactionRowState extends State<_TransactionRow> {
   double _getAmount(String transactionType) {
     switch (transactionType) {
       case kInstallmentAmount:
-        return CommonUtils.computeTotalOverDueAmount(widget.recordPtpEntity);
+        return widget.recordPtpEntity?.allocatedAccountEntity?.currentDemand ??
+            0;
       case kAIC:
         return widget.recordPtpEntity?.allocatedAccountEntity?.aic ?? 0;
       case kLegalCharges:

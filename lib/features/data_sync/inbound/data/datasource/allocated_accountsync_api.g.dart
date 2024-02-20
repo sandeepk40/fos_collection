@@ -19,16 +19,18 @@ class _AllocatedAccountSyncApi implements AllocatedAccountSyncApi {
   String? baseUrl;
 
   @override
-  Future<AllocatedAccountOfflineResp> fetchAllocatedAccountsForOffline(
+  Future<AllocatedAccountOfflineResp> fetchAllocatedAccountsForOffline({
     String? lastSyncDate,
     int? pageNumber,
     int? pageSize,
-  ) async {
+    bool? isOffline,
+  }) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'lastSynchDate': lastSyncDate,
       r'pageNumber': pageNumber,
       r'pageSize': pageSize,
+      r'isOffline': isOffline,
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};

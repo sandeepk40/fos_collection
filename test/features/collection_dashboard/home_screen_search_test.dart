@@ -9,7 +9,10 @@ import "package:fos_collection/features/accounts/allocated_accounts/presentation
 import "package:fos_collection/features/collection_dashboard/presentation/bloc/home/home_screen_bloc.dart";
 import "package:bloc_test/bloc_test.dart" as bloc_test;
 import "package:fos_collection/features/collection_dashboard/presentation/ui/screens/home_screen_search.dart";
+import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
+import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
+import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "package:mocktail/mocktail.dart";
 import "package:mocktail/mocktail.dart" as mocktail;
 
@@ -22,7 +25,15 @@ class HomeScreenSearchBlocMock
 
 class MockBuildContext extends Mock implements BuildContext {}
 
-void main() {
+void main() async {
+  final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
+      onlineCallRepo: OnlineCallRepositoryImpl(
+          networkInfo: MockNetworkConnectivityInfo(),
+          onlineCallApi: MockOnlineCallApi()),
+      callStatusRepository: CallStatusRepositoryImpl(
+          networkInfo: MockNetworkConnectivityInfo(),
+          callStatusInfoApi: MockCallStatusCompletedApi()));
+
   Widget makeTestableWidget({
     required Widget child,
     required HomeScreenBloc bloc,

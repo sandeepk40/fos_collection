@@ -46,7 +46,7 @@ void main() {
         status: "success",
         offlineData: AllocatedAccountOfflineData(
             allocatedAccounts: [resModel1], totalCount: 100));
-    when(() => mockApi.fetchAllocatedAccountsForOffline(null, 0, 50))
+    when(() => mockApi.fetchAllocatedAccountsForOffline(lastSyncDate:null, pageNumber:0, pageSize:50,isOffline:true))
         .thenAnswer((_) => Future.value(response));
     when(() => mockDBSource.storeAllocatedAccounts(any()))
         .thenAnswer((_) => Future.value(true));
@@ -74,7 +74,7 @@ void main() {
         totalCount: 100,
       ),
     );
-    when(() => mockApi.fetchAllocatedAccountsForOffline(null, 0, 50))
+    when(() => mockApi.fetchAllocatedAccountsForOffline(lastSyncDate:null, pageNumber:0, pageSize:50,isOffline:true))
         .thenAnswer((_) => Future.value(response));
     when(() => mockDBSource.storeAllocatedAccounts(any()))
         .thenAnswer((_) => Future.value(false));
@@ -95,7 +95,7 @@ void main() {
         status: "failure",
         offlineData: AllocatedAccountOfflineData(
             allocatedAccounts: [], totalCount: 100));
-    when(() => mockApi.fetchAllocatedAccountsForOffline(null, 0, 50))
+    when(() => mockApi.fetchAllocatedAccountsForOffline(lastSyncDate:null, pageNumber:0, pageSize:50,isOffline:true))
         .thenAnswer((_) => Future.value(response));
 
     // Act
@@ -110,7 +110,7 @@ void main() {
 
   test("fetchAllocatedAccountsForOffline, failure => Api Error", () async {
     // Arrange
-    when(() => mockApi.fetchAllocatedAccountsForOffline(null, 0, 50))
+    when(() => mockApi.fetchAllocatedAccountsForOffline(lastSyncDate:null, pageNumber:0, pageSize:50,isOffline:true))
         .thenAnswer((_) => throw Exception("Api Error"));
 
     // Act
@@ -124,7 +124,7 @@ void main() {
 
   test("fetchAllocatedAccountsForOffline, failure => Api Error", () async {
     // Arrange
-    when(() => mockApi.fetchAllocatedAccountsForOffline(null, 0, 50))
+    when(() => mockApi.fetchAllocatedAccountsForOffline(lastSyncDate:null, pageNumber:0, pageSize:50,isOffline:true))
         .thenAnswer((_) => throw Error());
 
     // Act

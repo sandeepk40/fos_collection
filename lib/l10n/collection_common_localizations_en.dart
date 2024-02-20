@@ -32,7 +32,7 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get hpaText => 'HPA';
 
   @override
-  String get quickUtilitiesText => 'Quick Utilities';
+  String get quickUtilitiesText => 'Quick utilities';
 
   @override
   String get raiseATicketText => 'Raise a Ticket';
@@ -144,6 +144,18 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get pleaseEnableAutomaticDateAndTimeText => 'Please enable automatic date and time to continue using the app';
+
+  @override
+  String get outboundSynchronizationStarted => 'Outbound synchronization started';
+
+  @override
+  String get outboundSynchronizationInProgress => 'Outbound synchronization is in progress...';
+
+  @override
+  String get outboundSynchronizationFinished => 'Outbound synchronization finished';
+
+  @override
+  String get outboundSynchronizationFailed => 'Outbound synchronization failed';
 
   @override
   String get debugSuccessTitle => 'Log information uploaded successfully';
@@ -339,4 +351,7 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get rollRate => 'Roll rate';
+
+  @override
+  String get myCalender => 'My calender';
 }

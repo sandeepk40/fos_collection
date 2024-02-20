@@ -49,10 +49,13 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             accountListingReqModel?.pageSize ??
                 AllocatedAccountsConstants.kPageSize,
             query,
-            searchText: accountListingReqModel?.searchText);
+            searchText: accountListingReqModel?.searchText,
+            calendarDate: accountListingReqModel?.calendarDate);
 
     List<AllocatedAccountEntity> accountListEntity =
-        mapAccountListingOfflineEntity(accountList);
+        mapAccountListingOfflineEntity(
+            accountListing: accountList,
+            calendarDate: accountListingReqModel?.calendarDate);
     return AllocatedAccountDataEntity(accountListEntity, accountList.length);
   }
 
@@ -115,12 +118,13 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
         .fetchAccountListing(1, AllocatedAccountsConstants.kPageSize, {},
             searchText: hpaNumber);
     List<AllocatedAccountEntity> accountListEntity =
-        mapAccountListingOfflineEntity(account);
+        mapAccountListingOfflineEntity(accountListing: account);
     return accountListEntity.isNotEmpty ? accountListEntity.first : null;
   }
 
   List<AllocatedAccountEntity> mapAccountListingOfflineEntity(
-      List<AllocatedAccountDB> accountListing) {
+      {required List<AllocatedAccountDB> accountListing,
+      String? calendarDate}) {
     return accountListing
         .map(
           (account) => AllocatedAccountEntity(
@@ -128,12 +132,12 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             accountName: account.firstName.toString().isNotEmpty
                 ? '${account.firstName.toString()} ${(account.middleName ?? "")} ${account.lastName}'
                 : account.entityName ?? "",
-            amount: CommonUtils.formatAmountWithCommas(account.amount),
+            amount: CommonUtils.formatAmountWithCommas(account.amount ?? 0),
             currentDemand: account.currentDemand,
-            riskType: CommonUtils.getRiskType(account.riskRating),
+            riskType: CommonUtils.getRiskType(account.riskRating ?? ""),
             dDate: account.dDate != null
                 ? DateFormat(DateTimeHelper.dateFormat_ddMMMyyyy)
-                    .format(account.dDate!)
+                    .format(account.dDate!.toLocal())
                 : "",
             ccReferred: account.ccReferred ?? false,
             openingDPD: account.openingDpd.toString(),
@@ -144,9 +148,9 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                 : "",
             caseType: CaseType.values.byName(account.accountStatus.toString()),
             riskRatingText:
-                CommonUtils.getRiskType(account.riskRating).riskTypeText,
+                CommonUtils.getRiskType(account.riskRating ?? "").riskTypeText,
             riskRatingColor:
-                CommonUtils.getRiskType(account.riskRating).riskTypeColor,
+                CommonUtils.getRiskType(account.riskRating ?? "").riskTypeColor,
             legalInitiated: account.legalInitiated,
             vehicleRegNumber: account.vehicleRegNumber,
             lineOfBusiness: account.lineOfBusiness,
@@ -168,12 +172,41 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             superVisorVisitStatus: account.superVisorVisitStatus,
             loanAccountBranchCode: account.loanAccountBranchCode,
             allocatedUser: true,
+            isFollowup: (calendarDate != null && calendarDate.isNotEmpty)
+                ? account.followupDate != null
+                    ? account.followupDate?.toLocal() ==
+                            DateTimeHelper.getCalendarDateFromString(
+                                calendarDate)
+                        ? true
+                        : false
+                    : false
+                : false,
+            ptpDate: account.ptpDate,
+            followupDate: account.followupDate,
+            isCycleDue: (calendarDate != null && calendarDate.isNotEmpty)
+                ? account.dDate != null
+                    ? account.dDate?.toLocal() ==
+                            DateTimeHelper.getCalendarDateFromString(
+                                calendarDate)
+                        ? true
+                        : false
+                    : false
+                : false,
+            isPTP: (calendarDate != null && calendarDate.isNotEmpty)
+                ? account.ptpDate != null
+                    ? account.ptpDate?.toLocal() ==
+                            DateTimeHelper.getCalendarDateFromString(
+                                calendarDate)
+                        ? true
+                        : false
+                    : false
+                : false,
             contactNumberList: account.contactNumberDBList
                 .map(
                   (e) => ContactNumberEntity(
                       id: e.primaryBorrowerContactNumberId,
                       type: e.primaryBorrowerContactNumberType,
-                      isContactNumberValid: e.invalidContactNumber ?? true,
+                      isInvalidContactNumber: e.invalidContactNumber ?? true,
                       phoneNumber: e.contactNumber,
                       isMobileNo: e.isMobileNo),
                 )
@@ -258,7 +291,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                   (e) => ContactNumberEntity(
                       id: e.primaryBorrowerContactNumberId,
                       type: e.primaryBorrowerContactNumberType,
-                      isContactNumberValid: e.invalidContactNumber ?? true,
+                      isInvalidContactNumber: e.invalidContactNumber ?? true,
                       phoneNumber: e.contactNumber,
                       isMobileNo: e.isMobileNo),
                 )

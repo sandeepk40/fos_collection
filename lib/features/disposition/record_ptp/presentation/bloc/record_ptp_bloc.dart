@@ -48,6 +48,7 @@ import "../../domain/entities/supervisor_visit_entity.dart";
 import "../../domain/entities/undeposited_payments_entity.dart";
 import "../../domain/repositories/record_ptp_repository_manager.dart";
 import "../../domain/repositories/undeposited_payments_repository.dart";
+import "../../utils/disposition_utils.dart";
 part "record_ptp_event.dart";
 part "record_ptp_state.dart";
 
@@ -289,7 +290,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         (recordPtpMomEntity.allocatedAccountEntity?.superVisorVisitStatus ?? "")
             .isNotEmpty) {
       recordPtpMomEntity.superVisorVisitStatus =
-          CommonUtils.getSuperVisorStatusType(recordPtpMomEntity
+          DispositionUtils.getSuperVisorStatusType(recordPtpMomEntity
                   .allocatedAccountEntity?.superVisorVisitStatus ??
               "");
     }
@@ -364,6 +365,9 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       contractStatus: accountDetailsEntity.loanDetailsEntity?.contractStatus,
       repoStatus: accountDetailsEntity.loanDetailsEntity?.repoStatus,
       totalOverdue: accountDetailsEntity.loanDetailsEntity?.totalOverdue,
+      amount:
+          accountDetailsEntity.loanDetailsEntity?.overdueDemand.toString() ??
+              "",
       aic: accountDetailsEntity.loanDetailsEntity?.aic,
       legalCharges: accountDetailsEntity.loanDetailsEntity?.legalCharges,
       cashHandlingCharges:
@@ -383,7 +387,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
                 (e) => ContactNumberEntity(
                   id: e.id,
                   type: e.type,
-                  isContactNumberValid: e.isContactNumberValid ?? true,
+                  isInvalidContactNumber: e.isInvalidContactNumber ?? true,
                   phoneNumber: e.phoneNumber,
                 ),
               )
@@ -661,7 +665,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
                 ?.contactNumberList?[recordPtpMomEntity.selectedPhoneIndex!])
             : null;
     if (contactNumberList != null) {
-      if (contactNumberList.isContactNumberValid == false) {
+      if (contactNumberList.isInvalidContactNumber == false) {
         await allocatedAccountsRepository.updateAllocatedAccounts(
             hpaNumber:
                 recordPtpMomEntity.allocatedAccountEntity?.loanAccountNumber ??

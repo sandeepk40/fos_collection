@@ -69,16 +69,16 @@ AccountDetailsData _$AccountDetailsDataFromJson(Map<String, dynamic> json) =>
       bureauHistory: json['bureau'] == null
           ? null
           : BureauHistory.fromJson(json['bureau'] as Map<String, dynamic>),
+      locationHistory: json['locationHistory'] == null
+          ? null
+          : LocationHistory.fromJson(
+              json['locationHistory'] as Map<String, dynamic>),
       loanAccountBranchCode: json['branchCode'] as String? ?? '',
       allocatedUser: json['allocatedUser'] as String? ?? '',
       vehicleDetails: json['vehicleDetails'] == null
           ? null
           : VehicleDetails.fromJson(
               json['vehicleDetails'] as Map<String, dynamic>),
-      locationHistory: json['locationHistory'] == null
-          ? null
-          : LocationHistory.fromJson(
-              json['locationHistory'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$AccountDetailsDataToJson(AccountDetailsData instance) =>
@@ -240,7 +240,7 @@ LoanDetails _$LoanDetailsFromJson(Map<String, dynamic> json) => LoanDetails(
           (json['nextInstallmentAmout'] as num?)?.toDouble() ?? 0.0,
       nextInstallmentDate: json['nextInstallmentDate'] as String? ?? '',
       noOfInstallments: json['noOfInstallments'] as int? ?? 0,
-      noOfInstallmentsPaid: json['noOfInstallmentsPaid'] as int? ?? 0,
+      noOfInstallmentsPaid: json['noOfInstallmentPaid'] as int? ?? 0,
       npaCategory: json['npaCategory'] as String? ?? '',
       openingDPD: json['openingDPD'] as String? ?? '',
       peakAgeing: json['peakAgeing'] as int? ?? 0,
@@ -277,7 +277,7 @@ Map<String, dynamic> _$LoanDetailsToJson(LoanDetails instance) =>
       'currentDPD': instance.currentDPD,
       'peakAgeing': instance.peakAgeing,
       'amountCollectedTillDate': instance.amountCollectedTillDate,
-      'noOfInstallmentsPaid': instance.noOfInstallmentsPaid,
+      'noOfInstallmentPaid': instance.noOfInstallmentsPaid,
       'totalOverdue': instance.totalOverdue,
       'currentDemand': instance.currentDemand,
       'overdueDemand': instance.overdueDemand,

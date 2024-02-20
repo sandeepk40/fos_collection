@@ -148,7 +148,7 @@ abstract class CollectionCommonLocalizations {
   /// No description provided for @quickUtilitiesText.
   ///
   /// In en, this message translates to:
-  /// **'Quick Utilities'**
+  /// **'Quick utilities'**
   String get quickUtilitiesText;
 
   /// No description provided for @raiseATicketText.
@@ -372,6 +372,30 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'Please enable automatic date and time to continue using the app'**
   String get pleaseEnableAutomaticDateAndTimeText;
+
+  /// No description provided for @outboundSynchronizationStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Outbound synchronization started'**
+  String get outboundSynchronizationStarted;
+
+  /// No description provided for @outboundSynchronizationInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Outbound synchronization is in progress...'**
+  String get outboundSynchronizationInProgress;
+
+  /// No description provided for @outboundSynchronizationFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Outbound synchronization finished'**
+  String get outboundSynchronizationFinished;
+
+  /// No description provided for @outboundSynchronizationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Outbound synchronization failed'**
+  String get outboundSynchronizationFailed;
 
   /// No description provided for @debugSuccessTitle.
   ///
@@ -762,6 +786,12 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'Roll rate'**
   String get rollRate;
+
+  /// No description provided for @myCalender.
+  ///
+  /// In en, this message translates to:
+  /// **'My calender'**
+  String get myCalender;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

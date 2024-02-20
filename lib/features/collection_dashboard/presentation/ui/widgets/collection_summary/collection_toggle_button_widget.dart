@@ -1,14 +1,13 @@
 import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
-import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../domain/entities/collection_summary/collection_summary_type.dart";
 
-class CollectionToggleButtonWidget extends StatefulWidget {
-  final CollectionSummaryType selected;
+class CollectionToggleButtonWidget extends StatelessWidget {
+  CollectionSummaryType selected;
   final List<CollectionSummaryType> items;
 
   final Function(CollectionSummaryType type)? onToggleSelectionCallback;
@@ -19,21 +18,6 @@ class CollectionToggleButtonWidget extends StatefulWidget {
       CollectionSummaryType? initial,
       this.onToggleSelectionCallback})
       : selected = initial ?? CollectionSummaryType.ftd;
-
-  @override
-  State<CollectionToggleButtonWidget> createState() =>
-      _CollectionToggleButtonWidgetState();
-}
-
-class _CollectionToggleButtonWidgetState
-    extends State<CollectionToggleButtonWidget> {
-  late CollectionSummaryType selected;
-
-  @override
-  void initState() {
-    super.initState();
-    selected = widget.selected;
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -52,25 +36,23 @@ class _CollectionToggleButtonWidgetState
         selectedColor: context.getColor(AppColor.primary_white),
         borderRadius: BorderRadius.circular(Constants.kSize6),
         onPressed: (int index) {
-          setState(() {
-            switch (index) {
-              case 0:
-                selected = CollectionSummaryType.ftd;
-                widget.onToggleSelectionCallback!(CollectionSummaryType.ftd);
-                break;
-              case 1:
-                selected = CollectionSummaryType.mtd;
-                widget.onToggleSelectionCallback!(CollectionSummaryType.mtd);
-                break;
-              default:
-                selected = CollectionSummaryType.ftd;
-                widget.onToggleSelectionCallback!(CollectionSummaryType.ftd);
-                break;
-            }
-          });
+          switch (index) {
+            case 0:
+              selected = CollectionSummaryType.ftd;
+              onToggleSelectionCallback!(CollectionSummaryType.ftd);
+              break;
+            case 1:
+              selected = CollectionSummaryType.mtd;
+              onToggleSelectionCallback!(CollectionSummaryType.mtd);
+              break;
+            default:
+              selected = CollectionSummaryType.ftd;
+              onToggleSelectionCallback!(CollectionSummaryType.ftd);
+              break;
+          }
         },
-        isSelected: getSelectedToggle(widget.items, selected),
-        children: getItems(context, widget.items),
+        isSelected: getSelectedToggle(items, selected),
+        children: getItems(context, items),
       ),
     );
   }

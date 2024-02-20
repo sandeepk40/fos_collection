@@ -89,7 +89,7 @@ class QuickUtilitiesDetails extends StatelessWidget {
             title: context.collectionCommonLocalization.rollRate,
             imageName: kRollRate),
         QuickUtilitiesModel(
-          title: context.collectionCommonLocalization.myCalenderText,
+          title: context.collectionCommonLocalization.myCalender,
           imageName: "calender",
         ),
       ];

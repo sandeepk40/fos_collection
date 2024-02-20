@@ -1,5 +1,6 @@
-import "package:database/collection/user/tables/user_info_data.dart";
-import "package:database/collection/user/user_info_data_db_source_impl.dart";
+import "package:database/user/user_account_database_connector.dart";
+import "package:database/user/user_account_database_connectorImpl.dart";
+import "package:database/user/user_profile_db.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:network/repository/models/result.dart";
 import "../../../../../core/constants/app_constants.dart";
@@ -14,15 +15,15 @@ import "../models/user_info_response_model.dart";
 class UserInfoRepositoryImpl extends UserInfoRepository {
   final NetworkConnectivityInfo? networkInfo;
   late UserInfoApi _userInfoApi;
-  late UserInfoDataDBSource _userInfoDataDBSource;
+  late UserAccountDatabaseConnector _userAccountDatabaseConnector;
 
   UserInfoRepositoryImpl({
     this.networkInfo,
-    UserInfoDataDBSource? userInfoDataDBSource,
+    UserAccountDatabaseConnector? userAccountDatabaseConnector,
     UserInfoApi? userInfoApi,
   }) {
-    _userInfoDataDBSource = userInfoDataDBSource ??
-        UserInfoDataDBSourceImpl(buildNumber: databaseSchemaVersion);
+    _userAccountDatabaseConnector = userAccountDatabaseConnector ??
+        UserAccountDatabaseConnectorImpl(buildNumber: databaseSchemaVersion);
     _userInfoApi = userInfoApi ?? UserInfoApi(CollectionNetworkClient().dio);
   }
 
@@ -33,10 +34,22 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
           await _userInfoApi.fetchLandingCollectionsData();
       switch (checkResponseStatus(response.status!)) {
         case APIStatus.success:
-          final userInfoDB = _mappingDataIntoUserInfoData(response.data);
-          final userOfflineData =
-              await _userInfoDataDBSource.storeUserInfoData(userInfoDB);
-          if (!userOfflineData!) {
+          UserData? userData = response.data?.userData;
+          UserType userType = _getUserType(userData?.verticalCode ?? "BLM");
+          String userRole = userType.userStatus.name;
+          String verticalCode =
+              userData?.verticalCode?.toLowerCase() ?? UserType.blm.name;
+          final userProfileData =
+              await _userAccountDatabaseConnector.updateUserProfileData(
+            sub: userData?.empCode ?? "",
+            verticalCode: verticalCode,
+            userRole: userRole,
+            mobileNo: userData?.mobileNo ?? "",
+            designationCode: userData?.designationCode ?? "",
+            branchCode: userData?.branchCode ?? "",
+            reportingTo: userData?.reportingTo ?? "",
+          );
+          if (!userProfileData) {
             return Result.apiFailure(kUserDataStorageFailure);
           }
           final userEntity = await getUserInfo();
@@ -51,35 +64,15 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
 
   @override
   Future<UserInfoEntity> getUserInfo() async {
-    UserInfoData? userInfo = _userInfoDataDBSource.getUserInfoData();
-    if (userInfo != null) {
+    try {
+      UserProfileDB userInfo = _userAccountDatabaseConnector.queryUserInfo();
       return _fetchUserInfo(userInfo);
+    } catch (e) {
+      return UserInfoEntity();
     }
-    return UserInfoEntity();
   }
 
-  UserInfoData _mappingDataIntoUserInfoData(
-      UserInfoResponseData? responseData) {
-    UserType userType =
-        _getUserType(responseData?.userData?.verticalCode ?? "BLM");
-    String userRole = userType.userStatus.name;
-    String verticalCode = responseData?.userData?.verticalCode?.toLowerCase() ??
-        UserType.blm.name;
-
-    return UserInfoData(
-      responseData?.userData?.empCode ?? "",
-      responseData?.userData?.name ?? "",
-      responseData?.userData?.designationCode ?? "",
-      responseData?.userData?.branchCode ?? "",
-      responseData?.userData?.mailId ?? "",
-      responseData?.userData?.mobileNo ?? "",
-      responseData?.userData?.reportingTo ?? "",
-      userRole,
-      verticalCode,
-    );
-  }
-
-  UserInfoEntity _fetchUserInfo(UserInfoData userData) {
+  UserInfoEntity _fetchUserInfo(UserProfileDB userData) {
     UserRole? userRole;
     UserType? userType;
     if (UserRole.values.any((element) => element.name == userData.userRole)) {
@@ -92,11 +85,11 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
           .firstWhere((element) => element.name == userData.verticalCode);
     }
     return UserInfoEntity(
-        empCode: userData.empCode,
+        empCode: userData.sub,
         name: userData.name,
         designationCode: userData.designationCode,
         branchCode: userData.branchCode,
-        emailId: userData.emailId,
+        emailId: userData.email,
         mobileNo: userData.mobileNo,
         userRole: userRole,
         userType: userType);

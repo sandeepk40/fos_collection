@@ -30,6 +30,7 @@ const String kFailedText = "Something went wrong !...";
 const String kStar = " *";
 const String kTime = "Time";
 const String kChooseAddress = "Choose Address";
+const String kCallNotConnectedText = "Call not connected";
 //loan_details_entity
 const String kHpa = "HPA";
 const String kLineOfBusiness = "Line of business";
@@ -241,6 +242,7 @@ const String kPermanentAddressType = "PERMANENT";
 const String kCurrentAddressType = "CURRENT";
 
 const String kSortByKey = "sortby";
+const String kCalendarDate = "calendarDate";
 //allocated_accounts_db_datasource.dart
 const String kColumnAIC = "aic";
 const String kColumnRollBack = "rollBack";
@@ -269,6 +271,8 @@ const String kColumnHPANumber = "hpaNumber";
 const String kColumnVehicleRegNumber = "vehicleRegNumber";
 const String kColumnRiskRating = "riskRating";
 const String kColumnDueDate = "dDate";
+const String kColumnPtpDate = "ptpDate";
+const String kColumnFollowUpDate = "followupDate";
 const String kColumnDueDay = "dDay";
 const String kColumnAmount = "amount";
 const String kColumnCcReferred = "ccReferred";
@@ -464,15 +468,16 @@ const String kGSTINNo = "GSTIN NO: ";
 const String kMahindraFINANCE = "Mahindra FINANCE";
 const String kBRANCH = "BRANCH";
 const String kTransactionDetails = "TRANSACTION DETAILS";
-const String kCustExecutiveSign = "Customer Sign                Executive Sign";
+const String kCustExecutiveSign = "Customer Sign              Executive Sign";
 const String kSubHead =
     "First Floor,Sri Das Foundation Building S 20/51 -5 & Sb 20/52-4 , CANTT, MALL RTT MALL ROAD, Above Ubi Bank, VARANASI M ";
 const String kDuplicateAccount = " DUPLICATE - ACCOUNT";
 const String kReceiptRegular = "RECEIPT (Regular)";
 const String kQrCodeUrl =
-    "https://do_qr_uat.mahindrafs.com:8081/UI/ValidateQR.aspx?Flag=RT&QRCode=<key>";
+    "https://do_qr_uat.mahindrafs.com:8081/UI/ValidateQR.aspx?Flag=RT&QRCode=";
 const String kSetting = "Setting";
 const String kCallStarted = "STARTED";
+const String kCallNotConnected = "Not Connected";
 const String kCallCompleted = "COMPLETED";
 const String kLastVisitAddressTitle = "Last visit address";
 const String kLastReceiptGeneratedAddressTitle = "Last receipt generation address";
@@ -492,3 +497,4 @@ const String kAccountList = "accountList";
 const String kRollRate = "rollRate";
 const String kCalender = "calender";
 const String kLegalFilesContainerKey = "legal_files";
+const String kDashBoardStorageFailure = "DashBoardDataStorageFailure";

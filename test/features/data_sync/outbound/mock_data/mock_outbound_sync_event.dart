@@ -171,7 +171,7 @@ RecordPtpEntity createSampleRecordPtpEntity({
           id: 1,
           phoneNumber: "1234566789",
           type: kPrimaryNumber,
-          isContactNumberValid: true)
+          isInvalidContactNumber: true)
     ],
   );
   recordPtpEntity.selectModeOfContact = modeOfContact;

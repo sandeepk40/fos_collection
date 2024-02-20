@@ -1,26 +1,18 @@
 import "dart:async";
 import "dart:convert";
-import "dart:ffi";
 import "dart:io";
 import "dart:typed_data";
 import "package:flutter/material.dart";
 import "package:geolocator/geolocator.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../features/accounts/allocated_accounts/allocated_accounts_constants.dart";
-import "../../features/common/user/domain/entities/user_info_entity.dart";
-import "../extensions/collection_localization_extension.dart";
 import "date_time_helper.dart";
 import "package:storage/storage_manager.dart";
-
 import "../../features/disposition/record_ptp/domain/entities/record_ptp_entity.dart";
-import "../../features/disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../constants/app_constants.dart";
 import "../constants/app_strings.dart";
-
 import "package:image_picker/image_picker.dart";
-
 import "../collection_enums.dart";
-
 import "package:intl/intl.dart";
 
 class CommonUtils {
@@ -55,26 +47,6 @@ class CommonUtils {
         return ViewPayInSlipType.completed;
       default:
         return ViewPayInSlipType.all;
-    }
-  }
-
-  static SuperVisorVisitStatusTypes getSuperVisorStatusType(String type) {
-    switch (type) {
-      case kSuperVisorStatusDisable:
-        return SuperVisorVisitStatusTypes.disable;
-      case kSuperVisorStatusEnable:
-        return SuperVisorVisitStatusTypes.enable;
-      default:
-        return SuperVisorVisitStatusTypes.hide;
-    }
-  }
-
-  static CustomerTraceableStatusTypes getCustomerTraceableStatus(String type) {
-    switch (type) {
-      case kCustomerNotTraceableStatus:
-        return CustomerTraceableStatusTypes.customerNotTraceable;
-      default:
-        return CustomerTraceableStatusTypes.customerTraceable;
     }
   }
 
@@ -532,15 +504,6 @@ class CommonUtils {
     return NetworkConnectivityInfo().isConnected();
   }
 
-  static List<String> getControlsList(String key, RecordPtpDataState state) {
-    Map<String, dynamic> uiControls = recordPTPUIControlsList(
-        state.recordPtpEntity?.selectModeOfContact ?? "",
-        state.recordPtpEntity?.selectDispositionEntity?.name ?? "",
-        state.recordPtpEntity?.allocatedAccountEntity?.contractStatus ?? "",
-        state.recordPtpEntity?.allocatedAccountEntity?.repoStatus ?? "");
-    return uiControls[key]?.cast<String>() ?? [];
-  }
-
   static List<String> getControlsListView(
       String key,
       String? selectModeOfContact,
@@ -576,7 +539,10 @@ class CommonUtils {
   }
 
   static double convertAmount(String amount) {
-    return (double.parse(amount.substring(2).replaceAll(",", "")));
+    double value = amount.contains(kRupees)
+        ? double.parse(amount.substring(2).replaceAll(",", ""))
+        : double.parse(amount);
+    return amount.startsWith("-") ? -value : value;
   }
 
   static double getDropDownWidth(BuildContext context) {

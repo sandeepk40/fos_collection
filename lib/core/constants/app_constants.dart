@@ -33,12 +33,16 @@ int kMaxTransactionsToShowPrintReceipt = 3;
 int kPeriod = 20;
 int kMaximumThresHold = 10;
 int kMinimumThresHold = 3;
+const int kOutboundSynPeriodInSecond = 60;
+
 List<String> kShowPrintReceiptModes = ["cash", "dd", "cheque"];
 String kRequiredFieldMsg = "This field is required.";
+String kAccountDetailsDocFolder = "AccountDetailsDocs";
 //Create Singleton class to hold app level data
 String? loggedInUserName = "";
 String? loggedInUserMobileNumber = "";
 String? loggedInUserEmail = "";
+
 final GlobalKey<NavigatorState> homeNavigatorKey =
     GlobalKey<NavigatorState>(debugLabel: "homeNavigatorKey");
 final GlobalKey<NavigatorState> dispositionNavigatorKey =
@@ -51,6 +55,7 @@ final GlobalKey<NavigatorState> moreNavigatorKey =
     GlobalKey<NavigatorState>(debugLabel: "moreNavigatorKey");
 final GlobalKey<NavigatorState> collectionGlobalNavigatorKey =
     GlobalKey<NavigatorState>(debugLabel: "collectionGlobalNavigatorKey");
+final GlobalKey addressListBottomSheetScaffoldKey = GlobalKey();
 
 enum NavigationFrom {
   paymentBottomTab,
@@ -91,4 +96,5 @@ class DateFormater {
   static const String ddMMMyyyy = "dd MMM yyyy";
   static const String ddMMMyy = "dd MMM yy";
   static const String yyyyMMddTHHmmss = "yyyy-MM-dd'T'HH:mm:ss";
+  static const String yyyyMMddHHmmss = "yyyy-MM-dd HH:mm:ss";
 }

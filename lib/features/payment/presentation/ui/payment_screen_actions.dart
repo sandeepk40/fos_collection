@@ -36,7 +36,6 @@ class PaymentScreenActions {
             userName: allocatedAccountEntity.accountName,
             customerEmail: allocatedAccountEntity.customerEmail ?? "",
             contactAddresses: allocatedAccountEntity.addressEntity ?? [],
-            legalInitiated: allocatedAccountEntity.legalInitiated ?? false,
           );
         }));
   }
@@ -54,19 +53,5 @@ class PaymentScreenActions {
         isCollectPaymentStatus: isCollectPayment,
       );
     }));
-  }
-
-  void showCallInProgressDialog(String message, BuildContext context) {
-    showDialog(
-      useRootNavigator: false,
-      context: context,
-      builder: (BuildContext context) {
-        return DialogBoxWidget(
-          image: AppAsset.circular_loader,
-          title: message,
-        );
-      },
-      barrierDismissible: false,
-    );
   }
 }

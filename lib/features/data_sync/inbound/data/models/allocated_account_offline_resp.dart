@@ -246,73 +246,89 @@ class AllocatedAccountOfflineModel {
   @JsonKey(name: "branchCode", defaultValue: "")
   late String? loanAccountBranchCode;
 
-  AllocatedAccountOfflineModel(
-      {required this.firstName,
-      this.middleName,
-      this.fatherName,
-      required this.lastName,
-      required this.loanAccountNumber,
-      this.overdueDemand,
-      this.currentDemand,
-      required this.riskRating,
-      this.dueDate,
-      this.openingDPD,
-      this.currentDPD,
-      this.badDebtDate,
-      this.lastEMIDate,
-      required this.accountStatus,
-      this.openPTP,
-      this.brokenPTP,
-      this.allocationDate,
-      this.assetClassificationNPA,
-      this.partiallyPaid,
-      this.unpaidForThisMonth,
-      this.lastRecieptDate,
-      this.nextDueDay,
-      this.ageing,
-      this.paymentFrequency,
-      this.disposalLossDate,
-      this.totalOutstanding,
-      this.nachStatus,
-      this.nonStarter,
-      this.supervisorVisit,
-      this.isPresettlementApproved,
-      this.isSettlementApproved,
-      this.isCCReferred,
-      this.ccReferredDate,
-      this.thirtyPlusSixOnBooks,
-      this.isFollowup,
-      this.forwardFlow,
-      this.rollBack,
-      this.normalised,
-      this.stabilised,
-      this.fullyPaid,
-      this.lastTwoMonthNoMovement,
-      this.lastThreeMonthNoMovement,
-      this.disposalLossAmount,
-      this.newAllocation,
-      this.legalInitiated,
-      this.aic,
-      this.accountType,
-      this.chequeReturnCharges,
-      this.vehicleReleaseCharges,
-      this.cashHandlingCharges,
-      this.legalCharges,
-      this.vehicleRegNumber,
-      this.lineOfBusiness,
-      this.contractStatus,
-      this.clusterId,
-      this.customerEmail,
-      this.customerName,
-      this.repoStatus,
-      this.totalOverdue,
-      this.entityName,
-      this.isIndividual,
-      this.contactNumberList,
-      this.contactAddressList,
-      this.paymentHistory,
-      this.loanAccountBranchCode
-      });
+  @JsonKey(name: "isPTP", defaultValue: false)
+  final bool? isPTP;
+
+  @JsonKey(name: "isCycleDue", defaultValue: false)
+  final bool? isCycleDue;
+
+  @JsonKey(name: "ptpDate", defaultValue: "")
+  final String? ptpDate;
+
+  @JsonKey(name: "followupDate", defaultValue: "")
+  final String? followupDate;
+
+  AllocatedAccountOfflineModel({
+    required this.firstName,
+    this.middleName,
+    this.fatherName,
+    required this.lastName,
+    required this.loanAccountNumber,
+    this.overdueDemand,
+    this.currentDemand,
+    required this.riskRating,
+    this.dueDate,
+    this.openingDPD,
+    this.currentDPD,
+    this.badDebtDate,
+    this.lastEMIDate,
+    required this.accountStatus,
+    this.openPTP,
+    this.brokenPTP,
+    this.allocationDate,
+    this.assetClassificationNPA,
+    this.partiallyPaid,
+    this.unpaidForThisMonth,
+    this.lastRecieptDate,
+    this.nextDueDay,
+    this.ageing,
+    this.paymentFrequency,
+    this.disposalLossDate,
+    this.totalOutstanding,
+    this.nachStatus,
+    this.nonStarter,
+    this.supervisorVisit,
+    this.isPresettlementApproved,
+    this.isSettlementApproved,
+    this.isCCReferred,
+    this.ccReferredDate,
+    this.thirtyPlusSixOnBooks,
+    this.isFollowup,
+    this.forwardFlow,
+    this.rollBack,
+    this.normalised,
+    this.stabilised,
+    this.fullyPaid,
+    this.lastTwoMonthNoMovement,
+    this.lastThreeMonthNoMovement,
+    this.disposalLossAmount,
+    this.newAllocation,
+    this.legalInitiated,
+    this.aic,
+    this.accountType,
+    this.chequeReturnCharges,
+    this.vehicleReleaseCharges,
+    this.cashHandlingCharges,
+    this.legalCharges,
+    this.vehicleRegNumber,
+    this.lineOfBusiness,
+    this.contractStatus,
+    this.clusterId,
+    this.customerEmail,
+    this.customerName,
+    this.repoStatus,
+    this.totalOverdue,
+    this.entityName,
+    this.isIndividual,
+    this.contactNumberList,
+    this.contactAddressList,
+    this.paymentHistory,
+    this.loanAccountBranchCode,
+    this.isCycleDue,
+    this.isPTP,
+    this.ptpDate,
+    this.followupDate,
+  });
 
   factory AllocatedAccountOfflineModel.fromJson(Map<String, dynamic> json) =>
       _$AllocatedAccountOfflineModelFromJson(json);
@@ -337,13 +353,12 @@ class ContactNumberListModel {
   @JsonKey(name: "isMobileNo", defaultValue: false)
   final bool? isMobileNo;
 
-  ContactNumberListModel({
-    this.primaryBorrowerContactNumberId,
-    this.primaryBorrowerContactNumberType,
-    this.contactNumber,
-    this.invalidContactNumber,
-    this.isMobileNo
-  });
+  ContactNumberListModel(
+      {this.primaryBorrowerContactNumberId,
+      this.primaryBorrowerContactNumberType,
+      this.contactNumber,
+      this.invalidContactNumber,
+      this.isMobileNo});
 
   factory ContactNumberListModel.fromJson(Map<String, dynamic> json) =>
       _$ContactNumberListModelFromJson(json);

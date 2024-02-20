@@ -13,37 +13,22 @@ import "collection_toggle_button_widget.dart";
 import "home_collection_activity_details_widget.dart";
 import "home_collection_summary_item.dart";
 
-class HomeCollectionSummaryWidget extends StatefulWidget {
+class HomeCollectionSummaryWidget extends StatelessWidget {
   final List<CollectionSummaryEntity> myCollectionSummary;
 
   HomeCollectionSummaryWidget({required this.myCollectionSummary});
 
-  @override
-  State<HomeCollectionSummaryWidget> createState() =>
-      _HomeCollectionSummaryWidgetState();
-}
-
-class _HomeCollectionSummaryWidgetState
-    extends State<HomeCollectionSummaryWidget> {
+  late ValueNotifier<CollectionSummaryEntity> selectedCollectionSummaryNotifier;
   CollectionSummaryEntity? collectionSummaryEntity;
-
-  @override
-  void initState() {
-    super.initState();
-    updateUI();
-  }
-
-  @override
-  void didUpdateWidget(covariant HomeCollectionSummaryWidget oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    updateUI();
-  }
-
   @override
   Widget build(BuildContext context) {
+    selectedCollectionSummaryNotifier =
+        ValueNotifier<CollectionSummaryEntity>(myCollectionSummary.first);
     var height = MediaQuery.of(context).size.height;
-    return widget.myCollectionSummary.isNotEmpty
-        ? Column(
+    return ValueListenableBuilder<CollectionSummaryEntity>(
+        valueListenable: selectedCollectionSummaryNotifier,
+        builder: (context, value, child) {
+          return Column(
             children: [
               Container(
                 padding: const EdgeInsets.only(
@@ -72,17 +57,14 @@ class _HomeCollectionSummaryWidgetState
                               right: Constants.kSize12, top: Constants.kSize8),
                           child: CollectionToggleButtonWidget(
                               onToggleSelectionCallback: (val) {
-                                setState(() {
-                                  if (widget.myCollectionSummary.isNotEmpty) {
-                                    collectionSummaryEntity =
-                                        widget.myCollectionSummary.firstWhere(
-                                            (element) => element.type == val,
-                                            orElse: null);
-                                  }
-                                });
+                                selectedCollectionSummaryNotifier.value =
+                                    myCollectionSummary.firstWhere(
+                                        (element) => element.type == val,
+                                        orElse: null);
                               },
-                              initial: collectionSummaryEntity?.type,
-                              items: widget.myCollectionSummary
+                              initial:
+                                  selectedCollectionSummaryNotifier.value.type,
+                              items: myCollectionSummary
                                   .map((e) => e.type)
                                   .toList()),
                         ),
@@ -100,19 +82,17 @@ class _HomeCollectionSummaryWidgetState
                                 BoxConstraints(maxWidth: constraints.maxWidth),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              children: collectionSummaryEntity
-                                      ?.collectionSummaryMetrics
-                                      .map((e) {
-                                    return Expanded(
-                                      child: HomeCollectionSummaryItem(
-                                        title:
-                                            "${FosNumberFormatter.formatAmount(e.value, symbol: "${e.unit}")}",
-                                        subTitle:
-                                            mapToSubTitle(context, e.type),
-                                      ),
-                                    );
-                                  }).toList() ??
-                                  [],
+                              children: selectedCollectionSummaryNotifier
+                                  .value.collectionSummaryMetrics
+                                  .map((e) {
+                                return Expanded(
+                                  child: HomeCollectionSummaryItem(
+                                    title:
+                                        "${FosNumberFormatter.formatAmount(e.value, symbol: "${e.unit}")}",
+                                    subTitle: mapToSubTitle(context, e.type),
+                                  ),
+                                );
+                              }).toList(),
                             ),
                           ),
                         ),
@@ -123,24 +103,15 @@ class _HomeCollectionSummaryWidgetState
                     ),
                     HomeCollectionActivityDetailsWidget(
                       myCollectionSummaryWidgetList:
-                          collectionSummaryEntity?.activityDetails ?? [],
+                          selectedCollectionSummaryNotifier
+                              .value.activityDetails,
                     ),
                   ],
                 ),
               ),
             ],
-          )
-        : SizedBox();
-  }
-
-  void updateUI() {
-    if (widget.myCollectionSummary.isNotEmpty) {
-      collectionSummaryEntity = collectionSummaryEntity =
-          widget.myCollectionSummary.firstWhere(
-              (element) =>
-                  element.type == widget.myCollectionSummary.first.type,
-              orElse: null);
-    }
+          );
+        });
   }
 
   String mapToSubTitle(

@@ -16,6 +16,16 @@ class DateTimeHelper {
     return formattedDate;
   }
 
+  static DateTime getCalendarDateFromString(String datetime) {
+    final outputFormat = DateFormat(DateFormater.yyyyMMdd);
+    DateTime date = outputFormat.parse(datetime);
+    return date;
+  }
+
+  static String getCalendarDate(DateTime datetime) {
+    return DateFormat(DateFormater.yyyyMMdd).format(datetime);
+  }
+
   static String getSelectedDateCalendar(DateTime datetime) {
     return DateFormat('dd MMM').format(datetime);
   }

@@ -103,7 +103,9 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                 BlocProvider.value(
                     value: BlocProvider.of<HomeScreenBloc>(context)),
               ], child: HomeScreenSearch());
-            }));
+            })).then((value) => context
+                .read<HomeScreenBloc>()
+                .add(GetLandingCollectionsEvent()));
           },
           onlineVisibility: true,
           isOnline: state.isNetworkStatus,
@@ -215,18 +217,16 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                             onItemSelected: (type) {
                               switch(type){
                                 case MyTaskType.casesToday:{
+                                  collectionGlobalNavigatorKey.currentState
+                                      ?.push(
+                                      MaterialPageRoute(builder: (context) {
+                                        return MyCalendarScreen();
+                                      }));
                                   break;
                                 }
                                 case MyTaskType.cashTobeDepositied:
                                   {
-                                    collectionGlobalNavigatorKey.currentState?.push(
-                                        MaterialPageRoute(builder: (context) {
-                                          return BlocProvider(
-                                            create: (context) => DepositionBloc()
-                                              ..add(GetDepositionUnBatchedPaymentsEvent()),
-                                            child: UnBatchedDepositionScreen(),
-                                          );
-                                        }));
+                                    _navigateToDeposition();
                                     break;
                                   }
                                 case MyTaskType.is3PlusBrokenPTP:
@@ -303,7 +303,6 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                           MaterialPageRoute(builder: (context) {
                                     return MyCalendarScreen();
                                   }));
-                                  ;
                                   break;
                                 default:
                                   break;
@@ -351,5 +350,12 @@ class _HomeScreenViewState extends State<HomeScreenView> {
               allocatedAccountsActions:
               AllocatedAccountsActions(),selectedFilter: filterType,);
           }));
+  }
+
+
+  void _navigateToDeposition() {
+    homeNavigatorKey.currentContext
+        ?.read<CollectionDashboardBloc>()
+        .add(TabChangeEvent(tabIndex: 3));
   }
 }

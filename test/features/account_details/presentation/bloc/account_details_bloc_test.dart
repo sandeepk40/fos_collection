@@ -499,6 +499,7 @@ void main() {
       when(() => mockResendReceiptRepository.resendReceipt(
               hpaNumber: hpaNo,
               receiptEmail: accountDetailsBloc.customerEmail,
+              clusterId: "1244565645",
               paymentItemEntity: paymentItemEntity))
           .thenAnswer((_) => Future.value(Success(true)));
       accountDetailsBloc
@@ -533,6 +534,7 @@ void main() {
       when(() => mockResendReceiptRepository.resendReceipt(
               hpaNumber: hpaNo,
               receiptEmail: accountDetailsBloc.customerEmail,
+              clusterId:  "1244565645",
               paymentItemEntity: paymentItemEntity))
           .thenAnswer((_) => Future.value(Fail(ErrorResponse("", []))));
       accountDetailsBloc

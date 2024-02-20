@@ -437,8 +437,9 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       case RecordPtpFieldSelect.personContacted:
         recordPtpMomEntity.selectPersonContactedEntity =
             event.selectPersonContactedEntity;
-        if (recordPtpMomEntity.selectPersonContactedEntity?.name ==
-            kNoContact) {
+        if (recordPtpMomEntity.selectPersonContactedEntity?.name
+                ?.toLowerCase() ==
+            "${kNoContact.toLowerCase()}") {
           DispositionDataOfflineModelEntity? selectedValue;
           try {
             selectedValue = state.recordPtpEntity?.dispositionEntities

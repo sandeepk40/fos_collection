@@ -81,6 +81,18 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
           ?.filterSortAttributes?[kMapKeySortBy.toLowerCase()];
       var valueRiskRating = accountListingReqModel
           ?.filterSortAttributes?[kMapKeyRiskRating.toLowerCase()];
+      var isStage3contractValue = accountListingReqModel
+          ?.myTaskAttributes?[kIsStage3contract];
+      var isAgeing1FFValue = accountListingReqModel
+          ?.myTaskAttributes?[kIsAgeing1FF];
+      var isAgeing2FFValue = accountListingReqModel
+          ?.myTaskAttributes?[kIsAgeing2FF];
+      var isAgeing3FFValue = accountListingReqModel
+          ?.myTaskAttributes?[kIsAgeing3FF];
+      var isAgeing412FFValue = accountListingReqModel
+          ?.myTaskAttributes?[kIsAgeing412FF];
+      var isLastCurrentMonthUnpaidValue = accountListingReqModel
+          ?.myTaskAttributes?[kIsLastCurrentMonthUnpaid];
       String? sortOrder = AllocatedAccountsConstants.sortOrderMap[valueSortBy];
       AllocatedAccountRespModel response =
           await _allocatedAccountApi.fetchAllocatedAccounts(
@@ -96,6 +108,12 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
               sortBy: valueSortBy,
               searchText: accountListingReqModel?.searchText,
               globalSearch: accountListingReqModel?.globalSearch,
+              isStage3contract: isStage3contractValue,
+              isAgeing1FF: isAgeing1FFValue,
+              isAgeing2FF: isAgeing2FFValue,
+              isAgeing3FF: isAgeing3FFValue,
+              isAgeing412FF: isAgeing412FFValue,
+              isLastCurrentMonthUnpaid: isLastCurrentMonthUnpaidValue,
               sortOrder: sortOrder);
 
       switch (checkResponseStatus(response.status)) {

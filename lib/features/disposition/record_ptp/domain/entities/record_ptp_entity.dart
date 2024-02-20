@@ -417,7 +417,8 @@ class RecordPtpEntity with EquatableMixin {
                     [];
           }
         }
-        if (selectSubDispositionEntity?.name == kVehicleTheftStolen) {
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kWillNotPayVehicleTheftStolen.toLowerCase()}") {
           if (selectedHaveSeenFIROption == kYes &&
               selectedFIRImages.isNotEmpty) {
             data[RecordPtpRequestMapper.firData] =
@@ -460,7 +461,8 @@ class RecordPtpEntity with EquatableMixin {
                     [];
           }
         }
-        if (selectSubDispositionEntity?.name == kVehicleTheftStolen) {
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kCanNotPayVehicleTheftStolen.toLowerCase()}") {
           if (selectedHaveSeenFIROption == kYes &&
               selectedFIRImages.isNotEmpty) {
             data[RecordPtpRequestMapper.firData] =
@@ -610,7 +612,8 @@ class RecordPtpEntity with EquatableMixin {
                 uploadMediaType: UploadMediaType.insuranceClaimImage));
           }
         }
-        if (selectSubDispositionEntity?.name == kVehicleTheftStolen) {
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kWillNotPayVehicleTheftStolen.toLowerCase()}") {
           if (selectedHaveSeenFIROption == kYes &&
               selectedFIRImages.isNotEmpty) {
             uploadFiles.add(UploadMediaS3Model(
@@ -643,7 +646,8 @@ class RecordPtpEntity with EquatableMixin {
                 uploadMediaType: UploadMediaType.insuranceClaimImage));
           }
         }
-        if (selectSubDispositionEntity?.name == kVehicleTheftStolen) {
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kCanNotPayVehicleTheftStolen.toLowerCase()}") {
           if (selectedHaveSeenFIROption == kYes &&
               selectedFIRImages.isNotEmpty) {
             uploadFiles.add(UploadMediaS3Model(

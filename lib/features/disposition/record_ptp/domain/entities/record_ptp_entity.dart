@@ -294,13 +294,13 @@ class RecordPtpEntity with EquatableMixin {
     if (allocatedAccountEntity?.clusterId != null) {
       data[RecordPtpRequestMapper.clusterId] = allocatedAccountEntity?.clusterId;
     }
+
     if (allocatedAccountEntity?.customerName != null && allocatedAccountEntity?.customerName?.isNotEmpty == true) {
       data[RecordPtpRequestMapper.customerName] = allocatedAccountEntity?.customerName?.trim();
-    } else {
-      if (allocatedAccountEntity?.accountName != null) {
-        data[RecordPtpRequestMapper.customerName] = allocatedAccountEntity?.accountName?.trim();
-      }
+    } else if (allocatedAccountEntity?.accountName != null) {
+      data[RecordPtpRequestMapper.customerName] = allocatedAccountEntity?.accountName?.trim();
     }
+
     data[RecordPtpRequestMapper.allocatedUser] = userId;
     if (selectModeOfContact == kVisit) {
       data[RecordPtpRequestMapper.longitude] = longitude.toString();

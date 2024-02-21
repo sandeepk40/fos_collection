@@ -87,7 +87,8 @@ class SubDispositionWidget extends StatelessWidget {
               kDL)) {
         nameList.remove(kVehicleSeized);
         nameList.remove(kVehicleSeizedAgency);
-        nameList.remove(kVehicleTheftStolen);
+        nameList.remove(kCanNotPayVehicleTheftStolen);
+        nameList.remove(kWillNotPayVehicleTheftStolen);
         nameList.remove(kVehicleAccident);
         nameList.remove(kInsuranceClaimPending);
         nameList.remove(kInsuranceClaimRejected);
@@ -105,7 +106,8 @@ class SubDispositionWidget extends StatelessWidget {
         nameList.remove(kTakeLegalAction);
         nameList.remove(kVehicleSeized);
         nameList.remove(kVehicleSeizedAgency);
-        nameList.remove(kVehicleTheftStolen);
+        nameList.remove(kCanNotPayVehicleTheftStolen);
+        nameList.remove(kWillNotPayVehicleTheftStolen);
         nameList.remove(kVehicleAccident);
         nameList.remove(kInsuranceClaimPending);
         nameList.remove(kInsuranceClaimRejected);

@@ -7,16 +7,19 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:storage/storage_manager.dart";
 import "package:table_calendar/table_calendar.dart";
 import "../../../../core/components/contact_list_bottom_sheet.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/extensions/context_extensions.dart";
+import "../../../../core/utils/common_utils.dart";
 import "../../../../core/utils/timer_service.dart";
 import "../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
+import "../../../widgets/offline_widget.dart";
 import "../../my_calendar_widget_keys.dart";
 import "../bloc/my_calendar_bloc.dart";
 import "components/calendar_accounts_list_widget.dart";
@@ -35,7 +38,7 @@ class MyCalendarScreen extends StatelessWidget {
       providers: [
         BlocProvider(
             create: (context) => MyCalendarBloc()
-              ..add(AllocatedAccountsApiEvent(startDate: DateTime.now()))),
+              ..add(AllocatedAccountsApiEvent(date: DateTime.now()))),
         BlocProvider(create: (context) => CloudTelephonyBloc()),
       ],
       child: CalendarView(
@@ -86,13 +89,28 @@ class _CalendarViewState extends State<CalendarView> {
           trailingIcons: <Widget>[
             Padding(
               padding: const EdgeInsets.only(right: Constants.kSize20),
-              child: ToggleButtonCalendarWidget(
-                onToggleSelectioncallback: (value) {
-                  widget.calendarScreenActions?.onChangeCalendarFormat(
-                      context: context,
-                      toggleCalendarformat: value == 0
-                          ? CalendarFormat.week
-                          : CalendarFormat.month);
+              child: BlocConsumer<MyCalendarBloc, MyCalendarDataState>(
+                listener: (context, state) {},
+                builder: (context, state) {
+                  return ToggleButtonCalendarWidget(
+                    key: MyCalendarWidgetKeys.toggleButton,
+                    selectedToggle:
+                        state.toggleCalendarFormat == CalendarFormat.week
+                            ? [true, false]
+                            : [false, true],
+                    onToggleSelectioncallback: (value) async {
+                      if (await CommonUtils.getNetworkStatus()) {
+                        if (context != null && context.mounted) {
+                          widget.calendarScreenActions?.onChangeCalendarFormat(
+                              context: context,
+                              isToggle: true,
+                              toggleCalendarformat: value == 0
+                                  ? CalendarFormat.week
+                                  : CalendarFormat.month);
+                        }
+                      }
+                    },
+                  );
                 },
               ),
             )
@@ -148,56 +166,92 @@ class _CalendarViewState extends State<CalendarView> {
               },
             ),
           ],
-          child: BlocConsumer<MyCalendarBloc, MyCalendarDataState>(
-            listener: (context, state) {},
-            builder: (context, state) {
-              return Container(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(Constants.kSize20),
-                      child: CalendarWidget(
-                        onRangeSelection: (startDate, endDate) {
-                          widget.calendarScreenActions
-                              ?.callAllocatedAccountApiEvent(context,
-                                  startDate: startDate, endDate: endDate);
-                        },
-                        onSingleDaySelection: (selectedDate) {
-                          widget.calendarScreenActions
-                              ?.callAllocatedAccountApiEvent(context,
-                                  startDate: selectedDate);
-                        },
-                        calendarFormat: state.currentCalendarFormat,
-                        availableFormats: {
-                          CalendarFormat.week:
-                              context.collectionCommonLocalization.day,
-                          CalendarFormat.month:
-                              context.collectionCommonLocalization.week,
-                        },
-                        selectedCalendarFormat: state.toggleCalendarFormat,
+          child: Column(
+            children: [
+              FutureBuilder<bool>(
+                future: CommonUtils.getNetworkStatus(),
+                builder: (context, snapshot) {
+                  if (snapshot.connectionState == ConnectionState.waiting) {
+                    return const SizedBox();
+                  } else if (snapshot.hasError) {
+                    return const SizedBox();
+                  } else {
+                    return snapshot.requireData
+                        ? const SizedBox()
+                        : OfflineWidget(localStorage: Storage.localManager);
+                  }
+                },
+              ),
+              Expanded(
+                child: BlocConsumer<MyCalendarBloc, MyCalendarDataState>(
+                    listener: (context, state) {
+                  if (state.myCalendarScreenStatus ==
+                      MyCalendarScreenStatus.allocatedAccountsFailure) {
+                    context.showSnackBarView(
+                        state.errorMessage ??
+                            context.collectionCommonLocalization.failureText,
+                        key: MyCalendarWidgetKeys.failureSnakbar);
+                  }
+                }, builder: (context, state) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.all(Constants.kSize20),
+                        child: CalendarWidget(
+                          onMonthChanged: (month) {
+                            widget.calendarScreenActions
+                                ?.onChangeCalendarMonth(context: context);
+                          },
+                          key: MyCalendarWidgetKeys.calendarView,
+                          selectedDate: state.selectedDate,
+                          rangeStartDate: state.rangeStartDate,
+                          rangeEndDate: state.rangeEndDate,
+                          onRangeSelection: (startDate, endDate) {
+                            widget.calendarScreenActions
+                                ?.callActivitiesCalendarApiEvent(context,
+                                    startDate: startDate, endDate: endDate);
+                          },
+                          onSingleDaySelection: (selectedDate) {
+                            widget.calendarScreenActions
+                                ?.callAllocatedAccountApiEvent(context,
+                                    date: selectedDate);
+                          },
+                          calendarFormat: state.currentCalendarFormat,
+                          availableFormats: {
+                            CalendarFormat.week:
+                                context.collectionCommonLocalization.day,
+                            CalendarFormat.month:
+                                context.collectionCommonLocalization.week,
+                          },
+                          selectedCalendarFormat: state.toggleCalendarFormat,
+                        ),
                       ),
-                    ),
-                    Expanded(
-                      child: CalendarAccountsListWidget(
-                        calendarFormat: state.currentCalendarFormat,
-                        onFormatChanged: (calendarFormat) {
-                          widget.calendarScreenActions?.onChangeCalendarFormat(
-                              context: context,
-                              currentCalendarFormat: calendarFormat);
-                        },
+                      Expanded(
+                        child: CalendarAccountsListWidget(
+                          state: state,
+                          key: MyCalendarWidgetKeys.calendarListingView,
+                          myCalendarScreenActions: widget.calendarScreenActions,
+                          calendarFormat: state.currentCalendarFormat,
+                          onFormatChanged: (calendarFormat) {
+                            widget.calendarScreenActions
+                                ?.onChangeCalendarFormat(
+                                    isToggle: false,
+                                    context: context,
+                                    currentCalendarFormat: calendarFormat);
+                          },
+                        ),
+                        // child: _PeopleDraggableSheet(onFormatChanged: onFormatChanged),
                       ),
-                      // child: _PeopleDraggableSheet(onFormatChanged: onFormatChanged),
-                    ),
-                  ],
-                ),
-              );
-            },
+                    ],
+                  );
+                }),
+              ),
+            ],
           ),
         ));
   }
 
-  // Note:- Call functionality Start
   void showContactListBottomSheet(BuildContext buildContext,
       List<ContactNumberEntity> contactNumberListEntity) {
     showModalBottomSheet(

@@ -43,26 +43,24 @@ final calendarActivitiesSuccess = json.decode('''{"status":"success","data":[{
             "total": 130
         }]}''');
 
-final calendarNoActivitiesSuccess =
-    json.decode('''{"status":"success","data":[]}''');
+final calendarNoActivitiesSuccess = json.decode('''{"status":"success","data":[]}''');
 
-final calendarActivitiesFailure =
-    json.decode('''{"status":"failure","data":[]}''');
+final calendarActivitiesFailure = json.decode('''{"status":"failure","data":[]}''');
 
 ActivitiesCalendarRespModel activitiesCalendarRespModel =
     ActivitiesCalendarRespModel.fromJson(calendarActivitiesSuccess);
 
 ActivitiesCalendarRespModel activitiesNotFoundRespModel =
-    ActivitiesCalendarRespModel.fromJson(calendarNoActivitiesSuccess);
+ActivitiesCalendarRespModel.fromJson(calendarNoActivitiesSuccess);
 
 ActivitiesCalendarRespModel activitiesFailureRes =
-    ActivitiesCalendarRespModel.fromJson(calendarNoActivitiesSuccess);
+ActivitiesCalendarRespModel.fromJson(calendarNoActivitiesSuccess);
 
 AllocatedAccountRespModel allocatedAccountSuccessRes =
     AllocatedAccountRespModel.fromJson(allocatedAccountsSuccess);
 
 AllocatedAccountRespModel allocatedAccountSuccessNoData =
-    AllocatedAccountRespModel.fromJson(allocatedAccountsNoData);
+AllocatedAccountRespModel.fromJson(allocatedAccountsNoData);
 
 AllocatedAccountRespModel allocatedAccountFailureRes =
     AllocatedAccountRespModel.fromJson(allocatedAccountfailureResponse);
@@ -71,31 +69,23 @@ class MockOnlineCallRepository extends Mock implements OnlineCallRepository {}
 
 class MockCallStatusRepository extends Mock implements CallStatusRepository {}
 
-class MockAllocatedAccountApiNoData extends Mock
-    implements AllocatedAccountApi {
+class MockAllocatedAccountApiNoData extends Mock implements AllocatedAccountApi {
   @override
-  Future<AllocatedAccountRespModel> fetchAllocatedAccounts({
-    DateTime? lastSyncDate,
-    int? pageNumber,
-    int? pageSize,
-    String? collectionStatus,
-    String? ageing,
-    String? rollRate,
-    String? actions,
-    String? frequencyOfPayments,
-    String? riskRating,
-    String? sortBy,
-    String? sortOrder,
-    String? calendarDate,
-    String? searchText,
-    bool? globalSearch,
-    bool? isStage3contract,
-    bool? isAgeing1FF,
-    bool? isAgeing2FF,
-    bool? isAgeing3FF,
-    bool? isAgeing412FF,
-    bool? isLastCurrentMonthUnpaid,
-  }) async {
+  Future<AllocatedAccountRespModel> fetchAllocatedAccounts(
+      {DateTime? lastSyncDate,
+        int? pageNumber,
+        int? pageSize,
+        String? collectionStatus,
+        String? ageing,
+        String? rollRate,
+        String? actions,
+        String? frequencyOfPayments,
+        String? riskRating,
+        String? sortBy,
+        String? sortOrder,
+        String? calendarDate,
+        String? searchText,
+        bool? globalSearch}) async {
     return allocatedAccountSuccessNoData;
   }
 }

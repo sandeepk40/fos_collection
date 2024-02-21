@@ -6,15 +6,49 @@ abstract class MyCalendarEvent {}
 class ChangeCalendarFormat extends MyCalendarEvent {
   CalendarFormat? currentCalendarFormat;
   CalendarFormat? toggleCalendarFormat;
+  bool isToggleCalendar;
+  DateTime? startDate;
+  DateTime? endDate;
+  DateTime? date;
+  CalendarActivityType? calendarActivityType;
 
-  ChangeCalendarFormat(
-      {required this.currentCalendarFormat,
-      required this.toggleCalendarFormat});
+  ChangeCalendarFormat({
+    required this.currentCalendarFormat,
+    required this.toggleCalendarFormat,
+    required this.isToggleCalendar,
+    this.startDate,
+    this.endDate,
+    this.date,
+    this.calendarActivityType,
+  });
+}
+
+class ChangedCalendarMonthEvent extends MyCalendarEvent {}
+
+class ActivitiesCalendarApiEvent extends MyCalendarEvent {
+  DateTime? startDate;
+  DateTime? endDate;
+  CalendarFormat? currentCalendarFormat;
+  CalendarFormat? toggleCalendarFormat;
+
+  ActivitiesCalendarApiEvent({
+    this.startDate,
+    this.endDate,
+    this.currentCalendarFormat,
+    this.toggleCalendarFormat,
+  });
 }
 
 class AllocatedAccountsApiEvent extends MyCalendarEvent {
-  DateTime? startDate;
-  DateTime? endDate;
+  DateTime? date;
+  CalendarFormat? currentCalendarFormat;
+  CalendarFormat? toggleCalendarFormat;
+  CalendarActivityType? calendarActivityType;
 
-  AllocatedAccountsApiEvent({this.startDate, this.endDate});
+  AllocatedAccountsApiEvent({
+    this.date,
+    this.currentCalendarFormat,
+    this.toggleCalendarFormat,
+    this.calendarActivityType,
+  });
 }

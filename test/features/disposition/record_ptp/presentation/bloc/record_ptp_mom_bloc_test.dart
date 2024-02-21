@@ -13,6 +13,7 @@ import "package:fos_collection/features/accounts/account_details/domain/reposito
 import "package:fos_collection/features/common/account/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/master_config.dart";
+import "package:fos_collection/features/data_sync/inbound/data/repository_impl/config_master_data_repository_impl.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
@@ -55,6 +56,8 @@ class MockUnDepositedPaymentsRepository extends Mock
 class MockSystemStatusManager extends Mock implements SystemStatusManagerImpl {}
 
 class MockStorage extends Mock implements Storage {}
+class MockConfigMasterDataRepository extends Mock
+    implements ConfigMasterDataRepositoryImpl {}
 
 void main() {
   late MockRecordPtpMomRepository mockRecordPtpMomRepository;
@@ -65,6 +68,7 @@ void main() {
   late MockUnDepositedPaymentsRepository mockUnDepositedPaymentsRepository;
   late MockSystemStatusManager mockSystemStatusManager;
   late MockStorage mockStorage;
+  late MockConfigMasterDataRepository mockConfigMasterDataRepository;
 
   List<DispositionDataOfflineModelEntity> dispositionDataEntity = [];
   List<ConfigurationsDataCommonEntity> personContactedDataEntity = [];
@@ -169,6 +173,7 @@ void main() {
     mockUnDepositedPaymentsRepository = MockUnDepositedPaymentsRepository();
     mockSystemStatusManager = MockSystemStatusManager();
     mockStorage = MockStorage();
+    mockConfigMasterDataRepository = MockConfigMasterDataRepository();
     recordPtpMomBloc = RecordPtpBloc(
       recordPtpMomRepository: mockRecordPtpMomRepository,
       masterDataRepositoryObj: mockPTPMOMMasterDataRepository,
@@ -177,6 +182,7 @@ void main() {
       unDepositedPaymentsRepository: mockUnDepositedPaymentsRepository,
       systemStatusManager: mockSystemStatusManager,
       storage: mockStorage,
+        configMasterDataRepository: mockConfigMasterDataRepository
     );
     recordPtpMomBloc.recordPtpMomEntity = RecordPtpEntity();
     recordPtpMomBloc.recordPtpMomEntity.addressEntities = addressEntities;
@@ -302,22 +308,17 @@ void main() {
           .thenAnswer((_) => Future.value(true));
       when(() => mockUnDepositedPaymentsRepository.fetchUnDepositedPayments())
           .thenAnswer((_) => Future.value(Success([])));
-      when(() => mockPTPMOMMasterDataRepository.fetchPtpMomConfigurationsData())
-          .thenAnswer((_) => Future.value(
-                Success(PTPMOMConfigCollectionsDataEntity(
-                    personContactedDataEntity: personContactedDataEntity,
-                    proofOfVisitDataEntity: proofOfVisitDataEntity,
-                    vehicleWithDataEntity: vehicleWithDataEntity)),
-              ));
+      when(() => mockConfigMasterDataRepository.fetchMasterConfigData())
+          .thenAnswer((_) => Future.value(true));
       recordPtpMomBloc.add(GetAllocatedAccountEvent());
       await untilCalled(
           () => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData());
       await untilCalled(
-          () => mockPTPMOMMasterDataRepository.fetchPtpMomConfigurationsData());
+              () => mockConfigMasterDataRepository.fetchMasterConfigData());
 
       verify(() => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData());
       verify(
-          () => mockPTPMOMMasterDataRepository.fetchPtpMomConfigurationsData());
+          () => mockConfigMasterDataRepository.fetchMasterConfigData());
     });
 
     test(
@@ -344,19 +345,14 @@ void main() {
           .thenAnswer((_) => Future.value(true));
       when(() => mockUnDepositedPaymentsRepository.fetchUnDepositedPayments())
           .thenAnswer((_) => Future.value(Success([])));
-      when(() => mockPTPMOMMasterDataRepository.fetchPtpMomConfigurationsData())
-          .thenAnswer((_) => Future.value(Success(
-              PTPMOMConfigCollectionsDataEntity(
-                  configDataEntity: configDataEntity,
-                  personContactedDataEntity: personContactedDataEntity,
-                  proofOfVisitDataEntity: proofOfVisitDataEntity,
-                  vehicleWithDataEntity: vehicleWithDataEntity))));
+      when(() => mockConfigMasterDataRepository.fetchMasterConfigData())
+          .thenAnswer((_) => Future.value(true));
 
       recordPtpMomBloc.add(GetAllocatedAccountEvent());
       await untilCalled(
           () => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData());
       await untilCalled(
-          () => mockPTPMOMMasterDataRepository.fetchPtpMomConfigurationsData());
+          () => mockConfigMasterDataRepository.fetchMasterConfigData());
       final expectedStates = [
         RecordPtpDataState(
             ptpMomState: RecordPtpStateStatus.updateField,
@@ -389,10 +385,8 @@ void main() {
           .thenAnswer((_) => Future.value(true));
       when(() => mockUnDepositedPaymentsRepository.fetchUnDepositedPayments())
           .thenAnswer((_) => Future.value(Success([])));
-      when(() => mockPTPMOMMasterDataRepository.fetchPtpMomConfigurationsData())
-          .thenAnswer((_) => Future.value(
-                Fail(ErrorResponse("", [""])),
-              ));
+      when(() => mockConfigMasterDataRepository.fetchMasterConfigData())
+          .thenAnswer((_) => Future.value(false));
       recordPtpMomBloc.add(GetAllocatedAccountEvent());
       final expectedStates = [];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));

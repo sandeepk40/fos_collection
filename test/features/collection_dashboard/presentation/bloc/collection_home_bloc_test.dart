@@ -44,7 +44,6 @@ void main() {
   late MockIsolateOutboundSyncManager mockIsolateOutboundSyncManager;
   late MockConfigMasterDataRepository mockConfigMasterDataRepository;
 
-
   setUp(() {
     mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
     mockAllocatedAccountSyncManager = MockAllocatedAccountSyncManager();
@@ -54,14 +53,13 @@ void main() {
     mockIsolateOutboundSyncManager = MockIsolateOutboundSyncManager();
     mockConfigMasterDataRepository = MockConfigMasterDataRepository();
     bloc = CollectionDashboardBloc(
-      connectivityInfo: mockNetworkConnectivityInfo,
-      accountSyncManager: mockAllocatedAccountSyncManager,
-      ptpmomMasterDataRepository: mockPTPMOMMasterDataRepository,
-      notificationsRepository: mockNotificationsRepository,
-      commonServiceRepository: mockCommonServiceRepository,
-      isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
-      configMasterDataRepository: mockConfigMasterDataRepository
-    );
+        connectivityInfo: mockNetworkConnectivityInfo,
+        accountSyncManager: mockAllocatedAccountSyncManager,
+        ptpmomMasterDataRepository: mockPTPMOMMasterDataRepository,
+        notificationsRepository: mockNotificationsRepository,
+        commonServiceRepository: mockCommonServiceRepository,
+        isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
+        configMasterDataRepository: mockConfigMasterDataRepository);
   });
 
   tearDown(() {
@@ -85,9 +83,8 @@ void main() {
     when(() => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData())
         .thenAnswer((_) =>
             Future.value(Result.success(PTPMOMMasterDataOfflineEntity([]))));
-    when(() => mockPTPMOMMasterDataRepository.fetchPtpMomConfigurationsData())
-        .thenAnswer((_) =>
-            Future.value(Result.success(PTPMOMConfigCollectionsDataEntity())));
+    when(() => mockConfigMasterDataRepository.fetchMasterConfigData())
+        .thenAnswer((_) => Future.value(true));
     when(() => mockConfigMasterDataRepository.fetchMasterConfigData())
         .thenAnswer((_) => Future.value(true));
     when(() => mockPTPMOMMasterDataRepository.getReceiptNumbers())
@@ -109,9 +106,7 @@ void main() {
     await untilCalled(
         () => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData());
     await untilCalled(
-        () => mockPTPMOMMasterDataRepository.fetchPtpMomConfigurationsData());
-    await untilCalled(
-            () => mockConfigMasterDataRepository.fetchMasterConfigData());
+        () => mockConfigMasterDataRepository.fetchMasterConfigData());
     await untilCalled(() => mockPTPMOMMasterDataRepository.getReceiptNumbers());
     await untilCalled(
         () => mockNotificationsRepository.fetchStoredUserNotification());
@@ -119,10 +114,7 @@ void main() {
     //assert
     verify(() => mockAllocatedAccountSyncManager.startAccountSync());
     verify(() => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData());
-    verify(
-        () => mockPTPMOMMasterDataRepository.fetchPtpMomConfigurationsData());
-    verify(
-            () => mockConfigMasterDataRepository.fetchMasterConfigData());
+    verify(() => mockConfigMasterDataRepository.fetchMasterConfigData());
   });
 
   test("bloc should emit outboundSyncStarted when invoke onSyncStarted",

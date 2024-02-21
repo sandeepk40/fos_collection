@@ -118,10 +118,9 @@ class CollectionDashboardBloc
     isolateOutboundSyncManager.delegate = this;
     isolateOutboundSyncManager.executeOutbound();
     await Future.wait([
+      configMasterDataRepository.fetchMasterConfigData(),
       accountSyncManager.startAccountSync(),
       ptpmomMasterDataRepository.fetchPtpMomMasterData(),
-      ptpmomMasterDataRepository.fetchPtpMomConfigurationsData(),
-      configMasterDataRepository.fetchMasterConfigData(),
       ptpmomMasterDataRepository.getReceiptNumbers(),
       notificationsRepository.fetchStoredUserNotification(),
     ]);

@@ -4,6 +4,9 @@ import "package:network/utils/connectivity_info.dart";
 
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../network/network_service.dart";
+import "../../../bank_branch_deposition/domain/entities/bank_branch_ack_pis_entity.dart";
+import "../../../bank_branch_deposition/domain/entities/mapped_bank_detail_entity.dart";
+import "../../../common/data/repository_imp/deposition_entity_mapper.dart";
 import "../../../unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
 import "../../domain/entities/pis_details_entity.dart";
 import "../../domain/repositories/pis_details_repository.dart";
@@ -32,7 +35,7 @@ class PISDetailsRepositoryImpl extends PISDetailsRepository {
           payInSlipNo: pisDetailsRequestModel.payInSlipNo);
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
-          return Result.success(mapPISDetailsEntity(response.pisDetailsData));
+          return Result.success(DepositionEntityMapper.mapPISDetailsEntity(response.pisDetailsData));
         case APIStatus.failure:
           return Result.failure(response.errorResponse);
       }
@@ -41,26 +44,4 @@ class PISDetailsRepositoryImpl extends PISDetailsRepository {
     }
   }
 
-  PISDetailsEntity mapPISDetailsEntity(PISData? pisDetailsData) {
-    return PISDetailsEntity(
-        placeOfDeposit: pisDetailsData?.placeOfDeposit,
-        branchOfDeposit: pisDetailsData?.branch,
-        pisCreationDate: pisDetailsData?.pisCreationDate,
-        payInSlipNo: pisDetailsData?.payInSlipNo,
-        imgSlip: pisDetailsData?.imgSlip,
-        imgSlipName: pisDetailsData?.imgSlipName,
-        totalAmount: pisDetailsData?.totalAmount,
-        paymentMode: pisDetailsData?.paymentMode,
-        status: pisDetailsData?.status,
-        receiptDataEntity: pisDetailsData?.receiptDetails
-            ?.map((e) => ReceiptDataEntity(
-                accountType: e.accountType,
-                receiptDate: e.receiptDate,
-                customerName: e.customerName,
-                branch: e.branch,
-                receiptAmount: e.receiptAmount,
-                receiptNo: e.receiptNo,
-                hpaNo: e.hpaNo))
-            .toList());
-  }
 }

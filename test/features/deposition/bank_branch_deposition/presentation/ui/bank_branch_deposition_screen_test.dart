@@ -6,14 +6,14 @@ import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/constants/deposition_widget_keys.dart";
-import "package:fos_collection/features/common/user/data/datasource/remote/user_info_api.dart";
 import "package:fos_collection/features/common/user/data/repository_impl/user_info_repository_impl.dart";
-import "package:fos_collection/features/deposition/bank_branch_deposition/data/repository_imp/bank_branch_deposition_repository_impl.dart";
+import "package:fos_collection/features/deposition/bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/bloc/bank_branch_deposition_bloc.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/ui/bank_branch_deposition_screen.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/ui/components/bank_branch_deposition_key_value_widget.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/ui/components/place_of_deposit_widget.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/ui/components/searchable_drop_down_widget.dart";
+import "package:fos_collection/features/deposition/common/data/repository_imp/bank_branch_deposition_repository_impl.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/undeposited_payments_repository_impl.dart";
 import "package:fos_collection/features/widgets/custom_dialog_box_widget.dart";
 
@@ -23,7 +23,6 @@ import "package:network/utils/connectivity_info.dart";
 import "../../../../common/testable_widget_wrapper.dart";
 import "../../../../common/user/data/repository_imp/user_info_repository_impl_test.dart";
 import "../../mock_data/mock_bank_branch_deposition_remote_data_source.dart";
-import "../bloc/bank_branch_deposition_bloc_test.dart";
 
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {
@@ -224,7 +223,11 @@ void main() {
 
     expect(
         bankBranchDepositionBloc
-            .bankBranchDepositionEntity.selectedBankDetail?.branchName,
+            .bankBranchDepositionEntity
+            .listBankBranchAckPisEntity
+            .first
+            .selectedMappedBankDetailEntity
+            ?.branchName,
         "SBI-AMRAVATI-CURR. 01000005997");
 
     /*

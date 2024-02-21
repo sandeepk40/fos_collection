@@ -8,12 +8,12 @@ class MappedBankDetailEntity with EquatableMixin {
   });
 
   String? branchName;
-  int? branchKey;
+  String? branchKey;
   String? tcCode;
 
   MappedBankDetailEntity copyWith({
     String? branchName,
-    int? branchKey,
+    String? branchKey,
     String? tcCode,
   }) {
     return MappedBankDetailEntity(

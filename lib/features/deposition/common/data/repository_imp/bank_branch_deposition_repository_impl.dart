@@ -7,15 +7,14 @@ import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../network/network_service.dart";
-import "../../domain/entities/bank_branch_deposition_entity.dart";
+import "../../../bank_branch_deposition/data/datasource/remote/bank_branch_deposition_api.dart";
+import "../../../bank_branch_deposition/data/model/user_mapped_bank_response_model.dart";
+import "../../../bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
+import "../../../bank_branch_deposition/domain/entities/mapped_bank_detail_entity.dart";
 import "package:network/repository/models/result.dart";
 
-import "../../domain/entities/mapped_bank_detail_entity.dart";
-import "../../domain/repositories/bank_branch_deposition_repository.dart";
-import "../datasource/remote/bank_branch_deposition_api.dart";
-import "../model/bank_branch_deposition_request_model.dart";
+import "../../../bank_branch_deposition/domain/repositories/bank_branch_deposition_repository.dart";
 import "../model/bank_branch_deposition_response_model.dart";
-import "../model/user_mapped_bank_response_model.dart";
 
 class BankBranchDepositionRepositoryImpl
     extends BankBranchDepositionRepository {
@@ -79,10 +78,10 @@ class BankBranchDepositionRepositoryImpl
     try {
       UserMappedBankResponseModel responseModel =
           await _bankBranchDepositionApi.getBankListMappedToUser();
-      final listMappedBaknDetails = _mapUserMappedBankDetails(responseModel);
+      final listMappedBankDetails = _mapUserMappedBankDetails(responseModel);
       switch (checkResponseStatus(responseModel.status.toLowerCase())) {
         case APIStatus.success:
-          return Result.success(listMappedBaknDetails);
+          return Result.success(listMappedBankDetails);
         case APIStatus.failure:
           return Result.failure(responseModel.errorResponse);
       }
@@ -96,7 +95,7 @@ class BankBranchDepositionRepositoryImpl
     List<MappedBankDetailEntity> listMappedBankDetailsEntity = [];
     result.data?.forEach((element) {
       listMappedBankDetailsEntity.add(MappedBankDetailEntity(
-        branchKey: element.branchKey,
+        branchKey: element.branchKey.toString(),
         branchName: element.branchName,
         tcCode: element.tcCode,
       ));

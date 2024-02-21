@@ -5,10 +5,10 @@ import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/error/collection_exception.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/data/datasource/remote/bank_branch_deposition_api.dart";
-import "package:fos_collection/features/deposition/bank_branch_deposition/data/model/bank_branch_deposition_response_model.dart";
-import "package:fos_collection/features/deposition/bank_branch_deposition/data/repository_imp/bank_branch_deposition_repository_impl.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/domain/entities/mapped_bank_detail_entity.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/domain/repositories/bank_branch_deposition_repository.dart";
+import "package:fos_collection/features/deposition/common/data/model/bank_branch_deposition_response_model.dart";
+import "package:fos_collection/features/deposition/common/data/repository_imp/bank_branch_deposition_repository_impl.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/repository/models/result.dart";
 
@@ -48,7 +48,7 @@ void main() {
       });
 
   group("Bank Branch Depositions", () {
-    group('Search MMFSL Branch List', () {
+    group("Search MMFSL Branch List", () {
       test("Get list of Bank & Branch when Search string matched", () {
         // Stub the `sound` method.
         when(() => mockMasterDatabaseConnector
@@ -87,7 +87,7 @@ void main() {
       });
     });
 
-    group('Get User Mapped Bank List', () {
+    group("Get User Mapped Bank List", () {
       test(
           "Get accounts mapped to the user with success response when network is available",
           () async {

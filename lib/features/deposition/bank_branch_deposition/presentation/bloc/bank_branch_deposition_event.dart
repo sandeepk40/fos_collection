@@ -25,8 +25,11 @@ class SearchBankBranchAndCode extends BankBranchDepositionEvent {
 
 class SelectAcknowledgmentSlipEvent extends BankBranchDepositionEvent {
   final XFile? selectedAcknowledgmentSlipImage;
+  final String? acknowledgementSlipName;
+  final int index;
 
-  SelectAcknowledgmentSlipEvent({this.selectedAcknowledgmentSlipImage});
+  SelectAcknowledgmentSlipEvent(this.index,
+      {this.selectedAcknowledgmentSlipImage, this.acknowledgementSlipName});
 }
 
 class SelectBankBranchAndCodeEvent extends BankBranchDepositionEvent {
@@ -36,9 +39,9 @@ class SelectBankBranchAndCodeEvent extends BankBranchDepositionEvent {
 }
 
 class SelectBankAccountEvent extends BankBranchDepositionEvent {
-  final String? selectedBranchName;
-
-  SelectBankAccountEvent(this.selectedBranchName);
+  final MappedBankDetailEntity? selectedMappedBankDetailEntity;
+  final int index;
+  SelectBankAccountEvent(this.index, this.selectedMappedBankDetailEntity);
 }
 
 class ClearBankBranchAndCodeEvent extends BankBranchDepositionEvent {}
@@ -48,3 +51,17 @@ class SubmitBankBranchDepositionEvent extends BankBranchDepositionEvent {}
 class GetBankListMappedToUserEvent extends BankBranchDepositionEvent {}
 
 class GetLocationDetailsEvent extends BankBranchDepositionEvent {}
+
+class AddBankBranchAckPisWidgetEvent extends BankBranchDepositionEvent {}
+
+class DeleteBankBranchAckPisWidgetEvent extends BankBranchDepositionEvent {
+  final int index;
+
+  DeleteBankBranchAckPisWidgetEvent(this.index);
+}
+
+class DeleteServerImageEvent extends BankBranchDepositionEvent {
+  final int index;
+
+  DeleteServerImageEvent(this.index);
+}

@@ -2,6 +2,7 @@ import "package:flutter/material.dart";
 
 class UnBatchedDepositionWidgetKeys {
   static final dialogKey = Key("dialog_key");
+  static final showLoaderKey = Key("k_showLoader_ImageViewWidget");
 }
 
 class ViewPayInSlipWidgetKeys {
@@ -20,6 +21,8 @@ class CancelPayInSlipWidgetKeys {
 class BankBranchDepositionWidgetKeys {
   static final backButton = Key("back_button");
   static final ackSlip = Key("ack_slip");
+  static final screenKey = ValueKey("bank_branch_deposition_screen_scaffold");
+  static final snackbarKey = ValueKey("snackbarview_bank_branch_deposition");
 }
 
 class ReportErrOnReceiptWidgetKeys {

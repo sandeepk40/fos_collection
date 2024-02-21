@@ -1,7 +1,7 @@
 import "package:database/master/tables/bank_master.dart";
 import "package:network/repository/models/result.dart";
 
-import "../../data/model/bank_branch_deposition_response_model.dart";
+import "../../../common/data/model/bank_branch_deposition_response_model.dart";
 import "../entities/bank_branch_deposition_entity.dart";
 import "../entities/mapped_bank_detail_entity.dart";
 

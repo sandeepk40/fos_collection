@@ -543,6 +543,10 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         recordPtpMomEntity.selectedVehicleImages =
             event.selectedVehicleImages ?? [];
         break;
+      case RecordPtpFieldSelect.vehicleInsuranceImages:
+        recordPtpMomEntity.selectedVehicleInsuranceImages =
+            event.selectedVehicleInsuranceImages ?? [];
+        break;
       case RecordPtpFieldSelect.deathCertificateImages:
         recordPtpMomEntity.selectedDeathCertificateImages =
             event.selectedDeathCertificateImages ?? [];

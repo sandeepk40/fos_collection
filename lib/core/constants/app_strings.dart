@@ -149,6 +149,7 @@ const String kDisposition = "Disposition";
 const String kSubDisposition = "Sub-disposition";
 const String kDeathCertificateText = "Death Certificate";
 const String kPleaseMention = "Please mention";
+const String kVehicleInsurance = "Vehicle Insurance";
 const String kCustomerNotAvailableAddress =
     "Customer is not available at address";
 const String kCustomerOutOFStation = "Customer is out of station";
@@ -480,15 +481,21 @@ const String kCallStarted = "STARTED";
 const String kCallNotConnected = "Not Connected";
 const String kCallCompleted = "COMPLETED";
 const String kLastVisitAddressTitle = "Last visit address";
-const String kLastReceiptGeneratedAddressTitle = "Last receipt generation address";
+const String kLastReceiptGeneratedAddressTitle =
+    "Last receipt generation address";
 const String kViewOnMap = "View on map";
 const String kNoNavigationAppTitle = "Navigation App not found";
-const String kNoNavigationAppMessage = "Please install any navigation application to proceed further.";
-const String kAndroidGoogleMapsUrl="https://www.google.com/maps/search/?api=1&query=";
-const String kGoogleMapsPlayStoreUrl = "https://play.google.com/store/apps/details?id=com.google.android.apps.maps";
+const String kNoNavigationAppMessage =
+    "Please install any navigation application to proceed further.";
+const String kAndroidGoogleMapsUrl =
+    "https://www.google.com/maps/search/?api=1&query=";
+const String kGoogleMapsPlayStoreUrl =
+    "https://play.google.com/store/apps/details?id=com.google.android.apps.maps";
 const String kAppleMapsUrl = "https://maps.apple.com/?q=";
-const String kAppleGooleMapsUrl = "comgooglemaps://?saddr=&directionsmode=driving&daddr=";
-const String kAppleGoolgeMapsAppStoreUrl = "https://apps.apple.com/us/app/google-maps/id585027354";
+const String kAppleGooleMapsUrl =
+    "comgooglemaps://?saddr=&directionsmode=driving&daddr=";
+const String kAppleGoolgeMapsAppStoreUrl =
+    "https://apps.apple.com/us/app/google-maps/id585027354";
 const String kMahindraNumber = "(27366843287473847)";
 const String kEvolutePrefix = "ES";
 const String kVisiontekPrefix = "97";

@@ -38,6 +38,7 @@ class RecordPtpRequestMapper {
   static const String isFIRSeen = "isFIRSeen";
   static const String firData = "firData";
   static const String deathCertificateImageData = "deathCertificateImageData";
+  static const String vehicleInsuranceImageData = "vehicleInsuranceImageData";
   static const String visitTypeProof = "visitTypeProof";
   static const String imageProofData = "imageProofData";
   static const String mentionText = "mentionText";

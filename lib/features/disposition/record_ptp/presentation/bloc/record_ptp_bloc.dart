@@ -28,7 +28,7 @@ import "../../../../common/account/data/repository_imp/allocated_accounts_reposi
 import "../../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../../common/account/domain/entities/contact_address_entity.dart";
 import "../../../../common/account/domain/repositories/allocated_accounts_repository.dart";
-import "../../../../common/ptp_disposition_constants.dart";
+import "../../../../common/master_config.dart";
 import "../../../../data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
 import "../../../../data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "../../../../data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
@@ -203,21 +203,14 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));
     }
-
-    Result<dynamic> configurationDataResult =
-        await masterDataRepository.fetchPtpMomConfigurationsData();
-    if (configurationDataResult is Success<PTPMOMConfigCollectionsDataEntity>) {
-      recordPtpMomEntity.personContactedEntities =
-          configurationDataResult.data.personContactedDataEntity ?? [];
-      recordPtpMomEntity.vehicleWithEntities =
-          configurationDataResult.data.vehicleWithDataEntity ?? [];
-      recordPtpMomEntity.proofOfVisitEntities =
-          configurationDataResult.data.proofOfVisitDataEntity ?? [];
-      _updateUIBasedOnFields(emit,
-          isShowLoader: !(recordPtpMomEntity.isAllocatedUser ?? false));
-    } else if (result is Fail) {
-      emit(state.copyWith(showLoader: false));
-    }
+    recordPtpMomEntity.personContactedEntities =
+        MasterConfig.dispositionDropdown.personContactedList;
+    recordPtpMomEntity.vehicleWithEntities =
+        MasterConfig.dispositionDropdown.vehicleWithList;
+    recordPtpMomEntity.proofOfVisitEntities =
+        MasterConfig.dispositionDropdown.proofOfVisitList;
+    _updateUIBasedOnFields(emit,
+        isShowLoader: !(recordPtpMomEntity.isAllocatedUser ?? false));
 
     await _getLocationDetails(emit);
     await _getNetworkStatus(emit);
@@ -600,11 +593,11 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     if (offlineResult is Fail) {
       var description = "";
       if (offlineResult.errorCode == "ER001") {
-        description = kReceiptLimitExceededMsg.replaceAll(
-            "{1}", "${DispositionConfig.kFEsOfflineNoOfRecipeCollectionLimit}");
+        description = kReceiptLimitExceededMsg.replaceAll("{1}",
+            "${MasterConfig.dataConfig.kFEsOfflineNoOfRecipeCollectionLimit}");
       } else {
         description = kCashLimitExceededMsg.replaceAll("{1}",
-            "${DispositionConfig.kFEsOfflineAmountCollectionLimit.amountInLacsString()}");
+            "${MasterConfig.dataConfig.kFEsOfflineAmountCollectionLimit.amountInLacsString()}");
       }
       return emit(state.copyWith(
         stateCounter: uniqueStateCounter(),
@@ -836,7 +829,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   bool validateCollectPaymentWithCash() {
     return (recordPtpMomEntity.selectSubDispositionEntity?.name == kCash &&
             ((recordPtpMomEntity.allocatedAccountEntity?.currentDemand ?? 0) >
-                DispositionConfig.kDailyCashCollectionLimit))
+                MasterConfig.dataConfig.kDailyCashCollectionLimit))
         ? false
         : true;
   }
@@ -1186,12 +1179,12 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     }
     if (cashOldestReceiptDate != null &&
         cashOldestReceiptDate.difference(DateTime.now()).inDays.abs() >
-            PtpConfig.cashDueDayMaxLimit) {
+            MasterConfig.dataConfig.cashDueDayMaxLimit) {
       showCashErrMsg = true;
     }
     if (chequeDdOldestReceiptDate != null &&
         chequeDdOldestReceiptDate.difference(DateTime.now()).inDays.abs() >
-            PtpConfig.chequeDdDueDayMaxLimit) {
+            MasterConfig.dataConfig.chequeDdDueDayMaxLimit) {
       showChequeDdErrMsg = true;
     }
     if (showCashErrMsg && showChequeDdErrMsg) {

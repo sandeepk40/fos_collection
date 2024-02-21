@@ -7,8 +7,9 @@ import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/components/drodown_menu_widget.dart";
 import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../../core/constants/app_strings.dart";
+import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../../core/utils/common_utils.dart";
-import "../../../../../common/ptp_disposition_constants.dart";
+import "../../../../../common/master_config.dart";
 import "../../../../../data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "../../../domain/entities/record_ptp_enums.dart";
 import "../../bloc/record_ptp_bloc.dart";
@@ -37,7 +38,7 @@ class SubDispositionWidget extends StatelessWidget {
                   (state.recordPtpEntity?.allocatedAccountEntity
                               ?.currentDemand ??
                           0) >
-                      DispositionConfig.kDailyCashCollectionLimit)
+                      MasterConfig.dataConfig.kDailyCashCollectionLimit)
               ? true
               : false,
           errorText: (state.recordPtpEntity?.selectSubDispositionEntity?.name ==
@@ -45,8 +46,8 @@ class SubDispositionWidget extends StatelessWidget {
                   (state.recordPtpEntity?.allocatedAccountEntity
                               ?.currentDemand ??
                           0) >
-                      DispositionConfig.kDailyCashCollectionLimit)
-              ? DispositionConfig.kDailyCashLimitErrorMessage
+                      MasterConfig.dataConfig.kDailyCashCollectionLimit)
+              ? context.dispositionAndDepositionLocalization.dailyCashLimitErrorMessage(MasterConfig.dataConfig.kDailyCashCollectionLimit.toString())
               : kRequiredFieldMsg,
           dropdownItems: _getSubDispositionList(),
           width: CommonUtils.getDropDownWidth(context),

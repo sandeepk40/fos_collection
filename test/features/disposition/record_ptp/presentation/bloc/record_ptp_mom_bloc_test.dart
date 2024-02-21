@@ -12,7 +12,7 @@ import "package:fos_collection/features/accounts/account_details/data/model/acco
 import "package:fos_collection/features/accounts/account_details/domain/repositories/account_details_repository.dart";
 import "package:fos_collection/features/common/account/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
-import "package:fos_collection/features/common/ptp_disposition_constants.dart";
+import "package:fos_collection/features/common/master_config.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
@@ -2150,7 +2150,7 @@ void main() {
           recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
       var description = "";
       description = kReceiptLimitExceededMsg.replaceAll(
-          "{1}", "${DispositionConfig.kFEsOfflineNoOfRecipeCollectionLimit}");
+          "{1}", "${MasterConfig.dataConfig.kFEsOfflineNoOfRecipeCollectionLimit}");
 
       var failureState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
@@ -2178,7 +2178,7 @@ void main() {
           recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
       var description = "";
       description = kCashLimitExceededMsg.replaceAll("{1}",
-          "${DispositionConfig.kFEsOfflineAmountCollectionLimit.amountInLacsString()}");
+          "${MasterConfig.dataConfig.kFEsOfflineAmountCollectionLimit.amountInLacsString()}");
 
       var failureState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,

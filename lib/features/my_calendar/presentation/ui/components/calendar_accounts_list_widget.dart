@@ -4,13 +4,11 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/tabs/tab_widget.dart";
 import "package:flutter/material.dart";
-import "package:flutter_bloc/flutter_bloc.dart";
 import "package:table_calendar/table_calendar.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
-import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
@@ -26,11 +24,13 @@ class CalendarAccountsListWidget extends StatefulWidget {
   final Function(CalendarFormat) onFormatChanged;
   final CalendarFormat calendarFormat;
   MyCalendarScreenActions? myCalendarScreenActions;
+  MyCalendarDataState state;
 
   CalendarAccountsListWidget(
       {Key? key,
       required this.onFormatChanged,
       required this.calendarFormat,
+      required this.state,
       this.myCalendarScreenActions})
       : super(key: key);
 
@@ -46,11 +46,6 @@ class _CalendarAccountsListWidgetState extends State<CalendarAccountsListWidget>
   late double dy;
   late double height;
   static const double triggerDy = 80;
-
-  @override
-  void initState() {
-    super.initState();
-  }
 
   Future<bool> getNetWorkStatus() async {
     return CommonUtils.getNetworkStatus();
@@ -115,239 +110,223 @@ class _CalendarAccountsListWidgetState extends State<CalendarAccountsListWidget>
           top = 0;
           height = constraints.maxHeight;
         },
-        child: BlocConsumer<MyCalendarBloc, MyCalendarDataState>(
-          listener: (context, state) {
-            if (state.myCalendarScreenStatus ==
-                MyCalendarScreenStatus.allocatedAccountsFailure) {
-              context.showSnackBarView(
-                  state.errorMessage ??
-                      context.collectionCommonLocalization.failureText,
-                  key: MyCalendarWidgetKeys.failureSnakbar);
-            }
-          },
-          builder: (context, state) {
-            return Stack(
-              children: [
-                if (state.myCalendarScreenStatus ==
-                        MyCalendarScreenStatus.allocatedAccountsSuccess &&
-                    state.calendarNudgeType != CalendarNudgeType.none) ...[
-                  NudgeActivityWidget(
-                    nudgeTextColor: state.calendarNudgeType ==
-                            CalendarNudgeType.highActivity
-                        ? context.getColor(AppColor.dark_error_red)
-                        : context.getColor(AppColor.secondary_orange),
-                    nudgeText: state.calendarNudgeType ==
-                            CalendarNudgeType.highActivity
-                        ? context.collectionCommonLocalization.highActivityToday
-                        : context.collectionCommonLocalization.lowActivityToday,
-                    nudgeBackground: state.calendarNudgeType ==
-                            CalendarNudgeType.highActivity
-                        ? context.getColor(AppColor.primary_red_background2)
-                        : context.getColor(AppColor.secondary_orange_light),
+        child: Stack(
+          children: [
+            if (widget.state.myCalendarScreenStatus ==
+                    MyCalendarScreenStatus.allocatedAccountsSuccess &&
+                widget.state.calendarNudgeType != CalendarNudgeType.none) ...[
+              NudgeActivityWidget(
+                nudgeTextColor: widget.state.calendarNudgeType ==
+                        CalendarNudgeType.highActivity
+                    ? context.getColor(AppColor.dark_error_red)
+                    : context.getColor(AppColor.secondary_orange),
+                nudgeText: widget.state.calendarNudgeType ==
+                        CalendarNudgeType.highActivity
+                    ? context.collectionCommonLocalization.highActivityToday
+                    : context.collectionCommonLocalization.lowActivityToday,
+                nudgeBackground: widget.state.calendarNudgeType ==
+                        CalendarNudgeType.highActivity
+                    ? context.getColor(AppColor.primary_red_background2)
+                    : context.getColor(AppColor.secondary_orange_light),
+              ),
+            ],
+            Positioned(
+              top: calculateTopSpace(widget.state),
+              left: 0,
+              width: constraints.maxWidth,
+              child: Container(
+                width: double.infinity,
+                height: height,
+                decoration: ShapeDecoration(
+                  color: Colors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(Constants.kSize8),
+                      topRight: Radius.circular(Constants.kSize8),
+                    ),
                   ),
-                ],
-                Positioned(
-                  top: calculateTopSpace(state),
-                  left: 0,
-                  width: constraints.maxWidth,
-                  child: Container(
-                    width: double.infinity,
-                    height: height,
-                    decoration: ShapeDecoration(
-                      color: Colors.white,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.only(
-                          topLeft: Radius.circular(Constants.kSize8),
-                          topRight: Radius.circular(Constants.kSize8),
-                        ),
+                  shadows: [
+                    BoxShadow(
+                      color: context.getColor(AppColor.primary_light_grey1),
+                      blurRadius: Constants.kSize24,
+                      offset: Offset(0, Constants.kSize4),
+                    )
+                  ],
+                ),
+                child: Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: Constants.kSize14,
+                          horizontal: Constants.kSize80),
+                      child: Container(
+                        width: Constants.kSize88,
+                        height: Constants.kSize4,
+                        color: context.getColor(AppColor.primary_light_grey1),
                       ),
-                      shadows: [
-                        BoxShadow(
-                          color: context.getColor(AppColor.primary_light_grey1),
-                          blurRadius: Constants.kSize24,
-                          offset: Offset(0, Constants.kSize4),
+                    ),
+                    if (widget.state.myCalendarScreenStatus ==
+                        MyCalendarScreenStatus.allocatedAccountsNotFound) ...[
+                      Expanded(
+                          key: MyCalendarWidgetKeys.noDataFound,
+                          child: NoDataFoundWidget())
+                    ],
+                    if (widget.state.myCalendarScreenStatus ==
+                        MyCalendarScreenStatus.allocatedAccountsSuccess) ...[
+                      if (widget.state.toggleCalendarFormat ==
+                          CalendarFormat.month) ...[
+                        Expanded(
+                          key: MyCalendarWidgetKeys.calendarWeekViewListing,
+                          child: SingleChildScrollView(
+                            child: Wrap(
+                              children: [
+                                DayWiseSummaryHeaderWidget(
+                                  ptpCount: widget.state.ptpCount.toString(),
+                                  cycleDueCount:
+                                      widget.state.cycleDueCount.toString(),
+                                  followUpCount:
+                                      widget.state.followUpCount.toString(),
+                                  totalCount: widget.state.allCount.toString(),
+                                ),
+                                Padding(
+                                    padding: EdgeInsets.only(
+                                      left: Constants.kSize20,
+                                      right: Constants.kSize20,
+                                      bottom: Constants.kSize10,
+                                    ),
+                                    child: Text(
+                                        context.collectionCommonLocalization
+                                            .dayWiseSummary,
+                                        style: AppFonts.georamaMedium14)),
+                                ListView.builder(
+                                  shrinkWrap: true,
+                                  controller: ScrollController(),
+                                  itemCount:
+                                      widget.state.activitiesCalendar?.length,
+                                  padding: EdgeInsets.only(
+                                      bottom: Constants.kSize24),
+                                  itemBuilder:
+                                      (BuildContext context, int index) {
+                                    return DayWiseSummaryCardWidget(
+                                      index: index,
+                                      onTapCard: (activitiesCalendarEntity,
+                                          index, activityType) {
+                                        widget.myCalendarScreenActions
+                                            ?.onChangeCalendarFormat(
+                                                dateSelected: DateTimeHelper
+                                                    .getSelectedCalendarDateFromString(
+                                                        activitiesCalendarEntity
+                                                            .date),
+                                                context: context,
+                                                isToggle: true,
+                                                toggleCalendarformat:
+                                                    CalendarFormat.week,
+                                                calendarActivityType:
+                                                    activityType);
+                                      },
+                                      activitiesCalendarEntity: widget
+                                          .state.activitiesCalendar![index],
+                                    );
+                                  },
+                                ),
+                              ],
+                            ),
+                          ),
                         )
                       ],
-                    ),
-                    child: Column(
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: Constants.kSize14,
-                              horizontal: Constants.kSize80),
-                          child: Container(
-                            width: Constants.kSize88,
-                            height: Constants.kSize4,
-                            color:
-                                context.getColor(AppColor.primary_light_grey1),
+                      if (widget.state.toggleCalendarFormat ==
+                          CalendarFormat.week) ...[
+                        Expanded(
+                          key: MyCalendarWidgetKeys.calendarDayViewListing,
+                          child: Padding(
+                            padding: widget.state.myCalendarScreenStatus ==
+                                        MyCalendarScreenStatus
+                                            .allocatedAccountsSuccess &&
+                                    widget.state.calendarNudgeType !=
+                                        CalendarNudgeType.none
+                                ? EdgeInsets.only(bottom: Constants.kSize50)
+                                : EdgeInsets.only(),
+                            child: TabWidget(
+                              selectedIndex: widget
+                                          .state.calendarActivityType !=
+                                      null
+                                  ? widget.state.calendarActivityType ==
+                                          CalendarActivityType.ptp
+                                      ? 1
+                                      : widget.state.calendarActivityType ==
+                                              CalendarActivityType.cycleDue
+                                          ? 2
+                                          : widget.state.calendarActivityType ==
+                                                  CalendarActivityType.followUp
+                                              ? 3
+                                              : 0
+                                  : 0,
+                              tabController:
+                                  TabController(length: 4, vsync: this),
+                              tabTitles: [
+                                "${context.collectionCommonLocalization.all} (${widget.state.allAllocatedAccounts?.length ?? 0})",
+                                "${context.collectionCommonLocalization.ptp} (${widget.state.ptpAllocatedAccounts?.length ?? 0})",
+                                "${context.collectionCommonLocalization.cycleDue} (${widget.state.cycleDueAllocatedAccounts?.length ?? 0})",
+                                "${context.collectionCommonLocalization.followUp} (${widget.state.followUpAllocatedAccounts?.length ?? 0})",
+                              ],
+                              tabContent: [
+                                AllocatedAccountsListWidget(
+                                    listAccounts:
+                                        widget.state.allAllocatedAccounts ?? [],
+                                    scrollController: ScrollController(),
+                                    loadMore: false,
+                                    allocatedAccountsActions:
+                                        AllocatedAccountsActions()),
+                                AllocatedAccountsListWidget(
+                                    listAccounts:
+                                        widget.state.ptpAllocatedAccounts ?? [],
+                                    scrollController: ScrollController(),
+                                    loadMore: false,
+                                    allocatedAccountsActions:
+                                        AllocatedAccountsActions()),
+                                AllocatedAccountsListWidget(
+                                    listAccounts: widget
+                                            .state.cycleDueAllocatedAccounts ??
+                                        [],
+                                    scrollController: ScrollController(),
+                                    loadMore: false,
+                                    allocatedAccountsActions:
+                                        AllocatedAccountsActions()),
+                                AllocatedAccountsListWidget(
+                                    listAccounts: widget
+                                            .state.followUpAllocatedAccounts ??
+                                        [],
+                                    scrollController: ScrollController(),
+                                    loadMore: false,
+                                    allocatedAccountsActions:
+                                        AllocatedAccountsActions()),
+                              ],
+                            ),
+                          ),
+                        )
+                      ],
+                    ],
+                    if (widget.state.myCalendarScreenStatus ==
+                        MyCalendarScreenStatus.changedCalendarMonth) ...[
+                      Expanded(
+                        child: Container(),
+                      )
+                    ],
+                    if (widget.state.myCalendarScreenStatus ==
+                        MyCalendarScreenStatus.loading) ...[
+                      Expanded(
+                        child: Center(
+                          child: Center(
+                            child: CustomLoadingIndicator(),
                           ),
                         ),
-                        if (state.myCalendarScreenStatus ==
-                            MyCalendarScreenStatus
-                                .allocatedAccountsNotFound) ...[
-                          Expanded(
-                              key: MyCalendarWidgetKeys.noDataFound,
-                              child: NoDataFoundWidget())
-                        ],
-                        if (state.myCalendarScreenStatus ==
-                            MyCalendarScreenStatus
-                                .allocatedAccountsSuccess) ...[
-                          if (state.toggleCalendarFormat ==
-                              CalendarFormat.month) ...[
-                            Expanded(
-                              key: MyCalendarWidgetKeys.calendarWeekViewListing,
-                              child: SingleChildScrollView(
-                                child: Wrap(
-                                  children: [
-                                    DayWiseSummaryHeaderWidget(
-                                      ptpCount: state.ptpCount.toString(),
-                                      cycleDueCount:
-                                          state.cycleDueCount.toString(),
-                                      followUpCount:
-                                          state.followUpCount.toString(),
-                                      totalCount: state.allCount.toString(),
-                                    ),
-                                    Padding(
-                                        padding: EdgeInsets.only(
-                                          left: Constants.kSize20,
-                                          right: Constants.kSize20,
-                                          bottom: Constants.kSize10,
-                                        ),
-                                        child: Text(
-                                            context.collectionCommonLocalization
-                                                .dayWiseSummary,
-                                            style: AppFonts.georamaMedium14)),
-                                    ListView.builder(
-                                      shrinkWrap: true,
-                                      controller: ScrollController(),
-                                      itemCount:
-                                          state.activitiesCalendar?.length,
-                                      padding: EdgeInsets.only(
-                                          bottom: Constants.kSize24),
-                                      itemBuilder:
-                                          (BuildContext context, int index) {
-                                        return DayWiseSummaryCardWidget(
-                                          index: index,
-                                          onTapCard: (activitiesCalendarEntity,
-                                              index, activityType) {
-                                            widget.myCalendarScreenActions
-                                                ?.onChangeCalendarFormat(
-                                                    dateSelected: DateTimeHelper
-                                                        .getSelectedCalendarDateFromString(
-                                                            activitiesCalendarEntity
-                                                                .date),
-                                                    context: context,
-                                                    isToggle: true,
-                                                    toggleCalendarformat:
-                                                        CalendarFormat.week,
-                                                    calendarActivityType:
-                                                        activityType);
-                                          },
-                                          activitiesCalendarEntity:
-                                              state.activitiesCalendar![index],
-                                        );
-                                      },
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            )
-                          ],
-                          if (state.toggleCalendarFormat ==
-                              CalendarFormat.week) ...[
-                            Expanded(
-                              key: MyCalendarWidgetKeys.calendarDayViewListing,
-                              child: Padding(
-                                padding: state.myCalendarScreenStatus ==
-                                            MyCalendarScreenStatus
-                                                .allocatedAccountsSuccess &&
-                                        state.calendarNudgeType !=
-                                            CalendarNudgeType.none
-                                    ? EdgeInsets.only(bottom: Constants.kSize50)
-                                    : EdgeInsets.only(),
-                                child: TabWidget(
-                                  selectedIndex: state.calendarActivityType !=
-                                          null
-                                      ? state.calendarActivityType ==
-                                              CalendarActivityType.ptp
-                                          ? 1
-                                          : state.calendarActivityType ==
-                                                  CalendarActivityType.cycleDue
-                                              ? 2
-                                              : state.calendarActivityType ==
-                                                      CalendarActivityType
-                                                          .followUp
-                                                  ? 3
-                                                  : 0
-                                      : 0,
-                                  tabController:
-                                      TabController(length: 4, vsync: this),
-                                  tabTitles: [
-                                    "${context.collectionCommonLocalization.all} (${state.allAllocatedAccounts?.length ?? 0})",
-                                    "${context.collectionCommonLocalization.ptp} (${state.ptpAllocatedAccounts?.length ?? 0})",
-                                    "${context.collectionCommonLocalization.cycleDue} (${state.cycleDueAllocatedAccounts?.length ?? 0})",
-                                    "${context.collectionCommonLocalization.followUp} (${state.followUpAllocatedAccounts?.length ?? 0})",
-                                  ],
-                                  tabContent: [
-                                    AllocatedAccountsListWidget(
-                                        listAccounts:
-                                            state.allAllocatedAccounts ?? [],
-                                        scrollController: ScrollController(),
-                                        loadMore: false,
-                                        allocatedAccountsActions:
-                                            AllocatedAccountsActions()),
-                                    AllocatedAccountsListWidget(
-                                        listAccounts:
-                                            state.ptpAllocatedAccounts ?? [],
-                                        scrollController: ScrollController(),
-                                        loadMore: false,
-                                        allocatedAccountsActions:
-                                            AllocatedAccountsActions()),
-                                    AllocatedAccountsListWidget(
-                                        listAccounts:
-                                            state.cycleDueAllocatedAccounts ??
-                                                [],
-                                        scrollController: ScrollController(),
-                                        loadMore: false,
-                                        allocatedAccountsActions:
-                                            AllocatedAccountsActions()),
-                                    AllocatedAccountsListWidget(
-                                        listAccounts:
-                                            state.followUpAllocatedAccounts ??
-                                                [],
-                                        scrollController: ScrollController(),
-                                        loadMore: false,
-                                        allocatedAccountsActions:
-                                            AllocatedAccountsActions()),
-                                  ],
-                                ),
-                              ),
-                            )
-                          ],
-                        ],
-                        if (state.myCalendarScreenStatus ==
-                            MyCalendarScreenStatus.changedCalendarMonth) ...[
-                          Expanded(
-                            child: Container(),
-                          )
-                        ],
-                        if (state.myCalendarScreenStatus ==
-                            MyCalendarScreenStatus.loading) ...[
-                          Expanded(
-                            child: Center(
-                              child: Center(
-                                child: CustomLoadingIndicator(),
-                              ),
-                            ),
-                          )
-                        ],
-                      ],
-                    ),
-                  ),
+                      )
+                    ],
+                  ],
                 ),
-              ],
-            );
-          },
+              ),
+            ),
+          ],
         ),
       );
     });

@@ -336,31 +336,31 @@ class _HomeScreenViewState extends State<HomeScreenView> {
         break;
       case MyTaskType.is30Plus6MOBContracts:
         filterType = FilterType(
-            filterEnum: FilterEnum.is30Plus6MOBContracts, isFilter: true);
+            filterEnum: FilterEnum.thirtyPlus6MOBContracts, isFilter: true);
         break;
       case MyTaskType.lastPlusCurrentMonthUnpaid:
         filterType = FilterType(
-            filterEnum: FilterEnum.isLastCurrentMonthUnpaid, isFilter: false);
+            filterEnum: FilterEnum.lastCurrentMonthUnpaid, isFilter: false);
         break;
       case MyTaskType.ageing1FF:
         filterType =
-            FilterType(filterEnum: FilterEnum.isAgeing1FF, isFilter: false);
+            FilterType(filterEnum: FilterEnum.ageing1FF, isFilter: false);
         break;
       case MyTaskType.ageing3FF:
         filterType =
-            FilterType(filterEnum: FilterEnum.isAgeing3FF, isFilter: false);
+            FilterType(filterEnum: FilterEnum.ageing3FF, isFilter: false);
         break;
       case MyTaskType.stage3Contracts:
         filterType = FilterType(
-            filterEnum: FilterEnum.isStage3contract, isFilter: false);
+            filterEnum: FilterEnum.stage3contract, isFilter: false);
         break;
       case MyTaskType.ageing2FF:
         filterType =
-            FilterType(filterEnum: FilterEnum.isAgeing2FF, isFilter: false);
+            FilterType(filterEnum: FilterEnum.ageing2FF, isFilter: false);
         break;
       case MyTaskType.ageing4to12FF:
         filterType =
-            FilterType(filterEnum: FilterEnum.isAgeing412FF, isFilter: false);
+            FilterType(filterEnum: FilterEnum.ageing412FF, isFilter: false);
         break;
     }
     collectionGlobalNavigatorKey.currentState

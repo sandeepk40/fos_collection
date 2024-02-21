@@ -75,13 +75,6 @@ class _HomeScreenViewState extends State<HomeScreenView> {
       if (state.status == HomeScreenStatus.failure) {
         CommonUtils.showSnackBar(state.errorMessage, context);
       }
-
-      if (state.status == HomeScreenStatus.success){
-        // context
-        //     .read<HomeScreenBloc>()
-        //     .add(UpdateNotificationCountEvent());
-      }
-
     }, builder: (context, state) {
       return Scaffold(
         key: const ValueKey("k_home_screen_scaffold"),

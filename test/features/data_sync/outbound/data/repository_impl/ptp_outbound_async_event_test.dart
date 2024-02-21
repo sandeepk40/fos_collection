@@ -188,7 +188,7 @@ void main() {
       modeOfContact: kVisit,
       disposition: kWillNotPay,
       dispositionCode: "",
-      subDisposition: kVehicleTheftStolen,
+      subDisposition: kWillNotPayVehicleTheftStolen,
       subDispositionCode: "CNP_Vehicle_Theft_Stolen",
     );
     stubbingFileHandling();

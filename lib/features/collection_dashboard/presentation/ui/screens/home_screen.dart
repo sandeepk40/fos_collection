@@ -103,7 +103,9 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                 BlocProvider.value(
                     value: BlocProvider.of<HomeScreenBloc>(context)),
               ], child: HomeScreenSearch());
-            }));
+            })).then((value) => context
+                .read<HomeScreenBloc>()
+                .add(GetLandingCollectionsEvent()));
           },
           onlineVisibility: true,
           isOnline: state.isNetworkStatus,

@@ -71,6 +71,7 @@ class AccountDetailsDataState extends Equatable {
       this.longitude,
       this.isPrinterConnected = false,
       this.legalHistoryDocs = const [],
+      this.legalHistoryPDFDocs = const [],
       this.docSubType});
 
   final String? callerId;
@@ -96,6 +97,7 @@ class AccountDetailsDataState extends Equatable {
   final double? longitude;
 
   final List<Uint8List> legalHistoryDocs;
+  final List<Uint8List> legalHistoryPDFDocs;
   final String? docSubType;
 
   AccountDetailsDataState copyWith(
@@ -118,6 +120,7 @@ class AccountDetailsDataState extends Equatable {
       double? longitude,
       bool isPrinterConnected = false,
       List<Uint8List>? legalHistoryDocs,
+      List<Uint8List>? legalHistoryPDFDocs,
       String? docSubType}) {
     return AccountDetailsDataState(
         callerId: callerId ?? this.callerId,
@@ -140,6 +143,7 @@ class AccountDetailsDataState extends Equatable {
         longitude: longitude ?? this.longitude,
         isPrinterConnected: isPrinterConnected ?? this.isPrinterConnected,
         legalHistoryDocs: legalHistoryDocs ?? this.legalHistoryDocs,
+        legalHistoryPDFDocs: legalHistoryPDFDocs ?? this.legalHistoryPDFDocs,
         docSubType: docSubType ?? this.docSubType);
   }
 
@@ -162,6 +166,7 @@ class AccountDetailsDataState extends Equatable {
         longitude,
         isPrinterConnected,
         legalHistoryDocs,
+        legalHistoryPDFDocs,
         docSubType
       ];
 }

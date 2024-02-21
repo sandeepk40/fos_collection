@@ -294,9 +294,13 @@ class RecordPtpEntity with EquatableMixin {
     if (allocatedAccountEntity?.clusterId != null) {
       data[RecordPtpRequestMapper.clusterId] = allocatedAccountEntity?.clusterId;
     }
-    if (allocatedAccountEntity?.customerName != null) {
+
+    if (allocatedAccountEntity?.customerName != null && allocatedAccountEntity?.customerName?.isNotEmpty == true) {
       data[RecordPtpRequestMapper.customerName] = allocatedAccountEntity?.customerName?.trim();
+    } else if (allocatedAccountEntity?.accountName != null) {
+      data[RecordPtpRequestMapper.customerName] = allocatedAccountEntity?.accountName?.trim();
     }
+
     data[RecordPtpRequestMapper.allocatedUser] = userId;
     if (selectModeOfContact == kVisit) {
       data[RecordPtpRequestMapper.longitude] = longitude.toString();
@@ -417,7 +421,8 @@ class RecordPtpEntity with EquatableMixin {
                     [];
           }
         }
-        if (selectSubDispositionEntity?.name == kVehicleTheftStolen) {
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kWillNotPayVehicleTheftStolen.toLowerCase()}") {
           if (selectedHaveSeenFIROption == kYes &&
               selectedFIRImages.isNotEmpty) {
             data[RecordPtpRequestMapper.firData] =
@@ -460,7 +465,8 @@ class RecordPtpEntity with EquatableMixin {
                     [];
           }
         }
-        if (selectSubDispositionEntity?.name == kVehicleTheftStolen) {
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kCanNotPayVehicleTheftStolen.toLowerCase()}") {
           if (selectedHaveSeenFIROption == kYes &&
               selectedFIRImages.isNotEmpty) {
             data[RecordPtpRequestMapper.firData] =
@@ -610,7 +616,8 @@ class RecordPtpEntity with EquatableMixin {
                 uploadMediaType: UploadMediaType.insuranceClaimImage));
           }
         }
-        if (selectSubDispositionEntity?.name == kVehicleTheftStolen) {
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kWillNotPayVehicleTheftStolen.toLowerCase()}") {
           if (selectedHaveSeenFIROption == kYes &&
               selectedFIRImages.isNotEmpty) {
             uploadFiles.add(UploadMediaS3Model(
@@ -643,7 +650,8 @@ class RecordPtpEntity with EquatableMixin {
                 uploadMediaType: UploadMediaType.insuranceClaimImage));
           }
         }
-        if (selectSubDispositionEntity?.name == kVehicleTheftStolen) {
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kCanNotPayVehicleTheftStolen.toLowerCase()}") {
           if (selectedHaveSeenFIROption == kYes &&
               selectedFIRImages.isNotEmpty) {
             uploadFiles.add(UploadMediaS3Model(

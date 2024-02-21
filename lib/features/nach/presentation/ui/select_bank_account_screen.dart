@@ -1,0 +1,164 @@
+import "package:dls/assets/constants.dart";
+import "package:dls/assets/f_o_s_icons_icons.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
+import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
+import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
+import "package:dls/widgets/buttons/outlined_buttons/outlined_button_widget.dart";
+import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
+import "package:flutter/material.dart";
+
+import "../../../../core/extensions/collection_localization_extension.dart";
+import "components/bank_account_widget.dart";
+
+class SelectBankAccountScreen extends StatelessWidget {
+  const SelectBankAccountScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBarFullScreenWidget(
+        titleWidget: Text(
+          "Select Bank Account",
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        centerTitle: false,
+        automaticallyImplyLeading: false,
+        trailingIcons: <Widget>[
+          kebabMenuButton(
+              key: GlobalKey(),
+              popList: [],
+              onItemSelected: (onItemSelected) {})
+        ],
+        leadingIcon: IconButton(
+          icon: Icon(
+            FOSIcons.back_icon,
+            size: Constants.kSize16,
+            color: context.getColor(AppColor.primary_dark_grey),
+            semanticLabel:
+                context.collectionCommonLocalization.backButtonLabelText,
+          ),
+          onPressed: () {
+            Navigator.pop(context);
+          },
+        ),
+      ),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(Constants.kPadding14),
+            child: Text(
+              "Select repayment bank account",
+              style: TextStyle(
+                  fontSize: Constants.kSize14,
+                  fontWeight: FontWeight.w600,
+                  color: context.getColor(AppColor.primary_black)),
+            ),
+          ),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(
+                  bottom: Constants.kPadding8,
+                  left: Constants.kPadding14,
+                  right: Constants.kPadding14),
+              child: ListView.builder(
+                shrinkWrap: true,
+                itemBuilder: (context, index) {
+                  return BankAccountWidget(
+                    accountHolderName: "Maya Shadija Naidu",
+                    customerType: "Borrower (Default)",
+                    bankName: "HDFC",
+                    accountNumber: "3000234670067",
+
+                  );
+                },
+                itemCount: 10,
+              ),
+            ),
+          ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(
+                    left: Constants.kPadding16,
+                    right: Constants.kPadding16,bottom: Constants.kPadding8),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                        padding: const EdgeInsets.only(
+                            bottom: Constants.kPadding12),
+                        child: Text(
+                          "Participating banks list - E-nach/E-mandate/UPI",
+                          style: TextStyle(
+                            color: context.getColor(AppColor.secondary_blue),
+                            decoration: TextDecoration.underline,
+                          ),
+                        )),
+                    Text(
+                      "Customer’s account will be credited with ₹1.00,  which will be reversed.",
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ],
+                ),
+              ),
+              Container(
+                decoration: BoxDecoration(
+                  color: context.getColor(AppColor.primary_white),
+                  borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(Constants.kPadding10),
+                      topRight: Radius.circular(Constants.kPadding10)),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.grey.withOpacity(0.13),
+                      spreadRadius: 2,
+                      blurRadius: 5,
+                      offset: Offset(0, 0),
+                    ),
+                  ],
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.only(
+                            top: Constants.kPadding20,
+                            left: Constants.kPadding12,
+                            bottom: Constants.kPadding12),
+                        child: OutlinedButtonWidget(
+                          title: "Add New Account",
+                          height: Constants.kSize40,
+                          width: Constants.kSize128,
+                          onButtonPress: () {},
+                        ),
+                      ),
+                    ),
+                    SizedBox(
+                      width: Constants.kSize8,
+                    ),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.only(
+                            top: Constants.kPadding20,
+                            right: Constants.kPadding12,
+                            bottom: Constants.kPadding12),
+                        child: FilledButtonWidget(
+                          title: "Proceed",
+                          width: Constants.kSize128,
+                          onButtonPress: () {},
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          )
+        ],
+      ),
+    );
+  }
+}

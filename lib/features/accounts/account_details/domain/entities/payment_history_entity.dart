@@ -71,13 +71,16 @@ class PaymentHistoryEntity extends Equatable {
     LinkedHashMap<String, List<TableCell>> paymentHistoryTableData =
         LinkedHashMap();
     paymentHistoryTableData[kLastReceiptIssuedMobileNo] = [
-      TableCell(cellText: lastReceiptIssuedMobileNo ?? "")
+      TableCell(cellText: lastReceiptIssuedMobileNo ?? ""),
+      TableCell(cellText: "")
     ];
     paymentHistoryTableData[kSOA] = [
-      TableCell(cellText: kView, isHyperLink: true)
+      TableCell(cellText: kView, isHyperLink: true),
+      TableCell(cellText: "")
     ];
     paymentHistoryTableData[kCurrentNACHMandateStatus] = [
-      TableCell(cellText: currentNACHMandateStatus ?? "")
+      TableCell(cellText: currentNACHMandateStatus ?? ""),
+      TableCell(cellText: "Register",isHyperLink: true)
     ];
     return paymentHistoryTableData;
   }

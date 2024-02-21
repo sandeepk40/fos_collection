@@ -6,6 +6,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../common/soa/component/bloc/soa_bloc.dart";
+import "../../../../../nach/presentation/ui/select_bank_account_screen.dart";
 import "../../../domain/entities/payment_history_entity.dart";
 import "../view_soa_screen.dart";
 import "no_data_found_widget.dart";
@@ -58,10 +59,14 @@ class PaymentHistoryWidget extends StatelessWidget {
   Map<String, Map<int, void Function(BuildContext)>?>? getCallBacksMap() {
     Map<int, void Function(BuildContext)>? callBackMap =
         <int, void Function(BuildContext)>{};
+    Map<int, void Function(BuildContext)>? callBackRegisterNACHMap =
+    <int, void Function(BuildContext)>{};
     Map<String, Map<int, void Function(BuildContext)>?>? callBacksMap =
         <String, Map<int, void Function(BuildContext)>?>{};
     callBackMap.putIfAbsent(0, () => onViewTap);
+    callBackRegisterNACHMap.putIfAbsent(1, () => onClickRegisterNACH);
     callBacksMap.putIfAbsent(kSOA, () => callBackMap);
+    callBacksMap.putIfAbsent(kCurrentNACHMandateStatus, () => callBackRegisterNACHMap);
     return callBacksMap;
   }
 
@@ -77,6 +82,21 @@ class PaymentHistoryWidget extends StatelessWidget {
           empCode: paymentHistoryEntity?.contactNo,
         ),
       );
+    }));
+  }
+  void onClickRegisterNACH(BuildContext context) {
+    if (isOffline) {
+      return;
+    }
+    Navigator.push(context, MaterialPageRoute(builder: (context) {
+      return SelectBankAccountScreen();
+      /*return BlocProvider<SOABloc>(
+        create: (BuildContext context) => SOABloc(),
+        child: ViewSOAScreen(
+          contractNo: paymentHistoryEntity?.hpaNo,
+          empCode: paymentHistoryEntity?.contactNo,
+        ),
+      );*/
     }));
   }
 }

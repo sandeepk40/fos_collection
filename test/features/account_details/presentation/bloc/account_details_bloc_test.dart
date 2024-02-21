@@ -7,7 +7,11 @@ import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/account_details_request_model.dart";
+import "package:fos_collection/features/accounts/account_details/data/model/legal_history_request_model.dart";
+import "package:fos_collection/features/accounts/account_details/data/model/legal_history_response_model.dart"
+    as legalHistoryRes;
 import "package:fos_collection/features/accounts/account_details/domain/repositories/legal_history_repository.dart";
+import "package:fos_collection/features/accounts/account_details/presentation/ui/components/doc_sub_type_enum_extensions.dart";
 import 'package:fos_collection/features/common/latlong/data/model/lat_long_response_model.dart';
 import "package:fos_collection/features/accounts/account_details/data/model/resend_receipt_response_model.dart";
 import "package:fos_collection/features/accounts/account_details/domain/entities/account_details_entity.dart";
@@ -718,6 +722,62 @@ void main() {
             .copyWith(status: AccountDetailStatus.latLongLoading),
         accountDetailsBloc.state.copyWith(
             status: AccountDetailStatus.latLongFailure, errorMessage: ""),
+      ];
+      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit AccountDetailsDataState "
+        "when GetLegalHistoryEvent is added "
+        "when getLegalHistory with success", () async {
+      accountDetailsBloc.hpaNumber = hpaNo;
+      when(() => mockLegalHistoryRepository.getLegalHistory(
+                  legalHistoryRequestModel: LegalHistoryRequestModel(
+                hpaNumber: hpaNo,
+                containerKey: kLegalFilesContainerKey,
+                docSubType: DocSubTypes.recallNotice.subType,
+              )))
+          .thenAnswer((_) => Future.value(Success(
+              legalHistoryRes.LegalHistoryResult(
+                  result: [legalHistoryRes.Result()]))));
+      accountDetailsBloc
+          .add(GetLegalHistoryEvent(docSubTypes: DocSubTypes.recallNotice));
+      final expectedStates = [
+        accountDetailsBloc.state
+            .copyWith(status: AccountDetailStatus.legalHistoryLoading),
+        accountDetailsBloc.state.copyWith(
+            status: AccountDetailStatus.legalHistorySuccess,
+            legalHistoryDocs: [],
+            docSubType: DocSubTypes.recallNotice.subType),
+      ];
+      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit AccountDetailsDataState "
+        "when GetLegalHistoryEvent is added "
+        "when getLegalHistory with failure", () async {
+      accountDetailsBloc.hpaNumber = hpaNo;
+      when(() => mockLegalHistoryRepository.getLegalHistory(
+                  legalHistoryRequestModel: LegalHistoryRequestModel(
+                hpaNumber: hpaNo,
+                containerKey: kLegalFilesContainerKey,
+                docSubType: DocSubTypes.recallNotice.subType,
+              )))
+          .thenAnswer((_) => Future.value(
+              Result.failure(ErrorResponse("", [kDocumentNotAvailableMsg]))));
+      accountDetailsBloc
+          .add(GetLegalHistoryEvent(docSubTypes: DocSubTypes.recallNotice));
+      final expectedStates = [
+        accountDetailsBloc.state
+            .copyWith(status: AccountDetailStatus.legalHistoryLoading),
+        accountDetailsBloc.state.copyWith(
+            status: AccountDetailStatus.legalHistoryFailure,
+            errorMessage: kDocumentNotAvailableMsg,
+            accountDetailsAlert: AccountDetailsAlert(
+                image: AppAsset.document_failed,
+                title: kLegalHistoryLabel,
+                description: kDocumentNotAvailableMsg)),
       ];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
     });

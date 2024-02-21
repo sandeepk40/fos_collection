@@ -1115,13 +1115,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   List<DateTime> _getPTPDateList() {
     List<DateTime> datetimeValuesList =
         date_time_helper.DateTimeHelper.getNextCalenderDays(
-            recordPtpMomEntity.allocatedAccountEntity?.lineOfBusiness == kBFE
-                ? kNextOneMonth
-                : kNextEightDays,
-            DateTime.now(),
-            recordPtpMomEntity.allocatedAccountEntity?.lineOfBusiness == kBFE
-                ? false
-                : true);
+            numberOfDays: kNextEightDays, dateTime: DateTime.now());
     return datetimeValuesList;
   }
 

@@ -122,7 +122,7 @@ class AllocatedAccountsBloc
               _getSelectedFilterData(filterMasterList);
         }
       } else {
-        var additionalAppliedFilter = <String, bool>{};
+        Map<String,bool> additionalAppliedFilter = <String, bool>{};
         additionalAppliedFilter[
             event.selectedFilter?.filterEnum?.name ?? "".toString()] = true;
         reqEntity.additionalFilterAttributes = additionalAppliedFilter;

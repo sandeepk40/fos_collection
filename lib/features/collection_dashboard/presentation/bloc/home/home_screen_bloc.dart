@@ -154,7 +154,7 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
 
   FutureOr<void> _updateNotificationCount(UpdateNotificationCountEvent event, Emitter<HomeScreenCompletedState> emit) async {
     await notificationsRepository.fetchStoredUserNotification();
-    await _updateHomeScreenData(emit,HomeScreenStatus.updateNotificationCount);
+    await _updateHomeScreenData(emit, HomeScreenStatus.updateNotificationCount);
   }
 
   Future<bool> _getNetworkStatus() async {

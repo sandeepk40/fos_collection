@@ -27,7 +27,7 @@ class HomeScreen extends StatelessWidget {
 
   HomeScreen({Key? key, required this.onToggleButtonTapped}) : super(key: key);
 
- @override
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: BlocProvider(
@@ -36,35 +36,6 @@ class HomeScreen extends StatelessWidget {
       ),
     );
   }
-
-  /*@override
-  Widget build(BuildContext context) {
-    return MultiBlocListener(
-      listeners: [
-        BlocListener<CollectionDashboardBloc, CollectionDashboardDataState>(
-          listener: (context, state) {
-            if (state.status == CollectionDashboardStatus.loaded) {
-              context
-                  .read<CollectionDashboardBloc>()
-                  .add(FetchNotificationEvent());
-            }
-            if (state.status ==
-                CollectionDashboardStatus.notificationsFetched) {
-              context
-                  .read<HomeScreenBloc>()
-                  .add(UpdateNotificationCountEvent());
-            }
-          }
-        )
-      ],
-      child: Scaffold(
-        body: BlocProvider(
-          create: (context) => HomeScreenBloc(),
-          child: HomeScreenView(onToggleButtonTapped: onToggleButtonTapped),
-        ),
-      ),
-    );
-  }*/
 }
 
 class HomeScreenView extends StatefulWidget {
@@ -102,7 +73,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
         CommonUtils.showSnackBar(state.errorMessage, context);
       }
 
-      if (state.status == HomeScreenStatus.updateNotificationCount){
+      if (state.status == HomeScreenStatus.success){
         context
             .read<HomeScreenBloc>()
             .add(UpdateNotificationCountEvent());

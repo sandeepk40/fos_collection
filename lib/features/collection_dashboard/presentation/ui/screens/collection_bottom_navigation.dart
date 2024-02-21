@@ -23,7 +23,6 @@ import "../../bloc/collection_dashboard_bloc.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/utils/user_restrictions_dialog_helper.dart";
 
-import "../../bloc/home/home_screen_bloc.dart";
 import "home_screen.dart";
 
 class CollectionBottomNavigationView extends StatefulWidget {
@@ -103,9 +102,6 @@ class _CollectionBottomNavigationViewState
                       providers: [
                         BlocProvider.value(
                             value: BlocProvider.of<CollectionDashboardBloc>(
-                                context)),
-                        BlocProvider.value(
-                            value: BlocProvider.of<HomeScreenBloc>(
                                 context))
                       ],
                       child: HomeScreen(onToggleButtonTapped: (value) {

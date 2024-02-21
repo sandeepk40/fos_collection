@@ -6,7 +6,6 @@ enum HomeScreenStatus {
   loading,
   searchLoading,
   searchStarted,
-  stateCounter,
   updateNotificationCount,
   failure,
   none,

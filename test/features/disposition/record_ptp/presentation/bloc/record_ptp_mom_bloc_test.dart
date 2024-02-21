@@ -1754,7 +1754,7 @@ void main() {
           kCanNotPay, "", subDispositionDataEntity);
       SubDispositionDataOfflineModelEntity subDispositionEntity =
           SubDispositionDataOfflineModelEntity(
-              kVehicleTheftStolen, "", "", 0, false, false, false);
+              kCanNotPayVehicleTheftStolen, "", "", 0, false, false, false);
       recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
           selectDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
@@ -1850,7 +1850,7 @@ void main() {
           kWillNotPay, "", subDispositionDataEntity);
       SubDispositionDataOfflineModelEntity subDispositionEntity =
           SubDispositionDataOfflineModelEntity(
-              kVehicleTheftStolen, "", "", 0, false, false, false);
+              kWillNotPayVehicleTheftStolen, "", "", 0, false, false, false);
       recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
           selectDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =

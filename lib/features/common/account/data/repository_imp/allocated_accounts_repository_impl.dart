@@ -82,17 +82,17 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
       var valueRiskRating = accountListingReqModel
           ?.filterSortAttributes?[kMapKeyRiskRating.toLowerCase()];
       var isStage3contractValue = accountListingReqModel
-          ?.myTaskAttributes?[kIsStage3contract];
+          ?.additionalFilterAttributes?[kIsStage3contract];
       var isAgeing1FFValue = accountListingReqModel
-          ?.myTaskAttributes?[kIsAgeing1FF];
+          ?.additionalFilterAttributes?[kIsAgeing1FF];
       var isAgeing2FFValue = accountListingReqModel
-          ?.myTaskAttributes?[kIsAgeing2FF];
+          ?.additionalFilterAttributes?[kIsAgeing2FF];
       var isAgeing3FFValue = accountListingReqModel
-          ?.myTaskAttributes?[kIsAgeing3FF];
+          ?.additionalFilterAttributes?[kIsAgeing3FF];
       var isAgeing412FFValue = accountListingReqModel
-          ?.myTaskAttributes?[kIsAgeing412FF];
+          ?.additionalFilterAttributes?[kIsAgeing412FF];
       var isLastCurrentMonthUnpaidValue = accountListingReqModel
-          ?.myTaskAttributes?[kIsLastCurrentMonthUnpaid];
+          ?.additionalFilterAttributes?[kIsLastCurrentMonthUnpaid];
       String? sortOrder = AllocatedAccountsConstants.sortOrderMap[valueSortBy];
       AllocatedAccountRespModel response =
           await _allocatedAccountApi.fetchAllocatedAccounts(

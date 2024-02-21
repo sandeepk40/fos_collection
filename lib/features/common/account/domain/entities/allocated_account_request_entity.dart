@@ -4,7 +4,7 @@ class AllocatedAccountsReqEntity {
   String? calendarDate;
   int? pageSize;
   Map<String, String?>? filterSortAttributes;
-  Map<String, bool>? myTaskAttributes;
+  Map<String, bool>? additionalFilterAttributes;
   String? sortOrder;
   String? searchText;
   bool? globalSearch;
@@ -14,7 +14,7 @@ class AllocatedAccountsReqEntity {
       this.pageNumber,
       this.pageSize,
       this.filterSortAttributes,
-      this.myTaskAttributes,
+      this.additionalFilterAttributes,
       this.sortOrder,
       this.searchText,
       this.calendarDate,

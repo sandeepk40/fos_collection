@@ -104,8 +104,8 @@ class AllocatedAccountsBloc
       reqEntity.searchText = event.hpaNumbers.toUpperCase();
     }
     if (event.selectedFilter != null) {
-      if (filterMasterList.isNotEmpty) {
-        if (event.selectedFilter?.isFilter == true) {
+      if (event.selectedFilter?.isFilter == true) {
+        if (filterMasterList.isNotEmpty) {
           for (var fItem in filterMasterList) {
             for (var subItem in fItem.subCategories ?? []) {
               if (subItem.name == event.selectedFilter?.filterEnum?.name) {
@@ -118,12 +118,14 @@ class AllocatedAccountsBloc
               }
             }
           }
-          reqEntity.filterSortAttributes = _getSelectedFilterData(filterMasterList);
-        }else{
-          var myTaskAppliedFilter = <String, bool>{};
-          myTaskAppliedFilter[event.selectedFilter?.filterEnum?.name??"".toString()] =true;
-          reqEntity.myTaskAttributes = myTaskAppliedFilter;
+          reqEntity.filterSortAttributes =
+              _getSelectedFilterData(filterMasterList);
         }
+      } else {
+        var additionalAppliedFilter = <String, bool>{};
+        additionalAppliedFilter[
+            event.selectedFilter?.filterEnum?.name ?? "".toString()] = true;
+        reqEntity.additionalFilterAttributes = additionalAppliedFilter;
       }
     }
     await _fetchAllocatedAccounts(emit, reqEntity);

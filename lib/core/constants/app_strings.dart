@@ -1,5 +1,6 @@
 // Common
 import "../../features/common/master_config.dart";
+
 const String kLacs = "lacs";
 
 //Account Details constants
@@ -398,10 +399,18 @@ const String kTotalOverDueAmountErrorMessage =
 const String kTravelDebt = "Travel debt";
 const String kTravelDebtErrorMessage =
     "Travel debit limit of ₹500 has exceeded";
-String kCashDueDayErrorMessage =
-    'Since Cash was not deposited within ${MasterConfig.dataConfig.cashDueDayMaxLimit} days, the "Cash/Cheque/DD" payment is blocked.';
-String kChequeDdDueDayErrorMessage =
-    'Since Cheques/DDs were not deposited within ${MasterConfig.dataConfig.chequeDdDueDayMaxLimit} days, the "Cash/Cheque/DD" payment is blocked.';
+String kCashDueDayErrorMessage() {
+  return "Since Cash was not deposited within ${MasterConfig.dataConfig.cashDueDayMaxLimit} days, the Cash/Cheque/DD payment is blocked.";
+}
+
+String kChequeDdDueDayErrorMessage() {
+  return 'Since Cheques/DDs were not deposited within ${MasterConfig.dataConfig.chequeDdDueDayMaxLimit} days, the "Cash/Cheque/DD" payment is blocked.';
+}
+
+String kDailyCashLimitCollectPaymentErrorMessage() {
+  return "Cash limit of ₹. ${MasterConfig.dataConfig.kDailyCashCollectionLimit} has exceeded";
+}
+
 const String kDueDayErrorMessage =
     'Since Cash/Cheque/DD was not deposited within prescribed timeline, the "Cash/Cheque/DD" payment is blocked.';
 const String kNoNotificationMessage = "No Notification Found for User";

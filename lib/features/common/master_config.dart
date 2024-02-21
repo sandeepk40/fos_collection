@@ -22,12 +22,7 @@ class _MasterPaymentDropdown {
 }
 
 class _MasterDataConfig {
-  _MasterDataConfig() {
-    kDailyCashLimitErrorMessage =
-        "Installment amount exceeds daily cash collection limit of ₹. $kDailyCashCollectionLimit. Please use any other payment mode other than cash.";
-    kDailyCashLimitCollectPaymentErrorMessage =
-        "Cash limit of ₹. $kDailyCashCollectionLimit has exceeded";
-  }
+
   Map<String, int> autoFinTransactionsCodes = {};
   Map<String, int> finOneTransactionsCodes = {};
   int kDailyCashCollectionLimit = 199999;
@@ -38,8 +33,6 @@ class _MasterDataConfig {
   String viewSOAUnderMaintenance = "ContrLvlMainatInProg.html";
   int cashDueDayMaxLimit = 2;
   int chequeDdDueDayMaxLimit = 4;
-  late String kDailyCashLimitErrorMessage;
-  late String kDailyCashLimitCollectPaymentErrorMessage;
 }
 
 class NestedConfigDropdown {

@@ -73,13 +73,13 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
       switch (item.configName) {
         case "AutoFin transactions codes":
           Map<String, int> autoFinDataMap =
-              convertAutoFinCodeToMap(item.configValues ?? []);
+              convertCodeToMap(item.configValues ?? []);
           MasterConfig.dataConfig.autoFinTransactionsCodes = autoFinDataMap;
           break;
 
         case "FinOne transactions codes":
           Map<String, int> finOneCodeMap =
-              convertFinOneCodeToMap(item.configValues ?? []);
+              convertCodeToMap(item.configValues ?? []);
           MasterConfig.dataConfig.finOneTransactionsCodes = finOneCodeMap;
           break;
 
@@ -211,15 +211,15 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
         [];
   }
 
-  Map<String, int> convertAutoFinCodeToMap(
+  Map<String, int> convertCodeToMap(
       List<ConfigResponseDataValue> configDataList) {
     Map<String, int> resultMap = {};
     for (var configData in configDataList) {
       String? value = configData.value;
       if (value != null) {
         if (configData.isChildPresent ?? false) {
-          var childrenlist = configData.children ?? [];
-          for (var child in childrenlist) {
+          var childrenList = configData.children ?? [];
+          for (var child in childrenList) {
             String? value2 = child.value;
             if (value2 != null) {
               List<String> parts = value2.split("~");
@@ -237,23 +237,6 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
             int code = int.tryParse(parts[1].trim()) ?? 0;
             resultMap[name] = code;
           }
-        }
-      }
-    }
-    return resultMap;
-  }
-
-  Map<String, int> convertFinOneCodeToMap(
-      List<ConfigResponseDataValue> configDataList) {
-    Map<String, int> resultMap = {};
-    for (var configData in configDataList) {
-      String? value = configData.value;
-      if (value != null) {
-        List<String> parts = value.split("~");
-        if (parts.length == 2) {
-          String name = parts[0].trim();
-          int code = int.tryParse(parts[1].trim()) ?? 0;
-          resultMap[name] = code;
         }
       }
     }

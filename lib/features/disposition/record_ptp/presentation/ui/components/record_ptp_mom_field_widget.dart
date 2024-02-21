@@ -12,7 +12,6 @@ import "../../../../../data_sync/inbound/domain/entities/ptp_mom_master_data_off
 import "../../../domain/entities/record_ptp_enums.dart";
 import "../../../utils/disposition_utils.dart";
 import "../../bloc/record_ptp_bloc.dart";
-import "../record_ptp_screen.dart";
 import "ptp_widget_list.dart";
 import "sub_disposition_widget.dart";
 
@@ -58,8 +57,9 @@ class RecordPtpMomFieldWidget extends StatelessWidget {
               isMandatory: true,
               enable: ((state.recordPtpEntity?.selectModeOfContact == kVisit &&
                           state.recordPtpEntity?.selectPersonContactedEntity
-                                  ?.name ==
-                              kNoContact) ||
+                                  ?.name
+                                  ?.toLowerCase() ==
+                              "${kNoContact.toLowerCase()}") ||
                       (state.recordPtpEntity?.isSendPaymentLinkStatus ==
                           true) ||
                       (state.recordPtpEntity?.isCollectPaymentStatus == true))

@@ -27,7 +27,7 @@ class HomeScreen extends StatelessWidget {
 
   HomeScreen({Key? key, required this.onToggleButtonTapped}) : super(key: key);
 
-/*  @override
+ @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: BlocProvider(
@@ -35,43 +35,36 @@ class HomeScreen extends StatelessWidget {
         child: HomeScreenView(onToggleButtonTapped: onToggleButtonTapped),
       ),
     );
-  }*/
+  }
 
-  @override
+  /*@override
   Widget build(BuildContext context) {
     return MultiBlocListener(
       listeners: [
-        BlocListener<CollectionDashboardBloc, CollectionDashboardState>(
+        BlocListener<CollectionDashboardBloc, CollectionDashboardDataState>(
           listener: (context, state) {
-            if(state is CollectionDashboardDataState && state.status == CollectionDashboardStatus.loaded){
+            if (state.status == CollectionDashboardStatus.loaded) {
               context
                   .read<CollectionDashboardBloc>()
                   .add(FetchNotificationEvent());
             }
-            if(state is CollectionDashboardDataState && state.status == CollectionDashboardStatus.notificationsFetched) {
+            if (state.status ==
+                CollectionDashboardStatus.notificationsFetched) {
               context
                   .read<HomeScreenBloc>()
                   .add(UpdateNotificationCountEvent());
             }
-          },
-        ),
-        BlocListener<HomeScreenBloc, HomeScreenCompletedState>(
-          listener: (context, state) {
-              context
-                  .read<HomeScreenBloc>()
-                  .add(UpdateNotificationCountEvent());
-          },
+          }
         )
       ],
-      child:Scaffold(
+      child: Scaffold(
         body: BlocProvider(
           create: (context) => HomeScreenBloc(),
           child: HomeScreenView(onToggleButtonTapped: onToggleButtonTapped),
         ),
       ),
     );
-  }
-
+  }*/
 }
 
 class HomeScreenView extends StatefulWidget {
@@ -108,6 +101,13 @@ class _HomeScreenViewState extends State<HomeScreenView> {
       if (state.status == HomeScreenStatus.failure) {
         CommonUtils.showSnackBar(state.errorMessage, context);
       }
+
+      if (state.status == HomeScreenStatus.updateNotificationCount){
+        context
+            .read<HomeScreenBloc>()
+            .add(UpdateNotificationCountEvent());
+      }
+
     }, builder: (context, state) {
       return Scaffold(
         key: const ValueKey("k_home_screen_scaffold"),

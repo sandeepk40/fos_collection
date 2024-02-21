@@ -39,6 +39,7 @@ class CollectionDashboardBloc
   late NotificationsRepository notificationsRepository;
   late CommonServiceRepository commonServiceRepository;
   late IsolateOutboundSyncManager isolateOutboundSyncManager;
+  int stateCounter =0;
 
   CollectionDashboardBloc({
     NetworkConnectivityInfo? connectivityInfo,
@@ -112,13 +113,13 @@ class CollectionDashboardBloc
       ptpmomMasterDataRepository.getReceiptNumbers(),
       notificationsRepository.fetchStoredUserNotification(),
     ]);
-    emit(state.copyWith(status: CollectionDashboardStatus.loaded));
+    emit(state.copyWith(status: CollectionDashboardStatus.loaded, stateCounter: uniqueStateCounter()));
   }
 
   FutureOr<void> _onFetchNotification(FetchNotificationEvent event,
       Emitter<CollectionDashboardDataState> emit) async {
     await notificationsRepository.fetchStoredUserNotification();
-    emit(state.copyWith(status: CollectionDashboardStatus.notificationsFetched));
+    emit(state.copyWith(status: CollectionDashboardStatus.notificationsFetched, stateCounter: uniqueStateCounter()));
   }
 
   FutureOr<void> _onUploadDebug(UploadDebugEvent event,
@@ -153,6 +154,11 @@ class CollectionDashboardBloc
 
   Future<bool> getNetworkStatus() async {
     return NetworkConnectivityInfo().isConnected();
+  }
+
+  int uniqueStateCounter() {
+    stateCounter = stateCounter + 1;
+    return stateCounter;
   }
 
   @override

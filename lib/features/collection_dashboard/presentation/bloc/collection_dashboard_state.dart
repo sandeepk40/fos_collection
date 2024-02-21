@@ -2,6 +2,9 @@ part of "collection_dashboard_bloc.dart";
 
 abstract class CollectionDashboardState extends Equatable {
   const CollectionDashboardState();
+
+  @override
+  List<Object?> get props => <Object?>[];
 }
 
 enum CollectionDashboardStatus {
@@ -9,7 +12,9 @@ enum CollectionDashboardStatus {
   loading,
   loaded,
   failure,
-  notificationsFetched
+  notificationsFetched,
+  none,
+  stateCounter
 }
 
 enum CollectionDashboardToastMessage {
@@ -35,7 +40,9 @@ class CollectionDashboardDataState extends CollectionDashboardState {
       bool? isOffline,
       bool? isShowLoader,
       CollectionDashboardToastMessage? toastMessage,
-      CollectionDashboardAlert? alert}) {
+      CollectionDashboardAlert? alert,
+      int? stateCounter
+      }) {
     return CollectionDashboardDataState(
       key: key ?? this.key,
       tabIndex: tabIndex ?? this.tabIndex,
@@ -45,6 +52,7 @@ class CollectionDashboardDataState extends CollectionDashboardState {
       isShowLoader: isShowLoader,
       alert: alert,
       toastMessage: toastMessage,
+      stateCounter: stateCounter ?? this.stateCounter
     );
   }
 
@@ -56,6 +64,7 @@ class CollectionDashboardDataState extends CollectionDashboardState {
   final bool? isShowLoader;
   final CollectionDashboardToastMessage? toastMessage;
   final CollectionDashboardAlert? alert;
+  final int? stateCounter;
 
   const CollectionDashboardDataState(
       {this.key,
@@ -65,7 +74,9 @@ class CollectionDashboardDataState extends CollectionDashboardState {
       this.isOffline,
       this.isShowLoader,
       this.toastMessage,
-      this.alert});
+      this.alert,
+      this.stateCounter
+      });
 
   @override
   List<Object?> get props => [
@@ -76,6 +87,7 @@ class CollectionDashboardDataState extends CollectionDashboardState {
         isOffline,
         isShowLoader,
         toastMessage,
-        alert
+        alert,
+        stateCounter
       ];
 }

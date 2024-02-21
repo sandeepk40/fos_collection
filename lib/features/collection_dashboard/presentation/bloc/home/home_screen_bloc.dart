@@ -36,6 +36,7 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
   HomeScreenEntity? homeScreenEntity = HomeScreenEntity();
   late NetworkConnectivityInfo networkConnectivityInfo;
   List<AllocatedAccountEntity> listAccounts = [];
+  int stateCounter =0;
 
   HomeScreenBloc(
       {UserInfoRepository? userInfoRepository,
@@ -146,14 +147,22 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
         notificationCount: unReadNotificationCount,
         isNetworkStatus: isNetworkStatus,
         userInfoEntity: userInfoEntity,
-        searchText: searchText));
+        searchText: searchText,
+        stateCounter: uniqueStateCounter()
+    ));
   }
 
   FutureOr<void> _updateNotificationCount(UpdateNotificationCountEvent event, Emitter<HomeScreenCompletedState> emit) async {
-    _updateHomeScreenData(emit, HomeScreenStatus.success);
+    await notificationsRepository.fetchStoredUserNotification();
+    await _updateHomeScreenData(emit,HomeScreenStatus.updateNotificationCount);
   }
 
   Future<bool> _getNetworkStatus() async {
     return networkConnectivityInfo.isConnected();
+  }
+
+  int uniqueStateCounter() {
+    stateCounter = stateCounter + 1;
+    return stateCounter;
   }
 }

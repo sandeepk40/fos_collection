@@ -1,6 +1,7 @@
 import "dart:convert";
 import "dart:developer" as developer;
 import "package:network/repository/models/result.dart";
+import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../../network/network_service.dart";
@@ -14,33 +15,40 @@ import "package:database/collection/data_sync/config_master_data_db_source_impl.
 class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
   final ConfigApi _configApi;
   final ConfigMasterDataDBSource _masterDataDBSource;
+  final NetworkConnectivityInfo _connectivityInfo;
 
-  ConfigMasterDataRepositoryImpl(
-      {ConfigApi? configApi,
-      ConfigMasterDataDBSource? configMasterDataDBSource})
-      : _configApi = configApi ?? ConfigApi(CollectionNetworkClient().dio),
+  ConfigMasterDataRepositoryImpl({
+    NetworkConnectivityInfo? connectivityInfo,
+    ConfigApi? configApi,
+    ConfigMasterDataDBSource? configMasterDataDBSource,
+  })  : _connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo(),
+        _configApi = configApi ?? ConfigApi(CollectionNetworkClient().dio),
         _masterDataDBSource = configMasterDataDBSource ??
             ConfigMasterDataDBSourceImpl(buildNumber: databaseSchemaVersion);
 
   @override
   Future<bool> fetchMasterConfigData() async {
+    var responseData = _masterDataDBSource.fetchConfigData();
     try {
-      var responseData = _masterDataDBSource.fetchConfigData();
       String? jsonString = responseData?.rawJson;
       if (jsonString != null && jsonString.isNotEmpty) {
         Map<String, dynamic> valueMap = json.decode(jsonString);
         ConfigResponseModel model = ConfigResponseModel.fromJson(valueMap);
 
-        bool isUpdated = updateServerModelToMasterConfig(model);
-        if (isUpdated) {
-          return true;
-        }
+        updateServerModelToMasterConfig(model);
       }
     } catch (_) {
       developer.log("Master config parsing error");
     }
 
     try {
+      if (MasterConfig.isConfigUpdated &&
+          responseData?.syncDate?.toLocal() == DateTimeHelper.dayOfToday()) {
+        return true;
+      }
+      if (!await _connectivityInfo.isConnected()) {
+        return false;
+      }
       ConfigResponseModel response = await _configApi.fetchConfigData();
       switch (checkResponseStatus(response.status ?? "")) {
         case APIStatus.success:

@@ -1197,9 +1197,9 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     if (showCashErrMsg && showChequeDdErrMsg) {
       errorMessage = kDueDayErrorMessage;
     } else if (showCashErrMsg) {
-      errorMessage = kCashDueDayErrorMessage;
+      errorMessage = kCashDueDayErrorMessage();
     } else if (showChequeDdErrMsg) {
-      errorMessage = kChequeDdDueDayErrorMessage;
+      errorMessage = kChequeDdDueDayErrorMessage();
     }
     return errorMessage;
   }

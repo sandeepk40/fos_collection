@@ -311,8 +311,7 @@ class AllocatedAccountOfflineModel {
       this.contactNumberList,
       this.contactAddressList,
       this.paymentHistory,
-      this.loanAccountBranchCode
-      });
+      this.loanAccountBranchCode});
 
   factory AllocatedAccountOfflineModel.fromJson(Map<String, dynamic> json) =>
       _$AllocatedAccountOfflineModelFromJson(json);

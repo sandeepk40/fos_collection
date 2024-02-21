@@ -192,6 +192,10 @@ class _CalendarViewState extends State<CalendarView> {
                           Padding(
                             padding: const EdgeInsets.all(Constants.kSize20),
                             child: CalendarWidget(
+                              onMonthChanged: (month) {
+                                widget.calendarScreenActions
+                                    ?.onChangeCalendarMonth(context: context);
+                              },
                               key: MyCalendarWidgetKeys.calendarView,
                               selectedDate: state.selectedDate,
                               rangeStartDate: state.rangeStartDate,

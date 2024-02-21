@@ -1,12 +1,9 @@
-import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:flutter/cupertino.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
-import "package:fos_collection/features/disposition/disposition_widget_keys.dart";
 import "package:fos_collection/features/my_calendar/data/repository_impl/my_calendar_repository_impl.dart";
 import "package:fos_collection/features/my_calendar/domain/repositories/my_calendar_repository.dart";
 import "package:fos_collection/features/my_calendar/my_calendar_widget_keys.dart";
@@ -23,13 +20,10 @@ class MockNavigatorObserver extends Mock implements NavigatorObserver {}
 class MockBuildContext extends Mock implements BuildContext {}
 
 void main() {
-  late MockMyCalendarActions mockMyCalendarActions;
-
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     WidgetsFlutterBinding.ensureInitialized();
     registerFallbackValue(FakeRoute());
-    mockMyCalendarActions = MockMyCalendarActions();
   });
 
   testWidgets("My Calendar Screen Current Date With Day View",

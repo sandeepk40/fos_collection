@@ -46,12 +46,12 @@ class MyCalendarRepositoryImpl extends MyCalendarRepository {
       List<ActiivtyCalendarModel>? activitiesCalendar) {
     return activitiesCalendar
             ?.map((obj) => ActivitiesCalendarEntity(
-                  calendarNudgeType: (obj.total ?? 0) > kMaximumThresHold
+                  calendarNudgeType: (obj.total ?? 0) >= kMaximumThresHold
                       ? CalendarNudgeType.highActivity
                       : (obj.total ?? 0) < kMaximumThresHold &&
                               (obj.total ?? 0) > kMinimumThresHold
-                          ? CalendarNudgeType.lowActivity
-                          : CalendarNudgeType.none,
+                          ? CalendarNudgeType.none
+                          : CalendarNudgeType.lowActivity,
                   date: obj.date ?? "",
                   ptpCount: obj.ptpCount ?? 0,
                   followupCount: obj.followupCount ?? 0,

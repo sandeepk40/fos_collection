@@ -1,10 +1,10 @@
+import "package:dls/assets/app_asset.dart";
+import "package:dls/assets/app_asset_context_extension.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
-import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
-import "package:realm/realm.dart";
 
 import "../../../../../core/extensions/collection_localization_extension.dart";
 
@@ -45,76 +45,95 @@ class DayWiseSummaryHeaderWidget extends StatelessWidget {
             )
           ],
         ),
-        child: Padding(
-          padding: const EdgeInsets.all(Constants.kSize14),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                "${context.collectionCommonLocalization.total} ($totalCount)",
-                style: AppFonts.georamaSemiBold14,
-              ),
-              Padding(
-                padding: const EdgeInsets.only(
-                    top: Constants.kSize12, bottom: Constants.kSize20),
-                child: Divider(
-                  color: context.getColor(AppColor.primary_light_grey1),
-                  thickness: Constants.kSize1,
-                  height: Constants.kSize1,
-                ),
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        child: Stack(
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(
+                  left: Constants.kSize14,
+                  right: Constants.kSize14,
+                  bottom: Constants.kSize20,
+                  top: Constants.kSize14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  Text(
+                    "${context.collectionCommonLocalization.total} ($totalCount)",
+                    style: AppFonts.georamaSemiBold14,
+                  ),
                   Padding(
-                    padding: const EdgeInsets.only(left: Constants.kSize8),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          ptpCount,
-                          style: AppFonts.georamaSemiBold20,
-                        ),
-                        SizedBox(height: Constants.kSize4),
-                        Text(
-                          context.collectionCommonLocalization.ptp,
-                          style: AppFonts.georamaRegular14,
-                        ),
-                      ],
+                    padding: const EdgeInsets.only(
+                        top: Constants.kSize12, bottom: Constants.kSize20),
+                    child: Divider(
+                      color: context.getColor(AppColor.primary_light_grey1),
+                      thickness: Constants.kSize1,
+                      height: Constants.kSize1,
                     ),
                   ),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        cycleDueCount,
-                        style: AppFonts.georamaSemiBold20,
+                      Padding(
+                        padding: const EdgeInsets.only(left: Constants.kSize8),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              ptpCount,
+                              style: AppFonts.georamaSemiBold20,
+                            ),
+                            SizedBox(height: Constants.kSize4),
+                            Text(
+                              context.collectionCommonLocalization.ptp,
+                              style: AppFonts.georamaRegular14,
+                            ),
+                          ],
+                        ),
                       ),
-                      SizedBox(height: Constants.kSize4),
-                      Text(
-                        context.collectionCommonLocalization.cycleDue,
-                        style: AppFonts.georamaRegular14,
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            cycleDueCount,
+                            style: AppFonts.georamaSemiBold20,
+                          ),
+                          SizedBox(height: Constants.kSize4),
+                          Text(
+                            context.collectionCommonLocalization.cycleDue,
+                            style: AppFonts.georamaRegular14,
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        followUpCount,
-                        style: AppFonts.georamaSemiBold20,
-                      ),
-                      SizedBox(height: Constants.kSize4),
-                      Text(
-                        context.collectionCommonLocalization.followUp,
-                        style: AppFonts.georamaRegular14,
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            followUpCount,
+                            style: AppFonts.georamaSemiBold20,
+                          ),
+                          SizedBox(height: Constants.kSize4),
+                          Text(
+                            context.collectionCommonLocalization.followUp,
+                            style: AppFonts.georamaRegular14,
+                          ),
+                        ],
                       ),
                     ],
                   ),
                 ],
-              )
-            ],
-          ),
+              ),
+            ),
+            Positioned(
+              right: 0,
+              bottom: 0,
+              child: Container(
+                child: Image.asset(
+                  context.getAsset(AppAsset.red_line_background),
+                  package: "dls",
+                  fit: BoxFit.fitHeight,
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

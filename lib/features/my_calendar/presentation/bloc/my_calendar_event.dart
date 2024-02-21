@@ -23,6 +23,8 @@ class ChangeCalendarFormat extends MyCalendarEvent {
   });
 }
 
+class ChangedCalendarMonthEvent extends MyCalendarEvent {}
+
 class ActivitiesCalendarApiEvent extends MyCalendarEvent {
   DateTime? startDate;
   DateTime? endDate;

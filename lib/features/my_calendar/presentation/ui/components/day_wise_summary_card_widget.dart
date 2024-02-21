@@ -4,7 +4,6 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import 'package:flutter/material.dart';
 import 'package:dls/colors/app_colors.dart';
 import 'package:dls/fonts/app_fonts.dart';
-import "package:realm/realm.dart";
 
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";

@@ -1,3 +1,5 @@
+import "dart:ffi";
+
 import "package:flutter/cupertino.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:table_calendar/table_calendar.dart";
@@ -22,6 +24,10 @@ class MyCalendarScreenActions {
   void callAllocatedAccountApiEvent(BuildContext context, {DateTime? date}) {
     BlocProvider.of<MyCalendarBloc>(context)
         .add(AllocatedAccountsApiEvent(date: date));
+  }
+
+  void onChangeCalendarMonth({required BuildContext context}) {
+    BlocProvider.of<MyCalendarBloc>(context).add(ChangedCalendarMonthEvent());
   }
 
   void onChangeCalendarFormat(

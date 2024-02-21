@@ -53,6 +53,18 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
     on<ChangeCalendarFormat>(_changeCalendarFormat);
     on<AllocatedAccountsApiEvent>(_allocatedAccountsApi);
     on<ActivitiesCalendarApiEvent>(_activitiesCalendarApi);
+    on<ChangedCalendarMonthEvent>(_changedCalendarMonth);
+  }
+
+  FutureOr<void> _changedCalendarMonth(ChangedCalendarMonthEvent event,
+      Emitter<MyCalendarDataState> emit) async {
+    emit(state.copyWith(
+        allAllocatedAccounts: [],
+        followUpAllocatedAccounts: [],
+        cycleDueAllocatedAccounts: [],
+        ptpAllocatedAccounts: [],
+        activitiesCalendar: [],
+        myCalendarScreenStatus: MyCalendarScreenStatus.changedCalendarMonth));
   }
 
   FutureOr<void> _activitiesCalendarApi(ActivitiesCalendarApiEvent event,
@@ -165,6 +177,7 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
                 obj.isFollowup == true ||
                 obj.isCycleDue == true)
             .toList();
+
     if (allAllocatedAccounts.isNotEmpty) {
       CalendarNudgeType calendarNudgeType = CalendarNudgeType.none;
       if (allAllocatedAccounts.length >= kMaximumThresHold) {

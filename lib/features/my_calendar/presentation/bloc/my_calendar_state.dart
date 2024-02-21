@@ -6,6 +6,7 @@ enum MyCalendarScreenStatus {
   allocatedAccountsSuccess,
   allocatedAccountsNotFound,
   allocatedAccountsFailure,
+  changedCalendarMonth,
   loading,
   none,
 }
@@ -93,10 +94,10 @@ class MyCalendarDataState extends Equatable {
       rangeStartDate: rangeStartDate ?? this.rangeStartDate,
       rangeEndDate: rangeEndDate ?? this.rangeEndDate,
       calendarActivityType: calendarActivityType ?? null,
-      ptpCount: ptpCount ?? 0,
-      cycleDueCount: cycleDueCount ?? 0,
-      followUpCount: followUpCount ?? 0,
-      allCount: allCount ?? 0,
+      ptpCount: ptpCount ?? this.ptpCount,
+      cycleDueCount: cycleDueCount ?? this.cycleDueCount,
+      followUpCount: followUpCount ?? this.followUpCount,
+      allCount: allCount ?? this.allCount,
     );
   }
 

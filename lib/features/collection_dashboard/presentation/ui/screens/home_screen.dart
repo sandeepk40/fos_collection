@@ -63,6 +63,9 @@ class _HomeScreenViewState extends State<HomeScreenView> {
   void initState() {
     super.initState();
     context.read<HomeScreenBloc>().add(GetLandingCollectionsEvent());
+    context
+        .read<HomeScreenBloc>()
+        .add(UpdateNotificationCountEvent());
   }
 
   @override
@@ -74,9 +77,9 @@ class _HomeScreenViewState extends State<HomeScreenView> {
       }
 
       if (state.status == HomeScreenStatus.success){
-        context
-            .read<HomeScreenBloc>()
-            .add(UpdateNotificationCountEvent());
+        // context
+        //     .read<HomeScreenBloc>()
+        //     .add(UpdateNotificationCountEvent());
       }
 
     }, builder: (context, state) {

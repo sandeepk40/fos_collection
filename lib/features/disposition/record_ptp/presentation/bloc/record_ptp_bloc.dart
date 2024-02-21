@@ -437,8 +437,9 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       case RecordPtpFieldSelect.personContacted:
         recordPtpMomEntity.selectPersonContactedEntity =
             event.selectPersonContactedEntity;
-        if (recordPtpMomEntity.selectPersonContactedEntity?.name ==
-            kNoContact) {
+        if (recordPtpMomEntity.selectPersonContactedEntity?.name
+                ?.toLowerCase() ==
+            "${kNoContact.toLowerCase()}") {
           DispositionDataOfflineModelEntity? selectedValue;
           try {
             selectedValue = state.recordPtpEntity?.dispositionEntities
@@ -1016,8 +1017,9 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
             kInsuranceClaimPending) {
           return validateInsurancePending();
-        } else if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
-            kVehicleTheftStolen) {
+        } else if (recordPtpMomEntity.selectSubDispositionEntity?.name
+                .toLowerCase() ==
+            "${kCanNotPayVehicleTheftStolen.toLowerCase()}") {
           return validateVehicleTheftStolen();
         } else if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
                 kVehicleSeized ||
@@ -1038,8 +1040,9 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
             kInsuranceClaimPending) {
           return validateInsurancePending();
-        } else if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
-            kVehicleTheftStolen) {
+        } else if (recordPtpMomEntity.selectSubDispositionEntity?.name
+                .toLowerCase() ==
+            "${kWillNotPayVehicleTheftStolen.toLowerCase()}") {
           return validateVehicleTheftStolen();
         }
         if (recordPtpMomEntity.selectSubDispositionEntity?.name ==

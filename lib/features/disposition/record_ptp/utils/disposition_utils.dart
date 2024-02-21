@@ -252,7 +252,8 @@ class DispositionUtils {
       ];
     }
 
-    if (subDisposition == kVehicleTheftStolen) {
+    if (subDisposition.toLowerCase() ==
+        "${kWillNotPayVehicleTheftStolen.toLowerCase()}") {
       uiControls[kWillNotPay + kVisitText] = [
         kAddComments,
         kRequestSuperVisorVisit,

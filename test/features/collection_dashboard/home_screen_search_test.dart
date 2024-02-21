@@ -3,16 +3,13 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/extensions/enum_extensions.dart";
-import "package:fos_collection/core/utils/common_utils.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/presentation/ui/components/allocated_account_card.dart";
 import "package:fos_collection/features/collection_dashboard/presentation/bloc/home/home_screen_bloc.dart";
 import "package:bloc_test/bloc_test.dart" as bloc_test;
 import "package:fos_collection/features/collection_dashboard/presentation/ui/screens/home_screen_search.dart";
-import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
-import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
-import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
+import "package:fos_collection/features/common/account/utils/allocated_accounts_utils.dart";
 import "package:mocktail/mocktail.dart";
 import "package:mocktail/mocktail.dart" as mocktail;
 
@@ -26,14 +23,6 @@ class HomeScreenSearchBlocMock
 class MockBuildContext extends Mock implements BuildContext {}
 
 void main() async {
-  final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
-      onlineCallRepo: OnlineCallRepositoryImpl(
-          networkInfo: MockNetworkConnectivityInfo(),
-          onlineCallApi: MockOnlineCallApi()),
-      callStatusRepository: CallStatusRepositoryImpl(
-          networkInfo: MockNetworkConnectivityInfo(),
-          callStatusInfoApi: MockCallStatusCompletedApi()));
-
   Widget makeTestableWidget({
     required Widget child,
     required HomeScreenBloc bloc,
@@ -48,11 +37,9 @@ void main() async {
     );
   }
 
-  late MockBuildContext mockBuildContext;
   late MockHomeScreenSearchActions mockActions;
 
   setUp(() {
-    mockBuildContext = MockBuildContext();
     mockActions = MockHomeScreenSearchActions();
   });
 
@@ -183,10 +170,10 @@ void main() async {
                   ccReferred: true,
                   openingDPD: "10",
                   currentDPD: "20",
-                  riskRatingColor: CommonUtils.getRiskType(
+                  riskRatingColor: AllocatedAccountsUtils.getRiskType(
                           AllocatedAccountsConstants.kVeryLowRisk)
                       .riskTypeColor,
-                  riskRatingText: CommonUtils.getRiskType(
+                  riskRatingText: AllocatedAccountsUtils.getRiskType(
                           AllocatedAccountsConstants.kVeryLowRisk)
                       .riskTypeText,
                   allocatedUser: false)
@@ -235,10 +222,10 @@ void main() async {
                   ccReferred: true,
                   openingDPD: "10",
                   currentDPD: "20",
-                  riskRatingColor: CommonUtils.getRiskType(
+                  riskRatingColor: AllocatedAccountsUtils.getRiskType(
                           AllocatedAccountsConstants.kVeryLowRisk)
                       .riskTypeColor,
-                  riskRatingText: CommonUtils.getRiskType(
+                  riskRatingText: AllocatedAccountsUtils.getRiskType(
                           AllocatedAccountsConstants.kVeryLowRisk)
                       .riskTypeText,
                   allocatedUser: false)
@@ -290,10 +277,10 @@ void main() async {
                   ccReferred: true,
                   openingDPD: "10",
                   currentDPD: "20",
-                  riskRatingColor: CommonUtils.getRiskType(
+                  riskRatingColor: AllocatedAccountsUtils.getRiskType(
                           AllocatedAccountsConstants.kVeryLowRisk)
                       .riskTypeColor,
-                  riskRatingText: CommonUtils.getRiskType(
+                  riskRatingText: AllocatedAccountsUtils.getRiskType(
                           AllocatedAccountsConstants.kVeryLowRisk)
                       .riskTypeText,
                   allocatedUser: false)

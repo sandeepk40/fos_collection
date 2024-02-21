@@ -2,9 +2,7 @@ import "dart:async";
 
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
-import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:fos_collection/core/extensions/enum_extensions.dart";
-import "package:fos_collection/core/utils/common_utils.dart";
 import "package:fos_collection/features/accounts/account_filter/domain/entities/category_entity.dart";
 import "package:fos_collection/features/accounts/account_filter/domain/repositories/allocated_accounts_filters_repository.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/allocated_accounts_constants.dart";
@@ -14,6 +12,7 @@ import "package:fos_collection/features/common/account/domain/entities/allocated
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/account/domain/repositories/call_status_repository.dart";
 import "package:fos_collection/features/common/account/domain/repositories/online_call_repository.dart";
+import "package:fos_collection/features/common/account/utils/allocated_accounts_utils.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
@@ -89,41 +88,6 @@ void main() {
         viewType: 0,
         order: 1)
   ];
-  List<SubCategoryEntity> subList = [
-    SubCategoryEntity(name: "CollectionStatus")
-  ];
-
-  List<ContactNumberEntity> singleContactNumberEntity = [
-    ContactNumberEntity(
-        isInvalidContactNumber: false,
-        phoneNumber: "9199191919",
-        type: "PRIMARYMOBILENO",
-        id: 129)
-  ];
-
-  List<ContactNumberEntity> singleContactInvalidNumberEntity = [
-    ContactNumberEntity(
-        isInvalidContactNumber: true,
-        phoneNumber: "9199191919",
-        type: "PRIMARYMOBILENO",
-        id: 129)
-  ];
-
-  List<ContactNumberEntity> multipleContactNumberEntity = [
-    ContactNumberEntity(
-        isInvalidContactNumber: false,
-        phoneNumber: "9199191919",
-        type: "PRIMARYMOBILENO",
-        id: 129),
-    ContactNumberEntity(
-        isInvalidContactNumber: false,
-        phoneNumber: "82383812325",
-        type: "ALTMOBILENO",
-        id: 130)
-  ];
-
-  String agentNumber = "9112123434";
-  String customerNumber = "9199191919";
 
   List<AllocatedAccountEntity> listAllocatedAccounts = [];
   AllocatedAccountEntity allocatedAccountEntity = AllocatedAccountEntity(
@@ -135,15 +99,14 @@ void main() {
     ccReferred: true,
     openingDPD: "10",
     currentDPD: "20",
-    riskRatingColor:
-        CommonUtils.getRiskType(AllocatedAccountsConstants.kVeryLowRisk)
-            .riskTypeColor,
-    riskRatingText:
-        CommonUtils.getRiskType(AllocatedAccountsConstants.kVeryLowRisk)
-            .riskTypeText,
+    riskRatingColor: AllocatedAccountsUtils.getRiskType(
+            AllocatedAccountsConstants.kVeryLowRisk)
+        .riskTypeColor,
+    riskRatingText: AllocatedAccountsUtils.getRiskType(
+            AllocatedAccountsConstants.kVeryLowRisk)
+        .riskTypeText,
   );
   listAllocatedAccounts.add(allocatedAccountEntity);
-  String callerId = "29918d9b-dc13-4db1-902c-e752d3b663c2";
 
   group("AllocatedAccountsBloc", () {
     test(
@@ -248,12 +211,6 @@ void main() {
             listAccounts: [],
             filterListWithSelectedItems: [],
             collectionStatusList: [],
-            selectedFilterCount: 0,
-            searchFilterModel: null,
-            loadMore: false,
-            totalAllocatedAccounts: 0,
-            isSearched: false,
-            searchText: "",
             status: AllocatedAccountsStatus.filterSearchLoading),
       ];
       expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
@@ -315,12 +272,6 @@ void main() {
             listAccounts: [],
             filterListWithSelectedItems: [],
             collectionStatusList: [],
-            selectedFilterCount: 0,
-            searchFilterModel: null,
-            loadMore: false,
-            totalAllocatedAccounts: 0,
-            isSearched: false,
-            searchText: "",
             status: AllocatedAccountsStatus.loading),
       ];
       expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
@@ -347,10 +298,6 @@ void main() {
             listAccounts: [],
             filterListWithSelectedItems: [],
             collectionStatusList: [],
-            selectedFilterCount: 0,
-            searchFilterModel: null,
-            totalAllocatedAccounts: 0,
-            isSearched: false,
             status: AllocatedAccountsStatus.loading),
       ];
       expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
@@ -384,13 +331,7 @@ void main() {
             listAccounts: [],
             filterListWithSelectedItems: [],
             collectionStatusList: [],
-            selectedFilterCount: 0,
-            searchFilterModel: null,
-            totalAllocatedAccounts: 0,
-            isSearched: false,
-            status: AllocatedAccountsStatus.loading,
-            loadMore: false,
-            searchText: ""),
+            status: AllocatedAccountsStatus.loading),
       ];
       expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
     });
@@ -450,12 +391,7 @@ void main() {
             listAccounts: [],
             filterListWithSelectedItems: [],
             collectionStatusList: [],
-            selectedFilterCount: 0,
-            searchFilterModel: null,
-            loadMore: false,
-            totalAllocatedAccounts: 0,
             isSearched: true,
-            searchText: "",
             status: AllocatedAccountsStatus.searchStarted),
       ];
       expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
@@ -480,12 +416,7 @@ void main() {
             listAccounts: [],
             filterListWithSelectedItems: [],
             collectionStatusList: [],
-            selectedFilterCount: 0,
-            searchFilterModel: null,
-            loadMore: false,
-            totalAllocatedAccounts: 0,
             isSearched: true,
-            searchText: "",
             status: AllocatedAccountsStatus.searchStarted),
       ];
       expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
@@ -506,12 +437,7 @@ void main() {
             listAccounts: [],
             filterListWithSelectedItems: [],
             collectionStatusList: [],
-            selectedFilterCount: 0,
-            searchFilterModel: null,
-            loadMore: false,
-            totalAllocatedAccounts: 0,
             isSearched: true,
-            searchText: "",
             status: AllocatedAccountsStatus.searchStarted),
       ];
       expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));
@@ -534,12 +460,6 @@ void main() {
             listAccounts: [],
             filterListWithSelectedItems: [],
             collectionStatusList: [],
-            selectedFilterCount: 0,
-            searchFilterModel: null,
-            loadMore: false,
-            totalAllocatedAccounts: 0,
-            isSearched: false,
-            searchText: "",
             status: AllocatedAccountsStatus.filterSearchLoading),
       ];
       expectLater(allocatedAccountsBloc.stream, emitsInOrder(expectedStates));

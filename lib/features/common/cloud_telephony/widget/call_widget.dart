@@ -1,21 +1,11 @@
-import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
-import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "../../../../core/components/contact_list_bottom_sheet.dart";
-import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/entity/contact_number_entity.dart";
-import "../../../../core/extensions/collection_localization_extension.dart";
-import "../../../../core/extensions/context_extensions.dart";
-import "../../../../core/utils/timer_service.dart";
-import "../../../../injection_container.dart";
-import "../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
-import "../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../bloc/cloud_telephony_bloc.dart";
 
 class CallWidget extends StatelessWidget {
@@ -71,7 +61,7 @@ class CallWidget extends StatelessWidget {
                   height: Constants.kSize8,
                 ),
                 Padding(
-                  padding: const EdgeInsets.all(8.0),
+                  padding: const EdgeInsets.all(Constants.kSize8),
                   child: Text(
                     kCall,
                     style: Theme.of(context).textTheme.bodySmall,

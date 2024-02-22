@@ -26,14 +26,13 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
     ConfigApi? configApi,
     ConfigMasterDataDBSource? configMasterDataDBSource,
   })  : _connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo(),
-       // _configApi = configApi ?? ConfigApi(CollectionNetworkClient().dio),
-        _configApi = configApi ?? ConfigApi(DioHelper.getDioClientMockoon()),
+         _configApi = configApi ?? ConfigApi(CollectionNetworkClient().dio),
         _masterDataDBSource = configMasterDataDBSource ??
             ConfigMasterDataDBSourceImpl(buildNumber: databaseSchemaVersion);
 
   @override
   Future<bool> fetchMasterConfigData() async {
-   /* var responseData = _masterDataDBSource.fetchConfigData();
+    var responseData = _masterDataDBSource.fetchConfigData();
     try {
       String? jsonString = responseData?.rawJson;
       if (jsonString != null && jsonString.isNotEmpty) {
@@ -44,13 +43,13 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
       }
     } catch (_) {
       developer.log("Master config parsing error");
-    }*/
+    }
 
     try {
-     /* if (MasterConfig.isConfigUpdated &&
+      if (MasterConfig.isConfigUpdated &&
           responseData?.syncDate?.toLocal() == DateTimeHelper.dayOfToday()) {
         return true;
-      }*/
+      }
       if (!await _connectivityInfo.isConnected()) {
         return false;
       }
@@ -200,8 +199,7 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
         case "kTravelDebtExceedLimit":
           var value = getFirstValue<int>(item.configValues);
           if (value != null) {
-            MasterConfig.dataConfig.kTravelDebtExceedLimit =
-                value;
+            MasterConfig.dataConfig.kTravelDebtExceedLimit = value;
           }
           break;
 

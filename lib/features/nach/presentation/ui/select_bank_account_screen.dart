@@ -9,6 +9,7 @@ import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
 
 import "../../../../core/extensions/collection_localization_extension.dart";
+import "components/add_contact_bottom_sheet.dart";
 import "components/bank_account_widget.dart";
 
 class SelectBankAccountScreen extends StatelessWidget {
@@ -132,7 +133,9 @@ class SelectBankAccountScreen extends StatelessWidget {
                           title: "Add New Account",
                           height: Constants.kSize40,
                           width: Constants.kSize128,
-                          onButtonPress: () {},
+                          onButtonPress: () {
+                            showAddBankAccountBottomSheet(context);
+                          },
                         ),
                       ),
                     ),
@@ -161,4 +164,20 @@ class SelectBankAccountScreen extends StatelessWidget {
       ),
     );
   }
+
+  void showAddBankAccountBottomSheet(BuildContext buildContext) {
+    showModalBottomSheet(
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(Constants.kPadding16),
+            topRight: Radius.circular(Constants.kPadding16)),
+      ),
+      isScrollControlled: true,
+      context: buildContext,
+      builder: (context) {
+        return AddContactBottomSheet();
+      },
+    );
+  }
+
 }

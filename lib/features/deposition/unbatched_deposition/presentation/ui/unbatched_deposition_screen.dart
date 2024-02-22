@@ -17,7 +17,6 @@ import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/constants/deposition_widget_keys.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
-import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/user_restrictions_dialog_helper.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
@@ -136,14 +135,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                           spacing: Constants.kPadding8,
                           options: DepositionChipFilterType.values,
                           chipLabelBuilder: (DepositionChipFilterType option) {
-                            if (option ==
-                                DepositionChipFilterType.receiptsWithError) {
-                              return context
-                                  .dispositionAndDepositionLocalization
-                                  .receiptsWithErrorText;
-                            } else {
-                              return (option.name.capitalize());
-                            }
+                            return _getFilterName(option, context);
                           },
                           chipSuperScriptBuilder:
                               (DepositionChipFilterType option) => null,
@@ -267,19 +259,21 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                                                                 e.accountType ??
                                                                     "")))
                                                     .toList();
-
+                                                String paymentMode =
+                                                    selectedFilter ==
+                                                            DepositionChipFilterType
+                                                                .cashOffline
+                                                        ? kCash.toUpperCase()
+                                                        : selectedFilter.name
+                                                            .toUpperCase();
                                                 BlocProvider.of<DepositionBloc>(
                                                         context)
                                                     .add(
                                                   ConfirmDepositionUnBatchedPaymentsEvent(
                                                       createPayInSlipRequestModel:
                                                           CreatePayInSlipRequestModel(
-                                                              paymentMode: state
-                                                                      .unBatchedPaymentEntity
-                                                                      ?.selectedFilterType
-                                                                      ?.name
-                                                                      .toUpperCase() ??
-                                                                  "",
+                                                              paymentMode:
+                                                                  paymentMode,
                                                               paymentCollections:
                                                                   paymentCollectionsList)),
                                                 );
@@ -326,6 +320,22 @@ class UnBatchedDepositionScreen extends StatelessWidget {
         },
       ),
     );
+  }
+
+  String _getFilterName(DepositionChipFilterType option, BuildContext context) {
+    switch (option) {
+      case DepositionChipFilterType.cash:
+        return context.dispositionAndDepositionLocalization.cashOnline;
+      case DepositionChipFilterType.cashOffline:
+        return context.dispositionAndDepositionLocalization.cashOffline;
+      case DepositionChipFilterType.dD:
+        return context.dispositionAndDepositionLocalization.ddText;
+      case DepositionChipFilterType.cheque:
+        return context.dispositionAndDepositionLocalization.chequeText;
+      case DepositionChipFilterType.receiptsWithError:
+        return context
+            .dispositionAndDepositionLocalization.receiptsWithErrorText;
+    }
   }
 
   void _showCreatePisSuccessDialog(

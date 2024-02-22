@@ -44,9 +44,9 @@ class DepositionRepositoryImpl extends DepositionUnBatchedPaymentRepository {
       DepositionListData? depositionListData) {
     return UnBatchedPaymentEntity(
       selectedFilterType: DepositionChipFilterType.cash,
-      cashListDetails: depositionListData?.cashList != null
+      cashListDetails: depositionListData?.cashOnlineList != null
           ? UnBatchedPaymentTypeEntity(
-              paymentTypeList: depositionListData?.cashList
+              paymentTypeList: depositionListData?.cashOnlineList
                   ?.map((e) => ReceiptDataEntity(
                       receiptNo: e.receiptNo,
                       branch: e.branch,
@@ -58,8 +58,25 @@ class DepositionRepositoryImpl extends DepositionUnBatchedPaymentRepository {
                       errorReportedDate: e.errorReportedDate,
                       hasError: e.hasError))
                   .toList(),
-              totalAmount: depositionListData?.totalCashAmount,
-              totalReceipts: depositionListData?.totalCashReceipts)
+              totalAmount: depositionListData?.totalOnlineCashAmount,
+              totalReceipts: depositionListData?.totalOnlineCashReceipts)
+          : null,
+      cashOfflineListDetails: depositionListData?.cashOfflineList != null
+          ? UnBatchedPaymentTypeEntity(
+              paymentTypeList: depositionListData?.cashOfflineList
+                  ?.map((e) => ReceiptDataEntity(
+                      receiptNo: e.receiptNo,
+                      branch: e.branch,
+                      hpaNo: e.hpaNo,
+                      customerName: e.customerName,
+                      receiptAmount: e.receiptAmount,
+                      accountType: e.accountType,
+                      receiptDate: e.receiptDate,
+                      errorReportedDate: e.errorReportedDate,
+                      hasError: e.hasError))
+                  .toList(),
+              totalAmount: depositionListData?.totalOfflineCashAmount,
+              totalReceipts: depositionListData?.totalOfflineCashReceipts)
           : null,
       dDListDetails: depositionListData?.DDList != null
           ? UnBatchedPaymentTypeEntity(

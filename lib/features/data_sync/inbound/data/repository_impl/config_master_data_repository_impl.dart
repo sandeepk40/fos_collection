@@ -133,12 +133,12 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
           }
           break;
 
-        case "viewSOAUnderMaintenance":
-          var value = getFirstValue<String>(item.configValues);
-          if (value != null) {
-            MasterConfig.dataConfig.viewSOAUnderMaintenance = value;
-          }
-          break;
+        // case "viewSOAUnderMaintenance":
+        //   var value = getFirstValue<String>(item.configValues);
+        //   if (value != null) {
+        //     MasterConfig.dataConfig.viewSOAUnderMaintenance = value;
+        //   }
+        //   break;
 
         case "cashDueDayMaxLimit":
           var value = getFirstValue<int>(item.configValues);
@@ -177,13 +177,32 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
           MasterConfig.helpdeskIssueTypesDropDropdownList =
               getNestDropdownValueList(item.configValues);
           break;
+
+        case "supportedFormat":
+          break;
+
+        case "kAddCommentsMaxLength":
+          break;
+
+        case "kMaxFileLengthForAttactment":
+          break;
+
         case "Autofin transaction types":
           MasterConfig.paymentDropdown.autoFinTransactionList =
               getNestDropdownValueList(item.configValues);
           break;
+
         case "finOne transaction types":
           MasterConfig.paymentDropdown.finOneTransactionList =
               getNestDropdownValueList(item.configValues);
+          break;
+
+        case "kTravelDebtExceedLimit":
+          var value = getFirstValue<int>(item.configValues);
+          if (value != null) {
+            MasterConfig.dataConfig.kTravelDebtExceedLimit =
+                value;
+          }
           break;
 
         case "Performance-field-BFE":
@@ -324,6 +343,9 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
               item: DashboardItem.myTask,
               usertype: UserType.csb,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        default:
           break;
       }
     }

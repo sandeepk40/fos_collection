@@ -81,11 +81,8 @@ class CollectionDashboardBloc
     this.isolateOutboundSyncManager =
         isolateOutboundSyncManager ?? IsolateOutboundSyncManager.shared;
 
-    this.configMasterDataRepository = configMasterDataRepository ??
-        ConfigMasterDataRepositoryImpl(
-            configApi: ConfigApi(CollectionNetworkClient().dio),
-            configMasterDataDBSource: ConfigMasterDataDBSourceImpl(
-                buildNumber: databaseSchemaVersion));
+    this.configMasterDataRepository =
+        configMasterDataRepository ?? ConfigMasterDataRepositoryImpl();
     on<TabChangeEvent>(_onTabChange);
     on<StartAccountSyncEvent>(_onDataSync);
     on<FetchNotificationEvent>(_onFetchNotification);

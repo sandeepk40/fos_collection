@@ -1,3 +1,4 @@
+import "user/domain/entities/user_info_entity.dart";
 import "../data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
 
 class MasterConfig {
@@ -22,7 +23,6 @@ class _MasterPaymentDropdown {
 }
 
 class _MasterDataConfig {
-
   Map<String, int> autoFinTransactionsCodes = {};
   Map<String, int> finOneTransactionsCodes = {};
   int kDailyCashCollectionLimit = 199999;
@@ -33,10 +33,40 @@ class _MasterDataConfig {
   String viewSOAUnderMaintenance = "ContrLvlMainatInProg.html";
   int cashDueDayMaxLimit = 2;
   int chequeDdDueDayMaxLimit = 4;
+  List<DashboardDataEntity> dashboardDataEntities = [];
 }
 
 class NestedConfigDropdown {
   final String value;
   final List<NestedConfigDropdown>? children;
+
   const NestedConfigDropdown({required this.value, this.children});
+}
+
+enum DashboardItem {
+  performance,
+  myTask,
+}
+
+enum DashboardItemFormat {
+  percentage,
+  amount,
+}
+
+class DashboardDataValueEntity {
+  final String? key;
+  final String? value;
+  final DashboardItemFormat? format;
+
+  const DashboardDataValueEntity(
+      {required this.key, required this.value, this.format});
+}
+
+class DashboardDataEntity {
+  final DashboardItem item;
+  final UserType usertype;
+  final List<DashboardDataValueEntity> values;
+
+  const DashboardDataEntity(
+      {required this.item, required this.usertype, required this.values});
 }

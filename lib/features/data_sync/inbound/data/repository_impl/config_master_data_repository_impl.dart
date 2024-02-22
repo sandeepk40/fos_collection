@@ -149,17 +149,17 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
           break;
         case "PersonContacted":
           MasterConfig.dispositionDropdown.personContactedList =
-              getValueList<ConfigurationsDataCommonEntity>(item.configValues);
+              getValueList(item.configValues);
           break;
 
         case "ProofOfVisit":
           MasterConfig.dispositionDropdown.proofOfVisitList =
-              getValueList<ConfigurationsDataCommonEntity>(item.configValues);
+              getValueList(item.configValues);
           break;
 
         case "VehicleWith":
           MasterConfig.dispositionDropdown.vehicleWithList =
-              getValueList<ConfigurationsDataCommonEntity>(item.configValues);
+              getValueList(item.configValues);
           break;
 
         case "denomination":
@@ -199,12 +199,12 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
     return (configValues?.map((e) => e.value).toList() ?? []).cast<String>();
   }
 
-  List<T> getValueList<T>(List<ConfigResponseDataValue>? configValues) {
+  List<ConfigurationsDataCommonEntity> getValueList(
+      List<ConfigResponseDataValue>? configValues) {
     return (configValues
-                ?.map((e) => ConfigurationsDataCommonEntity(e.value ?? ""))
-                .toList() ??
-            [])
-        .cast<T>();
+            ?.map((e) => ConfigurationsDataCommonEntity(e.value ?? ""))
+            .toList() ??
+        []);
   }
 
   List<NestedConfigDropdown> getNestDropdownValueList(

@@ -378,8 +378,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                         }));
                       } else if (state.status ==
                           AccountDetailStatus.legalHistoryFailure) {
-                        msg = state.errorMessage ?? "";
                         Navigator.pop(context);
+                        _legalHistoryDialogPopup(state.accountDetailsAlert);
                       }
                       if (msg != "") {
                         var snackBar = SnackBar(content: Text(msg));
@@ -437,15 +437,15 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                   child:
                       BlocBuilder<AccountDetailsBloc, AccountDetailsDataState>(
                     buildWhen: (preState, currentState) {
-                    return (currentState.status != null &&
-                        (currentState.status ==
-                                AccountDetailStatus.accountDetailsSuccess ||
-                            currentState.status ==
-                                AccountDetailStatus.loading ||
-                            currentState.status ==
-                                AccountDetailStatus.initial ||
-                            currentState.status ==
-                                AccountDetailStatus.accountDetailsFailure));
+                      return (currentState.status != null &&
+                          (currentState.status ==
+                                  AccountDetailStatus.accountDetailsSuccess ||
+                              currentState.status ==
+                                  AccountDetailStatus.loading ||
+                              currentState.status ==
+                                  AccountDetailStatus.initial ||
+                              currentState.status ==
+                                  AccountDetailStatus.accountDetailsFailure));
                     },
                     builder: (BuildContext context, state) {
                       if (state.status == AccountDetailStatus.loading ||
@@ -626,6 +626,38 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         builder: (BuildContext context) {
           return CustomDialogBoxWidget(
             key: ValueKey("k_DialogBoxWidget_OnResendReceipt"),
+            image: alert.image,
+            title: alert.title,
+            subTitle: RichText(
+              textAlign: TextAlign.center,
+              text: TextSpan(
+                  text: alert.description,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      fontSize: Constants.kSize14,
+                      color: context.getColor(AppColor.primary_black))),
+            ),
+            primaryButtonTitle: getTranslated(context, "ok_text"),
+            onPrimaryButtonClick: () {
+              Navigator.of(context).pop();
+            },
+            isCloseButtonVisible: true,
+            onCloseButtonClick: () {
+              Navigator.of(context).pop();
+            },
+          );
+        },
+        barrierDismissible: false,
+      );
+    }
+  }
+
+  void _legalHistoryDialogPopup(AccountDetailsAlert? alert) {
+    if (alert != null) {
+      showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return CustomDialogBoxWidget(
+            key: ValueKey("k_DialogBoxWidget_OnLegalHistory"),
             image: alert.image,
             title: alert.title,
             subTitle: RichText(

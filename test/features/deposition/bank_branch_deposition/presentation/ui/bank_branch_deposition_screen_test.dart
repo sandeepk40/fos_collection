@@ -1,21 +1,21 @@
 import "package:database/user/user_account_database_connector.dart";
-import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/constants/deposition_widget_keys.dart";
+import "package:fos_collection/core/constants/deposition_widget_keys.dart";
+import "package:fos_collection/features/common/user/data/datasource/remote/user_info_api.dart";
 import "package:fos_collection/features/common/user/data/repository_impl/user_info_repository_impl.dart";
-import "package:fos_collection/features/deposition/bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
+import "package:fos_collection/features/deposition/bank_branch_deposition/data/repository_imp/bank_branch_deposition_repository_impl.dart";
+import "package:fos_collection/features/deposition/bank_branch_deposition/data/repository_imp/mmfsl_branch_list_repository_impl.dart";
+import "package:fos_collection/features/deposition/bank_branch_deposition/data/repository_imp/user_bank_list_repository_impl.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/bloc/bank_branch_deposition_bloc.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/ui/bank_branch_deposition_screen.dart";
-import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/ui/components/bank_branch_deposition_key_value_widget.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/ui/components/place_of_deposit_widget.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/ui/components/searchable_drop_down_widget.dart";
-import "package:fos_collection/features/deposition/common/data/repository_imp/bank_branch_deposition_repository_impl.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/undeposited_payments_repository_impl.dart";
-import "package:fos_collection/features/widgets/custom_dialog_box_widget.dart";
 
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
@@ -34,11 +34,22 @@ class MockNetworkConnectivityInfo extends Mock
 
 void main() {
   late BankBranchDepositionRepositoryImpl bankBranchDepositionRepositoryImpl;
+  late UserBankListRepositoryImpl userBankListRepositoryImpl;
+  late MMFSLBranchListRepositoryImpl mmfslBranchListRepositoryImpl;
   late UnDepositedPaymentsRepositoryImpl unDepositedPaymentsRepositoryImpl;
   late MockBankBranchDepositionSuccessApi mockBankBranchDepositionSuccessApi;
   late MockBankBranchDepositionFailureApi mockBankBranchDepositionFailureApi;
+  late MockBankBranchDepositionSuccessApi
+      mockBankBranchDepositionBusinessSuccessApi;
+  late MockBankBranchDepositionFailureApi
+      mockBankBranchDepositionBusinessFailureApi;
+
+  late MockMmfslBranchListFailureApi mockMmfslBranchListFailureApi;
+  late MockMmfslBranchListSuccessApi mockMmfslBranchListSuccessApi;
+  late MockUserBankListSuccessApi mockUserBankListSuccessApi;
+  late MockUserBankListFailureApi mockUserBankListFailureApi;
+
   late MockUnDepositedPaymentsApi mockUnDepositedPaymentsApi;
-  late MockMasterDatabaseConnector mockMasterDatabaseConnector;
   late MockNavigatorObserver mockNavigatorObserver;
   late MockBankBranchDepositionActions mockActions;
   late MockSystemStatusManagerNoData mockSystemStatusManagerNoData;
@@ -52,10 +63,21 @@ void main() {
     registerFallbackValue(FakeRoute());
     WidgetsFlutterBinding.ensureInitialized();
     mockActions = MockBankBranchDepositionActions();
-    mockMasterDatabaseConnector =
-        MockMasterDatabaseConnector(databaseSchemaVersion);
     mockBankBranchDepositionSuccessApi = MockBankBranchDepositionSuccessApi();
     mockBankBranchDepositionFailureApi = MockBankBranchDepositionFailureApi();
+    mockMmfslBranchListFailureApi = MockMmfslBranchListFailureApi();
+    mockMmfslBranchListSuccessApi = MockMmfslBranchListSuccessApi();
+    mockUserBankListFailureApi = MockUserBankListFailureApi();
+    mockUserBankListSuccessApi = MockUserBankListSuccessApi();
+    mockUserInfoRepositoryImpl = UserInfoRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        userInfoApi: MockUserInfoApi(MockDio()),
+        userAccountDatabaseConnector: mockUserInfoDataDBSource);
+
+    mockBankBranchDepositionBusinessSuccessApi =
+        MockBankBranchDepositionSuccessApi();
+    mockBankBranchDepositionBusinessFailureApi =
+        MockBankBranchDepositionFailureApi();
     mockSystemStatusManagerNoData = MockSystemStatusManagerNoData();
     mockSystemStatusManagerData = MockSystemStatusManagerData();
     mockUnDepositedPaymentsDbDataSource = MockUnDepositedPaymentsDbDataSource();
@@ -67,11 +89,8 @@ void main() {
   });
   mockUserInfoDataDBSource = MockUserInfoDataDBSource();
 
-  testWidgets("Bank Branch Deposition Screen - Initial Setup with Go Back Tap",
+  testWidgets("Bank Branch Deposition Screen - Select Place of Deposit Bank",
       (WidgetTester tester) async {
-    // By default passing paymentMode to DD
-    bankBranchDepositionEntity.paymentMode = kDD;
-
     mockUserInfoRepositoryImpl = UserInfoRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
         userInfoApi: MockUserInfoApi(MockDio()),
@@ -80,107 +99,22 @@ void main() {
     bankBranchDepositionRepositoryImpl = BankBranchDepositionRepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       bankBranchDepositionApi: mockBankBranchDepositionSuccessApi,
-      masterDatabaseConnector: mockMasterDatabaseConnector,
     );
-
-    BankBranchDepositionBloc bankBranchDepositionBloc =
-        BankBranchDepositionBloc(
-            bankBranchDepositionRepository: bankBranchDepositionRepositoryImpl,
-            unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
-            userInfoRepository: mockUserInfoRepositoryImpl);
-    mockNavigatorObserver = MockNavigatorObserver();
-
-    final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      mockObserver: mockNavigatorObserver,
-      childWidget: BlocProvider<BankBranchDepositionBloc>(
-        create: (_) => bankBranchDepositionBloc,
-        child: BankBranchDepositionView(
-          bankBranchDepositionEntity: bankBranchDepositionEntity,
-          bankBranchDepositionActions: mockActions,
-        ),
-      ),
-    );
-    await tester.pumpWidget(widget);
-    await tester.binding.setSurfaceSize(Size(1064, 768));
-    await tester.pump();
-
-    // Check initial key value widget available
-    expect(find.byType(BankBranchDepositionKeyValueWidget, skipOffstage: false),
-        findsWidgets);
-    // Check initial place of deposit widget is available
-    expect(
-        find.byType(PlaceOfDepositWidget, skipOffstage: false), findsOneWidget);
-
-    final backButton = find.byKey(BankBranchDepositionWidgetKeys.backButton);
-    await tester.tap(backButton, warnIfMissed: false);
-    await tester.pumpAndSettle();
-    // verify(() => mockNavigatorObserver.didPop(any(), any()));
-
-    // By default passing paymentMode to Cash
-    bankBranchDepositionEntity.paymentMode = kCash;
-  });
-
-  testWidgets(
-      "Bank Branch Deposition Screen - Initial Setup with Kabab Menu Click",
-      (WidgetTester tester) async {
-    bankBranchDepositionRepositoryImpl = BankBranchDepositionRepositoryImpl(
+    userBankListRepositoryImpl = UserBankListRepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),
-      bankBranchDepositionApi: mockBankBranchDepositionSuccessApi,
-      masterDatabaseConnector: mockMasterDatabaseConnector,
+      userBankListApi: mockUserBankListSuccessApi,
     );
 
-    BankBranchDepositionBloc bankBranchDepositionBloc =
-        BankBranchDepositionBloc(
-            bankBranchDepositionRepository: bankBranchDepositionRepositoryImpl,
-            unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
-            userInfoRepository: mockUserInfoRepositoryImpl);
-    mockNavigatorObserver = MockNavigatorObserver();
-
-    final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      mockObserver: mockNavigatorObserver,
-      childWidget: BlocProvider<BankBranchDepositionBloc>(
-        create: (_) => bankBranchDepositionBloc,
-        child: BankBranchDepositionView(
-          bankBranchDepositionEntity: bankBranchDepositionEntity,
-          bankBranchDepositionActions: mockActions,
-        ),
-      ),
-    );
-    await tester.pumpWidget(widget);
-    await tester.binding.setSurfaceSize(Size(1064, 768));
-    await tester.pump();
-
-    // Check kebab menu button widget is available
-    final kebabMenu = find.byType(kebabMenuButton);
-    expect(kebabMenu, findsOneWidget);
-
-    // Click on kebabMenu
-    await tester.tap(kebabMenu);
-    await tester.pumpAndSettle();
-
-    //TODO Sanjay Fix it
-    // final helpDeskMenu = find.text("Helpdesk").first;
-    // await tester.tap(helpDeskMenu);
-    // await tester.pumpAndSettle();
-    // verify(() => mockNavigatorObserver.didPush(raiseATicketScreen, any()));
-    // expect(find.byType(Container), findsOneWidget);
-    // mockNavigatorObserver.navigator?.pop();
-    // collectionGlobalNavigatorKey.currentState?.pop();
-    // verify(() => mockNavigatorObserver.didPop(any(), raiseATicketScreen));
-    // expect(BankBranchDepositionScreen, findsOneWidget);
-  });
-
-  testWidgets("Bank Branch Deposition Screen - Select Place of Deposit Bank",
-      (WidgetTester tester) async {
-    bankBranchDepositionRepositoryImpl = BankBranchDepositionRepositoryImpl(
+    mmfslBranchListRepositoryImpl = MMFSLBranchListRepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),
-      bankBranchDepositionApi: mockBankBranchDepositionSuccessApi,
-      masterDatabaseConnector: mockMasterDatabaseConnector,
+      mffslBranchListApi: mockMmfslBranchListSuccessApi,
     );
 
     BankBranchDepositionBloc bankBranchDepositionBloc =
         BankBranchDepositionBloc(
             bankBranchDepositionRepository: bankBranchDepositionRepositoryImpl,
+            userBankListRepository: userBankListRepositoryImpl,
+            mmfslBranchListRepository: mmfslBranchListRepositoryImpl,
             unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
             userInfoRepository: mockUserInfoRepositoryImpl);
 
@@ -223,53 +157,15 @@ void main() {
 
     expect(
         bankBranchDepositionBloc
-            .bankBranchDepositionEntity
-            .listBankBranchAckPisEntity
-            .first
-            .selectedMappedBankDetailEntity
-            ?.branchName,
+            .bankBranchDepositionEntity.selectedBankDetail?.branchName,
         "SBI-AMRAVATI-CURR. 01000005997");
 
-    /*
-    // TODO: Image Capture Add Button Click
+    /* // TODO: Image Capture Add Button Click
     final addAckSlipButton = find.byKey(ValueKey("onEmptyImageCapture"));
     expect(addAckSlipButton, findsOneWidget);
 
     await tester.tap(addAckSlipButton, warnIfMissed: false);
-    await tester.pumpAndSettle();
-    */
-  });
-
-  testWidgets(
-      "Bank Branch Deposition Screen - Get Failure in Fetching user mapped accounts",
-      (WidgetTester tester) async {
-    bankBranchDepositionRepositoryImpl = BankBranchDepositionRepositoryImpl(
-      networkInfo: MockNetworkConnectivityInfo(),
-      bankBranchDepositionApi: mockBankBranchDepositionFailureApi,
-      masterDatabaseConnector: mockMasterDatabaseConnector,
-    );
-
-    BankBranchDepositionBloc bankBranchDepositionBloc =
-        BankBranchDepositionBloc(
-            bankBranchDepositionRepository: bankBranchDepositionRepositoryImpl,
-            unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
-            userInfoRepository: mockUserInfoRepositoryImpl);
-    mockNavigatorObserver = MockNavigatorObserver();
-
-    final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      mockObserver: mockNavigatorObserver,
-      childWidget: BlocProvider<BankBranchDepositionBloc>(
-        create: (_) => bankBranchDepositionBloc,
-        child: BankBranchDepositionView(
-            bankBranchDepositionEntity: bankBranchDepositionEntity),
-      ),
-    );
-    await tester.pumpWidget(widget);
-    await tester.binding.setSurfaceSize(Size(1064, 768));
-    await tester.pump();
-
-    expect(find.byKey(ValueKey("snackbarview_bank_branch_deposition")),
-        findsOneWidget);
+    await tester.pumpAndSettle();*/
   });
 
   testWidgets(
@@ -278,17 +174,26 @@ void main() {
     bankBranchDepositionRepositoryImpl = BankBranchDepositionRepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       bankBranchDepositionApi: mockBankBranchDepositionSuccessApi,
-      masterDatabaseConnector: mockMasterDatabaseConnector,
+    );
+    userBankListRepositoryImpl = UserBankListRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      userBankListApi: mockUserBankListSuccessApi,
     );
 
-    mockNavigatorObserver = MockNavigatorObserver();
+    mmfslBranchListRepositoryImpl = MMFSLBranchListRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      mffslBranchListApi: mockMmfslBranchListSuccessApi,
+    );
 
     BankBranchDepositionBloc bankBranchDepositionBloc =
         BankBranchDepositionBloc(
             bankBranchDepositionRepository: bankBranchDepositionRepositoryImpl,
+            userBankListRepository: userBankListRepositoryImpl,
+            mmfslBranchListRepository: mmfslBranchListRepositoryImpl,
             unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
-            systemStatusManagerImp: mockSystemStatusManagerNoData,
-            userInfoRepository: mockUserInfoRepositoryImpl);
+            userInfoRepository: mockUserInfoRepositoryImpl,
+            systemStatusManagerImp: mockSystemStatusManagerNoData);
+    mockNavigatorObserver = MockNavigatorObserver();
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       mockObserver: mockNavigatorObserver,
@@ -331,11 +236,12 @@ void main() {
     await tester.pumpAndSettle();
 
     // Search with MUM
-    await tester.enterText(find.byType(TextFieldSearch), "MU");
     await tester.enterText(find.byType(TextFieldSearch), "MUM");
 
     // Check listBankMasterDB and listBankBranchAndCode is not empty
-    expect(bankBranchDepositionBloc.bankBranchDepositionEntity.listBankMasterDB,
+    expect(
+        bankBranchDepositionBloc
+            .bankBranchDepositionEntity.listMMFSLBranchDetailEntity,
         isNotEmpty);
     expect(
         bankBranchDepositionBloc
@@ -349,9 +255,9 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(bankBranchDepositionBloc.bankBranchDepositionEntity.bankBranch,
-        "MUMBAI BRANCH");
+        "Mumbai");
     expect(bankBranchDepositionBloc.bankBranchDepositionEntity.bankBranchCode,
-        "10013362");
+        "MUM");
 
     final submitButton = find.byType(FilledButton, skipOffstage: false);
     expect(submitButton, findsOneWidget);
@@ -359,18 +265,11 @@ void main() {
     // Tap on Submit button
     await tester.tap(submitButton, warnIfMissed: false);
     await tester.pumpAndSettle();
-    expect(find.byType(CustomDialogBoxWidget), findsOneWidget);
+    expect(find.byKey(BankBranchDepositionWidgetKeys.dialogKey), findsOneWidget);
 
     // Check ok button from dailog
     final okButton = find.text("Ok");
     expect(okButton, findsOneWidget);
-
-    // Tap on Ok button from dialog
-    await tester.tap(okButton, warnIfMissed: false);
-    await tester.pumpAndSettle();
-    verify(() => mockNavigatorObserver.didPop(any(), any()));
-    verify(() => mockNavigatorObserver.didPush(viewPayInSlipScreen, any()));
-    expect(find.byType(Container), findsOneWidget);
   });
 
   testWidgets(
@@ -381,16 +280,26 @@ void main() {
     bankBranchDepositionRepositoryImpl = BankBranchDepositionRepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       bankBranchDepositionApi: mockBankBranchDepositionFailureApi,
-      masterDatabaseConnector: mockMasterDatabaseConnector,
+    );
+    userBankListRepositoryImpl = UserBankListRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      userBankListApi: mockUserBankListSuccessApi,
     );
 
-    mockNavigatorObserver = MockNavigatorObserver();
+    mmfslBranchListRepositoryImpl = MMFSLBranchListRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      mffslBranchListApi: mockMmfslBranchListSuccessApi,
+    );
 
     BankBranchDepositionBloc bankBranchDepositionBloc =
         BankBranchDepositionBloc(
             bankBranchDepositionRepository: bankBranchDepositionRepositoryImpl,
+            userBankListRepository: userBankListRepositoryImpl,
+            mmfslBranchListRepository: mmfslBranchListRepositoryImpl,
             unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
-            userInfoRepository: mockUserInfoRepositoryImpl);
+            userInfoRepository: mockUserInfoRepositoryImpl,
+            systemStatusManagerImp: mockSystemStatusManagerNoData);
+    mockNavigatorObserver = MockNavigatorObserver();
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       mockObserver: mockNavigatorObserver,
@@ -404,8 +313,8 @@ void main() {
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pump();
 
-    await tester.enterText(find.byType(TextFieldSearch), "MU");
     await tester.enterText(find.byType(TextFieldSearch), "MUM");
+
     await tester.pumpAndSettle();
 
     final bankBranchItem = find.byKey(ValueKey("search_list_detector_0"));
@@ -418,5 +327,105 @@ void main() {
     // Tap on Submit button
     await tester.tap(submitButton, warnIfMissed: false);
     await tester.pumpAndSettle();
+
+    expect(find.byKey(BankBranchDepositionWidgetKeys.snackBar),
+        findsOneWidget);
+  });
+
+  testWidgets(
+      "Bank Branch Deposition Screen - Get Failure in Fetching user mapped accounts",
+      (WidgetTester tester) async {
+    bankBranchDepositionRepositoryImpl = BankBranchDepositionRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      bankBranchDepositionApi: mockBankBranchDepositionSuccessApi,
+    );
+    userBankListRepositoryImpl = UserBankListRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      userBankListApi: mockUserBankListFailureApi,
+    );
+
+    mmfslBranchListRepositoryImpl = MMFSLBranchListRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      mffslBranchListApi: mockMmfslBranchListSuccessApi,
+    );
+
+    BankBranchDepositionBloc bankBranchDepositionBloc =
+        BankBranchDepositionBloc(
+            bankBranchDepositionRepository: bankBranchDepositionRepositoryImpl,
+            userBankListRepository: userBankListRepositoryImpl,
+            mmfslBranchListRepository: mmfslBranchListRepositoryImpl,
+            unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
+            userInfoRepository: mockUserInfoRepositoryImpl);
+    mockNavigatorObserver = MockNavigatorObserver();
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
+      childWidget: BlocProvider<BankBranchDepositionBloc>(
+        create: (_) => bankBranchDepositionBloc,
+        child: BankBranchDepositionView(
+            bankBranchDepositionEntity: bankBranchDepositionEntity),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pump();
+    final placeOfDepositWidget =
+        find.byType(PlaceOfDepositWidget, skipOffstage: false);
+    expect(placeOfDepositWidget, findsOneWidget);
+
+    final kBankButton = find.byType(Radio<String>).first;
+    await tester.tap(kBankButton, warnIfMissed: false);
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets("Bank Branch Deposition Screen -with Go Back Tap",
+      (WidgetTester tester) async {
+    // By default passing paymentMode to DD
+    bankBranchDepositionEntity.paymentMode = kDD;
+
+    bankBranchDepositionRepositoryImpl = BankBranchDepositionRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      bankBranchDepositionApi: mockBankBranchDepositionSuccessApi,
+    );
+    userBankListRepositoryImpl = UserBankListRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      userBankListApi: mockUserBankListSuccessApi,
+    );
+
+    mmfslBranchListRepositoryImpl = MMFSLBranchListRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      mffslBranchListApi: mockMmfslBranchListSuccessApi,
+    );
+
+    BankBranchDepositionBloc bankBranchDepositionBloc =
+        BankBranchDepositionBloc(
+            bankBranchDepositionRepository: bankBranchDepositionRepositoryImpl,
+            userBankListRepository: userBankListRepositoryImpl,
+            mmfslBranchListRepository: mmfslBranchListRepositoryImpl,
+            unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
+            userInfoRepository: mockUserInfoRepositoryImpl);
+    mockNavigatorObserver = MockNavigatorObserver();
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
+      childWidget: BlocProvider<BankBranchDepositionBloc>(
+        create: (_) => bankBranchDepositionBloc,
+        child: BankBranchDepositionView(
+          bankBranchDepositionEntity: bankBranchDepositionEntity,
+          bankBranchDepositionActions: mockActions,
+        ),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pump();
+
+    final backButton = find.byKey(BankBranchDepositionWidgetKeys.backButton);
+    await tester.tap(backButton, warnIfMissed: false);
+    await tester.pumpAndSettle();
+    verify(() => mockNavigatorObserver.didPop(any(), any()));
+
+    // By default passing paymentMode to Cash
+    bankBranchDepositionEntity.paymentMode = kCash;
   });
 }

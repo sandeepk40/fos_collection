@@ -50,6 +50,8 @@ class SubmitBankBranchDepositionEvent extends BankBranchDepositionEvent {}
 
 class GetBankListMappedToUserEvent extends BankBranchDepositionEvent {}
 
+class GetMMFSLBranchesEvent extends BankBranchDepositionEvent {}
+
 class GetLocationDetailsEvent extends BankBranchDepositionEvent {}
 
 class AddBankBranchAckPisWidgetEvent extends BankBranchDepositionEvent {}

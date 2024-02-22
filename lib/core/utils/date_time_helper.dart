@@ -26,13 +26,44 @@ class DateTimeHelper {
     return DateFormat(DateFormater.yyyyMMdd).format(datetime);
   }
 
+  static int getDaysLeftTillSaturday() {
+    DateTime now = DateTime.now();
+    int currentWeekDays = now.weekday;
+    int daysUntilSaturday = DateTime.saturday - currentWeekDays;
+    return daysUntilSaturday;
+  }
+
+  static DateTime getSelectedCalendarDateFromString(String? dateString) {
+    if (dateString == null) {
+      return DateTime.now();
+    }
+    final outputFormat = DateFormat(DateFormater.yyyyMMdd);
+    DateTime date = outputFormat.parse(dateString);
+    return date;
+  }
+
+  static String getMonthFromDate(String inputDate) {
+    final inputFormat = DateFormat(DateFormater.yyyyMMdd);
+    final outputFormat = DateFormat(DateFormater.MMM);
+    final parsedDate = inputFormat.parse(inputDate);
+    final formattedDate = outputFormat.format(parsedDate);
+    return formattedDate;
+  }
+
+  static String getDayFromDate(String inputDate) {
+    final inputFormat = DateFormat(DateFormater.yyyyMMdd);
+    final outputFormat = DateFormat(DateFormater.dd);
+    final parsedDate = inputFormat.parse(inputDate);
+    final formattedDate = outputFormat.format(parsedDate);
+    return formattedDate;
+  }
+
   static String getSelectedDateCalendar(DateTime datetime) {
-    return DateFormat('dd MMM').format(datetime);
+    return DateFormat(DateFormater.mmmyyyy).format(datetime);
   }
 
   static String changeDateFormatCalendarDate(DateTime datetime) {
     return DateFormat(DateFormater.yyyyMMdd).format(datetime);
-    ;
   }
 
   static String getCurrentCreationDate() {

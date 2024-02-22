@@ -1,4 +1,3 @@
-import "package:database/master/tables/bank_master.dart";
 import "package:equatable/equatable.dart";
 import "package:image_picker/image_picker.dart";
 import "../../../../../core/constants/app_constants.dart";
@@ -6,8 +5,11 @@ import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../common/data/model/bank_branch_deposition_request_model.dart";
 import "../../../unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
+import "../../data/model/bank_branch_deposition_request_model.dart";
+import "../../presentation/bloc/bank_branch_deposition_bloc.dart";
 import "bank_branch_ack_pis_entity.dart";
 import "mapped_bank_detail_entity.dart";
+import "mmfsl_branch_detail_entity.dart";
 
 class BankBranchDepositionEntity with EquatableMixin {
   BankBranchDepositionEntity({
@@ -18,7 +20,7 @@ class BankBranchDepositionEntity with EquatableMixin {
     this.bankBranch,
     this.bankBranchCode,
     this.placeOfDepositType,
-    this.listBankMasterDB,
+    this.listMMFSLBranchDetailEntity,
     this.listBankBranchAndCode,
     this.receiptDetails,
     this.listBankDetails,
@@ -39,7 +41,7 @@ class BankBranchDepositionEntity with EquatableMixin {
   String? bankBranch;
   String? bankBranchCode;
   PlaceOfDepositType? placeOfDepositType;
-  List<BankMasterDB>? listBankMasterDB;
+  List<MMFSLBranchDetailEntity>? listMMFSLBranchDetailEntity;
   List<String>? listBankBranchAndCode;
   List<ReceiptDataEntity>? receiptDetails;
   List<MappedBankDetailEntity>? listBankDetails;
@@ -60,7 +62,7 @@ class BankBranchDepositionEntity with EquatableMixin {
       String? bankBranch,
       String? bankBranchCode,
       PlaceOfDepositType? placeOfDepositType,
-      List<BankMasterDB>? listBankMasterDB,
+      List<MMFSLBranchDetailEntity>? listMMFSLBranchDetailEntity,
       List<String>? listBankBranchAndCode,
       XFile? selectedAcknowledgmentSlipImage,
       List<ReceiptDataEntity>? receiptDetails,
@@ -80,7 +82,8 @@ class BankBranchDepositionEntity with EquatableMixin {
       paymentMode: paymentMode ?? this.paymentMode,
       bankBranch: bankBranch ?? this.bankBranch,
       bankBranchCode: bankBranchCode ?? this.bankBranchCode,
-      listBankMasterDB: listBankMasterDB ?? this.listBankMasterDB,
+      listMMFSLBranchDetailEntity:
+            listMMFSLBranchDetailEntity ?? this.listMMFSLBranchDetailEntity,
       listBankBranchAndCode:
           listBankBranchAndCode ?? this.listBankBranchAndCode,
       placeOfDepositType: placeOfDepositType ?? this.placeOfDepositType,

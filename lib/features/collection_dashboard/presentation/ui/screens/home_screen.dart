@@ -8,6 +8,7 @@ import "package:storage/storage_manager.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
+import "../../../../accounts/allocated_accounts/filter_enum.dart";
 import "../../../../accounts/allocated_accounts/filter_type.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
@@ -232,23 +233,14 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                 case MyTaskType.is3PlusBrokenPTP:
                                 case MyTaskType.ffContracts:
                                 case MyTaskType.is30Plus6MOBContracts:
-                                  navigateToAllocatedAccounts(type);
-                                  break;
                                 case MyTaskType.lastPlusCurrentMonthUnpaid:
                                 case MyTaskType.ageing1FF:
                                 case MyTaskType.ageing3FF:
                                 case MyTaskType.stage3Contracts:
                                 case MyTaskType.ageing2FF:
                                 case MyTaskType.ageing4to12FF:
-                                  {
-                                    // collectionGlobalNavigatorKey.currentState?.push(
-                                    //     MaterialPageRoute(builder: (context) {
-                                    //       return AllocatedAccountsPage(
-                                    //         allocatedAccountsActions:
-                                    //         AllocatedAccountsActions());
-                                    //     }));
-                                    break;
-                                  }
+                                  navigateToAllocatedAccounts(type);
+                                  break;
                                 case MyTaskType.unpaidCCcases:
                                 case MyTaskType.fiAssigned:
                                 case MyTaskType.repoStock:
@@ -333,23 +325,51 @@ class _HomeScreenViewState extends State<HomeScreenView> {
 
   void navigateToAllocatedAccounts(MyTaskType type) {
     FilterType? filterType;
-    switch(type){
+    switch (type) {
       case MyTaskType.is3PlusBrokenPTP:
-        filterType = FilterType.brokenPTP;
+        filterType =
+            FilterType(filterEnum: FilterEnum.brokenPTP, isFilter: true);
         break;
       case MyTaskType.ffContracts:
-        filterType = FilterType.ffContracts;
+        filterType =
+            FilterType(filterEnum: FilterEnum.ffContracts, isFilter: true);
         break;
       case MyTaskType.is30Plus6MOBContracts:
-        filterType = FilterType.is30Plus6MOBContracts;
+        filterType = FilterType(
+            filterEnum: FilterEnum.thirtyPlus6MOBContracts, isFilter: true);
+        break;
+      case MyTaskType.lastPlusCurrentMonthUnpaid:
+        filterType = FilterType(
+            filterEnum: FilterEnum.lastCurrentMonthUnpaid, isFilter: false);
+        break;
+      case MyTaskType.ageing1FF:
+        filterType =
+            FilterType(filterEnum: FilterEnum.ageing1FF, isFilter: false);
+        break;
+      case MyTaskType.ageing3FF:
+        filterType =
+            FilterType(filterEnum: FilterEnum.ageing3FF, isFilter: false);
+        break;
+      case MyTaskType.stage3Contracts:
+        filterType = FilterType(
+            filterEnum: FilterEnum.stage3contract, isFilter: false);
+        break;
+      case MyTaskType.ageing2FF:
+        filterType =
+            FilterType(filterEnum: FilterEnum.ageing2FF, isFilter: false);
+        break;
+      case MyTaskType.ageing4to12FF:
+        filterType =
+            FilterType(filterEnum: FilterEnum.ageing412FF, isFilter: false);
         break;
     }
-      collectionGlobalNavigatorKey.currentState?.push(
-          MaterialPageRoute(builder: (context) {
-            return AllocatedAccountsPage(
-              allocatedAccountsActions:
-              AllocatedAccountsActions(),selectedFilter: filterType,);
-          }));
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (context) {
+      return AllocatedAccountsPage(
+        allocatedAccountsActions: AllocatedAccountsActions(),
+        selectedFilter: filterType,
+      );
+    }));
   }
 
 

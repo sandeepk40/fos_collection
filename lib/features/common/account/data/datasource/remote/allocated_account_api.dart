@@ -1,4 +1,5 @@
 import "package:dio/dio.dart";
+import "../../../../../../core/constants/app_strings.dart";
 import "../../model/allocated_account_resp_model.dart";
 import "package:retrofit/retrofit.dart";
 part "allocated_account_api.g.dart";
@@ -22,5 +23,12 @@ abstract class AllocatedAccountApi {
       @Query("sortOrder") String? sortOrder,
       @Query("calendarDate") String? calendarDate,
       @Query("searchText") String? searchText,
-      @Query("globalSearch") bool? globalSearch});
+      @Query("globalSearch") bool? globalSearch,
+      @Query(kIsStage3contract) bool? isStage3contract,
+      @Query(kIsAgeing1FF) bool? isAgeing1FF,
+      @Query(kIsAgeing2FF) bool? isAgeing2FF,
+      @Query(kIsAgeing3FF) bool? isAgeing3FF,
+      @Query(kIsAgeing412FF) bool? isAgeing412FF,
+      @Query(kIsLastCurrentMonthUnpaid) bool? isLastCurrentMonthUnpaid,
+      });
 }

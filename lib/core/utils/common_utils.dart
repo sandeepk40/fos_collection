@@ -16,23 +16,6 @@ import "../collection_enums.dart";
 import "package:intl/intl.dart";
 
 class CommonUtils {
-  static RiskType getRiskType(String riskRating) {
-    switch (riskRating.toLowerCase()) {
-      case AllocatedAccountsConstants.kVeryLowRisk:
-        return RiskType.veryLowRisk;
-      case AllocatedAccountsConstants.kLowRisk:
-        return RiskType.lowRisk;
-      case AllocatedAccountsConstants.kMediumRisk:
-        return RiskType.mediumRisk;
-      case AllocatedAccountsConstants.kHighRisk:
-        return RiskType.highRisk;
-      case AllocatedAccountsConstants.kVeryHighRisk:
-        return RiskType.veryHighRisk;
-      default:
-        return RiskType.none;
-    }
-  }
-
   static ViewPayInSlipType getViewPayInSlipType(String type) {
     switch (type) {
       case kAll:
@@ -100,41 +83,6 @@ class CommonUtils {
 
   static String getFileExtension(String fileName) {
     return "${fileName.split('.').last}";
-  }
-
-  static PTPMoMFields getPtpMomFieldNames(String name) {
-    switch (name) {
-      case kAmount:
-        return PTPMoMFields.amount;
-      case kPtpDate:
-        return PTPMoMFields.ptpDate;
-      case kTime:
-        return PTPMoMFields.time;
-      case kChooseAddress:
-        return PTPMoMFields.chooseAddress;
-      case kAddComments:
-        return PTPMoMFields.addComment;
-      case kHaveYouSeenVehicle:
-        return PTPMoMFields.haveYouSeenVehicle;
-      case kConatctNumber:
-        return PTPMoMFields.contactNumber;
-      case kPleaseMention:
-        return PTPMoMFields.pleaseMention;
-      case kImageProof:
-        return PTPMoMFields.imageProof;
-      case kRequestSuperVisorVisit:
-        return PTPMoMFields.superVisorVisit;
-      case kProofOfVisitType:
-        return PTPMoMFields.proofOfVisitType;
-      case kSeenInsuranceClaimForm:
-        return PTPMoMFields.haveYouSeenInsuranceClaimForm;
-      case kHaveYouSeenFIR:
-        return PTPMoMFields.haveYouSeenFIR;
-      case kDeathCertificate:
-        return PTPMoMFields.deathCertificate;
-      default:
-        return PTPMoMFields.none;
-    }
   }
 
   static List<String> getFieldsHistoryDetails(
@@ -238,245 +186,24 @@ class CommonUtils {
       if (subDisposition != kVehicleSeized ||
           subDisposition != kCustomerNonContactble ||
           subDisposition != kCustomerShifted ||
-          subDisposition != kVehicleTheftStolen) {
+          subDisposition.toLowerCase() !=
+              "${kWillNotPayVehicleTheftStolen.toLowerCase()}") {
         uiControlsFields.add(kHaveYouSeenVehicle);
       }
 
-      if (disposition == kWillNotPay && subDisposition == kVehicleTheftStolen) {
+      if (disposition == kWillNotPay &&
+          subDisposition.toLowerCase() !=
+              "${kWillNotPayVehicleTheftStolen.toLowerCase()}") {
         uiControlsFields.add(kHaveYouSeenFIR);
       }
 
-      if (disposition == kCanNotPay && subDisposition == kVehicleTheftStolen) {
+      if (disposition == kCanNotPay &&
+          subDisposition.toLowerCase() !=
+              "${kCanNotPayVehicleTheftStolen.toLowerCase()}") {
         uiControlsFields.add(kHaveYouSeenVehicle);
       }
     }
     return uiControlsFields;
-  }
-
-  static Map<String, dynamic> recordPTPUIControlsList(
-      String selectModeOfContact,
-      String selectDispositionEntity,
-      String contractStatus,
-      String repoStatus) {
-    final Map<String, dynamic> uiControls = <String, dynamic>{};
-    uiControls[kPromiseToPay + kCallText] = [
-      kAmount,
-      kPtpDate,
-      kTime,
-      kChooseAddress,
-      kAddComments,
-      kRequestSuperVisorVisit,
-    ];
-    if ((selectModeOfContact == kVisit &&
-            selectDispositionEntity == kPromiseToPay &&
-            contractStatus == kDL) ||
-        (selectModeOfContact == kVisit &&
-            selectDispositionEntity == kPromiseToPay &&
-            (repoStatus == kRepossessionAndPoliceIntimation ||
-                repoStatus == kRepossessionPostIntimationToCustomer ||
-                repoStatus == kRepossessionVehicleDisposed ||
-                repoStatus == kSurrenderRepossessionAndPoliceIntimation ||
-                repoStatus == kSurrenderPostIntimationToCustomer ||
-                repoStatus == kSurrenderVehicleDisposed))) {
-      uiControls[kPromiseToPay + kVisitText] = [
-        kAmount,
-        kPtpDate,
-        kTime,
-        kChooseAddress,
-        kAddComments,
-        kRequestSuperVisorVisit,
-      ];
-    } else {
-      uiControls[kPromiseToPay + kVisitText] = [
-        kAmount,
-        kPtpDate,
-        kTime,
-        kChooseAddress,
-        kAddComments,
-        kRequestSuperVisorVisit,
-        kHaveYouSeenVehicle,
-      ];
-    }
-    uiControls[kPromiseToPayBranch + kCallText] = [
-      kAmount,
-      kPtpDate,
-      kAddComments,
-      kRequestSuperVisorVisit,
-    ];
-    uiControls[kPromiseToPayBranch + kVisitText] = [
-      kAmount,
-      kPtpDate,
-      kAddComments,
-      kRequestSuperVisorVisit,
-      kHaveYouSeenVehicle,
-    ];
-
-    uiControls[kFollowUp + kCallText] = [
-      kPtpDate,
-      kConatctNumber,
-      kAddComments,
-      kRequestSuperVisorVisit,
-    ];
-    uiControls[kFollowUp + kVisitText] = [
-      kChooseAddress,
-      kPtpDate,
-      kAddComments,
-      kRequestSuperVisorVisit,
-      kHaveYouSeenVehicle,
-    ];
-
-    return uiControls;
-  }
-
-  static Map<String, dynamic> getMappingValues(
-      String subDisposition, String proofOfVisit) {
-    final Map<String, dynamic> uiControls = <String, dynamic>{};
-
-    uiControls[kCanNotPay + kCallText] = [
-      kAddComments,
-      kRequestSuperVisorVisit,
-    ];
-    uiControls[kWillNotPay + kCallText] = [
-      kAddComments,
-      kRequestSuperVisorVisit,
-    ];
-    uiControls[kWillNotPay + kVisitText] = [
-      kAddComments,
-      kRequestSuperVisorVisit,
-      kHaveYouSeenVehicle,
-    ];
-    uiControls[kCanNotPay + kVisitText] = [
-      kAddComments,
-      kRequestSuperVisorVisit,
-      kHaveYouSeenVehicle,
-    ];
-
-    uiControls[kCustomerNonContactble + kCallText] = [
-      kConatctNumber,
-      kAddComments,
-      kRequestSuperVisorVisit,
-    ];
-
-    uiControls[kCustomerNonContactble + kVisitText] = [
-      kChooseAddress,
-      kAddComments,
-      kRequestSuperVisorVisit,
-    ];
-
-    uiControls[kPaymentDoneByCustomer + kCallText] = [
-      kAddComments,
-    ];
-
-    uiControls[kPaymentDoneByCustomer + kVisitText] = [
-      kAddComments,
-      kHaveYouSeenVehicle,
-    ];
-
-    uiControls[kCollectPayment + kVisitText] = [
-      kAddComments,
-      kHaveYouSeenVehicle,
-    ];
-
-    uiControls[kSendPaymentLink + kCallText] = [
-      kAddComments,
-    ];
-
-    uiControls[kSendPaymentLink + kVisitText] = [
-      kAddComments,
-      kHaveYouSeenVehicle,
-    ];
-
-    if (subDisposition == kCustomerExpired) {
-      uiControls[kCanNotPay + kVisitText] = [
-        kAddComments,
-        kRequestSuperVisorVisit,
-        kDeathCertificate,
-        kHaveYouSeenVehicle,
-      ];
-
-      uiControls[kCanNotPay + kCallText] = [
-        kAddComments,
-        kRequestSuperVisorVisit,
-        kDeathCertificate,
-      ];
-    }
-
-    if (subDisposition == kVehicleSeized ||
-        subDisposition == kVehicleSeizedAgency) {
-      uiControls[kWillNotPay + kVisitText] = [
-        kAddComments,
-        kRequestSuperVisorVisit,
-      ];
-
-      uiControls[kCanNotPay + kVisitText] = [
-        kAddComments,
-        kRequestSuperVisorVisit,
-      ];
-    }
-
-    if (subDisposition == kVehicleTheftStolen) {
-      uiControls[kWillNotPay + kVisitText] = [
-        kAddComments,
-        kRequestSuperVisorVisit,
-        kHaveYouSeenFIR,
-      ];
-
-      uiControls[kCanNotPay + kVisitText] = [
-        kAddComments,
-        kRequestSuperVisorVisit,
-        kHaveYouSeenFIR,
-      ];
-    }
-
-    if (subDisposition == kInsuranceClaimPending) {
-      uiControls[kWillNotPay + kVisitText] = [
-        kAddComments,
-        kRequestSuperVisorVisit,
-        kSeenInsuranceClaimForm,
-        kHaveYouSeenVehicle,
-      ];
-      uiControls[kCanNotPay + kVisitText] = [
-        kAddComments,
-        kRequestSuperVisorVisit,
-        kSeenInsuranceClaimForm,
-        kHaveYouSeenVehicle,
-      ];
-    }
-
-    if (subDisposition == kCustomerOutOFStation ||
-        subDisposition == kCustomerNotAvailableAddress ||
-        subDisposition == kCustomerNotTrackableAndVehicleTraceable ||
-        subDisposition == kCustomerNotTraceableAndVehicleTraceable) {
-      uiControls[kCustomerNonContactble + kVisitText] = [
-        kChooseAddress,
-        kAddComments,
-        kRequestSuperVisorVisit,
-        kHaveYouSeenVehicle,
-      ];
-    }
-
-    if (subDisposition == kDoorLocked) {
-      uiControls[kCustomerNonContactble + kVisitText] = [
-        kChooseAddress,
-        kAddComments,
-        kRequestSuperVisorVisit,
-        kProofOfVisitType,
-        kImageProof,
-        kHaveYouSeenVehicle,
-      ];
-    }
-    if (subDisposition == kDoorLocked && proofOfVisit == kOther) {
-      uiControls[kCustomerNonContactble + kVisitText] = [
-        kChooseAddress,
-        kAddComments,
-        kRequestSuperVisorVisit,
-        kProofOfVisitType,
-        kPleaseMention,
-        kImageProof,
-        kHaveYouSeenVehicle,
-      ];
-    }
-    return uiControls;
   }
 
   static void showSnackBar(String message, BuildContext context) {
@@ -502,40 +229,6 @@ class CommonUtils {
 
   static Future<bool> getNetworkStatus() async {
     return NetworkConnectivityInfo().isConnected();
-  }
-
-  static List<String> getControlsListView(
-      String key,
-      String? selectModeOfContact,
-      String? selectDispositionEntity,
-      String? contractStatus,
-      String? repoStatus) {
-    Map<String, dynamic> uiControls = recordPTPUIControlsList(
-        selectModeOfContact ?? "",
-        selectDispositionEntity ?? "",
-        contractStatus ?? "",
-        repoStatus ?? "");
-    return uiControls[key]?.cast<String>() ?? [];
-  }
-
-  static List<String> getControllerListWithSubDisposition(
-      String key, String subDisposition, String proofOfVisit) {
-    Map<String, dynamic> uiControls =
-        getMappingValues(subDisposition, proofOfVisit);
-    return uiControls[key]?.cast<String>() ?? [];
-  }
-
-  static String getRecordPTPButtonTitle(String disposition) {
-    switch (disposition) {
-      case kPaymentDoneByCustomer:
-        return kViewSOA;
-      case kSendPaymentLink:
-        return kProceed;
-      case kCollectPayment:
-        return kProceed;
-      default:
-        return kSubmit;
-    }
   }
 
   static double convertAmount(String amount) {

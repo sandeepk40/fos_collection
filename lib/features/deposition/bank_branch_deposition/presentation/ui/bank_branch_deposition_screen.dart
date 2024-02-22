@@ -1,3 +1,4 @@
+
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
@@ -70,9 +71,19 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
 
   @override
   void initState() {
+    super.initState();
+    // TODO: implement initState
     context.read<BankBranchDepositionBloc>().add(GetInitialDetailsEvent(
         bankBranchDepositionEntity: widget.bankBranchDepositionEntity));
     context.read<BankBranchDepositionBloc>().add(GetLocationDetailsEvent());
+    if (widget.bankBranchDepositionEntity.placeOfDepositType != null) {
+      context.read<BankBranchDepositionBloc>().add(SelectPlaceOfDepositEvent(
+          widget.bankBranchDepositionEntity.placeOfDepositType!));
+    } else if (!widget.bankBranchDepositionEntity.isEnablePlaceOfDeposit()) {
+      context
+          .read<BankBranchDepositionBloc>()
+          .add(SelectPlaceOfDepositEvent(PlaceOfDepositType.mmfslBranch));
+    }
   }
 
   @override
@@ -86,7 +97,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
     return GestureDetector(
       onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
       child: Scaffold(
-        key: BankBranchDepositionWidgetKeys.screenKey,
+        key:BankBranchDepositionWidgetKeys.bankBranchScaffold ,
         backgroundColor: context.getColor(AppColor.primary_background_white),
         appBar: AppBarFullScreenWidget(
           titleWidget: Text(
@@ -126,7 +137,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
               context.showSnackBarView(
                 state.errorMessage ??
                     context.collectionCommonLocalization.failureText,
-                key: BankBranchDepositionWidgetKeys.snackbarKey,
+                key:BankBranchDepositionWidgetKeys.snackBar ,
               );
             } else if (state.depositionState ==
                 BankBranchDepositionStateStatus.submitDepositionSuccess) {
@@ -134,6 +145,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                 context: collectionGlobalNavigatorKey.currentContext!,
                 builder: (context) {
                   return CustomDialogBoxWidget(
+                    key:BankBranchDepositionWidgetKeys.dialogKey,
                     image: AppAsset.document_success,
                     primaryButtonTitle:
                         context.dispositionAndDepositionLocalization.okText,
@@ -229,6 +241,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                                         selectedValue == kBank
                                             ? PlaceOfDepositType.bank
                                             : PlaceOfDepositType.mmfslBranch;
+                                    mmfslBranchTextEditingController.clear();
                                     if (placeOfDepositType ==
                                         PlaceOfDepositType.bank) {
                                       mmfslBranchTextEditingController.clear();
@@ -306,7 +319,8 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                                           onAckPisDelete: () {
                                             BlocProvider.of<
                                                         BankBranchDepositionBloc>(
-                                                    context)
+                                                    context
+                                          )
                                                 .add(
                                                     SelectAcknowledgmentSlipEvent(
                                                         index));
@@ -314,7 +328,8 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                                           deleteCardAction: (value) {
                                             BlocProvider.of<
                                                         BankBranchDepositionBloc>(
-                                                    context)
+                                                    context
+                                          )
                                                 .add(
                                                     DeleteBankBranchAckPisWidgetEvent(
                                                         value));
@@ -477,7 +492,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                     BankBranchDepositionStateStatus.loading)
                   Container(
                     padding: const EdgeInsets.only(bottom: kToolbarHeight),
-                    key: ValueKey("k_showLoader_ImageViewWidget"),
+                    key: BankBranchDepositionWidgetKeys.loaderKey,
                     color: Colors.transparent,
                     child: Center(
                       child: ImageViewWidget(

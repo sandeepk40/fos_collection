@@ -26,29 +26,9 @@ class TransactionWidget extends StatelessWidget {
   String accountType;
   String subDispostion;
   RecordPtpEntity? recordPtpEntity;
-/*  List<String> list = [
-    "Installment amount",
-    "AIC",
-    "Legal charges",
-    "Cheque return charges",
-    "Vehicle release charges",
-    "Cash handling charges",
-    "Insurance",
-    "Travel debt",
-  ];
-  List<String> insuranceList = ["MLS", "MAS", "Motor"];
-  List<String> finOneList = [
-    "Total overdue amount",
-    "Insurance",
-    "Travel debt"
-  ];*/
-  List<String> list =   MasterConfig.paymentDropdown.autoFinTransactionList;
-  List<String> insuranceList = ["MLS", "MAS", "Motor"];
-  List<String> finOneList = [
-    "Total overdue amount",
-    "Insurance",
-    "Travel debt"
-  ];
+  List<String> list = CommonUtils.getAutoFinTransactionList();
+  List<String> insuranceList = CommonUtils.getInsuranceList();
+  List<String> finOneList = CommonUtils.getFinOneTransactionList();
   TransactionWidget(
       {super.key,
       required this.accountType,

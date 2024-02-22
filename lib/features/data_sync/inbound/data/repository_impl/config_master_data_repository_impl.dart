@@ -26,13 +26,14 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
     ConfigApi? configApi,
     ConfigMasterDataDBSource? configMasterDataDBSource,
   })  : _connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo(),
-        _configApi = configApi ?? ConfigApi(CollectionNetworkClient().dio),
+       // _configApi = configApi ?? ConfigApi(CollectionNetworkClient().dio),
+        _configApi = configApi ?? ConfigApi(DioHelper.getDioClientMockoon()),
         _masterDataDBSource = configMasterDataDBSource ??
             ConfigMasterDataDBSourceImpl(buildNumber: databaseSchemaVersion);
 
   @override
   Future<bool> fetchMasterConfigData() async {
-    var responseData = _masterDataDBSource.fetchConfigData();
+   /* var responseData = _masterDataDBSource.fetchConfigData();
     try {
       String? jsonString = responseData?.rawJson;
       if (jsonString != null && jsonString.isNotEmpty) {
@@ -43,13 +44,13 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
       }
     } catch (_) {
       developer.log("Master config parsing error");
-    }
+    }*/
 
     try {
-      if (MasterConfig.isConfigUpdated &&
+     /* if (MasterConfig.isConfigUpdated &&
           responseData?.syncDate?.toLocal() == DateTimeHelper.dayOfToday()) {
         return true;
-      }
+      }*/
       if (!await _connectivityInfo.isConnected()) {
         return false;
       }
@@ -180,7 +181,7 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
           MasterConfig.paymentDropdown.autoFinTransactionList =
               getNestDropdownValueList(item.configValues);
           break;
-        case "FinOne transaction types":
+        case "finOne transaction types":
           MasterConfig.paymentDropdown.finOneTransactionList =
               getNestDropdownValueList(item.configValues);
           break;

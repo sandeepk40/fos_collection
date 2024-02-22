@@ -3,6 +3,7 @@ import "package:dls/assets/app_asset.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
+import "package:fos_collection/features/common/master_config.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "package:fos_collection/features/helpdesk/data/model/helpdesk_issue_data_model.dart";
 import "package:fos_collection/features/helpdesk/data/model/raise_a_ticket_data.dart";
@@ -58,6 +59,7 @@ void main() {
       issueName: kIssueType2,
       subIssues: [kReceiptIssue, kQRIssue, kSOAIssue, kOtherIssue]);
   data.issueList.add(value);
+
   var file1 = XFile("test/resources/test_image.png");
   var file2 = XFile("", name: "", mimeType: kTIFFMime);
   data.files.add(file1);
@@ -65,17 +67,44 @@ void main() {
 
   group("Helpdesk Bloc test", () {
     test("emit when page is launched", () async {
-      helpdeskBloc.add(GetInitialValues());
-
       var expected = RaiseATicketData();
-      expected.issueList = data.issueList;
-      expected.files = [];
+      List<IssueSubIssueData> helpdeskIssueTypesDropDropdownList = [
+        IssueSubIssueData(issueName: kIssueType1, subIssues: [
+          kLoginIssue,
+          kCrashIssue,
+          kDeRegisterIssue,
+          kOtherIssue
+        ]),
+        IssueSubIssueData(
+            issueName: kIssueType2,
+            subIssues: [kReceiptIssue, kQRIssue, kSOAIssue, kOtherIssue])
+      ];
+
+      MasterConfig.helpdeskIssueTypesDropDropdownList = [
+        NestedConfigDropdown(value: kIssueType1, children: [
+          NestedConfigDropdown(value: kLoginIssue),
+          NestedConfigDropdown(value: kCrashIssue),
+          NestedConfigDropdown(value: kDeRegisterIssue),
+          NestedConfigDropdown(value: kOtherIssue),
+        ]),
+        NestedConfigDropdown(value: kIssueType2, children: [
+          NestedConfigDropdown(value: kReceiptIssue),
+          NestedConfigDropdown(value: kQRIssue),
+          NestedConfigDropdown(value: kSOAIssue),
+          NestedConfigDropdown(value: kOtherIssue),
+        ]),
+      ];
+
+      expected.issueList.addAll(helpdeskIssueTypesDropDropdownList);
+      helpdeskBloc.add(GetInitialValues());
 
       var expectedState1 = helpdeskBloc.state.copyWith(
           data: expected,
           state_key: ValueKey(helpdeskBloc.count),
           status: HelpDeskCreateTicketStatus.none);
+
       final expectedStates = [expectedState1];
+
       expectLater(helpdeskBloc.stream, emitsInOrder(expectedStates));
     });
     test("emit when A file is selected", () async {

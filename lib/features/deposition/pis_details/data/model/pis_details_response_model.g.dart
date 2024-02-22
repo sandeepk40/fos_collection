@@ -82,6 +82,7 @@ ReceiptDetails _$ReceiptDetailsFromJson(Map<String, dynamic> json) =>
       branch: json['branch'] as String? ?? '',
       receiptAmount: (json['receiptAmount'] as num?)?.toDouble() ?? 0,
       receiptNo: json['receiptNo'] as String? ?? '',
+      status: json['status'] as String? ?? '',
     );
 
 Map<String, dynamic> _$ReceiptDetailsToJson(ReceiptDetails instance) =>
@@ -93,6 +94,7 @@ Map<String, dynamic> _$ReceiptDetailsToJson(ReceiptDetails instance) =>
       'accountType': instance.accountType,
       'customerName': instance.customerName,
       'branch': instance.branch,
+      'status': instance.status,
     };
 
 BankDetailWithAckSlipModel _$BankDetailWithAckSlipModelFromJson(

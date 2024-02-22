@@ -123,6 +123,9 @@ class ReceiptDetails {
   @JsonKey(name: "branch", defaultValue: "")
   late String? branch;
 
+  @JsonKey(name: "status", defaultValue: "")
+  late String? status;
+
   ReceiptDetails(
       {this.hpaNo,
       this.accountType,
@@ -130,7 +133,8 @@ class ReceiptDetails {
       this.customerName,
       this.branch,
       this.receiptAmount,
-      this.receiptNo});
+      this.receiptNo,
+      this.status});
 
   factory ReceiptDetails.fromJson(Map<String, dynamic> json) =>
       _$ReceiptDetailsFromJson(json);

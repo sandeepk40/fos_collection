@@ -8,11 +8,9 @@ import "package:fos_collection/features/deposition/bank_branch_deposition/data/d
 import "package:fos_collection/features/deposition/bank_branch_deposition/data/datasource/remote/user_bank_list_api.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/data/model/bank_branch_deposition_response_model.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/data/model/mmfsl_branch_response_model.dart";
-import "package:fos_collection/features/deposition/bank_branch_deposition/data/datasource/remote/bank_branch_deposition_api.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/data/model/user_mapped_bank_response_model.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/ui/bank_branch_deposition_actions.dart";
-import "package:fos_collection/features/deposition/common/data/model/bank_branch_deposition_response_model.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/datasource/remote/undeposited_payments_api.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";

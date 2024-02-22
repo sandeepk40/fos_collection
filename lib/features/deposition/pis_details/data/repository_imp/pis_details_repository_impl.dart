@@ -4,10 +4,7 @@ import "package:network/utils/connectivity_info.dart";
 
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../network/network_service.dart";
-import "../../../bank_branch_deposition/domain/entities/bank_branch_ack_pis_entity.dart";
-import "../../../bank_branch_deposition/domain/entities/mapped_bank_detail_entity.dart";
-import "../../../common/data/repository_imp/deposition_entity_mapper.dart";
-import "../../../unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
+import "../../../bank_branch_deposition/data/repository_imp/deposition_entity_mapper.dart";
 import "../../domain/entities/pis_details_entity.dart";
 import "../../domain/repositories/pis_details_repository.dart";
 import "../datasource/remote/pis_details_api.dart";

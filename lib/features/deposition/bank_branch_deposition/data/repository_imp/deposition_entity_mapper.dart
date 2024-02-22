@@ -1,5 +1,5 @@
-import "../../../bank_branch_deposition/domain/entities/bank_branch_ack_pis_entity.dart";
-import "../../../bank_branch_deposition/domain/entities/mapped_bank_detail_entity.dart";
+import "../../domain/entities/bank_branch_ack_pis_entity.dart";
+import "../../domain/entities/mapped_bank_detail_entity.dart";
 import "../../../pis_details/data/model/pis_details_response_model.dart";
 import "../../../pis_details/domain/entities/pis_details_entity.dart";
 import "../../../unbatched_deposition/domain/entities/unbatched_payment_entity.dart";

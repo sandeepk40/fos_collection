@@ -2,15 +2,11 @@ import "package:network/endpoints/common/error_response.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../network/network_service.dart";
-import "../../../bank_branch_deposition/data/datasource/remote/bank_branch_deposition_api.dart";
-import "../../../bank_branch_deposition/data/model/user_mapped_bank_response_model.dart";
-import "../../../bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
-import "../../../bank_branch_deposition/domain/entities/mapped_bank_detail_entity.dart";
-import "package:network/repository/models/result.dart";
-import "../../domain/repositories/bank_branch_deposition_repository.dart";
 import "../datasource/remote/submit_bank_branch_deposition_api.dart";
+import "../../domain/entities/bank_branch_deposition_entity.dart";
+import "package:network/repository/models/result.dart";
 
-import "../../../bank_branch_deposition/domain/repositories/bank_branch_deposition_repository.dart";
+import "../../domain/repositories/bank_branch_deposition_repository.dart";
 import "../model/bank_branch_deposition_response_model.dart";
 
 class BankBranchDepositionRepositoryImpl

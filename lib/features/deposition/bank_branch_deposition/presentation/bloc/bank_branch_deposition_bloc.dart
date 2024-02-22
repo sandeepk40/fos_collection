@@ -19,17 +19,15 @@ import "../../../../common/user/domain/repository/user_info_repository.dart";
 import "../../../../disposition/record_ptp/data/datasource/remote/undeposited_payments_api.dart";
 import "../../../../disposition/record_ptp/data/repository_impl/undeposited_payments_repository_impl.dart";
 import "../../../../disposition/record_ptp/domain/repositories/undeposited_payments_repository.dart";
-import "../../../common/data/model/bank_branch_deposition_response_model.dart";
-import "../../../common/data/repository_imp/bank_branch_deposition_repository_impl.dart";
-import "../../data/datasource/remote/bank_branch_deposition_api.dart";
-import "../../domain/entities/bank_branch_ack_pis_entity.dart";
-import "../../data/datasource/remote/mmfsl_branch_list_api.dart";
-import "../../data/datasource/remote/submit_bank_branch_deposition_api.dart";
-import "../../data/datasource/remote/user_bank_list_api.dart";
 import "../../data/model/bank_branch_deposition_response_model.dart";
 import "../../data/repository_imp/bank_branch_deposition_repository_impl.dart";
 import "../../data/repository_imp/mmfsl_branch_list_repository_impl.dart";
 import "../../data/repository_imp/user_bank_list_repository_impl.dart";
+import "../../domain/entities/bank_branch_ack_pis_entity.dart";
+import "../../data/datasource/remote/mmfsl_branch_list_api.dart";
+import "../../data/datasource/remote/submit_bank_branch_deposition_api.dart";
+import "../../data/datasource/remote/user_bank_list_api.dart";
+
 import "../../domain/entities/bank_branch_deposition_entity.dart";
 import "../../domain/entities/mapped_bank_detail_entity.dart";
 import "../../domain/entities/mmfsl_branch_detail_entity.dart";
@@ -158,8 +156,8 @@ class BankBranchDepositionBloc
       }
     } else if (event.placeOfDepositType == PlaceOfDepositType.mmfslBranch) {
       bankBranchDepositionEntity.listBankBranchAckPisEntity = [];
-      bankBranchDepositionEntity.selectedBankDetail = null;
-      bankBranchDepositionEntity.selectedAcknowledgmentSlipImage = null;
+      // bankBranchDepositionEntity.selectedBankDetail = null;
+      // bankBranchDepositionEntity.selectedAcknowledgmentSlipImage = null;
       if (bankBranchDepositionEntity.listMMFSLBranchDetailEntity == null ||
           (bankBranchDepositionEntity.listMMFSLBranchDetailEntity?.isEmpty ??
               false)) {
@@ -230,7 +228,6 @@ class BankBranchDepositionBloc
       bankBranchDepositionEntity.placeOfDepositType =
           PlaceOfDepositType.mmfslBranch;
     }
-
 
     final UserInfoEntity userInfoEntity =
         await userInfoRepository.getUserInfo();

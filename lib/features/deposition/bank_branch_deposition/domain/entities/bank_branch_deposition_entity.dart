@@ -3,10 +3,8 @@ import "package:image_picker/image_picker.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/utils/common_utils.dart";
-import "../../../common/data/model/bank_branch_deposition_request_model.dart";
-import "../../../unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
 import "../../data/model/bank_branch_deposition_request_model.dart";
-import "../../presentation/bloc/bank_branch_deposition_bloc.dart";
+import "../../../unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
 import "bank_branch_ack_pis_entity.dart";
 import "mapped_bank_detail_entity.dart";
 import "mmfsl_branch_detail_entity.dart";
@@ -83,7 +81,7 @@ class BankBranchDepositionEntity with EquatableMixin {
       bankBranch: bankBranch ?? this.bankBranch,
       bankBranchCode: bankBranchCode ?? this.bankBranchCode,
       listMMFSLBranchDetailEntity:
-            listMMFSLBranchDetailEntity ?? this.listMMFSLBranchDetailEntity,
+          listMMFSLBranchDetailEntity ?? this.listMMFSLBranchDetailEntity,
       listBankBranchAndCode:
           listBankBranchAndCode ?? this.listBankBranchAndCode,
       placeOfDepositType: placeOfDepositType ?? this.placeOfDepositType,

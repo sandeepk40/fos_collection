@@ -529,10 +529,10 @@ class AccountDetailsBloc
       if ((legalHistory.result?.length ?? 0) > 0) {
         legalHistory.result?.forEach((legalFile) {
           if (legalFile.fileData != null && legalFile.fileData!.isNotEmpty) {
-            if(legalFile.fileName?.contains(".pdf") ?? false){
+            if (legalFile.fileName?.contains(".pdf") ?? false) {
               legalHistoryPDFDocs.add(
                   CommonUtils.uint8ListFromBase64String(legalFile.fileData!));
-            }else{
+            } else {
               legalHistoryDocs.add(
                   CommonUtils.uint8ListFromBase64String(legalFile.fileData!));
             }
@@ -544,12 +544,24 @@ class AccountDetailsBloc
             legalHistoryPDFDocs: legalHistoryPDFDocs,
             docSubType: event.docSubTypes.subType));
       } else {
-        emit(state.copyWith(status: AccountDetailStatus.legalHistoryFailure));
+        emit(state.copyWith(
+          status: AccountDetailStatus.legalHistoryFailure,
+          errorMessage: kDocumentNotAvailableMsg,
+          accountDetailsAlert: AccountDetailsAlert(
+              image: AppAsset.document_failed,
+              title: kLegalHistoryLabel,
+              description: kDocumentNotAvailableMsg),
+        ));
       }
     } else if (result is Fail) {
       emit(state.copyWith(
-          status: AccountDetailStatus.legalHistoryFailure,
-          errorMessage: result.errorMessage));
+        status: AccountDetailStatus.legalHistoryFailure,
+        errorMessage: result.errorMessage,
+        accountDetailsAlert: AccountDetailsAlert(
+            image: AppAsset.document_failed,
+            title: kLegalHistoryLabel,
+            description: result.errorMessage ?? ""),
+      ));
     }
   }
 

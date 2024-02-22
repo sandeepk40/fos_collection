@@ -104,21 +104,29 @@ class AllocatedAccountsBloc
       reqEntity.searchText = event.hpaNumbers.toUpperCase();
     }
     if (event.selectedFilter != null) {
-      if (filterMasterList.isNotEmpty) {
-        for (var fItem in filterMasterList) {
-          for (var subItem in fItem.subCategories ?? []) {
-            if (subItem.name == event.selectedFilter?.name) {
-              subItem.isApplied = true;
-              subItem.isOptionSelected = true;
-              fItem.filterSelectedCount++;
-              if (fItem.type == kMapKeyCollectionStatus) {
-                selectedCollectionStatusList.add(subItem);
+      if (event.selectedFilter?.isFilter == true) {
+        if (filterMasterList.isNotEmpty) {
+          for (var fItem in filterMasterList) {
+            for (var subItem in fItem.subCategories ?? []) {
+              if (subItem.name == event.selectedFilter?.filterEnum?.name) {
+                subItem.isApplied = true;
+                subItem.isOptionSelected = true;
+                fItem.filterSelectedCount++;
+                if (fItem.type == kMapKeyCollectionStatus) {
+                  selectedCollectionStatusList.add(subItem);
+                }
               }
             }
           }
+          reqEntity.filterSortAttributes =
+              _getSelectedFilterData(filterMasterList);
         }
+      } else {
+        Map<String,bool> additionalAppliedFilter = <String, bool>{};
+        additionalAppliedFilter[
+            event.selectedFilter?.filterEnum?.name ?? "".toString()] = true;
+        reqEntity.additionalFilterAttributes = additionalAppliedFilter;
       }
-      reqEntity.filterSortAttributes = _getSelectedFilterData(filterMasterList);
     }
     await _fetchAllocatedAccounts(emit, reqEntity);
 

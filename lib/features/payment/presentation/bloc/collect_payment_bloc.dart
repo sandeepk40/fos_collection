@@ -136,11 +136,24 @@ class CollectPaymentBloc
       TransactionListEvent event, Emitter<CollectPaymentDataState> emit) async {
     if (event.isAdd) {
       state.paymentEntity?.transactionList
-          ?.add(TransactionType(name: event.value, value: 0));
+          ?.add(TransactionType(name: event.value, value:getAmount(event.value)??0));
     }
     if (event.isDelete) {
       paymentEntity.transactionList
           ?.removeWhere((item) => item.name == event.value);
+    }
+  }
+
+  double? getAmount(String type){
+    switch(type){
+    case kChequeReturnCharges : return paymentEntity?.recordPtpEntity?.allocatedAccountEntity?.chequeReturnCharges ?? 0;
+    case kLegalCharges: return paymentEntity?.recordPtpEntity?.allocatedAccountEntity?.legalCharges ?? 0;
+    case kVehicleReleaseCharges: return paymentEntity?.recordPtpEntity?.allocatedAccountEntity?.vehicleReleaseCharges ?? 0;
+    case kInstallmentAmount: return paymentEntity?.recordPtpEntity?.allocatedAccountEntity?.currentDemand ?? 0;
+    case kAIC: return paymentEntity?.recordPtpEntity?.allocatedAccountEntity?.aic ?? 0;
+    case kCashHandlingCharges: return paymentEntity?.recordPtpEntity?.allocatedAccountEntity?.cashHandlingCharges ?? 0;
+    case kTotalOverdueAmount : return CommonUtils.computeTotalOverDueAmount(paymentEntity.recordPtpEntity);
+    default: 0;
     }
   }
 

@@ -10,6 +10,7 @@ import "../../../../../network/network_service.dart";
 import "../../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "../../domain/entities/contact_address_entity.dart";
+import "../../utils/allocated_accounts_utils.dart";
 import "../datasource/local/allocated_accounts_db_datasource.dart";
 import "../datasource/remote/allocated_account_api.dart";
 import "../model/allocated_account_resp_model.dart";
@@ -81,6 +82,18 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
           ?.filterSortAttributes?[kMapKeySortBy.toLowerCase()];
       var valueRiskRating = accountListingReqModel
           ?.filterSortAttributes?[kMapKeyRiskRating.toLowerCase()];
+      var isStage3contractValue = accountListingReqModel
+          ?.additionalFilterAttributes?[kIsStage3contract];
+      var isAgeing1FFValue = accountListingReqModel
+          ?.additionalFilterAttributes?[kIsAgeing1FF];
+      var isAgeing2FFValue = accountListingReqModel
+          ?.additionalFilterAttributes?[kIsAgeing2FF];
+      var isAgeing3FFValue = accountListingReqModel
+          ?.additionalFilterAttributes?[kIsAgeing3FF];
+      var isAgeing412FFValue = accountListingReqModel
+          ?.additionalFilterAttributes?[kIsAgeing412FF];
+      var isLastCurrentMonthUnpaidValue = accountListingReqModel
+          ?.additionalFilterAttributes?[kIsLastCurrentMonthUnpaid];
       String? sortOrder = AllocatedAccountsConstants.sortOrderMap[valueSortBy];
       AllocatedAccountRespModel response =
           await _allocatedAccountApi.fetchAllocatedAccounts(
@@ -96,6 +109,12 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
               sortBy: valueSortBy,
               searchText: accountListingReqModel?.searchText,
               globalSearch: accountListingReqModel?.globalSearch,
+              isStage3contract: isStage3contractValue,
+              isAgeing1FF: isAgeing1FFValue,
+              isAgeing2FF: isAgeing2FFValue,
+              isAgeing3FF: isAgeing3FFValue,
+              isAgeing412FF: isAgeing412FFValue,
+              isLastCurrentMonthUnpaid: isLastCurrentMonthUnpaidValue,
               sortOrder: sortOrder);
 
       switch (checkResponseStatus(response.status)) {
@@ -122,6 +141,17 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
     return accountListEntity.isNotEmpty ? accountListEntity.first : null;
   }
 
+  bool checkCalendarDateSame(String? calendarDate, DateTime? date) {
+    return (calendarDate != null && calendarDate.isNotEmpty)
+        ? date != null
+            ? date.toLocal() ==
+                    DateTimeHelper.getCalendarDateFromString(calendarDate)
+                ? true
+                : false
+            : false
+        : false;
+  }
+
   List<AllocatedAccountEntity> mapAccountListingOfflineEntity(
       {required List<AllocatedAccountDB> accountListing,
       String? calendarDate}) {
@@ -134,7 +164,8 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                 : account.entityName ?? "",
             amount: CommonUtils.formatAmountWithCommas(account.amount ?? 0),
             currentDemand: account.currentDemand,
-            riskType: CommonUtils.getRiskType(account.riskRating ?? ""),
+            riskType:
+                AllocatedAccountsUtils.getRiskType(account.riskRating ?? ""),
             dDate: account.dDate != null
                 ? DateFormat(DateTimeHelper.dateFormat_ddMMMyyyy)
                     .format(account.dDate!.toLocal())
@@ -148,9 +179,11 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                 : "",
             caseType: CaseType.values.byName(account.accountStatus.toString()),
             riskRatingText:
-                CommonUtils.getRiskType(account.riskRating ?? "").riskTypeText,
+                AllocatedAccountsUtils.getRiskType(account.riskRating ?? "")
+                    .riskTypeText,
             riskRatingColor:
-                CommonUtils.getRiskType(account.riskRating ?? "").riskTypeColor,
+                AllocatedAccountsUtils.getRiskType(account.riskRating ?? "")
+                    .riskTypeColor,
             legalInitiated: account.legalInitiated,
             vehicleRegNumber: account.vehicleRegNumber,
             lineOfBusiness: account.lineOfBusiness,
@@ -172,35 +205,12 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             superVisorVisitStatus: account.superVisorVisitStatus,
             loanAccountBranchCode: account.loanAccountBranchCode,
             allocatedUser: true,
-            isFollowup: (calendarDate != null && calendarDate.isNotEmpty)
-                ? account.followupDate != null
-                    ? account.followupDate?.toLocal() ==
-                            DateTimeHelper.getCalendarDateFromString(
-                                calendarDate)
-                        ? true
-                        : false
-                    : false
-                : false,
+            isFollowup:
+                checkCalendarDateSame(calendarDate, account.followupDate),
             ptpDate: account.ptpDate,
             followupDate: account.followupDate,
-            isCycleDue: (calendarDate != null && calendarDate.isNotEmpty)
-                ? account.dDate != null
-                    ? account.dDate?.toLocal() ==
-                            DateTimeHelper.getCalendarDateFromString(
-                                calendarDate)
-                        ? true
-                        : false
-                    : false
-                : false,
-            isPTP: (calendarDate != null && calendarDate.isNotEmpty)
-                ? account.ptpDate != null
-                    ? account.ptpDate?.toLocal() ==
-                            DateTimeHelper.getCalendarDateFromString(
-                                calendarDate)
-                        ? true
-                        : false
-                    : false
-                : false,
+            isCycleDue: checkCalendarDateSame(calendarDate, account.dDate),
+            isPTP: checkCalendarDateSame(calendarDate, account.ptpDate),
             contactNumberList: account.contactNumberDBList
                 .map(
                   (e) => ContactNumberEntity(
@@ -242,25 +252,16 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                 : account.entityName ?? "",
             amount: CommonUtils.formatAmountWithCommas(
                 (account.accountStatus.toString() == CaseType.DL.name)
-                    ? account.disposalLossAmount != null
-                        ? account.disposalLossAmount ?? 0
-                        : 0
-                    : account.overdueDemand != null
-                        ? account.overdueDemand ?? 0
-                        : 0),
+                    ? account.disposalLossAmount ?? 0
+                    : account.overdueDemand ?? 0),
             currentDemand: account.currentDemand,
-            riskType: CommonUtils.getRiskType(account.riskRating ?? ""),
+            riskType:
+                AllocatedAccountsUtils.getRiskType(account.riskRating ?? ""),
             dDate: (account.accountStatus == CaseType.DL.name)
-                ? account.disposalLossDate != null
-                    ? account.disposalLossDate ?? ""
-                    : ""
+                ? account.disposalLossDate ?? ""
                 : account.accountStatus == CaseType.BD.name
-                    ? account.badDebtDate != null
-                        ? account.badDebtDate ?? ""
-                        : ""
-                    : account.dueDate != null
-                        ? account.dueDate ?? ""
-                        : "",
+                    ? account.badDebtDate ?? ""
+                    : account.dueDate ?? "",
             ccReferred: account.isCCReferred ?? false,
             openingDPD: account.openingDPD,
             currentDPD: account.currentDPD,
@@ -268,9 +269,11 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                 account.lastEMIDate != null ? account.lastEMIDate ?? "" : "",
             caseType: CaseType.values.byName(account.accountStatus.toString()),
             riskRatingText:
-                CommonUtils.getRiskType(account.riskRating ?? "").riskTypeText,
+                AllocatedAccountsUtils.getRiskType(account.riskRating ?? "")
+                    .riskTypeText,
             riskRatingColor:
-                CommonUtils.getRiskType(account.riskRating ?? "").riskTypeColor,
+                AllocatedAccountsUtils.getRiskType(account.riskRating ?? "")
+                    .riskTypeColor,
             allocatedUser: account.allocatedUser,
             aic: account.aic,
             legalCharges: account.legalCharges,

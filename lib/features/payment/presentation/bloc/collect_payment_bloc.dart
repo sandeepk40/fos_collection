@@ -436,12 +436,14 @@ class CollectPaymentBloc
         }
 
         if (paymentEntity.transactionList![i].name == kTravelDebt &&
-            paymentEntity.transactionList![i].value > 500) {
+            paymentEntity.transactionList![i].value >
+                MasterConfig.dataConfig.kTravelDebtExceedLimit) {
           isDataValid = false;
           paymentEntity.transactionList![i].transactionErrorMessage =
-              kTravelDebtErrorMessage;
+              kTravelDebtErrorMessage();
         } else if (paymentEntity.transactionList![i].name == kTravelDebt &&
-            paymentEntity.transactionList![i].value <= 500) {
+            paymentEntity.transactionList![i].value <=
+                MasterConfig.dataConfig.kTravelDebtExceedLimit) {
           paymentEntity.transactionList![i].transactionErrorMessage = "";
         }
       }

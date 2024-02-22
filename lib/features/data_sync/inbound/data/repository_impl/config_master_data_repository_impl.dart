@@ -171,6 +171,14 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
           MasterConfig.helpdeskIssueTypesDropDropdownList =
               getNestDropdownValueList(item.configValues);
           break;
+        case "Autofin transaction types":
+          MasterConfig.paymentDropdown.autoFinTransactionList =
+              getNestDropdownValueList(item.configValues);
+          break;
+        case "FinOne transaction types":
+          MasterConfig.paymentDropdown.finOneTransactionList =
+              getNestDropdownValueList(item.configValues);
+          break;
       }
     }
 

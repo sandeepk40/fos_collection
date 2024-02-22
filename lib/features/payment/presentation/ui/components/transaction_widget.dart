@@ -13,6 +13,7 @@ import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
+import "../../../../common/master_config.dart";
 import "../../../../disposition/record_ptp/domain/entities/record_ptp_entity.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../domain/entities/transaction_type_entity.dart";
@@ -25,7 +26,7 @@ class TransactionWidget extends StatelessWidget {
   String accountType;
   String subDispostion;
   RecordPtpEntity? recordPtpEntity;
-  List<String> list = [
+/*  List<String> list = [
     "Installment amount",
     "AIC",
     "Legal charges",
@@ -40,8 +41,14 @@ class TransactionWidget extends StatelessWidget {
     "Total overdue amount",
     "Insurance",
     "Travel debt"
+  ];*/
+  List<String> list =   MasterConfig.paymentDropdown.autoFinTransactionList;
+  List<String> insuranceList = ["MLS", "MAS", "Motor"];
+  List<String> finOneList = [
+    "Total overdue amount",
+    "Insurance",
+    "Travel debt"
   ];
-
   TransactionWidget(
       {super.key,
       required this.accountType,

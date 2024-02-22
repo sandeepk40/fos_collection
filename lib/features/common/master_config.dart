@@ -19,6 +19,8 @@ class _MasterDispositionDropdown {
 
 class _MasterPaymentDropdown {
   List<String> denominationsList = [];
+  List<NestedConfigDropdown> autoFinTransactionList = [];
+  List<NestedConfigDropdown> finOneTransactionList = [];
 }
 
 class _MasterDataConfig {
@@ -28,6 +30,7 @@ class _MasterDataConfig {
   int kDailyCashCollectionLimit = 199999;
   int kFEsOfflineAmountCollectionLimit = 300000;
   int kFEsOfflineNoOfRecipeCollectionLimit = 7;
+  int kTravelDebtExceedLimit = 500;
   String viewSOASuccessFileName = "Success.html";
   String viewSOAContractNotExist = "ContractNotExist.html";
   String viewSOAUnderMaintenance = "ContrLvlMainatInProg.html";

@@ -27,9 +27,12 @@ import "home_screen.dart";
 
 class CollectionBottomNavigationView extends StatefulWidget {
   CollectionBottomNavigationView(
-      {Key? key, required this.onCollectionToggleCallback})
+      {Key? key,
+      required this.onCollectionToggleCallback,
+      required this.onLogout})
       : super(key: key);
   final Function(int) onCollectionToggleCallback;
+  final Function onLogout;
 
   @override
   State<CollectionBottomNavigationView> createState() =>
@@ -104,9 +107,14 @@ class _CollectionBottomNavigationViewState
                             value: BlocProvider.of<CollectionDashboardBloc>(
                                 context))
                       ],
-                      child: HomeScreen(onToggleButtonTapped: (value) {
-                        widget.onCollectionToggleCallback(value);
-                      }),
+                      child: HomeScreen(
+                        onToggleButtonTapped: (value) {
+                          widget.onCollectionToggleCallback(value);
+                        },
+                        onLogout: () {
+                          widget.onLogout();
+                        },
+                      ),
                     ),
                   ),
                   SectionContainer(

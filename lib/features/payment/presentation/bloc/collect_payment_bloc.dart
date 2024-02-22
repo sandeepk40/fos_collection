@@ -19,6 +19,7 @@ import "../../../common/master_config.dart";
 import "../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../common/user/domain/repository/user_info_repository.dart";
+import "../../../common/user_location/data/local/user_location_db_data_source.dart";
 import "../../../disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "../../../disposition/record_ptp/data/model/record_ptp_response_model.dart";
 import "../../../disposition/record_ptp/data/repository_impl/record_ptp_repository_manager_impl.dart";
@@ -46,11 +47,13 @@ class CollectPaymentBloc
   bool isValidIfsc = false;
   late SystemStatusManager systemStatusManager;
   late UserInfoRepository userInfoRepository;
+  late UserLocationDbDataSourceImpl userLocationDbDataSourceImpl;
 
   CollectPaymentBloc(
       {RecordPtpRepositoryManager? recordPtpMomRepository,
       PaymentRepositoryManager? paymentRepository,
       UserInfoRepository? userInfoRepo,
+      UserLocationDbDataSourceImpl? userLocationDbDataSourceImpl,
       SystemStatusManager? systemStatusManager})
       : super(CollectPaymentDataState()) {
     on<InitialCollectPaymentEvent>(_initialSetup);
@@ -100,6 +103,8 @@ class CollectPaymentBloc
         UserInfoRepositoryImpl(
             userAccountDatabaseConnector: UserAccountDatabaseConnectorImpl(
                 buildNumber: databaseSchemaVersion));
+    this.userLocationDbDataSourceImpl =
+        userLocationDbDataSourceImpl ?? UserLocationDbDataSourceImpl();
   }
 
   FutureOr<void> _onCheckAllDeniedRestriction(SubmitCollectPaymentEvent event,
@@ -271,6 +276,14 @@ class CollectPaymentBloc
 
   FutureOr<void> _initialSetup(InitialCollectPaymentEvent event,
       Emitter<CollectPaymentDataState> emit) async {
+    CommonUtils.getCurrentPosition().then((position) {
+      if (position != null) {
+        userLocationDbDataSourceImpl.storeUserLocationData(
+            latitude: position.latitude,
+            longitude: position.longitude,
+            currentDate: DateTime.now());
+      }
+    });
     paymentEntity =
         CollectionPaymentEntity(recordPtpEntity: event.recordPtpEntity!);
     if (paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType ==

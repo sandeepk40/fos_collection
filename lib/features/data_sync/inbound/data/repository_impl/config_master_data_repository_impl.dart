@@ -196,13 +196,13 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
   }
 
   List<String> getValueListString(List<ConfigResponseDataValue>? configValues) {
-    return (configValues?.map((e) => e.value).toList() ?? []).cast<String>();
+    return (configValues?.map((e) => e.value?.trim()).toList() ?? []).cast<String>();
   }
 
   List<ConfigurationsDataCommonEntity> getValueList(
       List<ConfigResponseDataValue>? configValues) {
     return (configValues
-            ?.map((e) => ConfigurationsDataCommonEntity(e.value ?? ""))
+            ?.map((e) => ConfigurationsDataCommonEntity(e.value?.trim() ?? ""))
             .toList() ??
         []);
   }
@@ -211,9 +211,9 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
       List<ConfigResponseDataValue>? configValues) {
     return configValues?.map((e1) {
           return NestedConfigDropdown(
-              value: e1.value ?? "",
+              value: e1.value?.trim() ?? "",
               children: (e1.children
-                  ?.map((e2) => NestedConfigDropdown(value: e2.value ?? ""))
+                  ?.map((e2) => NestedConfigDropdown(value: e2.value?.trim() ?? ""))
                   .toList()));
         }).toList() ??
         [];

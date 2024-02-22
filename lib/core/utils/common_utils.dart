@@ -107,6 +107,12 @@ class CommonUtils {
     return MasterConfig.paymentDropdown.denominationsList;
   }
 
+  static List<int> getDenominationIntList() {
+    return MasterConfig.paymentDropdown.denominationsList
+        .map((String str) => int.parse(str))
+        .toList();
+  }
+
   static Future<bool> getNetworkStatus() async {
     return NetworkConnectivityInfo().isConnected();
   }

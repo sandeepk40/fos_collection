@@ -170,12 +170,16 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
     }
   }
 
+
   Future<void> _addDataForIssueList() async {
-    for(int i=0;i<MasterConfig.helpdeskIssueTypesDropDropdownList.length;i++){
-      var value = IssueSubIssueData(issueName: MasterConfig.helpdeskIssueTypesDropDropdownList[i].value,
-          subIssues: MasterConfig.helpdeskIssueTypesDropDropdownList[i].children!.map((child) => child.value).toList());
-      data.issueList.add(value);
-    }
+    data.issueList.addAll(
+      MasterConfig.helpdeskIssueTypesDropDropdownList.map((entry) {
+        return IssueSubIssueData(
+          issueName: entry.value,
+          subIssues: entry.children!.map((child) => child.value).toList(),
+        );
+      }),
+    );
   }
 
   void _checkSubmitValid() {

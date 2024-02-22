@@ -92,14 +92,6 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
       GetDepositionUnBatchedPaymentsEvent event,
       Emitter<DepositionDataState> emit) async {
     emit(state.copyWith(depositionState: DepositionStatus.initial));
-    CommonUtils.getCurrentPosition().then((position) {
-      if (position != null) {
-        userLocationDbDataSourceImpl.storeUserLocationData(
-            latitude: position.latitude,
-            longitude: position.longitude,
-            currentDate: DateTime.now());
-      }
-    });
     final Result<UnBatchedPaymentEntity> result =
         await depositionUnBatchedPaymentRepository.fetchUnBatchedPayments();
     if (result is Success<UnBatchedPaymentEntity>) {
@@ -144,6 +136,14 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
     emit(state.copyWith(
       depositionState: DepositionStatus.initial,
     ));
+    CommonUtils.getCurrentPosition().then((position) {
+      if (position != null) {
+        userLocationDbDataSourceImpl.storeUserLocationData(
+            latitude: position.latitude,
+            longitude: position.longitude,
+            currentDate: DateTime.now());
+      }
+    });
     final Result<CreatePayInSlipEntity> result = await createPayInSlipRepository
         .createPayInSlip(event.createPayInSlipRequestModel);
     if (result is Success<CreatePayInSlipEntity>) {

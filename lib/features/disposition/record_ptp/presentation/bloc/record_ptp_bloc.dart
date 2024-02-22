@@ -247,10 +247,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       if (position != null) {
         recordPtpMomEntity.latitude = position.latitude;
         recordPtpMomEntity.longitude = position.longitude;
-        userLocationDbDataSourceImpl.storeUserLocationData(
-            latitude: position.latitude,
-            longitude: position.longitude,
-            currentDate: DateTime.now());
       } else {
         handleLocationPermissionFailure(
             kLocationPermissionPermanentlyDenied, emit);
@@ -654,6 +650,10 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   FutureOr<void> _submitButtonClicked(
       RecordPtpFieldSubmitEvent event, Emitter<RecordPtpDataState> emit) async {
     emit(state.copyWith(showLoader: true));
+    userLocationDbDataSourceImpl.storeUserLocationData(
+        latitude: recordPtpMomEntity.latitude ?? 0,
+        longitude: recordPtpMomEntity.longitude ?? 0,
+        currentDate: DateTime.now());
     final Result<RecordPtpResponseModel> result = await recordPtpMomRepository
         .recordPtpMom(recordPtpEntity: recordPtpMomEntity);
     if (result is Success<RecordPtpResponseModel>) {

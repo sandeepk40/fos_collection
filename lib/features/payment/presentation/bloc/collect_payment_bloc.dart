@@ -235,6 +235,14 @@ class CollectPaymentBloc
 
   FutureOr<void> callSubmitApi(Emitter<CollectPaymentDataState> emit) async {
     emit(state.copyWith(key: UniqueKey(), showLoader: true, showMessage: ""));
+    CommonUtils.getCurrentPosition().then((position) {
+      if (position != null) {
+        userLocationDbDataSourceImpl.storeUserLocationData(
+            latitude: position.latitude,
+            longitude: position.longitude,
+            currentDate: DateTime.now());
+      }
+    });
     final Result result =
         await paymentRepository.submitCollectPayment(paymentEntity);
     if (result is Success<CollectPaymentResponseModel>) {
@@ -276,14 +284,6 @@ class CollectPaymentBloc
 
   FutureOr<void> _initialSetup(InitialCollectPaymentEvent event,
       Emitter<CollectPaymentDataState> emit) async {
-    CommonUtils.getCurrentPosition().then((position) {
-      if (position != null) {
-        userLocationDbDataSourceImpl.storeUserLocationData(
-            latitude: position.latitude,
-            longitude: position.longitude,
-            currentDate: DateTime.now());
-      }
-    });
     paymentEntity =
         CollectionPaymentEntity(recordPtpEntity: event.recordPtpEntity!);
     if (paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType ==

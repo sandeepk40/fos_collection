@@ -5,6 +5,7 @@ import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/utils/file_handler/file_system.dart";
+import "package:fos_collection/features/common/master_config.dart";
 import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/common/user_location/data/local/user_location_db_data_source.dart";
@@ -43,6 +44,29 @@ class MockUserLocationDbDataSourceImpl extends Mock
 void main() {
   late MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource;
   late MockUserLocationDbDataSourceImpl mockUserLocationDbDataSourceImpl;
+
+  MasterConfig.paymentDropdown.autoFinTransactionList = [
+    NestedConfigDropdown(value: "Installment amount"),
+    NestedConfigDropdown(value: "AIC"),
+    NestedConfigDropdown(value: "Legal charges"),
+    NestedConfigDropdown(value: "Cheque return charges"),
+    NestedConfigDropdown(value: "Vehicle release charges"),
+    NestedConfigDropdown(value: "Insurance", children: [
+      NestedConfigDropdown(value: "MLS"),
+      NestedConfigDropdown(value: "MAS"),
+      NestedConfigDropdown(value: "Motor"),
+    ]),
+    NestedConfigDropdown(value: "Travel debt"),
+  ];
+  MasterConfig.paymentDropdown.finOneTransactionList = [
+    NestedConfigDropdown(value: "Total overdue amount"),
+    NestedConfigDropdown(value: "Insurance", children: [
+      NestedConfigDropdown(value: "MLS"),
+      NestedConfigDropdown(value: "MAS"),
+      NestedConfigDropdown(value: "Motor"),
+    ]),
+    NestedConfigDropdown(value: "Travel debt"),
+  ];
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -153,7 +177,7 @@ void main() {
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.contact));
 
     collectPaymentBloc.paymentEntity.transactionList![0].value = 200;
-    collectPaymentBloc.paymentEntity.transactionList![0].insurance = "MLS";
+    collectPaymentBloc.paymentEntity.transactionList![0].selectedChildName = "MLS";
 
     collectPaymentBloc
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.transactionList));
@@ -225,7 +249,7 @@ void main() {
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.contact));
 
     collectPaymentBloc.paymentEntity.transactionList![0].value = 200;
-    collectPaymentBloc.paymentEntity.transactionList![0].insurance = "MLS";
+    collectPaymentBloc.paymentEntity.transactionList![0].selectedChildName = "MLS";
 
     collectPaymentBloc
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.transactionList));
@@ -290,7 +314,7 @@ void main() {
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.contact));
 
     collectPaymentBloc.paymentEntity.transactionList![0].value = 200;
-    collectPaymentBloc.paymentEntity.transactionList![0].insurance = "MLS";
+    collectPaymentBloc.paymentEntity.transactionList![0].selectedChildName = "MLS";
 
     collectPaymentBloc
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.transactionList));
@@ -360,7 +384,7 @@ void main() {
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.contact));
 
     collectPaymentBloc.paymentEntity.transactionList![0].value = 200;
-    collectPaymentBloc.paymentEntity.transactionList![0].insurance = "MLS";
+    collectPaymentBloc.paymentEntity.transactionList![0].selectedChildName = "MLS";
 
     collectPaymentBloc
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.transactionList));
@@ -430,7 +454,7 @@ void main() {
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.contact));
 
     collectPaymentBloc.paymentEntity.transactionList![0].value = 200;
-    collectPaymentBloc.paymentEntity.transactionList![0].insurance = "MLS";
+    collectPaymentBloc.paymentEntity.transactionList![0].selectedChildName = "MLS";
 
     collectPaymentBloc
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.transactionList));
@@ -493,7 +517,7 @@ void main() {
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.contact));
 
     collectPaymentBloc.paymentEntity.transactionList![0].value = 200;
-    collectPaymentBloc.paymentEntity.transactionList![0].insurance = "MLS";
+    collectPaymentBloc.paymentEntity.transactionList![0].selectedChildName = "MLS";
 
     collectPaymentBloc
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.transactionList));
@@ -580,7 +604,7 @@ void main() {
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.contact));
 
     collectPaymentBloc.paymentEntity.transactionList![0].value = 200;
-    collectPaymentBloc.paymentEntity.transactionList![0].insurance = "MLS";
+    collectPaymentBloc.paymentEntity.transactionList![0].selectedChildName = "MLS";
 
     collectPaymentBloc
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.transactionList));
@@ -677,7 +701,7 @@ void main() {
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.contact));
 
     collectPaymentBloc.paymentEntity.transactionList![0].value = 200;
-    collectPaymentBloc.paymentEntity.transactionList![0].insurance = "MLS";
+    collectPaymentBloc.paymentEntity.transactionList![0].selectedChildName = "MLS";
 
     collectPaymentBloc
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.transactionList));

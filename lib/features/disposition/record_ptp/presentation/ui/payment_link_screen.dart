@@ -431,6 +431,17 @@ class OverDueDetailWidget extends StatelessWidget {
                   valueString:
                       " $kRupees ${(recordPtpEntity?.allocatedAccountEntity?.vehicleReleaseCharges ?? 0).toString()}"),
             ),
+            Visibility(
+              visible: (recordPtpEntity
+                          ?.allocatedAccountEntity?.cashHandlingCharges ??
+                      0) >
+                  0,
+              child: OverDueDetailKeyValueWidget(
+                  keyString: context.dispositionAndDepositionLocalization
+                      .cashHandlingChargesText,
+                  valueString:
+                      " $kRupees ${(recordPtpEntity?.allocatedAccountEntity?.cashHandlingCharges ?? 0).toString()}"),
+            ),
           ],
         ),
       ),

@@ -21,6 +21,7 @@ class RecordPtpHpaSearchEntity extends Equatable {
   final double? aic;
   final double? legalCharges;
   final double? vehicleReleaseCharges;
+  final double? cashHandlingCharges;
   final double? currentDemand;
   final double? overdueDemand;
 
@@ -39,6 +40,7 @@ class RecordPtpHpaSearchEntity extends Equatable {
     this.isCustomerVehicleTracebleStatus = false,
     this.chequeReturnCharges,
     this.aic,
+    this.cashHandlingCharges,
     this.legalCharges,
     this.vehicleReleaseCharges,
     this.currentDemand,
@@ -62,6 +64,7 @@ class RecordPtpHpaSearchEntity extends Equatable {
         isCustomerVehicleTracebleStatus,
         chequeReturnCharges,
         aic,
+        cashHandlingCharges,
         legalCharges,
         vehicleReleaseCharges,
         currentDemand,
@@ -84,6 +87,7 @@ class RecordPtpHpaSearchEntity extends Equatable {
       isCustomerVehicleTracebleStatus: false,
       chequeReturnCharges: chequeReturnCharges,
       aic: aic,
+      cashHandlingCharges: cashHandlingCharges,
       legalCharges: legalCharges,
       vehicleReleaseCharges: vehicleReleaseCharges,
       overdueDemand: overdueDemand,

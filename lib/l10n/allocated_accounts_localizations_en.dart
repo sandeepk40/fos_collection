@@ -125,6 +125,9 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get vehicleReleaseChargesText => 'Vehicle release charges';
 
   @override
+  String get cashHandlingChargesText => 'Cash handling charges';
+
+  @override
   String get npaCategoryText => 'NPA category';
 
   @override

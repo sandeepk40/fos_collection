@@ -82,6 +82,9 @@ class AllocatedAccountModel {
   @JsonKey(name: "vehicleReleaseCharges", defaultValue: 0.0)
   final double? vehicleReleaseCharges;
 
+  @JsonKey(name: "cashHandlingCharges", defaultValue: 0.0)
+  final double? cashHandlingCharges;
+
   @JsonKey(name: "aic", defaultValue: 0.0)
   final double? aic;
 
@@ -166,6 +169,7 @@ class AllocatedAccountModel {
       this.totalOutstanding,
       this.chequeReturnCharges,
       this.vehicleReleaseCharges,
+      this.cashHandlingCharges,
       this.legalCharges,
       this.aic,
       this.entityName,

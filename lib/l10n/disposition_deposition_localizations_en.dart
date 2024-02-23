@@ -191,6 +191,9 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   String get vehicleReleaseChargesText => 'Vehicle release charges';
 
   @override
+  String get cashHandlingChargesText => 'Cash handling charges';
+
+  @override
   String get addedCommentsText => 'Add comments';
 
   @override

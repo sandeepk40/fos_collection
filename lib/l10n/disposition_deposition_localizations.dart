@@ -463,6 +463,12 @@ abstract class DispositionAndDepositionLocalizations {
   /// **'Vehicle release charges'**
   String get vehicleReleaseChargesText;
 
+  /// No description provided for @cashHandlingChargesText.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash handling charges'**
+  String get cashHandlingChargesText;
+
   /// No description provided for @addedCommentsText.
   ///
   /// In en, this message translates to:

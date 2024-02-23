@@ -107,6 +107,8 @@ AllocatedAccountOfflineModel _$AllocatedAccountOfflineModelFromJson(
           (json['chequeReturnCharges'] as num?)?.toDouble() ?? 0.0,
       vehicleReleaseCharges:
           (json['vehicleReleaseCharges'] as num?)?.toDouble() ?? 0.0,
+      cashHandlingCharges:
+          (json['cashHandlingCharges'] as num?)?.toDouble() ?? 0.0,
       legalCharges: (json['legalCharges'] as num?)?.toDouble() ?? 0.0,
       vehicleRegNumber: json['vehicleRegNumber'] as String? ?? '',
       lineOfBusiness: json['lineOfBusiness'] as String? ?? '',
@@ -188,6 +190,7 @@ Map<String, dynamic> _$AllocatedAccountOfflineModelToJson(
       'chequeReturnCharges': instance.chequeReturnCharges,
       'legalCharges': instance.legalCharges,
       'vehicleReleaseCharges': instance.vehicleReleaseCharges,
+      'cashHandlingCharges': instance.cashHandlingCharges,
       'accountType': instance.accountType,
       'vehicleRegNumber': instance.vehicleRegNumber,
       'lineOfBusiness': instance.lineOfBusiness,

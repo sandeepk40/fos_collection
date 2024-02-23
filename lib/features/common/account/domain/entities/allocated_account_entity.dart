@@ -39,6 +39,7 @@ class AllocatedAccountEntity with EquatableMixin {
       this.totalOverdue,
       this.aic,
       this.legalCharges,
+      this.cashHandlingCharges,
       this.vehicleReleaseCharges,
       this.chequeReturnCharges,
       this.thirtyPlusSixtyOnBooks,
@@ -81,6 +82,7 @@ class AllocatedAccountEntity with EquatableMixin {
   final double? chequeReturnCharges;
   final double? legalCharges;
   final double? vehicleReleaseCharges;
+  final double? cashHandlingCharges;
   final double? totalOutstanding;
   final bool? assetClassificationNPA;
   final bool? thirtyPlusSixtyOnBooks;
@@ -118,6 +120,7 @@ class AllocatedAccountEntity with EquatableMixin {
       double? chequeReturnCharges,
       double? legalCharges,
       double? vehicleReleaseCharges,
+      double? cashHandlingCharges,
       double? totalOutstanding,
       bool? assetClassificationNPA,
       bool? thirtyPlusSixtyOnBooks,
@@ -155,6 +158,7 @@ class AllocatedAccountEntity with EquatableMixin {
         totalOverdue: totalOverdue ?? this.totalOverdue,
         aic: aic ?? this.aic,
         legalCharges: legalCharges ?? this.legalCharges,
+        cashHandlingCharges: cashHandlingCharges ?? this.cashHandlingCharges,
         vehicleReleaseCharges:
             vehicleReleaseCharges ?? this.vehicleReleaseCharges,
         chequeReturnCharges: chequeReturnCharges ?? this.chequeReturnCharges,

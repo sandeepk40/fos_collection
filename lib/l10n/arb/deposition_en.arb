@@ -61,6 +61,7 @@
   "legalChargesText":"Legal charges",
   "chequeReturnChargesText":"Cheque return charges",
   "vehicleReleaseChargesText":"Vehicle release charges",
+  "cashHandlingChargesText":"Cash handling charges",
   "addedCommentsText":"Add comments",
   "timeText":"Time",
   "deleteText":"Delete",

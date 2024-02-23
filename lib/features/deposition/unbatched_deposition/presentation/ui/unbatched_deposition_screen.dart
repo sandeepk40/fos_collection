@@ -237,48 +237,8 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                                                   .confirmText,
                                               width: Constants.kSize150,
                                               onButtonPress: () {
-                                                List<PaymentCollections>
-                                                    paymentCollectionsList = [];
-                                                receiptsList
-                                                    .map((e) => paymentCollectionsList.add(
-                                                        PaymentCollections(
-                                                            hpaNO:
-                                                                e.hpaNo ?? "",
-                                                            receiptNo:
-                                                                e.receiptNo ??
-                                                                    "",
-                                                            receiptAmount:
-                                                                e.receiptAmount ??
-                                                                    0.0,
-                                                            branch: e.branch,
-                                                            customerName:
-                                                                e.customerName ??
-                                                                    "",
-                                                            receiptDate:
-                                                                e.receiptDate ??
-                                                                    "",
-                                                            accountType:
-                                                                e.accountType ??
-                                                                    "")))
-                                                    .toList();
-                                                String paymentMode =
-                                                    selectedFilter ==
-                                                            DepositionChipFilterType
-                                                                .cashOffline
-                                                        ? kCash.toUpperCase()
-                                                        : selectedFilter.name
-                                                            .toUpperCase();
-                                                BlocProvider.of<DepositionBloc>(
-                                                        context)
-                                                    .add(
-                                                  ConfirmDepositionUnBatchedPaymentsEvent(
-                                                      createPayInSlipRequestModel:
-                                                          CreatePayInSlipRequestModel(
-                                                              paymentMode:
-                                                                  paymentMode,
-                                                              paymentCollections:
-                                                                  paymentCollectionsList)),
-                                                );
+                                                _onConfirmClick(receiptsList,
+                                                    selectedFilter, context);
                                               },
                                             ),
                                           ],
@@ -322,6 +282,38 @@ class UnBatchedDepositionScreen extends StatelessWidget {
         },
       ),
     );
+  }
+
+  void _onConfirmClick(List<ReceiptDataEntity> receiptsList,
+      DepositionChipFilterType selectedFilter, BuildContext context) {
+    List<PaymentCollections> paymentCollectionsList = [];
+    receiptsList
+        .map((e) => paymentCollectionsList.add(PaymentCollections(
+            hpaNO: e.hpaNo ?? "",
+            receiptNo: e.receiptNo ?? "",
+            receiptAmount: e.receiptAmount ?? 0.0,
+            branch: e.branch,
+            customerName: e.customerName ?? "",
+            receiptDate: e.receiptDate ?? "",
+            accountType: e.accountType ?? "")))
+        .toList();
+
+    CreatePayInSlipRequestModel createPayInSlipRequest =
+        CreatePayInSlipRequestModel(
+      paymentMode: selectedFilter == DepositionChipFilterType.cashOffline
+          ? kCash.toUpperCase()
+          : selectedFilter.name.toUpperCase(),
+      paymentCollections: paymentCollectionsList,
+    );
+    if (selectedFilter == DepositionChipFilterType.cashOffline ||
+        selectedFilter == DepositionChipFilterType.cash) {
+      createPayInSlipRequest.isCashCollectedOffline =
+          selectedFilter == DepositionChipFilterType.cashOffline;
+    }
+
+    BlocProvider.of<DepositionBloc>(context).add(
+        ConfirmDepositionUnBatchedPaymentsEvent(
+            createPayInSlipRequestModel: createPayInSlipRequest));
   }
 
   String _getFilterName(DepositionChipFilterType option, BuildContext context) {

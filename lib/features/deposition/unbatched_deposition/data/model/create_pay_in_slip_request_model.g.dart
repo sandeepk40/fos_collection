@@ -13,12 +13,14 @@ CreatePayInSlipRequestModel _$CreatePayInSlipRequestModelFromJson(
       paymentCollections: (json['paymentCollections'] as List<dynamic>)
           .map((e) => PaymentCollections.fromJson(e as Map<String, dynamic>))
           .toList(),
+      isCashCollectedOffline: json['isCashCollectedOffline'] as bool?,
     );
 
 Map<String, dynamic> _$CreatePayInSlipRequestModelToJson(
         CreatePayInSlipRequestModel instance) =>
     <String, dynamic>{
       'paymentMode': instance.paymentMode,
+      'isCashCollectedOffline': instance.isCashCollectedOffline,
       'paymentCollections': instance.paymentCollections,
     };
 

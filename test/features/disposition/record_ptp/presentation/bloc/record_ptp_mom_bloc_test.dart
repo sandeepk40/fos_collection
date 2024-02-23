@@ -1,3 +1,4 @@
+import "package:database/collection/user_location/tables/user_location_data.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:flutter/foundation.dart";
 import "package:flutter/services.dart";
@@ -13,6 +14,7 @@ import "package:fos_collection/features/accounts/account_details/domain/reposito
 import "package:fos_collection/features/common/account/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/master_config.dart";
+import "package:fos_collection/features/common/user_location/data/local/user_location_db_data_source.dart";
 import "package:fos_collection/features/data_sync/inbound/data/repository_impl/config_master_data_repository_impl.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
@@ -56,8 +58,25 @@ class MockUnDepositedPaymentsRepository extends Mock
 class MockSystemStatusManager extends Mock implements SystemStatusManagerImpl {}
 
 class MockStorage extends Mock implements Storage {}
+
 class MockConfigMasterDataRepository extends Mock
     implements ConfigMasterDataRepositoryImpl {}
+
+class MockUserLocationDbDataSourceImpl extends Mock
+    implements UserLocationDbDataSourceImpl {
+  @override
+  UserLocationData? getUserLocationData() {
+    return UserLocationData();
+  }
+
+  @override
+  Future<bool> storeUserLocationData(
+      {required double latitude,
+      required double longitude,
+      required DateTime currentDate}) {
+    return Future.value(true);
+  }
+}
 
 void main() {
   late MockRecordPtpMomRepository mockRecordPtpMomRepository;
@@ -69,6 +88,7 @@ void main() {
   late MockSystemStatusManager mockSystemStatusManager;
   late MockStorage mockStorage;
   late MockConfigMasterDataRepository mockConfigMasterDataRepository;
+  late MockUserLocationDbDataSourceImpl mockUserLocationDbDataSourceImpl;
 
   List<DispositionDataOfflineModelEntity> dispositionDataEntity = [];
   List<ConfigurationsDataCommonEntity> personContactedDataEntity = [];
@@ -174,20 +194,23 @@ void main() {
     mockSystemStatusManager = MockSystemStatusManager();
     mockStorage = MockStorage();
     mockConfigMasterDataRepository = MockConfigMasterDataRepository();
+    mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
     recordPtpMomBloc = RecordPtpBloc(
-      recordPtpMomRepository: mockRecordPtpMomRepository,
-      masterDataRepositoryObj: mockPTPMOMMasterDataRepository,
-      accountDetailsRepository: mockAccountDetailsRepository,
-      allocatedAccountsRepository: mockAllocatedAccountsRepository,
-      unDepositedPaymentsRepository: mockUnDepositedPaymentsRepository,
-      systemStatusManager: mockSystemStatusManager,
-      storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository
-    );
+        recordPtpMomRepository: mockRecordPtpMomRepository,
+        masterDataRepositoryObj: mockPTPMOMMasterDataRepository,
+        accountDetailsRepository: mockAccountDetailsRepository,
+        allocatedAccountsRepository: mockAllocatedAccountsRepository,
+        unDepositedPaymentsRepository: mockUnDepositedPaymentsRepository,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+        systemStatusManager: mockSystemStatusManager,
+        storage: mockStorage,
+        configMasterDataRepository: mockConfigMasterDataRepository);
     recordPtpMomBloc.recordPtpMomEntity = RecordPtpEntity();
     recordPtpMomBloc.recordPtpMomEntity.addressEntities = addressEntities;
     recordPtpMomBloc.recordPtpMomEntity.contactEntities = contactEntities;
     recordPtpMomBloc.recordPtpMomEntity.modeOfContact = modeOfContact;
+    recordPtpMomBloc.recordPtpMomEntity.longitude = 0.0;
+    recordPtpMomBloc.recordPtpMomEntity.longitude = 0.0;
     recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact =
         selectModeOfContact;
     recordPtpMomBloc.recordPtpMomEntity.haveYouSeenVehicleOptions =
@@ -314,11 +337,10 @@ void main() {
       await untilCalled(
           () => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData());
       await untilCalled(
-              () => mockConfigMasterDataRepository.fetchMasterConfigData());
+          () => mockConfigMasterDataRepository.fetchMasterConfigData());
 
       verify(() => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData());
-      verify(
-          () => mockConfigMasterDataRepository.fetchMasterConfigData());
+      verify(() => mockConfigMasterDataRepository.fetchMasterConfigData());
     });
 
     test(
@@ -2143,8 +2165,8 @@ void main() {
       var loadingState =
           recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
       var description = "";
-      description = kReceiptLimitExceededMsg.replaceAll(
-          "{1}", "${MasterConfig.dataConfig.kFEsOfflineNoOfRecipeCollectionLimit}");
+      description = kReceiptLimitExceededMsg.replaceAll("{1}",
+          "${MasterConfig.dataConfig.kFEsOfflineNoOfRecipeCollectionLimit}");
 
       var failureState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,

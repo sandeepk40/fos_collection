@@ -30,6 +30,7 @@ import "package:fos_collection/features/common/user/data/repository_impl/user_in
 import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
+import "package:fos_collection/features/common/user_location/data/local/user_location_db_data_source.dart";
 
 import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
@@ -55,6 +56,9 @@ class MockUserInfoRepository extends Mock implements UserInfoRepository {}
 class MockAllocatedAccountsRepository extends Mock
     implements AllocatedAccountsRepository {}
 
+class MockUserLocationDbDataSourceImpl extends Mock
+    implements UserLocationDbDataSourceImpl {}
+
 void main() {
   late MockAccountDetailsRepository mockAccountDetailsRepository;
   late MockPaymentHistoryRepository mockPaymentHistoryRepository;
@@ -63,6 +67,7 @@ void main() {
   late MockResendReceiptRepository mockResendReceiptRepository;
   late MockUserInfoRepository mockUserInfoRepository;
   late MockAllocatedAccountsRepository mockAllocatedAccountsRepository;
+  late MockUserLocationDbDataSourceImpl mockUserLocationDbDataSourceImpl;
 
   AccountDetailsRequestModel accountDetailsRequestModel =
       AccountDetailsRequestModel(hpaNumber: "12345");
@@ -294,13 +299,24 @@ void main() {
     });
   }
 
+  void locationPluginMethod() {
+    MethodChannel("flutter.baseflow.com/geolocator")
+        .setMockMethodCallHandler((MethodCall methodCall) async {
+      if (methodCall.method == "getCurrentPosition") {
+        return true; // set initial values here if desired
+      }
+      return null;
+    });
+  }
+
   setUp(() {
     mockAccountDetailsRepository = MockAccountDetailsRepository();
     mockPaymentHistoryRepository = MockPaymentHistoryRepository();
     mockResendReceiptRepository = MockResendReceiptRepository();
     mockUserInfoRepository = MockUserInfoRepository();
     mockAllocatedAccountsRepository = MockAllocatedAccountsRepository();
-
+    mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
+    locationPluginMethod();
     setupPermissions(<int, int>{
       Permission.bluetooth.value: PermissionStatus.granted.index,
     });
@@ -313,6 +329,7 @@ void main() {
         paymentHistoryRepo: mockPaymentHistoryRepository,
         resendReceiptRepo: mockResendReceiptRepository,
         userInfoRepo: mockUserInfoRepository,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         allocatedAccountsRepository: mockAllocatedAccountsRepository);
     accountDetailsEntity = getAccountDetails();
     accountDetailsEntity = accountDetailsEntity.copyWith(
@@ -507,7 +524,7 @@ void main() {
       when(() =>
               mockAllocatedAccountsRepository.fetchAccountForSelectedHPA(hpaNo))
           .thenAnswer((_) => AllocatedAccountEntity(
-        clusterId: clusterId,customerEmail: customerEmail));
+              clusterId: clusterId, customerEmail: customerEmail));
 
       accountDetailsBloc
           .add(ResendReceiptEvent(paymentHistoryItemEntity: paymentItemEntity));
@@ -546,9 +563,9 @@ void main() {
               paymentItemEntity: paymentItemEntity))
           .thenAnswer((_) => Future.value(Fail(ErrorResponse("", []))));
       when(() =>
-          mockAllocatedAccountsRepository.fetchAccountForSelectedHPA(hpaNo))
+              mockAllocatedAccountsRepository.fetchAccountForSelectedHPA(hpaNo))
           .thenAnswer((_) => AllocatedAccountEntity(
-          clusterId: clusterId,customerEmail: customerEmail));
+              clusterId: clusterId, customerEmail: customerEmail));
       accountDetailsBloc
           .add(ResendReceiptEvent(paymentHistoryItemEntity: paymentItemEntity));
       accountDetailsBloc.emit(accountDetailsBloc.state

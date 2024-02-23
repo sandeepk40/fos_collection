@@ -1,6 +1,7 @@
 import "package:flutter/foundation.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/common/user/data/repository_impl/user_info_repository_impl.dart";
+import "package:fos_collection/features/common/user_location/data/local/user_location_db_data_source.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/data/repository_imp/bank_branch_deposition_repository_impl.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/data/repository_imp/mmfsl_branch_list_repository_impl.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/data/repository_imp/user_bank_list_repository_impl.dart";
@@ -23,6 +24,9 @@ class MockUserBankListRepository extends Mock
 
 class MockUserRepository extends Mock implements UserInfoRepositoryImpl {}
 
+class MockUserLocationDbDataSourceImpl extends Mock
+    implements UserLocationDbDataSourceImpl {}
+
 void main() {
   late BankBranchDepositionBloc bankBranchDepositionBloc;
   late MockSystemStatusManager mockSystemStatusManager;
@@ -31,6 +35,7 @@ void main() {
   late MockMMFSLBranchListRepository mockMMFSLBranchListRepository;
   late MockUnDepositedPaymentsRepository mockUnDepositedPaymentsRepository;
   late MockUserRepository mockUserRepository;
+  late MockUserLocationDbDataSourceImpl mockUserLocationDbDataSourceImpl;
 
   setUp(() => {
         mockSystemStatusManager = MockSystemStatusManager(),
@@ -40,10 +45,12 @@ void main() {
         mockUserBankListRepository = MockUserBankListRepository(),
         mockUnDepositedPaymentsRepository = MockUnDepositedPaymentsRepository(),
         mockUserRepository = MockUserRepository(),
+        mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl(),
         bankBranchDepositionBloc = BankBranchDepositionBloc(
             bankBranchDepositionRepository: mockBankBranchDepositionRepository,
             unDepositedPaymentsRepository: mockUnDepositedPaymentsRepository,
             userInfoRepository: mockUserRepository,
+            userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
             systemStatusManagerImp: mockSystemStatusManager,
             mmfslBranchListRepository: mockMMFSLBranchListRepository,
             userBankListRepository: mockUserBankListRepository)

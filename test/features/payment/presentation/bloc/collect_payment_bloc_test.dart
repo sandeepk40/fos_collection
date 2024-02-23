@@ -1,6 +1,7 @@
 import "package:flutter/foundation.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
+import "package:fos_collection/features/common/user_location/data/local/user_location_db_data_source.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/record_ptp_repository_manager_impl.dart";
 import "package:fos_collection/features/payment/data/repository_impl/payment_repository_manager_impl.dart";
 import "package:fos_collection/features/payment/presentation/bloc/collect_payment_bloc.dart";
@@ -12,9 +13,13 @@ class MockSystemStatusManager extends Mock implements SystemStatusManagerImpl {}
 class MockRecordPtpRepository extends Mock
     implements RecordPtpRepositoryManagerImpl {}
 
-class MockPaymentRepository extends Mock implements PaymentRepositoryManagerImpl {}
+class MockPaymentRepository extends Mock
+    implements PaymentRepositoryManagerImpl {}
 
 class MockUserInfoRepository extends Mock implements UserInfoRepository {}
+
+class MockUserLocationDbDataSourceImpl extends Mock
+    implements UserLocationDbDataSourceImpl {}
 
 void main() {
   late CollectPaymentBloc collectPaymentBloc;
@@ -22,15 +27,18 @@ void main() {
   late MockPaymentRepository mockPaymentRepository;
   late MockRecordPtpRepository mockRecordPtpRepository;
   late MockUserInfoRepository mockUserInfoRepository;
+  late MockUserLocationDbDataSourceImpl mockUserLocationDbDataSourceImpl;
 
   setUp(() => {
         mockSystemStatusManager = MockSystemStatusManager(),
         mockPaymentRepository = MockPaymentRepository(),
         mockRecordPtpRepository = MockRecordPtpRepository(),
         mockUserInfoRepository = MockUserInfoRepository(),
+        mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl(),
         collectPaymentBloc = CollectPaymentBloc(
           recordPtpMomRepository: mockRecordPtpRepository,
           paymentRepository: mockPaymentRepository,
+          userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
           systemStatusManager: mockSystemStatusManager,
           userInfoRepo: mockUserInfoRepository,
         )

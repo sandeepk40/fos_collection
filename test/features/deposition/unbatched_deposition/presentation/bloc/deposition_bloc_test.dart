@@ -1,9 +1,11 @@
 import "package:dio/dio.dart";
 import "package:flutter/foundation.dart";
+import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
+import "package:fos_collection/features/common/user_location/data/local/user_location_db_data_source.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/data/datasource/remote/create_pay_in_slip_api.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/data/datasource/remote/unbatched_deposition_api.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/data/model/create_pay_in_slip_request_model.dart";
@@ -46,9 +48,22 @@ class MockCreatePayInSlipRepositoryImpl extends Mock
   );
 }
 
+class MockUserLocationDbDataSourceImpl extends Mock
+    implements UserLocationDbDataSourceImpl {}
+
 class MockDio extends Mock implements Dio {}
 
 class MockSystemStatusManager extends Mock implements SystemStatusManagerImpl {}
+
+void locationPluginMethod() {
+  MethodChannel("flutter.baseflow.com/geolocator")
+      .setMockMethodCallHandler((MethodCall methodCall) async {
+    if (methodCall.method == "getCurrentPosition") {
+      return true; // set initial values here if desired
+    }
+    return null;
+  });
+}
 
 void main() {
   late DepositionBloc depositionBloc;
@@ -59,6 +74,7 @@ void main() {
   late MockDepositionRepositoryImpl mockDepositionRepositoryImpl;
   late MockCreatePayInSlipRepositoryImpl mockCreatePayInSlipRepositoryImpl;
   late MockSystemStatusManager mockSystemStatusManager;
+  late MockUserLocationDbDataSourceImpl mockUserLocationDbDataSourceImpl;
 
   setUp(() => {
         mockDio = MockDio(),
@@ -66,6 +82,8 @@ void main() {
         mockDepositionListApi = MockUnBatchedDepositionApi(mockDio),
         mockCreatePayInSlipApi = MockCreatePayInSlipApi(mockDio),
         mockSystemStatusManager = MockSystemStatusManager(),
+        mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl(),
+        locationPluginMethod(),
         mockDepositionRepositoryImpl = MockDepositionRepositoryImpl(
           mockNetworkConnectivityInfo,
           mockDepositionListApi,
@@ -74,8 +92,11 @@ void main() {
           mockNetworkConnectivityInfo,
           mockCreatePayInSlipApi,
         ),
-        depositionBloc = DepositionBloc(mockDepositionRepositoryImpl,
-            mockCreatePayInSlipRepositoryImpl, mockSystemStatusManager)
+        depositionBloc = DepositionBloc(
+            mockDepositionRepositoryImpl,
+            mockCreatePayInSlipRepositoryImpl,
+            mockUserLocationDbDataSourceImpl,
+            mockSystemStatusManager)
       });
 
   UnBatchedPaymentEntity unBatchedPaymentEntity = UnBatchedPaymentEntity(

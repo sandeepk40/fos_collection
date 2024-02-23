@@ -15,6 +15,7 @@ import "../../../../core/constants/app_strings.dart";
 import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../../network/network_service.dart";
+import "../../../common/account/domain/entities/contact_address_entity.dart";
 import "../../../common/master_config.dart";
 import "../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../common/user/domain/entities/user_info_entity.dart";
@@ -34,6 +35,7 @@ import "../../domain/entities/collect_payment_enum.dart";
 import "../../domain/entities/denomination_entity.dart";
 import "../../domain/entities/transaction_type_entity.dart";
 import "../../domain/repositories/payment_repository_manager.dart";
+import "package:collection/collection.dart";
 
 part "collect_payment_event.dart";
 
@@ -165,9 +167,11 @@ class CollectPaymentBloc
             0;
       case kInstallmentAmount:
         return (paymentEntity
-                ?.recordPtpEntity?.allocatedAccountEntity?.currentDemand ??
-            0)+(CommonUtils.convertAmount(
-            paymentEntity?.recordPtpEntity?.allocatedAccountEntity?.amount ?? "0"));
+                    ?.recordPtpEntity?.allocatedAccountEntity?.currentDemand ??
+                0) +
+            (CommonUtils.convertAmount(paymentEntity
+                    ?.recordPtpEntity?.allocatedAccountEntity?.amount ??
+                "0"));
       case kAIC:
         return paymentEntity?.recordPtpEntity?.allocatedAccountEntity?.aic ?? 0;
       case kCashHandlingCharges:
@@ -199,6 +203,17 @@ class CollectPaymentBloc
     final UserInfoEntity userInfoEntity =
         await userInfoRepository.getUserInfo();
     paymentEntity.branchId = userInfoEntity.branchCode;
+    if (paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType ==
+        kAutofin) {
+      paymentEntity.depositorName = userInfoEntity.name;
+      paymentEntity.depositorMobileNumber = userInfoEntity.mobileNo;
+      AddressEntity? addressEntity = paymentEntity
+          .recordPtpEntity.addressEntities
+          .firstWhereOrNull((element) =>
+              (element.primaryBorrowerAddressType == kPermanentAddress));
+      paymentEntity.customerState = addressEntity?.state;
+    }
+
     if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
         .contains(kDynamicQR)) {
       if (event.callRecordMomApi) {
@@ -292,11 +307,12 @@ class CollectPaymentBloc
       paymentEntity.transactionList = [
         TransactionType(
             name: kInstallmentAmount,
-            value:
-                (paymentEntity
-                    ?.recordPtpEntity?.allocatedAccountEntity?.currentDemand ??
-                    0)+(CommonUtils.convertAmount(
-                    paymentEntity?.recordPtpEntity?.allocatedAccountEntity?.amount ?? "0"))),
+            value: (paymentEntity?.recordPtpEntity?.allocatedAccountEntity
+                        ?.currentDemand ??
+                    0) +
+                (CommonUtils.convertAmount(paymentEntity
+                        ?.recordPtpEntity?.allocatedAccountEntity?.amount ??
+                    "0"))),
       ];
     } else {
       paymentEntity.transactionList = [

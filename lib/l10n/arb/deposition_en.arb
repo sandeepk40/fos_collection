@@ -134,7 +134,7 @@
          "type":"String"
         }
       }
-    }
+    },
   "ptpMomHistory":"PTP/MOM history",
   "viewPtpMomHistory":"View PTP/MOM History",
   "ptpHistory":"PTP history",

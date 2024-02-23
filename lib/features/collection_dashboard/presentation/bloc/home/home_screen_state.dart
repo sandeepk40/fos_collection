@@ -30,10 +30,7 @@ class HomeScreenCompletedState extends HomeScreenState {
       this.isNetworkStatus = false,
       this.notificationCount = 0,
       this.status = HomeScreenStatus.none,
-      this.stateCounter = 0
-      });
-      this.notificationCount = 0,
-      this.status = HomeScreenStatus.none,
+      this.stateCounter = 0,
       this.homeScreenEntity});
 
   final List<AllocatedAccountEntity> listAccounts;
@@ -56,10 +53,8 @@ class HomeScreenCompletedState extends HomeScreenState {
       String? errorMessage,
       bool? isNetworkStatus,
       HomeScreenStatus? status,
-      HomeScreenEntity? homeScreenEntity}) {
-      HomeScreenStatus? status,
-      int? stateCounter
-      }) {
+      HomeScreenEntity? homeScreenEntity,
+      int? stateCounter}) {
     return HomeScreenCompletedState(
         homeScreenEntity: homeScreenEntity ?? this.homeScreenEntity,
         listAccounts: listAccounts ?? this.listAccounts,
@@ -70,8 +65,7 @@ class HomeScreenCompletedState extends HomeScreenState {
         errorMessage: errorMessage ?? this.errorMessage,
         isNetworkStatus: isNetworkStatus ?? this.isNetworkStatus,
         status: status ?? this.status,
-        stateCounter: stateCounter ?? this.stateCounter
-    );
+        stateCounter: stateCounter ?? this.stateCounter);
   }
 
   @override

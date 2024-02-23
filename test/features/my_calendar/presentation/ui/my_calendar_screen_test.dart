@@ -1,14 +1,16 @@
-import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:flutter/cupertino.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
-import "package:fos_collection/features/disposition/disposition_widget_keys.dart";
+import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
+import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
+import "package:fos_collection/features/my_calendar/data/repository_impl/my_calendar_repository_impl.dart";
+import "package:fos_collection/features/my_calendar/domain/repositories/my_calendar_repository.dart";
 import "package:fos_collection/features/my_calendar/my_calendar_widget_keys.dart";
 import "package:fos_collection/features/my_calendar/presentation/bloc/my_calendar_bloc.dart";
 import "package:fos_collection/features/my_calendar/presentation/ui/my_calendar_screen.dart";
 import "package:mocktail/mocktail.dart";
+import "package:table_calendar/table_calendar.dart";
 
 import "../../../common/testable_widget_wrapper.dart";
 import "../../mock_data/mock_my_calendar_data_source.dart";
@@ -18,44 +20,429 @@ class MockNavigatorObserver extends Mock implements NavigatorObserver {}
 class MockBuildContext extends Mock implements BuildContext {}
 
 void main() {
-  late MockMyCalendarActions mockMyCalendarActions;
-
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     WidgetsFlutterBinding.ensureInitialized();
     registerFallbackValue(FakeRoute());
-    mockMyCalendarActions = MockMyCalendarActions();
   });
 
-  // testWidgets("My Calendar Screen Current Date Event",
-  //     (WidgetTester tester) async {
-  //   final MockAllocatedAccountApi mockAllocatedAccountSuccessApi =
-  //       MockAllocatedAccountApi();
-  //   final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
-  //       MockAllocatedAccountsDbSource();
-  //   final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
-  //       MockAllocatedAccountSyncDBSource();
-  //   final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
-  //       AllocatedAccountsRepositoryImpl(
-  //           networkInfo: MockNetworkConnectivityInfoConnected(),
-  //           allocatedAccountApi: mockAllocatedAccountSuccessApi,
-  //           dbSource: mockAllocatedAccountSyncDBSource,
-  //           accountListingDbDataSource: mockAllocatedAccountsDbSource);
-  //
-  //   final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
-  //       connectivityInfo: MockNetworkConnectivityInfoConnected(),
-  //       accountListingRepo: accountsRepositoryImpl);
-  //
-  //   final TestableWidgetWrapper widget = TestableWidgetWrapper(
-  //     childWidget: BlocProvider<MyCalendarBloc>(
-  //       create: (_) => myCalendarBloc,
-  //       child: MyCalendarScreen(calendarScreenActions: mockMyCalendarActions),
-  //     ),
-  //   );
-  //
-  //   await tester.pumpWidget(widget);
-  //   await tester.binding.setSurfaceSize(Size(1064, 768));
-  //   await tester.pumpAndSettle(const Duration(milliseconds: 400));
-  //   expect(find.byKey(MyCalendarWidgetKeys.scaffold), findsOneWidget);
-  // });
+  testWidgets("My Calendar Screen Current Date With Day View",
+      (WidgetTester tester) async {
+    final MockAllocatedAccountApi mockAllocatedAccountSuccessApi =
+        MockAllocatedAccountApi();
+    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
+        MockAllocatedAccountsDbSource();
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
+    final AllocatedAccountsRepository accountsRepositoryImpl =
+        AllocatedAccountsRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoConnected(),
+            allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            dbSource: mockAllocatedAccountSyncDBSource,
+            accountListingDbDataSource: mockAllocatedAccountsDbSource);
+
+    final MyCalendarRepository myCalendarRepository = MyCalendarRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfoConnected(),
+        myCalendarApi: MockMyCalendarApi());
+
+    final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
+        connectivityInfo: MockNetworkConnectivityInfoConnected(),
+        myCalendarRepository: myCalendarRepository,
+        accountListingRepo: accountsRepositoryImpl);
+
+    CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
+        onlineCallRepo: MockOnlineCallRepository(),
+        callStatusRepository: MockCallStatusRepository(),
+        connectivityInfo: MockNetworkConnectivityInfoConnected());
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+        childWidget: MultiBlocProvider(
+      providers: [
+        BlocProvider(
+            create: (context) => myCalendarBloc
+              ..add(AllocatedAccountsApiEvent(date: DateTime.now()))),
+        BlocProvider(create: (context) => cloudTelephonyBloc),
+      ],
+      child: CalendarView(
+        calendarScreenActions: MockMyCalendarActions(),
+      ),
+    ));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    expect(find.byKey(MyCalendarWidgetKeys.scaffold), findsOneWidget);
+    expect(find.byKey(MyCalendarWidgetKeys.calendarView), findsOneWidget);
+  });
+
+  testWidgets("My Calendar Screen Change Calendar type to Day View",
+      (WidgetTester tester) async {
+    final MockAllocatedAccountApi mockAllocatedAccountSuccessApi =
+        MockAllocatedAccountApi();
+    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
+        MockAllocatedAccountsDbSource();
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
+    final AllocatedAccountsRepository accountsRepositoryImpl =
+        AllocatedAccountsRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoConnected(),
+            allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            dbSource: mockAllocatedAccountSyncDBSource,
+            accountListingDbDataSource: mockAllocatedAccountsDbSource);
+
+    final MyCalendarRepository myCalendarRepository = MyCalendarRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfoConnected(),
+        myCalendarApi: MockMyCalendarApi());
+
+    final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
+        connectivityInfo: MockNetworkConnectivityInfoConnected(),
+        myCalendarRepository: myCalendarRepository,
+        accountListingRepo: accountsRepositoryImpl);
+
+    CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
+        onlineCallRepo: MockOnlineCallRepository(),
+        callStatusRepository: MockCallStatusRepository(),
+        connectivityInfo: MockNetworkConnectivityInfoConnected());
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+        childWidget: MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (context) => myCalendarBloc),
+        BlocProvider(create: (context) => cloudTelephonyBloc),
+      ],
+      child: CalendarView(
+        calendarScreenActions: MockMyCalendarActions(),
+      ),
+    ));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byKey(MyCalendarWidgetKeys.scaffold), findsOneWidget);
+    expect(find.byKey(MyCalendarWidgetKeys.calendarView), findsOneWidget);
+    expect(find.byKey(MyCalendarWidgetKeys.toggleButton), findsOneWidget);
+
+    myCalendarBloc.add(ChangeCalendarFormat(
+        currentCalendarFormat: CalendarFormat.week,
+        toggleCalendarFormat: CalendarFormat.week,
+        date: DateTime.now(),
+        isToggleCalendar: true));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byKey(MyCalendarWidgetKeys.calendarDayViewListing),
+        findsOneWidget);
+  });
+
+  testWidgets("My Calendar Screen No data found for Particular Day",
+      (WidgetTester tester) async {
+    final MockAllocatedAccountApiNoData mockAllocatedAccountSuccessApi =
+        MockAllocatedAccountApiNoData();
+    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
+        MockAllocatedAccountsDbSource();
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
+    final AllocatedAccountsRepository accountsRepositoryImpl =
+        AllocatedAccountsRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoConnected(),
+            allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            dbSource: mockAllocatedAccountSyncDBSource,
+            accountListingDbDataSource: mockAllocatedAccountsDbSource);
+
+    final MyCalendarRepository myCalendarRepository = MyCalendarRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfoConnected(),
+        myCalendarApi: MockMyCalendarApi());
+
+    final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
+        connectivityInfo: MockNetworkConnectivityInfoConnected(),
+        myCalendarRepository: myCalendarRepository,
+        accountListingRepo: accountsRepositoryImpl);
+
+    CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
+        onlineCallRepo: MockOnlineCallRepository(),
+        callStatusRepository: MockCallStatusRepository(),
+        connectivityInfo: MockNetworkConnectivityInfoConnected());
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+        childWidget: MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (context) => myCalendarBloc),
+        BlocProvider(create: (context) => cloudTelephonyBloc),
+      ],
+      child: CalendarView(
+        calendarScreenActions: MockMyCalendarActions(),
+      ),
+    ));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byKey(MyCalendarWidgetKeys.scaffold), findsOneWidget);
+    expect(find.byKey(MyCalendarWidgetKeys.calendarView), findsOneWidget);
+    expect(find.byKey(MyCalendarWidgetKeys.toggleButton), findsOneWidget);
+
+    myCalendarBloc.add(ChangeCalendarFormat(
+        currentCalendarFormat: CalendarFormat.week,
+        toggleCalendarFormat: CalendarFormat.week,
+        date: DateTime.now(),
+        isToggleCalendar: true));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byKey(MyCalendarWidgetKeys.noDataFound), findsOneWidget);
+  });
+
+  testWidgets("My Calendar Screen Api Failure for Day view",
+      (WidgetTester tester) async {
+    final MockAllocatedAccountFailure mockAllocatedAccountSuccessApi =
+        MockAllocatedAccountFailure();
+    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
+        MockAllocatedAccountsDbSource();
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
+    final AllocatedAccountsRepository accountsRepositoryImpl =
+        AllocatedAccountsRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoConnected(),
+            allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            dbSource: mockAllocatedAccountSyncDBSource,
+            accountListingDbDataSource: mockAllocatedAccountsDbSource);
+
+    final MyCalendarRepository myCalendarRepository = MyCalendarRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfoConnected(),
+        myCalendarApi: MockMyCalendarApi());
+
+    final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
+        connectivityInfo: MockNetworkConnectivityInfoConnected(),
+        myCalendarRepository: myCalendarRepository,
+        accountListingRepo: accountsRepositoryImpl);
+
+    CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
+        onlineCallRepo: MockOnlineCallRepository(),
+        callStatusRepository: MockCallStatusRepository(),
+        connectivityInfo: MockNetworkConnectivityInfoConnected());
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+        childWidget: MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (context) => myCalendarBloc),
+        BlocProvider(create: (context) => cloudTelephonyBloc),
+      ],
+      child: CalendarView(
+        calendarScreenActions: MockMyCalendarActions(),
+      ),
+    ));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byKey(MyCalendarWidgetKeys.scaffold), findsOneWidget);
+    expect(find.byKey(MyCalendarWidgetKeys.calendarView), findsOneWidget);
+    expect(find.byKey(MyCalendarWidgetKeys.toggleButton), findsOneWidget);
+
+    myCalendarBloc.add(ChangeCalendarFormat(
+        currentCalendarFormat: CalendarFormat.week,
+        toggleCalendarFormat: CalendarFormat.week,
+        date: DateTime.now(),
+        isToggleCalendar: true));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byKey(MyCalendarWidgetKeys.failureSnakbar), findsOneWidget);
+  });
+
+  testWidgets("My Calendar Screen Change Calendar Type to Week View",
+      (WidgetTester tester) async {
+    final MockAllocatedAccountApi mockAllocatedAccountSuccessApi =
+        MockAllocatedAccountApi();
+    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
+        MockAllocatedAccountsDbSource();
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
+    final AllocatedAccountsRepository accountsRepositoryImpl =
+        AllocatedAccountsRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoConnected(),
+            allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            dbSource: mockAllocatedAccountSyncDBSource,
+            accountListingDbDataSource: mockAllocatedAccountsDbSource);
+
+    final MyCalendarRepository myCalendarRepository = MyCalendarRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfoConnected(),
+        myCalendarApi: MockMyCalendarApi());
+
+    final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
+        connectivityInfo: MockNetworkConnectivityInfoConnected(),
+        myCalendarRepository: myCalendarRepository,
+        accountListingRepo: accountsRepositoryImpl);
+
+    CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
+        onlineCallRepo: MockOnlineCallRepository(),
+        callStatusRepository: MockCallStatusRepository(),
+        connectivityInfo: MockNetworkConnectivityInfoConnected());
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+        childWidget: MultiBlocProvider(
+      providers: [
+        BlocProvider(
+            create: (context) => myCalendarBloc
+              ..add(AllocatedAccountsApiEvent(date: DateTime.now()))),
+        BlocProvider(create: (context) => cloudTelephonyBloc),
+      ],
+      child: CalendarView(
+        calendarScreenActions: MockMyCalendarActions(),
+      ),
+    ));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byKey(MyCalendarWidgetKeys.scaffold), findsOneWidget);
+    expect(find.byKey(MyCalendarWidgetKeys.calendarView), findsOneWidget);
+    expect(find.byKey(MyCalendarWidgetKeys.toggleButton), findsOneWidget);
+
+    myCalendarBloc.add(ChangeCalendarFormat(
+        currentCalendarFormat: CalendarFormat.week,
+        toggleCalendarFormat: CalendarFormat.month,
+        isToggleCalendar: true));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byKey(MyCalendarWidgetKeys.calendarWeekViewListing),
+        findsOneWidget);
+  });
+
+  testWidgets("My Calendar Screen No data Found for Particular Range Week View",
+      (WidgetTester tester) async {
+    final MockAllocatedAccountApi mockAllocatedAccountSuccessApi =
+        MockAllocatedAccountApi();
+    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
+        MockAllocatedAccountsDbSource();
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
+    final AllocatedAccountsRepository accountsRepositoryImpl =
+        AllocatedAccountsRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoConnected(),
+            allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            dbSource: mockAllocatedAccountSyncDBSource,
+            accountListingDbDataSource: mockAllocatedAccountsDbSource);
+
+    final MyCalendarRepository myCalendarRepository = MyCalendarRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfoConnected(),
+        myCalendarApi: MockMyCalendarApiNoData());
+
+    final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
+        connectivityInfo: MockNetworkConnectivityInfoConnected(),
+        myCalendarRepository: myCalendarRepository,
+        accountListingRepo: accountsRepositoryImpl);
+
+    CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
+        onlineCallRepo: MockOnlineCallRepository(),
+        callStatusRepository: MockCallStatusRepository(),
+        connectivityInfo: MockNetworkConnectivityInfoConnected());
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+        childWidget: MultiBlocProvider(
+      providers: [
+        BlocProvider(
+            create: (context) => myCalendarBloc
+              ..add(AllocatedAccountsApiEvent(date: DateTime.now()))),
+        BlocProvider(create: (context) => cloudTelephonyBloc),
+      ],
+      child: CalendarView(
+        calendarScreenActions: MockMyCalendarActions(),
+      ),
+    ));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byKey(MyCalendarWidgetKeys.scaffold), findsOneWidget);
+    expect(find.byKey(MyCalendarWidgetKeys.calendarView), findsOneWidget);
+    expect(find.byKey(MyCalendarWidgetKeys.toggleButton), findsOneWidget);
+
+    myCalendarBloc.add(ChangeCalendarFormat(
+        currentCalendarFormat: CalendarFormat.week,
+        toggleCalendarFormat: CalendarFormat.month,
+        isToggleCalendar: true));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byKey(MyCalendarWidgetKeys.noDataFound), findsOneWidget);
+  });
+
+  testWidgets("My Calendar Screen Api Failure for week view",
+      (WidgetTester tester) async {
+    final MockAllocatedAccountApi mockAllocatedAccountSuccessApi =
+        MockAllocatedAccountApi();
+    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
+        MockAllocatedAccountsDbSource();
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
+    final AllocatedAccountsRepository accountsRepositoryImpl =
+        AllocatedAccountsRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoConnected(),
+            allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            dbSource: mockAllocatedAccountSyncDBSource,
+            accountListingDbDataSource: mockAllocatedAccountsDbSource);
+
+    final MyCalendarRepository myCalendarRepository = MyCalendarRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfoConnected(),
+        myCalendarApi: MockMyCalendarApiFailure());
+
+    final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
+        connectivityInfo: MockNetworkConnectivityInfoConnected(),
+        myCalendarRepository: myCalendarRepository,
+        accountListingRepo: accountsRepositoryImpl);
+
+    CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
+        onlineCallRepo: MockOnlineCallRepository(),
+        callStatusRepository: MockCallStatusRepository(),
+        connectivityInfo: MockNetworkConnectivityInfoConnected());
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+        childWidget: MultiBlocProvider(
+      providers: [
+        BlocProvider(
+            create: (context) => myCalendarBloc
+              ..add(AllocatedAccountsApiEvent(date: DateTime.now()))),
+        BlocProvider(create: (context) => cloudTelephonyBloc),
+      ],
+      child: CalendarView(
+        calendarScreenActions: MockMyCalendarActions(),
+      ),
+    ));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byKey(MyCalendarWidgetKeys.scaffold), findsOneWidget);
+    expect(find.byKey(MyCalendarWidgetKeys.calendarView), findsOneWidget);
+    expect(find.byKey(MyCalendarWidgetKeys.toggleButton), findsOneWidget);
+
+    myCalendarBloc.add(ChangeCalendarFormat(
+        currentCalendarFormat: CalendarFormat.week,
+        toggleCalendarFormat: CalendarFormat.month,
+        isToggleCalendar: true));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byKey(MyCalendarWidgetKeys.failureSnakbar), findsOneWidget);
+  });
 }

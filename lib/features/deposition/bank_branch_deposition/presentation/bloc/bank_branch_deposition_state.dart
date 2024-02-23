@@ -46,15 +46,11 @@ class BankBranchDepositionState extends Equatable {
   @override
   // TODO: implement props
   List<Object?> get props => [
+        key,
         depositionState,
         bankBranchDepositionEntity,
         isSubmitEnable,
         errorMessage,
         restriction,
       ];
-}
-
-enum PlaceOfDepositType {
-  bank,
-  mmfslBranch,
 }

@@ -16,8 +16,6 @@ BankBranchDepositionRequestModel _$BankBranchDepositionRequestModelFromJson(
       placeOfDeposit: json['placeOfDeposit'] as String?,
       branchName: json['branchName'] as String?,
       branchCode: json['branchCode'] as String?,
-      tcCode: json['tcCode'] as String?,
-      bankCode: json['bankCode'] as int?,
       longitude: json['longitude'] as String?,
       latitude: json['latitude'] as String?,
       custName: json['custName'] as String?,
@@ -25,7 +23,16 @@ BankBranchDepositionRequestModel _$BankBranchDepositionRequestModelFromJson(
           ?.map((e) =>
               ReceiptDetailsRequestModel.fromJson(e as Map<String, dynamic>))
           .toList(),
-      acknowledgementSlip: json['acknowledgementSlip'] as String?,
+      bankDetailsWithAckSlip: (json['bankDetailsWithAckSlip'] as List<dynamic>?)
+          ?.map((e) =>
+              BankDetailsWithAckSlipModel.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      reason: json['reason'] as String?,
+      reasonType: json['reasonType'] as String?,
+      isRectify: json['isRectify'] as bool?,
+      cancelPisNumbers: (json['cancelPisNumbers'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList(),
       execBranchCode: json['execBranchCode'] as String?,
     );
 
@@ -39,15 +46,18 @@ Map<String, dynamic> _$BankBranchDepositionRequestModelToJson(
       'placeOfDeposit': instance.placeOfDeposit,
       'branchName': instance.branchName,
       'branchCode': instance.branchCode,
-      'tcCode': instance.tcCode,
-      'bankCode': instance.bankCode,
       'longitude': instance.longitude,
       'latitude': instance.latitude,
       'custName': instance.custName,
-      'execBranchCode': instance.execBranchCode,
+      'reason': instance.reason,
+      'reasonType': instance.reasonType,
+      'isRectify': instance.isRectify,
+      'cancelPisNumbers': instance.cancelPisNumbers,
       'receiptDetails':
           instance.receiptDetails?.map((e) => e.toJson()).toList(),
-      'acknowledgementSlip': instance.acknowledgementSlip,
+      'bankDetailsWithAckSlip':
+          instance.bankDetailsWithAckSlip?.map((e) => e.toJson()).toList(),
+      'execBranchCode': instance.execBranchCode,
     };
 
 ReceiptDetailsRequestModel _$ReceiptDetailsRequestModelFromJson(
@@ -72,4 +82,24 @@ Map<String, dynamic> _$ReceiptDetailsRequestModelToJson(
       'customerName': instance.customerName,
       'branch': instance.branch,
       'accountType': instance.accountType,
+    };
+
+BankDetailsWithAckSlipModel _$BankDetailsWithAckSlipModelFromJson(
+        Map<String, dynamic> json) =>
+    BankDetailsWithAckSlipModel(
+      branchName: json['branchName'] as String?,
+      bankCode: json['bankCode'] as int?,
+      tcCode: json['tcCode'] as String?,
+      acknowledgementSlip: json['acknowledgementSlip'] as String?,
+      acknowledgementSlipName: json['acknowledgementSlipName'] as String?,
+    );
+
+Map<String, dynamic> _$BankDetailsWithAckSlipModelToJson(
+        BankDetailsWithAckSlipModel instance) =>
+    <String, dynamic>{
+      'branchName': instance.branchName,
+      'bankCode': instance.bankCode,
+      'tcCode': instance.tcCode,
+      'acknowledgementSlip': instance.acknowledgementSlip,
+      'acknowledgementSlipName': instance.acknowledgementSlipName,
     };

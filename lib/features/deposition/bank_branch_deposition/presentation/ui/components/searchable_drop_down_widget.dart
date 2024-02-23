@@ -5,8 +5,6 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "dart:async";
 
-import "../../../../../../core/constants/allocated_accounts_widget_keys.dart";
-
 class TextFieldSearch extends StatefulWidget {
   /// A default list of values that can be used for an initial list of elements to select from
   final List? initialList;
@@ -417,8 +415,10 @@ class _TextFieldSearchState extends State<TextFieldSearch> {
           suffixIcon: IconButton(
             key: ValueKey("textfield_search_clear"),
             onPressed: () {
-              resetList();
-              widget.onClear?.call();
+              if (widget.controller.text.isNotEmpty) {
+                resetList();
+                widget.onClear?.call();
+              }
             },
             icon: Icon(
               widget.controller.text.isEmpty

@@ -94,6 +94,13 @@ enum CalendarWeekDay {
 
 enum CalendarNudgeType { highActivity, lowActivity, none }
 
+enum CalendarActivityType{
+  ptp,
+  cycleDue,
+  followUp,
+  all
+}
+
 enum FileType { pdf, image }
 
 enum ViewPayInSlipType {

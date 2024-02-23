@@ -68,13 +68,15 @@ class UnBatchedDepositionScreen extends StatelessWidget {
               onItemSelected: (value) {
                 switch (value) {
                   case 0:
-                    unbatchedDepositionActions?.onReportErrorKebabMenuTap(context);
+                    unbatchedDepositionActions
+                        ?.onReportErrorKebabMenuTap(context);
                     break;
                   case 1:
                     unbatchedDepositionActions?.onViewPISKebabMenuTap();
                     break;
                   case 2:
-                    unbatchedDepositionActions?.onCancelPISKebabMenuTap(context);
+                    unbatchedDepositionActions
+                        ?.onCancelPISKebabMenuTap(context);
                     break;
                   case 3:
                     unbatchedDepositionActions?.onHelpDeskKebabMenuTap();
@@ -397,11 +399,15 @@ class UnBatchedDepositionScreen extends StatelessWidget {
 
       return BankBranchDepositionScreen(
         bankBranchDepositionEntity: BankBranchDepositionEntity(
-          payInSlipNo: state.createPayInSlipEntity?.payInSlipNo?.first ?? "",
+          payInSlipNo:
+              (state.createPayInSlipEntity?.payInSlipNo?.isNotEmpty ?? false)
+                  ? state.createPayInSlipEntity!.payInSlipNo!.first
+                  : "",
           paymentMode: selectedFilterType.name.toUpperCase(),
           totalNoOfReceipts: unBatchedPaymentEntity?.totalReceipts ?? 0,
           payInSlipAmount: unBatchedPaymentEntity?.totalAmount ?? 0.0,
           receiptDetails: unBatchedPaymentEntity?.paymentTypeList ?? [],
+          isRectify: false,
         ),
       );
     }));

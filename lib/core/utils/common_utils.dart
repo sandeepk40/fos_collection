@@ -7,6 +7,7 @@ import "package:geolocator/geolocator.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../features/accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../../features/common/master_config.dart";
+import "../extensions/list_extensions.dart";
 import "date_time_helper.dart";
 import "package:storage/storage_manager.dart";
 import "../../features/disposition/record_ptp/domain/entities/record_ptp_entity.dart";
@@ -105,6 +106,34 @@ class CommonUtils {
 
   static List<String> getDenominationList() {
     return MasterConfig.paymentDropdown.denominationsList;
+  }
+
+  static List<int> getDenominationIntList() {
+    return MasterConfig.paymentDropdown.denominationsList
+        .map((String str) => int.parse(str))
+        .toList();
+  }
+
+  static List<String> getAutoFinTransactionList() {
+    return MasterConfig.paymentDropdown.autoFinTransactionList
+        .map((e) => e.value.trim())
+        .toList();
+  }
+
+  static List<String> getFinOneTransactionList() {
+    return MasterConfig.paymentDropdown.finOneTransactionList
+        .map((e) => e.value.trim())
+        .toList();
+  }
+
+  static List<String> getInsuranceList() {
+    var list = MasterConfig.paymentDropdown.autoFinTransactionList
+            .where((element) => element.value == kInsurance)
+            .toList()
+            .safe(0)
+            ?.children ??
+        [];
+    return list.map((e) => e.value.trim()).toList();
   }
 
   static Future<bool> getNetworkStatus() async {

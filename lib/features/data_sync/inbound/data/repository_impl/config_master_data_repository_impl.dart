@@ -3,14 +3,18 @@ import "dart:developer" as developer;
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/extensions/list_extensions.dart";
 import "../../../../../core/utils/date_time_helper.dart";
+import "../../../../../core/utils/network_helper.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/master_config.dart";
+import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "../../domain/repository/config_master_data_repository.dart";
 import "../datasource/config_api.dart";
 import "../models/config_response_model.dart";
 import "package:database/collection/data_sync/config_master_data_db_source_impl.dart";
+import "../../../../../core/extensions/string_extensions.dart";
 
 class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
   final ConfigApi _configApi;
@@ -22,7 +26,7 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
     ConfigApi? configApi,
     ConfigMasterDataDBSource? configMasterDataDBSource,
   })  : _connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo(),
-        _configApi = configApi ?? ConfigApi(CollectionNetworkClient().dio),
+         _configApi = configApi ?? ConfigApi(CollectionNetworkClient().dio),
         _masterDataDBSource = configMasterDataDBSource ??
             ConfigMasterDataDBSourceImpl(buildNumber: databaseSchemaVersion);
 
@@ -77,6 +81,7 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
     } else {
       return false;
     }
+    MasterConfig.dataConfig.dashboardDataEntities = [];
     for (var item in data) {
       switch (item.configName) {
         case "AutoFin transactions codes":
@@ -127,12 +132,12 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
           }
           break;
 
-        case "viewSOAUnderMaintenance":
-          var value = getFirstValue<String>(item.configValues);
-          if (value != null) {
-            MasterConfig.dataConfig.viewSOAUnderMaintenance = value;
-          }
-          break;
+        // case "viewSOAUnderMaintenance":
+        //   var value = getFirstValue<String>(item.configValues);
+        //   if (value != null) {
+        //     MasterConfig.dataConfig.viewSOAUnderMaintenance = value;
+        //   }
+        //   break;
 
         case "cashDueDayMaxLimit":
           var value = getFirstValue<int>(item.configValues);
@@ -171,10 +176,206 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
           MasterConfig.helpdeskIssueTypesDropDropdownList =
               getNestDropdownValueList(item.configValues);
           break;
+
+        case "supportedFormat":
+          break;
+
+        case "kAddCommentsMaxLength":
+          break;
+
+        case "kMaxFileLengthForAttactment":
+          break;
+
+        case "Autofin transaction types":
+          MasterConfig.paymentDropdown.autoFinTransactionList =
+              getNestDropdownValueList(item.configValues);
+          break;
+
+        case "finOne transaction types":
+          MasterConfig.paymentDropdown.finOneTransactionList =
+              getNestDropdownValueList(item.configValues);
+          break;
+
+        case "kTravelDebtExceedLimit":
+          var value = getFirstValue<int>(item.configValues);
+          if (value != null) {
+            MasterConfig.dataConfig.kTravelDebtExceedLimit = value;
+          }
+          break;
+
+        case "Performance-field-BFE":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.performance,
+              usertype: UserType.bfe,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "Performance-field-BLM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.performance,
+              usertype: UserType.blm,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "Performance-field-CNP":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.performance,
+              usertype: UserType.cnp,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "Performance-field-CBD":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.performance,
+              usertype: UserType.cbd,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "Performance-field-BRE":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.performance,
+              usertype: UserType.bre,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "Performance-field-BCV":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.performance,
+              usertype: UserType.bcv,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "Performance-field-BAU":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.performance,
+              usertype: UserType.bau,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "Performance-field-CHB":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.performance,
+              usertype: UserType.chb,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "Performance-field-CSB":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.performance,
+              usertype: UserType.csb,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "Performance-field-BSO":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.performance,
+              usertype: UserType.bso,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "MyTasks-field-BSO":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.myTask,
+              usertype: UserType.bso,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "MyTasks-field-BAU":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.myTask,
+              usertype: UserType.bau,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "MyTasks-field-CHB":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.myTask,
+              usertype: UserType.chb,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "MyTasks-field-BRE":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.myTask,
+              usertype: UserType.bre,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "MyTasks-field-BCV":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.myTask,
+              usertype: UserType.bcv,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "MyTasks-field-BFE":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.myTask,
+              usertype: UserType.bfe,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "MyTasks-field-CNP":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.myTask,
+              usertype: UserType.cnp,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "MyTasks-field-CBD":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.myTask,
+              usertype: UserType.cbd,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "MyTasks-field-BLM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.myTask,
+              usertype: UserType.blm,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "MyTasks-field-CSB":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.myTask,
+              usertype: UserType.csb,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        default:
+          break;
       }
     }
 
     return true;
+  }
+
+  List<T> getValues<T>(List<ConfigResponseDataValue>? configValues) {
+    return (configValues?.map((e) {
+              if (T == DashboardDataValueEntity) {
+                List<String> values = (e.value?.splitWithTrim("~") ?? []);
+                return DashboardDataValueEntity(
+                    key: values.safe(0),
+                    value: values.safe(1),
+                    format: getEnumForFormat(values.safe(2)));
+              } else {
+                return null;
+              }
+            }).toList() ??
+            [])
+        .cast<T>();
+  }
+
+  DashboardItemFormat? getEnumForFormat(String? value) {
+    switch (value) {
+      case "percent":
+        return DashboardItemFormat.percentage;
+      case "amount":
+        return DashboardItemFormat.amount;
+      default:
+        return null;
+    }
   }
 
   T? getFirstValue<T>(List<ConfigResponseDataValue>? configValues) {
@@ -196,13 +397,14 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
   }
 
   List<String> getValueListString(List<ConfigResponseDataValue>? configValues) {
-    return (configValues?.map((e) => e.value).toList() ?? []).cast<String>();
+    return (configValues?.map((e) => e.value?.trim()).toList() ?? [])
+        .cast<String>();
   }
 
   List<ConfigurationsDataCommonEntity> getValueList(
       List<ConfigResponseDataValue>? configValues) {
     return (configValues
-            ?.map((e) => ConfigurationsDataCommonEntity(e.value ?? ""))
+            ?.map((e) => ConfigurationsDataCommonEntity(e.value?.trim() ?? ""))
             .toList() ??
         []);
   }
@@ -211,9 +413,10 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
       List<ConfigResponseDataValue>? configValues) {
     return configValues?.map((e1) {
           return NestedConfigDropdown(
-              value: e1.value ?? "",
+              value: e1.value?.trim() ?? "",
               children: (e1.children
-                  ?.map((e2) => NestedConfigDropdown(value: e2.value ?? ""))
+                  ?.map((e2) =>
+                      NestedConfigDropdown(value: e2.value?.trim() ?? ""))
                   .toList()));
         }).toList() ??
         [];

@@ -164,9 +164,10 @@ class CollectPaymentBloc
                 ?.vehicleReleaseCharges ??
             0;
       case kInstallmentAmount:
-        return paymentEntity
+        return (paymentEntity
                 ?.recordPtpEntity?.allocatedAccountEntity?.currentDemand ??
-            0;
+            0)+(CommonUtils.convertAmount(
+            paymentEntity?.recordPtpEntity?.allocatedAccountEntity?.amount ?? "0"));
       case kAIC:
         return paymentEntity?.recordPtpEntity?.allocatedAccountEntity?.aic ?? 0;
       case kCashHandlingCharges:
@@ -291,9 +292,11 @@ class CollectPaymentBloc
       paymentEntity.transactionList = [
         TransactionType(
             name: kInstallmentAmount,
-            value: paymentEntity
-                    .recordPtpEntity.allocatedAccountEntity?.currentDemand ??
-                0),
+            value:
+                (paymentEntity
+                    ?.recordPtpEntity?.allocatedAccountEntity?.currentDemand ??
+                    0)+(CommonUtils.convertAmount(
+                    paymentEntity?.recordPtpEntity?.allocatedAccountEntity?.amount ?? "0"))),
       ];
     } else {
       paymentEntity.transactionList = [
@@ -449,12 +452,14 @@ class CollectPaymentBloc
         }
 
         if (paymentEntity.transactionList![i].name == kTravelDebt &&
-            paymentEntity.transactionList![i].value > 500) {
+            paymentEntity.transactionList![i].value >
+                MasterConfig.dataConfig.kTravelDebtExceedLimit) {
           isDataValid = false;
           paymentEntity.transactionList![i].transactionErrorMessage =
-              kTravelDebtErrorMessage;
+              kTravelDebtErrorMessage();
         } else if (paymentEntity.transactionList![i].name == kTravelDebt &&
-            paymentEntity.transactionList![i].value <= 500) {
+            paymentEntity.transactionList![i].value <=
+                MasterConfig.dataConfig.kTravelDebtExceedLimit) {
           paymentEntity.transactionList![i].transactionErrorMessage = "";
         }
       }

@@ -161,6 +161,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             totalOverdue: account.totalOverdue,
             aic: account.aic,
             legalCharges: account.legalCharges,
+            cashHandlingCharges: account.cashHandlingCharges,
             vehicleReleaseCharges: account.vehicleReleaseCharges,
             chequeReturnCharges: account.chequeReturnCharges,
             totalOutstanding: account.totalOutstanding,

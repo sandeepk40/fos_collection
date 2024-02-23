@@ -27,6 +27,7 @@ void main() {
   late MockResendReceiptApi mockResendReceiptApi;
   String hpaNo = "1234";
   String customerEmail = "test@testmail.com";
+  String clusterId = "adf12435";
   PaymentHistoryItemEntity itemEntity = PaymentHistoryItemEntity(
       mobileNo: "9845634567",
       paymentMode: "Cash",
@@ -68,11 +69,17 @@ void main() {
           .thenAnswer((_) => Future.value(true));
       when(() => mockResendReceiptApi.resendReceipt(
           requestValues: ResendReceiptRequestMapper.toJson(
-              itemEntity, hpaNo, customerEmail))).thenAnswer(
+              itemEntity, hpaNo, customerEmail, clusterId))).thenAnswer(
           (_) => Future.value(ResendReceiptResponseModel(status: "success")));
+      when(() => mockResendReceiptApi.resendReceipt(
+          requestValues: ResendReceiptRequestMapper.toJson(
+              itemEntity, hpaNo, customerEmail, clusterId))).thenAnswer(
+          (_) => Future.value(ResendReceiptResponseModel(status: "success")));
+
       final result = await resendReceiptRepositoryImpl.resendReceipt(
           hpaNumber: hpaNo,
           paymentItemEntity: itemEntity,
+          clusterId: clusterId,
           receiptEmail: customerEmail);
       expect(result.status, Status.Success);
     });
@@ -83,11 +90,12 @@ void main() {
           .thenAnswer((_) => Future.value(true));
       when(() => mockResendReceiptApi.resendReceipt(
           requestValues: ResendReceiptRequestMapper.toJson(
-              itemEntity, hpaNo, customerEmail))).thenAnswer((_) =>
+              itemEntity, hpaNo, customerEmail, clusterId))).thenAnswer((_) =>
           Future.value(ResendReceiptResponseModel(
               errorResponse: ErrorResponse("", []), status: "failure")));
       final result = await resendReceiptRepositoryImpl.resendReceipt(
           hpaNumber: hpaNo,
+          clusterId: clusterId,
           paymentItemEntity: itemEntity,
           receiptEmail: customerEmail);
       expect(result.status, Status.Failure);

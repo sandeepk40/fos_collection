@@ -477,4 +477,10 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
 
   @override
   String get addAddress => 'Add Address';
+  String get pleaseComeOnlineMsg => 'Please come online to perform deposition.';
+
+  @override
+  String dailyCashLimitErrorMessage(String kDailyCashCollectionLimit) {
+    return 'Installment amount exceeds daily cash collection limit of ₹. $kDailyCashCollectionLimit. Please use any other payment mode other than cash.';
+  }
 }

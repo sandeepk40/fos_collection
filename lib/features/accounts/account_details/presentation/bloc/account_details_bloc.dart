@@ -283,9 +283,12 @@ class AccountDetailsBloc
   FutureOr<void> _resendReceipt(
       ResendReceiptEvent event, Emitter<AccountDetailsDataState> emit) async {
     emit(state.copyWith(status: AccountDetailStatus.resendReceiptLoading));
+    AllocatedAccountEntity? allocatedAccountEntity = allocatedAccountsRepository
+        .fetchAccountForSelectedHPA(hpaNumber);
     final Result<dynamic> result = await resendReceiptRepository.resendReceipt(
         hpaNumber: hpaNumber,
-        receiptEmail: customerEmail,
+        receiptEmail: allocatedAccountEntity?.customerEmail,
+        clusterId: allocatedAccountEntity?.clusterId,
         paymentItemEntity: event.paymentHistoryItemEntity);
     if (result is Success<dynamic> && result.data == true) {
       emit(state.copyWith(

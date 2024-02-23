@@ -7,7 +7,7 @@ abstract class CollectPaymentEvent extends Equatable {
 
 class CollectPaymentFieldChangeEvent extends CollectPaymentEvent {
   final List<DenominationEntity>? denominationList;
-  final List<TransactionType>? transactionList;
+  final List<TransactionTypeData>? transactionList;
   final CollectPaymentEnum? selectField;
   final String? selectedFieldValue;
   final int? selectedContactNumberIndex;
@@ -32,10 +32,10 @@ class CollectPaymentFieldChangeEvent extends CollectPaymentEvent {
 class TransactionListEvent extends CollectPaymentEvent {
   bool isAdd;
   bool isDelete;
-  String value;
+  TransactionTypeData? value;
 
   TransactionListEvent(
-      {this.isAdd = false, this.isDelete = false, this.value = ""});
+      {this.isAdd = false, this.isDelete = false, this.value});
 
   @override
   List<Object?> get props => [isAdd, isDelete, value];

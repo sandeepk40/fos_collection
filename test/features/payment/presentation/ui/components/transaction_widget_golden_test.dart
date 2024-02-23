@@ -9,12 +9,12 @@ import "../../../../common/testable_widget_wrapper.dart";
 
 void main() {
   var builder;
-  List<TransactionType>? transactionList = [
-    TransactionType(name: kInstallmentAmount, value: 0)
+  List<TransactionTypeData>? transactionList = [
+    TransactionTypeData(name: kInstallmentAmount, value: 0, code: 1)
   ];
-  List<TransactionType>? multiTransactionList = [
-    TransactionType(name: kInstallmentAmount, value: 0),
-    TransactionType(name: kInstallmentAmount, value: 0)
+  List<TransactionTypeData>? multiTransactionList = [
+    TransactionTypeData(name: kInstallmentAmount, value: 0, code: 1),
+    TransactionTypeData(name: kInstallmentAmount, value: 0, code: 1)
   ];
   setUp(
     () => {builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 0.5)},

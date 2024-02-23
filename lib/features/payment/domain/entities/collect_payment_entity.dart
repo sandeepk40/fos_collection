@@ -8,7 +8,7 @@ import "transaction_type_entity.dart";
 import "denomination_entity.dart";
 
 class CollectionPaymentEntity extends Equatable {
-  List<TransactionType>? transactionList = [];
+  List<TransactionTypeData>? transactionList = [];
   List<DenominationEntity>? denominationList = [];
   int? totalNoteAndCoins = 0;
   double? totalReceivedAmount = 0;

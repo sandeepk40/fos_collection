@@ -314,17 +314,20 @@ class PISDetailsScreen extends StatelessWidget {
                               receiptDataEntity: state
                                   .pisDetailsEntity?.receiptDataEntity?[index],
                               tagType: TagType.status,
-                              isTag: state.pisDetailsEntity?.status
-                                      ?.toLowerCase() !=
-                                  kCreated.toLowerCase(),
+                              isTag: (state.pisDetailsEntity?.status
+                                          ?.toLowerCase() ==
+                                      kPending.toLowerCase()) ||
+                                  (state.pisDetailsEntity?.status
+                                          ?.toLowerCase() ==
+                                      kCompleted.toLowerCase()),
                               tagColor: state.pisDetailsEntity
                                           ?.receiptDataEntity?[index].status
                                           ?.toLowerCase() ==
                                       kPending.toLowerCase()
                                   ? context.getColor(
                                       AppColor.primary_red_background1)
-                                  : context
-                                      .getColor(AppColor.secondary_light_green1),
+                                  : context.getColor(
+                                      AppColor.secondary_light_green1),
                             );
                           },
                           separatorBuilder: (context, int index) {

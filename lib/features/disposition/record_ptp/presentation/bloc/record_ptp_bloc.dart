@@ -30,6 +30,7 @@ import "../../../../common/account/domain/entities/allocated_account_entity.dart
 import "../../../../common/account/domain/entities/contact_address_entity.dart";
 import "../../../../common/account/domain/repositories/allocated_accounts_repository.dart";
 import "../../../../common/master_config.dart";
+import "../../../../common/user_location/data/local/user_location_db_data_source.dart";
 import "../../../../data_sync/inbound/data/datasource/config_api.dart";
 import "../../../../data_sync/inbound/data/repository_impl/config_master_data_repository_impl.dart";
 import "../../../../data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
@@ -97,6 +98,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   int counter = 0;
   late SystemStatusManager systemStatusManager;
   late ConfigMasterDataRepository configMasterDataRepository;
+  late UserLocationDbDataSourceImpl userLocationDbDataSourceImpl;
 
   RecordPtpBloc(
       {RecordPtpRepositoryManager? recordPtpMomRepository,
@@ -106,6 +108,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       UnDepositedPaymentsRepository? unDepositedPaymentsRepository,
       SystemStatusManager? systemStatusManager,
       Storage? storage,
+      UserLocationDbDataSourceImpl? userLocationDbDataSourceImpl,
       ConfigMasterDataRepository? configMasterDataRepository})
       : super(RecordPtpDataState()) {
     this.allocatedAccountsRepository = allocatedAccountsRepository ??
@@ -135,6 +138,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             unDepositedPaymentsApi:
                 UnDepositedPaymentsApi(CollectionNetworkClient().dio));
     this.storage = storage ?? Storage.localManager;
+    this.userLocationDbDataSourceImpl =
+        userLocationDbDataSourceImpl ?? UserLocationDbDataSourceImpl();
 
     this.systemStatusManager = systemStatusManager ??
         SystemStatusManagerImpl(
@@ -643,6 +648,10 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   FutureOr<void> _submitButtonClicked(
       RecordPtpFieldSubmitEvent event, Emitter<RecordPtpDataState> emit) async {
     emit(state.copyWith(showLoader: true));
+    userLocationDbDataSourceImpl.storeUserLocationData(
+        latitude: recordPtpMomEntity.latitude ?? 0,
+        longitude: recordPtpMomEntity.longitude ?? 0,
+        currentDate: DateTime.now());
     final Result<RecordPtpResponseModel> result = await recordPtpMomRepository
         .recordPtpMom(recordPtpEntity: recordPtpMomEntity);
     if (result is Success<RecordPtpResponseModel>) {

@@ -15,10 +15,12 @@ import "../../../../core/constants/app_strings.dart";
 import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../../network/network_service.dart";
+import "../../../common/account/domain/entities/contact_address_entity.dart";
 import "../../../common/master_config.dart";
 import "../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../common/user/domain/repository/user_info_repository.dart";
+import "../../../common/user_location/data/local/user_location_db_data_source.dart";
 import "../../../disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "../../../disposition/record_ptp/data/model/record_ptp_response_model.dart";
 import "../../../disposition/record_ptp/data/repository_impl/record_ptp_repository_manager_impl.dart";
@@ -33,6 +35,7 @@ import "../../domain/entities/collect_payment_enum.dart";
 import "../../domain/entities/denomination_entity.dart";
 import "../../domain/entities/transaction_type_entity.dart";
 import "../../domain/repositories/payment_repository_manager.dart";
+import "package:collection/collection.dart";
 
 part "collect_payment_event.dart";
 
@@ -46,11 +49,13 @@ class CollectPaymentBloc
   bool isValidIfsc = false;
   late SystemStatusManager systemStatusManager;
   late UserInfoRepository userInfoRepository;
+  late UserLocationDbDataSourceImpl userLocationDbDataSourceImpl;
 
   CollectPaymentBloc(
       {RecordPtpRepositoryManager? recordPtpMomRepository,
       PaymentRepositoryManager? paymentRepository,
       UserInfoRepository? userInfoRepo,
+      UserLocationDbDataSourceImpl? userLocationDbDataSourceImpl,
       SystemStatusManager? systemStatusManager})
       : super(CollectPaymentDataState()) {
     on<InitialCollectPaymentEvent>(_initialSetup);
@@ -100,6 +105,8 @@ class CollectPaymentBloc
         UserInfoRepositoryImpl(
             userAccountDatabaseConnector: UserAccountDatabaseConnectorImpl(
                 buildNumber: databaseSchemaVersion));
+    this.userLocationDbDataSourceImpl =
+        userLocationDbDataSourceImpl ?? UserLocationDbDataSourceImpl();
   }
 
   FutureOr<void> _onCheckAllDeniedRestriction(SubmitCollectPaymentEvent event,
@@ -160,9 +167,11 @@ class CollectPaymentBloc
             0;
       case kInstallmentAmount:
         return (paymentEntity
-                ?.recordPtpEntity?.allocatedAccountEntity?.currentDemand ??
-            0)+(CommonUtils.convertAmount(
-            paymentEntity?.recordPtpEntity?.allocatedAccountEntity?.amount ?? "0"));
+                    ?.recordPtpEntity?.allocatedAccountEntity?.currentDemand ??
+                0) +
+            (CommonUtils.convertAmount(paymentEntity
+                    ?.recordPtpEntity?.allocatedAccountEntity?.amount ??
+                "0"));
       case kAIC:
         return paymentEntity?.recordPtpEntity?.allocatedAccountEntity?.aic ?? 0;
       case kCashHandlingCharges:
@@ -194,6 +203,17 @@ class CollectPaymentBloc
     final UserInfoEntity userInfoEntity =
         await userInfoRepository.getUserInfo();
     paymentEntity.branchId = userInfoEntity.branchCode;
+    if (paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType ==
+        kAutofin) {
+      paymentEntity.depositorName = userInfoEntity.name;
+      paymentEntity.depositorMobileNumber = userInfoEntity.mobileNo;
+      AddressEntity? addressEntity = paymentEntity
+          .recordPtpEntity.addressEntities
+          .firstWhereOrNull((element) =>
+              (element.primaryBorrowerAddressType == kPermanentAddress));
+      paymentEntity.customerState = addressEntity?.state;
+    }
+
     if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
         .contains(kDynamicQR)) {
       if (event.callRecordMomApi) {
@@ -231,6 +251,14 @@ class CollectPaymentBloc
 
   FutureOr<void> callSubmitApi(Emitter<CollectPaymentDataState> emit) async {
     emit(state.copyWith(key: UniqueKey(), showLoader: true, showMessage: ""));
+    CommonUtils.getCurrentPosition().then((position) {
+      if (position != null) {
+        userLocationDbDataSourceImpl.storeUserLocationData(
+            latitude: position.latitude,
+            longitude: position.longitude,
+            currentDate: DateTime.now());
+      }
+    });
     final Result result =
         await paymentRepository.submitCollectPayment(paymentEntity);
     if (result is Success<CollectPaymentResponseModel>) {
@@ -279,11 +307,12 @@ class CollectPaymentBloc
       paymentEntity.transactionList = [
         TransactionType(
             name: kInstallmentAmount,
-            value:
-                (paymentEntity
-                    ?.recordPtpEntity?.allocatedAccountEntity?.currentDemand ??
-                    0)+(CommonUtils.convertAmount(
-                    paymentEntity?.recordPtpEntity?.allocatedAccountEntity?.amount ?? "0"))),
+            value: (paymentEntity?.recordPtpEntity?.allocatedAccountEntity
+                        ?.currentDemand ??
+                    0) +
+                (CommonUtils.convertAmount(paymentEntity
+                        ?.recordPtpEntity?.allocatedAccountEntity?.amount ??
+                    "0"))),
       ];
     } else {
       paymentEntity.transactionList = [

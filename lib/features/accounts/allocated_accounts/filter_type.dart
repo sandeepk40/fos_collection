@@ -1,11 +1,7 @@
-import "../../../core/constants/app_strings.dart";
+import "filter_enum.dart";
 
-enum FilterType {
-  brokenPTP(kBrokenPTP),
-  is30Plus6MOBContracts(k30PlusMonthOnBook),
-  ffContracts(kForwardFlow);
-
-  const FilterType(this.name);
-
-  final String name;
+class FilterType{
+  FilterType({required this.filterEnum,this.isFilter});
+  FilterEnum? filterEnum;
+  bool? isFilter;
 }

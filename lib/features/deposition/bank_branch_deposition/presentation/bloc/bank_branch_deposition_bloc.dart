@@ -19,13 +19,15 @@ import "../../../../common/user/domain/repository/user_info_repository.dart";
 import "../../../../disposition/record_ptp/data/datasource/remote/undeposited_payments_api.dart";
 import "../../../../disposition/record_ptp/data/repository_impl/undeposited_payments_repository_impl.dart";
 import "../../../../disposition/record_ptp/domain/repositories/undeposited_payments_repository.dart";
-import "../../data/datasource/remote/mmfsl_branch_list_api.dart";
-import "../../data/datasource/remote/submit_bank_branch_deposition_api.dart";
-import "../../data/datasource/remote/user_bank_list_api.dart";
 import "../../data/model/bank_branch_deposition_response_model.dart";
 import "../../data/repository_imp/bank_branch_deposition_repository_impl.dart";
 import "../../data/repository_imp/mmfsl_branch_list_repository_impl.dart";
 import "../../data/repository_imp/user_bank_list_repository_impl.dart";
+import "../../domain/entities/bank_branch_ack_pis_entity.dart";
+import "../../data/datasource/remote/mmfsl_branch_list_api.dart";
+import "../../data/datasource/remote/submit_bank_branch_deposition_api.dart";
+import "../../data/datasource/remote/user_bank_list_api.dart";
+
 import "../../domain/entities/bank_branch_deposition_entity.dart";
 import "../../domain/entities/mapped_bank_detail_entity.dart";
 import "../../domain/entities/mmfsl_branch_detail_entity.dart";
@@ -118,6 +120,9 @@ class BankBranchDepositionBloc
     on<ClearBankBranchAndCodeEvent>(_clearBankBranchAndCode);
     on<SelectBankAccountEvent>(_selectBankAccount);
     on<GetLocationDetailsEvent>(_getLocationDetails);
+    on<AddBankBranchAckPisWidgetEvent>(_addBankBranchAckPisWidget);
+    on<DeleteBankBranchAckPisWidgetEvent>(_deleteBankBranchAckPisWidget);
+    on<DeleteServerImageEvent>(_deleteServerImage);
   }
   FutureOr<void> _onCheckAllDeniedRestriction(
       SubmitBankBranchDepositionEvent event,
@@ -142,13 +147,17 @@ class BankBranchDepositionBloc
     if (event.placeOfDepositType == PlaceOfDepositType.bank) {
       bankBranchDepositionEntity.bankBranch = null;
       bankBranchDepositionEntity.bankBranchCode = null;
+      bankBranchDepositionEntity.listBankBranchAckPisEntity = [
+        BankBranchAckPisEntity()
+      ];
       if (bankBranchDepositionEntity.listBankDetails == null ||
           (bankBranchDepositionEntity.listBankDetails?.isEmpty ?? false)) {
         add(GetBankListMappedToUserEvent());
       }
     } else if (event.placeOfDepositType == PlaceOfDepositType.mmfslBranch) {
-      bankBranchDepositionEntity.selectedBankDetail = null;
-      bankBranchDepositionEntity.selectedAcknowledgmentSlipImage = null;
+      bankBranchDepositionEntity.listBankBranchAckPisEntity = [];
+      // bankBranchDepositionEntity.selectedBankDetail = null;
+      // bankBranchDepositionEntity.selectedAcknowledgmentSlipImage = null;
       if (bankBranchDepositionEntity.listMMFSLBranchDetailEntity == null ||
           (bankBranchDepositionEntity.listMMFSLBranchDetailEntity?.isEmpty ??
               false)) {
@@ -165,16 +174,13 @@ class BankBranchDepositionBloc
 
   FutureOr<void> _selectBankAccount(
       SelectBankAccountEvent event, Emitter<BankBranchDepositionState> emit) {
-    if (bankBranchDepositionEntity.listBankDetails?.isNotEmpty == true) {
-      int index = bankBranchDepositionEntity.listBankDetails
-              ?.indexWhere((e) => e.branchName == event.selectedBranchName) ??
-          0;
-      bankBranchDepositionEntity.selectedBankDetail =
-          bankBranchDepositionEntity.listBankDetails![index];
+    if (event.selectedMappedBankDetailEntity != null) {
+      bankBranchDepositionEntity.listBankBranchAckPisEntity[event.index]
+              .selectedMappedBankDetailEntity =
+          event.selectedMappedBankDetailEntity;
       emit(state.copyWith(
         key: UniqueKey(),
         isSubmitEnable: _validateData(),
-        depositionState: BankBranchDepositionStateStatus.loaded,
         bankBranchDepositionEntity: bankBranchDepositionEntity,
       ));
     }
@@ -203,9 +209,10 @@ class BankBranchDepositionBloc
 
   FutureOr<void> _selectAcknowledgmentSlip(SelectAcknowledgmentSlipEvent event,
       Emitter<BankBranchDepositionState> emit) {
-    bankBranchDepositionEntity.selectedAcknowledgmentSlipImage =
-        event.selectedAcknowledgmentSlipImage;
-
+    bankBranchDepositionEntity.listBankBranchAckPisEntity[event.index]
+        .selectedAckSlipImage = event.selectedAcknowledgmentSlipImage;
+    bankBranchDepositionEntity.listBankBranchAckPisEntity[event.index]
+        .acknowledgementSlipName = event.acknowledgementSlipName;
     emit(state.copyWith(
         key: UniqueKey(),
         isSubmitEnable: _validateData(),
@@ -220,11 +227,7 @@ class BankBranchDepositionBloc
         bankBranchDepositionEntity.paymentMode == kCheque.toUpperCase()) {
       bankBranchDepositionEntity.placeOfDepositType =
           PlaceOfDepositType.mmfslBranch;
-    } else {
-      // add(GetBankListMappedToUserEvent());
     }
-
-    // add(GetMMFSLBranchesEvent());
 
     final UserInfoEntity userInfoEntity =
         await userInfoRepository.getUserInfo();
@@ -282,9 +285,16 @@ class BankBranchDepositionBloc
 
     if (bankBranchDepositionEntity.placeOfDepositType ==
         PlaceOfDepositType.bank) {
-      if (bankBranchDepositionEntity.selectedBankDetail == null ||
-          bankBranchDepositionEntity.selectedAcknowledgmentSlipImage == null) {
+      if (bankBranchDepositionEntity.listBankBranchAckPisEntity.isEmpty) {
         return false;
+      }
+      for (var element
+          in bankBranchDepositionEntity.listBankBranchAckPisEntity) {
+        if ((element.selectedAckSlipImage == null &&
+                element.acknowledgementSlip == null) ||
+            element.selectedMappedBankDetailEntity == null) {
+          return false;
+        }
       }
     }
 
@@ -387,6 +397,42 @@ class BankBranchDepositionBloc
       key: UniqueKey(),
       isSubmitEnable: _validateData(),
       depositionState: BankBranchDepositionStateStatus.loaded,
+      bankBranchDepositionEntity: bankBranchDepositionEntity,
+    ));
+  }
+
+  FutureOr<void> _addBankBranchAckPisWidget(
+      AddBankBranchAckPisWidgetEvent event,
+      Emitter<BankBranchDepositionState> emit) {
+    bankBranchDepositionEntity.listBankBranchAckPisEntity
+        .add(BankBranchAckPisEntity());
+    emit(state.copyWith(
+      key: UniqueKey(),
+      isSubmitEnable: _validateData(),
+      bankBranchDepositionEntity: bankBranchDepositionEntity,
+    ));
+  }
+
+  FutureOr<void> _deleteBankBranchAckPisWidget(
+      DeleteBankBranchAckPisWidgetEvent event,
+      Emitter<BankBranchDepositionState> emit) {
+    bankBranchDepositionEntity.listBankBranchAckPisEntity.removeAt(event.index);
+    emit(state.copyWith(
+      key: UniqueKey(),
+      isSubmitEnable: _validateData(),
+      bankBranchDepositionEntity: bankBranchDepositionEntity,
+    ));
+  }
+
+  FutureOr<void> _deleteServerImage(
+      DeleteServerImageEvent event, Emitter<BankBranchDepositionState> emit) {
+    bankBranchDepositionEntity
+        .listBankBranchAckPisEntity[event.index].acknowledgementSlip = null;
+    bankBranchDepositionEntity
+        .listBankBranchAckPisEntity[event.index].acknowledgementSlipName = null;
+    emit(state.copyWith(
+      key: UniqueKey(),
+      isSubmitEnable: _validateData(),
       bankBranchDepositionEntity: bankBranchDepositionEntity,
     ));
   }

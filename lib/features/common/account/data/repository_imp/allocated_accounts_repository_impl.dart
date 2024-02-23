@@ -82,6 +82,18 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
           ?.filterSortAttributes?[kMapKeySortBy.toLowerCase()];
       var valueRiskRating = accountListingReqModel
           ?.filterSortAttributes?[kMapKeyRiskRating.toLowerCase()];
+      var isStage3contractValue = accountListingReqModel
+          ?.additionalFilterAttributes?[kIsStage3contract];
+      var isAgeing1FFValue = accountListingReqModel
+          ?.additionalFilterAttributes?[kIsAgeing1FF];
+      var isAgeing2FFValue = accountListingReqModel
+          ?.additionalFilterAttributes?[kIsAgeing2FF];
+      var isAgeing3FFValue = accountListingReqModel
+          ?.additionalFilterAttributes?[kIsAgeing3FF];
+      var isAgeing412FFValue = accountListingReqModel
+          ?.additionalFilterAttributes?[kIsAgeing412FF];
+      var isLastCurrentMonthUnpaidValue = accountListingReqModel
+          ?.additionalFilterAttributes?[kIsLastCurrentMonthUnpaid];
       String? sortOrder = AllocatedAccountsConstants.sortOrderMap[valueSortBy];
       AllocatedAccountRespModel response =
           await _allocatedAccountApi.fetchAllocatedAccounts(
@@ -97,6 +109,12 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
               sortBy: valueSortBy,
               searchText: accountListingReqModel?.searchText,
               globalSearch: accountListingReqModel?.globalSearch,
+              isStage3contract: isStage3contractValue,
+              isAgeing1FF: isAgeing1FFValue,
+              isAgeing2FF: isAgeing2FFValue,
+              isAgeing3FF: isAgeing3FFValue,
+              isAgeing412FF: isAgeing412FFValue,
+              isLastCurrentMonthUnpaid: isLastCurrentMonthUnpaidValue,
               sortOrder: sortOrder);
 
       switch (checkResponseStatus(response.status)) {
@@ -121,6 +139,17 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
     List<AllocatedAccountEntity> accountListEntity =
         mapAccountListingOfflineEntity(accountListing: account);
     return accountListEntity.isNotEmpty ? accountListEntity.first : null;
+  }
+
+  bool checkCalendarDateSame(String? calendarDate, DateTime? date) {
+    return (calendarDate != null && calendarDate.isNotEmpty)
+        ? date != null
+            ? date.toLocal() ==
+                    DateTimeHelper.getCalendarDateFromString(calendarDate)
+                ? true
+                : false
+            : false
+        : false;
   }
 
   List<AllocatedAccountEntity> mapAccountListingOfflineEntity(
@@ -176,35 +205,12 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             superVisorVisitStatus: account.superVisorVisitStatus,
             loanAccountBranchCode: account.loanAccountBranchCode,
             allocatedUser: true,
-            isFollowup: (calendarDate != null && calendarDate.isNotEmpty)
-                ? account.followupDate != null
-                    ? account.followupDate?.toLocal() ==
-                            DateTimeHelper.getCalendarDateFromString(
-                                calendarDate)
-                        ? true
-                        : false
-                    : false
-                : false,
+            isFollowup:
+                checkCalendarDateSame(calendarDate, account.followupDate),
             ptpDate: account.ptpDate,
             followupDate: account.followupDate,
-            isCycleDue: (calendarDate != null && calendarDate.isNotEmpty)
-                ? account.dDate != null
-                    ? account.dDate?.toLocal() ==
-                            DateTimeHelper.getCalendarDateFromString(
-                                calendarDate)
-                        ? true
-                        : false
-                    : false
-                : false,
-            isPTP: (calendarDate != null && calendarDate.isNotEmpty)
-                ? account.ptpDate != null
-                    ? account.ptpDate?.toLocal() ==
-                            DateTimeHelper.getCalendarDateFromString(
-                                calendarDate)
-                        ? true
-                        : false
-                    : false
-                : false,
+            isCycleDue: checkCalendarDateSame(calendarDate, account.dDate),
+            isPTP: checkCalendarDateSame(calendarDate, account.ptpDate),
             contactNumberList: account.contactNumberDBList
                 .map(
                   (e) => ContactNumberEntity(

@@ -3,10 +3,11 @@ import "package:network/networkmanager/dio_network_manager.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "package:network/repository/models/result.dart";
-import "../../domain/entities/mmfsl_branch_detail_entity.dart";
-import "../../domain/repositories/mffsl_branch_list_repository.dart";
+
 import "../datasource/remote/mmfsl_branch_list_api.dart";
 import "../model/mmfsl_branch_response_model.dart";
+import "../../domain/entities/mmfsl_branch_detail_entity.dart";
+import "../../domain/repositories/mffsl_branch_list_repository.dart";
 
 class MMFSLBranchListRepositoryImpl extends MMFSLBranchListRepository {
   final NetworkConnectivityInfo networkInfo;

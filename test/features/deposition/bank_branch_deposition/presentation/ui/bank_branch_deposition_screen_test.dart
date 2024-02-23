@@ -2,19 +2,17 @@ import "package:database/user/user_account_database_connector.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/constants/deposition_widget_keys.dart";
-import "package:fos_collection/core/constants/deposition_widget_keys.dart";
-import "package:fos_collection/features/common/user/data/datasource/remote/user_info_api.dart";
 import "package:fos_collection/features/common/user/data/repository_impl/user_info_repository_impl.dart";
-import "package:fos_collection/features/deposition/bank_branch_deposition/data/repository_imp/bank_branch_deposition_repository_impl.dart";
-import "package:fos_collection/features/deposition/bank_branch_deposition/data/repository_imp/mmfsl_branch_list_repository_impl.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/data/repository_imp/user_bank_list_repository_impl.dart";
+import "package:fos_collection/features/deposition/bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/bloc/bank_branch_deposition_bloc.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/ui/bank_branch_deposition_screen.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/ui/components/place_of_deposit_widget.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/ui/components/searchable_drop_down_widget.dart";
+import "package:fos_collection/features/deposition/bank_branch_deposition/data/repository_imp/bank_branch_deposition_repository_impl.dart";
+import "package:fos_collection/features/deposition/bank_branch_deposition/data/repository_imp/mmfsl_branch_list_repository_impl.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/undeposited_payments_repository_impl.dart";
 
 import "package:mocktail/mocktail.dart";
@@ -157,7 +155,11 @@ void main() {
 
     expect(
         bankBranchDepositionBloc
-            .bankBranchDepositionEntity.selectedBankDetail?.branchName,
+            .bankBranchDepositionEntity
+            .listBankBranchAckPisEntity
+            .first
+            .selectedMappedBankDetailEntity
+            ?.branchName,
         "SBI-AMRAVATI-CURR. 01000005997");
 
     /* // TODO: Image Capture Add Button Click
@@ -265,7 +267,8 @@ void main() {
     // Tap on Submit button
     await tester.tap(submitButton, warnIfMissed: false);
     await tester.pumpAndSettle();
-    expect(find.byKey(BankBranchDepositionWidgetKeys.dialogKey), findsOneWidget);
+    expect(
+        find.byKey(BankBranchDepositionWidgetKeys.dialogKey), findsOneWidget);
 
     // Check ok button from dailog
     final okButton = find.text("Ok");
@@ -328,8 +331,7 @@ void main() {
     await tester.tap(submitButton, warnIfMissed: false);
     await tester.pumpAndSettle();
 
-    expect(find.byKey(BankBranchDepositionWidgetKeys.snackBar),
-        findsOneWidget);
+    expect(find.byKey(BankBranchDepositionWidgetKeys.snackBar), findsOneWidget);
   });
 
   testWidgets(

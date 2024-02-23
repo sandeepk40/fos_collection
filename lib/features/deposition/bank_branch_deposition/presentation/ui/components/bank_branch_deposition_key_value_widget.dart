@@ -1,6 +1,5 @@
 import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_colors.dart";
-import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 
 class BankBranchDepositionKeyValueWidget extends StatelessWidget {

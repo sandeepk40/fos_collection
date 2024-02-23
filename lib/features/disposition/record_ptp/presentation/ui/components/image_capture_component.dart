@@ -32,6 +32,8 @@ class ImageCaptureWidget extends StatelessWidget {
   final bool isFileUpload;
   final bool isMultipleImageRequired;
   final ImagePicker _picker = ImagePicker();
+  final Widget? leadingTitleWidget;
+  final EdgeInsets? contentPaddingTitleWidget;
 
   ImageCaptureWidget(
       {Key? key,
@@ -44,7 +46,9 @@ class ImageCaptureWidget extends StatelessWidget {
       this.isImageMandatory = false,
       this.isFileUpload = false,
       this.isCameraOnly = false,
-      this.isMultipleImageRequired = true})
+      this.isMultipleImageRequired = true,
+      this.leadingTitleWidget,
+      this.contentPaddingTitleWidget})
       : super(key: key);
 
   void _setImageFileListFromFile(XFile? value) {
@@ -87,7 +91,9 @@ class ImageCaptureWidget extends StatelessWidget {
                 _showBottomSheet, (index) {
                 //imageList.removeAt(index);
                 onImageDeleted(_removeImage(index));
-              })
+              },
+                leadingTitleWidget: leadingTitleWidget,
+                contentPaddingTitleWidget: contentPaddingTitleWidget)
             : DottedBorder(
                 dashPattern: [6, 6],
                 color: AppColors.primaryBackgroundGrey,
@@ -111,7 +117,11 @@ class ImageCaptureWidget extends StatelessWidget {
   }
 
   Future<String?> _showBottomSheet(BuildContext context) async {
-    List<String> options = [context.dispositionAndDepositionLocalization.cameraText, context.dispositionAndDepositionLocalization.galleryText, context.dispositionAndDepositionLocalization.pdfText];
+    List<String> options = [
+      context.dispositionAndDepositionLocalization.cameraText,
+      context.dispositionAndDepositionLocalization.galleryText,
+      context.dispositionAndDepositionLocalization.pdfText
+    ];
     String? result = await showModalBottomSheet(
         context: context,
         isScrollControlled: true,
@@ -129,10 +139,13 @@ class ImageCaptureWidget extends StatelessWidget {
                   child: FcCaptureOptionsWidget(
                       listOptions: options,
                       onOptionSelection: (option) {
-                        if (option.contains(context.dispositionAndDepositionLocalization.pdfText)) {
+                        if (option.contains(context
+                            .dispositionAndDepositionLocalization.pdfText)) {
                           _onPdfCapturePressed();
                         } else {
-                          imageSource = option.contains(context.dispositionAndDepositionLocalization.cameraText)
+                          imageSource = option.contains(context
+                                  .dispositionAndDepositionLocalization
+                                  .cameraText)
                               ? ImageSource.camera
                               : ImageSource.gallery;
                           _onImageButtonPressed(context, imageSource);
@@ -188,13 +201,17 @@ class ImageGalleryWidget extends StatelessWidget {
   final Function(BuildContext, ImageSource? imageSource)? onImageButtonPressed;
   final Function(BuildContext) onCaptureImageCLicked;
   final Function(int index) onImageDeleted;
+  final Widget? leadingTitleWidget;
+  final EdgeInsets? contentPaddingTitleWidget;
 
   ImageGalleryWidget(this.imageList, this.title, this.subTitle,
       this.onCaptureImageCLicked, this.onImageDeleted,
       {super.key,
       this.isCameraOnly,
       this.onImageButtonPressed,
-      this.isMultipleImageRequired = true});
+      this.isMultipleImageRequired = true,
+      this.leadingTitleWidget,
+      this.contentPaddingTitleWidget});
 
   @override
   Widget build(BuildContext context) {
@@ -210,18 +227,25 @@ class ImageGalleryWidget extends StatelessWidget {
                 child: Column(
                   children: [
                     ListTile(
-                      title: Text(
-                        title,
-                        style: AppFonts.georamaRegular14,
-                      ),
+                      title: leadingTitleWidget != null
+                          ? leadingTitleWidget
+                          : Text(
+                              title,
+                              style: AppFonts.georamaRegular14,
+                            ),
                       trailing: kebabMenuButton(
                           key: GlobalKey(),
-                          popList: [context.dispositionAndDepositionLocalization.deleteText],
+                          popList: [
+                            context
+                                .dispositionAndDepositionLocalization.deleteText
+                          ],
                           onItemSelected: (value) {
                             if (imageList.isNotEmpty) {
                               onImageDeleted(0);
                             }
                           }),
+                      contentPadding: contentPaddingTitleWidget ??
+                          EdgeInsets.symmetric(horizontal: Constants.kSize16),
                     ),
                     Container(
                       width: double.infinity,
@@ -278,7 +302,10 @@ class ImageGalleryWidget extends StatelessWidget {
                               ),
                               kebabMenuButton(
                                   key: GlobalKey(),
-                                  popList: [context.dispositionAndDepositionLocalization.deleteText],
+                                  popList: [
+                                    context.dispositionAndDepositionLocalization
+                                        .deleteText
+                                  ],
                                   onItemSelected: (value) {
                                     onImageDeleted(index);
                                   }),
@@ -358,7 +385,8 @@ class ImageGalleryWidget extends StatelessWidget {
                       SizedBox(width: Constants.kPadding8),
                       Expanded(
                         child: Text(
-                          context.dispositionAndDepositionLocalization.youCanUploadMax4ImagesText,
+                          context.dispositionAndDepositionLocalization
+                              .youCanUploadMax4ImagesText,
                           style: TextStyle(
                               color: AppColors.darkErrorRed,
                               fontFamily: AppFonts.georamaMedium12.fontFamily,

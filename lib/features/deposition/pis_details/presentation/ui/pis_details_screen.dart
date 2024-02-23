@@ -162,7 +162,7 @@ class PISDetailsScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: Constants.kSize4),
                           Text(
-                            "${state.pisDetailsEntity?.placeOfDeposit}: ${state.pisDetailsEntity?.branchOfDeposit}",
+                            "${state.pisDetailsEntity?.placeOfDeposit}: ${(state.pisDetailsEntity?.listBankBranchAckPisEntity?.isNotEmpty ?? false) ? state.pisDetailsEntity?.listBankBranchAckPisEntity?.first.selectedMappedBankDetailEntity?.branchName : state.pisDetailsEntity?.branchName}",
                             style: Theme.of(context).textTheme.bodyMedium,
                           ),
                           const SizedBox(height: Constants.kSize20),
@@ -216,18 +216,6 @@ class PISDetailsScreen extends StatelessWidget {
                                           ],
                                         ),
                                       ),
-                                      SizedBox(width: Constants.kSize6),
-                                      Icon(
-                                        color: context
-                                            .getColor(AppColor.secondary_blue),
-                                        FOSIcons.info_blue,
-                                        size: Constants.kPadding26,
-                                      ),
-                                      Spacer(),
-                                      kebabMenuButton(
-                                          key: GlobalKey(),
-                                          popList: [],
-                                          onItemSelected: (value) {}),
                                     ]),
                                   ),
                                   Container(
@@ -235,15 +223,25 @@ class PISDetailsScreen extends StatelessWidget {
                                     height: Constants.kSize128,
                                     child: ClipRRect(
                                       borderRadius: BorderRadius.circular(4),
-                                      child: state.pisDetailsEntity?.imgSlip !=
-                                                  null &&
-                                              state.pisDetailsEntity!.imgSlip!
-                                                  .isNotEmpty
+                                      child: (state
+                                                      .pisDetailsEntity
+                                                      ?.listBankBranchAckPisEntity
+                                                      ?.isNotEmpty ??
+                                                  false) &&
+                                              (state
+                                                      .pisDetailsEntity
+                                                      ?.listBankBranchAckPisEntity
+                                                      ?.first
+                                                      .acknowledgementSlip
+                                                      ?.isNotEmpty ??
+                                                  false)
                                           ? Image.memory(
-                                              CommonUtils.convertBase64ToImage(
-                                                  state.pisDetailsEntity
-                                                          ?.imgSlip ??
-                                                      ""),
+                                              CommonUtils.convertBase64ToImage(state
+                                                      .pisDetailsEntity
+                                                      ?.listBankBranchAckPisEntity
+                                                      ?.first
+                                                      .acknowledgementSlip ??
+                                                  ""),
                                               width: double.infinity,
                                               height: double.infinity,
                                               fit: BoxFit.cover,
@@ -256,15 +254,27 @@ class PISDetailsScreen extends StatelessWidget {
                                     ),
                                   ),
                                   const SizedBox(height: Constants.kSize15),
-                                  Padding(
-                                    padding: const EdgeInsets.only(
-                                        left: Constants.kSize12),
-                                    child: Text(
-                                        "${state.pisDetailsEntity?.imgSlipName}.png",
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .bodySmall),
-                                  ),
+                                  if ((state
+                                              .pisDetailsEntity
+                                              ?.listBankBranchAckPisEntity
+                                              ?.isNotEmpty ??
+                                          false) &&
+                                      (state
+                                              .pisDetailsEntity
+                                              ?.listBankBranchAckPisEntity
+                                              ?.first
+                                              .acknowledgementSlipName
+                                              ?.isNotEmpty ??
+                                          false))
+                                    Padding(
+                                      padding: const EdgeInsets.only(
+                                          left: Constants.kSize12),
+                                      child: Text(
+                                          "${state.pisDetailsEntity?.listBankBranchAckPisEntity?.first.acknowledgementSlipName}.png",
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall),
+                                    ),
                                 ],
                               )),
                           if (state.pisDetailsEntity?.status?.toLowerCase() ==
@@ -277,9 +287,7 @@ class PISDetailsScreen extends StatelessWidget {
                             ),
                             const SizedBox(height: Constants.kSize4),
                             Text(
-                              "${viewPayInSlipEntity.reason ?? ""}",
-                              // TODO: Add reason property in PIS Details Entity
-                              // "${state.pisDetailsEntity?.reason ?? ""}",
+                              "${viewPayInSlipEntity.reason ?? state.pisDetailsEntity?.reason ?? ""}",
                               style: Theme.of(context).textTheme.bodyMedium,
                             ),
                           ],

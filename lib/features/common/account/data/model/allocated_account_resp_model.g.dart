@@ -77,8 +77,6 @@ AllocatedAccountModel _$AllocatedAccountModelFromJson(
           (json['chequeReturnCharges'] as num?)?.toDouble() ?? 0.0,
       vehicleReleaseCharges:
           (json['vehicleReleaseCharges'] as num?)?.toDouble() ?? 0.0,
-      cashHandlingCharges:
-          (json['cashHandlingCharges'] as num?)?.toDouble() ?? 0.0,
       legalCharges: (json['legalCharges'] as num?)?.toDouble() ?? 0.0,
       aic: (json['aic'] as num?)?.toDouble() ?? 0.0,
       entityName: json['entityName'] as String? ?? '',
@@ -105,7 +103,6 @@ Map<String, dynamic> _$AllocatedAccountModelToJson(
       'chequeReturnCharges': instance.chequeReturnCharges,
       'legalCharges': instance.legalCharges,
       'vehicleReleaseCharges': instance.vehicleReleaseCharges,
-      'cashHandlingCharges': instance.cashHandlingCharges,
       'aic': instance.aic,
       'totalOutstanding': instance.totalOutstanding,
       'currentDemand': instance.currentDemand,

@@ -343,10 +343,6 @@ class _TransactionRowState extends State<_TransactionRow> {
         return widget
                 .recordPtpEntity?.allocatedAccountEntity?.chequeReturnCharges ??
             0;
-      case kCashHandlingCharges:
-        return widget
-                .recordPtpEntity?.allocatedAccountEntity?.cashHandlingCharges ??
-            0;
       case kVehicleReleaseCharges:
         return widget.recordPtpEntity?.allocatedAccountEntity
                 ?.vehicleReleaseCharges ??

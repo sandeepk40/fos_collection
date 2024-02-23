@@ -165,10 +165,6 @@ class CollectPaymentBloc
             paymentEntity?.recordPtpEntity?.allocatedAccountEntity?.amount ?? "0"));
       case kAIC:
         return paymentEntity?.recordPtpEntity?.allocatedAccountEntity?.aic ?? 0;
-      case kCashHandlingCharges:
-        return paymentEntity?.recordPtpEntity?.allocatedAccountEntity
-                ?.cashHandlingCharges ??
-            0;
       case kTotalOverdueAmount:
         return CommonUtils.computeTotalOverDueAmount(
             paymentEntity.recordPtpEntity);

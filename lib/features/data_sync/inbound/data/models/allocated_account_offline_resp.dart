@@ -198,9 +198,6 @@ class AllocatedAccountOfflineModel {
   @JsonKey(name: "vehicleReleaseCharges", defaultValue: 0.0)
   final double? vehicleReleaseCharges;
 
-  @JsonKey(name: "cashHandlingCharges", defaultValue: 0.0)
-  final double? cashHandlingCharges;
-
   @JsonKey(name: "accountType", defaultValue: "")
   final String? accountType;
 
@@ -296,7 +293,6 @@ class AllocatedAccountOfflineModel {
       this.accountType,
       this.chequeReturnCharges,
       this.vehicleReleaseCharges,
-      this.cashHandlingCharges,
       this.legalCharges,
       this.vehicleRegNumber,
       this.lineOfBusiness,

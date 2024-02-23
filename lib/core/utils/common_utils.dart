@@ -171,8 +171,7 @@ class CommonUtils {
           (recordPtpEntity?.allocatedAccountEntity?.legalCharges ?? 0) +
           (recordPtpEntity?.allocatedAccountEntity?.chequeReturnCharges ?? 0) +
           (recordPtpEntity?.allocatedAccountEntity?.vehicleReleaseCharges ??
-              0) +
-          (recordPtpEntity?.allocatedAccountEntity?.cashHandlingCharges ?? 0);
+              0);
     } catch (error) {
       return 0;
     }

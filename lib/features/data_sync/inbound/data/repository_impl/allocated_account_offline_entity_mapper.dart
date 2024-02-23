@@ -64,7 +64,6 @@ class AllocatedAccountOfflineEntityMapper {
         monthOnBook36: e.thirtyPlusSixOnBooks,
         aic: e.aic,
         legalCharges: e.legalCharges,
-        cashHandlingCharges: e.cashHandlingCharges,
         vehicleReleaseCharges: e.vehicleReleaseCharges,
         chequeReturnCharges: e.chequeReturnCharges,
         accountType: e.accountType,

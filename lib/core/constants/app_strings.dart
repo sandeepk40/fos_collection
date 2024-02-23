@@ -209,7 +209,6 @@ const String kpaymentHpa = "payment_hpa";
 const String kTotalOverdueAmount = "Total overdue amount";
 const String kLegalCharges = "Legal charges";
 const String kChequeReturnCharges = "Cheque return charges";
-const String kCashHandlingCharges = "Cash handling charges";
 const String kMobileNo = "Mobile no";
 const String kCheque = "Cheque";
 const String kAutofin = "AUTOFIN";

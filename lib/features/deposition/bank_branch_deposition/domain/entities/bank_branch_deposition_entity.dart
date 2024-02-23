@@ -129,6 +129,8 @@ class BankBranchDepositionEntity with EquatableMixin {
       receiptDetailsRequestModel.customerName = element.customerName;
       receiptDetailsRequestModel.branch = element.branch;
       receiptDetailsRequestModel.accountType = element.accountType;
+      receiptDetailsRequestModel.status = element.status;
+
       listReceiptDetailsRequestModel.add(receiptDetailsRequestModel);
     });
 

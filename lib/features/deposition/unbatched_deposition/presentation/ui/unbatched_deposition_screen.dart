@@ -389,18 +389,24 @@ class UnBatchedDepositionScreen extends StatelessWidget {
       final unBatchedPaymentEntity = state.unBatchedPaymentEntity
           ?.getUnBatchedPaymentTypeEntityByType(selectedFilterType);
 
+      final bankBranchDepositionEntity = BankBranchDepositionEntity(
+        payInSlipNo:
+            (state.createPayInSlipEntity?.payInSlipNo?.isNotEmpty ?? false)
+                ? state.createPayInSlipEntity!.payInSlipNo!.first
+                : "",
+        paymentMode: selectedFilterType.name.toUpperCase(),
+        totalNoOfReceipts: unBatchedPaymentEntity?.totalReceipts ?? 0,
+        payInSlipAmount: unBatchedPaymentEntity?.totalAmount ?? 0.0,
+        receiptDetails: unBatchedPaymentEntity?.paymentTypeList ?? [],
+        isRectify: false,
+      );
+
+      if (selectedFilterType != DepositionChipFilterType.cash) {
+        bankBranchDepositionEntity.placeOfDepositType =
+            PlaceOfDepositType.mmfslBranch;
+      }
       return BankBranchDepositionScreen(
-        bankBranchDepositionEntity: BankBranchDepositionEntity(
-          payInSlipNo:
-              (state.createPayInSlipEntity?.payInSlipNo?.isNotEmpty ?? false)
-                  ? state.createPayInSlipEntity!.payInSlipNo!.first
-                  : "",
-          paymentMode: selectedFilterType.name.toUpperCase(),
-          totalNoOfReceipts: unBatchedPaymentEntity?.totalReceipts ?? 0,
-          payInSlipAmount: unBatchedPaymentEntity?.totalAmount ?? 0.0,
-          receiptDetails: unBatchedPaymentEntity?.paymentTypeList ?? [],
-          isRectify: false,
-        ),
+        bankBranchDepositionEntity: bankBranchDepositionEntity,
       );
     }));
   }

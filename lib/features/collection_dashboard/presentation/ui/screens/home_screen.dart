@@ -63,6 +63,9 @@ class _HomeScreenViewState extends State<HomeScreenView> {
   void initState() {
     super.initState();
     context.read<HomeScreenBloc>().add(GetLandingCollectionsEvent());
+    context
+        .read<HomeScreenBloc>()
+        .add(UpdateNotificationCountEvent());
   }
 
   @override

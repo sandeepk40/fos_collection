@@ -53,7 +53,9 @@ import "../../domain/entities/undeposited_payments_entity.dart";
 import "../../domain/repositories/record_ptp_repository_manager.dart";
 import "../../domain/repositories/undeposited_payments_repository.dart";
 import "../../utils/disposition_utils.dart";
+
 part "record_ptp_event.dart";
+
 part "record_ptp_state.dart";
 
 class RecordPtpAlert extends Equatable {
@@ -158,17 +160,15 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
                 timeZoneProvider: DateTimeZoneProviderImpl(
                     platformWrapper: SystemPlatformWrapper(),
                     datetimeSettingWrapper: DatetimeSettingWrapper())));
-    this.configMasterDataRepository = configMasterDataRepository ??
-        ConfigMasterDataRepositoryImpl(
-            configApi: ConfigApi(CollectionNetworkClient().dio),
-            configMasterDataDBSource: ConfigMasterDataDBSourceImpl(
-                buildNumber: databaseSchemaVersion));
+    this.configMasterDataRepository =
+        configMasterDataRepository ?? ConfigMasterDataRepositoryImpl();
 
     on<RecordPtpFieldChangeEvent>(_getFieldChange);
     on<RecordPtpFieldSubmitEvent>(_onCheckAllDeniedRestriction);
     on<GetAllocatedAccountEvent>(_getAllocatedAccounts);
     on<RecordPtpCollectPaymentProceedEvent>(_collectPaymentProceed);
   }
+
   FutureOr<void> _onCheckAllDeniedRestriction(
       RecordPtpFieldSubmitEvent event, Emitter<RecordPtpDataState> emit) async {
     await systemStatusManager.requestAllRestrictions();

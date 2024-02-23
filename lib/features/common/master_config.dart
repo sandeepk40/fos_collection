@@ -26,7 +26,6 @@ class _MasterPaymentDropdown {
     NestedConfigDropdown(value: "Legal charges"),
     NestedConfigDropdown(value: "Cheque return charges"),
     NestedConfigDropdown(value: "Vehicle release charges"),
-    NestedConfigDropdown(value: "Cash handling charges"),
     NestedConfigDropdown(value: "Insurance", children: [
       NestedConfigDropdown(value: "MLS"),
       NestedConfigDropdown(value: "MAS"),

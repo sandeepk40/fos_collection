@@ -221,40 +221,7 @@ void main() {
         bankBranchDepositionBloc.bankBranchDepositionEntity.placeOfDepositType,
         PlaceOfDepositType.mmfslBranch);
 
-    // Check Bank dropdown
-    expect(find.byType(TextFieldSearch), findsOneWidget);
-
-    // Enter search Text
-    await tester.enterText(find.byType(TextFieldSearch), "M");
-
-    // Clear the search textfield
-    await tester.tap(find.byKey(ValueKey("textfield_search_clear")),
-        warnIfMissed: false);
     await tester.pumpAndSettle();
-
-    // Search with MUM
-    await tester.enterText(find.byType(TextFieldSearch), "MUM");
-
-    // Check listBankMasterDB and listBankBranchAndCode is not empty
-    expect(
-        bankBranchDepositionBloc
-            .bankBranchDepositionEntity.listMMFSLBranchDetailEntity,
-        isNotEmpty);
-    expect(
-        bankBranchDepositionBloc
-            .bankBranchDepositionEntity.listBankBranchAndCode,
-        isNotEmpty);
-    await tester.pumpAndSettle();
-
-    // Select the first search result
-    final bankBranchItem = find.byKey(ValueKey("search_list_detector_0"));
-    await tester.tap(bankBranchItem, warnIfMissed: false);
-    await tester.pumpAndSettle();
-
-    expect(bankBranchDepositionBloc.bankBranchDepositionEntity.bankBranch,
-        "Mumbai");
-    expect(bankBranchDepositionBloc.bankBranchDepositionEntity.bankBranchCode,
-        "MUM");
 
     final submitButton = find.byType(FilledButton, skipOffstage: false);
     expect(submitButton, findsOneWidget);
@@ -309,14 +276,6 @@ void main() {
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pump();
-
-    await tester.enterText(find.byType(TextFieldSearch), "MUM");
-
-    await tester.pumpAndSettle();
-
-    final bankBranchItem = find.byKey(ValueKey("search_list_detector_0"));
-    await tester.tap(bankBranchItem, warnIfMissed: false);
-    await tester.pumpAndSettle();
 
     final submitButton = find.byType(FilledButton, skipOffstage: false);
     expect(submitButton, findsOneWidget);

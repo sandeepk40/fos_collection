@@ -345,7 +345,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                                     ),
                                   ),
                                   const SizedBox(height: Constants.kSize20),
-                                ] else if (state.bankBranchDepositionEntity
+                                ] /*else if (state.bankBranchDepositionEntity
                                         ?.placeOfDepositType ==
                                     PlaceOfDepositType.mmfslBranch)
                                   Padding(
@@ -386,7 +386,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                                             .add(ClearBankBranchAndCodeEvent());
                                       },
                                     ),
-                                  )
+                                  )*/
                                 else
                                   const IgnorePointer(),
                               ],

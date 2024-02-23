@@ -18,6 +18,7 @@ import "package:fos_collection/features/common/components/contact_number_list_wi
 import "package:fos_collection/features/common/components/contact_numbers_widget.dart";
 import "package:fos_collection/features/common/master_config.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
+import "package:fos_collection/features/common/user_location/data/local/user_location_db_data_source.dart";
 import "package:fos_collection/features/data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "package:fos_collection/features/data_sync/outbound/domain/repository/Isolate_outbound_sync_manager.dart";
@@ -63,6 +64,9 @@ class MockUserInfoRepository extends Mock implements UserInfoRepository {}
 class MockAllocatedAccountSyncDBSource extends Mock
     implements AllocatedAccountSyncDBSource {}
 
+class MockUserLocationDbDataSourceImpl extends Mock
+    implements UserLocationDbDataSourceImpl {}
+
 class MockMasterDatabaseConnectorImpl extends Mock
     implements MasterDatabaseConnectorImpl {
   @override
@@ -98,6 +102,7 @@ void main() {
   late PTPMOMMasterDataDBSource ptpmomMasterDataDBSource;
   late MockMasterDatabaseConnectorImpl mockMasterDatabaseConnectorImpl;
   late MockUserInfoRepository mockUserInfoRepository;
+  late MockUserLocationDbDataSourceImpl mockUserLocationDbDataSourceImpl;
 
   setUpAll(() {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -110,6 +115,7 @@ void main() {
     dataSource = MockOutboundSyncEventDBSourceImpl();
     ptpmomMasterDataDBSource = MockPTPMOMMasterDataDBSourceImpl();
     mockUserInfoRepository = MockUserInfoRepository();
+    mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
 
     ptpmomMasterDataRepositoryImpl = PTPMOMMasterDataRepositoryImpl(
         dataSource: ptpmomMasterDataDBSource,
@@ -157,6 +163,7 @@ void main() {
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         paymentRepository: paymentRepositoryImpl,
         userInfoRepo: mockUserInfoRepository,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         recordPtpMomRepository: recordPtpRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<CollectPaymentBloc>(
@@ -176,6 +183,7 @@ void main() {
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         paymentRepository: paymentRepositoryImpl,
         userInfoRepo: mockUserInfoRepository,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         recordPtpMomRepository: recordPtpRepositoryImpl);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -199,6 +207,7 @@ void main() {
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         paymentRepository: paymentRepositoryImpl,
         userInfoRepo: mockUserInfoRepository,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         recordPtpMomRepository: recordPtpRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<CollectPaymentBloc>(
@@ -223,6 +232,7 @@ void main() {
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         paymentRepository: paymentRepositoryImpl,
         userInfoRepo: mockUserInfoRepository,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         recordPtpMomRepository: recordPtpRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<CollectPaymentBloc>(
@@ -252,6 +262,7 @@ void main() {
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         paymentRepository: paymentRepositoryImpl,
         userInfoRepo: mockUserInfoRepository,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         recordPtpMomRepository: recordPtpRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<CollectPaymentBloc>(
@@ -274,6 +285,7 @@ void main() {
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         paymentRepository: paymentRepositoryImpl,
         userInfoRepo: mockUserInfoRepository,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         recordPtpMomRepository: recordPtpRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<CollectPaymentBloc>(
@@ -297,6 +309,7 @@ void main() {
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         paymentRepository: paymentRepositoryImpl,
         userInfoRepo: mockUserInfoRepository,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         recordPtpMomRepository: recordPtpRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<CollectPaymentBloc>(
@@ -325,6 +338,7 @@ void main() {
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         paymentRepository: paymentRepositoryImpl,
         userInfoRepo: mockUserInfoRepository,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         recordPtpMomRepository: recordPtpRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<CollectPaymentBloc>(
@@ -363,6 +377,7 @@ void main() {
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         paymentRepository: paymentRepositoryImpl,
         userInfoRepo: mockUserInfoRepository,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         recordPtpMomRepository: recordPtpRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<CollectPaymentBloc>(

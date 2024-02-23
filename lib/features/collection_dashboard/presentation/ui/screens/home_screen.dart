@@ -1,7 +1,12 @@
+import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/new_dashboard_appbar_widget.dart";
+import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:dls/widgets/toggle_button/toggle_widget.dart";
+import "package:localization/localization.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 
@@ -24,15 +29,20 @@ import "../../bloc/home/home_screen_bloc.dart";
 
 class HomeScreen extends StatelessWidget {
   final Function(int) onToggleButtonTapped;
-
-  HomeScreen({Key? key, required this.onToggleButtonTapped}) : super(key: key);
+  final Function onLogout;
+  HomeScreen(
+      {Key? key, required this.onToggleButtonTapped, required this.onLogout})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: BlocProvider(
         create: (context) => HomeScreenBloc(),
-        child: HomeScreenView(onToggleButtonTapped: onToggleButtonTapped),
+        child: HomeScreenView(
+          onToggleButtonTapped: onToggleButtonTapped,
+          onLogout: onLogout,
+        ),
       ),
     );
   }
@@ -40,8 +50,10 @@ class HomeScreen extends StatelessWidget {
 
 class HomeScreenView extends StatefulWidget {
   final Function(int) onToggleButtonTapped;
+  final Function onLogout;
 
-  HomeScreenView({Key? key, required this.onToggleButtonTapped})
+  HomeScreenView(
+      {Key? key, required this.onToggleButtonTapped, required this.onLogout})
       : super(key: key);
 
   final iconButton = IconButton(
@@ -92,6 +104,9 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                     value: BlocProvider.of<HomeScreenBloc>(context)),
               ], child: HomeScreenSearch());
             }));
+          },
+          onLogout: () {
+            widget.onLogout();
           },
           onlineVisibility: true,
           isOnline: state.isNetworkStatus,

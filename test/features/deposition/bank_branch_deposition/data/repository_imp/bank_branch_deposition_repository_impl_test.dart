@@ -3,8 +3,8 @@ import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/error/collection_exception.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/data/datasource/remote/submit_bank_branch_deposition_api.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/data/model/bank_branch_deposition_response_model.dart";
-import "package:fos_collection/features/deposition/bank_branch_deposition/data/repository_imp/bank_branch_deposition_repository_impl.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/domain/repositories/bank_branch_deposition_repository.dart";
+import "package:fos_collection/features/deposition/bank_branch_deposition/data/repository_imp/bank_branch_deposition_repository_impl.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/repository/models/result.dart";
 
@@ -15,7 +15,6 @@ class MockBankBranchDepositionApi extends Mock
     implements SubmitBankBranchDepositionApi {
   MockBankBranchDepositionApi(MockDio mockDio);
 }
-
 
 class MockDio extends Mock implements Dio {}
 

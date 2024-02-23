@@ -9,9 +9,10 @@ class ResendReceiptRequestMapper {
   static String recipientMobileKey = "recipientMobile";
   static String amountKey = "amount";
   static String receivedDateKey = "receivedDate";
+  static String clusterIdKey = "clusterId";
 
   static Map<String, dynamic> toJson(PaymentHistoryItemEntity? paymentEntity,
-      String? hpaNo, String? recipientMail) {
+      String? hpaNo, String? recipientMail,String? clusterId) {
     Map<String, dynamic> request = {};
     request[hpaNumberKey] = hpaNo ?? "";
     request[recipientMailKey] = recipientMail ?? "";
@@ -20,6 +21,7 @@ class ResendReceiptRequestMapper {
     request[amountKey] = paymentEntity?.amount ?? 0.0;
     request[recipientMobileKey] = paymentEntity?.mobileNo ?? "";
     request[receivedDateKey] = paymentEntity?.paymentDate ?? "";
+    request[clusterIdKey] = clusterId ?? "";
     return request;
   }
 }

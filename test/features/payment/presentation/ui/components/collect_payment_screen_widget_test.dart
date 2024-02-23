@@ -10,11 +10,13 @@ import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/components/search_widget_component.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/entity/contact_number_entity.dart";
+import "package:fos_collection/core/utils/common_utils.dart";
 import "package:fos_collection/core/utils/file_handler/file_handler.dart";
 import "package:fos_collection/features/accounts/account_details/data/datasource/remote/account_details_api.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
 import "package:fos_collection/features/common/components/contact_number_list_widget.dart";
 import "package:fos_collection/features/common/components/contact_numbers_widget.dart";
+import "package:fos_collection/features/common/master_config.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
@@ -344,6 +346,17 @@ void main() {
 
   testWidgets("Collect Payment Screen - Submit Payment - Cash",
       (WidgetTester tester) async {
+    MasterConfig.paymentDropdown.denominationsList = [
+      "500",
+      "200",
+      "100",
+      "50",
+      "20",
+      "10",
+      "5",
+      "2",
+      "1"
+    ];
     recordPtpEntity.selectSubDispositionEntity =
         SubDispositionDataOfflineModelEntity(
             kCash, "CNC_NT_ANS_CALL", "Call", 0, false, false, false);

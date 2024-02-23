@@ -1,0 +1,456 @@
+import "dart:convert";
+import "dart:developer" as developer;
+import "package:network/repository/models/result.dart";
+import "package:network/utils/connectivity_info.dart";
+import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/extensions/list_extensions.dart";
+import "../../../../../core/utils/date_time_helper.dart";
+import "../../../../../core/utils/network_helper.dart";
+import "../../../../../network/network_service.dart";
+import "../../../../common/master_config.dart";
+import "../../../../common/user/domain/entities/user_info_entity.dart";
+import "../../domain/entities/ptp_mom_config_collections_data_entity.dart";
+import "../../domain/repository/config_master_data_repository.dart";
+import "../datasource/config_api.dart";
+import "../models/config_response_model.dart";
+import "package:database/collection/data_sync/config_master_data_db_source_impl.dart";
+import "../../../../../core/extensions/string_extensions.dart";
+
+class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
+  final ConfigApi _configApi;
+  final ConfigMasterDataDBSource _masterDataDBSource;
+  final NetworkConnectivityInfo _connectivityInfo;
+
+  ConfigMasterDataRepositoryImpl({
+    NetworkConnectivityInfo? connectivityInfo,
+    ConfigApi? configApi,
+    ConfigMasterDataDBSource? configMasterDataDBSource,
+  })  : _connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo(),
+         _configApi = configApi ?? ConfigApi(CollectionNetworkClient().dio),
+        _masterDataDBSource = configMasterDataDBSource ??
+            ConfigMasterDataDBSourceImpl(buildNumber: databaseSchemaVersion);
+
+  @override
+  Future<bool> fetchMasterConfigData() async {
+    var responseData = _masterDataDBSource.fetchConfigData();
+    try {
+      String? jsonString = responseData?.rawJson;
+      if (jsonString != null && jsonString.isNotEmpty) {
+        Map<String, dynamic> valueMap = json.decode(jsonString);
+        ConfigResponseModel model = ConfigResponseModel.fromJson(valueMap);
+
+        updateServerModelToMasterConfig(model);
+      }
+    } catch (_) {
+      developer.log("Master config parsing error");
+    }
+
+    try {
+      if (MasterConfig.isConfigUpdated &&
+          responseData?.syncDate?.toLocal() == DateTimeHelper.dayOfToday()) {
+        return true;
+      }
+      if (!await _connectivityInfo.isConnected()) {
+        return false;
+      }
+      ConfigResponseModel response = await _configApi.fetchConfigData();
+      switch (checkResponseStatus(response.status ?? "")) {
+        case APIStatus.success:
+          bool isUpdated = updateServerModelToMasterConfig(response);
+          if (isUpdated) {
+            String rawJson = json.encode(response.toJson());
+            await _masterDataDBSource.updateConfigData(
+                jsonString: rawJson,
+                syncDate: DateTimeHelper.dayOfDate(DateTime.now()));
+            return true;
+          }
+          break;
+        case APIStatus.failure:
+          break;
+      }
+    } catch (_) {
+      developer.log("Master config api error");
+    }
+    return false;
+  }
+
+  bool updateServerModelToMasterConfig(ConfigResponseModel model) {
+    var data = (model.data ?? []);
+    if (data.isNotEmpty) {
+      MasterConfig.isConfigUpdated = true;
+    } else {
+      return false;
+    }
+    MasterConfig.dataConfig.dashboardDataEntities = [];
+    for (var item in data) {
+      switch (item.configName) {
+        case "AutoFin transactions codes":
+          Map<String, int> autoFinDataMap =
+              convertCodeToMap(item.configValues ?? []);
+          MasterConfig.dataConfig.autoFinTransactionsCodes = autoFinDataMap;
+          break;
+
+        case "FinOne transactions codes":
+          Map<String, int> finOneCodeMap =
+              convertCodeToMap(item.configValues ?? []);
+          MasterConfig.dataConfig.finOneTransactionsCodes = finOneCodeMap;
+          break;
+
+        case "kDailyCashCollectionLimit":
+          var value = getFirstValue<int>(item.configValues);
+          if (value != null) {
+            MasterConfig.dataConfig.kDailyCashCollectionLimit = value;
+          }
+          break;
+
+        case "kFEsOfflineAmountCollectionLimit":
+          var value = getFirstValue<int>(item.configValues);
+          if (value != null) {
+            MasterConfig.dataConfig.kFEsOfflineAmountCollectionLimit = value;
+          }
+          break;
+
+        case "kFEsOfflineNoOfRecipeCollectionLimit":
+          var value = getFirstValue<int>(item.configValues);
+          if (value != null) {
+            MasterConfig.dataConfig.kFEsOfflineNoOfRecipeCollectionLimit =
+                value;
+          }
+          break;
+
+        case "viewSOASuccessFileName":
+          var value = getFirstValue<String>(item.configValues);
+          if (value != null) {
+            MasterConfig.dataConfig.viewSOASuccessFileName = value;
+          }
+          break;
+
+        case "viewSOAContractNotExist":
+          var value = getFirstValue<String>(item.configValues);
+          if (value != null) {
+            MasterConfig.dataConfig.viewSOAContractNotExist = value;
+          }
+          break;
+
+        // case "viewSOAUnderMaintenance":
+        //   var value = getFirstValue<String>(item.configValues);
+        //   if (value != null) {
+        //     MasterConfig.dataConfig.viewSOAUnderMaintenance = value;
+        //   }
+        //   break;
+
+        case "cashDueDayMaxLimit":
+          var value = getFirstValue<int>(item.configValues);
+          if (value != null) {
+            MasterConfig.dataConfig.cashDueDayMaxLimit = value;
+          }
+          break;
+
+        case "chequeDdDueDayMaxLimit":
+          var value = getFirstValue<int>(item.configValues);
+          if (value != null) {
+            MasterConfig.dataConfig.chequeDdDueDayMaxLimit = value;
+          }
+          break;
+        case "PersonContacted":
+          MasterConfig.dispositionDropdown.personContactedList =
+              getValueList(item.configValues);
+          break;
+
+        case "ProofOfVisit":
+          MasterConfig.dispositionDropdown.proofOfVisitList =
+              getValueList(item.configValues);
+          break;
+
+        case "VehicleWith":
+          MasterConfig.dispositionDropdown.vehicleWithList =
+              getValueList(item.configValues);
+          break;
+
+        case "denomination":
+          MasterConfig.paymentDropdown.denominationsList =
+              getValueListString(item.configValues);
+          break;
+
+        case "Helpdesk issue Types":
+          MasterConfig.helpdeskIssueTypesDropDropdownList =
+              getNestDropdownValueList(item.configValues);
+          break;
+
+        case "supportedFormat":
+          break;
+
+        case "kAddCommentsMaxLength":
+          break;
+
+        case "kMaxFileLengthForAttactment":
+          break;
+
+        case "Autofin transaction types":
+          MasterConfig.paymentDropdown.autoFinTransactionList =
+              getNestDropdownValueList(item.configValues);
+          break;
+
+        case "finOne transaction types":
+          MasterConfig.paymentDropdown.finOneTransactionList =
+              getNestDropdownValueList(item.configValues);
+          break;
+
+        case "kTravelDebtExceedLimit":
+          var value = getFirstValue<int>(item.configValues);
+          if (value != null) {
+            MasterConfig.dataConfig.kTravelDebtExceedLimit = value;
+          }
+          break;
+
+        case "Performance-field-BFE":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.performance,
+              usertype: UserType.bfe,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "Performance-field-BLM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.performance,
+              usertype: UserType.blm,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "Performance-field-CNP":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.performance,
+              usertype: UserType.cnp,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "Performance-field-CBD":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.performance,
+              usertype: UserType.cbd,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "Performance-field-BRE":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.performance,
+              usertype: UserType.bre,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "Performance-field-BCV":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.performance,
+              usertype: UserType.bcv,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "Performance-field-BAU":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.performance,
+              usertype: UserType.bau,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "Performance-field-CHB":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.performance,
+              usertype: UserType.chb,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "Performance-field-CSB":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.performance,
+              usertype: UserType.csb,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "Performance-field-BSO":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.performance,
+              usertype: UserType.bso,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "MyTasks-field-BSO":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.myTask,
+              usertype: UserType.bso,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "MyTasks-field-BAU":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.myTask,
+              usertype: UserType.bau,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "MyTasks-field-CHB":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.myTask,
+              usertype: UserType.chb,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "MyTasks-field-BRE":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.myTask,
+              usertype: UserType.bre,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "MyTasks-field-BCV":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.myTask,
+              usertype: UserType.bcv,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "MyTasks-field-BFE":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.myTask,
+              usertype: UserType.bfe,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "MyTasks-field-CNP":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.myTask,
+              usertype: UserType.cnp,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "MyTasks-field-CBD":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.myTask,
+              usertype: UserType.cbd,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "MyTasks-field-BLM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.myTask,
+              usertype: UserType.blm,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        case "MyTasks-field-CSB":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.myTask,
+              usertype: UserType.csb,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
+        default:
+          break;
+      }
+    }
+
+    return true;
+  }
+
+  List<T> getValues<T>(List<ConfigResponseDataValue>? configValues) {
+    return (configValues?.map((e) {
+              if (T == DashboardDataValueEntity) {
+                List<String> values = (e.value?.splitWithTrim("~") ?? []);
+                return DashboardDataValueEntity(
+                    key: values.safe(0),
+                    value: values.safe(1),
+                    format: getEnumForFormat(values.safe(2)));
+              } else {
+                return null;
+              }
+            }).toList() ??
+            [])
+        .cast<T>();
+  }
+
+  DashboardItemFormat? getEnumForFormat(String? value) {
+    switch (value) {
+      case "percent":
+        return DashboardItemFormat.percentage;
+      case "amount":
+        return DashboardItemFormat.amount;
+      default:
+        return null;
+    }
+  }
+
+  T? getFirstValue<T>(List<ConfigResponseDataValue>? configValues) {
+    if (configValues == null) {
+      return null;
+    }
+    if (configValues.isNotEmpty) {
+      var value = configValues.first.value;
+      if (value == null) {
+        return null;
+      }
+      if (T == int) {
+        return int.tryParse(value.trim()) as T?;
+      } else {
+        return value as T?;
+      }
+    }
+    return null;
+  }
+
+  List<String> getValueListString(List<ConfigResponseDataValue>? configValues) {
+    return (configValues?.map((e) => e.value?.trim()).toList() ?? [])
+        .cast<String>();
+  }
+
+  List<ConfigurationsDataCommonEntity> getValueList(
+      List<ConfigResponseDataValue>? configValues) {
+    return (configValues
+            ?.map((e) => ConfigurationsDataCommonEntity(e.value?.trim() ?? ""))
+            .toList() ??
+        []);
+  }
+
+  List<NestedConfigDropdown> getNestDropdownValueList(
+      List<ConfigResponseDataValue>? configValues) {
+    return configValues?.map((e1) {
+          return NestedConfigDropdown(
+              value: e1.value?.trim() ?? "",
+              children: (e1.children
+                  ?.map((e2) =>
+                      NestedConfigDropdown(value: e2.value?.trim() ?? ""))
+                  .toList()));
+        }).toList() ??
+        [];
+  }
+
+  Map<String, int> convertCodeToMap(
+      List<ConfigResponseDataValue> configDataList) {
+    Map<String, int> resultMap = {};
+    for (var configData in configDataList) {
+      String? value = configData.value;
+      if (value != null) {
+        if (configData.isChildPresent ?? false) {
+          var childrenList = configData.children ?? [];
+          for (var child in childrenList) {
+            String? value2 = child.value;
+            if (value2 != null) {
+              List<String> parts = value2.split("~");
+              if (parts.length == 2) {
+                String name = parts[0].trim();
+                int code = int.tryParse(parts[1].trim()) ?? 0;
+                resultMap[name] = code;
+              }
+            }
+          }
+        } else {
+          List<String> parts = value.split("~");
+          if (parts.length == 2) {
+            String name = parts[0].trim();
+            int code = int.tryParse(parts[1].trim()) ?? 0;
+            resultMap[name] = code;
+          }
+        }
+      }
+    }
+    return resultMap;
+  }
+}

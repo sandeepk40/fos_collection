@@ -170,8 +170,8 @@ class _DenominationRow extends StatefulWidget {
 class _DenominationRowState extends State<_DenominationRow> {
   late TextEditingController totalAmountController;
   late TextEditingController amountController;
-  List<String> list = ["500", "200", "100", "50", "20", "10", "5", "2", "1"];
-  List<int> listValues = [500, 200, 100, 50, 20, 10, 5, 2, 1];
+  List<String> list =CommonUtils.getDenominationList();
+  List<int> listValues =CommonUtils.getDenominationIntList();
   bool isDenominationEditable = true;
   List<String> denominationsList = [];
 

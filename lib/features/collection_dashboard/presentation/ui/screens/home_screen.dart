@@ -71,6 +71,9 @@ class _HomeScreenViewState extends State<HomeScreenView> {
   void initState() {
     super.initState();
     context.read<HomeScreenBloc>().add(GetLandingCollectionsEvent());
+    context
+        .read<HomeScreenBloc>()
+        .add(UpdateNotificationCountEvent());
   }
 
   @override
@@ -105,8 +108,8 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                     value: BlocProvider.of<HomeScreenBloc>(context)),
               ], child: HomeScreenSearch());
             })).then((value) => context
-                .read<HomeScreenBloc>()
-                .add(GetLandingCollectionsEvent()));
+                    .read<HomeScreenBloc>()
+                    .add(GetLandingCollectionsEvent()));
           },
           onlineVisibility: true,
           isOnline: state.isNetworkStatus,
@@ -146,9 +149,11 @@ class _HomeScreenViewState extends State<HomeScreenView> {
             xoXoDayIncentive: state.homeScreenEntity?.xoxodayIncentive ?? "",
             xoXoDayUrl: state.homeScreenEntity?.xoxodayUrl ?? "",
             onXOXOClick: (String url) {
-              context
-                  .read<HomeScreenBloc>()
-                  .add(XOXOUrlLaunchTapEvent(url: url));
+              if (state.isNetworkStatus) {
+                context
+                    .read<HomeScreenBloc>()
+                    .add(XOXOUrlLaunchTapEvent(url: url));
+              }
             },
           ),
         ),
@@ -216,15 +221,16 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                             myTasksEntityList:
                                 state.homeScreenEntity?.myTasksList ?? [],
                             onItemSelected: (type) {
-                              switch(type){
-                                case MyTaskType.casesToday:{
-                                  collectionGlobalNavigatorKey.currentState
-                                      ?.push(
-                                      MaterialPageRoute(builder: (context) {
-                                        return MyCalendarScreen();
-                                      }));
-                                  break;
-                                }
+                              switch (type) {
+                                case MyTaskType.casesToday:
+                                  {
+                                    collectionGlobalNavigatorKey.currentState
+                                        ?.push(MaterialPageRoute(
+                                            builder: (context) {
+                                      return MyCalendarScreen();
+                                    }));
+                                    break;
+                                  }
                                 case MyTaskType.cashTobeDepositied:
                                   {
                                     _navigateToDeposition();
@@ -265,7 +271,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                           const QuickUtilitiesHeader(),
                           const SizedBox(height: Constants.kSize16),
                           QuickUtilitiesDetails(
-                            isOnline : state.isNetworkStatus,
+                            isOnline: state.isNetworkStatus,
                             onPressedTile: (index) {
                               switch (index) {
                                 case 0:
@@ -351,8 +357,8 @@ class _HomeScreenViewState extends State<HomeScreenView> {
             FilterType(filterEnum: FilterEnum.ageing3FF, isFilter: false);
         break;
       case MyTaskType.stage3Contracts:
-        filterType = FilterType(
-            filterEnum: FilterEnum.stage3contract, isFilter: false);
+        filterType =
+            FilterType(filterEnum: FilterEnum.stage3contract, isFilter: false);
         break;
       case MyTaskType.ageing2FF:
         filterType =
@@ -371,7 +377,6 @@ class _HomeScreenViewState extends State<HomeScreenView> {
       );
     }));
   }
-
 
   void _navigateToDeposition() {
     homeNavigatorKey.currentContext

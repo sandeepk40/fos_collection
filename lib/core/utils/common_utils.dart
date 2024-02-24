@@ -5,6 +5,7 @@ import "dart:typed_data";
 import "package:flutter/material.dart";
 import "package:geolocator/geolocator.dart";
 import "package:network/utils/connectivity_info.dart";
+import "../../features/accounts/account_details/domain/entities/loan_details_entity.dart";
 import "../../features/accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../../features/common/master_config.dart";
 import "../extensions/list_extensions.dart";
@@ -173,6 +174,19 @@ class CommonUtils {
           (recordPtpEntity?.allocatedAccountEntity?.vehicleReleaseCharges ??
               0) +
           (recordPtpEntity?.allocatedAccountEntity?.cashHandlingCharges ?? 0);
+    } catch (error) {
+      return 0;
+    }
+  }
+
+  static double computeTotalOverDueAmountInLoan(
+      LoanDetailsEntity? loanDetailsEntity) {
+    try {
+      return (loanDetailsEntity?.aic ?? 0) +
+          (loanDetailsEntity?.currentDemand ?? 0) +
+          (loanDetailsEntity?.legalCharges ?? 0) +
+          (loanDetailsEntity?.chequeReturnCharges ?? 0) +
+          (loanDetailsEntity?.vehicleReleaseCharges ?? 0);
     } catch (error) {
       return 0;
     }

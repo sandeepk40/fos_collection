@@ -138,7 +138,7 @@ class LoanDetailsEntity {
     data[kTotalOverdue] = [
       TableCell(
           cellText:
-              "${CommonUtils.formatAmountWithCommas(totalOverdue ?? 0.00)}")
+              "${CommonUtils.formatAmountWithCommas( CommonUtils.computeTotalOverDueAmountInLoan(this))}")
     ];
     data[kChequeReturnCharges] = [
       TableCell(

@@ -142,6 +142,13 @@ class CommonUtils {
     return amount.startsWith("-") ? -value : value;
   }
 
+  static double convertAmountForShowInfoView(String amount) {
+    double value = amount.contains(kRupees)
+        ? double.parse(amount.substring(2).replaceAll(",", ""))
+        : double.parse(amount);
+    return value;
+  }
+
   static double getDropDownWidth(BuildContext context) {
     return MediaQuery.of(context).size.width - 80;
   }

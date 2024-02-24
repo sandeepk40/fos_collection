@@ -16,20 +16,14 @@ import "../../../../../core/utils/common_utils.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../../../common/account/data/datasource/remote/allocated_account_api.dart";
-import "../../../../common/account/data/datasource/remote/call_status_api.dart";
-import "../../../../common/account/data/datasource/remote/online_call_api.dart";
 import "../../../../common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
-import "../../../../common/account/data/repository_imp/call_status_repository_impl.dart";
-import "../../../../common/account/data/repository_imp/online_call_repository_impl.dart";
 import "../../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../../common/account/domain/entities/call_status_entity.dart";
 import "../../../../common/account/domain/repositories/allocated_accounts_repository.dart";
-import "../../../../common/account/domain/repositories/call_status_repository.dart";
-import "../../../../common/account/domain/repositories/online_call_repository.dart";
 import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../common/user/domain/repository/user_info_repository.dart";
-import "../../../allocated_accounts/allocated_accounts_constants.dart";
+import "../../../../common/user_location/data/local/user_location_db_data_source.dart";
 import "../../../../common/latlong/data/datasource/remote/lat_long_api.dart";
 import "../../data/datasource/remote/legal_history_api.dart";
 import "../../data/datasource/remote/payment_history_api.dart";
@@ -46,7 +40,6 @@ import "../../data/repository_imp/payment_history_repository_impl.dart";
 import "../../data/repository_imp/resend_receipt_repository_impl.dart";
 import "../../domain/entities/accordion_entity.dart";
 import "../../domain/entities/account_details_entity.dart";
-import "../../domain/entities/borrower_details_entity.dart";
 import "../../domain/entities/customer_details_entity.dart";
 import "../../domain/entities/legal_history_entity.dart";
 import "../../domain/entities/payment_history_entity.dart";
@@ -85,16 +78,18 @@ class AccountDetailsBloc
   PaymentReceiptEntity? receiptEntity;
   late bool legalInitiated;
   late LegalHistoryRepository legalHistoryRepository;
+  late UserLocationDbDataSourceImpl userLocationDbDataSourceImpl;
 
-  AccountDetailsBloc(
-      {AccountDetailsRepository? accountDetailsRepo,
-      PaymentHistoryRepository? paymentHistoryRepo,
-      UserInfoRepository? userInfoRepo,
-      ResendReceiptRepository? resendReceiptRepo,
-      AllocatedAccountsRepository? allocatedAccountsRepository,
-      LatLongRepository? latLongRepo,
-      LegalHistoryRepository? legalHistoryRepo})
-      : super(AccountDetailsDataState(
+  AccountDetailsBloc({
+    AccountDetailsRepository? accountDetailsRepo,
+    PaymentHistoryRepository? paymentHistoryRepo,
+    UserInfoRepository? userInfoRepo,
+    ResendReceiptRepository? resendReceiptRepo,
+    AllocatedAccountsRepository? allocatedAccountsRepository,
+    UserLocationDbDataSourceImpl? userLocationDbDataSourceImpl,
+    LatLongRepository? latLongRepo,
+    LegalHistoryRepository? legalHistoryRepo,
+  }) : super(AccountDetailsDataState(
             status: AccountDetailStatus.initial,
             accountDetailsEntity: AccountDetailsEntity())) {
     if (Platform.isAndroid) {
@@ -135,6 +130,8 @@ class AccountDetailsBloc
         LegalHistoryRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
             legalHistoryApi: LegalHistoryApi(CollectionNetworkClient().dio));
+    this.userLocationDbDataSourceImpl =
+        userLocationDbDataSourceImpl ?? UserLocationDbDataSourceImpl();
 
     on<GetAccountDetailsEvent>(_getAccountDetails);
     on<AccountAccordionExpandEvent>(_onExpansionChanged);
@@ -161,6 +158,14 @@ class AccountDetailsBloc
     emit(state.copyWith(
       status: AccountDetailStatus.loading,
     ));
+    CommonUtils.getCurrentPosition().then((position) {
+      if (position != null) {
+        userLocationDbDataSourceImpl.storeUserLocationData(
+            latitude: position.latitude,
+            longitude: position.longitude,
+            currentDate: DateTime.now());
+      }
+    });
     hpaNumber = event.accountDetailsRequestModel.hpaNumber;
     final Result<AccountDetailsEntity> result =
         await accountDetailsRepository.fetchAccountDetails(
@@ -283,8 +288,8 @@ class AccountDetailsBloc
   FutureOr<void> _resendReceipt(
       ResendReceiptEvent event, Emitter<AccountDetailsDataState> emit) async {
     emit(state.copyWith(status: AccountDetailStatus.resendReceiptLoading));
-    AllocatedAccountEntity? allocatedAccountEntity = allocatedAccountsRepository
-        .fetchAccountForSelectedHPA(hpaNumber);
+    AllocatedAccountEntity? allocatedAccountEntity =
+        allocatedAccountsRepository.fetchAccountForSelectedHPA(hpaNumber);
     final Result<dynamic> result = await resendReceiptRepository.resendReceipt(
         hpaNumber: hpaNumber,
         receiptEmail: allocatedAccountEntity?.customerEmail,

@@ -6,6 +6,8 @@ import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/components/no_data_found_widget.dart";
 import "package:fos_collection/core/constants/deposition_widget_keys.dart";
+import "package:fos_collection/features/common/user_location/data/local/user_location_db_data_source.dart";
+// import "package:fos_collection/features/deposition/common/components/chip_filter_list_widget.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/data/datasource/remote/create_pay_in_slip_api.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/data/datasource/remote/unbatched_deposition_api.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/data/repository_imp/create_pay_in_slip_repository_impl.dart";
@@ -42,6 +44,9 @@ class MockLocationHelperImpl extends Mock implements LocationHelperImpl {}
 
 class MockDateTimeHelperImpl extends Mock implements DateTimeHelperImpl {}
 
+class MockUserLocationDbDataSourceImpl extends Mock
+    implements UserLocationDbDataSourceImpl {}
+
 void main() {
   late MockCreatePayInSlipApi mockCreatePayInSlipApi;
   late DepositionRepositoryImpl depositionRepositoryImpl;
@@ -49,6 +54,7 @@ void main() {
   late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
   late MockUnbatchedDepositionActions mockActions;
   late MockNavigatorObserver mockNavigatorObserver;
+  late MockUserLocationDbDataSourceImpl mockUserLocationDbDataSourceImpl;
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -57,6 +63,7 @@ void main() {
     mockCreatePayInSlipApi = MockCreatePayInSlipApi();
     mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
     mockActions = MockUnbatchedDepositionActions();
+    mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
   });
 
   testWidgets("Un Batched list View with Data", (WidgetTester tester) async {
@@ -73,6 +80,7 @@ void main() {
     final DepositionBloc depositionBloc = DepositionBloc(
       depositionRepositoryImpl,
       createPayInSlipRepositoryImpl,
+      mockUserLocationDbDataSourceImpl,
     );
 
     mockNavigatorObserver = MockNavigatorObserver();
@@ -118,6 +126,7 @@ void main() {
     final DepositionBloc depositionBloc = DepositionBloc(
       depositionRepositoryImpl,
       createPayInSlipRepositoryImpl,
+      mockUserLocationDbDataSourceImpl,
     );
 
     mockNavigatorObserver = MockNavigatorObserver();
@@ -159,6 +168,7 @@ void main() {
     final DepositionBloc depositionBloc = DepositionBloc(
       depositionRepositoryImpl,
       createPayInSlipRepositoryImpl,
+      mockUserLocationDbDataSourceImpl,
     );
 
     mockNavigatorObserver = MockNavigatorObserver();
@@ -193,6 +203,7 @@ void main() {
     final DepositionBloc depositionBloc = DepositionBloc(
       depositionRepositoryImpl,
       createPayInSlipRepositoryImpl,
+      mockUserLocationDbDataSourceImpl,
     );
 
     mockNavigatorObserver = MockNavigatorObserver();
@@ -230,6 +241,7 @@ void main() {
     final DepositionBloc depositionBloc = DepositionBloc(
         depositionRepositoryImpl,
         createPayInSlipRepositoryImpl,
+        mockUserLocationDbDataSourceImpl,
         MockSystemStatusManager());
 
     mockNavigatorObserver = MockNavigatorObserver();
@@ -277,6 +289,7 @@ void main() {
     final DepositionBloc depositionBloc = DepositionBloc(
         depositionRepositoryImpl,
         createPayInSlipRepositoryImpl,
+        mockUserLocationDbDataSourceImpl,
         MockSystemStatusErrorManager());
 
     mockNavigatorObserver = MockNavigatorObserver();
@@ -322,6 +335,7 @@ void main() {
     final DepositionBloc depositionBloc = DepositionBloc(
         depositionRepositoryImpl,
         createPayInSlipRepositoryImpl,
+        mockUserLocationDbDataSourceImpl,
         MockSystemStatusManager());
 
     mockNavigatorObserver = MockNavigatorObserver();
@@ -358,5 +372,11 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(ReceiptsWithErrorWidget), findsOneWidget);
+//TODO - SANJAY FIX Below commented lines
+//     await tester.tap(find.byType(kebabMenuButton));
+//     await tester.pumpAndSettle();
+//     await tester.tap(find.text("Helpdesk"));
+//     await tester.pumpAndSettle();
+//     verify(() => mockNavigatorObserver.didPush(raiseATicketScreen, any()));
   });
 }

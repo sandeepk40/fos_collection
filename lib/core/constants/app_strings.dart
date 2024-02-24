@@ -224,7 +224,6 @@ const String kAutofin = "AUTOFIN";
 const String kFinnone = "FINNONE";
 const String kDD = "DD";
 const String kCash = "Cash";
-const String kInsurance = "Insurance";
 const String kMls = "MLS";
 const String kDynamicQR = "Dynamic QR";
 const String kReceiptLimitExceededMsg =
@@ -234,7 +233,7 @@ const String kCashLimitExceededMsg =
 const String kLimitExceeded = "Limit Exceeded";
 const String kDynamicQRCodeNotAvailableInOffline =
     "Dynamic QR payment option is not available in offline mode. Please come online to use dynamic QR payment option";
-const String kTypeOfInsurance = "Type of Insurance";
+const String kTypeOfInsurance = "Type of";
 const String kPaymentFailedMessage =
     "Payment failed. MOM not recorded. Please retry.";
 //Address Types:

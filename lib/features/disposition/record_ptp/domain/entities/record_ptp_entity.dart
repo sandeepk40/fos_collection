@@ -76,7 +76,7 @@ class RecordPtpEntity with EquatableMixin {
   AllocatedAccountEntity? allocatedAccountEntity;
   List<String> modeOfContact;
   String? selectModeOfContact;
-  List<TransactionType>? transactionType;
+  List<TransactionTypeData>? transactionType;
   List<ConfigurationsDataCommonEntity> personContactedEntities;
   ConfigurationsDataCommonEntity? selectPersonContactedEntity;
   List<DispositionDataOfflineModelEntity> dispositionEntities;

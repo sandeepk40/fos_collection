@@ -139,13 +139,6 @@ class CommonUtils {
     double value = amount.contains(kRupees)
         ? double.parse(amount.substring(2).replaceAll(",", ""))
         : double.parse(amount);
-    return amount.startsWith("-") ? -value : value;
-  }
-
-  static double convertAmountForShowInfoView(String amount) {
-    double value = amount.contains(kRupees)
-        ? double.parse(amount.substring(2).replaceAll(",", ""))
-        : double.parse(amount);
     return value;
   }
 

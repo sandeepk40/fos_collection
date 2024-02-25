@@ -391,7 +391,7 @@ class OverDueDetailWidget extends StatelessWidget {
                   keyString: context
                       .dispositionAndDepositionLocalization.overdueDemandText,
                   valueString:
-                      " $kRupees ${CommonUtils.convertAmountForShowInfoView(recordPtpEntity?.allocatedAccountEntity?.amount ?? "0")}"),
+                      " $kRupees ${CommonUtils.convertAmount(recordPtpEntity?.allocatedAccountEntity?.amount ?? "0")}"),
             ),
             Visibility(
               visible: (recordPtpEntity?.allocatedAccountEntity?.aic ?? 0) > 0,

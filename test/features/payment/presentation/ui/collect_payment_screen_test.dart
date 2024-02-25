@@ -5,8 +5,10 @@ import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/utils/file_handler/file_system.dart";
+import "package:fos_collection/features/common/master_config.dart";
 import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
+import "package:fos_collection/features/common/user_location/data/local/user_location_db_data_source.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/record_ptp_repository_manager_impl.dart";
 import "package:fos_collection/features/payment/data/repository_impl/payment_repository_manager_impl.dart";
 import "package:fos_collection/features/payment/domain/entities/collect_payment_enum.dart";
@@ -36,12 +38,40 @@ class MockUserInfoRepository extends Mock implements UserInfoRepository {
 class MockAllocatedAccountSyncDBSource extends Mock
     implements AllocatedAccountSyncDBSource {}
 
+class MockUserLocationDbDataSourceImpl extends Mock
+    implements UserLocationDbDataSourceImpl {}
+
 void main() {
   late MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource;
+  late MockUserLocationDbDataSourceImpl mockUserLocationDbDataSourceImpl;
+
+  MasterConfig.paymentDropdown.autoFinTransactionList = [
+    NestedConfigDropdown(value: "Installment amount"),
+    NestedConfigDropdown(value: "AIC"),
+    NestedConfigDropdown(value: "Legal charges"),
+    NestedConfigDropdown(value: "Cheque return charges"),
+    NestedConfigDropdown(value: "Vehicle release charges"),
+    NestedConfigDropdown(value: "Insurance", children: [
+      NestedConfigDropdown(value: "MLS"),
+      NestedConfigDropdown(value: "MAS"),
+      NestedConfigDropdown(value: "Motor"),
+    ]),
+    NestedConfigDropdown(value: "Travel debt"),
+  ];
+  MasterConfig.paymentDropdown.finOneTransactionList = [
+    NestedConfigDropdown(value: "Total overdue amount"),
+    NestedConfigDropdown(value: "Insurance", children: [
+      NestedConfigDropdown(value: "MLS"),
+      NestedConfigDropdown(value: "MAS"),
+      NestedConfigDropdown(value: "Motor"),
+    ]),
+    NestedConfigDropdown(value: "Travel debt"),
+  ];
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     mockAllocatedAccountSyncDBSource = MockAllocatedAccountSyncDBSource();
+    mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
   });
 
   Widget makeTestableWidget(
@@ -82,6 +112,7 @@ void main() {
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
         userInfoRepo: MockUserInfoRepository(),
         systemStatusManager: MockSystemStatusManager(),
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         paymentRepository: paymentRepositoryImpl);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -125,6 +156,7 @@ void main() {
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
         paymentRepository: paymentRepositoryImpl,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         userInfoRepo: MockUserInfoRepository(),
         systemStatusManager: MockSystemStatusManager());
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -145,7 +177,7 @@ void main() {
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.contact));
 
     collectPaymentBloc.paymentEntity.transactionList![0].value = 200;
-    collectPaymentBloc.paymentEntity.transactionList![0].insurance = "MLS";
+    collectPaymentBloc.paymentEntity.transactionList![0].selectedChildName = "MLS";
 
     collectPaymentBloc
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.transactionList));
@@ -196,6 +228,7 @@ void main() {
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
         userInfoRepo: MockUserInfoRepository(),
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockSystemStatusManager(),
         paymentRepository: paymentRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -216,7 +249,7 @@ void main() {
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.contact));
 
     collectPaymentBloc.paymentEntity.transactionList![0].value = 200;
-    collectPaymentBloc.paymentEntity.transactionList![0].insurance = "MLS";
+    collectPaymentBloc.paymentEntity.transactionList![0].selectedChildName = "MLS";
 
     collectPaymentBloc
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.transactionList));
@@ -260,6 +293,7 @@ void main() {
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
         userInfoRepo: MockUserInfoRepository(),
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockSystemStatusManager(),
         paymentRepository: paymentRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -280,7 +314,7 @@ void main() {
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.contact));
 
     collectPaymentBloc.paymentEntity.transactionList![0].value = 200;
-    collectPaymentBloc.paymentEntity.transactionList![0].insurance = "MLS";
+    collectPaymentBloc.paymentEntity.transactionList![0].selectedChildName = "MLS";
 
     collectPaymentBloc
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.transactionList));
@@ -329,6 +363,7 @@ void main() {
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
         userInfoRepo: MockUserInfoRepository(),
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockSystemStatusManager(),
         paymentRepository: paymentRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -349,7 +384,7 @@ void main() {
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.contact));
 
     collectPaymentBloc.paymentEntity.transactionList![0].value = 200;
-    collectPaymentBloc.paymentEntity.transactionList![0].insurance = "MLS";
+    collectPaymentBloc.paymentEntity.transactionList![0].selectedChildName = "MLS";
 
     collectPaymentBloc
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.transactionList));
@@ -398,6 +433,7 @@ void main() {
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
         userInfoRepo: MockUserInfoRepository(),
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockSystemStatusManager(),
         paymentRepository: paymentRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -418,7 +454,7 @@ void main() {
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.contact));
 
     collectPaymentBloc.paymentEntity.transactionList![0].value = 200;
-    collectPaymentBloc.paymentEntity.transactionList![0].insurance = "MLS";
+    collectPaymentBloc.paymentEntity.transactionList![0].selectedChildName = "MLS";
 
     collectPaymentBloc
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.transactionList));
@@ -461,6 +497,7 @@ void main() {
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
         userInfoRepo: MockUserInfoRepository(),
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockSystemStatusManager(),
         paymentRepository: paymentRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -480,7 +517,7 @@ void main() {
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.contact));
 
     collectPaymentBloc.paymentEntity.transactionList![0].value = 200;
-    collectPaymentBloc.paymentEntity.transactionList![0].insurance = "MLS";
+    collectPaymentBloc.paymentEntity.transactionList![0].selectedChildName = "MLS";
 
     collectPaymentBloc
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.transactionList));
@@ -547,6 +584,7 @@ void main() {
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
         userInfoRepo: MockUserInfoRepository(),
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockSystemStatusManager(),
         paymentRepository: paymentRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -566,7 +604,7 @@ void main() {
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.contact));
 
     collectPaymentBloc.paymentEntity.transactionList![0].value = 200;
-    collectPaymentBloc.paymentEntity.transactionList![0].insurance = "MLS";
+    collectPaymentBloc.paymentEntity.transactionList![0].selectedChildName = "MLS";
 
     collectPaymentBloc
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.transactionList));
@@ -640,6 +678,7 @@ void main() {
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
         userInfoRepo: MockUserInfoRepository(),
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockSystemStatusManager(),
         paymentRepository: paymentRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -662,7 +701,7 @@ void main() {
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.contact));
 
     collectPaymentBloc.paymentEntity.transactionList![0].value = 200;
-    collectPaymentBloc.paymentEntity.transactionList![0].insurance = "MLS";
+    collectPaymentBloc.paymentEntity.transactionList![0].selectedChildName = "MLS";
 
     collectPaymentBloc
         .add(getCollectionFieldChangeEvent(CollectPaymentEnum.transactionList));
@@ -706,6 +745,7 @@ void main() {
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
         userInfoRepo: MockUserInfoRepository(),
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockSystemStatusManager(),
         paymentRepository: paymentRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(

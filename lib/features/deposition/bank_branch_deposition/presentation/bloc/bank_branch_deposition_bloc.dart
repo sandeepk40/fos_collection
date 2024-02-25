@@ -16,6 +16,7 @@ import "../../../../../network/network_service.dart";
 import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../common/user/domain/repository/user_info_repository.dart";
+import "../../../../common/user_location/data/local/user_location_db_data_source.dart";
 import "../../../../disposition/record_ptp/data/datasource/remote/undeposited_payments_api.dart";
 import "../../../../disposition/record_ptp/data/repository_impl/undeposited_payments_repository_impl.dart";
 import "../../../../disposition/record_ptp/domain/repositories/undeposited_payments_repository.dart";
@@ -46,6 +47,7 @@ class BankBranchDepositionBloc
   late UserInfoRepository userInfoRepository;
   late SystemStatusManager systemStatusManager;
   late List<MMFSLBranchDetailEntity> listMMFSLBranchDetailEntity = [];
+  late UserLocationDbDataSourceImpl userLocationDbDataSourceImpl;
 
   BankBranchDepositionBloc(
       {BankBranchDepositionRepository? bankBranchDepositionRepository,
@@ -53,6 +55,7 @@ class BankBranchDepositionBloc
       MMFSLBranchListRepository? mmfslBranchListRepository,
       UserBankListRepository? userBankListRepository,
       UserInfoRepository? userInfoRepository,
+      UserLocationDbDataSourceImpl? userLocationDbDataSourceImpl,
       SystemStatusManager? systemStatusManagerImp})
       : super(BankBranchDepositionState(key: UniqueKey())) {
     this.bankBranchDepositionRepository = bankBranchDepositionRepository ??
@@ -86,6 +89,8 @@ class BankBranchDepositionBloc
         UserInfoRepositoryImpl(
             userAccountDatabaseConnector: UserAccountDatabaseConnectorImpl(
                 buildNumber: databaseSchemaVersion));
+    this.userLocationDbDataSourceImpl =
+        userLocationDbDataSourceImpl ?? UserLocationDbDataSourceImpl();
     systemStatusManager = systemStatusManagerImp ??
         SystemStatusManagerImpl(
             completeRequestList: [
@@ -297,6 +302,12 @@ class BankBranchDepositionBloc
     if (_validateData()) {
       emit(state.copyWith(
           depositionState: BankBranchDepositionStateStatus.loading));
+      userLocationDbDataSourceImpl.storeUserLocationData(
+          latitude:
+              double.tryParse(bankBranchDepositionEntity.latitude ?? "0") ?? 0,
+          longitude:
+              double.tryParse(bankBranchDepositionEntity.longitude ?? "0") ?? 0,
+          currentDate: DateTime.now());
       Result<BankBranchDepositionResponseModel> result =
           await bankBranchDepositionRepository
               .submitBankBranchDeposition(bankBranchDepositionEntity);

@@ -7,6 +7,7 @@ import "package:geolocator/geolocator.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../features/accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../../features/common/master_config.dart";
+import "../../features/payment/domain/entities/transaction_type_entity.dart";
 import "../extensions/list_extensions.dart";
 import "date_time_helper.dart";
 import "package:storage/storage_manager.dart";
@@ -114,26 +115,20 @@ class CommonUtils {
         .toList();
   }
 
-  static List<String> getAutoFinTransactionList() {
+  static List<TransactionTypeData> getAutoFinTransactionList() {
     return MasterConfig.paymentDropdown.autoFinTransactionList
-        .map((e) => e.value.trim())
+        .map((e) => TransactionTypeData(name: e.value.trim(), code: 0,children:
+            e.children?.map((e) => TransactionTypeData(name: e.value.trim(), code: 0,children: [], value: 0))
+        .toList(), value: 0))
         .toList();
   }
 
-  static List<String> getFinOneTransactionList() {
-    return MasterConfig.paymentDropdown.finOneTransactionList
-        .map((e) => e.value.trim())
+  static List<TransactionTypeData> getFinOneTransactionList() {
+    return MasterConfig.paymentDropdown.autoFinTransactionList
+        .map((e) => TransactionTypeData(name: e.value.trim(), code: 0,children:
+    e.children?.map((e) => TransactionTypeData(name: e.value.trim(), code: 0,children: [], value: 0))
+        .toList(), value: 0))
         .toList();
-  }
-
-  static List<String> getInsuranceList() {
-    var list = MasterConfig.paymentDropdown.autoFinTransactionList
-            .where((element) => element.value == kInsurance)
-            .toList()
-            .safe(0)
-            ?.children ??
-        [];
-    return list.map((e) => e.value.trim()).toList();
   }
 
   static Future<bool> getNetworkStatus() async {
@@ -144,7 +139,7 @@ class CommonUtils {
     double value = amount.contains(kRupees)
         ? double.parse(amount.substring(2).replaceAll(",", ""))
         : double.parse(amount);
-    return amount.startsWith("-") ? -value : value;
+    return value;
   }
 
   static double getDropDownWidth(BuildContext context) {
@@ -216,5 +211,33 @@ class CommonUtils {
       return " $text";
     }
     return "";
+  }
+
+  static double getAmount({required String transactionType, required RecordPtpEntity recordPtpEntity} ) {
+    switch (transactionType) {
+      case kInstallmentAmount:
+        return (recordPtpEntity?.allocatedAccountEntity?.currentDemand ??
+            0)+(CommonUtils.convertAmount(
+            recordPtpEntity?.allocatedAccountEntity?.amount ?? "0"));
+      case kAIC:
+        return recordPtpEntity?.allocatedAccountEntity?.aic ?? 0;
+      case kLegalCharges:
+        return recordPtpEntity?.allocatedAccountEntity?.legalCharges ??
+            0;
+      case kChequeReturnCharges:
+        return recordPtpEntity?.allocatedAccountEntity?.chequeReturnCharges ??
+            0;
+      case kCashHandlingCharges:
+        return recordPtpEntity?.allocatedAccountEntity?.cashHandlingCharges ??
+            0;
+      case kVehicleReleaseCharges:
+        return recordPtpEntity?.allocatedAccountEntity
+            ?.vehicleReleaseCharges ??
+            0;
+      case kTotalOverdueAmount:
+        return CommonUtils.computeTotalOverDueAmount(recordPtpEntity);
+      default:
+        return 0;
+    }
   }
 }

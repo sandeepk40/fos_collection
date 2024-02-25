@@ -117,7 +117,7 @@ CollectPaymentFieldChangeEvent getCollectionFieldChangeEvent(
         DenominationEntity("500", 1, 500)
       ],
       transactionList: [
-        TransactionType(name: "Insurance", value: 200, insurance: "MLS"),
+        TransactionTypeData(name: "Insurance", value: 200, selectedChildName: "MLS", code: 1),
       ]);
 }
 

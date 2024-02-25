@@ -1,6 +1,7 @@
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/features/common/user_location/data/local/user_location_db_data_source.dart";
 import "package:fos_collection/features/deposition/common/components/chip_filter_list_widget.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/data/datasource/remote/create_pay_in_slip_api.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/data/datasource/remote/unbatched_deposition_api.dart";
@@ -29,6 +30,9 @@ class MockNetworkConnectivityInfo extends Mock
 
 class MockNavigatorObserver extends Mock implements NavigatorObserver {}
 
+class MockUserLocationDbDataSourceImpl extends Mock
+    implements UserLocationDbDataSourceImpl {}
+
 void main() {
   late MockUnBatchedDepositionApi mockUnBatchedDepositionApi;
   late MockCreatePayInSlipApi mockCreatePayInSlipApi;
@@ -37,6 +41,7 @@ void main() {
   late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
   late MockUnbatchedDepositionActions mockActions;
   late MockNavigatorObserver mockNavigatorObserver;
+  late MockUserLocationDbDataSourceImpl mockUserLocationDbDataSourceImpl;
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -45,6 +50,7 @@ void main() {
     mockCreatePayInSlipApi = MockCreatePayInSlipApi();
     mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
     mockActions = MockUnbatchedDepositionActions();
+    mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
   });
 
   Widget makeTestableWidget({Widget? child, required DepositionBloc bloc}) {
@@ -68,6 +74,7 @@ void main() {
     final DepositionBloc depositionBloc = DepositionBloc(
       depositionRepositoryImpl,
       createPayInSlipRepositoryImpl,
+      mockUserLocationDbDataSourceImpl,
     );
 
     mockNavigatorObserver = MockNavigatorObserver();
@@ -96,6 +103,5 @@ void main() {
 //     await tester.tap(find.text("Helpdesk"));
 //     await tester.pumpAndSettle();
 //     verify(() => mockNavigatorObserver.didPush(raiseATicketScreen, any()));
-
   });
 }

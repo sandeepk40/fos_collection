@@ -341,9 +341,6 @@ class LoanDetails {
   @JsonKey(name: "vehicleReleaseCharges", defaultValue: 0.00)
   late double? vehicleReleaseCharges;
 
-  @JsonKey(name: "cashHandlingCharges", defaultValue: 0.00)
-  late double? cashHandlingCharges;
-
   @JsonKey(name: "npaCategory", defaultValue: "")
   late String? npaCategory;
 
@@ -385,7 +382,6 @@ class LoanDetails {
       this.aic,
       this.amountCollectedTillDate,
       this.amountFinanced,
-      this.cashHandlingCharges,
       this.chequeReturnCharges,
       this.collectionPropensity,
       this.contractStatus,

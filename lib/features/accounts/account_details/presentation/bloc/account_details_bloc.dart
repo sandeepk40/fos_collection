@@ -11,6 +11,7 @@ import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
+import "../../../../../core/utils/common_utils.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../../../common/account/data/datasource/remote/allocated_account_api.dart";
@@ -27,6 +28,7 @@ import "../../../../common/account/domain/repositories/online_call_repository.da
 import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../common/user/domain/repository/user_info_repository.dart";
+import "../../../../common/user_location/data/local/user_location_db_data_source.dart";
 import "../../data/datasource/remote/payment_history_api.dart";
 import "../../data/datasource/remote/account_details_api.dart";
 import "../../data/datasource/remote/resend_receipt_api.dart";
@@ -65,12 +67,14 @@ class AccountDetailsBloc
   String printerName = "";
   UserInfoEntity? userInfoEntity;
   PaymentReceiptEntity? receiptEntity;
+  late UserLocationDbDataSourceImpl userLocationDbDataSourceImpl;
   AccountDetailsBloc({
     AccountDetailsRepository? accountDetailsRepo,
     PaymentHistoryRepository? paymentHistoryRepo,
     UserInfoRepository? userInfoRepo,
     ResendReceiptRepository? resendReceiptRepo,
     AllocatedAccountsRepository? allocatedAccountsRepository,
+    UserLocationDbDataSourceImpl? userLocationDbDataSourceImpl,
   }) : super(AccountDetailsDataState(
             status: AccountDetailStatus.initial,
             accountDetailsEntity: AccountDetailsEntity())) {
@@ -104,6 +108,8 @@ class AccountDetailsBloc
         ResendReceiptRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
             resendReceiptApi: ResendReceiptApi(CollectionNetworkClient().dio));
+    this.userLocationDbDataSourceImpl =
+        userLocationDbDataSourceImpl ?? UserLocationDbDataSourceImpl();
 
     on<GetAccountDetailsEvent>(_getAccountDetails);
     on<AccountAccordionExpandEvent>(_onExpansionChanged);
@@ -123,6 +129,14 @@ class AccountDetailsBloc
     emit(state.copyWith(
       status: AccountDetailStatus.loading,
     ));
+    CommonUtils.getCurrentPosition().then((position) {
+      if (position != null) {
+        userLocationDbDataSourceImpl.storeUserLocationData(
+            latitude: position.latitude,
+            longitude: position.longitude,
+            currentDate: DateTime.now());
+      }
+    });
     hpaNumber = event.accountDetailsRequestModel.hpaNumber;
     final Result<AccountDetailsEntity> result =
         await accountDetailsRepository.fetchAccountDetails(
@@ -174,7 +188,8 @@ class AccountDetailsBloc
     var customerDetailsEntity = accountDetailsEntity.customerDetailsEntity;
     customerDetailsEntity = customerDetailsEntity?.copyWith(
         contactActionItemModelList: customerDetailsEntity.getContactActionItems(
-            isOffline: isMVPBuild || (accountDetailsEntity.isOffline ?? false)));
+            isOffline:
+                isMVPBuild || (accountDetailsEntity.isOffline ?? false)));
     accountDetailsEntity = accountDetailsEntity.copyWith(
         customerDetailsEntity: customerDetailsEntity,
         accordionsEntity: accountDetailsEntity.getAccordions(),
@@ -241,8 +256,8 @@ class AccountDetailsBloc
   FutureOr<void> _resendReceipt(
       ResendReceiptEvent event, Emitter<AccountDetailsDataState> emit) async {
     emit(state.copyWith(status: AccountDetailStatus.resendReceiptLoading));
-    AllocatedAccountEntity? allocatedAccountEntity = allocatedAccountsRepository
-        .fetchAccountForSelectedHPA(hpaNumber);
+    AllocatedAccountEntity? allocatedAccountEntity =
+        allocatedAccountsRepository.fetchAccountForSelectedHPA(hpaNumber);
     final Result<dynamic> result = await resendReceiptRepository.resendReceipt(
         hpaNumber: hpaNumber,
         receiptEmail: allocatedAccountEntity?.customerEmail,

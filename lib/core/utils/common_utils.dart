@@ -154,8 +154,11 @@ class CommonUtils {
     return value;
   }
 
-  static String convertIntoValidDouble(String value){
-    return value.replaceAll(",", "").replaceAll(kRupees, "").replaceAll(" ", "");
+  static String convertIntoValidDouble(String value) {
+    return value
+        .replaceAll(",", "")
+        .replaceAll(kRupees, "")
+        .replaceAll(" ", "");
   }
 
   static double getDropDownWidth(BuildContext context) {
@@ -248,26 +251,33 @@ class CommonUtils {
       required RecordPtpEntity recordPtpEntity}) {
     switch (transactionType) {
       case kInstallmentAmount:
-        return (recordPtpEntity?.allocatedAccountEntity?.currentDemand ?? 0) +
-            (CommonUtils.convertAmount(
-                recordPtpEntity?.allocatedAccountEntity?.amount ?? "0"));
+        double totalInstallmentAmount =
+            (recordPtpEntity.allocatedAccountEntity?.currentDemand ?? 0) +
+                (CommonUtils.convertAmount(
+                    recordPtpEntity.allocatedAccountEntity?.amount ?? "0"));
+        return getAbsoluteAmount(totalInstallmentAmount);
       case kAIC:
-        return recordPtpEntity?.allocatedAccountEntity?.aic ?? 0;
+        return getAbsoluteAmount(
+            recordPtpEntity.allocatedAccountEntity?.aic ?? 0);
       case kLegalCharges:
-        return recordPtpEntity?.allocatedAccountEntity?.legalCharges ?? 0;
+        return getAbsoluteAmount(
+            recordPtpEntity.allocatedAccountEntity?.legalCharges ?? 0);
       case kChequeReturnCharges:
-        return recordPtpEntity?.allocatedAccountEntity?.chequeReturnCharges ??
-            0;
-      case kCashHandlingCharges:
-        return recordPtpEntity?.allocatedAccountEntity?.cashHandlingCharges ??
-            0;
+        return getAbsoluteAmount(
+            recordPtpEntity.allocatedAccountEntity?.chequeReturnCharges ?? 0);
       case kVehicleReleaseCharges:
-        return recordPtpEntity?.allocatedAccountEntity?.vehicleReleaseCharges ??
-            0;
+        return getAbsoluteAmount(
+            recordPtpEntity.allocatedAccountEntity?.vehicleReleaseCharges ?? 0);
       case kTotalOverdueAmount:
-        return CommonUtils.computeTotalOverDueAmount(recordPtpEntity);
+        double totalOverDue =
+            CommonUtils.computeTotalOverDueAmount(recordPtpEntity);
+        return getAbsoluteAmount(totalOverDue);
       default:
         return 0;
     }
+  }
+
+  static double getAbsoluteAmount(double amount) {
+    return amount > 0 ? amount : 0;
   }
 }

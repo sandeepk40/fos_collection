@@ -27,7 +27,8 @@ class DepositionEntityMapper {
               branch: e.branch,
               receiptAmount: e.receiptAmount,
               receiptNo: e.receiptNo,
-              hpaNo: e.hpaNo))
+              hpaNo: e.hpaNo,
+              status: e.status))
           .toList(),
       listBankBranchAckPisEntity: pisDetailsData?.bankDetailsWithAckSlipModel
           ?.map(

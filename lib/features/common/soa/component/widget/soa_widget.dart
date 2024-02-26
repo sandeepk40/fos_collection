@@ -8,7 +8,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_inappwebview/flutter_inappwebview.dart";
 import "../../../../../core/utils/date_time_helper.dart";
-import "../../../ptp_disposition_constants.dart";
+import "../../../master_config.dart";
 import "../bloc/soa_bloc.dart";
 import "../bloc/soa_event.dart";
 import "../bloc/soa_state.dart";
@@ -52,7 +52,7 @@ class SOAWidget extends StatelessWidget {
                       onLoadStop: (controller, url) async {
                         String urlString = url.toString();
                         if (urlString
-                            .contains(PtpConfig.viewSOASuccessFileName)) {
+                            .contains(MasterConfig.dataConfig.viewSOASuccessFileName)) {
                           debugPrint("Load Stop URL: $url");
                           context.read<SOABloc>().add(
                                 GetSOADetailsEvent(
@@ -61,9 +61,9 @@ class SOAWidget extends StatelessWidget {
                                 ),
                               );
                         } else if (urlString
-                                .contains(PtpConfig.viewSOAContractNotExist) ||
+                                .contains(MasterConfig.dataConfig.viewSOAContractNotExist) ||
                             urlString
-                                .contains(PtpConfig.viewSOAUnderMaintenance)) {
+                                .contains(MasterConfig.dataConfig.viewSOAUnderMaintenance)) {
                           context.read<SOABloc>().add(NoContractExitEvent());
                         }
                       },

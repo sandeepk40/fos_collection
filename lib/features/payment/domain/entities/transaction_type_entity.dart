@@ -1,14 +1,16 @@
-class TransactionType {
+class TransactionTypeData {
   String name;
-  String? type;
-  String? insurance;
+  int code;
+  List<TransactionTypeData>? children = [];
   double value;
   String? transactionErrorMessage;
+  String? selectedChildName;
 
-  TransactionType(
+  TransactionTypeData(
       {required this.name,
-      this.type,
+      this.children,
+      required this.code,
       required this.value,
-      this.insurance,
+        this.selectedChildName,
       this.transactionErrorMessage});
 }

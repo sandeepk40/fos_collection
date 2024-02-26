@@ -15,10 +15,12 @@ import "../../../../core/constants/app_strings.dart";
 import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../../network/network_service.dart";
-import "../../../common/ptp_disposition_constants.dart";
+import "../../../common/account/domain/entities/contact_address_entity.dart";
+import "../../../common/master_config.dart";
 import "../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../common/user/domain/repository/user_info_repository.dart";
+import "../../../common/user_location/data/local/user_location_db_data_source.dart";
 import "../../../disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "../../../disposition/record_ptp/data/model/record_ptp_response_model.dart";
 import "../../../disposition/record_ptp/data/repository_impl/record_ptp_repository_manager_impl.dart";
@@ -33,6 +35,7 @@ import "../../domain/entities/collect_payment_enum.dart";
 import "../../domain/entities/denomination_entity.dart";
 import "../../domain/entities/transaction_type_entity.dart";
 import "../../domain/repositories/payment_repository_manager.dart";
+import "package:collection/collection.dart";
 
 part "collect_payment_event.dart";
 
@@ -46,11 +49,13 @@ class CollectPaymentBloc
   bool isValidIfsc = false;
   late SystemStatusManager systemStatusManager;
   late UserInfoRepository userInfoRepository;
+  late UserLocationDbDataSourceImpl userLocationDbDataSourceImpl;
 
   CollectPaymentBloc(
       {RecordPtpRepositoryManager? recordPtpMomRepository,
       PaymentRepositoryManager? paymentRepository,
       UserInfoRepository? userInfoRepo,
+      UserLocationDbDataSourceImpl? userLocationDbDataSourceImpl,
       SystemStatusManager? systemStatusManager})
       : super(CollectPaymentDataState()) {
     on<InitialCollectPaymentEvent>(_initialSetup);
@@ -98,8 +103,10 @@ class CollectPaymentBloc
                     datetimeSettingWrapper: DatetimeSettingWrapper())));
     userInfoRepository = userInfoRepo ??
         UserInfoRepositoryImpl(
-            userAccountDatabaseConnector:
-            UserAccountDatabaseConnectorImpl(buildNumber: databaseSchemaVersion));
+            userAccountDatabaseConnector: UserAccountDatabaseConnectorImpl(
+                buildNumber: databaseSchemaVersion));
+    this.userLocationDbDataSourceImpl =
+        userLocationDbDataSourceImpl ?? UserLocationDbDataSourceImpl();
   }
 
   FutureOr<void> _onCheckAllDeniedRestriction(SubmitCollectPaymentEvent event,
@@ -135,25 +142,11 @@ class CollectPaymentBloc
   FutureOr<void> _transactionList(
       TransactionListEvent event, Emitter<CollectPaymentDataState> emit) async {
     if (event.isAdd) {
-      state.paymentEntity?.transactionList
-          ?.add(TransactionType(name: event.value, value:getAmount(event.value)??0));
+      state.paymentEntity?.transactionList?.add(event.value!);
     }
     if (event.isDelete) {
       paymentEntity.transactionList
-          ?.removeWhere((item) => item.name == event.value);
-    }
-  }
-
-  double? getAmount(String type){
-    switch(type){
-    case kChequeReturnCharges : return paymentEntity?.recordPtpEntity?.allocatedAccountEntity?.chequeReturnCharges ?? 0;
-    case kLegalCharges: return paymentEntity?.recordPtpEntity?.allocatedAccountEntity?.legalCharges ?? 0;
-    case kVehicleReleaseCharges: return paymentEntity?.recordPtpEntity?.allocatedAccountEntity?.vehicleReleaseCharges ?? 0;
-    case kInstallmentAmount: return paymentEntity?.recordPtpEntity?.allocatedAccountEntity?.currentDemand ?? 0;
-    case kAIC: return paymentEntity?.recordPtpEntity?.allocatedAccountEntity?.aic ?? 0;
-    case kCashHandlingCharges: return paymentEntity?.recordPtpEntity?.allocatedAccountEntity?.cashHandlingCharges ?? 0;
-    case kTotalOverdueAmount : return CommonUtils.computeTotalOverDueAmount(paymentEntity.recordPtpEntity);
-    default: 0;
+          ?.removeWhere((item) => item.name == event.value?.name);
     }
   }
 
@@ -174,6 +167,17 @@ class CollectPaymentBloc
     final UserInfoEntity userInfoEntity =
         await userInfoRepository.getUserInfo();
     paymentEntity.branchId = userInfoEntity.branchCode;
+    if (paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType ==
+        kAutofin) {
+      paymentEntity.depositorName = userInfoEntity.name;
+      paymentEntity.depositorMobileNumber = userInfoEntity.mobileNo;
+      AddressEntity? addressEntity = paymentEntity
+          .recordPtpEntity.addressEntities
+          .firstWhereOrNull((element) =>
+              (element.primaryBorrowerAddressType == kPermanentAddress));
+      paymentEntity.customerState = addressEntity?.state;
+    }
+
     if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
         .contains(kDynamicQR)) {
       if (event.callRecordMomApi) {
@@ -211,6 +215,14 @@ class CollectPaymentBloc
 
   FutureOr<void> callSubmitApi(Emitter<CollectPaymentDataState> emit) async {
     emit(state.copyWith(key: UniqueKey(), showLoader: true, showMessage: ""));
+    CommonUtils.getCurrentPosition().then((position) {
+      if (position != null) {
+        userLocationDbDataSourceImpl.storeUserLocationData(
+            latitude: position.latitude,
+            longitude: position.longitude,
+            currentDate: DateTime.now());
+      }
+    });
     final Result result =
         await paymentRepository.submitCollectPayment(paymentEntity);
     if (result is Success<CollectPaymentResponseModel>) {
@@ -256,20 +268,23 @@ class CollectPaymentBloc
         CollectionPaymentEntity(recordPtpEntity: event.recordPtpEntity!);
     if (paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType ==
         kAutofin) {
-      paymentEntity.transactionList = [
-        TransactionType(
-            name: kInstallmentAmount,
-            value: paymentEntity
-                    .recordPtpEntity.allocatedAccountEntity?.currentDemand ??
-                0),
+      var list  = CommonUtils.getAutoFinTransactionList();
+     if (list.isNotEmpty) {
+         paymentEntity.transactionList = [
+        TransactionTypeData(
+            name: CommonUtils.getAutoFinTransactionList().first.name,
+            value:CommonUtils.getAmount(transactionType: CommonUtils.getAutoFinTransactionList().first.name,recordPtpEntity:  paymentEntity.recordPtpEntity)?? 0, code: 0),
       ];
+     }
     } else {
-      paymentEntity.transactionList = [
-        TransactionType(
-            name: kTotalOverdueAmount,
-            value: CommonUtils.computeTotalOverDueAmount(
-                paymentEntity.recordPtpEntity)),
-      ];
+      var list  = CommonUtils.getFinOneTransactionList();
+      if (list.isNotEmpty) {
+        paymentEntity.transactionList = [
+          TransactionTypeData(
+              name: CommonUtils.getAutoFinTransactionList().first.name,
+              value:CommonUtils.getAmount(transactionType: CommonUtils.getAutoFinTransactionList().first.name, recordPtpEntity: paymentEntity.recordPtpEntity)?? 0, code: 0),
+        ];
+      }
     }
 
     paymentEntity.denominationList = [DenominationEntity("500", 0, 0)];
@@ -393,12 +408,11 @@ class CollectPaymentBloc
       }
 
       if ((paymentEntity.totalTransactionAmount ?? 0.0) >
-          DispositionConfig.kDailyCashCollectionLimit) {
+          MasterConfig.dataConfig.kDailyCashCollectionLimit) {
         isDataValid = false;
         CollectionPaymentFieldError collectionPaymentFieldError =
             CollectionPaymentFieldError(
-                errorMessage:
-                    DispositionConfig.kDailyCashLimitCollectPaymentErrorMessage,
+                errorMessage: kDailyCashLimitCollectPaymentErrorMessage(),
                 collectPaymentEnum: CollectPaymentEnum.totalTransactionAmount);
         listCollectionPaymentFieldError.add(collectionPaymentFieldError);
       }
@@ -418,12 +432,14 @@ class CollectPaymentBloc
         }
 
         if (paymentEntity.transactionList![i].name == kTravelDebt &&
-            paymentEntity.transactionList![i].value > 500) {
+            paymentEntity.transactionList![i].value >
+                MasterConfig.dataConfig.kTravelDebtExceedLimit) {
           isDataValid = false;
           paymentEntity.transactionList![i].transactionErrorMessage =
-              kTravelDebtErrorMessage;
+              kTravelDebtErrorMessage();
         } else if (paymentEntity.transactionList![i].name == kTravelDebt &&
-            paymentEntity.transactionList![i].value <= 500) {
+            paymentEntity.transactionList![i].value <=
+                MasterConfig.dataConfig.kTravelDebtExceedLimit) {
           paymentEntity.transactionList![i].transactionErrorMessage = "";
         }
       }

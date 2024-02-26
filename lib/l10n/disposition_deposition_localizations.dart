@@ -853,6 +853,12 @@ abstract class DispositionAndDepositionLocalizations {
   /// **'Payment receipt generated and MOM recorded successfully'**
   String get paymentReceiptGeneratedAndMOMRecordedSuccessfully;
 
+  /// No description provided for @dailyCashLimitErrorMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Installment amount exceeds daily cash collection limit of ₹. {kDailyCashCollectionLimit}. Please use any other payment mode other than cash.'**
+  String dailyCashLimitErrorMessage(String kDailyCashCollectionLimit);
+
   /// No description provided for @ptpMomHistory.
   ///
   /// In en, this message translates to:

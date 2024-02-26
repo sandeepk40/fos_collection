@@ -19,11 +19,9 @@ final pisDetailsCreatedResponse = json.decode('''{
     "status": "CREATED",
     "totalAmount": 0.0,
     "pisCreationDate": "2024-01-02",
-    "placeOfDeposit": null,
-    "branch":null,
-    "paymentMode": null,
-    "imgSlip": null,
-    "imgSlipName": null,
+    "placeOfDeposit": "BRANCH",
+    "branch":"",
+    "paymentMode":"DD",
     "receiptDetails": [
       {
         "receiptNo": "70000008532",
@@ -31,8 +29,9 @@ final pisDetailsCreatedResponse = json.decode('''{
         "receiptAmount": 2000,
         "receiptDate": "2024-01-02",
         "customerName": "MEENA SETHI",
-        "branch": null,
-        "accountType": "AUTOFIN"
+        "branch": "",
+        "accountType": "AUTOFIN",
+        "status":"CREATED"
       }
     ]
   }
@@ -45,11 +44,9 @@ final pisDetailsPendingStatusResponse = json.decode('''{
     "status": "PENDING",
     "totalAmount": 0.0,
     "pisCreationDate": "2024-01-02",
-    "placeOfDeposit": null,
+    "placeOfDeposit": BANK,
     "branch":null,
     "paymentMode": null,
-    "imgSlip": null,
-    "imgSlipName": null,
     "receiptDetails": [
       {
         "receiptNo": "70000008532",
@@ -58,9 +55,93 @@ final pisDetailsPendingStatusResponse = json.decode('''{
         "receiptDate": "2024-01-02",
         "customerName": "MEENA SETHI",
         "branch": null,
-        "accountType": "AUTOFIN"
+        "accountType": "AUTOFIN",
+        "status":"PENDING"
       }
-    ]
+    ],
+      "bankDetailsWithAckSlip": [
+    {
+      "bankName": "HDFC - HD2312434",
+      "bankCode": "1222",
+      "tcCode": "54fd",
+      "acknowledgementSlip": "dasdfasdfsa",
+      "acknowledgementSlipName":"imgName"
+    },
+   
+  ]
+  }
+}
+''');
+
+final pisDetailsCompletedStatusResponse = json.decode('''{
+  "status": "success",
+  "data": {
+    "payInSlipNo": "10000563220240102135905",
+    "status": "COMPLETED",
+    "totalAmount": 0.0,
+    "pisCreationDate": "2024-01-02",
+    "placeOfDeposit": "BANK",
+    "branch":null,
+    "paymentMode": "CASH",
+ 
+    "receiptDetails": [
+      {
+        "receiptNo": "70000008532",
+        "hpaNo": "7096729",
+        "receiptAmount": 2000,
+        "receiptDate": "2024-01-02",
+        "customerName": "MEENA SETHI",
+        "branch": null,
+        "accountType": "AUTOFIN",
+        "status":"COMPLETED"
+      }
+    ],
+    "bankDetailsWithAckSlip": [
+    {
+      "bankName": "HDFC - HD2312434",
+      "bankCode": "1222",
+      "tcCode": "54fd",
+      "acknowledgementSlip": "dasdfasdfsa",
+      "acknowledgementSlipName":"imgName"
+    },
+   
+  ]
+  }
+}
+''');
+
+final pisDetailsRejectedStatusResponse = json.decode('''{
+  "status": "success",
+  "data": {
+    "payInSlipNo": "10000563220240102135905",
+    "status": "REJECTED",
+    "totalAmount": 0.0,
+    "pisCreationDate": "2024-01-02",
+    "placeOfDeposit": null,
+    "branch":null,
+    "paymentMode": "CASH",
+    "receiptDetails": [
+      {
+        "receiptNo": "70000008532",
+        "hpaNo": "7096729",
+        "receiptAmount": 2000,
+        "receiptDate": "2024-01-02",
+        "customerName": "MEENA SETHI",
+        "branch": null,
+        "accountType": "AUTOFIN",
+        "status":"REJECTED"
+      }
+    ],
+    "bankDetailsWithAckSlip": [
+    {
+      "bankName": "HDFC - HD2312434",
+      "bankCode": "1222",
+      "tcCode": "54fd",
+      "acknowledgementSlip": "dasdfasdfsa",
+      "acknowledgementSlipName":"imgName"
+    },
+   
+  ]
   }
 }
 ''');
@@ -89,6 +170,26 @@ class MockPISDetailsSuccessWithPendingStatusApi extends Mock
   Future<PISDetailsResponseModel> getPISDetails({String? payInSlipNo}) async {
     final value =
         PISDetailsResponseModel.fromJson(pisDetailsPendingStatusResponse);
+    return Future.value(value);
+  }
+}
+
+class MockPISDetailsSuccessWithCompletedStatusApi extends Mock
+    implements PISDetailsApi {
+  @override
+  Future<PISDetailsResponseModel> getPISDetails({String? payInSlipNo}) async {
+    final value =
+        PISDetailsResponseModel.fromJson(pisDetailsCompletedStatusResponse);
+    return Future.value(value);
+  }
+}
+
+class MockPISDetailsSuccessWithRejectedStatusApi extends Mock
+    implements PISDetailsApi {
+  @override
+  Future<PISDetailsResponseModel> getPISDetails({String? payInSlipNo}) async {
+    final value =
+        PISDetailsResponseModel.fromJson(pisDetailsRejectedStatusResponse);
     return Future.value(value);
   }
 }

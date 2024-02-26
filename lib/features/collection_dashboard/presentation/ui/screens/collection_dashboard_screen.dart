@@ -11,12 +11,14 @@ class CollectionDashboard extends StatelessWidget {
   final int? appBuildNumber;
   final String userName;
   final Function(int)? onCollectionToggleCallback;
+  final Function onLogout;
 
   const CollectionDashboard(
       {Key? key,
       this.appBuildNumber,
-        this.userName = "",
-        this.onCollectionToggleCallback})
+      this.userName = "",
+      this.onCollectionToggleCallback,
+      required this.onLogout})
       : super(key: key);
 
   void updateAppInfo() {
@@ -30,12 +32,13 @@ class CollectionDashboard extends StatelessWidget {
     return CollectionDashboardWidget(
         childWidget: BlocProvider(
       create: (context) => CollectionDashboardBloc(),
-      child: CollectionBottomNavigationView(
-          onCollectionToggleCallback: (val){
-            if(onCollectionToggleCallback != null){
-              onCollectionToggleCallback!(val) ;
-            }
-          }),
+      child: CollectionBottomNavigationView(onLogout: () {
+        onLogout();
+      }, onCollectionToggleCallback: (val) {
+        if (onCollectionToggleCallback != null) {
+          onCollectionToggleCallback!(val);
+        }
+      }),
     ));
   }
 }

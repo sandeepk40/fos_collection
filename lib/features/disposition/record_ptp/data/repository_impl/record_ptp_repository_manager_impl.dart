@@ -6,7 +6,7 @@ import "../../../../../core/error/network_error_helper.dart";
 import "../../../../../core/utils/file_handler/file_handler.dart";
 import "../../../../../core/utils/file_handler/file_system.dart";
 import "../../../../../network/network_service.dart";
-import "../../../../common/ptp_disposition_constants.dart";
+import "../../../../common/master_config.dart";
 import "../../../../data_sync/outbound/data/models/record_ptp_request_mapper.dart";
 import "../../../../data_sync/outbound/domain/repository/Isolate_outbound_sync_manager.dart";
 import "../../domain/entities/customer_traceable_entity.dart";
@@ -190,12 +190,12 @@ class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
     if (await networkInfo.isConnected() == false) {
       var collectPayments = _dataSource.unSyncCollectPayments();
       if (collectPayments.length >=
-          DispositionConfig.kFEsOfflineNoOfRecipeCollectionLimit) {
+          MasterConfig.dataConfig.kFEsOfflineNoOfRecipeCollectionLimit) {
         return Result.failure(ErrorResponse("ER001", []));
       }
       double totalCollectedAmount = _getTotalCollectedAmount(collectPayments);
       if (totalCollectedAmount >=
-          DispositionConfig.kFEsOfflineAmountCollectionLimit) {
+          MasterConfig.dataConfig.kFEsOfflineAmountCollectionLimit) {
         return Result.failure(ErrorResponse("ER002", []));
       }
     }

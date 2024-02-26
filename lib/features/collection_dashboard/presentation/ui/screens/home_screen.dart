@@ -1,6 +1,13 @@
+import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
+import "package:dls/fonts/app_fonts.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:dls/widgets/appbar/new_dashboard_appbar_widget.dart";
+import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
+import "package:dls/widgets/toggle_button/toggle_widget.dart";
+import "package:localization/localization.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:network/utils/connectivity_info.dart";
@@ -32,15 +39,20 @@ import "../widgets/performance/home_performance_widget.dart";
 
 class HomeScreen extends StatelessWidget {
   final Function(int) onToggleButtonTapped;
-
-  HomeScreen({Key? key, required this.onToggleButtonTapped}) : super(key: key);
+  final Function onLogout;
+  HomeScreen(
+      {Key? key, required this.onToggleButtonTapped, required this.onLogout})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: BlocProvider(
         create: (context) => HomeScreenBloc(),
-        child: HomeScreenView(onToggleButtonTapped: onToggleButtonTapped),
+        child: HomeScreenView(
+          onToggleButtonTapped: onToggleButtonTapped,
+          onLogout: onLogout,
+        ),
       ),
     );
   }
@@ -48,8 +60,10 @@ class HomeScreen extends StatelessWidget {
 
 class HomeScreenView extends StatefulWidget {
   final Function(int) onToggleButtonTapped;
+  final Function onLogout;
 
-  HomeScreenView({Key? key, required this.onToggleButtonTapped})
+  HomeScreenView(
+      {Key? key, required this.onToggleButtonTapped, required this.onLogout})
       : super(key: key);
 
   final iconButton = IconButton(
@@ -71,6 +85,9 @@ class _HomeScreenViewState extends State<HomeScreenView> {
   void initState() {
     super.initState();
     context.read<HomeScreenBloc>().add(GetLandingCollectionsEvent());
+    context
+        .read<HomeScreenBloc>()
+        .add(UpdateNotificationCountEvent());
   }
 
   @override
@@ -105,8 +122,11 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                     value: BlocProvider.of<HomeScreenBloc>(context)),
               ], child: HomeScreenSearch());
             })).then((value) => context
-                .read<HomeScreenBloc>()
-                .add(GetLandingCollectionsEvent()));
+                    .read<HomeScreenBloc>()
+                    .add(GetLandingCollectionsEvent()));
+          },
+          onLogout: () {
+            widget.onLogout();
           },
           onlineVisibility: true,
           isOnline: state.isNetworkStatus,
@@ -146,9 +166,11 @@ class _HomeScreenViewState extends State<HomeScreenView> {
             xoXoDayIncentive: state.homeScreenEntity?.xoxodayIncentive ?? "",
             xoXoDayUrl: state.homeScreenEntity?.xoxodayUrl ?? "",
             onXOXOClick: (String url) {
-              context
-                  .read<HomeScreenBloc>()
-                  .add(XOXOUrlLaunchTapEvent(url: url));
+              if (state.isNetworkStatus) {
+                context
+                    .read<HomeScreenBloc>()
+                    .add(XOXOUrlLaunchTapEvent(url: url));
+              }
             },
           ),
         ),
@@ -216,15 +238,16 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                             myTasksEntityList:
                                 state.homeScreenEntity?.myTasksList ?? [],
                             onItemSelected: (type) {
-                              switch(type){
-                                case MyTaskType.casesToday:{
-                                  collectionGlobalNavigatorKey.currentState
-                                      ?.push(
-                                      MaterialPageRoute(builder: (context) {
-                                        return MyCalendarScreen();
-                                      }));
-                                  break;
-                                }
+                              switch (type) {
+                                case MyTaskType.casesToday:
+                                  {
+                                    collectionGlobalNavigatorKey.currentState
+                                        ?.push(MaterialPageRoute(
+                                            builder: (context) {
+                                      return MyCalendarScreen();
+                                    }));
+                                    break;
+                                  }
                                 case MyTaskType.cashTobeDepositied:
                                   {
                                     _navigateToDeposition();
@@ -265,7 +288,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                           const QuickUtilitiesHeader(),
                           const SizedBox(height: Constants.kSize16),
                           QuickUtilitiesDetails(
-                            isOnline : state.isNetworkStatus,
+                            isOnline: state.isNetworkStatus,
                             onPressedTile: (index) {
                               switch (index) {
                                 case 0:
@@ -351,8 +374,8 @@ class _HomeScreenViewState extends State<HomeScreenView> {
             FilterType(filterEnum: FilterEnum.ageing3FF, isFilter: false);
         break;
       case MyTaskType.stage3Contracts:
-        filterType = FilterType(
-            filterEnum: FilterEnum.stage3contract, isFilter: false);
+        filterType =
+            FilterType(filterEnum: FilterEnum.stage3contract, isFilter: false);
         break;
       case MyTaskType.ageing2FF:
         filterType =
@@ -371,7 +394,6 @@ class _HomeScreenViewState extends State<HomeScreenView> {
       );
     }));
   }
-
 
   void _navigateToDeposition() {
     homeNavigatorKey.currentContext

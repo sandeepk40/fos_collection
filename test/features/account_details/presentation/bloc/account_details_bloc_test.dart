@@ -27,12 +27,14 @@ import "package:fos_collection/features/accounts/account_details/domain/reposito
 import "package:fos_collection/features/accounts/account_details/domain/repositories/resend_receipt_repository.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/bloc/account_details_bloc.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/allocated_accounts_constants.dart";
+import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
 import "package:fos_collection/features/common/account/domain/entities/call_status_entity.dart";
 import "package:fos_collection/features/common/account/domain/repositories/call_status_repository.dart";
 import "package:fos_collection/features/common/account/domain/repositories/online_call_repository.dart";
 import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
+import "package:fos_collection/features/common/user_location/data/local/user_location_db_data_source.dart";
 
 import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
@@ -63,6 +65,9 @@ class MockLatLongRepository extends Mock implements LatLongRepository {}
 class MockLegalHistoryRepository extends Mock
     implements LegalHistoryRepository {}
 
+class MockUserLocationDbDataSourceImpl extends Mock
+    implements UserLocationDbDataSourceImpl {}
+
 void main() {
   late MockAccountDetailsRepository mockAccountDetailsRepository;
   late MockPaymentHistoryRepository mockPaymentHistoryRepository;
@@ -73,6 +78,7 @@ void main() {
   late MockAllocatedAccountsRepository mockAllocatedAccountsRepository;
   late MockLatLongRepository mockLatLongRepository;
   late MockLegalHistoryRepository mockLegalHistoryRepository;
+  late MockUserLocationDbDataSourceImpl mockUserLocationDbDataSourceImpl;
 
   AccountDetailsRequestModel accountDetailsRequestModel =
       AccountDetailsRequestModel(hpaNumber: "12345");
@@ -304,6 +310,16 @@ void main() {
     });
   }
 
+  void locationPluginMethod() {
+    MethodChannel("flutter.baseflow.com/geolocator")
+        .setMockMethodCallHandler((MethodCall methodCall) async {
+      if (methodCall.method == "getCurrentPosition") {
+        return true; // set initial values here if desired
+      }
+      return null;
+    });
+  }
+
   setUp(() {
     mockAccountDetailsRepository = MockAccountDetailsRepository();
     mockPaymentHistoryRepository = MockPaymentHistoryRepository();
@@ -312,6 +328,8 @@ void main() {
     mockAllocatedAccountsRepository = MockAllocatedAccountsRepository();
     mockLatLongRepository = MockLatLongRepository();
     mockLegalHistoryRepository = MockLegalHistoryRepository();
+    mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
+    locationPluginMethod();
     setupPermissions(<int, int>{
       Permission.bluetooth.value: PermissionStatus.granted.index,
     });
@@ -326,7 +344,9 @@ void main() {
         userInfoRepo: mockUserInfoRepository,
         allocatedAccountsRepository: mockAllocatedAccountsRepository,
         latLongRepo: mockLatLongRepository,
-        legalHistoryRepo: mockLegalHistoryRepository);
+        legalHistoryRepo: mockLegalHistoryRepository,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+        );
     accountDetailsEntity = getAccountDetails();
     accountDetailsEntity = accountDetailsEntity.copyWith(
         accordionsEntity: accountDetailsEntity.getAccordions());
@@ -503,7 +523,8 @@ void main() {
         "emits AccountDetailsDataState when ResendReceiptEvent is added"
         "with resend receipt success response", () async {
       accountDetailsBloc.hpaNumber = hpaNo;
-      accountDetailsBloc.customerEmail = "test@testmail.com";
+      String customerEmail = "test@testmail.com";
+      String clusterId = "123456";
       var paymentItemEntity = PaymentHistoryItemEntity(
           mobileNo: "9845634567",
           paymentMode: "Cash",
@@ -512,9 +533,15 @@ void main() {
           paymentDate: "2024-01-09");
       when(() => mockResendReceiptRepository.resendReceipt(
               hpaNumber: hpaNo,
-              receiptEmail: accountDetailsBloc.customerEmail,
+              receiptEmail: customerEmail,
+              clusterId: clusterId,
               paymentItemEntity: paymentItemEntity))
           .thenAnswer((_) => Future.value(Success(true)));
+      when(() =>
+              mockAllocatedAccountsRepository.fetchAccountForSelectedHPA(hpaNo))
+          .thenAnswer((_) => AllocatedAccountEntity(
+              clusterId: clusterId, customerEmail: customerEmail));
+
       accountDetailsBloc
           .add(ResendReceiptEvent(paymentHistoryItemEntity: paymentItemEntity));
       accountDetailsBloc.emit(accountDetailsBloc.state
@@ -537,7 +564,8 @@ void main() {
         "emits AccountDetailsDataState when ResendReceiptEvent is added"
         "with resend receipt ErrorResponse response", () async {
       accountDetailsBloc.hpaNumber = hpaNo;
-      accountDetailsBloc.customerEmail = "test@testmail.com";
+      String customerEmail = "test@testmail.com";
+      String clusterId = "123456";
       var paymentItemEntity = PaymentHistoryItemEntity(
           mobileNo: "9845634567",
           paymentMode: "Cash",
@@ -546,9 +574,14 @@ void main() {
           paymentDate: "2024-01-09");
       when(() => mockResendReceiptRepository.resendReceipt(
               hpaNumber: hpaNo,
-              receiptEmail: accountDetailsBloc.customerEmail,
+              receiptEmail: customerEmail,
+              clusterId: clusterId,
               paymentItemEntity: paymentItemEntity))
           .thenAnswer((_) => Future.value(Fail(ErrorResponse("", []))));
+      when(() =>
+              mockAllocatedAccountsRepository.fetchAccountForSelectedHPA(hpaNo))
+          .thenAnswer((_) => AllocatedAccountEntity(
+              clusterId: clusterId, customerEmail: customerEmail));
       accountDetailsBloc
           .add(ResendReceiptEvent(paymentHistoryItemEntity: paymentItemEntity));
       accountDetailsBloc.emit(accountDetailsBloc.state

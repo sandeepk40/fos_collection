@@ -6,6 +6,9 @@ import "package:flutter/material.dart";
 import "package:geolocator/geolocator.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../features/accounts/allocated_accounts/allocated_accounts_constants.dart";
+import "../../features/common/master_config.dart";
+import "../../features/payment/domain/entities/transaction_type_entity.dart";
+import "../extensions/list_extensions.dart";
 import "date_time_helper.dart";
 import "package:storage/storage_manager.dart";
 import "../../features/disposition/record_ptp/domain/entities/record_ptp_entity.dart";
@@ -224,7 +227,39 @@ class CommonUtils {
   }
 
   static List<String> getDenominationList() {
-    return ["500", "200", "100", "50", "20", "10", "5", "2", "1"];
+    return MasterConfig.paymentDropdown.denominationsList;
+  }
+
+  static List<int> getDenominationIntList() {
+    return MasterConfig.paymentDropdown.denominationsList
+        .map((String str) => int.parse(str))
+        .toList();
+  }
+
+  static List<TransactionTypeData> getAutoFinTransactionList() {
+    return MasterConfig.paymentDropdown.autoFinTransactionList
+        .map((e) => TransactionTypeData(
+            name: e.value.trim(),
+            code: 0,
+            children: e.children
+                ?.map((e) => TransactionTypeData(
+                    name: e.value.trim(), code: 0, children: [], value: 0))
+                .toList(),
+            value: 0))
+        .toList();
+  }
+
+  static List<TransactionTypeData> getFinOneTransactionList() {
+    return MasterConfig.paymentDropdown.autoFinTransactionList
+        .map((e) => TransactionTypeData(
+            name: e.value.trim(),
+            code: 0,
+            children: e.children
+                ?.map((e) => TransactionTypeData(
+                    name: e.value.trim(), code: 0, children: [], value: 0))
+                .toList(),
+            value: 0))
+        .toList();
   }
 
   static Future<bool> getNetworkStatus() async {
@@ -244,26 +279,10 @@ class CommonUtils {
 
   static int getTransactionCode(
       {required String type, required String accountType}) {
-    Map<String, int> autoFinDataMap = {
-      "CHEQUE RETURN CHARGES": 150,
-      "LEGAL CHARGES": 211,
-      "VEHICLE RELEASE CHARGES": 258,
-      "INSTALLMENT AMOUNT": 27,
-      "AIC": 5,
-      "CASH HANDLING CHARGES": 0,
-      "TRAVEL DEBT": 123,
-      "MLS": 39,
-      "MAS": 0,
-      "MOTOR": 0,
-    };
-
-    Map<String, int> finOneDataMap = {
-      "TRAVEL DEBT": 0,
-      "MLS": 0,
-      "MAS": 0,
-      "MOTOR": 0,
-      "TOTAL OVERDUE AMOUNT": 9,
-    };
+    Map<String, int> autoFinDataMap =
+        MasterConfig.dataConfig.autoFinTransactionsCodes;
+    Map<String, int> finOneDataMap =
+        MasterConfig.dataConfig.finOneTransactionsCodes;
     return accountType == kAutofin
         ? autoFinDataMap[type.toUpperCase()] ?? -1
         : finOneDataMap[type.toUpperCase()] ?? -1;
@@ -327,5 +346,33 @@ class CommonUtils {
 
   static Uint8List uint8ListFromBase64String(String base64String) {
     return base64Decode(base64String);
+  }
+
+  static double getAmount(
+      {required String transactionType,
+      required RecordPtpEntity recordPtpEntity}) {
+    switch (transactionType) {
+      case kInstallmentAmount:
+        return (recordPtpEntity?.allocatedAccountEntity?.currentDemand ?? 0) +
+            (CommonUtils.convertAmount(
+                recordPtpEntity?.allocatedAccountEntity?.amount ?? "0"));
+      case kAIC:
+        return recordPtpEntity?.allocatedAccountEntity?.aic ?? 0;
+      case kLegalCharges:
+        return recordPtpEntity?.allocatedAccountEntity?.legalCharges ?? 0;
+      case kChequeReturnCharges:
+        return recordPtpEntity?.allocatedAccountEntity?.chequeReturnCharges ??
+            0;
+      case kCashHandlingCharges:
+        return recordPtpEntity?.allocatedAccountEntity?.cashHandlingCharges ??
+            0;
+      case kVehicleReleaseCharges:
+        return recordPtpEntity?.allocatedAccountEntity?.vehicleReleaseCharges ??
+            0;
+      case kTotalOverdueAmount:
+        return CommonUtils.computeTotalOverDueAmount(recordPtpEntity);
+      default:
+        return 0;
+    }
   }
 }

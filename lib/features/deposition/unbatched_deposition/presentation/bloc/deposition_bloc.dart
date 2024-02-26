@@ -7,7 +7,9 @@ import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/collection_enums.dart";
+import "../../../../../core/utils/common_utils.dart";
 import "../../../../../network/network_service.dart";
+import "../../../../common/user_location/data/local/user_location_db_data_source.dart";
 import "../../data/datasource/remote/create_pay_in_slip_api.dart";
 import "../../data/datasource/remote/unbatched_deposition_api.dart";
 import "../../data/model/create_pay_in_slip_request_model.dart";
@@ -28,10 +30,12 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
       depositionUnBatchedPaymentRepository;
   late CreatePayInSlipRepository createPayInSlipRepository;
   late SystemStatusManager systemStatusManager;
+  late UserLocationDbDataSourceImpl userLocationDbDataSourceImpl;
 
   DepositionBloc(
       [DepositionUnBatchedPaymentRepository? depositionUnBatchedPaymentRepo,
       CreatePayInSlipRepository? createPayInSlipRepo,
+      UserLocationDbDataSourceImpl? userLocationDbDataSourceImpl,
       SystemStatusManager? systemStatusManagerImp])
       : super(DepositionDataState(key: UniqueKey())) {
     depositionUnBatchedPaymentRepository = depositionUnBatchedPaymentRepo ??
@@ -59,6 +63,8 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
                 timeZoneProvider: DateTimeZoneProviderImpl(
                     platformWrapper: SystemPlatformWrapper(),
                     datetimeSettingWrapper: DatetimeSettingWrapper())));
+    this.userLocationDbDataSourceImpl =
+        userLocationDbDataSourceImpl ?? UserLocationDbDataSourceImpl();
 
     on<GetDepositionUnBatchedPaymentsEvent>(
         _getDepositionUnBatchedPaymentsEvent);
@@ -133,6 +139,14 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
     emit(state.copyWith(
       depositionState: DepositionStatus.initial,
     ));
+    CommonUtils.getCurrentPosition().then((position) {
+      if (position != null) {
+        userLocationDbDataSourceImpl.storeUserLocationData(
+            latitude: position.latitude,
+            longitude: position.longitude,
+            currentDate: DateTime.now());
+      }
+    });
     final Result<CreatePayInSlipEntity> result = await createPayInSlipRepository
         .createPayInSlip(event.createPayInSlipRequestModel);
     if (result is Success<CreatePayInSlipEntity>) {

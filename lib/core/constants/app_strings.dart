@@ -1,5 +1,5 @@
 // Common
-import "../../features/common/ptp_disposition_constants.dart";
+import "../../features/common/master_config.dart";
 
 const String kLacs = "lacs";
 
@@ -224,7 +224,6 @@ const String kAutofin = "AUTOFIN";
 const String kFinnone = "FINNONE";
 const String kDD = "DD";
 const String kCash = "Cash";
-const String kInsurance = "Insurance";
 const String kMls = "MLS";
 const String kDynamicQR = "Dynamic QR";
 const String kReceiptLimitExceededMsg =
@@ -234,7 +233,7 @@ const String kCashLimitExceededMsg =
 const String kLimitExceeded = "Limit Exceeded";
 const String kDynamicQRCodeNotAvailableInOffline =
     "Dynamic QR payment option is not available in offline mode. Please come online to use dynamic QR payment option";
-const String kTypeOfInsurance = "Type of Insurance";
+const String kTypeOfInsurance = "Type of";
 const String kPaymentFailedMessage =
     "Payment failed. MOM not recorded. Please retry.";
 //Address Types:
@@ -415,12 +414,22 @@ const String kAlphaNumericRegXText = "[0-9a-zA-Z]";
 const String kTotalOverDueAmountErrorMessage =
     "Total received amount cannot be lesser than total transaction amount";
 const String kTravelDebt = "Travel debt";
-const String kTravelDebtErrorMessage =
-    "Travel debit limit of ₹500 has exceeded";
-const String kCashDueDayErrorMessage =
-    'Since Cash was not deposited within ${PtpConfig.cashDueDayMaxLimit} days, the "Cash/Cheque/DD" payment is blocked.';
-const String kChequeDdDueDayErrorMessage =
-    'Since Cheques/DDs were not deposited within ${PtpConfig.chequeDdDueDayMaxLimit} days, the "Cash/Cheque/DD" payment is blocked.';
+String kTravelDebtErrorMessage() {
+  return "Travel debit limit of ₹${MasterConfig.dataConfig.kTravelDebtExceedLimit} has exceeded";
+}
+
+String kCashDueDayErrorMessage() {
+  return "Since Cash was not deposited within ${MasterConfig.dataConfig.cashDueDayMaxLimit} days, the Cash/Cheque/DD payment is blocked.";
+}
+
+String kChequeDdDueDayErrorMessage() {
+  return 'Since Cheques/DDs were not deposited within ${MasterConfig.dataConfig.chequeDdDueDayMaxLimit} days, the "Cash/Cheque/DD" payment is blocked.';
+}
+
+String kDailyCashLimitCollectPaymentErrorMessage() {
+  return "Cash limit of ₹. ${MasterConfig.dataConfig.kDailyCashCollectionLimit} has exceeded";
+}
+
 const String kDueDayErrorMessage =
     'Since Cash/Cheque/DD was not deposited within prescribed timeline, the "Cash/Cheque/DD" payment is blocked.';
 const String kNoNotificationMessage = "No Notification Found for User";

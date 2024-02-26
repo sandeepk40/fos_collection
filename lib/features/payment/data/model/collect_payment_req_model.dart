@@ -51,6 +51,9 @@ class CollectPaymentRequestMapper {
   static String totalTransactionAmountKey = "totalTransactionAmount";
   static String amountToBeReturnedKey = "amountToBeReturned";
   static String loanAccountBranchCode = "branchCode";
+  static String depositorName = "depositorName";
+  static String depositorMobileNumber = "depositorMobileNumber";
+  static String customerState = "customerState";
 
   // Need to confirm
   static String totalOverdueAmountKey = "totalOverdueAmount";
@@ -105,14 +108,15 @@ class CollectPaymentRequestMapper {
       (element) {
         Map<String, dynamic> transactionDetail = {
           transactionTypeCodeKey: CommonUtils.getTransactionCode(
-              type: element.name == kInsurance
-                  ? element.insurance ?? ""
+              type: element.children?.isNotEmpty == true
+                  ? element.selectedChildName ?? ""
                   : element.name,
               accountType: paymentEntity
                       .recordPtpEntity.allocatedAccountEntity?.accountType ??
                   ""),
           transactionTypeDescKey: element.name,
-          insuranceTypeKey: element.insurance,
+          insuranceTypeKey: element.children?.isNotEmpty == true
+              ? element.selectedChildName : "",
           amountTobeCollectedKey: element.value,
         };
         listTransactionDetails.add(transactionDetail);
@@ -120,6 +124,14 @@ class CollectPaymentRequestMapper {
     );
     if (listTransactionDetails.isNotEmpty) {
       collectPaymentMap[transactionDetailsKey] = listTransactionDetails;
+    }
+
+    if (paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType ==
+        kAutofin) {
+      collectPaymentMap[depositorName] = paymentEntity.depositorName;
+      collectPaymentMap[depositorMobileNumber] =
+          paymentEntity.depositorMobileNumber;
+      collectPaymentMap[customerState] = paymentEntity.customerState;
     }
 
     collectPaymentMap[totalTransactionAmountKey] =
@@ -239,6 +251,12 @@ class CollectPaymentRequestMapper {
     if (dbModel.loanAccountType != null) {
       collectPaymentMap[loanAccountTypeKey] = dbModel.loanAccountType;
     }
+    if (dbModel.loanAccountType != null &&
+        dbModel.loanAccountType == kAutofin) {
+      collectPaymentMap[depositorName] = dbModel.depositorName;
+      collectPaymentMap[depositorMobileNumber] = dbModel.depositorMobileNumber;
+      collectPaymentMap[customerState] = dbModel.customerState;
+    }
     if (dbModel.totalOverdueAmount != null) {
       collectPaymentMap[totalOverdueAmountKey] = dbModel.totalOverdueAmount;
     }
@@ -278,6 +296,10 @@ class CollectPaymentRequestMapper {
       branchName: collectPaymentMap[branchNameKey] as String?,
       ddNumber: collectPaymentMap[ddNumberKey] as String?,
       ddDate: collectPaymentMap[ddDateKey] as String?,
+      depositorMobileNumber:
+          collectPaymentMap[depositorMobileNumber] as String?,
+      depositorName: collectPaymentMap[depositorName] as String?,
+      customerState: collectPaymentMap[customerState] as String?,
       totalTransactionAmount:
           collectPaymentMap[totalTransactionAmountKey] as double?,
       loanAccountType: collectPaymentMap[loanAccountTypeKey] as String?,

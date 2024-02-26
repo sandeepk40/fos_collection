@@ -148,9 +148,14 @@ class CommonUtils {
 
   static double convertAmount(String amount) {
     double value = amount.contains(kRupees)
-        ? double.parse(amount.substring(2).replaceAll(",", ""))
+        ? double.parse(convertIntoValidDouble(amount))
         : double.parse(amount);
+
     return value;
+  }
+
+  static String convertIntoValidDouble(String value){
+    return value.replaceAll(",", "").replaceAll(kRupees, "").replaceAll(" ", "");
   }
 
   static double getDropDownWidth(BuildContext context) {

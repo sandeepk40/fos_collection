@@ -100,8 +100,7 @@ class BankBranchDepositionEntity with EquatableMixin {
           CommonUtils.getImageToBase64(selectedAcknowledgmentSlipImage);
       requestModel.execBranchCode = executiveBranchCode;
     } else if (placeOfDepositType == PlaceOfDepositType.mmfslBranch) {
-      requestModel.branchName = bankBranch;
-      requestModel.branchCode = bankBranchCode;
+      requestModel.branchCode = executiveBranchCode;
       requestModel.execBranchCode = executiveBranchCode;
     }
     requestModel.placeOfDeposit =

@@ -130,7 +130,7 @@ class CommonUtils {
   }
 
   static List<TransactionTypeData> getFinOneTransactionList() {
-    return MasterConfig.paymentDropdown.autoFinTransactionList
+    return MasterConfig.paymentDropdown.finOneTransactionList
         .map((e) => TransactionTypeData(
             name: e.value.trim(),
             code: 0,

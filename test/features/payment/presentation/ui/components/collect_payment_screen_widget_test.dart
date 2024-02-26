@@ -104,6 +104,29 @@ void main() {
   late MockUserInfoRepository mockUserInfoRepository;
   late MockUserLocationDbDataSourceImpl mockUserLocationDbDataSourceImpl;
 
+  MasterConfig.paymentDropdown.autoFinTransactionList = [
+    NestedConfigDropdown(value: "Installment amount"),
+    NestedConfigDropdown(value: "AIC"),
+    NestedConfigDropdown(value: "Legal charges"),
+    NestedConfigDropdown(value: "Cheque return charges"),
+    NestedConfigDropdown(value: "Vehicle release charges"),
+    NestedConfigDropdown(value: "Insurance", children: [
+      NestedConfigDropdown(value: "MLS"),
+      NestedConfigDropdown(value: "MAS"),
+      NestedConfigDropdown(value: "Motor"),
+    ]),
+    NestedConfigDropdown(value: "Travel debt"),
+  ];
+  MasterConfig.paymentDropdown.finOneTransactionList = [
+    NestedConfigDropdown(value: "Total overdue amount"),
+    NestedConfigDropdown(value: "Insurance", children: [
+      NestedConfigDropdown(value: "MLS"),
+      NestedConfigDropdown(value: "MAS"),
+      NestedConfigDropdown(value: "Motor"),
+    ]),
+    NestedConfigDropdown(value: "Travel debt"),
+  ];
+
   setUpAll(() {
     TestWidgetsFlutterBinding.ensureInitialized();
     WidgetsFlutterBinding.ensureInitialized();

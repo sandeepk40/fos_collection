@@ -142,47 +142,11 @@ class CollectPaymentBloc
   FutureOr<void> _transactionList(
       TransactionListEvent event, Emitter<CollectPaymentDataState> emit) async {
     if (event.isAdd) {
-      state.paymentEntity?.transactionList?.add(TransactionType(
-          name: event.value, value: getAmount(event.value) ?? 0));
+      state.paymentEntity?.transactionList?.add(event.value!);
     }
     if (event.isDelete) {
       paymentEntity.transactionList
-          ?.removeWhere((item) => item.name == event.value);
-    }
-  }
-
-  double? getAmount(String type) {
-    switch (type) {
-      case kChequeReturnCharges:
-        return paymentEntity?.recordPtpEntity?.allocatedAccountEntity
-                ?.chequeReturnCharges ??
-            0;
-      case kLegalCharges:
-        return paymentEntity
-                ?.recordPtpEntity?.allocatedAccountEntity?.legalCharges ??
-            0;
-      case kVehicleReleaseCharges:
-        return paymentEntity?.recordPtpEntity?.allocatedAccountEntity
-                ?.vehicleReleaseCharges ??
-            0;
-      case kInstallmentAmount:
-        return (paymentEntity
-                    ?.recordPtpEntity?.allocatedAccountEntity?.currentDemand ??
-                0) +
-            (CommonUtils.convertAmount(paymentEntity
-                    ?.recordPtpEntity?.allocatedAccountEntity?.amount ??
-                "0"));
-      case kAIC:
-        return paymentEntity?.recordPtpEntity?.allocatedAccountEntity?.aic ?? 0;
-      case kCashHandlingCharges:
-        return paymentEntity?.recordPtpEntity?.allocatedAccountEntity
-                ?.cashHandlingCharges ??
-            0;
-      case kTotalOverdueAmount:
-        return CommonUtils.computeTotalOverDueAmount(
-            paymentEntity.recordPtpEntity);
-      default:
-        0;
+          ?.removeWhere((item) => item.name == event.value?.name);
     }
   }
 
@@ -304,23 +268,23 @@ class CollectPaymentBloc
         CollectionPaymentEntity(recordPtpEntity: event.recordPtpEntity!);
     if (paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType ==
         kAutofin) {
-      paymentEntity.transactionList = [
-        TransactionType(
-            name: kInstallmentAmount,
-            value: (paymentEntity?.recordPtpEntity?.allocatedAccountEntity
-                        ?.currentDemand ??
-                    0) +
-                (CommonUtils.convertAmount(paymentEntity
-                        ?.recordPtpEntity?.allocatedAccountEntity?.amount ??
-                    "0"))),
+      var list  = CommonUtils.getAutoFinTransactionList();
+     if (list.isNotEmpty) {
+         paymentEntity.transactionList = [
+        TransactionTypeData(
+            name: CommonUtils.getAutoFinTransactionList().first.name,
+            value:CommonUtils.getAmount(transactionType: CommonUtils.getAutoFinTransactionList().first.name,recordPtpEntity:  paymentEntity.recordPtpEntity)?? 0, code: 0),
       ];
+     }
     } else {
-      paymentEntity.transactionList = [
-        TransactionType(
-            name: kTotalOverdueAmount,
-            value: CommonUtils.computeTotalOverDueAmount(
-                paymentEntity.recordPtpEntity)),
-      ];
+      var list  = CommonUtils.getFinOneTransactionList();
+      if (list.isNotEmpty) {
+        paymentEntity.transactionList = [
+          TransactionTypeData(
+              name: CommonUtils.getAutoFinTransactionList().first.name,
+              value:CommonUtils.getAmount(transactionType: CommonUtils.getAutoFinTransactionList().first.name, recordPtpEntity: paymentEntity.recordPtpEntity)?? 0, code: 0),
+        ];
+      }
     }
 
     paymentEntity.denominationList = [DenominationEntity("500", 0, 0)];

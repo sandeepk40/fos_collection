@@ -237,7 +237,6 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             allocatedUser: account.allocatedUser,
             aic: account.aic,
             legalCharges: account.legalCharges,
-            cashHandlingCharges: account.cashHandlingCharges,
             vehicleReleaseCharges: account.vehicleReleaseCharges,
             chequeReturnCharges: account.chequeReturnCharges,
             totalOutstanding: account.totalOutstanding,

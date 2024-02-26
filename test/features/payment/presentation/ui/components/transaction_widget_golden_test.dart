@@ -1,6 +1,7 @@
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
+import "package:fos_collection/features/common/master_config.dart";
 import "package:fos_collection/features/payment/domain/entities/transaction_type_entity.dart";
 import "package:fos_collection/features/payment/presentation/ui/components/transaction_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
@@ -8,13 +9,37 @@ import "package:golden_toolkit/golden_toolkit.dart";
 import "../../../../common/testable_widget_wrapper.dart";
 
 void main() {
-  var builder;
-  List<TransactionType>? transactionList = [
-    TransactionType(name: kInstallmentAmount, value: 0)
+
+  MasterConfig.paymentDropdown.autoFinTransactionList = [
+    NestedConfigDropdown(value: "Installment amount"),
+    NestedConfigDropdown(value: "AIC"),
+    NestedConfigDropdown(value: "Legal charges"),
+    NestedConfigDropdown(value: "Cheque return charges"),
+    NestedConfigDropdown(value: "Vehicle release charges"),
+    NestedConfigDropdown(value: "Insurance", children: [
+      NestedConfigDropdown(value: "MLS"),
+      NestedConfigDropdown(value: "MAS"),
+      NestedConfigDropdown(value: "Motor"),
+    ]),
+    NestedConfigDropdown(value: "Travel debt"),
   ];
-  List<TransactionType>? multiTransactionList = [
-    TransactionType(name: kInstallmentAmount, value: 0),
-    TransactionType(name: kInstallmentAmount, value: 0)
+  MasterConfig.paymentDropdown.finOneTransactionList = [
+    NestedConfigDropdown(value: "Total overdue amount"),
+    NestedConfigDropdown(value: "Insurance", children: [
+      NestedConfigDropdown(value: "MLS"),
+      NestedConfigDropdown(value: "MAS"),
+      NestedConfigDropdown(value: "Motor"),
+    ]),
+    NestedConfigDropdown(value: "Travel debt"),
+  ];
+
+  var builder;
+  List<TransactionTypeData>? transactionList = [
+    TransactionTypeData(name: kInstallmentAmount, value: 0, code: 1)
+  ];
+  List<TransactionTypeData>? multiTransactionList = [
+    TransactionTypeData(name: kInstallmentAmount, value: 0, code: 1),
+    TransactionTypeData(name: kInstallmentAmount, value: 0, code: 1)
   ];
   setUp(
     () => {builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 0.5)},

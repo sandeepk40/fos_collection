@@ -166,8 +166,6 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
               aic: accountDetailsData.loanDetails?.aic,
               npaCategory: accountDetailsData.loanDetails?.npaCategory,
               peakAgeing: accountDetailsData.loanDetails?.peakAgeing,
-              cashHandlingCharges:
-                  accountDetailsData.loanDetails?.cashHandlingCharges,
               chequeReturnCharges:
                   accountDetailsData.loanDetails?.chequeReturnCharges,
               collectionPropensity:

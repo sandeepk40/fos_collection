@@ -186,12 +186,12 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
         case "kMaxFileLengthForAttactment":
           break;
 
-        case "Autofin transaction types":
+        case "Autofin transactions types":
           MasterConfig.paymentDropdown.autoFinTransactionList =
               getNestDropdownValueList(item.configValues);
           break;
 
-        case "finOne transaction types":
+        case "finOne transactions types":
           MasterConfig.paymentDropdown.finOneTransactionList =
               getNestDropdownValueList(item.configValues);
           break;
@@ -412,11 +412,12 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
   List<NestedConfigDropdown> getNestDropdownValueList(
       List<ConfigResponseDataValue>? configValues) {
     return configValues?.map((e1) {
+          List<String> values = e1.value?.splitWithTrim("~") ?? [];
           return NestedConfigDropdown(
-              value: e1.value?.trim() ?? "",
+              value: values.safe(1)?.trim() ?? (e1.value?.trim() ?? ""),
               children: (e1.children
                   ?.map((e2) =>
-                      NestedConfigDropdown(value: e2.value?.trim() ?? ""))
+                  NestedConfigDropdown(value: e2.value?.trim() ?? ""))
                   .toList()));
         }).toList() ??
         [];

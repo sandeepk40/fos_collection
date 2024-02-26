@@ -118,8 +118,7 @@ class CollectionDashboardBloc
       configMasterDataRepository.fetchMasterConfigData(),
       accountSyncManager.startAccountSync(),
       ptpmomMasterDataRepository.fetchPtpMomMasterData(),
-      ptpmomMasterDataRepository.getReceiptNumbers(),
-      notificationsRepository.fetchStoredUserNotification(),
+      ptpmomMasterDataRepository.getReceiptNumbers()
     ]);
     emit(state.copyWith(status: CollectionDashboardStatus.loaded));
   }

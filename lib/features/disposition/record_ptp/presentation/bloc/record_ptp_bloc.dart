@@ -389,8 +389,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
               "",
       aic: accountDetailsEntity.loanDetailsEntity?.aic,
       legalCharges: accountDetailsEntity.loanDetailsEntity?.legalCharges,
-      cashHandlingCharges:
-          accountDetailsEntity.loanDetailsEntity?.cashHandlingCharges,
       vehicleReleaseCharges:
           accountDetailsEntity.loanDetailsEntity?.vehicleReleaseCharges,
       chequeReturnCharges:

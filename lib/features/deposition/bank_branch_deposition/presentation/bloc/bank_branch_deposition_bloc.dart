@@ -283,24 +283,17 @@ class BankBranchDepositionBloc
   bool _validateData() {
     if (bankBranchDepositionEntity.placeOfDepositType == null) {
       return false;
-    }
-
-    if (bankBranchDepositionEntity.placeOfDepositType ==
-        PlaceOfDepositType.bank) {
+    } else if (bankBranchDepositionEntity.placeOfDepositType == PlaceOfDepositType.mmfslBranch) {
+      return true;
+    } else if (bankBranchDepositionEntity.placeOfDepositType == PlaceOfDepositType.bank) {
       if (bankBranchDepositionEntity.selectedBankDetail == null ||
           bankBranchDepositionEntity.selectedAcknowledgmentSlipImage == null) {
         return false;
       }
+    } else {
+      return true;
     }
-
-    if (bankBranchDepositionEntity.placeOfDepositType ==
-        PlaceOfDepositType.mmfslBranch) {
-      if ((bankBranchDepositionEntity.bankBranch?.isEmpty ?? true) ||
-          (bankBranchDepositionEntity.bankBranchCode?.isEmpty ?? true)) {
-        return false;
-      }
-    }
-    return true;
+    return false;
   }
 
   FutureOr<void> _submitBankBranchDeposition(

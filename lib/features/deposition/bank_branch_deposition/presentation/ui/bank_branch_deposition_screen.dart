@@ -345,48 +345,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                                     ),
                                   ),
                                   const SizedBox(height: Constants.kSize20),
-                                ] /*else if (state.bankBranchDepositionEntity
-                                        ?.placeOfDepositType ==
-                                    PlaceOfDepositType.mmfslBranch)
-                                  Padding(
-                                    padding:
-                                        const EdgeInsets.all(Constants.kSize20),
-                                    child: TextFieldSearch(
-                                      label: context
-                                          .dispositionAndDepositionLocalization
-                                          .branchText,
-                                      hintText: context
-                                          .dispositionAndDepositionLocalization
-                                          .selectBranchText,
-                                      onChange: (val) {
-                                        BlocProvider.of<
-                                                    BankBranchDepositionBloc>(
-                                                context)
-                                            .add(SearchBankBranchAndCode(val));
-                                      },
-                                      initialList: state
-                                              .bankBranchDepositionEntity
-                                              ?.listBankBranchAndCode ??
-                                          [],
-                                      controller:
-                                          mmfslBranchTextEditingController,
-                                      onSelect: (index) {
-                                        BlocProvider.of<
-                                                    BankBranchDepositionBloc>(
-                                                context)
-                                            .add(SelectBankBranchAndCodeEvent(
-                                                index));
-                                      },
-                                      onClear: () {
-                                        mmfslBranchTextEditingController
-                                            .clear();
-                                        BlocProvider.of<
-                                                    BankBranchDepositionBloc>(
-                                                context)
-                                            .add(ClearBankBranchAndCodeEvent());
-                                      },
-                                    ),
-                                  )*/
+                                ]
                                 else
                                   const IgnorePointer(),
                               ],

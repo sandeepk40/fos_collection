@@ -264,8 +264,8 @@ class DispositionUtils {
       uiControls[kCanNotPay + kVisitText] = [
         kAddComments,
         kRequestSuperVisorVisit,
-        kVehicleInsurance,
         kHaveYouSeenFIR,
+        kVehicleInsurance,
       ];
     }
 

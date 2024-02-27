@@ -158,6 +158,11 @@ class RecordPtpRequestMapper {
     }
     data[transactionDetails] = _createTransactionDetails(
         transactionDetails: dbModel.transactionDetails);
+
+    var vehicleInsuranceImageList =
+        _createUploadFileRecords(fileRecords: dbModel.vehicleInsuranceImages);
+    data[vehicleInsuranceImageData] = vehicleInsuranceImageList;
+
     return data;
   }
 
@@ -226,6 +231,13 @@ class RecordPtpRequestMapper {
           transactionDetails: transactionDetailsMap);
     }
 
+    List<RecordPtpFileDB> vehicleInsuranceImageList = [];
+    if ((json[vehicleInsuranceImageData] as List<dynamic>?) != null) {
+      imageProofList = await _createFiles(
+          files: recordPtpEntity.selectedVehicleInsuranceImages,
+          fileHandler: fileHandler);
+    }
+
     return RecordPtpDB(
       ObjectId().toString(),
       hpaNumber: json[hpaNo] as String? ?? "",
@@ -264,6 +276,7 @@ class RecordPtpRequestMapper {
       enableSupervisorVisitFlag: json[enableSupervisorVisitFlag] as bool?,
       enableSRVisit: json[enableSRVisit] as bool?,
       transactionDetails: transactionDetailList,
+      vehicleInsuranceImages: vehicleInsuranceImageList,
     );
   }
 

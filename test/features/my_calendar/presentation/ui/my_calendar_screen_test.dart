@@ -5,8 +5,8 @@ import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
-import "package:fos_collection/features/my_calendar/data/repository_impl/my_calendar_repository_impl.dart";
-import "package:fos_collection/features/my_calendar/domain/repositories/my_calendar_repository.dart";
+import "package:fos_collection/features/my_calendar/data/repository_impl/week_view_calendar_repository_impl.dart";
+import "package:fos_collection/features/my_calendar/domain/repositories/week_view_calendar_repository.dart";
 import "package:fos_collection/features/my_calendar/my_calendar_widget_keys.dart";
 import "package:fos_collection/features/my_calendar/presentation/bloc/my_calendar_bloc.dart";
 import "package:fos_collection/features/my_calendar/presentation/ui/my_calendar_screen.dart";
@@ -61,13 +61,14 @@ void main() {
             dbSource: mockAllocatedAccountSyncDBSource,
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
-    final MyCalendarRepository myCalendarRepository = MyCalendarRepositoryImpl(
-        networkInfo: MockNetworkConnectivityInfoConnected(),
-        myCalendarApi: MockMyCalendarApi());
+    final WeekViewCalendarRepository weekViewCalendarRepository =
+        WeekViewCalendarRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoConnected(),
+            weekViewCalendarApi: MockMyCalendarApi());
 
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
-        myCalendarRepository: myCalendarRepository,
+        weekViewCalendarRepository: weekViewCalendarRepository,
         accountListingRepo: accountsRepositoryImpl);
 
     CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
@@ -110,13 +111,14 @@ void main() {
             dbSource: mockAllocatedAccountSyncDBSource,
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
-    final MyCalendarRepository myCalendarRepository = MyCalendarRepositoryImpl(
-        networkInfo: MockNetworkConnectivityInfoConnected(),
-        myCalendarApi: MockMyCalendarApi());
+    final WeekViewCalendarRepository weekViewCalendarRepository =
+        WeekViewCalendarRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoConnected(),
+            weekViewCalendarApi: MockMyCalendarApi());
 
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
-        myCalendarRepository: myCalendarRepository,
+        weekViewCalendarRepository: weekViewCalendarRepository,
         accountListingRepo: accountsRepositoryImpl);
 
     CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
@@ -172,13 +174,14 @@ void main() {
             dbSource: mockAllocatedAccountSyncDBSource,
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
-    final MyCalendarRepository myCalendarRepository = MyCalendarRepositoryImpl(
-        networkInfo: MockNetworkConnectivityInfoConnected(),
-        myCalendarApi: MockMyCalendarApi());
+    final WeekViewCalendarRepository weekViewCalendarRepository =
+        WeekViewCalendarRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoConnected(),
+            weekViewCalendarApi: MockMyCalendarApi());
 
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
-        myCalendarRepository: myCalendarRepository,
+        weekViewCalendarRepository: weekViewCalendarRepository,
         accountListingRepo: accountsRepositoryImpl);
 
     CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
@@ -233,13 +236,14 @@ void main() {
             dbSource: mockAllocatedAccountSyncDBSource,
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
-    final MyCalendarRepository myCalendarRepository = MyCalendarRepositoryImpl(
-        networkInfo: MockNetworkConnectivityInfoConnected(),
-        myCalendarApi: MockMyCalendarApi());
+    final WeekViewCalendarRepository weekViewCalendarRepository =
+        WeekViewCalendarRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoConnected(),
+            weekViewCalendarApi: MockMyCalendarApi());
 
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
-        myCalendarRepository: myCalendarRepository,
+        weekViewCalendarRepository: weekViewCalendarRepository,
         accountListingRepo: accountsRepositoryImpl);
 
     CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
@@ -294,13 +298,14 @@ void main() {
             dbSource: mockAllocatedAccountSyncDBSource,
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
-    final MyCalendarRepository myCalendarRepository = MyCalendarRepositoryImpl(
-        networkInfo: MockNetworkConnectivityInfoConnected(),
-        myCalendarApi: MockMyCalendarApi());
+    final WeekViewCalendarRepository myCalendarRepository =
+        WeekViewCalendarRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoConnected(),
+            weekViewCalendarApi: MockMyCalendarApi());
 
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
-        myCalendarRepository: myCalendarRepository,
+        weekViewCalendarRepository: myCalendarRepository,
         accountListingRepo: accountsRepositoryImpl);
 
     CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
@@ -357,13 +362,14 @@ void main() {
             dbSource: mockAllocatedAccountSyncDBSource,
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
-    final MyCalendarRepository myCalendarRepository = MyCalendarRepositoryImpl(
-        networkInfo: MockNetworkConnectivityInfoConnected(),
-        myCalendarApi: MockMyCalendarApiNoData());
+    final WeekViewCalendarRepository weekViewCalendarRepository =
+        WeekViewCalendarRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoConnected(),
+            weekViewCalendarApi: MockMyCalendarApiNoData());
 
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
-        myCalendarRepository: myCalendarRepository,
+        weekViewCalendarRepository: weekViewCalendarRepository,
         accountListingRepo: accountsRepositoryImpl);
 
     CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
@@ -419,13 +425,14 @@ void main() {
             dbSource: mockAllocatedAccountSyncDBSource,
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
-    final MyCalendarRepository myCalendarRepository = MyCalendarRepositoryImpl(
-        networkInfo: MockNetworkConnectivityInfoConnected(),
-        myCalendarApi: MockMyCalendarApiFailure());
+    final WeekViewCalendarRepository weekViewCalendarRepository =
+        WeekViewCalendarRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoConnected(),
+            weekViewCalendarApi: MockMyCalendarApiFailure());
 
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
-        myCalendarRepository: myCalendarRepository,
+        weekViewCalendarRepository: weekViewCalendarRepository,
         accountListingRepo: accountsRepositoryImpl);
 
     CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(

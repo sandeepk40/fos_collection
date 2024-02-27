@@ -10,8 +10,8 @@ import "package:fos_collection/features/common/account/data/datasource/remote/al
 import "package:fos_collection/features/common/account/data/model/allocated_account_resp_model.dart";
 import "package:fos_collection/features/common/account/domain/repositories/call_status_repository.dart";
 import "package:fos_collection/features/common/account/domain/repositories/online_call_repository.dart";
-import "package:fos_collection/features/my_calendar/data/datasource/my_calendar_api.dart";
-import "package:fos_collection/features/my_calendar/data/model/activities_calendar_res_model.dart";
+import "package:fos_collection/features/my_calendar/data/datasource/week_view_calendar_api.dart";
+import "package:fos_collection/features/my_calendar/data/model/week_view_calendar_res_model.dart";
 import "package:fos_collection/features/my_calendar/presentation/bloc/my_calendar_bloc.dart";
 import "package:fos_collection/features/my_calendar/presentation/ui/my_calendar_screen_actions.dart";
 import "package:mocktail/mocktail.dart";
@@ -49,14 +49,14 @@ final calendarNoActivitiesSuccess =
 final calendarActivitiesFailure =
     json.decode('''{"status":"failure","data":[]}''');
 
-ActivitiesCalendarRespModel activitiesCalendarRespModel =
-    ActivitiesCalendarRespModel.fromJson(calendarActivitiesSuccess);
+WeekViewCalendarRespModel activitiesCalendarRespModel =
+    WeekViewCalendarRespModel.fromJson(calendarActivitiesSuccess);
 
-ActivitiesCalendarRespModel activitiesNotFoundRespModel =
-    ActivitiesCalendarRespModel.fromJson(calendarNoActivitiesSuccess);
+WeekViewCalendarRespModel activitiesNotFoundRespModel =
+    WeekViewCalendarRespModel.fromJson(calendarNoActivitiesSuccess);
 
-ActivitiesCalendarRespModel activitiesFailureRes =
-    ActivitiesCalendarRespModel.fromJson(calendarNoActivitiesSuccess);
+WeekViewCalendarRespModel activitiesFailureRes =
+    WeekViewCalendarRespModel.fromJson(calendarNoActivitiesSuccess);
 
 AllocatedAccountRespModel allocatedAccountSuccessRes =
     AllocatedAccountRespModel.fromJson(allocatedAccountsSuccess);
@@ -130,6 +130,7 @@ class MockAllocatedAccountApi extends Mock implements AllocatedAccountApi {
   }
 }
 
+class MockMyCalendarApiNoData extends Mock implements WeekViewCalendarApi {
 class MockNetWorkConnectivity extends Mock implements NetworkConnectivityInfo {
   @override
   Future<bool> isConnected() async {
@@ -139,23 +140,23 @@ class MockNetWorkConnectivity extends Mock implements NetworkConnectivityInfo {
 
 class MockMyCalendarApiNoData extends Mock implements MyCalendarApi {
   @override
-  Future<ActivitiesCalendarRespModel> fetchCalendarActivities(
+  Future<WeekViewCalendarRespModel> fetchCalendarActivities(
       String? startDate, String? endDate) async {
     return activitiesNotFoundRespModel;
   }
 }
 
-class MockMyCalendarApiFailure extends Mock implements MyCalendarApi {
+class MockMyCalendarApiFailure extends Mock implements WeekViewCalendarApi {
   @override
-  Future<ActivitiesCalendarRespModel> fetchCalendarActivities(
+  Future<WeekViewCalendarRespModel> fetchCalendarActivities(
       String? startDate, String? endDate) async {
     return calendarActivitiesFailure;
   }
 }
 
-class MockMyCalendarApi extends Mock implements MyCalendarApi {
+class MockMyCalendarApi extends Mock implements WeekViewCalendarApi {
   @override
-  Future<ActivitiesCalendarRespModel> fetchCalendarActivities(
+  Future<WeekViewCalendarRespModel> fetchCalendarActivities(
       String? startDate, String? endDate) async {
     return activitiesCalendarRespModel;
   }

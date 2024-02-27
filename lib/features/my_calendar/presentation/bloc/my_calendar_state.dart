@@ -51,7 +51,7 @@ class MyCalendarDataState extends Equatable {
   List<AllocatedAccountEntity>? ptpAllocatedAccounts;
   List<AllocatedAccountEntity>? cycleDueAllocatedAccounts;
   List<AllocatedAccountEntity>? followUpAllocatedAccounts;
-  List<ActivitiesCalendarEntity>? activitiesCalendar;
+  List<WeekViewCalendarEntity>? activitiesCalendar;
   CalendarActivityType? calendarActivityType;
   bool? isConnected;
 
@@ -65,7 +65,7 @@ class MyCalendarDataState extends Equatable {
     final List<AllocatedAccountEntity>? ptpAllocatedAccounts,
     final List<AllocatedAccountEntity>? cycleDueAllocatedAccounts,
     final List<AllocatedAccountEntity>? followUpAllocatedAccounts,
-    List<ActivitiesCalendarEntity>? activitiesCalendar,
+    List<WeekViewCalendarEntity>? activitiesCalendar,
     final DateTime? selectedDate,
     final DateTime? rangeStartDate,
     final DateTime? rangeEndDate,

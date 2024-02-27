@@ -227,8 +227,9 @@ class _DenominationRowState extends State<_DenominationRow> {
             padding:
                 const EdgeInsets.symmetric(horizontal: Constants.kPadding20),
             child: DropdownMenuWidget(
-                hintText:
-                    context.dispositionAndDepositionLocalization.valueText,
+                hintText: isDenominationEditable ?
+                    context.dispositionAndDepositionLocalization.valueText:
+                kRupees + widget.denominationEntity.value,
                 enable: isDenominationEditable,
                 selectedItem: kRupees + widget.denominationEntity.value,
                 errorIcon: FOSIcons.error_icon,

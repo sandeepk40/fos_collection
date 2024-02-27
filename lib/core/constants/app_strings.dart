@@ -327,7 +327,7 @@ const String kConfigCollectionsDataStorageFailure =
     "Config CollectionsData Storage Failure";
 const String kDispositionStorageFailure = "Disposition Storage Failure";
 const String kRupees = "₹";
-const String kAccountNumberDoesNotMatched = "Account number does not matched";
+const String kAccountNumberDoesNotMatched = "Account number does not match";
 const String kAccountNumberCannotMoreThan16Digit =
     "Account number cannot be more than 16 digits";
 const String kIfscCodeNotValid = "IFSC code Not Valid";

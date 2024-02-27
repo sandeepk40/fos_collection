@@ -89,8 +89,6 @@ void main() {
         .thenAnswer((_) => Future.value(true));
     when(() => mockPTPMOMMasterDataRepository.getReceiptNumbers())
         .thenAnswer((_) => Future.value(Result.success("")));
-    when(() => mockNotificationsRepository.fetchStoredUserNotification())
-        .thenAnswer((_) => Future.value(Result.success([])));
   }
 
   test(
@@ -108,8 +106,6 @@ void main() {
     await untilCalled(
         () => mockConfigMasterDataRepository.fetchMasterConfigData());
     await untilCalled(() => mockPTPMOMMasterDataRepository.getReceiptNumbers());
-    await untilCalled(
-        () => mockNotificationsRepository.fetchStoredUserNotification());
 
     //assert
     verify(() => mockAllocatedAccountSyncManager.startAccountSync());

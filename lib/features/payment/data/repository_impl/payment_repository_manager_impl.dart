@@ -142,6 +142,9 @@ class PaymentRepositoryManagerImpl extends PaymentRepositoryManager {
                   collectionPaymentEntity.paymentReceiptNumber ?? "");
           return Result.success(response);
         case APIStatus.failure:
+          await masterDataRepository.updateReceiptNumbersAssigned(
+              receiptNumber:
+              collectionPaymentEntity.paymentReceiptNumber ?? "");
           if (NetworkErrorHelper.isErrorFromFrontendAndApigee(
               response.status)) {
             return await collectPaymentInOffline(

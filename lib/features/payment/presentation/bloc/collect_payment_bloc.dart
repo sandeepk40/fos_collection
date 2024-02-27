@@ -281,8 +281,8 @@ class CollectPaymentBloc
       if (list.isNotEmpty) {
         paymentEntity.transactionList = [
           TransactionTypeData(
-              name: CommonUtils.getAutoFinTransactionList().first.name,
-              value:CommonUtils.getAmount(transactionType: CommonUtils.getAutoFinTransactionList().first.name, recordPtpEntity: paymentEntity.recordPtpEntity)?? 0, code: 0),
+              name: CommonUtils.getFinOneTransactionList().first.name,
+              value:CommonUtils.getAmount(transactionType: CommonUtils.getFinOneTransactionList().first.name, recordPtpEntity: paymentEntity.recordPtpEntity)?? 0, code: 0),
         ];
       }
     }

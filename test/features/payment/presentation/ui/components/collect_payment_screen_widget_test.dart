@@ -429,7 +429,7 @@ void main() {
     await tester.enterText(find.byKey(ValueKey("k_denomination_count0")), "2");
     await tester.pumpAndSettle();
     await tester.tap(find.byType(FilledButtonWidget, skipOffstage: false));
-    await tester.pumpAndSettle();
+    await tester.pumpAndSettle(const Duration(seconds: 5));
     //expect(find.byKey(ValueKey("k_DialogBoxWidget_OnSubmit")), findsOneWidget);
   });
 }

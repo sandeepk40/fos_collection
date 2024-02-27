@@ -5,6 +5,7 @@ import "dart:typed_data";
 import "package:flutter/material.dart";
 import "package:geolocator/geolocator.dart";
 import "package:network/utils/connectivity_info.dart";
+import "../../features/accounts/account_details/domain/entities/loan_details_entity.dart";
 import "../../features/accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../../features/common/master_config.dart";
 import "../../features/payment/domain/entities/transaction_type_entity.dart";
@@ -250,7 +251,7 @@ class CommonUtils {
   }
 
   static List<TransactionTypeData> getFinOneTransactionList() {
-    return MasterConfig.paymentDropdown.autoFinTransactionList
+    return MasterConfig.paymentDropdown.finOneTransactionList
         .map((e) => TransactionTypeData(
             name: e.value.trim(),
             code: 0,
@@ -268,9 +269,17 @@ class CommonUtils {
 
   static double convertAmount(String amount) {
     double value = amount.contains(kRupees)
-        ? double.parse(amount.substring(2).replaceAll(",", ""))
+        ? double.parse(convertIntoValidDouble(amount))
         : double.parse(amount);
-    return amount.startsWith("-") ? -value : value;
+
+    return value;
+  }
+
+  static String convertIntoValidDouble(String value) {
+    return value
+        .replaceAll(",", "")
+        .replaceAll(kRupees, "")
+        .replaceAll(" ", "");
   }
 
   static double getDropDownWidth(BuildContext context) {
@@ -299,6 +308,20 @@ class CommonUtils {
           (recordPtpEntity?.allocatedAccountEntity?.vehicleReleaseCharges ??
               0) +
           (recordPtpEntity?.allocatedAccountEntity?.cashHandlingCharges ?? 0);
+    } catch (error) {
+      return 0;
+    }
+  }
+
+  static double computeTotalOverDueAmountInLoan(
+      LoanDetailsEntity? loanDetailsEntity) {
+    try {
+      return (loanDetailsEntity?.overdueDemand ?? 0) +
+          (loanDetailsEntity?.currentDemand ?? 0) +
+          (loanDetailsEntity?.aic ?? 0) +
+          (loanDetailsEntity?.legalCharges ?? 0) +
+          (loanDetailsEntity?.chequeReturnCharges ?? 0) +
+          (loanDetailsEntity?.vehicleReleaseCharges ?? 0);
     } catch (error) {
       return 0;
     }
@@ -353,26 +376,33 @@ class CommonUtils {
       required RecordPtpEntity recordPtpEntity}) {
     switch (transactionType) {
       case kInstallmentAmount:
-        return (recordPtpEntity?.allocatedAccountEntity?.currentDemand ?? 0) +
+        double totalInstallmentAmount =
+            (recordPtpEntity.allocatedAccountEntity?.currentDemand ?? 0) +
             (CommonUtils.convertAmount(
-                recordPtpEntity?.allocatedAccountEntity?.amount ?? "0"));
+                recordPtpEntity.allocatedAccountEntity?.amount ?? "0"));
+        return getAbsoluteAmount(totalInstallmentAmount);
       case kAIC:
-        return recordPtpEntity?.allocatedAccountEntity?.aic ?? 0;
+        return getAbsoluteAmount(
+            recordPtpEntity.allocatedAccountEntity?.aic ?? 0);
       case kLegalCharges:
-        return recordPtpEntity?.allocatedAccountEntity?.legalCharges ?? 0;
+        return getAbsoluteAmount(
+            recordPtpEntity.allocatedAccountEntity?.legalCharges ?? 0);
       case kChequeReturnCharges:
-        return recordPtpEntity?.allocatedAccountEntity?.chequeReturnCharges ??
-            0;
-      case kCashHandlingCharges:
-        return recordPtpEntity?.allocatedAccountEntity?.cashHandlingCharges ??
-            0;
+        return getAbsoluteAmount(
+            recordPtpEntity.allocatedAccountEntity?.chequeReturnCharges ?? 0);
       case kVehicleReleaseCharges:
-        return recordPtpEntity?.allocatedAccountEntity?.vehicleReleaseCharges ??
-            0;
+        return getAbsoluteAmount(
+            recordPtpEntity.allocatedAccountEntity?.vehicleReleaseCharges ?? 0);
       case kTotalOverdueAmount:
-        return CommonUtils.computeTotalOverDueAmount(recordPtpEntity);
+        double totalOverDue =
+            CommonUtils.computeTotalOverDueAmount(recordPtpEntity);
+        return getAbsoluteAmount(totalOverDue);
       default:
         return 0;
     }
+  }
+
+  static double getAbsoluteAmount(double amount) {
+    return amount > 0 ? amount : 0;
   }
 }

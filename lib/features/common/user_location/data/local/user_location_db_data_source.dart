@@ -9,6 +9,7 @@ abstract class UserLocationDbDataSource {
       {required double latitude,
       required double longitude,
       required DateTime currentDate});
+  Future<bool> clearLandingPageDB();
 }
 
 class UserLocationDbDataSourceImpl extends UserLocationDbDataSource {
@@ -32,5 +33,10 @@ class UserLocationDbDataSourceImpl extends UserLocationDbDataSource {
     return _userLocationDataDBSource.storeUserLocationData(UserLocationData(
         dateTime: currentDate, latitude: latitude, longitude: longitude));
     ;
+  }
+
+  @override
+  Future<bool> clearLandingPageDB() {
+    return _userLocationDataDBSource.clearLandingPageDB();
   }
 }

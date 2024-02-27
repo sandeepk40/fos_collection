@@ -289,6 +289,8 @@ class BankBranchDepositionBloc
       if (bankBranchDepositionEntity.selectedBankDetail == null ||
           bankBranchDepositionEntity.selectedAcknowledgmentSlipImage == null) {
         return false;
+      } else {
+        return true;
       }
     } else {
       return true;

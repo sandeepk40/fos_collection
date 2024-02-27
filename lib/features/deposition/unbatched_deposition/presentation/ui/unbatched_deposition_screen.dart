@@ -394,7 +394,9 @@ class UnBatchedDepositionScreen extends StatelessWidget {
             (state.createPayInSlipEntity?.payInSlipNo?.isNotEmpty ?? false)
                 ? state.createPayInSlipEntity!.payInSlipNo!.first
                 : "",
-        paymentMode: selectedFilterType.name.toUpperCase(),
+        paymentMode: selectedFilter == DepositionChipFilterType.cashOffline
+            ? DepositionChipFilterType.cash.name.toUpperCase()
+            : selectedFilterType.name.toUpperCase(),
         totalNoOfReceipts: unBatchedPaymentEntity?.totalReceipts ?? 0,
         payInSlipAmount: unBatchedPaymentEntity?.totalAmount ?? 0.0,
         receiptDetails: unBatchedPaymentEntity?.paymentTypeList ?? [],

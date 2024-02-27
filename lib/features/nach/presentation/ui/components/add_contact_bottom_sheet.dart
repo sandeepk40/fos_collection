@@ -13,7 +13,8 @@ import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/utils/common_utils.dart";
 
 class AddContactBottomSheet extends StatelessWidget {
-  AddContactBottomSheet({super.key});
+  final Map<String, String>? borrowerCoBorrowersMap;
+  AddContactBottomSheet({super.key,this.borrowerCoBorrowersMap});
 
   TextEditingController ifscCodeController = TextEditingController();
 
@@ -78,14 +79,10 @@ class AddContactBottomSheet extends StatelessWidget {
                             selectedItem: "",
                             errorIcon: FOSIcons.error_icon,
                             errorText: kRequiredFieldMsg,
-                            dropdownItems: [
-                              "Barrower",
-                              "Co-barrower1",
-                              "Co-barrower2",
-                              "Co-barrower3",
-                              "Co-barrower4"
-                            ],
-                            onSelected: (String value) {}),
+                            dropdownItems: borrowerCoBorrowersMap?.keys.toList() ?? [],
+                            onSelected: (value) {
+
+                            }),
                       ),
                       Padding(
                         padding:

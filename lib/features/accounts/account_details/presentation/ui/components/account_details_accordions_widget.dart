@@ -91,6 +91,8 @@ class AccountDetailsAccordionsWidget extends StatelessWidget {
           paymentHistoryEntity: entity.paymentHistoryEntity,
           isOffline: entity.isOffline ?? false,
           printData: printData,
+          borrowerDetailsEntity: entity.borrowerDetailsEntity,
+          coBorrowerEntity: entity.coBorrowerEntity,
         );
       case AccAccordionType.locationHistory:
         return LocationHistoryWidget(

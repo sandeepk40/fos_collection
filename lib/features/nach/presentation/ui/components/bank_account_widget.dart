@@ -9,13 +9,17 @@ class BankAccountWidget extends StatelessWidget {
   final String? customerType;
   final String? bankName;
   final String? accountNumber;
+  final String? selectedAccount;
+  final Function(String value)? selectBankAccount;
 
   const BankAccountWidget(
       {super.key,
       this.accountHolderName,
       this.customerType,
       this.bankName,
-      this.accountNumber});
+      this.accountNumber,
+      this.selectedAccount,
+      this.selectBankAccount});
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +37,9 @@ class BankAccountWidget extends StatelessWidget {
             border: Border.all(
               width: 1.0,
               // assign the color to the border color
-              color: context.getColor(AppColor.secondary_blue),
+              color: context.getColor(accountNumber == selectedAccount
+                  ? AppColor.secondary_blue
+                  : AppColor.primary_white),
             ),
             borderRadius:
                 BorderRadius.all(Radius.circular(Constants.kPadding10)),
@@ -48,10 +54,14 @@ class BankAccountWidget extends StatelessWidget {
                   children: [
                     Radio<String>(
                       fillColor: MaterialStateColor.resolveWith((states) =>
-                          context.getColor(AppColor.secondary_blue)),
-                      value: "123",
-                      groupValue: "12",
-                      onChanged: (value) {},
+                          context.getColor(accountNumber == selectedAccount
+                              ? AppColor.secondary_blue
+                              : AppColor.primary_grey)),
+                      value: accountNumber ?? "",
+                      groupValue: selectedAccount ?? "",
+                      onChanged: (value) {
+                        selectBankAccount!(value!);
+                      },
                     ),
                     Expanded(
                       child: Padding(
@@ -192,6 +202,7 @@ class BankAccountWidget extends StatelessWidget {
                   decoration: BoxDecoration(
                       color: context.getColor(AppColor.primary_light_grey2),
                       borderRadius: BorderRadius.only(
+                        topRight: Radius.circular(Constants.kSize8),
                         topLeft: Radius.circular(Constants.kSize4),
                         bottomLeft: Radius.circular(Constants.kSize4),
                       )),

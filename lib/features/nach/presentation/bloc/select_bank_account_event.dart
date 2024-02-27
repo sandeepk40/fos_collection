@@ -1,0 +1,19 @@
+import "package:equatable/equatable.dart";
+import "package:flutter/cupertino.dart";
+
+@immutable
+abstract class SelectBankAccountEvent extends Equatable {
+  const SelectBankAccountEvent();
+  @override
+  List<Object> get props => [];
+}
+
+class SelectBankAccountInitialEvent extends SelectBankAccountEvent {
+  final Map<String, String>? borrowerCoBorrowersMap;
+  const SelectBankAccountInitialEvent({this.borrowerCoBorrowersMap});
+}
+
+class OnChangeSelectBankAccountEvent extends SelectBankAccountEvent {
+  final String? selectedAccount;
+  const OnChangeSelectBankAccountEvent({this.selectedAccount});
+}

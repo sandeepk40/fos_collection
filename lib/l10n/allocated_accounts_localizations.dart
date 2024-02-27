@@ -1410,6 +1410,114 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'Office Address'**
   String get officeAddressLabelText;
+
+  /// No description provided for @selectBankAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Bank Account'**
+  String get selectBankAccount;
+
+  /// No description provided for @selectRepaymentBankAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Select repayment bank account'**
+  String get selectRepaymentBankAccount;
+
+  /// No description provided for @participatingBanksList.
+  ///
+  /// In en, this message translates to:
+  /// **'Participating banks list - E-nach/E-mandate/UPI'**
+  String get participatingBanksList;
+
+  /// No description provided for @customersAccountWillBeCredited.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer’s account will be credited with ₹1.00,  which will be reversed.'**
+  String get customersAccountWillBeCredited;
+
+  /// No description provided for @addNewAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Add New Account'**
+  String get addNewAccount;
+
+  /// No description provided for @proceed.
+  ///
+  /// In en, this message translates to:
+  /// **'Proceed'**
+  String get proceed;
+
+  /// No description provided for @bankName.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank name'**
+  String get bankName;
+
+  /// No description provided for @accountNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Account number'**
+  String get accountNumber;
+
+  /// No description provided for @inactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get inactive;
+
+  /// No description provided for @addNewAccountText.
+  ///
+  /// In en, this message translates to:
+  /// **'Add new account'**
+  String get addNewAccountText;
+
+  /// No description provided for @typeOfCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Type of customer'**
+  String get typeOfCustomer;
+
+  /// No description provided for @ifscCode.
+  ///
+  /// In en, this message translates to:
+  /// **'IFSC code'**
+  String get ifscCode;
+
+  /// No description provided for @confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirm;
+
+  /// No description provided for @confirmAccountNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm account number'**
+  String get confirmAccountNumber;
+
+  /// No description provided for @accountHolderName.
+  ///
+  /// In en, this message translates to:
+  /// **'Account holder name'**
+  String get accountHolderName;
+
+  /// No description provided for @accountType.
+  ///
+  /// In en, this message translates to:
+  /// **'Account type'**
+  String get accountType;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
 }
 
 class _AllocatedAccountLocalizationsDelegate extends LocalizationsDelegate<AllocatedAccountLocalizations> {

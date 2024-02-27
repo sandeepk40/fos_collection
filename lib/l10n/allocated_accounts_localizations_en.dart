@@ -663,4 +663,58 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get officeAddressLabelText => 'Office Address';
+
+  @override
+  String get selectBankAccount => 'Select Bank Account';
+
+  @override
+  String get selectRepaymentBankAccount => 'Select repayment bank account';
+
+  @override
+  String get participatingBanksList => 'Participating banks list - E-nach/E-mandate/UPI';
+
+  @override
+  String get customersAccountWillBeCredited => 'Customer’s account will be credited with ₹1.00,  which will be reversed.';
+
+  @override
+  String get addNewAccount => 'Add New Account';
+
+  @override
+  String get proceed => 'Proceed';
+
+  @override
+  String get bankName => 'Bank name';
+
+  @override
+  String get accountNumber => 'Account number';
+
+  @override
+  String get inactive => 'Inactive';
+
+  @override
+  String get addNewAccountText => 'Add new account';
+
+  @override
+  String get typeOfCustomer => 'Type of customer';
+
+  @override
+  String get ifscCode => 'IFSC code';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get confirmAccountNumber => 'Confirm account number';
+
+  @override
+  String get accountHolderName => 'Account holder name';
+
+  @override
+  String get accountType => 'Account type';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get save => 'Save';
 }

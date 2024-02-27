@@ -9,8 +9,9 @@ abstract class SelectBankAccountEvent extends Equatable {
 }
 
 class SelectBankAccountInitialEvent extends SelectBankAccountEvent {
-  final Map<String, String>? borrowerCoBorrowersMap;
-  const SelectBankAccountInitialEvent({this.borrowerCoBorrowersMap});
+  final Map<String, String> borrowerCoBorrowersMap;
+  final String hpaNumber;
+  const SelectBankAccountInitialEvent({required this.hpaNumber, required this.borrowerCoBorrowersMap});
 }
 
 class OnChangeSelectBankAccountEvent extends SelectBankAccountEvent {

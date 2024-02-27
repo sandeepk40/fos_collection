@@ -10,13 +10,18 @@ import "package:flutter/material.dart";
 
 import "../../../../../core/components/drodown_menu_widget.dart";
 import "../../../../../core/constants/app_constants.dart";
-import "../../../../../core/utils/common_utils.dart";
+import "../../../../../core/extensions/collection_localization_extension.dart";
 
 class AddContactBottomSheet extends StatelessWidget {
   final Map<String, String>? borrowerCoBorrowersMap;
-  AddContactBottomSheet({super.key,this.borrowerCoBorrowersMap});
+  AddContactBottomSheet({super.key, this.borrowerCoBorrowersMap});
 
   TextEditingController ifscCodeController = TextEditingController();
+  TextEditingController bankNameController = TextEditingController();
+  TextEditingController accountNumberController = TextEditingController();
+  TextEditingController confirmAccountNumberController =
+      TextEditingController();
+  TextEditingController accountHolderNameController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -29,13 +34,11 @@ class AddContactBottomSheet extends StatelessWidget {
       child: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.only(
-              left: Constants.kPadding16,
-              right: Constants.kPadding16),
+              left: Constants.kPadding16, right: Constants.kPadding16),
           child: Column(
             children: [
               Padding(
-                padding: const EdgeInsets.only(
-                    top: Constants.kPadding16),
+                padding: const EdgeInsets.only(top: Constants.kPadding16),
                 child: Row(
                   children: [
                     Expanded(
@@ -43,7 +46,8 @@ class AddContactBottomSheet extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            "Add new account",
+                            context
+                                .allocatedAccountLocalization.addNewAccountText,
                             style: AppFonts.georamaSemiBold20,
                           ),
                         ],
@@ -74,15 +78,15 @@ class AddContactBottomSheet extends StatelessWidget {
                           top: Constants.kPadding8,
                         ),
                         child: DropdownMenuWidget(
-                            hintText: "Type of customer",
+                            hintText: context
+                                .allocatedAccountLocalization.typeOfCustomer,
                             isMandatory: true,
                             selectedItem: "",
                             errorIcon: FOSIcons.error_icon,
                             errorText: kRequiredFieldMsg,
-                            dropdownItems: borrowerCoBorrowersMap?.keys.toList() ?? [],
-                            onSelected: (value) {
-
-                            }),
+                            dropdownItems:
+                                borrowerCoBorrowersMap?.keys.toList() ?? [],
+                            onSelected: (value) {}),
                       ),
                       Padding(
                         padding:
@@ -92,7 +96,8 @@ class AddContactBottomSheet extends StatelessWidget {
                           key: ValueKey("k_ifsc_code"),
                           hintText: "",
                           maxLines: 1,
-                          labelText: "IFSC code",
+                          labelText:
+                              context.allocatedAccountLocalization.ifscCode,
                           textEditingController: ifscCodeController,
                           isMandatory: true,
                         ),
@@ -103,9 +108,10 @@ class AddContactBottomSheet extends StatelessWidget {
                             padding: const EdgeInsets.only(
                                 top: Constants.kPadding12),
                             child: Text(
-                              "Confirm",
+                              context.allocatedAccountLocalization.confirm,
                               style: TextStyle(
-                                color: context.getColor(AppColor.secondary_blue),
+                                color:
+                                    context.getColor(AppColor.secondary_blue),
                               ),
                             )),
                       ),
@@ -117,8 +123,9 @@ class AddContactBottomSheet extends StatelessWidget {
                           key: ValueKey("k_ifsc_code"),
                           hintText: "",
                           maxLines: 1,
-                          labelText: "Bank name",
-                          textEditingController: ifscCodeController,
+                          labelText:
+                              context.allocatedAccountLocalization.bankName,
+                          textEditingController: bankNameController,
                           isMandatory: true,
                         ),
                       ),
@@ -130,8 +137,9 @@ class AddContactBottomSheet extends StatelessWidget {
                           key: ValueKey("k_ifsc_code"),
                           hintText: "",
                           maxLines: 1,
-                          labelText: "Account number",
-                          textEditingController: ifscCodeController,
+                          labelText: context
+                              .allocatedAccountLocalization.accountNumber,
+                          textEditingController: accountNumberController,
                           isMandatory: true,
                         ),
                       ),
@@ -143,8 +151,9 @@ class AddContactBottomSheet extends StatelessWidget {
                           key: ValueKey("k_ifsc_code"),
                           hintText: "",
                           maxLines: 1,
-                          labelText: "Confirm account number",
-                          textEditingController: ifscCodeController,
+                          labelText: context.allocatedAccountLocalization
+                              .confirmAccountNumber,
+                          textEditingController: confirmAccountNumberController,
                           isMandatory: true,
                         ),
                       ),
@@ -156,17 +165,18 @@ class AddContactBottomSheet extends StatelessWidget {
                           key: ValueKey("k_ifsc_code"),
                           hintText: "",
                           maxLines: 1,
-                          labelText: "Account holder name",
-                          textEditingController: ifscCodeController,
+                          labelText: context
+                              .allocatedAccountLocalization.accountHolderName,
+                          textEditingController: accountHolderNameController,
                           isMandatory: true,
                         ),
                       ),
-
                       Padding(
                         padding:
                             const EdgeInsets.only(top: Constants.kPadding14),
                         child: DropdownMenuWidget(
-                            hintText: "Account type",
+                            hintText: context
+                                .allocatedAccountLocalization.accountType,
                             isMandatory: true,
                             selectedItem: "",
                             errorIcon: FOSIcons.error_icon,
@@ -191,7 +201,7 @@ class AddContactBottomSheet extends StatelessWidget {
                           left: Constants.kPadding12,
                           bottom: Constants.kPadding12),
                       child: OutlinedButtonWidget(
-                        title: "Cancel",
+                        title: context.allocatedAccountLocalization.cancel,
                         height: Constants.kSize40,
                         width: Constants.kSize128,
                         onButtonPress: () {},
@@ -208,7 +218,7 @@ class AddContactBottomSheet extends StatelessWidget {
                           right: Constants.kPadding12,
                           bottom: Constants.kPadding12),
                       child: FilledButtonWidget(
-                        title: "Save",
+                        title: context.allocatedAccountLocalization.save,
                         width: Constants.kSize128,
                         onButtonPress: () {},
                       ),

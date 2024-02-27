@@ -6,7 +6,7 @@ import "../../../nach/presentation/bloc/select_bank_account_event.dart";
 import "../../../nach/presentation/bloc/select_bank_account_state.dart";
 import "../../data/model/get_bank_details_request_model.dart";
 import "../../data/repository_impl/get_bank_details_repository_impl.dart";
-import '../../domain/entities/select_bank_account_entity.dart';
+import "../../domain/entities/select_bank_account_entity.dart";
 import "../../domain/repository/get_bank_details_repository.dart";
 
 class SelectBankAccountBloc
@@ -37,9 +37,8 @@ class SelectBankAccountBloc
   Future<void> _getBankAccountsList(SelectBankAccountInitialEvent event,
       Emitter<SelectBankAccountState> emit) async {
     emit(state.copyWith(status: SelectBankAccountStatus.loading));
-    //TODO: ADD request param
     GetBankDetailsRequestModel requestModel =
-        GetBankDetailsRequestModel(hpaNumber: "");
+        GetBankDetailsRequestModel(hpaNumber: event.hpaNumber);
     final Result<SelectBankAccountListEntity> result =
         await getBankDetailsRepository
             .fetchBankAccountDetailsData(requestModel);

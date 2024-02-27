@@ -1,23 +1,21 @@
 import "package:dls/assets/constants.dart";
+import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 
+import "../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../domain/entities/select_bank_account_entity.dart";
+
 class BankAccountWidget extends StatelessWidget {
-  final String? accountHolderName;
-  final String? customerType;
-  final String? bankName;
-  final String? accountNumber;
+  final SelectBankAccountEntity? selectBankAccountEntity;
   final String? selectedAccount;
   final Function(String value)? selectBankAccount;
 
   const BankAccountWidget(
       {super.key,
-      this.accountHolderName,
-      this.customerType,
-      this.bankName,
-      this.accountNumber,
+      this.selectBankAccountEntity,
       this.selectedAccount,
       this.selectBankAccount});
 
@@ -35,11 +33,12 @@ class BankAccountWidget extends StatelessWidget {
         child: Container(
           decoration: BoxDecoration(
             border: Border.all(
-              width: 1.0,
               // assign the color to the border color
-              color: context.getColor(accountNumber == selectedAccount
-                  ? AppColor.secondary_blue
-                  : AppColor.primary_white),
+              color: context.getColor(
+                  selectBankAccountEntity?.accountNumber.toString() ==
+                          selectedAccount
+                      ? AppColor.secondary_blue
+                      : AppColor.primary_white),
             ),
             borderRadius:
                 BorderRadius.all(Radius.circular(Constants.kPadding10)),
@@ -54,10 +53,15 @@ class BankAccountWidget extends StatelessWidget {
                   children: [
                     Radio<String>(
                       fillColor: MaterialStateColor.resolveWith((states) =>
-                          context.getColor(accountNumber == selectedAccount
+                          context.getColor(selectBankAccountEntity
+                                      ?.accountNumber
+                                      .toString() ==
+                                  selectedAccount
                               ? AppColor.secondary_blue
                               : AppColor.primary_grey)),
-                      value: accountNumber ?? "",
+                      value:
+                          selectBankAccountEntity?.accountNumber.toString() ??
+                              "",
                       groupValue: selectedAccount ?? "",
                       onChanged: (value) {
                         selectBankAccount!(value!);
@@ -73,20 +77,52 @@ class BankAccountWidget extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
-                              accountHolderName ?? "",
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodySmall!
-                                  .copyWith(
-                                      fontWeight: FontWeight.w600,
-                                      color: AppColors.primaryBlack),
-                            ),
-                            Padding(
-                              padding:
-                                  const EdgeInsets.only(top: Constants.kSize2),
-                              child: Text(customerType ?? "",
-                                  style: Theme.of(context).textTheme.bodySmall),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        selectBankAccountEntity
+                                                ?.accountHolderName ??
+                                            "",
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodySmall!
+                                            .copyWith(
+                                                fontWeight: FontWeight.w600,
+                                                color: AppColors.primaryBlack),
+                                        maxLines: 2,
+                                      ),
+                                      Padding(
+                                        padding: const EdgeInsets.only(
+                                            top: Constants.kSize2),
+                                        child: Text(
+                                            selectBankAccountEntity
+                                                    ?.customerType ??
+                                                "",
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .bodySmall),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                if (selectBankAccountEntity?.isRegistered ==
+                                    false)
+                                  InkWell(
+                                    child: Icon(
+                                      FOSIcons.edit_icon,
+                                      color: context
+                                          .getColor(AppColor.secondary_blue),
+                                      size: Constants.kSize20,
+                                    ),
+                                    onTap: () {},
+                                  ),
+                              ],
                             ),
                             Padding(
                               padding: const EdgeInsets.only(
@@ -107,7 +143,9 @@ class BankAccountWidget extends StatelessWidget {
                                             children: <InlineSpan>[
                                               WidgetSpan(
                                                   child: Text(
-                                                "Bank name",
+                                                context
+                                                    .allocatedAccountLocalization
+                                                    .bankName,
                                                 style: Theme.of(context)
                                                     .textTheme
                                                     .bodyMedium,
@@ -128,7 +166,8 @@ class BankAccountWidget extends StatelessWidget {
                                           padding: const EdgeInsets.only(
                                               top: Constants.kSize2),
                                           child: Text(
-                                            bankName ?? "",
+                                            selectBankAccountEntity?.bankName ??
+                                                "",
                                             style: Theme.of(context)
                                                 .textTheme
                                                 .bodySmall!
@@ -152,7 +191,9 @@ class BankAccountWidget extends StatelessWidget {
                                             children: <InlineSpan>[
                                               WidgetSpan(
                                                   child: Text(
-                                                "Account number",
+                                                context
+                                                    .allocatedAccountLocalization
+                                                    .accountNumber,
                                                 style: Theme.of(context)
                                                     .textTheme
                                                     .bodyMedium,
@@ -173,7 +214,10 @@ class BankAccountWidget extends StatelessWidget {
                                           padding: const EdgeInsets.only(
                                               top: Constants.kSize2),
                                           child: Text(
-                                            accountNumber ?? "",
+                                            selectBankAccountEntity
+                                                    ?.accountNumber
+                                                    .toString() ??
+                                                "",
                                             style: Theme.of(context)
                                                 .textTheme
                                                 .bodySmall!
@@ -196,27 +240,28 @@ class BankAccountWidget extends StatelessWidget {
                   ],
                 ),
               ),
-              Positioned(
-                right: 0,
-                child: Container(
-                  decoration: BoxDecoration(
-                      color: context.getColor(AppColor.primary_light_grey2),
-                      borderRadius: BorderRadius.only(
-                        topRight: Radius.circular(Constants.kSize8),
-                        topLeft: Radius.circular(Constants.kSize4),
-                        bottomLeft: Radius.circular(Constants.kSize4),
-                      )),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: Constants.kSize10,
-                        vertical: Constants.kSize4),
-                    child: Text(
-                      "Inactive",
-                      style: Theme.of(context).textTheme.labelMedium,
+              if (selectBankAccountEntity?.accountStatus != "Active")
+                Positioned(
+                  right: 0,
+                  child: Container(
+                    decoration: BoxDecoration(
+                        color: context.getColor(AppColor.primary_light_grey2),
+                        borderRadius: BorderRadius.only(
+                          topRight: Radius.circular(Constants.kSize8),
+                          topLeft: Radius.circular(Constants.kSize4),
+                          bottomLeft: Radius.circular(Constants.kSize4),
+                        )),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: Constants.kSize10,
+                          vertical: Constants.kSize4),
+                      child: Text(
+                        context.allocatedAccountLocalization.inactive,
+                        style: Theme.of(context).textTheme.labelMedium,
+                      ),
                     ),
                   ),
                 ),
-              ),
             ],
           ),
         ),

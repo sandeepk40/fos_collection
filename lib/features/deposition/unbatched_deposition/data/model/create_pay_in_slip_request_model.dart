@@ -1,10 +1,10 @@
 import "package:json_annotation/json_annotation.dart";
 part "create_pay_in_slip_request_model.g.dart";
 
-@JsonSerializable()
+@JsonSerializable(explicitToJson: true)
 class CreatePayInSlipRequestModel {
   final String paymentMode;
-   bool? isCashCollectedOffline;
+  bool? isCashCollectedOffline;
   final List<PaymentCollections> paymentCollections;
 
   CreatePayInSlipRequestModel(

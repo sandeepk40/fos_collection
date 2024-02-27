@@ -26,16 +26,21 @@ class PISDetailsActions {
       collectionGlobalNavigatorKey.currentState?.push(
         MaterialPageRoute(
           builder: (context) {
+            final bankBranchDepositionEntity = BankBranchDepositionEntity(
+              payInSlipNo: state.pisDetailsEntity?.payInSlipNo ?? "",
+              paymentMode: state.pisDetailsEntity?.paymentMode ?? "",
+              totalNoOfReceipts:
+                  state.pisDetailsEntity?.receiptDataEntity?.length ?? 0,
+              payInSlipAmount: state.pisDetailsEntity?.totalAmount ?? 0.0,
+              receiptDetails: state.pisDetailsEntity?.receiptDataEntity ?? [],
+              isRectify: false,
+            );
+            if (state.pisDetailsEntity?.isCashCollectedOffline ?? false) {
+              bankBranchDepositionEntity.placeOfDepositType =
+                  PlaceOfDepositType.mmfslBranch;
+            }
             return BankBranchDepositionScreen(
-              bankBranchDepositionEntity: BankBranchDepositionEntity(
-                payInSlipNo: state.pisDetailsEntity?.payInSlipNo ?? "",
-                paymentMode: state.pisDetailsEntity?.paymentMode ?? "",
-                totalNoOfReceipts:
-                    state.pisDetailsEntity?.receiptDataEntity?.length ?? 0,
-                payInSlipAmount: state.pisDetailsEntity?.totalAmount ?? 0.0,
-                receiptDetails: state.pisDetailsEntity?.receiptDataEntity ?? [],
-                isRectify: false,
-              ),
+              bankBranchDepositionEntity: bankBranchDepositionEntity,
             );
           },
         ),

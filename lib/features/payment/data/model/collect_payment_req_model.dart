@@ -64,6 +64,7 @@ class CollectPaymentRequestMapper {
         paymentEntity.recordPtpEntity.selectSubDispositionEntity?.name ?? "";
 
     if (selectSubDispositionType == kCash) {
+      collectPaymentMap[isCashCollectedOfflineKey] = false;
       collectPaymentMap[totalNoOfCoinsAndNotesKey] =
           paymentEntity.totalNoteAndCoins;
       collectPaymentMap[totalReceivedAmountKey] =

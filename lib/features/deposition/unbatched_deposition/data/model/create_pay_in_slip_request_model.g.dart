@@ -21,7 +21,8 @@ Map<String, dynamic> _$CreatePayInSlipRequestModelToJson(
     <String, dynamic>{
       'paymentMode': instance.paymentMode,
       'isCashCollectedOffline': instance.isCashCollectedOffline,
-      'paymentCollections': instance.paymentCollections,
+      'paymentCollections':
+          instance.paymentCollections.map((e) => e.toJson()).toList(),
     };
 
 PaymentCollections _$PaymentCollectionsFromJson(Map<String, dynamic> json) =>

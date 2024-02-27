@@ -286,10 +286,9 @@ class BankBranchDepositionBloc
   bool _validateData() {
     if (bankBranchDepositionEntity.placeOfDepositType == null) {
       return false;
-    }
-
-    if (bankBranchDepositionEntity.placeOfDepositType ==
-        PlaceOfDepositType.bank) {
+    } else if (bankBranchDepositionEntity.placeOfDepositType == PlaceOfDepositType.mmfslBranch) {
+      return true;
+    } else if (bankBranchDepositionEntity.placeOfDepositType == PlaceOfDepositType.bank) {
       if (bankBranchDepositionEntity.listBankBranchAckPisEntity.isEmpty) {
         return false;
       }
@@ -309,8 +308,10 @@ class BankBranchDepositionBloc
           (bankBranchDepositionEntity.bankBranchCode?.isEmpty ?? true)) {
         return false;
       }
+    } else {
+      return true;
     }
-    return true;
+    return false;
   }
 
   FutureOr<void> _submitBankBranchDeposition(

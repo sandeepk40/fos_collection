@@ -4,6 +4,7 @@ import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:network/utils/connectivity_info.dart";
 
 import "../../data/repository_impl/isolated_outbound_sync_manager_impl.dart";
+import "outbound_sync_manager.dart";
 
 mixin IsolateOutboundSyncManagerDelegate {
   void onSyncStarted();
@@ -27,6 +28,7 @@ abstract class IsolateOutboundSyncManager {
   IsolateOutboundSyncManagerDelegate? delegate;
 
   Future<void> executeOutbound();
+  StreamSubscription? setObserver(Function(OutboundSyncStatus)? closure);
 
   void startOutboundSyncScheduler();
 

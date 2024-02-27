@@ -107,8 +107,7 @@ class BankBranchDepositionEntity with EquatableMixin {
     requestModel.totalNoOfReceipts = totalNoOfReceipts;
     requestModel.paymentMode = paymentMode.toUpperCase();
     if (placeOfDepositType == PlaceOfDepositType.mmfslBranch) {
-      requestModel.branchName = bankBranch;
-      requestModel.branchCode = bankBranchCode;
+      requestModel.branchCode = executiveBranchCode;
     }
     requestModel.execBranchCode = executiveBranchCode;
     requestModel.placeOfDeposit =

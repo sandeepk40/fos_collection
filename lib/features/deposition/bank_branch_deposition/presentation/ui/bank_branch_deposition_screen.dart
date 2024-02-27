@@ -1,3 +1,4 @@
+
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
@@ -11,19 +12,17 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
-import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:image_picker/image_picker.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/context_extensions.dart";
-import "../../../../disposition/record_ptp/presentation/ui/components/image_capture_component.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../domain/entities/bank_branch_deposition_entity.dart";
 import "../bloc/bank_branch_deposition_bloc.dart";
 import "bank_branch_deposition_actions.dart";
+import "components/add_bank_branch_ack_pis_widget.dart";
 import "components/bank_branch_deposition_key_value_widget.dart";
 import "components/place_of_deposit_widget.dart";
 import "components/searchable_drop_down_widget.dart";
@@ -55,10 +54,11 @@ class BankBranchDepositionView extends StatefulWidget {
   final BankBranchDepositionEntity bankBranchDepositionEntity;
   final BankBranchDepositionActions? bankBranchDepositionActions;
 
-  const BankBranchDepositionView(
-      {super.key,
-      required this.bankBranchDepositionEntity,
-      this.bankBranchDepositionActions});
+  const BankBranchDepositionView({
+    super.key,
+    required this.bankBranchDepositionEntity,
+    this.bankBranchDepositionActions,
+  });
 
   @override
   State<BankBranchDepositionView> createState() =>
@@ -173,14 +173,6 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
             }
           },
           builder: (context, state) {
-            List<XFile> selectedAcknowledgementSlipImages = [];
-            if (state.bankBranchDepositionEntity
-                    ?.selectedAcknowledgmentSlipImage !=
-                null) {
-              selectedAcknowledgementSlipImages.add(state
-                  .bankBranchDepositionEntity!
-                  .selectedAcknowledgmentSlipImage!);
-            }
             return Stack(
               children: [
                 Column(
@@ -238,14 +230,22 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                                   selectedOption: state
                                       .bankBranchDepositionEntity
                                       ?.getSelectedPlaceOfDeposit(),
-                                  isEnabled: state.bankBranchDepositionEntity
-                                      ?.isEnablePlaceOfDeposit(),
+                                  isEnabled: !(state.bankBranchDepositionEntity
+                                              ?.isRectify ??
+                                          false)
+                                      ? state.bankBranchDepositionEntity
+                                          ?.isEnablePlaceOfDeposit()
+                                      : false,
                                   onSelected: (selectedValue) {
                                     final placeOfDepositType =
                                         selectedValue == kBank
                                             ? PlaceOfDepositType.bank
                                             : PlaceOfDepositType.mmfslBranch;
                                     mmfslBranchTextEditingController.clear();
+                                    if (placeOfDepositType ==
+                                        PlaceOfDepositType.bank) {
+                                      mmfslBranchTextEditingController.clear();
+                                    }
                                     BlocProvider.of<BankBranchDepositionBloc>(
                                             context)
                                         .add(SelectPlaceOfDepositEvent(
@@ -255,69 +255,145 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                                 if (state.bankBranchDepositionEntity
                                         ?.placeOfDepositType ==
                                     PlaceOfDepositType.bank) ...[
-                                  DropdownWidget(
-                                    dropdownItems: state
-                                            .bankBranchDepositionEntity
-                                            ?.listBankDetails
-                                            ?.map((e) => e.branchName ?? "")
-                                            .toList() ??
-                                        [],
-                                    selectedItem: state
-                                            .bankBranchDepositionEntity
-                                            ?.selectedBankDetail
-                                            ?.branchName ??
-                                        "",
-                                    labelText: context
-                                        .dispositionAndDepositionLocalization
-                                        .bankAccountText,
-                                    jsonKey: "FC_BankAccount",
-                                    isEditable: true,
-                                    isRemoveFloatingOverlay: true,
-                                    onDropDownSelection:
-                                        (String? selectionValue) {
-                                      BlocProvider.of<BankBranchDepositionBloc>(
-                                              context)
-                                          .add(SelectBankAccountEvent(
-                                              selectionValue));
-                                    },
-                                    isMandatory: true,
-                                  ),
-                                  const SizedBox(height: Constants.kSize12),
-                                  Padding(
-                                    padding:
-                                        const EdgeInsets.all(Constants.kSize20),
-                                    child: ImageCaptureWidget(
-                                      key: BankBranchDepositionWidgetKeys
-                                          .ackSlip,
-                                      title: context
-                                          .dispositionAndDepositionLocalization
-                                          .acknowledgementSlipText,
-                                      subTitle: "",
-                                      isMultipleImageRequired: false,
-                                      toolTiptext: context
-                                          .dispositionAndDepositionLocalization
-                                          .acknowledgmentImageTooltipText,
-                                      imageList:
-                                          selectedAcknowledgementSlipImages,
-                                      isImageMandatory: true,
-                                      onCaptureSuccess: (imageList) {
-                                        BlocProvider.of<
-                                                    BankBranchDepositionBloc>(
-                                                context)
-                                            .add(SelectAcknowledgmentSlipEvent(
-                                          selectedAcknowledgmentSlipImage:
-                                              imageList.first,
-                                        ));
-                                      },
-                                      onImageDeleted: (imageList) {
-                                        BlocProvider.of<
-                                                    BankBranchDepositionBloc>(
-                                                context)
-                                            .add(
-                                                SelectAcknowledgmentSlipEvent());
-                                      },
+                                  ListView.builder(
+                                      physics: NeverScrollableScrollPhysics(),
+                                      shrinkWrap: true,
+                                      itemCount: state
+                                                  .bankBranchDepositionEntity
+                                                  ?.listBankBranchAckPisEntity
+                                                  .isEmpty ??
+                                              false
+                                          ? 1
+                                          : state
+                                              .bankBranchDepositionEntity
+                                              ?.listBankBranchAckPisEntity
+                                              .length,
+                                      itemBuilder: (context, index) {
+                                        return AddBankBranchAckPisWidget(
+                                          index: index,
+                                          listBankDetails: state
+                                                  .bankBranchDepositionEntity
+                                                  ?.listBankDetails ??
+                                              [],
+                                          selectedBankBranchAckPisEntity: state
+                                                      .bankBranchDepositionEntity
+                                                      ?.listBankBranchAckPisEntity
+                                                      .isEmpty ??
+                                                  false
+                                              ? null
+                                              : state.bankBranchDepositionEntity
+                                                      ?.listBankBranchAckPisEntity[
+                                                  index],
+                                          onBankBranchSelection:
+                                              (selectedMappedBankDetailEntity) {
+                                            BlocProvider.of<
+                                                        BankBranchDepositionBloc>(
+                                                    context)
+                                                .add(SelectBankAccountEvent(
+                                              index,
+                                              selectedMappedBankDetailEntity,
+                                            ));
+                                          },
+                                          onAckPisSelection: (selectedAckPis) {
+                                            BlocProvider.of<
+                                                        BankBranchDepositionBloc>(
+                                                    context)
+                                                .add(SelectAcknowledgmentSlipEvent(
+                                                    index,
+                                                    selectedAcknowledgmentSlipImage:
+                                                        selectedAckPis,
+                                                    acknowledgementSlipName: (state
+                                                                .bankBranchDepositionEntity
+                                                                ?.listBankBranchAckPisEntity[
+                                                                    index]
+                                                                .acknowledgementSlipName
+                                                                ?.isNotEmpty ??
+                                                            false)
+                                                        ? state
+                                                            .bankBranchDepositionEntity
+                                                            ?.listBankBranchAckPisEntity[
+                                                                index]
+                                                            .acknowledgementSlipName
+                                                        : ""));
+                                          },
+                                          onAckPisDelete: () {
+                                            BlocProvider.of<
+                                                        BankBranchDepositionBloc>(
+                                                    context
+                                          )
+                                                .add(
+                                                    SelectAcknowledgmentSlipEvent(
+                                                        index));
+                                          },
+                                          deleteCardAction: (value) {
+                                            BlocProvider.of<
+                                                        BankBranchDepositionBloc>(
+                                                    context
+                                          )
+                                                .add(
+                                                    DeleteBankBranchAckPisWidgetEvent(
+                                                        value));
+                                          },
+                                          deleteServerImageAction: (value) {
+                                            BlocProvider.of<
+                                                        BankBranchDepositionBloc>(
+                                                    context)
+                                                .add(DeleteServerImageEvent(
+                                                    value));
+                                          },
+                                        );
+                                      }),
+                                  if (state.bankBranchDepositionEntity
+                                          ?.isRectify ??
+                                      false)
+                                    Padding(
+                                      padding: const EdgeInsets.only(
+                                        right: Constants.kSize20,
+                                        bottom: Constants.kSize20,
+                                      ),
+                                      child: Row(
+                                        children: [
+                                          Spacer(),
+                                          InkWell(
+                                            onTap: () {
+                                              BlocProvider.of<
+                                                          BankBranchDepositionBloc>(
+                                                      context)
+                                                  .add(
+                                                      AddBankBranchAckPisWidgetEvent());
+                                            },
+                                            child: Padding(
+                                              padding:
+                                                  const EdgeInsets.all(16.0),
+                                              child: Row(
+                                                children: [
+                                                  Icon(
+                                                    FOSIcons.plus_icon,
+                                                    size: Constants.kSize10,
+                                                    color: context.getColor(
+                                                        AppColor
+                                                            .secondary_blue),
+                                                    semanticLabel: "addButton",
+                                                  ),
+                                                  SizedBox(
+                                                    width: Constants.kSize12,
+                                                  ),
+                                                  Text(
+                                                      "${context.dispositionAndDepositionLocalization.addText}",
+                                                      style: Theme.of(context)
+                                                          .textTheme
+                                                          .titleSmall
+                                                          ?.copyWith(
+                                                              color: context
+                                                                  .getColor(AppColor
+                                                                      .secondary_blue)))
+                                                ],
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
                                     ),
-                                  ),
                                   Padding(
                                     padding: const EdgeInsets.symmetric(
                                       horizontal: Constants.kSize20,
@@ -345,48 +421,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                                     ),
                                   ),
                                   const SizedBox(height: Constants.kSize20),
-                                ] else if (state.bankBranchDepositionEntity
-                                        ?.placeOfDepositType ==
-                                    PlaceOfDepositType.mmfslBranch)
-                                  Padding(
-                                    padding:
-                                        const EdgeInsets.all(Constants.kSize20),
-                                    child: TextFieldSearch(
-                                      label: context
-                                          .dispositionAndDepositionLocalization
-                                          .branchText,
-                                      hintText: context
-                                          .dispositionAndDepositionLocalization
-                                          .selectBranchText,
-                                      onChange: (val) {
-                                        BlocProvider.of<
-                                                    BankBranchDepositionBloc>(
-                                                context)
-                                            .add(SearchBankBranchAndCode(val));
-                                      },
-                                      initialList: state
-                                              .bankBranchDepositionEntity
-                                              ?.listBankBranchAndCode ??
-                                          [],
-                                      controller:
-                                          mmfslBranchTextEditingController,
-                                      onSelect: (index) {
-                                        BlocProvider.of<
-                                                    BankBranchDepositionBloc>(
-                                                context)
-                                            .add(SelectBankBranchAndCodeEvent(
-                                                index));
-                                      },
-                                      onClear: () {
-                                        mmfslBranchTextEditingController
-                                            .clear();
-                                        BlocProvider.of<
-                                                    BankBranchDepositionBloc>(
-                                                context)
-                                            .add(ClearBankBranchAndCodeEvent());
-                                      },
-                                    ),
-                                  )
+                                ]
                                 else
                                   const IgnorePointer(),
                               ],

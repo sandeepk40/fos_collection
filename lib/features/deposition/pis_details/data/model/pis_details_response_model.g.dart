@@ -43,6 +43,16 @@ PISData _$PISDataFromJson(Map<String, dynamic> json) => PISData(
               ?.map((e) => ReceiptDetails.fromJson(e as Map<String, dynamic>))
               .toList() ??
           [],
+      reason: json['reason'] as String? ?? '',
+      reasonType: json['reasonType'] as String? ?? '',
+      bankDetailsWithAckSlipModel:
+          (json['bankDetailsWithAckSlip'] as List<dynamic>?)
+                  ?.map((e) => BankDetailWithAckSlipModel.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList() ??
+              [],
+      branchName: json['branchName'] as String? ?? '',
+      branchCode: json['branchCode'] as String? ?? '',
     );
 
 Map<String, dynamic> _$PISDataToJson(PISData instance) => <String, dynamic>{
@@ -53,9 +63,14 @@ Map<String, dynamic> _$PISDataToJson(PISData instance) => <String, dynamic>{
       'paymentMode': instance.paymentMode,
       'placeOfDeposit': instance.placeOfDeposit,
       'branch': instance.branch,
+      'branchName': instance.branchName,
+      'branchCode': instance.branchCode,
       'imgSlip': instance.imgSlip,
       'imgSlipName': instance.imgSlipName,
+      'reason': instance.reason,
+      'reasonType': instance.reasonType,
       'receiptDetails': instance.receiptDetails,
+      'bankDetailsWithAckSlip': instance.bankDetailsWithAckSlipModel,
     };
 
 ReceiptDetails _$ReceiptDetailsFromJson(Map<String, dynamic> json) =>
@@ -67,6 +82,7 @@ ReceiptDetails _$ReceiptDetailsFromJson(Map<String, dynamic> json) =>
       branch: json['branch'] as String? ?? '',
       receiptAmount: (json['receiptAmount'] as num?)?.toDouble() ?? 0,
       receiptNo: json['receiptNo'] as String? ?? '',
+      status: json['status'] as String? ?? '',
     );
 
 Map<String, dynamic> _$ReceiptDetailsToJson(ReceiptDetails instance) =>
@@ -78,4 +94,25 @@ Map<String, dynamic> _$ReceiptDetailsToJson(ReceiptDetails instance) =>
       'accountType': instance.accountType,
       'customerName': instance.customerName,
       'branch': instance.branch,
+      'status': instance.status,
+    };
+
+BankDetailWithAckSlipModel _$BankDetailWithAckSlipModelFromJson(
+        Map<String, dynamic> json) =>
+    BankDetailWithAckSlipModel(
+      bankName: json['bankName'] as String? ?? '',
+      bankCode: json['bankCode'] as String? ?? '',
+      tcCode: json['tcCode'] as String? ?? '',
+      acknowledgementSlip: json['acknowledgementSlip'] as String? ?? '',
+      acknowledgementSlipName: json['acknowledgementSlipName'] as String? ?? '',
+    );
+
+Map<String, dynamic> _$BankDetailWithAckSlipModelToJson(
+        BankDetailWithAckSlipModel instance) =>
+    <String, dynamic>{
+      'bankName': instance.bankName,
+      'bankCode': instance.bankCode,
+      'tcCode': instance.tcCode,
+      'acknowledgementSlip': instance.acknowledgementSlip,
+      'acknowledgementSlipName': instance.acknowledgementSlipName,
     };

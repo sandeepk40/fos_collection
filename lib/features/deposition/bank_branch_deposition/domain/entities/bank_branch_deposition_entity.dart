@@ -3,30 +3,34 @@ import "package:image_picker/image_picker.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/utils/common_utils.dart";
-import "../../../unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
 import "../../data/model/bank_branch_deposition_request_model.dart";
-import "../../presentation/bloc/bank_branch_deposition_bloc.dart";
+import "../../../unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
+import "bank_branch_ack_pis_entity.dart";
 import "mapped_bank_detail_entity.dart";
 import "mmfsl_branch_detail_entity.dart";
 
 class BankBranchDepositionEntity with EquatableMixin {
-  BankBranchDepositionEntity(
-      {required this.payInSlipNo,
-      required this.payInSlipAmount,
-      required this.totalNoOfReceipts,
-      required this.paymentMode,
-      this.bankBranch,
-      this.bankBranchCode,
-      this.placeOfDepositType,
-      this.listMMFSLBranchDetailEntity,
-      this.listBankBranchAndCode,
-      this.selectedAcknowledgmentSlipImage,
-      this.receiptDetails,
-      this.listBankDetails,
-      this.selectedBankDetail,
-      this.latitude,
-      this.longitude,
-      this.executiveBranchCode});
+  BankBranchDepositionEntity({
+    required this.payInSlipNo,
+    required this.payInSlipAmount,
+    required this.totalNoOfReceipts,
+    required this.paymentMode,
+    this.bankBranch,
+    this.bankBranchCode,
+    this.placeOfDepositType,
+    this.listMMFSLBranchDetailEntity,
+    this.listBankBranchAndCode,
+    this.receiptDetails,
+    this.listBankDetails,
+    this.listBankBranchAckPisEntity = const [],
+    this.latitude,
+    this.longitude,
+    this.reason,
+    this.reasonType,
+    this.isRectify,
+    this.cancelPisNumbers,
+    this.executiveBranchCode,
+  });
 
   final String payInSlipNo;
   final double payInSlipAmount;
@@ -37,52 +41,62 @@ class BankBranchDepositionEntity with EquatableMixin {
   PlaceOfDepositType? placeOfDepositType;
   List<MMFSLBranchDetailEntity>? listMMFSLBranchDetailEntity;
   List<String>? listBankBranchAndCode;
-  XFile? selectedAcknowledgmentSlipImage;
   List<ReceiptDataEntity>? receiptDetails;
   List<MappedBankDetailEntity>? listBankDetails;
-  MappedBankDetailEntity? selectedBankDetail;
+  List<BankBranchAckPisEntity> listBankBranchAckPisEntity;
   String? latitude;
   String? longitude;
+  String? reason;
+  String? reasonType;
+  bool? isRectify;
+  List<String>? cancelPisNumbers;
   String? executiveBranchCode;
 
-  BankBranchDepositionEntity copyWith({
-    String? payInSlipNo,
-    double? payInSlipAmount,
-    int? totalNoOfReceipts,
-    String? paymentMode,
-    String? bankBranch,
-    String? bankBranchCode,
-    PlaceOfDepositType? placeOfDepositType,
-    List<MMFSLBranchDetailEntity>? listMMFSLBranchDetailEntity,
-    List<String>? listBankBranchAndCode,
-    XFile? selectedAcknowledgmentSlipImage,
-    List<ReceiptDataEntity>? receiptDetails,
-    List<MappedBankDetailEntity>? listBankDetails,
-    MappedBankDetailEntity? selectedBankDetail,
-    String? latitude,
-    String? longitude,
-    String? executiveBranchCode,
-  }) {
+  BankBranchDepositionEntity copyWith(
+      {String? payInSlipNo,
+      double? payInSlipAmount,
+      int? totalNoOfReceipts,
+      String? paymentMode,
+      String? bankBranch,
+      String? bankBranchCode,
+      PlaceOfDepositType? placeOfDepositType,
+      List<MMFSLBranchDetailEntity>? listMMFSLBranchDetailEntity,
+      List<String>? listBankBranchAndCode,
+      XFile? selectedAcknowledgmentSlipImage,
+      List<ReceiptDataEntity>? receiptDetails,
+      List<MappedBankDetailEntity>? listBankDetails,
+      List<BankBranchAckPisEntity>? listBankBranchAckPisEntity,
+      String? latitude,
+      String? longitude,
+      String? reason,
+      String? reasonType,
+      bool? isRectify,
+      List<String>? cancelPisNumbers,
+      String? executiveBranchCode}) {
     return BankBranchDepositionEntity(
-        payInSlipNo: payInSlipNo ?? this.payInSlipNo,
-        payInSlipAmount: payInSlipAmount ?? this.payInSlipAmount,
-        totalNoOfReceipts: totalNoOfReceipts ?? this.totalNoOfReceipts,
-        paymentMode: paymentMode ?? this.paymentMode,
-        bankBranch: bankBranch ?? this.bankBranch,
-        bankBranchCode: bankBranchCode ?? this.bankBranchCode,
-        listMMFSLBranchDetailEntity:
-            listMMFSLBranchDetailEntity ?? this.listMMFSLBranchDetailEntity,
-        listBankBranchAndCode:
-            listBankBranchAndCode ?? this.listBankBranchAndCode,
-        placeOfDepositType: placeOfDepositType ?? this.placeOfDepositType,
-        selectedAcknowledgmentSlipImage: selectedAcknowledgmentSlipImage ??
-            this.selectedAcknowledgmentSlipImage,
-        receiptDetails: receiptDetails ?? this.receiptDetails,
-        listBankDetails: listBankDetails ?? this.listBankDetails,
-        selectedBankDetail: selectedBankDetail ?? this.selectedBankDetail,
-        latitude: latitude ?? this.latitude,
-        longitude: longitude ?? this.longitude,
-        executiveBranchCode: executiveBranchCode ?? this.executiveBranchCode);
+      payInSlipNo: payInSlipNo ?? this.payInSlipNo,
+      payInSlipAmount: payInSlipAmount ?? this.payInSlipAmount,
+      totalNoOfReceipts: totalNoOfReceipts ?? this.totalNoOfReceipts,
+      paymentMode: paymentMode ?? this.paymentMode,
+      bankBranch: bankBranch ?? this.bankBranch,
+      bankBranchCode: bankBranchCode ?? this.bankBranchCode,
+      listMMFSLBranchDetailEntity:
+          listMMFSLBranchDetailEntity ?? this.listMMFSLBranchDetailEntity,
+      listBankBranchAndCode:
+          listBankBranchAndCode ?? this.listBankBranchAndCode,
+      placeOfDepositType: placeOfDepositType ?? this.placeOfDepositType,
+      receiptDetails: receiptDetails ?? this.receiptDetails,
+      listBankDetails: listBankDetails ?? this.listBankDetails,
+      listBankBranchAckPisEntity:
+          listBankBranchAckPisEntity ?? this.listBankBranchAckPisEntity,
+      latitude: latitude ?? this.latitude,
+      longitude: longitude ?? this.longitude,
+      reason: reason ?? this.reason,
+      reasonType: reasonType ?? this.reasonType,
+      isRectify: isRectify ?? this.isRectify,
+      cancelPisNumbers: cancelPisNumbers ?? this.cancelPisNumbers,
+      executiveBranchCode: executiveBranchCode ?? this.executiveBranchCode,
+    );
   }
 
   BankBranchDepositionRequestModel getRequestModel() {
@@ -92,23 +106,16 @@ class BankBranchDepositionEntity with EquatableMixin {
     requestModel.pisAmount = payInSlipAmount;
     requestModel.totalNoOfReceipts = totalNoOfReceipts;
     requestModel.paymentMode = paymentMode.toUpperCase();
-    if (placeOfDepositType == PlaceOfDepositType.bank) {
-      requestModel.branchName = selectedBankDetail?.branchName;
-      requestModel.tcCode = selectedBankDetail?.tcCode;
-      requestModel.bankCode = selectedBankDetail?.branchKey;
-      requestModel.acknowledgementSlip =
-          CommonUtils.getImageToBase64(selectedAcknowledgmentSlipImage);
-      requestModel.execBranchCode = executiveBranchCode;
-    } else if (placeOfDepositType == PlaceOfDepositType.mmfslBranch) {
-      requestModel.branchName = bankBranch;
-      requestModel.branchCode = bankBranchCode;
-      requestModel.execBranchCode = executiveBranchCode;
+    if (placeOfDepositType == PlaceOfDepositType.mmfslBranch) {
+      requestModel.branchCode = executiveBranchCode;
     }
+    requestModel.execBranchCode = executiveBranchCode;
     requestModel.placeOfDeposit =
         placeOfDepositType == PlaceOfDepositType.bank ? kBank : kMMFSL;
     requestModel.custName = loggedInUserName;
     requestModel.latitude = latitude;
     requestModel.longitude = longitude;
+    requestModel.isRectify = isRectify;
 
     List<ReceiptDetailsRequestModel> listReceiptDetailsRequestModel = [];
     receiptDetails?.forEach((element) {
@@ -121,8 +128,32 @@ class BankBranchDepositionEntity with EquatableMixin {
       receiptDetailsRequestModel.customerName = element.customerName;
       receiptDetailsRequestModel.branch = element.branch;
       receiptDetailsRequestModel.accountType = element.accountType;
+      receiptDetailsRequestModel.status = element.status;
+
       listReceiptDetailsRequestModel.add(receiptDetailsRequestModel);
     });
+
+    List<BankDetailsWithAckSlipModel> listBankDetailsWithAckSlipModel = [];
+    if (placeOfDepositType == PlaceOfDepositType.bank) {
+      requestModel.reason = reason;
+      requestModel.reasonType = reasonType;
+      requestModel.cancelPisNumbers = cancelPisNumbers;
+
+      for (var element in listBankBranchAckPisEntity) {
+        listBankDetailsWithAckSlipModel.add(
+          BankDetailsWithAckSlipModel(
+              bankCode: int.parse(
+                  element.selectedMappedBankDetailEntity?.branchKey ?? "0"),
+              branchName: element.selectedMappedBankDetailEntity?.branchName,
+              tcCode: element.selectedMappedBankDetailEntity?.tcCode,
+              acknowledgementSlip: element.acknowledgementSlip != null
+                  ? element.acknowledgementSlip
+                  : CommonUtils.getImageToBase64(element.selectedAckSlipImage),
+              acknowledgementSlipName: element.acknowledgementSlipName),
+        );
+      }
+      requestModel.bankDetailsWithAckSlip = listBankDetailsWithAckSlipModel;
+    }
     requestModel.receiptDetails = listReceiptDetailsRequestModel;
     return requestModel;
   }
@@ -159,10 +190,14 @@ class BankBranchDepositionEntity with EquatableMixin {
         paymentMode,
         placeOfDepositType,
         listBankBranchAndCode,
-        selectedAcknowledgmentSlipImage,
         receiptDetails,
         listBankDetails,
-        selectedBankDetail,
+        listBankBranchAckPisEntity,
         executiveBranchCode
       ];
+}
+
+enum PlaceOfDepositType {
+  bank,
+  mmfslBranch,
 }

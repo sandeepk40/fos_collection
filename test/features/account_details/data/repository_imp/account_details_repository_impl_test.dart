@@ -185,7 +185,6 @@ void main() {
             aic: 0.0,
             amountCollectedTillDate: 0.0,
             amountFinanced: 0.0,
-            cashHandlingCharges: 0.0,
             chequeReturnCharges: 0.0,
             collectionPropensity: "",
             contractStatus: "",

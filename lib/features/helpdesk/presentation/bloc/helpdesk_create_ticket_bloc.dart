@@ -9,6 +9,7 @@ import "package:image_picker/image_picker.dart";
 import "package:meta/meta.dart";
 import "package:network/repository/models/result.dart";
 import "../../../../core/constants/app_strings.dart";
+import "../../../common/master_config.dart";
 import "../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../data/model/helpdesk_issue_data_model.dart";
 import "../../data/model/helpdesk_create_ticket_response_model.dart";
@@ -169,18 +170,16 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
     }
   }
 
+
   Future<void> _addDataForIssueList() async {
-    var value = IssueSubIssueData(issueName: kIssueType1, subIssues: [
-      kLoginIssue,
-      kCrashIssue,
-      kDeRegisterIssue,
-      kOtherIssue
-    ]);
-    data.issueList.add(value);
-    value = IssueSubIssueData(
-        issueName: kIssueType2,
-        subIssues: [kReceiptIssue, kQRIssue, kSOAIssue, kOtherIssue]);
-    data.issueList.add(value);
+    data.issueList.addAll(
+      MasterConfig.helpdeskIssueTypesDropDropdownList.map((entry) {
+        return IssueSubIssueData(
+          issueName: entry.value,
+          subIssues: entry.children!.map((child) => child.value).toList(),
+        );
+      }),
+    );
   }
 
   void _checkSubmitValid() {

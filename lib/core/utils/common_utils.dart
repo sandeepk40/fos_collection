@@ -5,7 +5,11 @@ import "dart:typed_data";
 import "package:flutter/material.dart";
 import "package:geolocator/geolocator.dart";
 import "package:network/utils/connectivity_info.dart";
+import "../../features/accounts/account_details/domain/entities/loan_details_entity.dart";
 import "../../features/accounts/allocated_accounts/allocated_accounts_constants.dart";
+import "../../features/common/master_config.dart";
+import "../../features/payment/domain/entities/transaction_type_entity.dart";
+import "../extensions/list_extensions.dart";
 import "date_time_helper.dart";
 import "package:storage/storage_manager.dart";
 import "../../features/disposition/record_ptp/domain/entities/record_ptp_entity.dart";
@@ -224,7 +228,39 @@ class CommonUtils {
   }
 
   static List<String> getDenominationList() {
-    return ["500", "200", "100", "50", "20", "10", "5", "2", "1"];
+    return MasterConfig.paymentDropdown.denominationsList;
+  }
+
+  static List<int> getDenominationIntList() {
+    return MasterConfig.paymentDropdown.denominationsList
+        .map((String str) => int.parse(str))
+        .toList();
+  }
+
+  static List<TransactionTypeData> getAutoFinTransactionList() {
+    return MasterConfig.paymentDropdown.autoFinTransactionList
+        .map((e) => TransactionTypeData(
+            name: e.value.trim(),
+            code: 0,
+            children: e.children
+                ?.map((e) => TransactionTypeData(
+                    name: e.value.trim(), code: 0, children: [], value: 0))
+                .toList(),
+            value: 0))
+        .toList();
+  }
+
+  static List<TransactionTypeData> getFinOneTransactionList() {
+    return MasterConfig.paymentDropdown.finOneTransactionList
+        .map((e) => TransactionTypeData(
+            name: e.value.trim(),
+            code: 0,
+            children: e.children
+                ?.map((e) => TransactionTypeData(
+                    name: e.value.trim(), code: 0, children: [], value: 0))
+                .toList(),
+            value: 0))
+        .toList();
   }
 
   static Future<bool> getNetworkStatus() async {
@@ -233,9 +269,17 @@ class CommonUtils {
 
   static double convertAmount(String amount) {
     double value = amount.contains(kRupees)
-        ? double.parse(amount.substring(2).replaceAll(",", ""))
+        ? double.parse(convertIntoValidDouble(amount))
         : double.parse(amount);
-    return amount.startsWith("-") ? -value : value;
+
+    return value;
+  }
+
+  static String convertIntoValidDouble(String value) {
+    return value
+        .replaceAll(",", "")
+        .replaceAll(kRupees, "")
+        .replaceAll(" ", "");
   }
 
   static double getDropDownWidth(BuildContext context) {
@@ -244,26 +288,10 @@ class CommonUtils {
 
   static int getTransactionCode(
       {required String type, required String accountType}) {
-    Map<String, int> autoFinDataMap = {
-      "CHEQUE RETURN CHARGES": 150,
-      "LEGAL CHARGES": 211,
-      "VEHICLE RELEASE CHARGES": 258,
-      "INSTALLMENT AMOUNT": 27,
-      "AIC": 5,
-      "CASH HANDLING CHARGES": 0,
-      "TRAVEL DEBT": 123,
-      "MLS": 39,
-      "MAS": 0,
-      "MOTOR": 0,
-    };
-
-    Map<String, int> finOneDataMap = {
-      "TRAVEL DEBT": 0,
-      "MLS": 0,
-      "MAS": 0,
-      "MOTOR": 0,
-      "TOTAL OVERDUE AMOUNT": 9,
-    };
+    Map<String, int> autoFinDataMap =
+        MasterConfig.dataConfig.autoFinTransactionsCodes;
+    Map<String, int> finOneDataMap =
+        MasterConfig.dataConfig.finOneTransactionsCodes;
     return accountType == kAutofin
         ? autoFinDataMap[type.toUpperCase()] ?? -1
         : finOneDataMap[type.toUpperCase()] ?? -1;
@@ -280,6 +308,20 @@ class CommonUtils {
           (recordPtpEntity?.allocatedAccountEntity?.vehicleReleaseCharges ??
               0) +
           (recordPtpEntity?.allocatedAccountEntity?.cashHandlingCharges ?? 0);
+    } catch (error) {
+      return 0;
+    }
+  }
+
+  static double computeTotalOverDueAmountInLoan(
+      LoanDetailsEntity? loanDetailsEntity) {
+    try {
+      return (loanDetailsEntity?.overdueDemand ?? 0) +
+          (loanDetailsEntity?.currentDemand ?? 0) +
+          (loanDetailsEntity?.aic ?? 0) +
+          (loanDetailsEntity?.legalCharges ?? 0) +
+          (loanDetailsEntity?.chequeReturnCharges ?? 0) +
+          (loanDetailsEntity?.vehicleReleaseCharges ?? 0);
     } catch (error) {
       return 0;
     }
@@ -327,5 +369,40 @@ class CommonUtils {
 
   static Uint8List uint8ListFromBase64String(String base64String) {
     return base64Decode(base64String);
+  }
+
+  static double getAmount(
+      {required String transactionType,
+      required RecordPtpEntity recordPtpEntity}) {
+    switch (transactionType) {
+      case kInstallmentAmount:
+        double totalInstallmentAmount =
+            (recordPtpEntity.allocatedAccountEntity?.currentDemand ?? 0) +
+            (CommonUtils.convertAmount(
+                recordPtpEntity.allocatedAccountEntity?.amount ?? "0"));
+        return getAbsoluteAmount(totalInstallmentAmount);
+      case kAIC:
+        return getAbsoluteAmount(
+            recordPtpEntity.allocatedAccountEntity?.aic ?? 0);
+      case kLegalCharges:
+        return getAbsoluteAmount(
+            recordPtpEntity.allocatedAccountEntity?.legalCharges ?? 0);
+      case kChequeReturnCharges:
+        return getAbsoluteAmount(
+            recordPtpEntity.allocatedAccountEntity?.chequeReturnCharges ?? 0);
+      case kVehicleReleaseCharges:
+        return getAbsoluteAmount(
+            recordPtpEntity.allocatedAccountEntity?.vehicleReleaseCharges ?? 0);
+      case kTotalOverdueAmount:
+        double totalOverDue =
+            CommonUtils.computeTotalOverDueAmount(recordPtpEntity);
+        return getAbsoluteAmount(totalOverDue);
+      default:
+        return 0;
+    }
+  }
+
+  static double getAbsoluteAmount(double amount) {
+    return amount > 0 ? amount : 0;
   }
 }

@@ -1,6 +1,7 @@
 import "dart:async";
 
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
+import "package:database/collection/data_sync/config_master_data_db_source_impl.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -12,10 +13,13 @@ import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
 import "../../../common/user/data/repository_impl/user_info_repository_impl.dart";
+import "../../../data_sync/inbound/data/datasource/config_api.dart";
 import "../../../data_sync/inbound/data/repository_impl/allocated_accountsync_manager_impl.dart";
 import "../../../data_sync/inbound/data/repository_impl/allocated_accountsync_repository_impl.dart";
+import "../../../data_sync/inbound/data/repository_impl/config_master_data_repository_impl.dart";
 import "../../../data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
 import "../../../data_sync/inbound/domain/repository/allocated_accountsync_manager.dart";
+import "../../../data_sync/inbound/domain/repository/config_master_data_repository.dart";
 import "../../../data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
 import "../../../data_sync/outbound/domain/repository/Isolate_outbound_sync_manager.dart";
 import "package:database/collection/notifications/notifications_db_datasourse.dart";
@@ -39,15 +43,17 @@ class CollectionDashboardBloc
   late NotificationsRepository notificationsRepository;
   late CommonServiceRepository commonServiceRepository;
   late IsolateOutboundSyncManager isolateOutboundSyncManager;
+  late ConfigMasterDataRepository configMasterDataRepository;
 
-  CollectionDashboardBloc({
-    NetworkConnectivityInfo? connectivityInfo,
-    AllocatedAccountSyncManager? accountSyncManager,
-    PTPMOMMasterDataRepository? ptpmomMasterDataRepository,
-    NotificationsRepository? notificationsRepository,
-    CommonServiceRepository? commonServiceRepository,
-    IsolateOutboundSyncManager? isolateOutboundSyncManager,
-  }) : super(const CollectionDashboardDataState(
+  CollectionDashboardBloc(
+      {NetworkConnectivityInfo? connectivityInfo,
+      AllocatedAccountSyncManager? accountSyncManager,
+      PTPMOMMasterDataRepository? ptpmomMasterDataRepository,
+      NotificationsRepository? notificationsRepository,
+      CommonServiceRepository? commonServiceRepository,
+      IsolateOutboundSyncManager? isolateOutboundSyncManager,
+      ConfigMasterDataRepository? configMasterDataRepository})
+      : super(const CollectionDashboardDataState(
             tabIndex: 0, status: CollectionDashboardStatus.initial)) {
     this.connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo();
     this.accountSyncManager = accountSyncManager ??
@@ -74,6 +80,9 @@ class CollectionDashboardBloc
     //Events handling
     this.isolateOutboundSyncManager =
         isolateOutboundSyncManager ?? IsolateOutboundSyncManager.shared;
+
+    this.configMasterDataRepository =
+        configMasterDataRepository ?? ConfigMasterDataRepositoryImpl();
     on<TabChangeEvent>(_onTabChange);
     on<StartAccountSyncEvent>(_onDataSync);
     on<FetchNotificationEvent>(_onFetchNotification);
@@ -106,11 +115,10 @@ class CollectionDashboardBloc
     isolateOutboundSyncManager.delegate = this;
     isolateOutboundSyncManager.executeOutbound();
     await Future.wait([
+      configMasterDataRepository.fetchMasterConfigData(),
       accountSyncManager.startAccountSync(),
       ptpmomMasterDataRepository.fetchPtpMomMasterData(),
-      ptpmomMasterDataRepository.fetchPtpMomConfigurationsData(),
-      ptpmomMasterDataRepository.getReceiptNumbers(),
-      notificationsRepository.fetchStoredUserNotification(),
+      ptpmomMasterDataRepository.getReceiptNumbers()
     ]);
     emit(state.copyWith(status: CollectionDashboardStatus.loaded));
   }

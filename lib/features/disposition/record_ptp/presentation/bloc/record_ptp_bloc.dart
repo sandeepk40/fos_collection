@@ -1,6 +1,7 @@
 import "dart:async";
 import "package:bloc/bloc.dart";
 import "package:connectivity_plus/connectivity_plus.dart";
+import "package:database/collection/data_sync/config_master_data_db_source_impl.dart";
 import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
 import "package:database/collection/undeposited_payments/undeposited_payments_db_source_impl.dart";
 import "package:dls/assets/app_asset.dart";
@@ -28,10 +29,14 @@ import "../../../../common/account/data/repository_imp/allocated_accounts_reposi
 import "../../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../../common/account/domain/entities/contact_address_entity.dart";
 import "../../../../common/account/domain/repositories/allocated_accounts_repository.dart";
-import "../../../../common/ptp_disposition_constants.dart";
+import "../../../../common/master_config.dart";
+import "../../../../common/user_location/data/local/user_location_db_data_source.dart";
+import "../../../../data_sync/inbound/data/datasource/config_api.dart";
+import "../../../../data_sync/inbound/data/repository_impl/config_master_data_repository_impl.dart";
 import "../../../../data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
 import "../../../../data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "../../../../data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
+import "../../../../data_sync/inbound/domain/repository/config_master_data_repository.dart";
 import "../../../../data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
 import "../../data/datasource/remote/undeposited_payments_api.dart";
 import "../../data/repository_impl/undeposited_payments_repository_impl.dart";
@@ -49,7 +54,9 @@ import "../../domain/entities/undeposited_payments_entity.dart";
 import "../../domain/repositories/record_ptp_repository_manager.dart";
 import "../../domain/repositories/undeposited_payments_repository.dart";
 import "../../utils/disposition_utils.dart";
+
 part "record_ptp_event.dart";
+
 part "record_ptp_state.dart";
 
 class RecordPtpAlert extends Equatable {
@@ -90,15 +97,20 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   PtpMomFieldError? fieldError;
   int counter = 0;
   late SystemStatusManager systemStatusManager;
-  RecordPtpBloc({
-    RecordPtpRepositoryManager? recordPtpMomRepository,
-    PTPMOMMasterDataRepository? masterDataRepositoryObj,
-    AllocatedAccountsRepository? allocatedAccountsRepository,
-    AccountDetailsRepository? accountDetailsRepository,
-    UnDepositedPaymentsRepository? unDepositedPaymentsRepository,
-    SystemStatusManager? systemStatusManager,
-    Storage? storage,
-  }) : super(RecordPtpDataState()) {
+  late ConfigMasterDataRepository configMasterDataRepository;
+  late UserLocationDbDataSourceImpl userLocationDbDataSourceImpl;
+
+  RecordPtpBloc(
+      {RecordPtpRepositoryManager? recordPtpMomRepository,
+      PTPMOMMasterDataRepository? masterDataRepositoryObj,
+      AllocatedAccountsRepository? allocatedAccountsRepository,
+      AccountDetailsRepository? accountDetailsRepository,
+      UnDepositedPaymentsRepository? unDepositedPaymentsRepository,
+      SystemStatusManager? systemStatusManager,
+      Storage? storage,
+      UserLocationDbDataSourceImpl? userLocationDbDataSourceImpl,
+      ConfigMasterDataRepository? configMasterDataRepository})
+      : super(RecordPtpDataState()) {
     this.allocatedAccountsRepository = allocatedAccountsRepository ??
         AllocatedAccountsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
@@ -126,6 +138,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             unDepositedPaymentsApi:
                 UnDepositedPaymentsApi(CollectionNetworkClient().dio));
     this.storage = storage ?? Storage.localManager;
+    this.userLocationDbDataSourceImpl =
+        userLocationDbDataSourceImpl ?? UserLocationDbDataSourceImpl();
 
     this.systemStatusManager = systemStatusManager ??
         SystemStatusManagerImpl(
@@ -151,11 +165,15 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
                 timeZoneProvider: DateTimeZoneProviderImpl(
                     platformWrapper: SystemPlatformWrapper(),
                     datetimeSettingWrapper: DatetimeSettingWrapper())));
+    this.configMasterDataRepository =
+        configMasterDataRepository ?? ConfigMasterDataRepositoryImpl();
+
     on<RecordPtpFieldChangeEvent>(_getFieldChange);
     on<RecordPtpFieldSubmitEvent>(_onCheckAllDeniedRestriction);
     on<GetAllocatedAccountEvent>(_getAllocatedAccounts);
     on<RecordPtpCollectPaymentProceedEvent>(_collectPaymentProceed);
   }
+
   FutureOr<void> _onCheckAllDeniedRestriction(
       RecordPtpFieldSubmitEvent event, Emitter<RecordPtpDataState> emit) async {
     await systemStatusManager.requestAllRestrictions();
@@ -204,15 +222,16 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       emit(state.copyWith(showLoader: false));
     }
 
-    Result<dynamic> configurationDataResult =
-        await masterDataRepository.fetchPtpMomConfigurationsData();
-    if (configurationDataResult is Success<PTPMOMConfigCollectionsDataEntity>) {
+    bool configurationDataResult =
+        await configMasterDataRepository.fetchMasterConfigData();
+
+    if (configurationDataResult) {
       recordPtpMomEntity.personContactedEntities =
-          configurationDataResult.data.personContactedDataEntity ?? [];
+          MasterConfig.dispositionDropdown.personContactedList;
       recordPtpMomEntity.vehicleWithEntities =
-          configurationDataResult.data.vehicleWithDataEntity ?? [];
+          MasterConfig.dispositionDropdown.vehicleWithList;
       recordPtpMomEntity.proofOfVisitEntities =
-          configurationDataResult.data.proofOfVisitDataEntity ?? [];
+          MasterConfig.dispositionDropdown.proofOfVisitList;
       _updateUIBasedOnFields(emit,
           isShowLoader: !(recordPtpMomEntity.isAllocatedUser ?? false));
     } else if (result is Fail) {
@@ -370,8 +389,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
               "",
       aic: accountDetailsEntity.loanDetailsEntity?.aic,
       legalCharges: accountDetailsEntity.loanDetailsEntity?.legalCharges,
-      cashHandlingCharges:
-          accountDetailsEntity.loanDetailsEntity?.cashHandlingCharges,
       vehicleReleaseCharges:
           accountDetailsEntity.loanDetailsEntity?.vehicleReleaseCharges,
       chequeReturnCharges:
@@ -604,11 +621,11 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     if (offlineResult is Fail) {
       var description = "";
       if (offlineResult.errorCode == "ER001") {
-        description = kReceiptLimitExceededMsg.replaceAll(
-            "{1}", "${DispositionConfig.kFEsOfflineNoOfRecipeCollectionLimit}");
+        description = kReceiptLimitExceededMsg.replaceAll("{1}",
+            "${MasterConfig.dataConfig.kFEsOfflineNoOfRecipeCollectionLimit}");
       } else {
         description = kCashLimitExceededMsg.replaceAll("{1}",
-            "${DispositionConfig.kFEsOfflineAmountCollectionLimit.amountInLacsString()}");
+            "${MasterConfig.dataConfig.kFEsOfflineAmountCollectionLimit.amountInLacsString()}");
       }
       return emit(state.copyWith(
         stateCounter: uniqueStateCounter(),
@@ -635,6 +652,10 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   FutureOr<void> _submitButtonClicked(
       RecordPtpFieldSubmitEvent event, Emitter<RecordPtpDataState> emit) async {
     emit(state.copyWith(showLoader: true));
+    userLocationDbDataSourceImpl.storeUserLocationData(
+        latitude: recordPtpMomEntity.latitude ?? 0,
+        longitude: recordPtpMomEntity.longitude ?? 0,
+        currentDate: DateTime.now());
     final Result<RecordPtpResponseModel> result = await recordPtpMomRepository
         .recordPtpMom(recordPtpEntity: recordPtpMomEntity);
     if (result is Success<RecordPtpResponseModel>) {
@@ -840,7 +861,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   bool validateCollectPaymentWithCash() {
     return (recordPtpMomEntity.selectSubDispositionEntity?.name == kCash &&
             ((recordPtpMomEntity.allocatedAccountEntity?.currentDemand ?? 0) >
-                DispositionConfig.kDailyCashCollectionLimit))
+                MasterConfig.dataConfig.kDailyCashCollectionLimit))
         ? false
         : true;
   }
@@ -1184,20 +1205,20 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     }
     if (cashOldestReceiptDate != null &&
         cashOldestReceiptDate.difference(DateTime.now()).inDays.abs() >
-            PtpConfig.cashDueDayMaxLimit) {
+            MasterConfig.dataConfig.cashDueDayMaxLimit) {
       showCashErrMsg = true;
     }
     if (chequeDdOldestReceiptDate != null &&
         chequeDdOldestReceiptDate.difference(DateTime.now()).inDays.abs() >
-            PtpConfig.chequeDdDueDayMaxLimit) {
+            MasterConfig.dataConfig.chequeDdDueDayMaxLimit) {
       showChequeDdErrMsg = true;
     }
     if (showCashErrMsg && showChequeDdErrMsg) {
       errorMessage = kDueDayErrorMessage;
     } else if (showCashErrMsg) {
-      errorMessage = kCashDueDayErrorMessage;
+      errorMessage = kCashDueDayErrorMessage();
     } else if (showChequeDdErrMsg) {
-      errorMessage = kChequeDdDueDayErrorMessage;
+      errorMessage = kChequeDdDueDayErrorMessage();
     }
     return errorMessage;
   }

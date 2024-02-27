@@ -48,7 +48,6 @@ Map<String, dynamic> _$GetBankDetailsDataModelToJson(
 
 GetBankDetailsData _$GetBankDetailsDataFromJson(Map<String, dynamic> json) =>
     GetBankDetailsData(
-      hpaNo: json['hpaNo'] as String? ?? '',
       customerType: json['customerType'] as String? ?? '',
       ifscCode: json['ifscCode'] as String? ?? '',
       bankName: json['bankName'] as String? ?? '',
@@ -62,7 +61,6 @@ GetBankDetailsData _$GetBankDetailsDataFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$GetBankDetailsDataToJson(GetBankDetailsData instance) =>
     <String, dynamic>{
-      'hpaNo': instance.hpaNo,
       'customerType': instance.customerType,
       'ifscCode': instance.ifscCode,
       'bankName': instance.bankName,

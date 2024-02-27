@@ -13,7 +13,7 @@ import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../nach/presentation/bloc/select_bank_account_state.dart";
 import "../../../nach/presentation/bloc/select_bank_account_event.dart";
-import "../../domain/select_bank_account_entity.dart";
+import '../../domain/entities/select_bank_account_entity.dart';
 import "../bloc/select_bank_account_bloc.dart";
 import "components/add_contact_bottom_sheet.dart";
 import "components/bank_account_widget.dart";
@@ -103,9 +103,9 @@ class SelectBankAccountView extends StatelessWidget {
                         state.selectBankAccountListEntity?.accountList![index];
                     return BankAccountWidget(
                       accountHolderName: entity?.accountHolderName,
-                      customerType: entity?.typeOfCustomer,
+                      customerType: entity?.customerType,
                       bankName: entity?.bankName,
-                      accountNumber: entity?.accountNumber,
+                      accountNumber: entity?.accountNumber.toString(),
                       selectedAccount: state.selectedAccount,
                       selectBankAccount: (value) {
                         context.read<SelectBankAccountBloc>().add(

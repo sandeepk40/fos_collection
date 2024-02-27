@@ -1,6 +1,6 @@
 import "package:equatable/equatable.dart";
 
-import "../../domain/select_bank_account_entity.dart";
+import '../../domain/entities/select_bank_account_entity.dart';
 
 enum SelectBankAccountStatus {
   initial,
@@ -40,7 +40,7 @@ class SelectBankAccountState extends Equatable {
   List<Object?> get props => <Object?>[
         status,
         errorMessage,
-    selectedAccount,
+        selectedAccount,
         selectBankAccountListEntity,
       ];
 }

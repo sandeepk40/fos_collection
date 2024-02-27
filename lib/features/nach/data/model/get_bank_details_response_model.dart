@@ -47,8 +47,6 @@ class GetBankDetailsDataModel {
 
 @JsonSerializable()
 class GetBankDetailsData {
-  @JsonKey(name: "hpaNo", defaultValue: "")
-  String? hpaNo;
   @JsonKey(name: "customerType", defaultValue: "")
   String? customerType;
   @JsonKey(name: "ifscCode", defaultValue: "")
@@ -68,8 +66,7 @@ class GetBankDetailsData {
   @JsonKey(name: "isNameMatched", defaultValue: false)
   bool? isNameMatched;
   GetBankDetailsData(
-      {this.hpaNo,
-      this.customerType,
+      {this.customerType,
       this.ifscCode,
       this.bankName,
       this.accountNumber,

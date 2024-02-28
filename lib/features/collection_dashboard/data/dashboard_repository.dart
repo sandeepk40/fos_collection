@@ -65,7 +65,7 @@ class DashboardRepositoryImpl extends DashboardRepository {
         case APIStatus.success:
           if (response.data != null) {
             final homeScreenEntity =
-                _mapperHomeScreenEntity.transform(response.data!, UserType.cbd);
+                _mapperHomeScreenEntity.transform(response.data!, userType);
             final dashboardDBData =
                 _mappingDataIntoLandingPageDB(homeScreenEntity, empId);
             final dashBoardOfflineData = await _landingPageDataDBSource

@@ -48,6 +48,7 @@ enum PTPMoMFields {
   pleaseMention,
   proofOfVisitType,
   imageProof,
+  vehicleInsurance,
   haveYouSeenInsuranceClaimForm,
   haveYouSeenFIR,
   vehicleSeized,

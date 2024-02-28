@@ -33,6 +33,8 @@ class DispositionUtils {
         return PTPMoMFields.haveYouSeenFIR;
       case kDeathCertificate:
         return PTPMoMFields.deathCertificate;
+      case kVehicleInsurance:
+        return PTPMoMFields.vehicleInsurance;
       default:
         return PTPMoMFields.none;
     }
@@ -256,12 +258,32 @@ class DispositionUtils {
         kAddComments,
         kRequestSuperVisorVisit,
         kHaveYouSeenFIR,
+        kVehicleInsurance,
       ];
 
       uiControls[kCanNotPay + kVisitText] = [
         kAddComments,
         kRequestSuperVisorVisit,
         kHaveYouSeenFIR,
+        kVehicleInsurance,
+      ];
+    }
+
+    if (subDisposition.toLowerCase() == "${kVehicleAccident.toLowerCase()}" ||
+        subDisposition.toLowerCase() ==
+            "${kInsuranceClaimRejected.toLowerCase()}") {
+      uiControls[kWillNotPay + kVisitText] = [
+        kAddComments,
+        kRequestSuperVisorVisit,
+        kVehicleInsurance,
+        kHaveYouSeenVehicle,
+      ];
+
+      uiControls[kCanNotPay + kVisitText] = [
+        kAddComments,
+        kRequestSuperVisorVisit,
+        kVehicleInsurance,
+        kHaveYouSeenVehicle,
       ];
     }
 
@@ -269,12 +291,14 @@ class DispositionUtils {
       uiControls[kWillNotPay + kVisitText] = [
         kAddComments,
         kRequestSuperVisorVisit,
+        kVehicleInsurance,
         kSeenInsuranceClaimForm,
         kHaveYouSeenVehicle,
       ];
       uiControls[kCanNotPay + kVisitText] = [
         kAddComments,
         kRequestSuperVisorVisit,
+        kVehicleInsurance,
         kSeenInsuranceClaimForm,
         kHaveYouSeenVehicle,
       ];

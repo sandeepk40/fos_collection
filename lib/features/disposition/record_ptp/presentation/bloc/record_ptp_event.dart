@@ -56,6 +56,7 @@ class RecordPtpFieldChangeEvent extends RecordPtpEvent {
   final ConfigurationsDataCommonEntity? selectVehicleEntity;
   final ConfigurationsDataCommonEntity? selectProofOfVisitEntity;
   final List<XFile>? selectedVehicleImages;
+  final List<XFile>? selectedVehicleInsuranceImages;
   final List<XFile>? selectedInsuranceClaimFormImages;
   final List<XFile>? selectedProofOfImages;
   final List<XFile>? selectedFIRImages;
@@ -80,6 +81,7 @@ class RecordPtpFieldChangeEvent extends RecordPtpEvent {
     this.selectProofOfVisitEntity,
     this.selectHaveSeenInsuranceFormOption,
     this.selectedInsuranceClaimFormImages,
+    this.selectedVehicleInsuranceImages,
     this.selectedProofOfImages,
     this.selectedFIRImages,
     this.selectedDeathCertificateImages,
@@ -107,6 +109,7 @@ class RecordPtpFieldChangeEvent extends RecordPtpEvent {
         selectProofOfVisitEntity,
         selectHaveSeenInsuranceFormOption,
         selectedInsuranceClaimFormImages,
+        selectedVehicleInsuranceImages,
         selectedProofOfImages,
         selectProofOfVisitEntity,
         selectHaveYouSeenFIROption,

@@ -44,11 +44,13 @@ class RecordPtpEntity with EquatableMixin {
     this.selectedHaveSeenFIROption,
     this.selectedInsuranceClaimFormOption,
     this.selectedVehicleImages = const [],
+    this.selectedVehicleInsuranceImages = const [],
     this.selectedInsuranceClaimFormImages = const [],
     this.selectedProofOfImages = const [],
     this.selectedFIRImages = const [],
     this.selectedDeathCertificateImages = const [],
     this.uploadedVehicleImages,
+    this.uploadedVehicleInsuranceImages,
     this.uploadedInsuranceClaimFormImages,
     this.uploadedFIRImages,
     this.uploadedProofOfImages,
@@ -102,11 +104,13 @@ class RecordPtpEntity with EquatableMixin {
   String? selectedHaveSeenFIROption;
   String? selectedInsuranceClaimFormOption;
   List<XFile> selectedVehicleImages;
+  List<XFile> selectedVehicleInsuranceImages;
   List<XFile> selectedInsuranceClaimFormImages;
   List<XFile> selectedProofOfImages;
   List<XFile> selectedFIRImages;
   List<XFile> selectedDeathCertificateImages;
   List<MediaUploadEntity>? uploadedVehicleImages;
+  List<MediaUploadEntity>? uploadedVehicleInsuranceImages;
   List<MediaUploadEntity>? uploadedInsuranceClaimFormImages;
   List<MediaUploadEntity>? uploadedProofOfImages;
   List<MediaUploadEntity>? uploadedFIRImages;
@@ -154,12 +158,14 @@ class RecordPtpEntity with EquatableMixin {
         haveYouSeenVehicleOptions,
         selectedVehicleSeenOption,
         selectedVehicleImages,
+        selectedVehicleInsuranceImages,
         selectedProofOfImages,
         proofOfVisitEntities,
         selectProofOfVisitEntity,
         selectedInsuranceClaimFormOption,
         selectedInsuranceClaimFormImages,
         uploadedVehicleImages,
+        uploadedVehicleInsuranceImages,
         uploadedInsuranceClaimFormImages,
         uploadedDeathCertificateImages,
         uploadedProofOfImages,
@@ -303,11 +309,13 @@ class RecordPtpEntity with EquatableMixin {
           allocatedAccountEntity?.clusterId;
     }
 
-    if (allocatedAccountEntity?.customerName != null && allocatedAccountEntity?.customerName?.isNotEmpty == true) {
+    if (allocatedAccountEntity?.customerName != null &&
+        allocatedAccountEntity?.customerName?.isNotEmpty == true) {
       data[RecordPtpRequestMapper.customerName] =
           allocatedAccountEntity?.customerName?.trim();
     } else if (allocatedAccountEntity?.accountName != null) {
-      data[RecordPtpRequestMapper.customerName] = allocatedAccountEntity?.accountName?.trim();
+      data[RecordPtpRequestMapper.customerName] =
+          allocatedAccountEntity?.accountName?.trim();
     }
 
     data[RecordPtpRequestMapper.allocatedUser] = userId;
@@ -364,7 +372,7 @@ class RecordPtpEntity with EquatableMixin {
       case RecordPtpWhichForm.followupCall:
         if (allocatedAccountEntity?.lineOfBusiness == kBFE) {
           data[RecordPtpRequestMapper.followUpDate] =
-              calenderDate?.replaceAll('/', '-');
+              calenderDate?.replaceAll("/", "-");
         } else {
           data[RecordPtpRequestMapper.followUpDate] =
               DateTimeHelper.changeDateFormatRecordPtp(date);
@@ -415,7 +423,7 @@ class RecordPtpEntity with EquatableMixin {
         data[RecordPtpRequestMapper.address] = contactFullAddress;
         if (allocatedAccountEntity?.lineOfBusiness == kBFE) {
           data[RecordPtpRequestMapper.followUpDate] =
-              calenderDate?.replaceAll('/', '-');
+              calenderDate?.replaceAll("/", "-");
         } else {
           data[RecordPtpRequestMapper.followUpDate] =
               DateTimeHelper.changeDateFormatRecordPtp(date);
@@ -460,6 +468,19 @@ class RecordPtpEntity with EquatableMixin {
             data[RecordPtpRequestMapper.firData] =
                 uploadedFIRImages?.map((e) => e.toMap()).toList() ?? [];
           }
+        }
+        if ((selectSubDispositionEntity?.name.toLowerCase() ==
+                    "${kVehicleAccident.toLowerCase()}" ||
+                selectSubDispositionEntity?.name.toLowerCase() ==
+                    "${kWillNotPayVehicleTheftStolen.toLowerCase()}" ||
+                selectSubDispositionEntity?.name.toLowerCase() ==
+                    "${kInsuranceClaimRejected.toLowerCase()}" ||
+                selectSubDispositionEntity?.name.toLowerCase() ==
+                    "${kInsuranceClaimPending.toLowerCase()}") &&
+            selectedVehicleInsuranceImages.isNotEmpty) {
+          data[RecordPtpRequestMapper.vehicleInsuranceImageData] =
+              uploadedVehicleInsuranceImages?.map((e) => e.toMap()).toList() ??
+                  [];
         }
         if (selectedVehicleSeenOption == kYes &&
             selectedVehicleImages.isNotEmpty) {
@@ -518,6 +539,20 @@ class RecordPtpEntity with EquatableMixin {
                     [];
           }
         }
+        if ((selectSubDispositionEntity?.name.toLowerCase() ==
+                    "${kVehicleAccident.toLowerCase()}" ||
+                selectSubDispositionEntity?.name.toLowerCase() ==
+                    "${kCanNotPayVehicleTheftStolen.toLowerCase()}" ||
+                selectSubDispositionEntity?.name.toLowerCase() ==
+                    "${kInsuranceClaimRejected.toLowerCase()}" ||
+                selectSubDispositionEntity?.name.toLowerCase() ==
+                    "${kInsuranceClaimPending.toLowerCase()}") &&
+            selectedVehicleInsuranceImages.isNotEmpty) {
+          data[RecordPtpRequestMapper.vehicleInsuranceImageData] =
+              uploadedVehicleInsuranceImages?.map((e) => e.toMap()).toList() ??
+                  [];
+        }
+
         if (selectedVehicleSeenOption == kYes &&
             selectedVehicleImages.isNotEmpty) {
           data[RecordPtpRequestMapper.vehicleImageData] =
@@ -679,6 +714,19 @@ class RecordPtpEntity with EquatableMixin {
               mediaFilesList: selectedVehicleImages,
               uploadMediaType: UploadMediaType.vehicleImage));
         }
+        if ((selectSubDispositionEntity?.name.toLowerCase() ==
+                    "${kVehicleAccident.toLowerCase()}" ||
+                selectSubDispositionEntity?.name.toLowerCase() ==
+                    "${kWillNotPayVehicleTheftStolen.toLowerCase()}" ||
+                selectSubDispositionEntity?.name.toLowerCase() ==
+                    "${kInsuranceClaimRejected.toLowerCase()}" ||
+                selectSubDispositionEntity?.name.toLowerCase() ==
+                    "${kInsuranceClaimPending.toLowerCase()}") &&
+            selectedVehicleInsuranceImages.isNotEmpty) {
+          uploadFiles.add(UploadMediaS3Model(
+              mediaFilesList: selectedVehicleInsuranceImages,
+              uploadMediaType: UploadMediaType.vehicleInsuranceImages));
+        }
         break;
       case RecordPtpWhichForm.canNotPayCall:
         if (selectSubDispositionEntity?.name == kCustomerExpired) {
@@ -721,6 +769,20 @@ class RecordPtpEntity with EquatableMixin {
               uploadMediaType: UploadMediaType.vehicleImage));
         }
 
+        if ((selectSubDispositionEntity?.name.toLowerCase() ==
+                    "${kVehicleAccident.toLowerCase()}" ||
+                selectSubDispositionEntity?.name.toLowerCase() ==
+                    "${kCanNotPayVehicleTheftStolen.toLowerCase()}" ||
+                selectSubDispositionEntity?.name.toLowerCase() ==
+                    "${kInsuranceClaimRejected.toLowerCase()}" ||
+                selectSubDispositionEntity?.name.toLowerCase() ==
+                    "${kInsuranceClaimPending.toLowerCase()}") &&
+            selectedVehicleInsuranceImages.isNotEmpty) {
+          uploadFiles.add(UploadMediaS3Model(
+              mediaFilesList: selectedVehicleInsuranceImages,
+              uploadMediaType: UploadMediaType.vehicleInsuranceImages));
+        }
+
         break;
       case RecordPtpWhichForm.customerNonContactableVisit:
         if (selectSubDispositionEntity?.name == kDoorLocked) {
@@ -758,6 +820,9 @@ class RecordPtpEntity with EquatableMixin {
       switch (element.key) {
         case UploadMediaType.vehicleImage:
           uploadedVehicleImages = element.value;
+          break;
+        case UploadMediaType.vehicleInsuranceImages:
+          uploadedVehicleInsuranceImages = element.value;
           break;
         case UploadMediaType.insuranceClaimImage:
           uploadedInsuranceClaimFormImages = element.value;

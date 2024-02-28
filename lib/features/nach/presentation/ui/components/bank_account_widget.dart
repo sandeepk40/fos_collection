@@ -53,13 +53,8 @@ class BankAccountWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Radio<String>(
-                      fillColor: MaterialStateColor.resolveWith((states) =>
-                          context.getColor(selectBankAccountEntity
-                                      ?.accountNumber
-                                      .toString() ==
-                                  selectedAccount
-                              ? AppColor.secondary_blue
-                              : AppColor.primary_grey)),
+                      fillColor: MaterialStateColor.resolveWith(
+                          (states) => radioButtonColor()),
                       value:
                           selectBankAccountEntity?.accountNumber.toString() ??
                               "",
@@ -95,19 +90,29 @@ class BankAccountWidget extends StatelessWidget {
                                             .bodySmall!
                                             .copyWith(
                                                 fontWeight: FontWeight.w600,
-                                                color: AppColors.primaryBlack),
+                                                color: _getAccountStatus()
+                                                    ? AppColors
+                                                        .primaryDisabledGrey
+                                                    : AppColors.primaryBlack),
                                         maxLines: 2,
                                       ),
                                       Padding(
                                         padding: const EdgeInsets.only(
                                             top: Constants.kSize2),
                                         child: Text(
-                                            selectBankAccountEntity
-                                                    ?.customerType ??
-                                                "",
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .bodySmall),
+                                          selectBankAccountEntity
+                                                  ?.customerType ??
+                                              "",
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall
+                                              ?.copyWith(
+                                                  fontWeight: FontWeight.w400,
+                                                  color: _getAccountStatus()
+                                                      ? AppColors
+                                                          .primaryDisabledGrey
+                                                      : AppColors.primaryBlack),
+                                        ),
                                       ),
                                     ],
                                   ),
@@ -149,7 +154,15 @@ class BankAccountWidget extends StatelessWidget {
                                                     .bankName,
                                                 style: Theme.of(context)
                                                     .textTheme
-                                                    .bodyMedium,
+                                                    .bodyMedium
+                                                    ?.copyWith(
+                                                        fontWeight:
+                                                            FontWeight.w400,
+                                                        color: _getAccountStatus()
+                                                            ? AppColors
+                                                                .primaryDisabledGrey
+                                                            : AppColors
+                                                                .primaryBlack),
                                               )),
                                               WidgetSpan(
                                                 child: Text(
@@ -174,8 +187,11 @@ class BankAccountWidget extends StatelessWidget {
                                                 .bodySmall!
                                                 .copyWith(
                                                     fontWeight: FontWeight.w600,
-                                                    color:
-                                                        AppColors.primaryBlack),
+                                                    color: _getAccountStatus()
+                                                        ? AppColors
+                                                            .primaryDisabledGrey
+                                                        : AppColors
+                                                            .primaryBlack),
                                           ),
                                         ),
                                       ],
@@ -197,7 +213,15 @@ class BankAccountWidget extends StatelessWidget {
                                                     .accountNumber,
                                                 style: Theme.of(context)
                                                     .textTheme
-                                                    .bodyMedium,
+                                                    .bodyMedium
+                                                    ?.copyWith(
+                                                        fontWeight:
+                                                            FontWeight.w400,
+                                                        color: _getAccountStatus()
+                                                            ? AppColors
+                                                                .primaryDisabledGrey
+                                                            : AppColors
+                                                                .primaryBlack),
                                               )),
                                               WidgetSpan(
                                                 child: Text(
@@ -224,8 +248,11 @@ class BankAccountWidget extends StatelessWidget {
                                                 .bodySmall!
                                                 .copyWith(
                                                     fontWeight: FontWeight.w600,
-                                                    color:
-                                                        AppColors.primaryBlack),
+                                                    color: _getAccountStatus()
+                                                        ? AppColors
+                                                            .primaryDisabledGrey
+                                                        : AppColors
+                                                            .primaryBlack),
                                           ),
                                         ),
                                       ],
@@ -269,5 +296,20 @@ class BankAccountWidget extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  Color radioButtonColor() {
+    if (_getAccountStatus()) {
+      return AppColors.primaryDisabledGrey;
+    } else if (selectBankAccountEntity?.accountNumber.toString() ==
+        selectedAccount) {
+      return AppColors.secondaryBlue;
+    } else {
+      return AppColors.primaryGrey;
+    }
+  }
+
+  bool _getAccountStatus() {
+    return selectBankAccountEntity?.accountStatus == NACHConstants.kInActive;
   }
 }

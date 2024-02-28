@@ -59,6 +59,7 @@ class ReceiptDetailsRequestModel {
   String? customerName;
   String? branch;
   String? accountType;
+  String? status;
 
   ReceiptDetailsRequestModel(
       {this.receiptNo,
@@ -67,7 +68,8 @@ class ReceiptDetailsRequestModel {
       this.receiptDate,
       this.customerName,
       this.branch,
-      this.accountType});
+      this.accountType,
+      this.status});
   factory ReceiptDetailsRequestModel.fromJson(Map<String, dynamic> json) =>
       _$ReceiptDetailsRequestModelFromJson(json);
 

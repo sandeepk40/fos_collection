@@ -107,8 +107,7 @@ class BankBranchDepositionEntity with EquatableMixin {
     requestModel.totalNoOfReceipts = totalNoOfReceipts;
     requestModel.paymentMode = paymentMode.toUpperCase();
     if (placeOfDepositType == PlaceOfDepositType.mmfslBranch) {
-      requestModel.branchName = bankBranch;
-      requestModel.branchCode = bankBranchCode;
+      requestModel.branchCode = executiveBranchCode;
     }
     requestModel.execBranchCode = executiveBranchCode;
     requestModel.placeOfDeposit =
@@ -129,6 +128,8 @@ class BankBranchDepositionEntity with EquatableMixin {
       receiptDetailsRequestModel.customerName = element.customerName;
       receiptDetailsRequestModel.branch = element.branch;
       receiptDetailsRequestModel.accountType = element.accountType;
+      receiptDetailsRequestModel.status = element.status;
+
       listReceiptDetailsRequestModel.add(receiptDetailsRequestModel);
     });
 

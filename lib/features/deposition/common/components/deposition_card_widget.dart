@@ -7,12 +7,23 @@ import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../../core/utils/date_time_helper.dart";
 import "../../unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
+import "../../../../../core/extensions/enum_extensions.dart";
+
+enum TagType { paymentMode, status }
 
 class DepositionCardWidget extends StatelessWidget {
   final ReceiptDataEntity? receiptDataEntity;
-  final bool isPaymentModeTag;
+  final bool isTag;
+  final Color? tagColor;
+  final TextStyle? tagTextStyle;
+  final TagType? tagType;
   const DepositionCardWidget(
-      {Key? key, this.receiptDataEntity, this.isPaymentModeTag = false})
+      {Key? key,
+      this.receiptDataEntity,
+      this.isTag = false,
+      this.tagColor,
+      this.tagTextStyle,
+      this.tagType})
       : super(key: key);
 
   @override
@@ -149,13 +160,14 @@ class DepositionCardWidget extends StatelessWidget {
               ],
             ),
           ),
-          if (isPaymentModeTag)
+          if (isTag)
             Positioned(
               top: Constants.kSize16,
               right: 0,
               child: Container(
                 decoration: BoxDecoration(
-                    color: context.getColor(AppColor.primary_light_grey2),
+                    color: tagColor ??
+                        context.getColor(AppColor.primary_light_grey2),
                     borderRadius: BorderRadius.only(
                       topLeft: Radius.circular(Constants.kSize4),
                       bottomLeft: Radius.circular(Constants.kSize4),
@@ -165,8 +177,9 @@ class DepositionCardWidget extends StatelessWidget {
                       horizontal: Constants.kSize10,
                       vertical: Constants.kSize4),
                   child: Text(
-                    "${receiptDataEntity?.paymentMode}",
-                    style: Theme.of(context).textTheme.labelMedium,
+                    "${getTagLabel()}",
+                    style:
+                        tagTextStyle ?? Theme.of(context).textTheme.labelMedium,
                   ),
                 ),
               ),
@@ -174,5 +187,16 @@ class DepositionCardWidget extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  String? getTagLabel() {
+    switch (tagType) {
+      case TagType.paymentMode:
+        return receiptDataEntity?.paymentMode;
+      case TagType.status:
+        return receiptDataEntity?.status?.capitalizeWithLowercase();
+      default:
+        return "";
+    }
   }
 }

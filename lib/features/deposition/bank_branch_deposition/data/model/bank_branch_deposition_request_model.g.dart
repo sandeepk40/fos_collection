@@ -70,6 +70,7 @@ ReceiptDetailsRequestModel _$ReceiptDetailsRequestModelFromJson(
       customerName: json['customerName'] as String?,
       branch: json['branch'] as String?,
       accountType: json['accountType'] as String?,
+      status: json['status'] as String?,
     );
 
 Map<String, dynamic> _$ReceiptDetailsRequestModelToJson(
@@ -82,6 +83,7 @@ Map<String, dynamic> _$ReceiptDetailsRequestModelToJson(
       'customerName': instance.customerName,
       'branch': instance.branch,
       'accountType': instance.accountType,
+      'status': instance.status,
     };
 
 BankDetailsWithAckSlipModel _$BankDetailsWithAckSlipModelFromJson(

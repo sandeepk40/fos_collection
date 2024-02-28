@@ -23,6 +23,7 @@ import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../common/user/domain/repository/user_info_repository.dart";
 import "package:database/collection/notifications/notifications_db_datasourse.dart";
 import "../../../../notifications/data/repository_impl/notifications_repository_impl.dart";
+import "../../../../notifications/domain/entities/notification_entity.dart";
 import "../../../../notifications/domain/repositories/notifications_repository.dart";
 import "../../../data/dashboard_repository.dart";
 import "../../../domain/entities/home_screen_entity.dart";
@@ -40,6 +41,7 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
   List<AllocatedAccountEntity> listAccounts = [];
   late DashboardRepository dashboardRepository;
   late URLLauncherHelper urlLauncherHelper;
+  int stateCounter =0;
 
   HomeScreenBloc(
       {UserInfoRepository? userInfoRepository,
@@ -73,6 +75,7 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
     on<GetLandingCollectionsEvent>(_getUserInfo);
     on<HomeSearchIconTapEvent>(_homeScreenSearchIconTap);
     on<SearchScreenSearchIconTapEvent>(_onFetchAllocatedAccountsOnSearch);
+    on<UpdateNotificationCountEvent>(_updateNotificationCount);
     on<XOXOUrlLaunchTapEvent>(_launchXOXOUrl);
   }
 
@@ -161,17 +164,23 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
     //TODO - moved to Singleton class
     loggedInUserMobileNumber = userInfoEntity?.mobileNo;
     loggedInUserEmail = userInfoEntity?.emailId;
-    int notificationCount =
-        await notificationsRepository.getUnReadNotificationCount() ?? 0;
+    int? unReadNotificationCount = await notificationsRepository.getUnReadNotificationCount();
     emit(state.copyWith(
         homeScreenEntity: homeScreenEntity,
         listAccounts: listAccounts,
         isSearched: isSearchEnabled,
         status: status,
-        notificationCount: notificationCount,
+        notificationCount: unReadNotificationCount,
         isNetworkStatus: isNetworkStatus,
         userInfoEntity: userInfoEntity,
-        searchText: searchText));
+        searchText: searchText,
+        stateCounter: uniqueStateCounter()
+    ));
+  }
+
+  FutureOr<void> _updateNotificationCount(UpdateNotificationCountEvent event, Emitter<HomeScreenCompletedState> emit) async {
+    await notificationsRepository.fetchStoredUserNotification();
+    await _updateHomeScreenData(emit, HomeScreenStatus.updateNotificationCount);
   }
 
   Future<bool> _getNetworkStatus() async {
@@ -188,5 +197,10 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
       emit(state.copyWith(
           errorMessage: "", status: HomeScreenStatus.urlRedirectFailure));
     }
+  }
+
+  int uniqueStateCounter() {
+    stateCounter = stateCounter + 1;
+    return stateCounter;
   }
 }

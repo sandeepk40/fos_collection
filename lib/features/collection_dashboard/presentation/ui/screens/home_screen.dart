@@ -385,6 +385,14 @@ class _HomeScreenViewState extends State<HomeScreenView> {
         filterType =
             FilterType(filterEnum: FilterEnum.ageing412FF, isFilter: false);
         break;
+      case MyTaskType.unpaidCCcases:
+        filterType =
+            FilterType(filterEnum: FilterEnum.unpaidCCcases, isFilter: true);
+        break;
+      case MyTaskType.repoStock:
+        filterType =
+            FilterType(filterEnum: FilterEnum.repoStock, isFilter: false);
+        break;
     }
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {

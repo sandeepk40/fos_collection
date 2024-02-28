@@ -30,5 +30,6 @@ abstract class AllocatedAccountApi {
       @Query(kIsAgeing3FF) bool? isAgeing3FF,
       @Query(kIsAgeing412FF) bool? isAgeing412FF,
       @Query(kIsLastCurrentMonthUnpaid) bool? isLastCurrentMonthUnpaid,
+      @Query("status") String? repoStock,
       });
 }

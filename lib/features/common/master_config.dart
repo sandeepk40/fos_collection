@@ -54,15 +54,19 @@ enum DashboardItem {
 enum DashboardItemFormat {
   percentage,
   amount,
+  none,
 }
 
 class DashboardDataValueEntity {
   final String? key;
   final String? value;
-  final DashboardItemFormat? format;
+  final DashboardItemFormat format;
 
-  const DashboardDataValueEntity(
-      {required this.key, required this.value, this.format});
+  const DashboardDataValueEntity({
+    required this.key,
+    required this.value,
+    this.format = DashboardItemFormat.none,
+  });
 }
 
 class DashboardDataEntity {

@@ -115,6 +115,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
               isAgeing3FF: isAgeing3FFValue,
               isAgeing412FF: isAgeing412FFValue,
               isLastCurrentMonthUnpaid: isLastCurrentMonthUnpaidValue,
+              repoStock: accountListingReqModel?.repoStock,
               sortOrder: sortOrder);
 
       switch (checkResponseStatus(response.status)) {

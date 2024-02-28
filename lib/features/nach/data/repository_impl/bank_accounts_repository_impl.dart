@@ -6,35 +6,35 @@ import "../../../../core/constants/app_strings.dart";
 import "../../../../core/utils/network_helper.dart";
 import "../../../../network/network_service.dart";
 import "../../domain/entities/select_bank_account_entity.dart";
-import "../../domain/repository/get_bank_details_repository.dart";
-import "../data_source/get_bank_details_api.dart";
-import "../model/get_bank_details_request_model.dart";
-import "../model/get_bank_details_response_model.dart";
+import "../../domain/repository/bank_accounts_repository.dart";
+import "../data_source/get_bank_accounts_api.dart";
+import "../model/get_bank_accounts_request_model.dart";
+import "../model/get_bank_accounts_response_model.dart";
 
-class GetBankDetailsRepositoryImpl extends GetBankDetailsRepository {
-  late final GetBankDetailsApi _getBankDetailsApi;
+class BankDetailsRepositoryImpl extends BankAccountsRepository {
+  late final GetBankAccountsApi _getBankAccountsApi;
   final NetworkConnectivityInfo networkInfo;
 
-  GetBankDetailsRepositoryImpl({
+  BankDetailsRepositoryImpl({
     required this.networkInfo,
-    GetBankDetailsApi? getBankDetailsApi,
+    GetBankAccountsApi? getBankAccountsApi,
   }) {
-    _getBankDetailsApi = getBankDetailsApi ??
-        GetBankDetailsApi(
+    _getBankAccountsApi = getBankAccountsApi ??
+        GetBankAccountsApi(
           // CollectionNetworkClient().dio,
           DioHelper.getDioClientMockoon(),
         );
   }
 
   @override
-  Future<Result<SelectBankAccountListEntity>> fetchBankAccountDetailsData(
-      GetBankDetailsRequestModel requestModel) async {
+  Future<Result<SelectBankAccountListEntity>> fetchBankAccountsData(
+      GetBankAccountsRequestModel requestModel) async {
     if (await networkInfo.isInternetAvailable() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
-      GetBankDetailsResponseModel response =
-          await _getBankDetailsApi.getBankDetails(requestModel: requestModel);
+      GetBankAccountsResponseModel response =
+          await _getBankAccountsApi.getBankAccounts(requestModel: requestModel);
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           if (response.data != null) {
@@ -54,8 +54,8 @@ class GetBankDetailsRepositoryImpl extends GetBankDetailsRepository {
   }
 
   List<SelectBankAccountEntity> _getBankAccountList(
-      GetBankDetailsDataModel? getBankDetailsDataModel) {
-    return getBankDetailsDataModel?.bankAccounts
+      GetBankAccountsDataModel? getBankAccountsDataModel) {
+    return getBankAccountsDataModel?.bankAccounts
             ?.map((accounts) => SelectBankAccountEntity(
                 customerType: accounts.customerType ?? "",
                 ifscCode: accounts.ifscCode ?? "",

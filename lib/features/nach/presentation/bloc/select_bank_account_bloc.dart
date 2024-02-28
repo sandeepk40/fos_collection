@@ -4,20 +4,23 @@ import "package:network/utils/connectivity_info.dart";
 
 import "../../../nach/presentation/bloc/select_bank_account_event.dart";
 import "../../../nach/presentation/bloc/select_bank_account_state.dart";
-import "../../data/model/get_bank_details_request_model.dart";
-import "../../data/repository_impl/get_bank_details_repository_impl.dart";
+import "../../data/model/get_bank_accounts_request_model.dart";
+import "../../data/repository_impl/bank_accounts_repository_impl.dart";
 import "../../domain/entities/select_bank_account_entity.dart";
-import "../../domain/repository/get_bank_details_repository.dart";
+import "../../domain/repository/bank_accounts_repository.dart";
 
 class SelectBankAccountBloc
     extends Bloc<SelectBankAccountEvent, SelectBankAccountState> {
-  late GetBankDetailsRepository getBankDetailsRepository;
-  SelectBankAccountBloc({GetBankDetailsRepository? getBankDetailsRepository})
+  late BankAccountsRepository bankAccountsRepository;
+  late Map<String, String> borrowerCoBorrowersMap;
+  SelectBankAccountBloc({BankAccountsRepository? bankAccountsRepository})
       : super(SelectBankAccountState(status: SelectBankAccountStatus.initial)) {
-    this.getBankDetailsRepository = getBankDetailsRepository ??
-        GetBankDetailsRepositoryImpl(networkInfo: NetworkConnectivityInfo());
+    this.bankAccountsRepository = bankAccountsRepository ??
+        BankDetailsRepositoryImpl(networkInfo: NetworkConnectivityInfo());
     on<SelectBankAccountInitialEvent>(_getBankAccountsList);
     on<OnChangeSelectBankAccountEvent>(_getSelectedAccount);
+    on<SelectTypeOfCustomerEvent>(_getAccountHolderName);
+    on<ClearDropDownValuesEvent>(_clearDropDownValues);
   }
 
   void handleFailure(Emitter<SelectBankAccountState> emit, Fail failure) {
@@ -34,21 +37,43 @@ class SelectBankAccountBloc
         status: SelectBankAccountStatus.success));
   }
 
+  Future<void> _getAccountHolderName(SelectTypeOfCustomerEvent event,
+      Emitter<SelectBankAccountState> emit) async {
+    emit(state.copyWith(
+        customerType: event.customerType,
+        accountName: borrowerCoBorrowersMap[event.customerType],
+        status: SelectBankAccountStatus.bottomSheetStatus));
+  }
+
+  Future<void> _clearDropDownValues(ClearDropDownValuesEvent event,
+      Emitter<SelectBankAccountState> emit) async {
+    emit(state.copyWith(
+        accountName: "",
+        customerType: "",
+        status: SelectBankAccountStatus.bottomSheetStatus));
+  }
+
   Future<void> _getBankAccountsList(SelectBankAccountInitialEvent event,
       Emitter<SelectBankAccountState> emit) async {
     emit(state.copyWith(status: SelectBankAccountStatus.loading));
-    GetBankDetailsRequestModel requestModel =
-        GetBankDetailsRequestModel(hpaNumber: event.hpaNumber);
+    borrowerCoBorrowersMap = event.borrowerCoBorrowersMap;
+    GetBankAccountsRequestModel requestModel =
+        GetBankAccountsRequestModel(hpaNumber: event.hpaNumber);
     final Result<SelectBankAccountListEntity> result =
-        await getBankDetailsRepository
-            .fetchBankAccountDetailsData(requestModel);
+        await bankAccountsRepository.fetchBankAccountsData(requestModel);
     if (result is Success<SelectBankAccountListEntity>) {
       emit(state.copyWith(
-          selectedAccount: result.data.accountList.first.accountNumber.toString(),
+          selectedAccount:
+              result.data.accountList.first.accountNumber.toString(),
           selectBankAccountListEntity: result.data,
           status: SelectBankAccountStatus.success));
     } else if (result is Fail) {
       handleFailure(emit, result as Fail);
     }
+  }
+
+  @override
+  Future<void> close() {
+    return super.close();
   }
 }

@@ -1,15 +1,15 @@
 import "package:json_annotation/json_annotation.dart";
 import "package:network/endpoints/common/error_response.dart";
 
-part "get_bank_details_response_model.g.dart";
+part "get_bank_accounts_response_model.g.dart";
 
 @JsonSerializable()
-class GetBankDetailsResponseModel {
+class GetBankAccountsResponseModel {
   @JsonKey(name: "status", defaultValue: "")
   late String status;
 
   @JsonKey(name: "data")
-  late GetBankDetailsDataModel? data;
+  late GetBankAccountsDataModel? data;
 
   @JsonKey(name: "errorCode", defaultValue: "")
   late String? errorCode;
@@ -17,36 +17,36 @@ class GetBankDetailsResponseModel {
   @JsonKey(name: "errorMessages")
   ErrorResponse? errorResponse;
 
-  GetBankDetailsResponseModel({
+  GetBankAccountsResponseModel({
     required this.status,
     this.data,
     this.errorCode = "",
     this.errorResponse,
   });
 
-  factory GetBankDetailsResponseModel.fromJson(Map<String, dynamic> json) =>
-      _$GetBankDetailsResponseModelFromJson(json);
+  factory GetBankAccountsResponseModel.fromJson(Map<String, dynamic> json) =>
+      _$GetBankAccountsResponseModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$GetBankDetailsResponseModelToJson(this);
+  Map<String, dynamic> toJson() => _$GetBankAccountsResponseModelToJson(this);
 }
 
 @JsonSerializable()
-class GetBankDetailsDataModel {
+class GetBankAccountsDataModel {
   @JsonKey(name: "bankAccounts", defaultValue: [])
-  List<GetBankDetailsData>? bankAccounts;
+  List<GetBankAccountsData>? bankAccounts;
 
-  GetBankDetailsDataModel({
+  GetBankAccountsDataModel({
     this.bankAccounts,
   });
 
-  factory GetBankDetailsDataModel.fromJson(Map<String, dynamic> json) =>
-      _$GetBankDetailsDataModelFromJson(json);
+  factory GetBankAccountsDataModel.fromJson(Map<String, dynamic> json) =>
+      _$GetBankAccountsDataModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$GetBankDetailsDataModelToJson(this);
+  Map<String, dynamic> toJson() => _$GetBankAccountsDataModelToJson(this);
 }
 
 @JsonSerializable()
-class GetBankDetailsData {
+class GetBankAccountsData {
   @JsonKey(name: "customerType", defaultValue: "")
   String? customerType;
   @JsonKey(name: "ifscCode", defaultValue: "")
@@ -65,7 +65,7 @@ class GetBankDetailsData {
   String? status;
   @JsonKey(name: "isNameMatched", defaultValue: false)
   bool? isNameMatched;
-  GetBankDetailsData(
+  GetBankAccountsData(
       {this.customerType,
       this.ifscCode,
       this.bankName,
@@ -76,8 +76,8 @@ class GetBankDetailsData {
       this.status,
       this.isNameMatched});
 
-  factory GetBankDetailsData.fromJson(Map<String, dynamic> json) =>
-      _$GetBankDetailsDataFromJson(json);
+  factory GetBankAccountsData.fromJson(Map<String, dynamic> json) =>
+      _$GetBankAccountsDataFromJson(json);
 
-  Map<String, dynamic> toJson() => _$GetBankDetailsDataToJson(this);
+  Map<String, dynamic> toJson() => _$GetBankAccountsDataToJson(this);
 }

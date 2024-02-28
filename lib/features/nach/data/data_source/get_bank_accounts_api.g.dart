@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'get_bank_details_api.dart';
+part of 'get_bank_accounts_api.dart';
 
 // **************************************************************************
 // RetrofitGenerator
@@ -8,8 +8,8 @@ part of 'get_bank_details_api.dart';
 
 // ignore_for_file: unnecessary_brace_in_string_interps,no_leading_underscores_for_local_identifiers
 
-class _GetBankDetailsApi implements GetBankDetailsApi {
-  _GetBankDetailsApi(
+class _GetBankAccountsApi implements GetBankAccountsApi {
+  _GetBankAccountsApi(
     this._dio, {
     this.baseUrl,
   });
@@ -19,15 +19,15 @@ class _GetBankDetailsApi implements GetBankDetailsApi {
   String? baseUrl;
 
   @override
-  Future<GetBankDetailsResponseModel> getBankDetails(
-      {required GetBankDetailsRequestModel requestModel}) async {
+  Future<GetBankAccountsResponseModel> getBankAccounts(
+      {required GetBankAccountsRequestModel requestModel}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(requestModel.toJson());
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<GetBankDetailsResponseModel>(Options(
+        _setStreamType<GetBankAccountsResponseModel>(Options(
       method: 'GET',
       headers: _headers,
       extra: _extra,
@@ -43,7 +43,7 @@ class _GetBankDetailsApi implements GetBankDetailsApi {
               _dio.options.baseUrl,
               baseUrl,
             ))));
-    final value = GetBankDetailsResponseModel.fromJson(_result.data!);
+    final value = GetBankAccountsResponseModel.fromJson(_result.data!);
     return value;
   }
 

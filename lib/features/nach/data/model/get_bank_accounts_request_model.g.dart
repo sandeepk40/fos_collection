@@ -1,19 +1,19 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'get_bank_details_request_model.dart';
+part of 'get_bank_accounts_request_model.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator
 // **************************************************************************
 
-GetBankDetailsRequestModel _$GetBankDetailsRequestModelFromJson(
+GetBankAccountsRequestModel _$GetBankAccountsRequestModelFromJson(
         Map<String, dynamic> json) =>
-    GetBankDetailsRequestModel(
+    GetBankAccountsRequestModel(
       hpaNumber: json['hpaNo'] as String?,
     );
 
-Map<String, dynamic> _$GetBankDetailsRequestModelToJson(
-        GetBankDetailsRequestModel instance) =>
+Map<String, dynamic> _$GetBankAccountsRequestModelToJson(
+        GetBankAccountsRequestModel instance) =>
     <String, dynamic>{
       'hpaNo': instance.hpaNumber,
     };

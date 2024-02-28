@@ -1,18 +1,18 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'get_bank_details_response_model.dart';
+part of 'get_bank_accounts_response_model.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator
 // **************************************************************************
 
-GetBankDetailsResponseModel _$GetBankDetailsResponseModelFromJson(
+GetBankAccountsResponseModel _$GetBankAccountsResponseModelFromJson(
         Map<String, dynamic> json) =>
-    GetBankDetailsResponseModel(
+    GetBankAccountsResponseModel(
       status: json['status'] as String? ?? '',
       data: json['data'] == null
           ? null
-          : GetBankDetailsDataModel.fromJson(
+          : GetBankAccountsDataModel.fromJson(
               json['data'] as Map<String, dynamic>),
       errorCode: json['errorCode'] as String? ?? '',
       errorResponse: json['errorMessages'] == null
@@ -21,8 +21,8 @@ GetBankDetailsResponseModel _$GetBankDetailsResponseModelFromJson(
               json['errorMessages'] as Map<String, dynamic>),
     );
 
-Map<String, dynamic> _$GetBankDetailsResponseModelToJson(
-        GetBankDetailsResponseModel instance) =>
+Map<String, dynamic> _$GetBankAccountsResponseModelToJson(
+        GetBankAccountsResponseModel instance) =>
     <String, dynamic>{
       'status': instance.status,
       'data': instance.data,
@@ -30,24 +30,24 @@ Map<String, dynamic> _$GetBankDetailsResponseModelToJson(
       'errorMessages': instance.errorResponse,
     };
 
-GetBankDetailsDataModel _$GetBankDetailsDataModelFromJson(
+GetBankAccountsDataModel _$GetBankAccountsDataModelFromJson(
         Map<String, dynamic> json) =>
-    GetBankDetailsDataModel(
+    GetBankAccountsDataModel(
       bankAccounts: (json['bankAccounts'] as List<dynamic>?)
-              ?.map(
-                  (e) => GetBankDetailsData.fromJson(e as Map<String, dynamic>))
+              ?.map((e) =>
+                  GetBankAccountsData.fromJson(e as Map<String, dynamic>))
               .toList() ??
           [],
     );
 
-Map<String, dynamic> _$GetBankDetailsDataModelToJson(
-        GetBankDetailsDataModel instance) =>
+Map<String, dynamic> _$GetBankAccountsDataModelToJson(
+        GetBankAccountsDataModel instance) =>
     <String, dynamic>{
       'bankAccounts': instance.bankAccounts,
     };
 
-GetBankDetailsData _$GetBankDetailsDataFromJson(Map<String, dynamic> json) =>
-    GetBankDetailsData(
+GetBankAccountsData _$GetBankAccountsDataFromJson(Map<String, dynamic> json) =>
+    GetBankAccountsData(
       customerType: json['customerType'] as String? ?? '',
       ifscCode: json['ifscCode'] as String? ?? '',
       bankName: json['bankName'] as String? ?? '',
@@ -59,7 +59,8 @@ GetBankDetailsData _$GetBankDetailsDataFromJson(Map<String, dynamic> json) =>
       isNameMatched: json['isNameMatched'] as bool? ?? false,
     );
 
-Map<String, dynamic> _$GetBankDetailsDataToJson(GetBankDetailsData instance) =>
+Map<String, dynamic> _$GetBankAccountsDataToJson(
+        GetBankAccountsData instance) =>
     <String, dynamic>{
       'customerType': instance.customerType,
       'ifscCode': instance.ifscCode,

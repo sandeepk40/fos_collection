@@ -56,6 +56,8 @@ class SelectBankAccountView extends StatelessWidget {
         default:
           break;
       }
+    }, buildWhen: (previous, current) {
+      return current.status != SelectBankAccountStatus.bottomSheetStatus;
     }, builder: (context, state) {
       return Scaffold(
         appBar: AppBarFullScreenWidget(
@@ -233,8 +235,21 @@ class SelectBankAccountView extends StatelessWidget {
       isScrollControlled: true,
       context: buildContext,
       builder: (context) {
-        return AddContactBottomSheet(
-          borrowerCoBorrowersMap: borrowerCoBorrowersMap,
+        return BlocProvider.value(
+          value: BlocProvider.of<SelectBankAccountBloc>(buildContext),
+          child: AddContactBottomSheet(
+            borrowerCoBorrowersMap: borrowerCoBorrowersMap,
+            selectAccountType: (value) {
+              buildContext
+                  .read<SelectBankAccountBloc>()
+                  .add(SelectTypeOfCustomerEvent(customerType: value));
+            },
+            clearDropDownValues: () {
+              buildContext
+                  .read<SelectBankAccountBloc>()
+                  .add(ClearDropDownValuesEvent());
+            },
+          ),
         );
       },
     );

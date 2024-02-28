@@ -7,6 +7,7 @@ import "package:flutter/material.dart";
 
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../domain/entities/select_bank_account_entity.dart";
+import "../../../nach_constants.dart";
 
 class BankAccountWidget extends StatelessWidget {
   final SelectBankAccountEntity? selectBankAccountEntity;
@@ -240,7 +241,8 @@ class BankAccountWidget extends StatelessWidget {
                   ],
                 ),
               ),
-              if (selectBankAccountEntity?.accountStatus != "Active")
+              if (selectBankAccountEntity?.accountStatus !=
+                  NACHConstants.kActive)
                 Positioned(
                   right: 0,
                   child: Container(

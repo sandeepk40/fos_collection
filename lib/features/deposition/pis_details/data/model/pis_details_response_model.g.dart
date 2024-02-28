@@ -53,6 +53,7 @@ PISData _$PISDataFromJson(Map<String, dynamic> json) => PISData(
               [],
       branchName: json['branchName'] as String? ?? '',
       branchCode: json['branchCode'] as String? ?? '',
+      isCashCollectedOffline: json['isCashCollectedOffline'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$PISDataToJson(PISData instance) => <String, dynamic>{
@@ -71,6 +72,7 @@ Map<String, dynamic> _$PISDataToJson(PISData instance) => <String, dynamic>{
       'reasonType': instance.reasonType,
       'receiptDetails': instance.receiptDetails,
       'bankDetailsWithAckSlip': instance.bankDetailsWithAckSlipModel,
+      'isCashCollectedOffline': instance.isCashCollectedOffline,
     };
 
 ReceiptDetails _$ReceiptDetailsFromJson(Map<String, dynamic> json) =>

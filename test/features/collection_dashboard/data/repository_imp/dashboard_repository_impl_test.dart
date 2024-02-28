@@ -11,7 +11,6 @@ import "package:fos_collection/features/collection_dashboard/domain/entities/col
 import "package:fos_collection/features/collection_dashboard/domain/entities/collection_summary/collection_summary_type.dart";
 import "package:fos_collection/features/collection_dashboard/domain/entities/home_screen_entity.dart";
 import "package:fos_collection/features/collection_dashboard/domain/entities/my_task/my_task_type.dart";
-import "package:fos_collection/features/collection_dashboard/domain/entities/performance/performance_metric_type.dart";
 import "package:fos_collection/features/collection_dashboard/domain/mapper/mapper_home_screen_entity.dart";
 import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 import "package:mocktail/mocktail.dart";
@@ -122,18 +121,18 @@ void main() {
         performanceMetricDBList: [
           LandingPageCommonMetricDB(ObjectId(),
               value: 35.0,
-              type: PerformanceMetricType.collectionEfficiency.name,
-              unit: "%"),
+              type: "collectionEfficiency",
+              formatType: "percent"),
           LandingPageCommonMetricDB(ObjectId(),
               value: 22,
-              type: PerformanceMetricType.cdEfficiency.name,
-              unit: "%"),
+              type: "cdEfficiency",
+              formatType: "percent"),
         ],
         myTasksDBList: [
           LandingPageCommonMetricDB(ObjectId(),
-              value: 0, type: MyTaskType.casesToday.name, unit: ""),
+              value: 0, type: MyTaskType.casesToday.name, formatType: ""),
           LandingPageCommonMetricDB(ObjectId(),
-              value: 0, type: MyTaskType.cashTobeDepositied.name, unit: "₹"),
+              value: 0, type: MyTaskType.cashTobeDepositied.name, formatType: "₹"),
         ],
         myCollectionSummaryDBList: [
           LandingPageCollectionSummaryDB(ObjectId(),
@@ -142,15 +141,15 @@ void main() {
                 LandingPageCommonMetricDB(ObjectId(),
                     value: 0.0,
                     type: CollectionSummaryMetricsType.totalCollection.name,
-                    unit: "₹"),
+                    formatType: "amount"),
                 LandingPageCommonMetricDB(ObjectId(),
                     value: 0.0,
                     type: CollectionSummaryMetricsType.cashDdChkCollection.name,
-                    unit: "₹"),
+                    formatType: "amount"),
                 LandingPageCommonMetricDB(ObjectId(),
                     value: 0.0,
                     type: CollectionSummaryMetricsType.digitalCollection.name,
-                    unit: "₹")
+                    formatType: "amount")
               ],
               activityDetailsDBList: [
                 LandingPageActivityDetailsDB(ObjectId(),
@@ -180,15 +179,15 @@ void main() {
                 LandingPageCommonMetricDB(ObjectId(),
                     value: 3.0,
                     type: CollectionSummaryMetricsType.totalCollection.name,
-                    unit: "₹"),
+                    formatType: "₹"),
                 LandingPageCommonMetricDB(ObjectId(),
                     value: 33.0,
                     type: CollectionSummaryMetricsType.cashDdChkCollection.name,
-                    unit: "₹"),
+                    formatType: "₹"),
                 LandingPageCommonMetricDB(ObjectId(),
                     value: 21.0,
                     type: CollectionSummaryMetricsType.digitalCollection.name,
-                    unit: "₹")
+                    formatType: "₹")
               ],
               activityDetailsDBList: [
                 LandingPageActivityDetailsDB(ObjectId(),

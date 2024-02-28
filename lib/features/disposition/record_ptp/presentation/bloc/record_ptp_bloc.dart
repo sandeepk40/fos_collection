@@ -561,6 +561,10 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         recordPtpMomEntity.selectedVehicleImages =
             event.selectedVehicleImages ?? [];
         break;
+      case RecordPtpFieldSelect.vehicleInsuranceImages:
+        recordPtpMomEntity.selectedVehicleInsuranceImages =
+            event.selectedVehicleInsuranceImages ?? [];
+        break;
       case RecordPtpFieldSelect.deathCertificateImages:
         recordPtpMomEntity.selectedDeathCertificateImages =
             event.selectedDeathCertificateImages ?? [];
@@ -1139,13 +1143,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   List<DateTime> _getPTPDateList() {
     List<DateTime> datetimeValuesList =
         date_time_helper.DateTimeHelper.getNextCalenderDays(
-            recordPtpMomEntity.allocatedAccountEntity?.lineOfBusiness == kBFE
-                ? kNextOneMonth
-                : kNextEightDays,
-            DateTime.now(),
-            recordPtpMomEntity.allocatedAccountEntity?.lineOfBusiness == kBFE
-                ? false
-                : true);
+            numberOfDays: kNextEightDays, dateTime: DateTime.now());
     return datetimeValuesList;
   }
 

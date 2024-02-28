@@ -16,6 +16,7 @@ class CollectPaymentRequestMapper {
 
   // Not used in ptp -> addressVisitied, numberContacted
   // Value already getting in ptp -> paymentMode, mobileNumber
+  static String isCashCollectedOfflineKey = "isCashCollectedOffline";
   static String mobileNumberKey = "mobileNumber";
   static String paymentModeKey = "paymentMode";
 
@@ -63,6 +64,7 @@ class CollectPaymentRequestMapper {
         paymentEntity.recordPtpEntity.selectSubDispositionEntity?.name ?? "";
 
     if (selectSubDispositionType == kCash) {
+      collectPaymentMap[isCashCollectedOfflineKey] = false;
       collectPaymentMap[totalNoOfCoinsAndNotesKey] =
           paymentEntity.totalNoteAndCoins;
       collectPaymentMap[totalReceivedAmountKey] =
@@ -160,6 +162,9 @@ class CollectPaymentRequestMapper {
     var collectPaymentMap =
         await RecordPtpRequestMapper(fileHandler: fileHandler)
             .toJson(dbModel: recordPtpDB);
+
+    // This only for offline
+    collectPaymentMap[isCashCollectedOfflineKey] = true;
 
     // Cash
     if (dbModel.totalNoOfCoinsAndNotes != null) {

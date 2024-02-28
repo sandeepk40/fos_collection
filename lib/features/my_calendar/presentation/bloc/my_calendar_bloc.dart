@@ -76,6 +76,7 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
       toggleCalendarFormat: event.toggleCalendarFormat,
       rangeStartDate: event.startDate,
       rangeEndDate: event.endDate,
+      selectedDate: DateTime.now(),
     ));
     final Result<List<ActivitiesCalendarEntity>> result =
         await _myCalendarRepository.fetchCalendarActivities(

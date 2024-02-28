@@ -1,6 +1,7 @@
 import "package:dls/widgets/cards/amount_formatter_extension.dart";
 
 import "../../../../core/utils/fos_number_formatter.dart";
+import "../../../common/master_config.dart";
 import "../../data/models/remote/landing_page_response_model.dart";
 import "../entities/home_screen_entity.dart";
 import "mapper_collection_summary_entity.dart";
@@ -36,13 +37,13 @@ class MapperHomeScreenEntity {
         xoxodayUrl: collectionDashboard.incentiveThisMonth?.xoxodayUrl,
         performanceMetricList:
             mapperPerformanceMetricEntity.filterBasedOnUserType(
-          items: performanceMetricList,
-          userType: userType,
-        ),
+                items: performanceMetricList,
+                userType: userType,
+                configData: MasterConfig.dataConfig.dashboardDataEntities),
         myTasksList: mapperMyTaskEntity.filterBasedOnUserType(
-          items: myTasksList,
-          userType: userType,
-        ),
+            items: myTasksList,
+            userType: userType,
+            configData: MasterConfig.dataConfig.dashboardDataEntities),
         myCollectionSummary:
             mapperCollectionSummaryEntity.filterBasedOnUserType(
           items: collectionSummaryList,

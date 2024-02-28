@@ -20,7 +20,7 @@ void main() {
             "Deposition Card",
             DepositionCardWidget(
               receiptDataEntity: ReceiptDataEntity(
-                  receiptDate: "19 Jun 2023",
+                  receiptDate: "2023-12-19",
                   receiptAmount: 10000,
                   customerName: "Sharad Dusane",
                   hpaNo: "6564050",
@@ -33,7 +33,7 @@ void main() {
               isTag: true,
               tagType: TagType.paymentMode,
               receiptDataEntity: ReceiptDataEntity(
-                  receiptDate: "19 Jun 2023",
+                  receiptDate: "2023-12-19",
                   receiptAmount: 10000,
                   customerName: "Sharad Dusane",
                   hpaNo: "6564050",
@@ -48,7 +48,7 @@ void main() {
               tagType: TagType.status,
               tagColor: Color(0xffFFD6DE),
               receiptDataEntity: ReceiptDataEntity(
-                  receiptDate: "19 Jun 2023",
+                  receiptDate: "2023-12-19",
                   receiptAmount: 10000,
                   customerName: "Sharad Dusane",
                   hpaNo: "6564050",
@@ -64,7 +64,7 @@ void main() {
               tagType: TagType.status,
               tagColor: Color(0xffBFF8D6),
               receiptDataEntity: ReceiptDataEntity(
-                  receiptDate: "19 Jun 2023",
+                  receiptDate: "2023-12-19",
                   receiptAmount: 10000,
                   customerName: "Sharad Dusane",
                   hpaNo: "6564050",

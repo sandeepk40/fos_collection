@@ -14,7 +14,7 @@ import "../../../common/testable_widget_wrapper.dart";
 final unBatchedPaymentListResponse = json.decode('''{
   "status": "SUCCESS",
   "data": {
-    "cash": [
+    "cashOnline": [
       {
         "receiptNo": "1004260261",
         "hpaNo": "6564049",
@@ -49,8 +49,8 @@ final unBatchedPaymentListResponse = json.decode('''{
         "hasError": false
       }
     ],
-    "totalCashAmount": 20000,
-    "totalCashReceipts": 2,
+    "totalOnlineCashAmount": 20000,
+    "totalOnlineCashReceipts": 2,
     "cheque": [
       {
         "receiptNo": "1004260263",

@@ -1044,6 +1044,18 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'Add Address'**
   String get addAddress;
+
+  /// No description provided for @cashOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash Online'**
+  String get cashOnline;
+
+  /// No description provided for @cashOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash Offline'**
+  String get cashOffline;
 }
 
 class _DispositionAndDepositionLocalizationsDelegate extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {

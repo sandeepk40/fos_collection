@@ -76,6 +76,9 @@ class PISData {
   @JsonKey(name: "bankDetailsWithAckSlip", defaultValue: [])
   late List<BankDetailWithAckSlipModel>? bankDetailsWithAckSlipModel;
 
+  @JsonKey(name: "isCashCollectedOffline", defaultValue: false)
+  bool? isCashCollectedOffline;
+
   PISData({
     required this.payInSlipNo,
     this.status,
@@ -92,6 +95,7 @@ class PISData {
     this.bankDetailsWithAckSlipModel,
     this.branchName,
     this.branchCode,
+    this.isCashCollectedOffline,
   });
 
   factory PISData.fromJson(Map<String, dynamic> json) =>

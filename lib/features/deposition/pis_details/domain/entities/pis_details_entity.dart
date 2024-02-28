@@ -20,6 +20,7 @@ class PISDetailsEntity extends Equatable {
     List<BankBranchAckPisEntity>? listBankBranchAckPisEntity,
     String? branchName,
     String? branchCode,
+    bool? isCashCollectedOffline,
   }) {
     return PISDetailsEntity(
       status: status ?? this.status,
@@ -38,6 +39,8 @@ class PISDetailsEntity extends Equatable {
           listBankBranchAckPisEntity ?? this.listBankBranchAckPisEntity,
       branchName: branchName ?? this.branchName,
       branchCode: branchCode ?? this.branchCode,
+      isCashCollectedOffline:
+          isCashCollectedOffline ?? this.isCashCollectedOffline,
     );
   }
 
@@ -54,6 +57,7 @@ class PISDetailsEntity extends Equatable {
   final String? reasonType;
   final String? branchName;
   final String? branchCode;
+  bool? isCashCollectedOffline;
   final List<ReceiptDataEntity>? receiptDataEntity;
   List<BankBranchAckPisEntity>? listBankBranchAckPisEntity;
 
@@ -73,6 +77,7 @@ class PISDetailsEntity extends Equatable {
     this.listBankBranchAckPisEntity,
     this.branchName,
     this.branchCode,
+    this.isCashCollectedOffline,
   });
 
   @override
@@ -92,5 +97,6 @@ class PISDetailsEntity extends Equatable {
         listBankBranchAckPisEntity,
         branchName,
         branchCode,
+        isCashCollectedOffline,
       ];
 }

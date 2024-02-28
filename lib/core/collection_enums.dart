@@ -48,6 +48,7 @@ enum PTPMoMFields {
   pleaseMention,
   proofOfVisitType,
   imageProof,
+  vehicleInsurance,
   haveYouSeenInsuranceClaimForm,
   haveYouSeenFIR,
   vehicleSeized,
@@ -55,7 +56,13 @@ enum PTPMoMFields {
   none
 }
 
-enum DepositionChipFilterType { cash, dD, cheque, receiptsWithError }
+enum DepositionChipFilterType {
+  cash,
+  cashOffline,
+  dD,
+  cheque,
+  receiptsWithError
+}
 
 enum PtpMomHistoryAttachmentTypes {
   deathCertificate,

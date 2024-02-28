@@ -2,11 +2,14 @@ import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
+import "package:dls/widgets/cards/amount_formatter_extension.dart";
 import "package:flutter/material.dart";
 
 import "../../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../../core/extensions/dashboard_item_format_extension.dart";
+import "../../../../../../core/utils/fos_number_formatter.dart";
+import "../../../../../common/master_config.dart";
 import "../../../../domain/entities/performance/performance_metric_entity.dart";
-import "../../../../domain/entities/performance/performance_metric_type.dart";
 import "../header_title_widget.dart";
 import "home_performance_item.dart";
 
@@ -18,8 +21,7 @@ class HomePerformanceWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(
-          bottom: Constants.kSize12),
+      padding: const EdgeInsets.only(bottom: Constants.kSize12),
       child: Card(
         clipBehavior: Clip.antiAliasWithSaveLayer,
         elevation: 4,
@@ -54,8 +56,8 @@ class HomePerformanceWidget extends StatelessWidget {
                     final listItem = performanceMetricList[index];
                     return HomePerformanceItem(
                       title:
-                          "${listItem.value.toStringAsFixed(2)}${listItem.unit}",
-                      subTitle: mapToSubTitle(context, listItem.type),
+                          _formatValue(listItem),
+                      subTitle: listItem.title ?? "",
                     );
                   },
                 ),
@@ -67,28 +69,14 @@ class HomePerformanceWidget extends StatelessWidget {
     );
   }
 
-  String mapToSubTitle(BuildContext context, PerformanceMetricType type) {
-    switch (type) {
-      case PerformanceMetricType.collectionEfficiency:
-        return context.collectionCommonLocalization.collectEfficiency;
-      case PerformanceMetricType.cdEfficiency:
-        return context.collectionCommonLocalization.cdEfficiency;
-      case PerformanceMetricType.forwardFlowCases:
-        return context.collectionCommonLocalization.forwardFlow;
-      case PerformanceMetricType.is30Plus6MOB:
-        return context.collectionCommonLocalization.thirtyPlusSixMOB;
-      case PerformanceMetricType.ageing1FFPercnet:
-        return context.collectionCommonLocalization.ageing1FF;
-      case PerformanceMetricType.pnpaCount:
-        return context.collectionCommonLocalization.pnPaCountResolution;
-      case PerformanceMetricType.nilOdPercent:
-        return context.collectionCommonLocalization.nilODToLiveCases;
-      case PerformanceMetricType.totalAmountCollected:
-        return context.collectionCommonLocalization.collected;
-      case PerformanceMetricType.bdBook:
-        return context.collectionCommonLocalization.bdBooked;
-      case PerformanceMetricType.undefined:
-        return context.collectionCommonLocalization.undefined;
+  String _formatValue(PerformanceMetricEntity performanceMetricEntity) {
+    switch (performanceMetricEntity.format) {
+      case DashboardItemFormat.amount:
+        return "${FosNumberFormatter.formatAmount(performanceMetricEntity.value, symbol: "${performanceMetricEntity.format.applyTo()}")}";
+
+      default:
+        return performanceMetricEntity.format
+            .applyTo(value: performanceMetricEntity.value.toStringAsFixed(2));
     }
   }
 }

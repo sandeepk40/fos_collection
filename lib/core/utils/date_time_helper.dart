@@ -115,15 +115,11 @@ class DateTimeHelper {
   }
 
   static List<DateTime> getNextCalenderDays(
-      int numberOfDays, DateTime dateTime, bool isOnlyCurrentMonth) {
+      {required int numberOfDays, required DateTime dateTime}) {
     List<DateTime> daysList = [];
     for (int i = 0; i < numberOfDays; i++) {
       DateTime nextDay = dateTime.add(Duration(days: i));
-      if (isOnlyCurrentMonth && dateTime.month == nextDay.month) {
-        daysList.add(nextDay);
-      } else if (isOnlyCurrentMonth == false) {
-        daysList.add(nextDay);
-      }
+      daysList.add(nextDay);
     }
     return daysList;
   }

@@ -31,14 +31,23 @@ class DepositionResponseModel {
 
 @JsonSerializable()
 class DepositionListData {
-  @JsonKey(name: "cash", defaultValue: [])
-  late List<ReceiptData>? cashList;
+  @JsonKey(name: "cashOnline", defaultValue: [])
+  late List<ReceiptData>? cashOnlineList;
 
-  @JsonKey(name: "totalCashAmount", defaultValue: 0.0)
-  late double? totalCashAmount;
+  @JsonKey(name: "totalOnlineCashAmount", defaultValue: 0.0)
+  late double? totalOnlineCashAmount;
 
-  @JsonKey(name: "totalCashReceipts", defaultValue: 0)
-  late int? totalCashReceipts;
+  @JsonKey(name: "totalOnlineCashReceipts", defaultValue: 0)
+  late int? totalOnlineCashReceipts;
+
+  @JsonKey(name: "cashOffline", defaultValue: [])
+  late List<ReceiptData>? cashOfflineList;
+
+  @JsonKey(name: "totalOfflineCashAmount", defaultValue: 0.0)
+  late double? totalOfflineCashAmount;
+
+  @JsonKey(name: "totalOfflineCashReceipts", defaultValue: 0)
+  late int? totalOfflineCashReceipts;
 
   @JsonKey(name: "cheque", defaultValue: [])
   late List<ReceiptData>? chequeList;
@@ -59,9 +68,12 @@ class DepositionListData {
   late int? totalDDReceipts;
 
   DepositionListData(
-      {this.cashList,
-      this.totalCashAmount,
-      this.totalCashReceipts,
+      {this.cashOnlineList,
+      this.cashOfflineList,
+      this.totalOfflineCashAmount,
+      this.totalOfflineCashReceipts,
+      this.totalOnlineCashAmount,
+      this.totalOnlineCashReceipts,
       this.chequeList,
       this.totalChequeAmount,
       this.totalChequeReceipts,

@@ -34,11 +34,9 @@ class PISDetailsActions {
               payInSlipAmount: state.pisDetailsEntity?.totalAmount ?? 0.0,
               receiptDetails: state.pisDetailsEntity?.receiptDataEntity ?? [],
               isRectify: false,
+              isCashCollectedOffline:
+                  state.pisDetailsEntity?.isCashCollectedOffline ?? false,
             );
-            if (state.pisDetailsEntity?.isCashCollectedOffline ?? false) {
-              bankBranchDepositionEntity.placeOfDepositType =
-                  PlaceOfDepositType.mmfslBranch;
-            }
             return BankBranchDepositionScreen(
               bankBranchDepositionEntity: bankBranchDepositionEntity,
             );

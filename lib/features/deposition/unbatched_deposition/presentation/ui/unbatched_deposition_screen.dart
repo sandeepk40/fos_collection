@@ -304,12 +304,9 @@ class UnBatchedDepositionScreen extends StatelessWidget {
           ? kCash.toUpperCase()
           : selectedFilter.name.toUpperCase(),
       paymentCollections: paymentCollectionsList,
+      isCashCollectedOffline:
+          selectedFilter == DepositionChipFilterType.cashOffline,
     );
-    if (selectedFilter == DepositionChipFilterType.cashOffline ||
-        selectedFilter == DepositionChipFilterType.cash) {
-      createPayInSlipRequest.isCashCollectedOffline =
-          selectedFilter == DepositionChipFilterType.cashOffline;
-    }
 
     BlocProvider.of<DepositionBloc>(context).add(
         ConfirmDepositionUnBatchedPaymentsEvent(
@@ -394,20 +391,16 @@ class UnBatchedDepositionScreen extends StatelessWidget {
             (state.createPayInSlipEntity?.payInSlipNo?.isNotEmpty ?? false)
                 ? state.createPayInSlipEntity!.payInSlipNo!.first
                 : "",
-        paymentMode: selectedFilterType ==
-                DepositionChipFilterType.cashOffline
+        paymentMode: selectedFilterType == DepositionChipFilterType.cashOffline
             ? DepositionChipFilterType.cash.name.toUpperCase()
             : selectedFilterType.name.toUpperCase(),
         totalNoOfReceipts: unBatchedPaymentEntity?.totalReceipts ?? 0,
         payInSlipAmount: unBatchedPaymentEntity?.totalAmount ?? 0.0,
         receiptDetails: unBatchedPaymentEntity?.paymentTypeList ?? [],
         isRectify: false,
+        isCashCollectedOffline:
+            selectedFilterType == DepositionChipFilterType.cashOffline,
       );
-
-      if (selectedFilterType != DepositionChipFilterType.cash) {
-        bankBranchDepositionEntity.placeOfDepositType =
-            PlaceOfDepositType.mmfslBranch;
-      }
       return BankBranchDepositionScreen(
         bankBranchDepositionEntity: bankBranchDepositionEntity,
       );

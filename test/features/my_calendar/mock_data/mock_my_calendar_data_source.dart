@@ -128,6 +128,13 @@ class MockAllocatedAccountApi extends Mock implements AllocatedAccountApi {
   }
 }
 
+class MockNetWorkConnectivity extends Mock implements NetworkConnectivityInfo {
+  @override
+  Future<bool> isConnected() async {
+    return true;
+  }
+}
+
 class MockMyCalendarApiNoData extends Mock implements MyCalendarApi {
   @override
   Future<ActivitiesCalendarRespModel> fetchCalendarActivities(

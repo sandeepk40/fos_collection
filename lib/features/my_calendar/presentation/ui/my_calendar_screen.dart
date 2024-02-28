@@ -176,76 +176,68 @@ class _CalendarViewState extends State<CalendarView> {
                   key: MyCalendarWidgetKeys.failureSnakbar);
             }
           }, builder: (context, state) {
-            return FutureBuilder<bool>(
-                future: CommonUtils.getNetworkStatus(),
-                builder: (context, snapshot) {
-                  return Column(
+            return Column(
+              children: [
+                state.isConnected ?? true
+                    ? SizedBox()
+                    : OfflineWidget(localStorage: Storage.localManager),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      snapshot.requireData
-                          ? SizedBox()
-                          : OfflineWidget(localStorage: Storage.localManager),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.all(Constants.kSize20),
-                              child: CalendarWidget(
-                                isOffline: !snapshot.requireData,
-                                onMonthChanged: (month) {
-                                  widget.calendarScreenActions
-                                      ?.onChangeCalendarMonth(context: context);
-                                },
-                                key: MyCalendarWidgetKeys.calendarView,
-                                selectedDate: state.selectedDate,
-                                rangeStartDate: state.rangeStartDate,
-                                rangeEndDate: state.rangeEndDate,
-                                onRangeSelection: (startDate, endDate) {
-                                  widget.calendarScreenActions
-                                      ?.callActivitiesCalendarApiEvent(context,
-                                          startDate: startDate,
-                                          endDate: endDate);
-                                },
-                                onSingleDaySelection: (selectedDate) {
-                                  widget.calendarScreenActions
-                                      ?.callAllocatedAccountApiEvent(context,
-                                          date: selectedDate);
-                                },
-                                calendarFormat: state.currentCalendarFormat,
-                                availableFormats: {
-                                  CalendarFormat.week:
-                                      context.collectionCommonLocalization.day,
-                                  CalendarFormat.month:
-                                      context.collectionCommonLocalization.week,
-                                },
-                                selectedCalendarFormat:
-                                    state.toggleCalendarFormat,
-                              ),
-                            ),
-                            Expanded(
-                              child: CalendarAccountsListWidget(
-                                state: state,
-                                key: MyCalendarWidgetKeys.calendarListingView,
-                                myCalendarScreenActions:
-                                    widget.calendarScreenActions,
-                                calendarFormat: state.currentCalendarFormat,
-                                onFormatChanged: (calendarFormat) {
-                                  widget.calendarScreenActions
-                                      ?.onChangeCalendarFormat(
-                                          isToggle: false,
-                                          context: context,
-                                          currentCalendarFormat:
-                                              calendarFormat);
-                                },
-                              ),
-                              // child: _PeopleDraggableSheet(onFormatChanged: onFormatChanged),
-                            ),
-                          ],
+                      Padding(
+                        padding: const EdgeInsets.all(Constants.kSize20),
+                        child: CalendarWidget(
+                          isOffline: !(state.isConnected ?? true),
+                          onMonthChanged: (month) {
+                            widget.calendarScreenActions
+                                ?.onChangeCalendarMonth(context: context);
+                          },
+                          key: MyCalendarWidgetKeys.calendarView,
+                          selectedDate: state.selectedDate,
+                          rangeStartDate: state.rangeStartDate,
+                          rangeEndDate: state.rangeEndDate,
+                          onRangeSelection: (startDate, endDate) {
+                            widget.calendarScreenActions
+                                ?.callActivitiesCalendarApiEvent(context,
+                                    startDate: startDate, endDate: endDate);
+                          },
+                          onSingleDaySelection: (selectedDate) {
+                            widget.calendarScreenActions
+                                ?.callAllocatedAccountApiEvent(context,
+                                    date: selectedDate);
+                          },
+                          calendarFormat: state.currentCalendarFormat,
+                          availableFormats: {
+                            CalendarFormat.week:
+                                context.collectionCommonLocalization.day,
+                            CalendarFormat.month:
+                                context.collectionCommonLocalization.week,
+                          },
+                          selectedCalendarFormat: state.toggleCalendarFormat,
                         ),
                       ),
+                      Expanded(
+                        child: CalendarAccountsListWidget(
+                          state: state,
+                          key: MyCalendarWidgetKeys.calendarListingView,
+                          myCalendarScreenActions: widget.calendarScreenActions,
+                          calendarFormat: state.currentCalendarFormat,
+                          onFormatChanged: (calendarFormat) {
+                            widget.calendarScreenActions
+                                ?.onChangeCalendarFormat(
+                                    isToggle: false,
+                                    context: context,
+                                    currentCalendarFormat: calendarFormat);
+                          },
+                        ),
+                        // child: _PeopleDraggableSheet(onFormatChanged: onFormatChanged),
+                      ),
                     ],
-                  );
-                });
+                  ),
+                ),
+              ],
+            );
           }),
         ));
   }

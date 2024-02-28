@@ -40,6 +40,7 @@ import "../../../../data_sync/inbound/domain/repository/config_master_data_repos
 import "../../../../data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
 import "../../data/datasource/remote/undeposited_payments_api.dart";
 import "../../data/repository_impl/undeposited_payments_repository_impl.dart";
+import "../../domain/entities/consumed_limit_entity.dart";
 import "../../domain/entities/customer_traceable_entity.dart";
 import "../../domain/entities/record_ptp_enums.dart";
 import "package:image_picker/image_picker.dart";
@@ -292,6 +293,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       _getSuperVisorVisitDetails(event.hpaNumber ?? "", emit),
       _getCustomerTraceableDetails(event.hpaNumber ?? "", emit),
       _getUnDepositedPayments(emit),
+      _getConsumedLimit(emit),
     ]);
   }
 
@@ -324,6 +326,23 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             contactMode: kVisit);
     if (result is Success<CustomerTraceableEntity>) {
       recordPtpMomEntity.customerTraceableStatusTypes = result.data.status;
+      _updateUIBasedOnFields(emit);
+    } else if (result is Fail) {
+      emit(state.copyWith(showLoader: false));
+    }
+  }
+
+  Future<void> _getConsumedLimit(Emitter<RecordPtpDataState> emit) async {
+    final Result<ConsumedLimitEntity> result =
+        await recordPtpMomRepository.getConsumedLimit(
+            clusterId:
+                recordPtpMomEntity.allocatedAccountEntity?.clusterId ?? "",
+            receiptDate:
+                date_time_helper.DateTimeHelper.changeDateFormatCalendarDate(
+                    DateTime.now()),
+            amount: 0);
+    if (result is Success<ConsumedLimitEntity>) {
+      recordPtpMomEntity.totalConsumedLimit = result.data.totalConsumedLimit;
       _updateUIBasedOnFields(emit);
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));
@@ -502,6 +521,13 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             kCollectPayment) {
           switch (recordPtpMomEntity.selectSubDispositionEntity?.actionCode) {
             case kCashActionCode:
+              if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
+                      kCash &&
+                  ((recordPtpMomEntity.totalConsumedLimit ?? 0) >
+                      MasterConfig.dataConfig.kDailyCashCollectionLimit)) {
+                recordPtpMomEntity.selectSubDispositionEntity = null;
+              }
+              break;
             case kChequeActionCode:
             case kDdActionCode:
               await _restrictNonDigitalPayment(emit);
@@ -860,7 +886,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   bool validateCollectPaymentWithCash() {
     return (recordPtpMomEntity.selectSubDispositionEntity?.name == kCash &&
-            ((recordPtpMomEntity.allocatedAccountEntity?.currentDemand ?? 0) >
+            ((recordPtpMomEntity.totalConsumedLimit ?? 0) >
                 MasterConfig.dataConfig.kDailyCashCollectionLimit))
         ? false
         : true;

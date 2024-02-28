@@ -1,7 +1,6 @@
 import "package:network/repository/models/result.dart";
+import "../entities/consumed_limit_entity.dart";
 import "../entities/customer_traceable_entity.dart";
-import "../entities/media_upload_entity.dart";
-import "../entities/media_upload_request_entity.dart";
 import "../entities/record_ptp_entity.dart";
 import "../../data/model/record_ptp_response_model.dart";
 import "../entities/supervisor_visit_entity.dart";
@@ -19,4 +18,7 @@ abstract class RecordPtpRepositoryManager {
   Future<Result<void>> offlineRestriction();
 
   Future<bool> checkOnline();
+
+  Future<Result<ConsumedLimitEntity>> getConsumedLimit(
+      {required String clusterId, required String receiptDate, int? amount});
 }

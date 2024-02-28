@@ -35,19 +35,18 @@ class SubDispositionWidget extends StatelessWidget {
           errorIcon: FOSIcons.error_icon,
           hasError: (state.recordPtpEntity?.selectSubDispositionEntity?.name ==
                       kCash &&
-                  (state.recordPtpEntity?.allocatedAccountEntity
-                              ?.currentDemand ??
-                          0) >
+                  (state.recordPtpEntity?.totalConsumedLimit ?? 0) >
                       MasterConfig.dataConfig.kDailyCashCollectionLimit)
               ? true
               : false,
           errorText: (state.recordPtpEntity?.selectSubDispositionEntity?.name ==
                       kCash &&
-                  (state.recordPtpEntity?.allocatedAccountEntity
-                              ?.currentDemand ??
-                          0) >
+                  (state.recordPtpEntity?.totalConsumedLimit ?? 0) >
                       MasterConfig.dataConfig.kDailyCashCollectionLimit)
-              ? context.dispositionAndDepositionLocalization.dailyCashLimitErrorMessage(MasterConfig.dataConfig.kDailyCashCollectionLimit.toString())
+              ? context.dispositionAndDepositionLocalization
+                  .dailyCashLimitErrorMessage(MasterConfig
+                      .dataConfig.kDailyCashCollectionLimit
+                      .toString())
               : kRequiredFieldMsg,
           dropdownItems: _getSubDispositionList(),
           width: CommonUtils.getDropDownWidth(context),

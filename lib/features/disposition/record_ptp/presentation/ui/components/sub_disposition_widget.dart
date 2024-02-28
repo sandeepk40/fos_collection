@@ -43,10 +43,8 @@ class SubDispositionWidget extends StatelessWidget {
                       kCash &&
                   (state.recordPtpEntity?.totalConsumedLimit ?? 0) >
                       MasterConfig.dataConfig.kDailyCashCollectionLimit)
-              ? context.dispositionAndDepositionLocalization
-                  .dailyCashLimitErrorMessage(MasterConfig
-                      .dataConfig.kDailyCashCollectionLimit
-                      .toString())
+              ? context
+                  .dispositionAndDepositionLocalization.consumedLimitErrorText
               : kRequiredFieldMsg,
           dropdownItems: _getSubDispositionList(),
           width: CommonUtils.getDropDownWidth(context),

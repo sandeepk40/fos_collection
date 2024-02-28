@@ -6,6 +6,7 @@ class AllocatedAccountsReqEntity {
   Map<String, String?>? filterSortAttributes;
   Map<String, bool>? additionalFilterAttributes;
   String? sortOrder;
+  String? repoStock;
   String? searchText;
   bool? globalSearch;
 
@@ -16,6 +17,7 @@ class AllocatedAccountsReqEntity {
       this.filterSortAttributes,
       this.additionalFilterAttributes,
       this.sortOrder,
+      this.repoStock,
       this.searchText,
       this.calendarDate,
       this.globalSearch});

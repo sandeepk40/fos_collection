@@ -166,39 +166,29 @@ class _CalendarViewState extends State<CalendarView> {
               },
             ),
           ],
-          child: Column(
-            children: [
-              FutureBuilder<bool>(
-                future: CommonUtils.getNetworkStatus(),
-                builder: (context, snapshot) {
-                  if (snapshot.connectionState == ConnectionState.waiting) {
-                    return const SizedBox();
-                  } else if (snapshot.hasError) {
-                    return const SizedBox();
-                  } else {
-                    return snapshot.requireData
-                        ? const SizedBox()
-                        : OfflineWidget(localStorage: Storage.localManager);
-                  }
-                },
-              ),
-              Expanded(
-                child: BlocConsumer<MyCalendarBloc, MyCalendarDataState>(
-                    listener: (context, state) {
-                  if (state.myCalendarScreenStatus ==
-                      MyCalendarScreenStatus.allocatedAccountsFailure) {
-                    context.showSnackBarView(
-                        state.errorMessage ??
-                            context.collectionCommonLocalization.failureText,
-                        key: MyCalendarWidgetKeys.failureSnakbar);
-                  }
-                }, builder: (context, state) {
-                  return Column(
+          child: BlocConsumer<MyCalendarBloc, MyCalendarDataState>(
+              listener: (context, state) {
+            if (state.myCalendarScreenStatus ==
+                MyCalendarScreenStatus.allocatedAccountsFailure) {
+              context.showSnackBarView(
+                  state.errorMessage ??
+                      context.collectionCommonLocalization.failureText,
+                  key: MyCalendarWidgetKeys.failureSnakbar);
+            }
+          }, builder: (context, state) {
+            return Column(
+              children: [
+                state.isConnected ?? true
+                    ? SizedBox()
+                    : OfflineWidget(localStorage: Storage.localManager),
+                Expanded(
+                  child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Padding(
                         padding: const EdgeInsets.all(Constants.kSize20),
                         child: CalendarWidget(
+                          isOffline: !(state.isConnected ?? true),
                           onMonthChanged: (month) {
                             widget.calendarScreenActions
                                 ?.onChangeCalendarMonth(context: context);
@@ -244,11 +234,11 @@ class _CalendarViewState extends State<CalendarView> {
                         // child: _PeopleDraggableSheet(onFormatChanged: onFormatChanged),
                       ),
                     ],
-                  );
-                }),
-              ),
-            ],
-          ),
+                  ),
+                ),
+              ],
+            );
+          }),
         ));
   }
 

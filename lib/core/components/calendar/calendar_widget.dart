@@ -21,6 +21,7 @@ class CalendarWidget extends StatefulWidget {
   DateTime? selectedDate;
   DateTime? rangeStartDate;
   DateTime? rangeEndDate;
+  bool? isOffline;
 
   CalendarWidget(
       {Key? key,
@@ -34,6 +35,7 @@ class CalendarWidget extends StatefulWidget {
       this.mediumRiskMarkerColor,
       this.selectedDate,
       this.rangeStartDate,
+      this.isOffline,
       this.rangeEndDate,
       this.lowRiskMarkerColor})
       : super(key: key);
@@ -70,6 +72,19 @@ class _CalendarWidgetState extends State<CalendarWidget> {
             .toggledOn; // Can be toggled on/off by longpressing a date
   }
 
+  DateTime convertDateFormatSelectedDate(DateTime selectedDay) {
+    DateTime currentDateWithoutTime =
+        DateTime(selectedDay.year, selectedDay.month, selectedDay.day);
+    return currentDateWithoutTime;
+  }
+
+  DateTime getCurrentDateWithoutTime() {
+    DateTime currentDate = DateTime.now();
+    DateTime currentDateWithoutTime =
+        DateTime(currentDate.year, currentDate.month, currentDate.day);
+    return currentDateWithoutTime;
+  }
+
   @override
   void initState() {
     super.initState();
@@ -77,7 +92,7 @@ class _CalendarWidgetState extends State<CalendarWidget> {
     _selectedDay = _focusedDay;
   }
 
-  void _onDaySelected(DateTime selectedDay, DateTime focusedDay) {
+  void selectSingleDay(DateTime selectedDay, DateTime focusedDay) {
     if (!isSameDay(_selectedDay, selectedDay)) {
       setState(() {
         _selectedDay = selectedDay;
@@ -86,6 +101,17 @@ class _CalendarWidgetState extends State<CalendarWidget> {
         _rangeEnd = null;
         widget.onSingleDaySelection?.call(selectedDay);
       });
+    }
+  }
+
+  void _onDaySelected(DateTime selectedDay, DateTime focusedDay) {
+    if (widget.isOffline == true) {
+      if (getCurrentDateWithoutTime() ==
+          convertDateFormatSelectedDate(selectedDay)) {
+        selectSingleDay(selectedDay, focusedDay);
+      }
+    } else {
+      selectSingleDay(selectedDay, focusedDay);
     }
   }
 

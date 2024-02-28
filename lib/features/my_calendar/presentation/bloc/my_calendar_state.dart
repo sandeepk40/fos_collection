@@ -25,6 +25,7 @@ class MyCalendarDataState extends Equatable {
       this.calendarNudgeType,
       this.selectedDate,
       this.rangeStartDate,
+      this.isConnected,
       this.rangeEndDate,
       this.allAllocatedAccounts,
       this.ptpAllocatedAccounts,
@@ -52,6 +53,7 @@ class MyCalendarDataState extends Equatable {
   List<AllocatedAccountEntity>? followUpAllocatedAccounts;
   List<ActivitiesCalendarEntity>? activitiesCalendar;
   CalendarActivityType? calendarActivityType;
+  bool? isConnected;
 
   MyCalendarDataState copyWith({
     Key? key,
@@ -72,6 +74,7 @@ class MyCalendarDataState extends Equatable {
     final int? ptpCount,
     final int? cycleDueCount,
     final int? followUpCount,
+    final bool? isConnected,
     final CalendarActivityType? calendarActivityType,
   }) {
     return MyCalendarDataState(
@@ -98,6 +101,7 @@ class MyCalendarDataState extends Equatable {
       cycleDueCount: cycleDueCount ?? this.cycleDueCount,
       followUpCount: followUpCount ?? this.followUpCount,
       allCount: allCount ?? this.allCount,
+      isConnected: isConnected ?? this.isConnected,
     );
   }
 
@@ -122,5 +126,6 @@ class MyCalendarDataState extends Equatable {
         ptpCount,
         cycleDueCount,
         followUpCount,
+    isConnected,
       ];
 }

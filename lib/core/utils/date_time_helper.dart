@@ -68,7 +68,6 @@ class DateTimeHelper {
 
   static String getCurrentCreationDate() {
     return DateFormat(DateFormater.yyyyMMddTHHmmss).format(DateTime.now());
-    ;
   }
 
   static String changeDateFormatAllocatedAccount(String inputDate) {

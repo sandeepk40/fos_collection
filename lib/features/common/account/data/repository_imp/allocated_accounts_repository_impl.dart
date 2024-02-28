@@ -21,6 +21,7 @@ import "package:intl/intl.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/extensions/string_extensions.dart";
 
 class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
   final NetworkConnectivityInfo networkInfo;
@@ -63,7 +64,10 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
   @override
   Future<Result<AllocatedAccountDataEntity>> fetchAllocatedAccounts(
       AllocatedAccountsReqEntity? accountListingReqModel) async {
-    if (await networkInfo.isConnected() == false) {
+    if (await networkInfo.isConnected() == false ||
+        ((accountListingReqModel?.searchText?.isNotEmpty ?? false) &&
+            (accountListingReqModel?.searchText?.isAlphabeticalText() ??
+                false))) {
       return Result.success(fetchAllocatedAccountListingOffline(
           accountListingReqModel: accountListingReqModel));
     }
@@ -84,14 +88,14 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
           ?.filterSortAttributes?[kMapKeyRiskRating.toLowerCase()];
       var isStage3contractValue = accountListingReqModel
           ?.additionalFilterAttributes?[kIsStage3contract];
-      var isAgeing1FFValue = accountListingReqModel
-          ?.additionalFilterAttributes?[kIsAgeing1FF];
-      var isAgeing2FFValue = accountListingReqModel
-          ?.additionalFilterAttributes?[kIsAgeing2FF];
-      var isAgeing3FFValue = accountListingReqModel
-          ?.additionalFilterAttributes?[kIsAgeing3FF];
-      var isAgeing412FFValue = accountListingReqModel
-          ?.additionalFilterAttributes?[kIsAgeing412FF];
+      var isAgeing1FFValue =
+          accountListingReqModel?.additionalFilterAttributes?[kIsAgeing1FF];
+      var isAgeing2FFValue =
+          accountListingReqModel?.additionalFilterAttributes?[kIsAgeing2FF];
+      var isAgeing3FFValue =
+          accountListingReqModel?.additionalFilterAttributes?[kIsAgeing3FF];
+      var isAgeing412FFValue =
+          accountListingReqModel?.additionalFilterAttributes?[kIsAgeing412FF];
       var isLastCurrentMonthUnpaidValue = accountListingReqModel
           ?.additionalFilterAttributes?[kIsLastCurrentMonthUnpaid];
       String? sortOrder = AllocatedAccountsConstants.sortOrderMap[valueSortBy];

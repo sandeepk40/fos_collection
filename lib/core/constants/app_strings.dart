@@ -524,3 +524,7 @@ const String kCalender = "calender";
 const String kLegalFilesContainerKey = "legal_files";
 const String kDashBoardStorageFailure = "DashBoardDataStorageFailure";
 const String kDocumentNotAvailableMsg = "Document not available";
+
+const String kColumnFirstName = "firstName";
+const String kColumnMiddleName = "middleName";
+const String kColumnLastName = "lastName";

@@ -59,7 +59,8 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
     }
     if (searchText != null && searchText.isNotEmpty) {
       final filteredResult = dbSource.getAllocatedAccounts(
-        "$kColumnHPANumber == \$0 OR $kColumnVehicleRegNumber == \$0 LIMIT(1)",
+        "$kColumnFirstName CONTAINS[c] \$0 OR $kColumnMiddleName CONTAINS[c] \$0 OR $kColumnLastName CONTAINS[c] \$0 OR "
+        "$kColumnHPANumber == \$0 OR $kColumnVehicleRegNumber == \$0 ",
         [searchText],
       );
       return filteredResult;

@@ -4,7 +4,9 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/cards/amount_formatter_extension.dart";
 import "package:flutter/material.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../../core/extensions/dashboard_item_format_extension.dart";
 import "../../../../../../core/utils/fos_number_formatter.dart";
+import "../../../../../common/master_config.dart";
 import "../../../../domain/entities/my_task/my_task_entity.dart";
 import "../../../../domain/entities/my_task/my_task_type.dart";
 
@@ -62,7 +64,7 @@ class HomeMyTasksItem extends StatelessWidget {
                       child: Padding(
                         padding: const EdgeInsets.only(top: Constants.kSize2),
                         child: Text(
-                          mapToSubTitle(context, myTaskEntity.type),
+                          myTaskEntity.title ?? "",
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
@@ -83,59 +85,26 @@ class HomeMyTasksItem extends StatelessWidget {
       ),
       onTap: () {
         if (myTaskEntity.value != 0.0) {
-          onItemSelected(myTaskEntity.type);
+          onItemSelected(myTaskEntity.taskType);
         }
       },
     );
   }
 
   String _formatValue(MyTaskEntity myTasksEntityList) {
-    switch (myTasksEntityList.type) {
-      case MyTaskType.cashTobeDepositied:
-        return "${FosNumberFormatter.formatAmount(myTasksEntityList.value, symbol: "${myTasksEntityList.unit}")}";
+    switch (myTasksEntityList.format) {
+      case DashboardItemFormat.amount:
+        return "${FosNumberFormatter.formatAmount(myTasksEntityList.value, symbol: "${myTasksEntityList.format.applyTo()}")}";
 
       default:
-        return myTasksEntityList.value.toStringAsFixed(0).toAmountWithCommas;
+        return myTasksEntityList.format.applyTo(
+            value:
+                myTasksEntityList.value.toStringAsFixed(0).toAmountWithCommas);
     }
   }
 
   double _getColorOpacity(int index) {
     double opacity = (1.0 - 0.2 * index) < 0 ? 0 : (1.0 - 0.2 * index);
     return opacity;
-  }
-
-  String mapToSubTitle(BuildContext context, MyTaskType type) {
-    switch (type) {
-      case MyTaskType.casesToday:
-        return context.collectionCommonLocalization.casesToday;
-      case MyTaskType.cashTobeDepositied:
-        return context.collectionCommonLocalization.cashTobeDeposited;
-      case MyTaskType.ffContracts:
-        return context.collectionCommonLocalization.ffContracts;
-      case MyTaskType.is30Plus6MOBContracts:
-        return context.collectionCommonLocalization.thirtyPlus6mobContracts;
-      case MyTaskType.lastPlusCurrentMonthUnpaid:
-        return context.collectionCommonLocalization.lastCurrentMonthUnpaid;
-      case MyTaskType.ageing1FF:
-        return context.collectionCommonLocalization.ageing1FF;
-      case MyTaskType.ageing3FF:
-        return context.collectionCommonLocalization.ageing3FF;
-      case MyTaskType.stage3Contracts:
-        return context.collectionCommonLocalization.stage3Contracts;
-      case MyTaskType.is3PlusBrokenPTP:
-        return context.collectionCommonLocalization.threeBrokenPtp;
-      case MyTaskType.ageing2FF:
-        return context.collectionCommonLocalization.ageing2FF;
-      case MyTaskType.unpaidCCcases:
-        return context.collectionCommonLocalization.unpaidCCCases;
-      case MyTaskType.ageing4to12FF:
-        return context.collectionCommonLocalization.ageing4to12FF;
-      case MyTaskType.fiAssigned:
-        return context.collectionCommonLocalization.fiAssigned;
-      case MyTaskType.repoStock:
-        return context.collectionCommonLocalization.repoStock;
-      case MyTaskType.undefined:
-        return context.collectionCommonLocalization.undefined;
-    }
   }
 }

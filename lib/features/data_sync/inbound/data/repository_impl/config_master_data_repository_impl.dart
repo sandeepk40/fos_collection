@@ -26,7 +26,7 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
     ConfigApi? configApi,
     ConfigMasterDataDBSource? configMasterDataDBSource,
   })  : _connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo(),
-         _configApi = configApi ?? ConfigApi(CollectionNetworkClient().dio),
+        _configApi = configApi ?? ConfigApi(CollectionNetworkClient().dio),
         _masterDataDBSource = configMasterDataDBSource ??
             ConfigMasterDataDBSourceImpl(buildNumber: databaseSchemaVersion);
 
@@ -367,14 +367,14 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
         .cast<T>();
   }
 
-  DashboardItemFormat? getEnumForFormat(String? value) {
+  DashboardItemFormat getEnumForFormat(String? value) {
     switch (value) {
       case "percent":
         return DashboardItemFormat.percentage;
       case "amount":
         return DashboardItemFormat.amount;
       default:
-        return null;
+        return DashboardItemFormat.none;
     }
   }
 
@@ -417,7 +417,7 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
               value: values.safe(1)?.trim() ?? (e1.value?.trim() ?? ""),
               children: (e1.children
                   ?.map((e2) =>
-                  NestedConfigDropdown(value: e2.value?.trim() ?? ""))
+                      NestedConfigDropdown(value: e2.value?.trim() ?? ""))
                   .toList()));
         }).toList() ??
         [];

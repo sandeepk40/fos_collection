@@ -1,11 +1,15 @@
-
-import "performance_metric_type.dart";
+import "../../../../common/master_config.dart";
 
 class PerformanceMetricEntity {
-  final String? unit;
   final double value;
-  final PerformanceMetricType type;
+  final String type;
+  String? title;
+  DashboardItemFormat format;
 
-  PerformanceMetricEntity(
-      {this.unit = "%", required this.value, required this.type});
+  PerformanceMetricEntity({
+    required this.value,
+    required this.type,
+    required this.title,
+    this.format = DashboardItemFormat.none,
+  });
 }

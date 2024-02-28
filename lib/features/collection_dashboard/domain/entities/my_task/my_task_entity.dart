@@ -1,13 +1,18 @@
+import "../../../../common/master_config.dart";
 import "my_task_type.dart";
 
 class MyTaskEntity {
-  final MyTaskType type;
+  final String type;
+  final MyTaskType taskType;
+  String? title;
   final double value;
-  final String? unit;
+  DashboardItemFormat format;
 
   MyTaskEntity({
     required this.type,
+    required this.taskType,
     required this.value,
-    this.unit = "",
+    required this.title,
+    this.format = DashboardItemFormat.none,
   });
 }

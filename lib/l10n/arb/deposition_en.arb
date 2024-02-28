@@ -165,5 +165,7 @@
   "yesCancel":  "Yes, Cancel",
   "cancelPisConfirmationText":  "Are you sure you want to cancel pay-in slip(s)?",
   "addContactNumber": "Add Contact Number",
-  "addAddress": "Add Address"
+  "addAddress": "Add Address",
+  "cashOnline": "Cash Online",
+  "cashOffline": "Cash Offline"
 }

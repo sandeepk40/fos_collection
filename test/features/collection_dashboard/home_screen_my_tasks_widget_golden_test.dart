@@ -3,6 +3,7 @@ import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/collection_dashboard/domain/entities/my_task/my_task_entity.dart";
 import "package:fos_collection/features/collection_dashboard/domain/entities/my_task/my_task_type.dart";
 import "package:fos_collection/features/collection_dashboard/presentation/ui/widgets/mytasks/home_my_tasks_widget.dart";
+import "package:fos_collection/features/common/master_config.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 import "../common/testable_widget_wrapper.dart";
 
@@ -10,64 +11,95 @@ void main() {
   var builder;
   List<MyTaskEntity> myTasksList = [
     MyTaskEntity(
-      type: MyTaskType.casesToday,
+      taskType: MyTaskType.casesToday,
       value: 67.0,
+      title: "casesToday",
+      type: "casesToday",
     ),
     MyTaskEntity(
-      type: MyTaskType.cashTobeDepositied,
+      taskType: MyTaskType.cashTobeDepositied,
       value: 67.0,
+      title: "cashTobeDepositied",
+      type: "cashTobeDepositied",
+      format: DashboardItemFormat.amount,
     ),
     MyTaskEntity(
-      type: MyTaskType.ffContracts,
+      taskType: MyTaskType.ffContracts,
       value: 67.0,
+      title: "ffContracts",
+      type: "ffContracts",
     ),
     MyTaskEntity(
-      type: MyTaskType.is30Plus6MOBContracts,
+      taskType: MyTaskType.is30Plus6MOBContracts,
       value: 67.0,
+      title: "is30Plus6MOBContracts",
+      type: "is30Plus6MOBContracts",
     ),
     MyTaskEntity(
-      type: MyTaskType.lastPlusCurrentMonthUnpaid,
+      taskType: MyTaskType.lastPlusCurrentMonthUnpaid,
       value: 67.0,
+      title: "lastPlusCurrentMonthUnpaid",
+      type: "lastPlusCurrentMonthUnpaid",
     ),
     MyTaskEntity(
-      type: MyTaskType.ageing1FF,
+      taskType: MyTaskType.ageing1FF,
       value: 67.0,
+      title: "ageing1FF",
+      type: "ageing1FF",
     ),
     MyTaskEntity(
-      type: MyTaskType.ageing3FF,
+      taskType: MyTaskType.ageing3FF,
       value: 67.0,
+      title: "ageing3FF",
+      type: "ageing3FF",
     ),
     MyTaskEntity(
-      type: MyTaskType.stage3Contracts,
+      taskType: MyTaskType.stage3Contracts,
       value: 67.0,
+      title: "stage3Contracts",
+      type: "stage3Contracts",
     ),
     MyTaskEntity(
-      type: MyTaskType.is3PlusBrokenPTP,
+      taskType: MyTaskType.is3PlusBrokenPTP,
       value: 67.0,
+      title: "is3PlusBrokenPTP",
+      type: "is3PlusBrokenPTP",
     ),
     MyTaskEntity(
-      type: MyTaskType.ageing2FF,
+      taskType: MyTaskType.ageing2FF,
       value: 67.0,
+      title: "ageing2FF",
+      type: "ageing2FF",
     ),
     MyTaskEntity(
-      type: MyTaskType.unpaidCCcases,
+      taskType: MyTaskType.unpaidCCcases,
       value: 67.0,
+      title: "unpaidCCcases",
+      type: "unpaidCCcases",
     ),
     MyTaskEntity(
-      type: MyTaskType.ageing4to12FF,
+      taskType: MyTaskType.ageing4to12FF,
       value: 67.0,
+      title: "ageing4to12FF",
+      type: "ageing4to12FF",
     ),
     MyTaskEntity(
-      type: MyTaskType.fiAssigned,
+      taskType: MyTaskType.fiAssigned,
       value: 67.0,
+      title: "fiAssigned",
+      type: "fiAssigned",
     ),
     MyTaskEntity(
-      type: MyTaskType.repoStock,
+      taskType: MyTaskType.repoStock,
       value: 67.0,
+      title: "repoStock",
+      type: "repoStock",
     ),
     MyTaskEntity(
-      type: MyTaskType.undefined,
+      taskType: MyTaskType.undefined,
       value: 67.0,
+      title: "undefined",
+      type: "undefined",
     ),
   ];
 
@@ -85,7 +117,10 @@ void main() {
           Flexible(
               child: SizedBox(
             width: 400,
-            child: HomeMyTasksWidget(myTasksEntityList: myTasksList, onItemSelected: (MyTaskType ) {  }, ),
+            child: HomeMyTasksWidget(
+              myTasksEntityList: myTasksList,
+              onItemSelected: (MyTaskType) {},
+            ),
           )));
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: collectionMaterialWidgetWrapper());

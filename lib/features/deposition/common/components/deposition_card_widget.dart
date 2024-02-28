@@ -192,7 +192,7 @@ class DepositionCardWidget extends StatelessWidget {
   String? getTagLabel() {
     switch (tagType) {
       case TagType.paymentMode:
-        return receiptDataEntity?.paymentMode;
+        return receiptDataEntity?.paymentMode?.toUpperCase();
       case TagType.status:
         return receiptDataEntity?.status?.capitalizeWithLowercase();
       default:

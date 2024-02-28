@@ -8,6 +8,8 @@ enum FilterEnum {
   ageing2FF(kIsAgeing2FF),
   ageing3FF(kIsAgeing3FF),
   ageing412FF(kIsAgeing412FF),
+  unpaidCCcases(kUnpaidCCcases),
+  repoStock(kRepoStock),
   stage3contract(kIsStage3contract),
   lastCurrentMonthUnpaid(kIsLastCurrentMonthUnpaid);
 

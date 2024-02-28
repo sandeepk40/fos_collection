@@ -7,7 +7,9 @@ import "package:network/utils/connectivity_info.dart";
 import "package:realm/realm.dart";
 import "../../../core/constants/app_constants.dart";
 import "../../../core/constants/app_strings.dart";
+import "../../../core/extensions/enum_extensions.dart";
 import "../../../network/network_service.dart";
+import "../../common/master_config.dart";
 import "../../common/user/domain/entities/user_info_entity.dart";
 import "../domain/entities/collection_summary/collection_summary_activity_type.dart";
 import "../domain/entities/collection_summary/collection_summary_entity.dart";
@@ -17,7 +19,6 @@ import "../domain/entities/home_screen_entity.dart";
 import "../domain/entities/my_task/my_task_entity.dart";
 import "../domain/entities/my_task/my_task_type.dart";
 import "../domain/entities/performance/performance_metric_entity.dart";
-import "../domain/entities/performance/performance_metric_type.dart";
 import "../domain/mapper/mapper_home_screen_entity.dart";
 import "../domain/repository/dashboard_repository.dart";
 import "datasource/remote/landing_page_api.dart";
@@ -91,20 +92,20 @@ class DashboardRepositoryImpl extends DashboardRepository {
     List<LandingPageCollectionSummaryDB> myCollectionSummaryList = [];
 
     performanceList = homeScreenEntity.performanceMetricList.map((e) {
-      return LandingPageCommonMetricDB(
-        ObjectId(),
-        value: e.value,
-        type: e.type.name,
-        unit: e.unit,
-      );
+      return LandingPageCommonMetricDB(ObjectId(),
+          value: e.value,
+          type: e.type,
+          formatType: e.format.name,
+          title: e.title);
     }).toList();
 
     myTasksList = homeScreenEntity.myTasksList.map((e) {
       return LandingPageCommonMetricDB(
         ObjectId(),
         value: e.value,
-        type: e.type.name,
-        unit: e.unit,
+        type: e.type,
+        formatType: e.format.name,
+        title: e.title,
       );
     }).toList();
 
@@ -120,7 +121,7 @@ class DashboardRepositoryImpl extends DashboardRepository {
             ObjectId(),
             value: collectionSummaryMetricsList.value,
             type: collectionSummaryMetricsList.type.name,
-            unit: collectionSummaryMetricsList.unit,
+            formatType: collectionSummaryMetricsList.unit,
           );
         }).toList(),
         activityDetailsDBList:
@@ -153,20 +154,23 @@ class DashboardRepositoryImpl extends DashboardRepository {
     performanceMetricList = landingPageData.performanceMetricDBList.map((e) {
       return PerformanceMetricEntity(
         value: e.value ?? 0.0,
-        unit: e.unit,
-        type: PerformanceMetricType.values
-                .firstWhereOrNull((element) => element.name == e.type) ??
-            PerformanceMetricType.undefined,
+        format: enumFromString(DashboardItemFormat.values, e.formatType ?? "",
+            DashboardItemFormat.none),
+        type: e.type ?? "",
+        title: e.title ?? "",
       );
     }).toList();
 
     myTasksList = landingPageData.myTasksDBList.map((e) {
       return MyTaskEntity(
         value: e.value ?? 0.0,
-        unit: e.unit,
-        type: MyTaskType.values
+        format: enumFromString(DashboardItemFormat.values, e.formatType ?? "",
+            DashboardItemFormat.none),
+        taskType: MyTaskType.values
                 .firstWhereOrNull((element) => element.name == e.type) ??
             MyTaskType.undefined,
+        type: e.type ?? "",
+        title: e.title ?? "",
       );
     }).toList();
 
@@ -181,7 +185,7 @@ class DashboardRepositoryImpl extends DashboardRepository {
             .map((collectionSummaryMetricsDBList) {
           return CollectionSummaryMetricsEntity(
             value: collectionSummaryMetricsDBList.value ?? 0.0,
-            unit: collectionSummaryMetricsDBList.unit,
+            unit: collectionSummaryMetricsDBList.formatType,
             type: CollectionSummaryMetricsType.values.firstWhereOrNull(
                     (element) =>
                         element.name == collectionSummaryMetricsDBList.type) ??

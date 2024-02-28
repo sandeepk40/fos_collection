@@ -19,6 +19,7 @@ class DepositionEntityMapper {
       reasonType: pisDetailsData?.reasonType,
       branchName: pisDetailsData?.branchName,
       branchCode: pisDetailsData?.branchCode,
+      isCashCollectedOffline: pisDetailsData?.isCashCollectedOffline,
       receiptDataEntity: pisDetailsData?.receiptDetails
           ?.map((e) => ReceiptDataEntity(
               accountType: e.accountType,

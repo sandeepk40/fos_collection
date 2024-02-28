@@ -30,6 +30,7 @@ class BankBranchDepositionEntity with EquatableMixin {
     this.isRectify,
     this.cancelPisNumbers,
     this.executiveBranchCode,
+    this.isCashCollectedOffline,
   });
 
   final String payInSlipNo;
@@ -51,28 +52,31 @@ class BankBranchDepositionEntity with EquatableMixin {
   bool? isRectify;
   List<String>? cancelPisNumbers;
   String? executiveBranchCode;
+  bool? isCashCollectedOffline;
 
-  BankBranchDepositionEntity copyWith(
-      {String? payInSlipNo,
-      double? payInSlipAmount,
-      int? totalNoOfReceipts,
-      String? paymentMode,
-      String? bankBranch,
-      String? bankBranchCode,
-      PlaceOfDepositType? placeOfDepositType,
-      List<MMFSLBranchDetailEntity>? listMMFSLBranchDetailEntity,
-      List<String>? listBankBranchAndCode,
-      XFile? selectedAcknowledgmentSlipImage,
-      List<ReceiptDataEntity>? receiptDetails,
-      List<MappedBankDetailEntity>? listBankDetails,
-      List<BankBranchAckPisEntity>? listBankBranchAckPisEntity,
-      String? latitude,
-      String? longitude,
-      String? reason,
-      String? reasonType,
-      bool? isRectify,
-      List<String>? cancelPisNumbers,
-      String? executiveBranchCode}) {
+  BankBranchDepositionEntity copyWith({
+    String? payInSlipNo,
+    double? payInSlipAmount,
+    int? totalNoOfReceipts,
+    String? paymentMode,
+    String? bankBranch,
+    String? bankBranchCode,
+    PlaceOfDepositType? placeOfDepositType,
+    List<MMFSLBranchDetailEntity>? listMMFSLBranchDetailEntity,
+    List<String>? listBankBranchAndCode,
+    XFile? selectedAcknowledgmentSlipImage,
+    List<ReceiptDataEntity>? receiptDetails,
+    List<MappedBankDetailEntity>? listBankDetails,
+    List<BankBranchAckPisEntity>? listBankBranchAckPisEntity,
+    String? latitude,
+    String? longitude,
+    String? reason,
+    String? reasonType,
+    bool? isRectify,
+    List<String>? cancelPisNumbers,
+    String? executiveBranchCode,
+    bool? isCashCollectedOffline,
+  }) {
     return BankBranchDepositionEntity(
       payInSlipNo: payInSlipNo ?? this.payInSlipNo,
       payInSlipAmount: payInSlipAmount ?? this.payInSlipAmount,
@@ -96,6 +100,8 @@ class BankBranchDepositionEntity with EquatableMixin {
       isRectify: isRectify ?? this.isRectify,
       cancelPisNumbers: cancelPisNumbers ?? this.cancelPisNumbers,
       executiveBranchCode: executiveBranchCode ?? this.executiveBranchCode,
+      isCashCollectedOffline:
+          isCashCollectedOffline ?? this.isCashCollectedOffline,
     );
   }
 
@@ -159,7 +165,9 @@ class BankBranchDepositionEntity with EquatableMixin {
   }
 
   List<String> getPlaceOfDepositList() {
-    if (paymentMode == kCheque.toUpperCase() || paymentMode == kDD) {
+    if (paymentMode == kCheque.toUpperCase() ||
+        paymentMode == kDD ||
+        (isCashCollectedOffline ?? false)) {
       return [kMMFSLBranch];
     } else {
       return [kBank, kMMFSLBranch];
@@ -177,7 +185,9 @@ class BankBranchDepositionEntity with EquatableMixin {
   }
 
   bool isEnablePlaceOfDeposit() {
-    return (paymentMode == kCheque.toUpperCase() || paymentMode == kDD)
+    return (paymentMode == kCheque.toUpperCase() ||
+            paymentMode == kDD ||
+            (isCashCollectedOffline ?? false))
         ? false
         : true;
   }

@@ -253,6 +253,10 @@ class SelectBankAccountView extends StatelessWidget {
                   .read<SelectBankAccountBloc>()
                   .add(ClearDropDownValuesEvent());
             },
+            onChangeAccountNumber: (String accountNumber) {
+              buildContext.read<SelectBankAccountBloc>().add(
+                  ValidateAccountNumberEvent(accountNumber: accountNumber));
+            },
           ),
         );
       },

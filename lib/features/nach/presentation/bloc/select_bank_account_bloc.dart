@@ -21,6 +21,7 @@ class SelectBankAccountBloc
     on<OnChangeSelectBankAccountEvent>(_getSelectedAccount);
     on<SelectTypeOfCustomerEvent>(_getAccountHolderName);
     on<ClearDropDownValuesEvent>(_clearDropDownValues);
+    on<ValidateAccountNumberEvent>(_validateAccountNumber);
   }
 
   void handleFailure(Emitter<SelectBankAccountState> emit, Fail failure) {
@@ -69,6 +70,22 @@ class SelectBankAccountBloc
           status: SelectBankAccountStatus.success));
     } else if (result is Fail) {
       handleFailure(emit, result as Fail);
+    }
+  }
+
+  Future<void> _validateAccountNumber(ValidateAccountNumberEvent event,
+      Emitter<SelectBankAccountState> emit) async {
+    if (state.selectBankAccountListEntity?.accountList
+            .any((e) => e.accountNumber == event.accountNumber) ??
+        false) {
+      emit(state.copyWith(
+          accountNumberErrMessage: "Account already exist",
+          status: SelectBankAccountStatus.bottomSheetStatus));
+    }
+    else if (event.accountNumber.length<16) {
+      emit(state.copyWith(
+          accountNumberErrMessage: "Invalid account number",
+          status: SelectBankAccountStatus.bottomSheetStatus));
     }
   }
 

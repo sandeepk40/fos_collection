@@ -18,10 +18,16 @@ class SelectBankAccountState extends Equatable {
   final String accountName;
   final String customerType;
   final SelectBankAccountListEntity? selectBankAccountListEntity;
+  final String accountNumberErrMessage;
+  final String confirmAccountNumberErrMessage;
+  final String ifscCodeErrMessage;
 
   const SelectBankAccountState(
       {this.status = SelectBankAccountStatus.none,
       this.errorMessage = "",
+      this.accountNumberErrMessage = "",
+      this.confirmAccountNumberErrMessage = "",
+      this.ifscCodeErrMessage = "",
       this.selectedAccount = "",
       this.accountName = "",
       this.customerType = "",
@@ -29,6 +35,9 @@ class SelectBankAccountState extends Equatable {
 
   SelectBankAccountState copyWith({
     String? errorMessage,
+    String? accountNumberErrMessage,
+    String? confirmAccountNumberErrMessage,
+    String? ifscCodeErrMessage,
     SelectBankAccountStatus? status,
     String? selectedAccount,
     String? accountName,
@@ -37,6 +46,11 @@ class SelectBankAccountState extends Equatable {
   }) {
     return SelectBankAccountState(
         errorMessage: errorMessage ?? this.errorMessage,
+        accountNumberErrMessage:
+            accountNumberErrMessage ?? this.accountNumberErrMessage,
+        confirmAccountNumberErrMessage: confirmAccountNumberErrMessage ??
+            this.confirmAccountNumberErrMessage,
+        ifscCodeErrMessage: ifscCodeErrMessage ?? this.ifscCodeErrMessage,
         status: status ?? this.status,
         selectedAccount: selectedAccount ?? this.selectedAccount,
         accountName: accountName ?? this.accountName,
@@ -48,6 +62,10 @@ class SelectBankAccountState extends Equatable {
   @override
   List<Object?> get props => <Object?>[
         status,
+        errorMessage,
+        accountNumberErrMessage,
+        confirmAccountNumberErrMessage,
+        ifscCodeErrMessage,
         errorMessage,
         selectedAccount,
         accountName,

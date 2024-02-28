@@ -28,3 +28,8 @@ class SelectTypeOfCustomerEvent extends SelectBankAccountEvent {
 class ClearDropDownValuesEvent extends SelectBankAccountEvent {
   const ClearDropDownValuesEvent();
 }
+
+class ValidateAccountNumberEvent extends SelectBankAccountEvent {
+  final String accountNumber;
+  const ValidateAccountNumberEvent({required this.accountNumber});
+}

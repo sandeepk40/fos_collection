@@ -20,11 +20,13 @@ import "../../bloc/select_bank_account_state.dart";
 class AddContactBottomSheet extends StatefulWidget {
   final Map<String, String>? borrowerCoBorrowersMap;
   final Function(String accountType) selectAccountType;
+  final Function(String accountNumber) onChangeAccountNumber;
   final Function clearDropDownValues;
   AddContactBottomSheet(
       {super.key,
       this.borrowerCoBorrowersMap,
       required this.selectAccountType,
+      required this.onChangeAccountNumber,
       required this.clearDropDownValues});
 
   @override
@@ -164,19 +166,23 @@ class _AddContactBottomSheetState extends State<AddContactBottomSheet> {
                             padding: EdgeInsets.only(top: Constants.kSize6),
                             key: ValueKey("k_ifsc_code"),
                             hintText: "",
+                            isError: state.accountNumberErrMessage.isNotEmpty,
+                            helperText: state.accountNumberErrMessage,
                             maxLines: 1,
                             labelText: context
                                 .allocatedAccountLocalization.accountNumber,
                             textEditingController: accountNumberController,
                             isMandatory: true,
-                            obscureText: true,
+                            obscureText: false,
                             obscuringCharacter: "X",
                             maxChars: 16,
                             keyBoardType: TextInputType.number,
                             inputFormatters: [
                               FilteringTextInputFormatter.digitsOnly
                             ],
-                            onChanged: (value) {},
+                            onChanged:(value){
+                              widget.onChangeAccountNumber(value);
+                            } ,
                           ),
                         ),
                         Padding(

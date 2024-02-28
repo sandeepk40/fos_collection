@@ -69,6 +69,7 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
 
   FutureOr<void> _activitiesCalendarApi(ActivitiesCalendarApiEvent event,
       Emitter<MyCalendarDataState> emit) async {
+    bool isConnected = await connectivityInfo.isConnected();
     emit(state.copyWith(
       myCalendarScreenStatus: MyCalendarScreenStatus.loading,
       calendarNudgeType: CalendarNudgeType.none,
@@ -76,6 +77,8 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
       toggleCalendarFormat: event.toggleCalendarFormat,
       rangeStartDate: event.startDate,
       rangeEndDate: event.endDate,
+      isConnected: isConnected,
+      selectedDate: DateTime.now(),
     ));
     final Result<List<ActivitiesCalendarEntity>> result =
         await _myCalendarRepository.fetchCalendarActivities(
@@ -127,8 +130,10 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
 
   FutureOr<void> _allocatedAccountsApi(AllocatedAccountsApiEvent event,
       Emitter<MyCalendarDataState> emit) async {
+    bool isConnected = await connectivityInfo.isConnected();
     emit(state.copyWith(
         calendarNudgeType: CalendarNudgeType.none,
+        isConnected: isConnected,
         myCalendarScreenStatus: MyCalendarScreenStatus.loading,
         currentCalendarFormat: event.currentCalendarFormat,
         toggleCalendarFormat: event.toggleCalendarFormat,

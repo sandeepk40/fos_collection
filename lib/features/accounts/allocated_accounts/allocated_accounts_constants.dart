@@ -20,6 +20,7 @@ class AllocatedAccountsConstants {
   static const String kMenuIconLabel = "menuIcon";
   static const String kSearchRegXText = "[0-9a-zA-Z]";
   static const String kAlphaNumericRegXText = "[0-9a-zA-Z ]";
+  static const String kAlphaRegXText = r"^[a-zA-Z]+$";
   static const String kSearchWidgetSearchIconKey = "search_widget_search_icon";
   static const String kSearchWidgetXIconKey = "search_widget_x_icon";
   static const double kSize50 = 50;

@@ -13,6 +13,7 @@ enum RecordPtpFieldSelect {
   haveYouSeen,
   vehicleWith,
   vehicleImages,
+  vehicleInsuranceImages,
   insuranceClaimFormImages,
   deathCertificateImages,
   firImages,
@@ -52,7 +53,6 @@ enum UploadMediaType {
   insuranceClaimImage,
   proofOfImage,
   firImage,
-  deathCertificateImage
+  deathCertificateImage,
+  vehicleInsuranceImages,
 }
-
-

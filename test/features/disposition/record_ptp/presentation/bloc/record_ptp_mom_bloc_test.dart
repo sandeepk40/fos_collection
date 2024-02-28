@@ -1764,6 +1764,38 @@ void main() {
         "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as supervisorVisit "
         "with RecordPtpWhichForm as canNotPayVisit"
+        "with SubDisposition is InsuranceClaimRejected", () async {
+      recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
+      var selectDispositionEntity = DispositionDataOfflineModelEntity(
+          kCanNotPay, "", subDispositionDataEntity);
+      SubDispositionDataOfflineModelEntity subDispositionEntity =
+          SubDispositionDataOfflineModelEntity(
+              kInsuranceClaimRejected, "", "", 0, false, false, false);
+      recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
+          selectDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
+          subDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
+          personContactedEntity;
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.supervisorVisit,
+        isSupervisorVisit: isRequestForSupervisorVisit,
+      ));
+      final expectedStates = [
+        RecordPtpDataState(
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
+      ];
+      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
+        "with selectField as supervisorVisit "
+        "with RecordPtpWhichForm as canNotPayVisit"
         "with SubDisposition is VehicleTheftStolen", () async {
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
@@ -1771,6 +1803,38 @@ void main() {
       SubDispositionDataOfflineModelEntity subDispositionEntity =
           SubDispositionDataOfflineModelEntity(
               kCanNotPayVehicleTheftStolen, "", "", 0, false, false, false);
+      recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
+          selectDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
+          subDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
+          personContactedEntity;
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.supervisorVisit,
+        isSupervisorVisit: isRequestForSupervisorVisit,
+      ));
+      final expectedStates = [
+        RecordPtpDataState(
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
+      ];
+      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
+        "with selectField as supervisorVisit "
+        "with RecordPtpWhichForm as canNotPayVisit"
+        "with SubDisposition is VehicleAccident", () async {
+      recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
+      var selectDispositionEntity = DispositionDataOfflineModelEntity(
+          kCanNotPay, "", subDispositionDataEntity);
+      SubDispositionDataOfflineModelEntity subDispositionEntity =
+          SubDispositionDataOfflineModelEntity(
+              kVehicleAccident, "", "", 0, false, false, false);
       recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
           selectDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
@@ -1860,6 +1924,38 @@ void main() {
         "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as supervisorVisit "
         "with RecordPtpWhichForm as willNotPayVisit"
+        "with SubDisposition is InsuranceClaimRejected", () async {
+      recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
+      var selectDispositionEntity = DispositionDataOfflineModelEntity(
+          kWillNotPay, "", subDispositionDataEntity);
+      SubDispositionDataOfflineModelEntity subDispositionEntity =
+          SubDispositionDataOfflineModelEntity(
+              kInsuranceClaimRejected, "", "", 0, false, false, false);
+      recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
+          selectDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
+          subDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
+          personContactedEntity;
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.supervisorVisit,
+        isSupervisorVisit: isRequestForSupervisorVisit,
+      ));
+      final expectedStates = [
+        RecordPtpDataState(
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
+      ];
+      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
+        "with selectField as supervisorVisit "
+        "with RecordPtpWhichForm as willNotPayVisit"
         "with SubDisposition is VehicleTheftStolen", () async {
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
@@ -1867,6 +1963,38 @@ void main() {
       SubDispositionDataOfflineModelEntity subDispositionEntity =
           SubDispositionDataOfflineModelEntity(
               kWillNotPayVehicleTheftStolen, "", "", 0, false, false, false);
+      recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
+          selectDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
+          subDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
+          personContactedEntity;
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.supervisorVisit,
+        isSupervisorVisit: isRequestForSupervisorVisit,
+      ));
+      final expectedStates = [
+        RecordPtpDataState(
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
+      ];
+      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
+        "with selectField as supervisorVisit "
+        "with RecordPtpWhichForm as willNotPayVisit"
+        "with SubDisposition is VehicleAccident", () async {
+      recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
+      var selectDispositionEntity = DispositionDataOfflineModelEntity(
+          kWillNotPay, "", subDispositionDataEntity);
+      SubDispositionDataOfflineModelEntity subDispositionEntity =
+          SubDispositionDataOfflineModelEntity(
+              kVehicleAccident, "", "", 0, false, false, false);
       recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
           selectDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =

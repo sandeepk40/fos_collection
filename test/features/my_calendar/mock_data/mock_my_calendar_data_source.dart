@@ -95,6 +95,7 @@ class MockAllocatedAccountApiNoData extends Mock
     bool? isAgeing3FF,
     bool? isAgeing412FF,
     bool? isLastCurrentMonthUnpaid,
+    String? repoStock,
   }) async {
     return allocatedAccountSuccessNoData;
   }
@@ -123,8 +124,16 @@ class MockAllocatedAccountApi extends Mock implements AllocatedAccountApi {
     bool? isAgeing3FF,
     bool? isAgeing412FF,
     bool? isLastCurrentMonthUnpaid,
+    String? repoStock,
   }) async {
     return allocatedAccountSuccessRes;
+  }
+}
+
+class MockNetWorkConnectivity extends Mock implements NetworkConnectivityInfo {
+  @override
+  Future<bool> isConnected() async {
+    return true;
   }
 }
 
@@ -174,7 +183,9 @@ class MockAllocatedAccountFailure extends Mock implements AllocatedAccountApi {
       bool? isAgeing2FF,
       bool? isAgeing3FF,
       bool? isAgeing412FF,
-      bool? isLastCurrentMonthUnpaid}) async {
+      bool? isLastCurrentMonthUnpaid,
+        String? repoStock,
+      }) async {
     return allocatedAccountFailureRes;
   }
 }

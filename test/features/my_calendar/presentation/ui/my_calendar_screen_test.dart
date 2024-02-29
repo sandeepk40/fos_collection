@@ -46,6 +46,58 @@ void main() {
     checkNetwork();
   });
 
+  testWidgets("My Calendar Screen Intial Setup Heat Intensity Calendar",
+      (WidgetTester tester) async {
+    final MockAllocatedAccountApi mockAllocatedAccountSuccessApi =
+        MockAllocatedAccountApi();
+    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
+        MockAllocatedAccountsDbSource();
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
+    final AllocatedAccountsRepository accountsRepositoryImpl =
+        AllocatedAccountsRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoConnected(),
+            allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            dbSource: mockAllocatedAccountSyncDBSource,
+            accountListingDbDataSource: mockAllocatedAccountsDbSource);
+
+    final WeekViewCalendarRepository weekViewCalendarRepository =
+        WeekViewCalendarRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoConnected(),
+            weekViewCalendarApi: MockWeekViewCalendarApi());
+
+    final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
+        connectivityInfo: MockNetworkConnectivityInfoConnected(),
+        weekViewCalendarRepository: weekViewCalendarRepository,
+        accountListingRepo: accountsRepositoryImpl);
+
+    CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
+        onlineCallRepo: MockOnlineCallRepository(),
+        callStatusRepository: MockCallStatusRepository(),
+        connectivityInfo: MockNetworkConnectivityInfoConnected());
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+        childWidget: MultiBlocProvider(
+      providers: [
+        BlocProvider(
+            create: (context) =>
+                myCalendarBloc..add(IntialHeatIntensityApiEvent())),
+        BlocProvider(create: (context) => cloudTelephonyBloc),
+      ],
+      child: CalendarView(
+        calendarScreenActions: MockMyCalendarActions(),
+      ),
+    ));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    expect(find.byKey(MyCalendarWidgetKeys.scaffold), findsOneWidget);
+    expect(find.byKey(MyCalendarWidgetKeys.calendarView), findsOneWidget);
+    expect(
+        find.byKey(MyCalendarWidgetKeys.calendarListingView), findsOneWidget);
+  });
+
   testWidgets("My Calendar Screen Current Date With Day View",
       (WidgetTester tester) async {
     final MockAllocatedAccountApi mockAllocatedAccountSuccessApi =
@@ -64,7 +116,7 @@ void main() {
     final WeekViewCalendarRepository weekViewCalendarRepository =
         WeekViewCalendarRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfoConnected(),
-            weekViewCalendarApi: MockMyCalendarApi());
+            weekViewCalendarApi: MockWeekViewCalendarApi());
 
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
@@ -114,7 +166,7 @@ void main() {
     final WeekViewCalendarRepository weekViewCalendarRepository =
         WeekViewCalendarRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfoConnected(),
-            weekViewCalendarApi: MockMyCalendarApi());
+            weekViewCalendarApi: MockWeekViewCalendarApi());
 
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
@@ -177,7 +229,7 @@ void main() {
     final WeekViewCalendarRepository weekViewCalendarRepository =
         WeekViewCalendarRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfoConnected(),
-            weekViewCalendarApi: MockMyCalendarApi());
+            weekViewCalendarApi: MockWeekViewCalendarApi());
 
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
@@ -239,7 +291,7 @@ void main() {
     final WeekViewCalendarRepository weekViewCalendarRepository =
         WeekViewCalendarRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfoConnected(),
-            weekViewCalendarApi: MockMyCalendarApi());
+            weekViewCalendarApi: MockWeekViewCalendarApi());
 
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
@@ -301,7 +353,7 @@ void main() {
     final WeekViewCalendarRepository myCalendarRepository =
         WeekViewCalendarRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfoConnected(),
-            weekViewCalendarApi: MockMyCalendarApi());
+            weekViewCalendarApi: MockWeekViewCalendarApi());
 
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
@@ -401,6 +453,9 @@ void main() {
     myCalendarBloc.add(ChangeCalendarFormat(
         currentCalendarFormat: CalendarFormat.week,
         toggleCalendarFormat: CalendarFormat.month,
+        date: DateTime.now(),
+        startDate: DateTime.now(),
+        endDate: DateTime.now(),
         isToggleCalendar: true));
 
     await tester.pumpWidget(widget);

@@ -55,6 +55,45 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
     on<AllocatedAccountsApiEvent>(_allocatedAccountsApi);
     on<ActivitiesCalendarApiEvent>(_activitiesCalendarApi);
     on<ChangedCalendarMonthEvent>(_changedCalendarMonth);
+    on<IntialHeatIntensityApiEvent>(_intialHeatIntensityApiEvent);
+  }
+
+  FutureOr<void> _intialHeatIntensityApiEvent(IntialHeatIntensityApiEvent event,
+      Emitter<MyCalendarDataState> emit) async {
+    bool isConnected = await connectivityInfo.isConnected();
+    emit(state.copyWith(
+      calendarNudgeType: CalendarNudgeType.none,
+      isConnected: isConnected,
+      myCalendarScreenStatus: MyCalendarScreenStatus.loading,
+    ));
+    final Result<List<WeekViewCalendarEntity>> result =
+        await _weekViewCalendarRepository.fetchCalendarWeekView(
+            DateTimeHelper.changeDateFormatCalendarDate(DateTime.now()),
+            DateTimeHelper.changeDateFormatCalendarDate(
+                DateTimeHelper.getLastDayCalendar()));
+    if (result is Success<List<WeekViewCalendarEntity>>) {
+      if (result.data.isNotEmpty) {
+        List<DateTime> highIntensityDates = [];
+        List<DateTime> lowIntensityDates = [];
+        for (int i = 0; i < result.data.length; i++) {
+          WeekViewCalendarEntity weekViewCalendarEntity = result.data[i];
+          if (weekViewCalendarEntity.total >= kMaximumThresHold) {
+            highIntensityDates.add(DateTimeHelper.getCalendarDateFromString(
+                weekViewCalendarEntity.date));
+          } else if (weekViewCalendarEntity.total <= kMinimumThresHold) {
+            lowIntensityDates.add(DateTimeHelper.getCalendarDateFromString(
+                weekViewCalendarEntity.date));
+          }
+        }
+        emit(state.copyWith(
+          highIntensityDates: highIntensityDates,
+          lowIntensityDates: lowIntensityDates,
+          myCalendarScreenStatus: MyCalendarScreenStatus.updateHeatIntensity,
+        ));
+      }
+    }
+    _allocatedAccountsApi(
+        AllocatedAccountsApiEvent(date: DateTime.now()), emit);
   }
 
   FutureOr<void> _changedCalendarMonth(ChangedCalendarMonthEvent event,
@@ -70,7 +109,6 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
 
   FutureOr<void> _activitiesCalendarApi(ActivitiesCalendarApiEvent event,
       Emitter<MyCalendarDataState> emit) async {
-    bool isConnected = await connectivityInfo.isConnected();
     emit(state.copyWith(
       myCalendarScreenStatus: MyCalendarScreenStatus.loading,
       calendarNudgeType: CalendarNudgeType.none,
@@ -78,7 +116,6 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
       toggleCalendarFormat: event.toggleCalendarFormat,
       rangeStartDate: event.startDate,
       rangeEndDate: event.endDate,
-      isConnected: isConnected,
       selectedDate: DateTime.now(),
     ));
     final Result<List<WeekViewCalendarEntity>> result =
@@ -131,10 +168,8 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
 
   FutureOr<void> _allocatedAccountsApi(AllocatedAccountsApiEvent event,
       Emitter<MyCalendarDataState> emit) async {
-    bool isConnected = await connectivityInfo.isConnected();
     emit(state.copyWith(
         calendarNudgeType: CalendarNudgeType.none,
-        isConnected: isConnected,
         myCalendarScreenStatus: MyCalendarScreenStatus.loading,
         currentCalendarFormat: event.currentCalendarFormat,
         toggleCalendarFormat: event.toggleCalendarFormat,

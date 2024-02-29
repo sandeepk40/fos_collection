@@ -3,22 +3,23 @@ import "package:flutter/material.dart";
 
 class CalendarEventMarkerWidget extends StatelessWidget {
   Color markerColor;
+  DateTime eventDate;
 
-  CalendarEventMarkerWidget({Key? key, required this.markerColor})
+  CalendarEventMarkerWidget(
+      {Key? key, required this.markerColor, required this.eventDate})
       : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Container(
+      width: Constants.kSize40,
+      height: Constants.kSize40,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: markerColor,
+      ),
       child: Center(
-        child: Container(
-          width: Constants.kSize40,
-          height: Constants.kSize40,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: markerColor.withOpacity(0.3),
-          ),
-        ), // Assuming one event per date
+        child: Text(eventDate.day.toString()),
       ),
     );
     ;

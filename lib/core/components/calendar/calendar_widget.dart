@@ -16,11 +16,12 @@ class CalendarWidget extends StatefulWidget {
   Function(DateTime?)? onSingleDaySelection;
   Function(DateTime?)? onMonthChanged;
   Color? highRiskMarkerColor;
-  Color? mediumRiskMarkerColor;
   Color? lowRiskMarkerColor;
   DateTime? selectedDate;
   DateTime? rangeStartDate;
   DateTime? rangeEndDate;
+  List<DateTime>? highIntensityDates;
+  List<DateTime>? lowIntensityDates;
   bool? isOffline;
 
   CalendarWidget(
@@ -32,11 +33,12 @@ class CalendarWidget extends StatefulWidget {
       this.onRangeSelection,
       this.onMonthChanged,
       this.onSingleDaySelection,
-      this.mediumRiskMarkerColor,
       this.selectedDate,
       this.rangeStartDate,
       this.isOffline,
       this.rangeEndDate,
+      this.highIntensityDates,
+      this.lowIntensityDates,
       this.lowRiskMarkerColor})
       : super(key: key);
 
@@ -153,41 +155,55 @@ class _CalendarWidgetState extends State<CalendarWidget> {
   }
 
   CalendarEventType checkEventType(DateTime targetDate) {
-    if (checkEventHighRisk(targetDate) == true) {
-      return CalendarEventType.highRisk;
-    }
-    if (checkEventMediumRisk(targetDate) == true) {
-      return CalendarEventType.mediumRisk;
-    } else if (checkEventLowRisk(targetDate) == true) {
-      return CalendarEventType.lowRisk;
+    if (widget.selectedCalendarFormat == CalendarFormat.week) {
+      if (_selectedDay != null &&
+          targetDate ==
+              DateTime(
+                  _selectedDay!.year, _selectedDay!.month, _selectedDay!.day)) {
+        return CalendarEventType.noIntensity;
+      }
     } else {
-      return CalendarEventType.noRisk;
+      if (_rangeStart != null &&
+          targetDate ==
+              DateTime(
+                  _rangeStart!.year, _rangeStart!.month, _rangeStart!.day)) {
+        return CalendarEventType.noIntensity;
+      }
+
+      if (_rangeEnd != null &&
+          targetDate ==
+              DateTime(_rangeEnd!.year, _rangeEnd!.month, _rangeEnd!.day)) {
+        return CalendarEventType.noIntensity;
+      }
+
+      if (_rangeStart != null &&
+          _rangeEnd != null &&
+          targetDate.isAfter(DateTime(
+              _rangeStart!.year, _rangeStart!.month, _rangeStart!.day)) &&
+          targetDate.isBefore(
+              DateTime(_rangeEnd!.year, _rangeEnd!.month, _rangeEnd!.day))) {
+        return CalendarEventType.noIntensity;
+      }
+    }
+    if (checkEventHighRisk(targetDate) == true) {
+      return CalendarEventType.highIntensity;
+    } else if (checkEventLowRisk(targetDate) == true) {
+      return CalendarEventType.lowIntensity;
+    } else {
+      return CalendarEventType.noIntensity;
     }
   }
 
-  //TODO: COL-18 we need this fucntion
   bool? checkEventHighRisk(DateTime targetDate) {
-    // return widget.listHighRiskEvents != null
-    //     ? widget.listHighRiskEvents?.any((item) => item.dateTime == targetDate)
-    //     : false;
-    return false;
+    return widget.highIntensityDates != null
+        ? widget.highIntensityDates?.any((item) => item == targetDate)
+        : false;
   }
 
-  //TODO: COL-18 we need this fucntion
-  bool? checkEventMediumRisk(DateTime targetDate) {
-    // return widget.listMediumRiskEvents != null
-    //     ? widget.listMediumRiskEvents
-    //     ?.any((item) => item.dateTime == targetDate)
-    //     : false;
-    return false;
-  }
-
-  //TODO: COL-18 we need this fucntion
   bool? checkEventLowRisk(DateTime targetDate) {
-    // return widget.listLowRiskEvents != null
-    //     ? widget.listLowRiskEvents?.any((item) => item.dateTime == targetDate)
-    //     : false;
-    return false;
+    return widget.lowIntensityDates != null
+        ? widget.lowIntensityDates?.any((item) => item == targetDate)
+        : false;
   }
 
   bool isSameMonth(DateTime previousMonthDate, DateTime nextMonthDate) {
@@ -207,7 +223,7 @@ class _CalendarWidgetState extends State<CalendarWidget> {
       _selectedDay = widget.selectedCalendarFormat == CalendarFormat.week
           ? widget.selectedDate
           : null;
-      _focusedDay = DateTime.now();
+      _focusedDay = widget.selectedDate ?? DateTime.now();
       _previousMonth = DateTime.now();
       currentSelectedCalendarFormat = widget.selectedCalendarFormat;
     }
@@ -293,23 +309,25 @@ class _CalendarWidgetState extends State<CalendarWidget> {
               }
             },
             markerBuilder: (context, date, _) {
-              switch (checkEventType(date)) {
-                case CalendarEventType.highRisk:
-                  // return _buildEventMarker(widget.highRiskMarkerColor);
+              switch (
+                  checkEventType(DateTime(date.year, date.month, date.day))) {
+                case CalendarEventType.highIntensity:
                   return CalendarEventMarkerWidget(
-                      markerColor: context.getColor(AppColor.primary_white));
-                case CalendarEventType.mediumRisk:
+                      eventDate: date,
+                      markerColor: widget.highRiskMarkerColor ??
+                          context.getColor(AppColor.primary_red_background3));
+                case CalendarEventType.lowIntensity:
                   return CalendarEventMarkerWidget(
-                      markerColor: context.getColor(AppColor.primary_white));
-                case CalendarEventType.lowRisk:
-                  return CalendarEventMarkerWidget(
-                      markerColor: context.getColor(AppColor.primary_white));
-                case CalendarEventType.noRisk:
+                      eventDate: date,
+                      markerColor: widget.lowRiskMarkerColor ??
+                          context.getColor(AppColor.secondary_orange_light));
+                case CalendarEventType.noIntensity:
                   return SizedBox();
               }
             },
           ),
           calendarStyle: CalendarStyle(
+              canMarkersOverflow: false,
               outsideTextStyle: AppFonts.georamaRegular12.copyWith(
                   fontSize: Constants.kSize14,
                   color: context.getColor(AppColor.primary_dark_grey)),

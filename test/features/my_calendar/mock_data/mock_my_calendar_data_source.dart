@@ -56,7 +56,7 @@ WeekViewCalendarRespModel activitiesNotFoundRespModel =
     WeekViewCalendarRespModel.fromJson(calendarNoActivitiesSuccess);
 
 WeekViewCalendarRespModel activitiesFailureRes =
-    WeekViewCalendarRespModel.fromJson(calendarNoActivitiesSuccess);
+    WeekViewCalendarRespModel.fromJson(calendarActivitiesFailure);
 
 AllocatedAccountRespModel allocatedAccountSuccessRes =
     AllocatedAccountRespModel.fromJson(allocatedAccountsSuccess);
@@ -130,7 +130,6 @@ class MockAllocatedAccountApi extends Mock implements AllocatedAccountApi {
   }
 }
 
-class MockMyCalendarApiNoData extends Mock implements WeekViewCalendarApi {
 class MockNetWorkConnectivity extends Mock implements NetworkConnectivityInfo {
   @override
   Future<bool> isConnected() async {
@@ -138,9 +137,9 @@ class MockNetWorkConnectivity extends Mock implements NetworkConnectivityInfo {
   }
 }
 
-class MockMyCalendarApiNoData extends Mock implements MyCalendarApi {
+class MockMyCalendarApiNoData extends Mock implements WeekViewCalendarApi {
   @override
-  Future<WeekViewCalendarRespModel> fetchCalendarActivities(
+  Future<WeekViewCalendarRespModel> fetchCalendarWeekView(
       String? startDate, String? endDate) async {
     return activitiesNotFoundRespModel;
   }
@@ -148,15 +147,15 @@ class MockMyCalendarApiNoData extends Mock implements MyCalendarApi {
 
 class MockMyCalendarApiFailure extends Mock implements WeekViewCalendarApi {
   @override
-  Future<WeekViewCalendarRespModel> fetchCalendarActivities(
+  Future<WeekViewCalendarRespModel> fetchCalendarWeekView(
       String? startDate, String? endDate) async {
     return calendarActivitiesFailure;
   }
 }
 
-class MockMyCalendarApi extends Mock implements WeekViewCalendarApi {
+class MockWeekViewCalendarApi extends Mock implements WeekViewCalendarApi {
   @override
-  Future<WeekViewCalendarRespModel> fetchCalendarActivities(
+  Future<WeekViewCalendarRespModel> fetchCalendarWeekView(
       String? startDate, String? endDate) async {
     return activitiesCalendarRespModel;
   }

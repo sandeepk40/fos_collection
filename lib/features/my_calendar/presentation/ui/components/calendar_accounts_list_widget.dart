@@ -307,7 +307,9 @@ class _CalendarAccountsListWidgetState extends State<CalendarAccountsListWidget>
                       ],
                     ],
                     if (widget.state.myCalendarScreenStatus ==
-                        MyCalendarScreenStatus.changedCalendarMonth) ...[
+                            MyCalendarScreenStatus.changedCalendarMonth ||
+                        widget.state.myCalendarScreenStatus ==
+                            MyCalendarScreenStatus.updateHeatIntensity) ...[
                       Expanded(
                         child: Container(),
                       )

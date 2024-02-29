@@ -181,7 +181,7 @@ class _RecordPtpApi implements RecordPtpApi {
   Future<ConsumedLimitResponseModel> getConsumedLimit({
     required String clusterId,
     required String receiptDate,
-    int? amount,
+    String? amount,
   }) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{

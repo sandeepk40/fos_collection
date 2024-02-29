@@ -35,13 +35,13 @@ class SubDispositionWidget extends StatelessWidget {
           errorIcon: FOSIcons.error_icon,
           hasError: (state.recordPtpEntity?.selectSubDispositionEntity?.name ==
                       kCash &&
-                  (state.recordPtpEntity?.totalConsumedLimit ?? 0) >
+                  (state.recordPtpEntity?.totalConsumedLimit ?? 0) >=
                       MasterConfig.dataConfig.kDailyCashCollectionLimit)
               ? true
               : false,
           errorText: (state.recordPtpEntity?.selectSubDispositionEntity?.name ==
                       kCash &&
-                  (state.recordPtpEntity?.totalConsumedLimit ?? 0) >
+                  (state.recordPtpEntity?.totalConsumedLimit ?? 0) >=
                       MasterConfig.dataConfig.kDailyCashCollectionLimit)
               ? context
                   .dispositionAndDepositionLocalization.consumedLimitErrorText

@@ -32,8 +32,8 @@ class ConsumedLimitResponseModel {
 
 @JsonSerializable()
 class ConsumedLimitResponseData {
-  @JsonKey(name: "totalConsumedLimit", defaultValue: 0)
-  int? totalConsumedLimit;
+  @JsonKey(name: "totalConsumedLimit", defaultValue: "")
+  String? totalConsumedLimit;
 
   ConsumedLimitResponseData({this.totalConsumedLimit});
 

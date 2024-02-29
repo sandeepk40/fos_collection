@@ -33,7 +33,7 @@ Map<String, dynamic> _$ConsumedLimitResponseModelToJson(
 ConsumedLimitResponseData _$ConsumedLimitResponseDataFromJson(
         Map<String, dynamic> json) =>
     ConsumedLimitResponseData(
-      totalConsumedLimit: json['totalConsumedLimit'] as int? ?? 0,
+      totalConsumedLimit: json['totalConsumedLimit'] as String? ?? '',
     );
 
 Map<String, dynamic> _$ConsumedLimitResponseDataToJson(

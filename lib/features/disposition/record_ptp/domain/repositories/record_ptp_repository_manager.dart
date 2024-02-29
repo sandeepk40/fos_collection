@@ -20,5 +20,5 @@ abstract class RecordPtpRepositoryManager {
   Future<bool> checkOnline();
 
   Future<Result<ConsumedLimitEntity>> getConsumedLimit(
-      {required String clusterId, required String receiptDate, int? amount});
+      {required String clusterId, required String receiptDate, String? amount});
 }

@@ -339,7 +339,7 @@ void main() {
               receiptDate:
                   date_time_helper.DateTimeHelper.changeDateFormatCalendarDate(
                       DateTime.now()),
-              amount: 0))
+              amount: "0"))
           .thenAnswer((_) => Future.value(Success(ConsumedLimitEntity())));
       recordPtpMomBloc.add(GetAllocatedAccountEvent());
       await untilCalled(
@@ -382,7 +382,7 @@ void main() {
               receiptDate:
                   date_time_helper.DateTimeHelper.changeDateFormatCalendarDate(
                       DateTime.now()),
-              amount: 0))
+              amount: "0"))
           .thenAnswer((_) => Future.value(Success(ConsumedLimitEntity())));
 
       recordPtpMomBloc.add(GetAllocatedAccountEvent());
@@ -423,7 +423,7 @@ void main() {
               receiptDate:
                   date_time_helper.DateTimeHelper.changeDateFormatCalendarDate(
                       DateTime.now()),
-              amount: 0))
+              amount: "0"))
           .thenAnswer((_) => Future.value(Success(ConsumedLimitEntity())));
       when(() => mockRecordPtpMomRepository.checkOnline())
           .thenAnswer((_) => Future.value(true));

@@ -223,7 +223,7 @@ class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
   Future<Result<ConsumedLimitEntity>> getConsumedLimit(
       {required String clusterId,
       required String receiptDate,
-      int? amount}) async {
+      String? amount}) async {
     if (await networkInfo.isConnected() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }

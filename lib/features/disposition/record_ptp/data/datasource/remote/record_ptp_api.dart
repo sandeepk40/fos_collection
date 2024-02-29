@@ -46,6 +46,6 @@ abstract class RecordPtpApi {
   Future<ConsumedLimitResponseModel> getConsumedLimit({
     @Query("clusterId") required String clusterId,
     @Query("receiptDate") required String receiptDate,
-    @Query("amount") int? amount,
+    @Query("amount") String? amount,
   });
 }

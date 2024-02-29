@@ -68,7 +68,7 @@ class DenominationWidget extends StatelessWidget {
             return _DenominationRow(
               selectedValues:
                   denominationList?.map((e) => e.value).toList() ?? [],
-              key: ValueKey(index),
+              key: ValueKey(denominationList![index].value),
               index: index,
               denominationEntity: denominationList![index],
               list: filterList,
@@ -185,9 +185,9 @@ class _DenominationRowState extends State<_DenominationRow> {
 
   void updateFieldValues() {
     double total = (double.tryParse(amountController.text.isNotEmpty
-        ? amountController.text
-        : "0") ??
-        0.0) *
+                ? amountController.text
+                : "0") ??
+            0.0) *
         double.parse(widget.denominationEntity.value);
     totalAmountController.text = "$total";
     widget.denominationEntity.total = total;
@@ -209,16 +209,6 @@ class _DenominationRowState extends State<_DenominationRow> {
 
   @override
   Widget build(BuildContext context) {
-    if(amountController.text != widget.denominationEntity.quantity.toString()) {
-      amountController.text =
-      widget.denominationEntity.quantity.toString() == "0"
-          ? ""
-          : widget.denominationEntity.quantity.toString();
-    }
-    if(totalAmountController.text != widget.denominationEntity.total.toString()) {
-      totalAmountController.text = widget.denominationEntity.total.toString();
-    }
-
     return Wrap(children: [
       Row(
         children: [
@@ -226,7 +216,8 @@ class _DenominationRowState extends State<_DenominationRow> {
             padding:
                 const EdgeInsets.symmetric(horizontal: Constants.kPadding20),
             child: DropdownMenuWidget(
-                hintText: context.dispositionAndDepositionLocalization.valueText,
+                hintText:
+                    context.dispositionAndDepositionLocalization.valueText,
                 enable: isDenominationEditable,
                 selectedItem: widget.denominationEntity.value,
                 errorIcon: FOSIcons.error_icon,
@@ -283,6 +274,13 @@ class _DenominationRowState extends State<_DenominationRow> {
         height: Constants.kSize80,
       ),
     ]);
+  }
+
+  @override
+  void dispose() {
+    totalAmountController.dispose();
+    amountController.dispose();
+    super.dispose();
   }
 
   void _onDeleteButtonPopup() {

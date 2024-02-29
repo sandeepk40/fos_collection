@@ -13,47 +13,47 @@ class GetInitialValues extends HelpDeskEvent {
 }
 
 class OnSelectedIssue extends HelpDeskEvent {
-  int selectedIndex;
-  String selectedIssue;
+ final int selectedIndex;
+ final String selectedIssue;
 
-  OnSelectedIssue(this.selectedIssue, this.selectedIndex);
+ const OnSelectedIssue({required this.selectedIssue,required this.selectedIndex});
 
   @override
   List<Object?> get props => [selectedIssue, selectedIndex];
 }
 
 class OnCommentUpdated extends HelpDeskEvent {
-  String comments;
+  final String comments;
 
-  OnCommentUpdated(this.comments);
+  const OnCommentUpdated({required this.comments});
 
   @override
   List<Object?> get props => [comments];
 }
 
 class OnSelectedSubIssue extends HelpDeskEvent {
-  String selectedSubIssue;
+ final String selectedSubIssue;
 
-  OnSelectedSubIssue(this.selectedSubIssue);
+  const OnSelectedSubIssue({required this.selectedSubIssue});
 
   @override
   List<Object?> get props => [selectedSubIssue];
 }
 
 class UpdateMediaList extends HelpDeskEvent {
-  List<XFile> fileList;
+ final List<XFile> fileList;
 
-  UpdateMediaList(this.fileList);
+  const UpdateMediaList({required this.fileList});
 
   @override
   List<Object?> get props => [fileList];
 }
 
 class OnMediaItemRemoved extends HelpDeskEvent {
-  int index;
-  List<XFile> fileList;
+ final int index;
+  final List<XFile> fileList;
 
-  OnMediaItemRemoved(this.index, this.fileList);
+  const OnMediaItemRemoved({required this.index,required  this.fileList});
 
   @override
   List<Object?> get props => [index, fileList];

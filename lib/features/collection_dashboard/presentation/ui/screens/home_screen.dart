@@ -262,11 +262,11 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                 case MyTaskType.stage3Contracts:
                                 case MyTaskType.ageing2FF:
                                 case MyTaskType.ageing4to12FF:
+                                case MyTaskType.unpaidCCcases:
+                                case MyTaskType.repoStock:
                                   navigateToAllocatedAccounts(type);
                                   break;
-                                case MyTaskType.unpaidCCcases:
                                 case MyTaskType.fiAssigned:
-                                case MyTaskType.repoStock:
                                 case MyTaskType.undefined:
                                 default:
                                   break;

@@ -5,6 +5,7 @@ import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/utils/common_utils.dart";
+import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../../network/network_service.dart";
 import "../../domain/entities/disposition_history_details_entity.dart";
 import "../../domain/entities/disposition_history_field_data.dart";
@@ -84,7 +85,7 @@ class DispositionHistoryDetailsRepositoryImpl
           break;
         case kPtpDate:
           listFields.add(DispositionHistoryFieldData(
-              title: control, titleValue: ptpMomHistoryDetailsModel.ptpDate));
+              title: control, titleValue: DateTimeHelper.changeDateFormatPaymentHistory(ptpMomHistoryDetailsModel.ptpDate)));
           break;
         case kTime:
           listFields.add(DispositionHistoryFieldData(

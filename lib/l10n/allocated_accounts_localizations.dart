@@ -1372,7 +1372,7 @@ abstract class AllocatedAccountLocalizations {
   /// No description provided for @accountHolderNameCannotMoreThan255Digits.
   ///
   /// In en, this message translates to:
-  /// **'Account holder name cannot be more than 255 digits.'**
+  /// **'Account holder name cannot be more than 255 characters.'**
   String get accountHolderNameCannotMoreThan255Digits;
 
   /// No description provided for @loanRecallNoticeText.

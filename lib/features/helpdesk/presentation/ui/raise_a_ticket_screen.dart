@@ -1,4 +1,3 @@
-import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
@@ -125,7 +124,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                                       -1;
                                   context.read<HelpDeskBloc>().add(
                                       OnSelectedIssue(
-                                          selected ?? kEmptyString, index));
+                                         selectedIssue:  selected ?? kEmptyString,selectedIndex:  index));
                                 },
                               ),
                               DropdownWidget(
@@ -152,7 +151,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                                 onDropDownSelection: (String? selected) {
                                   context.read<HelpDeskBloc>().add(
                                       OnSelectedSubIssue(
-                                          selected ?? kEmptyString));
+                                          selectedSubIssue: selected ?? kEmptyString));
                                 },
                               ),
                               TextAreaWithCharacterCountWidget(
@@ -170,7 +169,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                                 onSelected: (selectedValue) {
                                   context
                                       .read<HelpDeskBloc>()
-                                      .add(OnCommentUpdated(selectedValue));
+                                      .add(OnCommentUpdated(comments: selectedValue));
                                 },
                               ),
                               Divider(
@@ -208,7 +207,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                                         }
                                         context
                                             .read<HelpDeskBloc>()
-                                            .add(UpdateMediaList(imageList));
+                                            .add(UpdateMediaList(fileList: imageList));
                                       },
                                       onImageDeleted: (imageList) {},
                                       imageList: [],
@@ -280,7 +279,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
   }
 
   void onDeleted(int index, List<XFile> files) {
-    context.read<HelpDeskBloc>().add(OnMediaItemRemoved(index, files));
+    context.read<HelpDeskBloc>().add(OnMediaItemRemoved(index: index,fileList:  files));
   }
 
   void _showSuccessPopUp(RecordPtpAlert alert) {

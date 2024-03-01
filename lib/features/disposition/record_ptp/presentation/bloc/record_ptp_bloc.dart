@@ -611,7 +611,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         recordPtpMomEntity.calenderDate = event.calenderDate;
         break;
       default:
-        break;
+        return;
     }
     _updateUIBasedOnFields(emit);
   }

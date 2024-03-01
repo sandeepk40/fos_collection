@@ -46,6 +46,7 @@ class PTPWidgetList extends StatelessWidget {
       switch (DispositionUtils.getPtpMomFieldNames(control)) {
         case PTPMoMFields.amount:
           widgetList.add(AmountFieldWidget(
+            key: ValueKey("k_amount_field"),
             amount: state.recordPtpEntity?.amount,
           ));
           break;

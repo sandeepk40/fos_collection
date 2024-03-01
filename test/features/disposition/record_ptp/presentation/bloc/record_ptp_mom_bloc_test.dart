@@ -57,10 +57,21 @@ class MockUnDepositedPaymentsRepository extends Mock
 
 class MockSystemStatusManager extends Mock implements SystemStatusManagerImpl {}
 
-class MockStorage extends Mock implements Storage {}
+class MockStorage extends Mock implements Storage {
+  @override
+  Future getItem({required String key}) {
+    return Future.value("");
+  }
+}
 
 class MockConfigMasterDataRepository extends Mock
-    implements ConfigMasterDataRepositoryImpl {}
+    implements ConfigMasterDataRepositoryImpl {
+  @override
+  Future<bool> fetchMasterConfigData() {
+    // TODO: implement fetchMasterConfigData
+    return Future.value(true);
+  }
+}
 
 class MockUserLocationDbDataSourceImpl extends Mock
     implements UserLocationDbDataSourceImpl {

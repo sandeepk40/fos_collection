@@ -29,6 +29,7 @@ class RecordPtpMomFieldWidget extends StatelessWidget {
             padding:
                 const EdgeInsets.symmetric(horizontal: Constants.kPadding20),
             child: DropdownMenuWidget(
+                key: ValueKey("k_person_contact_drop_down"),
                 hintText: "Person contacted",
                 isMandatory: true,
                 selectedItem:
@@ -53,6 +54,7 @@ class RecordPtpMomFieldWidget extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: Constants.kPadding20),
           child: DropdownMenuWidget(
+              key: ValueKey("k_disposition_drop_down"),
               hintText: "Disposition",
               isMandatory: true,
               enable: ((state.recordPtpEntity?.selectModeOfContact == kVisit &&

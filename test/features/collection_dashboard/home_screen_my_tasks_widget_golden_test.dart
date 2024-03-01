@@ -90,7 +90,7 @@ void main() {
       type: "fiAssigned",
     ),
     MyTaskEntity(
-      taskType: MyTaskType.repoStock,
+      taskType: MyTaskType.repoStockCount,
       value: 67.0,
       title: "repoStock",
       type: "repoStock",

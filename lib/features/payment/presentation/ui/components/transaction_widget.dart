@@ -255,8 +255,10 @@ class _TransactionRowState extends State<_TransactionRow> {
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: Constants.kPadding20),
         child: DropdownMenuWidget(
-            hintText: context
-                .dispositionAndDepositionLocalization.transactionTypeText,
+            hintText: (widget.subDispostion.contains(kDynamicQR) ? false : true) &&
+                widget.isEditable ? context
+                .dispositionAndDepositionLocalization.transactionTypeText:
+            widget.transactionTypeEntity.name,
             isMandatory: true,
             enable:
                 (widget.subDispostion.contains(kDynamicQR) ? false : true) &&

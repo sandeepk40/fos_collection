@@ -32,7 +32,6 @@ class LoanDetailsEntity {
   double? aic;
   double? legalCharges;
   double? vehicleReleaseCharges;
-  double? cashHandlingCharges;
   double? installmentAmount;
   String? npaCategory;
   String? disposalLossDate;
@@ -74,7 +73,6 @@ class LoanDetailsEntity {
       this.aic,
       this.legalCharges,
       this.vehicleReleaseCharges,
-      this.cashHandlingCharges,
       this.npaCategory,
       this.disposalLossDate,
       this.deliquencyString,
@@ -138,7 +136,7 @@ class LoanDetailsEntity {
     data[kTotalOverdue] = [
       TableCell(
           cellText:
-              "${CommonUtils.formatAmountWithCommas(totalOverdue ?? 0.00)}")
+              "${CommonUtils.formatAmountWithCommas( CommonUtils.computeTotalOverDueAmountInLoan(this))}")
     ];
     data[kChequeReturnCharges] = [
       TableCell(
@@ -157,11 +155,6 @@ class LoanDetailsEntity {
       TableCell(
           cellText:
               "${CommonUtils.formatAmountWithCommas(vehicleReleaseCharges ?? 0.00)}")
-    ];
-    data[kCashHandlingCharges] = [
-      TableCell(
-          cellText:
-              "${CommonUtils.formatAmountWithCommas(cashHandlingCharges ?? 0.00)}")
     ];
     data[kDueDay] = [TableCell(cellText: dueDay ?? "")];
     data[kNPACategory] = [TableCell(cellText: npaCategory ?? "")];

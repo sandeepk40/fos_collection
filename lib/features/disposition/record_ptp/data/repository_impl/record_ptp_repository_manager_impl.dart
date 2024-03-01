@@ -6,9 +6,10 @@ import "../../../../../core/error/network_error_helper.dart";
 import "../../../../../core/utils/file_handler/file_handler.dart";
 import "../../../../../core/utils/file_handler/file_system.dart";
 import "../../../../../network/network_service.dart";
-import "../../../../common/ptp_disposition_constants.dart";
+import "../../../../common/master_config.dart";
 import "../../../../data_sync/outbound/data/models/record_ptp_request_mapper.dart";
 import "../../../../data_sync/outbound/domain/repository/Isolate_outbound_sync_manager.dart";
+import "../../domain/entities/consumed_limit_entity.dart";
 import "../../domain/entities/customer_traceable_entity.dart";
 import "../../domain/entities/record_ptp_entity.dart";
 import "package:network/endpoints/common/error_response.dart";
@@ -19,6 +20,7 @@ import "../../domain/repositories/cloud _upload_repository.dart";
 import "../../domain/repositories/record_ptp_repository_manager.dart";
 import "../../utils/disposition_utils.dart";
 import "../datasource/remote/record_ptp_api.dart";
+import "../model/consumed_limit_response_model.dart";
 import "../model/cutsomer_traceable_response_model.dart";
 import "../model/record_ptp_idempotent_res_model.dart";
 import "../model/record_ptp_response_model.dart";
@@ -190,12 +192,12 @@ class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
     if (await networkInfo.isConnected() == false) {
       var collectPayments = _dataSource.unSyncCollectPayments();
       if (collectPayments.length >=
-          DispositionConfig.kFEsOfflineNoOfRecipeCollectionLimit) {
+          MasterConfig.dataConfig.kFEsOfflineNoOfRecipeCollectionLimit) {
         return Result.failure(ErrorResponse("ER001", []));
       }
       double totalCollectedAmount = _getTotalCollectedAmount(collectPayments);
       if (totalCollectedAmount >=
-          DispositionConfig.kFEsOfflineAmountCollectionLimit) {
+          MasterConfig.dataConfig.kFEsOfflineAmountCollectionLimit) {
         return Result.failure(ErrorResponse("ER002", []));
       }
     }
@@ -215,5 +217,34 @@ class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
   @override
   Future<bool> checkOnline() async {
     return networkInfo.isConnected();
+  }
+
+  @override
+  Future<Result<ConsumedLimitEntity>> getConsumedLimit(
+      {required String clusterId,
+      required String receiptDate,
+      String? amount}) async {
+    if (await networkInfo.isConnected() == false) {
+      return Result.failure(ErrorResponse("", [noInternetConnection]));
+    }
+    try {
+      ConsumedLimitResponseModel consumedLimitResponseModel =
+          await _recordPtpMomApi.getConsumedLimit(
+              clusterId: clusterId, receiptDate: receiptDate, amount: amount);
+      switch (checkResponseStatus(
+          consumedLimitResponseModel.status?.toLowerCase() ?? "")) {
+        case APIStatus.success:
+          ConsumedLimitEntity consumedLimitEntity = ConsumedLimitEntity();
+          consumedLimitEntity.totalConsumedLimit =
+              consumedLimitResponseModel.data?.totalConsumedLimit;
+          return Result.success(consumedLimitEntity);
+        case APIStatus.failure:
+          return Result.failure(ErrorResponse(
+              consumedLimitResponseModel.errorResponse?.code ?? "",
+              consumedLimitResponseModel.errorResponse?.messages ?? []));
+      }
+    } catch (e) {
+      return Result.apiFailure(e);
+    }
   }
 }

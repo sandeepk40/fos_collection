@@ -6,6 +6,7 @@ enum HomeScreenStatus {
   loading,
   searchLoading,
   searchStarted,
+  updateNotificationCount,
   failure,
   urlRedirectFailure,
   landingPageDataLoaded,
@@ -29,6 +30,7 @@ class HomeScreenCompletedState extends HomeScreenState {
       this.isNetworkStatus = false,
       this.notificationCount = 0,
       this.status = HomeScreenStatus.none,
+      this.stateCounter = 0,
       this.homeScreenEntity});
 
   final List<AllocatedAccountEntity> listAccounts;
@@ -40,6 +42,7 @@ class HomeScreenCompletedState extends HomeScreenState {
   final HomeScreenStatus status;
   final bool isNetworkStatus;
   final int? notificationCount;
+  final int? stateCounter;
 
   HomeScreenCompletedState copyWith(
       {List<AllocatedAccountEntity>? listAccounts,
@@ -50,7 +53,8 @@ class HomeScreenCompletedState extends HomeScreenState {
       String? errorMessage,
       bool? isNetworkStatus,
       HomeScreenStatus? status,
-      HomeScreenEntity? homeScreenEntity}) {
+      HomeScreenEntity? homeScreenEntity,
+      int? stateCounter}) {
     return HomeScreenCompletedState(
         homeScreenEntity: homeScreenEntity ?? this.homeScreenEntity,
         listAccounts: listAccounts ?? this.listAccounts,
@@ -60,7 +64,8 @@ class HomeScreenCompletedState extends HomeScreenState {
         notificationCount: notificationCount ?? this.notificationCount,
         errorMessage: errorMessage ?? this.errorMessage,
         isNetworkStatus: isNetworkStatus ?? this.isNetworkStatus,
-        status: status ?? this.status);
+        status: status ?? this.status,
+        stateCounter: stateCounter ?? this.stateCounter);
   }
 
   @override
@@ -69,6 +74,7 @@ class HomeScreenCompletedState extends HomeScreenState {
         isSearched,
         searchText,
         userInfoEntity,
+        stateCounter,
         homeScreenEntity,
         notificationCount,
         errorMessage,

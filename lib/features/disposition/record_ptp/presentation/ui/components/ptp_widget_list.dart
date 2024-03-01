@@ -2,6 +2,7 @@ import "package:dls/colors/app_color.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/supervisor_visit_widget.dart";
+import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/vehicle_insurance_image_widget.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../domain/entities/record_ptp_enums.dart";
 import "../../../utils/disposition_utils.dart";
@@ -200,6 +201,12 @@ class PTPWidgetList extends StatelessWidget {
                 ),
               );
             },
+          ));
+          break;
+        case PTPMoMFields.vehicleInsurance:
+          widgetList.add(VehicleInsuranceImageWidget(
+            selectedVehicleInsuranceImages:
+                state.recordPtpEntity?.selectedVehicleInsuranceImages ?? [],
           ));
           break;
         default:

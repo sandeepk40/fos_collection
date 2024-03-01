@@ -31,12 +31,20 @@ Map<String, dynamic> _$DepositionResponseModelToJson(
 
 DepositionListData _$DepositionListDataFromJson(Map<String, dynamic> json) =>
     DepositionListData(
-      cashList: (json['cash'] as List<dynamic>?)
+      cashOnlineList: (json['cashOnline'] as List<dynamic>?)
               ?.map((e) => ReceiptData.fromJson(e as Map<String, dynamic>))
               .toList() ??
           [],
-      totalCashAmount: (json['totalCashAmount'] as num?)?.toDouble() ?? 0.0,
-      totalCashReceipts: json['totalCashReceipts'] as int? ?? 0,
+      cashOfflineList: (json['cashOffline'] as List<dynamic>?)
+              ?.map((e) => ReceiptData.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          [],
+      totalOfflineCashAmount:
+          (json['totalOfflineCashAmount'] as num?)?.toDouble() ?? 0.0,
+      totalOfflineCashReceipts: json['totalOfflineCashReceipts'] as int? ?? 0,
+      totalOnlineCashAmount:
+          (json['totalOnlineCashAmount'] as num?)?.toDouble() ?? 0.0,
+      totalOnlineCashReceipts: json['totalOnlineCashReceipts'] as int? ?? 0,
       chequeList: (json['cheque'] as List<dynamic>?)
               ?.map((e) => ReceiptData.fromJson(e as Map<String, dynamic>))
               .toList() ??
@@ -53,9 +61,12 @@ DepositionListData _$DepositionListDataFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$DepositionListDataToJson(DepositionListData instance) =>
     <String, dynamic>{
-      'cash': instance.cashList,
-      'totalCashAmount': instance.totalCashAmount,
-      'totalCashReceipts': instance.totalCashReceipts,
+      'cashOnline': instance.cashOnlineList,
+      'totalOnlineCashAmount': instance.totalOnlineCashAmount,
+      'totalOnlineCashReceipts': instance.totalOnlineCashReceipts,
+      'cashOffline': instance.cashOfflineList,
+      'totalOfflineCashAmount': instance.totalOfflineCashAmount,
+      'totalOfflineCashReceipts': instance.totalOfflineCashReceipts,
       'cheque': instance.chequeList,
       'totalChequeAmount': instance.totalChequeAmount,
       'totalChequeReceipts': instance.totalChequeReceipts,

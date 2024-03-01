@@ -18,6 +18,10 @@ import "../../../common/account/data/repository_imp/allocated_accounts_repositor
 import "../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../common/account/domain/entities/allocated_account_request_entity.dart";
 import "../../../common/account/domain/repositories/allocated_accounts_repository.dart";
+import "../../data/datasource/my_calendar_api.dart";
+import "../../data/repository_impl/my_calendar_repository_impl.dart";
+import "../../domain/entities/activities_calendar_entity.dart";
+import "../../domain/repositories/my_calendar_repository.dart";
 
 part 'my_calendar_event.dart';
 
@@ -25,10 +29,12 @@ part 'my_calendar_state.dart';
 
 class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
   late AllocatedAccountsRepository accountListingRepository;
+  late MyCalendarRepository _myCalendarRepository;
   late NetworkConnectivityInfo connectivityInfo;
 
   MyCalendarBloc(
       {AllocatedAccountsRepository? accountListingRepo,
+      MyCalendarRepository? myCalendarRepository,
       NetworkConnectivityInfo? connectivityInfo})
       : super(MyCalendarDataState(
             toggleCalendarFormat: CalendarFormat.week,
@@ -40,31 +46,72 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
             accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
             allocatedAccountApi:
                 AllocatedAccountApi(CollectionNetworkClient().dio));
+    _myCalendarRepository = myCalendarRepository ??
+        MyCalendarRepositoryImpl(
+            networkInfo: NetworkConnectivityInfo(),
+            myCalendarApi: MyCalendarApi(CollectionNetworkClient().dio));
     on<ChangeCalendarFormat>(_changeCalendarFormat);
     on<AllocatedAccountsApiEvent>(_allocatedAccountsApi);
+    on<ActivitiesCalendarApiEvent>(_activitiesCalendarApi);
+    on<ChangedCalendarMonthEvent>(_changedCalendarMonth);
   }
 
-  FutureOr<void> _allocatedAccountsApi(AllocatedAccountsApiEvent event,
+  FutureOr<void> _changedCalendarMonth(ChangedCalendarMonthEvent event,
       Emitter<MyCalendarDataState> emit) async {
-    emit(
-        state.copyWith(myCalendarScreenStatus: MyCalendarScreenStatus.loading));
-    AllocatedAccountsReqEntity allocatedAccountsReqEntity =
-        AllocatedAccountsReqEntity();
-    allocatedAccountsReqEntity.calendarDate =
-        DateTimeHelper.changeDateFormatCalendarDate(
-            event.startDate ?? DateTime.now());
-    final Result<AllocatedAccountDataEntity> result =
-        await accountListingRepository
-            .fetchAllocatedAccounts(allocatedAccountsReqEntity);
-    if (result is Success<AllocatedAccountDataEntity>) {
-      if (result.data.allocatedAccounts.isNotEmpty) {
-        filterListAllocatedAccounts(result.data);
+    emit(state.copyWith(
+        allAllocatedAccounts: [],
+        followUpAllocatedAccounts: [],
+        cycleDueAllocatedAccounts: [],
+        ptpAllocatedAccounts: [],
+        activitiesCalendar: [],
+        myCalendarScreenStatus: MyCalendarScreenStatus.changedCalendarMonth));
+  }
+
+  FutureOr<void> _activitiesCalendarApi(ActivitiesCalendarApiEvent event,
+      Emitter<MyCalendarDataState> emit) async {
+    bool isConnected = await connectivityInfo.isConnected();
+    emit(state.copyWith(
+      myCalendarScreenStatus: MyCalendarScreenStatus.loading,
+      calendarNudgeType: CalendarNudgeType.none,
+      currentCalendarFormat: event.currentCalendarFormat,
+      toggleCalendarFormat: event.toggleCalendarFormat,
+      rangeStartDate: event.startDate,
+      rangeEndDate: event.endDate,
+      isConnected: isConnected,
+      selectedDate: DateTime.now(),
+    ));
+    final Result<List<ActivitiesCalendarEntity>> result =
+        await _myCalendarRepository.fetchCalendarActivities(
+            DateTimeHelper.changeDateFormatCalendarDate(
+                event.startDate ?? DateTime.now()),
+            DateTimeHelper.changeDateFormatCalendarDate(
+                event.endDate ?? DateTime.now()));
+    if (result is Success<List<ActivitiesCalendarEntity>>) {
+      if (result.data.isNotEmpty) {
+        emit(state.copyWith(
+            allCount:
+                result.data.fold(0, (sum, element) => sum! + element.total),
+            followUpCount: result.data
+                .fold(0, (sum, element) => sum! + element.followupCount),
+            cycleDueCount: result.data
+                .fold(0, (sum, element) => sum! + element.cycleCount),
+            ptpCount:
+                result.data.fold(0, (sum, element) => sum! + element.ptpCount),
+            allAllocatedAccounts: [],
+            followUpAllocatedAccounts: [],
+            cycleDueAllocatedAccounts: [],
+            ptpAllocatedAccounts: [],
+            activitiesCalendar: result.data,
+            calendarNudgeType: CalendarNudgeType.none,
+            myCalendarScreenStatus:
+                MyCalendarScreenStatus.allocatedAccountsSuccess));
       } else {
         emit(state.copyWith(
             allAllocatedAccounts: [],
             followUpAllocatedAccounts: [],
             cycleDueAllocatedAccounts: [],
             ptpAllocatedAccounts: [],
+            activitiesCalendar: [],
             myCalendarScreenStatus:
                 MyCalendarScreenStatus.allocatedAccountsNotFound));
       }
@@ -74,6 +121,51 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
           followUpAllocatedAccounts: [],
           cycleDueAllocatedAccounts: [],
           ptpAllocatedAccounts: [],
+          activitiesCalendar: [],
+          myCalendarScreenStatus:
+              MyCalendarScreenStatus.allocatedAccountsFailure,
+          errorMessage: (result as Fail).errorMessage ?? ""));
+    }
+  }
+
+  FutureOr<void> _allocatedAccountsApi(AllocatedAccountsApiEvent event,
+      Emitter<MyCalendarDataState> emit) async {
+    bool isConnected = await connectivityInfo.isConnected();
+    emit(state.copyWith(
+        calendarNudgeType: CalendarNudgeType.none,
+        isConnected: isConnected,
+        myCalendarScreenStatus: MyCalendarScreenStatus.loading,
+        currentCalendarFormat: event.currentCalendarFormat,
+        toggleCalendarFormat: event.toggleCalendarFormat,
+        selectedDate: event.date));
+    AllocatedAccountsReqEntity allocatedAccountsReqEntity =
+        AllocatedAccountsReqEntity();
+    allocatedAccountsReqEntity.calendarDate =
+        DateTimeHelper.changeDateFormatCalendarDate(
+            event.date ?? DateTime.now());
+    final Result<AllocatedAccountDataEntity> result =
+        await accountListingRepository
+            .fetchAllocatedAccounts(allocatedAccountsReqEntity);
+    if (result is Success<AllocatedAccountDataEntity>) {
+      if (result.data.allocatedAccounts.isNotEmpty) {
+        filterListAllocatedAccounts(result.data, event.calendarActivityType);
+      } else {
+        emit(state.copyWith(
+            allAllocatedAccounts: [],
+            followUpAllocatedAccounts: [],
+            cycleDueAllocatedAccounts: [],
+            ptpAllocatedAccounts: [],
+            activitiesCalendar: [],
+            myCalendarScreenStatus:
+                MyCalendarScreenStatus.allocatedAccountsNotFound));
+      }
+    } else if (result is Fail) {
+      emit(state.copyWith(
+          allAllocatedAccounts: [],
+          followUpAllocatedAccounts: [],
+          cycleDueAllocatedAccounts: [],
+          ptpAllocatedAccounts: [],
+          activitiesCalendar: [],
           myCalendarScreenStatus:
               MyCalendarScreenStatus.allocatedAccountsFailure,
           errorMessage: (result as Fail).errorMessage ?? ""));
@@ -81,7 +173,8 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
   }
 
   FutureOr<void> filterListAllocatedAccounts(
-      AllocatedAccountDataEntity allocatedAccountDataEntity) {
+      AllocatedAccountDataEntity allocatedAccountDataEntity,
+      CalendarActivityType? calendarActivityType) {
     List<AllocatedAccountEntity> allAllocatedAccounts =
         allocatedAccountDataEntity.allocatedAccounts
             .where((obj) =>
@@ -89,6 +182,7 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
                 obj.isFollowup == true ||
                 obj.isCycleDue == true)
             .toList();
+
     if (allAllocatedAccounts.isNotEmpty) {
       CalendarNudgeType calendarNudgeType = CalendarNudgeType.none;
       if (allAllocatedAccounts.length >= kMaximumThresHold) {
@@ -121,6 +215,7 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
           followUpAllocatedAccounts: followUpAllocatedAccounts,
           cycleDueAllocatedAccounts: cycleDueAllocatedAccounts,
           ptpAllocatedAccounts: ptpAllocatedAccounts,
+          calendarActivityType: calendarActivityType,
           myCalendarScreenStatus:
               MyCalendarScreenStatus.allocatedAccountsSuccess));
     } else {
@@ -129,6 +224,7 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
           followUpAllocatedAccounts: [],
           cycleDueAllocatedAccounts: [],
           ptpAllocatedAccounts: [],
+          activitiesCalendar: [],
           myCalendarScreenStatus:
               MyCalendarScreenStatus.allocatedAccountsNotFound));
     }
@@ -136,9 +232,27 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
 
   FutureOr<void> _changeCalendarFormat(
       ChangeCalendarFormat event, Emitter<MyCalendarDataState> emit) async {
-    emit(state.copyWith(
-      currentCalendarFormat: event.currentCalendarFormat,
-      toggleCalendarFormat: event.toggleCalendarFormat,
-    ));
+    if (event.isToggleCalendar) {
+      if (event.toggleCalendarFormat == CalendarFormat.week) {
+        add(AllocatedAccountsApiEvent(
+            date: event.date,
+            currentCalendarFormat: event.currentCalendarFormat,
+            toggleCalendarFormat: event.toggleCalendarFormat,
+            calendarActivityType: event.calendarActivityType));
+      } else {
+        add(ActivitiesCalendarApiEvent(
+          startDate: DateTime.now(),
+          endDate: DateTime(DateTime.now().year, DateTime.now().month,
+              (DateTime.now().day) + DateTimeHelper.getDaysLeftTillSaturday()),
+          currentCalendarFormat: event.currentCalendarFormat,
+          toggleCalendarFormat: event.toggleCalendarFormat,
+        ));
+      }
+    } else {
+      emit(state.copyWith(
+        currentCalendarFormat: event.currentCalendarFormat,
+        toggleCalendarFormat: event.toggleCalendarFormat,
+      ));
+    }
   }
 }

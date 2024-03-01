@@ -17,7 +17,6 @@ import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/constants/deposition_widget_keys.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
-import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/user_restrictions_dialog_helper.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
@@ -69,13 +68,15 @@ class UnBatchedDepositionScreen extends StatelessWidget {
               onItemSelected: (value) {
                 switch (value) {
                   case 0:
-                    unbatchedDepositionActions?.onReportErrorKebabMenuTap(context);
+                    unbatchedDepositionActions
+                        ?.onReportErrorKebabMenuTap(context);
                     break;
                   case 1:
                     unbatchedDepositionActions?.onViewPISKebabMenuTap();
                     break;
                   case 2:
-                    unbatchedDepositionActions?.onCancelPISKebabMenuTap(context);
+                    unbatchedDepositionActions
+                        ?.onCancelPISKebabMenuTap(context);
                     break;
                   case 3:
                     unbatchedDepositionActions?.onHelpDeskKebabMenuTap();
@@ -136,14 +137,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                           spacing: Constants.kPadding8,
                           options: DepositionChipFilterType.values,
                           chipLabelBuilder: (DepositionChipFilterType option) {
-                            if (option ==
-                                DepositionChipFilterType.receiptsWithError) {
-                              return context
-                                  .dispositionAndDepositionLocalization
-                                  .receiptsWithErrorText;
-                            } else {
-                              return (option.name.capitalize());
-                            }
+                            return _getFilterName(option, context);
                           },
                           chipSuperScriptBuilder:
                               (DepositionChipFilterType option) => null,
@@ -243,46 +237,8 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                                                   .confirmText,
                                               width: Constants.kSize150,
                                               onButtonPress: () {
-                                                List<PaymentCollections>
-                                                    paymentCollectionsList = [];
-                                                receiptsList
-                                                    .map((e) => paymentCollectionsList.add(
-                                                        PaymentCollections(
-                                                            hpaNO:
-                                                                e.hpaNo ?? "",
-                                                            receiptNo:
-                                                                e.receiptNo ??
-                                                                    "",
-                                                            receiptAmount:
-                                                                e.receiptAmount ??
-                                                                    0.0,
-                                                            branch: e.branch,
-                                                            customerName:
-                                                                e.customerName ??
-                                                                    "",
-                                                            receiptDate:
-                                                                e.receiptDate ??
-                                                                    "",
-                                                            accountType:
-                                                                e.accountType ??
-                                                                    "")))
-                                                    .toList();
-
-                                                BlocProvider.of<DepositionBloc>(
-                                                        context)
-                                                    .add(
-                                                  ConfirmDepositionUnBatchedPaymentsEvent(
-                                                      createPayInSlipRequestModel:
-                                                          CreatePayInSlipRequestModel(
-                                                              paymentMode: state
-                                                                      .unBatchedPaymentEntity
-                                                                      ?.selectedFilterType
-                                                                      ?.name
-                                                                      .toUpperCase() ??
-                                                                  "",
-                                                              paymentCollections:
-                                                                  paymentCollectionsList)),
-                                                );
+                                                _onConfirmClick(receiptsList,
+                                                    selectedFilter, context);
                                               },
                                             ),
                                           ],
@@ -326,6 +282,51 @@ class UnBatchedDepositionScreen extends StatelessWidget {
         },
       ),
     );
+  }
+
+  void _onConfirmClick(List<ReceiptDataEntity> receiptsList,
+      DepositionChipFilterType selectedFilter, BuildContext context) {
+    List<PaymentCollections> paymentCollectionsList = [];
+    receiptsList
+        .map((e) => paymentCollectionsList.add(PaymentCollections(
+            hpaNO: e.hpaNo ?? "",
+            receiptNo: e.receiptNo ?? "",
+            receiptAmount: e.receiptAmount ?? 0.0,
+            branch: e.branch,
+            customerName: e.customerName ?? "",
+            receiptDate: e.receiptDate ?? "",
+            accountType: e.accountType ?? "")))
+        .toList();
+
+    CreatePayInSlipRequestModel createPayInSlipRequest =
+        CreatePayInSlipRequestModel(
+      paymentMode: selectedFilter == DepositionChipFilterType.cashOffline
+          ? kCash.toUpperCase()
+          : selectedFilter.name.toUpperCase(),
+      paymentCollections: paymentCollectionsList,
+      isCashCollectedOffline:
+          selectedFilter == DepositionChipFilterType.cashOffline,
+    );
+
+    BlocProvider.of<DepositionBloc>(context).add(
+        ConfirmDepositionUnBatchedPaymentsEvent(
+            createPayInSlipRequestModel: createPayInSlipRequest));
+  }
+
+  String _getFilterName(DepositionChipFilterType option, BuildContext context) {
+    switch (option) {
+      case DepositionChipFilterType.cash:
+        return context.dispositionAndDepositionLocalization.cashOnline;
+      case DepositionChipFilterType.cashOffline:
+        return context.dispositionAndDepositionLocalization.cashOffline;
+      case DepositionChipFilterType.dD:
+        return context.dispositionAndDepositionLocalization.ddText;
+      case DepositionChipFilterType.cheque:
+        return context.dispositionAndDepositionLocalization.chequeText;
+      case DepositionChipFilterType.receiptsWithError:
+        return context
+            .dispositionAndDepositionLocalization.receiptsWithErrorText;
+    }
   }
 
   void _showCreatePisSuccessDialog(
@@ -385,14 +386,23 @@ class UnBatchedDepositionScreen extends StatelessWidget {
       final unBatchedPaymentEntity = state.unBatchedPaymentEntity
           ?.getUnBatchedPaymentTypeEntityByType(selectedFilterType);
 
+      final bankBranchDepositionEntity = BankBranchDepositionEntity(
+        payInSlipNo:
+            (state.createPayInSlipEntity?.payInSlipNo?.isNotEmpty ?? false)
+                ? state.createPayInSlipEntity!.payInSlipNo!.first
+                : "",
+        paymentMode: selectedFilterType == DepositionChipFilterType.cashOffline
+            ? DepositionChipFilterType.cash.name.toUpperCase()
+            : selectedFilterType.name.toUpperCase(),
+        totalNoOfReceipts: unBatchedPaymentEntity?.totalReceipts ?? 0,
+        payInSlipAmount: unBatchedPaymentEntity?.totalAmount ?? 0.0,
+        receiptDetails: unBatchedPaymentEntity?.paymentTypeList ?? [],
+        isRectify: false,
+        isCashCollectedOffline:
+            selectedFilterType == DepositionChipFilterType.cashOffline,
+      );
       return BankBranchDepositionScreen(
-        bankBranchDepositionEntity: BankBranchDepositionEntity(
-          payInSlipNo: state.createPayInSlipEntity?.payInSlipNo?.first ?? "",
-          paymentMode: selectedFilterType.name.toUpperCase(),
-          totalNoOfReceipts: unBatchedPaymentEntity?.totalReceipts ?? 0,
-          payInSlipAmount: unBatchedPaymentEntity?.totalAmount ?? 0.0,
-          receiptDetails: unBatchedPaymentEntity?.paymentTypeList ?? [],
-        ),
+        bankBranchDepositionEntity: bankBranchDepositionEntity,
       );
     }));
   }

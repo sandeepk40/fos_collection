@@ -386,6 +386,11 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   String get paymentReceiptGeneratedAndMOMRecordedSuccessfully => 'Payment receipt generated and MOM recorded successfully';
 
   @override
+  String dailyCashLimitErrorMessage(String kDailyCashCollectionLimit) {
+    return 'Installment amount exceeds daily cash collection limit of ₹. $kDailyCashCollectionLimit. Please use any other payment mode other than cash.';
+  }
+
+  @override
   String get ptpMomHistory => 'PTP/MOM history';
 
   @override
@@ -477,4 +482,18 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
 
   @override
   String get addAddress => 'Add Address';
+
+  @override
+  String get cashOnline => 'Cash Online';
+
+  @override
+  String get cashOffline => 'Cash Offline';
+
+  @override
+  String get consumedLimitErrorText => 'Cluster level cash limit exceeded for this customer. Please collect payment using Cheque/DD or digital mode';
+
+  @override
+  String consumedLimitCollectPaymentCashErrorText(String allowedAmount) {
+    return 'Based on cluster cash limit, max. of Rs.$allowedAmount cash payment is only allowed currently.';
+  }
 }

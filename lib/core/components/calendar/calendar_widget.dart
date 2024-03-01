@@ -14,9 +14,14 @@ class CalendarWidget extends StatefulWidget {
   final Map<CalendarFormat, String> availableFormats;
   Function(DateTime?, DateTime?)? onRangeSelection;
   Function(DateTime?)? onSingleDaySelection;
+  Function(DateTime?)? onMonthChanged;
   Color? highRiskMarkerColor;
   Color? mediumRiskMarkerColor;
   Color? lowRiskMarkerColor;
+  DateTime? selectedDate;
+  DateTime? rangeStartDate;
+  DateTime? rangeEndDate;
+  bool? isOffline;
 
   CalendarWidget(
       {Key? key,
@@ -25,8 +30,13 @@ class CalendarWidget extends StatefulWidget {
       required this.availableFormats,
       this.highRiskMarkerColor,
       this.onRangeSelection,
+      this.onMonthChanged,
       this.onSingleDaySelection,
       this.mediumRiskMarkerColor,
+      this.selectedDate,
+      this.rangeStartDate,
+      this.isOffline,
+      this.rangeEndDate,
       this.lowRiskMarkerColor})
       : super(key: key);
 
@@ -41,23 +51,29 @@ class _CalendarWidgetState extends State<CalendarWidget> {
   DateTime? _rangeStart;
   DateTime? _rangeEnd;
   DateTime? _focusedDay;
-  static DateTime kToday = DateTime.now();
+  DateTime kToday = DateTime.now();
+  DateTime _previousMonth = DateTime.now();
   CalendarFormat currentSelectedCalendarFormat = CalendarFormat.week;
-
-  DateTime getLastDayCalendar() {
-    DateTime now = DateTime.now();
-    int daysInMonth = DateTime(now.year, now.month + 1, 0).day;
-    int daysLeftInMonth = daysInMonth - now.day;
-    DateTime lastDayCalendar =
-        DateTime(now.year, now.month + 2, now.day + daysLeftInMonth);
-    return lastDayCalendar;
-  }
+  ValueNotifier<DateTime> valueNotifierMonth = ValueNotifier(DateTime.now());
 
   RangeSelectionMode getRangeModeSelection() {
     return widget.selectedCalendarFormat == CalendarFormat.week
         ? RangeSelectionMode.toggledOff
         : RangeSelectionMode
             .toggledOn; // Can be toggled on/off by longpressing a date
+  }
+
+  DateTime convertDateFormatSelectedDate(DateTime selectedDay) {
+    DateTime currentDateWithoutTime =
+        DateTime(selectedDay.year, selectedDay.month, selectedDay.day);
+    return currentDateWithoutTime;
+  }
+
+  DateTime getCurrentDateWithoutTime() {
+    DateTime currentDate = DateTime.now();
+    DateTime currentDateWithoutTime =
+        DateTime(currentDate.year, currentDate.month, currentDate.day);
+    return currentDateWithoutTime;
   }
 
   @override
@@ -67,7 +83,7 @@ class _CalendarWidgetState extends State<CalendarWidget> {
     _selectedDay = _focusedDay;
   }
 
-  void _onDaySelected(DateTime selectedDay, DateTime focusedDay) {
+  void selectSingleDay(DateTime selectedDay, DateTime focusedDay) {
     if (!isSameDay(_selectedDay, selectedDay)) {
       setState(() {
         _selectedDay = selectedDay;
@@ -76,6 +92,17 @@ class _CalendarWidgetState extends State<CalendarWidget> {
         _rangeEnd = null;
         widget.onSingleDaySelection?.call(selectedDay);
       });
+    }
+  }
+
+  void _onDaySelected(DateTime selectedDay, DateTime focusedDay) {
+    if (widget.isOffline == true) {
+      if (getCurrentDateWithoutTime() ==
+          convertDateFormatSelectedDate(selectedDay)) {
+        selectSingleDay(selectedDay, focusedDay);
+      }
+    } else {
+      selectSingleDay(selectedDay, focusedDay);
     }
   }
 
@@ -154,13 +181,25 @@ class _CalendarWidgetState extends State<CalendarWidget> {
     return false;
   }
 
+  bool isSameMonth(DateTime previousMonthDate, DateTime nextMonthDate) {
+    return previousMonthDate.month == nextMonthDate.month &&
+        previousMonthDate.year == nextMonthDate.year;
+  }
+
   @override
   Widget build(BuildContext context) {
     if (currentSelectedCalendarFormat != widget.selectedCalendarFormat) {
-      _rangeStart = null;
-      _rangeEnd = null;
-      _selectedDay = null;
+      _rangeStart = widget.selectedCalendarFormat == CalendarFormat.month
+          ? widget.rangeStartDate
+          : null;
+      _rangeEnd = widget.selectedCalendarFormat == CalendarFormat.month
+          ? widget.rangeEndDate
+          : null;
+      _selectedDay = widget.selectedCalendarFormat == CalendarFormat.week
+          ? widget.selectedDate
+          : null;
       _focusedDay = DateTime.now();
+      _previousMonth = DateTime.now();
       currentSelectedCalendarFormat = widget.selectedCalendarFormat;
     }
 
@@ -168,20 +207,35 @@ class _CalendarWidgetState extends State<CalendarWidget> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.only(bottom: Constants.kSize16),
-          child: Text(
-            widget.selectedCalendarFormat == CalendarFormat.week
-                ? DateTimeHelper.getSelectedDateCalendar(
-                    _selectedDay ?? DateTime.now())
-                : DateTimeHelper.getSelectedDateCalendar(DateTime.now()),
-            style: AppFonts.georamaMedium14,
-          ),
-        ),
+            padding: const EdgeInsets.only(bottom: Constants.kSize16),
+            child: ValueListenableBuilder<DateTime>(
+              valueListenable: valueNotifierMonth,
+              builder: (context, value, child) {
+                return Text(
+                  DateTimeHelper.getSelectedDateCalendar(
+                      valueNotifierMonth.value),
+                  style: AppFonts.georamaMedium14,
+                );
+              },
+            )),
         TableCalendar<dynamic>(
+          onPageChanged: (month) {
+            if (!isSameMonth(_previousMonth, month)) {
+              widget.onMonthChanged?.call(month);
+              setState(() {
+                _rangeStart = null;
+                _rangeEnd = null;
+                _selectedDay = null;
+                _focusedDay = month;
+              });
+            }
+            _previousMonth = month;
+            valueNotifierMonth.value = month;
+          },
           rowHeight: Constants.kSize50,
           daysOfWeekHeight: Constants.kSize40,
           firstDay: kToday,
-          lastDay: getLastDayCalendar(),
+          lastDay: DateTime(kToday.year, kToday.month + 3, 0),
           focusedDay: _focusedDay ?? DateTime.now(),
           headerVisible: false,
           selectedDayPredicate: (day) => isSameDay(_selectedDay, day),
@@ -247,38 +301,43 @@ class _CalendarWidgetState extends State<CalendarWidget> {
             },
           ),
           calendarStyle: CalendarStyle(
-            outsideDaysVisible: true,
-            todayTextStyle: AppFonts.georamaRegular12
-                .copyWith(color: context.getColor(AppColor.primary_dark_grey)),
-            rangeStartTextStyle: AppFonts.georamaRegular12
-                .copyWith(color: context.getColor(AppColor.primary_white)),
-            rangeEndTextStyle: AppFonts.georamaRegular12
-                .copyWith(color: context.getColor(AppColor.primary_white)),
-            todayDecoration: BoxDecoration(
-                color: Colors.transparent,
-                shape: BoxShape.circle,
-                border: Border.all(
-                    color: context.getColor(AppColor.secondary_blue))),
-            selectedTextStyle: AppFonts.georamaRegular12
-                .copyWith(color: context.getColor(AppColor.primary_white)),
-            selectedDecoration: BoxDecoration(
-                color: context.getColor(AppColor.secondary_blue),
-                shape: BoxShape.circle,
-                border: Border.all(
-                    color: context.getColor(AppColor.secondary_blue))),
-            rangeHighlightColor:
-                context.getColor(AppColor.secondary_light_blue1),
-            rangeStartDecoration: BoxDecoration(
-                color: context.getColor(AppColor.secondary_blue),
-                shape: BoxShape.circle),
-            rangeEndDecoration: BoxDecoration(
-                color: context.getColor(AppColor.secondary_blue),
-                shape: BoxShape.circle),
-            markersAlignment: Alignment.center,
-            markerSize: Constants.kSize40,
-            weekendTextStyle: AppFonts.georamaRegular12.copyWith(
-                color: context.getColor(AppColor.primary_disabled_grey)),
-          ),
+              outsideTextStyle: AppFonts.georamaRegular12.copyWith(
+                  fontSize: Constants.kSize14,
+                  color: context.getColor(AppColor.primary_dark_grey)),
+              todayTextStyle: AppFonts.georamaRegular12.copyWith(
+                  color: context.getColor(AppColor.primary_dark_grey)),
+              rangeStartTextStyle: AppFonts.georamaRegular12
+                  .copyWith(color: context.getColor(AppColor.primary_white)),
+              rangeEndTextStyle: AppFonts.georamaRegular12
+                  .copyWith(color: context.getColor(AppColor.primary_white)),
+              todayDecoration: BoxDecoration(
+                  color: Colors.transparent,
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                      color: context.getColor(AppColor.secondary_blue))),
+              selectedTextStyle: AppFonts.georamaRegular12
+                  .copyWith(color: context.getColor(AppColor.primary_white)),
+              selectedDecoration: BoxDecoration(
+                  color: context.getColor(AppColor.secondary_blue),
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                      color: context.getColor(AppColor.secondary_blue))),
+              rangeHighlightColor:
+                  context.getColor(AppColor.secondary_light_blue1),
+              rangeStartDecoration: BoxDecoration(
+                  color: context.getColor(AppColor.secondary_blue),
+                  shape: BoxShape.circle),
+              rangeEndDecoration: BoxDecoration(
+                  color: context.getColor(AppColor.secondary_blue),
+                  shape: BoxShape.circle),
+              markersAlignment: Alignment.center,
+              markerSize: Constants.kSize40,
+              weekendTextStyle: AppFonts.georamaRegular12.copyWith(
+                  color: context.getColor(AppColor.primary_disabled_grey)),
+              holidayTextStyle: AppFonts.georamaRegular12.copyWith(
+                  color: context.getColor(AppColor.primary_disabled_grey)),
+              holidayDecoration: BoxDecoration(
+                  color: Colors.transparent, shape: BoxShape.circle)),
         ),
       ],
     );

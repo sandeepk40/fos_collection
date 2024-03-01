@@ -4,6 +4,7 @@ import "dart:developer" as developer;
 
 import "package:config/config.dart";
 import "package:database/collection/upload_debug/upload_debug_db_datasource.dart";
+import "package:event_bus/event_bus.dart";
 import "package:flutter/services.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:network/assets/constants.dart";
@@ -41,6 +42,8 @@ class IsolateOutboundSyncManagerImpl implements IsolateOutboundSyncManager {
 
   final int _schedulerPeriodInSecond;
 
+  EventBus eventBus = EventBus();
+
   IsolateOutboundSyncManagerImpl({
     required ConnectivityHelper networkConnectivityInfo,
     int? schedulerPeriodInSecond,
@@ -67,6 +70,16 @@ class IsolateOutboundSyncManagerImpl implements IsolateOutboundSyncManager {
   Future<void> dispose() async {
     _stopOutboundSyncScheduler();
     await _networkConnectivityInfo.dispose();
+  }
+
+  @override
+  StreamSubscription? setObserver(Function(OutboundSyncStatus)? closure) {
+    if (closure != null) {
+      StreamSubscription subscription =
+          eventBus.on<OutboundSyncStatus>().listen(closure);
+      return subscription;
+    }
+    return null;
   }
 
   @override
@@ -139,13 +152,17 @@ class IsolateOutboundSyncManagerImpl implements IsolateOutboundSyncManager {
             case OutboundSyncStatus.alreadySynced:
               _stopOutboundSyncScheduler();
               break;
+            case OutboundSyncStatus.inProgress:
+              break;
           }
+          eventBus.fire(message);
         }
         if (message is bool) {
           isIsolateRunning = false;
         }
       });
     } else {
+      eventBus.fire(OutboundSyncStatus.inProgress);
       delegate?.onSyncInProgress();
     }
   }
@@ -192,13 +209,11 @@ class InitiateOutboundSync {
         commonServiceRepository: commonServiceRepository,
       ),
     );
-    developer.log("Start sync time = ${DateTime.now()}",
-        name: "Outbound Sync");
+    developer.log("Start sync time = ${DateTime.now()}", name: "Outbound Sync");
     await manager.execute(sendInfo: (status) {
       sendPort.send(status);
     });
-    developer.log("End sync time = ${DateTime.now()}",
-        name: "Outbound Sync");
+    developer.log("End sync time = ${DateTime.now()}", name: "Outbound Sync");
     sendPort.send(true);
   }
 }

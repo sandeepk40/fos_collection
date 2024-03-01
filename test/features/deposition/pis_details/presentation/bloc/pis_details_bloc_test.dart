@@ -64,7 +64,8 @@ void main() {
             branch: "JNP",
             receiptAmount: 20000,
             receiptNo: "1004260265",
-            hpaNo: "6564053"),
+            hpaNo: "6564053",
+            status: "PENDING"),
       ]);
 
   PISDetailsRequestModel pisDetailsRequestModel =

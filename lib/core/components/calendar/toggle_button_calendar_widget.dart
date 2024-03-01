@@ -6,22 +6,15 @@ import "package:flutter/material.dart";
 
 import '../../extensions/collection_localization_extension.dart';
 
-class ToggleButtonCalendarWidget extends StatefulWidget {
+class ToggleButtonCalendarWidget extends StatelessWidget {
   final Function(int num)? onToggleSelectioncallback;
+  final List<bool> selectedToggle;
 
   ToggleButtonCalendarWidget({
     super.key,
     this.onToggleSelectioncallback,
+    required this.selectedToggle,
   });
-
-  @override
-  State<ToggleButtonCalendarWidget> createState() =>
-      _ToggleButtonCalendarWidgetState();
-}
-
-class _ToggleButtonCalendarWidgetState
-    extends State<ToggleButtonCalendarWidget> {
-  List<bool> selectedToggle = [true, false];
 
   @override
   Widget build(BuildContext context) {
@@ -40,14 +33,7 @@ class _ToggleButtonCalendarWidgetState
         borderWidth: Constants.kSize1,
         borderColor: context.getColor(AppColor.primary_prefilled_grey),
         onPressed: (int index) {
-          widget.onToggleSelectioncallback?.call(index);
-          setState(() {
-            if (index == 0) {
-              selectedToggle = [true, false];
-            } else {
-              selectedToggle = [false, true];
-            }
-          });
+          onToggleSelectioncallback?.call(index);
         },
         isSelected: selectedToggle,
         children: <Widget>[

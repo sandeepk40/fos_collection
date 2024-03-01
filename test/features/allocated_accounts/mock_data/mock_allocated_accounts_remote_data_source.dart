@@ -106,6 +106,13 @@ class MockAllocatedAccountSuccessApiWithSingleContact extends Mock
     String? sortOrder,
     String? searchText,
     bool? globalSearch,
+    bool? isStage3contract,
+    bool? isAgeing1FF,
+    bool? isAgeing2FF,
+    bool? isAgeing3FF,
+    bool? isAgeing412FF,
+    bool? isLastCurrentMonthUnpaid,
+    String? repoStock,
   }) async {
     final value = AllocatedAccountRespModel.fromJson(
         allocatedAccountResponseSingleContact);
@@ -131,6 +138,13 @@ class MockAllocatedAccountSuccessApiWithMultipleContacts extends Mock
     String? sortOrder,
     String? searchText,
     bool? globalSearch,
+    bool? isStage3contract,
+    bool? isAgeing1FF,
+    bool? isAgeing2FF,
+    bool? isAgeing3FF,
+    bool? isAgeing412FF,
+    bool? isLastCurrentMonthUnpaid,
+    String? repoStock,
   }) async {
     final value = AllocatedAccountRespModel.fromJson(
         allocatedAccountsResponseMultipleContact);
@@ -156,6 +170,13 @@ class MockAllocatedAccountSuccessApi extends Mock
     String? sortOrder,
     String? searchText,
     bool? globalSearch,
+    bool? isStage3contract,
+    bool? isAgeing1FF,
+    bool? isAgeing2FF,
+    bool? isAgeing3FF,
+    bool? isAgeing412FF,
+    bool? isLastCurrentMonthUnpaid,
+    String? repoStock,
   }) async {
     final value = AllocatedAccountRespModel.fromJson(allocatedAccountsResponse);
     return Future.value(value);
@@ -180,6 +201,13 @@ class MockAllocatedAccountNoSearchResponseApi extends Mock
     String? sortOrder,
     String? searchText,
     bool? globalSearch,
+    bool? isStage3contract,
+    bool? isAgeing1FF,
+    bool? isAgeing2FF,
+    bool? isAgeing3FF,
+    bool? isAgeing412FF,
+    bool? isLastCurrentMonthUnpaid,
+    String? repoStock,
   }) async {
     final value = AllocatedAccountRespModel.fromJson(
         allocatedAccountsSearchNoDataResponse!);
@@ -205,6 +233,13 @@ class MockAllocatedAccountSearchResponseApi extends Mock
     String? sortOrder,
     String? searchText,
     bool? globalSearch,
+    bool? isStage3contract,
+    bool? isAgeing1FF,
+    bool? isAgeing2FF,
+    bool? isAgeing3FF,
+    bool? isAgeing412FF,
+    bool? isLastCurrentMonthUnpaid,
+    String? repoStock,
   }) async {
     final value =
         AllocatedAccountRespModel.fromJson(allocatedAccountsSearchResponse!);
@@ -351,6 +386,13 @@ class MockAllocatedAccountNoResponseApi extends Mock
     String? sortOrder,
     String? searchText,
     bool? globalSearch,
+    bool? isStage3contract,
+    bool? isAgeing1FF,
+    bool? isAgeing2FF,
+    bool? isAgeing3FF,
+    bool? isAgeing412FF,
+    bool? isLastCurrentMonthUnpaid,
+    String? repoStock,
   }) async {
     final value =
         AllocatedAccountRespModel.fromJson(allocatedAccountsNoResponse.data!);

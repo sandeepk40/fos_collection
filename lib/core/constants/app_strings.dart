@@ -1,5 +1,5 @@
 // Common
-import "../../features/common/ptp_disposition_constants.dart";
+import "../../features/common/master_config.dart";
 
 const String kLacs = "lacs";
 
@@ -48,7 +48,7 @@ const String kCurrentDPD = "Current DPD (Ageing)";
 const String kPeakAgeing = "Peak ageing";
 const String kAmountCollectedTillDate = "Amount collected till date";
 const String kNoOfInstallmentsPaid = "No of installments paid";
-const String kTotalOverdue = "Total overdue";
+const String kTotalOverdue = "Total overdue amount";
 const String kPaymentMode = "Payment Mode";
 const String kAIC = "AIC";
 const String kVehicleReleaseCharges = "Vehicle release charges";
@@ -149,6 +149,7 @@ const String kDisposition = "Disposition";
 const String kSubDisposition = "Sub-disposition";
 const String kDeathCertificateText = "Death Certificate";
 const String kPleaseMention = "Please mention";
+const String kVehicleInsurance = "Vehicle Insurance";
 const String kCustomerNotAvailableAddress =
     "Customer is not available at address";
 const String kCustomerOutOFStation = "Customer is out of station";
@@ -224,7 +225,6 @@ const String kAutofin = "AUTOFIN";
 const String kFinnone = "FINNONE";
 const String kDD = "DD";
 const String kCash = "Cash";
-const String kInsurance = "Insurance";
 const String kMls = "MLS";
 const String kDynamicQR = "Dynamic QR";
 const String kReceiptLimitExceededMsg =
@@ -234,7 +234,7 @@ const String kCashLimitExceededMsg =
 const String kLimitExceeded = "Limit Exceeded";
 const String kDynamicQRCodeNotAvailableInOffline =
     "Dynamic QR payment option is not available in offline mode. Please come online to use dynamic QR payment option";
-const String kTypeOfInsurance = "Type of Insurance";
+const String kTypeOfInsurance = "Type of";
 const String kPaymentFailedMessage =
     "Payment failed. MOM not recorded. Please retry.";
 //Address Types:
@@ -286,6 +286,14 @@ const String kNewAllocations = "New Allocations";
 const String kNBD = "NPA by Definition (NBD)";
 const String kFullyPaid = "Fully Paid";
 const String kForwardFlow = "Forward flow";
+const String kIsAgeing1FF = "isAgeing1FF";
+const String kIsAgeing2FF = "isAgeing2FF";
+const String kIsAgeing3FF = "isAgeing3FF";
+const String kIsAgeing412FF = "isAgeing412FF";
+const String kUnpaidCCcases = "unpaidCC";
+const String kRepoStock = "RepoStock";
+const String kIsStage3contract = "isStage3contract";
+const String kIsLastCurrentMonthUnpaid = "isLastCurrentMonthUnpaid";
 const String kUnPaidForThisMonth = "Unpaid for this month";
 const String kNormalFlow = "Normal flow";
 const String kSuperVisorVisitNeeded = "Supervisor Visit Needed";
@@ -339,7 +347,7 @@ const String kConfigCollectionsDataStorageFailure =
     "Config CollectionsData Storage Failure";
 const String kDispositionStorageFailure = "Disposition Storage Failure";
 const String kRupees = "₹";
-const String kAccountNumberDoesNotMatched = "Account number does not matched";
+const String kAccountNumberDoesNotMatched = "Account number does not match";
 const String kAccountNumberCannotMoreThan16Digit =
     "Account number cannot be more than 16 digits";
 const String kIfscCodeNotValid = "IFSC code Not Valid";
@@ -409,12 +417,22 @@ const String kAlphaNumericRegXText = "[0-9a-zA-Z]";
 const String kTotalOverDueAmountErrorMessage =
     "Total received amount cannot be lesser than total transaction amount";
 const String kTravelDebt = "Travel debt";
-const String kTravelDebtErrorMessage =
-    "Travel debit limit of ₹500 has exceeded";
-const String kCashDueDayErrorMessage =
-    'Since Cash was not deposited within ${PtpConfig.cashDueDayMaxLimit} days, the "Cash/Cheque/DD" payment is blocked.';
-const String kChequeDdDueDayErrorMessage =
-    'Since Cheques/DDs were not deposited within ${PtpConfig.chequeDdDueDayMaxLimit} days, the "Cash/Cheque/DD" payment is blocked.';
+String kTravelDebtErrorMessage() {
+  return "Travel debit limit of ₹${MasterConfig.dataConfig.kTravelDebtExceedLimit} has exceeded";
+}
+
+String kCashDueDayErrorMessage() {
+  return "Since Cash was not deposited within ${MasterConfig.dataConfig.cashDueDayMaxLimit} days, the Cash/Cheque/DD payment is blocked.";
+}
+
+String kChequeDdDueDayErrorMessage() {
+  return 'Since Cheques/DDs were not deposited within ${MasterConfig.dataConfig.chequeDdDueDayMaxLimit} days, the "Cash/Cheque/DD" payment is blocked.';
+}
+
+String kDailyCashLimitCollectPaymentErrorMessage() {
+  return "Cash limit of ₹. ${MasterConfig.dataConfig.kDailyCashCollectionLimit} has exceeded";
+}
+
 const String kDueDayErrorMessage =
     'Since Cash/Cheque/DD was not deposited within prescribed timeline, the "Cash/Cheque/DD" payment is blocked.';
 const String kNoNotificationMessage = "No Notification Found for User";
@@ -481,15 +499,21 @@ const String kCallStarted = "STARTED";
 const String kCallNotConnected = "Not Connected";
 const String kCallCompleted = "COMPLETED";
 const String kLastVisitAddressTitle = "Last visit address";
-const String kLastReceiptGeneratedAddressTitle = "Last receipt generation address";
+const String kLastReceiptGeneratedAddressTitle =
+    "Last receipt generation address";
 const String kViewOnMap = "View on map";
 const String kNoNavigationAppTitle = "Navigation App not found";
-const String kNoNavigationAppMessage = "Please install any navigation application to proceed further.";
-const String kAndroidGoogleMapsUrl="https://www.google.com/maps/search/?api=1&query=";
-const String kGoogleMapsPlayStoreUrl = "https://play.google.com/store/apps/details?id=com.google.android.apps.maps";
+const String kNoNavigationAppMessage =
+    "Please install any navigation application to proceed further.";
+const String kAndroidGoogleMapsUrl =
+    "https://www.google.com/maps/search/?api=1&query=";
+const String kGoogleMapsPlayStoreUrl =
+    "https://play.google.com/store/apps/details?id=com.google.android.apps.maps";
 const String kAppleMapsUrl = "https://maps.apple.com/?q=";
-const String kAppleGooleMapsUrl = "comgooglemaps://?saddr=&directionsmode=driving&daddr=";
-const String kAppleGoolgeMapsAppStoreUrl = "https://apps.apple.com/us/app/google-maps/id585027354";
+const String kAppleGooleMapsUrl =
+    "comgooglemaps://?saddr=&directionsmode=driving&daddr=";
+const String kAppleGoolgeMapsAppStoreUrl =
+    "https://apps.apple.com/us/app/google-maps/id585027354";
 const String kMahindraNumber = "(27366843287473847)";
 const String kEvolutePrefix = "ES";
 const String kVisiontekPrefix = "97";
@@ -500,3 +524,7 @@ const String kCalender = "calender";
 const String kLegalFilesContainerKey = "legal_files";
 const String kDashBoardStorageFailure = "DashBoardDataStorageFailure";
 const String kDocumentNotAvailableMsg = "Document not available";
+
+const String kColumnFirstName = "firstName";
+const String kColumnMiddleName = "middleName";
+const String kColumnLastName = "lastName";

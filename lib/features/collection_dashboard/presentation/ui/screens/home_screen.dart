@@ -1,6 +1,13 @@
+import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
+import "package:dls/fonts/app_fonts.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:dls/widgets/appbar/new_dashboard_appbar_widget.dart";
+import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
+import "package:dls/widgets/toggle_button/toggle_widget.dart";
+import "package:localization/localization.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:network/utils/connectivity_info.dart";
@@ -8,6 +15,7 @@ import "package:storage/storage_manager.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
+import "../../../../accounts/allocated_accounts/filter_enum.dart";
 import "../../../../accounts/allocated_accounts/filter_type.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
@@ -31,15 +39,20 @@ import "../widgets/performance/home_performance_widget.dart";
 
 class HomeScreen extends StatelessWidget {
   final Function(int) onToggleButtonTapped;
-
-  HomeScreen({Key? key, required this.onToggleButtonTapped}) : super(key: key);
+  final Function onLogout;
+  HomeScreen(
+      {Key? key, required this.onToggleButtonTapped, required this.onLogout})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: BlocProvider(
         create: (context) => HomeScreenBloc(),
-        child: HomeScreenView(onToggleButtonTapped: onToggleButtonTapped),
+        child: HomeScreenView(
+          onToggleButtonTapped: onToggleButtonTapped,
+          onLogout: onLogout,
+        ),
       ),
     );
   }
@@ -47,8 +60,10 @@ class HomeScreen extends StatelessWidget {
 
 class HomeScreenView extends StatefulWidget {
   final Function(int) onToggleButtonTapped;
+  final Function onLogout;
 
-  HomeScreenView({Key? key, required this.onToggleButtonTapped})
+  HomeScreenView(
+      {Key? key, required this.onToggleButtonTapped, required this.onLogout})
       : super(key: key);
 
   final iconButton = IconButton(
@@ -70,6 +85,9 @@ class _HomeScreenViewState extends State<HomeScreenView> {
   void initState() {
     super.initState();
     context.read<HomeScreenBloc>().add(GetLandingCollectionsEvent());
+    context
+        .read<HomeScreenBloc>()
+        .add(UpdateNotificationCountEvent());
   }
 
   @override
@@ -104,8 +122,11 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                     value: BlocProvider.of<HomeScreenBloc>(context)),
               ], child: HomeScreenSearch());
             })).then((value) => context
-                .read<HomeScreenBloc>()
-                .add(GetLandingCollectionsEvent()));
+                    .read<HomeScreenBloc>()
+                    .add(GetLandingCollectionsEvent()));
+          },
+          onLogout: () {
+            widget.onLogout();
           },
           onlineVisibility: true,
           isOnline: state.isNetworkStatus,
@@ -145,9 +166,11 @@ class _HomeScreenViewState extends State<HomeScreenView> {
             xoXoDayIncentive: state.homeScreenEntity?.xoxodayIncentive ?? "",
             xoXoDayUrl: state.homeScreenEntity?.xoxodayUrl ?? "",
             onXOXOClick: (String url) {
-              context
-                  .read<HomeScreenBloc>()
-                  .add(XOXOUrlLaunchTapEvent(url: url));
+              if (state.isNetworkStatus) {
+                context
+                    .read<HomeScreenBloc>()
+                    .add(XOXOUrlLaunchTapEvent(url: url));
+              }
             },
           ),
         ),
@@ -215,15 +238,16 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                             myTasksEntityList:
                                 state.homeScreenEntity?.myTasksList ?? [],
                             onItemSelected: (type) {
-                              switch(type){
-                                case MyTaskType.casesToday:{
-                                  collectionGlobalNavigatorKey.currentState
-                                      ?.push(
-                                      MaterialPageRoute(builder: (context) {
-                                        return MyCalendarScreen();
-                                      }));
-                                  break;
-                                }
+                              switch (type) {
+                                case MyTaskType.casesToday:
+                                  {
+                                    collectionGlobalNavigatorKey.currentState
+                                        ?.push(MaterialPageRoute(
+                                            builder: (context) {
+                                      return MyCalendarScreen();
+                                    }));
+                                    break;
+                                  }
                                 case MyTaskType.cashTobeDepositied:
                                   {
                                     _navigateToDeposition();
@@ -232,26 +256,17 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                 case MyTaskType.is3PlusBrokenPTP:
                                 case MyTaskType.ffContracts:
                                 case MyTaskType.is30Plus6MOBContracts:
-                                  navigateToAllocatedAccounts(type);
-                                  break;
                                 case MyTaskType.lastPlusCurrentMonthUnpaid:
                                 case MyTaskType.ageing1FF:
                                 case MyTaskType.ageing3FF:
                                 case MyTaskType.stage3Contracts:
                                 case MyTaskType.ageing2FF:
                                 case MyTaskType.ageing4to12FF:
-                                  {
-                                    // collectionGlobalNavigatorKey.currentState?.push(
-                                    //     MaterialPageRoute(builder: (context) {
-                                    //       return AllocatedAccountsPage(
-                                    //         allocatedAccountsActions:
-                                    //         AllocatedAccountsActions());
-                                    //     }));
-                                    break;
-                                  }
                                 case MyTaskType.unpaidCCcases:
+                                case MyTaskType.repoStockCount:
+                                  navigateToAllocatedAccounts(type);
+                                  break;
                                 case MyTaskType.fiAssigned:
-                                case MyTaskType.repoStock:
                                 case MyTaskType.undefined:
                                 default:
                                   break;
@@ -273,7 +288,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                           const QuickUtilitiesHeader(),
                           const SizedBox(height: Constants.kSize16),
                           QuickUtilitiesDetails(
-                            isOnline : state.isNetworkStatus,
+                            isOnline: state.isNetworkStatus,
                             onPressedTile: (index) {
                               switch (index) {
                                 case 0:
@@ -333,25 +348,60 @@ class _HomeScreenViewState extends State<HomeScreenView> {
 
   void navigateToAllocatedAccounts(MyTaskType type) {
     FilterType? filterType;
-    switch(type){
+    switch (type) {
       case MyTaskType.is3PlusBrokenPTP:
-        filterType = FilterType.brokenPTP;
+        filterType =
+            FilterType(filterEnum: FilterEnum.brokenPTP, isFilter: true);
         break;
       case MyTaskType.ffContracts:
-        filterType = FilterType.ffContracts;
+        filterType =
+            FilterType(filterEnum: FilterEnum.ffContracts, isFilter: true);
         break;
       case MyTaskType.is30Plus6MOBContracts:
-        filterType = FilterType.is30Plus6MOBContracts;
+        filterType = FilterType(
+            filterEnum: FilterEnum.thirtyPlus6MOBContracts, isFilter: true);
+        break;
+      case MyTaskType.lastPlusCurrentMonthUnpaid:
+        filterType = FilterType(
+            filterEnum: FilterEnum.lastCurrentMonthUnpaid, isFilter: false);
+        break;
+      case MyTaskType.ageing1FF:
+        filterType =
+            FilterType(filterEnum: FilterEnum.ageing1FF, isFilter: false);
+        break;
+      case MyTaskType.ageing3FF:
+        filterType =
+            FilterType(filterEnum: FilterEnum.ageing3FF, isFilter: false);
+        break;
+      case MyTaskType.stage3Contracts:
+        filterType =
+            FilterType(filterEnum: FilterEnum.stage3contract, isFilter: false);
+        break;
+      case MyTaskType.ageing2FF:
+        filterType =
+            FilterType(filterEnum: FilterEnum.ageing2FF, isFilter: false);
+        break;
+      case MyTaskType.ageing4to12FF:
+        filterType =
+            FilterType(filterEnum: FilterEnum.ageing412FF, isFilter: false);
+        break;
+      case MyTaskType.unpaidCCcases:
+        filterType =
+            FilterType(filterEnum: FilterEnum.unpaidCCcases, isFilter: true);
+        break;
+      case MyTaskType.repoStockCount:
+        filterType =
+            FilterType(filterEnum: FilterEnum.repoStock, isFilter: false);
         break;
     }
-      collectionGlobalNavigatorKey.currentState?.push(
-          MaterialPageRoute(builder: (context) {
-            return AllocatedAccountsPage(
-              allocatedAccountsActions:
-              AllocatedAccountsActions(),selectedFilter: filterType,);
-          }));
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (context) {
+      return AllocatedAccountsPage(
+        allocatedAccountsActions: AllocatedAccountsActions(),
+        selectedFilter: filterType,
+      );
+    }));
   }
-
 
   void _navigateToDeposition() {
     homeNavigatorKey.currentContext

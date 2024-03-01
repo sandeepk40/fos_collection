@@ -73,7 +73,7 @@ void main() {
         () {
       // Arrange
       final mockAccountList = [
-        AllocatedAccountDB(DateTime.now(), "", amount: 10 ,accountStatus: "PD"),
+        AllocatedAccountDB(DateTime.now(), "", amount: 10, accountStatus: "PD"),
         AllocatedAccountDB(DateTime.now(), "", amount: 20, accountStatus: "BD")
       ];
       // Act
@@ -243,9 +243,41 @@ void main() {
         // when(() => mockResults.toList()).thenReturn([]);
         // Mocking the query method to return mockResults
         when(() => mockDBSource.getAllocatedAccounts(
-                "hpaNumber == \$0 OR vehicleRegNumber == \$0 LIMIT(1)",
+            "$kColumnFirstName CONTAINS[c] \$0 OR $kColumnMiddleName CONTAINS[c] \$0 OR $kColumnLastName CONTAINS[c] \$0 OR "
+                "$kColumnHPANumber == \$0 OR $kColumnVehicleRegNumber == \$0 ",
                 [allocatedAccountsReqEntity.searchText]))
             .thenAnswer((_) => mockResults);
+        // Act
+        final result = dataSource.fetchAccountListing(
+          currentPage,
+          itemsPerPage,
+          null,
+          searchText: allocatedAccountsReqEntity.searchText,
+        );
+
+        // Assert
+        expect(result, isA<List<AllocatedAccountDB>>());
+        expect(result, isEmpty);
+      },
+    );
+
+    test(
+      "fetchAccountListing with Search Customer Name",
+      () {
+        // Arrange
+        const currentPage = 1;
+        const itemsPerPage = 10;
+
+        AllocatedAccountsReqEntity allocatedAccountsReqEntity =
+            AllocatedAccountsReqEntity();
+        allocatedAccountsReqEntity.searchText = "LOREM123456354";
+
+        when(() => mockDBSource.getAllocatedAccounts(
+                "$kColumnFirstName CONTAINS[c] \$0 OR $kColumnMiddleName CONTAINS[c] \$0 OR $kColumnLastName CONTAINS[c] \$0 OR "
+                "$kColumnHPANumber == \$0 OR $kColumnVehicleRegNumber == \$0 ",
+                [
+                  allocatedAccountsReqEntity.searchText
+                ])).thenAnswer((_) => mockResults);
         // Act
         final result = dataSource.fetchAccountListing(
           currentPage,

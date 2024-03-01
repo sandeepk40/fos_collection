@@ -9,11 +9,15 @@ class NudgeActivityWidget extends StatelessWidget {
   String nudgeText;
   bool roundedTop;
   bool roundedBottom;
+  double? height;
+  double? paddingTop;
 
   NudgeActivityWidget({
     Key? key,
     required this.nudgeTextColor,
     required this.nudgeText,
+    this.height,
+    this.paddingTop,
     required this.nudgeBackground,
     this.roundedTop = true,
     this.roundedBottom = false,
@@ -22,7 +26,7 @@ class NudgeActivityWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: Constants.kSize50,
+      height: height ?? Constants.kSize50,
       width: double.infinity,
       decoration: BoxDecoration(
         borderRadius: roundedTop && roundedBottom
@@ -49,7 +53,8 @@ class NudgeActivityWidget extends StatelessWidget {
         ],
       ),
       child: Padding(
-        padding: const EdgeInsets.only(left: Constants.kSize20),
+        padding:
+            EdgeInsets.only(left: Constants.kSize20, top: paddingTop ?? 0.0),
         child: Row(
           children: [
             Icon(

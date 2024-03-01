@@ -214,8 +214,6 @@ LoanDetails _$LoanDetailsFromJson(Map<String, dynamic> json) => LoanDetails(
       amountCollectedTillDate:
           (json['amountCollectedTillDate'] as num?)?.toDouble() ?? 0.0,
       amountFinanced: (json['amountFinanced'] as num?)?.toDouble() ?? 0.0,
-      cashHandlingCharges:
-          (json['cashHandlingCharges'] as num?)?.toDouble() ?? 0.0,
       chequeReturnCharges:
           (json['chequeReturnCharges'] as num?)?.toDouble() ?? 0.0,
       collectionPropensity: json['collectionPropensity'] as String? ?? '',
@@ -287,7 +285,6 @@ Map<String, dynamic> _$LoanDetailsToJson(LoanDetails instance) =>
       'aic': instance.aic,
       'legalCharges': instance.legalCharges,
       'vehicleReleaseCharges': instance.vehicleReleaseCharges,
-      'cashHandlingCharges': instance.cashHandlingCharges,
       'npaCategory': instance.npaCategory,
       'disposalLossDate': instance.disposalLossDate,
       'deliquencyString': instance.deliquencyString,

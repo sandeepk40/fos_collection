@@ -126,6 +126,15 @@
   "infoMsgForErrorOnReceipt":"Please note that for any receipts marked as error today, you have time until tomorrow to remove the error mark against that receipt and include it for deposition.",
   "pleaseComeOnlineMsg":"Please come online to perform deposition.",
   "paymentReceiptGeneratedAndMOMRecordedSuccessfully":"Payment receipt generated and MOM recorded successfully",
+  "pleaseComeOnlineMsg":"Please come online to perform deposition.",
+  "dailyCashLimitErrorMessage":"Installment amount exceeds daily cash collection limit of ₹. {kDailyCashCollectionLimit}. Please use any other payment mode other than cash.",
+  "@dailyCashLimitErrorMessage": {
+      "placeholders": {
+        "kDailyCashCollectionLimit": {
+         "type":"String"
+        }
+      }
+    },
   "ptpMomHistory":"PTP/MOM history",
   "viewPtpMomHistory":"View PTP/MOM History",
   "ptpHistory":"PTP history",
@@ -156,5 +165,16 @@
   "yesCancel":  "Yes, Cancel",
   "cancelPisConfirmationText":  "Are you sure you want to cancel pay-in slip(s)?",
   "addContactNumber": "Add Contact Number",
-  "addAddress": "Add Address"
+  "addAddress": "Add Address",
+  "cashOnline": "Cash Online",
+  "cashOffline": "Cash Offline",
+  "consumedLimitErrorText": "Cluster level cash limit exceeded for this customer. Please collect payment using Cheque/DD or digital mode",
+  "consumedLimitCollectPaymentCashErrorText":"Based on cluster cash limit, max. of Rs.{allowedAmount} cash payment is only allowed currently.",
+    "@consumedLimitCollectPaymentCashErrorText": {
+        "placeholders": {
+          "allowedAmount": {
+           "type":"String"
+          }
+        }
+      }
 }

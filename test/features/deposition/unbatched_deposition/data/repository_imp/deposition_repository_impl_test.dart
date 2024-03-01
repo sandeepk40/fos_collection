@@ -40,7 +40,7 @@ void main() {
           DepositionResponseModel(
               status: "success",
               depositionListData: DepositionListData(
-                  cashList: [
+                  cashOnlineList: [
                     ReceiptData(
                         receiptNo: "1004260261",
                         hpaNo: "6564049",
@@ -72,8 +72,8 @@ void main() {
                   ],
                   totalChequeReceipts: 1,
                   totalChequeAmount: 11000,
-                  totalCashReceipts: 10000,
-                  totalCashAmount: 1,
+                  totalOnlineCashAmount: 10000,
+                  totalOnlineCashReceipts: 1,
                   totalDDAmount: 25000,
                   totalDDReceipts: 1));
       return depositionListResponseModel;

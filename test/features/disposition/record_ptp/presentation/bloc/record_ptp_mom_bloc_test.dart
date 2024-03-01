@@ -1,3 +1,4 @@
+import "package:database/collection/user_location/tables/user_location_data.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:flutter/foundation.dart";
 import "package:flutter/services.dart";
@@ -12,11 +13,14 @@ import "package:fos_collection/features/accounts/account_details/data/model/acco
 import "package:fos_collection/features/accounts/account_details/domain/repositories/account_details_repository.dart";
 import "package:fos_collection/features/common/account/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
-import "package:fos_collection/features/common/ptp_disposition_constants.dart";
+import "package:fos_collection/features/common/master_config.dart";
+import "package:fos_collection/features/common/user_location/data/local/user_location_db_data_source.dart";
+import "package:fos_collection/features/data_sync/inbound/data/repository_impl/config_master_data_repository_impl.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_response_model.dart";
+import "package:fos_collection/features/disposition/record_ptp/domain/entities/consumed_limit_entity.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/entities/customer_traceable_entity.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_entity.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_enums.dart";
@@ -56,6 +60,25 @@ class MockSystemStatusManager extends Mock implements SystemStatusManagerImpl {}
 
 class MockStorage extends Mock implements Storage {}
 
+class MockConfigMasterDataRepository extends Mock
+    implements ConfigMasterDataRepositoryImpl {}
+
+class MockUserLocationDbDataSourceImpl extends Mock
+    implements UserLocationDbDataSourceImpl {
+  @override
+  UserLocationData? getUserLocationData() {
+    return UserLocationData();
+  }
+
+  @override
+  Future<bool> storeUserLocationData(
+      {required double latitude,
+      required double longitude,
+      required DateTime currentDate}) {
+    return Future.value(true);
+  }
+}
+
 void main() {
   late MockRecordPtpMomRepository mockRecordPtpMomRepository;
   late RecordPtpBloc recordPtpMomBloc;
@@ -65,6 +88,8 @@ void main() {
   late MockUnDepositedPaymentsRepository mockUnDepositedPaymentsRepository;
   late MockSystemStatusManager mockSystemStatusManager;
   late MockStorage mockStorage;
+  late MockConfigMasterDataRepository mockConfigMasterDataRepository;
+  late MockUserLocationDbDataSourceImpl mockUserLocationDbDataSourceImpl;
 
   List<DispositionDataOfflineModelEntity> dispositionDataEntity = [];
   List<ConfigurationsDataCommonEntity> personContactedDataEntity = [];
@@ -169,19 +194,24 @@ void main() {
     mockUnDepositedPaymentsRepository = MockUnDepositedPaymentsRepository();
     mockSystemStatusManager = MockSystemStatusManager();
     mockStorage = MockStorage();
+    mockConfigMasterDataRepository = MockConfigMasterDataRepository();
+    mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
     recordPtpMomBloc = RecordPtpBloc(
-      recordPtpMomRepository: mockRecordPtpMomRepository,
-      masterDataRepositoryObj: mockPTPMOMMasterDataRepository,
-      accountDetailsRepository: mockAccountDetailsRepository,
-      allocatedAccountsRepository: mockAllocatedAccountsRepository,
-      unDepositedPaymentsRepository: mockUnDepositedPaymentsRepository,
-      systemStatusManager: mockSystemStatusManager,
-      storage: mockStorage,
-    );
+        recordPtpMomRepository: mockRecordPtpMomRepository,
+        masterDataRepositoryObj: mockPTPMOMMasterDataRepository,
+        accountDetailsRepository: mockAccountDetailsRepository,
+        allocatedAccountsRepository: mockAllocatedAccountsRepository,
+        unDepositedPaymentsRepository: mockUnDepositedPaymentsRepository,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+        systemStatusManager: mockSystemStatusManager,
+        storage: mockStorage,
+        configMasterDataRepository: mockConfigMasterDataRepository);
     recordPtpMomBloc.recordPtpMomEntity = RecordPtpEntity();
     recordPtpMomBloc.recordPtpMomEntity.addressEntities = addressEntities;
     recordPtpMomBloc.recordPtpMomEntity.contactEntities = contactEntities;
     recordPtpMomBloc.recordPtpMomEntity.modeOfContact = modeOfContact;
+    recordPtpMomBloc.recordPtpMomEntity.longitude = 0.0;
+    recordPtpMomBloc.recordPtpMomEntity.longitude = 0.0;
     recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact =
         selectModeOfContact;
     recordPtpMomBloc.recordPtpMomEntity.haveYouSeenVehicleOptions =
@@ -302,22 +332,23 @@ void main() {
           .thenAnswer((_) => Future.value(true));
       when(() => mockUnDepositedPaymentsRepository.fetchUnDepositedPayments())
           .thenAnswer((_) => Future.value(Success([])));
-      when(() => mockPTPMOMMasterDataRepository.fetchPtpMomConfigurationsData())
-          .thenAnswer((_) => Future.value(
-                Success(PTPMOMConfigCollectionsDataEntity(
-                    personContactedDataEntity: personContactedDataEntity,
-                    proofOfVisitDataEntity: proofOfVisitDataEntity,
-                    vehicleWithDataEntity: vehicleWithDataEntity)),
-              ));
+      when(() => mockConfigMasterDataRepository.fetchMasterConfigData())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockRecordPtpMomRepository.getConsumedLimit(
+              clusterId: "",
+              receiptDate:
+                  date_time_helper.DateTimeHelper.changeDateFormatCalendarDate(
+                      DateTime.now()),
+              amount: "0"))
+          .thenAnswer((_) => Future.value(Success(ConsumedLimitEntity())));
       recordPtpMomBloc.add(GetAllocatedAccountEvent());
       await untilCalled(
           () => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData());
       await untilCalled(
-          () => mockPTPMOMMasterDataRepository.fetchPtpMomConfigurationsData());
+          () => mockConfigMasterDataRepository.fetchMasterConfigData());
 
       verify(() => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData());
-      verify(
-          () => mockPTPMOMMasterDataRepository.fetchPtpMomConfigurationsData());
+      verify(() => mockConfigMasterDataRepository.fetchMasterConfigData());
     });
 
     test(
@@ -344,26 +375,28 @@ void main() {
           .thenAnswer((_) => Future.value(true));
       when(() => mockUnDepositedPaymentsRepository.fetchUnDepositedPayments())
           .thenAnswer((_) => Future.value(Success([])));
-      when(() => mockPTPMOMMasterDataRepository.fetchPtpMomConfigurationsData())
-          .thenAnswer((_) => Future.value(Success(
-              PTPMOMConfigCollectionsDataEntity(
-                  configDataEntity: configDataEntity,
-                  personContactedDataEntity: personContactedDataEntity,
-                  proofOfVisitDataEntity: proofOfVisitDataEntity,
-                  vehicleWithDataEntity: vehicleWithDataEntity))));
+      when(() => mockConfigMasterDataRepository.fetchMasterConfigData())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockRecordPtpMomRepository.getConsumedLimit(
+              clusterId: "",
+              receiptDate:
+                  date_time_helper.DateTimeHelper.changeDateFormatCalendarDate(
+                      DateTime.now()),
+              amount: "0"))
+          .thenAnswer((_) => Future.value(Success(ConsumedLimitEntity())));
 
       recordPtpMomBloc.add(GetAllocatedAccountEvent());
       await untilCalled(
           () => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData());
       await untilCalled(
-          () => mockPTPMOMMasterDataRepository.fetchPtpMomConfigurationsData());
+          () => mockConfigMasterDataRepository.fetchMasterConfigData());
       final expectedStates = [
         RecordPtpDataState(
             ptpMomState: RecordPtpStateStatus.updateField,
             fieldError: fieldError,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity,
             showLoader: false,
-            stateCounter: 5),
+            stateCounter: 6),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -385,14 +418,19 @@ void main() {
               dispositionType: kCustomerNonContactble,
               contactMode: kVisit))
           .thenAnswer((_) => Future.value(Success(CustomerTraceableEntity())));
+      when(() => mockRecordPtpMomRepository.getConsumedLimit(
+              clusterId: "",
+              receiptDate:
+                  date_time_helper.DateTimeHelper.changeDateFormatCalendarDate(
+                      DateTime.now()),
+              amount: "0"))
+          .thenAnswer((_) => Future.value(Success(ConsumedLimitEntity())));
       when(() => mockRecordPtpMomRepository.checkOnline())
           .thenAnswer((_) => Future.value(true));
       when(() => mockUnDepositedPaymentsRepository.fetchUnDepositedPayments())
           .thenAnswer((_) => Future.value(Success([])));
-      when(() => mockPTPMOMMasterDataRepository.fetchPtpMomConfigurationsData())
-          .thenAnswer((_) => Future.value(
-                Fail(ErrorResponse("", [""])),
-              ));
+      when(() => mockConfigMasterDataRepository.fetchMasterConfigData())
+          .thenAnswer((_) => Future.value(false));
       recordPtpMomBloc.add(GetAllocatedAccountEvent());
       final expectedStates = [];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -1748,6 +1786,38 @@ void main() {
         "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as supervisorVisit "
         "with RecordPtpWhichForm as canNotPayVisit"
+        "with SubDisposition is InsuranceClaimRejected", () async {
+      recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
+      var selectDispositionEntity = DispositionDataOfflineModelEntity(
+          kCanNotPay, "", subDispositionDataEntity);
+      SubDispositionDataOfflineModelEntity subDispositionEntity =
+          SubDispositionDataOfflineModelEntity(
+              kInsuranceClaimRejected, "", "", 0, false, false, false);
+      recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
+          selectDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
+          subDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
+          personContactedEntity;
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.supervisorVisit,
+        isSupervisorVisit: isRequestForSupervisorVisit,
+      ));
+      final expectedStates = [
+        RecordPtpDataState(
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
+      ];
+      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
+        "with selectField as supervisorVisit "
+        "with RecordPtpWhichForm as canNotPayVisit"
         "with SubDisposition is VehicleTheftStolen", () async {
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
@@ -1755,6 +1825,38 @@ void main() {
       SubDispositionDataOfflineModelEntity subDispositionEntity =
           SubDispositionDataOfflineModelEntity(
               kCanNotPayVehicleTheftStolen, "", "", 0, false, false, false);
+      recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
+          selectDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
+          subDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
+          personContactedEntity;
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.supervisorVisit,
+        isSupervisorVisit: isRequestForSupervisorVisit,
+      ));
+      final expectedStates = [
+        RecordPtpDataState(
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
+      ];
+      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
+        "with selectField as supervisorVisit "
+        "with RecordPtpWhichForm as canNotPayVisit"
+        "with SubDisposition is VehicleAccident", () async {
+      recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
+      var selectDispositionEntity = DispositionDataOfflineModelEntity(
+          kCanNotPay, "", subDispositionDataEntity);
+      SubDispositionDataOfflineModelEntity subDispositionEntity =
+          SubDispositionDataOfflineModelEntity(
+              kVehicleAccident, "", "", 0, false, false, false);
       recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
           selectDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
@@ -1844,6 +1946,38 @@ void main() {
         "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as supervisorVisit "
         "with RecordPtpWhichForm as willNotPayVisit"
+        "with SubDisposition is InsuranceClaimRejected", () async {
+      recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
+      var selectDispositionEntity = DispositionDataOfflineModelEntity(
+          kWillNotPay, "", subDispositionDataEntity);
+      SubDispositionDataOfflineModelEntity subDispositionEntity =
+          SubDispositionDataOfflineModelEntity(
+              kInsuranceClaimRejected, "", "", 0, false, false, false);
+      recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
+          selectDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
+          subDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
+          personContactedEntity;
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.supervisorVisit,
+        isSupervisorVisit: isRequestForSupervisorVisit,
+      ));
+      final expectedStates = [
+        RecordPtpDataState(
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
+      ];
+      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
+        "with selectField as supervisorVisit "
+        "with RecordPtpWhichForm as willNotPayVisit"
         "with SubDisposition is VehicleTheftStolen", () async {
       recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
       var selectDispositionEntity = DispositionDataOfflineModelEntity(
@@ -1851,6 +1985,38 @@ void main() {
       SubDispositionDataOfflineModelEntity subDispositionEntity =
           SubDispositionDataOfflineModelEntity(
               kWillNotPayVehicleTheftStolen, "", "", 0, false, false, false);
+      recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
+          selectDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
+          subDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
+          personContactedEntity;
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+        selectField: RecordPtpFieldSelect.supervisorVisit,
+        isSupervisorVisit: isRequestForSupervisorVisit,
+      ));
+      final expectedStates = [
+        RecordPtpDataState(
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
+      ];
+      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
+        "with selectField as supervisorVisit "
+        "with RecordPtpWhichForm as willNotPayVisit"
+        "with SubDisposition is VehicleAccident", () async {
+      recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
+      var selectDispositionEntity = DispositionDataOfflineModelEntity(
+          kWillNotPay, "", subDispositionDataEntity);
+      SubDispositionDataOfflineModelEntity subDispositionEntity =
+          SubDispositionDataOfflineModelEntity(
+              kVehicleAccident, "", "", 0, false, false, false);
       recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
           selectDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
@@ -2149,8 +2315,8 @@ void main() {
       var loadingState =
           recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
       var description = "";
-      description = kReceiptLimitExceededMsg.replaceAll(
-          "{1}", "${DispositionConfig.kFEsOfflineNoOfRecipeCollectionLimit}");
+      description = kReceiptLimitExceededMsg.replaceAll("{1}",
+          "${MasterConfig.dataConfig.kFEsOfflineNoOfRecipeCollectionLimit}");
 
       var failureState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
@@ -2178,7 +2344,7 @@ void main() {
           recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
       var description = "";
       description = kCashLimitExceededMsg.replaceAll("{1}",
-          "${DispositionConfig.kFEsOfflineAmountCollectionLimit.amountInLacsString()}");
+          "${MasterConfig.dataConfig.kFEsOfflineAmountCollectionLimit.amountInLacsString()}");
 
       var failureState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,

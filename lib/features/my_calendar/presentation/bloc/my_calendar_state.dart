@@ -6,6 +6,7 @@ enum MyCalendarScreenStatus {
   allocatedAccountsSuccess,
   allocatedAccountsNotFound,
   allocatedAccountsFailure,
+  changedCalendarMonth,
   loading,
   none,
 }
@@ -15,26 +16,44 @@ class MyCalendarDataState extends Equatable {
       {required this.toggleCalendarFormat,
       required this.currentCalendarFormat,
       this.key,
+      this.allCount,
+      this.ptpCount,
+      this.cycleDueCount,
+      this.followUpCount,
       this.errorMessage,
+      this.activitiesCalendar,
       this.calendarNudgeType,
       this.selectedDate,
+      this.rangeStartDate,
+      this.isConnected,
+      this.rangeEndDate,
       this.allAllocatedAccounts,
       this.ptpAllocatedAccounts,
       this.cycleDueAllocatedAccounts,
       this.followUpAllocatedAccounts,
+      this.calendarActivityType,
       this.myCalendarScreenStatus});
 
   CalendarFormat toggleCalendarFormat;
   CalendarFormat currentCalendarFormat;
   MyCalendarScreenStatus? myCalendarScreenStatus;
   DateTime? selectedDate;
+  final DateTime? rangeStartDate;
+  final DateTime? rangeEndDate;
   final Key? key;
   final String? errorMessage;
+  final int? allCount;
+  final int? ptpCount;
+  final int? cycleDueCount;
+  final int? followUpCount;
   final CalendarNudgeType? calendarNudgeType;
   List<AllocatedAccountEntity>? allAllocatedAccounts;
   List<AllocatedAccountEntity>? ptpAllocatedAccounts;
   List<AllocatedAccountEntity>? cycleDueAllocatedAccounts;
   List<AllocatedAccountEntity>? followUpAllocatedAccounts;
+  List<ActivitiesCalendarEntity>? activitiesCalendar;
+  CalendarActivityType? calendarActivityType;
+  bool? isConnected;
 
   MyCalendarDataState copyWith({
     Key? key,
@@ -46,12 +65,22 @@ class MyCalendarDataState extends Equatable {
     final List<AllocatedAccountEntity>? ptpAllocatedAccounts,
     final List<AllocatedAccountEntity>? cycleDueAllocatedAccounts,
     final List<AllocatedAccountEntity>? followUpAllocatedAccounts,
+    List<ActivitiesCalendarEntity>? activitiesCalendar,
     final DateTime? selectedDate,
+    final DateTime? rangeStartDate,
+    final DateTime? rangeEndDate,
     final String? errorMessage,
+    final int? allCount,
+    final int? ptpCount,
+    final int? cycleDueCount,
+    final int? followUpCount,
+    final bool? isConnected,
+    final CalendarActivityType? calendarActivityType,
   }) {
     return MyCalendarDataState(
       key: key ?? this.key,
       errorMessage: errorMessage ?? this.errorMessage,
+      activitiesCalendar: activitiesCalendar ?? this.activitiesCalendar,
       toggleCalendarFormat: toggleCalendarFormat ?? this.toggleCalendarFormat,
       currentCalendarFormat:
           currentCalendarFormat ?? this.currentCalendarFormat,
@@ -65,6 +94,14 @@ class MyCalendarDataState extends Equatable {
       myCalendarScreenStatus:
           myCalendarScreenStatus ?? this.myCalendarScreenStatus,
       selectedDate: selectedDate ?? this.selectedDate,
+      rangeStartDate: rangeStartDate ?? this.rangeStartDate,
+      rangeEndDate: rangeEndDate ?? this.rangeEndDate,
+      calendarActivityType: calendarActivityType ?? null,
+      ptpCount: ptpCount ?? this.ptpCount,
+      cycleDueCount: cycleDueCount ?? this.cycleDueCount,
+      followUpCount: followUpCount ?? this.followUpCount,
+      allCount: allCount ?? this.allCount,
+      isConnected: isConnected ?? this.isConnected,
     );
   }
 
@@ -81,5 +118,14 @@ class MyCalendarDataState extends Equatable {
         followUpAllocatedAccounts,
         calendarNudgeType,
         errorMessage,
+        activitiesCalendar,
+        rangeStartDate,
+        rangeEndDate,
+        calendarActivityType,
+        allCount,
+        ptpCount,
+        cycleDueCount,
+        followUpCount,
+    isConnected,
       ];
 }

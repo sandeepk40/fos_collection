@@ -102,7 +102,8 @@ class ReportErrorOnReceiptScreen extends StatelessWidget {
                                 ),
                                 child: DepositionCardWidget(
                                   receiptDataEntity: state.receiptDataEntity,
-                                  isPaymentModeTag: true,
+                                  isTag: true,
+                                  tagType: TagType.paymentMode,
                                 ),
                               )
                             : Center(

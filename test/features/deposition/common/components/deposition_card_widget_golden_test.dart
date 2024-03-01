@@ -1,3 +1,4 @@
+import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
 import "package:fos_collection/features/deposition/common/components/deposition_card_widget.dart";
@@ -19,7 +20,7 @@ void main() {
             "Deposition Card",
             DepositionCardWidget(
               receiptDataEntity: ReceiptDataEntity(
-                  receiptDate: "2023-06-19T00:00:00",
+                  receiptDate: "2023-12-19",
                   receiptAmount: 10000,
                   customerName: "Sharad Dusane",
                   hpaNo: "6564050",
@@ -29,15 +30,48 @@ void main() {
         ..addScenario(
             "Deposition Card with payment mode tag",
             DepositionCardWidget(
-              isPaymentModeTag: true,
+              isTag: true,
+              tagType: TagType.paymentMode,
               receiptDataEntity: ReceiptDataEntity(
-                  receiptDate: "2023-06-19T00:00:00",
+                  receiptDate: "2023-12-19",
                   receiptAmount: 10000,
                   customerName: "Sharad Dusane",
                   hpaNo: "6564050",
                   branch: "JNP",
                   paymentMode: "Cash",
                   receiptNo: "1004260262"),
+            ))
+        ..addScenario(
+            "Deposition Card with PENDING status tag",
+            DepositionCardWidget(
+              isTag: true,
+              tagType: TagType.status,
+              tagColor: Color(0xffFFD6DE),
+              receiptDataEntity: ReceiptDataEntity(
+                  receiptDate: "2023-12-19",
+                  receiptAmount: 10000,
+                  customerName: "Sharad Dusane",
+                  hpaNo: "6564050",
+                  branch: "JNP",
+                  paymentMode: "Cash",
+                  receiptNo: "1004260262",
+                  status: "PENDING"),
+            ))
+        ..addScenario(
+            "Deposition Card with COMPLETED status tag",
+            DepositionCardWidget(
+              isTag: true,
+              tagType: TagType.status,
+              tagColor: Color(0xffBFF8D6),
+              receiptDataEntity: ReceiptDataEntity(
+                  receiptDate: "2023-12-19",
+                  receiptAmount: 10000,
+                  customerName: "Sharad Dusane",
+                  hpaNo: "6564050",
+                  branch: "JNP",
+                  paymentMode: "Cash",
+                  receiptNo: "1004260262",
+                  status: "COMPLETED"),
             ));
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: collectionMaterialWidgetWrapper());

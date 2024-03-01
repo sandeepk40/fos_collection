@@ -7,22 +7,27 @@ class UnBatchedPaymentEntity extends Equatable {
     this.cashListDetails,
     this.dDListDetails,
     this.chequeListDetails,
+    this.cashOfflineListDetails,
     this.selectedFilterType,
   });
   final UnBatchedPaymentTypeEntity? cashListDetails;
   final UnBatchedPaymentTypeEntity? dDListDetails;
   final UnBatchedPaymentTypeEntity? chequeListDetails;
+  final UnBatchedPaymentTypeEntity? cashOfflineListDetails;
   DepositionChipFilterType? selectedFilterType;
 
   UnBatchedPaymentEntity copyWith(
       {UnBatchedPaymentTypeEntity? cashListDetails,
       UnBatchedPaymentTypeEntity? dDListDetails,
       UnBatchedPaymentTypeEntity? chequeListDetails,
-      DepositionChipFilterType? selectedFilterType}) {
+      DepositionChipFilterType? selectedFilterType,
+      UnBatchedPaymentTypeEntity? cashOfflineListDetails}) {
     return UnBatchedPaymentEntity(
         cashListDetails: cashListDetails ?? this.cashListDetails,
         dDListDetails: dDListDetails ?? this.dDListDetails,
         chequeListDetails: chequeListDetails ?? this.chequeListDetails,
+        cashOfflineListDetails:
+            cashOfflineListDetails ?? this.cashOfflineListDetails,
         selectedFilterType: selectedFilterType ?? this.selectedFilterType);
   }
 
@@ -31,6 +36,7 @@ class UnBatchedPaymentEntity extends Equatable {
         cashListDetails,
         dDListDetails,
         chequeListDetails,
+        cashOfflineListDetails,
         selectedFilterType,
       ];
 
@@ -39,6 +45,8 @@ class UnBatchedPaymentEntity extends Equatable {
     switch (type) {
       case DepositionChipFilterType.cash:
         return cashListDetails;
+      case DepositionChipFilterType.cashOffline:
+        return cashOfflineListDetails;
       case DepositionChipFilterType.dD:
         return dDListDetails;
       case DepositionChipFilterType.cheque:
@@ -46,8 +54,11 @@ class UnBatchedPaymentEntity extends Equatable {
       case DepositionChipFilterType.receiptsWithError:
         Map<DepositionChipFilterType, List<ReceiptDataEntity>>?
             receiptsWithError = {};
-        List<ReceiptDataEntity> cashList =
-            _getReceiptsWithErrorSortedList(cashListDetails?.paymentTypeList);
+
+        List<ReceiptDataEntity> cashList = _getReceiptsWithErrorSortedList([
+          ...?cashListDetails?.paymentTypeList,
+          ...?cashOfflineListDetails?.paymentTypeList,
+        ]);
         List<ReceiptDataEntity> chequeList =
             _getReceiptsWithErrorSortedList(chequeListDetails?.paymentTypeList);
         List<ReceiptDataEntity> ddList =
@@ -87,7 +98,8 @@ class ReceiptDataEntity extends Equatable {
       this.accountType,
       this.paymentMode,
       this.hasError,
-      this.errorReportedDate});
+      this.errorReportedDate,
+      this.status});
   final String? receiptNo;
   final String? hpaNo;
   final double? receiptAmount;
@@ -98,6 +110,7 @@ class ReceiptDataEntity extends Equatable {
   final String? paymentMode;
   final String? errorReportedDate;
   final bool? hasError;
+  final String? status;
   @override
   List<Object?> get props => [
         receiptNo,
@@ -109,7 +122,8 @@ class ReceiptDataEntity extends Equatable {
         accountType,
         paymentMode,
         hasError,
-        errorReportedDate
+        errorReportedDate,
+        status
       ];
 }
 

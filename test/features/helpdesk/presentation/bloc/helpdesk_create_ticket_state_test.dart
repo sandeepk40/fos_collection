@@ -1,4 +1,3 @@
-
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
@@ -58,6 +57,5 @@ void main() {
       expect(state1.props, equals(state2.props));
       expect(state1, equals(state2));
     });
-
   });
 }

@@ -126,7 +126,7 @@ void main() {
     });
     test("emit when A file is removed", () async {
       helpdeskBloc.add(UpdateMediaList(fileList: data.files));
-      helpdeskBloc.add(OnMediaItemRemoved(index: 1,fileList:  data.files));
+      helpdeskBloc.add(OnMediaItemRemoved(index: 1, fileList: data.files));
 
       var expected = RaiseATicketData();
       expected.selectedIssue = "";
@@ -145,8 +145,10 @@ void main() {
       expectLater(helpdeskBloc.stream, emitsInOrder(expectedStates));
     });
     test("emit when Comment is added", () async {
-      helpdeskBloc.add(OnSelectedIssue(selectedIssue: data.issueList.last.issueName,selectedIndex: 1));
-      helpdeskBloc.add(OnSelectedSubIssue(selectedSubIssue: data.issueList.last.subIssues.last));
+      helpdeskBloc.add(OnSelectedIssue(
+          selectedIssue: data.issueList.last.issueName, selectedIndex: 1));
+      helpdeskBloc.add(OnSelectedSubIssue(
+          selectedSubIssue: data.issueList.last.subIssues.last));
       helpdeskBloc.add(OnCommentUpdated(comments: "message"));
 
       var expected = RaiseATicketData();
@@ -174,8 +176,10 @@ void main() {
       expectLater(helpdeskBloc.stream, emitsInOrder(expectedStates));
     });
     test("emit when Sub Issue Type  is Selected", () async {
-      helpdeskBloc.add(OnSelectedIssue(selectedIssue: data.issueList.last.issueName,selectedIndex:  1));
-      helpdeskBloc.add(OnSelectedSubIssue(selectedSubIssue: data.issueList.last.subIssues.first));
+      helpdeskBloc.add(OnSelectedIssue(
+          selectedIssue: data.issueList.last.issueName, selectedIndex: 1));
+      helpdeskBloc.add(OnSelectedSubIssue(
+          selectedSubIssue: data.issueList.last.subIssues.first));
 
       var expected = RaiseATicketData();
       expected.selectedIssue = data.issueList.last.issueName;
@@ -207,7 +211,8 @@ void main() {
     });
     test("emit when Issue Type - ${data.issueList.first.issueName} is Selected",
         () async {
-      helpdeskBloc.add(OnSelectedIssue(selectedIssue: data.issueList.first.issueName,selectedIndex: 0));
+      helpdeskBloc.add(OnSelectedIssue(
+          selectedIssue: data.issueList.first.issueName, selectedIndex: 0));
       var expected = RaiseATicketData();
       expected.selectedIssue = data.issueList.first.issueName;
       expected.selectedSubIssue = "";
@@ -227,7 +232,8 @@ void main() {
     });
     test("emit when Issue Type - ${data.issueList.last.issueName} is Selected",
         () async {
-      helpdeskBloc.add(OnSelectedIssue(selectedIssue: data.issueList.last.issueName,selectedIndex:  1));
+      helpdeskBloc.add(OnSelectedIssue(
+          selectedIssue: data.issueList.last.issueName, selectedIndex: 1));
       var expected = RaiseATicketData();
       expected.selectedIssue = data.issueList.last.issueName;
       expected.selectedIssuePosition = 1;

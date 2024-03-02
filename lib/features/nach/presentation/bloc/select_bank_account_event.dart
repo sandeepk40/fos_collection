@@ -20,9 +20,19 @@ class OnChangeSelectBankAccountEvent extends SelectBankAccountEvent {
   const OnChangeSelectBankAccountEvent({this.selectedAccount});
 }
 
+class OnChangeIFSCCodeEvent extends SelectBankAccountEvent {
+  final String? ifscCode;
+  const OnChangeIFSCCodeEvent({this.ifscCode});
+}
+
 class SelectTypeOfCustomerEvent extends SelectBankAccountEvent {
   final String? customerType;
   const SelectTypeOfCustomerEvent({this.customerType});
+}
+
+class SelectTypeOfAccountEvent extends SelectBankAccountEvent {
+  final String? accountType;
+  const SelectTypeOfAccountEvent({this.accountType});
 }
 
 class ClearDropDownValuesEvent extends SelectBankAccountEvent {
@@ -31,5 +41,16 @@ class ClearDropDownValuesEvent extends SelectBankAccountEvent {
 
 class ValidateAccountNumberEvent extends SelectBankAccountEvent {
   final String accountNumber;
-  const ValidateAccountNumberEvent({required this.accountNumber});
+  final String? confirmAccountNumber;
+  const ValidateAccountNumberEvent(
+      {required this.accountNumber, this.confirmAccountNumber});
+}
+
+class ValidateIFSCCodeEvent extends SelectBankAccountEvent {
+  final String ifscCode;
+  const ValidateIFSCCodeEvent({required this.ifscCode});
+}
+
+class SaveBankAccountEvent extends SelectBankAccountEvent {
+  const SaveBankAccountEvent();
 }

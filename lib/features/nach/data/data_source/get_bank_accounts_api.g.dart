@@ -19,13 +19,12 @@ class _GetBankAccountsApi implements GetBankAccountsApi {
   String? baseUrl;
 
   @override
-  Future<GetBankAccountsResponseModel> getBankAccounts(
-      {required GetBankAccountsRequestModel requestModel}) async {
+  Future<GetBankAccountsResponseModel> getBankAccounts({String? hpaNo}) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'hpaNo': hpaNo};
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
-    final _data = <String, dynamic>{};
-    _data.addAll(requestModel.toJson());
+    final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
         _setStreamType<GetBankAccountsResponseModel>(Options(
       method: 'GET',
@@ -34,7 +33,7 @@ class _GetBankAccountsApi implements GetBankAccountsApi {
     )
             .compose(
               _dio.options,
-              'nach/getaccounts',
+              'bankaccount/getaccounts',
               queryParameters: queryParameters,
               data: _data,
             )

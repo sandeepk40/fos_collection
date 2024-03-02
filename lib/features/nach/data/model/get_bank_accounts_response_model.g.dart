@@ -51,7 +51,7 @@ GetBankAccountsData _$GetBankAccountsDataFromJson(Map<String, dynamic> json) =>
       customerType: json['customerType'] as String? ?? '',
       ifscCode: json['ifscCode'] as String? ?? '',
       bankName: json['bankName'] as String? ?? '',
-      accountNumber: json['accountNumber'] as num? ?? 0,
+      accountNumber: json['accountNumber'] as String? ?? '',
       accountHolderName: json['accountHolderName'] as String? ?? '',
       accountType: json['accountType'] as String? ?? '',
       isRegistered: json['isRegistered'] as bool? ?? false,

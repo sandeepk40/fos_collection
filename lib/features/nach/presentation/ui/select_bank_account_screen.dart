@@ -10,7 +10,9 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../../../../core/components/custom_loading_indicator.dart";
+import "../../../../core/constants/app_constants.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../core/extensions/context_extensions.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../nach/presentation/bloc/select_bank_account_state.dart";
 import "../../../nach/presentation/bloc/select_bank_account_event.dart";
@@ -58,9 +60,13 @@ class SelectBankAccountView extends StatelessWidget {
           break;
       }
     }, buildWhen: (previous, current) {
-      return current.status != SelectBankAccountStatus.bottomSheetStatus;
+      return current.status !=
+              SelectBankAccountStatus.showAddAccountBottomSheet ||
+          current.status != SelectBankAccountStatus.addBankAccountSuccess ||
+          current.status != SelectBankAccountStatus.addBankAccountFailure;
     }, builder: (context, state) {
       return Scaffold(
+        resizeToAvoidBottomInset: true,
         appBar: AppBarFullScreenWidget(
           titleWidget: Text(
             context.allocatedAccountLocalization.selectBankAccount,
@@ -237,25 +243,67 @@ class SelectBankAccountView extends StatelessWidget {
             topRight: Radius.circular(Constants.kPadding16)),
       ),
       isScrollControlled: true,
+      isDismissible: false,
+      enableDrag: false,
       context: buildContext,
       builder: (context) {
         return BlocProvider.value(
           value: BlocProvider.of<SelectBankAccountBloc>(buildContext),
           child: AddContactBottomSheet(
             borrowerCoBorrowersMap: borrowerCoBorrowersMap,
-            selectAccountType: (value) {
+            onSelectCustomerType: (customerType) {
               buildContext
                   .read<SelectBankAccountBloc>()
-                  .add(SelectTypeOfCustomerEvent(customerType: value));
+                  .add(SelectTypeOfCustomerEvent(customerType: customerType));
             },
             clearDropDownValues: () {
               buildContext
                   .read<SelectBankAccountBloc>()
                   .add(ClearDropDownValuesEvent());
             },
-            onChangeAccountNumber: (String accountNumber) {
+            onChangeAccountNumber: (accountNumber, confirmAccountNumber) {
               buildContext.read<SelectBankAccountBloc>().add(
-                  ValidateAccountNumberEvent(accountNumber: accountNumber));
+                  ValidateAccountNumberEvent(
+                      accountNumber: accountNumber,
+                      confirmAccountNumber: confirmAccountNumber));
+            },
+            onIFSCConfirm: (String ifscCode) {
+              buildContext.read<SelectBankAccountBloc>().add(
+                    ValidateIFSCCodeEvent(ifscCode: ifscCode),
+                  );
+            },
+            onChangeIFSCCode: (String ifscCode) {
+              buildContext.read<SelectBankAccountBloc>().add(
+                    OnChangeIFSCCodeEvent(ifscCode: ifscCode),
+                  );
+            },
+            onSelectAccountType: (String accountType) {
+              buildContext.read<SelectBankAccountBloc>().add(
+                    SelectTypeOfAccountEvent(accountType: accountType),
+                  );
+            },
+            onSaveAccount: () {
+              buildContext.read<SelectBankAccountBloc>().add(
+                    SaveBankAccountEvent(),
+                  );
+            },
+            onSubmitSuccess: (hpaNumber, borrowerCoBorrowersMap) {
+              buildContext
+                  .read<SelectBankAccountBloc>()
+                  .add(ClearDropDownValuesEvent());
+              Navigator.of(context).pop();
+              if (borrowerCoBorrowersMap != null) {
+                buildContext.read<SelectBankAccountBloc>().add(
+                    SelectBankAccountInitialEvent(
+                        hpaNumber: hpaNumber,
+                        borrowerCoBorrowersMap: borrowerCoBorrowersMap));
+              }
+            },
+            onSubmitFailure: (String errorMsg) {
+              // var snackBar = SnackBar(content: Text(errorMsg));
+              // ScaffoldMessenger.of(buildContext).showSnackBar(snackBar);
+              bottomSheetScaffoldKey.currentState?.context
+                  .showSnackBarView(errorMsg ?? "");
             },
           ),
         );

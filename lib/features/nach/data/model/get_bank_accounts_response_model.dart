@@ -53,8 +53,8 @@ class GetBankAccountsData {
   String? ifscCode;
   @JsonKey(name: "bankName", defaultValue: "")
   String? bankName;
-  @JsonKey(name: "accountNumber", defaultValue: 0)
-  num? accountNumber;
+  @JsonKey(name: "accountNumber", defaultValue: "")
+  String? accountNumber;
   @JsonKey(name: "accountHolderName", defaultValue: "")
   String? accountHolderName;
   @JsonKey(name: "accountType", defaultValue: "")

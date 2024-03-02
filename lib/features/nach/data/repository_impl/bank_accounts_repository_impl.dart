@@ -21,7 +21,7 @@ class BankDetailsRepositoryImpl extends BankAccountsRepository {
   }) {
     _getBankAccountsApi = getBankAccountsApi ??
         GetBankAccountsApi(
-          // CollectionNetworkClient().dio,
+           //CollectionNetworkClient().dio,
           DioHelper.getDioClientMockoon(),
         );
   }
@@ -34,7 +34,7 @@ class BankDetailsRepositoryImpl extends BankAccountsRepository {
     }
     try {
       GetBankAccountsResponseModel response =
-          await _getBankAccountsApi.getBankAccounts(requestModel: requestModel);
+          await _getBankAccountsApi.getBankAccounts(hpaNo: requestModel.hpaNumber ?? "");
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           if (response.data != null) {
@@ -60,7 +60,7 @@ class BankDetailsRepositoryImpl extends BankAccountsRepository {
                 customerType: accounts.customerType ?? "",
                 ifscCode: accounts.ifscCode ?? "",
                 bankName: accounts.bankName ?? "",
-                accountNumber: accounts.accountNumber ?? 0,
+                accountNumber: accounts.accountNumber ?? "",
                 accountHolderName: accounts.accountHolderName ?? "",
                 accountType: accounts.accountType ?? "",
                 isRegistered: accounts.isRegistered ?? false,

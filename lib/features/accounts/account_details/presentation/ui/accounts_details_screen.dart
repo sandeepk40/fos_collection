@@ -361,7 +361,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       } else if (state.status ==
                           AccountDetailStatus.latLongFailure) {
                         Navigator.pop(context);
-                        addressListBottomSheetScaffoldKey.currentState?.context
+                        bottomSheetScaffoldKey.currentState?.context
                             .showSnackBarView(state.errorMessage ?? "");
                       } else if (state.status ==
                           AccountDetailStatus.legalHistorySuccess) {

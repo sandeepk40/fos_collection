@@ -13,7 +13,7 @@ class SelectBankAccountEntity with EquatableMixin {
   final String customerType;
   final String ifscCode;
   final String bankName;
-  final num accountNumber;
+  final String accountNumber;
   final String accountHolderName;
   final String accountType;
   final bool isRegistered;

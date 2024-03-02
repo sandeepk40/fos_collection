@@ -7,7 +7,9 @@ enum SelectBankAccountStatus {
   success,
   loading,
   failure,
-  bottomSheetStatus,
+  showAddAccountBottomSheet,
+  addBankAccountSuccess,
+  addBankAccountFailure,
   none,
 }
 
@@ -21,6 +23,12 @@ class SelectBankAccountState extends Equatable {
   final String accountNumberErrMessage;
   final String confirmAccountNumberErrMessage;
   final String ifscCodeErrMessage;
+  final String bankName;
+  final bool showIFSCConfirmButton;
+  final bool isSubmittable;
+  final bool showLoader;
+  final Map<String, String>? borrowerCoBorrowersMap;
+  final String hpaNumber;
 
   const SelectBankAccountState(
       {this.status = SelectBankAccountStatus.none,
@@ -31,6 +39,12 @@ class SelectBankAccountState extends Equatable {
       this.selectedAccount = "",
       this.accountName = "",
       this.customerType = "",
+      this.bankName = "",
+      this.showIFSCConfirmButton = false,
+      this.isSubmittable = false,
+      this.showLoader = false,
+      this.borrowerCoBorrowersMap,
+      this.hpaNumber = "",
       this.selectBankAccountListEntity});
 
   SelectBankAccountState copyWith({
@@ -42,6 +56,12 @@ class SelectBankAccountState extends Equatable {
     String? selectedAccount,
     String? accountName,
     String? customerType,
+    bool? showIFSCConfirmButton,
+    bool? isSubmittable,
+    bool? showLoader,
+    String? bankName,
+    Map<String, String>? borrowerCoBorrowersMap,
+    String? hpaNumber,
     SelectBankAccountListEntity? selectBankAccountListEntity,
   }) {
     return SelectBankAccountState(
@@ -51,6 +71,14 @@ class SelectBankAccountState extends Equatable {
         confirmAccountNumberErrMessage: confirmAccountNumberErrMessage ??
             this.confirmAccountNumberErrMessage,
         ifscCodeErrMessage: ifscCodeErrMessage ?? this.ifscCodeErrMessage,
+        showIFSCConfirmButton:
+            showIFSCConfirmButton ?? this.showIFSCConfirmButton,
+        isSubmittable: isSubmittable ?? this.isSubmittable,
+        showLoader: showLoader ?? this.showLoader,
+        bankName: bankName ?? this.bankName,
+        hpaNumber: hpaNumber ?? this.hpaNumber,
+        borrowerCoBorrowersMap:
+        borrowerCoBorrowersMap ?? this.borrowerCoBorrowersMap,
         status: status ?? this.status,
         selectedAccount: selectedAccount ?? this.selectedAccount,
         accountName: accountName ?? this.accountName,
@@ -66,6 +94,12 @@ class SelectBankAccountState extends Equatable {
         accountNumberErrMessage,
         confirmAccountNumberErrMessage,
         ifscCodeErrMessage,
+        showIFSCConfirmButton,
+        isSubmittable,
+        showLoader,
+        bankName,
+        hpaNumber,
+        borrowerCoBorrowersMap,
         errorMessage,
         selectedAccount,
         accountName,

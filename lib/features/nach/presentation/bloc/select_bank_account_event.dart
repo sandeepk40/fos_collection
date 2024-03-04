@@ -54,3 +54,7 @@ class ValidateIFSCCodeEvent extends SelectBankAccountEvent {
 class SaveBankAccountEvent extends SelectBankAccountEvent {
   const SaveBankAccountEvent();
 }
+
+class GetParticipatingBankListEvent extends SelectBankAccountEvent {
+  const GetParticipatingBankListEvent();
+}

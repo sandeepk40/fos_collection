@@ -10,10 +10,7 @@ ParticipatingBankListResponseModel _$ParticipatingBankListResponseModelFromJson(
         Map<String, dynamic> json) =>
     ParticipatingBankListResponseModel(
       status: json['status'] as String? ?? '',
-      data: json['data'] == null
-          ? null
-          : ParticipatingBankListDataModel.fromJson(
-              json['data'] as Map<String, dynamic>),
+      data: json['data'] as String?,
       errorCode: json['errorCode'] as String? ?? '',
       errorResponse: json['errorMessages'] == null
           ? null
@@ -28,16 +25,4 @@ Map<String, dynamic> _$ParticipatingBankListResponseModelToJson(
       'data': instance.data,
       'errorCode': instance.errorCode,
       'errorMessages': instance.errorResponse,
-    };
-
-ParticipatingBankListDataModel _$ParticipatingBankListDataModelFromJson(
-        Map<String, dynamic> json) =>
-    ParticipatingBankListDataModel(
-      message: json['message'] as String? ?? '',
-    );
-
-Map<String, dynamic> _$ParticipatingBankListDataModelToJson(
-        ParticipatingBankListDataModel instance) =>
-    <String, dynamic>{
-      'message': instance.message,
     };

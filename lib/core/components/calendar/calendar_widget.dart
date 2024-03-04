@@ -56,15 +56,6 @@ class _CalendarWidgetState extends State<CalendarWidget> {
   CalendarFormat currentSelectedCalendarFormat = CalendarFormat.week;
   ValueNotifier<DateTime> valueNotifierMonth = ValueNotifier(DateTime.now());
 
-  DateTime getLastDayCalendar() {
-    DateTime now = DateTime.now();
-    int daysInMonth = DateTime(now.year, now.month + 1, 0).day;
-    int daysLeftInMonth = daysInMonth - now.day;
-    DateTime lastDayCalendar =
-        DateTime(now.year, now.month + 2, now.day + daysLeftInMonth + 1);
-    return lastDayCalendar;
-  }
-
   RangeSelectionMode getRangeModeSelection() {
     return widget.selectedCalendarFormat == CalendarFormat.week
         ? RangeSelectionMode.toggledOff
@@ -244,7 +235,7 @@ class _CalendarWidgetState extends State<CalendarWidget> {
           rowHeight: Constants.kSize50,
           daysOfWeekHeight: Constants.kSize40,
           firstDay: kToday,
-          lastDay: getLastDayCalendar(),
+          lastDay: DateTime(kToday.year, kToday.month + 3, 0),
           focusedDay: _focusedDay ?? DateTime.now(),
           headerVisible: false,
           selectedDayPredicate: (day) => isSameDay(_selectedDay, day),

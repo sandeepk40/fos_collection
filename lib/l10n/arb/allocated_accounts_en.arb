@@ -212,7 +212,7 @@
   "wrongContactAddress": "Wrong contact address.",
   "noMobileNumberforWhatsApp":"No mobile number exists to contact borrower via WhatsApp",
   "noMobileNumberforSms":"No mobile number exists to contact borrower via SMS",
-  "accountHolderNameCannotMoreThan255Digits": "Account holder name cannot be more than 255 digits.",
+  "accountHolderNameCannotMoreThan255Digits": "Account holder name cannot be more than 255 characters.",
   "loanRecallNoticeText": "Loan recall notice",
   "demandNoticeText": "Demand notice",
   "arbitrationNoticeText": "Arbitration Notice",

@@ -73,6 +73,7 @@ class RecordPtpEntity with EquatableMixin {
     this.userId,
     this.superVisorVisitStatus,
     this.customerTraceableStatusTypes,
+    this.totalConsumedLimit,
   });
 
   AllocatedAccountEntity? allocatedAccountEntity;
@@ -133,6 +134,7 @@ class RecordPtpEntity with EquatableMixin {
   String? userId;
   SuperVisorVisitStatusTypes? superVisorVisitStatus;
   CustomerTraceableStatusTypes? customerTraceableStatusTypes;
+  int? totalConsumedLimit;
 
   @override
   List<Object?> get props => [
@@ -190,6 +192,7 @@ class RecordPtpEntity with EquatableMixin {
         userId,
         superVisorVisitStatus,
         customerTraceableStatusTypes,
+        totalConsumedLimit,
       ];
 
   RecordPtpWhichForm? whichFormCase() {

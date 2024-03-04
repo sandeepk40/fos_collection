@@ -113,7 +113,9 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                       .selectSubDispositionEntity!.name
                       .contains(kDynamicQR)
                   ? kPaymentFailedMessage
-                  : kPtpSubmitFailureMessage,
+                  : collectPaymentDataState.showClusterLimitError == true
+                      ? "${context.dispositionAndDepositionLocalization.consumedLimitCollectPaymentCashErrorText(collectPaymentDataState.allowedAmount ?? "")}"
+                      : kPtpSubmitFailureMessage,
           subTitle: collectPaymentDataState.paymentEntity!.recordPtpEntity
                       .selectSubDispositionEntity!.name
                       .contains(kDynamicQR) ||
@@ -131,18 +133,22 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
           primaryButtonTitle: getTranslated(context, "ok_text"),
           onPrimaryButtonClick: () {
             Navigator.of(context).pop();
-            collectionGlobalNavigatorKey.currentState?.popUntil((route) {
-              return route.settings.name == AppRouteNames.accountDetails ||
-                  route.isFirst;
-            });
+            if (collectPaymentDataState.showClusterLimitError == null) {
+              collectionGlobalNavigatorKey.currentState?.popUntil((route) {
+                return route.settings.name == AppRouteNames.accountDetails ||
+                    route.isFirst;
+              });
+            }
           },
           isCloseButtonVisible: true,
           onCloseButtonClick: () {
             Navigator.of(context).pop();
-            collectionGlobalNavigatorKey.currentState?.popUntil((route) {
-              return route.settings.name == AppRouteNames.accountDetails ||
-                  route.isFirst;
-            });
+            if (collectPaymentDataState.showClusterLimitError == null) {
+              collectionGlobalNavigatorKey.currentState?.popUntil((route) {
+                return route.settings.name == AppRouteNames.accountDetails ||
+                    route.isFirst;
+              });
+            }
           },
         );
       },
@@ -849,10 +855,11 @@ class DDChequeInstrumentDetailsWidgets extends StatelessWidget {
               collectPaymentDataState.listCollectionPaymentFieldError,
               CollectPaymentEnum.accountHolderName),
           helperText: fieldErrorExist(
-              collectPaymentDataState.listCollectionPaymentFieldError,
-              CollectPaymentEnum.accountHolderName) ?
-          context.allocatedAccountLocalization.accountHolderNameCannotMoreThan255Digits:
-          "",
+                  collectPaymentDataState.listCollectionPaymentFieldError,
+                  CollectPaymentEnum.accountHolderName)
+              ? context.allocatedAccountLocalization
+                  .accountHolderNameCannotMoreThan255Digits
+              : "",
           labelText: context
               .dispositionAndDepositionLocalization.accountHolderNameText,
           isMandatory: true,

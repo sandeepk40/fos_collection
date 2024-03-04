@@ -186,7 +186,25 @@ class CollectPaymentBloc
         emit(state.copyWith(key: UniqueKey(), showDynamicQrCode: true));
       }
     } else {
-      await callSubmitApi(emit);
+      double currentDayTotalCollectedPayment =
+          (paymentEntity.recordPtpEntity.totalConsumedLimit?.toDouble() ?? 0) +
+              (paymentEntity.totalTransactionAmount ?? 0);
+      if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name ==
+              kCash &&
+          (currentDayTotalCollectedPayment >
+              MasterConfig.dataConfig.kDailyCashCollectionLimit)) {
+        emit(state.copyWith(
+            key: UniqueKey(),
+            showLoader: false,
+            succesAlert: false,
+            allowedAmount: (MasterConfig.dataConfig.kDailyCashCollectionLimit -
+                    (paymentEntity.recordPtpEntity.totalConsumedLimit ?? 0))
+                .toString(),
+            showClusterLimitError: true,
+            showMessage: ""));
+      } else {
+        await callSubmitApi(emit);
+      }
     }
   }
 
@@ -268,21 +286,31 @@ class CollectPaymentBloc
         CollectionPaymentEntity(recordPtpEntity: event.recordPtpEntity!);
     if (paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType ==
         kAutofin) {
-      var list  = CommonUtils.getAutoFinTransactionList();
-     if (list.isNotEmpty) {
-         paymentEntity.transactionList = [
-        TransactionTypeData(
-            name: CommonUtils.getAutoFinTransactionList().first.name,
-            value:CommonUtils.getAmount(transactionType: CommonUtils.getAutoFinTransactionList().first.name,recordPtpEntity:  paymentEntity.recordPtpEntity)?? 0, code: 0),
-      ];
-     }
+      var list = CommonUtils.getAutoFinTransactionList();
+      if (list.isNotEmpty) {
+        paymentEntity.transactionList = [
+          TransactionTypeData(
+              name: CommonUtils.getAutoFinTransactionList().first.name,
+              value: CommonUtils.getAmount(
+                      transactionType:
+                          CommonUtils.getAutoFinTransactionList().first.name,
+                      recordPtpEntity: paymentEntity.recordPtpEntity) ??
+                  0,
+              code: 0),
+        ];
+      }
     } else {
-      var list  = CommonUtils.getFinOneTransactionList();
+      var list = CommonUtils.getFinOneTransactionList();
       if (list.isNotEmpty) {
         paymentEntity.transactionList = [
           TransactionTypeData(
               name: CommonUtils.getFinOneTransactionList().first.name,
-              value:CommonUtils.getAmount(transactionType: CommonUtils.getFinOneTransactionList().first.name, recordPtpEntity: paymentEntity.recordPtpEntity)?? 0, code: 0),
+              value: CommonUtils.getAmount(
+                      transactionType:
+                          CommonUtils.getFinOneTransactionList().first.name,
+                      recordPtpEntity: paymentEntity.recordPtpEntity) ??
+                  0,
+              code: 0),
         ];
       }
     }
@@ -452,22 +480,24 @@ class CollectPaymentBloc
         paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
             .contains(kDD)) {
       String confirmAccountNumber = paymentEntity.confirmAccountNumber ?? "";
-      if (confirmAccountNumber.isNotEmpty && confirmAccountNumber.length > kMaxLength16) {
+      if (confirmAccountNumber.isNotEmpty &&
+          confirmAccountNumber.length > kMaxLength16) {
         isDataValid = false;
         CollectionPaymentFieldError collectionPaymentFieldError =
-        CollectionPaymentFieldError(
-            errorMessage: kAccountNumberCannotMoreThan16Digit,
-            collectPaymentEnum: CollectPaymentEnum.confirmAccountNumber);
+            CollectionPaymentFieldError(
+                errorMessage: kAccountNumberCannotMoreThan16Digit,
+                collectPaymentEnum: CollectPaymentEnum.confirmAccountNumber);
         listCollectionPaymentFieldError.add(collectionPaymentFieldError);
       }
 
       String accountHolderName = paymentEntity.accountHolderName ?? "";
-      if (accountHolderName.isNotEmpty && accountHolderName.length > kMaxLength255) {
+      if (accountHolderName.isNotEmpty &&
+          accountHolderName.length > kMaxLength255) {
         isDataValid = false;
         CollectionPaymentFieldError collectionPaymentFieldError =
-        CollectionPaymentFieldError(
-            errorMessage: "",
-            collectPaymentEnum: CollectPaymentEnum.accountHolderName);
+            CollectionPaymentFieldError(
+                errorMessage: "",
+                collectPaymentEnum: CollectPaymentEnum.accountHolderName);
         listCollectionPaymentFieldError.add(collectionPaymentFieldError);
       }
 

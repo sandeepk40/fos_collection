@@ -1,4 +1,6 @@
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
+import "../../../../accounts/account_details/domain/entities/collateral_details_entity.dart";
+import "../../../../accounts/account_details/domain/entities/loan_details_entity.dart";
 
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_constants.dart";
@@ -163,82 +165,93 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
     return accountListing
         .map(
           (account) => AllocatedAccountEntity(
-            loanAccountNumber: account.hpaNumber,
-            accountName: account.firstName.toString().isNotEmpty
-                ? '${account.firstName.toString()} ${(account.middleName ?? "")} ${account.lastName}'
-                : account.entityName ?? "",
-            amount: CommonUtils.formatAmountWithCommas(account.amount ?? 0),
-            currentDemand: account.currentDemand,
-            riskType:
-                AllocatedAccountsUtils.getRiskType(account.riskRating ?? ""),
-            dDate: account.dDate != null
-                ? DateFormat(DateTimeHelper.dateFormat_ddMMMyyyy)
-                    .format(account.dDate!.toLocal())
-                : "",
-            ccReferred: account.ccReferred ?? false,
-            openingDPD: account.openingDpd.toString(),
-            currentDPD: account.currentDpd.toString(),
-            lastEmiDate: account.lastEmiDate != null
-                ? DateFormat(DateTimeHelper.dateFormat_ddMMMyyyy)
-                    .format(account.lastEmiDate!)
-                : "",
-            caseType: CaseType.values.byName(account.accountStatus.toString()),
-            riskRatingText:
-                AllocatedAccountsUtils.getRiskType(account.riskRating ?? "")
-                    .riskTypeText,
-            riskRatingColor:
-                AllocatedAccountsUtils.getRiskType(account.riskRating ?? "")
-                    .riskTypeColor,
-            legalInitiated: account.legalInitiated,
-            vehicleRegNumber: account.vehicleRegNumber,
-            lineOfBusiness: account.lineOfBusiness,
-            contractStatus: account.contractStatus,
-            clusterId: account.clusterId,
-            customerEmail: account.customerEmail,
-            customerName: account.customerName,
-            repoStatus: account.repoStatus,
-            totalOverdue: account.totalOverdue,
-            aic: account.aic,
-            legalCharges: account.legalCharges,
-            cashHandlingCharges: account.cashHandlingCharges,
-            vehicleReleaseCharges: account.vehicleReleaseCharges,
-            chequeReturnCharges: account.chequeReturnCharges,
-            totalOutstanding: account.totalOutstanding,
-            accountType: account.accountType,
-            isIndividual: account.isIndividual,
-            entityName: account.entityName,
-            superVisorVisitStatus: account.superVisorVisitStatus,
-            loanAccountBranchCode: account.loanAccountBranchCode,
-            allocatedUser: true,
-            isFollowup:
-                checkCalendarDateSame(calendarDate, account.followupDate),
-            ptpDate: account.ptpDate,
-            followupDate: account.followupDate,
-            isCycleDue: checkCalendarDateSame(calendarDate, account.dDate),
-            isPTP: checkCalendarDateSame(calendarDate, account.ptpDate),
-            contactNumberList: account.contactNumberDBList
-                .map(
-                  (e) => ContactNumberEntity(
-                      id: e.primaryBorrowerContactNumberId,
-                      type: e.primaryBorrowerContactNumberType,
-                      isInvalidContactNumber: e.invalidContactNumber ?? true,
-                      phoneNumber: e.contactNumber,
-                      isMobileNo: e.isMobileNo),
-                )
-                .toList(),
-            addressEntity: account.contactAddressDBList
-                .map(
-                  (e) => AddressEntity(
-                      primaryBorrowerAddressId: e.primaryBorrowerAddressId,
-                      primaryBorrowerAddressType: e.primaryBorrowerAddressType,
-                      addressLine1: e.addressLine1,
-                      addressLine2: e.addressLine2,
-                      addressLine3: e.addressLine3,
-                      state: e.state,
-                      city: e.city),
-                )
-                .toList(),
-          ),
+              loanAccountNumber: account.hpaNumber,
+              accountName: account.firstName.toString().isNotEmpty
+                  ? '${account.firstName.toString()} ${(account.middleName ?? "")} ${account.lastName}'
+                  : account.entityName ?? "",
+              amount: CommonUtils.formatAmountWithCommas(account.amount ?? 0),
+              currentDemand: account.currentDemand,
+              riskType:
+                  AllocatedAccountsUtils.getRiskType(account.riskRating ?? ""),
+              dDate: account.dDate != null
+                  ? DateFormat(DateTimeHelper.dateFormat_ddMMMyyyy)
+                      .format(account.dDate!.toLocal())
+                  : "",
+              ccReferred: account.ccReferred ?? false,
+              openingDPD: account.openingDpd.toString(),
+              currentDPD: account.currentDpd.toString(),
+              lastEmiDate: account.lastEmiDate != null
+                  ? DateFormat(DateTimeHelper.dateFormat_ddMMMyyyy)
+                      .format(account.lastEmiDate!)
+                  : "",
+              caseType:
+                  CaseType.values.byName(account.accountStatus.toString()),
+              riskRatingText:
+                  AllocatedAccountsUtils.getRiskType(account.riskRating ?? "")
+                      .riskTypeText,
+              riskRatingColor:
+                  AllocatedAccountsUtils.getRiskType(account.riskRating ?? "")
+                      .riskTypeColor,
+              legalInitiated: account.legalInitiated,
+              vehicleRegNumber: account.vehicleRegNumber,
+              lineOfBusiness: account.lineOfBusiness,
+              contractStatus: account.contractStatus,
+              clusterId: account.clusterId,
+              customerEmail: account.customerEmail,
+              customerName: account.customerName,
+              repoStatus: account.repoStatus,
+              totalOverdue: account.totalOverdue,
+              aic: account.aic,
+              legalCharges: account.legalCharges,
+              cashHandlingCharges: account.cashHandlingCharges,
+              vehicleReleaseCharges: account.vehicleReleaseCharges,
+              chequeReturnCharges: account.chequeReturnCharges,
+              totalOutstanding: account.totalOutstanding,
+              accountType: account.accountType,
+              isIndividual: account.isIndividual,
+              entityName: account.entityName,
+              superVisorVisitStatus: account.superVisorVisitStatus,
+              loanAccountBranchCode: account.loanAccountBranchCode,
+              allocatedUser: true,
+              isFollowup:
+                  checkCalendarDateSame(calendarDate, account.followupDate),
+              ptpDate: account.ptpDate,
+              followupDate: account.followupDate,
+              isCycleDue: checkCalendarDateSame(calendarDate, account.dDate),
+              isPTP: checkCalendarDateSame(calendarDate, account.ptpDate),
+              contactNumberList: account.contactNumberDBList
+                  .map(
+                    (e) => ContactNumberEntity(
+                        id: e.primaryBorrowerContactNumberId,
+                        type: e.primaryBorrowerContactNumberType,
+                        isInvalidContactNumber: e.invalidContactNumber ?? true,
+                        phoneNumber: e.contactNumber,
+                        isMobileNo: e.isMobileNo),
+                  )
+                  .toList(),
+              addressEntity: account.contactAddressDBList
+                  .map(
+                    (e) => AddressEntity(
+                        primaryBorrowerAddressId: e.primaryBorrowerAddressId,
+                        primaryBorrowerAddressType:
+                            e.primaryBorrowerAddressType,
+                        addressLine1: e.addressLine1,
+                        addressLine2: e.addressLine2,
+                        addressLine3: e.addressLine3,
+                        state: e.state,
+                        city: e.city),
+                  )
+                  .toList(),
+              loanDetailsEntity: LoanDetailsEntity(
+                hpa: account.loanDetails?.loanAccountNumber ?? "",
+                installmentAmount: double.tryParse(
+                    account.loanDetails?.nextInstallmentAmout.toString() ?? ""),
+              ),
+              vehicleDetailsEntity: CollateralDetailsEntity(
+                  serialNumber: account.vehicleDetails?.serialNumber ?? "",
+                  makeAndModel:
+                      account.vehicleDetails?.vehicleMakeAndModel ?? "",
+                  vehicleColor: account.vehicleDetails?.vehicleColor)),
         )
         .toList();
   }

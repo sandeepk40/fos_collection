@@ -1,6 +1,10 @@
+import "package:database/collection/data_sync/tables/allocated_account_db.dart";
+
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../network/network_service.dart";
+import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
+import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../domain/entities/contact_address_entity.dart";
 import "../../domain/entities/collateral_details_entity.dart";
 import "../../domain/entities/location_history_entity.dart";
@@ -23,10 +27,11 @@ import "package:network/utils/connectivity_info.dart";
 class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
   final NetworkConnectivityInfo networkInfo;
   late final AccountDetailsApi _accountDetailsApi;
-
+  final AllocatedAccountsDbDataSource accountListingDbDataSource;
   AccountDetailsRepositoryImpl(
       {required this.networkInfo,
-      required AccountDetailsApi? accountDetailsApi}) {
+      required AccountDetailsApi? accountDetailsApi,
+      required this.accountListingDbDataSource}) {
     _accountDetailsApi =
         accountDetailsApi ?? AccountDetailsApi(CollectionNetworkClient().dio);
   }
@@ -55,12 +60,58 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
     }
   }
 
+  // AccountDetailsEntity getAccountDetailsOffline(
+  //     {AccountDetailsRequestModel? accountDetailsRequestModel}) {
+  //   return AccountDetailsEntity(
+  //       isOffline: true,
+  //       customerDetailsEntity:
+  //           CustomerDetailsEntity()); //TODO get details from db source
+  // }
+
   AccountDetailsEntity getAccountDetailsOffline(
       {AccountDetailsRequestModel? accountDetailsRequestModel}) {
-    return AccountDetailsEntity(
-        isOffline: true,
-        customerDetailsEntity:
-            CustomerDetailsEntity()); //TODO get details from db source
+    Map<String, String?>? query = {};
+    List<AllocatedAccountDB> data = accountListingDbDataSource
+        .fetchAccountListing(0, AllocatedAccountsConstants.kPageSize, query,
+            searchText: accountDetailsRequestModel?.hpaNumber);
+    if (data.isNotEmpty) {
+      return AccountDetailsEntity(
+          isOffline: true,
+          customerDetailsEntity: CustomerDetailsEntity(),
+          collateralDetailsEntity: CollateralDetailsEntity(
+              vehicleColor: data.first.vehicleDetails?.vehicleColor,
+              makeAndModel: data.first.vehicleDetails?.vehicleMakeAndModel,
+              serialNumber: data.first.vehicleDetails?.serialNumber),
+          coBorrowerEntity: [],
+          guarantorEntity: [],
+          loanDetailsEntity: LoanDetailsEntity(
+              hpa: data.first.loanDetails?.hpaNo ?? "",
+              installmentAmount: data.first.loanDetails?.nextInstallmentAmout
+                  ?.toInt()
+                  .toDouble()),
+          borrowerDetailsEntity: borrower_details.BorrowerDetailsEntity(
+            entityName: data.first.entityName,
+            contactAddress: data.first.contactAddressDBList
+                .map((e) => ContactAddressEntity(
+                      isAddressValid: e.isValid,
+                      type: e.primaryBorrowerAddressType,
+                      state: e.state,
+                      city: e.city,
+                      addressLine2: e.addressLine2,
+                      addressLine1: e.addressLine1,
+                    ))
+                .toList(),
+            contactNumbers: data.first.contactNumberDBList
+                .map((e) => ContactNumberEntity(
+                    isMobileNo: e.isMobileNo,
+                    phoneNumber: e.contactNumber,
+                    type: e.primaryBorrowerContactNumberType,
+                    id: e.primaryBorrowerContactNumberId,
+                    isInvalidContactNumber: e.invalidContactNumber))
+                .toList(),
+          ));
+    }
+    return AccountDetailsEntity();
   }
 
   AccountDetailsEntity mapAccountDetailsEntity(

@@ -109,6 +109,7 @@ class AccountDetailsBloc
 
     accountDetailsRepository = accountDetailsRepo ??
         AccountDetailsRepositoryImpl(
+            accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
             networkInfo: NetworkConnectivityInfo(),
             accountDetailsApi:
                 AccountDetailsApi(CollectionNetworkClient().dio));

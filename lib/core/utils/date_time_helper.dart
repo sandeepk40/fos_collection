@@ -64,11 +64,7 @@ class DateTimeHelper {
 
   static DateTime getLastDayCalendar() {
     DateTime now = DateTime.now();
-    int daysInMonth = DateTime(now.year, now.month + 1, 0).day;
-    int daysLeftInMonth = daysInMonth - now.day;
-    DateTime lastDayCalendar =
-        DateTime(now.year, now.month + 2, now.day + daysLeftInMonth + 1);
-    return lastDayCalendar;
+    return DateTime(now.year, now.month + 3, 0);
   }
 
   static String changeDateFormatCalendarDate(DateTime datetime) {

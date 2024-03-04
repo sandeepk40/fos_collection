@@ -143,23 +143,25 @@ class PaymentsData {
   @JsonKey(name: "ifscCode", defaultValue: "")
   late String? ifscCode;
 
+  @JsonKey(name: "isReceiptPrintable", defaultValue: true)
+  late bool? isReceiptPrintable;
+
   @JsonKey(name: "transactionDetails", defaultValue: [])
   late List<TransactionType>? transactionDetails;
 
   PaymentsData(
-      {
-        this.paymentId,
-        this.receiptNo,
-        this.amount,
-        this.paymentDate,
-        this.paymentMode,
-        this.denominationList,
-        this.mobileNo,
-        this.instrumentNo,
-        this.instrumentDate,
-        this.ifscCode,
-        this.transactionDetails,
-      });
+      {this.paymentId,
+      this.receiptNo,
+      this.amount,
+      this.paymentDate,
+      this.paymentMode,
+      this.denominationList,
+      this.mobileNo,
+      this.instrumentNo,
+      this.instrumentDate,
+      this.ifscCode,
+      this.transactionDetails,
+      this.isReceiptPrintable});
 
   factory PaymentsData.fromJson(Map<String, dynamic> json) =>
       _$PaymentsDataFromJson(json);

@@ -1,4 +1,5 @@
 import "package:dls/assets/constants.dart";
+import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 
 class CalendarEventMarkerWidget extends StatelessWidget {
@@ -19,7 +20,10 @@ class CalendarEventMarkerWidget extends StatelessWidget {
         color: markerColor,
       ),
       child: Center(
-        child: Text(eventDate.day.toString()),
+        child: Text(
+          eventDate.day.toString(),
+          style: AppFonts.georamaRegular12,
+        ),
       ),
     );
     ;

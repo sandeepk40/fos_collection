@@ -30,7 +30,7 @@ int kFontAlignLeft = 0;
 int kFontAlignCenter = 1;
 int kMaxTransactionsToShowPrintReceipt = 3;
 int kPeriod = 20;
-const int kOutboundSynPeriodInSecond = 60;
+const int kOutboundSynPeriodInSecond = 300;
 
 List<String> kShowPrintReceiptModes = ["cash", "dd", "cheque"];
 String kRequiredFieldMsg = "This field is required.";

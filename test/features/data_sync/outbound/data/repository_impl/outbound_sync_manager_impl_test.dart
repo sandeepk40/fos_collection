@@ -84,6 +84,8 @@ void main() {
         .thenAnswer((_) => Future.value(true));
     when(() => mockPaymentSyncEvent.execute(id: "6"))
         .thenAnswer((_) => Future.value(true));
+    when(() => mockDBSource.deleteAllOutboundSyncEvent())
+        .thenAnswer((_) => Future.value(true));
     //act
     bool isCompleted = await manager.execute();
     //expect

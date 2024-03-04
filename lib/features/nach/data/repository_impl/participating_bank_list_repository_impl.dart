@@ -34,12 +34,9 @@ class ParticipatingBankListRepositoryImpl
       switch (checkResponseStatus(
           bankParticipatingListResponse.status.toLowerCase())) {
         case APIStatus.success:
-          ParticipatingBankListsEntity participatingBankListsEntity =
-              ParticipatingBankListsEntity();
           if (bankParticipatingListResponse.data != null) {
-            participatingBankListsEntity.data =
-                bankParticipatingListResponse.data;
-            return Result.success(participatingBankListsEntity);
+            return Result.success(ParticipatingBankListsEntity(
+                data: bankParticipatingListResponse.data!));
           } else {
             return Result.apiFailure("No Data");
           }

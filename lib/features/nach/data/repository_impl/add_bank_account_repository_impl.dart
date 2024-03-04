@@ -5,7 +5,6 @@ import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/utils/network_helper.dart";
-import "../../../../network/network_service.dart";
 import "../../domain/repository/add_bank_account_repository.dart";
 import "../data_source/add_bank_account_api.dart";
 import "../model/add_bank_account_request_model.dart";
@@ -24,7 +23,7 @@ class AddBankAccountRepositoryImpl extends AddBankAccountRepository {
         MasterDatabaseConnectorImpl(buildNumber: databaseSchemaVersion);
     _addBankAccountApi = addBankAccountApi ??
         AddBankAccountApi(
-           //CollectionNetworkClient().dio,
+          //CollectionNetworkClient().dio,
           DioHelper.getDioClientMockoon(),
         );
   }

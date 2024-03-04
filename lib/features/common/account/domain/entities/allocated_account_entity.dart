@@ -1,6 +1,8 @@
 import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
-import "package:fos_collection/features/common/account/domain/entities/contact_address_entity.dart";
+import "../../../../accounts/account_details/domain/entities/collateral_details_entity.dart";
+import "../../../../accounts/account_details/domain/entities/loan_details_entity.dart";
+import "contact_address_entity.dart";
 
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
@@ -56,7 +58,9 @@ class AllocatedAccountEntity with EquatableMixin {
       this.superVisorVisitStatus,
       this.loanAccountBranchCode,
       this.contactNumberList = const [],
-      this.addressEntity = const []});
+      this.addressEntity = const [],
+      this.loanDetailsEntity,
+      this.vehicleDetailsEntity});
 
   final String accountName;
   final String loanAccountNumber;
@@ -101,6 +105,8 @@ class AllocatedAccountEntity with EquatableMixin {
   final String? entityName;
   final String? superVisorVisitStatus;
   final String? loanAccountBranchCode;
+  final LoanDetailsEntity? loanDetailsEntity;
+  final CollateralDetailsEntity? vehicleDetailsEntity;
 
   AllocatedAccountEntity copyWith(
       {String? accountName,
@@ -146,7 +152,9 @@ class AllocatedAccountEntity with EquatableMixin {
       bool? isCustomerVehicleTracebleStatus,
       String? loanAccountBranchCode,
       List<ContactNumberEntity>? contactNumberList,
-      List<AddressEntity>? addressEntity}) {
+      List<AddressEntity>? addressEntity,
+      LoanDetailsEntity? loanDetailsEntity,
+      CollateralDetailsEntity? vehicleDetailsEntity}) {
     return AllocatedAccountEntity(
         accountName: accountName ?? this.accountName,
         loanAccountNumber: loanAccountNumber ?? this.loanAccountNumber,
@@ -195,7 +203,10 @@ class AllocatedAccountEntity with EquatableMixin {
         loanAccountBranchCode:
             loanAccountBranchCode ?? this.loanAccountBranchCode,
         contactNumberList: contactNumberList ?? this.contactNumberList,
-        addressEntity: addressEntity ?? this.addressEntity);
+        addressEntity: addressEntity ?? this.addressEntity,
+        loanDetailsEntity: loanDetailsEntity ?? this.loanDetailsEntity,
+        vehicleDetailsEntity:
+            vehicleDetailsEntity ?? this.vehicleDetailsEntity);
   }
 
   @override
@@ -232,6 +243,8 @@ class AllocatedAccountEntity with EquatableMixin {
         isPTP,
         isCycleDue,
         ptpDate,
-        followupDate
+        followupDate,
+        loanDetailsEntity,
+        vehicleDetailsEntity
       ];
 }

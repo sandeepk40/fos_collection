@@ -1,7 +1,6 @@
 import "dart:async";
 import "package:bloc/bloc.dart";
 import "package:connectivity_plus/connectivity_plus.dart";
-import "package:database/collection/data_sync/config_master_data_db_source_impl.dart";
 import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
 import "package:database/collection/undeposited_payments/undeposited_payments_db_source_impl.dart";
 import "package:dls/assets/app_asset.dart";
@@ -31,7 +30,6 @@ import "../../../../common/account/domain/entities/contact_address_entity.dart";
 import "../../../../common/account/domain/repositories/allocated_accounts_repository.dart";
 import "../../../../common/master_config.dart";
 import "../../../../common/user_location/data/local/user_location_db_data_source.dart";
-import "../../../../data_sync/inbound/data/datasource/config_api.dart";
 import "../../../../data_sync/inbound/data/repository_impl/config_master_data_repository_impl.dart";
 import "../../../../data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
 import "../../../../data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
@@ -128,6 +126,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             recordPtpMomApi: RecordPtpApi(CollectionNetworkClient().dio));
     this.accountDetailsRepository = accountDetailsRepository ??
         AccountDetailsRepositoryImpl(
+            accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
             networkInfo: NetworkConnectivityInfo(),
             accountDetailsApi:
                 AccountDetailsApi(CollectionNetworkClient().dio));

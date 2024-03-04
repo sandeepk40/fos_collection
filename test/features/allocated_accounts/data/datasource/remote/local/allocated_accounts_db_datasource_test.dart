@@ -89,7 +89,7 @@ void main() {
 
       AllocatedAccountsReqEntity allocatedAccountsReqEntity =
           AllocatedAccountsReqEntity();
-      Map<String, String?> mapFilters = Map<String, String?>();
+      Map<String, String?> mapFilters = <String, String?>{};
       mapFilters.putIfAbsent("CollectionStatus", () => "New Allocations");
       mapFilters.putIfAbsent("Ageing", () => "3");
       mapFilters.putIfAbsent("Rollrate", () => "Forward flow");
@@ -126,7 +126,7 @@ void main() {
 
       AllocatedAccountsReqEntity allocatedAccountsReqEntity =
           AllocatedAccountsReqEntity();
-      Map<String, String?> mapFilters = Map<String, String?>();
+      Map<String, String?> mapFilters = <String, String?>{};
       mapFilters.putIfAbsent("CollectionStatus", () => "New Allocations");
       mapFilters.putIfAbsent("Ageing", () => "3, 4-12,18+");
       mapFilters.putIfAbsent("Rollrate", () => "Forward flow");
@@ -163,7 +163,7 @@ void main() {
 
       AllocatedAccountsReqEntity allocatedAccountsReqEntity =
           AllocatedAccountsReqEntity();
-      Map<String, String?> mapFilters = Map<String, String?>();
+      Map<String, String?> mapFilters = <String, String?>{};
       mapFilters.putIfAbsent("CollectionStatus", () => "New Allocations");
       mapFilters.putIfAbsent("Ageing", () => "3, 4-12,18+");
       mapFilters.putIfAbsent("Rollrate", () => "Forward flow");
@@ -200,7 +200,7 @@ void main() {
 
       AllocatedAccountsReqEntity allocatedAccountsReqEntity =
           AllocatedAccountsReqEntity();
-      Map<String, String?> mapFilters = Map<String, String?>();
+      Map<String, String?> mapFilters = <String, String?>{};
       mapFilters.putIfAbsent("CollectionStatus", () => "New Allocations");
       mapFilters.putIfAbsent("Ageing", () => "3, 4-12,18+");
       mapFilters.putIfAbsent("Rollrate", () => "Forward flow");
@@ -243,10 +243,11 @@ void main() {
         // when(() => mockResults.toList()).thenReturn([]);
         // Mocking the query method to return mockResults
         when(() => mockDBSource.getAllocatedAccounts(
-            "$kColumnFirstName CONTAINS[c] \$0 OR $kColumnMiddleName CONTAINS[c] \$0 OR $kColumnLastName CONTAINS[c] \$0 OR "
+                "$kColumnFirstName CONTAINS[c] \$0 OR $kColumnMiddleName CONTAINS[c] \$0 OR $kColumnLastName CONTAINS[c] \$0 OR "
                 "$kColumnHPANumber == \$0 OR $kColumnVehicleRegNumber == \$0 ",
-                [allocatedAccountsReqEntity.searchText]))
-            .thenAnswer((_) => mockResults);
+                [
+                  allocatedAccountsReqEntity.searchText
+                ])).thenAnswer((_) => mockResults);
         // Act
         final result = dataSource.fetchAccountListing(
           currentPage,

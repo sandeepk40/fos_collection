@@ -546,30 +546,13 @@ class AccountDetailsBloc
             }
           }
         });
-        emit(state.copyWith(
-            status: AccountDetailStatus.legalHistorySuccess,
-            legalHistoryDocs: legalHistoryDocs,
-            legalHistoryPDFDocs: legalHistoryPDFDocs,
-            docSubType: event.docSubTypes.subType));
+        legalSuccessHistory(event.docSubTypes.subType, emit, legalHistoryDocs,
+            legalHistoryPDFDocs);
       } else {
-        emit(state.copyWith(
-          status: AccountDetailStatus.legalHistoryFailure,
-          errorMessage: kDocumentNotAvailableMsg,
-          accountDetailsAlert: AccountDetailsAlert(
-              image: AppAsset.document_failed,
-              title: kLegalHistoryLabel,
-              description: kDocumentNotAvailableMsg),
-        ));
+        legalFailHistory(event.docSubTypes.subType, emit);
       }
     } else if (result is Fail) {
-      emit(state.copyWith(
-        status: AccountDetailStatus.legalHistoryFailure,
-        errorMessage: result.errorMessage,
-        accountDetailsAlert: AccountDetailsAlert(
-            image: AppAsset.document_failed,
-            title: kLegalHistoryLabel,
-            description: result.errorMessage ?? ""),
-      ));
+      legalFailHistory(event.docSubTypes.subType, emit);
     }
   }
 
@@ -588,5 +571,65 @@ class AccountDetailsBloc
       }
     }
     return super.close();
+  }
+
+  void legalSuccessHistory(String type, Emitter<AccountDetailsDataState> emit,
+      List<Uint8List> legalHistoryDocs, List<Uint8List> legalHistoryPDFDocs) {
+    switch (type) {
+      case "RECALLNOTICE":
+        emitLegalSuccessHistory(
+            emit, kLoanRecallLabel, legalHistoryDocs, legalHistoryPDFDocs);
+        break;
+      case "DEMANDNOTICE":
+        emitLegalSuccessHistory(
+            emit, kDemandLabel, legalHistoryDocs, legalHistoryPDFDocs);
+        break;
+      case "ARBNOTICE":
+        emitLegalSuccessHistory(
+            emit, kArbiLabel, legalHistoryDocs, legalHistoryPDFDocs);
+        break;
+      default:
+        throw Exception("Unknown subtype string");
+    }
+  }
+
+  void emitLegalSuccessHistory(
+      Emitter<AccountDetailsDataState> emit,
+      String appBarTitle,
+      List<Uint8List> legalHistoryDocs,
+      List<Uint8List> legalHistoryPDFDocs) {
+    emit(state.copyWith(
+        status: AccountDetailStatus.legalHistorySuccess,
+        legalHistoryDocs: legalHistoryDocs,
+        legalHistoryPDFDocs: legalHistoryPDFDocs,
+        docSubType: appBarTitle));
+  }
+
+  void legalFailHistory(String type, Emitter<AccountDetailsDataState> emit) {
+    switch (type) {
+      case "RECALLNOTICE":
+        emitLegalFailHistory(emit, kLoanRecallLabel);
+        break;
+      case "DEMANDNOTICE":
+        emitLegalFailHistory(emit, kDemandLabel);
+        break;
+      case "ARBNOTICE":
+        emitLegalFailHistory(emit, kArbiLabel);
+        break;
+      default:
+        throw Exception("Unknown subtype string");
+    }
+  }
+
+  void emitLegalFailHistory(
+      Emitter<AccountDetailsDataState> emit, String errorTitle) {
+    emit(state.copyWith(
+      status: AccountDetailStatus.legalHistoryFailure,
+      errorMessage: kDocumentNotAvailableMsg,
+      accountDetailsAlert: AccountDetailsAlert(
+          image: AppAsset.document_failed,
+          title: errorTitle,
+          description: kDocumentNotAvailableMsg),
+    ));
   }
 }

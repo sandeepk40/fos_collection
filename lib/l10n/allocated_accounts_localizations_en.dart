@@ -653,7 +653,7 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get demandNoticeText => 'Demand notice';
 
   @override
-  String get arbitrationNoticeText => 'Arbitration Notice';
+  String get arbitrationNoticeText => 'Arbitration notice';
 
   @override
   String get permanentAddressLabelText => 'Permanent Address';

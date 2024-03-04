@@ -781,7 +781,7 @@ void main() {
         accountDetailsBloc.state.copyWith(
             status: AccountDetailStatus.legalHistorySuccess,
             legalHistoryDocs: [],
-            docSubType: DocSubTypes.recallNotice.subType),
+            docSubType: kLoanRecallLabel),
       ];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
     });
@@ -809,7 +809,7 @@ void main() {
             errorMessage: kDocumentNotAvailableMsg,
             accountDetailsAlert: AccountDetailsAlert(
                 image: AppAsset.document_failed,
-                title: kLegalHistoryLabel,
+                title: kLoanRecallLabel,
                 description: kDocumentNotAvailableMsg)),
       ];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));

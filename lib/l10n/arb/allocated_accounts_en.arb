@@ -215,7 +215,7 @@
   "accountHolderNameCannotMoreThan255Digits": "Account holder name cannot be more than 255 characters.",
   "loanRecallNoticeText": "Loan recall notice",
   "demandNoticeText": "Demand notice",
-  "arbitrationNoticeText": "Arbitration Notice",
+  "arbitrationNoticeText": "Arbitration notice",
   "permanentAddressLabelText": "Permanent Address",
   "currentAddressLabelText": "Current Address",
   "officeAddressLabelText": "Office Address"

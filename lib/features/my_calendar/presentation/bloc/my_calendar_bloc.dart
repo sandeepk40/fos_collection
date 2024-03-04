@@ -66,33 +66,35 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
       isConnected: isConnected,
       myCalendarScreenStatus: MyCalendarScreenStatus.loading,
     ));
-    final Result<List<WeekViewCalendarEntity>> result =
-        await _weekViewCalendarRepository.fetchCalendarWeekView(
-            DateTimeHelper.changeDateFormatCalendarDate(DateTime.now()),
-            DateTimeHelper.changeDateFormatCalendarDate(
-                DateTimeHelper.getLastDayCalendar()));
-    if (result is Success<List<WeekViewCalendarEntity>>) {
-      if (result.data.isNotEmpty) {
-        List<DateTime> highIntensityDates = [];
-        List<DateTime> lowIntensityDates = [];
-        for (int i = 0; i < result.data.length; i++) {
-          WeekViewCalendarEntity weekViewCalendarEntity = result.data[i];
-          if (weekViewCalendarEntity.total >= kMaximumThresHold) {
-            highIntensityDates.add(DateTimeHelper.getCalendarDateFromString(
-                weekViewCalendarEntity.date));
-          } else if (weekViewCalendarEntity.total <= kMinimumThresHold) {
-            lowIntensityDates.add(DateTimeHelper.getCalendarDateFromString(
-                weekViewCalendarEntity.date));
+    if (isConnected) {
+      final Result<List<WeekViewCalendarEntity>> result =
+          await _weekViewCalendarRepository.fetchCalendarWeekView(
+              DateTimeHelper.changeDateFormatCalendarDate(DateTime.now()),
+              DateTimeHelper.changeDateFormatCalendarDate(
+                  DateTimeHelper.getLastDayCalendar()));
+      if (result is Success<List<WeekViewCalendarEntity>>) {
+        if (result.data.isNotEmpty) {
+          List<DateTime> highIntensityDates = [];
+          List<DateTime> lowIntensityDates = [];
+          for (int i = 0; i < result.data.length; i++) {
+            WeekViewCalendarEntity weekViewCalendarEntity = result.data[i];
+            if (weekViewCalendarEntity.total >= kMaximumThresHold) {
+              highIntensityDates.add(DateTimeHelper.getCalendarDateFromString(
+                  weekViewCalendarEntity.date));
+            } else if (weekViewCalendarEntity.total <= kMinimumThresHold) {
+              lowIntensityDates.add(DateTimeHelper.getCalendarDateFromString(
+                  weekViewCalendarEntity.date));
+            }
           }
+          emit(state.copyWith(
+            highIntensityDates: highIntensityDates,
+            lowIntensityDates: lowIntensityDates,
+            myCalendarScreenStatus: MyCalendarScreenStatus.updateHeatIntensity,
+          ));
         }
-        emit(state.copyWith(
-          highIntensityDates: highIntensityDates,
-          lowIntensityDates: lowIntensityDates,
-          myCalendarScreenStatus: MyCalendarScreenStatus.updateHeatIntensity,
-        ));
       }
     }
-    _allocatedAccountsApi(
+    await _allocatedAccountsApi(
         AllocatedAccountsApiEvent(date: DateTime.now()), emit);
   }
 

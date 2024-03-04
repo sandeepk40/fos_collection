@@ -200,12 +200,6 @@ class CommonUtils {
               "${kWillNotPayVehicleTheftStolen.toLowerCase()}") {
         uiControlsFields.add(kHaveYouSeenFIR);
       }
-
-      if (disposition == kCanNotPay &&
-          subDisposition.toLowerCase() !=
-              "${kCanNotPayVehicleTheftStolen.toLowerCase()}") {
-        uiControlsFields.add(kHaveYouSeenVehicle);
-      }
     }
     return uiControlsFields;
   }

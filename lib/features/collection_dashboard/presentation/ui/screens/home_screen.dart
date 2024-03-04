@@ -262,11 +262,11 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                 case MyTaskType.stage3Contracts:
                                 case MyTaskType.ageing2FF:
                                 case MyTaskType.ageing4to12FF:
+                                case MyTaskType.unpaidCCcases:
+                                case MyTaskType.repoStockCount:
                                   navigateToAllocatedAccounts(type);
                                   break;
-                                case MyTaskType.unpaidCCcases:
                                 case MyTaskType.fiAssigned:
-                                case MyTaskType.repoStock:
                                 case MyTaskType.undefined:
                                 default:
                                   break;
@@ -389,7 +389,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
         filterType =
             FilterType(filterEnum: FilterEnum.unpaidCCcases, isFilter: true);
         break;
-      case MyTaskType.repoStock:
+      case MyTaskType.repoStockCount:
         filterType =
             FilterType(filterEnum: FilterEnum.repoStock, isFilter: false);
         break;

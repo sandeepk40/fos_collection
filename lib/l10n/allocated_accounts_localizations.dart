@@ -1518,6 +1518,12 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'Save'**
   String get save;
+
+  /// No description provided for @registerNach.
+  ///
+  /// In en, this message translates to:
+  /// **'Register NACH (Inactive)'**
+  String get registerNach;
 }
 
 class _AllocatedAccountLocalizationsDelegate extends LocalizationsDelegate<AllocatedAccountLocalizations> {

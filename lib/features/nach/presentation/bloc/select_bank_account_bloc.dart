@@ -5,7 +5,6 @@ import "package:network/utils/connectivity_info.dart";
 import "../../../nach/presentation/bloc/select_bank_account_event.dart";
 import "../../../nach/presentation/bloc/select_bank_account_state.dart";
 import "../../data/model/add_bank_account_request_model.dart";
-import "../../data/model/get_bank_accounts_request_model.dart";
 import "../../data/repository_impl/add_bank_account_repository_impl.dart";
 import "../../data/repository_impl/bank_accounts_repository_impl.dart";
 import "../../domain/entities/select_bank_account_entity.dart";
@@ -86,10 +85,8 @@ class SelectBankAccountBloc
     emit(state.copyWith(status: SelectBankAccountStatus.loading));
     borrowerCoBorrowersMap = event.borrowerCoBorrowersMap;
     addAccountRequestModel?.hpaNo = event.hpaNumber;
-    GetBankAccountsRequestModel requestModel =
-        GetBankAccountsRequestModel(hpaNumber: event.hpaNumber);
     final Result<SelectBankAccountListEntity> result =
-        await bankAccountsRepository.fetchBankAccountsData(requestModel);
+        await bankAccountsRepository.fetchBankAccountsData(event.hpaNumber);
     if (result is Success<SelectBankAccountListEntity>) {
       emit(state.copyWith(
           hpaNumber: event.hpaNumber,
@@ -219,20 +216,20 @@ class SelectBankAccountBloc
         errorMessage: "Add bank account failed!",
         status: SelectBankAccountStatus.addBankAccountFailure));
 
-    // if (addAccountRequestModel != null) {
-    //   final Result<dynamic> result = await addBankAccountRepository
-    //       .submitAddAccount(requestModel: addAccountRequestModel!);
-    //   if (result is Success<dynamic>) {
-    //     emit(state.copyWith(
-    //         showLoader: false,
-    //         status: SelectBankAccountStatus.addBankAccountSuccess));
-    //   } else if (result is Fail) {
-    //     emit(state.copyWith(
-    //         showLoader: false,
-    //         errorMessage: result.errorMessage ?? "",
-    //         status: SelectBankAccountStatus.addBankAccountFailure));
-    //   }
-    // }
+    if (addAccountRequestModel != null) {
+      final Result<dynamic> result = await addBankAccountRepository
+          .submitAddAccount(requestModel: addAccountRequestModel!);
+      if (result is Success<dynamic>) {
+        emit(state.copyWith(
+            showLoader: false,
+            status: SelectBankAccountStatus.addBankAccountSuccess));
+      } else if (result is Fail) {
+        emit(state.copyWith(
+            showLoader: false,
+            errorMessage: result.errorMessage ?? "",
+            status: SelectBankAccountStatus.addBankAccountFailure));
+      }
+    }
   }
 
   @override

@@ -528,3 +528,5 @@ const String kDocumentNotAvailableMsg = "Document not available";
 const String kColumnFirstName = "firstName";
 const String kColumnMiddleName = "middleName";
 const String kColumnLastName = "lastName";
+const String kBorrower = "Borrower";
+const String kCoBorrower = "Co-borrower";

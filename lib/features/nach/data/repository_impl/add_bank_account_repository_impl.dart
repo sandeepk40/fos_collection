@@ -24,8 +24,8 @@ class AddBankAccountRepositoryImpl extends AddBankAccountRepository {
         MasterDatabaseConnectorImpl(buildNumber: databaseSchemaVersion);
     _addBankAccountApi = addBankAccountApi ??
         AddBankAccountApi(
-           //CollectionNetworkClient().dio,
-          DioHelper.getDioClientMockoon(),
+           CollectionNetworkClient().dio,
+          //DioHelper.getDioClientMockoon(),
         );
   }
 

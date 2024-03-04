@@ -104,15 +104,15 @@ class PaymentHistoryWidget extends StatelessWidget {
     Map<String, String> borrowerCoBorrowersMap = {};
     if (borrowerDetailsEntity?.isIndividual ?? false) {
       borrowerCoBorrowersMap.putIfAbsent(
-          "Borrower", () => borrowerDetailsEntity?.name() ?? "");
+          kBorrower, () => borrowerDetailsEntity?.name() ?? "");
     } else {
       borrowerCoBorrowersMap.putIfAbsent(
-          "Borrower", () => borrowerDetailsEntity?.entityName ?? "");
+          kBorrower, () => borrowerDetailsEntity?.entityName ?? "");
     }
     coBorrowerEntity?.forEach((element) {
       count++;
       borrowerCoBorrowersMap.putIfAbsent(
-          "Co-borrower $count", () => element.name() ?? "");
+          "$kCoBorrower $count", () => element.name() ?? "");
     });
     Navigator.push(context, MaterialPageRoute(builder: (context) {
       return SelectBankAccountScreen(

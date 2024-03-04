@@ -717,4 +717,7 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get save => 'Save';
+
+  @override
+  String get registerNach => 'Register NACH (Inactive)';
 }

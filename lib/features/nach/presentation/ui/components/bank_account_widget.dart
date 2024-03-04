@@ -26,7 +26,7 @@ class BankAccountWidget extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: Constants.kSize8),
       child: Card(
         clipBehavior: Clip.antiAliasWithSaveLayer,
-        elevation: 1,
+        elevation: 3,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(Constants.kSize10),
         ),

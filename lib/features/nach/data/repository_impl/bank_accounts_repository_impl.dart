@@ -8,7 +8,6 @@ import "../../../../network/network_service.dart";
 import "../../domain/entities/select_bank_account_entity.dart";
 import "../../domain/repository/bank_accounts_repository.dart";
 import "../data_source/get_bank_accounts_api.dart";
-import "../model/get_bank_accounts_request_model.dart";
 import "../model/get_bank_accounts_response_model.dart";
 
 class BankDetailsRepositoryImpl extends BankAccountsRepository {
@@ -21,20 +20,20 @@ class BankDetailsRepositoryImpl extends BankAccountsRepository {
   }) {
     _getBankAccountsApi = getBankAccountsApi ??
         GetBankAccountsApi(
-          CollectionNetworkClient().dio,
-          //DioHelper.getDioClientMockoon(),
+          //CollectionNetworkClient().dio,
+          DioHelper.getDioClientMockoon(),
         );
   }
 
   @override
   Future<Result<SelectBankAccountListEntity>> fetchBankAccountsData(
-      GetBankAccountsRequestModel requestModel) async {
+      String hpaNumber) async {
     if (await networkInfo.isInternetAvailable() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
       GetBankAccountsResponseModel response = await _getBankAccountsApi
-          .getBankAccounts(hpaNo: requestModel.hpaNumber ?? "");
+          .getBankAccounts(hpaNo: hpaNumber ?? "");
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           if (response.data != null) {

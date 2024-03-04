@@ -32,7 +32,7 @@ class AddBankAccountResponseModel {
 
 @JsonSerializable()
 class AddBankAccountDataModel {
-  @JsonKey(name: "message", defaultValue: "")
+  @JsonKey(name: "status", defaultValue: "")
   String? message;
 
   AddBankAccountDataModel({this.message});

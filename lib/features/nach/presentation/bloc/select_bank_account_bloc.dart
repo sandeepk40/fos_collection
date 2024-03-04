@@ -12,11 +12,13 @@ import "../../../nach/presentation/bloc/select_bank_account_event.dart";
 import "../../../nach/presentation/bloc/select_bank_account_state.dart";
 import "../../data/model/add_bank_account_request_model.dart";
 import "../../data/model/get_bank_accounts_request_model.dart";
+import "../../data/model/verify_account_status_request_model.dart";
 import "../../data/repository_impl/add_bank_account_repository_impl.dart";
 import "../../data/repository_impl/bank_accounts_repository_impl.dart";
 import "../../data/repository_impl/participating_bank_list_repository_impl.dart";
 import "../../domain/entities/participating_banks_entity.dart";
 import "../../domain/entities/select_bank_account_entity.dart";
+import "../../domain/entities/verify_account_status_entity.dart";
 import "../../domain/repository/add_bank_account_repository.dart";
 import "../../domain/repository/bank_accounts_repository.dart";
 import "../../domain/repository/participating_bank_list_repository.dart";
@@ -54,6 +56,7 @@ class SelectBankAccountBloc
     on<OnChangeIFSCCodeEvent>(_onIFSCCodeChange);
     on<SaveBankAccountEvent>(_saveBankAccount);
     on<GetParticipatingBankListEvent>(_getParticipatingBankList);
+    on<ProceedButtonEvent>(_proceedButtonAction);
   }
 
   void handleFailure(Emitter<SelectBankAccountState> emit, Fail failure) {
@@ -82,21 +85,27 @@ class SelectBankAccountBloc
         status: SelectBankAccountStatus.showAddAccountBottomSheet));
   }
 
-  Future<void> _clearDropDownValues(ClearDropDownValuesEvent event,
-      Emitter<SelectBankAccountState> emit) async {
-    addAccountRequestModel =
-        AddBankAccountRequestModel(hpaNo: addAccountRequestModel?.hpaNo);
-    emit(state.copyWith(
-        isSubmittable: false,
-        accountName: "",
-        bankName: "",
-        customerType: "",
-        ifscCodeErrMessage: "",
-        accountNumberErrMessage: "",
-        confirmAccountNumberErrMessage: "",
-        showIFSCConfirmButton: false,
-        status: SelectBankAccountStatus.showAddAccountBottomSheet));
+  Future<void> _proceedButtonAction(
+      ProceedButtonEvent event, Emitter<SelectBankAccountState> emit) async {
+    emit(state.copyWith(status: SelectBankAccountStatus.loading));
+    VerifyAccountStatusRequestModel requestModel =
+        VerifyAccountStatusRequestModel(
+            accountNumber: event.selectBankAccountEntity.accountNumber,
+            accountHolderName: event.selectBankAccountEntity.accountHolderName,
+            ifscCode: event.selectBankAccountEntity.ifscCode,
+            accountType: "");
+    final Result<VerifyBankAccountStatusEntity> result =
+        await bankAccountsRepository.verifyBankAccountStatus(
+            verifyAccountStatusRequestModel: requestModel);
+    if (result is Success<VerifyBankAccountStatusEntity>) {
+      _nameMatchingApiMethod(result.data);
+    } else if (result is Fail) {
+      handleFailure(emit, result as Fail);
+    }
   }
+
+  Future<void> _nameMatchingApiMethod(
+      VerifyBankAccountStatusEntity entity) async {}
 
   Future<void> _getBankAccountsList(SelectBankAccountInitialEvent event,
       Emitter<SelectBankAccountState> emit) async {
@@ -145,6 +154,22 @@ class SelectBankAccountBloc
     } catch (e) {
       debugPrint("Error saving file: $e");
     }
+  }
+
+  Future<void> _clearDropDownValues(ClearDropDownValuesEvent event,
+      Emitter<SelectBankAccountState> emit) async {
+    addAccountRequestModel =
+        AddBankAccountRequestModel(hpaNo: addAccountRequestModel?.hpaNo);
+    emit(state.copyWith(
+        isSubmittable: false,
+        accountName: "",
+        bankName: "",
+        customerType: "",
+        ifscCodeErrMessage: "",
+        accountNumberErrMessage: "",
+        confirmAccountNumberErrMessage: "",
+        showIFSCConfirmButton: false,
+        status: SelectBankAccountStatus.showAddAccountBottomSheet));
   }
 
   Future<void> _validateAccountNumber(ValidateAccountNumberEvent event,
@@ -257,26 +282,20 @@ class SelectBankAccountBloc
     emit(state.copyWith(
         showLoader: true,
         status: SelectBankAccountStatus.showAddAccountBottomSheet));
-    await Future.delayed(Duration(seconds: 2));
-    emit(state.copyWith(
-        showLoader: false,
-        errorMessage: "Add bank account failed!",
-        status: SelectBankAccountStatus.addBankAccountFailure));
-
-    // if (addAccountRequestModel != null) {
-    //   final Result<dynamic> result = await addBankAccountRepository
-    //       .submitAddAccount(requestModel: addAccountRequestModel!);
-    //   if (result is Success<dynamic>) {
-    //     emit(state.copyWith(
-    //         showLoader: false,
-    //         status: SelectBankAccountStatus.addBankAccountSuccess));
-    //   } else if (result is Fail) {
-    //     emit(state.copyWith(
-    //         showLoader: false,
-    //         errorMessage: result.errorMessage ?? "",
-    //         status: SelectBankAccountStatus.addBankAccountFailure));
-    //   }
-    // }
+    if (addAccountRequestModel != null) {
+      final Result<dynamic> result = await addBankAccountRepository
+          .submitAddAccount(requestModel: addAccountRequestModel!);
+      if (result is Success<dynamic>) {
+        emit(state.copyWith(
+            showLoader: false,
+            status: SelectBankAccountStatus.addBankAccountSuccess));
+      } else if (result is Fail) {
+        emit(state.copyWith(
+            showLoader: false,
+            errorMessage: result.errorMessage ?? "",
+            status: SelectBankAccountStatus.addBankAccountFailure));
+      }
+    }
   }
 
   @override

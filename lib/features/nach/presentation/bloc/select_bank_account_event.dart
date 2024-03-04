@@ -1,6 +1,8 @@
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
 
+import "../../domain/entities/select_bank_account_entity.dart";
+
 @immutable
 abstract class SelectBankAccountEvent extends Equatable {
   const SelectBankAccountEvent();
@@ -57,4 +59,9 @@ class SaveBankAccountEvent extends SelectBankAccountEvent {
 
 class GetParticipatingBankListEvent extends SelectBankAccountEvent {
   const GetParticipatingBankListEvent();
+}
+
+class ProceedButtonEvent extends SelectBankAccountEvent {
+  final SelectBankAccountEntity selectBankAccountEntity;
+  const ProceedButtonEvent({required this.selectBankAccountEntity});
 }

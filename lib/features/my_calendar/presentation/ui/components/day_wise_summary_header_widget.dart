@@ -26,16 +26,16 @@ class DayWiseSummaryHeaderWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(
-          left: Constants.kSize20,
-          right: Constants.kSize20,
-          top: Constants.kSize10,
-          bottom: Constants.kSize20),
+        left: Constants.kSize20,
+        right: Constants.kSize20,
+        top: Constants.kSize10,
+      ),
       child: Container(
         decoration: ShapeDecoration(
           color: context.getColor(AppColor.primary_white),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(
-              Constants.kSize4,
+              Constants.kSize5,
             ),
           ),
           shadows: [
@@ -47,29 +47,35 @@ class DayWiseSummaryHeaderWidget extends StatelessWidget {
         ),
         child: Stack(
           children: [
-            Padding(
-              padding: const EdgeInsets.only(
-                  left: Constants.kSize14,
-                  right: Constants.kSize14,
-                  bottom: Constants.kSize20,
-                  top: Constants.kSize14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(
+                      left: Constants.kSize14,
+                      right: Constants.kSize14,
+                      top: Constants.kSize14),
+                  child: Text(
                     "${context.collectionCommonLocalization.total} ($totalCount)",
                     style: AppFonts.georamaSemiBold14,
                   ),
-                  Padding(
-                    padding: const EdgeInsets.only(
-                        top: Constants.kSize12, bottom: Constants.kSize20),
-                    child: Divider(
-                      color: context.getColor(AppColor.primary_light_grey1),
-                      thickness: Constants.kSize1,
-                      height: Constants.kSize1,
-                    ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(
+                      top: Constants.kSize12, bottom: Constants.kSize20),
+                  child: Divider(
+                    color: context.getColor(AppColor.primary_light_grey1),
+                    thickness: Constants.kSize0_5,
+                    height: Constants.kSize0_5,
                   ),
-                  Row(
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(
+                    left: Constants.kSize14,
+                    right: Constants.kSize14,
+                    bottom: Constants.kSize20,
+                  ),
+                  child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Padding(
@@ -119,8 +125,8 @@ class DayWiseSummaryHeaderWidget extends StatelessWidget {
                       ),
                     ],
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
             Positioned(
               right: 0,

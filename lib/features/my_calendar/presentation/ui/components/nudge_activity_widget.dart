@@ -38,12 +38,12 @@ class NudgeActivityWidget extends StatelessWidget {
               )
             : roundedTop
                 ? BorderRadius.only(
-                    topLeft: Radius.circular(Constants.kSize8),
-                    topRight: Radius.circular(Constants.kSize8),
+                    topLeft: Radius.circular(Constants.kSize10),
+                    topRight: Radius.circular(Constants.kSize10),
                   )
                 : BorderRadius.only(
-                    bottomLeft: Radius.circular(Constants.kSize8),
-                    bottomRight: Radius.circular(Constants.kSize8),
+                    bottomLeft: Radius.circular(Constants.kSize10),
+                    bottomRight: Radius.circular(Constants.kSize10),
                   ),
         boxShadow: [
           BoxShadow(

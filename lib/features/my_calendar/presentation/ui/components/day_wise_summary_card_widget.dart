@@ -7,6 +7,7 @@ import 'package:dls/fonts/app_fonts.dart';
 
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/date_time_helper.dart";
 import "../../../domain/entities/week_view_calendar_entity.dart";
 import "nudge_activity_widget.dart";
@@ -72,7 +73,7 @@ class DayWiseSummaryCardWidget extends StatelessWidget {
               color: context.getColor(AppColor.primary_white),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(
-                  Constants.kSize4,
+                  Constants.kSize10,
                 ),
               ),
               shadows: [
@@ -84,17 +85,19 @@ class DayWiseSummaryCardWidget extends StatelessWidget {
             ),
             child: Container(
               height: Constants.kSize80,
-              decoration: BoxDecoration(
-                border: Border(
-                  left: BorderSide(
-                    color: AppColors.secondaryBlue,
-                    width: Constants
-                        .kSize5, // Adjust the width of the blue line as needed
-                  ),
-                ),
-              ),
               child: Row(
                 children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(Constants.kSize10),
+                      bottomLeft: Radius.circular(Constants.kSize10)
+                    ),
+                    child: Container(
+                      width: Constants.kSize5,
+                      height: Constants.kSize80,
+                      color: context.getColor(AppColor.secondary_blue),
+                    ),
+                  ),
                   Expanded(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -200,7 +203,7 @@ class DayCircularItem extends StatelessWidget {
               border: Border.all(
                   color: context.getColor(AppColor.primary_light_grey1))),
           child: Center(
-              child: Text(value,
+              child: Text(CommonUtils.formatValueWithTwoDigits(value),
                   style: AppFonts.georamaRegular12.copyWith(
                       color: isSelected
                           ? context.getColor(AppColor.primary_white)

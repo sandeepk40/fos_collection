@@ -156,13 +156,21 @@ class SelectBankAccountView extends StatelessWidget {
                                 Padding(
                                     padding: const EdgeInsets.only(
                                         bottom: Constants.kPadding12),
-                                    child: Text(
-                                      context.allocatedAccountLocalization
-                                          .participatingBanksList,
-                                      style: TextStyle(
-                                        color: context
-                                            .getColor(AppColor.secondary_blue),
-                                        decoration: TextDecoration.underline,
+                                    child: InkWell(
+                                      onTap: () {
+                                        context
+                                            .read<SelectBankAccountBloc>()
+                                            .add(
+                                                GetParticipatingBankListEvent());
+                                      },
+                                      child: Text(
+                                        context.allocatedAccountLocalization
+                                            .participatingBanksList,
+                                        style: TextStyle(
+                                          color: context.getColor(
+                                              AppColor.secondary_blue),
+                                          decoration: TextDecoration.underline,
+                                        ),
                                       ),
                                     )),
                                 Text(
@@ -174,6 +182,7 @@ class SelectBankAccountView extends StatelessWidget {
                             ),
                           ),
                           Container(
+                            padding: EdgeInsets.all(Constants.kPadding16),
                             decoration: BoxDecoration(
                               color: context.getColor(AppColor.primary_white),
                               borderRadius: BorderRadius.only(
@@ -214,7 +223,7 @@ class SelectBankAccountView extends StatelessWidget {
                                   ),
                                 ),
                                 SizedBox(
-                                  width: Constants.kSize8,
+                                  width: Constants.kSize20,
                                 ),
                                 Expanded(
                                   child: Padding(

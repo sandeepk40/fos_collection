@@ -9,7 +9,7 @@ class ParticipatingBankListResponseModel {
   late String status;
 
   @JsonKey(name: "data")
-  late ParticipatingBankListDataModel? data;
+  late String? data;
 
   @JsonKey(name: "errorCode", defaultValue: "")
   late String? errorCode;
@@ -24,21 +24,10 @@ class ParticipatingBankListResponseModel {
     this.errorResponse,
   });
 
-  factory ParticipatingBankListResponseModel.fromJson(Map<String, dynamic> json) =>
+  factory ParticipatingBankListResponseModel.fromJson(
+          Map<String, dynamic> json) =>
       _$ParticipatingBankListResponseModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$ParticipatingBankListResponseModelToJson(this);
-}
-
-@JsonSerializable()
-class ParticipatingBankListDataModel {
-  @JsonKey(name: "message", defaultValue: "")
-  String? message;
-
-  ParticipatingBankListDataModel({this.message});
-
-  factory ParticipatingBankListDataModel.fromJson(Map<String, dynamic> json) =>
-      _$ParticipatingBankListDataModelFromJson(json);
-
-  Map<String, dynamic> toJson() => _$ParticipatingBankListDataModelToJson(this);
+  Map<String, dynamic> toJson() =>
+      _$ParticipatingBankListResponseModelToJson(this);
 }

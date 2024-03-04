@@ -33,11 +33,11 @@ Map<String, dynamic> _$AddBankAccountResponseModelToJson(
 AddBankAccountDataModel _$AddBankAccountDataModelFromJson(
         Map<String, dynamic> json) =>
     AddBankAccountDataModel(
-      message: json['message'] as String? ?? '',
+      message: json['status'] as String? ?? '',
     );
 
 Map<String, dynamic> _$AddBankAccountDataModelToJson(
         AddBankAccountDataModel instance) =>
     <String, dynamic>{
-      'message': instance.message,
+      'status': instance.message,
     };

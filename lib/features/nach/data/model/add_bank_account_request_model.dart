@@ -16,7 +16,7 @@ class AddBankAccountRequestModel {
   String? accountHolderName;
   String? accountType;
 
-  String kHpaNoKey = "hpaNo";
+  String kHpaNoKey = "loanAccountNumber";
   String kCustomerTypeKey = "customerType";
   String kIfscCodeKey = "ifscCode";
   String kBankNameKey = "bankName";

@@ -95,141 +95,147 @@ class SelectBankAccountView extends StatelessWidget {
         ),
         body: state.status == SelectBankAccountStatus.loading
             ? Center(child: CustomLoadingIndicator())
-            : Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(Constants.kPadding14),
-                    child: Text(
-                      context.allocatedAccountLocalization
-                          .selectRepaymentBankAccount,
-                      style: TextStyle(
-                          fontSize: Constants.kSize14,
-                          fontWeight: FontWeight.w600,
-                          color: context.getColor(AppColor.primary_black)),
-                    ),
-                  ),
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.only(
-                          bottom: Constants.kPadding8,
-                          left: Constants.kPadding14,
-                          right: Constants.kPadding14),
-                      child: ListView.builder(
-                        shrinkWrap: true,
-                        itemBuilder: (context, index) {
-                          SelectBankAccountEntity? entity = state
-                              .selectBankAccountListEntity?.accountList[index];
-                          return BankAccountWidget(
-                            selectBankAccountEntity: entity,
-                            selectedAccount: state.selectedAccount,
-                            selectBankAccount: (value) {
-                              if (entity?.accountStatus !=
-                                  NACHConstants.kInActive) {
-                                context.read<SelectBankAccountBloc>().add(
-                                    OnChangeSelectBankAccountEvent(
-                                        selectedAccount: value));
-                              }
-                            },
-                          );
-                        },
-                        itemCount: state
-                            .selectBankAccountListEntity?.accountList.length,
-                      ),
-                    ),
-                  ),
-                  Column(
+            : state.status == SelectBankAccountStatus.failure
+                ? IgnorePointer()
+                : Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Padding(
-                        padding: const EdgeInsets.only(
-                            left: Constants.kPadding16,
-                            right: Constants.kPadding16,
-                            bottom: Constants.kPadding8),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Padding(
-                                padding: const EdgeInsets.only(
-                                    bottom: Constants.kPadding12),
-                                child: Text(
+                        padding: const EdgeInsets.all(Constants.kPadding14),
+                        child: Text(
+                          context.allocatedAccountLocalization
+                              .selectRepaymentBankAccount,
+                          style: TextStyle(
+                              fontSize: Constants.kSize14,
+                              fontWeight: FontWeight.w600,
+                              color: context.getColor(AppColor.primary_black)),
+                        ),
+                      ),
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.only(
+                              bottom: Constants.kPadding8,
+                              left: Constants.kPadding14,
+                              right: Constants.kPadding14),
+                          child: ListView.builder(
+                            shrinkWrap: true,
+                            itemBuilder: (context, index) {
+                              SelectBankAccountEntity? entity = state
+                                  .selectBankAccountListEntity
+                                  ?.accountList[index];
+                              return BankAccountWidget(
+                                selectBankAccountEntity: entity,
+                                selectedAccount: state.selectedAccount,
+                                selectBankAccount: (value) {
+                                  if (entity?.accountStatus !=
+                                      NACHConstants.kInActive) {
+                                    context.read<SelectBankAccountBloc>().add(
+                                        OnChangeSelectBankAccountEvent(
+                                            selectedAccount: value));
+                                  }
+                                },
+                              );
+                            },
+                            itemCount: state.selectBankAccountListEntity
+                                ?.accountList.length,
+                          ),
+                        ),
+                      ),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(
+                                left: Constants.kPadding16,
+                                right: Constants.kPadding16,
+                                bottom: Constants.kPadding8),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Padding(
+                                    padding: const EdgeInsets.only(
+                                        bottom: Constants.kPadding12),
+                                    child: Text(
+                                      context.allocatedAccountLocalization
+                                          .participatingBanksList,
+                                      style: TextStyle(
+                                        color: context
+                                            .getColor(AppColor.secondary_blue),
+                                        decoration: TextDecoration.underline,
+                                      ),
+                                    )),
+                                Text(
                                   context.allocatedAccountLocalization
-                                      .participatingBanksList,
-                                  style: TextStyle(
-                                    color: context
-                                        .getColor(AppColor.secondary_blue),
-                                    decoration: TextDecoration.underline,
+                                      .customersAccountWillBeCredited,
+                                  style: Theme.of(context).textTheme.bodySmall,
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            decoration: BoxDecoration(
+                              color: context.getColor(AppColor.primary_white),
+                              borderRadius: BorderRadius.only(
+                                  topLeft:
+                                      Radius.circular(Constants.kPadding10),
+                                  topRight:
+                                      Radius.circular(Constants.kPadding10)),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.grey.withOpacity(0.13),
+                                  spreadRadius: 2,
+                                  blurRadius: 5,
+                                  offset: Offset(0, 0),
+                                ),
+                              ],
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Expanded(
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(
+                                        top: Constants.kPadding20,
+                                        left: Constants.kPadding12,
+                                        bottom: Constants.kPadding12),
+                                    child: OutlinedButtonWidget(
+                                      title: context
+                                          .allocatedAccountLocalization
+                                          .addNewAccount,
+                                      height: Constants.kSize40,
+                                      width: Constants.kSize128,
+                                      onButtonPress: () {
+                                        showAddBankAccountBottomSheet(context,
+                                            borrowerCoBorrowersMap:
+                                                borrowerCoBorrowersMap);
+                                      },
+                                    ),
                                   ),
-                                )),
-                            Text(
-                              context.allocatedAccountLocalization
-                                  .customersAccountWillBeCredited,
-                              style: Theme.of(context).textTheme.bodySmall,
-                            ),
-                          ],
-                        ),
-                      ),
-                      Container(
-                        decoration: BoxDecoration(
-                          color: context.getColor(AppColor.primary_white),
-                          borderRadius: BorderRadius.only(
-                              topLeft: Radius.circular(Constants.kPadding10),
-                              topRight: Radius.circular(Constants.kPadding10)),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.grey.withOpacity(0.13),
-                              spreadRadius: 2,
-                              blurRadius: 5,
-                              offset: Offset(0, 0),
-                            ),
-                          ],
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Expanded(
-                              child: Padding(
-                                padding: const EdgeInsets.only(
-                                    top: Constants.kPadding20,
-                                    left: Constants.kPadding12,
-                                    bottom: Constants.kPadding12),
-                                child: OutlinedButtonWidget(
-                                  title: context.allocatedAccountLocalization
-                                      .addNewAccount,
-                                  height: Constants.kSize40,
-                                  width: Constants.kSize128,
-                                  onButtonPress: () {
-                                    showAddBankAccountBottomSheet(context,
-                                        borrowerCoBorrowersMap:
-                                            borrowerCoBorrowersMap);
-                                  },
                                 ),
-                              ),
-                            ),
-                            SizedBox(
-                              width: Constants.kSize8,
-                            ),
-                            Expanded(
-                              child: Padding(
-                                padding: const EdgeInsets.only(
-                                    top: Constants.kPadding20,
-                                    right: Constants.kPadding12,
-                                    bottom: Constants.kPadding12),
-                                child: FilledButtonWidget(
-                                  title: context
-                                      .allocatedAccountLocalization.proceed,
-                                  width: Constants.kSize128,
-                                  onButtonPress: () {},
+                                SizedBox(
+                                  width: Constants.kSize8,
                                 ),
-                              ),
+                                Expanded(
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(
+                                        top: Constants.kPadding20,
+                                        right: Constants.kPadding12,
+                                        bottom: Constants.kPadding12),
+                                    child: FilledButtonWidget(
+                                      title: context
+                                          .allocatedAccountLocalization.proceed,
+                                      width: Constants.kSize128,
+                                      onButtonPress: () {},
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
-                          ],
-                        ),
-                      ),
+                          ),
+                        ],
+                      )
                     ],
-                  )
-                ],
-              ),
+                  ),
       );
     });
   }

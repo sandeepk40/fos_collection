@@ -21,8 +21,8 @@ class BankDetailsRepositoryImpl extends BankAccountsRepository {
   }) {
     _getBankAccountsApi = getBankAccountsApi ??
         GetBankAccountsApi(
-           //CollectionNetworkClient().dio,
-          DioHelper.getDioClientMockoon(),
+          CollectionNetworkClient().dio,
+          //DioHelper.getDioClientMockoon(),
         );
   }
 
@@ -33,8 +33,8 @@ class BankDetailsRepositoryImpl extends BankAccountsRepository {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
-      GetBankAccountsResponseModel response =
-          await _getBankAccountsApi.getBankAccounts(hpaNo: requestModel.hpaNumber ?? "");
+      GetBankAccountsResponseModel response = await _getBankAccountsApi
+          .getBankAccounts(hpaNo: requestModel.hpaNumber ?? "");
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           if (response.data != null) {

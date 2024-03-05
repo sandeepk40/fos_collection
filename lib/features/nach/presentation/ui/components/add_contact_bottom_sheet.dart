@@ -151,6 +151,7 @@ class _AddContactBottomSheetState extends State<AddContactBottomSheet> {
                                 context.allocatedAccountLocalization.ifscCode,
                             textEditingController: ifscCodeController,
                             isMandatory: true,
+                            helperIconData: FOSIcons.error_icon,
                             isError: state.ifscCodeErrMessage.isNotEmpty,
                             helperText: state.ifscCodeErrMessage,
                             onChanged: (value) =>
@@ -201,6 +202,7 @@ class _AddContactBottomSheetState extends State<AddContactBottomSheet> {
                             key: ValueKey("k_account_number"),
                             hintText: "",
                             isError: state.accountNumberErrMessage.isNotEmpty,
+                            helperIconData: FOSIcons.error_icon,
                             helperText: state.accountNumberErrMessage,
                             maxLines: 1,
                             labelText: context
@@ -232,6 +234,7 @@ class _AddContactBottomSheetState extends State<AddContactBottomSheet> {
                             helperText: state.confirmAccountNumberErrMessage,
                             isError:
                                 state.confirmAccountNumberErrMessage.isNotEmpty,
+                            helperIconData: FOSIcons.error_icon,
                             keyBoardType: TextInputType.number,
                             inputFormatters: [
                               FilteringTextInputFormatter.digitsOnly

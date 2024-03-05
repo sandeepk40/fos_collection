@@ -10,10 +10,12 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../../../../core/components/custom_loading_indicator.dart";
+import "../../../../core/components/no_data_found_widget.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/extensions/context_extensions.dart";
 import "../../../../core/utils/common_utils.dart";
+import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../nach/presentation/bloc/select_bank_account_state.dart";
 import "../../../nach/presentation/bloc/select_bank_account_event.dart";
 import "../../domain/entities/select_bank_account_entity.dart";
@@ -78,8 +80,20 @@ class SelectBankAccountView extends StatelessWidget {
           trailingIcons: <Widget>[
             kebabMenuButton(
                 key: GlobalKey(),
-                popList: [],
-                onItemSelected: (onItemSelected) {})
+                popList: [
+                  context.collectionCommonLocalization.helpdeskText,
+                ],
+                onItemSelected: (onItemSelected) {
+                  switch (onItemSelected) {
+                    case 0:
+                      {
+                        collectionGlobalNavigatorKey.currentState
+                            ?.push(MaterialPageRoute(builder: (context) {
+                          return RaiseATicketScreen();
+                        }));
+                      }
+                  }
+                }),
           ],
           leadingIcon: IconButton(
             icon: Icon(
@@ -101,86 +115,115 @@ class SelectBankAccountView extends StatelessWidget {
                 : Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Padding(
-                        padding: const EdgeInsets.all(Constants.kPadding14),
-                        child: Text(
-                          context.allocatedAccountLocalization
-                              .selectRepaymentBankAccount,
-                          style: TextStyle(
-                              fontSize: Constants.kSize14,
-                              fontWeight: FontWeight.w600,
-                              color: context.getColor(AppColor.primary_black)),
-                        ),
-                      ),
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.only(
-                              bottom: Constants.kPadding8,
-                              left: Constants.kPadding14,
-                              right: Constants.kPadding14),
-                          child: ListView.builder(
-                            shrinkWrap: true,
-                            itemBuilder: (context, index) {
-                              SelectBankAccountEntity? entity = state
-                                  .selectBankAccountListEntity
-                                  ?.accountList[index];
-                              return BankAccountWidget(
-                                selectBankAccountEntity: entity,
-                                selectedAccount: state.selectedAccount,
-                                selectBankAccount: (value) {
-                                  if (entity?.accountStatus !=
-                                      NACHConstants.kInActive) {
-                                    context.read<SelectBankAccountBloc>().add(
-                                        OnChangeSelectBankAccountEvent(
-                                            selectedAccount: value));
-                                  }
-                                },
-                              );
-                            },
-                            itemCount: state.selectBankAccountListEntity
-                                ?.accountList.length,
-                          ),
-                        ),
-                      ),
+                      getBankAccountList(
+                              state.selectBankAccountListEntity?.accountList)
+                          ? Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.all(
+                                        Constants.kPadding14),
+                                    child: Text(
+                                      context.allocatedAccountLocalization
+                                          .selectRepaymentBankAccount,
+                                      style: TextStyle(
+                                          fontSize: Constants.kSize14,
+                                          fontWeight: FontWeight.w600,
+                                          color: context.getColor(
+                                              AppColor.primary_black)),
+                                    ),
+                                  ),
+                                  Expanded(
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(
+                                          bottom: Constants.kPadding8,
+                                          left: Constants.kPadding14,
+                                          right: Constants.kPadding14),
+                                      child: ListView.builder(
+                                        shrinkWrap: true,
+                                        itemBuilder: (context, index) {
+                                          SelectBankAccountEntity? entity =
+                                              state.selectBankAccountListEntity
+                                                  ?.accountList[index];
+                                          return BankAccountWidget(
+                                            selectBankAccountEntity: entity,
+                                            selectedAccount:
+                                                state.selectedAccount,
+                                            selectBankAccount: (value) {
+                                              if (entity?.accountStatus !=
+                                                  NACHConstants.kInActive) {
+                                                context
+                                                    .read<
+                                                        SelectBankAccountBloc>()
+                                                    .add(
+                                                        OnChangeSelectBankAccountEvent(
+                                                            selectedAccount:
+                                                                value));
+                                              }
+                                            },
+                                          );
+                                        },
+                                        itemCount: state
+                                            .selectBankAccountListEntity
+                                            ?.accountList
+                                            .length,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            )
+                          : Expanded(
+                              child: NoDataFoundWidget(),
+                            ),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Padding(
-                            padding: const EdgeInsets.only(
-                                left: Constants.kPadding16,
-                                right: Constants.kPadding16,
-                                bottom: Constants.kPadding8),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Padding(
-                                    padding: const EdgeInsets.only(
-                                        bottom: Constants.kPadding12),
-                                    child: InkWell(
-                                      onTap: () {
-                                        context
-                                            .read<SelectBankAccountBloc>()
-                                            .add(
-                                                GetParticipatingBankListEvent());
-                                      },
-                                      child: Text(
+                          getBankAccountList(state
+                                  .selectBankAccountListEntity?.accountList)
+                              ? Padding(
+                                  padding: const EdgeInsets.only(
+                                      left: Constants.kPadding16,
+                                      right: Constants.kPadding16,
+                                      bottom: Constants.kPadding8),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Padding(
+                                          padding: const EdgeInsets.only(
+                                              bottom: Constants.kPadding12),
+                                          child: InkWell(
+                                            onTap: () {
+                                              context
+                                                  .read<SelectBankAccountBloc>()
+                                                  .add(
+                                                      GetParticipatingBankListEvent());
+                                            },
+                                            child: Text(
+                                              context
+                                                  .allocatedAccountLocalization
+                                                  .participatingBanksList,
+                                              style: TextStyle(
+                                                color: context.getColor(
+                                                    AppColor.secondary_blue),
+                                                decoration:
+                                                    TextDecoration.underline,
+                                              ),
+                                            ),
+                                          )),
+                                      Text(
                                         context.allocatedAccountLocalization
-                                            .participatingBanksList,
-                                        style: TextStyle(
-                                          color: context.getColor(
-                                              AppColor.secondary_blue),
-                                          decoration: TextDecoration.underline,
-                                        ),
+                                            .customersAccountWillBeCredited,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodySmall,
                                       ),
-                                    )),
-                                Text(
-                                  context.allocatedAccountLocalization
-                                      .customersAccountWillBeCredited,
-                                  style: Theme.of(context).textTheme.bodySmall,
-                                ),
-                              ],
-                            ),
-                          ),
+                                    ],
+                                  ),
+                                )
+                              : IgnorePointer(),
                           Container(
                             padding: EdgeInsets.all(Constants.kPadding16),
                             decoration: BoxDecoration(
@@ -235,7 +278,11 @@ class SelectBankAccountView extends StatelessWidget {
                                       title: context
                                           .allocatedAccountLocalization.proceed,
                                       width: Constants.kSize128,
-                                      onButtonPress: () {},
+                                      onButtonPress: getBankAccountList(state
+                                              .selectBankAccountListEntity
+                                              ?.accountList)
+                                          ? () {}
+                                          : null,
                                     ),
                                   ),
                                 ),
@@ -248,6 +295,10 @@ class SelectBankAccountView extends StatelessWidget {
                   ),
       );
     });
+  }
+
+  bool getBankAccountList(List<SelectBankAccountEntity>? list) {
+    return list?.isNotEmpty ?? false ? true : false;
   }
 
   void showAddBankAccountBottomSheet(BuildContext buildContext,
@@ -323,7 +374,7 @@ class SelectBankAccountView extends StatelessWidget {
                 },
                 onSubmitFailure: (String errorMsg) {
                   bottomSheetScaffoldKey.currentState?.context
-                      .showSnackBarView(errorMsg ?? "");
+                      .showSnackBarView(errorMsg);
                 },
               ),
             ),

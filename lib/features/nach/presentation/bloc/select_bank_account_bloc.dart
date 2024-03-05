@@ -116,8 +116,9 @@ class SelectBankAccountBloc
       emit(state.copyWith(
           hpaNumber: event.hpaNumber,
           borrowerCoBorrowersMap: event.borrowerCoBorrowersMap,
-          selectedAccount:
-              result.data.accountList.first.accountNumber.toString(),
+          selectedAccount: result.data.accountList.isNotEmpty
+              ? result.data.accountList.first.accountNumber
+              : "",
           selectBankAccountListEntity: result.data,
           status: SelectBankAccountStatus.success));
     } else if (result is Fail) {

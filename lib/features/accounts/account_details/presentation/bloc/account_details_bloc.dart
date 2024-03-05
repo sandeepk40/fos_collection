@@ -28,6 +28,7 @@ import "../../../../common/latlong/data/datasource/remote/lat_long_api.dart";
 import "../../data/datasource/remote/legal_history_api.dart";
 import "../../data/datasource/remote/payment_history_api.dart";
 import "../../data/datasource/remote/account_details_api.dart";
+import '../../data/datasource/remote/record_payment_print_api.dart';
 import "../../data/datasource/remote/resend_receipt_api.dart";
 import "../../data/model/account_details_request_model.dart";
 import "../../../../common/latlong/data/model/lat_long_response_model.dart";
@@ -38,6 +39,7 @@ import "../../data/repository_imp/account_details_repository_impl.dart";
 import "../../../../common/latlong/data/repository_imp/lat_long_repository_impl.dart";
 import "../../data/repository_imp/legal_history_repository_impl.dart";
 import "../../data/repository_imp/payment_history_repository_impl.dart";
+import "../../data/repository_imp/record_payment_print_repository_impl.dart";
 import "../../data/repository_imp/resend_receipt_repository_impl.dart";
 import "../../domain/entities/accordion_entity.dart";
 import "../../domain/entities/account_details_entity.dart";
@@ -49,6 +51,7 @@ import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../domain/repositories/legal_history_repository.dart";
 import "../../domain/repositories/payment_history_repository.dart";
+import '../../domain/repositories/record_payment_print_repository.dart';
 import "../../domain/repositories/resend_receipt_repository.dart";
 import "../../../../common/latlong/domain/repositories/lat_long_repository.dart";
 import "../../../../../core/utils/PrinterUtils.dart";
@@ -79,6 +82,7 @@ class AccountDetailsBloc
   PaymentReceiptEntity? receiptEntity;
   late bool legalInitiated;
   late LegalHistoryRepository legalHistoryRepository;
+  late RecordPaymentPrintRepository? recordPaymentPrintRepository;
   late UserLocationDbDataSourceImpl userLocationDbDataSourceImpl;
 
   late AccountDetailsEntity? accountDetailsEntity;
@@ -87,6 +91,7 @@ class AccountDetailsBloc
     AccountDetailsRepository? accountDetailsRepo,
     PaymentHistoryRepository? paymentHistoryRepo,
     UserInfoRepository? userInfoRepo,
+    RecordPaymentPrintRepository? recordPaymentPrintRepo,
     ResendReceiptRepository? resendReceiptRepo,
     AllocatedAccountsRepository? allocatedAccountsRepository,
     UserLocationDbDataSourceImpl? userLocationDbDataSourceImpl,
@@ -104,6 +109,11 @@ class AccountDetailsBloc
             accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
             allocatedAccountApi:
                 AllocatedAccountApi(CollectionNetworkClient().dio));
+
+    recordPaymentPrintRepository = recordPaymentPrintRepo ??
+        RecordPaymentPrintRepositoryImpl(
+            networkInfo: NetworkConnectivityInfo(),
+            recordPrintApi: RecordPrintApi(CollectionNetworkClient().dio));
 
     userInfoRepository = userInfoRepo ??
         UserInfoRepositoryImpl(
@@ -414,13 +424,6 @@ class AccountDetailsBloc
 
   FutureOr<void> _onPrintReceiptClick(
       PrintReceiptEvent event, Emitter<AccountDetailsDataState> emit) async {
-    List<AccordionEntity> accordions = [];
-    accordions.addAll(state.accountDetailsEntity?.accordionsEntity ?? []);
-    accordions[5] = accordions[5].copyWith(isExpanded: true);
-
-    var accountDetailsEntity =
-        state.accountDetailsEntity?.copyWith(accordionsEntity: accordions);
-
     Map<String, dynamic> recordReceiptDetails = {};
     recordReceiptDetails["hpaNo"] = event.hpa;
     recordReceiptDetails["receiptNo"] = event.receiptNo;
@@ -428,11 +431,11 @@ class AccountDetailsBloc
     recordReceiptDetails["mode"] = event.mode;
     recordReceiptDetails["mobileNumber"] = event.mobileNumber;
 
-    final Result<RecordPrintResponseModel> result =
-        await paymentHistoryRepository.paymentRecordReceipt(
+    final Result<dynamic>? result =
+        await recordPaymentPrintRepository?.paymentRecordReceipt(
             paymentRecordReceiptDetails: recordReceiptDetails);
     if (result is Success<dynamic>) {
-      await _getPaymentHistory(emit, accountDetailsEntity!);
+      await _getPaymentHistory(emit, state.accountDetailsEntity!);
     }
   }
 

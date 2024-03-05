@@ -52,35 +52,6 @@ class _PaymentHistoryApi implements PaymentHistoryApi {
     return value;
   }
 
-  @override
-  Future<RecordPrintResponseModel> recordPrint(
-      {required Map<String, dynamic> recordPrintMap}) async {
-    const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{};
-    final _data = <String, dynamic>{};
-    _data.addAll(recordPrintMap);
-    final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<RecordPrintResponseModel>(Options(
-      method: 'POST',
-      headers: _headers,
-      extra: _extra,
-    )
-            .compose(
-              _dio.options,
-              'payment/recordprint',
-              queryParameters: queryParameters,
-              data: _data,
-            )
-            .copyWith(
-                baseUrl: _combineBaseUrls(
-              _dio.options.baseUrl,
-              baseUrl,
-            ))));
-    final value = RecordPrintResponseModel.fromJson(_result.data!);
-    return value;
-  }
-
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {
     if (T != dynamic &&
         !(requestOptions.responseType == ResponseType.bytes ||

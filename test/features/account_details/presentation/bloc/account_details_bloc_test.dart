@@ -10,10 +10,12 @@ import "package:fos_collection/features/accounts/account_details/data/model/acco
 import "package:fos_collection/features/accounts/account_details/data/model/legal_history_request_model.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/legal_history_response_model.dart"
     as legalHistoryRes;
+import "package:fos_collection/features/accounts/account_details/data/model/record_print_response_model.dart";
+import "package:fos_collection/features/accounts/account_details/domain/entities/accordion_entity.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/legal_history_repository.dart";
+import "package:fos_collection/features/accounts/account_details/domain/repositories/record_payment_print_repository.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/doc_sub_type_enum_extensions.dart";
 import 'package:fos_collection/features/common/latlong/data/model/lat_long_response_model.dart';
-import "package:fos_collection/features/accounts/account_details/data/model/resend_receipt_response_model.dart";
 import "package:fos_collection/features/accounts/account_details/domain/entities/account_details_entity.dart";
 import "package:fos_collection/features/accounts/account_details/domain/entities/borrower_details_entity.dart";
 import "package:fos_collection/features/accounts/account_details/domain/entities/co_borrower_guarantor_entity.dart";
@@ -57,6 +59,9 @@ class MockResendReceiptRepository extends Mock
 
 class MockUserInfoRepository extends Mock implements UserInfoRepository {}
 
+class MockRecordPaymentPrintRepository extends Mock
+    implements RecordPaymentPrintRepository {}
+
 class MockAllocatedAccountsRepository extends Mock
     implements AllocatedAccountsRepository {}
 
@@ -75,6 +80,7 @@ void main() {
   late AccountDetailsEntity accountDetailsEntity;
   late MockResendReceiptRepository mockResendReceiptRepository;
   late MockUserInfoRepository mockUserInfoRepository;
+  late MockRecordPaymentPrintRepository mockRecordPaymentPrintRepository;
   late MockAllocatedAccountsRepository mockAllocatedAccountsRepository;
   late MockLatLongRepository mockLatLongRepository;
   late MockLegalHistoryRepository mockLegalHistoryRepository;
@@ -325,10 +331,12 @@ void main() {
     mockPaymentHistoryRepository = MockPaymentHistoryRepository();
     mockResendReceiptRepository = MockResendReceiptRepository();
     mockUserInfoRepository = MockUserInfoRepository();
+    mockRecordPaymentPrintRepository = MockRecordPaymentPrintRepository();
     mockAllocatedAccountsRepository = MockAllocatedAccountsRepository();
     mockLatLongRepository = MockLatLongRepository();
     mockLegalHistoryRepository = MockLegalHistoryRepository();
     mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
+
     locationPluginMethod();
     setupPermissions(<int, int>{
       Permission.bluetooth.value: PermissionStatus.granted.index,
@@ -338,15 +346,16 @@ void main() {
     launchUri();
 
     accountDetailsBloc = AccountDetailsBloc(
-        accountDetailsRepo: mockAccountDetailsRepository,
-        paymentHistoryRepo: mockPaymentHistoryRepository,
-        resendReceiptRepo: mockResendReceiptRepository,
-        userInfoRepo: mockUserInfoRepository,
-        allocatedAccountsRepository: mockAllocatedAccountsRepository,
-        latLongRepo: mockLatLongRepository,
-        legalHistoryRepo: mockLegalHistoryRepository,
-        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-        );
+      accountDetailsRepo: mockAccountDetailsRepository,
+      paymentHistoryRepo: mockPaymentHistoryRepository,
+      resendReceiptRepo: mockResendReceiptRepository,
+      userInfoRepo: mockUserInfoRepository,
+      recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
+      allocatedAccountsRepository: mockAllocatedAccountsRepository,
+      latLongRepo: mockLatLongRepository,
+      legalHistoryRepo: mockLegalHistoryRepository,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+    );
     accountDetailsEntity = getAccountDetails();
     accountDetailsEntity = accountDetailsEntity.copyWith(
         accordionsEntity: accountDetailsEntity.getAccordions());
@@ -783,6 +792,32 @@ void main() {
             legalHistoryDocs: [],
             docSubType: kLoanRecallLabel),
       ];
+      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit AccountDetailsDataState "
+        "Update the print button", () async {
+      Map<String, dynamic> recordReceiptDetails = {};
+      recordReceiptDetails["hpaNo"] = "12345";
+      recordReceiptDetails["receiptNo"] = "1004260261";
+      recordReceiptDetails["amount"] = "13433";
+      recordReceiptDetails["mode"] = "Cash";
+      recordReceiptDetails["mobileNumber"] = "9845634567";
+    
+      when(() => mockRecordPaymentPrintRepository.paymentRecordReceipt(
+              paymentRecordReceiptDetails: recordReceiptDetails))
+          .thenAnswer(
+              (_) => Future.value(Result.failure(ErrorResponse("", []))));
+
+      accountDetailsBloc.add(PrintReceiptEvent(
+          amount: "13433",
+          hpa: "12345",
+          mobileNumber: "9845634567",
+          mode: "Cash",
+          receiptNo: "1004260261"));
+
+      final expectedStates = [];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
     });
 

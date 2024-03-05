@@ -1,7 +1,6 @@
 import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:database/user/user_account_database_connector.dart";
 import "package:database/user/user_account_database_connectorImpl.dart";
-import "package:network/endpoints/common/error_response.dart";
 
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
@@ -15,7 +14,6 @@ import "package:network/utils/connectivity_info.dart";
 import "../../domain/entities/payment_history_entity.dart";
 import "package:network/repository/models/result.dart";
 
-import "../model/record_print_response_model.dart";
 
 class PaymentHistoryRepositoryImpl extends PaymentHistoryRepository {
   final NetworkConnectivityInfo networkInfo;
@@ -31,23 +29,6 @@ class PaymentHistoryRepositoryImpl extends PaymentHistoryRepository {
         paymentHistoryApi ?? PaymentHistoryApi(CollectionNetworkClient().dio);
     userInfoDataDBSource = userInfoDataDBSource ??
         UserAccountDatabaseConnectorImpl(buildNumber: databaseSchemaVersion);
-  }
-
-  @override
-  Future<Result<RecordPrintResponseModel>> paymentRecordReceipt(
-      {required Map<String, dynamic> paymentRecordReceiptDetails}) async {
-    try {
-      var response = await _paymentHistoryApi.recordPrint(
-          recordPrintMap: paymentRecordReceiptDetails);
-      switch (checkResponseStatus(response.status)) {
-        case APIStatus.success:
-          return Result.success(response);
-        case APIStatus.failure:
-          return Result.failure(response.errorResponse);
-      }
-    } catch (e) {
-      return Result.apiFailure(e);
-    }
   }
 
   @override

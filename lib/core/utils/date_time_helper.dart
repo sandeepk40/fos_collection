@@ -132,18 +132,20 @@ class DateTimeHelper {
   }
 
   static String changeDateFormatPaymentHistory(String inputDate) {
-    final inputFormat = DateFormat(DateFormater.yyyyMMdd);
+    final inputFormat = DateFormat(DateFormater.yyyyMMddHHmmss);
     final outputFormat = DateFormat(DateFormater.ddMMMyyyy);
     final parsedDate = inputFormat.parse(inputDate);
     final formattedDate = outputFormat.format(parsedDate);
     return formattedDate;
   }
 
-  static String? getFormatDateForCollectPaymentToPaymentHistoryDB(String? inputDate) {
+  static String? getFormatDateForCollectPaymentToPaymentHistoryDB(
+      String? inputDate) {
     if (inputDate == null) {
       return null;
     }
-    final parsedDate = tryFunction(() => DateFormat(DateFormater.ddMMyyyy).parse(inputDate));
+    final parsedDate =
+        tryFunction(() => DateFormat(DateFormater.ddMMyyyy).parse(inputDate));
     return getFormatDateForPaymentHistoryDB(parsedDate);
   }
 

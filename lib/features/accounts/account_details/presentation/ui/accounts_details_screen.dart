@@ -30,6 +30,7 @@ import "../../../../common/components/contact_number_list_widget.dart";
 import "../../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "../../../../nach/nach_constants.dart";
 import "../../../../nach/presentation/ui/select_bank_account_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
@@ -554,7 +555,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                           ?.isIndividual ??
                                       false) {
                                     borrowerCoBorrowersMap.putIfAbsent(
-                                        kBorrower,
+                                        NACHConstants.kBorrower,
                                         () =>
                                             state.accountDetailsEntity
                                                 ?.borrowerDetailsEntity
@@ -562,7 +563,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                             "");
                                   } else {
                                     borrowerCoBorrowersMap.putIfAbsent(
-                                        kBorrower,
+                                        NACHConstants.kBorrower,
                                         () =>
                                             state
                                                 .accountDetailsEntity
@@ -574,7 +575,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                       ?.forEach((element) {
                                     count++;
                                     borrowerCoBorrowersMap.putIfAbsent(
-                                        "$kCoBorrower $count",
+                                        "${NACHConstants.kCoBorrower} $count",
                                         () => element.name() ?? "");
                                   });
                                   Navigator.push(context,

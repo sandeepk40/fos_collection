@@ -4,4 +4,6 @@ class NACHConstants {
   static const String kActive = "Active";
   static const String kInActive = "Inactive";
   static const String kParticipateBankListFileName = "participate_banks.xlsx";
+  static const String kBorrower = "Borrower";
+  static const String kCoBorrower = "Co-borrower";
 }

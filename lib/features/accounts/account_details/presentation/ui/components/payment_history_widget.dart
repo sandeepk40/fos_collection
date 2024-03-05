@@ -6,6 +6,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../common/soa/component/bloc/soa_bloc.dart";
+import "../../../../../nach/nach_constants.dart";
 import "../../../../../nach/presentation/ui/select_bank_account_screen.dart";
 import "../../../domain/entities/borrower_details_entity.dart";
 import "../../../domain/entities/co_borrower_guarantor_entity.dart";
@@ -104,15 +105,15 @@ class PaymentHistoryWidget extends StatelessWidget {
     Map<String, String> borrowerCoBorrowersMap = {};
     if (borrowerDetailsEntity?.isIndividual ?? false) {
       borrowerCoBorrowersMap.putIfAbsent(
-          kBorrower, () => borrowerDetailsEntity?.name() ?? "");
+          NACHConstants.kBorrower, () => borrowerDetailsEntity?.name() ?? "");
     } else {
-      borrowerCoBorrowersMap.putIfAbsent(
-          kBorrower, () => borrowerDetailsEntity?.entityName ?? "");
+      borrowerCoBorrowersMap.putIfAbsent(NACHConstants.kBorrower,
+          () => borrowerDetailsEntity?.entityName ?? "");
     }
     coBorrowerEntity?.forEach((element) {
       count++;
       borrowerCoBorrowersMap.putIfAbsent(
-          "$kCoBorrower $count", () => element.name() ?? "");
+          "${NACHConstants.kCoBorrower} $count", () => element.name() ?? "");
     });
     Navigator.push(context, MaterialPageRoute(builder: (context) {
       return SelectBankAccountScreen(

@@ -547,13 +547,13 @@ class AccountDetailsBloc
             }
           }
         });
-        legalSuccessHistory(event.docSubTypes.subType, emit, legalHistoryDocs,
+        legalSuccessHistory(event.docSubTypes, emit, legalHistoryDocs,
             legalHistoryPDFDocs);
       } else {
-        legalFailHistory(event.docSubTypes.subType, emit);
+        legalFailHistory(event.docSubTypes, emit);
       }
     } else if (result is Fail) {
-      legalFailHistory(event.docSubTypes.subType, emit);
+      legalFailHistory(event.docSubTypes, emit);
     }
   }
 
@@ -574,18 +574,18 @@ class AccountDetailsBloc
     return super.close();
   }
 
-  void legalSuccessHistory(String type, Emitter<AccountDetailsDataState> emit,
+  void legalSuccessHistory(DocSubTypes type, Emitter<AccountDetailsDataState> emit,
       List<Uint8List> legalHistoryDocs, List<Uint8List> legalHistoryPDFDocs) {
     switch (type) {
-      case "RECALLNOTICE":
+      case DocSubTypes.recallNotice:
         emitLegalSuccessHistory(
             emit, kLoanRecallLabel, legalHistoryDocs, legalHistoryPDFDocs);
         break;
-      case "DEMANDNOTICE":
+      case DocSubTypes.demandNotice:
         emitLegalSuccessHistory(
             emit, kDemandLabel, legalHistoryDocs, legalHistoryPDFDocs);
         break;
-      case "ARBNOTICE":
+      case DocSubTypes.arbNotice:
         emitLegalSuccessHistory(
             emit, kArbiLabel, legalHistoryDocs, legalHistoryPDFDocs);
         break;
@@ -606,15 +606,15 @@ class AccountDetailsBloc
         docSubType: appBarTitle));
   }
 
-  void legalFailHistory(String type, Emitter<AccountDetailsDataState> emit) {
+  void legalFailHistory(DocSubTypes type, Emitter<AccountDetailsDataState> emit) {
     switch (type) {
-      case "RECALLNOTICE":
+      case DocSubTypes.recallNotice:
         emitLegalFailHistory(emit, kLoanRecallLabel);
         break;
-      case "DEMANDNOTICE":
+      case DocSubTypes.demandNotice:
         emitLegalFailHistory(emit, kDemandLabel);
         break;
-      case "ARBNOTICE":
+      case DocSubTypes.arbNotice:
         emitLegalFailHistory(emit, kArbiLabel);
         break;
       default:

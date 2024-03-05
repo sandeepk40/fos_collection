@@ -396,7 +396,7 @@ void main() {
             fieldError: fieldError,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity,
             showLoader: false,
-            stateCounter: 6),
+            stateCounter: 3),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });

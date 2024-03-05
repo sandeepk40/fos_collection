@@ -28,13 +28,13 @@ import "../../../../common/latlong/data/datasource/remote/lat_long_api.dart";
 import "../../data/datasource/remote/legal_history_api.dart";
 import "../../data/datasource/remote/payment_history_api.dart";
 import "../../data/datasource/remote/account_details_api.dart";
-import '../../data/datasource/remote/record_payment_print_api.dart';
+import "../../data/datasource/remote/record_payment_print_api.dart";
 import "../../data/datasource/remote/resend_receipt_api.dart";
 import "../../data/model/account_details_request_model.dart";
 import "../../../../common/latlong/data/model/lat_long_response_model.dart";
 import "../../data/model/legal_history_request_model.dart";
 import "../../data/model/legal_history_response_model.dart" as legalHistoryRes;
-import "../../data/model/record_print_response_model.dart";
+import "../../data/model/record_print_request_model.dart";
 import "../../data/repository_imp/account_details_repository_impl.dart";
 import "../../../../common/latlong/data/repository_imp/lat_long_repository_impl.dart";
 import "../../data/repository_imp/legal_history_repository_impl.dart";
@@ -51,7 +51,7 @@ import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../domain/repositories/legal_history_repository.dart";
 import "../../domain/repositories/payment_history_repository.dart";
-import '../../domain/repositories/record_payment_print_repository.dart';
+import "../../domain/repositories/record_payment_print_repository.dart";
 import "../../domain/repositories/resend_receipt_repository.dart";
 import "../../../../common/latlong/domain/repositories/lat_long_repository.dart";
 import "../../../../../core/utils/PrinterUtils.dart";
@@ -84,8 +84,6 @@ class AccountDetailsBloc
   late LegalHistoryRepository legalHistoryRepository;
   late RecordPaymentPrintRepository? recordPaymentPrintRepository;
   late UserLocationDbDataSourceImpl userLocationDbDataSourceImpl;
-
-  late AccountDetailsEntity? accountDetailsEntity;
 
   AccountDetailsBloc({
     AccountDetailsRepository? accountDetailsRepo,
@@ -424,16 +422,17 @@ class AccountDetailsBloc
 
   FutureOr<void> _onPrintReceiptClick(
       PrintReceiptEvent event, Emitter<AccountDetailsDataState> emit) async {
-    Map<String, dynamic> recordReceiptDetails = {};
-    recordReceiptDetails["hpaNo"] = event.hpa;
-    recordReceiptDetails["receiptNo"] = event.receiptNo;
-    recordReceiptDetails["amount"] = event.amount;
-    recordReceiptDetails["mode"] = event.mode;
-    recordReceiptDetails["mobileNumber"] = event.mobileNumber;
+    final RecordPrintRequestModel recordPrintRequestModel =
+        RecordPrintRequestModel(
+            hpaNo: event.hpa,
+            receiptNo: event.receiptNo,
+            amount: event.amount,
+            mode: event.mode,
+            mobileNumber: event.mobileNumber);
 
     final Result<dynamic>? result =
         await recordPaymentPrintRepository?.paymentRecordReceipt(
-            paymentRecordReceiptDetails: recordReceiptDetails);
+            recordPrintRequestModel: recordPrintRequestModel);
     if (result is Success<dynamic>) {
       await _getPaymentHistory(emit, state.accountDetailsEntity!);
     }

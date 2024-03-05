@@ -20,12 +20,12 @@ class _RecordPrintApi implements RecordPrintApi {
 
   @override
   Future<RecordPrintResponseModel> recordPrint(
-      {required Map<String, dynamic> recordPrintMap}) async {
+      {required RecordPrintRequestModel recordPrintRequestModel}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
-    _data.addAll(recordPrintMap);
+    _data.addAll(recordPrintRequestModel.toJson());
     final _result = await _dio.fetch<Map<String, dynamic>>(
         _setStreamType<RecordPrintResponseModel>(Options(
       method: 'POST',

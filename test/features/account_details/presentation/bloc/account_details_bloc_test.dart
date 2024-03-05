@@ -10,6 +10,7 @@ import "package:fos_collection/features/accounts/account_details/data/model/acco
 import "package:fos_collection/features/accounts/account_details/data/model/legal_history_request_model.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/legal_history_response_model.dart"
     as legalHistoryRes;
+import "package:fos_collection/features/accounts/account_details/data/model/record_print_request_model.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/record_print_response_model.dart";
 import "package:fos_collection/features/accounts/account_details/domain/entities/accordion_entity.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/legal_history_repository.dart";
@@ -798,15 +799,16 @@ void main() {
     test(
         "emit AccountDetailsDataState "
         "Update the print button", () async {
-      Map<String, dynamic> recordReceiptDetails = {};
-      recordReceiptDetails["hpaNo"] = "12345";
-      recordReceiptDetails["receiptNo"] = "1004260261";
-      recordReceiptDetails["amount"] = "13433";
-      recordReceiptDetails["mode"] = "Cash";
-      recordReceiptDetails["mobileNumber"] = "9845634567";
-    
+      final RecordPrintRequestModel recordPrintRequestModel =
+          RecordPrintRequestModel(
+              hpaNo: "12345",
+              receiptNo: "1004260261",
+              amount: "13433",
+              mode: "Cash",
+              mobileNumber: "9845634567");
+
       when(() => mockRecordPaymentPrintRepository.paymentRecordReceipt(
-              paymentRecordReceiptDetails: recordReceiptDetails))
+              recordPrintRequestModel: recordPrintRequestModel))
           .thenAnswer(
               (_) => Future.value(Result.failure(ErrorResponse("", []))));
 

@@ -4,6 +4,8 @@ import "../datasource/remote/record_payment_print_api.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:network/repository/models/result.dart";
 
+import "../model/record_print_request_model.dart";
+
 class RecordPaymentPrintRepositoryImpl extends RecordPaymentPrintRepository {
   final NetworkConnectivityInfo networkInfo;
   late final RecordPrintApi _recordPrintApi;
@@ -15,10 +17,10 @@ class RecordPaymentPrintRepositoryImpl extends RecordPaymentPrintRepository {
 
   @override
   Future<Result<bool>> paymentRecordReceipt(
-      {required Map<String, dynamic> paymentRecordReceiptDetails}) async {
+      {required RecordPrintRequestModel recordPrintRequestModel}) async {
     try {
       var response = await _recordPrintApi.recordPrint(
-          recordPrintMap: paymentRecordReceiptDetails);
+          recordPrintRequestModel: recordPrintRequestModel);
       switch (checkResponseStatus(response.status)) {
         case APIStatus.success:
           return Result.success(true);

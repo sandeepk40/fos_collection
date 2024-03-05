@@ -279,8 +279,9 @@ class SelectBankAccountView extends StatelessWidget {
                                           .allocatedAccountLocalization.proceed,
                                       width: Constants.kSize128,
                                       onButtonPress: getBankAccountList(state
-                                              .selectBankAccountListEntity
-                                              ?.accountList)
+                                                  .selectBankAccountListEntity
+                                                  ?.accountList) &&
+                                              state.selectedAccount.isNotEmpty
                                           ? () {}
                                           : null,
                                     ),

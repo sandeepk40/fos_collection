@@ -116,7 +116,9 @@ class SelectBankAccountBloc
       emit(state.copyWith(
           hpaNumber: event.hpaNumber,
           borrowerCoBorrowersMap: event.borrowerCoBorrowersMap,
-          selectedAccount: result.data.accountList.isNotEmpty
+          selectedAccount: result.data.accountList.isNotEmpty &&
+                  result.data.accountList.first.accountStatus !=
+                      NACHConstants.kInActive
               ? result.data.accountList.first.accountNumber
               : "",
           selectBankAccountListEntity: result.data,

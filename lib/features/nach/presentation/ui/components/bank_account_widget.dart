@@ -268,8 +268,7 @@ class BankAccountWidget extends StatelessWidget {
                   ],
                 ),
               ),
-              if (selectBankAccountEntity?.accountStatus !=
-                  NACHConstants.kActive)
+              if (_getAccountStatus())
                 Positioned(
                   right: 0,
                   child: Container(
@@ -310,6 +309,7 @@ class BankAccountWidget extends StatelessWidget {
   }
 
   bool _getAccountStatus() {
-    return selectBankAccountEntity?.accountStatus == NACHConstants.kInActive;
+    return (selectBankAccountEntity?.accountStatus.isNotEmpty ?? false) &&
+        selectBankAccountEntity?.accountStatus == NACHConstants.kInActive;
   }
 }

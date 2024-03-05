@@ -102,6 +102,7 @@ void main() async {
         dbSource: mockAllocatedAccountSyncDBSource);
     userInfoDataDBSource = MockUserInfoDataDBSourceImpl();
     accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
+      accountListingDbDataSource: allocatedAccountsDbDataSource,
         networkInfo: MockNetworkConnectivityInfo(),
         accountDetailsApi: mockAccountDetailsApi);
     paymentHistoryRepositoryImpl = PaymentHistoryRepositoryImpl(
@@ -114,6 +115,7 @@ void main() async {
   testWidgets("Account Details Screen - Something went wrong",
       (WidgetTester tester) async {
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
+      accountListingDbDataSource: allocatedAccountsDbDataSource,
         networkInfo: MockNetworkConnectivityInfo(),
         accountDetailsApi: mockAccountDetailsFailureApi);
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(

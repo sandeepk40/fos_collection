@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'my_calendar_api.dart';
+part of 'week_view_calendar_api.dart';
 
 // **************************************************************************
 // RetrofitGenerator
@@ -8,8 +8,8 @@ part of 'my_calendar_api.dart';
 
 // ignore_for_file: unnecessary_brace_in_string_interps,no_leading_underscores_for_local_identifiers
 
-class _MyCalendarApi implements MyCalendarApi {
-  _MyCalendarApi(
+class _WeekViewCalendarApi implements WeekViewCalendarApi {
+  _WeekViewCalendarApi(
     this._dio, {
     this.baseUrl,
   });
@@ -19,7 +19,7 @@ class _MyCalendarApi implements MyCalendarApi {
   String? baseUrl;
 
   @override
-  Future<ActivitiesCalendarRespModel> fetchCalendarActivities(
+  Future<WeekViewCalendarRespModel> fetchCalendarWeekView(
     String? startDate,
     String? endDate,
   ) async {
@@ -32,7 +32,7 @@ class _MyCalendarApi implements MyCalendarApi {
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<ActivitiesCalendarRespModel>(Options(
+        _setStreamType<WeekViewCalendarRespModel>(Options(
       method: 'GET',
       headers: _headers,
       extra: _extra,
@@ -48,7 +48,7 @@ class _MyCalendarApi implements MyCalendarApi {
               _dio.options.baseUrl,
               baseUrl,
             ))));
-    final value = ActivitiesCalendarRespModel.fromJson(_result.data!);
+    final value = WeekViewCalendarRespModel.fromJson(_result.data!);
     return value;
   }
 

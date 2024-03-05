@@ -5,32 +5,33 @@ import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../network/network_service.dart";
-import "../../domain/entities/activities_calendar_entity.dart";
+import "../../domain/entities/week_view_calendar_entity.dart";
 import "package:network/repository/models/result.dart";
 
-import "../../domain/repositories/my_calendar_repository.dart";
-import "../datasource/my_calendar_api.dart";
-import "../model/activities_calendar_res_model.dart";
+import "../../domain/repositories/week_view_calendar_repository.dart";
+import "../datasource/week_view_calendar_api.dart";
+import "../model/week_view_calendar_res_model.dart";
 
-class MyCalendarRepositoryImpl extends MyCalendarRepository {
+class WeekViewCalendarRepositoryImpl extends WeekViewCalendarRepository {
   final NetworkConnectivityInfo networkInfo;
-  late MyCalendarApi _myCalendarApi;
+  late WeekViewCalendarApi _weekViewCalendarApi;
 
-  MyCalendarRepositoryImpl(
-      {required this.networkInfo, MyCalendarApi? myCalendarApi}) {
-    _myCalendarApi = myCalendarApi ??
-        MyCalendarApi(CollectionNetworkClient().dio); //DioHelper.getDioClient()
+  WeekViewCalendarRepositoryImpl(
+      {required this.networkInfo, WeekViewCalendarApi? weekViewCalendarApi}) {
+    _weekViewCalendarApi = weekViewCalendarApi ??
+        WeekViewCalendarApi(
+            CollectionNetworkClient().dio); //DioHelper.getDioClient()
   }
 
   @override
-  Future<Result<List<ActivitiesCalendarEntity>>> fetchCalendarActivities(
+  Future<Result<List<WeekViewCalendarEntity>>> fetchCalendarWeekView(
       String startDate, String endDate) async {
     if (await networkInfo.isConnected() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
-      ActivitiesCalendarRespModel response =
-          await _myCalendarApi.fetchCalendarActivities(startDate, endDate);
+      WeekViewCalendarRespModel response =
+          await _weekViewCalendarApi.fetchCalendarWeekView(startDate, endDate);
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           return Result.success(mapDispositionHistoryEntity(response.data));
@@ -42,10 +43,10 @@ class MyCalendarRepositoryImpl extends MyCalendarRepository {
     }
   }
 
-  List<ActivitiesCalendarEntity> mapDispositionHistoryEntity(
-      List<ActiivtyCalendarModel>? activitiesCalendar) {
+  List<WeekViewCalendarEntity> mapDispositionHistoryEntity(
+      List<WeekViewCalendarModel>? activitiesCalendar) {
     return activitiesCalendar
-            ?.map((obj) => ActivitiesCalendarEntity(
+            ?.map((obj) => WeekViewCalendarEntity(
                   calendarNudgeType: (obj.total ?? 0) >= kMaximumThresHold
                       ? CalendarNudgeType.highActivity
                       : (obj.total ?? 0) < kMaximumThresHold &&

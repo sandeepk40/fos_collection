@@ -53,7 +53,11 @@ class AccountDetailsAccordionsWidget extends StatelessWidget {
             accordionType: entity.accordionsEntity![index].accordionType));
       },
       isEnable: accordions[index].isEnable &&
-          (!(entity.isOffline ?? false) || isEnableOffline(entity, index)),
+          (!(entity.isOffline ?? false) ||
+              isEnableOffline(entity, index) ||
+              isEnableLoanDetailsOffline(entity, index) ||
+              isEnableVehicleDetailsOffline(entity, index) ||
+              isEnableBorrowerOffline(entity, index)),
       title: accordions[index].title,
       content: accordionItemContent(index, entity),
       isExpanded: accordions[index].isExpanded,
@@ -65,6 +69,21 @@ class AccountDetailsAccordionsWidget extends StatelessWidget {
   bool isEnableOffline(AccountDetailsEntity entity, int index) {
     return entity.accordionsEntity![index].accordionType ==
         AccAccordionType.paymentHistory;
+  }
+
+  bool isEnableLoanDetailsOffline(AccountDetailsEntity entity, int index) {
+    return entity.accordionsEntity![index].accordionType ==
+        AccAccordionType.loanDetails;
+  }
+
+  bool isEnableVehicleDetailsOffline(AccountDetailsEntity entity, int index) {
+    return entity.accordionsEntity![index].accordionType ==
+        AccAccordionType.vehicleCollateralDetails;
+  }
+
+  bool isEnableBorrowerOffline(AccountDetailsEntity entity, int index) {
+    return entity.accordionsEntity![index].accordionType ==
+        AccAccordionType.borrowerDetails;
   }
 
   //TODO - Create stateless widget

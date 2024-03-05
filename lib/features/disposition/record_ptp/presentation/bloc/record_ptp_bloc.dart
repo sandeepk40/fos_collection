@@ -216,8 +216,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         } catch (_) {}
         recordPtpMomEntity.selectDispositionEntity = selectedValue;
       }
-      _updateUIBasedOnFields(emit,
-          isShowLoader: !(recordPtpMomEntity.isAllocatedUser ?? false));
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));
     }
@@ -232,17 +230,12 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           MasterConfig.dispositionDropdown.vehicleWithList;
       recordPtpMomEntity.proofOfVisitEntities =
           MasterConfig.dispositionDropdown.proofOfVisitList;
-      _updateUIBasedOnFields(emit,
-          isShowLoader: !(recordPtpMomEntity.isAllocatedUser ?? false));
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));
     }
-
-    await _getLocationDetails(emit);
-    await _getNetworkStatus(emit);
   }
 
-  FutureOr<void> _getLocationDetails(Emitter<RecordPtpDataState> emit) async {
+  Future<void> _getLocationDetails(Emitter<RecordPtpDataState> emit) async {
     CommonUtils.getCurrentPosition().then((position) {
       if (position != null) {
         recordPtpMomEntity.latitude = position.latitude;
@@ -262,11 +255,9 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     ));
   }
 
-  FutureOr<void> _getNetworkStatus(Emitter<RecordPtpDataState> emit) async {
+  Future<void> _getNetworkStatus(Emitter<RecordPtpDataState> emit) async {
     await NetworkConnectivityInfo().isConnected().then((value) {
       recordPtpMomEntity.isOffline = !value;
-      _updateUIBasedOnFields(emit,
-          isShowLoader: !(recordPtpMomEntity.isAllocatedUser ?? false));
     });
   }
 
@@ -283,7 +274,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           allocatedAccountsRepository
               .fetchAccountForSelectedHPA(event.hpaNumber);
       recordPtpMomEntity.allocatedAccountEntity = allocatedAccountEntity;
-      _updateUIBasedOnFields(emit);
+      _updateUIBasedOnFields(emit, isShowLoader: true);
     } else {
       await getAccountDetailsApi(event.hpaNumber ?? "", emit);
     }
@@ -293,7 +284,11 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       _getSuperVisorVisitDetails(event.hpaNumber ?? "", emit),
       _getCustomerTraceableDetails(event.hpaNumber ?? "", emit),
       _getUnDepositedPayments(emit),
-    ]);
+      _getLocationDetails(emit),
+      _getNetworkStatus(emit),
+    ]).then((value) {
+      _updateUIBasedOnFields(emit);
+    });
   }
 
   Future<void> _getSuperVisorVisitDetails(
@@ -302,7 +297,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         .getSuperVisorVisitDetails(hpaNumber: hpaNumber);
     if (result is Success<SuperVisorVisitEntity>) {
       recordPtpMomEntity.superVisorVisitStatus = result.data.status;
-      _updateUIBasedOnFields(emit);
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));
     }
@@ -325,7 +319,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             contactMode: kVisit);
     if (result is Success<CustomerTraceableEntity>) {
       recordPtpMomEntity.customerTraceableStatusTypes = result.data.status;
-      _updateUIBasedOnFields(emit);
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));
     }
@@ -343,7 +336,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     if (result is Success<ConsumedLimitEntity>) {
       recordPtpMomEntity.totalConsumedLimit =
           int.tryParse(result.data.totalConsumedLimit ?? "");
-      _updateUIBasedOnFields(emit);
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));
     }
@@ -387,7 +379,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     recordPtpMomEntity.userId = accountDetailsEntity.allocatedUser;
     recordPtpMomEntity.allocatedAccountEntity =
         _mapToAllocatedAccountEntity(accountDetailsEntity);
-    _updateUIBasedOnFields(emit);
+    _updateUIBasedOnFields(emit, isShowLoader: true);
   }
 
   AllocatedAccountEntity _mapToAllocatedAccountEntity(

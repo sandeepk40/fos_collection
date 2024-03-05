@@ -31,7 +31,6 @@ class PaymentHistoryResponseModel {
 
 @JsonSerializable()
 class PaymentHistoryData {
-
   @JsonKey(name: "hpaNo", defaultValue: "")
   late String? hpaNo;
 
@@ -94,7 +93,6 @@ class TransactionType {
   Map<String, dynamic> toJson() => _$TransactionTypeToJson(this);
 }
 
-
 @JsonSerializable()
 class DenominationEntity {
   @JsonKey(name: "denominationValue", defaultValue: "")
@@ -103,7 +101,7 @@ class DenominationEntity {
   int quantity = 0;
   @JsonKey(name: "amount", defaultValue: 0.0)
   double total = 0;
-  DenominationEntity(this.value,this.quantity,this.total);
+  DenominationEntity(this.value, this.quantity, this.total);
 
   factory DenominationEntity.fromJson(Map<String, dynamic> json) =>
       _$DenominationEntityFromJson(json);
@@ -118,7 +116,7 @@ class PaymentsData {
 
   @JsonKey(name: "receiptNo", defaultValue: "")
   late String? receiptNo;
-  
+
   @JsonKey(name: "amount", defaultValue: 0.00)
   late double? amount;
 
@@ -143,7 +141,7 @@ class PaymentsData {
   @JsonKey(name: "ifscCode", defaultValue: "")
   late String? ifscCode;
 
-  @JsonKey(name: "isReceiptPrintable", defaultValue: true)
+  @JsonKey(name: "isReceiptPrintable", defaultValue: false)
   late bool? isReceiptPrintable;
 
   @JsonKey(name: "transactionDetails", defaultValue: [])

@@ -6,6 +6,7 @@ import "package:network/utils/connectivity_info.dart";
 
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
+import "../../../../core/utils/network_helper.dart";
 import "../../../../network/network_service.dart";
 import "package:database/collection/notifications/notifications_db_datasourse.dart";
 import "../../data/datasource/remote/notifications_api.dart";
@@ -23,13 +24,16 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
   late NotificationsDbDataSource notificationSource;
 
   List<NotificationEntity> notificationList = [];
-  int count =0;
+  int count = 0;
 
-  NotificationBloc({NotificationsRepository? notificationsRepository, NotificationsDbDataSource? notificationSource})
+  NotificationBloc(
+      {NotificationsRepository? notificationsRepository,
+      NotificationsDbDataSource? notificationSource})
       : super(NotificationState(notificationList: [])) {
     repository = notificationsRepository ??
         NotificationsRepositoryImpl(
-            notificationsApi: NotificationsApi(CollectionNetworkClient().dio),
+            //notificationsApi: NotificationsApi(CollectionNetworkClient().dio),
+            notificationsApi: NotificationsApi(DioHelper.getDioClientMockoon()),
             notificationsDbDataSource: NotificationsDbDataSourceImpl(
                 buildNumber: databaseSchemaVersion));
     networkConnectivityInfo = NetworkConnectivityInfo();
@@ -43,19 +47,32 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
       GetInitialValues event, Emitter<NotificationState> emit) async {
     await _fetchUserNotification();
     count++;
-    emit(state.copyWith(notificationList: notificationList,errorMessage : notificationList.isEmpty ? kNoNotificationMessage : "",isNotificationItemClicked: false,state_key: ValueKey(count), networkStatus: await networkConnectivityInfo.isConnected()));
+    emit(state.copyWith(
+        notificationList: notificationList,
+        errorMessage: notificationList.isEmpty ? kNoNotificationMessage : "",
+        isNotificationItemClicked: false,
+        state_key: ValueKey(count),
+        networkStatus: await networkConnectivityInfo.isConnected()));
   }
 
   Future<void> _updateReadStatus(
       UpdateReadStatus event, Emitter<NotificationState> emit) async {
     await _updateStatusOfNotification(event.notificationId);
-    notificationList.firstWhere((element) => element.notificationId == event.notificationId).isNotificationReadByUser = true;
+    notificationList
+        .firstWhere((element) => element.notificationId == event.notificationId)
+        .isNotificationReadByUser = true;
     count++;
-    emit(state.copyWith(notificationList: notificationList,isNotificationItemClicked: true, selectedNotification: notificationList.firstWhere((element) => element.notificationId == event.notificationId), state_key: ValueKey(count),networkStatus: await networkConnectivityInfo.isConnected()));
+    emit(state.copyWith(
+        notificationList: notificationList,
+        isNotificationItemClicked: true,
+        selectedNotification: notificationList.firstWhere(
+            (element) => element.notificationId == event.notificationId),
+        state_key: ValueKey(count),
+        networkStatus: await networkConnectivityInfo.isConnected()));
   }
 
   Future<void> _fetchUserNotification() async {
-    final Result result = await  repository.fetchStoredUserNotification();
+    final Result result = await repository.fetchStoredUserNotification();
     if (result is Success<List<NotificationEntity>>) {
       notificationList = result.data;
     } else {

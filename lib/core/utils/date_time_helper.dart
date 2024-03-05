@@ -62,6 +62,11 @@ class DateTimeHelper {
     return DateFormat(DateFormater.mmmyyyy).format(datetime);
   }
 
+  static DateTime getLastDayCalendar() {
+    DateTime now = DateTime.now();
+    return DateTime(now.year, now.month + 3, 0);
+  }
+
   static String changeDateFormatCalendarDate(DateTime datetime) {
     return DateFormat(DateFormater.yyyyMMdd).format(datetime);
   }

@@ -77,10 +77,9 @@ enum DispositionHistoryFilterType { ptpHistory, allMom }
 enum DispositionHistoryActionCodes { PTP, PTP_WALKIN_BR }
 
 enum CalendarEventType {
-  highRisk,
-  mediumRisk,
-  lowRisk,
-  noRisk,
+  highIntensity,
+  lowIntensity,
+  noIntensity,
 }
 
 enum CalendarWeekDay {

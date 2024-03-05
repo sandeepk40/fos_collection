@@ -9,13 +9,13 @@ import "../../../../../core/collection_enums.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/date_time_helper.dart";
-import "../../../domain/entities/activities_calendar_entity.dart";
+import "../../../domain/entities/week_view_calendar_entity.dart";
 import "nudge_activity_widget.dart";
 
 class DayWiseSummaryCardWidget extends StatelessWidget {
-  ActivitiesCalendarEntity activitiesCalendarEntity;
+  WeekViewCalendarEntity activitiesCalendarEntity;
   int index;
-  Function(ActivitiesCalendarEntity, int, CalendarActivityType)? onTapCard;
+  Function(WeekViewCalendarEntity, int, CalendarActivityType)? onTapCard;
 
   DayWiseSummaryCardWidget(
       {super.key,

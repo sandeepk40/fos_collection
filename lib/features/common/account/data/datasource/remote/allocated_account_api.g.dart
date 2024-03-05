@@ -33,7 +33,6 @@ class _AllocatedAccountApi implements AllocatedAccountApi {
     String? sortOrder,
     String? calendarDate,
     String? searchText,
-    String? repoStock,
     bool? globalSearch,
     bool? isStage3contract,
     bool? isAgeing1FF,
@@ -41,6 +40,7 @@ class _AllocatedAccountApi implements AllocatedAccountApi {
     bool? isAgeing3FF,
     bool? isAgeing412FF,
     bool? isLastCurrentMonthUnpaid,
+    String? repoStock,
   }) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
@@ -58,13 +58,13 @@ class _AllocatedAccountApi implements AllocatedAccountApi {
       r'calendarDate': calendarDate,
       r'searchText': searchText,
       r'globalSearch': globalSearch,
-      r'status': repoStock,
       r'isStage3contract': isStage3contract,
       r'isAgeing1FF': isAgeing1FF,
       r'isAgeing2FF': isAgeing2FF,
       r'isAgeing3FF': isAgeing3FF,
       r'isAgeing412FF': isAgeing412FF,
       r'isLastCurrentMonthUnpaid': isLastCurrentMonthUnpaid,
+      r'status': repoStock,
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};

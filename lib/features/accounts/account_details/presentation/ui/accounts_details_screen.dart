@@ -26,6 +26,7 @@ import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/utils/timer_service.dart";
 import "../../../../common/account/domain/entities/contact_address_entity.dart";
+import "../../../../common/attachments_viewer/attachment_view_screen.dart";
 import "../../../../common/components/contact_number_list_widget.dart";
 import "../../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
@@ -354,6 +355,10 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                         _showCallInProgress(
                             context.allocatedAccountLocalization.loadingText);
                       } else if (state.status ==
+                          AccountDetailStatus.getStatCardLoading) {
+                        _showCallInProgress(
+                            context.allocatedAccountLocalization.loadingText);
+                      } else if (state.status ==
                           AccountDetailStatus.latLongSuccess) {
                         Navigator.pop(context);
                         openMap(context, state.latitude ?? 0.0,
@@ -378,6 +383,23 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                         }));
                       } else if (state.status ==
                           AccountDetailStatus.legalHistoryFailure) {
+                        Navigator.pop(context);
+                        _legalHistoryDialogPopup(state.accountDetailsAlert);
+                      } else if (state.status ==
+                          AccountDetailStatus.getStatCardSuccess) {
+                        Navigator.pop(context);
+                        collectionGlobalNavigatorKey.currentState?.push(
+                          MaterialPageRoute(
+                            builder: (context) {
+                              return AttachmentViewerScreen(
+                                  fileType: state.docType ?? FileType.pdf,
+                                  base64Data: state.statCardData ?? "",
+                                  fileName: state.fileName ?? "");
+                            },
+                          ),
+                        );
+                      } else if (state.status ==
+                          AccountDetailStatus.getStatCardFailure) {
                         Navigator.pop(context);
                         _legalHistoryDialogPopup(state.accountDetailsAlert);
                       }
@@ -521,7 +543,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                               .accountDetailsEntity?.isOffline);
                                       break;
                                     case ContactActionItemType.viewStatCard:
-                                      // TODO: Handle this case.
+                                      performActionOnClick(actionType, context,
+                                          widget.hpaNumber);
                                       break;
                                     case ContactActionItemType.recordPTPMOM:
                                       performActionOnClick(actionType, context,
@@ -807,6 +830,11 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       case ContactActionItemType.location:
         _showAddressListBottomSheet(
             buildContext, contactAddressListEntity, isOffline);
+        break;
+      case ContactActionItemType.viewStatCard:
+        context
+            .read<AccountDetailsBloc>()
+            .add(GetStatCardClickEvent(hpaNumber: widget.hpaNumber));
         break;
       case ContactActionItemType.recordPTPMOM:
         return collectionGlobalNavigatorKey.currentState

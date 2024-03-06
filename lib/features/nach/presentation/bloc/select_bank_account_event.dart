@@ -29,7 +29,9 @@ class OnChangeIFSCCodeEvent extends SelectBankAccountEvent {
 
 class SelectTypeOfCustomerEvent extends SelectBankAccountEvent {
   final String? customerType;
-  const SelectTypeOfCustomerEvent({this.customerType});
+  final Map<String, String>? borrowerCoBorrowersMap;
+  const SelectTypeOfCustomerEvent(
+      {this.customerType, this.borrowerCoBorrowersMap});
 }
 
 class SelectTypeOfAccountEvent extends SelectBankAccountEvent {

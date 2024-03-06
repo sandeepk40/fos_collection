@@ -13,6 +13,7 @@ class BlueNudgeWidget extends StatelessWidget {
   final double? textLeftPadding;
   final double? textTopPadding;
   final double? textBottomPadding;
+  final double? width;
 
   const BlueNudgeWidget({
     required this.title,
@@ -23,6 +24,7 @@ class BlueNudgeWidget extends StatelessWidget {
     this.textLeftPadding,
     this.textTopPadding,
     this.textBottomPadding,
+    this.width,
   });
 
   @override
@@ -30,7 +32,7 @@ class BlueNudgeWidget extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: Constants.kPadding14),
       child: Container(
-        width: MediaQuery.of(context).size.width,
+        width: width,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.all(
             Radius.circular(

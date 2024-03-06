@@ -8,6 +8,7 @@ import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/utils/network_helper.dart";
 import "../../../../network/network_service.dart";
+import "../../domain/entities/add_bank_account_entity.dart";
 import "../../domain/repository/add_bank_account_repository.dart";
 import "../data_source/add_bank_account_api.dart";
 import "../model/add_bank_account_request_model.dart";
@@ -33,13 +34,14 @@ class AddBankAccountRepositoryImpl extends AddBankAccountRepository {
 
   @override
   Future<Result> submitAddAccount(
-      {required AddBankAccountRequestModel requestModel}) async {
+      {required AddBankAccountEntity addBankAccountEntity}) async {
     if (await networkInfo.isInternetAvailable() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
       var addBankAccountResponse = await _addBankAccountApi.addBankAccount(
-          requestValues: requestModel.toJson());
+          requestValues:
+              AddBankAccountRequestModel.toJson(addBankAccountEntity));
       switch (
           checkResponseStatus(addBankAccountResponse.status.toLowerCase())) {
         case APIStatus.success:

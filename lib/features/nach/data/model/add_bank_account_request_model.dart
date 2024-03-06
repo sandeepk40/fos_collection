@@ -1,52 +1,23 @@
+import "../../domain/entities/add_bank_account_entity.dart";
+import "../../nach_constants.dart";
+
 class AddBankAccountRequestModel {
-  AddBankAccountRequestModel(
-      {this.hpaNo,
-      this.customerType,
-      this.ifscCode,
-      this.bankName,
-      this.accountNumber,
-      this.accountHolderName,
-      this.accountType});
+  AddBankAccountRequestModel();
 
-  String? hpaNo;
-  String? customerType;
-  String? ifscCode;
-  String? bankName;
-  String? accountNumber;
-  String? accountHolderName;
-  String? accountType;
-
-  String kHpaNoKey = "loanAccountNumber";
-  String kCustomerTypeKey = "customerType";
-  String kIfscCodeKey = "ifscCode";
-  String kBankNameKey = "bankName";
-  String kAccountNumberKey = "accountNumber";
-  String kAccountHolderNameKey = "accountHolderName";
-  String kAccountTypeKey = "accountType";
-
-  Map<String, dynamic> toJson() {
+  static Map<String, dynamic> toJson(
+      AddBankAccountEntity addBankAccountEntity) {
     Map<String, dynamic> requestData = {};
-    requestData[kHpaNoKey] = hpaNo;
-    requestData[kCustomerTypeKey] = customerType;
-    requestData[kIfscCodeKey] = ifscCode;
-    requestData[kBankNameKey] = bankName;
-    requestData[kAccountNumberKey] = accountNumber;
-    requestData[kAccountHolderNameKey] = accountHolderName;
-    requestData[kAccountTypeKey] = accountType;
+    requestData[NACHConstants.kHpaNoKey] = addBankAccountEntity.hpaNo;
+    requestData[NACHConstants.kCustomerTypeKey] =
+        addBankAccountEntity.customerType;
+    requestData[NACHConstants.kIfscCodeKey] = addBankAccountEntity.ifscCode;
+    requestData[NACHConstants.kBankNameKey] = addBankAccountEntity.bankName;
+    requestData[NACHConstants.kAccountNumberKey] =
+        addBankAccountEntity.accountNumber;
+    requestData[NACHConstants.kAccountHolderNameKey] =
+        addBankAccountEntity.accountHolderName;
+    requestData[NACHConstants.kAccountTypeKey] =
+        addBankAccountEntity.accountType;
     return requestData;
-  }
-
-  bool isSubmittable() {
-    if (hpaNo == null ||
-        customerType == null ||
-        ifscCode == null ||
-        bankName == null ||
-        accountNumber == null ||
-        accountHolderName == null ||
-        accountType == null) {
-      return false;
-    } else {
-      return true;
-    }
   }
 }

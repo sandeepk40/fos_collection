@@ -80,7 +80,7 @@ class PaymentHistoryEntity extends Equatable {
     ];
     paymentHistoryTableData[kCurrentNACHMandateStatus] = [
       TableCell(cellText: currentNACHMandateStatus ?? ""),
-      TableCell(cellText: "Register",isHyperLink: true)
+      TableCell(cellText: kRegister, isHyperLink: true)
     ];
     return paymentHistoryTableData;
   }

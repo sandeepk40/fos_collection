@@ -130,11 +130,12 @@ class CustomerDetailsWidget extends StatelessWidget {
             child: InkWell(
               onTap: () {
                 onRegisterNACHTap!();
-              } ,
+              },
               child: BlueNudgeWidget(
                 title: context.allocatedAccountLocalization.registerNach,
                 prefixIcon: FOSIcons.error_icon,
                 suffixIcon: FOSIcons.arrow_icon,
+                width: MediaQuery.of(context).size.width,
               ),
             ),
           ),

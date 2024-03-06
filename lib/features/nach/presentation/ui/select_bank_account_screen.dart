@@ -258,9 +258,7 @@ class SelectBankAccountView extends StatelessWidget {
                                       height: Constants.kSize40,
                                       width: Constants.kSize128,
                                       onButtonPress: () {
-                                        showAddBankAccountBottomSheet(context,
-                                            borrowerCoBorrowersMap:
-                                                borrowerCoBorrowersMap);
+                                        showAddBankAccountBottomSheet(context);
                                       },
                                     ),
                                   ),
@@ -302,8 +300,7 @@ class SelectBankAccountView extends StatelessWidget {
     return list?.isNotEmpty ?? false ? true : false;
   }
 
-  void showAddBankAccountBottomSheet(BuildContext buildContext,
-      {Map<String, String>? borrowerCoBorrowersMap}) {
+  void showAddBankAccountBottomSheet(BuildContext buildContext) {
     showModalBottomSheet(
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
@@ -328,7 +325,9 @@ class SelectBankAccountView extends StatelessWidget {
                 borrowerCoBorrowersMap: borrowerCoBorrowersMap,
                 onSelectCustomerType: (customerType) {
                   buildContext.read<SelectBankAccountBloc>().add(
-                      SelectTypeOfCustomerEvent(customerType: customerType));
+                      SelectTypeOfCustomerEvent(
+                          customerType: customerType,
+                          borrowerCoBorrowersMap: borrowerCoBorrowersMap));
                 },
                 clearDropDownValues: () {
                   buildContext

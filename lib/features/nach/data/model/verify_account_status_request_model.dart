@@ -1,3 +1,5 @@
+import "../../nach_constants.dart";
+
 class VerifyAccountStatusRequestModel {
   VerifyAccountStatusRequestModel({
     this.ifscCode,
@@ -11,17 +13,12 @@ class VerifyAccountStatusRequestModel {
   String? accountHolderName;
   String? accountType;
 
-  String kAccountNumberKey = "accountNumber";
-  String kIfscCodeKey = "ifsc";
-  String kAccountHolderNameKey = "accountHolderName";
-  String kAccountTypeKey = "nameMatchType";
-
   Map<String, dynamic> toJson() {
     Map<String, dynamic> requestData = {};
-    requestData[kIfscCodeKey] = ifscCode;
-    requestData[kAccountNumberKey] = accountNumber;
-    requestData[kAccountHolderNameKey] = accountHolderName;
-    requestData[kAccountTypeKey] = accountType;
+    requestData[NACHConstants.kIfscKey] = ifscCode;
+    requestData[NACHConstants.kAccountNumberKey] = accountNumber;
+    requestData[NACHConstants.kAccountHolderNameKey] = accountHolderName;
+    requestData[NACHConstants.kAccountTypeKey] = accountType;
     return requestData;
   }
 }

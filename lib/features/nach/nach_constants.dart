@@ -6,4 +6,19 @@ class NACHConstants {
   static const String kParticipateBankListFileName = "participate_banks.xlsx";
   static const String kBorrower = "Borrower";
   static const String kCoBorrower = "Co-borrower";
+  static const String kAccountNumberKey = "accountNumber";
+  static const String kIfscKey = "ifsc";
+  static const String kAccountHolderNameKey = "accountHolderName";
+  static const String kAccountTypeKey = "nameMatchType";
+  static const String kHpaNoKey = "loanAccountNumber";
+  static const String kCustomerTypeKey = "customerType";
+  static const String kIfscCodeKey = "ifscCode";
+  static const String kBankNameKey = "bankName";
+  static const String kInvalidAccountNumber = "Invalid account number";
+  static const String kAccountAlreadyExist = "Account already exist";
+  static const String kAccountNumberDoesNotMatch =
+      "Account number does not match";
+  static const String kInvalidIfscCode = "Invalid IFSC code";
+  static const int kAccountNumberMaxLength = 16;
+  static const int kIfscCodeMaxLength = 11;
 }

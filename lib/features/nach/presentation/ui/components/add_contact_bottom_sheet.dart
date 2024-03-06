@@ -15,6 +15,7 @@ import "../../../../../core/components/drodown_menu_widget.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../nach_constants.dart";
+import "../../../nach_widget_keys.dart";
 import "../../bloc/select_bank_account_bloc.dart";
 import "../../bloc/select_bank_account_state.dart";
 
@@ -50,16 +51,21 @@ class AddContactBottomSheet extends StatefulWidget {
 }
 
 class _AddContactBottomSheetState extends State<AddContactBottomSheet> {
-  TextEditingController ifscCodeController = TextEditingController();
+  TextEditingController? ifscCodeController;
+  TextEditingController? bankNameController;
+  TextEditingController? accountNumberController;
+  TextEditingController? confirmAccountNumberController;
+  TextEditingController? accountHolderNameController;
 
-  TextEditingController bankNameController = TextEditingController();
-
-  TextEditingController accountNumberController = TextEditingController();
-
-  TextEditingController confirmAccountNumberController =
-      TextEditingController();
-
-  TextEditingController accountHolderNameController = TextEditingController();
+  @override
+  void initState() {
+    super.initState();
+    ifscCodeController = TextEditingController();
+    bankNameController = TextEditingController();
+    accountNumberController = TextEditingController();
+    confirmAccountNumberController = TextEditingController();
+    accountHolderNameController = TextEditingController();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -72,8 +78,8 @@ class _AddContactBottomSheetState extends State<AddContactBottomSheet> {
         widget.onSubmitFailure(state.errorMessage);
       }
     }, builder: (context, state) {
-      accountHolderNameController.text = state.accountName;
-      bankNameController.text = state.bankName;
+      accountHolderNameController?.text = state.accountName;
+      bankNameController?.text = state.bankName;
       return Padding(
         padding: EdgeInsets.only(
             bottom: MediaQuery.of(context).viewInsets.bottom,
@@ -143,13 +149,14 @@ class _AddContactBottomSheetState extends State<AddContactBottomSheet> {
                               const EdgeInsets.only(top: Constants.kPadding14),
                           child: OutlinedTextFieldWidgetV2(
                             padding: EdgeInsets.only(top: Constants.kSize6),
-                            key: ValueKey("k_ifsc_code"),
+                            key: NachWidgetKeys.ifscCodeVKey,
                             hintText: "",
                             maxChars: 11,
                             maxLines: 1,
                             labelText:
                                 context.allocatedAccountLocalization.ifscCode,
-                            textEditingController: ifscCodeController,
+                            textEditingController:
+                                ifscCodeController ?? TextEditingController(),
                             isMandatory: true,
                             helperIconData: FOSIcons.error_icon,
                             isError: state.ifscCodeErrMessage.isNotEmpty,
@@ -166,8 +173,8 @@ class _AddContactBottomSheetState extends State<AddContactBottomSheet> {
                                 padding: const EdgeInsets.only(
                                     top: Constants.kPadding12),
                                 child: InkWell(
-                                  onTap: () => widget
-                                      .onIFSCConfirm(ifscCodeController.text),
+                                  onTap: () => widget.onIFSCConfirm(
+                                      ifscCodeController?.text ?? ""),
                                   child: Text(
                                     context
                                         .allocatedAccountLocalization.confirm,
@@ -184,12 +191,13 @@ class _AddContactBottomSheetState extends State<AddContactBottomSheet> {
                               const EdgeInsets.only(top: Constants.kPadding14),
                           child: OutlinedTextFieldWidgetV2(
                             padding: EdgeInsets.only(top: Constants.kSize6),
-                            key: ValueKey("k_bank_name"),
+                            key: NachWidgetKeys.bankNameKey,
                             hintText: "",
                             maxLines: 1,
                             labelText:
                                 context.allocatedAccountLocalization.bankName,
-                            textEditingController: bankNameController,
+                            textEditingController:
+                                bankNameController ?? TextEditingController(),
                             isMandatory: true,
                             editEnabled: false,
                           ),
@@ -199,7 +207,7 @@ class _AddContactBottomSheetState extends State<AddContactBottomSheet> {
                               const EdgeInsets.only(top: Constants.kPadding14),
                           child: OutlinedTextFieldWidgetV2(
                             padding: EdgeInsets.only(top: Constants.kSize6),
-                            key: ValueKey("k_account_number"),
+                            key: NachWidgetKeys.accountNumberKey,
                             hintText: "",
                             isError: state.accountNumberErrMessage.isNotEmpty,
                             helperIconData: FOSIcons.error_icon,
@@ -207,18 +215,19 @@ class _AddContactBottomSheetState extends State<AddContactBottomSheet> {
                             maxLines: 1,
                             labelText: context
                                 .allocatedAccountLocalization.accountNumber,
-                            textEditingController: accountNumberController,
+                            textEditingController: accountNumberController ??
+                                TextEditingController(),
                             isMandatory: true,
                             obscureText: true,
                             obscuringCharacter: "X",
-                            maxChars: 16,
+                            maxChars: NACHConstants.kAccountNumberMaxLength,
                             keyBoardType: TextInputType.number,
                             inputFormatters: [
                               FilteringTextInputFormatter.digitsOnly
                             ],
                             onChanged: (accountNumber) {
                               widget.onChangeAccountNumber(accountNumber,
-                                  confirmAccountNumberController.text);
+                                  confirmAccountNumberController?.text ?? "");
                             },
                           ),
                         ),
@@ -227,10 +236,10 @@ class _AddContactBottomSheetState extends State<AddContactBottomSheet> {
                               const EdgeInsets.only(top: Constants.kPadding14),
                           child: OutlinedTextFieldWidgetV2(
                             padding: EdgeInsets.only(top: Constants.kSize6),
-                            key: ValueKey("k_confirm_account_number"),
+                            key: NachWidgetKeys.confirmAccountNumberKey,
                             hintText: "",
                             maxLines: 1,
-                            maxChars: 16,
+                            maxChars: NACHConstants.kAccountNumberMaxLength,
                             helperText: state.confirmAccountNumberErrMessage,
                             isError:
                                 state.confirmAccountNumberErrMessage.isNotEmpty,
@@ -242,11 +251,12 @@ class _AddContactBottomSheetState extends State<AddContactBottomSheet> {
                             labelText: context.allocatedAccountLocalization
                                 .confirmAccountNumber,
                             textEditingController:
-                                confirmAccountNumberController,
+                                confirmAccountNumberController ??
+                                    TextEditingController(),
                             isMandatory: true,
                             onChanged: (confirmAccountNumber) {
                               widget.onChangeAccountNumber(
-                                  accountNumberController.text,
+                                  accountNumberController?.text ?? "",
                                   confirmAccountNumber);
                             },
                           ),
@@ -256,12 +266,14 @@ class _AddContactBottomSheetState extends State<AddContactBottomSheet> {
                               const EdgeInsets.only(top: Constants.kPadding14),
                           child: OutlinedTextFieldWidgetV2(
                             padding: EdgeInsets.only(top: Constants.kSize6),
-                            key: ValueKey("k_account_holder_name"),
+                            key: NachWidgetKeys.accountHolderNameKey,
                             hintText: "",
                             maxLines: 1,
                             labelText: context
                                 .allocatedAccountLocalization.accountHolderName,
-                            textEditingController: accountHolderNameController,
+                            textEditingController:
+                                accountHolderNameController ??
+                                    TextEditingController(),
                             isMandatory: true,
                             editEnabled: false,
                             inputText: state.accountName,
@@ -346,6 +358,11 @@ class _AddContactBottomSheetState extends State<AddContactBottomSheet> {
 
   @override
   void dispose() {
+    ifscCodeController?.dispose();
+    bankNameController?.dispose();
+    accountNumberController?.dispose();
+    confirmAccountNumberController?.dispose();
+    accountHolderNameController?.dispose();
     super.dispose();
   }
 }

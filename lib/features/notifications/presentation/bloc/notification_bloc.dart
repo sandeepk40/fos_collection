@@ -6,7 +6,6 @@ import "package:network/utils/connectivity_info.dart";
 
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
-import "../../../../core/utils/network_helper.dart";
 import "../../../../network/network_service.dart";
 import "package:database/collection/notifications/notifications_db_datasourse.dart";
 import "../../data/datasource/remote/notifications_api.dart";
@@ -14,9 +13,9 @@ import "../../data/repository_impl/notifications_repository_impl.dart";
 import "../../domain/entities/notification_entity.dart";
 import "../../domain/repositories/notifications_repository.dart";
 
-part 'notification_event.dart';
+part "notification_event.dart";
 
-part 'notification_state.dart';
+part "notification_state.dart";
 
 class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
   late NotificationsRepository repository;
@@ -32,8 +31,7 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
       : super(NotificationState(notificationList: [])) {
     repository = notificationsRepository ??
         NotificationsRepositoryImpl(
-            //notificationsApi: NotificationsApi(CollectionNetworkClient().dio),
-            notificationsApi: NotificationsApi(DioHelper.getDioClientMockoon()),
+            notificationsApi: NotificationsApi(CollectionNetworkClient().dio),
             notificationsDbDataSource: NotificationsDbDataSourceImpl(
                 buildNumber: databaseSchemaVersion));
     networkConnectivityInfo = NetworkConnectivityInfo();

@@ -10,10 +10,13 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
 
+import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
+import "../../../../core/constants/app_strings.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
 import "../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
+import "../../../collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
 import "../../../widgets/offline_widget.dart";
 import "../../domain/entities/notification_entity.dart";
 import "../bloc/notification_bloc.dart";
@@ -114,12 +117,24 @@ class NotificationListingScreenViewState
   }
 
   void navigateToTappedScreen(NotificationEntity item) {
-    collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
-      return AllocatedAccountsPage(
-          allocatedAccountsActions: AllocatedAccountsActions(),
-          hpaNumbers: item.loanAccounts?.join(",") ?? "");
-    }));
+    if (item.notificationType == kReceiptWithErrorType) {
+      collectionGlobalNavigatorKey.currentState
+          ?.popUntil((route) => route.isFirst);
+      if (homeNavigatorKey.currentContext != null) {
+        homeNavigatorKey.currentContext?.read<CollectionDashboardBloc>().add(
+            TabChangeEvent(
+                tabIndex: 3,
+                depositionChipFilterType:
+                    DepositionChipFilterType.receiptsWithError));
+      }
+    } else {
+      collectionGlobalNavigatorKey.currentState
+          ?.push(MaterialPageRoute(builder: (context) {
+        return AllocatedAccountsPage(
+            allocatedAccountsActions: AllocatedAccountsActions(),
+            hpaNumbers: item.loanAccounts?.join(",") ?? "");
+      }));
+    }
   }
 
   Widget showListView(NotificationState state) {

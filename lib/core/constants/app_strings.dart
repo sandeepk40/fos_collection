@@ -447,6 +447,12 @@ const String kNewAllocatedAccountCaseNotificationBody =
 const String kCCNotificationBodyPrefix = "Call Center has referred ";
 const String kCCNotificationBodySuffix =
     " new cases to you that require your action.";
+const String kReceiptErrorNotificationBodyPrefix =
+    "Kindly resolve the error on receipt number";
+const String kReceiptErrorNotificationBodySuffix =
+    "by visiting the branch. This is pending for last";
+const String kDays = "days";
+
 const String kAllocatedAccountsNotificationType = "allocationuser";
 const String kCCReferredNotificationType = "ccreferred";
 const String kReceiptWithErrorType = "RECEIPT_WITH_ERROR";

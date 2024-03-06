@@ -1,7 +1,6 @@
 import "dart:async";
 
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
-import "package:database/collection/data_sync/config_master_data_db_source_impl.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -9,11 +8,11 @@ import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
 import "package:database/collection/upload_debug/upload_debug_db_datasource.dart";
 
+import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
 import "../../../common/user/data/repository_impl/user_info_repository_impl.dart";
-import "../../../data_sync/inbound/data/datasource/config_api.dart";
 import "../../../data_sync/inbound/data/repository_impl/allocated_accountsync_manager_impl.dart";
 import "../../../data_sync/inbound/data/repository_impl/allocated_accountsync_repository_impl.dart";
 import "../../../data_sync/inbound/data/repository_impl/config_master_data_repository_impl.dart";
@@ -100,7 +99,8 @@ class CollectionDashboardBloc
     emit(state.copyWith(
         tabIndex: event.tabIndex,
         isOffline: await getNetworkStatus(),
-        key: UniqueKey()));
+        key: UniqueKey(),
+        depositionChipFilterType: event.depositionChipFilterType));
   }
 
   FutureOr<void> _onDataSync(StartAccountSyncEvent event,

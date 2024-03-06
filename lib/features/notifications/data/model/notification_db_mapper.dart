@@ -1,5 +1,3 @@
-import "dart:collection";
-
 import "package:realm/realm.dart";
 
 import "package:database/collection/notifications/tables/collections_notifications_db.dart";
@@ -15,7 +13,6 @@ class NotificationDbMapper {
         .toSet()
         .toList();
     if (notificationCategories.isNotEmpty) {
-      // HashMap<String, List<NotificationsListData>> map = HashMap();
       for (var element in notificationCategories) {
         if (element?.isNotEmpty == true) {
           List<NotificationsData> categorisedNotifications =
@@ -25,17 +22,16 @@ class NotificationDbMapper {
                   .toList();
           if (element == kReceiptWithErrorType) {
             for (var item in categorisedNotifications) {
-              for (NotificationsListData item2
+              for (NotificationsListData data
                   in (item.notificationsListData ?? [])) {
                 notificationDBDataList.add(
-                  CollectionsNotificationsDB(
-                    ObjectId().toString(),
-                    notificationTime: item2.notificationDateTime,
-                    notificationType: element,
-                    loanAccounts: [item2.loanAccountNumber],
-                    isNotificationRead: false,
-                    receiptNumber: item2.receiptNo,
-                  ),
+                  CollectionsNotificationsDB(ObjectId().toString(),
+                      notificationTime: data.notificationDateTime,
+                      notificationType: element,
+                      loanAccounts: [data.loanAccountNumber],
+                      isNotificationRead: false,
+                      receiptNumber: data.receiptNo,
+                      errorReportedDate: data.errorReportedDate),
                 );
               }
             }

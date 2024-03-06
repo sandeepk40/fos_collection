@@ -1,4 +1,3 @@
-import "dart:collection";
 import "dart:core";
 
 import "package:intl/intl.dart";
@@ -13,20 +12,22 @@ class NotificationEntityMapper {
       List<CollectionsNotificationsDB> notificationDbData) {
     return notificationDbData
         .map((dbNotification) => NotificationEntity(
-            notificationId: dbNotification.id,
-            notificationType: dbNotification.notificationType,
-            notificationTime:
-                _getReadableDateTime(dbNotification.notificationTime),
-            loanAccounts: dbNotification.loanAccounts
-                .map((accounts) => accounts)
-                .toList(),
-            notificationTitle:
-                _getReadableTitle(dbNotification.notificationType),
-            isNotificationReadByUser: dbNotification.isNotificationRead,
-            notificationContent: _getReadableContent(
-                dbNotification.notificationType,
-                dbNotification.loanAccounts.length),
-            receiptNo: dbNotification.receiptNumber))
+              notificationId: dbNotification.id,
+              notificationType: dbNotification.notificationType,
+              notificationTime:
+                  _getReadableDateTime(dbNotification.notificationTime),
+              loanAccounts: dbNotification.loanAccounts
+                  .map((accounts) => accounts)
+                  .toList(),
+              notificationTitle:
+                  _getReadableTitle(dbNotification.notificationType),
+              isNotificationReadByUser: dbNotification.isNotificationRead,
+              notificationContent: _getReadableContent(
+                  dbNotification.notificationType,
+                  dbNotification.loanAccounts.length,
+                  receiptNumber: dbNotification.receiptNumber ?? "",
+                  errorReportedDate: dbNotification.errorReportedDate ?? ""),
+            ))
         .toList();
   }
 
@@ -56,7 +57,8 @@ class NotificationEntityMapper {
     return null;
   }
 
-  static String? _getReadableContent(String? category, int count) {
+  static String? _getReadableContent(String? category, int count,
+      {String? receiptNumber, String? errorReportedDate}) {
     switch (category) {
       case kAllocatedAccountsNotificationType:
         return count.toString() + kNewAllocatedAccountCaseNotificationBody;
@@ -67,7 +69,13 @@ class NotificationEntityMapper {
             kCCNotificationBodySuffix;
 
       case kReceiptWithErrorType:
-        return "Kindly resolve the error on receipt number <<receipt no.>> by visiting the branch. This is pending for last <<x>> days.";
+        int noOfDays = (errorReportedDate?.isNotEmpty ?? false)
+            ? DateTime.parse(errorReportedDate!)
+                .difference(DateTime.now().toLocal())
+                .inDays
+                .abs()
+            : 0;
+        return "$kReceiptErrorNotificationBodyPrefix $receiptNumber $kReceiptErrorNotificationBodySuffix $noOfDays $kDays.";
     }
     return null;
   }

@@ -496,4 +496,7 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   String consumedLimitCollectPaymentCashErrorText(String allowedAmount) {
     return 'Based on cluster cash limit, max. of Rs.$allowedAmount cash payment is only allowed currently.';
   }
+
+  @override
+  String get noSearchRecordFoundText => 'No Results Found for';
 }

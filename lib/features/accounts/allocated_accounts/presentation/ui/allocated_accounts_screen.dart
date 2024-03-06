@@ -402,6 +402,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                                   ? IgnorePointer()
                                   : Expanded(
                                       child: NoDataFoundWidget(
+                                        isHpaSearched: true,
                                         searchText: state.searchText,
                                       ),
                                     ),

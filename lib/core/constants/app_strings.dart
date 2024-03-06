@@ -61,6 +61,7 @@ const String kDeliquencyString = "Deliquency string\n(last 6 months)";
 const String kCollectionPropensity = "Collection propensity";
 const String kRepaymentScheduleView = "Repayment schedule";
 const String kView = "View";
+const String kRegister = "Register";
 //bureau_history_entity.dart
 const String kOffUsLastPaymentDate = "Off-us last payment date";
 const String kOffUsPaymentAmount = "Off-us payment amount";

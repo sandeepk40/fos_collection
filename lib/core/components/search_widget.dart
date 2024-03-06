@@ -11,12 +11,15 @@ class SearchWidget extends StatefulWidget {
       this.searchTextMaxLength,
       this.searchFieldHintText,
       this.searchRegXText,
+      this.onChanged,
       this.onClickSearchIcon})
       : super(key: key);
   final int? searchTextMaxLength;
   final String? searchFieldHintText;
   final String? searchRegXText;
   final Function(String? searchText)? onClickSearchIcon;
+  final ValueChanged<String>? onChanged;
+
   @override
   State<SearchWidget> createState() => _SearchWidgetState();
 }
@@ -65,6 +68,14 @@ class _SearchWidgetState extends State<SearchWidget> {
                           FilteringTextInputFormatter.allow(
                               RegExp(widget.searchRegXText!))
                         ],
+                        onChanged: (value) {
+                          setState(() {
+                            if(widget!=null){
+                              widget.onChanged!(value);
+                            }
+                            // Pass the latest value to the parent widget.
+                          });
+                        },
                         decoration: InputDecoration(
                             counterText: "",
                             hintText: widget.searchFieldHintText ?? "",

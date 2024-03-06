@@ -43,6 +43,12 @@ class VerifyAccountStatusDataModel {
   @JsonKey(name: "accountName", defaultValue: "")
   String? accountName;
 
+  @JsonKey(name: "score", defaultValue: 0.0)
+  double? score;
+
+  @JsonKey(name: "result", defaultValue: false)
+  bool? result;
+
   VerifyAccountStatusDataModel(
       {this.statusAsPerSource, this.accountNumber, this.accountName});
 

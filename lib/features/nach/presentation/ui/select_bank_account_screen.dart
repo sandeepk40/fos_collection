@@ -32,10 +32,13 @@ import "components/penny_drop_dialog_widget.dart";
 class SelectBankAccountScreen extends StatelessWidget {
   final Map<String, String> borrowerCoBorrowersMap;
   final String hpaNumber;
-  SelectBankAccountScreen(
-      {super.key,
-      required this.borrowerCoBorrowersMap,
-      required this.hpaNumber});
+  final bool isIndividual;
+  SelectBankAccountScreen({
+    super.key,
+    required this.borrowerCoBorrowersMap,
+    required this.hpaNumber,
+    required this.isIndividual,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +46,8 @@ class SelectBankAccountScreen extends StatelessWidget {
       create: (context) => SelectBankAccountBloc()
         ..add(SelectBankAccountInitialEvent(
             hpaNumber: hpaNumber,
-            borrowerCoBorrowersMap: borrowerCoBorrowersMap)),
+            borrowerCoBorrowersMap: borrowerCoBorrowersMap,
+            isIndividual: isIndividual)),
       child: SelectBankAccountView(
         borrowerCoBorrowersMap: borrowerCoBorrowersMap,
       ),
@@ -402,7 +406,8 @@ class SelectBankAccountView extends StatelessWidget {
           beneficiaryName: "Balram Naidu Shadija",
           accountStatus: context.allocatedAccountLocalization.active,
           additionalText: context.allocatedAccountLocalization.provideOtherBank,
-          declarationText: context.allocatedAccountLocalization.pennyDropCheckBoxText,
+          declarationText:
+              context.allocatedAccountLocalization.pennyDropCheckBoxText,
           secondaryButtonTitle: context.allocatedAccountLocalization.proceed,
           onSecondaryButtonClick: () {
             Navigator.of(context).pop();

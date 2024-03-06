@@ -103,7 +103,8 @@ class PaymentHistoryWidget extends StatelessWidget {
     }
     int count = 0;
     Map<String, String> borrowerCoBorrowersMap = {};
-    if (borrowerDetailsEntity?.isIndividual ?? false) {
+    bool isIndividual = borrowerDetailsEntity?.isIndividual ?? false;
+    if (isIndividual) {
       borrowerCoBorrowersMap.putIfAbsent(
           NACHConstants.kBorrower, () => borrowerDetailsEntity?.name() ?? "");
     } else {
@@ -119,6 +120,7 @@ class PaymentHistoryWidget extends StatelessWidget {
       return SelectBankAccountScreen(
         hpaNumber: paymentHistoryEntity?.hpaNo ?? "",
         borrowerCoBorrowersMap: borrowerCoBorrowersMap,
+        isIndividual: isIndividual,
       );
     }));
   }

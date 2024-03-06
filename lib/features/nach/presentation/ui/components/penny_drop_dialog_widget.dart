@@ -1,0 +1,328 @@
+import "package:dls/assets/app_asset.dart";
+import "package:dls/assets/app_asset_context_extension.dart";
+import "package:dls/assets/constants.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_colors.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
+import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
+import "package:dls/widgets/buttons/outlined_buttons/outlined_button_widget.dart";
+import "package:flutter/material.dart";
+
+import "../../../../../core/extensions/collection_localization_extension.dart";
+
+class PennyDropDialogWidget extends StatelessWidget {
+  PennyDropDialogWidget(
+      {Key? key,
+      this.image,
+      required this.title,
+      this.beneficiaryName,
+      this.accountStatus,
+      this.additionalText,
+      this.declarationText,
+      this.primaryButtonTitle,
+      this.primaryButtonWidth = Constants.buttonMinWidth,
+      this.onPrimaryButtonClick,
+      this.secondaryButtonTitle,
+      this.secondaryButtonWidth = Constants.buttonMinWidth,
+      this.onSecondaryButtonClick,
+      this.isCloseButtonVisible = false,
+      this.onCloseButtonClick,
+      this.titleTextStyle})
+      : super(key: key);
+
+  final AppAsset? image;
+  final String title;
+
+  // Optional fields
+  final String? beneficiaryName;
+  final String? accountStatus;
+  final String? additionalText;
+  final String? declarationText;
+  final String? primaryButtonTitle;
+  final double primaryButtonWidth;
+  final VoidCallback? onPrimaryButtonClick;
+  final String? secondaryButtonTitle;
+  final double secondaryButtonWidth;
+  final VoidCallback? onSecondaryButtonClick;
+  final bool isCloseButtonVisible;
+  final VoidCallback? onCloseButtonClick;
+  final TextStyle? titleTextStyle;
+  late ValueNotifier<bool>? declarationCheckBoxNotifier;
+
+  @override
+  Widget build(BuildContext context) {
+    declarationCheckBoxNotifier =
+        ValueNotifier<bool>(declarationText == null ? true : false);
+    return ValueListenableBuilder<bool>(
+        valueListenable: declarationCheckBoxNotifier!,
+        builder: (context, value, child) {
+          return Center(
+            child: AlertDialog(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(Constants.kSize8),
+              ),
+              contentPadding: EdgeInsets.zero,
+              content: Container(
+                width: MediaQuery.of(context).size.width - Constants.kPadding28,
+                child: Stack(
+                  alignment: AlignmentDirectional.topCenter,
+                  children: [
+                    if (isCloseButtonVisible)
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          IconButton(
+                            icon: Icon(
+                              Icons.close,
+                              color: AppColors.primaryDarkGrey,
+                              size: Constants.kSize24,
+                            ),
+                            onPressed: onCloseButtonClick,
+                          ),
+                        ],
+                      ),
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.all(Constants.kPadding20),
+                          child: image != null
+                              ? Image.asset(
+                                  context.getAsset(image!),
+                                  package: "dls",
+                                  width: Constants.kSize240,
+                                  height: Constants.kSize240,
+                                )
+                              : SizedBox(),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.only(
+                              left: Constants.kPadding20,
+                              right: Constants.kPadding20,
+                              bottom: Constants.kPadding20),
+                          child: Text(title,
+                              textAlign: TextAlign.center,
+                              style: titleTextStyle ??
+                                  Theme.of(context)
+                                      .textTheme
+                                      .displayLarge
+                                      ?.copyWith(
+                                          fontSize: Constants.kSize20,
+                                          fontWeight: FontWeight.w600,
+                                          color: context.getColor(
+                                              AppColor.primary_black))),
+                        ),
+                        beneficiaryName != null
+                            ? Padding(
+                                padding: const EdgeInsets.only(
+                                  left: Constants.kPadding20,
+                                  right: Constants.kPadding20,
+                                ),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                        context.allocatedAccountLocalization
+                                            .beneficiaryName,
+                                        textAlign: TextAlign.center,
+                                        style: titleTextStyle ??
+                                            Theme.of(context)
+                                                .textTheme
+                                                .bodyMedium
+                                                ?.copyWith(
+                                                    fontSize: Constants.kSize14,
+                                                    fontWeight: FontWeight.w400,
+                                                    color: context.getColor(
+                                                        AppColor
+                                                            .primary_black))),
+                                    Flexible(
+                                      child: Text(beneficiaryName ?? "",
+                                          textAlign: TextAlign.center,
+                                          maxLines: 3,
+                                          style: titleTextStyle ??
+                                              Theme.of(context)
+                                                  .textTheme
+                                                  .bodyMedium
+                                                  ?.copyWith(
+                                                      fontSize:
+                                                          Constants.kSize14,
+                                                      fontWeight:
+                                                          FontWeight.w600,
+                                                      color: context.getColor(
+                                                          AppColor
+                                                              .primary_black))),
+                                    ),
+                                  ],
+                                ))
+                            : SizedBox.shrink(),
+                        accountStatus != null
+                            ? Padding(
+                                padding: const EdgeInsets.only(
+                                  left: Constants.kPadding20,
+                                  top: Constants.kPadding20,
+                                  right: Constants.kPadding20,
+                                ),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                        context.allocatedAccountLocalization
+                                            .accountStatus,
+                                        textAlign: TextAlign.center,
+                                        style: titleTextStyle ??
+                                            Theme.of(context)
+                                                .textTheme
+                                                .bodyMedium
+                                                ?.copyWith(
+                                                    fontSize: Constants.kSize14,
+                                                    fontWeight: FontWeight.w400,
+                                                    color: context.getColor(
+                                                        AppColor
+                                                            .primary_black))),
+                                    Text(accountStatus ?? "",
+                                        textAlign: TextAlign.center,
+                                        style: titleTextStyle ??
+                                            Theme.of(context)
+                                                .textTheme
+                                                .bodyMedium
+                                                ?.copyWith(
+                                                    fontSize: Constants.kSize14,
+                                                    fontWeight: FontWeight.w600,
+                                                    color: context.getColor(
+                                                        AppColor
+                                                            .primary_black))),
+                                  ],
+                                ))
+                            : SizedBox.shrink(),
+                        additionalText != null
+                            ? Padding(
+                                padding: const EdgeInsets.only(
+                                  left: Constants.kPadding20,
+                                  right: Constants.kPadding20,
+                                  top: Constants.kPadding20,
+                                ),
+                                child: Container(
+                                  child: Text(additionalText ?? "",
+                                      textAlign: TextAlign.center,
+                                      style: titleTextStyle ??
+                                          Theme.of(context)
+                                              .textTheme
+                                              .bodyMedium
+                                              ?.copyWith(
+                                                  fontSize: Constants.kSize14,
+                                                  fontWeight: FontWeight.w400,
+                                                  color: context.getColor(
+                                                      AppColor.primary_black))),
+                                ))
+                            : SizedBox.shrink(),
+                        declarationText != null
+                            ? Padding(
+                                padding: const EdgeInsets.only(
+                                  left: Constants.kPadding20,
+                                  right: Constants.kPadding20,
+                                  top: Constants.kPadding20,
+                                ),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Checkbox(
+                                      value: declarationCheckBoxNotifier?.value,
+                                      activeColor: AppColors.secondaryBlue,
+                                      onChanged: (value) {
+                                        declarationCheckBoxNotifier?.value =
+                                            value!;
+                                      },
+                                    ),
+                                    Flexible(
+                                      child: Text(declarationText ?? "",
+                                          style: titleTextStyle ??
+                                              Theme.of(context)
+                                                  .textTheme
+                                                  .bodyMedium
+                                                  ?.copyWith(
+                                                      fontSize:
+                                                          Constants.kSize14,
+                                                      fontWeight:
+                                                          FontWeight.w400,
+                                                      color: context.getColor(
+                                                          AppColor
+                                                              .primary_black))),
+                                    ),
+                                  ],
+                                ))
+                            : SizedBox.shrink(),
+                        if (primaryButtonTitle != null &&
+                            secondaryButtonTitle != null)
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Expanded(
+                                child: Padding(
+                                  padding: const EdgeInsets.only(
+                                      top: Constants.kPadding20,
+                                      left: Constants.kPadding12,
+                                      bottom: Constants.kPadding28),
+                                  child: OutlinedButtonWidget(
+                                    title: primaryButtonTitle ?? "",
+                                    height: Constants.kSize40,
+                                    width: Constants.kSize128,
+                                    onButtonPress: onPrimaryButtonClick,
+                                  ),
+                                ),
+                              ),
+                              SizedBox(
+                                width: Constants.kSize8,
+                              ),
+                              Expanded(
+                                child: Padding(
+                                  padding: const EdgeInsets.only(
+                                      top: Constants.kPadding20,
+                                      right: Constants.kPadding12,
+                                      bottom: Constants.kPadding28),
+                                  child: FilledButtonWidget(
+                                    title: secondaryButtonTitle ?? "",
+                                    width: secondaryButtonWidth,
+                                    onButtonPress:
+                                        declarationCheckBoxNotifier?.value ??
+                                                false
+                                            ? onSecondaryButtonClick
+                                            : null,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          )
+                        else if (secondaryButtonTitle != null &&
+                            primaryButtonTitle == null)
+                          Container(
+                            constraints:
+                                BoxConstraints(maxWidth: secondaryButtonWidth),
+                            child: Padding(
+                              padding: const EdgeInsets.only(
+                                  top: Constants.kPadding20,
+                                  bottom: Constants.kPadding28),
+                              child: FilledButtonWidget(
+                                title: secondaryButtonTitle ?? "",
+                                width: secondaryButtonWidth,
+                                onButtonPress: onSecondaryButtonClick,
+                              ),
+                            ),
+                          )
+                        else
+                          SizedBox(
+                            height: Constants.kSize28,
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        });
+  }
+}

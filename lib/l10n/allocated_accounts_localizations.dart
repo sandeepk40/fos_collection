@@ -1390,7 +1390,7 @@ abstract class AllocatedAccountLocalizations {
   /// No description provided for @arbitrationNoticeText.
   ///
   /// In en, this message translates to:
-  /// **'Arbitration Notice'**
+  /// **'Arbitration notice'**
   String get arbitrationNoticeText;
 
   /// No description provided for @permanentAddressLabelText.
@@ -1524,6 +1524,48 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'Register NACH (Inactive)'**
   String get registerNach;
+
+  /// No description provided for @beneficiaryName.
+  ///
+  /// In en, this message translates to:
+  /// **'Beneficiary Name: '**
+  String get beneficiaryName;
+
+  /// No description provided for @accountStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Status: '**
+  String get accountStatus;
+
+  /// No description provided for @changeAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Change account'**
+  String get changeAccount;
+
+  /// No description provided for @pennyDropCheckBoxText.
+  ///
+  /// In en, this message translates to:
+  /// **'I hereby declare that I have verified the above mentioned Bank account details belong to the applicant'**
+  String get pennyDropCheckBoxText;
+
+  /// No description provided for @pennyDropSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Penny drop successful!'**
+  String get pennyDropSuccess;
+
+  /// No description provided for @active.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get active;
+
+  /// No description provided for @provideOtherBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Provide other bank details.'**
+  String get provideOtherBank;
 }
 
 class _AllocatedAccountLocalizationsDelegate extends LocalizationsDelegate<AllocatedAccountLocalizations> {

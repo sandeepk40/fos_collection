@@ -720,4 +720,25 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get registerNach => 'Register NACH (Inactive)';
+
+  @override
+  String get beneficiaryName => 'Beneficiary Name: ';
+
+  @override
+  String get accountStatus => 'Account Status: ';
+
+  @override
+  String get changeAccount => 'Change account';
+
+  @override
+  String get pennyDropCheckBoxText => 'I hereby declare that I have verified the above mentioned Bank account details belong to the applicant';
+
+  @override
+  String get pennyDropSuccess => 'Penny drop successful!';
+
+  @override
+  String get active => 'Active';
+
+  @override
+  String get provideOtherBank => 'Provide other bank details.';
 }

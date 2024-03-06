@@ -55,6 +55,7 @@ void main() {
   late PaymentHistoryRepositoryImpl paymentHistoryRepositoryImpl;
   late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
   late MockAllocatedAccountsDbDataSourceImpl mockAllocatedAccountsDbDataSource;
+  late AllocatedAccountsDbDataSource mockAccountListingDbDataSource;
   late MockDio mockDio;
   late MockPaymentHistoryApi mockPaymentHistoryApi;
   late MockUserInfoRepository mockUserInfoRepository;
@@ -68,9 +69,12 @@ void main() {
         mockUserInfoRepository = MockUserInfoRepository(),
         mockAllocatedAccountsDbDataSource =
             MockAllocatedAccountsDbDataSourceImpl(),
+        mockAccountListingDbDataSource =
+            MockAllocatedAccountsDbDataSourceImpl(),
         mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
         userInfoDataDBSource = MockUserInfoDataDBSourceImpl(),
         accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
+          accountListingDbDataSource: mockAllocatedAccountsDbDataSource,
           networkInfo: mockNetworkConnectivityInfo,
           accountDetailsApi: mockAccountDetailsApi,
         ),
@@ -219,11 +223,9 @@ void main() {
               serialNumber: "",
               vehicleColour: "",
               vehicleManufacturingYear: 0),
-      locationHistory: LocationHistory(
-        lastVisitedAddress: LocationHistoryDetails(),
-        lastReceiptGenerationAddress: LocationHistoryDetails()
-      )
-      );
+          locationHistory: LocationHistory(
+              lastVisitedAddress: LocationHistoryDetails(),
+              lastReceiptGenerationAddress: LocationHistoryDetails()));
       dataList.add(responseModel);
       var response = AccountDetailsResponseModel(
           status: "success",

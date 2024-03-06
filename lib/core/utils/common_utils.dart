@@ -80,6 +80,10 @@ class CommonUtils {
     return "";
   }
 
+  static String formatValueWithTwoDigits(String value) {
+    return value.toString().padLeft(2, "0");
+  }
+
   static String formatAmountWithCommas(double amount) {
     return (NumberFormat.currency(locale: "en_IN", symbol: "₹").format(amount))
         .replaceAll(".00", "");
@@ -199,12 +203,6 @@ class CommonUtils {
           subDisposition.toLowerCase() !=
               "${kWillNotPayVehicleTheftStolen.toLowerCase()}") {
         uiControlsFields.add(kHaveYouSeenFIR);
-      }
-
-      if (disposition == kCanNotPay &&
-          subDisposition.toLowerCase() !=
-              "${kCanNotPayVehicleTheftStolen.toLowerCase()}") {
-        uiControlsFields.add(kHaveYouSeenVehicle);
       }
     }
     return uiControlsFields;
@@ -378,8 +376,8 @@ class CommonUtils {
       case kInstallmentAmount:
         double totalInstallmentAmount =
             (recordPtpEntity.allocatedAccountEntity?.currentDemand ?? 0) +
-            (CommonUtils.convertAmount(
-                recordPtpEntity.allocatedAccountEntity?.amount ?? "0"));
+                (CommonUtils.convertAmount(
+                    recordPtpEntity.allocatedAccountEntity?.amount ?? "0"));
         return getAbsoluteAmount(totalInstallmentAmount);
       case kAIC:
         return getAbsoluteAmount(

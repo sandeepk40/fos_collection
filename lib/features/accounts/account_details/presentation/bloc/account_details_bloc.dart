@@ -28,15 +28,18 @@ import "../../../../common/latlong/data/datasource/remote/lat_long_api.dart";
 import "../../data/datasource/remote/legal_history_api.dart";
 import "../../data/datasource/remote/payment_history_api.dart";
 import "../../data/datasource/remote/account_details_api.dart";
+import "../../data/datasource/remote/record_payment_print_api.dart";
 import "../../data/datasource/remote/resend_receipt_api.dart";
 import "../../data/model/account_details_request_model.dart";
 import "../../../../common/latlong/data/model/lat_long_response_model.dart";
 import "../../data/model/legal_history_request_model.dart";
 import "../../data/model/legal_history_response_model.dart" as legalHistoryRes;
+import "../../data/model/record_print_request_model.dart";
 import "../../data/repository_imp/account_details_repository_impl.dart";
 import "../../../../common/latlong/data/repository_imp/lat_long_repository_impl.dart";
 import "../../data/repository_imp/legal_history_repository_impl.dart";
 import "../../data/repository_imp/payment_history_repository_impl.dart";
+import "../../data/repository_imp/record_payment_print_repository_impl.dart";
 import "../../data/repository_imp/resend_receipt_repository_impl.dart";
 import "../../domain/entities/accordion_entity.dart";
 import "../../domain/entities/account_details_entity.dart";
@@ -48,6 +51,7 @@ import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../domain/repositories/legal_history_repository.dart";
 import "../../domain/repositories/payment_history_repository.dart";
+import "../../domain/repositories/record_payment_print_repository.dart";
 import "../../domain/repositories/resend_receipt_repository.dart";
 import "../../../../common/latlong/domain/repositories/lat_long_repository.dart";
 import "../../../../../core/utils/PrinterUtils.dart";
@@ -78,12 +82,14 @@ class AccountDetailsBloc
   PaymentReceiptEntity? receiptEntity;
   late bool legalInitiated;
   late LegalHistoryRepository legalHistoryRepository;
+  late RecordPaymentPrintRepository? recordPaymentPrintRepository;
   late UserLocationDbDataSourceImpl userLocationDbDataSourceImpl;
 
   AccountDetailsBloc({
     AccountDetailsRepository? accountDetailsRepo,
     PaymentHistoryRepository? paymentHistoryRepo,
     UserInfoRepository? userInfoRepo,
+    RecordPaymentPrintRepository? recordPaymentPrintRepo,
     ResendReceiptRepository? resendReceiptRepo,
     AllocatedAccountsRepository? allocatedAccountsRepository,
     UserLocationDbDataSourceImpl? userLocationDbDataSourceImpl,
@@ -102,6 +108,11 @@ class AccountDetailsBloc
             allocatedAccountApi:
                 AllocatedAccountApi(CollectionNetworkClient().dio));
 
+    recordPaymentPrintRepository = recordPaymentPrintRepo ??
+        RecordPaymentPrintRepositoryImpl(
+            networkInfo: NetworkConnectivityInfo(),
+            recordPrintApi: RecordPrintApi(CollectionNetworkClient().dio));
+
     userInfoRepository = userInfoRepo ??
         UserInfoRepositoryImpl(
             userAccountDatabaseConnector: UserAccountDatabaseConnectorImpl(
@@ -109,6 +120,7 @@ class AccountDetailsBloc
 
     accountDetailsRepository = accountDetailsRepo ??
         AccountDetailsRepositoryImpl(
+            accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
             networkInfo: NetworkConnectivityInfo(),
             accountDetailsApi:
                 AccountDetailsApi(CollectionNetworkClient().dio));
@@ -141,6 +153,7 @@ class AccountDetailsBloc
     on<GetLatLongEvent>(_getLatLong);
     on<ContactApplicationClickEvent>(_selectApplicationForContact);
     on<GetLegalHistoryEvent>(_getLegalHistory);
+    on<PrintReceiptEvent>(_onPrintReceiptClick);
   }
 
   int uniqueStateCounter() {
@@ -407,6 +420,24 @@ class AccountDetailsBloc
     }
   }
 
+  FutureOr<void> _onPrintReceiptClick(
+      PrintReceiptEvent event, Emitter<AccountDetailsDataState> emit) async {
+    final RecordPrintRequestModel recordPrintRequestModel =
+        RecordPrintRequestModel(
+            hpaNo: event.hpa,
+            receiptNo: event.receiptNo,
+            amount: event.amount,
+            mode: event.mode,
+            mobileNumber: event.mobileNumber);
+
+    final Result<dynamic>? result =
+        await recordPaymentPrintRepository?.paymentRecordReceipt(
+            recordPrintRequestModel: recordPrintRequestModel);
+    if (result is Success<dynamic>) {
+      await _getPaymentHistory(emit, state.accountDetailsEntity!);
+    }
+  }
+
   FutureOr<void> _getLatLong(
       GetLatLongEvent event, Emitter<AccountDetailsDataState> emit) async {
     emit(state.copyWith(status: AccountDetailStatus.latLongLoading));
@@ -546,30 +577,13 @@ class AccountDetailsBloc
             }
           }
         });
-        emit(state.copyWith(
-            status: AccountDetailStatus.legalHistorySuccess,
-            legalHistoryDocs: legalHistoryDocs,
-            legalHistoryPDFDocs: legalHistoryPDFDocs,
-            docSubType: event.docSubTypes.subType));
+        legalSuccessHistory(event.docSubTypes, emit, legalHistoryDocs,
+            legalHistoryPDFDocs);
       } else {
-        emit(state.copyWith(
-          status: AccountDetailStatus.legalHistoryFailure,
-          errorMessage: kDocumentNotAvailableMsg,
-          accountDetailsAlert: AccountDetailsAlert(
-              image: AppAsset.document_failed,
-              title: kLegalHistoryLabel,
-              description: kDocumentNotAvailableMsg),
-        ));
+        legalFailHistory(event.docSubTypes, emit);
       }
     } else if (result is Fail) {
-      emit(state.copyWith(
-        status: AccountDetailStatus.legalHistoryFailure,
-        errorMessage: result.errorMessage,
-        accountDetailsAlert: AccountDetailsAlert(
-            image: AppAsset.document_failed,
-            title: kLegalHistoryLabel,
-            description: result.errorMessage ?? ""),
-      ));
+      legalFailHistory(event.docSubTypes, emit);
     }
   }
 
@@ -588,5 +602,65 @@ class AccountDetailsBloc
       }
     }
     return super.close();
+  }
+
+  void legalSuccessHistory(DocSubTypes type, Emitter<AccountDetailsDataState> emit,
+      List<Uint8List> legalHistoryDocs, List<Uint8List> legalHistoryPDFDocs) {
+    switch (type) {
+      case DocSubTypes.recallNotice:
+        emitLegalSuccessHistory(
+            emit, kLoanRecallLabel, legalHistoryDocs, legalHistoryPDFDocs);
+        break;
+      case DocSubTypes.demandNotice:
+        emitLegalSuccessHistory(
+            emit, kDemandLabel, legalHistoryDocs, legalHistoryPDFDocs);
+        break;
+      case DocSubTypes.arbNotice:
+        emitLegalSuccessHistory(
+            emit, kArbiLabel, legalHistoryDocs, legalHistoryPDFDocs);
+        break;
+      default:
+        throw Exception("Unknown subtype string");
+    }
+  }
+
+  void emitLegalSuccessHistory(
+      Emitter<AccountDetailsDataState> emit,
+      String appBarTitle,
+      List<Uint8List> legalHistoryDocs,
+      List<Uint8List> legalHistoryPDFDocs) {
+    emit(state.copyWith(
+        status: AccountDetailStatus.legalHistorySuccess,
+        legalHistoryDocs: legalHistoryDocs,
+        legalHistoryPDFDocs: legalHistoryPDFDocs,
+        docSubType: appBarTitle));
+  }
+
+  void legalFailHistory(DocSubTypes type, Emitter<AccountDetailsDataState> emit) {
+    switch (type) {
+      case DocSubTypes.recallNotice:
+        emitLegalFailHistory(emit, kLoanRecallLabel);
+        break;
+      case DocSubTypes.demandNotice:
+        emitLegalFailHistory(emit, kDemandLabel);
+        break;
+      case DocSubTypes.arbNotice:
+        emitLegalFailHistory(emit, kArbiLabel);
+        break;
+      default:
+        throw Exception("Unknown subtype string");
+    }
+  }
+
+  void emitLegalFailHistory(
+      Emitter<AccountDetailsDataState> emit, String errorTitle) {
+    emit(state.copyWith(
+      status: AccountDetailStatus.legalHistoryFailure,
+      errorMessage: kDocumentNotAvailableMsg,
+      accountDetailsAlert: AccountDetailsAlert(
+          image: AppAsset.document_failed,
+          title: errorTitle,
+          description: kDocumentNotAvailableMsg),
+    ));
   }
 }

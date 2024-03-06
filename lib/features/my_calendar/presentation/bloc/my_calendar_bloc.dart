@@ -18,10 +18,10 @@ import "../../../common/account/data/repository_imp/allocated_accounts_repositor
 import "../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../common/account/domain/entities/allocated_account_request_entity.dart";
 import "../../../common/account/domain/repositories/allocated_accounts_repository.dart";
-import "../../data/datasource/my_calendar_api.dart";
-import "../../data/repository_impl/my_calendar_repository_impl.dart";
-import "../../domain/entities/activities_calendar_entity.dart";
-import "../../domain/repositories/my_calendar_repository.dart";
+import "../../data/datasource/week_view_calendar_api.dart";
+import "../../data/repository_impl/week_view_calendar_repository_impl.dart";
+import "../../domain/entities/week_view_calendar_entity.dart";
+import "../../domain/repositories/week_view_calendar_repository.dart";
 
 part 'my_calendar_event.dart';
 
@@ -29,12 +29,12 @@ part 'my_calendar_state.dart';
 
 class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
   late AllocatedAccountsRepository accountListingRepository;
-  late MyCalendarRepository _myCalendarRepository;
+  late WeekViewCalendarRepository _weekViewCalendarRepository;
   late NetworkConnectivityInfo connectivityInfo;
 
   MyCalendarBloc(
       {AllocatedAccountsRepository? accountListingRepo,
-      MyCalendarRepository? myCalendarRepository,
+      WeekViewCalendarRepository? weekViewCalendarRepository,
       NetworkConnectivityInfo? connectivityInfo})
       : super(MyCalendarDataState(
             toggleCalendarFormat: CalendarFormat.week,
@@ -46,14 +46,56 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
             accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
             allocatedAccountApi:
                 AllocatedAccountApi(CollectionNetworkClient().dio));
-    _myCalendarRepository = myCalendarRepository ??
-        MyCalendarRepositoryImpl(
+    _weekViewCalendarRepository = weekViewCalendarRepository ??
+        WeekViewCalendarRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
-            myCalendarApi: MyCalendarApi(CollectionNetworkClient().dio));
+            weekViewCalendarApi:
+                WeekViewCalendarApi(CollectionNetworkClient().dio));
     on<ChangeCalendarFormat>(_changeCalendarFormat);
     on<AllocatedAccountsApiEvent>(_allocatedAccountsApi);
     on<ActivitiesCalendarApiEvent>(_activitiesCalendarApi);
     on<ChangedCalendarMonthEvent>(_changedCalendarMonth);
+    on<IntialHeatIntensityApiEvent>(_intialHeatIntensityApiEvent);
+  }
+
+  FutureOr<void> _intialHeatIntensityApiEvent(IntialHeatIntensityApiEvent event,
+      Emitter<MyCalendarDataState> emit) async {
+    bool isConnected = await connectivityInfo.isConnected();
+    emit(state.copyWith(
+      calendarNudgeType: CalendarNudgeType.none,
+      isConnected: isConnected,
+      myCalendarScreenStatus: MyCalendarScreenStatus.loading,
+    ));
+    if (isConnected) {
+      final Result<List<WeekViewCalendarEntity>> result =
+          await _weekViewCalendarRepository.fetchCalendarWeekView(
+              DateTimeHelper.changeDateFormatCalendarDate(DateTime.now()),
+              DateTimeHelper.changeDateFormatCalendarDate(
+                  DateTimeHelper.getLastDayCalendar()));
+      if (result is Success<List<WeekViewCalendarEntity>>) {
+        if (result.data.isNotEmpty) {
+          List<DateTime> highIntensityDates = [];
+          List<DateTime> lowIntensityDates = [];
+          for (int i = 0; i < result.data.length; i++) {
+            WeekViewCalendarEntity weekViewCalendarEntity = result.data[i];
+            if (weekViewCalendarEntity.total >= kMaximumThresHold) {
+              highIntensityDates.add(DateTimeHelper.getCalendarDateFromString(
+                  weekViewCalendarEntity.date));
+            } else if (weekViewCalendarEntity.total <= kMinimumThresHold) {
+              lowIntensityDates.add(DateTimeHelper.getCalendarDateFromString(
+                  weekViewCalendarEntity.date));
+            }
+          }
+          emit(state.copyWith(
+            highIntensityDates: highIntensityDates,
+            lowIntensityDates: lowIntensityDates,
+            myCalendarScreenStatus: MyCalendarScreenStatus.updateHeatIntensity,
+          ));
+        }
+      }
+    }
+    await _allocatedAccountsApi(
+        AllocatedAccountsApiEvent(date: DateTime.now()), emit);
   }
 
   FutureOr<void> _changedCalendarMonth(ChangedCalendarMonthEvent event,
@@ -69,7 +111,6 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
 
   FutureOr<void> _activitiesCalendarApi(ActivitiesCalendarApiEvent event,
       Emitter<MyCalendarDataState> emit) async {
-    bool isConnected = await connectivityInfo.isConnected();
     emit(state.copyWith(
       myCalendarScreenStatus: MyCalendarScreenStatus.loading,
       calendarNudgeType: CalendarNudgeType.none,
@@ -77,16 +118,15 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
       toggleCalendarFormat: event.toggleCalendarFormat,
       rangeStartDate: event.startDate,
       rangeEndDate: event.endDate,
-      isConnected: isConnected,
       selectedDate: DateTime.now(),
     ));
-    final Result<List<ActivitiesCalendarEntity>> result =
-        await _myCalendarRepository.fetchCalendarActivities(
+    final Result<List<WeekViewCalendarEntity>> result =
+        await _weekViewCalendarRepository.fetchCalendarWeekView(
             DateTimeHelper.changeDateFormatCalendarDate(
                 event.startDate ?? DateTime.now()),
             DateTimeHelper.changeDateFormatCalendarDate(
                 event.endDate ?? DateTime.now()));
-    if (result is Success<List<ActivitiesCalendarEntity>>) {
+    if (result is Success<List<WeekViewCalendarEntity>>) {
       if (result.data.isNotEmpty) {
         emit(state.copyWith(
             allCount:
@@ -130,10 +170,8 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
 
   FutureOr<void> _allocatedAccountsApi(AllocatedAccountsApiEvent event,
       Emitter<MyCalendarDataState> emit) async {
-    bool isConnected = await connectivityInfo.isConnected();
     emit(state.copyWith(
         calendarNudgeType: CalendarNudgeType.none,
-        isConnected: isConnected,
         myCalendarScreenStatus: MyCalendarScreenStatus.loading,
         currentCalendarFormat: event.currentCalendarFormat,
         toggleCalendarFormat: event.toggleCalendarFormat,

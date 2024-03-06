@@ -114,4 +114,11 @@ enum SuperVisorVisitStatusTypes {
 
 enum CustomerTraceableStatusTypes { customerTraceable, customerNotTraceable }
 
-enum DocSubTypes { recallNotice, demandNotice, arbNotice }
+enum DocSubTypes {
+  recallNotice("RECALLNOTICE"),
+  demandNotice("DEMANDNOTICE"),
+  arbNotice("ARBNOTICE");
+
+  const DocSubTypes(this.typeName);
+  final String typeName;
+}

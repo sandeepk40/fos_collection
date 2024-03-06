@@ -30,6 +30,8 @@ import "../../../../common/components/contact_number_list_widget.dart";
 import "../../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "../../../../nach/nach_constants.dart";
+import "../../../../nach/presentation/ui/select_bank_account_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../data/model/account_details_request_model.dart";
@@ -361,7 +363,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       } else if (state.status ==
                           AccountDetailStatus.latLongFailure) {
                         Navigator.pop(context);
-                        addressListBottomSheetScaffoldKey.currentState?.context
+                        bottomSheetScaffoldKey.currentState?.context
                             .showSnackBarView(state.errorMessage ?? "");
                       } else if (state.status ==
                           AccountDetailStatus.legalHistorySuccess) {
@@ -538,6 +540,54 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                     default:
                                       break;
                                   }
+                                },
+                                onRegisterNACHTap: () {
+                                  if (state.accountDetailsEntity?.isOffline ??
+                                      false) {
+                                    return;
+                                  }
+                                  int count = 0;
+                                  Map<String, String> borrowerCoBorrowersMap =
+                                      {};
+                                  if (state
+                                          .accountDetailsEntity
+                                          ?.borrowerDetailsEntity
+                                          ?.isIndividual ??
+                                      false) {
+                                    borrowerCoBorrowersMap.putIfAbsent(
+                                        NACHConstants.kBorrower,
+                                        () =>
+                                            state.accountDetailsEntity
+                                                ?.borrowerDetailsEntity
+                                                ?.name() ??
+                                            "");
+                                  } else {
+                                    borrowerCoBorrowersMap.putIfAbsent(
+                                        NACHConstants.kBorrower,
+                                        () =>
+                                            state
+                                                .accountDetailsEntity
+                                                ?.borrowerDetailsEntity
+                                                ?.entityName ??
+                                            "");
+                                  }
+                                  state.accountDetailsEntity?.coBorrowerEntity
+                                      ?.forEach((element) {
+                                    count++;
+                                    borrowerCoBorrowersMap.putIfAbsent(
+                                        "${NACHConstants.kCoBorrower} $count",
+                                        () => element.name() ?? "");
+                                  });
+                                  Navigator.push(context,
+                                      MaterialPageRoute(builder: (context) {
+                                    return SelectBankAccountScreen(
+                                      hpaNumber: state.accountDetailsEntity
+                                              ?.hpaNumber ??
+                                          "",
+                                      borrowerCoBorrowersMap:
+                                          borrowerCoBorrowersMap,
+                                    );
+                                  }));
                                 },
                               ),
                               const SizedBox(

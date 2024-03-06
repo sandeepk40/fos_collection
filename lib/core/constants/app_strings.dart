@@ -22,6 +22,9 @@ const String kLoanDetailsLabel = "Loan Details";
 const String kVehicleDetailsLabel = "Vehicle/Collateral Details";
 const String kLinkedLoanDetailsLabel = "Linked Loan Details";
 const String kLegalHistoryLabel = "Legal History";
+const String kLoanRecallLabel = "Loan recall Notice";
+const String kDemandLabel = "Demand Notice";
+const String kArbiLabel = "Arbitration Notice";
 const String kPaymentHistoryLabel = "Payment History";
 const String kLocationHistoryLabel = "Location History";
 const String kBureauHistoryLabel = "Bureau History";
@@ -58,6 +61,7 @@ const String kDeliquencyString = "Deliquency string\n(last 6 months)";
 const String kCollectionPropensity = "Collection propensity";
 const String kRepaymentScheduleView = "Repayment schedule";
 const String kView = "View";
+const String kRegister = "Register";
 //bureau_history_entity.dart
 const String kOffUsLastPaymentDate = "Off-us last payment date";
 const String kOffUsPaymentAmount = "Off-us payment amount";
@@ -523,7 +527,7 @@ const String kRollRate = "rollRate";
 const String kCalender = "calender";
 const String kLegalFilesContainerKey = "legal_files";
 const String kDashBoardStorageFailure = "DashBoardDataStorageFailure";
-const String kDocumentNotAvailableMsg = "Document not available";
+const String kDocumentNotAvailableMsg = "Documents are not available";
 
 const String kColumnFirstName = "firstName";
 const String kColumnMiddleName = "middleName";

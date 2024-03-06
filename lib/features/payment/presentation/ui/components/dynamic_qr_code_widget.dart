@@ -21,7 +21,6 @@ class DynamicQrCodeWidget extends StatelessWidget {
   Function(String) onSuccessPayment;
   Function(String) onFailurePayment;
 
-
   DynamicQrCodeWidget(
       {Key? key,
       required this.onSuccessPayment,
@@ -33,7 +32,6 @@ class DynamicQrCodeWidget extends StatelessWidget {
     return BlocConsumer<DynamicQrCodeBloc, DynamicQrCodeDataState>(
       listener: (context, state) {},
       builder: (context, state) {
-
         return Container(
           decoration: BoxDecoration(
               color: context.getColor(AppColor.primary_white),

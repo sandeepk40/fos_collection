@@ -2,6 +2,7 @@ import "dart:async";
 import "dart:convert";
 import "dart:typed_data";
 
+import "package:config/config.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
@@ -20,6 +21,7 @@ class DynamicQrCodeWidget extends StatelessWidget {
   Function(String) onSuccessPayment;
   Function(String) onFailurePayment;
 
+
   DynamicQrCodeWidget(
       {Key? key,
       required this.onSuccessPayment,
@@ -31,6 +33,7 @@ class DynamicQrCodeWidget extends StatelessWidget {
     return BlocConsumer<DynamicQrCodeBloc, DynamicQrCodeDataState>(
       listener: (context, state) {},
       builder: (context, state) {
+
         return Container(
           decoration: BoxDecoration(
               color: context.getColor(AppColor.primary_white),
@@ -62,7 +65,7 @@ class DynamicQrCodeWidget extends StatelessWidget {
                     child: InAppWebView(
                       initialUrlRequest: URLRequest(
                           url: Uri.parse(
-                              CollectionAppConfig.kPaymentDynamicQrCodePageUrl),
+                              Config.manager.getStringConfig(key: ConfigKeys.collectionDynamicQRCodeUrl)),
                           method: CollectionAppConfig.postMethod,
                           body: Uint8List.fromList(utf8.encode(
                               "${CollectionAppConfig.contractParam}=${state.hpaNumber}&${CollectionAppConfig.mobviParam}=${state.mobileNumber}&${CollectionAppConfig.amountParam}=${state.amount}")),

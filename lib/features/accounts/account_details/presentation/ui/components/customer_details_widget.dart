@@ -100,7 +100,7 @@ class CustomerDetailsWidget extends StatelessWidget {
                         onActionTap!(ContactActionItemType.location);
                         break;
                       case ContactActionItemType.viewStatCard:
-                        onActionTap!(ContactActionItemType.viewStatCard);
+                        onActionTap?.call(ContactActionItemType.viewStatCard);
                         break;
                       case ContactActionItemType.recordPTPMOM:
                         onActionTap!(ContactActionItemType.recordPTPMOM);

@@ -118,6 +118,7 @@ class AllocatedAccountOfflineEntityMapper {
               nextInstallmentAmout: e.loanDetails?.nextInstallmentAmout),
           vehicleDetails: VehicleDetailsDB(e.loanAccountNumber,
               serialNumber: e.vehicleDetails?.serialNumber ?? "",
+              vehicleColor: e.vehicleDetails?.vehicleColour??"",
               vehicleMakeAndModel:
                   e.vehicleDetails?.vehicleMakeAndModel ?? ""));
     }).toList();

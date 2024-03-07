@@ -38,11 +38,15 @@ class MapperPerformanceMetricEntity {
           .firstWhere((element) => element?.key == performanceItem.type,
               orElse: () => null);
       if (configValue != null) {
+        var index = masterConfigValues
+            .cast<DashboardDataValueEntity?>()
+            .indexOf(configValue);
         performanceItem.title = configValue.value;
         performanceItem.format = configValue.format;
+        performanceItem.order = index;
       }
     }
-
+    result.sort((a, b) => a.order.compareTo(b.order));
     return result;
   }
 }

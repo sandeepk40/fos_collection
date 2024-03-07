@@ -53,8 +53,20 @@ class RollRateScreenView extends StatelessWidget {
             trailingIcons: <Widget>[
               kebabMenuButton(
                   key: GlobalKey(),
-                  popList: [],
-                  onItemSelected: (onItemSelected) {})
+                  popList: [
+                    context.collectionCommonLocalization.raiseATicketText,
+                  ],
+                  onItemSelected: (onItemSelected) {
+                    switch (onItemSelected) {
+                      case 0:
+                        {
+                          collectionGlobalNavigatorKey.currentState
+                              ?.push(MaterialPageRoute(builder: (context) {
+                            return RaiseATicketScreen();
+                          }));
+                        }
+                    }
+                  })
             ],
             leadingIcon: IconButton(
               icon: Icon(

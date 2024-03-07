@@ -12,21 +12,16 @@ import "../model/get_statcard_request_model.dart";
 import "../model/get_statcard_response_model.dart";
 
 class GetStatCardRepositoryImpl extends GetStatCardRepository {
-  final NetworkConnectivityInfo networkInfo;
-  late final GetStatCardApi _getStatCardApi;
+  final GetStatCardApi _getStatCardApi;
 
   GetStatCardRepositoryImpl(
-      {required this.networkInfo, required GetStatCardApi? getStatCardApi}) {
-    _getStatCardApi =
-        getStatCardApi ?? GetStatCardApi(CollectionNetworkClient().dio);
-  }
+      {NetworkConnectivityInfo? networkInfo, GetStatCardApi? getStatCardApi})
+      : _getStatCardApi =
+            getStatCardApi ?? GetStatCardApi(CollectionNetworkClient().dio);
 
   @override
   Future<Result<GetStatCardEntity>> getStatCardPDF(
       {GetStatCardRequestModel? getStatCardRequestModel}) async {
-    // if (await networkInfo.isConnected() == false) {
-    //   return Result.failure(response.errorResponse);
-    // }
     try {
       GetStatCardResponseModel response =
           await _getStatCardApi.fetchStatCardPDF(

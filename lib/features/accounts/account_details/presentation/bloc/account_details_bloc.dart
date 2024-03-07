@@ -152,7 +152,6 @@ class AccountDetailsBloc
             legalHistoryApi: LegalHistoryApi(CollectionNetworkClient().dio));
     this.getStatCardRepository = getStatCardRepository ??
         GetStatCardRepositoryImpl(
-            networkInfo: NetworkConnectivityInfo(),
             getStatCardApi: GetStatCardApi(CollectionNetworkClient().dio));
     this.userLocationDbDataSourceImpl =
         userLocationDbDataSourceImpl ?? UserLocationDbDataSourceImpl();
@@ -358,34 +357,34 @@ class AccountDetailsBloc
             event.itemEntity,
             receiptEntity!);
       } else {
-        await _flutterBluetoothVt97PrinterPlugin
-            .openEvoluteDeviceConnection(event.printerId)
-            .then((value) async {
-          if (value?.contains("success") == true) {
-            printerName = kEvolutePrefix;
-            AllocatedAccountEntity? result = allocatedAccountsRepository
-                .fetchAccountForSelectedHPA(event.historyEntity.hpaNo);
+        // await _flutterBluetoothVt97PrinterPlugin
+        //     .openEvoluteDeviceConnection(event.printerId)
+        //     .then((value) async {
+        //   if (value?.contains("success") == true) {
+        //     printerName = kEvolutePrefix;
+        //     AllocatedAccountEntity? result = allocatedAccountsRepository
+        //         .fetchAccountForSelectedHPA(event.historyEntity.hpaNo);
 
-            receiptEntity = PaymentReceiptEntity().copy(event.historyEntity,
-                event.itemEntity, result!, userInfoEntity ?? UserInfoEntity());
-            await Future.delayed(Duration(seconds: 4));
-            emit(state.copyWith(
-                status: AccountDetailStatus.printReceiptSuccess,
-                stateCounter: uniqueStateCounter(),
-                isPrinterConnected: true));
-            if (receiptEntity != null) {
-              await PrinterUtils.printEvoluteReceipt(
-                  _flutterBluetoothVt97PrinterPlugin,
-                  event.historyEntity,
-                  event.itemEntity,
-                  receiptEntity!);
-            }
-          } else {
-            emit(state.copyWith(
-                status: AccountDetailStatus.printReceiptSuccess,
-                stateCounter: uniqueStateCounter()));
-          }
-        });
+        //     receiptEntity = PaymentReceiptEntity().copy(event.historyEntity,
+        //         event.itemEntity, result!, userInfoEntity ?? UserInfoEntity());
+        //     await Future.delayed(Duration(seconds: 4));
+        //     emit(state.copyWith(
+        //         status: AccountDetailStatus.printReceiptSuccess,
+        //         stateCounter: uniqueStateCounter(),
+        //         isPrinterConnected: true));
+        //     if (receiptEntity != null) {
+        //       await PrinterUtils.printEvoluteReceipt(
+        //           _flutterBluetoothVt97PrinterPlugin,
+        //           event.historyEntity,
+        //           event.itemEntity,
+        //           receiptEntity!);
+        //     }
+        //   } else {
+        //     emit(state.copyWith(
+        //         status: AccountDetailStatus.printReceiptSuccess,
+        //         stateCounter: uniqueStateCounter()));
+        //   }
+        // });
       }
     }
     if (event.printerName.startsWith(kVisiontekPrefix)) {
@@ -401,34 +400,34 @@ class AccountDetailsBloc
             event.itemEntity,
             receiptEntity!);
       } else {
-        await _flutterBluetoothVt97PrinterPlugin
-            .openVisiontekDeviceConnection(event.printerId)
-            .then((value) async {
-          if (value?.contains("success") == true) {
-            printerName = kVisiontekPrefix;
-            AllocatedAccountEntity? result = allocatedAccountsRepository
-                .fetchAccountForSelectedHPA(event.historyEntity.hpaNo);
+        // await _flutterBluetoothVt97PrinterPlugin
+        //     .openVisiontekDeviceConnection(event.printerId)
+        //     .then((value) async {
+        //   if (value?.contains("success") == true) {
+        //     printerName = kVisiontekPrefix;
+        //     AllocatedAccountEntity? result = allocatedAccountsRepository
+        //         .fetchAccountForSelectedHPA(event.historyEntity.hpaNo);
 
-            receiptEntity = PaymentReceiptEntity().copy(event.historyEntity,
-                event.itemEntity, result!, userInfoEntity ?? UserInfoEntity());
-            await Future.delayed(Duration(seconds: 4));
-            emit(state.copyWith(
-                status: AccountDetailStatus.printReceiptSuccess,
-                stateCounter: uniqueStateCounter(),
-                isPrinterConnected: true));
-            if (receiptEntity != null) {
-              await PrinterUtils.printVisionTekReceipt(
-                  _flutterBluetoothVt97PrinterPlugin,
-                  event.historyEntity,
-                  event.itemEntity,
-                  receiptEntity!);
-            }
-          } else {
-            emit(state.copyWith(
-                status: AccountDetailStatus.printReceiptSuccess,
-                stateCounter: uniqueStateCounter()));
-          }
-        });
+        //     receiptEntity = PaymentReceiptEntity().copy(event.historyEntity,
+        //         event.itemEntity, result!, userInfoEntity ?? UserInfoEntity());
+        //     await Future.delayed(Duration(seconds: 4));
+        //     emit(state.copyWith(
+        //         status: AccountDetailStatus.printReceiptSuccess,
+        //         stateCounter: uniqueStateCounter(),
+        //         isPrinterConnected: true));
+        //     if (receiptEntity != null) {
+        //       await PrinterUtils.printVisionTekReceipt(
+        //           _flutterBluetoothVt97PrinterPlugin,
+        //           event.historyEntity,
+        //           event.itemEntity,
+        //           receiptEntity!);
+        //     }
+        //   } else {
+        //     emit(state.copyWith(
+        //         status: AccountDetailStatus.printReceiptSuccess,
+        //         stateCounter: uniqueStateCounter()));
+        //   }
+        // });
       }
     }
   }
@@ -625,10 +624,10 @@ class AccountDetailsBloc
     if (Platform.isAndroid) {
       try {
         if (printerName.startsWith(kEvolutePrefix)) {
-          _flutterBluetoothVt97PrinterPlugin.disconnectEvoluteDevice();
+          // _flutterBluetoothVt97PrinterPlugin.disconnectEvoluteDevice();
         }
         if (printerName.startsWith(kVisiontekPrefix)) {
-          _flutterBluetoothVt97PrinterPlugin.disconnectVisiontekDevice();
+          // _flutterBluetoothVt97PrinterPlugin.disconnectVisiontekDevice();
         }
       } catch (e) {
         debugPrint(e.toString());

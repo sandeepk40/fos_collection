@@ -2,7 +2,6 @@ import "dart:convert";
 import "dart:typed_data";
 
 import "package:network/repository/models/result.dart";
-import "package:network/utils/connectivity_info.dart";
 
 import "../../../../../network/network_service.dart";
 import "../../domain/entities/get_statcard_entity.dart";
@@ -14,8 +13,7 @@ import "../model/get_statcard_response_model.dart";
 class GetStatCardRepositoryImpl extends GetStatCardRepository {
   final GetStatCardApi _getStatCardApi;
 
-  GetStatCardRepositoryImpl(
-      {NetworkConnectivityInfo? networkInfo, GetStatCardApi? getStatCardApi})
+  GetStatCardRepositoryImpl({GetStatCardApi? getStatCardApi})
       : _getStatCardApi =
             getStatCardApi ?? GetStatCardApi(CollectionNetworkClient().dio);
 

@@ -42,11 +42,14 @@ class MapperMyTaskEntity {
           .firstWhere((element) => element?.key == taskItem.type,
               orElse: () => null);
       if (configValue != null) {
+        var index = masterConfigValues
+            .indexOf(configValue);
         taskItem.title = configValue.value;
         taskItem.format = configValue.format;
+        taskItem.order = index;
       }
     }
-
+    result.sort((a, b) => a.order.compareTo(b.order));
     return result;
   }
 }

@@ -1,17 +1,21 @@
 import "dart:async";
 import "dart:io" show Platform;
+
 import "package:bloc/bloc.dart";
 import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/foundation.dart";
-import "package:flutter/material.dart";
 import "package:fos_mobile_plugin/flutter_bluetooth_vt97_printer_plugin.dart";
+import "package:network/repository/models/result.dart";
+import "package:network/utils/connectivity_info.dart";
 import "package:url_launcher/url_launcher.dart";
+
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
+import "../../../../../core/utils/PrinterUtils.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
@@ -20,25 +24,26 @@ import "../../../../common/account/data/repository_imp/allocated_accounts_reposi
 import "../../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../../common/account/domain/entities/call_status_entity.dart";
 import "../../../../common/account/domain/repositories/allocated_accounts_repository.dart";
+import "../../../../common/latlong/data/datasource/remote/lat_long_api.dart";
+import "../../../../common/latlong/data/model/lat_long_response_model.dart";
+import "../../../../common/latlong/data/repository_imp/lat_long_repository_impl.dart";
+import "../../../../common/latlong/domain/repositories/lat_long_repository.dart";
 import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../common/user/domain/repository/user_info_repository.dart";
 import "../../../../common/user_location/data/local/user_location_db_data_source.dart";
-import "../../../../common/latlong/data/datasource/remote/lat_long_api.dart";
+import "../../data/datasource/remote/account_details_api.dart";
 import "../../data/datasource/remote/get_statcard_api.dart";
 import "../../data/datasource/remote/legal_history_api.dart";
 import "../../data/datasource/remote/payment_history_api.dart";
-import "../../data/datasource/remote/account_details_api.dart";
 import "../../data/datasource/remote/record_payment_print_api.dart";
 import "../../data/datasource/remote/resend_receipt_api.dart";
 import "../../data/model/account_details_request_model.dart";
-import "../../../../common/latlong/data/model/lat_long_response_model.dart";
 import "../../data/model/get_statcard_request_model.dart";
 import "../../data/model/legal_history_request_model.dart";
 import "../../data/model/legal_history_response_model.dart" as legalHistoryRes;
 import "../../data/model/record_print_request_model.dart";
 import "../../data/repository_imp/account_details_repository_impl.dart";
-import "../../../../common/latlong/data/repository_imp/lat_long_repository_impl.dart";
 import "../../data/repository_imp/get_statcard_repository_impl.dart";
 import "../../data/repository_imp/legal_history_repository_impl.dart";
 import "../../data/repository_imp/payment_history_repository_impl.dart";
@@ -51,20 +56,16 @@ import "../../domain/entities/get_statcard_entity.dart";
 import "../../domain/entities/legal_history_entity.dart";
 import "../../domain/entities/payment_history_entity.dart";
 import "../../domain/repositories/account_details_repository.dart";
-import "package:network/repository/models/result.dart";
-import "package:network/utils/connectivity_info.dart";
 import "../../domain/repositories/get_statcard_repository.dart";
 import "../../domain/repositories/legal_history_repository.dart";
 import "../../domain/repositories/payment_history_repository.dart";
 import "../../domain/repositories/record_payment_print_repository.dart";
 import "../../domain/repositories/resend_receipt_repository.dart";
-import "../../../../common/latlong/domain/repositories/lat_long_repository.dart";
-import "../../../../../core/utils/PrinterUtils.dart";
 import "../account_details_constants.dart";
 import "../ui/components/doc_sub_type_enum_extensions.dart";
 
-part "account_details_event.dart";
 part "account_details_data_state.dart";
+part "account_details_event.dart";
 
 class AccountDetailsBloc
     extends Bloc<AccountDetailsEvent, AccountDetailsDataState> {
@@ -630,8 +631,8 @@ class AccountDetailsBloc
             }
           }
         });
-        legalSuccessHistory(event.docSubTypes, emit, legalHistoryDocs,
-            legalHistoryPDFDocs);
+        legalSuccessHistory(
+            event.docSubTypes, emit, legalHistoryDocs, legalHistoryPDFDocs);
       } else {
         legalFailHistory(event.docSubTypes, emit);
       }
@@ -657,8 +658,11 @@ class AccountDetailsBloc
     return super.close();
   }
 
-  void legalSuccessHistory(DocSubTypes type, Emitter<AccountDetailsDataState> emit,
-      List<Uint8List> legalHistoryDocs, List<Uint8List> legalHistoryPDFDocs) {
+  void legalSuccessHistory(
+      DocSubTypes type,
+      Emitter<AccountDetailsDataState> emit,
+      List<Uint8List> legalHistoryDocs,
+      List<Uint8List> legalHistoryPDFDocs) {
     switch (type) {
       case DocSubTypes.recallNotice:
         emitLegalSuccessHistory(
@@ -689,7 +693,8 @@ class AccountDetailsBloc
         docSubType: appBarTitle));
   }
 
-  void legalFailHistory(DocSubTypes type, Emitter<AccountDetailsDataState> emit) {
+  void legalFailHistory(
+      DocSubTypes type, Emitter<AccountDetailsDataState> emit) {
     switch (type) {
       case DocSubTypes.recallNotice:
         emitLegalFailHistory(emit, kLoanRecallLabel);

@@ -56,7 +56,7 @@ class AllocatedAccountsPage extends StatelessWidget {
         child: AllocatedAccountsView(
             allocatedAccountsActions: allocatedAccountsActions,
             hpaNumbers: hpaNumbers,
-            selectedFilter : selectedFilter,
+            selectedFilter: selectedFilter,
             isNavigatedFromHome: isNavigatedFromHome),
       ),
     );
@@ -84,9 +84,8 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
   @override
   void initState() {
     super.initState();
-    context
-        .read<AllocatedAccountsBloc>()
-        .add(GetAllocatedAccountsEvent(hpaNumbers: widget.hpaNumbers,selectedFilter: widget.selectedFilter));
+    context.read<AllocatedAccountsBloc>().add(GetAllocatedAccountsEvent(
+        hpaNumbers: widget.hpaNumbers, selectedFilter: widget.selectedFilter));
     _scrollController.addListener(_loadMoreData);
   }
 
@@ -255,6 +254,13 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                           context.read<AllocatedAccountsBloc>().add(
                               OnSearchIconTapEvent(searchText: searchText));
                         },
+                        onChanged: (searchText) {
+                          if((searchText??"").length>=3){
+                            context.read<AllocatedAccountsBloc>().add(
+                                OnSearchIconTapEvent(searchText: searchText));
+                          }
+
+                        },
                       )
                     : AccountCountWidget(
                         casesCount: state.totalAllocatedAccounts),
@@ -402,6 +408,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                                   ? IgnorePointer()
                                   : Expanded(
                                       child: NoDataFoundWidget(
+                                        isHpaSearched: true,
                                         searchText: state.searchText,
                                       ),
                                     ),

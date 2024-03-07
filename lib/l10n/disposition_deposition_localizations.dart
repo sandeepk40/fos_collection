@@ -1068,6 +1068,12 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'Based on cluster cash limit, max. of Rs.{allowedAmount} cash payment is only allowed currently.'**
   String consumedLimitCollectPaymentCashErrorText(String allowedAmount);
+
+  /// No description provided for @noSearchRecordFoundText.
+  ///
+  /// In en, this message translates to:
+  /// **'No Results Found for'**
+  String get noSearchRecordFoundText;
 }
 
 class _DispositionAndDepositionLocalizationsDelegate extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {

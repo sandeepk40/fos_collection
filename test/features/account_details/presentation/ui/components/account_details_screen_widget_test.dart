@@ -9,6 +9,7 @@ import "package:fos_collection/features/accounts/account_details/data/model/acco
 import "package:fos_collection/features/accounts/account_details/data/repository_imp/account_details_repository_impl.dart";
 import "package:fos_collection/features/accounts/account_details/data/repository_imp/payment_history_repository_impl.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/legal_history_repository.dart";
+import "package:fos_collection/features/accounts/account_details/domain/repositories/record_payment_print_repository.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/address_list_bottom_sheet.dart";
 import "package:fos_collection/features/common/latlong/domain/repositories/lat_long_repository.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/resend_receipt_repository.dart";
@@ -58,6 +59,9 @@ class MockLegalHistoryRepository extends Mock
 class MockUserLocationDbDataSourceImpl extends Mock
     implements UserLocationDbDataSourceImpl {}
 
+class MockRecordPaymentPrintRepository extends Mock
+    implements RecordPaymentPrintRepository {}
+
 void main() async {
   late AccountDetailsRepositoryImpl accountDetailsRepositoryImpl;
   late PaymentHistoryRepositoryImpl paymentHistoryRepositoryImpl;
@@ -72,6 +76,7 @@ void main() async {
   late MockResendReceiptRepository mockResendReceiptRepository;
   late UserAccountDatabaseConnector userInfoDataDBSource;
   late MockUserLocationDbDataSourceImpl mockUserLocationDbDataSourceImpl;
+  late MockRecordPaymentPrintRepository mockRecordPaymentPrintRepository;
 
   final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
       onlineCallRepo: OnlineCallRepositoryImpl(
@@ -98,11 +103,12 @@ void main() async {
     mockLatLongRepository = MockLatLongRepository();
     mockLegalHistoryRepository = MockLegalHistoryRepository();
     mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
+    mockRecordPaymentPrintRepository = MockRecordPaymentPrintRepository();
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     userInfoDataDBSource = MockUserInfoDataDBSourceImpl();
     accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
-      accountListingDbDataSource: allocatedAccountsDbDataSource,
+        accountListingDbDataSource: allocatedAccountsDbDataSource,
         networkInfo: MockNetworkConnectivityInfo(),
         accountDetailsApi: mockAccountDetailsApi);
     paymentHistoryRepositoryImpl = PaymentHistoryRepositoryImpl(
@@ -115,7 +121,7 @@ void main() async {
   testWidgets("Account Details Screen - Something went wrong",
       (WidgetTester tester) async {
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
-      accountListingDbDataSource: allocatedAccountsDbDataSource,
+        accountListingDbDataSource: allocatedAccountsDbDataSource,
         networkInfo: MockNetworkConnectivityInfo(),
         accountDetailsApi: mockAccountDetailsFailureApi);
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
@@ -126,6 +132,7 @@ void main() async {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         paymentHistoryRepo: paymentHistoryRepositoryImpl,
         allocatedAccountsRepository: mockAllocatedAccountsRepository,
+        recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
         latLongRepo: mockLatLongRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -169,6 +176,7 @@ void main() async {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         paymentHistoryRepo: paymentHistoryRepositoryImpl,
         latLongRepo: mockLatLongRepository,
+        recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
         allocatedAccountsRepository: mockAllocatedAccountsRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -211,6 +219,7 @@ void main() async {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         paymentHistoryRepo: paymentHistoryRepositoryImpl,
         latLongRepo: mockLatLongRepository,
+        recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
         allocatedAccountsRepository: mockAllocatedAccountsRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -252,6 +261,7 @@ void main() async {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         paymentHistoryRepo: paymentHistoryRepositoryImpl,
         latLongRepo: mockLatLongRepository,
+        recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
         allocatedAccountsRepository: mockAllocatedAccountsRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -296,6 +306,7 @@ void main() async {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         paymentHistoryRepo: paymentHistoryRepositoryImpl,
         latLongRepo: mockLatLongRepository,
+        recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
         allocatedAccountsRepository: mockAllocatedAccountsRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(

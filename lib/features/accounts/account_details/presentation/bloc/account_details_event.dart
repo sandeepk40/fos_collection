@@ -76,6 +76,22 @@ class GetLatLongEvent extends AccountDetailsEvent {
   const GetLatLongEvent({required this.address});
 }
 
+class PrintReceiptEvent extends AccountDetailsEvent {
+  final String hpa;
+  final String receiptNo;
+  final String amount;
+  final String mode;
+  final String mobileNumber;
+
+  const PrintReceiptEvent({
+    required this.amount,
+    required this.hpa,
+    required this.receiptNo,
+    required this.mode,
+    required this.mobileNumber,
+  });
+}
+
 class GetLegalHistoryEvent extends AccountDetailsEvent {
   final DocSubTypes docSubTypes;
   const GetLegalHistoryEvent({required this.docSubTypes});

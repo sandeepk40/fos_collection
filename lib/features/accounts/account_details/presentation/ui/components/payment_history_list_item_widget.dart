@@ -131,19 +131,26 @@ class _PaymentHistoryListItemWidgetState
                       Theme.of(context).platform == TargetPlatform.android),
                   child: Expanded(
                     child: InkWell(
-                      onTap: () {
-                        if (isEnablePrintReceipt) {
-                          askPermission(context);
-                        }
-                      },
+                      onTap: widget.itemEntity.isReceiptPrintable == false
+                          ? () {
+                              if (isEnablePrintReceipt == false) {
+                                askPermission(context);
+                              }
+                              onPrintReceipt(context);
+                            }
+                          : null,
                       child: Text(
                         context.allocatedAccountLocalization.printReceiptText,
-                        style:
-                            Theme.of(context).textTheme.labelMedium?.copyWith(
-                                  color: context.getColor(isEnablePrintReceipt
-                                      ? AppColor.secondary_blue
-                                      : AppColor.primary_light_grey1),
-                                ),
+                        style: Theme.of(context)
+                            .textTheme
+                            .labelMedium
+                            ?.copyWith(
+                              color: context.getColor(((isEnablePrintReceipt) &&
+                                      (widget.itemEntity.isReceiptPrintable ==
+                                          false))
+                                  ? AppColor.secondary_blue
+                                  : AppColor.primary_light_grey1),
+                            ),
                       ),
                     ),
                   ),
@@ -183,6 +190,15 @@ class _PaymentHistoryListItemWidgetState
     );
   }
 
+  void onPrintReceipt(BuildContext context) {
+    context.read<AccountDetailsBloc>().add(PrintReceiptEvent(
+        amount: widget.itemEntity.amount.toString(),
+        mobileNumber: widget.paymentHistoryEntity.contactNo ?? "",
+        mode: widget.itemEntity.paymentMode ?? "",
+        receiptNo: widget.itemEntity.receiptNo ?? "",
+        hpa: widget.paymentHistoryEntity.hpaNo ?? ""));
+  }
+
   void onResendReceipt(BuildContext context) {
     context
         .read<AccountDetailsBloc>()
@@ -193,11 +209,12 @@ class _PaymentHistoryListItemWidgetState
     if (itemEntity.paymentDate == null) {
       return false;
     } else {
-      DateTime thirtyDaysFromNow = DateTime.now().subtract(Duration(days: kNextOneMonth));
+      DateTime thirtyDaysFromNow =
+          DateTime.now().subtract(Duration(days: kNextOneMonth));
       bool isReceiptDateLesserThan30Days =
           DateTime.parse(itemEntity.paymentDate!).isAfter(thirtyDaysFromNow);
-      bool isPaymentModePrintEligible = kShowPrintReceiptModes
-          .any((mode) => mode.toLowerCase() == itemEntity.paymentMode?.toLowerCase());
+      bool isPaymentModePrintEligible = kShowPrintReceiptModes.any((mode) =>
+          mode.toLowerCase() == itemEntity.paymentMode?.toLowerCase());
       return isReceiptDateLesserThan30Days && isPaymentModePrintEligible;
     }
   }

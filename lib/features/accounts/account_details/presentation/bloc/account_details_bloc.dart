@@ -89,6 +89,7 @@ class AccountDetailsBloc
   late LegalHistoryRepository legalHistoryRepository;
   late GetStatCardRepository getStatCardRepository;
   late RecordPaymentPrintRepository? recordPaymentPrintRepository;
+  late GetStatCardRepository getStatCardRepository;
   late UserLocationDbDataSourceImpl userLocationDbDataSourceImpl;
 
   AccountDetailsBloc({
@@ -463,6 +464,26 @@ class AccountDetailsBloc
     } else if (result is Fail) {
       emit(state.copyWith(
           status: AccountDetailStatus.latLongFailure,
+          errorMessage: result.errorMessage));
+    }
+  }
+
+  FutureOr<void> _getStatCard(GetStatCardClickEvent event,
+      Emitter<AccountDetailsDataState> emit) async {
+    emit(state.copyWith(status: AccountDetailStatus.getStatCardLoading));
+    final Result<dynamic> result = await getStatCardRepository.getStatCardPDF(
+        getStatCardRequestModel:
+            GetStatCardRequestModel(hpaNumber: event.hpaNumber));
+    if (result is Success<GetStatCardEntity>) {
+      emit(state.copyWith(
+        status: AccountDetailStatus.getStatCardSuccess,
+        docType: FileType.pdf,
+        statCardData: result.data.convertStatCardToBase64(),
+        fileName: "Stat Card - ${event.hpaNumber}",
+      ));
+    } else if (result is Fail) {
+      emit(state.copyWith(
+          status: AccountDetailStatus.getStatCardFailure,
           errorMessage: result.errorMessage));
     }
   }

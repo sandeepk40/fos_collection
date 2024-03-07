@@ -30,16 +30,3 @@ class GetStatCardResponseModel {
 
   Map<String, dynamic> toJson() => _$GetStatCardResponseModelToJson(this);
 }
-
-// @JsonSerializable()
-// class StatCardData {
-//   @JsonKey(name: "data")
-//   List<int>? statCardData;
-
-//   StatCardData({this.statCardData});
-
-//   factory StatCardData.fromJson(Map<String, dynamic> json) =>
-//       _$StatCardDataFromJson(json);
-
-//   Map<String, dynamic> toJson() => _$StatCardDataToJson(this);
-// }

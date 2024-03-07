@@ -177,60 +177,80 @@ class _CalendarAccountsListWidgetState extends State<CalendarAccountsListWidget>
                           CalendarFormat.month) ...[
                         Expanded(
                           key: MyCalendarWidgetKeys.calendarWeekViewListing,
-                          child: SingleChildScrollView(
-                            child: Wrap(
-                              children: [
-                                DayWiseSummaryHeaderWidget(
-                                  ptpCount: widget.state.ptpCount.toString(),
-                                  cycleDueCount:
-                                      widget.state.cycleDueCount.toString(),
-                                  followUpCount:
-                                      widget.state.followUpCount.toString(),
-                                  totalCount: widget.state.allCount.toString(),
+                          child: Column(
+                            children: [
+                              DayWiseSummaryHeaderWidget(
+                                ptpCount: widget.state.ptpCount.toString(),
+                                cycleDueCount:
+                                    widget.state.cycleDueCount.toString(),
+                                followUpCount:
+                                    widget.state.followUpCount.toString(),
+                                totalCount: widget.state.allCount.toString(),
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.all(
+                                  Constants.kSize20,
                                 ),
-                                Padding(
-                                    padding: EdgeInsets.only(
-                                      left: Constants.kSize20,
-                                      right: Constants.kSize20,
-                                      bottom: Constants.kSize10,
-                                    ),
-                                    child: Text(
-                                        context.collectionCommonLocalization
-                                            .dayWiseSummary,
-                                        style: AppFonts.georamaMedium14)),
-                                ListView.builder(
-                                  shrinkWrap: true,
-                                  controller: ScrollController(),
-                                  itemCount:
-                                      widget.state.activitiesCalendar?.length,
-                                  padding: EdgeInsets.only(
-                                      bottom: Constants.kSize24),
-                                  itemBuilder:
-                                      (BuildContext context, int index) {
-                                    return DayWiseSummaryCardWidget(
-                                      index: index,
-                                      onTapCard: (activitiesCalendarEntity,
-                                          index, activityType) {
-                                        widget.myCalendarScreenActions
-                                            ?.onChangeCalendarFormat(
-                                                dateSelected: DateTimeHelper
-                                                    .getSelectedCalendarDateFromString(
-                                                        activitiesCalendarEntity
-                                                            .date),
-                                                context: context,
-                                                isToggle: true,
-                                                toggleCalendarformat:
-                                                    CalendarFormat.week,
-                                                calendarActivityType:
-                                                    activityType);
-                                      },
-                                      activitiesCalendarEntity: widget
-                                          .state.activitiesCalendar![index],
-                                    );
-                                  },
+                                child: Divider(
+                                  color: context
+                                      .getColor(AppColor.primary_light_grey1),
+                                  thickness: Constants.kSize0_5,
+                                  height: Constants.kSize0_5,
                                 ),
-                              ],
-                            ),
+                              ),
+                              Expanded(
+                                child: SingleChildScrollView(
+                                  child: Wrap(
+                                    children: [
+                                      Padding(
+                                          padding: EdgeInsets.only(
+                                            left: Constants.kSize20,
+                                            right: Constants.kSize20,
+                                            bottom: Constants.kSize10,
+                                          ),
+                                          child: Text(
+                                              context
+                                                  .collectionCommonLocalization
+                                                  .dayWiseSummary,
+                                              style: AppFonts.georamaMedium14)),
+                                      ListView.builder(
+                                        shrinkWrap: true,
+                                        physics: NeverScrollableScrollPhysics(),
+                                        itemCount: widget
+                                            .state.activitiesCalendar?.length,
+                                        padding: EdgeInsets.only(
+                                            bottom: Constants.kSize24),
+                                        itemBuilder:
+                                            (BuildContext context, int index) {
+                                          return DayWiseSummaryCardWidget(
+                                            index: index,
+                                            onTapCard:
+                                                (activitiesCalendarEntity,
+                                                    index, activityType) {
+                                              widget.myCalendarScreenActions
+                                                  ?.onChangeCalendarFormat(
+                                                      dateSelected: DateTimeHelper
+                                                          .getSelectedCalendarDateFromString(
+                                                              activitiesCalendarEntity
+                                                                  .date),
+                                                      context: context,
+                                                      isToggle: true,
+                                                      toggleCalendarformat:
+                                                          CalendarFormat.week,
+                                                      calendarActivityType:
+                                                          activityType);
+                                            },
+                                            activitiesCalendarEntity: widget
+                                                .state
+                                                .activitiesCalendar![index],
+                                          );
+                                        },
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         )
                       ],
@@ -307,7 +327,9 @@ class _CalendarAccountsListWidgetState extends State<CalendarAccountsListWidget>
                       ],
                     ],
                     if (widget.state.myCalendarScreenStatus ==
-                        MyCalendarScreenStatus.changedCalendarMonth) ...[
+                            MyCalendarScreenStatus.changedCalendarMonth ||
+                        widget.state.myCalendarScreenStatus ==
+                            MyCalendarScreenStatus.updateHeatIntensity) ...[
                       Expanded(
                         child: Container(),
                       )

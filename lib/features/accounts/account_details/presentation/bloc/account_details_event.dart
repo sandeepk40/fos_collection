@@ -59,6 +59,13 @@ class ContactApplicationClickEvent extends AccountDetailsEvent {
       {required this.contactActionItemType, required this.contactList});
 }
 
+class GetStatCardClickEvent extends AccountDetailsEvent {
+  final String hpaNumber;
+  GetStatCardClickEvent({
+    required this.hpaNumber,
+  });
+}
+
 class ResendReceiptEvent extends AccountDetailsEvent {
   final PaymentHistoryItemEntity paymentHistoryItemEntity;
   const ResendReceiptEvent({required this.paymentHistoryItemEntity});
@@ -74,6 +81,22 @@ class LaunchContactApplicationClickEvent extends AccountDetailsEvent {
 class GetLatLongEvent extends AccountDetailsEvent {
   final String address;
   const GetLatLongEvent({required this.address});
+}
+
+class PrintReceiptEvent extends AccountDetailsEvent {
+  final String hpa;
+  final String receiptNo;
+  final String amount;
+  final String mode;
+  final String mobileNumber;
+
+  const PrintReceiptEvent({
+    required this.amount,
+    required this.hpa,
+    required this.receiptNo,
+    required this.mode,
+    required this.mobileNumber,
+  });
 }
 
 class GetLegalHistoryEvent extends AccountDetailsEvent {

@@ -167,5 +167,15 @@
   "addContactNumber": "Add Contact Number",
   "addAddress": "Add Address",
   "cashOnline": "Cash Online",
-  "cashOffline": "Cash Offline"
+  "cashOffline": "Cash Offline",
+  "consumedLimitErrorText": "Cluster level cash limit exceeded for this customer. Please collect payment using Cheque/DD or digital mode",
+  "consumedLimitCollectPaymentCashErrorText":"Based on cluster cash limit, max. of Rs.{allowedAmount} cash payment is only allowed currently.",
+    "@consumedLimitCollectPaymentCashErrorText": {
+        "placeholders": {
+          "allowedAmount": {
+           "type":"String"
+          }
+        }
+      },
+  "noSearchRecordFoundText":"No Results Found for"
 }

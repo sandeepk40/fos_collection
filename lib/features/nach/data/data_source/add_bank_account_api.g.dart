@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'my_calendar_api.dart';
+part of 'add_bank_account_api.dart';
 
 // **************************************************************************
 // RetrofitGenerator
@@ -8,8 +8,8 @@ part of 'my_calendar_api.dart';
 
 // ignore_for_file: unnecessary_brace_in_string_interps,no_leading_underscores_for_local_identifiers
 
-class _MyCalendarApi implements MyCalendarApi {
-  _MyCalendarApi(
+class _AddBankAccountApi implements AddBankAccountApi {
+  _AddBankAccountApi(
     this._dio, {
     this.baseUrl,
   });
@@ -19,27 +19,22 @@ class _MyCalendarApi implements MyCalendarApi {
   String? baseUrl;
 
   @override
-  Future<ActivitiesCalendarRespModel> fetchCalendarActivities(
-    String? startDate,
-    String? endDate,
-  ) async {
+  Future<AddBankAccountResponseModel> addBankAccount(
+      {required Map<String, dynamic> requestValues}) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{
-      r'startDate': startDate,
-      r'endDate': endDate,
-    };
-    queryParameters.removeWhere((k, v) => v == null);
+    final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
-    final Map<String, dynamic>? _data = null;
+    final _data = <String, dynamic>{};
+    _data.addAll(requestValues);
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<ActivitiesCalendarRespModel>(Options(
-      method: 'GET',
+        _setStreamType<AddBankAccountResponseModel>(Options(
+      method: 'POST',
       headers: _headers,
       extra: _extra,
     )
             .compose(
               _dio.options,
-              'user/weekwiseview',
+              'bankaccount/addaccount',
               queryParameters: queryParameters,
               data: _data,
             )
@@ -48,7 +43,7 @@ class _MyCalendarApi implements MyCalendarApi {
               _dio.options.baseUrl,
               baseUrl,
             ))));
-    final value = ActivitiesCalendarRespModel.fromJson(_result.data!);
+    final value = AddBankAccountResponseModel.fromJson(_result.data!);
     return value;
   }
 

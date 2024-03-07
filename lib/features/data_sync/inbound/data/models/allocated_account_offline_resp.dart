@@ -258,6 +258,12 @@ class AllocatedAccountOfflineModel {
   @JsonKey(name: "followupDate", defaultValue: "")
   final String? followupDate;
 
+  @JsonKey(name: "vehicleDetails")
+  final VehicleDetails? vehicleDetails;
+
+  @JsonKey(name: "loanDetails")
+  final LoanDetails? loanDetails;
+
   AllocatedAccountOfflineModel(
       {required this.firstName,
       this.middleName,
@@ -324,11 +330,12 @@ class AllocatedAccountOfflineModel {
       this.contactAddressList,
       this.paymentHistory,
       this.loanAccountBranchCode,
-        this.isCycleDue,
-        this.isPTP,
-        this.ptpDate,
-        this.followupDate,
-      });
+      this.isCycleDue,
+      this.isPTP,
+      this.ptpDate,
+      this.followupDate,
+      this.vehicleDetails,
+      this.loanDetails});
 
   factory AllocatedAccountOfflineModel.fromJson(Map<String, dynamic> json) =>
       _$AllocatedAccountOfflineModelFromJson(json);
@@ -435,4 +442,42 @@ class PaymentHistoryOfflineModel {
       _$PaymentHistoryOfflineModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$PaymentHistoryOfflineModelToJson(this);
+}
+
+@JsonSerializable()
+class VehicleDetails {
+  @JsonKey(name: "serialNumber", defaultValue: "")
+  late String? serialNumber;
+  @JsonKey(name: "vehicleMakeAndModel", defaultValue: "")
+  late String? vehicleMakeAndModel;
+  @JsonKey(name: "vehicleColour", defaultValue: "")
+  late String? vehicleColour;
+
+  VehicleDetails({
+    this.serialNumber,
+    this.vehicleMakeAndModel,
+  });
+
+  factory VehicleDetails.fromJson(Map<String, dynamic> json) =>
+      _$VehicleDetailsFromJson(json);
+
+  Map<String, dynamic> toJson() => _$VehicleDetailsToJson(this);
+}
+
+@JsonSerializable()
+class LoanDetails {
+  @JsonKey(name: "loanAccountNumber", defaultValue: "")
+  late String? loanAccountNumber;
+  @JsonKey(name: "nextInstallmentAmout", defaultValue: 0)
+  late int? nextInstallmentAmout;
+
+  LoanDetails({
+    this.loanAccountNumber,
+    this.nextInstallmentAmout,
+  });
+
+  factory LoanDetails.fromJson(Map<String, dynamic> json) =>
+      _$LoanDetailsFromJson(json);
+
+  Map<String, dynamic> toJson() => _$LoanDetailsToJson(this);
 }

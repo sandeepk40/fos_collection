@@ -7,6 +7,8 @@ class CollectPaymentDataState {
   bool? showLoader;
   bool? showDynamicQrCode;
   bool? succesAlert;
+  bool? showClusterLimitError;
+  String? allowedAmount;
   bool? showInfoView;
   String? showMessage;
   String? receiptNumber;
@@ -20,6 +22,8 @@ class CollectPaymentDataState {
       bool? showLoader,
       String? showMessage,
       bool? succesAlert,
+      bool? showClusterLimitError,
+      String? allowedAmount,
       bool? showInfoView,
       bool? showDynamicQrCode,
       List<CollectionPaymentFieldError>? listCollectionPaymentFieldError,
@@ -33,6 +37,8 @@ class CollectPaymentDataState {
         isSubmitEnable: isSubmitEnable ?? this.isSubmitEnable,
         showLoader: showLoader ?? false,
         succesAlert: succesAlert ?? null,
+        showClusterLimitError: showClusterLimitError ?? null,
+        allowedAmount: allowedAmount ?? null,
         showInfoView: showInfoView ?? false,
         showDynamicQrCode: showDynamicQrCode ?? false,
         showMessage: showMessage ?? "",
@@ -47,6 +53,8 @@ class CollectPaymentDataState {
       this.listCollectionPaymentFieldError,
       this.showLoader = false,
       this.succesAlert,
+      this.showClusterLimitError,
+      this.allowedAmount,
       this.showDynamicQrCode = false,
       this.showMessage = "",
       this.showInfoView = false,
@@ -63,6 +71,8 @@ class CollectPaymentDataState {
         showInfoView,
         showDynamicQrCode,
         succesAlert,
+        showClusterLimitError,
+        allowedAmount,
         showLoader,
         showMessage,
         restriction,

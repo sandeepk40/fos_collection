@@ -121,7 +121,7 @@ class DayWiseSummaryCardWidget extends StatelessWidget {
                     child: InkWell(
                       onTap: () {
                         onTapCard?.call(activitiesCalendarEntity, index,
-                            CalendarActivityType.followUp);
+                            CalendarActivityType.ptp);
                       },
                       child: DayCircularItem(
                           label: context.collectionCommonLocalization.ptp,

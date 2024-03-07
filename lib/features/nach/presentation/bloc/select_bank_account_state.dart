@@ -29,6 +29,7 @@ class SelectBankAccountState extends Equatable {
   final bool showLoader;
   final Map<String, String>? borrowerCoBorrowersMap;
   final String hpaNumber;
+  final bool isIndividual;
 
   const SelectBankAccountState(
       {this.status = SelectBankAccountStatus.none,
@@ -45,6 +46,7 @@ class SelectBankAccountState extends Equatable {
       this.showLoader = false,
       this.borrowerCoBorrowersMap,
       this.hpaNumber = "",
+      this.isIndividual = false,
       this.selectBankAccountListEntity});
 
   SelectBankAccountState copyWith({
@@ -62,6 +64,7 @@ class SelectBankAccountState extends Equatable {
     String? bankName,
     Map<String, String>? borrowerCoBorrowersMap,
     String? hpaNumber,
+    bool? isIndividual,
     SelectBankAccountListEntity? selectBankAccountListEntity,
   }) {
     return SelectBankAccountState(
@@ -78,11 +81,12 @@ class SelectBankAccountState extends Equatable {
         bankName: bankName ?? this.bankName,
         hpaNumber: hpaNumber ?? this.hpaNumber,
         borrowerCoBorrowersMap:
-        borrowerCoBorrowersMap ?? this.borrowerCoBorrowersMap,
+            borrowerCoBorrowersMap ?? this.borrowerCoBorrowersMap,
         status: status ?? this.status,
         selectedAccount: selectedAccount ?? this.selectedAccount,
         accountName: accountName ?? this.accountName,
         customerType: customerType ?? this.customerType,
+        isIndividual: isIndividual ?? this.isIndividual,
         selectBankAccountListEntity:
             selectBankAccountListEntity ?? this.selectBankAccountListEntity);
   }
@@ -105,5 +109,6 @@ class SelectBankAccountState extends Equatable {
         accountName,
         customerType,
         selectBankAccountListEntity,
+        isIndividual,
       ];
 }

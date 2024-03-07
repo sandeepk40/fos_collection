@@ -36,7 +36,9 @@ VerifyAccountStatusDataModel _$VerifyAccountStatusDataModelFromJson(
       statusAsPerSource: json['statusAsPerSource'] as String? ?? '',
       accountNumber: json['accountNumber'] as String? ?? '',
       accountName: json['accountName'] as String? ?? '',
-    );
+    )
+      ..score = (json['score'] as num?)?.toDouble() ?? 0.0
+      ..result = json['result'] as bool? ?? false;
 
 Map<String, dynamic> _$VerifyAccountStatusDataModelToJson(
         VerifyAccountStatusDataModel instance) =>
@@ -44,4 +46,6 @@ Map<String, dynamic> _$VerifyAccountStatusDataModelToJson(
       'statusAsPerSource': instance.statusAsPerSource,
       'accountNumber': instance.accountNumber,
       'accountName': instance.accountName,
+      'score': instance.score,
+      'result': instance.result,
     };

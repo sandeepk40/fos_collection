@@ -1,24 +1,17 @@
+import "../../domain/entities/verify_account_status_request_entity.dart";
 import "../../nach_constants.dart";
 
 class VerifyAccountStatusRequestModel {
-  VerifyAccountStatusRequestModel({
-    this.ifscCode,
-    this.accountNumber,
-    this.accountHolderName,
-    this.accountType,
-  });
+  VerifyAccountStatusRequestModel();
 
-  String? accountNumber;
-  String? ifscCode;
-  String? accountHolderName;
-  String? accountType;
-
-  Map<String, dynamic> toJson() {
+  static Map<String, dynamic> toJson(
+      VerifyAccountStatusRequestEntity requestEntity) {
     Map<String, dynamic> requestData = {};
-    requestData[NACHConstants.kIfscKey] = ifscCode;
-    requestData[NACHConstants.kAccountNumberKey] = accountNumber;
-    requestData[NACHConstants.kAccountHolderNameKey] = accountHolderName;
-    requestData[NACHConstants.kAccountTypeKey] = accountType;
+    requestData[NACHConstants.kIfscKey] = requestEntity.ifscCode;
+    requestData[NACHConstants.kAccountNumberKey] = requestEntity.accountNumber;
+    requestData[NACHConstants.kAccountHolderNameKey] =
+        requestEntity.accountHolderName;
+    requestData[NACHConstants.kTypeKey] = requestEntity.type;
     return requestData;
   }
 }

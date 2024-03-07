@@ -51,8 +51,10 @@ class PennyDropDialogWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    declarationCheckBoxNotifier =
-        ValueNotifier<bool>(declarationText == null ? true : false);
+    declarationCheckBoxNotifier = ValueNotifier<bool>(
+        declarationText == null && (declarationText?.isEmpty ?? false)
+            ? true
+            : false);
     return ValueListenableBuilder<bool>(
         valueListenable: declarationCheckBoxNotifier!,
         builder: (context, value, child) {
@@ -113,7 +115,8 @@ class PennyDropDialogWidget extends StatelessWidget {
                                           color: context.getColor(
                                               AppColor.primary_black))),
                         ),
-                        beneficiaryName != null
+                        beneficiaryName != null &&
+                                (beneficiaryName?.isNotEmpty ?? false)
                             ? Padding(
                                 padding: const EdgeInsets.only(
                                   left: Constants.kPadding20,
@@ -157,7 +160,8 @@ class PennyDropDialogWidget extends StatelessWidget {
                                   ],
                                 ))
                             : SizedBox.shrink(),
-                        accountStatus != null
+                        accountStatus != null &&
+                                (accountStatus?.isNotEmpty ?? false)
                             ? Padding(
                                 padding: const EdgeInsets.only(
                                   left: Constants.kPadding20,
@@ -197,7 +201,8 @@ class PennyDropDialogWidget extends StatelessWidget {
                                   ],
                                 ))
                             : SizedBox.shrink(),
-                        additionalText != null
+                        additionalText != null &&
+                                (additionalText?.isNotEmpty ?? false)
                             ? Padding(
                                 padding: const EdgeInsets.only(
                                   left: Constants.kPadding20,
@@ -218,7 +223,8 @@ class PennyDropDialogWidget extends StatelessWidget {
                                                       AppColor.primary_black))),
                                 ))
                             : SizedBox.shrink(),
-                        declarationText != null
+                        declarationText != null &&
+                                (declarationText?.isNotEmpty ?? false)
                             ? Padding(
                                 padding: const EdgeInsets.only(
                                   left: Constants.kPadding20,
@@ -256,7 +262,9 @@ class PennyDropDialogWidget extends StatelessWidget {
                                 ))
                             : SizedBox.shrink(),
                         if (primaryButtonTitle != null &&
-                            secondaryButtonTitle != null)
+                            (primaryButtonTitle?.isNotEmpty ?? false) &&
+                            secondaryButtonTitle != null &&
+                            (secondaryButtonTitle?.isNotEmpty ?? false))
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
@@ -297,6 +305,7 @@ class PennyDropDialogWidget extends StatelessWidget {
                             ],
                           )
                         else if (secondaryButtonTitle != null &&
+                            (secondaryButtonTitle?.isNotEmpty ?? false) &&
                             primaryButtonTitle == null)
                           Container(
                             constraints:

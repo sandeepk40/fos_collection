@@ -238,7 +238,7 @@ abstract class DispositionAndDepositionLocalizations {
   /// No description provided for @placeOfDepositText.
   ///
   /// In en, this message translates to:
-  /// **'Place of Deposit'**
+  /// **'Place of deposit'**
   String get placeOfDepositText;
 
   /// No description provided for @bankAccountText.
@@ -292,13 +292,13 @@ abstract class DispositionAndDepositionLocalizations {
   /// No description provided for @receiptNumberText.
   ///
   /// In en, this message translates to:
-  /// **'Receipt no.'**
+  /// **'Receipt Number'**
   String get receiptNumberText;
 
   /// No description provided for @receiptAmountText.
   ///
   /// In en, this message translates to:
-  /// **'Receipt amount'**
+  /// **'Receipt Amount'**
   String get receiptAmountText;
 
   /// No description provided for @collectPaymentText.
@@ -310,13 +310,13 @@ abstract class DispositionAndDepositionLocalizations {
   /// No description provided for @customerNameText.
   ///
   /// In en, this message translates to:
-  /// **'Customer name'**
+  /// **'Customer Name'**
   String get customerNameText;
 
   /// No description provided for @receiptDateText.
   ///
   /// In en, this message translates to:
-  /// **'Receipt date'**
+  /// **'Receipt Date'**
   String get receiptDateText;
 
   /// No description provided for @bankText.

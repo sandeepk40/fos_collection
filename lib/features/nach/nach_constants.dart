@@ -21,4 +21,5 @@ class NACHConstants {
   static const String kInvalidIfscCode = "Invalid IFSC code";
   static const int kAccountNumberMaxLength = 16;
   static const int kIfscCodeMaxLength = 11;
+  static const String kDefaultText = " (Default)";
 }

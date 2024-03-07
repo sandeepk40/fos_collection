@@ -1,7 +1,5 @@
 enum NameMatchingType {
-  nameMatch,
-  namePartiallyMatch,
-  nameMissMatch,
-  inactive,
-  technicalError
+  above80,
+  between60To80,
+  below60,
 }

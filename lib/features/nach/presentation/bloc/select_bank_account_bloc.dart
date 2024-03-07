@@ -9,7 +9,6 @@ import "package:network/utils/connectivity_info.dart";
 import "package:path_provider/path_provider.dart";
 import "../../../nach/presentation/bloc/select_bank_account_event.dart";
 import "../../../nach/presentation/bloc/select_bank_account_state.dart";
-import "../../data/model/add_bank_account_request_model.dart";
 import "../../data/model/verify_account_status_request_model.dart";
 import "../../data/repository_impl/add_bank_account_repository_impl.dart";
 import "../../data/repository_impl/bank_accounts_repository_impl.dart";
@@ -22,6 +21,7 @@ import "../../domain/repository/add_bank_account_repository.dart";
 import "../../domain/repository/bank_accounts_repository.dart";
 import "../../domain/repository/participating_bank_list_repository.dart";
 import "../../nach_constants.dart";
+import "package:collection/collection.dart";
 
 class SelectBankAccountBloc
     extends Bloc<SelectBankAccountEvent, SelectBankAccountState> {
@@ -112,6 +112,9 @@ class SelectBankAccountBloc
     final Result<SelectBankAccountListEntity> result =
         await bankAccountsRepository.fetchBankAccountsData(event.hpaNumber);
     if (result is Success<SelectBankAccountListEntity>) {
+      var list = result.data.accountList.firstWhereOrNull(
+          (element) => element.accountStatus != NACHConstants.kInActive);
+      list?.customerType = "${list.customerType}${NACHConstants.kDefaultText}";
       emit(state.copyWith(
           hpaNumber: event.hpaNumber,
           borrowerCoBorrowersMap: event.borrowerCoBorrowersMap,

@@ -52,11 +52,12 @@ class DispositionHistoryDetailsFieldWidget extends StatelessWidget {
                               collectionGlobalNavigatorKey.currentState
                                   ?.push(MaterialPageRoute(builder: (context) {
                                 return AttachmentViewerScreen(
-                                    fileType: imageName.contains("pdf")
-                                        ? FileType.pdf
-                                        : FileType.image,
-                                    base64Data: imagePath,
-                                    fileName: imageName);
+                                  fileType: imageName.contains("pdf")
+                                      ? FileType.pdf
+                                      : FileType.image,
+                                  base64Data: imagePath,
+                                  fileName: imageName,
+                                );
                               }));
                             },
                             imageName: attachments![index].name,

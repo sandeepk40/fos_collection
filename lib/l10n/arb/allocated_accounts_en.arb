@@ -237,5 +237,13 @@
   "accountType": "Account type",
   "cancel": "Cancel",
   "save": "Save",
-  "registerNach": "Register NACH (Inactive)"
+  "registerNach": "Register NACH (Inactive)",
+  "beneficiaryName": "Beneficiary Name: ",
+  "accountStatus": "Account Status: ",
+  "changeAccount": "Change account",
+  "pennyDropCheckBoxText": "I hereby declare that I have verified the above mentioned Bank account details belong to the applicant",
+  "pennyDropSuccess": "Penny drop successful!",
+  "active": "Active",
+  "provideOtherBank": "Provide other bank details."
+
 }

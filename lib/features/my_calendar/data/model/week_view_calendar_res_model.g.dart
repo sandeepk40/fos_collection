@@ -1,18 +1,18 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'activities_calendar_res_model.dart';
+part of 'week_view_calendar_res_model.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator
 // **************************************************************************
 
-ActivitiesCalendarRespModel _$ActivitiesCalendarRespModelFromJson(
+WeekViewCalendarRespModel _$WeekViewCalendarRespModelFromJson(
         Map<String, dynamic> json) =>
-    ActivitiesCalendarRespModel(
+    WeekViewCalendarRespModel(
       status: json['status'] as String? ?? '',
       data: (json['data'] as List<dynamic>?)
               ?.map((e) =>
-                  ActiivtyCalendarModel.fromJson(e as Map<String, dynamic>))
+                  WeekViewCalendarModel.fromJson(e as Map<String, dynamic>))
               .toList() ??
           [],
       errorCode: json['errorCode'] as String? ?? '',
@@ -22,8 +22,8 @@ ActivitiesCalendarRespModel _$ActivitiesCalendarRespModelFromJson(
               json['errorMessages'] as Map<String, dynamic>),
     );
 
-Map<String, dynamic> _$ActivitiesCalendarRespModelToJson(
-        ActivitiesCalendarRespModel instance) =>
+Map<String, dynamic> _$WeekViewCalendarRespModelToJson(
+        WeekViewCalendarRespModel instance) =>
     <String, dynamic>{
       'status': instance.status,
       'data': instance.data,
@@ -31,9 +31,9 @@ Map<String, dynamic> _$ActivitiesCalendarRespModelToJson(
       'errorMessages': instance.errorResponse,
     };
 
-ActiivtyCalendarModel _$ActiivtyCalendarModelFromJson(
+WeekViewCalendarModel _$WeekViewCalendarModelFromJson(
         Map<String, dynamic> json) =>
-    ActiivtyCalendarModel(
+    WeekViewCalendarModel(
       date: json['date'] as String? ?? '',
       ptpCount: json['ptpCount'] as int? ?? 0,
       followupCount: json['followupCount'] as int? ?? 0,
@@ -41,8 +41,8 @@ ActiivtyCalendarModel _$ActiivtyCalendarModelFromJson(
       total: json['total'] as int? ?? 0,
     );
 
-Map<String, dynamic> _$ActiivtyCalendarModelToJson(
-        ActiivtyCalendarModel instance) =>
+Map<String, dynamic> _$WeekViewCalendarModelToJson(
+        WeekViewCalendarModel instance) =>
     <String, dynamic>{
       'date': instance.date,
       'ptpCount': instance.ptpCount,

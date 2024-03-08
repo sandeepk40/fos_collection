@@ -147,7 +147,11 @@ class _CollectionBottomNavigationViewState
                     navigatorKey: depositionNavigatorKey,
                     childWidget: BlocProvider(
                       create: (context) => DepositionBloc()
-                        ..add(GetDepositionUnBatchedPaymentsEvent()),
+                        ..add(
+                          GetDepositionUnBatchedPaymentsEvent(
+                              depositionChipFilterType:
+                                  state.depositionChipFilterType),
+                        ),
                       child: UnBatchedDepositionScreen(),
                     ),
                   ),

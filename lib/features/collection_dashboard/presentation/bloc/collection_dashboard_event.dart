@@ -7,8 +7,10 @@ abstract class CollectionDashboardEvent extends Equatable {
 class TabChangeEvent extends CollectionDashboardEvent {
   final int? tabIndex;
   final bool? isOffline;
+  final DepositionChipFilterType? depositionChipFilterType;
 
-  TabChangeEvent({this.tabIndex, this.isOffline});
+  TabChangeEvent(
+      {this.tabIndex, this.isOffline, this.depositionChipFilterType});
 
   @override
   List<Object?> get props => [tabIndex, isOffline];
@@ -18,11 +20,11 @@ class StartAccountSyncEvent extends CollectionDashboardEvent {
   @override
   List<Object?> get props => [];
 }
+
 class UploadDebugEvent extends CollectionDashboardEvent {
   @override
   List<Object?> get props => [];
 }
-
 
 class FetchNotificationEvent extends CollectionDashboardEvent {
   const FetchNotificationEvent();

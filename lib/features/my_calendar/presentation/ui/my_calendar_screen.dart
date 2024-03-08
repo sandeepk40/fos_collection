@@ -37,8 +37,8 @@ class MyCalendarScreen extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider(
-            create: (context) => MyCalendarBloc()
-              ..add(AllocatedAccountsApiEvent(date: DateTime.now()))),
+            create: (context) =>
+                MyCalendarBloc()..add(IntialHeatIntensityApiEvent())),
         BlocProvider(create: (context) => CloudTelephonyBloc()),
       ],
       child: CalendarView(
@@ -188,6 +188,8 @@ class _CalendarViewState extends State<CalendarView> {
                       Padding(
                         padding: const EdgeInsets.all(Constants.kSize20),
                         child: CalendarWidget(
+                          highIntensityDates: state.highIntensityDates,
+                          lowIntensityDates: state.lowIntensityDates,
                           isOffline: !(state.isConnected ?? true),
                           onMonthChanged: (month) {
                             widget.calendarScreenActions

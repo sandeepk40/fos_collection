@@ -1,15 +1,15 @@
 import "package:json_annotation/json_annotation.dart";
 import "package:network/endpoints/common/error_response.dart";
 
-part "activities_calendar_res_model.g.dart";
+part "week_view_calendar_res_model.g.dart";
 
 @JsonSerializable()
-class ActivitiesCalendarRespModel {
+class WeekViewCalendarRespModel {
   @JsonKey(name: "status", defaultValue: "")
   late String status;
 
   @JsonKey(name: "data", defaultValue: [])
-  late List<ActiivtyCalendarModel>? data;
+  late List<WeekViewCalendarModel>? data;
 
   @JsonKey(name: "errorCode", defaultValue: "")
   late String? errorCode;
@@ -17,21 +17,21 @@ class ActivitiesCalendarRespModel {
   @JsonKey(name: "errorMessages")
   ErrorResponse? errorResponse;
 
-  ActivitiesCalendarRespModel({
+  WeekViewCalendarRespModel({
     required this.status,
     required this.data,
     this.errorCode = "",
     this.errorResponse,
   });
 
-  factory ActivitiesCalendarRespModel.fromJson(Map<String, dynamic> json) =>
-      _$ActivitiesCalendarRespModelFromJson(json);
+  factory WeekViewCalendarRespModel.fromJson(Map<String, dynamic> json) =>
+      _$WeekViewCalendarRespModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$ActivitiesCalendarRespModelToJson(this);
+  Map<String, dynamic> toJson() => _$WeekViewCalendarRespModelToJson(this);
 }
 
 @JsonSerializable()
-class ActiivtyCalendarModel {
+class WeekViewCalendarModel {
   @JsonKey(name: "date", defaultValue: "")
   final String? date;
 
@@ -47,7 +47,7 @@ class ActiivtyCalendarModel {
   @JsonKey(name: "total", defaultValue: 0)
   final int? total;
 
-  ActiivtyCalendarModel({
+  WeekViewCalendarModel({
     this.date,
     this.ptpCount,
     this.followupCount,
@@ -55,8 +55,8 @@ class ActiivtyCalendarModel {
     this.total,
   });
 
-  factory ActiivtyCalendarModel.fromJson(Map<String, dynamic> json) =>
-      _$ActiivtyCalendarModelFromJson(json);
+  factory WeekViewCalendarModel.fromJson(Map<String, dynamic> json) =>
+      _$WeekViewCalendarModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$ActiivtyCalendarModelToJson(this);
+  Map<String, dynamic> toJson() => _$WeekViewCalendarModelToJson(this);
 }

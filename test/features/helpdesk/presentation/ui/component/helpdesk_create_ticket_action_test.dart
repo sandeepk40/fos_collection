@@ -78,6 +78,11 @@ void main() {
     // Finder for the submit button
     final submitButtonFinder = find.byKey(Key('k_submit'));
     expect(submitButtonFinder, findsOneWidget);
+    await tester.dragUntilVisible(
+      submitButtonFinder, // what you want to find
+      find.byType(SingleChildScrollView), // widget you want to scroll
+      const Offset(0, 50), // delta to move
+    );
     // Tap the submit button
     await tester.tap(submitButtonFinder);
     await tester.pumpAndSettle();

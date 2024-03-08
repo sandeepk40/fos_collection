@@ -140,6 +140,13 @@ AllocatedAccountOfflineModel _$AllocatedAccountOfflineModelFromJson(
       isPTP: json['isPTP'] as bool? ?? false,
       ptpDate: json['ptpDate'] as String? ?? '',
       followupDate: json['followupDate'] as String? ?? '',
+      vehicleDetails: json['vehicleDetails'] == null
+          ? null
+          : VehicleDetails.fromJson(
+              json['vehicleDetails'] as Map<String, dynamic>),
+      loanDetails: json['loanDetails'] == null
+          ? null
+          : LoanDetails.fromJson(json['loanDetails'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$AllocatedAccountOfflineModelToJson(
@@ -214,6 +221,8 @@ Map<String, dynamic> _$AllocatedAccountOfflineModelToJson(
       'isCycleDue': instance.isCycleDue,
       'ptpDate': instance.ptpDate,
       'followupDate': instance.followupDate,
+      'vehicleDetails': instance.vehicleDetails,
+      'loanDetails': instance.loanDetails,
     };
 
 ContactNumberListModel _$ContactNumberListModelFromJson(
@@ -283,4 +292,28 @@ Map<String, dynamic> _$PaymentHistoryOfflineModelToJson(
       'date': instance.paymentDate,
       'mode': instance.paymentMode,
       'mobileNumber': instance.mobileNo,
+    };
+
+VehicleDetails _$VehicleDetailsFromJson(Map<String, dynamic> json) =>
+    VehicleDetails(
+      serialNumber: json['serialNumber'] as String? ?? '',
+      vehicleMakeAndModel: json['vehicleMakeAndModel'] as String? ?? '',
+    )..vehicleColour = json['vehicleColour'] as String? ?? '';
+
+Map<String, dynamic> _$VehicleDetailsToJson(VehicleDetails instance) =>
+    <String, dynamic>{
+      'serialNumber': instance.serialNumber,
+      'vehicleMakeAndModel': instance.vehicleMakeAndModel,
+      'vehicleColour': instance.vehicleColour,
+    };
+
+LoanDetails _$LoanDetailsFromJson(Map<String, dynamic> json) => LoanDetails(
+      loanAccountNumber: json['loanAccountNumber'] as String? ?? '',
+      nextInstallmentAmout: json['nextInstallmentAmout'] as int? ?? 0,
+    );
+
+Map<String, dynamic> _$LoanDetailsToJson(LoanDetails instance) =>
+    <String, dynamic>{
+      'loanAccountNumber': instance.loanAccountNumber,
+      'nextInstallmentAmout': instance.nextInstallmentAmout,
     };

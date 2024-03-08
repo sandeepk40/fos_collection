@@ -177,14 +177,9 @@ class _DropdownWidgetState<T> extends State<_DropdownWidget<T>> {
           ),
         ),
         widget.hasError
-            ? Padding(
-                padding: const EdgeInsets.only(
-                  left: Constants.kPadding20,
-                ),
-                child: _ErrorTextWidget(
-                  errorText: widget.errorText ?? "",
-                  errorIcon: widget.errorIcon,
-                ),
+            ? _ErrorTextWidget(
+                errorText: widget.errorText ?? "",
+                errorIcon: widget.errorIcon,
               )
             : IgnorePointer()
       ],

@@ -34,17 +34,18 @@ class CollectionDashboardDataState extends CollectionDashboardState {
       bool? isOffline,
       bool? isShowLoader,
       CollectionDashboardToastMessage? toastMessage,
-      CollectionDashboardAlert? alert}) {
+      CollectionDashboardAlert? alert,
+      DepositionChipFilterType? depositionChipFilterType}) {
     return CollectionDashboardDataState(
-      key: key ?? this.key,
-      tabIndex: tabIndex ?? this.tabIndex,
-      status: status ?? this.status,
-      errorMessage: errorMessage ?? this.errorMessage,
-      isOffline: isOffline ?? this.isOffline,
-      isShowLoader: isShowLoader,
-      alert: alert,
-      toastMessage: toastMessage,
-    );
+        key: key ?? this.key,
+        tabIndex: tabIndex ?? this.tabIndex,
+        status: status ?? this.status,
+        errorMessage: errorMessage ?? this.errorMessage,
+        isOffline: isOffline ?? this.isOffline,
+        isShowLoader: isShowLoader,
+        alert: alert,
+        toastMessage: toastMessage,
+        depositionChipFilterType: depositionChipFilterType);
   }
 
   final Key? key;
@@ -55,16 +56,18 @@ class CollectionDashboardDataState extends CollectionDashboardState {
   final bool? isShowLoader;
   final CollectionDashboardToastMessage? toastMessage;
   final CollectionDashboardAlert? alert;
+  final DepositionChipFilterType? depositionChipFilterType;
 
   const CollectionDashboardDataState(
       {this.key,
       required this.tabIndex,
       required this.status,
       this.errorMessage,
-      this.isOffline=false,
+      this.isOffline = false,
       this.isShowLoader,
       this.toastMessage,
-      this.alert});
+      this.alert,
+      this.depositionChipFilterType});
 
   @override
   List<Object?> get props => [
@@ -75,6 +78,7 @@ class CollectionDashboardDataState extends CollectionDashboardState {
         isOffline,
         isShowLoader,
         toastMessage,
-        alert
+        alert,
+        depositionChipFilterType
       ];
 }

@@ -20,6 +20,7 @@ import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mo
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_response_model.dart";
+import "package:fos_collection/features/disposition/record_ptp/domain/entities/consumed_limit_entity.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/entities/customer_traceable_entity.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_entity.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_enums.dart";
@@ -344,6 +345,13 @@ void main() {
           .thenAnswer((_) => Future.value(Success([])));
       when(() => mockConfigMasterDataRepository.fetchMasterConfigData())
           .thenAnswer((_) => Future.value(true));
+      when(() => mockRecordPtpMomRepository.getConsumedLimit(
+              clusterId: "",
+              receiptDate:
+                  date_time_helper.DateTimeHelper.changeDateFormatCalendarDate(
+                      DateTime.now()),
+              amount: "0"))
+          .thenAnswer((_) => Future.value(Success(ConsumedLimitEntity())));
       recordPtpMomBloc.add(GetAllocatedAccountEvent());
       await untilCalled(
           () => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData());
@@ -380,6 +388,13 @@ void main() {
           .thenAnswer((_) => Future.value(Success([])));
       when(() => mockConfigMasterDataRepository.fetchMasterConfigData())
           .thenAnswer((_) => Future.value(true));
+      when(() => mockRecordPtpMomRepository.getConsumedLimit(
+              clusterId: "",
+              receiptDate:
+                  date_time_helper.DateTimeHelper.changeDateFormatCalendarDate(
+                      DateTime.now()),
+              amount: "0"))
+          .thenAnswer((_) => Future.value(Success(ConsumedLimitEntity())));
 
       recordPtpMomBloc.add(GetAllocatedAccountEvent());
       await untilCalled(
@@ -392,7 +407,7 @@ void main() {
             fieldError: fieldError,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity,
             showLoader: false,
-            stateCounter: 5),
+            stateCounter: 3),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -414,6 +429,13 @@ void main() {
               dispositionType: kCustomerNonContactble,
               contactMode: kVisit))
           .thenAnswer((_) => Future.value(Success(CustomerTraceableEntity())));
+      when(() => mockRecordPtpMomRepository.getConsumedLimit(
+              clusterId: "",
+              receiptDate:
+                  date_time_helper.DateTimeHelper.changeDateFormatCalendarDate(
+                      DateTime.now()),
+              amount: "0"))
+          .thenAnswer((_) => Future.value(Success(ConsumedLimitEntity())));
       when(() => mockRecordPtpMomRepository.checkOnline())
           .thenAnswer((_) => Future.value(true));
       when(() => mockUnDepositedPaymentsRepository.fetchUnDepositedPayments())

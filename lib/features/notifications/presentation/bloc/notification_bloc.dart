@@ -13,9 +13,9 @@ import "../../data/repository_impl/notifications_repository_impl.dart";
 import "../../domain/entities/notification_entity.dart";
 import "../../domain/repositories/notifications_repository.dart";
 
-part 'notification_event.dart';
+part "notification_event.dart";
 
-part 'notification_state.dart';
+part "notification_state.dart";
 
 class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
   late NotificationsRepository repository;
@@ -23,9 +23,11 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
   late NotificationsDbDataSource notificationSource;
 
   List<NotificationEntity> notificationList = [];
-  int count =0;
+  int count = 0;
 
-  NotificationBloc({NotificationsRepository? notificationsRepository, NotificationsDbDataSource? notificationSource})
+  NotificationBloc(
+      {NotificationsRepository? notificationsRepository,
+      NotificationsDbDataSource? notificationSource})
       : super(NotificationState(notificationList: [])) {
     repository = notificationsRepository ??
         NotificationsRepositoryImpl(
@@ -43,19 +45,32 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
       GetInitialValues event, Emitter<NotificationState> emit) async {
     await _fetchUserNotification();
     count++;
-    emit(state.copyWith(notificationList: notificationList,errorMessage : notificationList.isEmpty ? kNoNotificationMessage : "",isNotificationItemClicked: false,state_key: ValueKey(count), networkStatus: await networkConnectivityInfo.isConnected()));
+    emit(state.copyWith(
+        notificationList: notificationList,
+        errorMessage: notificationList.isEmpty ? kNoNotificationMessage : "",
+        isNotificationItemClicked: false,
+        state_key: ValueKey(count),
+        networkStatus: await networkConnectivityInfo.isConnected()));
   }
 
   Future<void> _updateReadStatus(
       UpdateReadStatus event, Emitter<NotificationState> emit) async {
     await _updateStatusOfNotification(event.notificationId);
-    notificationList.firstWhere((element) => element.notificationId == event.notificationId).isNotificationReadByUser = true;
+    notificationList
+        .firstWhere((element) => element.notificationId == event.notificationId)
+        .isNotificationReadByUser = true;
     count++;
-    emit(state.copyWith(notificationList: notificationList,isNotificationItemClicked: true, selectedNotification: notificationList.firstWhere((element) => element.notificationId == event.notificationId), state_key: ValueKey(count),networkStatus: await networkConnectivityInfo.isConnected()));
+    emit(state.copyWith(
+        notificationList: notificationList,
+        isNotificationItemClicked: true,
+        selectedNotification: notificationList.firstWhere(
+            (element) => element.notificationId == event.notificationId),
+        state_key: ValueKey(count),
+        networkStatus: await networkConnectivityInfo.isConnected()));
   }
 
   Future<void> _fetchUserNotification() async {
-    final Result result = await  repository.fetchStoredUserNotification();
+    final Result result = await repository.fetchStoredUserNotification();
     if (result is Success<List<NotificationEntity>>) {
       notificationList = result.data;
     } else {

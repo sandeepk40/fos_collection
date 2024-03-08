@@ -1,6 +1,10 @@
+import "package:database/collection/data_sync/tables/allocated_account_db.dart";
+
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../network/network_service.dart";
+import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
+import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../domain/entities/contact_address_entity.dart";
 import "../../domain/entities/collateral_details_entity.dart";
 import "../../domain/entities/location_history_entity.dart";
@@ -23,10 +27,11 @@ import "package:network/utils/connectivity_info.dart";
 class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
   final NetworkConnectivityInfo networkInfo;
   late final AccountDetailsApi _accountDetailsApi;
-
+  final AllocatedAccountsDbDataSource accountListingDbDataSource;
   AccountDetailsRepositoryImpl(
       {required this.networkInfo,
-      required AccountDetailsApi? accountDetailsApi}) {
+      required AccountDetailsApi? accountDetailsApi,
+      required this.accountListingDbDataSource}) {
     _accountDetailsApi =
         accountDetailsApi ?? AccountDetailsApi(CollectionNetworkClient().dio);
   }
@@ -57,10 +62,108 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
 
   AccountDetailsEntity getAccountDetailsOffline(
       {AccountDetailsRequestModel? accountDetailsRequestModel}) {
-    return AccountDetailsEntity(
+    Map<String, String?>? query = {};
+    List<AllocatedAccountDB> offlineAllocatedDbData = accountListingDbDataSource
+        .fetchAccountListing(0, AllocatedAccountsConstants.kPageSize, query,
+            searchText: accountDetailsRequestModel?.hpaNumber);
+    final AccountDetailsData accountDetailsData = AccountDetailsData(
+        coBorrowers: [],
+        guarantors: [],
+        primaryBorrower: PrimaryBorrower(
+          isIndividual: offlineAllocatedDbData.first.isIndividual,
+          firstName: offlineAllocatedDbData.first.firstName,
+          middleName: offlineAllocatedDbData.first.middleName,
+          contactAddress: offlineAllocatedDbData.first.contactAddressDBList
+              .map((addressElement) => Address(
+                    isAddressValid: addressElement.isValid,
+                    type: addressElement.primaryBorrowerAddressType,
+                    state: addressElement.state,
+                    city: addressElement.city,
+                    addressLine2: addressElement.addressLine2,
+                    addressLine1: addressElement.addressLine1,
+                  ))
+              .toList(),
+          contactNumber: offlineAllocatedDbData.first.contactNumberDBList
+              .map((contactNumberElement) => ContactNumber(
+                    isMobileNo: contactNumberElement.isMobileNo,
+                    phoneNumber: contactNumberElement.contactNumber,
+                    type: contactNumberElement.primaryBorrowerContactNumberType,
+                    isContactNumberValid: contactNumberElement.isValid,
+                    primaryBorrowerContactNumberId:
+                        contactNumberElement.primaryBorrowerContactNumberId,
+                  ))
+              .toList(),
+        ),
+        loanDetails: LoanDetails(
+            loanAccountNumber:
+                offlineAllocatedDbData.first.loanDetails?.hpaNo ?? "",
+            nextInstallmentAmount: offlineAllocatedDbData
+                .first.loanDetails?.nextInstallmentAmout
+                ?.toInt()
+                .toDouble()),
+        vehicleDetails: VehicleDetails(
+          makeAndModel:
+              offlineAllocatedDbData.first.vehicleDetails?.vehicleMakeAndModel,
+          serialNumber:
+              offlineAllocatedDbData.first.vehicleDetails?.serialNumber,
+          vehicleColour:
+              offlineAllocatedDbData.first.vehicleDetails?.vehicleColor,
+        ));
+    if (offlineAllocatedDbData.isNotEmpty) {
+      return AccountDetailsEntity(
         isOffline: true,
-        customerDetailsEntity:
-            CustomerDetailsEntity()); //TODO get details from db source
+        customerDetailsEntity: CustomerDetailsEntity(),
+        collateralDetailsEntity: CollateralDetailsEntity(
+            vehicleColor: accountDetailsData.vehicleDetails?.vehicleColour,
+            makeAndModel: accountDetailsData.vehicleDetails?.makeAndModel,
+            serialNumber: accountDetailsData.vehicleDetails?.serialNumber),
+        coBorrowerEntity: [],
+        guarantorEntity: [],
+        loanDetailsEntity: LoanDetailsEntity(
+            hpa: accountDetailsData.loanDetails?.loanAccountNumber ?? "",
+            nextInstallmentAmount: accountDetailsData
+                .loanDetails?.nextInstallmentAmount
+                ?.toInt()
+                .toDouble()),
+        borrowerDetailsEntity: borrower_details.BorrowerDetailsEntity(
+          contactAddress: accountDetailsData.primaryBorrower?.contactAddress
+              ?.map((e) => ContactAddressEntity(
+                  type: e.type,
+                  state: e.state,
+                  city: e.city,
+                  addressLine2: e.addressLine2,
+                  addressLine1: e.addressLine1,
+                  isAddressValid: e.isAddressValid))
+              .toList(),
+          contactNumbers: accountDetailsData.primaryBorrower?.contactNumber
+              ?.map((e) => ContactNumberEntity(
+                  id: e.primaryBorrowerContactNumberId,
+                  type: e.type,
+                  phoneNumber: e.phoneNumber,
+                  isInvalidContactNumber: e.isContactNumberValid))
+              .toList(),
+          isIndividual:
+              accountDetailsData.primaryBorrower?.isIndividual ?? false,
+          borrowerTitle: kBorrowerTitle,
+          firstName: accountDetailsData.primaryBorrower?.firstName ?? "",
+          middleName: accountDetailsData.primaryBorrower?.middleName ?? "",
+          lastName: accountDetailsData.primaryBorrower?.lastName ?? "",
+          fatherName: accountDetailsData.primaryBorrower?.fatherName ?? "",
+          segment: accountDetailsData.primaryBorrower?.segment,
+          segmentSubType: accountDetailsData.primaryBorrower?.segmentSubType,
+          clusterId: accountDetailsData.primaryBorrower?.clusterId,
+          constitution: accountDetailsData.primaryBorrower?.constitution,
+          entityName: accountDetailsData.primaryBorrower?.entityName,
+          representativeDesignation:
+              accountDetailsData.primaryBorrower?.representativeDesignation,
+          representativeEmailId:
+              accountDetailsData.primaryBorrower?.representativeEmail,
+          representativeName:
+              accountDetailsData.primaryBorrower?.representativeName,
+        ),
+      );
+    }
+    return AccountDetailsEntity();
   }
 
   AccountDetailsEntity mapAccountDetailsEntity(

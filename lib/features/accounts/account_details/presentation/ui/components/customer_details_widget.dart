@@ -1,8 +1,10 @@
 import "package:dls/assets/constants.dart";
+import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "../../../../../../core/collection_enums.dart";
+import "../../../../../../core/components/blue_nudge_widget.dart";
 import "../../../../../../core/constants/app_colors.dart";
 import "../../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
@@ -15,6 +17,7 @@ class CustomerDetailsWidget extends StatelessWidget {
   final String? userName;
   final List<ContactNumberEntity> listContactNumber;
   final Function(ContactActionItemType actionType)? onActionTap;
+  final Function()? onRegisterNACHTap;
 
   const CustomerDetailsWidget(
       {Key? key,
@@ -22,7 +25,8 @@ class CustomerDetailsWidget extends StatelessWidget {
       this.hpaNumber = "",
       this.userName = "",
       required this.listContactNumber,
-      this.onActionTap})
+      this.onActionTap,
+      this.onRegisterNACHTap})
       : super(key: key);
 
   @override
@@ -96,7 +100,7 @@ class CustomerDetailsWidget extends StatelessWidget {
                         onActionTap!(ContactActionItemType.location);
                         break;
                       case ContactActionItemType.viewStatCard:
-                        // TODO: Handle this case.
+                        onActionTap?.call(ContactActionItemType.viewStatCard);
                         break;
                       case ContactActionItemType.recordPTPMOM:
                         onActionTap!(ContactActionItemType.recordPTPMOM);
@@ -117,6 +121,23 @@ class CustomerDetailsWidget extends StatelessWidget {
                 ),
               );
             }),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(
+                left: Constants.kPadding16,
+                right: Constants.kPadding16,
+                top: Constants.kPadding12),
+            child: InkWell(
+              onTap: () {
+                onRegisterNACHTap!();
+              },
+              child: BlueNudgeWidget(
+                title: context.allocatedAccountLocalization.registerNach,
+                prefixIcon: FOSIcons.error_icon,
+                suffixIcon: FOSIcons.arrow_icon,
+                width: MediaQuery.of(context).size.width,
+              ),
+            ),
           ),
           const SizedBox(
             height: Constants.kSize16,

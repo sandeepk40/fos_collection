@@ -8,9 +8,11 @@ import "package:dls/widgets/chips/applications_chip_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../core/components/custom_loading_indicator.dart";
+import "../../../../core/constants/app_constants.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/extensions/enum_extensions.dart";
 import "../../../../core/utils/common_utils.dart";
+import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../bloc/roll_rate_bloc.dart";
 import "../bloc/roll_rate_event.dart";
 import "../bloc/roll_rate_state.dart";
@@ -53,8 +55,20 @@ class RollRateScreenView extends StatelessWidget {
             trailingIcons: <Widget>[
               kebabMenuButton(
                   key: GlobalKey(),
-                  popList: [],
-                  onItemSelected: (onItemSelected) {})
+                  popList: [
+                    context.collectionCommonLocalization.raiseATicketText,
+                  ],
+                  onItemSelected: (onItemSelected) {
+                    switch (onItemSelected) {
+                      case 0:
+                        {
+                          collectionGlobalNavigatorKey.currentState
+                              ?.push(MaterialPageRoute(builder: (context) {
+                            return RaiseATicketScreen();
+                          }));
+                        }
+                    }
+                  })
             ],
             leadingIcon: IconButton(
               icon: Icon(

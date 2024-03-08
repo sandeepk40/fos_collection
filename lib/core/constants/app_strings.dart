@@ -368,8 +368,6 @@ const String noAgentDetailFound =
     "Agent mobile number is not found. Please check.";
 const String kCallPlaced = "Call successfully placed";
 //Deposition constants
-const String kDd = "DD";
-
 const String kAll = "All";
 const String kCreated = "Created";
 const String kRejected = "Rejected";

@@ -1198,7 +1198,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         .toList();
     chequeDdUnDepositedPayments = unDepositedPaymentsListEntity
         .where((element) =>
-            element.paymentMode?.toLowerCase() == kDd.toLowerCase() ||
+            element.paymentMode?.toLowerCase() == kDD.toLowerCase() ||
             element.paymentMode?.toLowerCase() == kCheque.toLowerCase())
         .toList();
     if (cashUnDepositedPayments.isNotEmpty) {

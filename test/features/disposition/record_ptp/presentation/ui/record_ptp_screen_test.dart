@@ -9,6 +9,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/accounts/account_details/data/repository_imp/account_details_repository_impl.dart";
+import "package:fos_collection/features/common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "package:fos_collection/features/common/user_location/data/local/user_location_db_data_source.dart";
 import "package:fos_collection/features/data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
@@ -90,6 +91,7 @@ void main() {
   late MockConfigMasterDataRepository mockConfigMasterDataRepository;
   late MockUserLocationDbDataSourceImpl mockUserLocationDbDataSourceImpl;
   late MockPTPMOMMasterDataDBSource mockPTPMOMMasterDataDBSource;
+  late AllocatedAccountsDbDataSource allocatedAccountsDbDataSource;
 
   setUpAll(() async {
     mockDio = MockDio();
@@ -124,7 +126,10 @@ void main() {
             isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
             networkInfo: MockNetworkConnectivityInfo(),
             recordPtpMomApi: MockRecordPtpApi());
+    allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
+        dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
+        accountListingDbDataSource: allocatedAccountsDbDataSource,
         networkInfo: MockNetworkConnectivityInfo(),
         accountDetailsApi: MockAccountDetailsApi(mockDio));
 
@@ -190,6 +195,7 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo(),
             recordPtpMomApi: MockRecordPtpApi());
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
+        accountListingDbDataSource: allocatedAccountsDbDataSource,
         networkInfo: MockNetworkConnectivityInfo(),
         accountDetailsApi: MockAccountDetailsApi(mockDio));
 
@@ -240,6 +246,7 @@ void main() {
     //await tester.tap(find.byType(DropdownMenu<String>));
     await tester.tap(find.byKey(ValueKey("k_disposition_drop_down")));
     await tester.pumpAndSettle();
+
     await tester.tap(
       find.descendant(
           of: find.byType(DropdownMenu<String>),

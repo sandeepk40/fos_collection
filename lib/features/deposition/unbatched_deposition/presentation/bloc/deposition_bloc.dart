@@ -95,9 +95,10 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
     final Result<UnBatchedPaymentEntity> result =
         await depositionUnBatchedPaymentRepository.fetchUnBatchedPayments();
     if (result is Success<UnBatchedPaymentEntity>) {
-      result.data.selectedFilterType =
-          depositionUnBatchedPaymentEntity?.selectedFilterType ??
-              DepositionChipFilterType.cash;
+      result.data.selectedFilterType = event.depositionChipFilterType != null
+          ? event.depositionChipFilterType
+          : (depositionUnBatchedPaymentEntity?.selectedFilterType ??
+              DepositionChipFilterType.cash);
       depositionUnBatchedPaymentEntity = result.data;
       _handleDepositionSuccess(emit, result.data);
     } else if (result is Fail) {

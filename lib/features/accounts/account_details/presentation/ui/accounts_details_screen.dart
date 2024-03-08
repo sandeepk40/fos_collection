@@ -572,11 +572,12 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                   int count = 0;
                                   Map<String, String> borrowerCoBorrowersMap =
                                       {};
-                                  if (state
+                                  bool isIndividual = state
                                           .accountDetailsEntity
                                           ?.borrowerDetailsEntity
                                           ?.isIndividual ??
-                                      false) {
+                                      false;
+                                  if (isIndividual) {
                                     borrowerCoBorrowersMap.putIfAbsent(
                                         NACHConstants.kBorrower,
                                         () =>
@@ -609,6 +610,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                           "",
                                       borrowerCoBorrowersMap:
                                           borrowerCoBorrowersMap,
+                                      isIndividual: isIndividual,
                                     );
                                   }));
                                 },

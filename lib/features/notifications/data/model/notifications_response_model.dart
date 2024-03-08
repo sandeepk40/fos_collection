@@ -37,8 +37,7 @@ class NotificationsData {
   @JsonKey(name: "notification-type")
   late String? notificationsType;
 
-
-  NotificationsData({this.notificationsType,this.notificationsListData});
+  NotificationsData({this.notificationsType, this.notificationsListData});
 
   factory NotificationsData.fromJson(Map<String, dynamic> json) =>
       _$NotificationsDataFromJson(json);
@@ -60,12 +59,23 @@ class NotificationsListData {
   @JsonKey(name: "notificationdatetime")
   late DateTime? notificationDateTime;
 
+  @JsonKey(name: "receiptno")
+  late String? receiptNo;
+
+  @JsonKey(name: "notificationtype", defaultValue: "")
+  late String? notificationType;
+
+  @JsonKey(name: "errorreporteddate")
+  late String? errorReportedDate;
+
   NotificationsListData(
       {this.notificationId,
       this.notificationDateEpoch,
       this.loanAccountNumber,
-      this.notificationDateTime
-      });
+      this.notificationDateTime,
+      this.receiptNo,
+      this.notificationType,
+      this.errorReportedDate});
 
   factory NotificationsListData.fromJson(Map<String, dynamic> json) =>
       _$NotificationsListDataFromJson(json);

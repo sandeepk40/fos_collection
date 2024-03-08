@@ -3,10 +3,10 @@ import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
 import "../../../../core/constants/app_strings.dart";
-import "../../../../core/utils/network_helper.dart";
 import "../../../../network/network_service.dart";
 import "../../domain/entities/select_bank_account_entity.dart";
-import "../../domain/entities/verify_account_status_entity.dart";
+import "../../domain/entities/verify_account_status_request_entity.dart";
+import "../../domain/entities/verify_account_status_response_entity.dart";
 import "../../domain/repository/bank_accounts_repository.dart";
 import "../data_source/get_bank_accounts_api.dart";
 import "../model/get_bank_accounts_response_model.dart";
@@ -35,8 +35,8 @@ class BankDetailsRepositoryImpl extends BankAccountsRepository {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
-      GetBankAccountsResponseModel response = await _getBankAccountsApi
-          .getBankAccounts(hpaNo: hpaNumber ?? "");
+      GetBankAccountsResponseModel response =
+          await _getBankAccountsApi.getBankAccounts(hpaNo: hpaNumber ?? "");
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           if (response.data != null) {
@@ -56,26 +56,28 @@ class BankDetailsRepositoryImpl extends BankAccountsRepository {
   }
 
   @override
-  Future<Result<VerifyBankAccountStatusEntity>> verifyBankAccountStatus(
-      {required VerifyAccountStatusRequestModel
-          verifyAccountStatusRequestModel}) async {
+  Future<Result<VerifyBankAccountStatusResponseEntity>> verifyBankAccountStatus(
+      {required VerifyAccountStatusRequestEntity requestEntity}) async {
     if (await networkInfo.isInternetAvailable() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
       VerifyAccountStatusResponseModel response =
           await _getBankAccountsApi.verifyBankAccountStatus(
-              requestValues: verifyAccountStatusRequestModel.toJson());
+              requestValues:
+                  VerifyAccountStatusRequestModel.toJson(requestEntity));
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
-          VerifyBankAccountStatusEntity verifyBankAccountStatusEntity =
-              VerifyBankAccountStatusEntity();
+          VerifyBankAccountStatusResponseEntity verifyBankAccountStatusEntity =
+              VerifyBankAccountStatusResponseEntity();
           verifyBankAccountStatusEntity.accountName =
               response.data?.accountName;
           verifyBankAccountStatusEntity.accountNumber =
               response.data?.accountNumber;
           verifyBankAccountStatusEntity.statusAsPerSource =
               response.data?.statusAsPerSource;
+          verifyBankAccountStatusEntity.score = response.data?.score;
+          verifyBankAccountStatusEntity.result = response.data?.result;
           return Result.success(verifyBankAccountStatusEntity);
         case APIStatus.failure:
           return Result.failure(response.errorResponse);

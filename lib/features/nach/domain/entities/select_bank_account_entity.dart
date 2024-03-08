@@ -10,7 +10,7 @@ class SelectBankAccountListEntity with EquatableMixin {
 }
 
 class SelectBankAccountEntity with EquatableMixin {
-  final String customerType;
+  late String customerType;
   final String ifscCode;
   final String bankName;
   final String accountNumber;

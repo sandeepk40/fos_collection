@@ -6,9 +6,11 @@ import "package:config/config.dart";
 import "package:database/collection/upload_debug/upload_debug_db_datasource.dart";
 import "package:event_bus/event_bus.dart";
 import "package:flutter/services.dart";
+import "package:fos_collection/features/data_sync/outbound/data/repository_impl/post_event_outbound_sync_event.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:network/assets/constants.dart";
 import "package:network/authentication/apigee/apigee_auth.dart";
+import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage.dart";
 import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
 
@@ -16,6 +18,9 @@ import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/utils/file_handler/file_handler.dart";
 import "../../../../../core/utils/file_handler/file_system.dart";
 import "../../../../../network/isolated_network_client.dart";
+import "../../../../../network/network_service.dart";
+import "../../../../accounts/account_details/data/datasource/remote/record_payment_print_api.dart";
+import "../../../../accounts/account_details/data/repository_imp/record_payment_print_repository_impl.dart";
 import "../../../../common/services/data/datasource/common_service_api.dart";
 import "../../../../common/services/data/respository_impl/common_service_repository_impl.dart";
 import "../../../../disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
@@ -195,6 +200,11 @@ class InitiateOutboundSync {
         fileHandler: fileHandler,
         commonServiceRepository: commonServiceRepository,
       ),
+      postEventOutboundSyncEvent: PostEventOutboundSyncEventImpl(
+          dbSource: dataSource,
+          recordPaymentPrintRepository: RecordPaymentPrintRepositoryImpl(
+              networkInfo: NetworkConnectivityInfo(),
+              recordPrintApi: RecordPrintApi(CollectionNetworkClient().dio))),
       ptpOutboundSyncEvent: PtpOutboundSyncEventImpl(
         dbSource: dataSource,
         recordPtpApi: recordPtpApi,

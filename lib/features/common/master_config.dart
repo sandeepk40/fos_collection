@@ -37,7 +37,7 @@ class _MasterDataConfig {
   int cashDueDayMaxLimit = 2;
   int chequeDdDueDayMaxLimit = 4;
   List<DashboardDataEntity> dashboardDataEntities = [];
-  List<PennyDropNameMatchingEntity> pennyDropNameMatchingEntities = [];
+  List<PennyDropAndNameMatchingEntity> pennyDropNameMatchingEntities = [];
 }
 
 class NestedConfigDropdown {
@@ -79,12 +79,13 @@ class DashboardDataEntity {
       {required this.item, required this.usertype, required this.values});
 }
 
-class PennyDropNameMatchingEntity {
+class PennyDropAndNameMatchingEntity {
   final String? lowerLimit;
   final String? higherLimit;
+  final String? nameMatchRange;
 
-  const PennyDropNameMatchingEntity({
-    required this.lowerLimit,
-    required this.higherLimit,
-  });
+  const PennyDropAndNameMatchingEntity(
+      {required this.lowerLimit,
+      required this.higherLimit,
+      required this.nameMatchRange});
 }

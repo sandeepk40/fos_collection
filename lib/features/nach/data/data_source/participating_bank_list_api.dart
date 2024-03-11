@@ -8,6 +8,6 @@ part "participating_bank_list_api.g.dart";
 abstract class ParticipatingBankListApi {
   factory ParticipatingBankListApi(Dio dio) = _ParticipatingBankListApi;
 
-  @GET("api/v1/bank/getParticipatingBankList")
+  @GET("master/api/v1/bank/getParticipatingBankList")
   Future<ParticipatingBankListResponseModel> getParticipatingBankList();
 }

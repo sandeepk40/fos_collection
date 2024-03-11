@@ -32,7 +32,7 @@ class _ParticipatingBankListApi implements ParticipatingBankListApi {
     )
             .compose(
               _dio.options,
-              'api/v1/bank/getParticipatingBankList',
+              'master/api/v1/bank/getParticipatingBankList',
               queryParameters: queryParameters,
               data: _data,
             )

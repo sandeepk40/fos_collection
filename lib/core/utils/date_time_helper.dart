@@ -196,7 +196,7 @@ class DateTimeHelper {
 
   static String? changeDateFormatPaymentHistory(String? inputDate) {
     if (inputDate != null && inputDate.isNotEmpty) {
-      final inputFormat = DateFormat(DateFormater.yyyyMMdd);
+      final inputFormat = DateFormat(DateFormater.yyyyMMddHHmmss);
       final outputFormat = DateFormat(DateFormater.ddMMMyyyy);
       final parsedDate = tryFunction(() => inputFormat.parse(inputDate));
       if (parsedDate != null) {

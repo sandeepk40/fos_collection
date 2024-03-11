@@ -119,7 +119,7 @@ class PISDetailsScreen extends StatelessWidget {
                             ),
                             Spacer(),
                             Text(
-                                "${DateTimeHelper.changeDateFormatPaymentHistory(state.pisDetailsEntity?.pisCreationDate)}",
+                                "${DateTimeHelper.changeDateFormat(state.pisDetailsEntity?.pisCreationDate)}",
                                 style: Theme.of(context)
                                     .textTheme
                                     .bodySmall

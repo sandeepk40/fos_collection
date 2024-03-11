@@ -48,7 +48,7 @@ class ReceiptErrorGroupWidget extends StatelessWidget {
                       padding: const EdgeInsets.only(
                           top: Constants.kPadding8, left: Constants.kPadding16),
                       child: Text(
-                          "${context.dispositionAndDepositionLocalization.reportedOnText} ${DateTimeHelper.changeDateFormatPaymentHistory(receiptDataEntityList?[index].errorReportedDate ?? "")}",
+                          "${context.dispositionAndDepositionLocalization.reportedOnText} ${DateTimeHelper.changeDateFormat(receiptDataEntityList?[index].errorReportedDate ?? "")}",
                           style: Theme.of(context).textTheme.bodySmall),
                     )
                   ],

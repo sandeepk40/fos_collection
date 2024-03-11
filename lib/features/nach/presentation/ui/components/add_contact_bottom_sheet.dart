@@ -132,6 +132,7 @@ class _AddContactBottomSheetState extends State<AddContactBottomSheet> {
                             top: Constants.kPadding8,
                           ),
                           child: DropdownMenuWidget(
+                              key: NachWidgetKeys.typeOfCustomerDropDownVKey,
                               hintText: context
                                   .allocatedAccountLocalization.typeOfCustomer,
                               isMandatory: true,
@@ -289,6 +290,7 @@ class _AddContactBottomSheetState extends State<AddContactBottomSheet> {
                           padding:
                               const EdgeInsets.only(top: Constants.kPadding14),
                           child: DropdownMenuWidget(
+                              key: NachWidgetKeys.accountTypeDropDownVKey,
                               hintText: context
                                   .allocatedAccountLocalization.accountType,
                               isMandatory: true,

@@ -1,4 +1,3 @@
-import "dart:io" show Platform;
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/app_asset_context_extension.dart";
 import "dart:io";
@@ -8,7 +7,6 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
-import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -43,7 +41,6 @@ import "components/account_details_accordions_widget.dart";
 import "components/address_list_bottom_sheet.dart";
 import "components/customer_details_widget.dart";
 import "components/no_contact_number_found_bottomsheet.dart";
-import "components/wrong_single_contact_widget.dart";
 import "view_legal_history_screen.dart";
 
 class AccountDetailsScreen extends StatelessWidget {
@@ -403,7 +400,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       } else if (state.status ==
                           AccountDetailStatus.getStatCardFailure) {
                         Navigator.pop(context);
-                        _legalHistoryDialogPopup(state.accountDetailsAlert);
+                        _showPopup(context,
+                            state.errorMessage ?? "Something went wrong");
                       }
                       if (msg != "") {
                         var snackBar = SnackBar(content: Text(msg));
@@ -724,6 +722,30 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         barrierDismissible: false,
       );
     }
+  }
+
+  void _showPopup(
+    BuildContext context,
+    String errorMessage,
+  ) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return CustomDialogBoxWidget(
+          image: AppAsset.technical_error,
+          title: errorMessage,
+          primaryButtonTitle: getTranslated(context, "ok_text"),
+          onPrimaryButtonClick: () {
+            Navigator.of(context).pop();
+          },
+          isCloseButtonVisible: true,
+          onCloseButtonClick: () {
+            Navigator.of(context).pop();
+          },
+        );
+      },
+      barrierDismissible: false,
+    );
   }
 
   void _legalHistoryDialogPopup(AccountDetailsAlert? alert) {

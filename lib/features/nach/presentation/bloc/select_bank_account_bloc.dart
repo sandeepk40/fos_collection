@@ -68,6 +68,7 @@ class SelectBankAccountBloc
       Emitter<SelectBankAccountState> emit) async {
     emit(state.copyWith(
         selectedAccount: event.selectedAccount,
+        selectAccountIndex: event.selectAccountIndex,
         selectBankAccountListEntity: state.selectBankAccountListEntity,
         status: SelectBankAccountStatus.success));
   }
@@ -102,8 +103,11 @@ class SelectBankAccountBloc
         await bankAccountsRepository.verifyBankAccountStatus(
             requestEntity: requestEntity);
     if (result is Success<VerifyBankAccountStatusResponseEntity>) {
+      emit(state.copyWith(
+          nameMatchResponseEntity: result.data,
+          status: SelectBankAccountStatus.pennyDropNameMatchSuccess));
     } else if (result is Fail) {
-      handleFailure(emit, result as Fail);
+      emit(state.copyWith(status: SelectBankAccountStatus.pennyDropFailure));
     }
   }
 

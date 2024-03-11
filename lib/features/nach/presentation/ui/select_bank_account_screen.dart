@@ -7,6 +7,7 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/buttons/outlined_buttons/outlined_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
+import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:localization/localization.dart";
@@ -21,7 +22,9 @@ import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../nach/presentation/bloc/select_bank_account_state.dart";
 import "../../../nach/presentation/bloc/select_bank_account_event.dart";
 import "../../../widgets/custom_dialog_box_widget.dart";
+import "../../domain/entities/nach_enums.dart";
 import "../../domain/entities/select_bank_account_entity.dart";
+import "../../domain/entities/verify_account_status_response_entity.dart";
 import "../../nach_constants.dart";
 import "../../nach_widget_keys.dart";
 import "../bloc/select_bank_account_bloc.dart";
@@ -66,6 +69,11 @@ class SelectBankAccountView extends StatelessWidget {
       switch (state.status) {
         case SelectBankAccountStatus.failure:
           CommonUtils.showSnackBar(state.errorMessage, context);
+          break;
+        case SelectBankAccountStatus.pennyDropNameMatchSuccess:
+          _pennyDropPopup(context, state.nameMatchResponseEntity);
+          break;
+        case SelectBankAccountStatus.pennyDropFailure:
           break;
         default:
           break;
@@ -168,7 +176,9 @@ class SelectBankAccountView extends StatelessWidget {
                                                     .add(
                                                         OnChangeSelectBankAccountEvent(
                                                             selectedAccount:
-                                                                value));
+                                                                value,
+                                                            selectAccountIndex:
+                                                                index));
                                               }
                                             },
                                           );
@@ -290,7 +300,29 @@ class SelectBankAccountView extends StatelessWidget {
                                                   ?.accountList) &&
                                               state.selectedAccount.isNotEmpty
                                           ? () {
-                                              _pennyDropPopup(context);
+                                              if (state.selectAccountIndex !=
+                                                      -1 &&
+                                                  state.selectBankAccountListEntity !=
+                                                      null &&
+                                                  (state
+                                                          .selectBankAccountListEntity
+                                                          ?.accountList
+                                                          .isNotEmpty ??
+                                                      false)) {
+                                                _showPleaseWaitDialog(
+                                                    message: NACHConstants
+                                                        .kPleaseWait,
+                                                    buildContext: context);
+                                                context
+                                                    .read<
+                                                        SelectBankAccountBloc>()
+                                                    .add(ProceedButtonEvent(
+                                                        selectBankAccountEntity: state
+                                                                .selectBankAccountListEntity!
+                                                                .accountList[
+                                                            state
+                                                                .selectAccountIndex]));
+                                              }
                                             }
                                           : null,
                                     ),
@@ -309,6 +341,21 @@ class SelectBankAccountView extends StatelessWidget {
 
   bool getBankAccountList(List<SelectBankAccountEntity>? list) {
     return list?.isNotEmpty ?? false ? true : false;
+  }
+
+  void _showPleaseWaitDialog(
+      {required String message, required BuildContext buildContext}) {
+    showDialog(
+      useRootNavigator: false,
+      context: buildContext,
+      builder: (BuildContext context) {
+        return DialogBoxWidget(
+          image: AppAsset.circular_loader,
+          title: message,
+        );
+      },
+      barrierDismissible: false,
+    );
   }
 
   void showAddBankAccountBottomSheet(BuildContext buildContext) {
@@ -395,19 +442,50 @@ class SelectBankAccountView extends StatelessWidget {
     );
   }
 
-  void _pennyDropPopup(BuildContext context) {
+  void _pennyDropPopup(
+    BuildContext context,
+    VerifyBankAccountStatusResponseEntity? nameMatchResponseEntity,
+  ) {
+    PennyDropNameMatchingType? nameMatchingType =
+        nameMatchResponseEntity?.getPennyDropNameMatchCase();
     showDialog(
       context: context,
       builder: (BuildContext context) {
         return PennyDropDialogWidget(
           key: NachWidgetKeys.pennyDropDialogKey,
-          image: AppAsset.document_success,
-          title: context.allocatedAccountLocalization.pennyDropSuccess,
-          beneficiaryName: "Balram Naidu Shadija",
-          accountStatus: context.allocatedAccountLocalization.active,
-          additionalText: context.allocatedAccountLocalization.provideOtherBank,
+          image: nameMatchingType == PennyDropNameMatchingType.above80
+              ? AppAsset.document_success
+              : AppAsset.document_failed,
+          title: (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
+                      "") ==
+                  NACHConstants.kValid
+              ? getPennyDropTitle(nameMatchingType, context)
+              : "Inactive Account",
+          beneficiaryName:
+              (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
+                          "") ==
+                      NACHConstants.kValid
+                  ? getPennyDropBeneficiaryName(
+                      nameMatchingType, context, nameMatchResponseEntity)
+                  : "",
+          accountStatus:
+              (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
+                          "") ==
+                      NACHConstants.kValid
+                  ? context.allocatedAccountLocalization.active
+                  : "",
+          additionalText:
+              (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
+                          "") ==
+                      NACHConstants.kValid
+                  ? getAdditionalText(nameMatchingType, context)
+                  : context.allocatedAccountLocalization.provideOtherBank,
           declarationText:
-              context.allocatedAccountLocalization.pennyDropCheckBoxText,
+              (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
+                          "") ==
+                      NACHConstants.kValid
+                  ? getDeclarationText(nameMatchingType, context)
+                  : "",
           secondaryButtonTitle: context.allocatedAccountLocalization.proceed,
           onSecondaryButtonClick: () {
             Navigator.of(context).pop();
@@ -425,5 +503,51 @@ class SelectBankAccountView extends StatelessWidget {
       },
       barrierDismissible: false,
     );
+  }
+
+  String getPennyDropTitle(
+      PennyDropNameMatchingType? nameMatchingType, BuildContext context) {
+    switch (nameMatchingType) {
+      case PennyDropNameMatchingType.above80:
+        return context.allocatedAccountLocalization.pennyDropSuccess;
+      case PennyDropNameMatchingType.between60To80:
+      case PennyDropNameMatchingType.below60:
+        return "Name Mismatch found";
+      default:
+        return "";
+    }
+  }
+
+  String getPennyDropBeneficiaryName(
+      PennyDropNameMatchingType? nameMatchingType,
+      BuildContext context,
+      VerifyBankAccountStatusResponseEntity? nameMatchResponseEntity) {
+    switch (nameMatchingType) {
+      case PennyDropNameMatchingType.above80:
+      case PennyDropNameMatchingType.between60To80:
+        return nameMatchResponseEntity?.accountName ?? "";
+      default:
+        return "";
+    }
+  }
+
+  String getAdditionalText(
+      PennyDropNameMatchingType? nameMatchingType, BuildContext context) {
+    switch (nameMatchingType) {
+      case PennyDropNameMatchingType.below60:
+        return context.allocatedAccountLocalization.provideOtherBank;
+      default:
+        return "";
+    }
+  }
+
+  String getDeclarationText(
+      PennyDropNameMatchingType? nameMatchingType, BuildContext context) {
+    switch (nameMatchingType) {
+      case PennyDropNameMatchingType.between60To80:
+        return context.allocatedAccountLocalization.pennyDropCheckBoxText;
+      default:
+        return "";
+    }
   }
 }

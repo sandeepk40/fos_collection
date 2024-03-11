@@ -377,8 +377,8 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
               if (T == DashboardDataValueEntity) {
                 List<String> values = (e.value?.splitWithTrim("~") ?? []);
                 return PennyDropAndNameMatchingEntity(
-                    lowerLimit: values.safe(0),
-                    higherLimit: values.safe(1),
+                    lowerLimit: int.tryParse(values.safe(0) ?? "") ?? 0,
+                    higherLimit: int.tryParse(values.safe(1) ?? "") ?? 0,
                     nameMatchRange: values.safe(2));
               } else {
                 return null;

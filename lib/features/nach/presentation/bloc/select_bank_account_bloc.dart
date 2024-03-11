@@ -7,6 +7,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:path_provider/path_provider.dart";
+import "../../../common/master_config.dart";
 import "../../../nach/presentation/bloc/select_bank_account_event.dart";
 import "../../../nach/presentation/bloc/select_bank_account_state.dart";
 import "../../data/repository_impl/add_bank_account_repository_impl.dart";
@@ -114,15 +115,15 @@ class SelectBankAccountBloc
         await bankAccountsRepository.fetchBankAccountsData(event.hpaNumber);
     if (result is Success<SelectBankAccountListEntity>) {
       var list = result.data.accountList.firstWhereOrNull(
-          (element) => element.accountStatus != NACHConstants.kInActive);
+          (element) => element.accountStatus == NACHConstants.kActive);
       list?.customerType = "${list.customerType}${NACHConstants.kDefaultText}";
       emit(state.copyWith(
           hpaNumber: event.hpaNumber,
           isIndividual: event.isIndividual,
           borrowerCoBorrowersMap: event.borrowerCoBorrowersMap,
           selectedAccount: result.data.accountList.isNotEmpty &&
-                  result.data.accountList.first.accountStatus !=
-                      NACHConstants.kInActive
+                  result.data.accountList.first.accountStatus ==
+                      NACHConstants.kActive
               ? result.data.accountList.first.accountNumber
               : "",
           selectBankAccountListEntity: result.data,

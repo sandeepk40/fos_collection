@@ -51,6 +51,13 @@ class RollRateRepositoryImpl extends RollRateRepository {
     final listData = _mapRollRateEntityList(data.rollRateData ?? []);
     var groupedMasterMap = <String, List<RollRateEntity>>{};
     final groupedByAgeingMap = groupBy(listData, (e) => e.ageing);
+    groupedByAgeingMap.removeWhere((key, value) {
+      var noOfContracts =
+          value.fold(0, (previousValue, RollRateEntity element) {
+        return previousValue + element.noOfContracts;
+      });
+      return noOfContracts <= 0;
+    });
     if (groupedByAgeingMap.keys.length > 1) {
       final groupedByParameter = groupBy(listData, (e) => e.parameter);
       List<RollRateEntity> result = groupedByParameter.entries.map((entry) {

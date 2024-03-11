@@ -119,7 +119,7 @@ class PISDetailsScreen extends StatelessWidget {
                             ),
                             Spacer(),
                             Text(
-                                "${DateTimeHelper.changeDateFormatPaymentHistory(state.pisDetailsEntity?.pisCreationDate)}",
+                                "${DateTimeHelper.changeDateFormat(state.pisDetailsEntity?.pisCreationDate)}",
                                 style: Theme.of(context)
                                     .textTheme
                                     .bodySmall
@@ -143,7 +143,8 @@ class PISDetailsScreen extends StatelessWidget {
                             Text(
                                 "${context.collectionCommonLocalization.modeText}: ",
                                 style: Theme.of(context).textTheme.titleSmall),
-                            Text("${state.pisDetailsEntity?.paymentMode}",
+                            Text(
+                                "${_getPaymentModeText(context: context, modeText: state.pisDetailsEntity?.paymentMode ?? "")}",
                                 style: Theme.of(context).textTheme.titleSmall),
                           ],
                         ),
@@ -380,6 +381,18 @@ class PISDetailsScreen extends StatelessWidget {
         },
       ),
     );
+  }
+
+  String _getPaymentModeText(
+      {required BuildContext context, required String modeText}) {
+    if (modeText.toLowerCase() == kDD.toLowerCase()) {
+      return context.dispositionAndDepositionLocalization.ddText;
+    } else if (modeText.toLowerCase() == kCash.toLowerCase()) {
+      return context.dispositionAndDepositionLocalization.cashText;
+    } else if (modeText.toLowerCase() == kCheque.toLowerCase()) {
+      return context.dispositionAndDepositionLocalization.chequeText;
+    }
+    return "";
   }
 
   void _showErrorDialog(BuildContext context) {

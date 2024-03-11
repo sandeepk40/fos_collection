@@ -1,2 +1,6 @@
 *.g.dart
-*_actions.dart
+lib/network/*
+*PrinterUtils.dart
+*network_helper.dart
+*_service.dart
+

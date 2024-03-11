@@ -50,7 +50,11 @@ class VerifyAccountStatusDataModel {
   bool? result;
 
   VerifyAccountStatusDataModel(
-      {this.statusAsPerSource, this.accountNumber, this.accountName});
+      {this.statusAsPerSource,
+      this.accountNumber,
+      this.accountName,
+      this.score,
+      this.result});
 
   factory VerifyAccountStatusDataModel.fromJson(Map<String, dynamic> json) =>
       _$VerifyAccountStatusDataModelFromJson(json);

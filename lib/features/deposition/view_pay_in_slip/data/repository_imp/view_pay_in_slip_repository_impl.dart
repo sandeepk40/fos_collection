@@ -59,9 +59,9 @@ class ViewPayInSlipRepositoryImpl extends ViewPayInSlipRepository {
                     viewPayInSlip.status.capitalizeWithLowercase())
                 .color,
             totalAmount: viewPayInSlip.totalAmount ?? 0.0,
-            pisCreationDate: DateTimeHelper.changeDateFormatPaymentHistory(
+            pisCreationDate: DateTimeHelper.changeDateFormat(
                 viewPayInSlip.pisCreationDate ?? ""),
-            pisUpdatedDate: DateTimeHelper.changeDateFormatPaymentHistory(
+            pisUpdatedDate: DateTimeHelper.changeDateFormat(
                 viewPayInSlip.pisUpdatedDate ?? ""),
             placeOfDeposit: viewPayInSlip.placeOfDeposit ?? "",
             listPayInSlipBankDetailEntity: viewPayInSlip.payInSlipBankDetails

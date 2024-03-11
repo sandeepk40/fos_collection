@@ -85,7 +85,7 @@ class DispositionHistoryDetailsRepositoryImpl
           break;
         case kPtpDate:
           listFields.add(DispositionHistoryFieldData(
-              title: control, titleValue: DateTimeHelper.changeDateFormatPaymentHistory(ptpMomHistoryDetailsModel.ptpDate)));
+              title: control, titleValue: DateTimeHelper.changeDateFormat(ptpMomHistoryDetailsModel.ptpDate)));
           break;
         case kTime:
           listFields.add(DispositionHistoryFieldData(

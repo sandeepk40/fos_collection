@@ -400,11 +400,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       } else if (state.status ==
                           AccountDetailStatus.getStatCardFailure) {
                         Navigator.pop(context);
-                        _showPopup(
-                          context,
-                          state.errorMessage ??
-                              context.collectionCommonLocalization.failureText,
-                        );
+                        _showPopup(context,
+                            state.errorMessage ?? "Something went wrong");
                       }
                       if (msg != "") {
                         var snackBar = SnackBar(content: Text(msg));

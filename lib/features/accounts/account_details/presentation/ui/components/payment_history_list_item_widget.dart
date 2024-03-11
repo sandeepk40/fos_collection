@@ -84,7 +84,7 @@ class _PaymentHistoryListItemWidgetState
                                       .getColor(AppColor.primary_shadow_black),
                                   fontWeight: FontWeight.bold))),
                   Text(
-                      "${DateTimeHelper.changeDateFormatPaymentHistory(widget.itemEntity.paymentDate)}",
+                      "${DateTimeHelper.changeDateFormat(widget.itemEntity.paymentDate, dateFormat: DateFormater.yyyyMMddHHmmss)}",
                       style: Theme.of(context).textTheme.labelMedium?.copyWith(
                             color:
                                 context.getColor(AppColor.primary_shadow_black),

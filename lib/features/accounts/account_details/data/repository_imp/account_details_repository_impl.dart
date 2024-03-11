@@ -95,12 +95,12 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
               .toList(),
         ),
         loanDetails: LoanDetails(
-            loanAccountNumber:
-                offlineAllocatedDbData.first.loanDetails?.hpaNo ?? "",
-            nextInstallmentAmount: offlineAllocatedDbData
-                .first.loanDetails?.nextInstallmentAmout
-                ?.toInt()
-                .toDouble()),
+          loanAccountNumber:
+              offlineAllocatedDbData.first.loanDetails?.hpaNo ?? "",
+          installmentAmount: offlineAllocatedDbData
+              .first.loanDetails?.nextInstallmentAmout
+              ?.toDouble(),
+        ),
         vehicleDetails: VehicleDetails(
           makeAndModel:
               offlineAllocatedDbData.first.vehicleDetails?.vehicleMakeAndModel,
@@ -120,11 +120,11 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
         coBorrowerEntity: [],
         guarantorEntity: [],
         loanDetailsEntity: LoanDetailsEntity(
-            hpa: accountDetailsData.loanDetails?.loanAccountNumber ?? "",
-            nextInstallmentAmount: accountDetailsData
-                .loanDetails?.nextInstallmentAmount
-                ?.toInt()
-                .toDouble()),
+          hpa: accountDetailsData.loanDetails?.loanAccountNumber ?? "",
+          installmentAmount: accountDetailsData.loanDetails?.installmentAmount
+              ?.toInt()
+              .toDouble(),
+        ),
         borrowerDetailsEntity: borrower_details.BorrowerDetailsEntity(
           contactAddress: accountDetailsData.primaryBorrower?.contactAddress
               ?.map((e) => ContactAddressEntity(
@@ -311,7 +311,8 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
               vehicleReleaseCharges:
                   accountDetailsData.loanDetails?.vehicleReleaseCharges,
               hpa: accountDetailsData.loanAccountNumber,
-              installmentAmount: accountDetailsData.loanDetails?.nextInstallmentAmount,
+              installmentAmount:
+                  accountDetailsData.loanDetails?.nextInstallmentAmount,
               repoStatus: accountDetailsData.loanDetails?.repoStatus,
             )
           : null,
@@ -365,23 +366,24 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                   .vehicleDetails?.vehicleManufacturingYear
                   .toString())
           : null,
-        locationHistoryEntity: accountDetailsData.locationHistory != null
-            ? LocationHistoryEntity(
-          lastVisitedAddress: LocationHistoryDetailsEntity(
-              contactAddress: accountDetailsData
-                  .locationHistory?.lastVisitedAddress?.contactAddress,
-              latitude: accountDetailsData
-                  .locationHistory?.lastVisitedAddress?.latitude,
-              longitude: accountDetailsData
-                  .locationHistory?.lastVisitedAddress?.longitude),
-          lastReceiptGenerationAddress: LocationHistoryDetailsEntity(
-              contactAddress: accountDetailsData.locationHistory
-                  ?.lastReceiptGenerationAddress?.contactAddress,
-              latitude: accountDetailsData.locationHistory
-                  ?.lastReceiptGenerationAddress?.latitude,
-              longitude: accountDetailsData.locationHistory
-                  ?.lastReceiptGenerationAddress?.longitude),
-        ) : null,
+      locationHistoryEntity: accountDetailsData.locationHistory != null
+          ? LocationHistoryEntity(
+              lastVisitedAddress: LocationHistoryDetailsEntity(
+                  contactAddress: accountDetailsData
+                      .locationHistory?.lastVisitedAddress?.contactAddress,
+                  latitude: accountDetailsData
+                      .locationHistory?.lastVisitedAddress?.latitude,
+                  longitude: accountDetailsData
+                      .locationHistory?.lastVisitedAddress?.longitude),
+              lastReceiptGenerationAddress: LocationHistoryDetailsEntity(
+                  contactAddress: accountDetailsData.locationHistory
+                      ?.lastReceiptGenerationAddress?.contactAddress,
+                  latitude: accountDetailsData
+                      .locationHistory?.lastReceiptGenerationAddress?.latitude,
+                  longitude: accountDetailsData.locationHistory
+                      ?.lastReceiptGenerationAddress?.longitude),
+            )
+          : null,
     );
   }
 }

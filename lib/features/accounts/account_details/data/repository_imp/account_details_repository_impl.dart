@@ -99,8 +99,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
               offlineAllocatedDbData.first.loanDetails?.hpaNo ?? "",
           installmentAmount: offlineAllocatedDbData
               .first.loanDetails?.nextInstallmentAmout
-              ?.toInt()
-              .toDouble(),
+              ?.toDouble(),
         ),
         vehicleDetails: VehicleDetails(
           makeAndModel:

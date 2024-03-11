@@ -8,6 +8,7 @@ enum SelectBankAccountStatus {
   success,
   loading,
   failure,
+  participateBankListSuccess,
   showAddAccountBottomSheet,
   addBankAccountSuccess,
   addBankAccountFailure,

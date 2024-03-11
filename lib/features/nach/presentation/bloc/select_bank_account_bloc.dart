@@ -144,13 +144,15 @@ class SelectBankAccountBloc
         await participatingBankListRepository.getParticipatingBankList();
     if (result is Success<ParticipatingBankListsEntity>) {
       List<int> bytes = base64Decode(result.data.data);
-      saveBytesToFile(bytes, NACHConstants.kParticipateBankListFileName);
+      await saveBytesToFile(
+          bytes, NACHConstants.kParticipateBankListFileName, emit);
     } else {
       handleFailure(emit, result as Fail);
     }
   }
 
-  Future<void> saveBytesToFile(List<int> bytes, String fileName) async {
+  Future<void> saveBytesToFile(List<int> bytes, String fileName,
+      Emitter<SelectBankAccountState> emit) async {
     try {
       // Get the directory for saving files (e.g., documents directory)
       Directory directory = await getApplicationDocumentsDirectory();
@@ -159,8 +161,13 @@ class SelectBankAccountBloc
       // Write the bytes to the file
       await File(filePath).writeAsBytes(bytes);
       debugPrint("File saved successfully at: $filePath");
+      emit(state.copyWith(
+          errorMessage: NACHConstants.kBankListSaved,
+          status: SelectBankAccountStatus.participateBankListSuccess));
     } catch (e) {
-      debugPrint("Error saving file: $e");
+      emit(state.copyWith(
+          errorMessage: NACHConstants.kBankListFailed,
+          status: SelectBankAccountStatus.failure));
     }
   }
 

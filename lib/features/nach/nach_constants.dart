@@ -31,4 +31,6 @@ class NACHConstants {
   static const String kBelow60 = "below60";
   static const String kValid = "valid";
   static const String kInValid = "invalid";
+  static const String kBankListSaved = "Bank List saved successfully";
+  static const String kBankListFailed = "Error saving file";
 }

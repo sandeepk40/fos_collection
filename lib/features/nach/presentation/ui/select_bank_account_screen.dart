@@ -67,6 +67,7 @@ class SelectBankAccountView extends StatelessWidget {
     return BlocConsumer<SelectBankAccountBloc, SelectBankAccountState>(
         listener: (context, state) {
       switch (state.status) {
+        case SelectBankAccountStatus.participateBankListSuccess:
         case SelectBankAccountStatus.failure:
           CommonUtils.showSnackBar(state.errorMessage, context);
           break;

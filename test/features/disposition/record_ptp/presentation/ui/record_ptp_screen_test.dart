@@ -249,7 +249,7 @@ void main() {
     await tester.tap(dispositionDropDown);
     await tester.pumpAndSettle();
 
-    final dispositionDropDownItem = find.text(kPromiseToPay).first;
+    final dispositionDropDownItem = find.text(kPromiseToPay).last;
     await tester.tap(dispositionDropDownItem);
     await tester.pumpAndSettle();
 

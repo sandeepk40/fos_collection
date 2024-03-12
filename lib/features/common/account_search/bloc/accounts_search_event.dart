@@ -13,5 +13,7 @@ abstract class AccountsSearchEvent extends Equatable {
 class OnSearchTypeEvent extends AccountsSearchEvent {
   final String? searchText;
   const OnSearchTypeEvent({this.searchText});
+  @override
+  List<Object> get props => [searchText!];
 }
 

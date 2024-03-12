@@ -249,7 +249,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                   context.getColor(AppColor.primary_background_white),
               appBar: AppBarFullScreenWidget(
                 titleWidget: state.isSearched
-                    ? CustomerNameSearch(
+                    ? CustomerSearchDropDownWidget(
                         searchTextMaxLength:
                             AllocatedAccountsConstants.kMaxLength15,
                         searchFieldHintText: context

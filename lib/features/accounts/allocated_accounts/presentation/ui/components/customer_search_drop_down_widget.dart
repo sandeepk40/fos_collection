@@ -12,7 +12,7 @@ import "../../../../../common/account/domain/entities/allocated_account_entity.d
 import "../../../../../common/account_search/bloc/accounts_search_bloc.dart";
 import "../../bloc/allocated_accounts_bloc.dart";
 
-class CustomerNameSearch extends StatefulWidget {
+class CustomerSearchDropDownWidget extends StatefulWidget {
   /// A default list of values that can be used for an initial list of elements to select from
   final List? initialList;
 
@@ -56,7 +56,7 @@ class CustomerNameSearch extends StatefulWidget {
 
 
   /// Creates a TextFieldSearch for displaying selected elements and retrieving a selected element
-  const CustomerNameSearch({
+  const CustomerSearchDropDownWidget({
     Key? key,
     required this.initialList,
     required this.searchTextMaxLength,
@@ -80,7 +80,7 @@ class CustomerNameSearch extends StatefulWidget {
   _TextFieldSearchState createState() => _TextFieldSearchState();
 }
 
-class _TextFieldSearchState extends State<CustomerNameSearch> {
+class _TextFieldSearchState extends State<CustomerSearchDropDownWidget> {
   final FocusNode _focusNode = FocusNode();
   late OverlayEntry _overlayEntry;
   final LayerLink _layerLink = LayerLink();
@@ -343,6 +343,7 @@ class _TextFieldSearchState extends State<CustomerNameSearch> {
 
   @override
   Widget build(BuildContext context) {
+
     return BlocConsumer<AccountsSearchBloc, AccountsSearchDataState>(
       listener: (context, state) {
         if (state.status == AccountsSearchStatus.onSearchsuccess) {
@@ -388,13 +389,20 @@ class _TextFieldSearchState extends State<CustomerNameSearch> {
                                       RegExp(widget.searchRegXText!))
                                 ],
                                 onChanged: (value) {
+                                  bool _wasEmpty = false;
+
                                   setState(() {
-                                    if ((value ?? "").length >= 3) {
+
+                                    if ( (value ?? "").length >= 3) {
+                                      _wasEmpty = true;
                                       widget.onChange?.call(value);
-                                    }else{
-                                       updateList([]);
+                                    }
+                                    if (_wasEmpty && (value ?? "").length <= 2) {
+                                      updateList([]);
                                     }
                                   });
+
+
                                 },
                                 decoration: InputDecoration(
                                     counterText: "",

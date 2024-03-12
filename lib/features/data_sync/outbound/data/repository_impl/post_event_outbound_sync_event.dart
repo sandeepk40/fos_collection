@@ -1,18 +1,28 @@
 import "dart:convert";
 import "package:database/collection/data_sync/models/constants.dart";
 import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
+import "package:network/endpoints/common/error_response.dart";
+import "package:network/repository/models/result.dart";
 import "../../../../../core/collection_enums.dart";
+import "../../../../accounts/account_details/data/datasource/remote/record_payment_print_api.dart";
 import "../../../../accounts/account_details/data/model/record_print_request_model.dart";
-import "../../../../accounts/account_details/domain/repositories/record_payment_print_repository.dart";
+import "../../../../common/services/domain/repository/common_service_repository.dart";
 import "../../domain/repository/outbound_sync_event.dart";
 
+import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/error/network_error_helper.dart";
+import "../../../../accounts/account_details/data/model/record_print_response_model.dart";
+
 class PostEventOutboundSyncEventImpl implements PostEventOutboundSyncEvent {
-  late RecordPaymentPrintRepository recordPaymentPrintRepository;
+
   late OutboundSyncEventDBSource dbSource;
+  late CommonServiceRepository commonServiceRepository;
+  late final RecordPrintApi recordPrintApi;
 
   PostEventOutboundSyncEventImpl({
+    required this.recordPrintApi,
     required this.dbSource,
-    required this.recordPaymentPrintRepository,
+    required this.commonServiceRepository
   });
 
   @override
@@ -21,19 +31,55 @@ class PostEventOutboundSyncEventImpl implements PostEventOutboundSyncEvent {
       var dbModel = dbSource.getPendingPostCallEvents(id: id);
       if (dbModel != null) {
         if (dbModel.apiName == APIName.recordPrint.name) {
-          await recordPaymentPrintRepository.paymentRecordReceipt(
+          final Result<dynamic> result = await _paymentRecordReceipt(
               recordPrintRequestModel: RecordPrintRequestModel.fromJson(
                   json.decode(dbModel.apiResponse ?? "")));
-          await dbSource.updateSyncEvent(
-            id: id,
-            syncStatus: OutboundSyncEventDBConstants.completed,
-          );
-          return true;
+          if (result is Success<dynamic>) {
+            await dbSource.updateSyncEvent(
+              id: id,
+              syncStatus: OutboundSyncEventDBConstants.completed,
+            );
+            return true;
+          } else if (result is Fail<dynamic>) {
+            if (NetworkErrorHelper.isErrorFromBackend(result.errorCode)) {
+              await dbSource.updateSyncEvent(
+                id: id,
+                syncStatus: OutboundSyncEventDBConstants.failed,
+                syncError: result.errorMessage,
+              );
+            }
+          }
         }
       }
     } catch (_) {
       return false;
     }
     return false;
+  }
+
+
+  Future<Result<dynamic>> _paymentRecordReceipt(
+      {required RecordPrintRequestModel recordPrintRequestModel}) async {
+    try {
+      var httpResponse = await recordPrintApi.recordPrint(
+          recordPrintRequestModel: recordPrintRequestModel);
+      RecordPrintResponseModel responseModel = httpResponse.data;
+      switch (checkResponseStatus(responseModel.status.toLowerCase())) {
+        case APIStatus.success:
+          return Result.success(responseModel);
+        case APIStatus.failure:
+          if (NetworkErrorHelper.isErrorFromBackendAndApigee(
+              responseModel.status)) {
+            await commonServiceRepository.saveErrorApiDetailsIntoDB(
+                requestBody: recordPrintRequestModel.toJson(),
+                response: httpResponse.response,
+                page: ApiPageConstants.accountDetailPage);
+          }
+          return Result.failure(ErrorResponse(responseModel.status ?? "",
+              responseModel.errorResponse?.messages ?? []));
+      }
+    } catch (e) {
+      return Result.apiFailure(e);
+    }
   }
 }

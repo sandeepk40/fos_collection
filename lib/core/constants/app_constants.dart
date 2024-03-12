@@ -78,6 +78,7 @@ class ApiParamsConstants {
 class ApiPageConstants {
   static const String recordPtpPage = "Record PTP";
   static const String collectPaymentPage = "Collect Payment";
+  static const String accountDetailPage = "Account Detail";
 }
 
 class FileConstants {

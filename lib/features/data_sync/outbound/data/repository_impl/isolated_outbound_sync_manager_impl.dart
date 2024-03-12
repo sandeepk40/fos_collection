@@ -186,6 +186,7 @@ class InitiateOutboundSync {
         OutboundSyncEventDBSourceImpl(buildNumber: configModel.databaseVersion);
     var dio = IsolatedNetworkClient(configModel).dio;
     RecordPtpApi recordPtpApi = RecordPtpApi(dio);
+    RecordPrintApi recordPrintApi = RecordPrintApi(dio);
     CollectPaymentApi collectPaymentApi = CollectPaymentApi(dio);
     FileHandler fileHandler = FileHandler(fileSystem: FileSystem());
     var commonServiceRepository = CommonServiceRepositoryImpl(
@@ -201,10 +202,10 @@ class InitiateOutboundSync {
         commonServiceRepository: commonServiceRepository,
       ),
       postEventOutboundSyncEvent: PostEventOutboundSyncEventImpl(
-          dbSource: dataSource,
-          recordPaymentPrintRepository: RecordPaymentPrintRepositoryImpl(
-              networkInfo: NetworkConnectivityInfo(),
-              recordPrintApi: RecordPrintApi(CollectionNetworkClient().dio))),
+        dbSource: dataSource,
+        recordPrintApi: recordPrintApi,
+        commonServiceRepository: commonServiceRepository,
+      ),
       ptpOutboundSyncEvent: PtpOutboundSyncEventImpl(
         dbSource: dataSource,
         recordPtpApi: recordPtpApi,

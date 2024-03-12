@@ -7,12 +7,14 @@ import "package:database/collection/data_sync/tables/post_api_db.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../network/network_service.dart";
+import "../../../../disposition/record_ptp/data/model/record_ptp_response_model.dart";
 import "../../domain/repositories/record_payment_print_repository.dart";
 import "../datasource/remote/record_payment_print_api.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:network/repository/models/result.dart";
 
 import "../model/record_print_request_model.dart";
+import "../model/record_print_response_model.dart";
 
 class RecordPaymentPrintRepositoryImpl extends RecordPaymentPrintRepository {
   final NetworkConnectivityInfo networkInfo;
@@ -56,11 +58,12 @@ class RecordPaymentPrintRepositoryImpl extends RecordPaymentPrintRepository {
     try {
       var response = await _recordPrintApi.recordPrint(
           recordPrintRequestModel: recordPrintRequestModel);
-      switch (checkResponseStatus(response.status)) {
+      RecordPrintResponseModel responseModel = response.data;
+      switch (checkResponseStatus(responseModel.status)) {
         case APIStatus.success:
           return Result.success(true);
         case APIStatus.failure:
-          return Result.failure(response.errorResponse);
+          return Result.failure(responseModel.errorResponse);
       }
     } catch (e) {
       return Result.apiFailure(e);

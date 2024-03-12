@@ -741,4 +741,10 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get provideOtherBank => 'Provide other bank details.';
+
+  @override
+  String get nameMismatchFound => 'Name Mismatch found';
+
+  @override
+  String get inactiveAccount => 'Inactive Account';
 }

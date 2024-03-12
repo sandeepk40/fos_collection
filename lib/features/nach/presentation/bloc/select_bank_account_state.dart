@@ -1,15 +1,19 @@
 import "package:equatable/equatable.dart";
 
 import "../../domain/entities/select_bank_account_entity.dart";
+import "../../domain/entities/verify_account_status_response_entity.dart";
 
 enum SelectBankAccountStatus {
   initial,
   success,
   loading,
   failure,
+  participateBankListSuccess,
   showAddAccountBottomSheet,
   addBankAccountSuccess,
   addBankAccountFailure,
+  pennyDropNameMatchSuccess,
+  pennyDropFailure,
   none,
 }
 
@@ -20,6 +24,7 @@ class SelectBankAccountState extends Equatable {
   final String accountName;
   final String customerType;
   final SelectBankAccountListEntity? selectBankAccountListEntity;
+  final int selectAccountIndex;
   final String accountNumberErrMessage;
   final String confirmAccountNumberErrMessage;
   final String ifscCodeErrMessage;
@@ -30,6 +35,7 @@ class SelectBankAccountState extends Equatable {
   final Map<String, String>? borrowerCoBorrowersMap;
   final String hpaNumber;
   final bool isIndividual;
+  final VerifyBankAccountStatusResponseEntity? nameMatchResponseEntity;
 
   const SelectBankAccountState(
       {this.status = SelectBankAccountStatus.none,
@@ -47,6 +53,8 @@ class SelectBankAccountState extends Equatable {
       this.borrowerCoBorrowersMap,
       this.hpaNumber = "",
       this.isIndividual = false,
+      this.selectAccountIndex = -1,
+      this.nameMatchResponseEntity,
       this.selectBankAccountListEntity});
 
   SelectBankAccountState copyWith({
@@ -65,6 +73,8 @@ class SelectBankAccountState extends Equatable {
     Map<String, String>? borrowerCoBorrowersMap,
     String? hpaNumber,
     bool? isIndividual,
+    int? selectAccountIndex,
+    VerifyBankAccountStatusResponseEntity? nameMatchResponseEntity,
     SelectBankAccountListEntity? selectBankAccountListEntity,
   }) {
     return SelectBankAccountState(
@@ -87,6 +97,9 @@ class SelectBankAccountState extends Equatable {
         accountName: accountName ?? this.accountName,
         customerType: customerType ?? this.customerType,
         isIndividual: isIndividual ?? this.isIndividual,
+        selectAccountIndex: selectAccountIndex ?? this.selectAccountIndex,
+        nameMatchResponseEntity:
+            nameMatchResponseEntity ?? this.nameMatchResponseEntity,
         selectBankAccountListEntity:
             selectBankAccountListEntity ?? this.selectBankAccountListEntity);
   }
@@ -110,5 +123,7 @@ class SelectBankAccountState extends Equatable {
         customerType,
         selectBankAccountListEntity,
         isIndividual,
+        selectAccountIndex,
+        nameMatchResponseEntity,
       ];
 }

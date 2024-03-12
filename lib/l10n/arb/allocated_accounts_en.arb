@@ -244,6 +244,8 @@
   "pennyDropCheckBoxText": "I hereby declare that I have verified the above mentioned Bank account details belong to the applicant",
   "pennyDropSuccess": "Penny drop successful!",
   "active": "Active",
-  "provideOtherBank": "Provide other bank details."
+  "provideOtherBank": "Provide other bank details.",
+  "nameMismatchFound": "Name Mismatch found",
+  "inactiveAccount": "Inactive Account"
 
 }

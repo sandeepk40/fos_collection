@@ -20,13 +20,13 @@ void main() {
           lastReceiptIssuedMobileNo: "9845634567",
           payments: [
         PaymentHistoryItemEntity(
-            paymentDate: "2023-03-02",
+            paymentDate: "2023-03-02 00:00:00",
             amount: 1000.00,
             receiptNo: "120343",
             paymentMode: "Cash",
             mobileNo: "123655467547"),
         PaymentHistoryItemEntity(
-            paymentDate: "2023-04-02",
+            paymentDate: "2023-04-02 00:00:00",
             amount: 1500.00,
             receiptNo: "355650343",
             paymentMode: "Cash",

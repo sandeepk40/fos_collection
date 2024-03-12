@@ -2,6 +2,7 @@ import "dart:async";
 import "dart:convert";
 import "dart:typed_data";
 
+import "package:config/config.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
@@ -62,7 +63,7 @@ class DynamicQrCodeWidget extends StatelessWidget {
                     child: InAppWebView(
                       initialUrlRequest: URLRequest(
                           url: Uri.parse(
-                              CollectionAppConfig.kPaymentDynamicQrCodePageUrl),
+                              Config.manager.getStringConfig(key: ConfigKeys.collectionDynamicQRCodeUrl)),
                           method: CollectionAppConfig.postMethod,
                           body: Uint8List.fromList(utf8.encode(
                               "${CollectionAppConfig.contractParam}=${state.hpaNumber}&${CollectionAppConfig.mobviParam}=${state.mobileNumber}&${CollectionAppConfig.amountParam}=${state.amount}")),

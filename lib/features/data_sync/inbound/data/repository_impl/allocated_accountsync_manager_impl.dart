@@ -141,6 +141,8 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
   }
 
   Future<void> fetchHPANumbersAndUserInfo() async {
+    //TODO: mvp payment history offline disable, phase2 is will be enabled
+    return;
     final hpaNumbers =
         allocatedAccountSyncDBSource.getHPANumbersWithNoPaymentHistory();
     if (hpaNumbers.isNotEmpty) {

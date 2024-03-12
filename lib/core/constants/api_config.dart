@@ -1,8 +1,7 @@
 const getMasterFiltersUrl = "master/api/v1/filter-data";
 
 class CollectionAppConfig {
-  static const String kPaymentDynamicQrCodePageUrl =
-      "https://vehicleloanuat.mahindrafs.com/ui/QR_CAMS_SCAN.aspx";
+
   static const String getMethod = "GET";
   static const String postMethod = "POST";
   static const String contentType = "Content-Type";

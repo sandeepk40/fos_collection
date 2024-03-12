@@ -22,7 +22,7 @@ class DenominationWidget extends StatelessWidget {
   Function onValueChanged;
   Function(String) onDeletePressed;
   Function(String) onAddPressed;
-  List<String> list = CommonUtils.getDenominationList();
+  List<String> list = List<String>.from(CommonUtils.getDenominationList());
   List<String> selectedValues = [];
 
   DenominationWidget(
@@ -59,21 +59,16 @@ class DenominationWidget extends StatelessWidget {
           itemCount: denominationList!.length,
           itemBuilder: (context, index) {
             List<String> filterList = index != 0
-                ? list.where((element) {
-                    // Check if the element is not present in the transactionList
-                    return denominationList?.any((denominationType) =>
-                            denominationType.value == element) !=
-                        true;
-                  }).toList()
-                : list;
-            if (index != 0) {
-              filterList.insert(
-                  0, denominationList![denominationList!.length - 1].value);
-            }
+                ? List<String>.from(list
+                    .where((element) => !denominationList!
+                        .take(index)
+                        .any((denomination) => denomination.value == element))
+                    .toList())
+                : List<String>.from(list);
             return _DenominationRow(
               selectedValues:
                   denominationList?.map((e) => e.value).toList() ?? [],
-              key: ValueKey(index),
+              key: ValueKey(denominationList![index].value),
               index: index,
               denominationEntity: denominationList![index],
               list: filterList,
@@ -170,8 +165,6 @@ class _DenominationRow extends StatefulWidget {
 class _DenominationRowState extends State<_DenominationRow> {
   late TextEditingController totalAmountController;
   late TextEditingController amountController;
-  List<String> list =CommonUtils.getDenominationList();
-  List<int> listValues =CommonUtils.getDenominationIntList();
   bool isDenominationEditable = true;
   List<String> denominationsList = [];
 
@@ -187,11 +180,7 @@ class _DenominationRowState extends State<_DenominationRow> {
         ? ""
         : widget.denominationEntity.quantity.toString();
     totalAmountController.text = widget.denominationEntity.total.toString();
-    denominationsList.addAll(list);
-    list.retainWhere((element) =>
-        !(widget.selectedValues
-            .any((selectedValue) => selectedValue == element)) ||
-        element == widget.denominationEntity.value);
+    denominationsList.addAll(widget.list);
   }
 
   void updateFieldValues() {
@@ -199,7 +188,7 @@ class _DenominationRowState extends State<_DenominationRow> {
                 ? amountController.text
                 : "0") ??
             0.0) *
-        listValues[denominationsList.indexOf(widget.denominationEntity.value)];
+        double.parse(widget.denominationEntity.value);
     totalAmountController.text = "$total";
     widget.denominationEntity.total = total;
     widget.denominationEntity.quantity = int.parse(
@@ -227,14 +216,13 @@ class _DenominationRowState extends State<_DenominationRow> {
             padding:
                 const EdgeInsets.symmetric(horizontal: Constants.kPadding20),
             child: DropdownMenuWidget(
-                hintText: isDenominationEditable ?
-                    context.dispositionAndDepositionLocalization.valueText:
-                kRupees + widget.denominationEntity.value,
+                hintText:
+                    context.dispositionAndDepositionLocalization.valueText,
                 enable: isDenominationEditable,
-                selectedItem: kRupees + widget.denominationEntity.value,
+                selectedItem: widget.denominationEntity.value,
                 errorIcon: FOSIcons.error_icon,
                 errorText: kRequiredFieldMsg,
-                dropdownItems: list,
+                dropdownItems: widget.list,
                 width: Constants.kSize160,
                 onSelected: (String value) {
                   widget.denominationEntity.value = value;
@@ -286,6 +274,13 @@ class _DenominationRowState extends State<_DenominationRow> {
         height: Constants.kSize80,
       ),
     ]);
+  }
+
+  @override
+  void dispose() {
+    totalAmountController.dispose();
+    amountController.dispose();
+    super.dispose();
   }
 
   void _onDeleteButtonPopup() {

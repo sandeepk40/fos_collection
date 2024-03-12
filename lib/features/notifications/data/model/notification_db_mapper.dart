@@ -20,7 +20,7 @@ class NotificationDbMapper {
                   .where((notification) =>
                       notification.notificationsType == element)
                   .toList();
-          if (element == kReceiptWithErrorType) {
+          if (element == kReceiptWithErrorNotificationType) {
             for (var item in categorisedNotifications) {
               for (NotificationsListData data
                   in (item.notificationsListData ?? [])) {

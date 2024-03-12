@@ -25,4 +25,12 @@ class NACHConstants {
   static const kIndividualValue = "individual";
   static const kNonIndividualValue = "nonIndividual";
   static const String kDefaultText = " (Default)";
+  static const String kPleaseWait = "Please wait";
+  static const String kAbove80 = "above80";
+  static const String kBetween60To80 = "between60To80";
+  static const String kBelow60 = "below60";
+  static const String kValid = "valid";
+  static const String kInValid = "invalid";
+  static const String kBankListSaved = "Bank List saved successfully";
+  static const String kBankListFailed = "Error saving file";
 }

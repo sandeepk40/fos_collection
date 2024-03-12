@@ -85,6 +85,8 @@ class MediaUploadOutboundSyncEventImpl implements MediaUploadOutboundSyncEvent {
             .addAll(createUploadMediaModels(dbImages: dbModel.vehicleImages));
         uploadFiles.addAll(
             createUploadMediaModels(dbImages: dbModel.visitProofImages));
+        uploadFiles.addAll(
+            createUploadMediaModels(dbImages: dbModel.vehicleInsuranceImages));
       }
     } else {
       var dbModel = dbSource.getCollectPayment(id: id);
@@ -99,6 +101,8 @@ class MediaUploadOutboundSyncEventImpl implements MediaUploadOutboundSyncEvent {
             dbImages: dbModel.recordPtpDB?.vehicleImages ?? []));
         uploadFiles.addAll(createUploadMediaModels(
             dbImages: dbModel.recordPtpDB?.visitProofImages ?? []));
+        uploadFiles.addAll(createUploadMediaModels(
+            dbImages: dbModel.recordPtpDB?.vehicleInsuranceImages ?? []));
       }
     }
     if (uploadFiles.isNotEmpty) {

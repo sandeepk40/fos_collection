@@ -1,6 +1,6 @@
 import "package:equatable/equatable.dart";
 
-class NotificationEntity extends Equatable{
+class NotificationEntity extends Equatable {
   final String? notificationId;
   final String? notificationType;
   final List<String?>? loanAccounts;
@@ -21,12 +21,12 @@ class NotificationEntity extends Equatable{
 
   @override
   List<Object?> get props => [
-    notificationId,
-    notificationType,
-    loanAccounts,
-    notificationTime,
-    notificationTitle,
-    notificationContent,
-    isNotificationReadByUser,];
-
+        notificationId,
+        notificationType,
+        loanAccounts,
+        notificationTime,
+        notificationTitle,
+        notificationContent,
+        isNotificationReadByUser,
+      ];
 }

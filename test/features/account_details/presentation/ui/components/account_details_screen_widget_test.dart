@@ -8,6 +8,7 @@ import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/accounts/account_details/data/repository_imp/account_details_repository_impl.dart";
 import "package:fos_collection/features/accounts/account_details/data/repository_imp/payment_history_repository_impl.dart";
+import "package:fos_collection/features/accounts/account_details/domain/repositories/get_statcard_repository.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/legal_history_repository.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/record_payment_print_repository.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/address_list_bottom_sheet.dart";
@@ -62,6 +63,8 @@ class MockUserLocationDbDataSourceImpl extends Mock
 class MockRecordPaymentPrintRepository extends Mock
     implements RecordPaymentPrintRepository {}
 
+class MockGetStatCardRepository extends Mock implements GetStatCardRepository {}
+
 void main() async {
   late AccountDetailsRepositoryImpl accountDetailsRepositoryImpl;
   late PaymentHistoryRepositoryImpl paymentHistoryRepositoryImpl;
@@ -77,6 +80,7 @@ void main() async {
   late UserAccountDatabaseConnector userInfoDataDBSource;
   late MockUserLocationDbDataSourceImpl mockUserLocationDbDataSourceImpl;
   late MockRecordPaymentPrintRepository mockRecordPaymentPrintRepository;
+  late MockGetStatCardRepository mockGetStatCardRepository;
 
   final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
       onlineCallRepo: OnlineCallRepositoryImpl(
@@ -104,6 +108,8 @@ void main() async {
     mockLegalHistoryRepository = MockLegalHistoryRepository();
     mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
     mockRecordPaymentPrintRepository = MockRecordPaymentPrintRepository();
+    mockGetStatCardRepository = MockGetStatCardRepository();
+
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     userInfoDataDBSource = MockUserInfoDataDBSourceImpl();
@@ -133,6 +139,7 @@ void main() async {
         paymentHistoryRepo: paymentHistoryRepositoryImpl,
         allocatedAccountsRepository: mockAllocatedAccountsRepository,
         recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
+        getStatCardRepository: mockGetStatCardRepository,
         latLongRepo: mockLatLongRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -177,6 +184,7 @@ void main() async {
         paymentHistoryRepo: paymentHistoryRepositoryImpl,
         latLongRepo: mockLatLongRepository,
         recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
+        getStatCardRepository: mockGetStatCardRepository,
         allocatedAccountsRepository: mockAllocatedAccountsRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -220,6 +228,7 @@ void main() async {
         paymentHistoryRepo: paymentHistoryRepositoryImpl,
         latLongRepo: mockLatLongRepository,
         recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
+        getStatCardRepository: mockGetStatCardRepository,
         allocatedAccountsRepository: mockAllocatedAccountsRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -262,6 +271,7 @@ void main() async {
         paymentHistoryRepo: paymentHistoryRepositoryImpl,
         latLongRepo: mockLatLongRepository,
         recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
+        getStatCardRepository: mockGetStatCardRepository,
         allocatedAccountsRepository: mockAllocatedAccountsRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -307,6 +317,7 @@ void main() async {
         paymentHistoryRepo: paymentHistoryRepositoryImpl,
         latLongRepo: mockLatLongRepository,
         recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
+        getStatCardRepository: mockGetStatCardRepository,
         allocatedAccountsRepository: mockAllocatedAccountsRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(

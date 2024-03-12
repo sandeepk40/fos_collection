@@ -368,8 +368,6 @@ const String noAgentDetailFound =
     "Agent mobile number is not found. Please check.";
 const String kCallPlaced = "Call successfully placed";
 //Deposition constants
-const String kDd = "DD";
-
 const String kAll = "All";
 const String kCreated = "Created";
 const String kRejected = "Rejected";
@@ -444,13 +442,22 @@ const String kNewAllocatedAccountCaseNotificationHeader =
     "New cases have been allocated to you.";
 const String kNewCCCaseNotificationHeader =
     "Call Center has referred cases to you.";
+const String kReceiptWithErrorNotificationHeader =
+    "Error reported on receipt but not actioned.";
 const String kNewAllocatedAccountCaseNotificationBody =
     " new cases have been allocated to you.";
 const String kCCNotificationBodyPrefix = "Call Center has referred ";
 const String kCCNotificationBodySuffix =
     " new cases to you that require your action.";
+const String kReceiptErrorNotificationBodyPrefix =
+    "Kindly resolve the error on receipt number";
+const String kReceiptErrorNotificationBodySuffix =
+    "by visiting the branch. This is pending for last";
+const String kDays = "days";
+
 const String kAllocatedAccountsNotificationType = "allocationuser";
 const String kCCReferredNotificationType = "ccreferred";
+const String kReceiptWithErrorType = "RECEIPT_WITH_ERROR";
 const String kTimeFormat24Hours = "HH:mm";
 const String kDateTimeFormat24HourMonthInName = "dd MMM, HH:mm";
 const String kUserDataStorageFailure = "UserDataStorageFailure";
@@ -496,8 +503,6 @@ const String kSubHead =
     "First Floor,Sri Das Foundation Building S 20/51 -5 & Sb 20/52-4 , CANTT, MALL RTT MALL ROAD, Above Ubi Bank, VARANASI M ";
 const String kDuplicateAccount = " DUPLICATE - ACCOUNT";
 const String kReceiptRegular = "RECEIPT (Regular)";
-const String kQrCodeUrl =
-    "https://do_qr_uat.mahindrafs.com:8081/UI/ValidateQR.aspx?Flag=RT&QRCode=";
 const String kSetting = "Setting";
 const String kCallStarted = "STARTED";
 const String kCallNotConnected = "Not Connected";

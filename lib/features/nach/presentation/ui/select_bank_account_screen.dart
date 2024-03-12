@@ -1,3 +1,4 @@
+import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
@@ -8,6 +9,7 @@ import "package:dls/widgets/buttons/outlined_buttons/outlined_button_widget.dart
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:localization/localization.dart";
 
 import "../../../../core/components/custom_loading_indicator.dart";
 import "../../../../core/components/no_data_found_widget.dart";
@@ -18,19 +20,25 @@ import "../../../../core/utils/common_utils.dart";
 import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../nach/presentation/bloc/select_bank_account_state.dart";
 import "../../../nach/presentation/bloc/select_bank_account_event.dart";
+import "../../../widgets/custom_dialog_box_widget.dart";
 import "../../domain/entities/select_bank_account_entity.dart";
 import "../../nach_constants.dart";
+import "../../nach_widget_keys.dart";
 import "../bloc/select_bank_account_bloc.dart";
 import "components/add_contact_bottom_sheet.dart";
 import "components/bank_account_widget.dart";
+import "components/penny_drop_dialog_widget.dart";
 
 class SelectBankAccountScreen extends StatelessWidget {
   final Map<String, String> borrowerCoBorrowersMap;
   final String hpaNumber;
-  SelectBankAccountScreen(
-      {super.key,
-      required this.borrowerCoBorrowersMap,
-      required this.hpaNumber});
+  final bool isIndividual;
+  SelectBankAccountScreen({
+    super.key,
+    required this.borrowerCoBorrowersMap,
+    required this.hpaNumber,
+    required this.isIndividual,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +46,8 @@ class SelectBankAccountScreen extends StatelessWidget {
       create: (context) => SelectBankAccountBloc()
         ..add(SelectBankAccountInitialEvent(
             hpaNumber: hpaNumber,
-            borrowerCoBorrowersMap: borrowerCoBorrowersMap)),
+            borrowerCoBorrowersMap: borrowerCoBorrowersMap,
+            isIndividual: isIndividual)),
       child: SelectBankAccountView(
         borrowerCoBorrowersMap: borrowerCoBorrowersMap,
       ),
@@ -280,7 +289,9 @@ class SelectBankAccountView extends StatelessWidget {
                                                   .selectBankAccountListEntity
                                                   ?.accountList) &&
                                               state.selectedAccount.isNotEmpty
-                                          ? () {}
+                                          ? () {
+                                              _pennyDropPopup(context);
+                                            }
                                           : null,
                                     ),
                                   ),
@@ -381,6 +392,38 @@ class SelectBankAccountView extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+
+  void _pennyDropPopup(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return PennyDropDialogWidget(
+          key: NachWidgetKeys.pennyDropDialogKey,
+          image: AppAsset.document_success,
+          title: context.allocatedAccountLocalization.pennyDropSuccess,
+          beneficiaryName: "Balram Naidu Shadija",
+          accountStatus: context.allocatedAccountLocalization.active,
+          additionalText: context.allocatedAccountLocalization.provideOtherBank,
+          declarationText:
+              context.allocatedAccountLocalization.pennyDropCheckBoxText,
+          secondaryButtonTitle: context.allocatedAccountLocalization.proceed,
+          onSecondaryButtonClick: () {
+            Navigator.of(context).pop();
+          },
+          primaryButtonTitle:
+              context.allocatedAccountLocalization.changeAccount,
+          onPrimaryButtonClick: () {
+            Navigator.of(context).pop();
+          },
+          isCloseButtonVisible: true,
+          onCloseButtonClick: () {
+            Navigator.of(context).pop();
+          },
+        );
+      },
+      barrierDismissible: false,
     );
   }
 }

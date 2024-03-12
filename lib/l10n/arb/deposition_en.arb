@@ -23,7 +23,7 @@
   "payInSlipNumberText": "Pay-In slip no.",
   "payInSlipAmountText": "Pay-In slip amount.",
   "totalNumberOfReceiptsText": "Total no. of receipts",
-  "placeOfDepositText": "Place of Deposit",
+  "placeOfDepositText": "Place of deposit",
   "bankAccountText": "Bank account",
   "branchText": "Branch",
   "selectBranchText": "Select Branch",
@@ -32,11 +32,11 @@
   "ensurePISAmountCorrectText": "Ensure the pay-in slip amount and acknowledgement slip is Correct",
   "pleaseVisitBranchForSubmissionText": "Please visit branch for submission of bank acknowledgement copy",
   "detailsUpdatedSuccessfullyForCashierAckText": "Details updated successfully for cashier acknowledgement",
-  "receiptNumberText": "Receipt no.",
-  "receiptAmountText": "Receipt amount",
+  "receiptNumberText": "Receipt Number",
+  "receiptAmountText": "Receipt Amount",
   "collectPaymentText": "Collect payment",
-  "customerNameText": "Customer name",
-  "receiptDateText": "Receipt date",
+  "customerNameText": "Customer Name",
+  "receiptDateText": "Receipt Date",
   "bankText": "Bank",
   "mmfslBranchText": "MMFSL Branch",
   "reasonText": "Reason",
@@ -176,5 +176,6 @@
            "type":"String"
           }
         }
-      }
+      },
+  "noSearchRecordFoundText":"No Results Found for"
 }

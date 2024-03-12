@@ -43,8 +43,18 @@ class VerifyAccountStatusDataModel {
   @JsonKey(name: "accountName", defaultValue: "")
   String? accountName;
 
+  @JsonKey(name: "score", defaultValue: 0.0)
+  double? score;
+
+  @JsonKey(name: "result", defaultValue: false)
+  bool? result;
+
   VerifyAccountStatusDataModel(
-      {this.statusAsPerSource, this.accountNumber, this.accountName});
+      {this.statusAsPerSource,
+      this.accountNumber,
+      this.accountName,
+      this.score,
+      this.result});
 
   factory VerifyAccountStatusDataModel.fromJson(Map<String, dynamic> json) =>
       _$VerifyAccountStatusDataModelFromJson(json);

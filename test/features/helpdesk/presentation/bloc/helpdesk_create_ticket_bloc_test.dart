@@ -1,10 +1,8 @@
 import "package:dio/dio.dart";
-import "package:dls/assets/app_asset.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/common/master_config.dart";
-import "package:fos_collection/features/disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "package:fos_collection/features/helpdesk/data/model/helpdesk_issue_data_model.dart";
 import "package:fos_collection/features/helpdesk/data/model/raise_a_ticket_data.dart";
 import "package:fos_collection/features/helpdesk/presentation/bloc/helpdesk_create_ticket_bloc.dart";
@@ -108,7 +106,7 @@ void main() {
       expectLater(helpdeskBloc.stream, emitsInOrder(expectedStates));
     });
     test("emit when A file is selected", () async {
-      helpdeskBloc.add(UpdateMediaList(data.files));
+      helpdeskBloc.add(UpdateMediaList(fileList: data.files));
 
       var expected = RaiseATicketData();
       expected.selectedIssue = "";
@@ -127,8 +125,8 @@ void main() {
       expectLater(helpdeskBloc.stream, emitsInOrder(expectedStates));
     });
     test("emit when A file is removed", () async {
-      helpdeskBloc.add(UpdateMediaList(data.files));
-      helpdeskBloc.add(OnMediaItemRemoved(1, data.files));
+      helpdeskBloc.add(UpdateMediaList(fileList: data.files));
+      helpdeskBloc.add(OnMediaItemRemoved(index: 1, fileList: data.files));
 
       var expected = RaiseATicketData();
       expected.selectedIssue = "";
@@ -147,9 +145,11 @@ void main() {
       expectLater(helpdeskBloc.stream, emitsInOrder(expectedStates));
     });
     test("emit when Comment is added", () async {
-      helpdeskBloc.add(OnSelectedIssue(data.issueList.last.issueName, 1));
-      helpdeskBloc.add(OnSelectedSubIssue(data.issueList.last.subIssues.last));
-      helpdeskBloc.add(OnCommentUpdated("message"));
+      helpdeskBloc.add(OnSelectedIssue(
+          selectedIssue: data.issueList.last.issueName, selectedIndex: 1));
+      helpdeskBloc.add(OnSelectedSubIssue(
+          selectedSubIssue: data.issueList.last.subIssues.last));
+      helpdeskBloc.add(OnCommentUpdated(comments: "message"));
 
       var expected = RaiseATicketData();
       expected.selectedIssue = data.issueList.last.issueName;
@@ -176,8 +176,10 @@ void main() {
       expectLater(helpdeskBloc.stream, emitsInOrder(expectedStates));
     });
     test("emit when Sub Issue Type  is Selected", () async {
-      helpdeskBloc.add(OnSelectedIssue(data.issueList.last.issueName, 1));
-      helpdeskBloc.add(OnSelectedSubIssue(data.issueList.last.subIssues.first));
+      helpdeskBloc.add(OnSelectedIssue(
+          selectedIssue: data.issueList.last.issueName, selectedIndex: 1));
+      helpdeskBloc.add(OnSelectedSubIssue(
+          selectedSubIssue: data.issueList.last.subIssues.first));
 
       var expected = RaiseATicketData();
       expected.selectedIssue = data.issueList.last.issueName;
@@ -209,7 +211,8 @@ void main() {
     });
     test("emit when Issue Type - ${data.issueList.first.issueName} is Selected",
         () async {
-      helpdeskBloc.add(OnSelectedIssue(data.issueList.first.issueName, 0));
+      helpdeskBloc.add(OnSelectedIssue(
+          selectedIssue: data.issueList.first.issueName, selectedIndex: 0));
       var expected = RaiseATicketData();
       expected.selectedIssue = data.issueList.first.issueName;
       expected.selectedSubIssue = "";
@@ -229,7 +232,8 @@ void main() {
     });
     test("emit when Issue Type - ${data.issueList.last.issueName} is Selected",
         () async {
-      helpdeskBloc.add(OnSelectedIssue(data.issueList.last.issueName, 1));
+      helpdeskBloc.add(OnSelectedIssue(
+          selectedIssue: data.issueList.last.issueName, selectedIndex: 1));
       var expected = RaiseATicketData();
       expected.selectedIssue = data.issueList.last.issueName;
       expected.selectedIssuePosition = 1;
@@ -263,13 +267,11 @@ void main() {
             status: HelpDeskCreateTicketStatus.loading,
             state_key: ValueKey(helpdeskBloc.count + 1),
             isShowLoader: true,
-            isReset: false,
             data: expected),
         HelpDeskLoadedState(
             status: HelpDeskCreateTicketStatus.failure,
             state_key: ValueKey(helpdeskBloc.count + 2),
             isShowLoader: false,
-            isReset: false,
             data: expected),
       ];
       expectLater(helpdeskBloc.stream, emitsInOrder(expectedStates));

@@ -5,6 +5,7 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/buttons/outlined_buttons/outlined_button_widget.dart";
+import "package:dls/widgets/text_field/outlined_text_field_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
@@ -131,6 +132,7 @@ class _AddContactBottomSheetState extends State<AddContactBottomSheet> {
                             top: Constants.kPadding8,
                           ),
                           child: DropdownMenuWidget(
+                              key: NachWidgetKeys.typeOfCustomerDropDownVKey,
                               hintText: context
                                   .allocatedAccountLocalization.typeOfCustomer,
                               isMandatory: true,
@@ -161,6 +163,7 @@ class _AddContactBottomSheetState extends State<AddContactBottomSheet> {
                             helperIconData: FOSIcons.error_icon,
                             isError: state.ifscCodeErrMessage.isNotEmpty,
                             helperText: state.ifscCodeErrMessage,
+                            isLeftPaddingRequired: false,
                             onChanged: (value) =>
                                 widget.onChangeIFSCCode(value),
                           ),
@@ -200,6 +203,7 @@ class _AddContactBottomSheetState extends State<AddContactBottomSheet> {
                                 bankNameController ?? TextEditingController(),
                             isMandatory: true,
                             editEnabled: false,
+                            isLeftPaddingRequired: false,
                           ),
                         ),
                         Padding(
@@ -212,6 +216,7 @@ class _AddContactBottomSheetState extends State<AddContactBottomSheet> {
                             isError: state.accountNumberErrMessage.isNotEmpty,
                             helperIconData: FOSIcons.error_icon,
                             helperText: state.accountNumberErrMessage,
+                            isLeftPaddingRequired: false,
                             maxLines: 1,
                             labelText: context
                                 .allocatedAccountLocalization.accountNumber,
@@ -241,6 +246,7 @@ class _AddContactBottomSheetState extends State<AddContactBottomSheet> {
                             maxLines: 1,
                             maxChars: NACHConstants.kAccountNumberMaxLength,
                             helperText: state.confirmAccountNumberErrMessage,
+                            isLeftPaddingRequired: false,
                             isError:
                                 state.confirmAccountNumberErrMessage.isNotEmpty,
                             helperIconData: FOSIcons.error_icon,
@@ -277,12 +283,14 @@ class _AddContactBottomSheetState extends State<AddContactBottomSheet> {
                             isMandatory: true,
                             editEnabled: false,
                             inputText: state.accountName,
+                            isLeftPaddingRequired: false,
                           ),
                         ),
                         Padding(
                           padding:
                               const EdgeInsets.only(top: Constants.kPadding14),
                           child: DropdownMenuWidget(
+                              key: NachWidgetKeys.accountTypeDropDownVKey,
                               hintText: context
                                   .allocatedAccountLocalization.accountType,
                               isMandatory: true,

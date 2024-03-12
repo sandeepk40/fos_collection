@@ -1,3 +1,4 @@
+import "package:config/config.dart";
 import "package:flutter/cupertino.dart";
 import "package:fos_mobile_plugin/flutter_bluetooth_vt97_printer_plugin.dart";
 
@@ -7,7 +8,7 @@ import "../constants/app_strings.dart";
 
 class PrinterUtils{
   PrinterUtils();
-
+  static String kQrCodeUrl = Config.manager.getStringConfig(key: ConfigKeys.collectionQRCodeUrl);
   static String details = "", trans_details = "",bottom_details = "";
   static String DASH_LINE = '------------------------------------------------------';
   static late StringBuffer receiptBuffer, transactionBuffer, bottomBuffer;

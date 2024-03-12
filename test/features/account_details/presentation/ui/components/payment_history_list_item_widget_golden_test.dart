@@ -20,7 +20,7 @@ void main() {
             "Payment History List Item with showPrintReceipt true",
             PaymentHistoryListItemWidget(
               itemEntity: PaymentHistoryItemEntity(
-                  paymentDate: "2023-03-02",
+                  paymentDate: "2023-03-02 00:00:00",
                   amount: 1000.00,
                   receiptNo: "120343",
                   paymentMode: "Cash",
@@ -33,7 +33,7 @@ void main() {
             "Payment History List Item with showPrintReceipt false",
             PaymentHistoryListItemWidget(
               itemEntity: PaymentHistoryItemEntity(
-                  paymentDate: "2023-04-02",
+                  paymentDate: "2023-04-02 00:00:00",
                   amount: 1000.00,
                   receiptNo: "120343",
                   paymentMode: "Cash",
@@ -46,7 +46,7 @@ void main() {
             "Payment History List Item with showPrintReceipt true and Resend Receipt true",
             PaymentHistoryListItemWidget(
               itemEntity: PaymentHistoryItemEntity(
-                  paymentDate: "2023-12-02",
+                  paymentDate: "2023-12-02 00:00:00",
                   amount: 1000.00,
                   receiptNo: "120343",
                   paymentMode: "Cash",

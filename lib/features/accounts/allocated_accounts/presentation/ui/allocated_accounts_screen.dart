@@ -7,6 +7,7 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../../core/utils/common_utils.dart";
 import "../../../../common/account_search/bloc/accounts_search_bloc.dart";
 import "components/customer_search_drop_down_widget.dart";
 import "../../../../../core/components/contact_list_bottom_sheet.dart";
@@ -259,20 +260,15 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                             AllocatedAccountsConstants.kSearchRegXText,
                         initialList: state.listAccounts,
                         onChange: (searchText) {
-                          if ((searchText ?? "").length >= 3) {
-                            context
-                                .read<AccountsSearchBloc>()
-                                .add(OnSearchTypeEvent(searchText: searchText));
-                          }
+                          context
+                              .read<AccountsSearchBloc>()
+                              .add(OnSearchTypeEvent(searchText: searchText));
                         },
                         onSelect: (allocatedAccountEntity) {
-                          widget.allocatedAccountsActions?.onCardTap(
-                              allocatedAccountEntity.loanAccountNumber,
-                              allocatedAccountEntity.contactNumberList,
-                              allocatedAccountEntity.addressEntity,
-                              allocatedAccountEntity.accountName,
-                              allocatedAccountEntity.customerEmail,
-                              allocatedAccountEntity.legalInitiated);
+                          context.read<AllocatedAccountsBloc>().add(
+                              OnSearchIconTapEvent(
+                                  searchText: allocatedAccountEntity
+                                      .loanAccountNumber));
                         },
                         onClickSearchIcon: (searchText) {
                           context.read<AllocatedAccountsBloc>().add(

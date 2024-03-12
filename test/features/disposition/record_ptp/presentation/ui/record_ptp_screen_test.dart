@@ -258,7 +258,102 @@ void main() {
     expect(find.text("20"), findsOneWidget);
     await tester.pumpWidget(widget);
   });
+
+  testWidgets(
+      "Record PTP - Mode of contact is CALL and disposition is Walk in branch",
+          (WidgetTester tester) async {
+        final MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi =
+        MockAllocatedAccountSuccessApi();
+        final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
+        MockAllocatedAccountsDbSource();
+        final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
+        final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
+        AllocatedAccountsRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            dbSource: mockAllocatedAccountSyncDBSource,
+            accountListingDbDataSource: mockAllocatedAccountsDbSource);
+        final PTPMOMMasterDataRepositoryImpl ptpmomMasterDataRepositoryImpl =
+        PTPMOMMasterDataRepositoryImpl(
+            dataSource: mockPTPMOMMasterDataDBSource,
+            ptpMomMasterDataApi: MockPTPMOMMasterDataApi(),
+            networkInfo: MockNetworkConnectivityInfo());
+        final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
+        RecordPtpRepositoryManagerImpl(
+            uploadRepository: MockCloudUploadRepository(),
+            dataSource: MockOutboundSyncEventDBSource(),
+            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+            networkInfo: MockNetworkConnectivityInfo(),
+            recordPtpMomApi: MockRecordPtpApi());
+        allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
+            dbSource: mockAllocatedAccountSyncDBSource);
+        var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
+            accountListingDbDataSource: allocatedAccountsDbDataSource,
+            networkInfo: MockNetworkConnectivityInfo(),
+            accountDetailsApi: MockAccountDetailsApi(mockDio));
+
+        var unDepositedPaymentsRepositoryImpl = UnDepositedPaymentsRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            unDepositedPaymentsApi: MockUnDepositedPaymentsApi(),
+            dataSource: MockUnDepositedPaymentsDbDataSource());
+
+        mockStorage = MockStorage();
+        mockConfigMasterDataRepository = MockConfigMasterDataRepository();
+        mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
+
+        RecordPtpBloc recordPtpMomBloc = RecordPtpBloc(
+            recordPtpMomRepository: recordPtpRepositoryManagerImpl,
+            masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
+            accountDetailsRepository: accountDetailsRepositoryImpl,
+            allocatedAccountsRepository: accountsRepositoryImpl,
+            unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
+            userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+            systemStatusManager: MockSystemStatusManagerData(),
+            storage: mockStorage,
+            configMasterDataRepository: mockConfigMasterDataRepository);
+
+        final TestableWidgetWrapper widget = TestableWidgetWrapper(
+          childWidget: BlocProvider<RecordPtpBloc>(
+            create: (_) => recordPtpMomBloc,
+            child: RecordPtpView(
+              hpaNumber: "1234567",
+            ),
+          ),
+        );
+
+        await tester.pumpWidget(widget);
+        await tester.binding.setSurfaceSize(Size(1064, 768));
+        await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+        expect(find.byKey(ValueKey(kpaymentHpa)), findsOneWidget);
+        expect(find.byKey(ValueKey("k_ModeOfContactWidget")), findsOneWidget);
+        await tester.tap(
+          find.descendant(
+              of: find.byType(RadioButtonWidget),
+              matching: find.byType(Radio<String>).first),
+          warnIfMissed: false,
+        );
+        await tester.pumpAndSettle();
+
+        final dispositionDropDown = find.byKey(ValueKey("k_disposition_drop_down"));
+        expect(dispositionDropDown, findsOneWidget);
+        await tester.tap(dispositionDropDown);
+        await tester.pumpAndSettle();
+
+        final dispositionDropDownItem = find.text(kPromiseToPayBranch).last;
+        await tester.tap(dispositionDropDownItem);
+        await tester.pumpAndSettle();
+
+        var amountTextField = find.byKey(ValueKey("k_amount_field"));
+        await tester.enterText(amountTextField, "20");
+        expect(find.text("20"), findsOneWidget);
+        await tester.pumpWidget(widget);
+      });
+
 }
+
+
 
 //void main() {
 // IntegrationTestWidgetsFlutterBinding.ensureInitialized(); // NEW

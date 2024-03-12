@@ -1,4 +1,3 @@
-import "dart:io" show Platform;
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/app_asset_context_extension.dart";
 import "dart:io";
@@ -8,7 +7,6 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
-import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -26,10 +24,13 @@ import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/utils/timer_service.dart";
 import "../../../../common/account/domain/entities/contact_address_entity.dart";
+import "../../../../common/attachments_viewer/attachment_view_screen.dart";
 import "../../../../common/components/contact_number_list_widget.dart";
 import "../../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "../../../../nach/nach_constants.dart";
+import "../../../../nach/presentation/ui/select_bank_account_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../data/model/account_details_request_model.dart";
@@ -40,7 +41,6 @@ import "components/account_details_accordions_widget.dart";
 import "components/address_list_bottom_sheet.dart";
 import "components/customer_details_widget.dart";
 import "components/no_contact_number_found_bottomsheet.dart";
-import "components/wrong_single_contact_widget.dart";
 import "view_legal_history_screen.dart";
 
 class AccountDetailsScreen extends StatelessWidget {
@@ -354,6 +354,10 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                         _showCallInProgress(
                             context.allocatedAccountLocalization.loadingText);
                       } else if (state.status ==
+                          AccountDetailStatus.getStatCardLoading) {
+                        _showCallInProgress(
+                            context.allocatedAccountLocalization.loadingText);
+                      } else if (state.status ==
                           AccountDetailStatus.latLongSuccess) {
                         Navigator.pop(context);
                         openMap(context, state.latitude ?? 0.0,
@@ -361,7 +365,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       } else if (state.status ==
                           AccountDetailStatus.latLongFailure) {
                         Navigator.pop(context);
-                        addressListBottomSheetScaffoldKey.currentState?.context
+                        bottomSheetScaffoldKey.currentState?.context
                             .showSnackBarView(state.errorMessage ?? "");
                       } else if (state.status ==
                           AccountDetailStatus.legalHistorySuccess) {
@@ -380,6 +384,27 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                           AccountDetailStatus.legalHistoryFailure) {
                         Navigator.pop(context);
                         _legalHistoryDialogPopup(state.accountDetailsAlert);
+                      } else if (state.status ==
+                          AccountDetailStatus.getStatCardSuccess) {
+                        Navigator.pop(context);
+                        collectionGlobalNavigatorKey.currentState?.push(
+                          MaterialPageRoute(
+                            builder: (context) {
+                              return AttachmentViewerScreen(
+                                  fileType: state.docType ?? FileType.pdf,
+                                  base64Data: state.statCardData ?? "",
+                                  fileName: state.fileName ?? "");
+                            },
+                          ),
+                        );
+                      } else if (state.status ==
+                          AccountDetailStatus.getStatCardFailure) {
+                        Navigator.pop(context);
+                        _showPopup(
+                          context,
+                          state.errorMessage ??
+                              context.collectionCommonLocalization.failureText,
+                        );
                       }
                       if (msg != "") {
                         var snackBar = SnackBar(content: Text(msg));
@@ -521,7 +546,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                               .accountDetailsEntity?.isOffline);
                                       break;
                                     case ContactActionItemType.viewStatCard:
-                                      // TODO: Handle this case.
+                                      performActionOnClick(actionType, context,
+                                          widget.hpaNumber);
                                       break;
                                     case ContactActionItemType.recordPTPMOM:
                                       performActionOnClick(actionType, context,
@@ -538,6 +564,56 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                     default:
                                       break;
                                   }
+                                },
+                                onRegisterNACHTap: () {
+                                  if (state.accountDetailsEntity?.isOffline ??
+                                      false) {
+                                    return;
+                                  }
+                                  int count = 0;
+                                  Map<String, String> borrowerCoBorrowersMap =
+                                      {};
+                                  bool isIndividual = state
+                                          .accountDetailsEntity
+                                          ?.borrowerDetailsEntity
+                                          ?.isIndividual ??
+                                      false;
+                                  if (isIndividual) {
+                                    borrowerCoBorrowersMap.putIfAbsent(
+                                        NACHConstants.kBorrower,
+                                        () =>
+                                            state.accountDetailsEntity
+                                                ?.borrowerDetailsEntity
+                                                ?.name() ??
+                                            "");
+                                  } else {
+                                    borrowerCoBorrowersMap.putIfAbsent(
+                                        NACHConstants.kBorrower,
+                                        () =>
+                                            state
+                                                .accountDetailsEntity
+                                                ?.borrowerDetailsEntity
+                                                ?.entityName ??
+                                            "");
+                                  }
+                                  state.accountDetailsEntity?.coBorrowerEntity
+                                      ?.forEach((element) {
+                                    count++;
+                                    borrowerCoBorrowersMap.putIfAbsent(
+                                        "${NACHConstants.kCoBorrower} $count",
+                                        () => element.name() ?? "");
+                                  });
+                                  Navigator.push(context,
+                                      MaterialPageRoute(builder: (context) {
+                                    return SelectBankAccountScreen(
+                                      hpaNumber: state.accountDetailsEntity
+                                              ?.hpaNumber ??
+                                          "",
+                                      borrowerCoBorrowersMap:
+                                          borrowerCoBorrowersMap,
+                                      isIndividual: isIndividual,
+                                    );
+                                  }));
                                 },
                               ),
                               const SizedBox(
@@ -649,6 +725,30 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         barrierDismissible: false,
       );
     }
+  }
+
+  void _showPopup(
+    BuildContext context,
+    String errorMessage,
+  ) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return CustomDialogBoxWidget(
+          image: AppAsset.technical_error,
+          title: errorMessage,
+          primaryButtonTitle: getTranslated(context, "ok_text"),
+          onPrimaryButtonClick: () {
+            Navigator.of(context).pop();
+          },
+          isCloseButtonVisible: true,
+          onCloseButtonClick: () {
+            Navigator.of(context).pop();
+          },
+        );
+      },
+      barrierDismissible: false,
+    );
   }
 
   void _legalHistoryDialogPopup(AccountDetailsAlert? alert) {
@@ -807,6 +907,11 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       case ContactActionItemType.location:
         _showAddressListBottomSheet(
             buildContext, contactAddressListEntity, isOffline);
+        break;
+      case ContactActionItemType.viewStatCard:
+        context
+            .read<AccountDetailsBloc>()
+            .add(GetStatCardClickEvent(hpaNumber: widget.hpaNumber));
         break;
       case ContactActionItemType.recordPTPMOM:
         return collectionGlobalNavigatorKey.currentState

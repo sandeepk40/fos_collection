@@ -77,7 +77,7 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   String get totalNumberOfReceiptsText => 'Total no. of receipts';
 
   @override
-  String get placeOfDepositText => 'Place of Deposit';
+  String get placeOfDepositText => 'Place of deposit';
 
   @override
   String get bankAccountText => 'Bank account';
@@ -104,19 +104,19 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   String get detailsUpdatedSuccessfullyForCashierAckText => 'Details updated successfully for cashier acknowledgement';
 
   @override
-  String get receiptNumberText => 'Receipt no.';
+  String get receiptNumberText => 'Receipt Number';
 
   @override
-  String get receiptAmountText => 'Receipt amount';
+  String get receiptAmountText => 'Receipt Amount';
 
   @override
   String get collectPaymentText => 'Collect payment';
 
   @override
-  String get customerNameText => 'Customer name';
+  String get customerNameText => 'Customer Name';
 
   @override
-  String get receiptDateText => 'Receipt date';
+  String get receiptDateText => 'Receipt Date';
 
   @override
   String get bankText => 'Bank';
@@ -488,4 +488,15 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
 
   @override
   String get cashOffline => 'Cash Offline';
+
+  @override
+  String get consumedLimitErrorText => 'Cluster level cash limit exceeded for this customer. Please collect payment using Cheque/DD or digital mode';
+
+  @override
+  String consumedLimitCollectPaymentCashErrorText(String allowedAmount) {
+    return 'Based on cluster cash limit, max. of Rs.$allowedAmount cash payment is only allowed currently.';
+  }
+
+  @override
+  String get noSearchRecordFoundText => 'No Results Found for';
 }

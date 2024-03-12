@@ -130,7 +130,7 @@ class ImageTextWithColumnWidget extends StatelessWidget {
         }
       case kCalender:
         {
-          icon = Icon(color: AppColors.primaryDarkBlack, Icons.calendar_month);
+          icon = Icon(color: AppColors.primaryDarkBlack, FOSIcons.calendar);
           break;
         }
     }

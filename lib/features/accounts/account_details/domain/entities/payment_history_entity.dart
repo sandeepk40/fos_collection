@@ -71,13 +71,16 @@ class PaymentHistoryEntity extends Equatable {
     LinkedHashMap<String, List<TableCell>> paymentHistoryTableData =
         LinkedHashMap();
     paymentHistoryTableData[kLastReceiptIssuedMobileNo] = [
-      TableCell(cellText: lastReceiptIssuedMobileNo ?? "")
+      TableCell(cellText: lastReceiptIssuedMobileNo ?? ""),
+      TableCell(cellText: "")
     ];
     paymentHistoryTableData[kSOA] = [
-      TableCell(cellText: kView, isHyperLink: true)
+      TableCell(cellText: kView, isHyperLink: true),
+      TableCell(cellText: "")
     ];
     paymentHistoryTableData[kCurrentNACHMandateStatus] = [
-      TableCell(cellText: currentNACHMandateStatus ?? "")
+      TableCell(cellText: currentNACHMandateStatus ?? ""),
+      TableCell(cellText: kRegister, isHyperLink: true)
     ];
     return paymentHistoryTableData;
   }
@@ -103,50 +106,55 @@ class PaymentHistoryItemEntity extends Equatable {
   late String? instrumentNo;
   late String? instrumentDate;
   late String? ifscCode;
+  late bool? isReceiptPrintable;
   late List<TransactionType>? transactionDetails;
 
-
-  PaymentHistoryItemEntity(
-      {this.paymentId,
-        this.receiptNo,
-        this.amount,
-        this.paymentDate,
-        this.paymentMode,
-        this.denominationList,
-        this.mobileNo,
-        this.instrumentNo,
-        this.instrumentDate,
-        this.ifscCode,
-        this.transactionDetails,});
+  PaymentHistoryItemEntity({
+    this.paymentId,
+    this.receiptNo,
+    this.amount,
+    this.paymentDate,
+    this.paymentMode,
+    this.denominationList,
+    this.mobileNo,
+    this.instrumentNo,
+    this.instrumentDate,
+    this.ifscCode,
+    this.isReceiptPrintable,
+    this.transactionDetails,
+  });
 
   PaymentHistoryItemEntity copyWith() {
     return PaymentHistoryItemEntity(
-      paymentId:paymentId,
-      receiptNo:receiptNo,
-      amount:amount,
-      paymentDate:paymentDate,
-      paymentMode:paymentMode,
-      denominationList:denominationList,
-      mobileNo:mobileNo,
-      instrumentNo:instrumentNo,
-      instrumentDate:instrumentDate,
-      ifscCode:ifscCode,
-      transactionDetails:transactionDetails,);
+        paymentId: paymentId,
+        receiptNo: receiptNo,
+        amount: amount,
+        paymentDate: paymentDate,
+        paymentMode: paymentMode,
+        denominationList: denominationList,
+        mobileNo: mobileNo,
+        instrumentNo: instrumentNo,
+        instrumentDate: instrumentDate,
+        ifscCode: ifscCode,
+        transactionDetails: transactionDetails,
+        isReceiptPrintable: isReceiptPrintable);
   }
 
   @override
-  List<Object?> get props =>
-      [paymentId,
+  List<Object?> get props => [
+        paymentId,
         receiptNo,
         amount,
         paymentDate,
         paymentMode,
+        isReceiptPrintable,
         denominationList,
         mobileNo,
         instrumentNo,
         instrumentDate,
         ifscCode,
-        transactionDetails,];
+        transactionDetails,
+      ];
 }
 
 class PaymentReceiptEntity {

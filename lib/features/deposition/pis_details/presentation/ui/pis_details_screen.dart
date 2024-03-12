@@ -119,7 +119,7 @@ class PISDetailsScreen extends StatelessWidget {
                             ),
                             Spacer(),
                             Text(
-                                "${DateTimeHelper.changeDateFormatPaymentHistory(state.pisDetailsEntity?.pisCreationDate)}",
+                                "${DateTimeHelper.changeDateFormat(state.pisDetailsEntity?.pisCreationDate)}",
                                 style: Theme.of(context)
                                     .textTheme
                                     .bodySmall
@@ -143,7 +143,8 @@ class PISDetailsScreen extends StatelessWidget {
                             Text(
                                 "${context.collectionCommonLocalization.modeText}: ",
                                 style: Theme.of(context).textTheme.titleSmall),
-                            Text("${state.pisDetailsEntity?.paymentMode}",
+                            Text(
+                                "${_getPaymentModeText(context: context, modeText: state.pisDetailsEntity?.paymentMode ?? "")}",
                                 style: Theme.of(context).textTheme.titleSmall),
                           ],
                         ),
@@ -164,8 +165,11 @@ class PISDetailsScreen extends StatelessWidget {
                             "${state.pisDetailsEntity?.placeOfDeposit?.toLowerCase() == kBank.toLowerCase() ? context.dispositionAndDepositionLocalization.bankText : context.dispositionAndDepositionLocalization.mmfslBranchText}: ${(state.pisDetailsEntity?.listBankBranchAckPisEntity?.isNotEmpty ?? false) ? state.pisDetailsEntity?.listBankBranchAckPisEntity?.first.selectedMappedBankDetailEntity?.branchName : state.pisDetailsEntity?.branchName}",
                             style: Theme.of(context).textTheme.bodyMedium,
                           ),
-                          const SizedBox(height: Constants.kSize20),
-                          Container(
+                          if (state.pisDetailsEntity?.placeOfDeposit
+                                  ?.toLowerCase() ==
+                              kBank.toLowerCase()) ...[
+                            const SizedBox(height: Constants.kSize20),
+                            Container(
                               decoration: BoxDecoration(
                                 color: context.getColor(AppColor.primary_white),
                                 borderRadius:
@@ -275,7 +279,9 @@ class PISDetailsScreen extends StatelessWidget {
                                               .bodySmall),
                                     ),
                                 ],
-                              )),
+                              ),
+                            ),
+                          ],
                           if (state.pisDetailsEntity?.status?.toLowerCase() ==
                               ViewPayInSlipType.rejected.name) ...[
                             const SizedBox(height: Constants.kSize20),
@@ -375,6 +381,18 @@ class PISDetailsScreen extends StatelessWidget {
         },
       ),
     );
+  }
+
+  String _getPaymentModeText(
+      {required BuildContext context, required String modeText}) {
+    if (modeText.toLowerCase() == kDD.toLowerCase()) {
+      return context.dispositionAndDepositionLocalization.ddText;
+    } else if (modeText.toLowerCase() == kCash.toLowerCase()) {
+      return context.dispositionAndDepositionLocalization.cashText;
+    } else if (modeText.toLowerCase() == kCheque.toLowerCase()) {
+      return context.dispositionAndDepositionLocalization.chequeText;
+    }
+    return "";
   }
 
   void _showErrorDialog(BuildContext context) {

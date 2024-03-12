@@ -644,7 +644,7 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get noMobileNumberforSms => 'No mobile number exists to contact borrower via SMS';
 
   @override
-  String get accountHolderNameCannotMoreThan255Digits => 'Account holder name cannot be more than 255 digits.';
+  String get accountHolderNameCannotMoreThan255Digits => 'Account holder name cannot be more than 255 characters.';
 
   @override
   String get loanRecallNoticeText => 'Loan recall notice';
@@ -653,7 +653,7 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get demandNoticeText => 'Demand notice';
 
   @override
-  String get arbitrationNoticeText => 'Arbitration Notice';
+  String get arbitrationNoticeText => 'Arbitration notice';
 
   @override
   String get permanentAddressLabelText => 'Permanent Address';
@@ -663,4 +663,82 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get officeAddressLabelText => 'Office Address';
+
+  @override
+  String get selectBankAccount => 'Select Bank Account';
+
+  @override
+  String get selectRepaymentBankAccount => 'Select repayment bank account';
+
+  @override
+  String get participatingBanksList => 'Participating banks list - E-nach/E-mandate/UPI';
+
+  @override
+  String get customersAccountWillBeCredited => 'Customer’s account will be credited with ₹1.00,  which will be reversed.';
+
+  @override
+  String get addNewAccount => 'Add New Account';
+
+  @override
+  String get proceed => 'Proceed';
+
+  @override
+  String get bankName => 'Bank name';
+
+  @override
+  String get accountNumber => 'Account number';
+
+  @override
+  String get inactive => 'Inactive';
+
+  @override
+  String get addNewAccountText => 'Add new account';
+
+  @override
+  String get typeOfCustomer => 'Type of customer';
+
+  @override
+  String get ifscCode => 'IFSC code';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get confirmAccountNumber => 'Confirm account number';
+
+  @override
+  String get accountHolderName => 'Account holder name';
+
+  @override
+  String get accountType => 'Account type';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get registerNach => 'Register NACH (Inactive)';
+
+  @override
+  String get beneficiaryName => 'Beneficiary Name: ';
+
+  @override
+  String get accountStatus => 'Account Status: ';
+
+  @override
+  String get changeAccount => 'Change account';
+
+  @override
+  String get pennyDropCheckBoxText => 'I hereby declare that I have verified the above mentioned Bank account details belong to the applicant';
+
+  @override
+  String get pennyDropSuccess => 'Penny drop successful!';
+
+  @override
+  String get active => 'Active';
+
+  @override
+  String get provideOtherBank => 'Provide other bank details.';
 }

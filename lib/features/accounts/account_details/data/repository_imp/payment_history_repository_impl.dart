@@ -14,6 +14,7 @@ import "package:network/utils/connectivity_info.dart";
 import "../../domain/entities/payment_history_entity.dart";
 import "package:network/repository/models/result.dart";
 
+
 class PaymentHistoryRepositoryImpl extends PaymentHistoryRepository {
   final NetworkConnectivityInfo networkInfo;
   late final PaymentHistoryApi _paymentHistoryApi;
@@ -57,7 +58,9 @@ class PaymentHistoryRepositoryImpl extends PaymentHistoryRepository {
       PaymentHistoryData paymentHistoryData) {
     return PaymentHistoryEntity(
       lastReceiptIssuedMobileNo:
-          paymentHistoryData.paymentHistory?.first.mobileNo,
+          paymentHistoryData.paymentHistory?.isNotEmpty ?? false
+              ? paymentHistoryData.paymentHistory?.first.mobileNo
+              : "",
       currentNACHMandateStatus:
           (paymentHistoryData.currentNACHMandateStatus ?? false)
               ? kActive
@@ -68,6 +71,7 @@ class PaymentHistoryRepositoryImpl extends PaymentHistoryRepository {
               receiptNo: e.receiptNo,
               paymentDate: e.paymentDate,
               paymentMode: e.paymentMode,
+              isReceiptPrintable: e.isReceiptPrintable,
               amount: e.amount,
               mobileNo: e.mobileNo,
               denominationList: e.denominationList,

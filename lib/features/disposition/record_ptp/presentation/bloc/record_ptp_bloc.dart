@@ -1,7 +1,6 @@
 import "dart:async";
 import "package:bloc/bloc.dart";
 import "package:connectivity_plus/connectivity_plus.dart";
-import "package:database/collection/data_sync/config_master_data_db_source_impl.dart";
 import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
 import "package:database/collection/undeposited_payments/undeposited_payments_db_source_impl.dart";
 import "package:dls/assets/app_asset.dart";
@@ -31,7 +30,6 @@ import "../../../../common/account/domain/entities/contact_address_entity.dart";
 import "../../../../common/account/domain/repositories/allocated_accounts_repository.dart";
 import "../../../../common/master_config.dart";
 import "../../../../common/user_location/data/local/user_location_db_data_source.dart";
-import "../../../../data_sync/inbound/data/datasource/config_api.dart";
 import "../../../../data_sync/inbound/data/repository_impl/config_master_data_repository_impl.dart";
 import "../../../../data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
 import "../../../../data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
@@ -40,6 +38,7 @@ import "../../../../data_sync/inbound/domain/repository/config_master_data_repos
 import "../../../../data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
 import "../../data/datasource/remote/undeposited_payments_api.dart";
 import "../../data/repository_impl/undeposited_payments_repository_impl.dart";
+import "../../domain/entities/consumed_limit_entity.dart";
 import "../../domain/entities/customer_traceable_entity.dart";
 import "../../domain/entities/record_ptp_enums.dart";
 import "package:image_picker/image_picker.dart";
@@ -127,6 +126,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             recordPtpMomApi: RecordPtpApi(CollectionNetworkClient().dio));
     this.accountDetailsRepository = accountDetailsRepository ??
         AccountDetailsRepositoryImpl(
+            accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
             networkInfo: NetworkConnectivityInfo(),
             accountDetailsApi:
                 AccountDetailsApi(CollectionNetworkClient().dio));
@@ -216,8 +216,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         } catch (_) {}
         recordPtpMomEntity.selectDispositionEntity = selectedValue;
       }
-      _updateUIBasedOnFields(emit,
-          isShowLoader: !(recordPtpMomEntity.isAllocatedUser ?? false));
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));
     }
@@ -232,17 +230,12 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           MasterConfig.dispositionDropdown.vehicleWithList;
       recordPtpMomEntity.proofOfVisitEntities =
           MasterConfig.dispositionDropdown.proofOfVisitList;
-      _updateUIBasedOnFields(emit,
-          isShowLoader: !(recordPtpMomEntity.isAllocatedUser ?? false));
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));
     }
-
-    await _getLocationDetails(emit);
-    await _getNetworkStatus(emit);
   }
 
-  FutureOr<void> _getLocationDetails(Emitter<RecordPtpDataState> emit) async {
+  Future<void> _getLocationDetails(Emitter<RecordPtpDataState> emit) async {
     CommonUtils.getCurrentPosition().then((position) {
       if (position != null) {
         recordPtpMomEntity.latitude = position.latitude;
@@ -262,11 +255,9 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     ));
   }
 
-  FutureOr<void> _getNetworkStatus(Emitter<RecordPtpDataState> emit) async {
+  Future<void> _getNetworkStatus(Emitter<RecordPtpDataState> emit) async {
     await NetworkConnectivityInfo().isConnected().then((value) {
       recordPtpMomEntity.isOffline = !value;
-      _updateUIBasedOnFields(emit,
-          isShowLoader: !(recordPtpMomEntity.isAllocatedUser ?? false));
     });
   }
 
@@ -283,16 +274,21 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           allocatedAccountsRepository
               .fetchAccountForSelectedHPA(event.hpaNumber);
       recordPtpMomEntity.allocatedAccountEntity = allocatedAccountEntity;
-      _updateUIBasedOnFields(emit);
+      _updateUIBasedOnFields(emit, isShowLoader: true);
     } else {
       await getAccountDetailsApi(event.hpaNumber ?? "", emit);
     }
     await Future.wait([
       _getMasterData(emit),
+      _getConsumedLimit(emit),
       _getSuperVisorVisitDetails(event.hpaNumber ?? "", emit),
       _getCustomerTraceableDetails(event.hpaNumber ?? "", emit),
       _getUnDepositedPayments(emit),
-    ]);
+      _getLocationDetails(emit),
+      _getNetworkStatus(emit),
+    ]).then((value) {
+      _updateUIBasedOnFields(emit);
+    });
   }
 
   Future<void> _getSuperVisorVisitDetails(
@@ -301,7 +297,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         .getSuperVisorVisitDetails(hpaNumber: hpaNumber);
     if (result is Success<SuperVisorVisitEntity>) {
       recordPtpMomEntity.superVisorVisitStatus = result.data.status;
-      _updateUIBasedOnFields(emit);
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));
     }
@@ -324,7 +319,23 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             contactMode: kVisit);
     if (result is Success<CustomerTraceableEntity>) {
       recordPtpMomEntity.customerTraceableStatusTypes = result.data.status;
-      _updateUIBasedOnFields(emit);
+    } else if (result is Fail) {
+      emit(state.copyWith(showLoader: false));
+    }
+  }
+
+  Future<void> _getConsumedLimit(Emitter<RecordPtpDataState> emit) async {
+    final Result<ConsumedLimitEntity> result =
+        await recordPtpMomRepository.getConsumedLimit(
+            clusterId:
+                recordPtpMomEntity.allocatedAccountEntity?.clusterId ?? "",
+            receiptDate:
+                date_time_helper.DateTimeHelper.changeDateFormatCalendarDate(
+                    DateTime.now()),
+            amount: "0");
+    if (result is Success<ConsumedLimitEntity>) {
+      recordPtpMomEntity.totalConsumedLimit =
+          int.tryParse(result.data.totalConsumedLimit ?? "");
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));
     }
@@ -368,7 +379,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     recordPtpMomEntity.userId = accountDetailsEntity.allocatedUser;
     recordPtpMomEntity.allocatedAccountEntity =
         _mapToAllocatedAccountEntity(accountDetailsEntity);
-    _updateUIBasedOnFields(emit);
+    _updateUIBasedOnFields(emit, isShowLoader: true);
   }
 
   AllocatedAccountEntity _mapToAllocatedAccountEntity(
@@ -593,7 +604,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       default:
         return;
     }
-
     _updateUIBasedOnFields(emit);
   }
 
@@ -860,7 +870,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   bool validateCollectPaymentWithCash() {
     return (recordPtpMomEntity.selectSubDispositionEntity?.name == kCash &&
-            ((recordPtpMomEntity.allocatedAccountEntity?.currentDemand ?? 0) >
+            ((recordPtpMomEntity.totalConsumedLimit ?? 0) >=
                 MasterConfig.dataConfig.kDailyCashCollectionLimit))
         ? false
         : true;
@@ -1188,7 +1198,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         .toList();
     chequeDdUnDepositedPayments = unDepositedPaymentsListEntity
         .where((element) =>
-            element.paymentMode?.toLowerCase() == kDd.toLowerCase() ||
+            element.paymentMode?.toLowerCase() == kDD.toLowerCase() ||
             element.paymentMode?.toLowerCase() == kCheque.toLowerCase())
         .toList();
     if (cashUnDepositedPayments.isNotEmpty) {

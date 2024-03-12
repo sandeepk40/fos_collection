@@ -62,6 +62,11 @@ class DateTimeHelper {
     return DateFormat(DateFormater.mmmyyyy).format(datetime);
   }
 
+  static DateTime getLastDayCalendar() {
+    DateTime now = DateTime.now();
+    return DateTime(now.year, now.month + 3, 0);
+  }
+
   static String changeDateFormatCalendarDate(DateTime datetime) {
     return DateFormat(DateFormater.yyyyMMdd).format(datetime);
   }
@@ -189,9 +194,10 @@ class DateTimeHelper {
     return false;
   }
 
-  static String? changeDateFormatPaymentHistory(String? inputDate) {
+  static String? changeDateFormat(String? inputDate,
+      {String dateFormat = DateFormater.yyyyMMdd}) {
     if (inputDate != null && inputDate.isNotEmpty) {
-      final inputFormat = DateFormat(DateFormater.yyyyMMdd);
+      final inputFormat = DateFormat(dateFormat);
       final outputFormat = DateFormat(DateFormater.ddMMMyyyy);
       final parsedDate = tryFunction(() => inputFormat.parse(inputDate));
       if (parsedDate != null) {

@@ -2,7 +2,7 @@ import "package:equatable/equatable.dart";
 
 import "../../../../core/collection_enums.dart";
 
-class ActivitiesCalendarEntity extends Equatable {
+class WeekViewCalendarEntity extends Equatable {
   String date;
   int ptpCount;
   int followupCount;
@@ -10,7 +10,7 @@ class ActivitiesCalendarEntity extends Equatable {
   int total;
   CalendarNudgeType calendarNudgeType;
 
-  ActivitiesCalendarEntity(
+  WeekViewCalendarEntity(
       {required this.date,
       required this.ptpCount,
       required this.followupCount,

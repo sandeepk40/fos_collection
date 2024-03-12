@@ -6,6 +6,10 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../common/soa/component/bloc/soa_bloc.dart";
+import "../../../../../nach/nach_constants.dart";
+import "../../../../../nach/presentation/ui/select_bank_account_screen.dart";
+import "../../../domain/entities/borrower_details_entity.dart";
+import "../../../domain/entities/co_borrower_guarantor_entity.dart";
 import "../../../domain/entities/payment_history_entity.dart";
 import "../view_soa_screen.dart";
 import "no_data_found_widget.dart";
@@ -14,11 +18,17 @@ import "table_widget.dart";
 
 class PaymentHistoryWidget extends StatelessWidget {
   PaymentHistoryWidget(
-      {super.key, required this.paymentHistoryEntity, required this.isOffline, required this.printData});
+      {super.key,
+      required this.paymentHistoryEntity,
+      required this.isOffline,
+      required this.printData,
+      this.borrowerDetailsEntity,
+      this.coBorrowerEntity});
   final PaymentHistoryEntity? paymentHistoryEntity;
   Function(PaymentHistoryItemEntity, PaymentHistoryEntity) printData;
-
   final bool isOffline;
+  final BorrowerDetailsEntity? borrowerDetailsEntity;
+  final List<CoBorrowerEntity>? coBorrowerEntity;
   @override
   Widget build(BuildContext context) {
     return paymentHistoryEntity != null
@@ -41,7 +51,9 @@ class PaymentHistoryWidget extends StatelessWidget {
                         child: Column(
                           children: [
                             PaymentHistoryListWidget(
-                                paymentHistoryEntity: paymentHistoryEntity, printData: printData,),
+                              paymentHistoryEntity: paymentHistoryEntity,
+                              printData: printData,
+                            ),
                             //SizedBox(height: Constants.kPadding4),
                             TableWidget(
                               keyValueHash: paymentHistoryEntity!
@@ -58,10 +70,15 @@ class PaymentHistoryWidget extends StatelessWidget {
   Map<String, Map<int, void Function(BuildContext)>?>? getCallBacksMap() {
     Map<int, void Function(BuildContext)>? callBackMap =
         <int, void Function(BuildContext)>{};
+    Map<int, void Function(BuildContext)>? callBackRegisterNACHMap =
+        <int, void Function(BuildContext)>{};
     Map<String, Map<int, void Function(BuildContext)>?>? callBacksMap =
         <String, Map<int, void Function(BuildContext)>?>{};
     callBackMap.putIfAbsent(0, () => onViewTap);
+    callBackRegisterNACHMap.putIfAbsent(1, () => onClickRegisterNACH);
     callBacksMap.putIfAbsent(kSOA, () => callBackMap);
+    callBacksMap.putIfAbsent(
+        kCurrentNACHMandateStatus, () => callBackRegisterNACHMap);
     return callBacksMap;
   }
 
@@ -76,6 +93,34 @@ class PaymentHistoryWidget extends StatelessWidget {
           contractNo: paymentHistoryEntity?.hpaNo,
           empCode: paymentHistoryEntity?.contactNo,
         ),
+      );
+    }));
+  }
+
+  void onClickRegisterNACH(BuildContext context) {
+    if (isOffline) {
+      return;
+    }
+    int count = 0;
+    Map<String, String> borrowerCoBorrowersMap = {};
+    bool isIndividual = borrowerDetailsEntity?.isIndividual ?? false;
+    if (isIndividual) {
+      borrowerCoBorrowersMap.putIfAbsent(
+          NACHConstants.kBorrower, () => borrowerDetailsEntity?.name() ?? "");
+    } else {
+      borrowerCoBorrowersMap.putIfAbsent(NACHConstants.kBorrower,
+          () => borrowerDetailsEntity?.entityName ?? "");
+    }
+    coBorrowerEntity?.forEach((element) {
+      count++;
+      borrowerCoBorrowersMap.putIfAbsent(
+          "${NACHConstants.kCoBorrower} $count", () => element.name() ?? "");
+    });
+    Navigator.push(context, MaterialPageRoute(builder: (context) {
+      return SelectBankAccountScreen(
+        hpaNumber: paymentHistoryEntity?.hpaNo ?? "",
+        borrowerCoBorrowersMap: borrowerCoBorrowersMap,
+        isIndividual: isIndividual,
       );
     }));
   }

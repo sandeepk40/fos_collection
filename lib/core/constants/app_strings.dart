@@ -22,6 +22,9 @@ const String kLoanDetailsLabel = "Loan Details";
 const String kVehicleDetailsLabel = "Vehicle/Collateral Details";
 const String kLinkedLoanDetailsLabel = "Linked Loan Details";
 const String kLegalHistoryLabel = "Legal History";
+const String kLoanRecallLabel = "Loan recall Notice";
+const String kDemandLabel = "Demand Notice";
+const String kArbiLabel = "Arbitration Notice";
 const String kPaymentHistoryLabel = "Payment History";
 const String kLocationHistoryLabel = "Location History";
 const String kBureauHistoryLabel = "Bureau History";
@@ -58,6 +61,7 @@ const String kDeliquencyString = "Deliquency string\n(last 6 months)";
 const String kCollectionPropensity = "Collection propensity";
 const String kRepaymentScheduleView = "Repayment schedule";
 const String kView = "View";
+const String kRegister = "Register";
 //bureau_history_entity.dart
 const String kOffUsLastPaymentDate = "Off-us last payment date";
 const String kOffUsPaymentAmount = "Off-us payment amount";
@@ -364,8 +368,6 @@ const String noAgentDetailFound =
     "Agent mobile number is not found. Please check.";
 const String kCallPlaced = "Call successfully placed";
 //Deposition constants
-const String kDd = "DD";
-
 const String kAll = "All";
 const String kCreated = "Created";
 const String kRejected = "Rejected";
@@ -440,13 +442,22 @@ const String kNewAllocatedAccountCaseNotificationHeader =
     "New cases have been allocated to you.";
 const String kNewCCCaseNotificationHeader =
     "Call Center has referred cases to you.";
+const String kReceiptWithErrorNotificationHeader =
+    "Error reported on receipt but not actioned.";
 const String kNewAllocatedAccountCaseNotificationBody =
     " new cases have been allocated to you.";
 const String kCCNotificationBodyPrefix = "Call Center has referred ";
 const String kCCNotificationBodySuffix =
     " new cases to you that require your action.";
+const String kReceiptErrorNotificationBodyPrefix =
+    "Kindly resolve the error on receipt number";
+const String kReceiptErrorNotificationBodySuffix =
+    "by visiting the branch. This is pending for last";
+const String kDays = "days";
+
 const String kAllocatedAccountsNotificationType = "allocationuser";
 const String kCCReferredNotificationType = "ccreferred";
+const String kReceiptWithErrorType = "RECEIPT_WITH_ERROR";
 const String kTimeFormat24Hours = "HH:mm";
 const String kDateTimeFormat24HourMonthInName = "dd MMM, HH:mm";
 const String kUserDataStorageFailure = "UserDataStorageFailure";
@@ -492,8 +503,6 @@ const String kSubHead =
     "First Floor,Sri Das Foundation Building S 20/51 -5 & Sb 20/52-4 , CANTT, MALL RTT MALL ROAD, Above Ubi Bank, VARANASI M ";
 const String kDuplicateAccount = " DUPLICATE - ACCOUNT";
 const String kReceiptRegular = "RECEIPT (Regular)";
-const String kQrCodeUrl =
-    "https://do_qr_uat.mahindrafs.com:8081/UI/ValidateQR.aspx?Flag=RT&QRCode=";
 const String kSetting = "Setting";
 const String kCallStarted = "STARTED";
 const String kCallNotConnected = "Not Connected";
@@ -523,7 +532,7 @@ const String kRollRate = "rollRate";
 const String kCalender = "calender";
 const String kLegalFilesContainerKey = "legal_files";
 const String kDashBoardStorageFailure = "DashBoardDataStorageFailure";
-const String kDocumentNotAvailableMsg = "Document not available";
+const String kDocumentNotAvailableMsg = "Documents are not available";
 
 const String kColumnFirstName = "firstName";
 const String kColumnMiddleName = "middleName";

@@ -19,9 +19,14 @@ class NotificationEntityMapper {
               loanAccounts: dbNotification.loanAccounts
                   .map((accounts) => accounts)
                   .toList(),
-              errorReportedDate: dbNotification.errorReportedDate ?? "",
-              receiptNo: dbNotification.receiptNumber ?? "",
+              notificationTitle:
+                  _getReadableTitle(dbNotification.notificationType),
               isNotificationReadByUser: dbNotification.isNotificationRead,
+              notificationContent: _getReadableContent(
+                  dbNotification.notificationType,
+                  dbNotification.loanAccounts.length,
+                  receiptNumber: dbNotification.receiptNumber ?? "",
+                  errorReportedDate: dbNotification.errorReportedDate ?? ""),
             ))
         .toList();
   }
@@ -36,5 +41,42 @@ class NotificationEntityMapper {
     }
     return DateFormat(kDateTimeFormat24HourMonthInName)
         .format(dateTime?.toLocal() ?? DateTime.now().toLocal());
+  }
+
+  static String? _getReadableTitle(String? category) {
+    switch (category) {
+      case kAllocatedAccountsNotificationType:
+        return kNewAllocatedAccountCaseNotificationHeader;
+
+      case kCCReferredNotificationType:
+        return kNewCCCaseNotificationHeader;
+
+      case kReceiptWithErrorType:
+        return kReceiptWithErrorNotificationHeader;
+    }
+    return null;
+  }
+
+  static String? _getReadableContent(String? category, int count,
+      {String? receiptNumber, String? errorReportedDate}) {
+    switch (category) {
+      case kAllocatedAccountsNotificationType:
+        return count.toString() + kNewAllocatedAccountCaseNotificationBody;
+
+      case kCCReferredNotificationType:
+        return kCCNotificationBodyPrefix +
+            count.toString() +
+            kCCNotificationBodySuffix;
+
+      case kReceiptWithErrorType:
+        int noOfDays = (errorReportedDate?.isNotEmpty ?? false)
+            ? DateTime.parse(errorReportedDate!)
+                .difference(DateTime.now().toLocal())
+                .inDays
+                .abs()
+            : 0;
+        return "$kReceiptErrorNotificationBodyPrefix $receiptNumber $kReceiptErrorNotificationBodySuffix $noOfDays $kDays.";
+    }
+    return null;
   }
 }

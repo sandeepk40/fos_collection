@@ -7,7 +7,6 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:path_provider/path_provider.dart";
-import "../../../common/master_config.dart";
 import "../../../nach/presentation/bloc/select_bank_account_event.dart";
 import "../../../nach/presentation/bloc/select_bank_account_state.dart";
 import "../../data/repository_impl/add_bank_account_repository_impl.dart";
@@ -87,7 +86,8 @@ class SelectBankAccountBloc
 
   Future<void> _proceedButtonAction(
       ProceedButtonEvent event, Emitter<SelectBankAccountState> emit) async {
-    emit(state.copyWith(status: SelectBankAccountStatus.loading));
+    emit(
+        state.copyWith(status: SelectBankAccountStatus.pennyDropDialogLoading));
 
     VerifyAccountStatusRequestEntity requestEntity =
         VerifyAccountStatusRequestEntity(
@@ -107,7 +107,13 @@ class SelectBankAccountBloc
           nameMatchResponseEntity: result.data,
           status: SelectBankAccountStatus.pennyDropNameMatchSuccess));
     } else if (result is Fail) {
-      emit(state.copyWith(status: SelectBankAccountStatus.pennyDropFailure));
+      int count = state.tryAgainButtonCount;
+      if (event.isTryAgain) {
+        count += 1;
+      }
+      emit(state.copyWith(
+          status: SelectBankAccountStatus.pennyDropFailure,
+          tryAgainButtonCount: count));
     }
   }
 

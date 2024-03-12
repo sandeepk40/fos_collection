@@ -371,21 +371,16 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
         .cast<T>();
   }
 
-  List<T> getPennyDropNameMatchingValues<T>(
+  List<PennyDropAndNameMatchingEntity> getPennyDropNameMatchingValues<T>(
       List<ConfigResponseDataValue>? configValues) {
     return (configValues?.map((e) {
-              if (T == DashboardDataValueEntity) {
                 List<String> values = (e.value?.splitWithTrim("~") ?? []);
                 return PennyDropAndNameMatchingEntity(
                     lowerLimit: int.tryParse(values.safe(0) ?? "") ?? 0,
                     higherLimit: int.tryParse(values.safe(1) ?? "") ?? 0,
                     nameMatchRange: values.safe(2));
-              } else {
-                return null;
-              }
             }).toList() ??
-            [])
-        .cast<T>();
+            []);
   }
 
   DashboardItemFormat getEnumForFormat(String? value) {

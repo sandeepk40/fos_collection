@@ -7,6 +7,7 @@ enum SelectBankAccountStatus {
   initial,
   success,
   loading,
+  pennyDropDialogLoading,
   failure,
   participateBankListSuccess,
   showAddAccountBottomSheet,
@@ -36,26 +37,29 @@ class SelectBankAccountState extends Equatable {
   final String hpaNumber;
   final bool isIndividual;
   final VerifyBankAccountStatusResponseEntity? nameMatchResponseEntity;
+  int tryAgainButtonCount;
 
-  const SelectBankAccountState(
-      {this.status = SelectBankAccountStatus.none,
-      this.errorMessage = "",
-      this.accountNumberErrMessage = "",
-      this.confirmAccountNumberErrMessage = "",
-      this.ifscCodeErrMessage = "",
-      this.selectedAccount = "",
-      this.accountName = "",
-      this.customerType = "",
-      this.bankName = "",
-      this.showIFSCConfirmButton = false,
-      this.isSubmittable = false,
-      this.showLoader = false,
-      this.borrowerCoBorrowersMap,
-      this.hpaNumber = "",
-      this.isIndividual = false,
-      this.selectAccountIndex = -1,
-      this.nameMatchResponseEntity,
-      this.selectBankAccountListEntity});
+  SelectBankAccountState({
+    this.status = SelectBankAccountStatus.none,
+    this.errorMessage = "",
+    this.accountNumberErrMessage = "",
+    this.confirmAccountNumberErrMessage = "",
+    this.ifscCodeErrMessage = "",
+    this.selectedAccount = "",
+    this.accountName = "",
+    this.customerType = "",
+    this.bankName = "",
+    this.showIFSCConfirmButton = false,
+    this.isSubmittable = false,
+    this.showLoader = false,
+    this.borrowerCoBorrowersMap,
+    this.hpaNumber = "",
+    this.isIndividual = false,
+    this.selectAccountIndex = -1,
+    this.nameMatchResponseEntity,
+    this.selectBankAccountListEntity,
+    this.tryAgainButtonCount = 0,
+  });
 
   SelectBankAccountState copyWith({
     String? errorMessage,
@@ -76,6 +80,7 @@ class SelectBankAccountState extends Equatable {
     int? selectAccountIndex,
     VerifyBankAccountStatusResponseEntity? nameMatchResponseEntity,
     SelectBankAccountListEntity? selectBankAccountListEntity,
+    int? tryAgainButtonCount,
   }) {
     return SelectBankAccountState(
         errorMessage: errorMessage ?? this.errorMessage,
@@ -101,7 +106,8 @@ class SelectBankAccountState extends Equatable {
         nameMatchResponseEntity:
             nameMatchResponseEntity ?? this.nameMatchResponseEntity,
         selectBankAccountListEntity:
-            selectBankAccountListEntity ?? this.selectBankAccountListEntity);
+            selectBankAccountListEntity ?? this.selectBankAccountListEntity,
+        tryAgainButtonCount: tryAgainButtonCount ?? this.tryAgainButtonCount);
   }
 
   @override
@@ -125,5 +131,6 @@ class SelectBankAccountState extends Equatable {
         isIndividual,
         selectAccountIndex,
         nameMatchResponseEntity,
+        tryAgainButtonCount
       ];
 }

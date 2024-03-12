@@ -70,5 +70,10 @@ class GetParticipatingBankListEvent extends SelectBankAccountEvent {
 
 class ProceedButtonEvent extends SelectBankAccountEvent {
   final SelectBankAccountEntity selectBankAccountEntity;
-  const ProceedButtonEvent({required this.selectBankAccountEntity});
+  final int? count;
+  final bool isTryAgain;
+  const ProceedButtonEvent(
+      {required this.selectBankAccountEntity,
+      this.count,
+      this.isTryAgain = false});
 }

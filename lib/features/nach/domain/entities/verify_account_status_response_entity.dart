@@ -31,7 +31,7 @@ class VerifyBankAccountStatusResponseEntity with EquatableMixin {
             case NACHConstants.kBetween60To80:
               return PennyDropNameMatchingType.between60To80;
             case NACHConstants.kBelow60:
-              return PennyDropNameMatchingType.between60To80;
+              return PennyDropNameMatchingType.below60;
             default:
               return PennyDropNameMatchingType.none;
           }

@@ -461,7 +461,7 @@ class SelectBankAccountView extends StatelessWidget {
                       "") ==
                   NACHConstants.kValid
               ? getPennyDropTitle(nameMatchingType, context)
-              : "Inactive Account",
+              : context.allocatedAccountLocalization.inactiveAccount,
           beneficiaryName:
               (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
                           "") ==
@@ -513,7 +513,7 @@ class SelectBankAccountView extends StatelessWidget {
         return context.allocatedAccountLocalization.pennyDropSuccess;
       case PennyDropNameMatchingType.between60To80:
       case PennyDropNameMatchingType.below60:
-        return "Name Mismatch found";
+        return context.allocatedAccountLocalization.nameMismatchFound;
       default:
         return "";
     }

@@ -357,4 +357,34 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get dayWiseSummary => 'Day-wise Summary';
+
+  @override
+  String get noNotificationMessage => 'No Notification Found for User';
+
+  @override
+  String get newAllocatedAccountCaseNotificationHeader => 'New cases have been allocated to you.';
+
+  @override
+  String get newCCCaseNotificationHeader => 'Call Center has referred cases to you.';
+
+  @override
+  String get receiptWithErrorNotificationHeader => 'Error reported on receipt but not actioned.';
+
+  @override
+  String get newAllocatedAccountCaseNotificationBody => 'new cases have been allocated to you.';
+
+  @override
+  String get ccNotificationBodyPrefix => 'Call Center has referred';
+
+  @override
+  String get ccNotificationBodySuffix => 'new cases to you that require your action.';
+
+  @override
+  String get receiptErrorNotificationBodyPrefix => 'Kindly resolve the error on receipt number';
+
+  @override
+  String get receiptErrorNotificationBodySuffix => 'by visiting the branch. This is pending for last';
+
+  @override
+  String get days => 'days';
 }

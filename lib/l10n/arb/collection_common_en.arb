@@ -117,5 +117,15 @@
  "totalNoOfContracts": "Total no. of contracts",
  "rollRate":"Roll rate",
  "myCalender": "My calender",
- "dayWiseSummary": "Day-wise Summary"
-}
+ "dayWiseSummary": "Day-wise Summary",
+ "noNotificationMessage": "No Notification Found for User",
+ "newAllocatedAccountCaseNotificationHeader": "New cases have been allocated to you.",
+ "newCCCaseNotificationHeader": "Call Center has referred cases to you.",
+ "receiptWithErrorNotificationHeader": "Error reported on receipt but not actioned.",
+ "newAllocatedAccountCaseNotificationBody": "new cases have been allocated to you.",
+ "ccNotificationBodyPrefix": "Call Center has referred",
+ "ccNotificationBodySuffix": "new cases to you that require your action.",
+ "receiptErrorNotificationBodyPrefix": "Kindly resolve the error on receipt number",
+ "receiptErrorNotificationBodySuffix": "by visiting the branch. This is pending for last",
+ "days": "days"
+ }

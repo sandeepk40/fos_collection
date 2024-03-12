@@ -8,6 +8,9 @@ import "dart:async";
 import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 
+import "../../../../../../core/constants/app_strings.dart";
+import "../../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../../core/extensions/context_extensions.dart";
 import "../../../../../../core/utils/common_utils.dart";
 import "../../../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../../../common/account_search/bloc/accounts_search_bloc.dart";
@@ -84,7 +87,7 @@ class _TextFieldSearchState extends State<CustomerSearchDropDownWidget> {
   final FocusNode _focusNode = FocusNode();
   late OverlayEntry _overlayEntry;
   final LayerLink _layerLink = LayerLink();
-  List? filteredList = <dynamic>[];
+  List filteredList = <dynamic>[];
   bool loading = false;
   static const itemHeight = 55;
   bool? itemsFound;
@@ -146,13 +149,13 @@ class _TextFieldSearchState extends State<CustomerSearchDropDownWidget> {
     // create an empty temp list
     List tempList = <dynamic>[];
     // loop through each item in filtered items
-    for (int i = 0; i < filteredList!.length; i++) {
-      if (filteredList![i] is AllocatedAccountEntity) {
-        filteredList![i]
+    for (int i = 0; i < filteredList.length; i++) {
+      if (filteredList[i] is AllocatedAccountEntity) {
+        filteredList[i]
             .accountName
             .toLowerCase()
             .contains(controller.text.toLowerCase());
-        tempList.add(filteredList![i]);
+        tempList.add(filteredList[i]);
       }
     }
     // helper function to set tempList and other state props
@@ -190,14 +193,14 @@ class _TextFieldSearchState extends State<CustomerSearchDropDownWidget> {
         }
         // if we have a list of items, make sure the text input matches one of them
         // if not, clear the input
-        if (filteredList!.isNotEmpty) {
+        if (filteredList.isNotEmpty) {
           bool textMatchesItem = false;
           if (widget.getSelectedValue != null) {
             // try to match the label against what is set on controller
             textMatchesItem =
-                filteredList!.any((item) => item.label == controller.text);
+                filteredList.any((item) => item.label == controller.text);
           } else {
-            textMatchesItem = filteredList!.contains(controller.text);
+            textMatchesItem = filteredList.contains(controller.text);
           }
           if (textMatchesItem == false) controller.clear();
           resetList();
@@ -226,7 +229,8 @@ class _TextFieldSearchState extends State<CustomerSearchDropDownWidget> {
               FocusScope.of(context).unfocus();
             },
             child: ListTile(
-              title: Text("No matching items."),
+              title: Text(context
+                  .dispositionAndDepositionLocalization.noSearchFoundText),
               trailing: Icon(Icons.cancel),
             ),
           ),
@@ -235,7 +239,7 @@ class _TextFieldSearchState extends State<CustomerSearchDropDownWidget> {
     }
     return ListView.builder(
       controller: _scrollController,
-      itemCount: filteredList!.length,
+      itemCount: filteredList.length,
       itemBuilder: (context, i) {
         return GestureDetector(
             key: ValueKey("search_list_detector_$i"),
@@ -243,8 +247,7 @@ class _TextFieldSearchState extends State<CustomerSearchDropDownWidget> {
               // set the controller value to what was selected
               setState(() {
                 controller.clear();
-                AllocatedAccountEntity allocatedAccountEntity =
-                    filteredList![i];
+                AllocatedAccountEntity allocatedAccountEntity = filteredList[i];
                 widget.onSelect?.call(allocatedAccountEntity);
               });
               // reset the list so it's empty and not visible
@@ -254,8 +257,8 @@ class _TextFieldSearchState extends State<CustomerSearchDropDownWidget> {
             },
             child: ListTile(
                 title: widget.getSelectedValue != null
-                    ? Text(filteredList![i].label)
-                    : Text(filteredList![i].accountName)));
+                    ? Text(filteredList[i].label)
+                    : Text(filteredList[i].accountName)));
       },
       padding: EdgeInsets.zero,
       shrinkWrap: true,
@@ -289,7 +292,7 @@ class _TextFieldSearchState extends State<CustomerSearchDropDownWidget> {
   }
 
   Widget? _listViewContainer(context) {
-    if (itemsFound == true && filteredList!.isNotEmpty ||
+    if (itemsFound == true && filteredList.isNotEmpty ||
         itemsFound == false && controller.text.isNotEmpty) {
       return Container(
           height: calculateHeight().toDouble(),
@@ -298,17 +301,17 @@ class _TextFieldSearchState extends State<CustomerSearchDropDownWidget> {
     return null;
   }
 
-  num heightByLength(int length) {
+  int heightByLength(int length) {
     return itemHeight * length;
   }
 
-  num calculateHeight() {
-    if (filteredList!.length > 1) {
-      if (widget.itemsInView <= filteredList!.length) {
+  int calculateHeight() {
+    if (filteredList.length > 1) {
+      if (widget.itemsInView <= filteredList.length) {
         return heightByLength(widget.itemsInView);
       }
 
-      return heightByLength(filteredList!.length);
+      return heightByLength(filteredList.length);
     }
 
     return itemHeight;
@@ -350,6 +353,8 @@ class _TextFieldSearchState extends State<CustomerSearchDropDownWidget> {
           setState(() {
             updateList(state.listAccounts);
           });
+        }  else if (state.status == AccountsSearchStatus.failure) {
+          context.showSnackBarView(kFailedText);
         }
       },
       builder: (context, state) {
@@ -390,16 +395,18 @@ class _TextFieldSearchState extends State<CustomerSearchDropDownWidget> {
                                 ],
                                 onChanged: (value) {
                                   setState(() {
-                                    if ((value ?? "").length >= 3 && CommonUtils.containsOnlyChars(value)){
+                                    if ((value ?? "").length >= 3 &&
+                                        CommonUtils.containsOnlyChars(value)) {
                                       _wasEmpty = true;
                                       widget.onChange?.call(value);
                                     } else if (_wasEmpty &&
-                                        (value ?? "").length == 2 && (value ?? "").length == 1 && CommonUtils.containsOnlyChars(value) ) {
+                                        (value ?? "").length == 2 &&
+                                        (value ?? "").length == 1 &&
+                                        CommonUtils.containsOnlyChars(value)) {
                                       updateList([]);
-                                    }else if(value.isEmpty){
+                                    } else if (value.isEmpty) {
                                       _wasEmpty = false;
                                       updateList([]);
-
                                     }
                                   });
                                 },

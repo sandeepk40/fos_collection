@@ -116,7 +116,7 @@ class AccountsSearchBloc
       if (currentPage == 1) listAccounts.clear();
       listAccounts.addAll(result.data.allocatedAccounts);
     } else if (result is Fail) {
-
+      emit(state.copyWith(status: AccountsSearchStatus.failure));
     }
   }
 
@@ -131,7 +131,7 @@ class AccountsSearchBloc
               .subCategories ??
           [];
     } catch (_) {
-      // No data found
+      emit(state.copyWith(status: AccountsSearchStatus.noDataFound));
     }
 
     List<SubCategoryEntity> collectionStatusData = [];

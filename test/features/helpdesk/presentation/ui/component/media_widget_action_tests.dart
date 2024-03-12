@@ -49,13 +49,21 @@ void main() {
     );
 
 
+
+
+
     await tester.pumpWidget(widget);
     for (final element in find.byType(ListView).evaluate()) {
       await tester.tapAt(tester.getCenter(find.byWidget(element.widget)));
     }
     await tester.pumpAndSettle(const Duration(milliseconds: 200));
 
-    // Finder for the first dropdown button
+    final gestureDetector = find.byKey(Key("gesture_detector"));
+    expect(gestureDetector, findsOneWidget);
+    // Tap the first dropdown to open the menu
+    await tester.tap(gestureDetector);
+    await tester.pumpAndSettle();
+
     final listViewFinder = find.byType(ListView);
     expect(listViewFinder, findsOneWidget);
   });

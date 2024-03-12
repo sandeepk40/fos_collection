@@ -18,7 +18,8 @@ class MockBuildContext extends Mock implements BuildContext {}
 
 class MockDio extends Mock implements Dio {}
 
-class MockNetworkConnectivityInfo extends Mock implements NetworkConnectivityInfo {}
+class MockNetworkConnectivityInfo extends Mock
+    implements NetworkConnectivityInfo {}
 
 void main() {
   late MockNavigatorObserver mockNavigatorObserver;
@@ -32,22 +33,18 @@ void main() {
   });
 
   testWidgets("Helpdesk Widget Test", (WidgetTester tester) async {
-
-
     final HelpdeskRepositoryImpl helpdeskRepositoryImpl =
-    HelpdeskRepositoryImpl(
-        networkInfo: MockNetworkConnectivityInfo(),
-        helpdeskCreateTicketApi: HelpdeskCreateTicketApi(MockDio()));
+        HelpdeskRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            helpdeskCreateTicketApi: HelpdeskCreateTicketApi(MockDio()));
 
-    final HelpDeskBloc helpdeskCreateTicketBloc = HelpDeskBloc(
-        helpdeskRepository:helpdeskRepositoryImpl
-    );
+    final HelpDeskBloc helpdeskCreateTicketBloc =
+        HelpDeskBloc(helpdeskRepository: helpdeskRepositoryImpl);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<HelpDeskBloc>(
-        create: (_) => helpdeskCreateTicketBloc,
-        child:  RaiseATicketScreenView()
-      ),
+          create: (_) => helpdeskCreateTicketBloc,
+          child: RaiseATicketScreenView()),
     );
 
     await tester.pumpWidget(widget);
@@ -89,8 +86,19 @@ void main() {
     // Finder for the submit button
     final submitButtonFinder = find.byKey(Key('k_submit'));
     expect(submitButtonFinder, findsOneWidget);
+    await tester.dragUntilVisible(
+      submitButtonFinder, find.byType(SingleChildScrollView),
+      // widget you want to scroll
+      const Offset(0, 50),
+    );
     // Tap the submit button
     await tester.tap(submitButtonFinder);
+    await tester.pumpAndSettle();
+
+    final backButton = find.byKey(Key("back_button"));
+    expect(backButton, findsOneWidget);
+    // Tap the first Icon to open the menu
+    await tester.tap(backButton);
     await tester.pumpAndSettle();
     // Add any additional assertions based on the expected behavior after submitting
   });

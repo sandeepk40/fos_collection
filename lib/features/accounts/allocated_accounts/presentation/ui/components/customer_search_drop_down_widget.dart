@@ -54,7 +54,6 @@ class CustomerSearchDropDownWidget extends StatefulWidget {
   final String? searchRegXText;
   final Function(String? searchText)? onClickSearchIcon;
 
-
   /// Creates a TextFieldSearch for displaying selected elements and retrieving a selected element
   const CustomerSearchDropDownWidget({
     Key? key,
@@ -91,7 +90,7 @@ class _TextFieldSearchState extends State<CustomerSearchDropDownWidget> {
   ScrollController _scrollController = ScrollController();
   TextEditingController controller = TextEditingController();
   late ValueNotifier<bool> isShowSearchIcon;
-
+  bool _wasEmpty = false;
   final double sizeHeight = 50;
   void resetList() {
     List tempList = <dynamic>[];
@@ -243,7 +242,8 @@ class _TextFieldSearchState extends State<CustomerSearchDropDownWidget> {
               // set the controller value to what was selected
               setState(() {
                 controller.clear();
-                AllocatedAccountEntity allocatedAccountEntity= filteredList![i];
+                AllocatedAccountEntity allocatedAccountEntity =
+                    filteredList![i];
                 widget.onSelect?.call(allocatedAccountEntity);
               });
               // reset the list so it's empty and not visible
@@ -343,7 +343,6 @@ class _TextFieldSearchState extends State<CustomerSearchDropDownWidget> {
 
   @override
   Widget build(BuildContext context) {
-
     return BlocConsumer<AccountsSearchBloc, AccountsSearchDataState>(
       listener: (context, state) {
         if (state.status == AccountsSearchStatus.onSearchsuccess) {
@@ -389,20 +388,15 @@ class _TextFieldSearchState extends State<CustomerSearchDropDownWidget> {
                                       RegExp(widget.searchRegXText!))
                                 ],
                                 onChanged: (value) {
-                                  bool _wasEmpty = false;
-
                                   setState(() {
-
-                                    if ( (value ?? "").length >= 3) {
+                                    if ((value ?? "").length >= 3) {
                                       _wasEmpty = true;
                                       widget.onChange?.call(value);
-                                    }
-                                    if (_wasEmpty && (value ?? "").length <= 2) {
+                                    } else if (_wasEmpty &&
+                                        (value ?? "").length <= 2) {
                                       updateList([]);
                                     }
                                   });
-
-
                                 },
                                 decoration: InputDecoration(
                                     counterText: "",
@@ -456,8 +450,6 @@ class _TextFieldSearchState extends State<CustomerSearchDropDownWidget> {
     );
   }
 }
-
-
 
 class ScrollbarDecoration {
   const ScrollbarDecoration({

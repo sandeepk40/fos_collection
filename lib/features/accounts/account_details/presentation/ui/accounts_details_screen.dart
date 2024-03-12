@@ -11,7 +11,6 @@ import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_blue_plus/flutter_blue_plus.dart";
-import "package:fos_mobile_plugin/flutter_bluetooth_vt97_printer_plugin.dart";
 import "package:localization/localization.dart";
 import "package:path_provider/path_provider.dart";
 import "package:url_launcher/url_launcher.dart";
@@ -101,7 +100,6 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   bool showBackToTopButton = false;
   late ScrollController _scrollController;
   TimerService? timerService;
-  late FlutterBluetoothVt97PrinterPlugin _flutterBluetoothVt97PrinterPlugin;
   List<BluetoothDevice> deviceList = [];
   String printerName = "";
 
@@ -240,6 +238,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
           ? Container(
               margin: EdgeInsets.only(right: Constants.kSize8),
               child: FloatingActionButton(
+                key: ValueKey("FloatingActionButton_Scroll_To_Top"),
                 onPressed: scrollToTop,
                 backgroundColor: context.getColor(AppColor.primary_white),
                 foregroundColor: context.getColor(AppColor.secondary_blue),

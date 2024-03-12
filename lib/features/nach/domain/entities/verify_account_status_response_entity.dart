@@ -6,7 +6,7 @@ import "nach_enums.dart";
 
 class VerifyBankAccountStatusResponseEntity with EquatableMixin {
   VerifyBankAccountStatusResponseEntity(
-      {this.statusAsPerSource, this.accountName, this.accountNumber});
+      {this.statusAsPerSource, this.accountName, this.accountNumber,this.score,this.result});
   String? statusAsPerSource;
   String? accountNumber;
   String? accountName;

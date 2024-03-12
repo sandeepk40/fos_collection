@@ -194,6 +194,8 @@ void main() {
             isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
             networkInfo: MockNetworkConnectivityInfo(),
             recordPtpMomApi: MockRecordPtpApi());
+    allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
+        dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
         accountListingDbDataSource: allocatedAccountsDbDataSource,
         networkInfo: MockNetworkConnectivityInfo(),
@@ -242,39 +244,19 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.byKey(ValueKey("k_disposition_drop_down")), findsOneWidget);
-    //await tester.tap(find.byType(DropdownMenu<String>));
-    await tester.tap(find.byKey(ValueKey("k_disposition_drop_down")));
+    final dispositionDropDown = find.byKey(ValueKey("k_disposition_drop_down"));
+    expect(dispositionDropDown, findsOneWidget);
+    await tester.tap(dispositionDropDown);
     await tester.pumpAndSettle();
 
-    await tester.tap(
-      find.descendant(
-          of: find.byType(DropdownMenu<String>),
-          matching: find.byType(MenuItemButton).first),
-      warnIfMissed: false,
-    );
-    await tester.tap(
-      find.descendant(
-          of: find.byType(DropdownMenu<String>),
-          matching: find.text(kPromiseToPay)),
-      warnIfMissed: false,
-    );
+    final dispositionDropDownItem = find.text(kPromiseToPay).first;
+    await tester.tap(dispositionDropDownItem);
     await tester.pumpAndSettle();
 
-    // expect(find.byKey(ValueKey("k_amount_field")), findsOneWidget);
-
-    /*await tester.tap(
-      find.descendant(
-          of: find.byType(DropdownMenu<String>),
-          matching: find.byType(MenuItemButton).first),
-      warnIfMissed: false,
-    );*/
-    // await tester.pumpAndSettle();
-    //
-    // expect(find.byKey(ValueKey("k_amount_field")), findsOneWidget);
-
-    // await tester.tap(finder)
-    //expect(find.byKey(ValueKey("k_person_contact_drop_down")), findsOneWidget);
+    var amountTextField = find.byKey(ValueKey("k_amount_field"));
+    await tester.enterText(amountTextField, "20");
+    expect(find.text("20"), findsOneWidget);
+    await tester.pumpWidget(widget);
   });
 }
 

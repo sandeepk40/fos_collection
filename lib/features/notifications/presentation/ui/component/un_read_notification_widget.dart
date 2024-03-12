@@ -2,8 +2,8 @@ import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
-import "package:realm/realm.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../domain/entities/notification_entity.dart";
 
 class UnReadNotificationCardWidget extends StatelessWidget {
@@ -16,7 +16,9 @@ class UnReadNotificationCardWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(
-          left: Constants.kSize15, right: Constants.kSize15,top: Constants.kSize5),
+          left: Constants.kSize15,
+          right: Constants.kSize15,
+          top: Constants.kSize5),
       child: GestureDetector(
         onTap: () => onTap(item),
         child: Card(
@@ -28,10 +30,15 @@ class UnReadNotificationCardWidget extends StatelessWidget {
               .getColor(AppColor.primary_white), // Set the card to transparent
           child: Container(
             decoration: BoxDecoration(
-                color: context.getColor(item.isNotificationReadByUser??false ?AppColor.primary_white:AppColor.secondary_light_blue2),
+                color: context.getColor(item.isNotificationReadByUser ?? false
+                    ? AppColor.primary_white
+                    : AppColor.secondary_light_blue2),
                 border: Border(
                   left: BorderSide(
-                    color: context.getColor(item.isNotificationReadByUser??false ?AppColor.primary_white:AppColor.secondary_blue),
+                    color: context.getColor(
+                        item.isNotificationReadByUser ?? false
+                            ? AppColor.primary_white
+                            : AppColor.secondary_blue),
                     width: Constants.kSize5,
                   ),
                 )),
@@ -44,22 +51,22 @@ class UnReadNotificationCardWidget extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        item.notificationTitle ?? "",
+                        "${_getReadableTitle(item.notificationType, context)}",
                         style: TextStyle(
                             fontWeight: FontWeight.bold,
                             color: context.getColor(AppColor.primary_black)),
                       ),
                       Text(
-                        item.notificationTime??"",
+                        item.notificationTime ?? "",
                         style: TextStyle(
-                          fontSize: Constants.kSize10,
-                            color:
-                                context.getColor(AppColor.primary_disabled_grey)),
+                            fontSize: Constants.kSize10,
+                            color: context
+                                .getColor(AppColor.primary_disabled_grey)),
                       ),
                     ],
                   ),
                   Text(
-                    item.notificationContent ?? "",
+                    "${_getReadableContent(item.notificationType, item.loanAccounts?.length ?? 0, receiptNumber: item.receiptNo, errorReportedDate: item.errorReportedDate, context: context)}",
                     style: TextStyle(
                         fontWeight: FontWeight.normal,
                         color: context.getColor(AppColor.primary_black)),
@@ -71,5 +78,46 @@ class UnReadNotificationCardWidget extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  String? _getReadableTitle(String? category, BuildContext context) {
+    switch (category) {
+      case kAllocatedAccountsNotificationType:
+        return context.collectionCommonLocalization
+            .newAllocatedAccountCaseNotificationHeader;
+
+      case kCCReferredNotificationType:
+        return context.collectionCommonLocalization.newCCCaseNotificationHeader;
+
+      case kReceiptWithErrorNotificationType:
+        return context
+            .collectionCommonLocalization.receiptWithErrorNotificationHeader;
+      default:
+        return null;
+    }
+  }
+
+  String? _getReadableContent(String? category, int count,
+      {String? receiptNumber,
+      String? errorReportedDate,
+      required BuildContext context}) {
+    switch (category) {
+      case kAllocatedAccountsNotificationType:
+        return "$count ${context.collectionCommonLocalization.newAllocatedAccountCaseNotificationBody}";
+
+      case kCCReferredNotificationType:
+        return "${context.collectionCommonLocalization.ccNotificationBodyPrefix} $count ${context.collectionCommonLocalization.ccNotificationBodySuffix}";
+
+      case kReceiptWithErrorNotificationType:
+        int noOfDays = (errorReportedDate?.isNotEmpty ?? false)
+            ? DateTime.parse(errorReportedDate!)
+                .difference(DateTime.now().toLocal())
+                .inDays
+                .abs()
+            : 0;
+        return "${context.collectionCommonLocalization.receiptErrorNotificationBodyPrefix} $receiptNumber ${context.collectionCommonLocalization.receiptErrorNotificationBodySuffix} $noOfDays ${context.collectionCommonLocalization.days}.";
+      default:
+        return null;
+    }
   }
 }

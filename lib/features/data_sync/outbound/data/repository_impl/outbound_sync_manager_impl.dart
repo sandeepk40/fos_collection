@@ -8,12 +8,14 @@ import "../../domain/repository/outbound_sync_event.dart";
 class OutboundSyncManagerImpl implements OutboundSyncManager {
   late PtpOutboundSyncEvent ptpOutboundSyncEvent;
   late PaymentOutboundSyncEvent paymentOutboundSyncEvent;
+  late PostEventOutboundSyncEvent postEventOutboundSyncEvent;
   late MediaUploadOutboundSyncEvent mediaUploadOutboundSyncEvent;
   late OutboundSyncEventDBSource dbSource;
 
   OutboundSyncManagerImpl({
     required this.ptpOutboundSyncEvent,
     required this.paymentOutboundSyncEvent,
+    required this.postEventOutboundSyncEvent,
     required this.mediaUploadOutboundSyncEvent,
     required this.dbSource,
   });
@@ -47,6 +49,11 @@ class OutboundSyncManagerImpl implements OutboundSyncManager {
         awaitList.add(value);
       } else if (syncEvent.recordType == OutboundSyncEventDBConstants.payment) {
         Future<bool> value = paymentOutboundSyncEvent.execute(id: syncEvent.id);
+        awaitList.add(value);
+      } else if (syncEvent.recordType ==
+          OutboundSyncEventDBConstants.postEvent) {
+        Future<bool> value =
+            postEventOutboundSyncEvent.execute(id: syncEvent.id);
         awaitList.add(value);
       }
       if (awaitList.length == awaitCount ||

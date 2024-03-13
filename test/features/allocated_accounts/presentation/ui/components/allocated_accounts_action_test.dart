@@ -13,8 +13,8 @@ import "package:fos_collection/features/accounts/allocated_accounts/presentation
 import "package:fos_collection/features/common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
+import "package:fos_collection/features/common/account_search/bloc/accounts_search_bloc.dart";
 import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
-import "package:fos_collection/features/helpdesk/presentation/ui/RaiseHelpDeskMenuItemAction.dart";
 import "package:fos_collection/features/helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "package:mocktail/mocktail.dart";
 import '../../../../account_filter/presentation/ui/filter_screen_test.dart';
@@ -43,6 +43,15 @@ void main() async {
       callStatusRepository: CallStatusRepositoryImpl(
           networkInfo: MockNetworkConnectivityInfo(),
           callStatusInfoApi: MockCallStatusCompletedApi()));
+
+  accountsRepositoryImpl = AllocatedAccountsRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      allocatedAccountApi: MockAllocatedAccountSuccessApi(),
+      dbSource: MockAllocatedAccountSyncDBSource(),
+      accountListingDbDataSource: MockAllocatedAccountsDbSource());
+
+  final AccountsSearchBloc accountsSearchBloc = AccountsSearchBloc(
+      accountListingRepo: accountsRepositoryImpl);
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -77,11 +86,13 @@ void main() async {
         filterRepositoryRepo: filterRepositoryImpl,
         onlineCallRepo: onlineCallRepositoryImpl,
         callStatusRepository: callStatusRepositoryImpl);
+
     final widget = TestableWidgetWrapperWithoutNavigator(
       childWidget: MultiBlocProvider(
         providers: [
           BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
           BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+          BlocProvider<AccountsSearchBloc>(create: (_) => accountsSearchBloc),
         ],
         child: AllocatedAccountsView(
             allocatedAccountsActions: allocatedAccountsActions),
@@ -107,11 +118,13 @@ void main() async {
         filterRepositoryRepo: filterRepositoryImpl,
         onlineCallRepo: onlineCallRepositoryImpl,
         callStatusRepository: callStatusRepositoryImpl);
+
     final widget = TestableWidgetWrapperWithoutNavigator(
       childWidget: MultiBlocProvider(
         providers: [
           BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
           BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+          BlocProvider<AccountsSearchBloc>(create: (_) => accountsSearchBloc),
         ],
         child: AllocatedAccountsView(
             allocatedAccountsActions: allocatedAccountsActions),
@@ -125,7 +138,7 @@ void main() async {
     expect(find.byType(ChipFilterWidget), findsWidgets);
     List<ContactNumberEntity>? contactNumberList = [];
     //Tap on Help Desk
-    RaiseHelpDeskMenuItemAction().onHelpDeskKebabMenuTap("test@mahindra.com");
+    AllocatedAccountsActions().onHelpDeskKebabMenuTap();
     await tester.pumpAndSettle();
     expect(find.byType(RaiseATicketScreen), findsNothing);
   });
@@ -137,11 +150,13 @@ void main() async {
         filterRepositoryRepo: filterRepositoryImpl,
         onlineCallRepo: onlineCallRepositoryImpl,
         callStatusRepository: callStatusRepositoryImpl);
+
     final widget = TestableWidgetWrapperWithoutNavigator(
       childWidget: MultiBlocProvider(
         providers: [
           BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
           BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+          BlocProvider<AccountsSearchBloc>(create: (_) => accountsSearchBloc),
         ],
         child: AllocatedAccountsView(
             allocatedAccountsActions: allocatedAccountsActions),

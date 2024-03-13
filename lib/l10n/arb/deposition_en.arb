@@ -177,5 +177,6 @@
           }
         }
       },
-  "noSearchRecordFoundText":"No Results Found for"
+  "noSearchRecordFoundText":"No Results Found for",
+  "noSearchFoundText":"No matching items."
 }

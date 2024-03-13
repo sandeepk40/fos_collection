@@ -1,7 +1,6 @@
-
 import "package:equatable/equatable.dart";
 
-class CategoryEntity extends Equatable{
+class CategoryEntity extends Equatable {
   final String name;
   final String type;
   bool isSelected = false;
@@ -20,21 +19,23 @@ class CategoryEntity extends Equatable{
   });
 
   @override
-  List<Object?> get props => [name,
-    type,
-    subCategories,
-    viewType,
-    order,];
+  List<Object?> get props =>
+      [name, type, subCategories, viewType, order, filterSelectedCount,isSelected];
 }
 
-class SubCategoryEntity {
+class SubCategoryEntity extends Equatable {
   final String name;
-   bool isApplied;
-   bool isOptionSelected;
+  bool isApplied;
+  bool isOptionSelected;
 
-  SubCategoryEntity({
-    required this.name,
-    this.isApplied = false,
-    this.isOptionSelected = false
-  });
+  SubCategoryEntity(
+      {required this.name,
+      this.isApplied = false,
+      this.isOptionSelected = false});
+  @override
+  List<Object?> get props => [
+        name,
+        isApplied,
+        isOptionSelected,
+      ];
 }

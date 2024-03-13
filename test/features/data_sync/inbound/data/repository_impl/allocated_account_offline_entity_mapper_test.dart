@@ -1,3 +1,5 @@
+import "package:database/collection/data_sync/tables/allocated_account_db.dart";
+import "package:fos_collection/features/data_sync/inbound/data/repository_impl/allocated_account_offline_entity_mapper.dart";
 import "package:test/test.dart";
 import "dart:convert";
 import "package:fos_collection/features/data_sync/inbound/data/models/allocated_account_offline_resp.dart";
@@ -30,7 +32,7 @@ void main() {
         "partiallyPaid": false,
         "unpaidForThisMonth": true,
         "lastRecieptDate": "22 Apr 2023",
-        "nextDueDay": 22,
+        "nextDueDay": "22",
         "ageing": 3,
         "paymentFrequency": "Monthly",
         "disposalLossDate": "21 Jul 2022",
@@ -78,7 +80,7 @@ void main() {
         "partiallyPaid": false,
         "unpaidForThisMonth": true,
         "lastRecieptDate": "22 Apr 2023",
-        "nextDueDay": 22,
+        "nextDueDay": "22",
         "ageing": 3,
         "paymentFrequency": "Quarterly",
         "disposalLossDate": "21 Jul 2022",
@@ -126,7 +128,7 @@ void main() {
         "partiallyPaid": false,
         "unpaidForThisMonth": true,
         "lastRecieptDate": "22 Apr 2023",
-        "nextDueDay": 22,
+        "nextDueDay": "22",
         "ageing": 3,
         "paymentFrequency": "Half-yearly",
         "disposalLossDate": "21 Jul 2022",
@@ -174,7 +176,7 @@ void main() {
         "partiallyPaid": false,
         "unpaidForThisMonth": true,
         "lastRecieptDate": "22 Apr 2023",
-        "nextDueDay": 22,
+        "nextDueDay": "22",
         "ageing": 3,
         "paymentFrequency": "Monthly",
         "disposalLossDate": "21 Jul 2023",
@@ -222,7 +224,7 @@ void main() {
         "partiallyPaid": false,
         "unpaidForThisMonth": true,
         "lastRecieptDate": "22 Apr 2023",
-        "nextDueDay": 22,
+        "nextDueDay": "22",
         "ageing": 3,
         "paymentFrequency": "Monthly",
         "disposalLossDate": "21 Jul 2023",
@@ -253,34 +255,30 @@ void main() {
   }
 }
     """;
-  //TODO - Fix the test case
-  // test("models mapping", () {
-  //   // json string to models
-  //   Map<String, dynamic> jsonMap = json.decode(jsonString);
-  //
-  //   AllocatedAccountOfflineResp response =
-  //       AllocatedAccountOfflineResp.fromJson(jsonMap);
-  //
-  //   List<AllocatedAccountOfflineModel?> models =
-  //       response.offlineData?.allocatedAccounts ?? [];
-  //
-  //   List<AllocatedAccountOfflineEntity>? entities =
-  //       AllocatedAccountOfflineEntityMapper.mapToEntity(models);
-  //
-  //   List<AllocatedAccountDB> accountsForDb =
-  //       AllocatedAccountOfflineEntityMapper.mapToDbModel(entities);
-  //
-  //   expect(models.length, entities?.length);
-  //   expect(models.length, accountsForDb.length);
-  //
-  //   // models to json string
-  //   expect(response.toJson()["status"], "success");
-  //   expect(response.offlineData?.toJson()["totalCount"], 200);
-  //   expect(
-  //       response.offlineData?.allocatedAccounts?.first
-  //           ?.toJson()["loanAccountNumber"],
-  //       "LOREM123456354");
-  // });
+
+  test("models mapping", () {
+    // json string to models
+    Map<String, dynamic> jsonMap = json.decode(jsonString);
+
+    AllocatedAccountOfflineResp response =
+        AllocatedAccountOfflineResp.fromJson(jsonMap);
+
+    List<AllocatedAccountOfflineModel?> models =
+        response.offlineData?.allocatedAccounts ?? [];
+
+    List<AllocatedAccountDB> accountsForDb =
+        AllocatedAccountOfflineEntityMapper.mapToDbModel(models);
+
+    expect(models.length, accountsForDb.length);
+
+    // models to json string
+    expect(response.toJson()["status"], "success");
+    expect(response.offlineData?.toJson()["totalCount"], 200);
+    expect(
+        response.offlineData?.allocatedAccounts?.first
+            ?.toJson()["loanAccountNumber"],
+        "LOREM123456354");
+  });
 
   String jsonStringFailure = """
     {

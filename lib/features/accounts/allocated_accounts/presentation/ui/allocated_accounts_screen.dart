@@ -7,6 +7,9 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../../core/utils/common_utils.dart";
+import "../../../../common/account_search/bloc/accounts_search_bloc.dart";
+import "components/customer_search_drop_down_widget.dart";
 import "../../../../../core/components/contact_list_bottom_sheet.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
@@ -18,6 +21,7 @@ import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/utils/timer_service.dart";
 import "../../../../collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
+import "../../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "../../../../common/account/domain/entities/filter_category_entity.dart";
 import "../../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
@@ -45,6 +49,7 @@ class AllocatedAccountsPage extends StatelessWidget {
   final String hpaNumbers;
   final FilterType? selectedFilter;
   final bool isNavigatedFromHome;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -52,6 +57,7 @@ class AllocatedAccountsPage extends StatelessWidget {
         providers: [
           BlocProvider(create: (context) => AllocatedAccountsBloc()),
           BlocProvider(create: (context) => CloudTelephonyBloc()),
+          BlocProvider(create: (context) => AccountsSearchBloc()),
         ],
         child: AllocatedAccountsView(
             allocatedAccountsActions: allocatedAccountsActions,
@@ -180,6 +186,8 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
   Widget build(BuildContext context) {
     return MultiBlocListener(
       listeners: [
+        BlocListener<AccountsSearchBloc, AccountsSearchDataState>(
+            listener: (context, state) {}),
         BlocListener<AllocatedAccountsBloc,
                 AllocatedAccountsWithFilterDataState>(
             listener: (context, state) {}),
@@ -242,7 +250,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                   context.getColor(AppColor.primary_background_white),
               appBar: AppBarFullScreenWidget(
                 titleWidget: state.isSearched
-                    ? SearchWidget(
+                    ? CustomerSearchDropDownWidget(
                         searchTextMaxLength:
                             AllocatedAccountsConstants.kMaxLength15,
                         searchFieldHintText: context
@@ -250,18 +258,22 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                             .searchFieldHintTextText,
                         searchRegXText:
                             AllocatedAccountsConstants.kSearchRegXText,
+                        initialList: state.listAccounts,
+                        onChange: (searchText) {
+                          context
+                              .read<AccountsSearchBloc>()
+                              .add(OnSearchTypeEvent(searchText: searchText));
+                        },
+                        onSelect: (allocatedAccountEntity) {
+                          context.read<AllocatedAccountsBloc>().add(
+                              OnSearchIconTapEvent(
+                                  searchText: allocatedAccountEntity
+                                      .loanAccountNumber));
+                        },
                         onClickSearchIcon: (searchText) {
                           context.read<AllocatedAccountsBloc>().add(
                               OnSearchIconTapEvent(searchText: searchText));
-                        },
-                        onChanged: (searchText) {
-                          if((searchText??"").length>=3){
-                            context.read<AllocatedAccountsBloc>().add(
-                                OnSearchIconTapEvent(searchText: searchText));
-                          }
-
-                        },
-                      )
+                        })
                     : AccountCountWidget(
                         casesCount: state.totalAllocatedAccounts),
                 centerTitle: false,

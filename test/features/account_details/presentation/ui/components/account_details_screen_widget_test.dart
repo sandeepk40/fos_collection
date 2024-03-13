@@ -2,9 +2,9 @@ import "package:database/user/user_account_database_connector.dart";
 import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
-import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/accounts/account_details/data/repository_imp/account_details_repository_impl.dart";
@@ -21,7 +21,6 @@ import "package:fos_collection/features/accounts/account_details/domain/reposito
 import "package:fos_collection/features/accounts/account_details/presentation/bloc/account_details_bloc.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/accounts_details_screen.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/account_details_accordions_widget.dart";
-import "package:fos_collection/features/accounts/account_details/presentation/ui/components/borrower_coborrower_widget.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/customer_details_widget.dart";
 import "package:fos_collection/features/common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
@@ -310,26 +309,6 @@ void main() async {
     expect(find.byType(AddressListBottomSheet), findsOneWidget);
   });
 
-  // testWidgets("Account Details Screen - Tap on Borrower/CoBorrower/Guarantor",
-  //     (WidgetTester tester) async {
-  //   // debugDefaultTargetPlatformOverride = TargetPlatform.android;
-  //   final accountDetailsBloc = _getAccountDetailsBloc();
-  //   final widget = getTestableWidgetWrapper(accountDetailsBloc);
-  //   await tester.pumpWidget(widget);
-  //   await tester.binding.setSurfaceSize(Size(1064, 768));
-  //   await tester.pump();
-  //   expect(find.byType(AccountDetailsAccordionsWidget), findsOneWidget);
-  //   // await tester.press(find.byType(AccordionWidget).at(0));
-  //   // await tester.tap(find.byType(HeaderWidget).at(0), warnIfMissed: false);
-  //   // await tester.tap(find.byType(ExpansionTile).at(0), warnIfMissed: false);
-  //   // await tester.tap(find.byType(HeaderWidget).at(0), warnIfMissed: false);
-  //   await tester.tap(find.byKey(ValueKey("Sanjay")), warnIfMissed: false);
-  //   // await tester.tap(find.byKey(Key(kLoanDetailsLabel)), warnIfMissed: false);
-  //   await tester.pumpAndSettle(Duration(seconds: 1));
-  // },
-  //     variant:
-  //         const TargetPlatformVariant(<TargetPlatform>{TargetPlatform.iOS}));
-
   testWidgets("Account Details Screen - onback pressed",
       (WidgetTester tester) async {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
@@ -420,11 +399,11 @@ void main() async {
         findsOneWidget);
 
     final floatingButton =
-        find.byKey(ValueKey("FloatingActionButton_Scroll_To_Top"));
+        find.byKey(AccountDetailWidgetKeys.floatingButtonKey);
     expect(floatingButton, findsNothing);
 
     await tester.dragUntilVisible(
-      find.text('Location History'), // what you want to find
+      find.text(kBureauHistoryLabel), // what you want to find
       find.byType(AccordionWidget), // widget you want to scroll
       const Offset(-240, 0), // delta to move
     );

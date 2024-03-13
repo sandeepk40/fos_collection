@@ -16,6 +16,7 @@ import "package:path_provider/path_provider.dart";
 import "package:url_launcher/url_launcher.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/components/contact_list_bottom_sheet.dart";
+import "../../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
@@ -238,7 +239,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
           ? Container(
               margin: EdgeInsets.only(right: Constants.kSize8),
               child: FloatingActionButton(
-                key: ValueKey("FloatingActionButton_Scroll_To_Top"),
+                key: AccountDetailWidgetKeys.floatingButtonKey,
                 onPressed: scrollToTop,
                 backgroundColor: context.getColor(AppColor.primary_white),
                 foregroundColor: context.getColor(AppColor.secondary_blue),

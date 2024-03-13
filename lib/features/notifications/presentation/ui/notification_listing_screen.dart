@@ -101,7 +101,8 @@ class NotificationListingScreenViewState
                         height: Constants.kSiz350,
                         child: Center(
                           child: Text(
-                            state.errorMessage ?? "",
+                            context.collectionCommonLocalization
+                                .noNotificationMessage,
                             style: AppFonts.georamaRegular16,
                           ),
                         ),
@@ -117,7 +118,7 @@ class NotificationListingScreenViewState
   }
 
   void navigateToTappedScreen(NotificationEntity item) {
-    if (item.notificationType == kReceiptWithErrorType) {
+    if (item.notificationType == kReceiptWithErrorNotificationType) {
       collectionGlobalNavigatorKey.currentState
           ?.popUntil((route) => route.isFirst);
       if (homeNavigatorKey.currentContext != null) {

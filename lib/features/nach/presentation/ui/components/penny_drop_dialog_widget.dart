@@ -96,7 +96,7 @@ class PennyDropDialogWidget extends StatelessWidget {
                                   width: Constants.kSize240,
                                   height: Constants.kSize240,
                                 )
-                              : SizedBox(),
+                              : IgnorePointer(),
                         ),
                         Padding(
                           padding: const EdgeInsets.only(
@@ -159,7 +159,7 @@ class PennyDropDialogWidget extends StatelessWidget {
                                     ),
                                   ],
                                 ))
-                            : SizedBox.shrink(),
+                            : IgnorePointer(),
                         accountStatus != null &&
                                 (accountStatus?.isNotEmpty ?? false)
                             ? Padding(
@@ -200,7 +200,7 @@ class PennyDropDialogWidget extends StatelessWidget {
                                                             .primary_black))),
                                   ],
                                 ))
-                            : SizedBox.shrink(),
+                            : IgnorePointer(),
                         additionalText != null &&
                                 (additionalText?.isNotEmpty ?? false)
                             ? Padding(
@@ -222,7 +222,7 @@ class PennyDropDialogWidget extends StatelessWidget {
                                                   color: context.getColor(
                                                       AppColor.primary_black))),
                                 ))
-                            : SizedBox.shrink(),
+                            : IgnorePointer(),
                         declarationText != null &&
                                 (declarationText?.isNotEmpty ?? false)
                             ? Padding(
@@ -260,7 +260,7 @@ class PennyDropDialogWidget extends StatelessWidget {
                                     ),
                                   ],
                                 ))
-                            : SizedBox.shrink(),
+                            : IgnorePointer(),
                         if (primaryButtonTitle != null &&
                             (primaryButtonTitle?.isNotEmpty ?? false) &&
                             secondaryButtonTitle != null &&

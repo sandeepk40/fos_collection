@@ -22,7 +22,9 @@ class SelectBankAccountInitialEvent extends SelectBankAccountEvent {
 
 class OnChangeSelectBankAccountEvent extends SelectBankAccountEvent {
   final String? selectedAccount;
-  const OnChangeSelectBankAccountEvent({this.selectedAccount});
+  final int? selectAccountIndex;
+  const OnChangeSelectBankAccountEvent(
+      {this.selectedAccount, this.selectAccountIndex});
 }
 
 class OnChangeIFSCCodeEvent extends SelectBankAccountEvent {

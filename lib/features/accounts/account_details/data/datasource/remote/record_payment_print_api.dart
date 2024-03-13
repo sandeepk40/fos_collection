@@ -1,4 +1,5 @@
 import "package:dio/dio.dart";
+import "package:retrofit/dio.dart";
 import "package:retrofit/http.dart";
 
 import "../../model/record_print_request_model.dart";
@@ -10,7 +11,7 @@ abstract class RecordPrintApi {
   factory RecordPrintApi(Dio dio) = _RecordPrintApi;
 
   @POST("payment/recordprint")
-  Future<RecordPrintResponseModel> recordPrint({
+  Future<HttpResponse<RecordPrintResponseModel>> recordPrint({
     @Body() required RecordPrintRequestModel recordPrintRequestModel,
   });
 }

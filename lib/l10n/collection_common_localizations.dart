@@ -798,6 +798,66 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'Day-wise Summary'**
   String get dayWiseSummary;
+
+  /// No description provided for @noNotificationMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'No Notification Found for User'**
+  String get noNotificationMessage;
+
+  /// No description provided for @newAllocatedAccountCaseNotificationHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'New cases have been allocated to you.'**
+  String get newAllocatedAccountCaseNotificationHeader;
+
+  /// No description provided for @newCCCaseNotificationHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Call Center has referred cases to you.'**
+  String get newCCCaseNotificationHeader;
+
+  /// No description provided for @receiptWithErrorNotificationHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Error reported on receipt but not actioned.'**
+  String get receiptWithErrorNotificationHeader;
+
+  /// No description provided for @newAllocatedAccountCaseNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'new cases have been allocated to you.'**
+  String get newAllocatedAccountCaseNotificationBody;
+
+  /// No description provided for @ccNotificationBodyPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Call Center has referred'**
+  String get ccNotificationBodyPrefix;
+
+  /// No description provided for @ccNotificationBodySuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'new cases to you that require your action.'**
+  String get ccNotificationBodySuffix;
+
+  /// No description provided for @receiptErrorNotificationBodyPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Kindly resolve the error on receipt number'**
+  String get receiptErrorNotificationBodyPrefix;
+
+  /// No description provided for @receiptErrorNotificationBodySuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'by visiting the branch. This is pending for last'**
+  String get receiptErrorNotificationBodySuffix;
+
+  /// No description provided for @days.
+  ///
+  /// In en, this message translates to:
+  /// **'days'**
+  String get days;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

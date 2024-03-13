@@ -8,6 +8,7 @@ import "dart:async";
 import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 
+import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../../core/extensions/context_extensions.dart";
@@ -395,13 +396,13 @@ class _TextFieldSearchState extends State<CustomerSearchDropDownWidget> {
                                 ],
                                 onChanged: (value) {
                                   setState(() {
-                                    if ((value ?? "").length >= 3 &&
+                                    if ((value ?? "").length >= kSearchTextLength3 &&
                                         CommonUtils.containsOnlyChars(value)) {
                                       _wasEmpty = true;
                                       widget.onChange?.call(value);
                                     } else if (_wasEmpty &&
-                                        (value ?? "").length == 2 &&
-                                        (value ?? "").length == 1 &&
+                                        (value ?? "").length == kSearchTextLength2 &&
+                                        (value ?? "").length == kSearchTextLength1 &&
                                         CommonUtils.containsOnlyChars(value)) {
                                       updateList([]);
                                     } else if (value.isEmpty) {

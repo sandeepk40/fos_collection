@@ -58,6 +58,12 @@ class RollRateRepositoryImpl extends RollRateRepository {
       });
       return noOfContracts <= 0;
     });
+    groupedByAgeingMap.forEach((key, entry) {
+      var totalContracts =
+          entry.map((e) => e.noOfContracts).reduce((a, b) => a + b);
+      entry.forEach(
+          (e) => e.percentage = (e.noOfContracts / totalContracts) * 100);
+    });
     if (groupedByAgeingMap.keys.length > 1) {
       final groupedByParameter = groupBy(listData, (e) => e.parameter);
       List<RollRateEntity> result = groupedByParameter.entries.map((entry) {

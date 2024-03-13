@@ -1,6 +1,9 @@
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/common/account_search/bloc/accounts_search_bloc.dart";
+class ConcreteAccountsSearchEvent extends AccountsSearchEvent {
+  const ConcreteAccountsSearchEvent(); // Constructor for the concrete subclass
 
+}
 void main() {
   group("OnSearchTypeEvent", () {
     test("supports value comparisons", () {
@@ -10,7 +13,10 @@ void main() {
       );
     });
 
-   
+    test("props should return empty list", () {
+      final event = ConcreteAccountsSearchEvent(); // Concrete subclass instantiation
+      expect(event.props, []);
+    });
 
     test("equality comparisons are correct", () {
       final event1 = OnSearchTypeEvent(searchText: "test");

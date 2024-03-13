@@ -1,7 +1,5 @@
 part of "accounts_search_bloc.dart";
 
-
-
 abstract class AccountsSearchEvent extends Equatable {
   const AccountsSearchEvent();
 

@@ -99,7 +99,11 @@ class _NewWebViewState extends State<DynamicQRWebViewWidget> {
   @override
   void initState() {
     super.initState();
-    _controller = WebViewController()
+    _controller = _createWebView();
+  }
+
+  WebViewController _createWebView() {
+    return WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setNavigationDelegate(
         NavigationDelegate(

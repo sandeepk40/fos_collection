@@ -3,4 +3,8 @@ lib/network/*
 *PrinterUtils.dart
 *network_helper.dart
 *_service.dart
+*_actions.dart
+*isolated_network_config_model.dart
+*isolated_outbound_sync_manager_impl.dart
+*outbound_sync_manager.dart
 

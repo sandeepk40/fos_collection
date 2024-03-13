@@ -12,8 +12,8 @@ class GetInitialValues extends NotificationEvent {
   List<Object?> get props => [];
 }
 class UpdateReadStatus extends NotificationEvent {
-  String notificationId;
-  UpdateReadStatus(this.notificationId);
+  final String notificationId;
+  const UpdateReadStatus({required this.notificationId});
 
   @override
   List<Object?> get props => [notificationId];

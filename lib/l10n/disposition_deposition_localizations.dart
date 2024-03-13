@@ -1074,6 +1074,12 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'No Results Found for'**
   String get noSearchRecordFoundText;
+
+  /// No description provided for @noSearchFoundText.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching items.'**
+  String get noSearchFoundText;
 }
 
 class _DispositionAndDepositionLocalizationsDelegate extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {

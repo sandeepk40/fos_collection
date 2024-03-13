@@ -148,7 +148,7 @@ class NotificationListingScreenViewState
               onTap: (item) {
             context
                 .read<NotificationBloc>()
-                .add(UpdateReadStatus(item.notificationId ?? ""));
+                .add(UpdateReadStatus(notificationId : item.notificationId ?? ""));
           });
         });
   }

@@ -245,9 +245,17 @@ RecordPtpEntity createSampleRecordPtpEntity({
   recordPtpEntity.selectedDeathCertificateImages = [
     XFile("test/resources/test_image.png")
   ];
+  recordPtpEntity.selectedVehicleInsuranceImages = [
+    XFile("test/resources/test_image.png")
+  ];
   recordPtpEntity.mentionText = "written mentioned text";
   recordPtpEntity.latitude = 123456;
   recordPtpEntity.longitude = 654321;
+  recordPtpEntity.userId = "12345";
+  recordPtpEntity.selectedSupervisorVisitStatus = true;
+  recordPtpEntity.transactionType = [
+    TransactionTypeData(name: "", code: 0, value: 0),
+  ];
   return recordPtpEntity;
 }
 

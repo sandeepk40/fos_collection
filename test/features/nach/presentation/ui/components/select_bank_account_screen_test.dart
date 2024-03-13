@@ -1,6 +1,7 @@
 import "package:database/master/master_database_connector.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/widgets/buttons/outlined_buttons/outlined_button_widget.dart";
+import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
@@ -200,6 +201,7 @@ void main() {
     final proceedButton = find.text("Proceed").first;
     expect(proceedButton, findsOneWidget);
     selectBankAccountBloc.emit(SelectBankAccountState(
+        selectAccountIndex: 1,
         selectedAccount: getBankAccountsList().accountList.first.accountNumber,
         selectBankAccountListEntity: getBankAccountsList(),
         status: SelectBankAccountStatus.success));
@@ -207,7 +209,7 @@ void main() {
     await tester.tap(proceedButton);
     await tester.pumpAndSettle(const Duration(milliseconds: 4000));
 
-    expect(find.byType(PennyDropDialogWidget), findsOneWidget);
+    expect(find.byType(DialogBoxWidget), findsOneWidget);
   });
 
   testWidgets("Select bank account Screen On Select bank account  ",
@@ -561,6 +563,63 @@ void main() {
     await tester.pumpWidget(widget);
     await tester.tap(saveButton);
     await tester.pumpAndSettle(const Duration(milliseconds: 4000));
+  });
+
+  testWidgets("Select bank account Screen with PennyDrop Dailog  ",
+      (WidgetTester tester) async {
+    MockVerifyBankAccountsSuccessApi mockVerifyBankAccountsSuccessApi =
+        MockVerifyBankAccountsSuccessApi();
+
+    MockAddBankAccountSuccessApi mockAddBankAccountSuccessApi =
+        MockAddBankAccountSuccessApi();
+
+    MockParticipatingBankListSuccessApi mockParticipatingBankListSuccessApi =
+        MockParticipatingBankListSuccessApi();
+
+    bankDetailsRepositoryImpl = BankDetailsRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      getBankAccountsApi: mockVerifyBankAccountsSuccessApi,
+    );
+    addBankAccountRepositoryImpl = AddBankAccountRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        masterDatabaseConnector: mockAMasterDatabaseConnector,
+        addBankAccountApi: mockAddBankAccountSuccessApi);
+
+    participatingBankListRepositoryImpl = ParticipatingBankListRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        participatingBankListApi: mockParticipatingBankListSuccessApi);
+    final SelectBankAccountBloc selectBankAccountBloc = SelectBankAccountBloc(
+        bankAccountsRepository: bankDetailsRepositoryImpl,
+        addBankAccountRepository: addBankAccountRepositoryImpl,
+        participatingBankListRepository: participatingBankListRepositoryImpl);
+
+    mockNavigatorObserver = MockNavigatorObserver();
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
+      childWidget: BlocProvider<SelectBankAccountBloc>(
+        create: (_) => selectBankAccountBloc
+          ..add(SelectBankAccountInitialEvent(
+              hpaNumber: "1222222",
+              isIndividual: true,
+              borrowerCoBorrowersMap: getBorrowerAndCoBorrowerMap())),
+        child: SelectBankAccountView(
+          borrowerCoBorrowersMap: getBorrowerAndCoBorrowerMap(),
+        ),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    selectBankAccountBloc.emit(SelectBankAccountState(
+        nameMatchResponseEntity: getBankAccountStatusResponseEntity(),
+        status: SelectBankAccountStatus.pennyDropNameMatchSuccess));
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byType(PennyDropDialogWidget), findsOneWidget);
   });
 
   testWidgets("Select bank account Screen success Empty List resp",

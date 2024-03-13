@@ -5,7 +5,6 @@ import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
 import "../../../../core/constants/app_constants.dart";
-import "../../../../core/constants/app_strings.dart";
 import "../../../../network/network_service.dart";
 import "package:database/collection/notifications/notifications_db_datasourse.dart";
 import "../../data/datasource/remote/notifications_api.dart";
@@ -47,7 +46,6 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
     count++;
     emit(state.copyWith(
         notificationList: notificationList,
-        errorMessage: notificationList.isEmpty ? kNoNotificationMessage : "",
         isNotificationItemClicked: false,
         state_key: ValueKey(count),
         networkStatus: await networkConnectivityInfo.isConnected()));

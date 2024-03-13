@@ -59,7 +59,7 @@ class AccountsSearchBloc
     currentPage = 1;
     listAccounts.clear();
     await _fetchAllocatedAccounts(emit, reqEntity);
-    _updateFilterAndAllocatedAccountsData(
+    await _updateFilterAndAllocatedAccountsData(
         emit, AccountsSearchStatus.onSearchsuccess,
         searchText: searchText!, isSearchEnabled: true);
   }

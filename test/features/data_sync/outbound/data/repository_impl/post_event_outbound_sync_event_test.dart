@@ -84,7 +84,7 @@ void main() {
     PostApiDB postApiDB = PostApiDB(
       "12345",
       apiName: APIName.recordPrint.name,
-      apiResponse: jsonEncode(recordPrintRequestModel),
+      apiRequestBody: jsonEncode(recordPrintRequestModel),
     );
 
     await recordPrintSuccessCaseExecute(postApiDB);
@@ -103,7 +103,7 @@ void main() {
     PostApiDB postApiDB = PostApiDB(
       "12345",
       apiName: APIName.recordPrint.name,
-      apiResponse: jsonEncode(recordPrintRequestModel),
+      apiRequestBody: jsonEncode(recordPrintRequestModel),
     );
 
     when(() => mockDBSource.getPendingPostCallEvents(id: "12345"))
@@ -136,7 +136,7 @@ void main() {
     PostApiDB postApiDB = PostApiDB(
       "12345",
       apiName: APIName.recordPrint.name,
-      apiResponse: jsonEncode(recordPrintRequestModel),
+      apiRequestBody: jsonEncode(recordPrintRequestModel),
     );
 
     when(() => mockDBSource.getPendingPostCallEvents(id: "12345"))

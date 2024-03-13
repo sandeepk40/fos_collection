@@ -33,7 +33,7 @@ class PostEventOutboundSyncEventImpl implements PostEventOutboundSyncEvent {
         if (dbModel.apiName == APIName.recordPrint.name) {
           final Result<dynamic> result = await _paymentRecordReceipt(
               recordPrintRequestModel: RecordPrintRequestModel.fromJson(
-                  json.decode(dbModel.apiResponse ?? "")));
+                  json.decode(dbModel.apiRequestBody ?? "")));
           if (result is Success<dynamic>) {
             await dbSource.updateSyncEvent(
               id: id,

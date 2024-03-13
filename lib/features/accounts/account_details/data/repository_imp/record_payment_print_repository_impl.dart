@@ -48,7 +48,7 @@ class RecordPaymentPrintRepositoryImpl extends RecordPaymentPrintRepository {
           dbModel: PostApiDB(
         recordPrintRequestModel.hpaNo,
         apiName: APIName.recordPrint.name,
-        apiResponse: jsonEncode(recordPrintRequestModel),
+        apiRequestBody: jsonEncode(recordPrintRequestModel),
       ));
 
       if (isReceiptPrintableFlag && isRecordSaved) {

@@ -347,7 +347,7 @@ class _TextFieldSearchState extends State<CustomerSearchDropDownWidget> {
   }
 
   @override
-  Widget build(BuildContext buildContext) {
+  Widget build(BuildContext context) {
     return BlocConsumer<AccountsSearchBloc, AccountsSearchDataState>(
       listener: (context, state) {
         if (state.status == AccountsSearchStatus.onSearchsuccess) {

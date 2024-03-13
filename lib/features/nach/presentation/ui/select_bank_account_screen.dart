@@ -519,8 +519,16 @@ class SelectBankAccountView extends StatelessWidget {
                       .selectBankAccountListEntity!
                       .accountList[accountState.selectAccountIndex],
                   isTryAgain: true));
+              Navigator.of(context).pop();
+            } else if ((nameMatchResponseEntity?.statusAsPerSource
+                            ?.toLowerCase() ??
+                        "") ==
+                    NACHConstants.kInValid ||
+                nameMatchingType == PennyDropNameMatchingType.below60) {
+              Navigator.of(context).pop();
+            } else {
+
             }
-            Navigator.of(context).pop();
           },
           primaryButtonTitle: (errorMessage?.isNotEmpty ?? false) ||
                   nameMatchingType == PennyDropNameMatchingType.above80 ||
@@ -536,6 +544,7 @@ class SelectBankAccountView extends StatelessWidget {
           isCloseButtonVisible: true,
           onCloseButtonClick: () {
             Navigator.of(context).pop();
+            accountState.tryAgainButtonCount = 0;
           },
         );
       },

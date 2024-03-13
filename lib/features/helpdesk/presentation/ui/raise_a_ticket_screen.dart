@@ -66,6 +66,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
         automaticallyImplyLeading: false,
         trailingIcons: <Widget>[],
         leadingIcon: IconButton(
+          key: const Key("back_button"),
           icon: Icon(
             FOSIcons.back_icon,
             size: Constants.kSize16,

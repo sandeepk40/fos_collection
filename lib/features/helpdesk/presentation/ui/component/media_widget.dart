@@ -31,6 +31,7 @@ class MediaWidget extends StatelessWidget {
                   padding: const EdgeInsets.only(
                       left: Constants.kSize40, top: Constants.kSize15),
                   child: GestureDetector(
+                    key: const Key("gesture_detector"),
                     onTap: () {
                       showAlert(index, context);
                     },

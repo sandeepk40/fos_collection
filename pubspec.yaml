@@ -54,6 +54,7 @@ dependencies:
   pdf: ^3.10.1  #image to pdf
   path_provider: ^2.1.1 #file path
   event_bus: ^2.0.0
+  clock: ^1.1.1
 
 dev_dependencies:
   golden_toolkit: 0.15.0

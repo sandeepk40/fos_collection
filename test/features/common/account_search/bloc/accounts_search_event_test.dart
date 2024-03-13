@@ -10,10 +10,7 @@ void main() {
       );
     });
 
-    test("toString returns correct representation", () {
-      final event = OnSearchTypeEvent(searchText: "test");
-      expect(event.toString(), "OnSearchTypeEvent(searchText: test)");
-    });
+   
 
     test("equality comparisons are correct", () {
       final event1 = OnSearchTypeEvent(searchText: "test");

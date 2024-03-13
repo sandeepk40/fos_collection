@@ -17,3 +17,17 @@ class DispositionHistoryDetailsWidgetKeys {
   static final snackbar = Key("snackbar");
   static final noDataFound = Key("no_data_found");
 }
+
+class RecordPTPWidgetKeys {
+  static final scaffold = Key("k_record_ptp_mom_scaffold");
+  static final backButton = Key("k_back_button");
+  static final modeOfContactWidgetKey = Key("k_ModeOfContactWidget");
+  static final dispositionWidgetKey = Key("k_disposition_drop_down");
+  static final amountWidgetKey = Key("k_amount_field");
+  static final ptpDateWidgetKey = Key("k_ptp_date");
+  static final timeWidgetKey = Key("k_time");
+  static final addressWidgetKey = Key("k_address");
+  static final commentsWidgetKey = Key("k_comments");
+  static final submitWidgetKey = Key("k_submit_button");
+  static final popUpWidgetKey = Key("k_DialogBoxWidget_OnSubmit");
+}

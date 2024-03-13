@@ -9,6 +9,7 @@ import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/utils/common_utils.dart";
 import "../../../../../data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "../../../../../data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
+import "../../../../disposition_widget_keys.dart";
 import "../../../domain/entities/record_ptp_enums.dart";
 import "../../../utils/disposition_utils.dart";
 import "../../bloc/record_ptp_bloc.dart";
@@ -54,7 +55,7 @@ class RecordPtpMomFieldWidget extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: Constants.kPadding20),
           child: DropdownMenuWidget(
-              key: ValueKey("k_disposition_drop_down"),
+              key: RecordPTPWidgetKeys.dispositionWidgetKey,
               hintText: "Disposition",
               isMandatory: true,
               enable: ((state.recordPtpEntity?.selectModeOfContact == kVisit &&

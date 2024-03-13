@@ -6,7 +6,7 @@ import "package:dls/assets/constants.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:flutter_inappwebview/flutter_inappwebview.dart";
+import "package:webview_flutter/webview_flutter.dart";
 import "../../../../../core/utils/date_time_helper.dart";
 import "../../../master_config.dart";
 import "../bloc/soa_bloc.dart";
@@ -16,7 +16,7 @@ import "../soa_constants.dart";
 import "package:flutter_pdfview/flutter_pdfview.dart";
 
 class SOAWidget extends StatelessWidget {
-  const SOAWidget({super.key, this.contractNo, this.empCode});
+  SOAWidget({super.key, this.contractNo, this.empCode});
   final String? contractNo;
   final String? empCode;
 
@@ -32,51 +32,10 @@ class SOAWidget extends StatelessWidget {
                 if (state.status == SOAStatus.initial ||
                     state.status == SOAStatus.failure) ...[
                   Expanded(
-                    child: InAppWebView(
-                      initialUrlRequest: URLRequest(
-                          url: Uri.parse(Config.manager.getStringConfig(
-                              key: ConfigKeys.collectionSOAUrl)),
-                          method: SOAConstants.kPostMethod,
-                          body: Uint8List.fromList(
-                            utf8.encode(
-                                "${SOAConstants.kContractNoKey}=$contractNo&${SOAConstants.kEmpcodeKey}=$empCode&${SOAConstants.kFromDateKey}=${DateTimeHelper.getDateddMMMyyyyFormat(DateTime.now())}&${SOAConstants.kAppnNoKey}=${SOAConstants.kAppNoValue}&${SOAConstants.kSignatureKey}=${SOAConstants.kAppSignatureValue}"),
-                          ),
-                          headers: {
-                            SOAConstants.kSoaWebRequestHeaderKey:
-                                SOAConstants.kSoaWebRequestHeaderValue
-                          }),
-                      onWebViewCreated: (controller) {},
-                      onLoadStart: (controller, url) async {
-                        debugPrint("Load Start URL: $url");
-                      },
-                      onLoadStop: (controller, url) async {
-                        String urlString = url.toString();
-                        if (urlString
-                            .contains(MasterConfig.dataConfig.viewSOASuccessFileName)) {
-                          debugPrint("Load Stop URL: $url");
-                          context.read<SOABloc>().add(
-                                GetSOADetailsEvent(
-                                  contractNo: contractNo,
-                                  empCode: empCode,
-                                ),
-                              );
-                        } else if (urlString
-                                .contains(MasterConfig.dataConfig.viewSOAContractNotExist) ||
-                            urlString
-                                .contains(MasterConfig.dataConfig.viewSOAUnderMaintenance)) {
-                          context.read<SOABloc>().add(NoContractExitEvent());
-                        }
-                      },
-                      onLoadError: (controller, url, code, message) async {
-                        debugPrint("onLoadError: $url$code$message");
-                      },
-                      onFindResultReceived:
-                          (controller, value, newValue, status) async {
-                        debugPrint(
-                            "onFindResultReceivedL: $status$newValue$value");
-                      },
-                    ),
-                  ),
+                      child: SOAWebViewWidget(
+                    contractNo: contractNo,
+                    empCode: empCode,
+                  )),
                 ],
                 if (state.status == SOAStatus.success) ...[
                   Expanded(
@@ -119,5 +78,74 @@ class SOAWidget extends StatelessWidget {
         );
       },
     );
+  }
+}
+
+class SOAWebViewWidget extends StatefulWidget {
+  const SOAWebViewWidget({super.key, this.contractNo, this.empCode});
+  final String? contractNo;
+  final String? empCode;
+  @override
+  State<SOAWebViewWidget> createState() => _NewWebViewState();
+}
+
+class _NewWebViewState extends State<SOAWebViewWidget> {
+  late WebViewController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = WebViewController()
+      ..setJavaScriptMode(JavaScriptMode.unrestricted)
+      ..setNavigationDelegate(
+        NavigationDelegate(
+          onPageStarted: (String url) {
+            debugPrint("pageStarted:$url");
+          },
+          onPageFinished: (String url) {
+            String urlString = url;
+            if (urlString
+                .contains(MasterConfig.dataConfig.viewSOASuccessFileName)) {
+              debugPrint("Load Stop URL: $url");
+              context.read<SOABloc>().add(
+                    GetSOADetailsEvent(
+                      contractNo: widget.contractNo,
+                      empCode: widget.empCode,
+                    ),
+                  );
+            } else if (urlString.contains(
+                    MasterConfig.dataConfig.viewSOAContractNotExist) ||
+                urlString.contains(
+                    MasterConfig.dataConfig.viewSOAUnderMaintenance)) {
+              context.read<SOABloc>().add(NoContractExitEvent());
+            }
+          },
+          onWebResourceError: (WebResourceError error) {
+            debugPrint("error:${error.toString()}");
+          },
+          onNavigationRequest: (NavigationRequest request) {
+            return NavigationDecision.navigate;
+          },
+          onUrlChange: (UrlChange change) {},
+        ),
+      )
+      ..loadRequest(
+        Uri.parse(
+            Config.manager.getStringConfig(key: ConfigKeys.collectionSOAUrl)),
+        method: LoadRequestMethod.post,
+        body: Uint8List.fromList(
+          utf8.encode(
+              "${SOAConstants.kContractNoKey}=${widget.contractNo}&${SOAConstants.kEmpcodeKey}=${widget.empCode}&${SOAConstants.kFromDateKey}=${DateTimeHelper.getDateddMMMyyyyFormat(DateTime.now())}&${SOAConstants.kAppnNoKey}=${SOAConstants.kAppNoValue}&${SOAConstants.kSignatureKey}=${SOAConstants.kAppSignatureValue}"),
+        ),
+        headers: {
+          SOAConstants.kSoaWebRequestHeaderKey:
+              SOAConstants.kSoaWebRequestHeaderValue
+        },
+      );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return WebViewWidget(controller: _controller);
   }
 }

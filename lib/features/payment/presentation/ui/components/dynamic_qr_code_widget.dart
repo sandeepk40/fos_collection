@@ -1,20 +1,14 @@
-import "dart:async";
 import "dart:convert";
 import "dart:typed_data";
-
 import "package:config/config.dart";
-import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
-import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:flutter_inappwebview/flutter_inappwebview.dart";
-
+import "package:webview_flutter/webview_flutter.dart";
 import "../../../../../core/constants/api_config.dart";
-import "../../../../../core/constants/app_constants.dart";
 import "../../bloc/dynamic_qr_code_bloc.dart";
 
 class DynamicQrCodeWidget extends StatelessWidget {
@@ -60,47 +54,17 @@ class DynamicQrCodeWidget extends StatelessWidget {
                 if (state.dynamicQrCodeStatus ==
                     DynamicQrCodeStatus.loaded) ...[
                   Flexible(
-                    child: InAppWebView(
-                      initialUrlRequest: URLRequest(
-                          url: Uri.parse(
-                              Config.manager.getStringConfig(key: ConfigKeys.collectionDynamicQRCodeUrl)),
-                          method: CollectionAppConfig.postMethod,
-                          body: Uint8List.fromList(utf8.encode(
-                              "${CollectionAppConfig.contractParam}=${state.hpaNumber}&${CollectionAppConfig.mobviParam}=${state.mobileNumber}&${CollectionAppConfig.amountParam}=${state.amount}")),
-                          headers: {
-                            CollectionAppConfig.contentType:
-                                CollectionAppConfig.requestHeaderValue
-                          }),
-                      onWebViewCreated: (controller) {},
-                      onLoadStart: (controller, url) async {
-                        debugPrint("Load Start URL: $url");
-                      },
-                      onLoadStop: (controller, url) async {
-                        String urlString = url.toString();
-                        if (urlString.contains(CollectionAppConfig
-                                .sucessPayemntDynamicQRUrl) ||
-                            urlString.contains(
-                                CollectionAppConfig.successDynamicQRUrl)) {
-                          Navigator.of(context).pop();
-                          onSuccessPayment("");
-                        } else if (urlString.contains(CollectionAppConfig
-                                .failurePayemntDynamicQRUrl) ||
-                            urlString.contains(
-                                CollectionAppConfig.failureDynamicQRUrl)) {
-                          Navigator.of(context).pop();
-                          onFailurePayment("");
-                        }
-                      },
-                      onLoadError: (controller, url, code, message) async {
-                        debugPrint("onLoadError: $url$code$message");
-                      },
-                      onFindResultReceived:
-                          (controller, value, newValue, status) async {
-                        debugPrint(
-                            "onFindResultReceivedL: $status$newValue$value");
-                      },
-                    ),
-                  ),
+                      child: DynamicQRWebViewWidget(
+                    onSuccessPayment: (value) {
+                      onSuccessPayment(value);
+                    },
+                    onFailurePayment: (value) {
+                      onFailurePayment(value);
+                    },
+                    hpaNumber: state.hpaNumber,
+                    mobileNumber: state.mobileNumber,
+                    amount: state.amount,
+                  )),
                 ]
               ],
             ),
@@ -108,5 +72,78 @@ class DynamicQrCodeWidget extends StatelessWidget {
         );
       },
     );
+  }
+}
+
+class DynamicQRWebViewWidget extends StatefulWidget {
+  DynamicQRWebViewWidget(
+      {super.key,
+      required this.onSuccessPayment,
+      required this.onFailurePayment,
+      this.hpaNumber,
+      this.mobileNumber,
+      this.amount});
+  final String? hpaNumber;
+  final String? mobileNumber;
+  final String? amount;
+  Function(String) onSuccessPayment;
+  Function(String) onFailurePayment;
+
+  @override
+  State<DynamicQRWebViewWidget> createState() => _NewWebViewState();
+}
+
+class _NewWebViewState extends State<DynamicQRWebViewWidget> {
+  late WebViewController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = WebViewController()
+      ..setJavaScriptMode(JavaScriptMode.unrestricted)
+      ..setNavigationDelegate(
+        NavigationDelegate(
+          onPageStarted: (String url) {
+            debugPrint("pageStarted:$url");
+          },
+          onPageFinished: (String url) {
+            String urlString = url;
+            if (urlString
+                    .contains(CollectionAppConfig.sucessPayemntDynamicQRUrl) ||
+                urlString.contains(CollectionAppConfig.successDynamicQRUrl)) {
+              Navigator.of(context).pop();
+              widget.onSuccessPayment("");
+            } else if (urlString
+                    .contains(CollectionAppConfig.failurePayemntDynamicQRUrl) ||
+                urlString.contains(CollectionAppConfig.failureDynamicQRUrl)) {
+              Navigator.of(context).pop();
+              widget.onFailurePayment("");
+            }
+          },
+          onWebResourceError: (WebResourceError error) {
+            debugPrint("error:${error.toString()}");
+          },
+          onNavigationRequest: (NavigationRequest request) {
+            return NavigationDecision.navigate;
+          },
+          onUrlChange: (UrlChange change) {},
+        ),
+      )
+      ..loadRequest(
+        Uri.parse(Config.manager
+            .getStringConfig(key: ConfigKeys.collectionDynamicQRCodeUrl)),
+        method: LoadRequestMethod.post,
+        body: Uint8List.fromList(utf8.encode(
+            "${CollectionAppConfig.contractParam}=${widget.hpaNumber}&${CollectionAppConfig.mobviParam}=${widget.mobileNumber}&${CollectionAppConfig.amountParam}=${widget.amount}")),
+        headers: {
+          CollectionAppConfig.contentType:
+              CollectionAppConfig.requestHeaderValue
+        },
+      );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return WebViewWidget(controller: _controller);
   }
 }

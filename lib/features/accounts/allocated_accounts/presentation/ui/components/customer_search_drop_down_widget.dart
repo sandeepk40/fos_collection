@@ -210,7 +210,7 @@ class _TextFieldSearchState extends State<CustomerSearchDropDownWidget> {
     });
   }
 
-  ListView _listViewBuilder(context) {
+  ListView _listViewBuilder(buildcontext) {
     if (itemsFound == false) {
       return ListView(
         padding: EdgeInsets.zero,
@@ -227,7 +227,7 @@ class _TextFieldSearchState extends State<CustomerSearchDropDownWidget> {
               // reset the list so it's empty and not visible
               resetList();
               // remove the focus node so we aren't editing the text
-              FocusScope.of(context).unfocus();
+              FocusScope.of(buildcontext).unfocus();
             },
             child: ListTile(
               title: Text(context
@@ -347,7 +347,7 @@ class _TextFieldSearchState extends State<CustomerSearchDropDownWidget> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext buildContext) {
     return BlocConsumer<AccountsSearchBloc, AccountsSearchDataState>(
       listener: (context, state) {
         if (state.status == AccountsSearchStatus.onSearchsuccess) {

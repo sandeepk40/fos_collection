@@ -19,7 +19,7 @@ class _RecordPrintApi implements RecordPrintApi {
   String? baseUrl;
 
   @override
-  Future<RecordPrintResponseModel> recordPrint(
+  Future<HttpResponse<RecordPrintResponseModel>> recordPrint(
       {required RecordPrintRequestModel recordPrintRequestModel}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -27,7 +27,7 @@ class _RecordPrintApi implements RecordPrintApi {
     final _data = <String, dynamic>{};
     _data.addAll(recordPrintRequestModel.toJson());
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<RecordPrintResponseModel>(Options(
+        _setStreamType<HttpResponse<RecordPrintResponseModel>>(Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
@@ -44,7 +44,8 @@ class _RecordPrintApi implements RecordPrintApi {
               baseUrl,
             ))));
     final value = RecordPrintResponseModel.fromJson(_result.data!);
-    return value;
+    final httpResponse = HttpResponse(value, _result);
+    return httpResponse;
   }
 
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {

@@ -80,8 +80,8 @@ class DashboardDataEntity {
 }
 
 class PennyDropAndNameMatchingEntity {
-  final String? lowerLimit;
-  final String? higherLimit;
+  final int lowerLimit;
+  final int higherLimit;
   final String? nameMatchRange;
 
   const PennyDropAndNameMatchingEntity(

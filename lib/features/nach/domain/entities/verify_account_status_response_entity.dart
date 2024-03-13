@@ -1,8 +1,12 @@
 import "package:equatable/equatable.dart";
 
+import "../../../common/master_config.dart";
+import "../../nach_constants.dart";
+import "nach_enums.dart";
+
 class VerifyBankAccountStatusResponseEntity with EquatableMixin {
   VerifyBankAccountStatusResponseEntity(
-      {this.statusAsPerSource, this.accountName, this.accountNumber});
+      {this.statusAsPerSource, this.accountName, this.accountNumber,this.score,this.result});
   String? statusAsPerSource;
   String? accountNumber;
   String? accountName;
@@ -12,4 +16,28 @@ class VerifyBankAccountStatusResponseEntity with EquatableMixin {
   @override
   List<Object?> get props =>
       [statusAsPerSource, accountNumber, accountName, score, result];
+
+  PennyDropNameMatchingType? getPennyDropNameMatchCase() {
+    List<PennyDropAndNameMatchingEntity> nameMatchingEntity =
+        MasterConfig.dataConfig.pennyDropNameMatchingEntities;
+    if (score != null) {
+      double actualScore = (score! * 100);
+      for (var index = 0; index < nameMatchingEntity.length; index++) {
+        if (actualScore > nameMatchingEntity[index].lowerLimit &&
+            actualScore < nameMatchingEntity[index].higherLimit) {
+          switch (nameMatchingEntity[index].nameMatchRange) {
+            case NACHConstants.kAbove80:
+              return PennyDropNameMatchingType.above80;
+            case NACHConstants.kBetween60To80:
+              return PennyDropNameMatchingType.between60To80;
+            case NACHConstants.kBelow60:
+              return PennyDropNameMatchingType.between60To80;
+            default:
+              return PennyDropNameMatchingType.none;
+          }
+        }
+      }
+    }
+    return PennyDropNameMatchingType.none;
+  }
 }

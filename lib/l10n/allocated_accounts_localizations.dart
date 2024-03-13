@@ -1566,6 +1566,18 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'Provide other bank details.'**
   String get provideOtherBank;
+
+  /// No description provided for @nameMismatchFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Name Mismatch found'**
+  String get nameMismatchFound;
+
+  /// No description provided for @inactiveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive Account'**
+  String get inactiveAccount;
 }
 
 class _AllocatedAccountLocalizationsDelegate extends LocalizationsDelegate<AllocatedAccountLocalizations> {

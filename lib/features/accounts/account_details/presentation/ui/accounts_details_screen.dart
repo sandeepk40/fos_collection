@@ -368,6 +368,12 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                         bottomSheetScaffoldKey.currentState?.context
                             .showSnackBarView(state.errorMessage ?? "");
                       } else if (state.status ==
+                          AccountDetailStatus.showBottomSheet) {
+                        performActionOnClick(
+                            state.actionType, context, widget.hpaNumber,
+                            listContactNumberEntity:
+                                state.contactNumberListEntity);
+                      } else if (state.status ==
                           AccountDetailStatus.legalHistorySuccess) {
                         Navigator.pop(context);
                         collectionGlobalNavigatorKey.currentState

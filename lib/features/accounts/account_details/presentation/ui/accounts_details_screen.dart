@@ -612,6 +612,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                   Navigator.push(context,
                                       MaterialPageRoute(builder: (context) {
                                     return SelectBankAccountScreen(
+                                      listContactNumber: widget.listContactNumber,
                                       hpaNumber: state.accountDetailsEntity
                                               ?.hpaNumber ??
                                           "",
@@ -627,6 +628,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                               ),
                               AccountDetailsAccordionsWidget(
                                 entity: state.accountDetailsEntity!,
+                                listContactNumber: widget.listContactNumber,
                                 printData: (itemEntity, historyEntity) async {
                                   if (deviceList.isNotEmpty) {
                                     if (deviceList.length == 1) {

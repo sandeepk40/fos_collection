@@ -2,6 +2,7 @@ import "package:dls/assets/constants.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../../core/collection_enums.dart";
+import "../../../../../../core/entity/contact_number_entity.dart";
 import "../../../domain/entities/payment_history_entity.dart";
 import "legal_history_widget.dart";
 import "linked_loan_details_widget.dart";
@@ -18,8 +19,12 @@ import "bureau_history_widget.dart";
 
 class AccountDetailsAccordionsWidget extends StatelessWidget {
   final AccountDetailsEntity entity;
+  final List<ContactNumberEntity>? listContactNumber;
   AccountDetailsAccordionsWidget(
-      {super.key, required this.entity, required this.printData});
+      {super.key,
+      required this.entity,
+      required this.printData,
+      this.listContactNumber});
   Function(PaymentHistoryItemEntity, PaymentHistoryEntity) printData;
 
   @override
@@ -107,6 +112,7 @@ class AccountDetailsAccordionsWidget extends StatelessWidget {
         );
       case AccAccordionType.paymentHistory:
         return PaymentHistoryWidget(
+          listContactNumber: listContactNumber ?? [],
           paymentHistoryEntity: entity.paymentHistoryEntity,
           isOffline: entity.isOffline ?? false,
           printData: printData,

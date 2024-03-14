@@ -499,4 +499,7 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
 
   @override
   String get noSearchRecordFoundText => 'No Results Found for';
+
+  @override
+  String get noSearchFoundText => 'No matching items.';
 }

@@ -44,6 +44,7 @@ class CallWidget extends StatelessWidget {
             ),
           )
         : InkWell(
+            key: ValueKey("CustomerDetails_Call_Action"),
             onTap: () {
               context.read<CloudTelephonyBloc>().add(DecideOnlineCallEvent(
                   contactNumberEntity: contactNumberEntity,

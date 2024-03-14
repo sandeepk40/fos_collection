@@ -53,3 +53,8 @@ class PaymentScreenWidgetKeys {
 class UnBatchedDepositionWidgetKeys {
   static final dialogKey = Key("dialog_key");
 }
+
+class AccountDetailWidgetKeys {
+  static final floatingButtonKey =
+      ValueKey("floating_action_button_scroll_to_top");
+}

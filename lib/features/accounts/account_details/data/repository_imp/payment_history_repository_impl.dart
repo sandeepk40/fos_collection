@@ -112,6 +112,7 @@ class PaymentHistoryRepositoryImpl extends PaymentHistoryRepository {
                   ifscCode: e.ifscCode,
                   instrumentDate: e.instrumentNo,
                   instrumentNo: e.instrumentNo,
+                  isReceiptPrintable: e.isReceiptPrintable,
                   denominationList: e.denominationList
                       .map((e) => DenominationEntity(
                             e.denominationValue ?? "",

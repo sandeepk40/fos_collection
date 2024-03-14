@@ -276,5 +276,25 @@ void main() {
       ];
       expectLater(helpdeskBloc.stream, emitsInOrder(expectedStates));
     });
+    test("emit when reset", () async {
+      helpdeskBloc.add(ResetDataEvent());
+      var expected = RaiseATicketData();
+      expected.selectedIssue = "";
+      expected.selectedIssuePosition = -1;
+      expected.selectedSubIssue = "";
+      expected.comments = "";
+      expected.ticketId = "";
+      expected.isSubmitEnabled = false;
+      expected.files = [];
+
+      final expectedStates = [
+        HelpDeskLoadedState(
+            status: HelpDeskCreateTicketStatus.none,
+            state_key: ValueKey(helpdeskBloc.count),
+            isReset: true,
+            data: expected)
+      ];
+      expectLater(helpdeskBloc.stream, emitsInOrder(expectedStates));
+    });
   });
 }

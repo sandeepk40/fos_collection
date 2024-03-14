@@ -18,26 +18,33 @@ class MockMediaUploadOutboundSyncEvent extends Mock
 class MockOutboundSyncEventDBSource extends Mock
     implements OutboundSyncEventDBSource {}
 
+class MockPostEventOutboundSyncEvent extends Mock
+    implements PostEventOutboundSyncEvent {}
+
 void main() {
   late OutboundSyncManager manager;
   late MockPtpOutboundSyncEvent mockPtpSyncEvent;
   late MockPaymentOutboundSyncEvent mockPaymentSyncEvent;
   late MockOutboundSyncEventDBSource mockDBSource;
-  late MockMediaUploadOutboundSyncEvent mockPaymentOutboundSyncEvent;
+  late MockMediaUploadOutboundSyncEvent mockMediaUploadOutboundSyncEvent;
+  late MockPostEventOutboundSyncEvent mockPostEventOutboundSyncEvent;
 
   setUp(() {
     mockPtpSyncEvent = MockPtpOutboundSyncEvent();
     mockPaymentSyncEvent = MockPaymentOutboundSyncEvent();
     mockDBSource = MockOutboundSyncEventDBSource();
-    mockPaymentOutboundSyncEvent = MockMediaUploadOutboundSyncEvent();
+    mockMediaUploadOutboundSyncEvent = MockMediaUploadOutboundSyncEvent();
+    mockPostEventOutboundSyncEvent = MockPostEventOutboundSyncEvent();
     manager = OutboundSyncManagerImpl(
         ptpOutboundSyncEvent: mockPtpSyncEvent,
         paymentOutboundSyncEvent: mockPaymentSyncEvent,
         dbSource: mockDBSource,
-        mediaUploadOutboundSyncEvent: mockPaymentOutboundSyncEvent);
+        mediaUploadOutboundSyncEvent: mockMediaUploadOutboundSyncEvent,
+        postEventOutboundSyncEvent: mockPostEventOutboundSyncEvent);
   });
 
-  test("n numbers operation execute parallel", () async {
+  test("n numbers operation execute parallel, outbound sync is finished",
+      () async {
     //given
     List<OutboundSyncEventDB> events = [
       OutboundSyncEventDB("1", OutboundSyncEventDBConstants.ptp,
@@ -52,26 +59,34 @@ void main() {
           OutboundSyncEventDBConstants.created),
       OutboundSyncEventDB("6", OutboundSyncEventDBConstants.payment,
           OutboundSyncEventDBConstants.created),
+      OutboundSyncEventDB("7", OutboundSyncEventDBConstants.postEvent,
+          OutboundSyncEventDBConstants.created),
     ];
+
     when(() => mockDBSource.getPendingSyncEvents()).thenAnswer((_) => events);
-    when(() => mockPaymentOutboundSyncEvent.execute(
+
+    when(() => mockMediaUploadOutboundSyncEvent.execute(
             id: "1", recordType: OutboundSyncEventDBConstants.ptp))
         .thenAnswer((_) => Future.value(true));
-    when(() => mockPaymentOutboundSyncEvent.execute(
-        id: "2", recordType: OutboundSyncEventDBConstants.ptp))
+    when(() => mockMediaUploadOutboundSyncEvent.execute(
+            id: "2", recordType: OutboundSyncEventDBConstants.ptp))
         .thenAnswer((_) => Future.value(true));
-    when(() => mockPaymentOutboundSyncEvent.execute(
-        id: "3", recordType: OutboundSyncEventDBConstants.ptp))
+    when(() => mockMediaUploadOutboundSyncEvent.execute(
+            id: "3", recordType: OutboundSyncEventDBConstants.ptp))
         .thenAnswer((_) => Future.value(true));
-    when(() => mockPaymentOutboundSyncEvent.execute(
-        id: "4", recordType: OutboundSyncEventDBConstants.payment))
+    when(() => mockMediaUploadOutboundSyncEvent.execute(
+            id: "4", recordType: OutboundSyncEventDBConstants.payment))
         .thenAnswer((_) => Future.value(true));
-    when(() => mockPaymentOutboundSyncEvent.execute(
-        id: "5", recordType: OutboundSyncEventDBConstants.payment))
+    when(() => mockMediaUploadOutboundSyncEvent.execute(
+            id: "5", recordType: OutboundSyncEventDBConstants.payment))
         .thenAnswer((_) => Future.value(true));
-    when(() => mockPaymentOutboundSyncEvent.execute(
-        id: "6", recordType: OutboundSyncEventDBConstants.payment))
+    when(() => mockMediaUploadOutboundSyncEvent.execute(
+            id: "6", recordType: OutboundSyncEventDBConstants.payment))
         .thenAnswer((_) => Future.value(true));
+    when(() => mockMediaUploadOutboundSyncEvent.execute(
+            id: "7", recordType: OutboundSyncEventDBConstants.postEvent))
+        .thenAnswer((_) => Future.value(true));
+
     when(() => mockPtpSyncEvent.execute(id: "1"))
         .thenAnswer((_) => Future.value(true));
     when(() => mockPtpSyncEvent.execute(id: "2"))
@@ -84,21 +99,29 @@ void main() {
         .thenAnswer((_) => Future.value(true));
     when(() => mockPaymentSyncEvent.execute(id: "6"))
         .thenAnswer((_) => Future.value(true));
+    when(() => mockPostEventOutboundSyncEvent.execute(id: "7"))
+        .thenAnswer((_) => Future.value(true));
     //act
-    bool isCompleted = await manager.execute();
+    bool isCompleted = await manager.execute(sendInfo: (status) {
+      expect(
+          (status == OutboundSyncStatus.started ||
+              status == OutboundSyncStatus.finished),
+          true);
+    });
     //expect
-    verify(() => mockPaymentOutboundSyncEvent.execute(
+    verify(() => mockMediaUploadOutboundSyncEvent.execute(
         id: "1", recordType: OutboundSyncEventDBConstants.ptp));
-    verify(() => mockPaymentOutboundSyncEvent.execute(
+    verify(() => mockMediaUploadOutboundSyncEvent.execute(
         id: "2", recordType: OutboundSyncEventDBConstants.ptp));
-    verify(() => mockPaymentOutboundSyncEvent.execute(
+    verify(() => mockMediaUploadOutboundSyncEvent.execute(
         id: "3", recordType: OutboundSyncEventDBConstants.ptp));
-    verify(() => mockPaymentOutboundSyncEvent.execute(
+    verify(() => mockMediaUploadOutboundSyncEvent.execute(
         id: "4", recordType: OutboundSyncEventDBConstants.payment));
-    verify(() => mockPaymentOutboundSyncEvent.execute(
+    verify(() => mockMediaUploadOutboundSyncEvent.execute(
         id: "5", recordType: OutboundSyncEventDBConstants.payment));
-    verify(() => mockPaymentOutboundSyncEvent.execute(
+    verify(() => mockMediaUploadOutboundSyncEvent.execute(
         id: "6", recordType: OutboundSyncEventDBConstants.payment));
+
     verify(() => mockPtpSyncEvent.execute(id: "1"));
     verify(() => mockPtpSyncEvent.execute(id: "2"));
     verify(() => mockPtpSyncEvent.execute(id: "3"));
@@ -106,5 +129,73 @@ void main() {
     verify(() => mockPaymentSyncEvent.execute(id: "5"));
     verify(() => mockPaymentSyncEvent.execute(id: "6"));
     expect(isCompleted, true);
+  });
+
+  test("n numbers operation execute parallel, outbound sync is alreadySynced",
+      () async {
+    when(() => mockDBSource.getPendingSyncEvents()).thenAnswer((_) => []);
+    //act
+    bool isCompleted = await manager.execute(sendInfo: (status) {
+      expect((status == OutboundSyncStatus.alreadySynced), true);
+    });
+    expect(isCompleted, true);
+  });
+
+  test(
+      "n numbers operation execute parallel, outbound sync is failed due to media upload",
+      () async {
+    //given
+    List<OutboundSyncEventDB> events = [
+      OutboundSyncEventDB("1", OutboundSyncEventDBConstants.ptp,
+          OutboundSyncEventDBConstants.created),
+      OutboundSyncEventDB("2", OutboundSyncEventDBConstants.payment,
+          OutboundSyncEventDBConstants.created),
+    ];
+    when(() => mockDBSource.getPendingSyncEvents()).thenAnswer((_) => events);
+    when(() => mockMediaUploadOutboundSyncEvent.execute(
+            id: "1", recordType: OutboundSyncEventDBConstants.ptp))
+        .thenAnswer((_) => Future.value(true));
+    when(() => mockMediaUploadOutboundSyncEvent.execute(
+            id: "2", recordType: OutboundSyncEventDBConstants.payment))
+        .thenAnswer((_) => Future.value(false));
+    //act
+    bool isCompleted = await manager.execute(sendInfo: (status) {
+      expect(
+          (status == OutboundSyncStatus.started ||
+              status == OutboundSyncStatus.failed),
+          true);
+    });
+    expect(isCompleted, false);
+  });
+
+  test(
+      "n numbers operation execute parallel, outbound sync is failed due to payment",
+      () async {
+    //given
+    List<OutboundSyncEventDB> events = [
+      OutboundSyncEventDB("1", OutboundSyncEventDBConstants.ptp,
+          OutboundSyncEventDBConstants.created),
+      OutboundSyncEventDB("2", OutboundSyncEventDBConstants.payment,
+          OutboundSyncEventDBConstants.created),
+    ];
+    when(() => mockDBSource.getPendingSyncEvents()).thenAnswer((_) => events);
+    when(() => mockMediaUploadOutboundSyncEvent.execute(
+            id: "1", recordType: OutboundSyncEventDBConstants.ptp))
+        .thenAnswer((_) => Future.value(true));
+    when(() => mockMediaUploadOutboundSyncEvent.execute(
+            id: "2", recordType: OutboundSyncEventDBConstants.payment))
+        .thenAnswer((_) => Future.value(true));
+    when(() => mockPtpSyncEvent.execute(id: "1"))
+        .thenAnswer((_) => Future.value(true));
+    when(() => mockPaymentSyncEvent.execute(id: "2"))
+        .thenAnswer((_) => Future.value(false));
+    //act
+    bool isCompleted = await manager.execute(sendInfo: (status) {
+      expect(
+          (status == OutboundSyncStatus.started ||
+              status == OutboundSyncStatus.failed),
+          true);
+    });
+    expect(isCompleted, false);
   });
 }

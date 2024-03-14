@@ -29,6 +29,8 @@ void main() {
 
       // Assert
       expect(updatedState.status, equals(HelpDeskCreateTicketStatus.success));
+      expect(updatedState.state_key, equals(ValueKey(1)));
+      expect(updatedState.data, equals(RaiseATicketData()));
       expect(updatedState.isShowLoader, equals(true));
       expect(updatedState.isReset, equals(true));
       expect(updatedState.alert, isNull);

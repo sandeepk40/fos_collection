@@ -33,6 +33,9 @@ int kMaxTransactionsToShowPrintReceipt = 3;
 int kPeriod = 20;
 int kMaximumThresHold = 10;
 int kMinimumThresHold = 3;
+int kSearchTextLength1 = 1;
+int kSearchTextLength2 = 2;
+int kSearchTextLength3= 3;
 const int kOutboundSynPeriodInSecond = 60;
 
 List<String> kShowPrintReceiptModes = ["cash", "dd", "cheque"];
@@ -78,6 +81,7 @@ class ApiParamsConstants {
 class ApiPageConstants {
   static const String recordPtpPage = "Record PTP";
   static const String collectPaymentPage = "Collect Payment";
+  static const String accountDetailPage = "Account Detail";
 }
 
 class FileConstants {

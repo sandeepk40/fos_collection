@@ -4,6 +4,7 @@ import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/accounts/account_details/data/repository_imp/account_details_repository_impl.dart";
@@ -11,13 +12,15 @@ import "package:fos_collection/features/accounts/account_details/data/repository
 import "package:fos_collection/features/accounts/account_details/domain/repositories/get_statcard_repository.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/legal_history_repository.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/record_payment_print_repository.dart";
+import "package:fos_collection/features/accounts/account_details/presentation/ui/components/accordion_widget.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/address_list_bottom_sheet.dart";
+import "package:fos_collection/features/accounts/account_details/presentation/ui/components/contact_action_item_widget.dart";
+import "package:fos_collection/features/accounts/account_details/presentation/ui/components/no_contact_number_found_bottomsheet.dart";
 import "package:fos_collection/features/common/latlong/domain/repositories/lat_long_repository.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/resend_receipt_repository.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/bloc/account_details_bloc.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/accounts_details_screen.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/account_details_accordions_widget.dart";
-import "package:fos_collection/features/accounts/account_details/presentation/ui/components/borrower_coborrower_widget.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/customer_details_widget.dart";
 import "package:fos_collection/features/common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
@@ -124,6 +127,46 @@ void main() async {
         accountListingDbDataSource: allocatedAccountsDbDataSource);
   });
 
+  AccountDetailsBloc _getAccountDetailsBloc() {
+    return AccountDetailsBloc(
+        legalHistoryRepo: mockLegalHistoryRepository,
+        resendReceiptRepo: mockResendReceiptRepository,
+        userInfoRepo: mockUserInfoRepository,
+        accountDetailsRepo: accountDetailsRepositoryImpl,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+        paymentHistoryRepo: paymentHistoryRepositoryImpl,
+        latLongRepo: mockLatLongRepository,
+        recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
+        getStatCardRepository: mockGetStatCardRepository,
+        allocatedAccountsRepository: mockAllocatedAccountsRepository);
+  }
+
+  TestableWidgetWrapper getTestableWidgetWrapper(AccountDetailsBloc bloc) {
+    return TestableWidgetWrapper(
+      childWidget: MultiBlocProvider(
+        providers: [
+          BlocProvider<AccountDetailsBloc>(
+            create: (_) => bloc
+              ..add(
+                GetAccountDetailsEvent(
+                  listContactNumbers: [],
+                  customerEmail: "",
+                  accountDetailsRequestModel:
+                      AccountDetailsRequestModel(hpaNumber: "123123"),
+                ),
+              ),
+          ),
+          BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        ],
+        child: AccountDetailsView(
+            contactAddresses: [],
+            hpaNumber: hpaNumber,
+            listContactNumber: [],
+            customerEmail: ""),
+      ),
+    );
+  }
+
   testWidgets("Account Details Screen - Something went wrong",
       (WidgetTester tester) async {
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -217,93 +260,53 @@ void main() async {
         findsOneWidget);
   });
 
-  testWidgets("Account Details Screen - Tap on Customer Details Call",
+  testWidgets("Account Details Screen - Tap on Customer Details Whatsapp",
       (WidgetTester tester) async {
-    AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
-        legalHistoryRepo: mockLegalHistoryRepository,
-        resendReceiptRepo: mockResendReceiptRepository,
-        userInfoRepo: mockUserInfoRepository,
-        accountDetailsRepo: accountDetailsRepositoryImpl,
-        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-        paymentHistoryRepo: paymentHistoryRepositoryImpl,
-        latLongRepo: mockLatLongRepository,
-        recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
-        getStatCardRepository: mockGetStatCardRepository,
-        allocatedAccountsRepository: mockAllocatedAccountsRepository);
-
-    final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: MultiBlocProvider(
-        providers: [
-          BlocProvider<AccountDetailsBloc>(
-            create: (_) => accountDetailsBloc
-              ..add(
-                GetAccountDetailsEvent(
-                  listContactNumbers: [],
-                  customerEmail: "",
-                  accountDetailsRequestModel:
-                      AccountDetailsRequestModel(hpaNumber: ""),
-                ),
-              ),
-          ),
-          BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
-        ],
-        child: AccountDetailsView(
-            contactAddresses: [],
-            hpaNumber: hpaNumber,
-            listContactNumber: [],
-            customerEmail: ""),
-      ),
-    );
+    final accountDetailsBloc = _getAccountDetailsBloc();
+    final widget = getTestableWidgetWrapper(accountDetailsBloc);
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle();
     expect(find.byType(CustomerDetailsWidget), findsOneWidget);
+    // await tester.tap(find.byKey(ValueKey("CustomerDetails_Call_Action")));
+
+    // Tap on Whatsapp button from Customer Details view
+    await tester.tap(find.byType(ContactActionItemWidget).at(1),
+        warnIfMissed: false);
+    await tester.pumpAndSettle();
+    expect(find.byType(NoContactBottomsheet), findsOneWidget);
   });
 
-  testWidgets("Account Details Screen - Tap on Borrower/CoBorrower/Guarantor",
+  testWidgets("Account Details Screen - Tap on Customer Details SMS",
       (WidgetTester tester) async {
-    AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
-        legalHistoryRepo: mockLegalHistoryRepository,
-        resendReceiptRepo: mockResendReceiptRepository,
-        userInfoRepo: mockUserInfoRepository,
-        accountDetailsRepo: accountDetailsRepositoryImpl,
-        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-        paymentHistoryRepo: paymentHistoryRepositoryImpl,
-        latLongRepo: mockLatLongRepository,
-        recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
-        getStatCardRepository: mockGetStatCardRepository,
-        allocatedAccountsRepository: mockAllocatedAccountsRepository);
-
-    final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: MultiBlocProvider(
-        providers: [
-          BlocProvider<AccountDetailsBloc>(
-            create: (_) => accountDetailsBloc
-              ..add(
-                GetAccountDetailsEvent(
-                  listContactNumbers: [],
-                  customerEmail: "",
-                  accountDetailsRequestModel:
-                      AccountDetailsRequestModel(hpaNumber: ""),
-                ),
-              ),
-          ),
-          BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
-        ],
-        child: AccountDetailsView(
-            contactAddresses: [],
-            hpaNumber: hpaNumber,
-            listContactNumber: [],
-            customerEmail: ""),
-      ),
-    );
+    final accountDetailsBloc = _getAccountDetailsBloc();
+    final widget = getTestableWidgetWrapper(accountDetailsBloc);
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
-    await tester.pump();
-    expect(find.byType(AccountDetailsAccordionsWidget), findsOneWidget);
-    await tester.tap(find.text(kBorrowerLabel));
     await tester.pumpAndSettle();
-    //expect(find.byType(BorrowerCoBorrowerWidget), findsOneWidget);
+    expect(find.byType(CustomerDetailsWidget), findsOneWidget);
+
+    // Tap on SMS button from Customer Details view
+    await tester.tap(find.byType(ContactActionItemWidget).at(2),
+        warnIfMissed: false);
+    await tester.pumpAndSettle();
+    expect(find.byType(NoContactBottomsheet), findsOneWidget);
+  });
+
+  testWidgets("Account Details Screen - Tap on Customer Details Location",
+      (WidgetTester tester) async {
+    final accountDetailsBloc = _getAccountDetailsBloc();
+    final widget = getTestableWidgetWrapper(accountDetailsBloc);
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle();
+    expect(find.byType(CustomerDetailsWidget), findsOneWidget);
+
+    // Tap on SMS button from Customer Details view
+    await tester.tap(find.byType(ContactActionItemWidget).at(3),
+        warnIfMissed: false);
+    await tester.pumpAndSettle();
+    expect(find.byType(AddressListBottomSheet), findsOneWidget);
   });
 
   testWidgets("Account Details Screen - onback pressed",
@@ -351,261 +354,63 @@ void main() async {
     await tester.tap(find.byIcon(FOSIcons.back_icon));
   });
 
-  //TODO:- Test cases need to FIX it Merge conflicts
-  /*testWidgets("Account Details Screen - Tap on customer card call icon",
+  testWidgets(
+      "Account Details Screen - ScrollToBottom And Floating Button Action",
       (WidgetTester tester) async {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
         legalHistoryRepo: mockLegalHistoryRepository,
         resendReceiptRepo: mockResendReceiptRepository,
         userInfoRepo: mockUserInfoRepository,
         accountDetailsRepo: accountDetailsRepositoryImpl,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         paymentHistoryRepo: paymentHistoryRepositoryImpl,
         latLongRepo: mockLatLongRepository,
+        recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
+        getStatCardRepository: mockGetStatCardRepository,
         allocatedAccountsRepository: mockAllocatedAccountsRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: BlocProvider<AccountDetailsBloc>(
-        create: (_) => accountDetailsBloc
-          ..add(GetAccountDetailsEvent(
-              listContactNumbers: [],
-              customerEmail: "",
-              accountDetailsRequestModel:
-                  AccountDetailsRequestModel(hpaNumber: ""))),
-        child: AccountDetailsView(
-            contactAddresses: [],
-            hpaNumber: hpaNumber,
-            listContactNumber: [],
-            customerEmail: ""),
+        childWidget: MultiBlocProvider(
+      providers: [
+        BlocProvider<AccountDetailsBloc>(
+          create: (_) => accountDetailsBloc
+            ..add(
+              GetAccountDetailsEvent(
+                listContactNumbers: [],
+                customerEmail: "",
+                accountDetailsRequestModel:
+                    AccountDetailsRequestModel(hpaNumber: ""),
+              ),
+            ),
+        ),
+        BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+      ],
+      child: AccountDetailsView(
+        contactAddresses: [],
+        hpaNumber: hpaNumber,
+        listContactNumber: [],
+        customerEmail: "",
       ),
-    );
-    await tester.pumpWidget(widget);
-    await tester.binding.setSurfaceSize(Size(1064, 768));
-    await tester.pump();
-    expect(find.byType(AccountDetailsAccordionsWidget), findsOneWidget);
-    await tester.tap(find.byIcon(FOSIcons.phone_icon));
-    await tester.pumpAndSettle();
-  });
-
-  testWidgets("Account Details Screen - Location icon",
-      (WidgetTester tester) async {
-    AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
-        legalHistoryRepo: mockLegalHistoryRepository,
-        resendReceiptRepo: mockResendReceiptRepository,
-        userInfoRepo: mockUserInfoRepository,
-        accountDetailsRepo: accountDetailsRepositoryImpl,
-        paymentHistoryRepo: paymentHistoryRepositoryImpl,
-        latLongRepo: mockLatLongRepository,
-        allocatedAccountsRepository: mockAllocatedAccountsRepository);
-
-    final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: BlocProvider<AccountDetailsBloc>(
-        create: (_) => accountDetailsBloc
-          ..add(GetAccountDetailsEvent(
-              listContactNumbers: [],
-              customerEmail: "",
-              accountDetailsRequestModel:
-                  AccountDetailsRequestModel(hpaNumber: ""))),
-        child: AccountDetailsView(
-            contactAddresses: [],
-            hpaNumber: hpaNumber,
-            listContactNumber: [],
-            customerEmail: ""),
-      ),
-    );
+    ));
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pump();
     expect(find.byType(AccountDetailsAccordionsWidget, skipOffstage: false),
         findsOneWidget);
-    await tester.tap(find.byIcon(FOSIcons.navigation));
-    await tester.pumpAndSettle();
-    expect(find.byType(AddressListBottomSheet), findsOneWidget);
-  });*/
 
-  // testWidgets("Account Details Screen - Tap on raise a ticket",
-  //         (WidgetTester tester) async {
-  //       AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
-  //       legalHistoryRepo: mockLegalHistoryRepository,
-  //           resendReceiptRepo: mockResendReceiptRepository,
-  //           userInfoRepo: mockUserInfoRepository,
-  //           callStatusRepository: callStatusRepositoryImpl,
-  //           accountDetailsRepo: accountDetailsRepositoryImpl,
-  //           onlineCallRepo: onlineCallRepositoryImpl,
-  //           paymentHistoryRepo: paymentHistoryRepositoryImpl,
-  //               latLongRepo: mockLatLongRepository,
-  //           allocatedAccountsRepository: mockAllocatedAccountsRepository);
-  //       accountDetailsBloc.accountDetailsEntity = AccountDetailsEntity();
-  //       accountDetailsBloc.accountDetailsEntity =
-  //           accountDetailsBloc.accountDetailsEntity?.copyWith(
-  //               accordionsEntity:
-  //               accountDetailsBloc.accountDetailsEntity?.getAccordions(),
-  //               borrowerCoBorrowerTabs: accountDetailsBloc.accountDetailsEntity
-  //                   ?.getBorrowerCoBorrowerTabs());
-  //       final TestableWidgetWrapper widget = TestableWidgetWrapper(
-  //         mockObserver: mockNavigatorObserver,
-  //         childWidget: BlocProvider<AccountDetailsBloc>(
-  //           create: (_) => accountDetailsBloc
-  //             ..add(GetInitialAccountDetailsEvent(
-  //                 listContactNumbers: [], customerEmail: ""))
-  //             ..add(GetAccountDetailsEvent(
-  //                 accountDetailsRequestModel:
-  //                 AccountDetailsRequestModel(hpaNumber: hpaNumber))),
-  //           child: AccountDetailsView(
-  // contactAddresses: [],
-  // legalInitiated: false,
-  //               hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
-  //         ),
-  //       );
-  //       await tester.pumpWidget(widget);
-  //       await tester.binding.setSurfaceSize(Size(1064, 768));
-  //       await tester.pump();
-  //       expect(find.byType(AccountDetailsAccordionsWidget), findsOneWidget);
-  //
-  //       // Check kebab menu button widget is available
-  //       final kebabMenu = find.byType(kebabMenuButton);
-  //       expect(kebabMenu, findsOneWidget);
-  //
-  //       // Click on kebabMenu
-  //       await tester.tap(kebabMenu);
-  //       await tester.pumpAndSettle(Duration(microseconds: 10));
-  //
-  //       final raiseTicket = find.text("Raise a Ticket");
-  //       await tester.tap(raiseTicket);
-  //       await tester.pumpAndSettle();
-  //       verify(() => mockNavigatorObserver.didPush(raiseATicketScreen, any()));
-  //       expect(find.byType(Container), findsOneWidget);
-  //     });
+    final floatingButton =
+        find.byKey(AccountDetailWidgetKeys.floatingButtonKey);
+    expect(floatingButton, findsNothing);
 
-  // testWidgets("Account Details Screen - Tap on customer card recordptp icon",
-  //         (WidgetTester tester) async {
-  //       AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
-  //       legalHistoryRepo: mockLegalHistoryRepository,
-  //           resendReceiptRepo: mockResendReceiptRepository,
-  //           userInfoRepo: mockUserInfoRepository,
-  //           callStatusRepository: callStatusRepositoryImpl,
-  //           accountDetailsRepo: accountDetailsRepositoryImpl,
-  //           onlineCallRepo: onlineCallRepositoryImpl,
-  //           paymentHistoryRepo: paymentHistoryRepositoryImpl,
-  //               latLongRepo: mockLatLongRepository,
-  //           allocatedAccountsRepository: mockAllocatedAccountsRepository);
-  //       accountDetailsBloc.accountDetailsEntity = AccountDetailsEntity();
-  //       accountDetailsBloc.accountDetailsEntity =
-  //           accountDetailsBloc.accountDetailsEntity?.copyWith(
-  //               accordionsEntity:
-  //               accountDetailsBloc.accountDetailsEntity?.getAccordions(),
-  //               borrowerCoBorrowerTabs: accountDetailsBloc.accountDetailsEntity
-  //                   ?.getBorrowerCoBorrowerTabs());
-  //       final TestableWidgetWrapper widget = TestableWidgetWrapper(
-  //         mockObserver: mockNavigatorObserver,
-  //         childWidget: BlocProvider<AccountDetailsBloc>(
-  //           create: (_) => accountDetailsBloc
-  //             ..add(GetInitialAccountDetailsEvent(
-  //                 listContactNumbers: [], customerEmail: ""))
-  //             ..add(GetAccountDetailsEvent(
-  //                 accountDetailsRequestModel:
-  //                 AccountDetailsRequestModel(hpaNumber: hpaNumber))),
-  //           child: AccountDetailsView(
-  // contactAddresses: [],
-  // legalInitiated: false,
-  //               hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
-  //         ),
-  //       );
-  //       await tester.pumpWidget(widget);
-  //       await tester.binding.setSurfaceSize(Size(1064, 768));
-  //       await tester.pump();
-  //       expect(find.byType(AccountDetailsAccordionsWidget), findsOneWidget);
-  //       await tester.tap(find.byIcon(FOSIcons.do_insurance_icon));
-  //       await tester.pumpAndSettle();
-  //       verify(() => mockNavigatorObserver.didPush(recordPtpScreen, any()));
-  //       expect(find.byType(Container), findsOneWidget);
-  //     });
-  //
-  //
-  // testWidgets("Account Details Screen - Tap on customer card collect payment icon",
-  //         (WidgetTester tester) async {
-  //       AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
-  //       legalHistoryRepo: mockLegalHistoryRepository,
-  //           resendReceiptRepo: mockResendReceiptRepository,
-  //           userInfoRepo: mockUserInfoRepository,
-  //           callStatusRepository: callStatusRepositoryImpl,
-  //           accountDetailsRepo: accountDetailsRepositoryImpl,
-  //           onlineCallRepo: onlineCallRepositoryImpl,
-  //           paymentHistoryRepo: paymentHistoryRepositoryImpl,
-  //               latLongRepo: mockLatLongRepository,
-  //           allocatedAccountsRepository: mockAllocatedAccountsRepository);
-  //       accountDetailsBloc.accountDetailsEntity = AccountDetailsEntity();
-  //       accountDetailsBloc.accountDetailsEntity =
-  //           accountDetailsBloc.accountDetailsEntity?.copyWith(
-  //               accordionsEntity:
-  //               accountDetailsBloc.accountDetailsEntity?.getAccordions(),
-  //               borrowerCoBorrowerTabs: accountDetailsBloc.accountDetailsEntity
-  //                   ?.getBorrowerCoBorrowerTabs());
-  //       final TestableWidgetWrapper widget = TestableWidgetWrapper(
-  //         mockObserver: mockNavigatorObserver,
-  //         childWidget: BlocProvider<AccountDetailsBloc>(
-  //           create: (_) => accountDetailsBloc
-  //             ..add(GetInitialAccountDetailsEvent(
-  //                 listContactNumbers: [], customerEmail: ""))
-  //             ..add(GetAccountDetailsEvent(
-  //                 accountDetailsRequestModel:
-  //                 AccountDetailsRequestModel(hpaNumber: hpaNumber))),
-  //           child: AccountDetailsView(
-  // contactAddresses: [],
-  // legalInitiated: false,
-  //               hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
-  //         ),
-  //       );
-  //       await tester.pumpWidget(widget);
-  //       await tester.binding.setSurfaceSize(Size(1064, 768));
-  //       await tester.pump();
-  //       expect(find.byType(AccountDetailsAccordionsWidget), findsOneWidget);
-  //       await tester.tap(find.byIcon(FOSIcons.collect_payment));
-  //       await tester.pumpAndSettle();
-  //       verify(() => mockNavigatorObserver.didPush(recordPtpScreen, any()));
-  //       expect(find.byType(Container), findsOneWidget);
-  //     });
-  //
-  // testWidgets("Account Details Screen - Tap on customer card payment link icon",
-  //         (WidgetTester tester) async {
-  //       AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
-  //       legalHistoryRepo: mockLegalHistoryRepository,
-  //           resendReceiptRepo: mockResendReceiptRepository,
-  //           userInfoRepo: mockUserInfoRepository,
-  //           callStatusRepository: callStatusRepositoryImpl,
-  //           accountDetailsRepo: accountDetailsRepositoryImpl,
-  //           onlineCallRepo: onlineCallRepositoryImpl,
-  //           paymentHistoryRepo: paymentHistoryRepositoryImpl,
-  //               latLongRepo: mockLatLongRepository,
-  //           allocatedAccountsRepository: mockAllocatedAccountsRepository);
-  //       accountDetailsBloc.accountDetailsEntity = AccountDetailsEntity();
-  //       accountDetailsBloc.accountDetailsEntity =
-  //           accountDetailsBloc.accountDetailsEntity?.copyWith(
-  //               accordionsEntity:
-  //               accountDetailsBloc.accountDetailsEntity?.getAccordions(),
-  //               borrowerCoBorrowerTabs: accountDetailsBloc.accountDetailsEntity
-  //                   ?.getBorrowerCoBorrowerTabs());
-  //       final TestableWidgetWrapper widget = TestableWidgetWrapper(
-  //         mockObserver: mockNavigatorObserver,
-  //         childWidget: BlocProvider<AccountDetailsBloc>(
-  //           create: (_) => accountDetailsBloc
-  //             ..add(GetInitialAccountDetailsEvent(
-  //                 listContactNumbers: [], customerEmail: ""))
-  //             ..add(GetAccountDetailsEvent(
-  //                 accountDetailsRequestModel:
-  //                 AccountDetailsRequestModel(hpaNumber: hpaNumber))),
-  //           child: AccountDetailsView(
-  // contactAddresses: [],
-  // legalInitiated: false,
-  //               hpaNumber: hpaNumber, listContactNumber: [], customerEmail: ""),
-  //         ),
-  //       );
-  //       await tester.pumpWidget(widget);
-  //       await tester.binding.setSurfaceSize(Size(1064, 768));
-  //       await tester.pump();
-  //       expect(find.byType(AccountDetailsAccordionsWidget), findsOneWidget);
-  //       await tester.tap(find.byIcon(FOSIcons.link));
-  //       await tester.pumpAndSettle();
-  //       verify(() => mockNavigatorObserver.didPush(recordPtpScreen, any()));
-  //       expect(find.byType(Container), findsOneWidget);
-  //     });
+    await tester.dragUntilVisible(
+      find.text(kBureauHistoryLabel), // what you want to find
+      find.byType(AccordionWidget), // widget you want to scroll
+      const Offset(-240, 0), // delta to move
+    );
+    await tester.pump();
+
+    await tester.tap(floatingButton, warnIfMissed: false);
+    await tester.pumpAndSettle(Duration(milliseconds: 1000));
+    expect(floatingButton, findsNothing);
+  });
 }

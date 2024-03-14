@@ -1,6 +1,8 @@
 import "dart:convert";
 import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
 import "package:fos_collection/core/entity/contact_number_entity.dart";
+import "package:fos_collection/features/accounts/account_details/data/datasource/remote/record_payment_print_api.dart";
+import "package:fos_collection/features/accounts/account_details/data/model/record_print_response_model.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/media_upload_response_model.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_idempotent_res_model.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_response_model.dart";
@@ -25,6 +27,8 @@ import "package:image_picker/image_picker.dart";
 import "package:fos_collection/core/utils/file_handler/file_system.dart";
 
 class MockRecordPtpApi extends Mock implements RecordPtpApi {}
+
+class MockRecordPrintApi extends Mock implements RecordPrintApi {}
 
 class MockCollectPaymentApi extends Mock implements CollectPaymentApi {}
 
@@ -97,7 +101,7 @@ final mediaUploadResponseFailure = json.decode('''
    {
      "status": "error",
      "data": {
-       "message": "record ptp failure"
+       "message": ""
      },
      "errorResponse": {
        "code": "123",
@@ -105,6 +109,39 @@ final mediaUploadResponseFailure = json.decode('''
      }
    }
    ''');
+
+final recordPrintResponseSuccess = json.decode('''
+   {
+     "status": "success",
+      "data": {
+        "message": "record updated successfully"
+      }
+   }
+   ''');
+
+final recordPrintResponseFailure = json.decode('''
+   {
+     "status": "error",
+     "data": {
+       "message": "record update failure"
+     },
+     "errorResponse": {
+       "code": "123",
+       "messages": ["record update failure"]
+     }
+   }
+   ''');
+
+HttpResponse<RecordPrintResponseModel> recordPrintSuccessResponse = HttpResponse(
+  RecordPrintResponseModel.fromJson(recordPrintResponseSuccess),
+  Response(requestOptions: RequestOptions()),
+);
+
+HttpResponse<RecordPrintResponseModel> recordPrintFailureResponse = HttpResponse(
+  RecordPrintResponseModel.fromJson(recordPrintResponseFailure),
+  Response(requestOptions: RequestOptions()),
+);
+
 
 HttpResponse<RecordPtpIdempotentIdResponseModel> idempotentIdSuccessResponse =
     HttpResponse(
@@ -208,9 +245,17 @@ RecordPtpEntity createSampleRecordPtpEntity({
   recordPtpEntity.selectedDeathCertificateImages = [
     XFile("test/resources/test_image.png")
   ];
+  recordPtpEntity.selectedVehicleInsuranceImages = [
+    XFile("test/resources/test_image.png")
+  ];
   recordPtpEntity.mentionText = "written mentioned text";
   recordPtpEntity.latitude = 123456;
   recordPtpEntity.longitude = 654321;
+  recordPtpEntity.userId = "12345";
+  recordPtpEntity.selectedSupervisorVisitStatus = true;
+  recordPtpEntity.transactionType = [
+    TransactionTypeData(name: "", code: 0, value: 0),
+  ];
   return recordPtpEntity;
 }
 
@@ -243,7 +288,8 @@ CollectionPaymentEntity createSampleCollectPaymentEntity({
       CollectionPaymentEntity(recordPtpEntity: recordPtpEntity);
   collectPaymentEntity.transactionList = [
     TransactionTypeData(name: "Installment amount", value: 100, code: 1),
-    TransactionTypeData(name: "Insurance", value: 200, selectedChildName: "MLS", code: 1),
+    TransactionTypeData(
+        name: "Insurance", value: 200, selectedChildName: "MLS", code: 1),
   ];
   collectPaymentEntity.denominationList = [DenominationEntity("500", 1, 500)];
   collectPaymentEntity.totalNoteAndCoins = 0;

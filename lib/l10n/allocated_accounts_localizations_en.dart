@@ -780,4 +780,22 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get selectAchMandate => 'Select mode for ACH mandate';
+
+  @override
+  String get reason => 'Reason';
+
+  @override
+  String get signatureMismatched => 'Signature mismatched';
+
+  @override
+  String get register => 'Register';
+
+  @override
+  String get rectify => 'Rectify';
+
+  @override
+  String get mandateRectification => 'Mandate Rectification';
+
+  @override
+  String get rejected => 'Rejected';
 }

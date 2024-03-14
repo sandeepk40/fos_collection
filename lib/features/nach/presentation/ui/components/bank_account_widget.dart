@@ -321,7 +321,7 @@ class BankAccountWidget extends StatelessWidget {
       case NACHConstants.kInActive:
         return context.allocatedAccountLocalization.inactive;
       case NACHConstants.kRejected:
-        return "Rejected"; //TODO: add into localized file.
+        return context.allocatedAccountLocalization.rejected;
     }
     return "";
   }

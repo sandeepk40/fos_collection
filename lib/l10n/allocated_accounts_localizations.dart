@@ -1644,6 +1644,42 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'Select mode for ACH mandate'**
   String get selectAchMandate;
+
+  /// No description provided for @reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get reason;
+
+  /// No description provided for @signatureMismatched.
+  ///
+  /// In en, this message translates to:
+  /// **'Signature mismatched'**
+  String get signatureMismatched;
+
+  /// No description provided for @register.
+  ///
+  /// In en, this message translates to:
+  /// **'Register'**
+  String get register;
+
+  /// No description provided for @rectify.
+  ///
+  /// In en, this message translates to:
+  /// **'Rectify'**
+  String get rectify;
+
+  /// No description provided for @mandateRectification.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandate Rectification'**
+  String get mandateRectification;
+
+  /// No description provided for @rejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get rejected;
 }
 
 class _AllocatedAccountLocalizationsDelegate extends LocalizationsDelegate<AllocatedAccountLocalizations> {

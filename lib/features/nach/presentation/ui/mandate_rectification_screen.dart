@@ -47,8 +47,7 @@ class MandateRectificationView extends StatelessWidget {
           backgroundColor: context.getColor(AppColor.primary_background_white),
           appBar: AppBarFullScreenWidget(
             titleWidget: Text(
-              "Mandate Rectification",
-              //context.allocatedAccountLocalization.selectBankAccount,
+              context.allocatedAccountLocalization.mandateRectification,
               style: Theme.of(context).textTheme.titleMedium,
             ),
             centerTitle: false,
@@ -120,8 +119,7 @@ class MandateRectificationView extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  "Reason",
-                                  // context.allocatedAccountLocalization.selectRepaymentBankAccount,
+                                  context.allocatedAccountLocalization.reason,
                                   style: Theme.of(context)
                                       .textTheme
                                       .displayMedium
@@ -131,8 +129,8 @@ class MandateRectificationView extends StatelessWidget {
                                 ),
                                 SizedBox(height: Constants.kSize4),
                                 Text(
-                                  "Signature mismatched",
-                                  // context.allocatedAccountLocalization.selectRepaymentBankAccount,
+                                  context.allocatedAccountLocalization
+                                      .signatureMismatched,
                                   style: Theme.of(context)
                                       .textTheme
                                       .bodyMedium
@@ -175,8 +173,7 @@ class MandateRectificationView extends StatelessWidget {
                             left: Constants.kPadding12,
                             bottom: Constants.kPadding12),
                         child: OutlinedButtonWidget(
-                          title: "Register",
-                          //context.allocatedAccountLocalization.addNewAccount,
+                          title: context.allocatedAccountLocalization.register,
                           height: Constants.kSize40,
                           width: Constants.kSize128,
                           onButtonPress: () {
@@ -195,8 +192,7 @@ class MandateRectificationView extends StatelessWidget {
                             right: Constants.kPadding12,
                             bottom: Constants.kPadding12),
                         child: FilledButtonWidget(
-                          title: "Rectify",
-                          // context.allocatedAccountLocalization.proceed,
+                          title: context.allocatedAccountLocalization.rectify,
                           width: Constants.kSize128,
                           // onButtonPress: getBankAccountList(state
                           //     .selectBankAccountListEntity

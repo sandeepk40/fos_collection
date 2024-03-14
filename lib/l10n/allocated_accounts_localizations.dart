@@ -1618,7 +1618,7 @@ abstract class AllocatedAccountLocalizations {
   /// No description provided for @scanNach.
   ///
   /// In en, this message translates to:
-  /// **'Scan Nach'**
+  /// **'Scan NACH'**
   String get scanNach;
 
   /// No description provided for @upi.
@@ -1644,6 +1644,30 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'Select mode for ACH mandate'**
   String get selectAchMandate;
+
+  /// No description provided for @nachForm.
+  ///
+  /// In en, this message translates to:
+  /// **'NACH Form'**
+  String get nachForm;
+
+  /// No description provided for @uploadNachForm.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload NACH form'**
+  String get uploadNachForm;
+
+  /// No description provided for @uploadBankStatementCancelledCheque.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload Bank Statement/Cancelled Cheque'**
+  String get uploadBankStatementCancelledCheque;
+
+  /// No description provided for @bankStatementCancelledCheque.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank Statement/Cancelled Cheque'**
+  String get bankStatementCancelledCheque;
 }
 
 class _AllocatedAccountLocalizationsDelegate extends LocalizationsDelegate<AllocatedAccountLocalizations> {

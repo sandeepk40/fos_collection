@@ -4,6 +4,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/supervisor_visit_widget.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/vehicle_insurance_image_widget.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../disposition_widget_keys.dart";
 import "../../../domain/entities/record_ptp_enums.dart";
 import "../../../utils/disposition_utils.dart";
 import "add_comment_widget.dart";
@@ -46,6 +47,7 @@ class PTPWidgetList extends StatelessWidget {
       switch (DispositionUtils.getPtpMomFieldNames(control)) {
         case PTPMoMFields.amount:
           widgetList.add(AmountFieldWidget(
+            key: RecordPTPWidgetKeys.amountWidgetKey,
             amount: state.recordPtpEntity?.amount,
           ));
           break;
@@ -59,6 +61,7 @@ class PTPWidgetList extends StatelessWidget {
             ));
           } else {
             widgetList.add(PTPDateWidget(
+              key: RecordPTPWidgetKeys.ptpDateWidgetKey,
               dispositionName:
                   state.recordPtpEntity?.selectDispositionEntity?.name,
               date: state.recordPtpEntity?.date,
@@ -68,12 +71,14 @@ class PTPWidgetList extends StatelessWidget {
           break;
         case PTPMoMFields.time:
           widgetList.add(TimeDropdownWidget(
+            key: RecordPTPWidgetKeys.timeWidgetKey,
             selectedDate: state.recordPtpEntity?.date,
             selectedTime: state.recordPtpEntity?.time,
           ));
           break;
         case PTPMoMFields.chooseAddress:
           widgetList.add(ContactAddressWidget(
+            key: RecordPTPWidgetKeys.addressWidgetKey,
             addressEntity:
                 state.recordPtpEntity?.allocatedAccountEntity?.addressEntity,
             contactAddressText: state.recordPtpEntity?.contactAddressText,
@@ -88,8 +93,9 @@ class PTPWidgetList extends StatelessWidget {
           ));
           break;
         case PTPMoMFields.addComment:
-          widgetList
-              .add(AddCommentWidget(comments: state.recordPtpEntity?.comments));
+          widgetList.add(AddCommentWidget(
+              key: RecordPTPWidgetKeys.commentsWidgetKey,
+              comments: state.recordPtpEntity?.comments));
           break;
         case PTPMoMFields.pleaseMention:
           widgetList.add(PleaseMentionWidget(

@@ -244,8 +244,11 @@
   "pennyDropCheckBoxText": "I hereby declare that I have verified the above mentioned Bank account details belong to the applicant",
   "pennyDropSuccess": "Penny drop successful!",
   "active": "Active",
-  "provideOtherBank": "Provide other bank details.",
+  "provideOtherBank": "Provide other bank account details.",
   "nameMismatchFound": "Name Mismatch found",
-  "inactiveAccount": "Inactive Account"
+  "inactiveAccount": "Inactive Account",
+  "pleaseTryAfterSomeTime": "Please try after some time",
+  "tryAgain": "Try Again",
+  "technicalError": "Technical error"
 
 }

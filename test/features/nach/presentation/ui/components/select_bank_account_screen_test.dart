@@ -209,7 +209,7 @@ void main() {
     await tester.tap(proceedButton);
     await tester.pumpAndSettle(const Duration(milliseconds: 4000));
 
-    expect(find.byType(DialogBoxWidget), findsOneWidget);
+    expect(find.byType(PennyDropDialogWidget), findsOneWidget);
   });
 
   testWidgets("Select bank account Screen On Select bank account  ",

@@ -37,12 +37,14 @@ class SelectBankAccountScreen extends StatelessWidget {
   final List<ContactNumberEntity> listContactNumber;
   final String hpaNumber;
   final bool isIndividual;
+  final double installmentAmount;
   SelectBankAccountScreen({
     super.key,
     required this.borrowerCoBorrowersMap,
     required this.listContactNumber,
     required this.hpaNumber,
     required this.isIndividual,
+    required this.installmentAmount,
   });
 
   @override
@@ -55,7 +57,8 @@ class SelectBankAccountScreen extends StatelessWidget {
             isIndividual: isIndividual)),
       child: SelectBankAccountView(
         borrowerCoBorrowersMap: borrowerCoBorrowersMap,
-        listContactNumber: listContactNumber ?? [],
+        listContactNumber: listContactNumber,
+        installmentAmount: installmentAmount,
       ),
     );
   }
@@ -64,8 +67,12 @@ class SelectBankAccountScreen extends StatelessWidget {
 class SelectBankAccountView extends StatelessWidget {
   final Map<String, String>? borrowerCoBorrowersMap;
   final List<ContactNumberEntity>? listContactNumber;
+  final double? installmentAmount;
   const SelectBankAccountView(
-      {super.key, this.borrowerCoBorrowersMap, this.listContactNumber});
+      {super.key,
+      this.borrowerCoBorrowersMap,
+      this.listContactNumber,
+      this.installmentAmount});
 
   @override
   Widget build(BuildContext context) {
@@ -538,6 +545,7 @@ class SelectBankAccountView extends StatelessWidget {
               Navigator.push(context, MaterialPageRoute(builder: (context) {
                 return ACHMandateScreen(
                   listContactNumber: listContactNumber ?? [],
+                  installmentAmount: installmentAmount ?? 0.0,
                 );
               }));
             }

@@ -612,7 +612,13 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                   Navigator.push(context,
                                       MaterialPageRoute(builder: (context) {
                                     return SelectBankAccountScreen(
-                                      listContactNumber: widget.listContactNumber,
+                                      installmentAmount: state
+                                              .accountDetailsEntity
+                                              ?.loanDetailsEntity
+                                              ?.installmentAmount ??
+                                          0.0,
+                                      listContactNumber:
+                                          widget.listContactNumber,
                                       hpaNumber: state.accountDetailsEntity
                                               ?.hpaNumber ??
                                           "",

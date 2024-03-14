@@ -1,6 +1,7 @@
 import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../../../../core/entity/contact_number_entity.dart";
+import "../../../common/master_config.dart";
 import "../../nach_constants.dart";
 import "ach_mandate_event.dart";
 import "ach_mandate_state.dart";
@@ -25,7 +26,12 @@ class ACHMandateBloc extends Bloc<ACHMandateEvent, ACHMandateState> {
     emit(state.copyWith(status: ACHMandateStatus.loading));
     listContactNumber = event.listContactNumber;
     emit(state.copyWith(
-        achMandateList: achMandateList, status: ACHMandateStatus.success));
+        achMandateList: achMandateList,
+        isUPIValid: (event.installmentAmount ?? 0.0) <
+                MasterConfig.dataConfig.installmentAmountLimit
+            ? true
+            : false,
+        status: ACHMandateStatus.success));
   }
 
   Future<void> _getSelectedAchValue(

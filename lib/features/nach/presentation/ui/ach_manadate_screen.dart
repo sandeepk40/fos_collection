@@ -14,7 +14,9 @@ import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../common/components/contact_numbers_widget.dart";
+import "../../../common/master_config.dart";
 import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "../../nach_constants.dart";
 import "../bloc/ach_mandate_bloc.dart";
 import "../bloc/ach_mandate_event.dart";
 import "../bloc/ach_mandate_state.dart";
@@ -22,13 +24,16 @@ import "components/ach_mandate_widget.dart";
 
 class ACHMandateScreen extends StatelessWidget {
   final List<ContactNumberEntity>? listContactNumber;
-  ACHMandateScreen({super.key, this.listContactNumber});
+  final double? installmentAmount;
+  ACHMandateScreen({super.key, this.listContactNumber, this.installmentAmount});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => ACHMandateBloc()
-        ..add(ACHMandateInitialEvent(listContactNumber: listContactNumber)),
+        ..add(ACHMandateInitialEvent(
+            listContactNumber: listContactNumber,
+            installmentAmount: installmentAmount)),
       child: ACHMandateView(
         listContactNumber: listContactNumber ?? [],
       ),
@@ -124,9 +129,14 @@ class ACHMandateView extends StatelessWidget {
                               itemCount: state.achMandateList.length,
                               itemBuilder: (context, index) {
                                 return ACHMandateWidget(
+                                  isValidACH: state.isUPIValid,
                                   selectedAchValue: state.selectedAchValue,
                                   achName: state.achMandateList[index],
                                   selectACHValue: (selectedValue) {
+                                    if (selectedValue == NACHConstants.kUpi &&
+                                        state.isUPIValid) {
+                                      return;
+                                    }
                                     context.read<ACHMandateBloc>().add(
                                         SelectACHValueEvent(
                                             selectedAchValue: selectedValue));

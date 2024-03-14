@@ -14,6 +14,7 @@ class ACHMandateState extends Equatable {
   final String selectedAchValue;
   String selectedContactNumber;
   final String errorMessage;
+  final bool isUPIValid;
 
   ACHMandateState({
     this.achMandateList = const [],
@@ -21,6 +22,7 @@ class ACHMandateState extends Equatable {
     this.selectedAchValue = "",
     this.selectedContactNumber = "",
     this.errorMessage = "",
+    this.isUPIValid = false,
   });
 
   ACHMandateState copyWith(
@@ -28,14 +30,16 @@ class ACHMandateState extends Equatable {
       List<String>? achMandateList,
       String? selectedAchValue,
       String? selectedContactNumber,
-      String? errorMessage}) {
+      String? errorMessage,
+      bool? isUPIValid}) {
     return ACHMandateState(
         status: status ?? this.status,
         achMandateList: achMandateList ?? this.achMandateList,
         selectedAchValue: selectedAchValue ?? this.selectedAchValue,
         selectedContactNumber:
             selectedContactNumber ?? this.selectedContactNumber,
-        errorMessage: errorMessage ?? this.errorMessage);
+        errorMessage: errorMessage ?? this.errorMessage,
+        isUPIValid: isUPIValid ?? this.isUPIValid);
   }
 
   @override
@@ -44,6 +48,7 @@ class ACHMandateState extends Equatable {
         achMandateList,
         selectedAchValue,
         selectedContactNumber,
-        errorMessage
+        errorMessage,
+        isUPIValid
       ];
 }

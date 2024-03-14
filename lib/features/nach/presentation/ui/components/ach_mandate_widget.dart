@@ -2,15 +2,19 @@ import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:flutter/material.dart";
 
+import "../../../nach_constants.dart";
+
 class ACHMandateWidget extends StatelessWidget {
   final String achName;
   final String selectedAchValue;
   final Function(String value)? selectACHValue;
+  final bool isValidACH;
   ACHMandateWidget(
       {super.key,
       required this.achName,
       required this.selectedAchValue,
-      required this.selectACHValue});
+      required this.selectACHValue,
+      required this.isValidACH});
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -18,20 +22,25 @@ class ACHMandateWidget extends StatelessWidget {
         child: Row(
           children: [
             Radio<String>(
-              fillColor: MaterialStateColor.resolveWith((states) =>
-                  selectedAchValue.isNotEmpty && achName == selectedAchValue
-                      ? AppColors.secondaryBlue
-                      : AppColors.primaryGrey),
-              value: achName,
-              groupValue: selectedAchValue,
-              onChanged: (value) {
-                selectACHValue!(value ?? "");
-              },
-            ),
+                fillColor: MaterialStateColor.resolveWith((states) => achName ==
+                            NACHConstants.kUpi &&
+                        isValidACH
+                    ? AppColors.primaryDisabledGrey
+                    : selectedAchValue.isNotEmpty && achName == selectedAchValue
+                        ? AppColors.secondaryBlue
+                        : AppColors.primaryGrey),
+                value: achName,
+                groupValue: selectedAchValue,
+                onChanged: (value) {
+                  selectACHValue!(value ?? "");
+                }),
             Text(
               achName,
               style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                  fontWeight: FontWeight.w400, color: AppColors.primaryBlack),
+                  fontWeight: FontWeight.w400,
+                  color: achName == NACHConstants.kUpi && isValidACH
+                      ? AppColors.primaryDisabledGrey
+                      : AppColors.primaryBlack),
             ),
           ],
         ));

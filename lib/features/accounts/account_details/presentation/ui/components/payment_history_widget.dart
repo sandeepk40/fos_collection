@@ -23,6 +23,7 @@ class PaymentHistoryWidget extends StatelessWidget {
       required this.paymentHistoryEntity,
       required this.isOffline,
       required this.printData,
+      this.installmentAmount,
       this.borrowerDetailsEntity,
       this.coBorrowerEntity,
       this.listContactNumber});
@@ -32,6 +33,7 @@ class PaymentHistoryWidget extends StatelessWidget {
   final BorrowerDetailsEntity? borrowerDetailsEntity;
   final List<CoBorrowerEntity>? coBorrowerEntity;
   final List<ContactNumberEntity>? listContactNumber;
+  final double? installmentAmount;
   @override
   Widget build(BuildContext context) {
     return paymentHistoryEntity != null
@@ -121,6 +123,7 @@ class PaymentHistoryWidget extends StatelessWidget {
     });
     Navigator.push(context, MaterialPageRoute(builder: (context) {
       return SelectBankAccountScreen(
+        installmentAmount: installmentAmount ?? 0.0,
         listContactNumber: listContactNumber ?? [],
         hpaNumber: paymentHistoryEntity?.hpaNo ?? "",
         borrowerCoBorrowersMap: borrowerCoBorrowersMap,

@@ -1,4 +1,5 @@
 import "dart:convert";
+import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:database/collection/data_sync/allocated_accounts_filters_db_datasource.dart";
 import "package:fos_collection/features/accounts/account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
@@ -289,7 +290,16 @@ class MockNetworkConnectivityInfo extends Mock
 }
 
 class MockAllocatedAccountsDbSource extends Mock
-    implements AllocatedAccountsDbDataSource {}
+    implements AllocatedAccountsDbDataSource {
+  @override
+  List<AllocatedAccountDB> fetchAccountListing(
+      int currentPage, int itemsPerPage, Map? filterSortSearch,
+      {String? searchText, String? calendarDate}) {
+    return [
+      AllocatedAccountDB(DateTime.now(), "1234567", accountStatus: "SBC")
+    ];
+  }
+}
 
 class MockRealm extends Mock implements Realm {}
 

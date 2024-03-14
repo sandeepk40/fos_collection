@@ -170,10 +170,7 @@ class BankBranchDepositionEntity with EquatableMixin {
         (isCashCollectedOffline ?? false)) {
       return [kMMFSLBranch];
     } else {
-      return [kMMFSLBranch];
-      // Removed the Bank as per Disha's communication. 
-      // Bank will get enabled in future.
-      // return [kBank, kMMFSLBranch];
+      return [kBank, kMMFSLBranch];
     }
   }
 

@@ -249,6 +249,13 @@
   "inactiveAccount": "Inactive Account",
   "pleaseTryAfterSomeTime": "Please try after some time",
   "tryAgain": "Try Again",
-  "technicalError": "Technical error"
-
+  "technicalError": "Technical error",
+  "achMandate": "ACH Mandate",
+  "eMandate": "E-Mandate",
+  "eNach": "E-Nach",
+  "scanNach": "Scan Nach",
+  "upi": "UPI",
+  "mobileNumber": "Mobile Number",
+  "eMandateENachUPILinkText": "For E-mandate/ E-NACH/ UPI we will trigger a link to the customer's selected and registered mobile number.",
+  "selectAchMandate": "Select mode for ACH mandate"
 }

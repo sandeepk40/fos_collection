@@ -34,4 +34,8 @@ class NACHConstants {
   static const String kInValid = "invalid";
   static const String kBankListSaved = "Bank List saved successfully";
   static const String kBankListFailed = "Error saving file";
+  static const String kEMandate = "E-Mandate";
+  static const String kENach = "E-Nach";
+  static const String kScanNach = "Scan Nach";
+  static const String kUpi = "UPI";
 }

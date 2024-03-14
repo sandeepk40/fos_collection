@@ -14,6 +14,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../core/components/custom_loading_indicator.dart";
 import "../../../../core/components/no_data_found_widget.dart";
 import "../../../../core/constants/app_constants.dart";
+import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/extensions/context_extensions.dart";
 import "../../../../core/utils/common_utils.dart";
@@ -26,17 +27,20 @@ import "../../domain/entities/verify_account_status_response_entity.dart";
 import "../../nach_constants.dart";
 import "../../nach_widget_keys.dart";
 import "../bloc/select_bank_account_bloc.dart";
+import "ach_manadate_screen.dart";
 import "components/add_contact_bottom_sheet.dart";
 import "components/bank_account_widget.dart";
 import "components/penny_drop_dialog_widget.dart";
 
 class SelectBankAccountScreen extends StatelessWidget {
   final Map<String, String> borrowerCoBorrowersMap;
+  final List<ContactNumberEntity> listContactNumber;
   final String hpaNumber;
   final bool isIndividual;
   SelectBankAccountScreen({
     super.key,
     required this.borrowerCoBorrowersMap,
+    required this.listContactNumber,
     required this.hpaNumber,
     required this.isIndividual,
   });
@@ -51,6 +55,7 @@ class SelectBankAccountScreen extends StatelessWidget {
             isIndividual: isIndividual)),
       child: SelectBankAccountView(
         borrowerCoBorrowersMap: borrowerCoBorrowersMap,
+        listContactNumber: listContactNumber ?? [],
       ),
     );
   }
@@ -58,7 +63,9 @@ class SelectBankAccountScreen extends StatelessWidget {
 
 class SelectBankAccountView extends StatelessWidget {
   final Map<String, String>? borrowerCoBorrowersMap;
-  const SelectBankAccountView({super.key, this.borrowerCoBorrowersMap});
+  final List<ContactNumberEntity>? listContactNumber;
+  const SelectBankAccountView(
+      {super.key, this.borrowerCoBorrowersMap, this.listContactNumber});
 
   @override
   Widget build(BuildContext context) {
@@ -527,7 +534,12 @@ class SelectBankAccountView extends StatelessWidget {
                 nameMatchingType == PennyDropNameMatchingType.below60) {
               Navigator.of(context).pop();
             } else {
-
+              Navigator.of(context).pop();
+              Navigator.push(context, MaterialPageRoute(builder: (context) {
+                return ACHMandateScreen(
+                  listContactNumber: listContactNumber ?? [],
+                );
+              }));
             }
           },
           primaryButtonTitle: (errorMessage?.isNotEmpty ?? false) ||

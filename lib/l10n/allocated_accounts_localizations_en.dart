@@ -756,4 +756,28 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get technicalError => 'Technical error';
+
+  @override
+  String get achMandate => 'ACH Mandate';
+
+  @override
+  String get eMandate => 'E-Mandate';
+
+  @override
+  String get eNach => 'E-Nach';
+
+  @override
+  String get scanNach => 'Scan Nach';
+
+  @override
+  String get upi => 'UPI';
+
+  @override
+  String get mobileNumber => 'Mobile Number';
+
+  @override
+  String get eMandateENachUPILinkText => 'For E-mandate/ E-NACH/ UPI we will trigger a link to the customer\'s selected and registered mobile number.';
+
+  @override
+  String get selectAchMandate => 'Select mode for ACH mandate';
 }

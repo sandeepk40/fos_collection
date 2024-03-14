@@ -4,6 +4,7 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../../core/constants/app_strings.dart";
+import "../../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../common/soa/component/bloc/soa_bloc.dart";
 import "../../../../../nach/nach_constants.dart";
@@ -23,12 +24,14 @@ class PaymentHistoryWidget extends StatelessWidget {
       required this.isOffline,
       required this.printData,
       this.borrowerDetailsEntity,
-      this.coBorrowerEntity});
+      this.coBorrowerEntity,
+      this.listContactNumber});
   final PaymentHistoryEntity? paymentHistoryEntity;
   Function(PaymentHistoryItemEntity, PaymentHistoryEntity) printData;
   final bool isOffline;
   final BorrowerDetailsEntity? borrowerDetailsEntity;
   final List<CoBorrowerEntity>? coBorrowerEntity;
+  final List<ContactNumberEntity>? listContactNumber;
   @override
   Widget build(BuildContext context) {
     return paymentHistoryEntity != null
@@ -118,6 +121,7 @@ class PaymentHistoryWidget extends StatelessWidget {
     });
     Navigator.push(context, MaterialPageRoute(builder: (context) {
       return SelectBankAccountScreen(
+        listContactNumber: listContactNumber ?? [],
         hpaNumber: paymentHistoryEntity?.hpaNo ?? "",
         borrowerCoBorrowersMap: borrowerCoBorrowersMap,
         isIndividual: isIndividual,

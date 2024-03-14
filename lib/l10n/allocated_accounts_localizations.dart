@@ -1596,6 +1596,54 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'Technical error'**
   String get technicalError;
+
+  /// No description provided for @achMandate.
+  ///
+  /// In en, this message translates to:
+  /// **'ACH Mandate'**
+  String get achMandate;
+
+  /// No description provided for @eMandate.
+  ///
+  /// In en, this message translates to:
+  /// **'E-Mandate'**
+  String get eMandate;
+
+  /// No description provided for @eNach.
+  ///
+  /// In en, this message translates to:
+  /// **'E-Nach'**
+  String get eNach;
+
+  /// No description provided for @scanNach.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan Nach'**
+  String get scanNach;
+
+  /// No description provided for @upi.
+  ///
+  /// In en, this message translates to:
+  /// **'UPI'**
+  String get upi;
+
+  /// No description provided for @mobileNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile Number'**
+  String get mobileNumber;
+
+  /// No description provided for @eMandateENachUPILinkText.
+  ///
+  /// In en, this message translates to:
+  /// **'For E-mandate/ E-NACH/ UPI we will trigger a link to the customer\'s selected and registered mobile number.'**
+  String get eMandateENachUPILinkText;
+
+  /// No description provided for @selectAchMandate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select mode for ACH mandate'**
+  String get selectAchMandate;
 }
 
 class _AllocatedAccountLocalizationsDelegate extends LocalizationsDelegate<AllocatedAccountLocalizations> {

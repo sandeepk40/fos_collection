@@ -154,7 +154,7 @@ class ScanNatchScreen extends StatelessWidget {
                     builder: (BuildContext context) {
                       return PennyDropDialogWidget(
                         image: AppAsset.document_success,
-                        title: context.allocatedAccountLocalization.documentsUploadedSuccessfully
+                        title: context.allocatedAccountLocalization.documentsUploadedSuccessfully,
                         secondaryButtonTitle: context.allocatedAccountLocalization.ok,
                         onSecondaryButtonClick: () {
                           Navigator.pop(context);

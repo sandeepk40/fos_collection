@@ -226,14 +226,7 @@ class ACHMandateView extends StatelessWidget {
                                               .selectedContactNumber.isNotEmpty)
                                   ? () {
 
-                                if ((state.selectedAchValue.toUpperCase())==(context.allocatedAccountLocalization.scanNach.toUpperCase())) {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                        builder: (context) =>
-                                        const ScanNatchScreen()),
-                                  );
-                                }
+
 
                                       _proceedButtonAction(
                                           context, state.selectedAchValue);
@@ -255,6 +248,12 @@ class ACHMandateView extends StatelessWidget {
       case NACHConstants.kENach:
         break;
       case NACHConstants.kScanNach:
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+              builder: (context) =>
+              const ScanNatchScreen()),
+        );
         break;
       case NACHConstants.kUpi:
         break;

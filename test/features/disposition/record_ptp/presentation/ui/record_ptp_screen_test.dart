@@ -11,11 +11,14 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
+import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:fos_collection/features/accounts/account_details/data/repository_imp/account_details_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
+import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
 import "package:fos_collection/features/common/user_location/data/local/user_location_db_data_source.dart";
 import "package:fos_collection/features/data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
+import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "package:fos_collection/features/data_sync/outbound/domain/repository/Isolate_outbound_sync_manager.dart";
 import "package:fos_collection/features/disposition/disposition_widget_keys.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/record_ptp_repository_manager_impl.dart";
@@ -603,6 +606,132 @@ void main() {
     expect(closeIcon, findsOneWidget);
     await tester.tap(closeIcon);
     await tester.pumpAndSettle();
+  });
+
+  testWidgets(
+      "Record PTP - Mode of contact is CALL and disposition is Payment done by customer",
+      (WidgetTester tester) async {
+    final MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi =
+        MockAllocatedAccountSuccessApi();
+    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
+        MockAllocatedAccountsDbSource();
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
+    final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
+        AllocatedAccountsRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            dbSource: mockAllocatedAccountSyncDBSource,
+            accountListingDbDataSource: mockAllocatedAccountsDbSource);
+    final PTPMOMMasterDataRepositoryImpl ptpmomMasterDataRepositoryImpl =
+        PTPMOMMasterDataRepositoryImpl(
+            dataSource: mockPTPMOMMasterDataDBSource,
+            ptpMomMasterDataApi: MockPTPMOMMasterDataApi(),
+            networkInfo: MockNetworkConnectivityInfo());
+    final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
+        RecordPtpRepositoryManagerImpl(
+            uploadRepository: MockCloudUploadRepository(),
+            dataSource: MockOutboundSyncEventDBSource(),
+            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+            networkInfo: MockNetworkConnectivityInfo(),
+            recordPtpMomApi: MockRecordPtpApi());
+    allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
+        dbSource: mockAllocatedAccountSyncDBSource);
+    var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
+        accountListingDbDataSource: allocatedAccountsDbDataSource,
+        networkInfo: MockNetworkConnectivityInfo(),
+        accountDetailsApi: MockAccountDetailsApi(mockDio));
+
+    var unDepositedPaymentsRepositoryImpl = UnDepositedPaymentsRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        unDepositedPaymentsApi: MockUnDepositedPaymentsApi(),
+        dataSource: MockUnDepositedPaymentsDbDataSource());
+
+    mockStorage = MockStorage();
+    mockConfigMasterDataRepository = MockConfigMasterDataRepository();
+    mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
+
+    RecordPtpBloc recordPtpMomBloc = RecordPtpBloc(
+        recordPtpMomRepository: recordPtpRepositoryManagerImpl,
+        masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
+        accountDetailsRepository: accountDetailsRepositoryImpl,
+        allocatedAccountsRepository: accountsRepositoryImpl,
+        unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+        systemStatusManager: MockSystemStatusManagerData(),
+        storage: mockStorage,
+        configMasterDataRepository: mockConfigMasterDataRepository);
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<RecordPtpBloc>(
+        create: (_) => recordPtpMomBloc,
+        child: RecordPtpView(
+          hpaNumber: "1234567",
+        ),
+      ),
+    );
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byKey(ValueKey(kpaymentHpa)), findsOneWidget);
+    expect(
+        find.byKey(RecordPTPWidgetKeys.modeOfContactWidgetKey), findsOneWidget);
+    await tester.tap(
+      find.descendant(
+          of: find.byType(RadioButtonWidget),
+          matching: find.byType(Radio<String>).first),
+      warnIfMissed: false,
+    );
+    await tester.pumpAndSettle();
+
+    final dispositionDropDown =
+        find.byKey(RecordPTPWidgetKeys.dispositionWidgetKey);
+    expect(dispositionDropDown, findsOneWidget);
+    await tester.tap(dispositionDropDown);
+    await tester.pumpAndSettle();
+
+    final dispositionDropDownItem = find.text(kPaymentDoneByCustomer).last;
+    await tester.tap(dispositionDropDownItem);
+    await tester.pumpAndSettle();
+
+    final subDispositionDropDown =
+        find.byKey(RecordPTPWidgetKeys.subDispositionWidgetKey);
+    expect(subDispositionDropDown, findsOneWidget);
+    await tester.tap(subDispositionDropDown);
+    await tester.pumpAndSettle();
+
+    final subDispositionDropDownItem = find.text("Branch").last;
+    await tester.tap(subDispositionDropDownItem);
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(RecordPTPWidgetKeys.commentsWidgetKey), findsOneWidget);
+    await tester.pumpWidget(widget);
+
+    final viewSOAButton =
+        find.byType(FilledButtonWidget, skipOffstage: false).first;
+    expect(viewSOAButton, findsOneWidget);
+
+    ContactNumberEntity contactEntity = ContactNumberEntity();
+    contactEntity.type = kPrimaryNumber;
+    contactEntity.phoneNumber = "9769576841";
+
+    recordPtpMomBloc.emit(RecordPtpDataState(
+        recordPtpEntity: RecordPtpEntity(
+            allocatedAccountEntity:
+                AllocatedAccountEntity(contactNumberList: [contactEntity]),
+            isSubmitEnable: true,
+            selectDispositionEntity: DispositionDataOfflineModelEntity(
+                kPaymentDoneByCustomer, "", [
+              SubDispositionDataOfflineModelEntity(
+                  "Branch", "", "", 0, false, false, false)
+            ]))));
+    await tester.pumpWidget(widget);
+
+    // Tap on Submit button
+    //await tester.tap(viewSOAButton, warnIfMissed: false);
+    //await tester.pumpAndSettle();
   });
 }
 

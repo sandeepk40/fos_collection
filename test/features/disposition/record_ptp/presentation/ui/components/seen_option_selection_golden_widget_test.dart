@@ -52,7 +52,7 @@ void main() {
           ),
         )
         ..addScenario(
-          "Have you seen FIR Copy No",
+          "Have you seen Insurance Claim No",
           HaveYouSeenInsuranceClaimFormWidget(
             selectedInsuranceClaimFormImages: [],
             selectedSeenInsuranceClaimOption: "No",

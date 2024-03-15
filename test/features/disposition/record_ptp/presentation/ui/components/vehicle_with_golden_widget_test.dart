@@ -4,6 +4,7 @@ import "package:fos_collection/features/disposition/record_ptp/domain/entities/r
 import "package:fos_collection/features/disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/please_mention_widget.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/vehicle_image_widget.dart";
+import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/vehicle_with_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
 import "../../../../../common/testable_widget_wrapper.dart";
@@ -21,7 +22,7 @@ void main() {
       builder
         ..addScenario(
           "Vehicle with Widget",
-          VehicleImageWidget(
+          VehicleWithWidget(
             state: RecordPtpDataState(
                 recordPtpEntity: RecordPtpEntity(
                     selectVehicleWithEntity:

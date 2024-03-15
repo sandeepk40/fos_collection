@@ -39,16 +39,20 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
           String userRole = userType.userStatus.name;
           String verticalCode =
               userData?.verticalCode?.toLowerCase() ?? UserType.blm.name;
+          String userAccessType =
+              response.data?.directReportsData?.isEmpty ?? true
+                  ? UserAccessType.fieldExecutive.name
+                  : UserAccessType.abmOrACM.name;
           final userProfileData =
               await _userAccountDatabaseConnector.updateUserProfileData(
-            sub: userData?.empCode ?? "",
-            verticalCode: verticalCode,
-            userRole: userRole,
-            mobileNo: userData?.mobileNo ?? "",
-            designationCode: userData?.designationCode ?? "",
-            branchCode: userData?.branchCode ?? "",
-            reportingTo: userData?.reportingTo ?? "",
-          );
+                  sub: userData?.empCode ?? "",
+                  verticalCode: verticalCode,
+                  userRole: userRole,
+                  mobileNo: userData?.mobileNo ?? "",
+                  designationCode: userData?.designationCode ?? "",
+                  branchCode: userData?.branchCode ?? "",
+                  reportingTo: userData?.reportingTo ?? "",
+                  userAccessType: userAccessType);
           if (!userProfileData) {
             return Result.apiFailure(kUserDataStorageFailure);
           }
@@ -75,6 +79,7 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
   UserInfoEntity _fetchUserInfo(UserProfileDB userData) {
     UserRole? userRole;
     UserType? userType;
+    UserAccessType? userAccessType;
     if (UserRole.values.any((element) => element.name == userData.userRole)) {
       userRole = UserRole.values
           .firstWhere((element) => element.name == userData.userRole);
@@ -84,15 +89,22 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
       userType = UserType.values
           .firstWhere((element) => element.name == userData.verticalCode);
     }
+    if (UserAccessType.values
+        .any((element) => element.name == userData.userAccessType)) {
+      userAccessType = UserAccessType.values
+          .firstWhere((element) => element.name == userData.userAccessType);
+    }
     return UserInfoEntity(
-        empCode: userData.sub,
-        name: userData.name,
-        designationCode: userData.designationCode,
-        branchCode: userData.branchCode,
-        emailId: userData.email,
-        mobileNo: userData.mobileNo,
-        userRole: userRole,
-        userType: userType);
+      empCode: userData.sub,
+      name: userData.name,
+      designationCode: userData.designationCode,
+      branchCode: userData.branchCode,
+      emailId: userData.email,
+      mobileNo: userData.mobileNo,
+      userRole: userRole,
+      userType: userType,
+      userAccessType: userAccessType,
+    );
   }
 
   UserType _getUserType(String typeOfUser) {

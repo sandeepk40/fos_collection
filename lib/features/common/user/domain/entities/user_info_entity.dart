@@ -9,28 +9,47 @@ class UserInfoEntity with EquatableMixin {
   final String? mobileNo;
   final UserRole? userRole;
   final UserType? userType;
+  final UserAccessType? userAccessType;
 
-  UserInfoEntity(
-      {this.empCode,
-      this.name,
-      this.designationCode,
-      this.branchCode,
-      this.emailId,
-      this.mobileNo,
-      this.userRole = UserRole.businessAndCollections,
-      this.userType = UserType.blm});
+  UserInfoEntity({
+    this.empCode,
+    this.name,
+    this.designationCode,
+    this.branchCode,
+    this.emailId,
+    this.mobileNo,
+    this.userRole = UserRole.businessAndCollections,
+    this.userType = UserType.blm,
+    this.userAccessType = UserAccessType.fieldExecutive,
+  });
 
   UserInfoEntity copyWith(
-      {String? name, UserRole? userRole, UserType? userType}) {
+      {String? name,
+      UserRole? userRole,
+      UserType? userType,
+      UserAccessType? userAccessType}) {
     return UserInfoEntity(
-        empCode: empCode,
-        name: name ?? this.name,
-        designationCode: designationCode,
-        branchCode: branchCode,
-        emailId: emailId,
-        mobileNo: mobileNo,
-        userRole: userRole ?? this.userRole,
-        userType: userType ?? this.userType);
+      empCode: empCode,
+      name: name ?? this.name,
+      designationCode: designationCode,
+      branchCode: branchCode,
+      emailId: emailId,
+      mobileNo: mobileNo,
+      userRole: userRole ?? this.userRole,
+      userType: userType ?? this.userType,
+      userAccessType: userAccessType ?? this.userAccessType,
+    );
+  }
+
+  bool isSupervisor() {
+    switch (userAccessType) {
+      case UserAccessType.fieldExecutive:
+        return false;
+      case UserAccessType.abmOrACM:
+        return true;
+      default:
+        return false;
+    }
   }
 
   @override
@@ -42,9 +61,12 @@ class UserInfoEntity with EquatableMixin {
         emailId,
         mobileNo,
         userRole,
-        userType
+        userType,
+        userAccessType
       ];
 }
+
+enum UserAccessType { fieldExecutive, abmOrACM }
 
 enum UserType {
   bau,

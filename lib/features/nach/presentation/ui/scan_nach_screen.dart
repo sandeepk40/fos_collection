@@ -1,0 +1,183 @@
+import "package:dls/assets/app_asset.dart";
+import "package:dls/assets/constants.dart";
+import "package:dls/assets/f_o_s_icons_icons.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
+import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
+import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
+import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
+import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_collection/features/helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+
+import "../../../../core/constants/app_constants.dart";
+import "../../../../core/constants/app_strings.dart";
+import "../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../core/extensions/context_extensions.dart";
+import "../../../disposition/record_ptp/presentation/ui/components/image_capture_component.dart";
+import "../../../helpdesk/presentation/bloc/helpdesk_create_ticket_bloc.dart";
+import "../../../nach/presentation/bloc/select_bank_account_state.dart";
+import "package:flutter/material.dart";
+
+import "components/bank_account_widget.dart";
+import "components/penny_drop_dialog_widget.dart";
+
+class ScanNatchScreen extends StatelessWidget {
+  const ScanNatchScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      resizeToAvoidBottomInset: true,
+      backgroundColor: context.getColor(AppColor.primary_background_white),
+      appBar: AppBarFullScreenWidget(
+        titleWidget: Text(
+          context.allocatedAccountLocalization.scanNach,
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        centerTitle: false,
+        automaticallyImplyLeading: false,
+        trailingIcons: <Widget>[
+          kebabMenuButton(
+              key: GlobalKey(),
+              popList: [
+                context.collectionCommonLocalization.helpdeskText,
+              ],
+              onItemSelected: (onItemSelected) {
+                switch (onItemSelected) {
+                  case 0:
+                    {
+                      collectionGlobalNavigatorKey.currentState
+                          ?.push(MaterialPageRoute(builder: (context) {
+                        return RaiseATicketScreen();
+                      }));
+                    }
+                }
+              }),
+        ],
+        leadingIcon: IconButton(
+          icon: Icon(
+            FOSIcons.back_icon,
+            size: Constants.kSize16,
+            color: context.getColor(AppColor.primary_dark_grey),
+            semanticLabel:
+                context.collectionCommonLocalization.backButtonLabelText,
+          ),
+          onPressed: () {
+            Navigator.pop(context);
+          },
+        ),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(Constants.kPadding18),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    context.allocatedAccountLocalization.uploadNachForm,
+                    style: Theme.of(context).textTheme.displayLarge,
+                  ),
+                  verticalSpace16,
+                  ImageCaptureWidget(
+                    isImageMandatory: true,
+                    title: context.allocatedAccountLocalization.nachForm,
+                    toolTiptext: context.dispositionAndDepositionLocalization
+                        .acceptableTooltipText,
+                    subTitle: context.collectionCommonLocalization
+                        .captureAdditionalImagesText,
+                    onCaptureSuccess: (imageList) {
+                      for (var element in imageList) {
+                        if (element.mimeType == kVideoMime ||
+                            element.mimeType == kTextMime) {
+                          imageList.remove(element);
+                          context.showSnackBarView(kUnsupportedFormat);
+                        }
+                      }
+                      context
+                          .read<HelpDeskBloc>()
+                          .add(UpdateMediaList(fileList: imageList));
+                    },
+                    onImageDeleted: (imageList) {},
+                    imageList: [],
+                  ),
+                  verticalSpace16,
+                  Text(
+                    context.allocatedAccountLocalization
+                        .uploadBankStatementCancelledCheque,
+                    style: Theme.of(context).textTheme.displayLarge,
+                  ),
+                  verticalSpace16,
+                  ImageCaptureWidget(
+                    isImageMandatory: true,
+                    title: context.allocatedAccountLocalization
+                        .bankStatementCancelledCheque,
+                    //context.dispositionAndDepositionLocalization.nachForm,
+                    toolTiptext: context.dispositionAndDepositionLocalization
+                        .acceptableTooltipText,
+                    subTitle: context.collectionCommonLocalization
+                        .captureAdditionalImagesText,
+                    onCaptureSuccess: (imageList) {
+                      for (var element in imageList) {
+                        if (element.mimeType == kVideoMime ||
+                            element.mimeType == kTextMime) {
+                          imageList.remove(element);
+                          context.showSnackBarView(kUnsupportedFormat);
+                        }
+                      }
+                      context
+                          .read<HelpDeskBloc>()
+                          .add(UpdateMediaList(fileList: imageList));
+                    },
+                    onImageDeleted: (imageList) {},
+                    imageList: [],
+                  ),
+                  verticalSpace16
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(
+                  top: Constants.kPadding20,
+                  right: Constants.kPadding12,
+                  bottom: Constants.kPadding12),
+              child: FilledButtonWidget(
+                title: context.allocatedAccountLocalization.proceed,
+                width: Constants.kSize128,
+                onButtonPress: () {
+                  showDialog(
+                    useRootNavigator: false,
+                    context: context,
+                    builder: (BuildContext context) {
+                      return PennyDropDialogWidget(
+                        image: AppAsset.document_success,
+                        title: context.allocatedAccountLocalization.documentsUploadedSuccessfully,
+                        secondaryButtonTitle: context.allocatedAccountLocalization.ok,
+                        onSecondaryButtonClick: () {
+                          Navigator.pop(context);
+                        },
+                        additionalText: context.allocatedAccountLocalization.yourScanProcessHasBeenInitiatedUpdatedDays
+                      );
+                    },
+                    barrierDismissible: true,
+                  );
+
+                  /*showDialog(context: context, builder: (context){
+                    return BankAccountWidget();
+                  });*/
+                },
+              ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget get verticalSpace16 => const SizedBox(
+        height: 16,
+      );
+}

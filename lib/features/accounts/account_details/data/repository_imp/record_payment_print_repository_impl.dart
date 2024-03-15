@@ -3,6 +3,7 @@ import "dart:convert";
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
 import "package:database/collection/data_sync/tables/post_api_db.dart";
+import "package:realm/realm.dart";
 
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_constants.dart";
@@ -46,7 +47,7 @@ class RecordPaymentPrintRepositoryImpl extends RecordPaymentPrintRepository {
 
       bool isRecordSaved = await _dataSource.addPostRecord(
           dbModel: PostApiDB(
-        recordPrintRequestModel.receiptNo,
+        ObjectId().toString(),
         apiName: APIName.recordPrint.name,
         apiRequestBody: jsonEncode(recordPrintRequestModel),
       ));

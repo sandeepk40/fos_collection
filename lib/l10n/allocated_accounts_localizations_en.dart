@@ -798,4 +798,10 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get rejected => 'Rejected';
+
+  @override
+  String get linkSentToRegisteredMobile => 'Link is sent to the selected/registered mobile number and Email';
+
+  @override
+  String get okText => 'Ok';
 }

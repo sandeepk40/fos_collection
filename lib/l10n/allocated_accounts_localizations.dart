@@ -1680,6 +1680,18 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'Rejected'**
   String get rejected;
+
+  /// No description provided for @linkSentToRegisteredMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Link is sent to the selected/registered mobile number and Email'**
+  String get linkSentToRegisteredMobile;
+
+  /// No description provided for @okText.
+  ///
+  /// In en, this message translates to:
+  /// **'Ok'**
+  String get okText;
 }
 
 class _AllocatedAccountLocalizationsDelegate extends LocalizationsDelegate<AllocatedAccountLocalizations> {

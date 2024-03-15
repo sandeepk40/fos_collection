@@ -1,3 +1,4 @@
+import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
@@ -14,13 +15,14 @@ import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../common/components/contact_numbers_widget.dart";
-import "../../../common/master_config.dart";
 import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../nach_constants.dart";
+import "../../nach_widget_keys.dart";
 import "../bloc/ach_mandate_bloc.dart";
 import "../bloc/ach_mandate_event.dart";
 import "../bloc/ach_mandate_state.dart";
 import "components/ach_mandate_widget.dart";
+import "components/penny_drop_dialog_widget.dart";
 
 class ACHMandateScreen extends StatelessWidget {
   final List<ContactNumberEntity>? listContactNumber;
@@ -145,31 +147,48 @@ class ACHMandateView extends StatelessWidget {
                               },
                             ),
                           ),
-                          Padding(
-                            padding: const EdgeInsets.only(
-                                bottom: Constants.kPadding8,
-                                left: Constants.kPadding14,
-                                right: Constants.kPadding14),
-                            child: Text(
-                              context.allocatedAccountLocalization.mobileNumber,
-                              style: TextStyle(
-                                  fontSize: Constants.kSize14,
-                                  fontWeight: FontWeight.w600,
-                                  color:
-                                      context.getColor(AppColor.primary_black)),
+                          Visibility(
+                            visible: state.selectedAchValue !=
+                                NACHConstants.kScanNach,
+                            child: Padding(
+                              padding: const EdgeInsets.only(
+                                  left: Constants.kPadding14,
+                                  right: Constants.kPadding14),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.only(
+                                        bottom: Constants.kPadding8),
+                                    child: Text(
+                                      context.allocatedAccountLocalization
+                                          .mobileNumber,
+                                      style: TextStyle(
+                                          fontSize: Constants.kSize14,
+                                          fontWeight: FontWeight.w600,
+                                          color: context.getColor(
+                                              AppColor.primary_black)),
+                                    ),
+                                  ),
+                                  ContactNumbersWidget(
+                                    showAddContact: true,
+                                    hintText: context
+                                        .collectionCommonLocalization
+                                        .selectAContactText,
+                                    contactNumberList: listContactNumber ?? [],
+                                    contactNumberText:
+                                        state.selectedContactNumber,
+                                    onSelectedContactNumber: (selectedIndex) {
+                                      context.read<ACHMandateBloc>().add(
+                                          SelectACHContactEvent(
+                                              selectContactIndex:
+                                                  selectedIndex));
+                                    },
+                                  )
+                                ],
+                              ),
                             ),
                           ),
-                          ContactNumbersWidget(
-                            hintText: context.collectionCommonLocalization
-                                .selectAContactText,
-                            contactNumberList: listContactNumber ?? [],
-                            contactNumberText: state.selectedContactNumber,
-                            onSelectedContactNumber: (selectedIndex) {
-                              context.read<ACHMandateBloc>().add(
-                                  SelectACHContactEvent(
-                                      selectContactIndex: selectedIndex));
-                            },
-                          )
                         ],
                       )),
                       Container(
@@ -198,15 +217,61 @@ class ACHMandateView extends StatelessWidget {
                               title:
                                   context.allocatedAccountLocalization.proceed,
                               width: Constants.kSize128,
-                              onButtonPress:
-                                  state.selectedContactNumber.isNotEmpty
-                                      ? () {}
-                                      : null),
+                              onButtonPress: state.selectedAchValue ==
+                                          NACHConstants.kScanNach ||
+                                      (state.selectedAchValue !=
+                                              NACHConstants.kScanNach &&
+                                          state
+                                              .selectedContactNumber.isNotEmpty)
+                                  ? () {
+                                      _proceedButtonAction(
+                                          context, state.selectedAchValue);
+                                    }
+                                  : null),
                         ),
                       ),
                     ],
                   ),
       );
     });
+  }
+
+  void _proceedButtonAction(BuildContext context, String selectedAchValue) {
+    switch (selectedAchValue) {
+      case NACHConstants.kEMandate:
+        _showSuccessPopUp(context);
+        break;
+      case NACHConstants.kENach:
+        break;
+      case NACHConstants.kScanNach:
+        break;
+      case NACHConstants.kUpi:
+        break;
+      default:
+        break;
+    }
+  }
+
+  void _showSuccessPopUp(BuildContext buildContext) {
+    showDialog(
+      context: buildContext,
+      builder: (BuildContext context) {
+        return PennyDropDialogWidget(
+          key: NachWidgetKeys.pennyDropDialogKey,
+          image: AppAsset.document_success,
+          title:
+              context.allocatedAccountLocalization.linkSentToRegisteredMobile,
+          secondaryButtonTitle: context.allocatedAccountLocalization.okText,
+          onSecondaryButtonClick: () {
+            Navigator.of(context).pop();
+          },
+          isCloseButtonVisible: true,
+          onCloseButtonClick: () {
+            Navigator.of(context).pop();
+          },
+        );
+      },
+      barrierDismissible: false,
+    );
   }
 }

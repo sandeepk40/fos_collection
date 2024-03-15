@@ -263,5 +263,7 @@
   "register": "Register",
   "rectify": "Rectify",
   "mandateRectification": "Mandate Rectification",
-  "rejected": "Rejected"
+  "rejected": "Rejected",
+  "linkSentToRegisteredMobile": "Link is sent to the selected/registered mobile number and Email",
+  "okText": "Ok"
 }

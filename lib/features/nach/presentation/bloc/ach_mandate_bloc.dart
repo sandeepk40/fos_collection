@@ -37,6 +37,9 @@ class ACHMandateBloc extends Bloc<ACHMandateEvent, ACHMandateState> {
   Future<void> _getSelectedAchValue(
       SelectACHValueEvent event, Emitter<ACHMandateState> emit) async {
     emit(state.copyWith(
+        selectedContactNumber: event.selectedAchValue == NACHConstants.kScanNach
+            ? ""
+            : state.selectedContactNumber,
         selectedAchValue: event.selectedAchValue,
         achMandateList: state.achMandateList));
   }

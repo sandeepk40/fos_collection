@@ -1668,6 +1668,24 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'Bank Statement/Cancelled Cheque'**
   String get bankStatementCancelledCheque;
+
+  /// No description provided for @documentsUploadedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents uploaded successfully.'**
+  String get documentsUploadedSuccessfully;
+
+  /// No description provided for @ok.
+  ///
+  /// In en, this message translates to:
+  /// **'Ok'**
+  String get ok;
+
+  /// No description provided for @yourScanProcessHasBeenInitiatedUpdatedDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Scan NACH process \n has been initiated . \n Details will be updated in XX days'**
+  String get yourScanProcessHasBeenInitiatedUpdatedDays;
 }
 
 class _AllocatedAccountLocalizationsDelegate extends LocalizationsDelegate<AllocatedAccountLocalizations> {

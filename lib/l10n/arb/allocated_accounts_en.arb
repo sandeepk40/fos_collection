@@ -262,6 +262,9 @@
   "nachForm":"NACH Form",
   "uploadNachForm":"Upload NACH form",
   "uploadBankStatementCancelledCheque":"Upload Bank Statement/Cancelled Cheque",
-  "bankStatementCancelledCheque":"Bank Statement/Cancelled Cheque"
+  "bankStatementCancelledCheque":"Bank Statement/Cancelled Cheque",
+  "documentsUploadedSuccessfully":"Documents uploaded successfully.",
+  "ok":"Ok",
+  "yourScanProcessHasBeenInitiatedUpdatedDays":"Your Scan NACH process \n has been initiated . \n Details will be updated in XX days",
 
 }

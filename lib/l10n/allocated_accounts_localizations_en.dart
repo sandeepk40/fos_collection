@@ -792,4 +792,13 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get bankStatementCancelledCheque => 'Bank Statement/Cancelled Cheque';
+
+  @override
+  String get documentsUploadedSuccessfully => 'Documents uploaded successfully.';
+
+  @override
+  String get ok => 'Ok';
+
+  @override
+  String get yourScanProcessHasBeenInitiatedUpdatedDays => 'Your Scan NACH process \n has been initiated . \n Details will be updated in XX days';
 }

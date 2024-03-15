@@ -1,3 +1,4 @@
+import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
@@ -5,6 +6,7 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
+import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_collection/features/helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 
@@ -16,6 +18,9 @@ import "../../../disposition/record_ptp/presentation/ui/components/image_capture
 import "../../../helpdesk/presentation/bloc/helpdesk_create_ticket_bloc.dart";
 import "../../../nach/presentation/bloc/select_bank_account_state.dart";
 import "package:flutter/material.dart";
+
+import "components/bank_account_widget.dart";
+import "components/penny_drop_dialog_widget.dart";
 
 class ScanNatchScreen extends StatelessWidget {
   const ScanNatchScreen({super.key});
@@ -80,10 +85,10 @@ class ScanNatchScreen extends StatelessWidget {
                   ImageCaptureWidget(
                     isImageMandatory: true,
                     title: context.allocatedAccountLocalization.nachForm,
-                    toolTiptext: context
-                        .dispositionAndDepositionLocalization.acceptableTooltipText,
-                    subTitle: context
-                        .collectionCommonLocalization.captureAdditionalImagesText,
+                    toolTiptext: context.dispositionAndDepositionLocalization
+                        .acceptableTooltipText,
+                    subTitle: context.collectionCommonLocalization
+                        .captureAdditionalImagesText,
                     onCaptureSuccess: (imageList) {
                       for (var element in imageList) {
                         if (element.mimeType == kVideoMime ||
@@ -101,18 +106,20 @@ class ScanNatchScreen extends StatelessWidget {
                   ),
                   verticalSpace16,
                   Text(
-                    context.allocatedAccountLocalization.uploadBankStatementCancelledCheque,
+                    context.allocatedAccountLocalization
+                        .uploadBankStatementCancelledCheque,
                     style: Theme.of(context).textTheme.displayLarge,
                   ),
                   verticalSpace16,
                   ImageCaptureWidget(
                     isImageMandatory: true,
-                    title: context.allocatedAccountLocalization.bankStatementCancelledCheque,
+                    title: context.allocatedAccountLocalization
+                        .bankStatementCancelledCheque,
                     //context.dispositionAndDepositionLocalization.nachForm,
-                    toolTiptext: context
-                        .dispositionAndDepositionLocalization.acceptableTooltipText,
-                    subTitle: context
-                        .collectionCommonLocalization.captureAdditionalImagesText,
+                    toolTiptext: context.dispositionAndDepositionLocalization
+                        .acceptableTooltipText,
+                    subTitle: context.collectionCommonLocalization
+                        .captureAdditionalImagesText,
                     onCaptureSuccess: (imageList) {
                       for (var element in imageList) {
                         if (element.mimeType == kVideoMime ||
@@ -138,19 +145,39 @@ class ScanNatchScreen extends StatelessWidget {
                   right: Constants.kPadding12,
                   bottom: Constants.kPadding12),
               child: FilledButtonWidget(
-                title: context
-                    .allocatedAccountLocalization.proceed,
+                title: context.allocatedAccountLocalization.proceed,
                 width: Constants.kSize128,
-                onButtonPress: (){
+                onButtonPress: () {
+                  showDialog(
+                    useRootNavigator: false,
+                    context: context,
+                    builder: (BuildContext context) {
+                      return PennyDropDialogWidget(
+                        image: AppAsset.document_success,
+                        title: context.allocatedAccountLocalization.documentsUploadedSuccessfully
+                        secondaryButtonTitle: context.allocatedAccountLocalization.ok,
+                        onSecondaryButtonClick: () {
+                          Navigator.pop(context);
+                        },
+                        additionalText: context.allocatedAccountLocalization.yourScanProcessHasBeenInitiatedUpdatedDays
+                      );
+                    },
+                    barrierDismissible: true,
+                  );
 
+                  /*showDialog(context: context, builder: (context){
+                    return BankAccountWidget();
+                  });*/
                 },
               ),
             )
-
           ],
         ),
       ),
     );
   }
-  Widget get verticalSpace16 => const SizedBox(height: 16,);
+
+  Widget get verticalSpace16 => const SizedBox(
+        height: 16,
+      );
 }

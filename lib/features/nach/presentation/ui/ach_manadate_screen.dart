@@ -7,6 +7,7 @@ import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_collection/features/nach/presentation/ui/scan_nach_screen.dart";
 
 import "../../../../core/components/custom_loading_indicator.dart";
 import "../../../../core/constants/app_constants.dart";
@@ -22,6 +23,7 @@ import "components/ach_mandate_widget.dart";
 
 class ACHMandateScreen extends StatelessWidget {
   final List<ContactNumberEntity>? listContactNumber;
+
   ACHMandateScreen({super.key, this.listContactNumber});
 
   @override
@@ -38,6 +40,7 @@ class ACHMandateScreen extends StatelessWidget {
 
 class ACHMandateView extends StatelessWidget {
   final List<ContactNumberEntity>? listContactNumber;
+
   const ACHMandateView({super.key, this.listContactNumber});
 
   @override
@@ -190,7 +193,16 @@ class ACHMandateView extends StatelessWidget {
                               width: Constants.kSize128,
                               onButtonPress:
                                   state.selectedContactNumber.isNotEmpty
-                                      ? () {}
+                                      ? () {
+                                          if ((state.selectedAchValue.toUpperCase())==(context.allocatedAccountLocalization.scanNach.toUpperCase())) {
+                                            Navigator.push(
+                                              context,
+                                              MaterialPageRoute(
+                                                  builder: (context) =>
+                                                      const ScanNatchScreen()),
+                                            );
+                                          }
+                                        }
                                       : null),
                         ),
                       ),

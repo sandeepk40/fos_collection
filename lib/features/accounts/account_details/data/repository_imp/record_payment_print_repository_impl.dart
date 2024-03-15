@@ -46,7 +46,7 @@ class RecordPaymentPrintRepositoryImpl extends RecordPaymentPrintRepository {
 
       bool isRecordSaved = await _dataSource.addPostRecord(
           dbModel: PostApiDB(
-        recordPrintRequestModel.hpaNo,
+        recordPrintRequestModel.receiptNo,
         apiName: APIName.recordPrint.name,
         apiRequestBody: jsonEncode(recordPrintRequestModel),
       ));

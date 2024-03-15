@@ -361,28 +361,10 @@ class BankBranchDepositionBloc
   FutureOr<void> _getMMFSLBranches(GetMMFSLBranchesEvent event,
       Emitter<BankBranchDepositionState> emit) async {
     emit(state.copyWith(
-        depositionState: BankBranchDepositionStateStatus.loading));
-
-    Result<List<MMFSLBranchDetailEntity>> result =
-        await mmfslBranchListRepository.getMMFSLBranches();
-
-    if (result is Success<List<MMFSLBranchDetailEntity>>) {
-      listMMFSLBranchDetailEntity = result.data;
-      bankBranchDepositionEntity.listMMFSLBranchDetailEntity = result.data;
-      add(SearchBankBranchAndCode(""));
-      emit(state.copyWith(
-        key: UniqueKey(),
-        depositionState: BankBranchDepositionStateStatus.loaded,
-        bankBranchDepositionEntity: bankBranchDepositionEntity,
-      ));
-    } else if (result is Fail) {
-      emit(
-        state.copyWith(
-            key: UniqueKey(),
-            depositionState: BankBranchDepositionStateStatus.failure,
-            errorMessage: (result as Fail).errorMessage),
-      );
-    }
+      key: UniqueKey(),
+      depositionState: BankBranchDepositionStateStatus.loaded,
+      bankBranchDepositionEntity: bankBranchDepositionEntity,
+    ));
   }
 
   FutureOr<void> _clearBankBranchAndCode(ClearBankBranchAndCodeEvent event,

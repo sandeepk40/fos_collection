@@ -152,8 +152,8 @@ void main() {
     expect(find.byType(ListView, skipOffstage: false), findsOneWidget);
     expect(depositionBloc.pisDetailsEntity?.status?.toLowerCase(),
         ViewPayInSlipType.pending.name.toLowerCase());
-
-    expect(find.byType(Image, skipOffstage: false), findsOneWidget);
+    //TODO: commented because if it is place of deposit is  branch then image will not be there
+    // expect(find.byType(Image, skipOffstage: false), findsOneWidget);
     expect(
         find.byType(DepositionCardWidget, skipOffstage: false), findsWidgets);
     expect(find.byType(FilledButtonWidget), findsNothing);

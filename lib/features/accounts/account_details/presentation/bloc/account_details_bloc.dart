@@ -7,8 +7,6 @@ import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/foundation.dart";
 import "package:fos_mobile_plugin/flutter_bluetooth_vt97_printer_plugin.dart";
-import "package:network/assets/constants.dart";
-import "package:storage/storage_manager.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";

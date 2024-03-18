@@ -8,6 +8,7 @@ import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_collection/features/nach/presentation/ui/scan_nach_screen.dart";
 
 import "../../../../core/components/custom_loading_indicator.dart";
 import "../../../../core/constants/app_constants.dart";
@@ -224,6 +225,9 @@ class ACHMandateView extends StatelessWidget {
                                           state
                                               .selectedContactNumber.isNotEmpty)
                                   ? () {
+
+
+
                                       _proceedButtonAction(
                                           context, state.selectedAchValue);
                                     }
@@ -244,6 +248,12 @@ class ACHMandateView extends StatelessWidget {
       case NACHConstants.kENach:
         break;
       case NACHConstants.kScanNach:
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+              builder: (context) =>
+              const ScanNatchScreen()),
+        );
         break;
       case NACHConstants.kUpi:
         break;

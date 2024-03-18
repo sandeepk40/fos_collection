@@ -767,7 +767,7 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get eNach => 'E-Nach';
 
   @override
-  String get scanNach => 'Scan Nach';
+  String get scanNach => 'Scan NACH';
 
   @override
   String get upi => 'UPI';
@@ -780,6 +780,27 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get selectAchMandate => 'Select mode for ACH mandate';
+
+  @override
+  String get nachForm => 'NACH Form';
+
+  @override
+  String get uploadNachForm => 'Upload NACH form';
+
+  @override
+  String get uploadBankStatementCancelledCheque => 'Upload Bank Statement/Cancelled Cheque';
+
+  @override
+  String get bankStatementCancelledCheque => 'Bank Statement/Cancelled Cheque';
+
+  @override
+  String get documentsUploadedSuccessfully => 'Documents uploaded successfully.';
+
+  @override
+  String get ok => 'Ok';
+
+  @override
+  String get yourScanProcessHasBeenInitiatedUpdatedDays => 'Your Scan NACH process \n has been initiated . \n Details will be updated in XX days';
 
   @override
   String get reason => 'Reason';

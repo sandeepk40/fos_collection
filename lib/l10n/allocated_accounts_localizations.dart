@@ -1618,7 +1618,7 @@ abstract class AllocatedAccountLocalizations {
   /// No description provided for @scanNach.
   ///
   /// In en, this message translates to:
-  /// **'Scan Nach'**
+  /// **'Scan NACH'**
   String get scanNach;
 
   /// No description provided for @upi.
@@ -1644,6 +1644,48 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'Select mode for ACH mandate'**
   String get selectAchMandate;
+
+  /// No description provided for @nachForm.
+  ///
+  /// In en, this message translates to:
+  /// **'NACH Form'**
+  String get nachForm;
+
+  /// No description provided for @uploadNachForm.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload NACH form'**
+  String get uploadNachForm;
+
+  /// No description provided for @uploadBankStatementCancelledCheque.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload Bank Statement/Cancelled Cheque'**
+  String get uploadBankStatementCancelledCheque;
+
+  /// No description provided for @bankStatementCancelledCheque.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank Statement/Cancelled Cheque'**
+  String get bankStatementCancelledCheque;
+
+  /// No description provided for @documentsUploadedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents uploaded successfully.'**
+  String get documentsUploadedSuccessfully;
+
+  /// No description provided for @ok.
+  ///
+  /// In en, this message translates to:
+  /// **'Ok'**
+  String get ok;
+
+  /// No description provided for @yourScanProcessHasBeenInitiatedUpdatedDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Scan NACH process \n has been initiated . \n Details will be updated in XX days'**
+  String get yourScanProcessHasBeenInitiatedUpdatedDays;
 
   /// No description provided for @reason.
   ///

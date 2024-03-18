@@ -169,22 +169,6 @@ void main() {
   //   expect(find.byType(FilledButtonWidget), findsNothing);
   // });
 
-    await tester.pumpWidget(widget);
-
-    await tester.binding.setSurfaceSize(Size(1064, 768));
-    await tester.pumpAndSettle();
-    expect(find.byType(SingleChildScrollView, skipOffstage: false),
-        findsOneWidget);
-    expect(depositionBloc.pisDetailsEntity?.receiptDataEntity, isNotEmpty);
-    expect(find.byType(ListView, skipOffstage: false), findsOneWidget);
-    expect(depositionBloc.pisDetailsEntity?.status?.toLowerCase(),
-        ViewPayInSlipType.pending.name.toLowerCase());
-    //TODO: commented because if it is place of deposit is  branch then image will not be there
-    // expect(find.byType(Image, skipOffstage: false), findsOneWidget);
-    expect(
-        find.byType(DepositionCardWidget, skipOffstage: false), findsWidgets);
-    expect(find.byType(FilledButtonWidget), findsNothing);
-  });
   // testWidgets("Deposition-PIS - Success with completed status",
   //     (WidgetTester tester) async {
   //   pisDetailsRepository = PISDetailsRepositoryImpl(

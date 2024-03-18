@@ -69,4 +69,37 @@ class FileHandler {
       return false;
     }
   }
+
+  Future<File?> createFileBase64(String base64Data, FileType fileType) async {
+    try {
+      String prefixString = "base64,";
+      String kPdfFileName = "attachment_pdf.pdf";
+      String kImageFileName = "attachment_image.jpg";
+      int prefixIndex = base64Data.indexOf(prefixString);
+      String base64String = prefixIndex != -1
+          ? base64Data.substring(prefixIndex + prefixString.length)
+          : base64Data;
+      var decodeData = base64Decode(base64String);
+      final directoryPath = await getTemporaryDirectory();
+      File? filePath;
+      if (fileType == FileType.pdf) {
+        filePath = File("${directoryPath.path}/$kPdfFileName");
+      } else if (fileType == FileType.image) {
+        filePath = File("${directoryPath.path}/$kImageFileName");
+      }
+      await filePath?.writeAsBytes(decodeData.buffer.asUint8List());
+      return filePath;
+    } catch (e) {
+      throw Exception('Error parsing asset file!');
+    }
+  }
+
+  Future<bool> deleteFileBase64({required String filePath}) async {
+    try {
+      File file = File(filePath);
+      return fileSystem.deleteFile(file);
+    } catch (e) {
+      throw Exception('Error parsing asset file!');
+    }
+  }
 }

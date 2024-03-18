@@ -135,6 +135,8 @@ class MediaUploadOutboundSyncEventImpl implements MediaUploadOutboundSyncEvent {
             s3Key: result.data.responseModel?.mediaUploadResponseData?.s3Key,
             fileName: result.data.responseModel?.mediaUploadResponseData?.name,
           );
+          await fileHandler.deleteFileFromDocumentDir(
+              lastFilePath: result.data.filePath ?? "");
         } else if (result is Fail) {
           anyFailure = true;
         }

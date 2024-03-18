@@ -101,6 +101,8 @@ void main() {
         .thenAnswer((_) => Future.value(true));
     when(() => mockPostEventOutboundSyncEvent.execute(id: "7"))
         .thenAnswer((_) => Future.value(true));
+    when(() => mockDBSource.deleteAllOutboundSyncEvent())
+        .thenAnswer((_) => Future.value(true));
     //act
     bool isCompleted = await manager.execute(sendInfo: (status) {
       expect(

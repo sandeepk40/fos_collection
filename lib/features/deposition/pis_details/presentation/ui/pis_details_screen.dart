@@ -282,6 +282,9 @@ class PISDetailsScreen extends StatelessWidget {
                               ),
                             ),
                           ],
+                              ),
+                            ),
+                          ],
                           if (state.pisDetailsEntity?.status?.toLowerCase() ==
                               ViewPayInSlipType.rejected.name) ...[
                             const SizedBox(height: Constants.kSize20),

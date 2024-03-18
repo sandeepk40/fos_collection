@@ -1,6 +1,5 @@
 import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
 import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
-import "package:database/collection/data_sync/tables/collect_payment_receipt_no_db.dart";
 import "package:database/collection/data_sync/tables/ptp_mom_config_collections_data_db.dart";
 import "package:database/collection/data_sync/tables/ptp_mom_disposition_data_db.dart";
 import "package:dls/assets/app_asset.dart";
@@ -24,15 +23,13 @@ import "package:fos_collection/features/disposition/disposition_widget_keys.dart
 import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/record_ptp_repository_manager_impl.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/undeposited_payments_repository_impl.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_entity.dart";
-import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_enums.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/repositories/cloud%20_upload_repository.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
-import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/mode_of_contact_widget.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
 
-import "../../../../account_details/data/repository_imp/account_details_repository_impl_test.dart";
+import "../../../../account_details/mock_data/mock_account_details_remote_data_source.dart";
 import "../../../../account_details/presentation/ui/components/account_details_screen_widget_test.dart";
 import "../../../../allocated_accounts/mock_data/mock_allocated_accounts_remote_data_source.dart";
 import "../../../../common/testable_widget_wrapper.dart";
@@ -95,8 +92,7 @@ class MockPTPMOMMasterDataDBSource extends Mock
 }
 
 void main() {
-  late MockDio mockDio;
-  late MockBuildContext mockBuildContext;
+  late MockAccountDetailsApi mockAccountDetailsApi;
   late MockStorage mockStorage;
   late MockConfigMasterDataRepository mockConfigMasterDataRepository;
   late MockUserLocationDbDataSourceImpl mockUserLocationDbDataSourceImpl;
@@ -104,9 +100,8 @@ void main() {
   late AllocatedAccountsDbDataSource allocatedAccountsDbDataSource;
 
   setUpAll(() async {
-    mockDio = MockDio();
+    mockAccountDetailsApi = MockAccountDetailsApi();
     TestWidgetsFlutterBinding.ensureInitialized();
-    mockBuildContext = MockBuildContext();
     WidgetsFlutterBinding.ensureInitialized();
     mockPTPMOMMasterDataDBSource = MockPTPMOMMasterDataDBSource();
   });
@@ -117,6 +112,7 @@ void main() {
       description: "PTP scheduled for SEP 24 Jun 2023, Wednesday");
 
   testWidgets("Record PTP - Loading Initial Data", (WidgetTester tester) async {
+    mockAccountDetailsApi = MockAccountDetailsApi();
     final MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi =
         MockAllocatedAccountSuccessApi();
     final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
@@ -146,7 +142,7 @@ void main() {
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
         accountListingDbDataSource: allocatedAccountsDbDataSource,
         networkInfo: MockNetworkConnectivityInfo(),
-        accountDetailsApi: MockAccountDetailsApi(mockDio));
+        accountDetailsApi: mockAccountDetailsApi);
 
     var unDepositedPaymentsRepositoryImpl = UnDepositedPaymentsRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
@@ -184,6 +180,7 @@ void main() {
 
   testWidgets("Record PTP - Click Back Button and Ok button click",
       (WidgetTester tester) async {
+    mockAccountDetailsApi = MockAccountDetailsApi();
     final MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi =
         MockAllocatedAccountSuccessApi();
     final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
@@ -213,7 +210,7 @@ void main() {
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
         accountListingDbDataSource: allocatedAccountsDbDataSource,
         networkInfo: MockNetworkConnectivityInfo(),
-        accountDetailsApi: MockAccountDetailsApi(mockDio));
+        accountDetailsApi: mockAccountDetailsApi);
 
     var unDepositedPaymentsRepositoryImpl = UnDepositedPaymentsRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
@@ -275,6 +272,7 @@ void main() {
 
   testWidgets("Record PTP - Click Back Button and Close button click",
       (WidgetTester tester) async {
+    mockAccountDetailsApi = MockAccountDetailsApi();
     final MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi =
         MockAllocatedAccountSuccessApi();
     final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
@@ -304,7 +302,7 @@ void main() {
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
         accountListingDbDataSource: allocatedAccountsDbDataSource,
         networkInfo: MockNetworkConnectivityInfo(),
-        accountDetailsApi: MockAccountDetailsApi(mockDio));
+        accountDetailsApi: mockAccountDetailsApi);
 
     var unDepositedPaymentsRepositoryImpl = UnDepositedPaymentsRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
@@ -364,9 +362,8 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  testWidgets(
-      "Record PTP - Mode of contact is CALL and disposition is Promise To Pay",
-      (WidgetTester tester) async {
+  testWidgets("Record PTP - Global User", (WidgetTester tester) async {
+    mockAccountDetailsApi = MockAccountDetailsApi();
     final MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi =
         MockAllocatedAccountSuccessApi();
     final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
@@ -396,7 +393,77 @@ void main() {
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
         accountListingDbDataSource: allocatedAccountsDbDataSource,
         networkInfo: MockNetworkConnectivityInfo(),
-        accountDetailsApi: MockAccountDetailsApi(mockDio));
+        accountDetailsApi: mockAccountDetailsApi);
+
+    var unDepositedPaymentsRepositoryImpl = UnDepositedPaymentsRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        unDepositedPaymentsApi: MockUnDepositedPaymentsApi(),
+        dataSource: MockUnDepositedPaymentsDbDataSource());
+
+    mockStorage = MockStorage();
+    mockConfigMasterDataRepository = MockConfigMasterDataRepository();
+    mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
+
+    RecordPtpBloc recordPtpMomBloc = RecordPtpBloc(
+        recordPtpMomRepository: recordPtpRepositoryManagerImpl,
+        masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
+        accountDetailsRepository: accountDetailsRepositoryImpl,
+        allocatedAccountsRepository: accountsRepositoryImpl,
+        unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+        systemStatusManager: MockSystemStatusManagerData(),
+        storage: mockStorage,
+        configMasterDataRepository: mockConfigMasterDataRepository);
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<RecordPtpBloc>(
+        create: (_) => recordPtpMomBloc,
+        child: RecordPtpView(
+          hpaNumber: "1234567",
+          isAllocatedUser: false,
+        ),
+      ),
+    );
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+  });
+
+  testWidgets(
+      "Record PTP - Mode of contact is CALL and disposition is Promise To Pay",
+      (WidgetTester tester) async {
+    mockAccountDetailsApi = MockAccountDetailsApi();
+    final MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi =
+        MockAllocatedAccountSuccessApi();
+    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
+        MockAllocatedAccountsDbSource();
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
+    final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
+        AllocatedAccountsRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            dbSource: mockAllocatedAccountSyncDBSource,
+            accountListingDbDataSource: mockAllocatedAccountsDbSource);
+    final PTPMOMMasterDataRepositoryImpl ptpmomMasterDataRepositoryImpl =
+        PTPMOMMasterDataRepositoryImpl(
+            dataSource: mockPTPMOMMasterDataDBSource,
+            ptpMomMasterDataApi: MockPTPMOMMasterDataApi(),
+            networkInfo: MockNetworkConnectivityInfo());
+    final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
+        RecordPtpRepositoryManagerImpl(
+            uploadRepository: MockCloudUploadRepository(),
+            dataSource: MockOutboundSyncEventDBSource(),
+            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+            networkInfo: MockNetworkConnectivityInfo(),
+            recordPtpMomApi: MockRecordPtpApi());
+    allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
+        dbSource: mockAllocatedAccountSyncDBSource);
+    var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
+        accountListingDbDataSource: allocatedAccountsDbDataSource,
+        networkInfo: MockNetworkConnectivityInfo(),
+        accountDetailsApi: mockAccountDetailsApi);
 
     var unDepositedPaymentsRepositoryImpl = UnDepositedPaymentsRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
@@ -492,6 +559,7 @@ void main() {
   testWidgets(
       "Record PTP - Mode of contact is CALL and disposition is Walk in branch",
       (WidgetTester tester) async {
+    mockAccountDetailsApi = MockAccountDetailsApi();
     final MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi =
         MockAllocatedAccountSuccessApi();
     final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
@@ -521,7 +589,7 @@ void main() {
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
         accountListingDbDataSource: allocatedAccountsDbDataSource,
         networkInfo: MockNetworkConnectivityInfo(),
-        accountDetailsApi: MockAccountDetailsApi(mockDio));
+        accountDetailsApi: mockAccountDetailsApi);
 
     var unDepositedPaymentsRepositoryImpl = UnDepositedPaymentsRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
@@ -611,6 +679,7 @@ void main() {
   testWidgets(
       "Record PTP - Mode of contact is CALL and disposition is Payment done by customer",
       (WidgetTester tester) async {
+    mockAccountDetailsApi = MockAccountDetailsApi();
     final MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi =
         MockAllocatedAccountSuccessApi();
     final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
@@ -640,7 +709,7 @@ void main() {
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
         accountListingDbDataSource: allocatedAccountsDbDataSource,
         networkInfo: MockNetworkConnectivityInfo(),
-        accountDetailsApi: MockAccountDetailsApi(mockDio));
+        accountDetailsApi: mockAccountDetailsApi);
 
     var unDepositedPaymentsRepositoryImpl = UnDepositedPaymentsRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),

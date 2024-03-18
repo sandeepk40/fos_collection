@@ -39,6 +39,10 @@ class _AllocatedAccountApi implements AllocatedAccountApi {
     bool? isAgeing2FF,
     bool? isAgeing3FF,
     bool? isAgeing412FF,
+    bool? isSettlementRequest,
+    bool? isVisitRequests,
+    bool? isRepoSuggested,
+    bool? isLegalSuggested,
     bool? isLastCurrentMonthUnpaid,
     String? repoStock,
   }) async {
@@ -63,6 +67,10 @@ class _AllocatedAccountApi implements AllocatedAccountApi {
       r'isAgeing2FF': isAgeing2FF,
       r'isAgeing3FF': isAgeing3FF,
       r'isAgeing412FF': isAgeing412FF,
+      r'isSettlementRequest': isSettlementRequest,
+      r'isVisitRequests': isVisitRequests,
+      r'isRepoSuggested': isRepoSuggested,
+      r'isLegalSuggested': isLegalSuggested,
       r'isLastCurrentMonthUnpaid': isLastCurrentMonthUnpaid,
       r'status': repoStock,
     };

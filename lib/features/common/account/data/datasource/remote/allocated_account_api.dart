@@ -29,6 +29,10 @@ abstract class AllocatedAccountApi {
       @Query(kIsAgeing2FF) bool? isAgeing2FF,
       @Query(kIsAgeing3FF) bool? isAgeing3FF,
       @Query(kIsAgeing412FF) bool? isAgeing412FF,
+      @Query(kSettlementRequest) bool? isSettlementRequest,
+      @Query(kVisitRequests) bool? isVisitRequests,
+      @Query(kRepoSuggested) bool? isRepoSuggested,
+      @Query(kLegalSuggested) bool? isLegalSuggested,
       @Query(kIsLastCurrentMonthUnpaid) bool? isLastCurrentMonthUnpaid,
       @Query("status") String? repoStock,
       });

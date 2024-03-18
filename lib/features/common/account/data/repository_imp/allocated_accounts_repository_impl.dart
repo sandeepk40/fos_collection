@@ -98,6 +98,14 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
           accountListingReqModel?.additionalFilterAttributes?[kIsAgeing3FF];
       var isAgeing412FFValue =
           accountListingReqModel?.additionalFilterAttributes?[kIsAgeing412FF];
+      var isSettlementRequest =
+          accountListingReqModel?.additionalFilterAttributes?[kSettlementRequest];
+      var isVisitRequest =
+          accountListingReqModel?.additionalFilterAttributes?[kVisitRequests];
+      var isRepoSuggested =
+          accountListingReqModel?.additionalFilterAttributes?[kRepoSuggested];
+      var isLegalSuggested =
+          accountListingReqModel?.additionalFilterAttributes?[kLegalSuggested];
       var isLastCurrentMonthUnpaidValue = accountListingReqModel
           ?.additionalFilterAttributes?[kIsLastCurrentMonthUnpaid];
       String? sortOrder = AllocatedAccountsConstants.sortOrderMap[valueSortBy];
@@ -122,6 +130,10 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
               isAgeing412FF: isAgeing412FFValue,
               isLastCurrentMonthUnpaid: isLastCurrentMonthUnpaidValue,
               repoStock: accountListingReqModel?.repoStock,
+              isLegalSuggested: isLegalSuggested,
+              isRepoSuggested: isRepoSuggested,
+              isSettlementRequest: isSettlementRequest,
+              isVisitRequests: isVisitRequest,
               sortOrder: sortOrder);
 
       switch (checkResponseStatus(response.status)) {

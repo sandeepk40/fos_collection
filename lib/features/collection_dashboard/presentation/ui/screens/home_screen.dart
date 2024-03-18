@@ -264,6 +264,10 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                 case MyTaskType.ageing4to12FF:
                                 case MyTaskType.unpaidCCcases:
                                 case MyTaskType.repoStockCount:
+                                case MyTaskType.settlementRequest:
+                                case MyTaskType.visitRequests:
+                                case MyTaskType.repoSuggested:
+                                case MyTaskType.legalSuggested:
                                   navigateToAllocatedAccounts(type);
                                   break;
                                 case MyTaskType.fiAssigned:
@@ -384,6 +388,22 @@ class _HomeScreenViewState extends State<HomeScreenView> {
       case MyTaskType.ageing4to12FF:
         filterType =
             FilterType(filterEnum: FilterEnum.ageing412FF, isFilter: false);
+        break;
+      case MyTaskType.settlementRequest:
+        filterType =
+            FilterType(filterEnum: FilterEnum.settlementRequest, isFilter: false);
+        break;
+      case MyTaskType.visitRequests:
+        filterType =
+            FilterType(filterEnum: FilterEnum.visitRequests, isFilter: false);
+        break;
+      case MyTaskType.repoSuggested:
+        filterType =
+            FilterType(filterEnum: FilterEnum.repoSuggested, isFilter: false);
+        break;
+      case MyTaskType.legalSuggested:
+        filterType =
+            FilterType(filterEnum: FilterEnum.legalSuggested, isFilter: false);
         break;
       case MyTaskType.unpaidCCcases:
         filterType =

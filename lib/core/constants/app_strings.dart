@@ -520,3 +520,8 @@ const String kDocumentNotAvailableMsg = "Documents are not available";
 const String kColumnFirstName = "firstName";
 const String kColumnMiddleName = "middleName";
 const String kColumnLastName = "lastName";
+
+const String kSettlementRequest = "isSettlementRequest";
+const String kVisitRequests = "isVisitRequest";
+const String kRepoSuggested = "isRepoSuggested";
+const String kLegalSuggested = "isLegalSuggested";

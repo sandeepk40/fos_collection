@@ -39,7 +39,7 @@ void main() {
     // Arrange
     AllocatedAccountOfflineResp allocatedAccountOfflineResp =
         AllocatedAccountOfflineResp.fromJson(
-            allocatedAccountOfflineRespSuccess);
+            allocatedAccountOfflineRespMapSuccess);
 
     var response = AllocatedAccountOfflineResp(
         status: "success",
@@ -99,7 +99,7 @@ void main() {
   test("fetchAllocatedAccountsForOffline, failure => Not Sure", () async {
     // Arrange
     AllocatedAccountOfflineResp response = AllocatedAccountOfflineResp.fromJson(
-        allocatedAccountOfflineRespFailure);
+        allocatedAccountOfflineRespMapFailure);
     when(() => mockApi.fetchAllocatedAccountsForOffline(
         lastSyncDate: null,
         pageNumber: 0,

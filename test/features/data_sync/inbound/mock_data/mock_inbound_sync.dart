@@ -1,5 +1,7 @@
 import "dart:convert";
 
+import "package:fos_collection/features/payment/data/model/receipt_number_res_model.dart";
+
 const String allocatedAccountOfflineRespSuccessJsonString = """
 {
    "status":"success",
@@ -279,7 +281,7 @@ const String allocatedAccountOfflineRespSuccessJsonString = """
 }
     """;
 
-final allocatedAccountOfflineRespSuccess =
+final allocatedAccountOfflineRespMapSuccess =
     json.decode(allocatedAccountOfflineRespSuccessJsonString);
 
 String allocatedAccountOfflineRespFailureJsonString = """
@@ -292,5 +294,183 @@ String allocatedAccountOfflineRespFailureJsonString = """
     }
    """;
 
-final allocatedAccountOfflineRespFailure =
+final allocatedAccountOfflineRespMapFailure =
     json.decode(allocatedAccountOfflineRespFailureJsonString);
+
+String receiptNumberResJsonStringSuccess = '''
+{
+   "status":"success",
+   "data":{
+      "receiptNumbers":{
+         "AUTOFIN":[
+            "70002750401",
+            "70002750451",
+            "70002750501",
+            "70002750551",
+            "70002750601",
+            "70002750651",
+            "70002750701",
+            "70002750751",
+            "70002750801",
+            "70002750851",
+            "70002750901",
+            "70002750951",
+            "70002751001",
+            "70002751051",
+            "70002751101",
+            "70002751151",
+            "70002751201",
+            "70002751251",
+            "70002751301",
+            "70002751351",
+            "70002751401",
+            "70002751451",
+            "70002751501",
+            "70002751551",
+            "70002751601"
+         ],
+         "FINNONE":[
+            "5550002752901",
+            "5550002752951",
+            "5550002753001",
+            "5550002753051",
+            "5550002753101",
+            "5550002753151",
+            "5550002753201",
+            "5550002753251",
+            "5550002753301",
+            "5550002753351",
+            "5550002753401",
+            "5550002753451",
+            "5550002753501",
+            "5550002753551",
+            "5550002753601",
+            "5550002753651",
+            "5550002753701",
+            "5550002753751",
+            "5550002753801",
+            "5550002753851",
+            "5550002753901",
+            "5550002753951",
+            "5550002754001",
+            "5550002754051",
+            "5550002754101"
+         ]
+      }
+   },
+   "errorCode":"",
+   "errorResponse":null
+}
+''';
+
+final receiptNumberResMapSuccess =
+    json.decode(receiptNumberResJsonStringSuccess);
+
+final receiptNumberResModelSuccess =
+    ReceiptNumberResponseModel.fromJson(receiptNumberResMapSuccess);
+
+String receiptNumberResOnlyAutoFinJsonStringSuccess = '''
+{
+   "status":"success",
+   "data":{
+      "receiptNumbers":{
+         "AUTOFIN":[
+            "70002750401",
+            "70002750451",
+            "70002750501",
+            "70002750551",
+            "70002750601",
+            "70002750651",
+            "70002750701",
+            "70002750751",
+            "70002750801",
+            "70002750851",
+            "70002750901",
+            "70002750951",
+            "70002751001",
+            "70002751051",
+            "70002751101",
+            "70002751151",
+            "70002751201",
+            "70002751251",
+            "70002751301",
+            "70002751351",
+            "70002751401",
+            "70002751451",
+            "70002751501",
+            "70002751551",
+            "70002751601"
+         ],
+         "FINNONE":[
+         ]
+      }
+   },
+   "errorCode":"",
+   "errorResponse":null
+}
+''';
+
+final receiptNumberResOnlyAutoFinMapSuccess =
+    json.decode(receiptNumberResOnlyAutoFinJsonStringSuccess);
+
+final receiptNumberResOnlyAutoFinModelSuccess =
+    ReceiptNumberResponseModel.fromJson(receiptNumberResOnlyAutoFinMapSuccess);
+
+String receiptNumberResOnlyFinOneJsonStringSuccess = '''
+{
+   "status":"success",
+   "data":{
+      "receiptNumbers":{
+         "AUTOFIN":[
+         ],
+         "FINNONE":[
+            "5550002752901",
+            "5550002752951",
+            "5550002753001",
+            "5550002753051",
+            "5550002753101",
+            "5550002753151",
+            "5550002753201",
+            "5550002753251",
+            "5550002753301",
+            "5550002753351",
+            "5550002753401",
+            "5550002753451",
+            "5550002753501",
+            "5550002753551",
+            "5550002753601",
+            "5550002753651",
+            "5550002753701",
+            "5550002753751",
+            "5550002753801",
+            "5550002753851",
+            "5550002753901",
+            "5550002753951",
+            "5550002754001",
+            "5550002754051",
+            "5550002754101"
+         ]
+      }
+   },
+   "errorCode":"",
+   "errorResponse":null
+}
+''';
+
+final receiptNumberResOnlyFinOneMapSuccess =
+    json.decode(receiptNumberResOnlyFinOneJsonStringSuccess);
+
+final receiptNumberResOnlyFinOneModelSuccess =
+    ReceiptNumberResponseModel.fromJson(receiptNumberResOnlyFinOneMapSuccess);
+
+String respFailureJsonString = """
+    {
+  "status": "failure",
+  "errorResponse": {
+     "code": "0",
+     "messages": ["Technical error occurred"] 
+   }
+    }
+   """;
+
+final respMapFailure = json.decode(respFailureJsonString);

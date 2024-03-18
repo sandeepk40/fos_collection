@@ -115,6 +115,26 @@ void main() {
       expect(result.status, Status.Success);
     });
 
+    test("RecordPtpMom Idempotent Failure Response ", () async {
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockCloudUploadRepository.uploadMediaToS3(recordPtpEntity))
+          .thenAnswer((_) => Future.value(Result.success(null)));
+      when(() => mockRecordPtpMomApi.createRecordPtpUniqueIdempotentId(
+              requestType: "disposition"))
+          .thenAnswer((_) => Future.value(idempotentIdFailureResponse));
+
+      when(() => mockRecordPtpMomApi.recordPtp(
+              idempotencyId:
+                  idempotentIdSuccessResponse.data.data?.idempotenetId ?? 0,
+              requestValues: recordPtpEntity.toJson()))
+          .thenAnswer((_) => Future.value(recordPtpSuccessResponse));
+
+      Result<RecordPtpResponseModel> result = await recordPtpMomRepositoryImpl
+          .recordPtpMom(recordPtpEntity: recordPtpEntity);
+      expect(result.status, Status.Failure);
+    });
+
     test("RecordPtpMom Failure Response", () async {
       when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
@@ -224,11 +244,28 @@ void main() {
     expect(result.status, Status.Success);
   });
 
-  test("RecordPtpMom customerTraceable Success failure ", () async {
+  test("RecordPtpMom customerTraceable failure response ", () async {
     CustomerTraceableResponseModel responseModel =
         CustomerTraceableResponseModel(status: "failure", data: "");
     when(() => mockNetworkConnectivityInfo.isConnected())
         .thenAnswer((_) => Future.value(true));
+
+    when(() => mockRecordPtpMomApi.getCustomerTraceableDetails(
+        hpaNumber: "1234567",
+        dispositionType: "",
+        contactMode: "Call")).thenAnswer((_) => Future.value(responseModel));
+
+    Result<CustomerTraceableEntity> result =
+        await recordPtpMomRepositoryImpl.getCustomerTraceableDetails(
+            hpaNumber: "1234567", dispositionType: "", contactMode: "Call");
+    expect(result.status, Status.Failure);
+  });
+
+  test("RecordPtpMom customerTraceable Network failure response ", () async {
+    CustomerTraceableResponseModel responseModel =
+        CustomerTraceableResponseModel(status: "failure", data: "");
+    when(() => mockNetworkConnectivityInfo.isConnected())
+        .thenAnswer((_) => Future.value(false));
 
     when(() => mockRecordPtpMomApi.getCustomerTraceableDetails(
         hpaNumber: "1234567",
@@ -271,6 +308,21 @@ void main() {
     expect(result.status, Status.Failure);
   });
 
+  test("RecordPtpMom SupervisorDetail Network failure response ", () async {
+    SuperVisorVisitResponseModel responseModel =
+        SuperVisorVisitResponseModel(status: "failure", data: "");
+    when(() => mockNetworkConnectivityInfo.isConnected())
+        .thenAnswer((_) => Future.value(false));
+
+    when(() =>
+            mockRecordPtpMomApi.getSuperVisorVisitDetails(hpaNumber: "1234567"))
+        .thenAnswer((_) => Future.value(responseModel));
+
+    Result<SuperVisorVisitEntity> result = await recordPtpMomRepositoryImpl
+        .getSuperVisorVisitDetails(hpaNumber: "1234567");
+    expect(result.status, Status.Failure);
+  });
+
   test("RecordPtpMom TotalConsumedLimit Success Response ", () async {
     ConsumedLimitResponseModel responseModel = ConsumedLimitResponseModel(
         status: "success",
@@ -289,12 +341,30 @@ void main() {
     expect(result.status, Status.Success);
   });
 
-  test("RecordPtpMom SupervisorDetail Success failure ", () async {
+  test("RecordPtpMom SupervisorDetail failure response ", () async {
     ConsumedLimitResponseModel responseModel = ConsumedLimitResponseModel(
         status: "failure",
         data: ConsumedLimitResponseData(totalConsumedLimit: ""));
     when(() => mockNetworkConnectivityInfo.isConnected())
         .thenAnswer((_) => Future.value(true));
+
+    when(() => mockRecordPtpMomApi.getConsumedLimit(
+        clusterId: "12345678",
+        receiptDate: "12-mar-2024",
+        amount: "")).thenAnswer((_) => Future.value(responseModel));
+
+    Result<ConsumedLimitEntity> result =
+        await recordPtpMomRepositoryImpl.getConsumedLimit(
+            clusterId: "12345678", receiptDate: "12-mar-2024", amount: "");
+    expect(result.status, Status.Failure);
+  });
+
+  test("RecordPtpMom SupervisorDetail Network failure response ", () async {
+    ConsumedLimitResponseModel responseModel = ConsumedLimitResponseModel(
+        status: "failure",
+        data: ConsumedLimitResponseData(totalConsumedLimit: ""));
+    when(() => mockNetworkConnectivityInfo.isConnected())
+        .thenAnswer((_) => Future.value(false));
 
     when(() => mockRecordPtpMomApi.getConsumedLimit(
         clusterId: "12345678",

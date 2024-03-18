@@ -27,7 +27,7 @@ import "../../domain/entities/verify_account_status_response_entity.dart";
 import "../../nach_constants.dart";
 import "../../nach_widget_keys.dart";
 import "../bloc/select_bank_account_bloc.dart";
-import "ach_manadate_screen.dart";
+import "ach_mandate_screen.dart";
 import "components/add_contact_bottom_sheet.dart";
 import "components/bank_account_widget.dart";
 import "components/penny_drop_dialog_widget.dart";
@@ -515,7 +515,7 @@ class SelectBankAccountView extends StatelessWidget {
                   NACHConstants.kTryAgainCount
               ? ""
               : (errorMessage?.isNotEmpty ?? false)
-                  ? context.allocatedAccountLocalization.tryAgain ?? ""
+                  ? context.allocatedAccountLocalization.tryAgain
                   : (nameMatchResponseEntity?.statusAsPerSource
                                       ?.toLowerCase() ??
                                   "") ==

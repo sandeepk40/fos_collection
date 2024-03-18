@@ -1,7 +1,9 @@
+import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
+import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../core/components/no_data_found_widget.dart";
@@ -45,17 +47,17 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
         centerTitle: false,
         automaticallyImplyLeading: false,
         trailingIcons: <Widget>[
-          kebabMenuButton(key: GlobalKey(),
+          kebabMenuButton(
+              key: GlobalKey(),
               popList: [context.collectionCommonLocalization.raiseATicketText],
               onItemSelected: (onItemSelected) {
                 switch (onItemSelected) {
                   case 0:
                     {
-                      collectionGlobalNavigatorKey.currentState?.push(
-                          MaterialPageRoute(
-                              builder: (context) {
-                                return RaiseATicketScreen();
-                              }));
+                      collectionGlobalNavigatorKey.currentState
+                          ?.push(MaterialPageRoute(builder: (context) {
+                        return RaiseATicketScreen();
+                      }));
                     }
                 }
               }),
@@ -71,7 +73,8 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
             onClickSearchIcon: (value) {
               context.read<HpaSearchBloc>().add(HpaNumberSearchEvent(
                   allocatedAccountsReqEntity:
-                      AllocatedAccountsReqEntity(searchText: value), navigationFrom: widget.navigationFrom));
+                      AllocatedAccountsReqEntity(searchText: value),
+                  navigationFrom: widget.navigationFrom));
             },
           ),
           BlocConsumer<HpaSearchBloc, HpaSearchDataState>(
@@ -111,8 +114,15 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
               } else {
                 if (state.hpaSearchStatus == HpaSearchStatus.loading) {
                   return Expanded(
-                      key: ValueKey("k_CircularLoader"),
-                      child: Center(child: CircularProgressIndicator()));
+                    key: ValueKey("k_CircularLoader"),
+                    child: Center(
+                      child: ImageViewWidget(
+                        asset: AppAsset.circular_loader,
+                        height: Constants.kSize60,
+                        width: Constants.kSize60,
+                      ),
+                    ),
+                  );
                 } else {
                   return SizedBox();
                 }

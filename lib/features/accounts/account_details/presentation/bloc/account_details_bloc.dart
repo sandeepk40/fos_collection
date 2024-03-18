@@ -244,6 +244,7 @@ class AccountDetailsBloc
             branch: result.data.branch,
             currentNACHMandateStatus: result.data.currentNACHMandateStatus,
             payments: result.data.payments,
+            userId: userInfoEntity?.empCode,
           ))));
     } else if (result is Fail) {
       emit(state.copyWith(

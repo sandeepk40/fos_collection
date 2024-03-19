@@ -67,7 +67,8 @@ class UserInfoEntity with EquatableMixin {
         mobileNo,
         userRole,
         userType,
-        userAccessType
+        userAccessType,
+        reporteesList
       ];
 }
 

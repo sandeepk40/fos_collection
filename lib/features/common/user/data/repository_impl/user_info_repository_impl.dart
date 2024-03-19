@@ -68,9 +68,9 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
     }
   }
 
-  List<ReporteeListDB> modelMapToDB(List<Reportee> reporteesList) {
+  List<ReporteeModel> modelMapToDB(List<Reportee> reporteesList) {
     return reporteesList
-        .map((e) => ReporteeListDB(ObjectId(),
+        .map((e) => ReporteeModel(ObjectId(),
             sapCode: e.sapCode, userName: e.userName))
         .toList();
   }
@@ -123,7 +123,7 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
     return userType;
   }
 
-  List<Reportee> dbMapToModel(List<ReporteeListDB> dbModels) {
+  List<Reportee> dbMapToModel(List<ReporteeModel> dbModels) {
     return dbModels
         .map((e) => Reportee(sapCode: e.sapCode, userName: e.userName))
         .toList();

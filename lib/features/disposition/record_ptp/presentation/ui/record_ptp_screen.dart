@@ -12,6 +12,7 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_collection/features/disposition/disposition_widget_keys.dart";
 import "package:fos_collection/features/disposition/record_ptp/utils/disposition_utils.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 import "../../../../../core/components/search_widget_component.dart";
@@ -100,7 +101,7 @@ class _RecordPtpViewState extends State<RecordPtpView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      key: const ValueKey("k_record_ptp_mom_scaffold"),
+      key: RecordPTPWidgetKeys.scaffold,
       resizeToAvoidBottomInset: true,
       appBar: AppBarFullScreenWidget(
         titleWidget: Text(
@@ -110,7 +111,7 @@ class _RecordPtpViewState extends State<RecordPtpView> {
         centerTitle: false,
         automaticallyImplyLeading: false,
         leadingIcon: IconButton(
-          key: ValueKey("k_back_button"),
+          key: RecordPTPWidgetKeys.backButton,
           icon: Icon(
             FOSIcons.back_icon,
             size: Constants.kSize16,
@@ -326,7 +327,8 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                                     padding: const EdgeInsets.only(
                                         top: Constants.kPadding20),
                                     child: ModeOfContactWidget(
-                                      key: ValueKey("k_ModeOfContactWidget"),
+                                      key: RecordPTPWidgetKeys
+                                          .modeOfContactWidgetKey,
                                       isEnabled: state.recordPtpEntity
                                           ?.isModeOfContactEnable,
                                       title: context
@@ -427,7 +429,9 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                                                 ],
                                                 child: ViewSOAScreen(
                                                     contractNo: hpaNo,
-                                                    empCode: contactNo),
+                                                    empCode: state
+                                                        .recordPtpEntity
+                                                        ?.userId),
                                               );
                                             },
                                           ),
@@ -496,7 +500,7 @@ class _RecordPtpViewState extends State<RecordPtpView> {
       context: context,
       builder: (BuildContext context) {
         return CustomDialogBoxWidget(
-          key: ValueKey("k_DialogBoxWidget_OnSubmit"),
+          key: RecordPTPWidgetKeys.popUpWidgetKey,
           image: alert.image,
           title: alert.title,
           subTitle: RichText(
@@ -507,7 +511,8 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                     fontSize: Constants.kSize14,
                     color: context.getColor(AppColor.primary_black))),
           ),
-          primaryButtonTitle: getTranslated(context, "ok_text"),
+          primaryButtonTitle:
+              context.dispositionAndDepositionLocalization.okText,
           onPrimaryButtonClick: () {
             Navigator.of(context).pop();
             if (alert.isPopToPrevious) {
@@ -543,7 +548,8 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                     fontSize: Constants.kSize14,
                     color: context.getColor(AppColor.primary_black))),
           ),
-          primaryButtonTitle: getTranslated(context, "ok_text"),
+          primaryButtonTitle:
+              context.dispositionAndDepositionLocalization.okText,
           onPrimaryButtonClick: () {
             Navigator.of(context).pop();
             collectionGlobalNavigatorKey.currentState?.pop();

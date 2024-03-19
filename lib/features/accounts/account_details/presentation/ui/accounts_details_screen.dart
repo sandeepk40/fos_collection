@@ -8,15 +8,16 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
+import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_blue_plus/flutter_blue_plus.dart";
-import "package:fos_mobile_plugin/flutter_bluetooth_vt97_printer_plugin.dart";
 import "package:localization/localization.dart";
 import "package:path_provider/path_provider.dart";
 import "package:url_launcher/url_launcher.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/components/contact_list_bottom_sheet.dart";
+import "../../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
@@ -101,7 +102,6 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   bool showBackToTopButton = false;
   late ScrollController _scrollController;
   TimerService? timerService;
-  late FlutterBluetoothVt97PrinterPlugin _flutterBluetoothVt97PrinterPlugin;
   List<BluetoothDevice> deviceList = [];
   String printerName = "";
 
@@ -240,6 +240,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
           ? Container(
               margin: EdgeInsets.only(right: Constants.kSize8),
               child: FloatingActionButton(
+                key: AccountDetailWidgetKeys.floatingButtonKey,
                 onPressed: scrollToTop,
                 backgroundColor: context.getColor(AppColor.primary_white),
                 foregroundColor: context.getColor(AppColor.secondary_blue),
@@ -368,6 +369,12 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                         bottomSheetScaffoldKey.currentState?.context
                             .showSnackBarView(state.errorMessage ?? "");
                       } else if (state.status ==
+                          AccountDetailStatus.showBottomSheet) {
+                        performActionOnClick(
+                            state.actionType, context, widget.hpaNumber,
+                            listContactNumberEntity:
+                                state.contactNumberListEntity);
+                      } else if (state.status ==
                           AccountDetailStatus.legalHistorySuccess) {
                         Navigator.pop(context);
                         collectionGlobalNavigatorKey.currentState
@@ -479,8 +486,12 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                           child: Container(
                             height: double.infinity,
                             padding: const EdgeInsets.all(Constants.kSize24),
-                            child: const Center(
-                              child: CircularProgressIndicator(),
+                            child: Center(
+                              child: ImageViewWidget(
+                                asset: AppAsset.circular_loader,
+                                height: Constants.kSize60,
+                                width: Constants.kSize60,
+                              ),
                             ),
                           ),
                         );

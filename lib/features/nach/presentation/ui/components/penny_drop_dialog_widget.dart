@@ -52,7 +52,7 @@ class PennyDropDialogWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     declarationCheckBoxNotifier = ValueNotifier<bool>(
-        declarationText == null && (declarationText?.isEmpty ?? false)
+        declarationText == null || (declarationText?.isEmpty ?? false)
             ? true
             : false);
     return ValueListenableBuilder<bool>(
@@ -207,7 +207,7 @@ class PennyDropDialogWidget extends StatelessWidget {
                                 padding: const EdgeInsets.only(
                                   left: Constants.kPadding20,
                                   right: Constants.kPadding20,
-                                  top: Constants.kPadding20,
+                                  top: Constants.kPadding12,
                                 ),
                                 child: Container(
                                   child: Text(additionalText ?? "",
@@ -305,18 +305,17 @@ class PennyDropDialogWidget extends StatelessWidget {
                             ],
                           )
                         else if (secondaryButtonTitle != null &&
-                            (secondaryButtonTitle?.isNotEmpty ?? false) &&
-                            primaryButtonTitle == null)
+                            (secondaryButtonTitle?.isNotEmpty ?? false))
                           Container(
                             constraints:
-                                BoxConstraints(maxWidth: secondaryButtonWidth),
+                                BoxConstraints(maxWidth: Constants.kSize135,),
                             child: Padding(
                               padding: const EdgeInsets.only(
                                   top: Constants.kPadding20,
                                   bottom: Constants.kPadding28),
                               child: FilledButtonWidget(
                                 title: secondaryButtonTitle ?? "",
-                                width: secondaryButtonWidth,
+                                width: Constants.kSize135,
                                 onButtonPress: onSecondaryButtonClick,
                               ),
                             ),

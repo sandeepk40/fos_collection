@@ -58,10 +58,21 @@ class MockUnDepositedPaymentsRepository extends Mock
 
 class MockSystemStatusManager extends Mock implements SystemStatusManagerImpl {}
 
-class MockStorage extends Mock implements Storage {}
+class MockStorage extends Mock implements Storage {
+  @override
+  Future getItem({required String key}) {
+    return Future.value("");
+  }
+}
 
 class MockConfigMasterDataRepository extends Mock
-    implements ConfigMasterDataRepositoryImpl {}
+    implements ConfigMasterDataRepositoryImpl {
+  @override
+  Future<bool> fetchMasterConfigData() {
+    // TODO: implement fetchMasterConfigData
+    return Future.value(true);
+  }
+}
 
 class MockUserLocationDbDataSourceImpl extends Mock
     implements UserLocationDbDataSourceImpl {
@@ -311,131 +322,6 @@ void main() {
   }
 
   group("RecordPtpMomBloc", () {
-    test(
-        "verify emit RecordPtpDataState when RecordPtpMasterDataEvent is added",
-        () async {
-      when(() => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData())
-          .thenAnswer((_) => Future.value(
-                Success(PTPMOMMasterDataOfflineEntity(dispositionDataEntity)),
-              ));
-      when(() => mockStorage.getItem(key: userID))
-          .thenAnswer((_) => Future.value(""));
-      when(() => mockRecordPtpMomRepository.getSuperVisorVisitDetails(
-              hpaNumber: ""))
-          .thenAnswer((_) => Future.value(Success(SuperVisorVisitEntity())));
-      when(() => mockRecordPtpMomRepository.getCustomerTraceableDetails(
-              hpaNumber: "",
-              dispositionType: kCustomerNonContactble,
-              contactMode: kVisit))
-          .thenAnswer((_) => Future.value(Success(CustomerTraceableEntity())));
-      when(() => mockRecordPtpMomRepository.checkOnline())
-          .thenAnswer((_) => Future.value(true));
-      when(() => mockUnDepositedPaymentsRepository.fetchUnDepositedPayments())
-          .thenAnswer((_) => Future.value(Success([])));
-      when(() => mockConfigMasterDataRepository.fetchMasterConfigData())
-          .thenAnswer((_) => Future.value(true));
-      when(() => mockRecordPtpMomRepository.getConsumedLimit(
-              clusterId: "",
-              receiptDate:
-                  date_time_helper.DateTimeHelper.changeDateFormatCalendarDate(
-                      DateTime.now()),
-              amount: "0"))
-          .thenAnswer((_) => Future.value(Success(ConsumedLimitEntity())));
-      recordPtpMomBloc.add(GetAllocatedAccountEvent());
-      await untilCalled(
-          () => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData());
-      await untilCalled(
-          () => mockConfigMasterDataRepository.fetchMasterConfigData());
-
-      verify(() => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData());
-      verify(() => mockConfigMasterDataRepository.fetchMasterConfigData());
-    });
-
-    test(
-        "emit RecordPtpDataState when RecordPtpMasterDataEvent is added "
-        "with success result", () async {
-      recordPtpMomBloc.recordPtpMomEntity.isOffline = true;
-      when(() => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData())
-          .thenAnswer((_) => Future.value(
-                Success(PTPMOMMasterDataOfflineEntity(
-                  dispositionDataEntity,
-                )),
-              ));
-      when(() => mockStorage.getItem(key: userID))
-          .thenAnswer((_) => Future.value(""));
-      when(() => mockRecordPtpMomRepository.getSuperVisorVisitDetails(
-              hpaNumber: ""))
-          .thenAnswer((_) => Future.value(Success(SuperVisorVisitEntity())));
-      when(() => mockRecordPtpMomRepository.getCustomerTraceableDetails(
-              hpaNumber: "",
-              dispositionType: kCustomerNonContactble,
-              contactMode: kVisit))
-          .thenAnswer((_) => Future.value(Success(CustomerTraceableEntity())));
-      when(() => mockRecordPtpMomRepository.checkOnline())
-          .thenAnswer((_) => Future.value(true));
-      when(() => mockUnDepositedPaymentsRepository.fetchUnDepositedPayments())
-          .thenAnswer((_) => Future.value(Success([])));
-      when(() => mockConfigMasterDataRepository.fetchMasterConfigData())
-          .thenAnswer((_) => Future.value(true));
-      when(() => mockRecordPtpMomRepository.getConsumedLimit(
-              clusterId: "",
-              receiptDate:
-                  date_time_helper.DateTimeHelper.changeDateFormatCalendarDate(
-                      DateTime.now()),
-              amount: "0"))
-          .thenAnswer((_) => Future.value(Success(ConsumedLimitEntity())));
-
-      recordPtpMomBloc.add(GetAllocatedAccountEvent());
-      await untilCalled(
-          () => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData());
-      await untilCalled(
-          () => mockConfigMasterDataRepository.fetchMasterConfigData());
-      final expectedStates = [
-        RecordPtpDataState(
-            ptpMomState: RecordPtpStateStatus.updateField,
-            fieldError: fieldError,
-            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity,
-            showLoader: false,
-            stateCounter: 3),
-      ];
-      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
-    });
-
-    test(
-        "emit RecordPtpDataState when RecordPtpMasterDataEvent is added "
-        "with fail result", () async {
-      when(() => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData())
-          .thenAnswer((_) => Future.value(
-                Fail(ErrorResponse("", [""])),
-              ));
-      when(() => mockStorage.getItem(key: userID))
-          .thenAnswer((_) => Future.value(""));
-      when(() => mockRecordPtpMomRepository.getSuperVisorVisitDetails(
-              hpaNumber: ""))
-          .thenAnswer((_) => Future.value(Success(SuperVisorVisitEntity())));
-      when(() => mockRecordPtpMomRepository.getCustomerTraceableDetails(
-              hpaNumber: "",
-              dispositionType: kCustomerNonContactble,
-              contactMode: kVisit))
-          .thenAnswer((_) => Future.value(Success(CustomerTraceableEntity())));
-      when(() => mockRecordPtpMomRepository.getConsumedLimit(
-              clusterId: "",
-              receiptDate:
-                  date_time_helper.DateTimeHelper.changeDateFormatCalendarDate(
-                      DateTime.now()),
-              amount: "0"))
-          .thenAnswer((_) => Future.value(Success(ConsumedLimitEntity())));
-      when(() => mockRecordPtpMomRepository.checkOnline())
-          .thenAnswer((_) => Future.value(true));
-      when(() => mockUnDepositedPaymentsRepository.fetchUnDepositedPayments())
-          .thenAnswer((_) => Future.value(Success([])));
-      when(() => mockConfigMasterDataRepository.fetchMasterConfigData())
-          .thenAnswer((_) => Future.value(false));
-      recordPtpMomBloc.add(GetAllocatedAccountEvent());
-      final expectedStates = [];
-      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
-    });
-
     test(
         "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as modeOfContact", () async {

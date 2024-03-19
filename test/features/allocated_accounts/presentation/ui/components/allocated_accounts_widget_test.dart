@@ -12,6 +12,7 @@ import "package:fos_collection/features/accounts/allocated_accounts/presentation
 import "package:fos_collection/features/common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
+import "package:fos_collection/features/common/account_search/bloc/accounts_search_bloc.dart";
 import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "package:mocktail/mocktail.dart";
 import "../../../../common/testable_widget_wrapper.dart";
@@ -38,6 +39,16 @@ void main() async {
       callStatusRepository: CallStatusRepositoryImpl(
           networkInfo: MockNetworkConnectivityInfo(),
           callStatusInfoApi: MockCallStatusCompletedApi()));
+
+  final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
+  AllocatedAccountsRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      allocatedAccountApi: MockAllocatedAccountSuccessApi(),
+      dbSource: MockAllocatedAccountSyncDBSource(),
+      accountListingDbDataSource:  MockAllocatedAccountsDbSource());
+
+  final AccountsSearchBloc accountsSearchBloc = AccountsSearchBloc(
+      accountListingRepo: accountsRepositoryImpl);
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -76,6 +87,7 @@ void main() async {
       providers: [
         BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
         BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        BlocProvider<AccountsSearchBloc>(create: (_) => accountsSearchBloc),
       ],
       child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
     ));
@@ -127,6 +139,7 @@ void main() async {
       providers: [
         BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
         BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        BlocProvider<AccountsSearchBloc>(create: (_) => accountsSearchBloc),
       ],
       child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
     ));
@@ -158,6 +171,7 @@ void main() async {
       providers: [
         BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
         BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        BlocProvider<AccountsSearchBloc>(create: (_) => accountsSearchBloc),
       ],
       child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
     ));
@@ -202,11 +216,14 @@ void main() async {
       accountListingRepo: accountsRepositoryImpl,
       filterRepositoryRepo: filterRepositoryImpl,
     );
+    final AccountsSearchBloc accountsSearchBloc = AccountsSearchBloc(
+        accountListingRepo: accountsRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
         childWidget: MultiBlocProvider(
       providers: [
         BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
         BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        BlocProvider<AccountsSearchBloc>(create: (_) => accountsSearchBloc),
       ],
       child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
     ));
@@ -271,11 +288,14 @@ void main() async {
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
         accountListingRepo: accountsRepositoryImpl,
         filterRepositoryRepo: filterRepositoryImpl);
+    final AccountsSearchBloc accountsSearchBloc = AccountsSearchBloc(
+        accountListingRepo: accountsRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
         childWidget: MultiBlocProvider(
       providers: [
         BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
         BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        BlocProvider<AccountsSearchBloc>(create: (_) => accountsSearchBloc),
       ],
       child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
     ));
@@ -324,6 +344,7 @@ void main() async {
       providers: [
         BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
         BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        BlocProvider<AccountsSearchBloc>(create: (_) => accountsSearchBloc),
       ],
       child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
     ));
@@ -360,6 +381,7 @@ void main() async {
       providers: [
         BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
         BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        BlocProvider<AccountsSearchBloc>(create: (_) => accountsSearchBloc),
       ],
       child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
     ));
@@ -397,6 +419,7 @@ void main() async {
       providers: [
         BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
         BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        BlocProvider<AccountsSearchBloc>(create: (_) => accountsSearchBloc),
       ],
       child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
     ));
@@ -470,6 +493,7 @@ void main() async {
       providers: [
         BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
         BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        BlocProvider<AccountsSearchBloc>(create: (_) => accountsSearchBloc),
       ],
       child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
     ));
@@ -548,6 +572,7 @@ void main() async {
       providers: [
         BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
         BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        BlocProvider<AccountsSearchBloc>(create: (_) => accountsSearchBloc),
       ],
       child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
     ));
@@ -594,6 +619,7 @@ void main() async {
       providers: [
         BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
         BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        BlocProvider<AccountsSearchBloc>(create: (_) => accountsSearchBloc),
       ],
       child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
     ));
@@ -672,6 +698,7 @@ void main() async {
       providers: [
         BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
         BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        BlocProvider<AccountsSearchBloc>(create: (_) => accountsSearchBloc),
       ],
       child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
     ));
@@ -723,6 +750,7 @@ void main() async {
       providers: [
         BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
         BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        BlocProvider<AccountsSearchBloc>(create: (_) => accountsSearchBloc),
       ],
       child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
     ));

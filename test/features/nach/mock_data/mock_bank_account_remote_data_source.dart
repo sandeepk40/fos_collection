@@ -205,6 +205,6 @@ VerifyBankAccountStatusResponseEntity getBankAccountStatusResponseEntity() {
       accountNumber: "1234567890123457",
       score: 0.7530555555555556,
       result: true,
-      statusAsPerSource: "Active",
+      statusAsPerSource: "valid",
       accountName: "Test");
 }

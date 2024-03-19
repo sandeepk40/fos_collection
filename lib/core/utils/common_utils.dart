@@ -403,4 +403,12 @@ class CommonUtils {
   static double getAbsoluteAmount(double amount) {
     return amount > 0 ? amount : 0;
   }
+
+  static bool containsOnlyChars(String inputString) {
+    // Regular expression pattern to match only characters (no numbers)
+    RegExp pattern = RegExp(r'^[a-zA-Z\s]+$'); // This pattern allows only letters (upper and lower case) and spaces
+
+    // Use RegExp.hasMatch() to check if the entire string matches the pattern
+    return pattern.hasMatch(inputString);
+  }
 }

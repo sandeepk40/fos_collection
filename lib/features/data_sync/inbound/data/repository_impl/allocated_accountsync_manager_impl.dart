@@ -1,5 +1,5 @@
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
-import "package:flutter/foundation.dart";
+import "package:clock/clock.dart";
 import "package:network/repository/models/result.dart";
 import "package:storage/storage_manager.dart";
 
@@ -56,7 +56,7 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
     DateTime? lastSyncDate =
         await storage.getItem(key: LocalStorageKey.lastAllocAccSyncDate);
 
-    DateTime currentDate = DateTime.now();
+    DateTime currentDate = clock.now();
     if (lastSyncDate != null &&
         DateTimeHelper.isSameDay(lastSyncDate, currentDate)) {
       await fetchHPANumbersAndUserInfo();

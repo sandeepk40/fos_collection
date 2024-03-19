@@ -58,17 +58,18 @@ class FileHandler {
     return filName;
   }
 
-// Future<bool> deleteFileFromDocumentDir({required String lastFilePath}) async {
-//   try {
-//     Directory documentsDir = await fileSystem.getDocumentsDirectory();
-//     var filePath = "${documentsDir.path}/$lastFilePath";
-//     File file = File(filePath);
-//     await fileSystem.deleteFile(file);
-//     return true;
-//   } catch (err) {
-//     return false;
-//   }
-// }
+  Future<bool> deleteFileFromDocumentDir({required String lastFilePath}) async {
+    try {
+      Directory documentsDir = await fileSystem.getDocumentsDirectory();
+      var filePath = "${documentsDir.path}/$lastFilePath";
+      File file = File(filePath);
+      await fileSystem.deleteFile(file);
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
   Future<File?> createFileBase64(String base64Data, FileType fileType) async {
     try {
       String prefixString = "base64,";
@@ -101,16 +102,4 @@ class FileHandler {
       throw Exception('Error parsing asset file!');
     }
   }
-
-// Future<bool> deleteFileFromDocumentDir({required String lastFilePath}) async {
-//   try {
-//     Directory documentsDir = await fileSystem.getDocumentsDirectory();
-//     var filePath = "${documentsDir.path}/$lastFilePath";
-//     File file = File(filePath);
-//     await fileSystem.deleteFile(file);
-//     return true;
-//   } catch (err) {
-//     return false;
-//   }
-// }
 }

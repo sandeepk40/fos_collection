@@ -3,6 +3,7 @@ import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:database/user/user_profile_db.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:network/repository/models/result.dart";
+import "package:realm/realm.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../network/network_service.dart";
@@ -35,14 +36,14 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
       switch (checkResponseStatus(response.status!)) {
         case APIStatus.success:
           UserData? userData = response.data?.userData;
+          List<Reportee> reporteesList = response.data?.reporteesList ?? [];
           UserType userType = _getUserType(userData?.verticalCode ?? "BLM");
           String userRole = userType.userStatus.name;
           String verticalCode =
               userData?.verticalCode?.toLowerCase() ?? UserType.blm.name;
-          String userAccessType =
-              response.data?.directReportsData?.isEmpty ?? true
-                  ? UserAccessType.fieldExecutive.name
-                  : UserAccessType.abmOrACM.name;
+          String userAccessType = response.data?.reporteesList?.isEmpty ?? true
+              ? UserAccessType.fieldExecutive.name
+              : UserAccessType.abmOrACM.name;
           final userProfileData =
               await _userAccountDatabaseConnector.updateUserProfileData(
                   sub: userData?.empCode ?? "",
@@ -52,7 +53,8 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
                   designationCode: userData?.designationCode ?? "",
                   branchCode: userData?.branchCode ?? "",
                   reportingTo: userData?.reportingTo ?? "",
-                  userAccessType: userAccessType);
+                  userAccessType: userAccessType,
+                  reporteesList: modelMapToDB(reporteesList));
           if (!userProfileData) {
             return Result.apiFailure(kUserDataStorageFailure);
           }
@@ -64,6 +66,13 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
     } catch (e) {
       return Result.apiFailure(e);
     }
+  }
+
+  List<ReporteeListDB> modelMapToDB(List<Reportee> reporteesList) {
+    return reporteesList
+        .map((e) => ReporteeListDB(ObjectId(),
+            sapCode: e.sapCode, userName: e.userName))
+        .toList();
   }
 
   @override
@@ -104,6 +113,7 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
       userRole: userRole,
       userType: userType,
       userAccessType: userAccessType,
+      reporteesList: dbMapToModel(userData.reporteesList)
     );
   }
 
@@ -111,5 +121,11 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
     var userType = UserType.values
         .firstWhere((element) => element.name == typeOfUser.toLowerCase());
     return userType;
+  }
+
+  List<Reportee> dbMapToModel(List<ReporteeListDB> dbModels) {
+    return dbModels
+        .map((e) => Reportee(sapCode: e.sapCode, userName: e.userName))
+        .toList();
   }
 }

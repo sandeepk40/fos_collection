@@ -1,5 +1,7 @@
 import "package:equatable/equatable.dart";
 
+import "../../data/models/user_info_response_model.dart";
+
 class UserInfoEntity with EquatableMixin {
   final String? empCode;
   final String? name;
@@ -10,24 +12,26 @@ class UserInfoEntity with EquatableMixin {
   final UserRole? userRole;
   final UserType? userType;
   final UserAccessType? userAccessType;
+  final List<Reportee>? reporteesList;
 
-  UserInfoEntity({
-    this.empCode,
-    this.name,
-    this.designationCode,
-    this.branchCode,
-    this.emailId,
-    this.mobileNo,
-    this.userRole = UserRole.businessAndCollections,
-    this.userType = UserType.blm,
-    this.userAccessType = UserAccessType.fieldExecutive,
-  });
+  UserInfoEntity(
+      {this.empCode,
+      this.name,
+      this.designationCode,
+      this.branchCode,
+      this.emailId,
+      this.mobileNo,
+      this.userRole = UserRole.businessAndCollections,
+      this.userType = UserType.blm,
+      this.userAccessType = UserAccessType.fieldExecutive,
+      this.reporteesList});
 
   UserInfoEntity copyWith(
       {String? name,
       UserRole? userRole,
       UserType? userType,
-      UserAccessType? userAccessType}) {
+      UserAccessType? userAccessType,
+      List<Reportee>? reporteesList}) {
     return UserInfoEntity(
       empCode: empCode,
       name: name ?? this.name,
@@ -38,6 +42,7 @@ class UserInfoEntity with EquatableMixin {
       userRole: userRole ?? this.userRole,
       userType: userType ?? this.userType,
       userAccessType: userAccessType ?? this.userAccessType,
+      reporteesList: reporteesList ?? this.reporteesList,
     );
   }
 

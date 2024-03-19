@@ -170,7 +170,10 @@ class BankBranchDepositionEntity with EquatableMixin {
         (isCashCollectedOffline ?? false)) {
       return [kMMFSLBranch];
     } else {
-      return [kBank, kMMFSLBranch];
+      // Changes asked by Disha
+      // KBank will be added in future
+      return [kMMFSLBranch];
+      // return [kBank, kMMFSLBranch];
     }
   }
 

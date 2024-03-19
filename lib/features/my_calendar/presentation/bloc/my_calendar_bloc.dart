@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:bloc/bloc.dart';
+import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
 import 'package:meta/meta.dart';
@@ -18,8 +19,12 @@ import "../../../common/account/data/repository_imp/allocated_accounts_repositor
 import "../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../common/account/domain/entities/allocated_account_request_entity.dart";
 import "../../../common/account/domain/repositories/allocated_accounts_repository.dart";
+import "../../../common/user/data/repository_impl/user_info_repository_impl.dart";
+import "../../../common/user/domain/entities/user_info_entity.dart";
+import "../../../common/user/domain/repository/user_info_repository.dart";
 import "../../data/datasource/week_view_calendar_api.dart";
 import "../../data/repository_impl/week_view_calendar_repository_impl.dart";
+import "../../domain/entities/repostee_details_entity.dart";
 import "../../domain/entities/week_view_calendar_entity.dart";
 import "../../domain/repositories/week_view_calendar_repository.dart";
 
@@ -31,10 +36,12 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
   late AllocatedAccountsRepository accountListingRepository;
   late WeekViewCalendarRepository _weekViewCalendarRepository;
   late NetworkConnectivityInfo connectivityInfo;
+  late UserInfoRepository userInfoRepository;
 
   MyCalendarBloc(
       {AllocatedAccountsRepository? accountListingRepo,
       WeekViewCalendarRepository? weekViewCalendarRepository,
+      UserInfoRepository? userInfoRepository,
       NetworkConnectivityInfo? connectivityInfo})
       : super(MyCalendarDataState(
             toggleCalendarFormat: CalendarFormat.week,
@@ -51,6 +58,10 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
             networkInfo: NetworkConnectivityInfo(),
             weekViewCalendarApi:
                 WeekViewCalendarApi(CollectionNetworkClient().dio));
+    this.userInfoRepository = userInfoRepository ??
+        UserInfoRepositoryImpl(
+            userAccountDatabaseConnector: UserAccountDatabaseConnectorImpl(
+                buildNumber: databaseSchemaVersion));
     on<ChangeCalendarFormat>(_changeCalendarFormat);
     on<AllocatedAccountsApiEvent>(_allocatedAccountsApi);
     on<ActivitiesCalendarApiEvent>(_activitiesCalendarApi);
@@ -61,7 +72,25 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
   FutureOr<void> _intialHeatIntensityApiEvent(IntialHeatIntensityApiEvent event,
       Emitter<MyCalendarDataState> emit) async {
     bool isConnected = await connectivityInfo.isConnected();
+    UserInfoEntity userInfoEntity = await userInfoRepository.getUserInfo();
+
+    List<ReporteeDetailsEntity> list = [
+      ReporteeDetailsEntity(name: "Kritika"),
+      ReporteeDetailsEntity(name: "Gurvinder"),
+      ReporteeDetailsEntity(name: "Kritika"),
+      ReporteeDetailsEntity(name: "Kritika"),
+      ReporteeDetailsEntity(name: "Kritika"),
+      ReporteeDetailsEntity(name: "Kritika"),
+      ReporteeDetailsEntity(name: "Kritika"),
+      ReporteeDetailsEntity(name: "Kritika"),
+      ReporteeDetailsEntity(name: "Kritika"),
+      ReporteeDetailsEntity(name: "Kritika"),
+      ReporteeDetailsEntity(name: "Kritika"),
+    ];
+
     emit(state.copyWith(
+      userInfoEntity: userInfoEntity,
+      reporteeDetailsEntity: list,
       calendarNudgeType: CalendarNudgeType.none,
       isConnected: isConnected,
       myCalendarScreenStatus: MyCalendarScreenStatus.loading,

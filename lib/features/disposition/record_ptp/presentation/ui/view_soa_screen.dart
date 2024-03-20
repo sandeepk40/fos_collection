@@ -14,8 +14,9 @@ import "../bloc/record_ptp_bloc.dart";
 class ViewSOAScreen extends StatefulWidget {
   final String? contractNo;
   final String? empCode;
+  final String? webViewUrl;
 
-  const ViewSOAScreen({super.key, this.contractNo, this.empCode});
+  const ViewSOAScreen({super.key, this.contractNo, this.empCode,this.webViewUrl});
 
   @override
   State<StatefulWidget> createState() =>
@@ -66,6 +67,7 @@ class ViewSOAScreenState extends State<ViewSOAScreen> {
             child: SOAWidget(
               contractNo: contractNo,
               empCode: empCode,
+              webViewUrl: widget.webViewUrl,
             ),
           ),
           Padding(

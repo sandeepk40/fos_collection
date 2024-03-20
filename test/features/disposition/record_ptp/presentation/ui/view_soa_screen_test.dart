@@ -3,12 +3,12 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/utils/file_handler/file_handler.dart";
 import "package:fos_collection/core/utils/file_handler/file_system.dart";
-import "package:fos_collection/features/accounts/account_details/presentation/ui/view_soa_screen.dart";
 import "package:fos_collection/features/common/soa/component/bloc/soa_bloc.dart";
 import "package:fos_collection/features/common/soa/component/widget/soa_widget.dart";
 import "package:fos_collection/features/common/soa/data/repository_impl/soa_repository_impl.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/record_ptp_repository_manager_impl.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
+import "package:fos_collection/features/disposition/record_ptp/presentation/ui/view_soa_screen.dart";
 import "package:webview_flutter/webview_flutter.dart";
 import "../../mock_data/mock_view_soa_data.dart";
 import "../../../../common/testable_widget_wrapper.dart";
@@ -32,7 +32,7 @@ void main() {
 
   testWidgets("View Soa Screen Intial State", (WidgetTester tester) async {
     final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
-        RecordPtpRepositoryManagerImpl(
+    RecordPtpRepositoryManagerImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpMomApi: MockRecordPtpApi(),
       dataSource: mockDBSource,
@@ -53,9 +53,9 @@ void main() {
         userLocationDbDataSourceImpl: MockUserLocationDbDataSourceImpl());
     SOABloc soaBloc = SOABloc(
         soaRepository: SOARepositoryImpl(
-      networkInfo: MockNetworkConnectivityInfo(),
-      soaDataApi: MockSOADataApi(),
-    ));
+          networkInfo: MockNetworkConnectivityInfo(),
+          soaDataApi: MockSOADataApi(),
+        ));
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: MultiBlocProvider(

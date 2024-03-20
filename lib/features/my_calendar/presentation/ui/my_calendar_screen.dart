@@ -80,7 +80,7 @@ class _CalendarViewState extends State<CalendarView> {
                   child: InkWell(
                     onTap: () {
                       _showBottomSheetReportees(
-                          context, state.reporteeDetailsEntity);
+                          context, state, widget.calendarScreenActions);
                     },
                     child: Row(
                       children: [
@@ -320,21 +320,28 @@ class _CalendarViewState extends State<CalendarView> {
     );
   }
 
-  void _showBottomSheetReportees(BuildContext buildContext,
-      List<ReporteeDetailsEntity>? reporteeDetailsEntity) {
-    showModalBottomSheet(
+  void _showBottomSheetReportees(
+      BuildContext buildContext,
+      MyCalendarDataState myCalendarDataState,
+      MyCalendarScreenActions? myCalendarScreenActions) {
+    showModalBottomSheet<dynamic>(
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
             topLeft: Radius.circular(Constants.kSize16),
             topRight: Radius.circular(Constants.kSize16)),
       ),
       useSafeArea: true,
-      isScrollControlled: true,
+      // isScrollControlled: true,
       context: buildContext,
       builder: (context) {
         return ReposteesBottomSheetWidget(
-          reporteeDetails: reporteeDetailsEntity ?? [],
-          onTapReportee: (reporteeDetails, selectedIndex) {},
+          reporteeDetails: myCalendarDataState.reporteeDetailsEntity ?? [],
+          viewCalendar: (reporteeDetails) {
+            Navigator.of(buildContext).pop();
+            myCalendarScreenActions?.callIntialHeatIntensityApiEvent(buildContext,
+                reporteeDetailsEntity: reporteeDetails);
+          },
+          selectedReportee: myCalendarDataState.selectedReportee,
         );
       },
     );

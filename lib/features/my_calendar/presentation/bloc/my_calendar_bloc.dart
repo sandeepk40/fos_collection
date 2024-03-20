@@ -75,21 +75,23 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
     UserInfoEntity userInfoEntity = await userInfoRepository.getUserInfo();
 
     List<ReporteeDetailsEntity> list = [
-      ReporteeDetailsEntity(name: "Kritika"),
-      ReporteeDetailsEntity(name: "Gurvinder"),
-      ReporteeDetailsEntity(name: "Kritika"),
-      ReporteeDetailsEntity(name: "Kritika"),
-      ReporteeDetailsEntity(name: "Kritika"),
-      ReporteeDetailsEntity(name: "Kritika"),
-      ReporteeDetailsEntity(name: "Kritika"),
-      ReporteeDetailsEntity(name: "Kritika"),
-      ReporteeDetailsEntity(name: "Kritika"),
-      ReporteeDetailsEntity(name: "Kritika"),
-      ReporteeDetailsEntity(name: "Kritika"),
+      ReporteeDetailsEntity(),
+      ReporteeDetailsEntity(name: "Kritika", sapCode: "100003883"),
+      ReporteeDetailsEntity(name: "Gurvinder", sapCode: "100003883"),
+      ReporteeDetailsEntity(name: "Kritika", sapCode: "100003883"),
+      ReporteeDetailsEntity(name: "Kritika", sapCode: "100003883"),
+      ReporteeDetailsEntity(name: "Kritika", sapCode: "100003883"),
+      ReporteeDetailsEntity(name: "Kritika", sapCode: "100003883"),
     ];
 
     emit(state.copyWith(
+      allAllocatedAccounts: [],
+      followUpAllocatedAccounts: [],
+      cycleDueAllocatedAccounts: [],
+      ptpAllocatedAccounts: [],
+      activitiesCalendar: [],
       userInfoEntity: userInfoEntity,
+      selectedReportee: event.selectedReporteeDetailsEntity,
       reporteeDetailsEntity: list,
       calendarNudgeType: CalendarNudgeType.none,
       isConnected: isConnected,
@@ -100,7 +102,8 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
           await _weekViewCalendarRepository.fetchCalendarWeekView(
               DateTimeHelper.changeDateFormatCalendarDate(DateTime.now()),
               DateTimeHelper.changeDateFormatCalendarDate(
-                  DateTimeHelper.getLastDayCalendar()));
+                  DateTimeHelper.getLastDayCalendar()),
+              state.selectedReportee?.sapCode ?? "");
       if (result is Success<List<WeekViewCalendarEntity>>) {
         if (result.data.isNotEmpty) {
           List<DateTime> highIntensityDates = [];
@@ -154,7 +157,8 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
             DateTimeHelper.changeDateFormatCalendarDate(
                 event.startDate ?? DateTime.now()),
             DateTimeHelper.changeDateFormatCalendarDate(
-                event.endDate ?? DateTime.now()));
+                event.endDate ?? DateTime.now()),
+            state.selectedReportee?.sapCode ?? "");
     if (result is Success<List<WeekViewCalendarEntity>>) {
       if (result.data.isNotEmpty) {
         emit(state.copyWith(
@@ -207,6 +211,7 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
         selectedDate: event.date));
     AllocatedAccountsReqEntity allocatedAccountsReqEntity =
         AllocatedAccountsReqEntity();
+    allocatedAccountsReqEntity.sapCode = state.selectedReportee?.sapCode ?? "";
     allocatedAccountsReqEntity.calendarDate =
         DateTimeHelper.changeDateFormatCalendarDate(
             event.date ?? DateTime.now());

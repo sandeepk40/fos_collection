@@ -178,5 +178,7 @@
         }
       },
   "noSearchRecordFoundText":"No Results Found for",
-  "noSearchFoundText":"No matching items."
+  "noSearchFoundText":"No matching items.",
+  "selectOneToViewTheirCalendar":"Select one to view their calendar",
+  "viewCalendar":"View Calendar"
 }

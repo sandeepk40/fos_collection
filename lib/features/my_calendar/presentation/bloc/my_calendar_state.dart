@@ -37,11 +37,13 @@ class MyCalendarDataState extends Equatable {
       this.followUpAllocatedAccounts,
       this.calendarActivityType,
       this.reporteeDetailsEntity,
+      this.selectedReportee,
       this.myCalendarScreenStatus});
 
   CalendarFormat toggleCalendarFormat;
   CalendarFormat currentCalendarFormat;
   List<ReporteeDetailsEntity>? reporteeDetailsEntity;
+  ReporteeDetailsEntity? selectedReportee;
   MyCalendarScreenStatus? myCalendarScreenStatus;
   DateTime? selectedDate;
   final DateTime? rangeStartDate;
@@ -88,6 +90,7 @@ class MyCalendarDataState extends Equatable {
       final UserInfoEntity? userInfoEntity,
       List<DateTime>? highIntensityDates,
       List<ReporteeDetailsEntity>? reporteeDetailsEntity,
+      ReporteeDetailsEntity? selectedReportee,
       List<DateTime>? lowIntensityDates}) {
     return MyCalendarDataState(
       key: key ?? this.key,
@@ -117,6 +120,7 @@ class MyCalendarDataState extends Equatable {
       userInfoEntity: userInfoEntity ?? this.userInfoEntity,
       highIntensityDates: highIntensityDates ?? this.highIntensityDates,
       lowIntensityDates: lowIntensityDates ?? this.lowIntensityDates,
+      selectedReportee: selectedReportee ?? this.selectedReportee,
       reporteeDetailsEntity:
           reporteeDetailsEntity ?? this.reporteeDetailsEntity,
     );
@@ -148,5 +152,6 @@ class MyCalendarDataState extends Equatable {
         lowIntensityDates,
         userInfoEntity,
         reporteeDetailsEntity,
+        selectedReportee,
       ];
 }

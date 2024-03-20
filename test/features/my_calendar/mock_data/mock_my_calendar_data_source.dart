@@ -76,6 +76,7 @@ class MockAllocatedAccountApiNoData extends Mock
   @override
   Future<AllocatedAccountRespModel> fetchAllocatedAccounts({
     DateTime? lastSyncDate,
+    String? userDateId,
     int? pageNumber,
     int? pageSize,
     String? collectionStatus,
@@ -125,6 +126,7 @@ class MockAllocatedAccountApi extends Mock implements AllocatedAccountApi {
     bool? isAgeing412FF,
     bool? isLastCurrentMonthUnpaid,
     String? repoStock,
+    String? userDateId,
   }) async {
     return allocatedAccountSuccessRes;
   }
@@ -140,6 +142,7 @@ class MockNetWorkConnectivity extends Mock implements NetworkConnectivityInfo {
 class MockMyCalendarApiNoData extends Mock implements WeekViewCalendarApi {
   @override
   Future<WeekViewCalendarRespModel> fetchCalendarWeekView(
+      String? userDateId,
       String? startDate, String? endDate) async {
     return activitiesNotFoundRespModel;
   }
@@ -148,7 +151,7 @@ class MockMyCalendarApiNoData extends Mock implements WeekViewCalendarApi {
 class MockMyCalendarApiFailure extends Mock implements WeekViewCalendarApi {
   @override
   Future<WeekViewCalendarRespModel> fetchCalendarWeekView(
-      String? startDate, String? endDate) async {
+      String? startDate, String? endDate,String? userDateId) async {
     return calendarActivitiesFailure;
   }
 }
@@ -156,6 +159,7 @@ class MockMyCalendarApiFailure extends Mock implements WeekViewCalendarApi {
 class MockWeekViewCalendarApi extends Mock implements WeekViewCalendarApi {
   @override
   Future<WeekViewCalendarRespModel> fetchCalendarWeekView(
+      String? userDateId,
       String? startDate, String? endDate) async {
     return activitiesCalendarRespModel;
   }
@@ -166,6 +170,7 @@ class MockAllocatedAccountFailure extends Mock implements AllocatedAccountApi {
   Future<AllocatedAccountRespModel> fetchAllocatedAccounts({
     DateTime? lastSyncDate,
     int? pageNumber,
+    String? userDateId,
     int? pageSize,
     String? collectionStatus,
     String? ageing,

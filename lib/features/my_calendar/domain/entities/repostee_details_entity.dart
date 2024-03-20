@@ -2,11 +2,13 @@ import "package:equatable/equatable.dart";
 
 class ReporteeDetailsEntity extends Equatable {
 
-  String name;
+  String? name;
+  String? sapCode;
   bool? isSelected;
 
   ReporteeDetailsEntity({
-    required this.name,
+    this.name,
+    this.sapCode,
     this.isSelected
   });
 

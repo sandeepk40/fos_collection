@@ -7,17 +7,17 @@ import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/secure_screen_helper.dart";
 import "../../../../common/soa/component/widget/soa_widget.dart";
 
-
 class ViewSOAScreen extends StatefulWidget {
   final String? contractNo;
   final String? empCode;
+  final String? webViewUrl;
 
-  const ViewSOAScreen({super.key, this.contractNo, this.empCode});
+  const ViewSOAScreen(
+      {super.key, this.contractNo, this.empCode, this.webViewUrl});
 
   @override
   State<StatefulWidget> createState() =>
       ViewSOAScreenState(contractNo: contractNo, empCode: empCode);
-
 }
 
 class ViewSOAScreenState extends State<ViewSOAScreen> {
@@ -31,7 +31,6 @@ class ViewSOAScreenState extends State<ViewSOAScreen> {
     super.initState();
     SecureScreenHelper.instance.enable();
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -57,8 +56,9 @@ class ViewSOAScreenState extends State<ViewSOAScreen> {
         ),
       ),
       body: SOAWidget(
-        contractNo: contractNo,
+        contractNo: widget.contractNo,
         empCode: empCode,
+        webViewUrl: widget.webViewUrl,
       ),
     );
   }

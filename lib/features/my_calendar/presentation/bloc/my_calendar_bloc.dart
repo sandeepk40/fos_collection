@@ -74,15 +74,15 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
     bool isConnected = await connectivityInfo.isConnected();
     UserInfoEntity userInfoEntity = await userInfoRepository.getUserInfo();
 
-    List<ReporteeDetailsEntity> list = [
-      ReporteeDetailsEntity(),
-      ReporteeDetailsEntity(name: "Kritika", sapCode: "100003883"),
-      ReporteeDetailsEntity(name: "Gurvinder", sapCode: "100003883"),
-      ReporteeDetailsEntity(name: "Kritika", sapCode: "100003883"),
-      ReporteeDetailsEntity(name: "Kritika", sapCode: "100003883"),
-      ReporteeDetailsEntity(name: "Kritika", sapCode: "100003883"),
-      ReporteeDetailsEntity(name: "Kritika", sapCode: "100003883"),
-    ];
+    List<ReporteeDetailsEntity> reportees = userInfoEntity.reporteesList
+            ?.map((obj) =>
+                ReporteeDetailsEntity(name: obj.userName, sapCode: obj.sapCode))
+            .toList() ??
+        [];
+
+    if (reportees.isNotEmpty) {
+      reportees.insert(0, ReporteeDetailsEntity());
+    }
 
     emit(state.copyWith(
       allAllocatedAccounts: [],
@@ -92,7 +92,7 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
       activitiesCalendar: [],
       userInfoEntity: userInfoEntity,
       selectedReportee: event.selectedReporteeDetailsEntity,
-      reporteeDetailsEntity: list,
+      reporteeDetailsEntity: reportees,
       calendarNudgeType: CalendarNudgeType.none,
       isConnected: isConnected,
       myCalendarScreenStatus: MyCalendarScreenStatus.loading,

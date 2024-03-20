@@ -508,4 +508,7 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
 
   @override
   String get viewCalendar => 'View Calendar';
+
+  @override
+  String get calendar => 'Calendar';
 }

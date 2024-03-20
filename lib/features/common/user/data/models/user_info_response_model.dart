@@ -34,14 +34,14 @@ class UserInfoResponseData {
   late UserData? userData;
 
   @JsonKey(name: "directReports", defaultValue: [])
-  late List<String>? directReportsData;
+  late List<Reportee>? reporteesList;
 
   @JsonKey(name: "roles", defaultValue: [])
   late List<String>? rolesData;
 
   UserInfoResponseData({
     required this.userData,
-    required this.directReportsData,
+    required this.reporteesList,
     required this.rolesData,
   });
 
@@ -50,7 +50,23 @@ class UserInfoResponseData {
 
   Map<String, dynamic> toJson() => _$UserInfoResponseDataToJson(this);
 }
+@JsonSerializable()
+class Reportee {
+  @JsonKey(name: "sapCode")
+  String? sapCode;
+  @JsonKey(name: "userName")
+  String? userName;
 
+  Reportee({
+    this.sapCode,
+    this.userName,
+  });
+
+  factory Reportee.fromJson(Map<String, dynamic> json) =>
+      _$ReporteeFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ReporteeToJson(this);
+}
 @JsonSerializable()
 class UserData {
   @JsonKey(name: "empCode", defaultValue: "")

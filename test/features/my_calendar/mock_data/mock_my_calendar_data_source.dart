@@ -2,6 +2,7 @@ import "dart:convert";
 
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:database/collection/data_sync/tables/allocated_account_db.dart";
+import "package:database/user/user_account_database_connector.dart";
 import "package:dio/dio.dart";
 import "package:flutter/cupertino.dart";
 import "package:fos_collection/core/collection_enums.dart";
@@ -10,6 +11,7 @@ import "package:fos_collection/features/common/account/data/datasource/remote/al
 import "package:fos_collection/features/common/account/data/model/allocated_account_resp_model.dart";
 import "package:fos_collection/features/common/account/domain/repositories/call_status_repository.dart";
 import "package:fos_collection/features/common/account/domain/repositories/online_call_repository.dart";
+import "package:fos_collection/features/common/user/data/datasource/remote/user_info_api.dart";
 import "package:fos_collection/features/my_calendar/data/datasource/week_view_calendar_api.dart";
 import "package:fos_collection/features/my_calendar/data/model/week_view_calendar_res_model.dart";
 import "package:fos_collection/features/my_calendar/presentation/bloc/my_calendar_bloc.dart";
@@ -131,6 +133,12 @@ class MockAllocatedAccountApi extends Mock implements AllocatedAccountApi {
     return allocatedAccountSuccessRes;
   }
 }
+
+class MockUserInfoApi extends Mock implements UserInfoApi {
+  MockUserInfoApi(MockDio mockDio);
+}
+
+class MockUserInfoDataDBSource extends Mock implements UserAccountDatabaseConnector {}
 
 class MockNetWorkConnectivity extends Mock implements NetworkConnectivityInfo {
   @override

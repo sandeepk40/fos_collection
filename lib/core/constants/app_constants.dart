@@ -36,7 +36,7 @@ int kMinimumThresHold = 3;
 int kSearchTextLength1 = 1;
 int kSearchTextLength2 = 2;
 int kSearchTextLength3= 3;
-const int kOutboundSynPeriodInSecond = 60;
+const int kOutboundSynPeriodInSecond = 300;
 
 List<String> kShowPrintReceiptModes = ["cash", "dd", "cheque"];
 String kRequiredFieldMsg = "This field is required.";

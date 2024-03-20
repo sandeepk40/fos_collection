@@ -56,7 +56,7 @@ class ViewSOAScreenState extends State<ViewSOAScreen> {
         ),
       ),
       body: SOAWidget(
-        contractNo: widget.contractNo,
+        contractNo: contractNo,
         empCode: empCode,
         webViewUrl: widget.webViewUrl,
       ),

@@ -96,7 +96,7 @@ class PaymentHistoryWidget extends StatelessWidget {
         create: (BuildContext context) => SOABloc(),
         child: ViewSOAScreen(
           contractNo: paymentHistoryEntity?.hpaNo,
-          empCode: paymentHistoryEntity?.contactNo,
+          empCode: paymentHistoryEntity?.userId,
         ),
       );
     }));

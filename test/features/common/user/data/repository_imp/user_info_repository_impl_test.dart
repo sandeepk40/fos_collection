@@ -74,7 +74,8 @@ void main() {
       reportingTo: "",
       verticalCode: "");
   UserInfoResponseData userInfoResponseData = UserInfoResponseData(
-      directReportsData: [], rolesData: [], userData: userData);
+    reporteesList: [],
+    rolesData: [], userData: userData);
   /*test("User Info Success Response", () async {
     var response =
         UserInfoResponseModel(status: "success", data: userInfoResponseData);

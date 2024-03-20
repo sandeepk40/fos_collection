@@ -106,6 +106,7 @@ class ContactNumberListWidget extends StatelessWidget {
                 physics: NeverScrollableScrollPhysics(),
                 itemBuilder: (context, index) {
                   return GestureDetector(
+                      key: Key("k_contact_number_list_item_tapped"),
                       onTap: () {
                         _onContactNumberTap(index, context);
                       },

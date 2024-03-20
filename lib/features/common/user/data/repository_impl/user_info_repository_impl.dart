@@ -3,6 +3,7 @@ import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:database/user/user_profile_db.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:network/repository/models/result.dart";
+import "package:realm/realm.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../network/network_service.dart";
@@ -35,20 +36,25 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
       switch (checkResponseStatus(response.status!)) {
         case APIStatus.success:
           UserData? userData = response.data?.userData;
+          List<Reportee> reporteesList = response.data?.reporteesList ?? [];
           UserType userType = _getUserType(userData?.verticalCode ?? "BLM");
           String userRole = userType.userStatus.name;
           String verticalCode =
               userData?.verticalCode?.toLowerCase() ?? UserType.blm.name;
+          String userAccessType = response.data?.reporteesList?.isEmpty ?? true
+              ? UserAccessType.fieldExecutive.name
+              : UserAccessType.abmOrACM.name;
           final userProfileData =
               await _userAccountDatabaseConnector.updateUserProfileData(
-            sub: userData?.empCode ?? "",
-            verticalCode: verticalCode,
-            userRole: userRole,
-            mobileNo: userData?.mobileNo ?? "",
-            designationCode: userData?.designationCode ?? "",
-            branchCode: userData?.branchCode ?? "",
-            reportingTo: userData?.reportingTo ?? "",
-          );
+                  sub: userData?.empCode ?? "",
+                  verticalCode: verticalCode,
+                  userRole: userRole,
+                  mobileNo: userData?.mobileNo ?? "",
+                  designationCode: userData?.designationCode ?? "",
+                  branchCode: userData?.branchCode ?? "",
+                  reportingTo: userData?.reportingTo ?? "",
+                  userAccessType: userAccessType,
+                  reporteesList: modelMapToDB(reporteesList));
           if (!userProfileData) {
             return Result.apiFailure(kUserDataStorageFailure);
           }
@@ -60,6 +66,13 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
     } catch (e) {
       return Result.apiFailure(e);
     }
+  }
+
+  List<ReporteeModel> modelMapToDB(List<Reportee> reporteesList) {
+    return reporteesList
+        .map((e) => ReporteeModel(ObjectId(),
+            sapCode: e.sapCode, userName: e.userName))
+        .toList();
   }
 
   @override
@@ -75,6 +88,7 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
   UserInfoEntity _fetchUserInfo(UserProfileDB userData) {
     UserRole? userRole;
     UserType? userType;
+    UserAccessType? userAccessType;
     if (UserRole.values.any((element) => element.name == userData.userRole)) {
       userRole = UserRole.values
           .firstWhere((element) => element.name == userData.userRole);
@@ -84,20 +98,34 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
       userType = UserType.values
           .firstWhere((element) => element.name == userData.verticalCode);
     }
+    if (UserAccessType.values
+        .any((element) => element.name == userData.userAccessType)) {
+      userAccessType = UserAccessType.values
+          .firstWhere((element) => element.name == userData.userAccessType);
+    }
     return UserInfoEntity(
-        empCode: userData.sub,
-        name: userData.name,
-        designationCode: userData.designationCode,
-        branchCode: userData.branchCode,
-        emailId: userData.email,
-        mobileNo: userData.mobileNo,
-        userRole: userRole,
-        userType: userType);
+      empCode: userData.sub,
+      name: userData.name,
+      designationCode: userData.designationCode,
+      branchCode: userData.branchCode,
+      emailId: userData.email,
+      mobileNo: userData.mobileNo,
+      userRole: userRole,
+      userType: userType,
+      userAccessType: userAccessType,
+      reporteesList: dbMapToModel(userData.reporteesList)
+    );
   }
 
   UserType _getUserType(String typeOfUser) {
     var userType = UserType.values
         .firstWhere((element) => element.name == typeOfUser.toLowerCase());
     return userType;
+  }
+
+  List<Reportee> dbMapToModel(List<ReporteeModel> dbModels) {
+    return dbModels
+        .map((e) => Reportee(sapCode: e.sapCode, userName: e.userName))
+        .toList();
   }
 }

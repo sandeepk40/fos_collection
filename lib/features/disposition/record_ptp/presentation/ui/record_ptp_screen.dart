@@ -429,7 +429,9 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                                                 ],
                                                 child: ViewSOAScreen(
                                                     contractNo: hpaNo,
-                                                    empCode: contactNo),
+                                                    empCode: state
+                                                        .recordPtpEntity
+                                                        ?.userId),
                                               );
                                             },
                                           ),

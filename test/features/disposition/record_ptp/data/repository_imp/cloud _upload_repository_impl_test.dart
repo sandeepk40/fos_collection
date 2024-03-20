@@ -6,7 +6,6 @@ import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mo
 import "package:fos_collection/features/disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/media_upload_response_model.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/cloud%20_upload_repository_impl.dart";
-import "package:fos_collection/features/disposition/record_ptp/domain/entities/media_upload_entity.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_entity.dart";
 import "package:image_picker/image_picker.dart";
 import "package:mocktail/mocktail.dart";
@@ -14,7 +13,6 @@ import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:retrofit/dio.dart";
 
-import "../../../../data_sync/outbound/mock_data/mock_outbound_sync_event.dart";
 
 class MockRecordPtpMomApi extends Mock implements RecordPtpApi {
   MockRecordPtpMomApi(MockDio mockDio);

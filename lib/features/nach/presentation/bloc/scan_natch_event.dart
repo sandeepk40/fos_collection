@@ -1,24 +1,37 @@
 part of 'scan_natch_bloc.dart';
 
 @immutable
-abstract class ScanNatchEvent extends Equatable {
-  // @override
-  // List<Object> get props => [];
-
-}
-
+abstract class ScanNatchEvent extends Equatable {}
 
 class ScanNatchInitialEvent extends ScanNatchEvent {
   @override
-  // TODO: implement props
-  List<Object?> get props => throw UnimplementedError();
+  List<Object?> get props => [];
 }
-class ScanNatchUpdateMediaListEvent extends ScanNatchEvent {
-  final String file;
 
-  ScanNatchUpdateMediaListEvent(this.file);
+class ScanNatchUploadBankStatementEvent extends ScanNatchEvent {
+  final List<XFile> selectedBankStatementFile;
+
+  ScanNatchUploadBankStatementEvent(this.selectedBankStatementFile);
 
   @override
-  List<Object?> get props => [file];
+  List<Object?> get props => [selectedBankStatementFile];
+}
 
+class ScanNatchUploadNachEvent extends ScanNatchEvent {
+  final List<XFile> selectedNachFormFile;
+
+  ScanNatchUploadNachEvent(this.selectedNachFormFile);
+
+  @override
+  List<Object?> get props => [selectedNachFormFile];
+}
+
+class ScanNatchDeleteNachEvent extends ScanNatchEvent {
+  @override
+  List<Object?> get props => [];
+}
+
+class ScanNatchDeleteBankStatementEvent extends ScanNatchEvent {
+  @override
+  List<Object?> get props => [];
 }

@@ -1687,6 +1687,12 @@ abstract class AllocatedAccountLocalizations {
   /// **'Your Scan NACH process \n has been initiated . \n Details will be updated in XX days'**
   String get yourScanProcessHasBeenInitiatedUpdatedDays;
 
+  /// No description provided for @download.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get download;
+
   /// No description provided for @reason.
   ///
   /// In en, this message translates to:

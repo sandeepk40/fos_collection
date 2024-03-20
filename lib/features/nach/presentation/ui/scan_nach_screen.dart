@@ -72,16 +72,13 @@ class ScanNatchView extends StatelessWidget {
               kebabMenuButton(
                   key: GlobalKey(),
                   popList: [
-                    context.collectionCommonLocalization.helpdeskText,
+                    context.collectionCommonLocalization.download
                   ],
                   onItemSelected: (onItemSelected) {
                     switch (onItemSelected) {
                       case 0:
                         {
-                          collectionGlobalNavigatorKey.currentState
-                              ?.push(MaterialPageRoute(builder: (context) {
-                            return RaiseATicketScreen();
-                          }));
+
                         }
                     }
                   }),
@@ -129,11 +126,16 @@ class ScanNatchView extends StatelessWidget {
                             }
                           }
                           context
-                              .read<HelpDeskBloc>()
-                              .add(UpdateMediaList(fileList: imageList));
+                              .read<ScanNatchBloc>()
+                              .add(ScanNatchUploadNachEvent(imageList));
                         },
-                        onImageDeleted: (imageList) {},
-                        imageList: [],
+                        onImageDeleted: (imageList) {
+                          context
+                              .read<ScanNatchBloc>()
+                              .add(ScanNatchDeleteNachEvent());
+                        },
+                        isMultipleImageRequired:false,
+                        imageList: snapshot.selectedNachFormFile,
                       ),
                       verticalSpace16,
                       Text(
@@ -142,11 +144,13 @@ class ScanNatchView extends StatelessWidget {
                         style: Theme.of(context).textTheme.displayLarge,
                       ),
                       verticalSpace16,
+
                       ImageCaptureWidget(
-                        isImageMandatory: true,
+                        //isImageMandatory: true,
                         title: context.allocatedAccountLocalization
                             .bankStatementCancelledCheque,
                         //context.dispositionAndDepositionLocalization.nachForm,
+                        isMultipleImageRequired:false,
                         toolTiptext: context.dispositionAndDepositionLocalization
                             .acceptableTooltipText,
                         subTitle: context.collectionCommonLocalization
@@ -159,13 +163,17 @@ class ScanNatchView extends StatelessWidget {
                               context.showSnackBarView(kUnsupportedFormat);
                             }
                           }
-                          debugPrint("test ---- object");
                           context
                               .read<ScanNatchBloc>()
-                              .add(ScanNatchUpdateMediaListEvent("test"));
+                              .add(ScanNatchUploadBankStatementEvent(imageList));
                         },
-                        onImageDeleted: (imageList) {},
-                        imageList: [],
+                        onImageDeleted: (imageList) {
+                          context
+                              .read<ScanNatchBloc>()
+                              .add(ScanNatchDeleteBankStatementEvent());
+                        },
+
+                        imageList: snapshot.selectedBankStatementFile,
                       ),
                       verticalSpace16
                     ],
@@ -179,7 +187,7 @@ class ScanNatchView extends StatelessWidget {
                   child: FilledButtonWidget(
                     title: context.allocatedAccountLocalization.proceed,
                     width: Constants.kSize128,
-                    onButtonPress: () {
+                    onButtonPress: (snapshot.selectedNachFormFile.isEmpty||snapshot.selectedBankStatementFile.isEmpty)?null:() {
                       showDialog(
                         useRootNavigator: false,
                         context: context,

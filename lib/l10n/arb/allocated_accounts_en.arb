@@ -266,6 +266,7 @@
   "documentsUploadedSuccessfully":"Documents uploaded successfully.",
   "ok":"Ok",
   "yourScanProcessHasBeenInitiatedUpdatedDays":"Your Scan NACH process \n has been initiated . \n Details will be updated in XX days",
+  "download":"Download",
 
   "selectAchMandate": "Select mode for ACH mandate",
   "reason" : "Reason",

@@ -16,9 +16,10 @@ import "../soa_constants.dart";
 import "package:flutter_pdfview/flutter_pdfview.dart";
 
 class SOAWidget extends StatelessWidget {
-  SOAWidget({super.key, this.contractNo, this.empCode});
+  SOAWidget({super.key, this.contractNo, this.empCode, this.webViewUrl});
   final String? contractNo;
   final String? empCode;
+  final String? webViewUrl;
 
   @override
   Widget build(BuildContext context) {
@@ -35,6 +36,7 @@ class SOAWidget extends StatelessWidget {
                       child: SOAWebViewWidget(
                     contractNo: contractNo,
                     empCode: empCode,
+                    webViewUrl: webViewUrl,
                   )),
                 ],
                 if (state.status == SOAStatus.success) ...[
@@ -82,9 +84,11 @@ class SOAWidget extends StatelessWidget {
 }
 
 class SOAWebViewWidget extends StatefulWidget {
-  const SOAWebViewWidget({super.key, this.contractNo, this.empCode});
+  const SOAWebViewWidget(
+      {super.key, this.contractNo, this.empCode, this.webViewUrl = ""});
   final String? contractNo;
   final String? empCode;
+  final String? webViewUrl;
   @override
   State<SOAWebViewWidget> createState() => _NewWebViewState();
 }
@@ -134,8 +138,7 @@ class _NewWebViewState extends State<SOAWebViewWidget> {
         ),
       )
       ..loadRequest(
-        Uri.parse(
-            Config.manager.getStringConfig(key: ConfigKeys.collectionSOAUrl)),
+        Uri.parse(_getUri()),
         method: LoadRequestMethod.post,
         body: Uint8List.fromList(
           utf8.encode(
@@ -146,6 +149,14 @@ class _NewWebViewState extends State<SOAWebViewWidget> {
               SOAConstants.kSoaWebRequestHeaderValue
         },
       );
+  }
+
+  String _getUri() {
+    return Config.manager
+            .getStringConfig(key: ConfigKeys.collectionSOAUrl)
+            .isNotEmpty
+        ? Config.manager.getStringConfig(key: ConfigKeys.collectionSOAUrl)
+        : widget.webViewUrl ?? "";
   }
 
   @override

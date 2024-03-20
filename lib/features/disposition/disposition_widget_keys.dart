@@ -30,4 +30,10 @@ class RecordPTPWidgetKeys {
   static final commentsWidgetKey = Key("k_comments");
   static final submitWidgetKey = Key("k_submit_button");
   static final popUpWidgetKey = Key("k_DialogBoxWidget_OnSubmit");
+  static final subDispositionWidgetKey = Key("k_sub_disposition_drop_down");
+  static final contactNumberWidgetKey = Key("k_contact_number_widget");
+  static final bottomSheetContactNumberWidgetKey =
+      Key("k_bottom_sheet_contact_gesture_detect");
+  static final contactNumberListItemTappedWidgetKey =
+      Key("k_contact_number_list_item_tapped");
 }

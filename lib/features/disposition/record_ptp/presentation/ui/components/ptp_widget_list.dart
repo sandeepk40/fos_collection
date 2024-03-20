@@ -194,6 +194,7 @@ class PTPWidgetList extends StatelessWidget {
           break;
         case PTPMoMFields.contactNumber:
           widgetList.add(ContactNumbersWidget(
+            key: RecordPTPWidgetKeys.contactNumberWidgetKey,
             hintText: context.collectionCommonLocalization.selectAContactText,
             contactNumberList: state.recordPtpEntity?.allocatedAccountEntity
                     ?.contactNumberList ??

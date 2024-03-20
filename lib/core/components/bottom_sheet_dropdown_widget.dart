@@ -23,6 +23,7 @@ class BottomSheetDropDownWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
+      key: Key("k_bottom_sheet_contact_gesture_detect"),
       onTap: () => openBottomSheet(),
       child: Column(
         children: [

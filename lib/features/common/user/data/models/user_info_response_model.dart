@@ -62,6 +62,9 @@ class Reportee {
     this.userName,
   });
 
+  factory Reportee.fromJson(Map<String, dynamic> json) =>
+      _$ReporteeFromJson(json);
+
   Map<String, dynamic> toJson() => _$ReporteeToJson(this);
 }
 @JsonSerializable()

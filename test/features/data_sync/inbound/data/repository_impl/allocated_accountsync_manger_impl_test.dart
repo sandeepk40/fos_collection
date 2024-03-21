@@ -2,6 +2,7 @@ import "package:clock/clock.dart";
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/utils/date_time_helper.dart";
+import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/allocated_account_offline_entity.dart";
 import "package:network/repository/models/result.dart";
@@ -67,11 +68,11 @@ void main() {
       "startAccountSync, can sync, because last synced yesterday, but allocatedAccountsCounts got zero",
       () async {
     //arrange
-    var yesterdayDate = DateTime.now().subtract(const Duration(days: 1));
+    var lastSyncDate = DateTime.now().subtract(const Duration(days: 1));
     var currentDate = DateTime.now();
     var currentDay = DateTimeHelper.dayOfDate(currentDate);
     when(() => mockStorage.getItem(key: LocalStorageKey.lastAllocAccSyncDate))
-        .thenAnswer((_) => Future.value(yesterdayDate));
+        .thenAnswer((_) => Future.value(lastSyncDate));
     when(() => mockStorage.getItem(
             key: LocalStorageKey.inProgressAllocAccSyncDate))
         .thenAnswer((_) => Future.value());
@@ -113,11 +114,11 @@ void main() {
       "startAccountSync, can sync, because last synced yesterday, and totalCount got nil",
       () async {
     //arrange
-    var yesterdayDate = DateTime.now().subtract(const Duration(days: 1));
+    var lastSyncDate = DateTime.now().subtract(const Duration(days: 1));
     var currentDate = DateTime.now();
     var currentDay = DateTimeHelper.dayOfDate(currentDate);
     when(() => mockStorage.getItem(key: LocalStorageKey.lastAllocAccSyncDate))
-        .thenAnswer((_) => Future.value(yesterdayDate));
+        .thenAnswer((_) => Future.value(lastSyncDate));
     when(() => mockStorage.getItem(
             key: LocalStorageKey.inProgressAllocAccSyncDate))
         .thenAnswer((_) => Future.value());
@@ -156,11 +157,11 @@ void main() {
       "startAccountSync, can sync, because last synced yesterday, pagination api",
       () async {
     //arrange
-    var yesterdayDate = DateTime.now().subtract(const Duration(days: 1));
+    var lastSyncDate = DateTime.now().subtract(const Duration(days: 1));
     var currentDate = DateTime.now();
     var currentDay = DateTimeHelper.dayOfDate(currentDate);
     when(() => mockStorage.getItem(key: LocalStorageKey.lastAllocAccSyncDate))
-        .thenAnswer((_) => Future.value(yesterdayDate));
+        .thenAnswer((_) => Future.value(lastSyncDate));
     when(() => mockStorage.getItem(
             key: LocalStorageKey.inProgressAllocAccSyncDate))
         .thenAnswer((_) => Future.value(null));
@@ -220,11 +221,11 @@ void main() {
       "startAccountSync, can sync, because last synced yesterday, today is half synced",
       () async {
     //arrange
-    var yesterdayDate = DateTime.now().subtract(const Duration(days: 1));
+    var lastSyncDate = DateTime.now().subtract(const Duration(days: 1));
     var currentDate = DateTime.now();
     var currentDay = DateTimeHelper.dayOfDate(currentDate);
     when(() => mockStorage.getItem(key: LocalStorageKey.lastAllocAccSyncDate))
-        .thenAnswer((_) => Future.value(yesterdayDate));
+        .thenAnswer((_) => Future.value(lastSyncDate));
     when(() => mockStorage.getItem(
             key: LocalStorageKey.inProgressAllocAccSyncDate))
         .thenAnswer((_) => Future.value(currentDate));
@@ -275,10 +276,10 @@ void main() {
       "startAccountSync, can sync, because last synced yesterday, and api got failed",
       () async {
     //arrange
-    var yesterdayDate = DateTime.now().subtract(const Duration(days: 1));
+    var lastSyncDate = DateTime.now().subtract(const Duration(days: 1));
     var currentDate = DateTime.now();
     when(() => mockStorage.getItem(key: LocalStorageKey.lastAllocAccSyncDate))
-        .thenAnswer((_) => Future.value(yesterdayDate));
+        .thenAnswer((_) => Future.value(lastSyncDate));
     when(() => mockStorage.getItem(
             key: LocalStorageKey.inProgressAllocAccSyncDate))
         .thenAnswer((_) => Future.value());
@@ -289,6 +290,32 @@ void main() {
 
     when(() => mockAllocatedAccountSyncDBSourceImpl
         .getHPANumbersWithNoPaymentHistory()).thenAnswer((_) => []);
+
+    //act
+    final result = await withClock(
+      Clock.fixed(currentDate),
+      () async => repositoryImpl.startAccountSync(),
+    );
+    //assert
+    expect(repositoryImpl.isStartAccountSync, equals(false));
+  });
+
+  test("fetchHPANumbersAndUserInfo, success", () async {
+    //arrange
+    var branchCode = "CODE";
+    var hpaNumbers = ["987654321"];
+    var lastSyncDate = DateTime.now();
+    var currentDate = DateTime.now();
+    when(() => mockStorage.getItem(key: LocalStorageKey.lastAllocAccSyncDate))
+        .thenAnswer((_) => Future.value(lastSyncDate));
+
+    when(() => mockAllocatedAccountSyncDBSourceImpl
+        .getHPANumbersWithNoPaymentHistory()).thenAnswer((_) => hpaNumbers);
+    when(() => mockUserInfoRepository.getUserInfo()).thenAnswer(
+        (_) => Future.value(UserInfoEntity(branchCode: branchCode)));
+    when(() => mockAllocatedAccountSyncRepository.fetchPaymentHistory(
+            hpaNumbers, branchCode))
+        .thenAnswer((_) => Future.value(Result.success(null)));
 
     //act
     final result = await withClock(

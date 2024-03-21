@@ -6,6 +6,7 @@ import "package:table_calendar/table_calendar.dart";
 
 import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
+import "../../domain/entities/reportee_entity.dart";
 import "../bloc/my_calendar_bloc.dart";
 
 class MyCalendarScreenActions {
@@ -19,6 +20,12 @@ class MyCalendarScreenActions {
       {DateTime? startDate, DateTime? endDate}) {
     BlocProvider.of<MyCalendarBloc>(context).add(
         ActivitiesCalendarApiEvent(startDate: startDate, endDate: endDate));
+  }
+
+  void callIntialHeatIntensityApiEvent(BuildContext context,
+      {required ReporteeEntity? reporteeDetailsEntity}) {
+    BlocProvider.of<MyCalendarBloc>(context).add(IntialHeatIntensityApiEvent(
+        selectedReporteeDetailsEntity: reporteeDetailsEntity));
   }
 
   void callAllocatedAccountApiEvent(BuildContext context, {DateTime? date}) {

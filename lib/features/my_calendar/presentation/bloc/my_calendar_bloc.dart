@@ -80,6 +80,7 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
             .toList() ??
         [];
     if (reportees.isNotEmpty) {
+      reportees.sort((a, b) => (a.name ?? "").compareTo(b.name ?? ""));
       reportees.insert(0, ReporteeDetailsEntity());
     }
 

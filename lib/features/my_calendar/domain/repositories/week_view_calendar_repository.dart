@@ -4,5 +4,5 @@ import "../entities/week_view_calendar_entity.dart";
 
 abstract class WeekViewCalendarRepository {
   Future<Result<List<WeekViewCalendarEntity>>> fetchCalendarWeekView(
-      String startDate, String endDate);
+      String startDate, String endDate,String sapCode);
 }

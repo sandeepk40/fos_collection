@@ -22,13 +22,13 @@ class DispositionDataOfflineModelEntity with EquatableMixin {
   @override
   List<Object?> get props => [name, actionCode, subDispositionDataEntity];
 
-  DispositionDataOfflineModelEntity copyWith() {
-    return DispositionDataOfflineModelEntity(
-      name,
-      actionCode,
-      subDispositionDataEntity.map((e) => e.copyWith()).toList(),
-    );
-  }
+// DispositionDataOfflineModelEntity copyWith() {
+//   return DispositionDataOfflineModelEntity(
+//     name,
+//     actionCode,
+//     subDispositionDataEntity.map((e) => e.copyWith()).toList(),
+//   );
+// }
 }
 
 class SubDispositionDataOfflineModelEntity with EquatableMixin {
@@ -61,14 +61,14 @@ class SubDispositionDataOfflineModelEntity with EquatableMixin {
         enableSupervisorFlag,
       ];
 
-  SubDispositionDataOfflineModelEntity copyWith() {
-    return SubDispositionDataOfflineModelEntity(
-        name,
-        actionCode,
-        contactMode,
-        autoFollowupDays,
-        autoFollowupMonthEnd,
-        autoFollowupUnpaid,
-        enableSupervisorFlag);
-  }
+// SubDispositionDataOfflineModelEntity copyWith() {
+//   return SubDispositionDataOfflineModelEntity(
+//       name,
+//       actionCode,
+//       contactMode,
+//       autoFollowupDays,
+//       autoFollowupMonthEnd,
+//       autoFollowupUnpaid,
+//       enableSupervisorFlag);
+// }
 }

@@ -2,6 +2,7 @@ import "dart:convert";
 
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:database/collection/data_sync/tables/allocated_account_db.dart";
+import "package:database/user/user_account_database_connector.dart";
 import "package:dio/dio.dart";
 import "package:flutter/cupertino.dart";
 import "package:fos_collection/core/collection_enums.dart";
@@ -10,6 +11,7 @@ import "package:fos_collection/features/common/account/data/datasource/remote/al
 import "package:fos_collection/features/common/account/data/model/allocated_account_resp_model.dart";
 import "package:fos_collection/features/common/account/domain/repositories/call_status_repository.dart";
 import "package:fos_collection/features/common/account/domain/repositories/online_call_repository.dart";
+import "package:fos_collection/features/common/user/data/datasource/remote/user_info_api.dart";
 import "package:fos_collection/features/my_calendar/data/datasource/week_view_calendar_api.dart";
 import "package:fos_collection/features/my_calendar/data/model/week_view_calendar_res_model.dart";
 import "package:fos_collection/features/my_calendar/presentation/bloc/my_calendar_bloc.dart";
@@ -76,6 +78,7 @@ class MockAllocatedAccountApiNoData extends Mock
   @override
   Future<AllocatedAccountRespModel> fetchAllocatedAccounts({
     DateTime? lastSyncDate,
+    String? userDateId,
     int? pageNumber,
     int? pageSize,
     String? collectionStatus,
@@ -125,10 +128,17 @@ class MockAllocatedAccountApi extends Mock implements AllocatedAccountApi {
     bool? isAgeing412FF,
     bool? isLastCurrentMonthUnpaid,
     String? repoStock,
+    String? userDateId,
   }) async {
     return allocatedAccountSuccessRes;
   }
 }
+
+class MockUserInfoApi extends Mock implements UserInfoApi {
+  MockUserInfoApi(MockDio mockDio);
+}
+
+class MockUserInfoDataDBSource extends Mock implements UserAccountDatabaseConnector {}
 
 class MockNetWorkConnectivity extends Mock implements NetworkConnectivityInfo {
   @override
@@ -140,6 +150,7 @@ class MockNetWorkConnectivity extends Mock implements NetworkConnectivityInfo {
 class MockMyCalendarApiNoData extends Mock implements WeekViewCalendarApi {
   @override
   Future<WeekViewCalendarRespModel> fetchCalendarWeekView(
+      String? userDateId,
       String? startDate, String? endDate) async {
     return activitiesNotFoundRespModel;
   }
@@ -148,7 +159,7 @@ class MockMyCalendarApiNoData extends Mock implements WeekViewCalendarApi {
 class MockMyCalendarApiFailure extends Mock implements WeekViewCalendarApi {
   @override
   Future<WeekViewCalendarRespModel> fetchCalendarWeekView(
-      String? startDate, String? endDate) async {
+      String? startDate, String? endDate,String? userDateId) async {
     return calendarActivitiesFailure;
   }
 }
@@ -156,6 +167,7 @@ class MockMyCalendarApiFailure extends Mock implements WeekViewCalendarApi {
 class MockWeekViewCalendarApi extends Mock implements WeekViewCalendarApi {
   @override
   Future<WeekViewCalendarRespModel> fetchCalendarWeekView(
+      String? userDateId,
       String? startDate, String? endDate) async {
     return activitiesCalendarRespModel;
   }
@@ -166,6 +178,7 @@ class MockAllocatedAccountFailure extends Mock implements AllocatedAccountApi {
   Future<AllocatedAccountRespModel> fetchAllocatedAccounts({
     DateTime? lastSyncDate,
     int? pageNumber,
+    String? userDateId,
     int? pageSize,
     String? collectionStatus,
     String? ageing,
@@ -227,8 +240,8 @@ class MockAllocatedAccountsDbSource extends Mock
       {String? searchText, String? calendarDate}) {
     return [
       AllocatedAccountDB(
-        DateTime.now(),
         "",
+        DateTime.now(),
         paymentHistoryDataDB: PaymentHistoryDataDB("123", paymentHistory: [
           PaymentHistoryDB(ObjectId(), receiptNo: "12"),
         ]),
@@ -244,8 +257,8 @@ class MockAllocatedAccountSyncDBSource extends Mock
       [List<Object?> args = const []]) {
     return [
       AllocatedAccountDB(
-        DateTime.now(),
         "",
+        DateTime.now(),
         paymentHistoryDataDB: PaymentHistoryDataDB("123", paymentHistory: [
           PaymentHistoryDB(ObjectId(), receiptNo: "12"),
         ]),
@@ -258,8 +271,8 @@ class MockAllocatedAccountSyncDBSource extends Mock
       DateTime calendarDate) {
     return [
       AllocatedAccountDB(
-        DateTime.now(),
         "",
+        DateTime.now(),
         paymentHistoryDataDB: PaymentHistoryDataDB("123", paymentHistory: [
           PaymentHistoryDB(ObjectId(), receiptNo: "12"),
         ]),

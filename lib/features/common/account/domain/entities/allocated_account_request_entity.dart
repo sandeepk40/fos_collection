@@ -9,6 +9,7 @@ class AllocatedAccountsReqEntity {
   String? repoStock;
   String? searchText;
   bool? globalSearch;
+  String? sapCode;
 
   AllocatedAccountsReqEntity(
       {this.lastSynchDate,
@@ -20,5 +21,6 @@ class AllocatedAccountsReqEntity {
       this.repoStock,
       this.searchText,
       this.calendarDate,
+      this.sapCode,
       this.globalSearch});
 }

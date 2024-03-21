@@ -8,6 +8,7 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
+import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_blue_plus/flutter_blue_plus.dart";
@@ -485,8 +486,12 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                           child: Container(
                             height: double.infinity,
                             padding: const EdgeInsets.all(Constants.kSize24),
-                            child: const Center(
-                              child: CircularProgressIndicator(),
+                            child: Center(
+                              child: ImageViewWidget(
+                                asset: AppAsset.circular_loader,
+                                height: Constants.kSize60,
+                                width: Constants.kSize60,
+                              ),
                             ),
                           ),
                         );
@@ -612,6 +617,13 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                   Navigator.push(context,
                                       MaterialPageRoute(builder: (context) {
                                     return SelectBankAccountScreen(
+                                      installmentAmount: state
+                                              .accountDetailsEntity
+                                              ?.loanDetailsEntity
+                                              ?.installmentAmount ??
+                                          0.0,
+                                      listContactNumber:
+                                          widget.listContactNumber,
                                       hpaNumber: state.accountDetailsEntity
                                               ?.hpaNumber ??
                                           "",
@@ -627,6 +639,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                               ),
                               AccountDetailsAccordionsWidget(
                                 entity: state.accountDetailsEntity!,
+                                listContactNumber: widget.listContactNumber,
                                 printData: (itemEntity, historyEntity) async {
                                   if (deviceList.isNotEmpty) {
                                     if (deviceList.length == 1) {

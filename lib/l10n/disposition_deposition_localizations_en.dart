@@ -502,4 +502,13 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
 
   @override
   String get noSearchFoundText => 'No matching items.';
+
+  @override
+  String get selectOneToViewTheirCalendar => 'Select one to view their calendar';
+
+  @override
+  String get viewCalendar => 'View Calendar';
+
+  @override
+  String get calendar => 'Calendar';
 }

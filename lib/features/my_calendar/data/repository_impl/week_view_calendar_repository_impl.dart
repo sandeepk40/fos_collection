@@ -25,13 +25,13 @@ class WeekViewCalendarRepositoryImpl extends WeekViewCalendarRepository {
 
   @override
   Future<Result<List<WeekViewCalendarEntity>>> fetchCalendarWeekView(
-      String startDate, String endDate) async {
+      String startDate, String endDate, String sapCode) async {
     if (await networkInfo.isConnected() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
-      WeekViewCalendarRespModel response =
-          await _weekViewCalendarApi.fetchCalendarWeekView(startDate, endDate);
+      WeekViewCalendarRespModel response = await _weekViewCalendarApi
+          .fetchCalendarWeekView(startDate, endDate, sapCode);
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           return Result.success(mapDispositionHistoryEntity(response.data));

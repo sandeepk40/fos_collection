@@ -8,11 +8,13 @@ import "../../../core/collection_enums.dart";
 import "../../../core/constants/app_colors.dart";
 import "../../../core/entity/contact_number_entity.dart";
 import "../../../core/extensions/collection_localization_extension.dart";
+import "../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../../disposition/record_ptp/presentation/ui/components/fc_contact_details_widget.dart";
 
 class ContactNumberListWidget extends StatelessWidget {
   final List<ContactNumberEntity>? listContactEntity;
   final ContactActionItemType? contactActionItemType;
+  final bool showAddContact;
   final Function(ContactNumberEntity contactNumberEntity, int selectedIndex)?
       onTapContactItem;
 
@@ -20,7 +22,8 @@ class ContactNumberListWidget extends StatelessWidget {
       {super.key,
       this.contactActionItemType,
       required this.listContactEntity,
-      required this.onTapContactItem});
+      required this.onTapContactItem,
+      this.showAddContact = false});
 
   @override
   Widget build(BuildContext context) {
@@ -62,10 +65,38 @@ class ContactNumberListWidget extends StatelessWidget {
               ),
               Padding(
                 padding: const EdgeInsets.only(
-                    top: Constants.kSize10, bottom: Constants.kSize20),
+                    top: Constants.kSize10, bottom: Constants.kSize10),
                 child: Divider(
                   thickness: 1,
                   color: kLightGreyColor,
+                ),
+              ),
+              Visibility(
+                visible: showAddContact,
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: Constants.kSize10),
+                  child: Row(
+                    children: [
+                      IconButton(
+                        icon: Icon(
+                          FOSIcons.plus_icon,
+                          size: Constants.kSize16,
+                          color:
+                              context.getColor(AppColor.primary_disabled_grey),
+                          semanticLabel:
+                              AllocatedAccountsConstants.kMenuIconLabel,
+                        ),
+                        onPressed: () {},
+                      ),
+                      Text(
+                        context
+                            .allocatedAccountLocalization.addContactNumberText,
+                        style: AppFonts.georamaMedium14.copyWith(
+                            color: context
+                                .getColor(AppColor.primary_disabled_grey)),
+                      ),
+                    ],
+                  ),
                 ),
               ),
               ListView.separated(
@@ -75,6 +106,7 @@ class ContactNumberListWidget extends StatelessWidget {
                 physics: NeverScrollableScrollPhysics(),
                 itemBuilder: (context, index) {
                   return GestureDetector(
+                      key: Key("k_contact_number_list_item_tapped"),
                       onTap: () {
                         _onContactNumberTap(index, context);
                       },

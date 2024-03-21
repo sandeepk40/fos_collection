@@ -57,10 +57,10 @@ class SelectBankAccountBloc
     on<ProceedButtonEvent>(_proceedButtonAction);
   }
 
-  void handleFailure(Emitter<SelectBankAccountState> emit, Fail failure) {
+  void handleFailure(Emitter<SelectBankAccountState> emit, Fail failure,
+      SelectBankAccountStatus status) {
     emit(state.copyWith(
-        errorMessage: failure.errorMessage ?? "",
-        status: SelectBankAccountStatus.failure));
+        errorMessage: failure.errorMessage ?? "", status: status));
   }
 
   Future<void> _getSelectedAccount(OnChangeSelectBankAccountEvent event,
@@ -139,13 +139,14 @@ class SelectBankAccountBloc
           selectBankAccountListEntity: result.data,
           status: SelectBankAccountStatus.success));
     } else if (result is Fail) {
-      handleFailure(emit, result as Fail);
+      handleFailure(emit, result as Fail, SelectBankAccountStatus.failure);
     }
   }
 
   Future<void> _getParticipatingBankList(GetParticipatingBankListEvent event,
       Emitter<SelectBankAccountState> emit) async {
-    emit(state.copyWith(status: SelectBankAccountStatus.loading));
+    emit(state.copyWith(
+        status: SelectBankAccountStatus.participateBankListLoading));
     final Result<ParticipatingBankListsEntity> result =
         await participatingBankListRepository.getParticipatingBankList();
     if (result is Success<ParticipatingBankListsEntity>) {
@@ -153,7 +154,8 @@ class SelectBankAccountBloc
       await saveBytesToFile(
           bytes, NACHConstants.kParticipateBankListFileName, emit);
     } else {
-      handleFailure(emit, result as Fail);
+      handleFailure(emit, result as Fail,
+          SelectBankAccountStatus.participateBankListFailure);
     }
   }
 
@@ -173,7 +175,7 @@ class SelectBankAccountBloc
     } catch (e) {
       emit(state.copyWith(
           errorMessage: NACHConstants.kBankListFailed,
-          status: SelectBankAccountStatus.failure));
+          status: SelectBankAccountStatus.participateBankListFailure));
     }
   }
 

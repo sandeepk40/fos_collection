@@ -5,6 +5,8 @@ enum ACHMandateStatus {
   success,
   loading,
   failure,
+  eMandateSuccess,
+  eMandateFailure,
   none,
 }
 
@@ -12,18 +14,19 @@ class ACHMandateState extends Equatable {
   final ACHMandateStatus status;
   final List<String> achMandateList;
   final String selectedAchValue;
-  String selectedContactNumber;
+  final String selectedContactNumber;
   final String errorMessage;
   final bool isUPIValid;
+  final String eMandateStatus;
 
-  ACHMandateState({
-    this.achMandateList = const [],
-    this.status = ACHMandateStatus.none,
-    this.selectedAchValue = "",
-    this.selectedContactNumber = "",
-    this.errorMessage = "",
-    this.isUPIValid = false,
-  });
+  ACHMandateState(
+      {this.achMandateList = const [],
+      this.status = ACHMandateStatus.none,
+      this.selectedAchValue = "",
+      this.selectedContactNumber = "",
+      this.errorMessage = "",
+      this.isUPIValid = false,
+      this.eMandateStatus = ""});
 
   ACHMandateState copyWith(
       {ACHMandateStatus? status,
@@ -31,7 +34,8 @@ class ACHMandateState extends Equatable {
       String? selectedAchValue,
       String? selectedContactNumber,
       String? errorMessage,
-      bool? isUPIValid}) {
+      bool? isUPIValid,
+      String? eMandateStatus}) {
     return ACHMandateState(
         status: status ?? this.status,
         achMandateList: achMandateList ?? this.achMandateList,
@@ -39,7 +43,8 @@ class ACHMandateState extends Equatable {
         selectedContactNumber:
             selectedContactNumber ?? this.selectedContactNumber,
         errorMessage: errorMessage ?? this.errorMessage,
-        isUPIValid: isUPIValid ?? this.isUPIValid);
+        isUPIValid: isUPIValid ?? this.isUPIValid,
+        eMandateStatus: eMandateStatus ?? this.eMandateStatus);
   }
 
   @override
@@ -49,6 +54,7 @@ class ACHMandateState extends Equatable {
         selectedAchValue,
         selectedContactNumber,
         errorMessage,
-        isUPIValid
+        isUPIValid,
+        eMandateStatus
       ];
 }

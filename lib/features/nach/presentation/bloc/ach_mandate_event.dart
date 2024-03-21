@@ -13,7 +13,8 @@ abstract class ACHMandateEvent extends Equatable {
 class ACHMandateInitialEvent extends ACHMandateEvent {
   final List<ContactNumberEntity>? listContactNumber;
   final double? installmentAmount;
-  const ACHMandateInitialEvent({this.listContactNumber,this.installmentAmount});
+  const ACHMandateInitialEvent(
+      {this.listContactNumber, this.installmentAmount});
 }
 
 class SelectACHValueEvent extends ACHMandateEvent {
@@ -24,4 +25,8 @@ class SelectACHValueEvent extends ACHMandateEvent {
 class SelectACHContactEvent extends ACHMandateEvent {
   final int? selectContactIndex;
   const SelectACHContactEvent({this.selectContactIndex});
+}
+
+class ACHProceedButtonEvent extends ACHMandateEvent {
+  const ACHProceedButtonEvent();
 }

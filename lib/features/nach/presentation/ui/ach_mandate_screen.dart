@@ -56,6 +56,9 @@ class ACHMandateView extends StatelessWidget {
         case ACHMandateStatus.failure:
           CommonUtils.showSnackBar(state.errorMessage, context);
           break;
+        case ACHMandateStatus.eMandateSuccess:
+          _showSuccessPopUp(context);
+          break;
         default:
           break;
       }
@@ -225,9 +228,6 @@ class ACHMandateView extends StatelessWidget {
                                           state
                                               .selectedContactNumber.isNotEmpty)
                                   ? () {
-
-
-
                                       _proceedButtonAction(
                                           context, state.selectedAchValue);
                                     }
@@ -243,16 +243,14 @@ class ACHMandateView extends StatelessWidget {
   void _proceedButtonAction(BuildContext context, String selectedAchValue) {
     switch (selectedAchValue) {
       case NACHConstants.kEMandate:
-        _showSuccessPopUp(context);
+        context.read<ACHMandateBloc>().add(ACHProceedButtonEvent());
         break;
       case NACHConstants.kENach:
         break;
       case NACHConstants.kScanNach:
         Navigator.push(
           context,
-          MaterialPageRoute(
-              builder: (context) =>
-              const ScanNatchScreen()),
+          MaterialPageRoute(builder: (context) => const ScanNatchScreen()),
         );
         break;
       case NACHConstants.kUpi:

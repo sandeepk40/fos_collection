@@ -9,10 +9,8 @@ import "package:fos_collection/features/common/soa/component/bloc/soa_bloc.dart"
 import "package:fos_collection/features/common/soa/component/bloc/soa_event.dart";
 import "package:fos_collection/features/common/soa/component/widget/soa_widget.dart";
 import "package:fos_collection/features/common/soa/data/repository_impl/soa_repository_impl.dart";
-import "package:fos_collection/features/disposition/disposition_widget_keys.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/record_ptp_repository_manager_impl.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
-import "package:fos_collection/features/disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/view_soa_screen.dart";
 import "package:webview_flutter/webview_flutter.dart";
 import "../../mock_data/mock_view_soa_data.dart";

@@ -22,6 +22,7 @@ import "../../domain/repository/bank_accounts_repository.dart";
 import "../../domain/repository/participating_bank_list_repository.dart";
 import "../../nach_constants.dart";
 import "package:collection/collection.dart";
+import "package:permission_handler/permission_handler.dart";
 
 class SelectBankAccountBloc
     extends Bloc<SelectBankAccountEvent, SelectBankAccountState> {
@@ -162,16 +163,25 @@ class SelectBankAccountBloc
   Future<void> saveBytesToFile(List<int> bytes, String fileName,
       Emitter<SelectBankAccountState> emit) async {
     try {
-      // Get the directory for saving files (e.g., documents directory)
-      Directory directory = await getApplicationDocumentsDirectory();
-      // Create the file path
-      String filePath = "${directory.path}/$fileName";
-      // Write the bytes to the file
-      await File(filePath).writeAsBytes(bytes);
-      debugPrint("File saved successfully at: $filePath");
-      emit(state.copyWith(
-          errorMessage: NACHConstants.kBankListSaved,
-          status: SelectBankAccountStatus.participateBankListSuccess));
+      Directory? directory;
+      if (Platform.isAndroid) {
+        directory = await getDownloadsDirectory();
+      } else {
+        directory = await getApplicationDocumentsDirectory();
+      }
+      if (directory != null) {
+        String filePath = "${directory.path}/$fileName";
+        // Write the bytes to the file
+        await File(filePath).writeAsBytes(bytes);
+        debugPrint("File saved successfully at: $filePath");
+        emit(state.copyWith(
+            errorMessage: NACHConstants.kBankListSaved,
+            status: SelectBankAccountStatus.participateBankListSuccess));
+      } else {
+        emit(state.copyWith(
+            errorMessage: NACHConstants.kBankListFailed,
+            status: SelectBankAccountStatus.participateBankListFailure));
+      }
     } catch (e) {
       emit(state.copyWith(
           errorMessage: NACHConstants.kBankListFailed,

@@ -14,9 +14,6 @@ import "package:fos_collection/features/deposition/bank_branch_deposition/domain
 import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/bloc/bank_branch_deposition_bloc.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/ui/bank_branch_deposition_screen.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/ui/components/place_of_deposit_widget.dart";
-import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/ui/components/searchable_drop_down_widget.dart";
-import "package:fos_collection/features/deposition/bank_branch_deposition/data/repository_imp/bank_branch_deposition_repository_impl.dart";
-import "package:fos_collection/features/deposition/bank_branch_deposition/data/repository_imp/mmfsl_branch_list_repository_impl.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/undeposited_payments_repository_impl.dart";
 
 import "package:mocktail/mocktail.dart";
@@ -109,86 +106,89 @@ void main() {
   });
   mockUserInfoDataDBSource = MockUserInfoDataDBSource();
 
-  //TODO: commented it because Changes asked by Disha KBank will be added in future
-  // testWidgets("Bank Branch Deposition Screen - Select Place of Deposit Bank",
-  //     (WidgetTester tester) async {
-  //   mockUserInfoRepositoryImpl = UserInfoRepositoryImpl(
-  //       networkInfo: MockNetworkConnectivityInfo(),
-  //       userInfoApi: MockUserInfoApi(MockDio()),
-  //       userAccountDatabaseConnector: mockUserInfoDataDBSource);
-  //
-  //   bankBranchDepositionRepositoryImpl = BankBranchDepositionRepositoryImpl(
-  //     networkInfo: MockNetworkConnectivityInfo(),
-  //     bankBranchDepositionApi: mockBankBranchDepositionSuccessApi,
-  //   );
-  //   userBankListRepositoryImpl = UserBankListRepositoryImpl(
-  //     networkInfo: MockNetworkConnectivityInfo(),
-  //     userBankListApi: mockUserBankListSuccessApi,
-  //   );
-  //
-  //   mmfslBranchListRepositoryImpl = MMFSLBranchListRepositoryImpl(
-  //     networkInfo: MockNetworkConnectivityInfo(),
-  //     mffslBranchListApi: mockMmfslBranchListSuccessApi,
-  //   );
-  //
-  //   BankBranchDepositionBloc bankBranchDepositionBloc =
-  //       BankBranchDepositionBloc(
-  //           bankBranchDepositionRepository: bankBranchDepositionRepositoryImpl,
-  //           userBankListRepository: userBankListRepositoryImpl,
-  //           mmfslBranchListRepository: mmfslBranchListRepositoryImpl,
-  //           unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
-  //           userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-  //           userInfoRepository: mockUserInfoRepositoryImpl);
-  //
-  //   final TestableWidgetWrapper widget = TestableWidgetWrapper(
-  //     childWidget: BlocProvider<BankBranchDepositionBloc>(
-  //       create: (_) => bankBranchDepositionBloc,
-  //       child: BankBranchDepositionView(
-  //           bankBranchDepositionEntity: bankBranchDepositionEntity),
-  //     ),
-  //   );
-  //   await tester.pumpWidget(widget);
-  //   await tester.binding.setSurfaceSize(Size(1064, 768));
-  //   await tester.pump();
-  //
-  //   // Select Bank for Place of Deposit Radio Buttons
-  //   final placeOfDepositWidget =
-  //       find.byType(PlaceOfDepositWidget, skipOffstage: false);
-  //   expect(placeOfDepositWidget, findsOneWidget);
-  //
-  //   final kBankButton = find.byType(Radio<String>).first;
-  //   await tester.tap(kBankButton, warnIfMissed: false);
-  //   await tester.pumpAndSettle();
-  //
-  //   expect(
-  //       bankBranchDepositionBloc.bankBranchDepositionEntity.placeOfDepositType,
-  //       PlaceOfDepositType.bank);
-  //
-  //   // Check Bank dropdown
-  //   final dropDownWidget = find.byKey(Key("FC_BankAccount"));
-  //   expect(dropDownWidget, findsOneWidget);
-  //   expect(find.byKey(BankBranchDepositionWidgetKeys.ackSlip), findsOneWidget);
-  //
-  //   // Tap on Bank dropdown
-  //   await tester.tap(dropDownWidget, warnIfMissed: false);
-  //   await tester.pumpAndSettle();
-  //
-  //   await tester.tap(find.text("SBI-AMRAVATI-CURR. 01000005997"),
-  //       warnIfMissed: false);
-  //   await tester.pumpAndSettle();
-  //
-  //   expect(
-  //       bankBranchDepositionBloc
-  //           .bankBranchDepositionEntity.selectedBankDetail?.branchName,
-  //       "SBI-AMRAVATI-CURR. 01000005997");
-  //
-  //   /* // TODO: Image Capture Add Button Click
-  //   final addAckSlipButton = find.byKey(ValueKey("onEmptyImageCapture"));
-  //   expect(addAckSlipButton, findsOneWidget);
-  //
-  //   await tester.tap(addAckSlipButton, warnIfMissed: false);
-  //   await tester.pumpAndSettle();*/
-  // });
+  testWidgets("Bank Branch Deposition Screen - Select Place of Deposit Bank",
+      (WidgetTester tester) async {
+    mockUserInfoRepositoryImpl = UserInfoRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        userInfoApi: MockUserInfoApi(MockDio()),
+        userAccountDatabaseConnector: mockUserInfoDataDBSource);
+
+    bankBranchDepositionRepositoryImpl = BankBranchDepositionRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      bankBranchDepositionApi: mockBankBranchDepositionSuccessApi,
+    );
+    userBankListRepositoryImpl = UserBankListRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      userBankListApi: mockUserBankListSuccessApi,
+    );
+
+    mmfslBranchListRepositoryImpl = MMFSLBranchListRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      mffslBranchListApi: mockMmfslBranchListSuccessApi,
+    );
+
+    BankBranchDepositionBloc bankBranchDepositionBloc =
+        BankBranchDepositionBloc(
+            bankBranchDepositionRepository: bankBranchDepositionRepositoryImpl,
+            userBankListRepository: userBankListRepositoryImpl,
+            mmfslBranchListRepository: mmfslBranchListRepositoryImpl,
+            unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
+            userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+            userInfoRepository: mockUserInfoRepositoryImpl);
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<BankBranchDepositionBloc>(
+        create: (_) => bankBranchDepositionBloc,
+        child: BankBranchDepositionView(
+            bankBranchDepositionEntity: bankBranchDepositionEntity),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pump();
+
+    // Select Bank for Place of Deposit Radio Buttons
+    final placeOfDepositWidget =
+        find.byType(PlaceOfDepositWidget, skipOffstage: false);
+    expect(placeOfDepositWidget, findsOneWidget);
+
+    final kBankButton = find.byType(Radio<String>).first;
+    await tester.tap(kBankButton, warnIfMissed: false);
+    await tester.pumpAndSettle();
+
+    expect(
+        bankBranchDepositionBloc.bankBranchDepositionEntity.placeOfDepositType,
+        PlaceOfDepositType.bank);
+
+    // Check Bank dropdown
+    final dropDownWidget = find.byKey(Key("FC_BankAccount"));
+    expect(dropDownWidget, findsOneWidget);
+    expect(find.byKey(BankBranchDepositionWidgetKeys.ackSlip), findsOneWidget);
+
+    // Tap on Bank dropdown
+    await tester.tap(dropDownWidget, warnIfMissed: false);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text("SBI-AMRAVATI-CURR. 01000005997"),
+        warnIfMissed: false);
+    await tester.pumpAndSettle();
+
+    expect(
+        bankBranchDepositionBloc
+            .bankBranchDepositionEntity
+            .listBankBranchAckPisEntity
+            .first
+            .selectedMappedBankDetailEntity
+            ?.branchName,
+        "SBI-AMRAVATI-CURR. 01000005997");
+
+    /* // TODO: Image Capture Add Button Click
+    final addAckSlipButton = find.byKey(ValueKey("onEmptyImageCapture"));
+    expect(addAckSlipButton, findsOneWidget);
+
+    await tester.tap(addAckSlipButton, warnIfMissed: false);
+    await tester.pumpAndSettle();*/
+  });
 
   testWidgets(
       "Bank Branch Deposition Screen - Select Place of Deposit MMFSL Branch",

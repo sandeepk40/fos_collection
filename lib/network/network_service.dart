@@ -13,34 +13,10 @@ String USER_ID = "";
 class CollectionNetworkClient {
   static CollectionNetworkClient? _dioClient;
   static late Dio _dio;
-  //TODO:- Remove this line when ur calling actual API
-  static bool isLocalServer = false;
 
   factory CollectionNetworkClient() {
-    //TODO:- Remove if condition when ur calling actual API
-    if (isLocalServer) {
-      return _dioClient = CollectionNetworkClient.localConnection();
-    } else {
-      if (_dioClient == null) _dioClient = CollectionNetworkClient._internal();
-      return _dioClient!;
-    }
-  }
-
-  //TODO:- Remove this method when ur calling actual API
-  CollectionNetworkClient.localConnection() {
-    var config = Config.manager;
-    final String baseUrl =
-        config.getStringConfig(key: ConfigKeys.collectionBaseUrl);
-
-    _dio = Dio(
-      BaseOptions(
-        baseUrl: baseUrl,
-        connectTimeout: Duration(
-            milliseconds: config.getIntConfig(key: ConfigKeys.connectTimeOut)),
-        receiveTimeout: Duration(
-            milliseconds: config.getIntConfig(key: ConfigKeys.receiveTimeOut)),
-      ),
-    );
+    if (_dioClient == null) _dioClient = CollectionNetworkClient._internal();
+    return _dioClient!;
   }
 
   CollectionNetworkClient._internal() {

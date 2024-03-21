@@ -3,6 +3,7 @@ import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
 import "../../../../core/constants/app_strings.dart";
+import "../../../../core/utils/network_helper.dart";
 import "../../../../network/network_service.dart";
 import "../../domain/entities/select_bank_account_entity.dart";
 import "../../domain/entities/verify_account_status_request_entity.dart";

@@ -26,7 +26,8 @@ class AllocatedAccountOfflineEntityMapper {
       // DateTime? lastRecieptDate = parseDateFromString(e.lastRecieptDate);
       // DateTime? ccReferredDate = parseDateFromString(e.ccReferredDate);
 
-      return AllocatedAccountDB(currentDate, e.loanAccountNumber,
+      return AllocatedAccountDB( e.loanAccountNumber,currentDate,
+
           firstName: e.firstName,
           lastName: e.lastName,
           amount: (caseType == CaseType.DL)

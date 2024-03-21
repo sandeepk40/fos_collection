@@ -627,6 +627,7 @@ void main() {
         configCollectionsDataDb.first.configListData.length);
 
     expect(response.toJson()["status"], "success");
+    expect(response.data?.toJson().isNotEmpty, true);
     expect(response.data?.configList?.first.toJson()["configName"],
         "ProofOfVisit");
     expect(response.data?.configList?.first.toJson()["configValues"], [

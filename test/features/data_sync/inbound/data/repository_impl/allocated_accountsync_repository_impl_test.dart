@@ -8,6 +8,8 @@ import "package:fos_collection/features/data_sync/inbound/data/datasource/alloca
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:network/repository/models/result.dart";
 
+import "../../mock_data/mock_inbound_sync.dart";
+
 class MockAllocatedAccountSyncApi extends Mock
     implements AllocatedAccountSyncApi {}
 
@@ -35,19 +37,21 @@ void main() {
 
   test("fetchAllocatedAccountsForOffline, success case", () async {
     // Arrange
-    var resModel1 = AllocatedAccountOfflineModel(
-      firstName: "",
-      lastName: "",
-      loanAccountNumber: "",
-      riskRating: "",
-      accountStatus: "",
-    );
+    AllocatedAccountOfflineResp allocatedAccountOfflineResp =
+        AllocatedAccountOfflineResp.fromJson(
+            allocatedAccountOfflineRespMapSuccess);
+
     var response = AllocatedAccountOfflineResp(
         status: "success",
         offlineData: AllocatedAccountOfflineData(
-            allocatedAccounts: [resModel1], totalCount: 100));
-    when(() => mockApi.fetchAllocatedAccountsForOffline(lastSyncDate:null, pageNumber:0, pageSize:50,isOffline:true))
-        .thenAnswer((_) => Future.value(response));
+            allocatedAccounts:
+                allocatedAccountOfflineResp.offlineData?.allocatedAccounts,
+            totalCount: 100));
+    when(() => mockApi.fetchAllocatedAccountsForOffline(
+        lastSyncDate: null,
+        pageNumber: 0,
+        pageSize: 50,
+        isOffline: true)).thenAnswer((_) => Future.value(response));
     when(() => mockDBSource.storeAllocatedAccounts(any()))
         .thenAnswer((_) => Future.value(true));
 
@@ -60,7 +64,7 @@ void main() {
     expect(
         (result as Success<AllocatedAccountOfflineDataEntity>).data,
         AllocatedAccountOfflineDataEntity(
-            allocatedAccountsCounts: 1,
+            allocatedAccountsCounts: 5,
             totalCount: response.offlineData?.totalCount));
   });
 
@@ -74,8 +78,11 @@ void main() {
         totalCount: 100,
       ),
     );
-    when(() => mockApi.fetchAllocatedAccountsForOffline(lastSyncDate:null, pageNumber:0, pageSize:50,isOffline:true))
-        .thenAnswer((_) => Future.value(response));
+    when(() => mockApi.fetchAllocatedAccountsForOffline(
+        lastSyncDate: null,
+        pageNumber: 0,
+        pageSize: 50,
+        isOffline: true)).thenAnswer((_) => Future.value(response));
     when(() => mockDBSource.storeAllocatedAccounts(any()))
         .thenAnswer((_) => Future.value(false));
 
@@ -91,12 +98,13 @@ void main() {
 
   test("fetchAllocatedAccountsForOffline, failure => Not Sure", () async {
     // Arrange
-    var response = AllocatedAccountOfflineResp(
-        status: "failure",
-        offlineData: AllocatedAccountOfflineData(
-            allocatedAccounts: [], totalCount: 100));
-    when(() => mockApi.fetchAllocatedAccountsForOffline(lastSyncDate:null, pageNumber:0, pageSize:50,isOffline:true))
-        .thenAnswer((_) => Future.value(response));
+    AllocatedAccountOfflineResp response = AllocatedAccountOfflineResp.fromJson(
+        allocatedAccountOfflineRespMapFailure);
+    when(() => mockApi.fetchAllocatedAccountsForOffline(
+        lastSyncDate: null,
+        pageNumber: 0,
+        pageSize: 50,
+        isOffline: true)).thenAnswer((_) => Future.value(response));
 
     // Act
     Result<AllocatedAccountOfflineDataEntity> result =
@@ -110,8 +118,11 @@ void main() {
 
   test("fetchAllocatedAccountsForOffline, failure => Api Error", () async {
     // Arrange
-    when(() => mockApi.fetchAllocatedAccountsForOffline(lastSyncDate:null, pageNumber:0, pageSize:50,isOffline:true))
-        .thenAnswer((_) => throw Exception("Api Error"));
+    when(() => mockApi.fetchAllocatedAccountsForOffline(
+        lastSyncDate: null,
+        pageNumber: 0,
+        pageSize: 50,
+        isOffline: true)).thenAnswer((_) => throw Exception("Api Error"));
 
     // Act
     Result<AllocatedAccountOfflineDataEntity> result =
@@ -124,8 +135,11 @@ void main() {
 
   test("fetchAllocatedAccountsForOffline, failure => Api Error", () async {
     // Arrange
-    when(() => mockApi.fetchAllocatedAccountsForOffline(lastSyncDate:null, pageNumber:0, pageSize:50,isOffline:true))
-        .thenAnswer((_) => throw Error());
+    when(() => mockApi.fetchAllocatedAccountsForOffline(
+        lastSyncDate: null,
+        pageNumber: 0,
+        pageSize: 50,
+        isOffline: true)).thenAnswer((_) => throw Error());
 
     // Act
     Result<AllocatedAccountOfflineDataEntity> result =
@@ -142,7 +156,8 @@ void main() {
         .thenAnswer((_) => Future.value(true));
 
     // Act
-    bool result = await repositoryImpl.clearOutDatedAccountsFromDB(DateTime.now());
+    bool result =
+        await repositoryImpl.clearOutDatedAccountsFromDB(DateTime.now());
     // Expect
     verify(() => mockDBSource.clearAllocatedAccountsOldThan(any()));
     expect(result, true);

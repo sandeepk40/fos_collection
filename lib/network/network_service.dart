@@ -21,7 +21,8 @@ class CollectionNetworkClient {
 
   CollectionNetworkClient._internal() {
     var config = Config.manager;
-    final String baseUrl = config.getStringConfig(key: ConfigKeys.collectionBaseUrl);
+    final String baseUrl =
+        config.getStringConfig(key: ConfigKeys.collectionBaseUrl);
     final String rsaKey = config.getStringConfig(key: ConfigKeys.rsaKey);
     final bool isEncryptionEnabled =
         config.getBoolConfig(key: ConfigKeys.isEncryptionEnabled);

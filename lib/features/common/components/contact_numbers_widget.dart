@@ -11,11 +11,13 @@ class ContactNumbersWidget extends StatelessWidget {
       this.contactNumberList,
       this.contactNumberText,
       required this.onSelectedContactNumber,
-      this.hintText});
+      this.hintText,
+      this.showAddContact});
 
   final List<ContactNumberEntity>? contactNumberList;
   final String? contactNumberText;
   final String? hintText;
+  final bool? showAddContact;
   final Function(int selectedIndex) onSelectedContactNumber;
   @override
   Widget build(BuildContext context) {
@@ -28,13 +30,14 @@ class ContactNumbersWidget extends StatelessWidget {
           hintText ?? context.collectionCommonLocalization.selectAContactText,
       isMandatoryField: true,
       openBottomSheet: () {
-        _showBottomSheetContact(context, contactNumberList ?? []);
+        _showBottomSheetContact(
+            context, contactNumberList ?? [], showAddContact ?? false);
       },
     );
   }
 
   void _showBottomSheetContact(BuildContext buildContext,
-      List<ContactNumberEntity>? listContactsEntity) {
+      List<ContactNumberEntity>? listContactsEntity, bool showAddContact) {
     showModalBottomSheet(
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
@@ -46,6 +49,7 @@ class ContactNumbersWidget extends StatelessWidget {
       context: buildContext,
       builder: (context) {
         return ContactNumberListWidget(
+          showAddContact: showAddContact,
           listContactEntity: listContactsEntity,
           onTapContactItem: (contactNumberEntity, index) {
             onSelectedContactNumber(index);

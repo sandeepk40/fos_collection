@@ -11,5 +11,7 @@ abstract class WeekViewCalendarApi {
 
   @GET("user/weekwiseview")
   Future<WeekViewCalendarRespModel> fetchCalendarWeekView(
-      @Query("startDate") String? startDate, @Query("endDate") String? endDate);
+      @Query("startDate") String? startDate,
+      @Query("endDate") String? endDate,
+      @Query("userDateId") String? userDateId);
 }

@@ -93,6 +93,7 @@ AllocatedAccountModel _$AllocatedAccountModelFromJson(
               .toList() ??
           [],
       loanAccountBranchCode: json['branchCode'] as String? ?? '',
+      is3BrokenPTP: json['is3BrokenPTP'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$AllocatedAccountModelToJson(
@@ -127,6 +128,7 @@ Map<String, dynamic> _$AllocatedAccountModelToJson(
       'isIndivdual': instance.isIndividual,
       'isFollowup': instance.isFollowup,
       'isPTP': instance.isPTP,
+      'is3BrokenPTP': instance.is3BrokenPTP,
       'isCycleDue': instance.isCycleDue,
       'entityName': instance.entityName,
       'clusterId': instance.clusterId,

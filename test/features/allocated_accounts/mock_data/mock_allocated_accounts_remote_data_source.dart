@@ -114,6 +114,7 @@ class MockAllocatedAccountSuccessApiWithSingleContact extends Mock
     bool? isAgeing412FF,
     bool? isLastCurrentMonthUnpaid,
     String? repoStock,
+    bool? is3BrokenPTP,
   }) async {
     final value = AllocatedAccountRespModel.fromJson(
         allocatedAccountResponseSingleContact);
@@ -144,6 +145,7 @@ class MockAllocatedAccountSuccessApiWithMultipleContacts extends Mock
     bool? isAgeing2FF,
     bool? isAgeing3FF,
     bool? isAgeing412FF,
+    bool? is3BrokenPTP,
     bool? isLastCurrentMonthUnpaid,
     String? repoStock,
   }) async {
@@ -176,6 +178,7 @@ class MockAllocatedAccountSuccessApi extends Mock
     bool? isAgeing2FF,
     bool? isAgeing3FF,
     bool? isAgeing412FF,
+    bool? is3BrokenPTP,
     bool? isLastCurrentMonthUnpaid,
     String? repoStock,
   }) async {
@@ -207,6 +210,7 @@ class MockAllocatedAccountNoSearchResponseApi extends Mock
     bool? isAgeing2FF,
     bool? isAgeing3FF,
     bool? isAgeing412FF,
+    bool? is3BrokenPTP,
     bool? isLastCurrentMonthUnpaid,
     String? repoStock,
   }) async {
@@ -239,6 +243,7 @@ class MockAllocatedAccountSearchResponseApi extends Mock
     bool? isAgeing2FF,
     bool? isAgeing3FF,
     bool? isAgeing412FF,
+    bool? is3BrokenPTP,
     bool? isLastCurrentMonthUnpaid,
     String? repoStock,
   }) async {
@@ -401,6 +406,7 @@ class MockAllocatedAccountNoResponseApi extends Mock
     bool? isAgeing2FF,
     bool? isAgeing3FF,
     bool? isAgeing412FF,
+    bool? is3BrokenPTP,
     bool? isLastCurrentMonthUnpaid,
     String? repoStock,
   }) async {

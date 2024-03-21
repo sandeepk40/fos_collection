@@ -756,4 +756,7 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get technicalError => 'Technical error';
+
+  @override
+  String get threePlusBrokenPTPs => '3+ Broken PTPs';
 }

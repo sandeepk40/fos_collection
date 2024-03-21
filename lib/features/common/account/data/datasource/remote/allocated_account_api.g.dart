@@ -41,6 +41,7 @@ class _AllocatedAccountApi implements AllocatedAccountApi {
     bool? isAgeing412FF,
     bool? isLastCurrentMonthUnpaid,
     String? repoStock,
+    bool? is3BrokenPTP,
   }) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
@@ -65,6 +66,7 @@ class _AllocatedAccountApi implements AllocatedAccountApi {
       r'isAgeing412FF': isAgeing412FF,
       r'isLastCurrentMonthUnpaid': isLastCurrentMonthUnpaid,
       r'status': repoStock,
+      r'is3BrokenPTP': is3BrokenPTP,
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};

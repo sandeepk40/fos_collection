@@ -1596,6 +1596,12 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'Technical error'**
   String get technicalError;
+
+  /// No description provided for @threePlusBrokenPTPs.
+  ///
+  /// In en, this message translates to:
+  /// **'3+ Broken PTPs'**
+  String get threePlusBrokenPTPs;
 }
 
 class _AllocatedAccountLocalizationsDelegate extends LocalizationsDelegate<AllocatedAccountLocalizations> {

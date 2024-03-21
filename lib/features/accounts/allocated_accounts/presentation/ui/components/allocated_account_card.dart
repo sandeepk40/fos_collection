@@ -1,6 +1,7 @@
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
@@ -33,7 +34,8 @@ class AllocatedAccountCard extends StatelessWidget {
       required this.riskRatingText,
       required this.riskRatingColor,
       required this.contactNumberEntity,
-      this.onTapCard});
+      this.onTapCard,
+      this.is3BrokenPTP = false});
 
   final Function()? onTapCard;
   final String accountName;
@@ -47,6 +49,7 @@ class AllocatedAccountCard extends StatelessWidget {
   final RiskType? riskType;
   final CaseType caseType;
   final bool ccReferred;
+  final bool is3BrokenPTP;
   final String riskRatingText;
   final Color riskRatingColor;
   final List<ContactNumberEntity> contactNumberEntity;
@@ -136,7 +139,32 @@ class AllocatedAccountCard extends StatelessWidget {
                           dDate: dDate,
                           openingDPD: openingDPD,
                           currentDPD: currentDPD),
-                )
+                ),
+                if (is3BrokenPTP) ...[
+                  Padding(
+                      padding: const EdgeInsets.only(
+                          right: Constants.kPadding20,
+                          top: Constants.kPadding8,
+                          bottom: Constants.kPadding8),
+                      child: const _DividerLineWidget()),
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.warning,
+                        color: AppColors.darkErrorRed,
+                        size: Constants.kSize16,
+                      ),
+                      SizedBox(width: Constants.kPadding4),
+                      Text(
+                        context.allocatedAccountLocalization.threePlusBrokenPTPs,
+                        style: Theme.of(context)
+                            .textTheme
+                            .labelMedium
+                            ?.copyWith(color: AppColors.darkErrorRed),
+                      )
+                    ],
+                  ),
+                ]
               ],
             ),
           ),

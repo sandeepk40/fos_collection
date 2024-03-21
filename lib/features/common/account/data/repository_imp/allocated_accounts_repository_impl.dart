@@ -100,6 +100,8 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
           accountListingReqModel?.additionalFilterAttributes?[kIsAgeing412FF];
       var isLastCurrentMonthUnpaidValue = accountListingReqModel
           ?.additionalFilterAttributes?[kIsLastCurrentMonthUnpaid];
+      var is3BrokenPTP = accountListingReqModel
+          ?.additionalFilterAttributes?[kIs3BrokenPTP];
       String? sortOrder = AllocatedAccountsConstants.sortOrderMap[valueSortBy];
       AllocatedAccountRespModel response =
           await _allocatedAccountApi.fetchAllocatedAccounts(
@@ -120,6 +122,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
               isAgeing2FF: isAgeing2FFValue,
               isAgeing3FF: isAgeing3FFValue,
               isAgeing412FF: isAgeing412FFValue,
+              is3BrokenPTP: is3BrokenPTP,
               isLastCurrentMonthUnpaid: isLastCurrentMonthUnpaidValue,
               repoStock: accountListingReqModel?.repoStock,
               sortOrder: sortOrder);
@@ -306,6 +309,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             entityName: account.entityName,
             clusterId: account.clusterId,
             loanAccountBranchCode: account.loanAccountBranchCode,
+            is3BrokenPTP: account.is3BrokenPTP,
             contactNumberList: account.contactNumberList
                 ?.map(
                   (e) => ContactNumberEntity(

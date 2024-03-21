@@ -213,7 +213,7 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
           if ((accountType?.isEmpty ?? true) &&
               finOneList.isNotEmpty &&
               autoFinList.isNotEmpty) {
-            return Result.success(""); // pass which accountType you needed
+            return Result.success("");
           } else if (accountType == ApiParamsConstants.finnOne &&
               finOneList.isNotEmpty) {
             return Result.success(finOneList[0]);
@@ -221,7 +221,7 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
               autoFinList.isNotEmpty) {
             return Result.success(autoFinList[0]);
           } else {
-            return Result.failure(ErrorResponse("", [kFailedText]));
+            return Result.success("");
           }
         case APIStatus.failure:
           return Result.failure(

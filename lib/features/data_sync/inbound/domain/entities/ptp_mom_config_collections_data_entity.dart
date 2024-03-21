@@ -20,17 +20,17 @@ class PTPMOMConfigCollectionsDataEntity with EquatableMixin {
         personContactedDataEntity
       ];
 
-  PTPMOMConfigCollectionsDataEntity copyWith() {
-    return PTPMOMConfigCollectionsDataEntity(
-      configDataEntity: configDataEntity?.map((e) => e.copyWith()).toList(),
-      vehicleWithDataEntity:
-          vehicleWithDataEntity?.map((e) => e.copyWith()).toList(),
-      proofOfVisitDataEntity:
-          proofOfVisitDataEntity?.map((e) => e.copyWith()).toList(),
-      personContactedDataEntity:
-          personContactedDataEntity?.map((e) => e.copyWith()).toList(),
-    );
-  }
+// PTPMOMConfigCollectionsDataEntity copyWith() {
+//   return PTPMOMConfigCollectionsDataEntity(
+//     configDataEntity: configDataEntity?.map((e) => e.copyWith()).toList(),
+//     vehicleWithDataEntity:
+//         vehicleWithDataEntity?.map((e) => e.copyWith()).toList(),
+//     proofOfVisitDataEntity:
+//         proofOfVisitDataEntity?.map((e) => e.copyWith()).toList(),
+//     personContactedDataEntity:
+//         personContactedDataEntity?.map((e) => e.copyWith()).toList(),
+//   );
+// }
 }
 
 class ConfigurationsDataEntity with EquatableMixin {
@@ -42,12 +42,12 @@ class ConfigurationsDataEntity with EquatableMixin {
   @override
   List<Object?> get props => [ConfigName, configListEntity];
 
-  ConfigurationsDataEntity copyWith() {
-    return ConfigurationsDataEntity(
-      ConfigName,
-      configListEntity?.toList(),
-    );
-  }
+// ConfigurationsDataEntity copyWith() {
+//   return ConfigurationsDataEntity(
+//     ConfigName,
+//     configListEntity?.toList(),
+//   );
+// }
 }
 
 class ConfigurationsDataCommonEntity with EquatableMixin {
@@ -58,7 +58,7 @@ class ConfigurationsDataCommonEntity with EquatableMixin {
   @override
   List<Object?> get props => [name];
 
-  ConfigurationsDataCommonEntity copyWith() {
-    return ConfigurationsDataCommonEntity(name);
-  }
+// ConfigurationsDataCommonEntity copyWith() {
+//   return ConfigurationsDataCommonEntity(name);
+// }
 }

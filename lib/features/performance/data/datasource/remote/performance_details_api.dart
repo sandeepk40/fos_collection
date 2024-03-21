@@ -13,7 +13,7 @@ abstract class PerformanceDetailsApi {
 
   @POST("account/datamart/xoxo")
   Future<PerformanceDetailsResponseModel> getReporteesPerformanceDetails({
-    @Header("userId") required String UserId ,
+    @Header("userId") required String userId ,
     @Body() required Map<String, dynamic> requestValues,
   });
 }

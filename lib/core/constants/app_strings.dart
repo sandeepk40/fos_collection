@@ -525,3 +525,8 @@ const String kSettlementRequest = "isSettlementRequest";
 const String kVisitRequests = "isVisitRequest";
 const String kRepoSuggested = "isRepoSuggested";
 const String kLegalSuggested = "isLegalSuggested";
+
+const String kSettlementRequestValue = "Settlement Request";
+const String kVisitRequestsValue = "Supervisor Visit Needed";
+const String kRepoSuggestedValue = "Repo Suggested";
+const String kLegalSuggestedValue = "Legal Suggested";

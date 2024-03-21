@@ -106,6 +106,34 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
           accountListingReqModel?.additionalFilterAttributes?[kRepoSuggested];
       var isLegalSuggested =
           accountListingReqModel?.additionalFilterAttributes?[kLegalSuggested];
+      if(valueCollectionStatus.toString().isEmpty){
+        if(isVisitRequest??false){
+          valueCollectionStatus = kVisitRequestsValue;
+        }
+        if(isSettlementRequest??false){
+          valueCollectionStatus = kSettlementRequestValue;
+        }
+        if(isRepoSuggested??false){
+          valueCollectionStatus = kRepoSuggestedValue;
+        }
+        if(isLegalSuggested??false){
+          valueCollectionStatus = kLegalSuggested;
+        }
+      }
+      if(valueCollectionStatus != null){
+        if(isVisitRequest??false){
+          valueCollectionStatus = valueCollectionStatus+","+kVisitRequestsValue;
+        }
+        if(isSettlementRequest??false){
+          valueCollectionStatus = valueCollectionStatus+","+kSettlementRequestValue;
+        }
+        if(isRepoSuggested??false){
+          valueCollectionStatus = valueCollectionStatus+","+kRepoSuggestedValue;
+        }
+        if(isLegalSuggested??false){
+          valueCollectionStatus = valueCollectionStatus+","+kLegalSuggested;
+        }
+      }
       var isLastCurrentMonthUnpaidValue = accountListingReqModel
           ?.additionalFilterAttributes?[kIsLastCurrentMonthUnpaid];
       String? sortOrder = AllocatedAccountsConstants.sortOrderMap[valueSortBy];
@@ -130,10 +158,6 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
               isAgeing412FF: isAgeing412FFValue,
               isLastCurrentMonthUnpaid: isLastCurrentMonthUnpaidValue,
               repoStock: accountListingReqModel?.repoStock,
-              isLegalSuggested: isLegalSuggested,
-              isRepoSuggested: isRepoSuggested,
-              isSettlementRequest: isSettlementRequest,
-              isVisitRequests: isVisitRequest,
               sortOrder: sortOrder);
 
       switch (checkResponseStatus(response.status)) {

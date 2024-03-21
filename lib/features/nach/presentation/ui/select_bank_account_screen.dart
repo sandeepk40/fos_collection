@@ -154,15 +154,16 @@ class SelectBankAccountView extends StatelessWidget {
             : state.status == SelectBankAccountStatus.failure
                 ? IgnorePointer()
                 : Stack(
-                  children: [
-                    Column(
+                    children: [
+                      Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          getBankAccountList(
-                                  state.selectBankAccountListEntity?.accountList)
+                          getBankAccountList(state
+                                  .selectBankAccountListEntity?.accountList)
                               ? Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Padding(
                                         padding: const EdgeInsets.all(
@@ -187,7 +188,8 @@ class SelectBankAccountView extends StatelessWidget {
                                             shrinkWrap: true,
                                             itemBuilder: (context, index) {
                                               SelectBankAccountEntity? entity =
-                                                  state.selectBankAccountListEntity
+                                                  state
+                                                      .selectBankAccountListEntity
                                                       ?.accountList[index];
                                               return BankAccountWidget(
                                                 selectBankAccountEntity: entity,
@@ -199,12 +201,11 @@ class SelectBankAccountView extends StatelessWidget {
                                                     context
                                                         .read<
                                                             SelectBankAccountBloc>()
-                                                        .add(
-                                                            OnChangeSelectBankAccountEvent(
-                                                                selectedAccount:
-                                                                    value,
-                                                                selectAccountIndex:
-                                                                    index));
+                                                        .add(OnChangeSelectBankAccountEvent(
+                                                            selectedAccount:
+                                                                value,
+                                                            selectAccountIndex:
+                                                                index));
                                                   }
                                                 },
                                               );
@@ -242,7 +243,8 @@ class SelectBankAccountView extends StatelessWidget {
                                               child: InkWell(
                                                 onTap: () {
                                                   context
-                                                      .read<SelectBankAccountBloc>()
+                                                      .read<
+                                                          SelectBankAccountBloc>()
                                                       .add(
                                                           GetParticipatingBankListEvent());
                                                 },
@@ -252,9 +254,10 @@ class SelectBankAccountView extends StatelessWidget {
                                                       .participatingBanksList,
                                                   style: TextStyle(
                                                     color: context.getColor(
-                                                        AppColor.secondary_blue),
-                                                    decoration:
-                                                        TextDecoration.underline,
+                                                        AppColor
+                                                            .secondary_blue),
+                                                    decoration: TextDecoration
+                                                        .underline,
                                                   ),
                                                 ),
                                               )),
@@ -272,12 +275,13 @@ class SelectBankAccountView extends StatelessWidget {
                               Container(
                                 padding: EdgeInsets.all(Constants.kPadding16),
                                 decoration: BoxDecoration(
-                                  color: context.getColor(AppColor.primary_white),
+                                  color:
+                                      context.getColor(AppColor.primary_white),
                                   borderRadius: BorderRadius.only(
                                       topLeft:
                                           Radius.circular(Constants.kPadding10),
-                                      topRight:
-                                          Radius.circular(Constants.kPadding10)),
+                                      topRight: Radius.circular(
+                                          Constants.kPadding10)),
                                   boxShadow: [
                                     BoxShadow(
                                       color: Colors.grey.withOpacity(0.13),
@@ -303,7 +307,8 @@ class SelectBankAccountView extends StatelessWidget {
                                           height: Constants.kSize40,
                                           width: Constants.kSize128,
                                           onButtonPress: () {
-                                            showAddBankAccountBottomSheet(context);
+                                            showAddBankAccountBottomSheet(
+                                                context);
                                           },
                                         ),
                                       ),
@@ -319,12 +324,14 @@ class SelectBankAccountView extends StatelessWidget {
                                             bottom: Constants.kPadding12),
                                         child: FilledButtonWidget(
                                           title: context
-                                              .allocatedAccountLocalization.proceed,
+                                              .allocatedAccountLocalization
+                                              .proceed,
                                           width: Constants.kSize128,
                                           onButtonPress: getBankAccountList(state
                                                       .selectBankAccountListEntity
                                                       ?.accountList) &&
-                                                  state.selectedAccount.isNotEmpty
+                                                  state.selectedAccount
+                                                      .isNotEmpty
                                               ? () {
                                                   if (state.selectAccountIndex !=
                                                           -1 &&
@@ -361,12 +368,13 @@ class SelectBankAccountView extends StatelessWidget {
                           )
                         ],
                       ),
-                    if(state.status == SelectBankAccountStatus.participateBankListLoading)
-                      Center(
-                        child: TransparentLoaderWidget(),
-                      )
-                  ],
-                ),
+                      if (state.status ==
+                          SelectBankAccountStatus.participateBankListLoading)
+                        Center(
+                          child: TransparentLoaderWidget(),
+                        )
+                    ],
+                  ),
       );
     });
   }
@@ -554,7 +562,8 @@ class SelectBankAccountView extends StatelessWidget {
               Navigator.of(context).pop();
             } else {
               Navigator.of(context).pop();
-              Navigator.push(context, MaterialPageRoute(builder: (context) {
+              collectionGlobalNavigatorKey.currentState
+                  ?.push(MaterialPageRoute(builder: (context) {
                 return ACHMandateScreen(
                   listContactNumber: listContactNumber ?? [],
                   installmentAmount: installmentAmount ?? 0.0,

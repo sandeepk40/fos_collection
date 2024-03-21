@@ -20,7 +20,8 @@ class PerformanceDetailsRepositoryImpl extends PerformanceDetailsRepository {
   }
 
   @override
-  Future<Result<PerformanceDetailsResponseModel>> getReporteesPerformanceDetails(PerformanceDetailsRequestModel performanceDetailsRequestModel, String userId) async{
+  Future<Result<PerformanceDetailsResponseModel>> getReporteesPerformanceDetails(
+      PerformanceDetailsRequestModel performanceDetailsRequestModel, String userId) async{
     if (await networkInfo.isConnected() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }

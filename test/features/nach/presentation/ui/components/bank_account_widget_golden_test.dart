@@ -44,7 +44,7 @@ void main() {
         ..addScenario(
             "Bank Account",
             SizedBox(
-              height: 150,
+              height: 180,
               child: BankAccountWidget(
                 selectedAccount: "1234567890123456",
                 selectBankAccount: (value) {},
@@ -54,7 +54,7 @@ void main() {
         ..addScenario(
             "Bank Account",
             SizedBox(
-              height: 150,
+              height: 180,
               child: BankAccountWidget(
                 selectedAccount: "",
                 selectBankAccount: (value) {},

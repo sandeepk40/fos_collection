@@ -3,6 +3,7 @@ class NACHConstants {
   static const String kCurrent = "Current";
   static const String kActive = "Active";
   static const String kInActive = "Inactive";
+  static const String kRejected = "Rejected";
   static const String kParticipateBankListFileName = "participate_banks.xlsx";
   static const String kBorrower = "Borrower";
   static const String kCoBorrower = "Co-borrower";
@@ -34,4 +35,8 @@ class NACHConstants {
   static const String kInValid = "invalid";
   static const String kBankListSaved = "Bank List saved successfully";
   static const String kBankListFailed = "Error saving file";
+  static const String kEMandate = "E-Mandate";
+  static const String kENach = "E-Nach";
+  static const String kScanNach = "Scan Nach";
+  static const String kUpi = "UPI";
 }

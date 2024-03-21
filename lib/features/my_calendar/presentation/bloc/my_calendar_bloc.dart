@@ -19,6 +19,7 @@ import "../../../common/account/data/repository_imp/allocated_accounts_repositor
 import "../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../common/account/domain/entities/allocated_account_request_entity.dart";
 import "../../../common/account/domain/repositories/allocated_accounts_repository.dart";
+import "../../../common/user/data/models/user_info_response_model.dart";
 import "../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../common/user/domain/repository/user_info_repository.dart";
@@ -73,18 +74,18 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
       Emitter<MyCalendarDataState> emit) async {
     bool isConnected = await connectivityInfo.isConnected();
     UserInfoEntity userInfoEntity = await userInfoRepository.getUserInfo();
-
     List<ReporteeDetailsEntity> reportees = userInfoEntity.reporteesList
             ?.map((obj) =>
                 ReporteeDetailsEntity(name: obj.userName, sapCode: obj.sapCode))
             .toList() ??
         [];
-
     if (reportees.isNotEmpty) {
       reportees.insert(0, ReporteeDetailsEntity());
     }
 
     emit(state.copyWith(
+      toggleCalendarFormat: CalendarFormat.week,
+      currentCalendarFormat: CalendarFormat.week,
       allAllocatedAccounts: [],
       followUpAllocatedAccounts: [],
       cycleDueAllocatedAccounts: [],

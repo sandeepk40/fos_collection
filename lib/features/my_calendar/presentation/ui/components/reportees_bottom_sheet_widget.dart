@@ -80,8 +80,17 @@ class ReposteesBottomSheetWidget extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(
-              height: Constants.kSize10,
+            Padding(
+              padding: const EdgeInsets.only(
+                  // left: Constants.kSize10,
+                  // right: Constants.kSize10,
+                  top: Constants.kSize10,
+                  bottom: Constants.kSize20),
+              child: Divider(
+                color: context.getColor(AppColor.primary_light_grey1),
+                thickness: Constants.kSize0_5,
+                height: Constants.kSize0_5,
+              ),
             ),
             FilledButtonWidget(
               onButtonPress: () {

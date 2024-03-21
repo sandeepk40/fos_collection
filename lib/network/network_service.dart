@@ -14,7 +14,7 @@ class CollectionNetworkClient {
   static CollectionNetworkClient? _dioClient;
   static late Dio _dio;
   //TODO:- Remove this line when ur calling actual API
-  static bool isLocalServer = true;
+  static bool isLocalServer = false;
 
   factory CollectionNetworkClient() {
     //TODO:- Remove if condition when ur calling actual API

@@ -74,7 +74,7 @@ class _CalendarViewState extends State<CalendarView> {
               if (state.userInfoEntity != null &&
                   state.userInfoEntity!.isSupervisor()) {
                 return Padding(
-                  padding: const EdgeInsets.only(left: Constants.kPadding16),
+                  padding: const EdgeInsets.only(left: Constants.kSize4),
                   child: InkWell(
                     onTap: () {
                       if (state.isConnected ?? true) {
@@ -86,7 +86,10 @@ class _CalendarViewState extends State<CalendarView> {
                       children: [
                         Text(
                           state.selectedReportee != null
-                              ? "${context.dispositionAndDepositionLocalization.calendar} (${state.selectedReportee?.name})"
+                              ? state.selectedReportee?.sapCode != null
+                                  ? "${context.dispositionAndDepositionLocalization.calendar} (${state.selectedReportee?.name})"
+                                  : context
+                                      .collectionCommonLocalization.myCalendar
                               : context.collectionCommonLocalization.myCalendar,
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
@@ -104,7 +107,7 @@ class _CalendarViewState extends State<CalendarView> {
                 );
               } else {
                 return Padding(
-                  padding: const EdgeInsets.only(left: Constants.kPadding16),
+                  padding: const EdgeInsets.only(left: Constants.kSize4),
                   child: Text(
                     context.collectionCommonLocalization.myCalendar,
                     style: Theme.of(context).textTheme.titleMedium,
@@ -138,15 +141,13 @@ class _CalendarViewState extends State<CalendarView> {
                             ? [true, false]
                             : [false, true],
                     onToggleSelectioncallback: (value) async {
-                      if (await CommonUtils.getNetworkStatus()) {
-                        if (context != null && context.mounted) {
-                          widget.calendarScreenActions?.onChangeCalendarFormat(
-                              context: context,
-                              isToggle: true,
-                              toggleCalendarformat: value == 0
-                                  ? CalendarFormat.week
-                                  : CalendarFormat.month);
-                        }
+                      if (state.isConnected == true) {
+                        widget.calendarScreenActions?.onChangeCalendarFormat(
+                            context: context,
+                            isToggle: true,
+                            toggleCalendarformat: value == 0
+                                ? CalendarFormat.week
+                                : CalendarFormat.month);
                       }
                     },
                   );

@@ -296,6 +296,9 @@ class LoanDetails {
   @JsonKey(name: "futureSOH", defaultValue: 0.00)
   late double? futureSOH;
 
+  @JsonKey(name: "aum", defaultValue: 0.00)
+  late double? aum;
+
   @JsonKey(name: "contractStatus", defaultValue: "")
   late String? contractStatus;
 
@@ -394,6 +397,7 @@ class LoanDetails {
       this.dueDay,
       this.frequency,
       this.futureSOH,
+      this.aum,
       this.instalmentType,
       this.legalCharges,
       this.lineOfBusiness,

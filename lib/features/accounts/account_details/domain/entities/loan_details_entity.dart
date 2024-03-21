@@ -17,6 +17,7 @@ class LoanDetailsEntity {
   double? nextInstallmentAmount;
   String? nextInstallmentDate;
   double? futureSOH;
+  double? aum;
   String? contractStatus;
   String? openingDPD;
   String? currentDPD;
@@ -58,6 +59,7 @@ class LoanDetailsEntity {
       this.nextInstallmentAmount,
       this.nextInstallmentDate,
       this.futureSOH,
+      this.aum,
       this.contractStatus,
       this.openingDPD,
       this.currentDPD,
@@ -113,9 +115,9 @@ class LoanDetailsEntity {
     data[kNextInstallmentDate] = [
       TableCell(cellText: nextInstallmentDate ?? "")
     ];
-    data[kFutureSOH] = [
+    data[kAUM] = [
       TableCell(
-          cellText: "${CommonUtils.formatAmountWithCommas(futureSOH ?? 0.00)}")
+          cellText: "${CommonUtils.formatAmountWithCommas(aum ?? 0.00)}")
     ];
     data[kContractStatus] = [TableCell(cellText: contractStatus ?? "")];
     data[kOpeningDPD] = [
@@ -136,7 +138,7 @@ class LoanDetailsEntity {
     data[kTotalOverdue] = [
       TableCell(
           cellText:
-              "${CommonUtils.formatAmountWithCommas( CommonUtils.computeTotalOverDueAmountInLoan(this))}")
+              "${CommonUtils.formatAmountWithCommas(CommonUtils.computeTotalOverDueAmountInLoan(this))}")
     ];
     data[kChequeReturnCharges] = [
       TableCell(
@@ -151,7 +153,7 @@ class LoanDetailsEntity {
           cellText:
               "${CommonUtils.formatAmountWithCommas(legalCharges ?? 0.00)}")
     ];
-    data[kVehicleReleaseCharges] = [
+    data[kRepossessionCharges] = [
       TableCell(
           cellText:
               "${CommonUtils.formatAmountWithCommas(vehicleReleaseCharges ?? 0.00)}")

@@ -271,6 +271,18 @@ abstract class CollectionCommonLocalizations {
   /// **'Search using HPA & Vehicle no.'**
   String get searchFieldHintTextText;
 
+  /// No description provided for @localSearchFieldHintText.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter HPA/Vehicle no./Cust. Name.'**
+  String get localSearchFieldHintText;
+
+  /// No description provided for @globalSearchFieldHintText.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter HPA/ Vehicle no.'**
+  String get globalSearchFieldHintText;
+
   /// No description provided for @allocatedAccountSearchResultText1Text.
   ///
   /// In en, this message translates to:

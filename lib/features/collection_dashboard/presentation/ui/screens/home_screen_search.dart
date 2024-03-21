@@ -26,6 +26,7 @@ class HomeScreenSearch extends StatelessWidget {
   HomeScreenSearch({super.key, HomeScreenSearchActions? actions}) {
     homeScreenSearchActions = actions ?? HomeScreenSearchActions();
   }
+
   HomeScreenSearchActions? homeScreenSearchActions;
 
   @override
@@ -142,7 +143,7 @@ class HomeScreenSearch extends StatelessWidget {
     return SearchWidget(
       searchTextMaxLength: AllocatedAccountsConstants.kMaxLength15,
       searchFieldHintText:
-          context.collectionCommonLocalization.searchFieldHintTextText,
+          context.collectionCommonLocalization.globalSearchFieldHintText,
       searchRegXText: AllocatedAccountsConstants.kSearchRegXText,
       onClickSearchIcon: (searchText) {
         context
@@ -157,6 +158,7 @@ class AccountsListSearchWidget extends StatelessWidget {
   final List<AllocatedAccountEntity> listAccounts;
   final Key? accountListKey;
   HomeScreenSearchActions? actions;
+
   AccountsListSearchWidget(
       {required this.listAccounts, this.accountListKey, this.actions});
 

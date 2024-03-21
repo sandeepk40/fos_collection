@@ -61,6 +61,8 @@ dependencies:
   fos_mobile_common:
     git:
       url: git@bitbucket.org:mmfss/fos-mobile-common.git
+      version: 1.0.0
+  # <-
   dotted_border: ^2.1.0
   image_picker: 1.0.4
   file_picker: 5.3.1

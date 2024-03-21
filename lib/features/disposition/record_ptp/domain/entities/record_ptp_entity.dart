@@ -71,6 +71,7 @@ class RecordPtpEntity with EquatableMixin {
     this.userId,
     this.superVisorVisitStatus,
     this.customerTraceableStatusTypes,
+    this.totalConsumedLimit,
   });
   AllocatedAccountEntity? allocatedAccountEntity;
   List<String> modeOfContact;
@@ -128,6 +129,8 @@ class RecordPtpEntity with EquatableMixin {
   String? userId;
   SuperVisorVisitStatusTypes? superVisorVisitStatus;
   CustomerTraceableStatusTypes? customerTraceableStatusTypes;
+  int? totalConsumedLimit;
+
   @override
   List<Object?> get props => [
         modeOfContact,
@@ -182,6 +185,7 @@ class RecordPtpEntity with EquatableMixin {
         userId,
         superVisorVisitStatus,
         customerTraceableStatusTypes,
+        totalConsumedLimit,
       ];
 
   RecordPtpWhichForm? whichFormCase() {
@@ -281,24 +285,31 @@ class RecordPtpEntity with EquatableMixin {
   Map<String, dynamic> toJson() {
     RecordPtpWhichForm? whichCase = whichFormCase();
     Map<String, dynamic> data = {
-      RecordPtpRequestMapper.hpaNo: allocatedAccountEntity?.loanAccountNumber ?? "",
-      RecordPtpRequestMapper.contactMode: selectModeOfContact.toString().toUpperCase(),
+      RecordPtpRequestMapper.hpaNo:
+          allocatedAccountEntity?.loanAccountNumber ?? "",
+      RecordPtpRequestMapper.contactMode:
+          selectModeOfContact.toString().toUpperCase(),
       RecordPtpRequestMapper.disposition: selectDispositionEntity?.name ?? "",
     };
     if (comments != null) {
       data[RecordPtpRequestMapper.comments] = comments;
     }
     if (allocatedAccountEntity?.customerEmail != null) {
-      data[RecordPtpRequestMapper.customerEmail] = allocatedAccountEntity?.customerEmail?.trim();
+      data[RecordPtpRequestMapper.customerEmail] =
+          allocatedAccountEntity?.customerEmail?.trim();
     }
     if (allocatedAccountEntity?.clusterId != null) {
-      data[RecordPtpRequestMapper.clusterId] = allocatedAccountEntity?.clusterId;
+      data[RecordPtpRequestMapper.clusterId] =
+          allocatedAccountEntity?.clusterId;
     }
 
-    if (allocatedAccountEntity?.customerName != null && allocatedAccountEntity?.customerName?.isNotEmpty == true) {
-      data[RecordPtpRequestMapper.customerName] = allocatedAccountEntity?.customerName?.trim();
+    if (allocatedAccountEntity?.customerName != null &&
+        allocatedAccountEntity?.customerName?.isNotEmpty == true) {
+      data[RecordPtpRequestMapper.customerName] =
+          allocatedAccountEntity?.customerName?.trim();
     } else if (allocatedAccountEntity?.accountName != null) {
-      data[RecordPtpRequestMapper.customerName] = allocatedAccountEntity?.accountName?.trim();
+      data[RecordPtpRequestMapper.customerName] =
+          allocatedAccountEntity?.accountName?.trim();
     }
 
     data[RecordPtpRequestMapper.allocatedUser] = userId;
@@ -307,60 +318,74 @@ class RecordPtpEntity with EquatableMixin {
       data[RecordPtpRequestMapper.latitude] = latitude.toString();
     }
     if (selectSubDispositionEntity?.name != null) {
-      data[RecordPtpRequestMapper.subDisposition] = selectSubDispositionEntity?.name ?? "";
+      data[RecordPtpRequestMapper.subDisposition] =
+          selectSubDispositionEntity?.name ?? "";
     }
     if (selectDispositionEntity?.actionCode != null &&
         (selectDispositionEntity?.actionCode ?? "").isNotEmpty) {
-      data[RecordPtpRequestMapper.actionCode] = selectDispositionEntity?.actionCode ?? "";
+      data[RecordPtpRequestMapper.actionCode] =
+          selectDispositionEntity?.actionCode ?? "";
     } else if (selectSubDispositionEntity?.actionCode != null) {
-      data[RecordPtpRequestMapper.actionCode] = selectSubDispositionEntity?.actionCode ?? "";
+      data[RecordPtpRequestMapper.actionCode] =
+          selectSubDispositionEntity?.actionCode ?? "";
     }
 
-    data[RecordPtpRequestMapper.autoFollowupDays] = selectSubDispositionEntity?.autoFollowupDays;
-    data[RecordPtpRequestMapper.autoFollowupUnpaid] = selectSubDispositionEntity?.autoFollowupUnpaid;
+    data[RecordPtpRequestMapper.autoFollowupDays] =
+        selectSubDispositionEntity?.autoFollowupDays;
+    data[RecordPtpRequestMapper.autoFollowupUnpaid] =
+        selectSubDispositionEntity?.autoFollowupUnpaid;
     data[RecordPtpRequestMapper.autoFollowupMonthEnd] =
         selectSubDispositionEntity?.autoFollowupMonthEnd;
     data[RecordPtpRequestMapper.enableSupervisorVisitFlag] =
         selectSubDispositionEntity?.enableSupervisorFlag;
     if (selectedSupervisorVisitStatus ?? false) {
-      data[RecordPtpRequestMapper.enableSRVisit] = selectedSupervisorVisitStatus;
+      data[RecordPtpRequestMapper.enableSRVisit] =
+          selectedSupervisorVisitStatus;
     }
 
     ContactNumberEntity? contactNumberEntity =
         allocatedAccountEntity?.contactNumberList?.firstWhere((element) =>
             element.type?.toLowerCase() == kPrimaryNumber.toLowerCase());
     if ((contactNumberEntity?.phoneNumber ?? "").isNotEmpty) {
-      data[RecordPtpRequestMapper.contactNo] = contactNumberEntity?.phoneNumber.toString();
+      data[RecordPtpRequestMapper.contactNo] =
+          contactNumberEntity?.phoneNumber.toString();
     }
     switch (whichCase) {
       case RecordPtpWhichForm.promiseToPayCall:
         data[RecordPtpRequestMapper.ptpAmount] = amount?.toDouble();
-        data[RecordPtpRequestMapper.ptpDate] = DateTimeHelper.changeDateFormatRecordPtp(date);
+        data[RecordPtpRequestMapper.ptpDate] =
+            DateTimeHelper.changeDateFormatRecordPtp(date);
         data[RecordPtpRequestMapper.time] = time;
         data[RecordPtpRequestMapper.address] = contactFullAddress;
         break;
       case RecordPtpWhichForm.promiseToPayWalkInBranchCall:
         data[RecordPtpRequestMapper.ptpAmount] = amount?.toDouble();
-        data[RecordPtpRequestMapper.ptpDate] = DateTimeHelper.changeDateFormatRecordPtp(date);
+        data[RecordPtpRequestMapper.ptpDate] =
+            DateTimeHelper.changeDateFormatRecordPtp(date);
         break;
       case RecordPtpWhichForm.followupCall:
         if (allocatedAccountEntity?.lineOfBusiness == kBFE) {
-          data[RecordPtpRequestMapper.followUpDate] = calenderDate?.replaceAll('/', '-');
+          data[RecordPtpRequestMapper.followUpDate] =
+              calenderDate?.replaceAll('/', '-');
         } else {
-          data[RecordPtpRequestMapper.followUpDate] = DateTimeHelper.changeDateFormatRecordPtp(date);
+          data[RecordPtpRequestMapper.followUpDate] =
+              DateTimeHelper.changeDateFormatRecordPtp(date);
         }
         data[RecordPtpRequestMapper.contactNo] = contactNumberText;
         break;
       case RecordPtpWhichForm.promiseToPayVisit:
-        data[RecordPtpRequestMapper.personContacted] = selectPersonContactedEntity?.name ?? "";
+        data[RecordPtpRequestMapper.personContacted] =
+            selectPersonContactedEntity?.name ?? "";
         data[RecordPtpRequestMapper.ptpAmount] = amount?.toDouble();
-        data[RecordPtpRequestMapper.ptpDate] = DateTimeHelper.changeDateFormatRecordPtp(date);
+        data[RecordPtpRequestMapper.ptpDate] =
+            DateTimeHelper.changeDateFormatRecordPtp(date);
         data[RecordPtpRequestMapper.time] = time;
         data[RecordPtpRequestMapper.address] = contactFullAddress;
         data[RecordPtpRequestMapper.isVehicleSeen] =
             selectedVehicleSeenOption == kYes ? true : false;
         if (selectedVehicleSeenOption == kYes) {
-          data[RecordPtpRequestMapper.vehicleIsWith] = selectVehicleWithEntity?.name ?? "";
+          data[RecordPtpRequestMapper.vehicleIsWith] =
+              selectVehicleWithEntity?.name ?? "";
         }
         if (selectedVehicleSeenOption == kYes &&
             selectedVehicleImages.isNotEmpty) {
@@ -369,13 +394,16 @@ class RecordPtpEntity with EquatableMixin {
         }
         break;
       case RecordPtpWhichForm.promiseToPayWalkInBranchVisit:
-        data[RecordPtpRequestMapper.personContacted] = selectPersonContactedEntity?.name ?? "";
+        data[RecordPtpRequestMapper.personContacted] =
+            selectPersonContactedEntity?.name ?? "";
         data[RecordPtpRequestMapper.ptpAmount] = amount?.toDouble();
-        data[RecordPtpRequestMapper.ptpDate] = DateTimeHelper.changeDateFormatRecordPtp(date);
+        data[RecordPtpRequestMapper.ptpDate] =
+            DateTimeHelper.changeDateFormatRecordPtp(date);
         data[RecordPtpRequestMapper.isVehicleSeen] =
             selectedVehicleSeenOption == kYes ? true : false;
         if (selectedVehicleSeenOption == kYes) {
-          data[RecordPtpRequestMapper.vehicleIsWith] = selectVehicleWithEntity?.name ?? "";
+          data[RecordPtpRequestMapper.vehicleIsWith] =
+              selectVehicleWithEntity?.name ?? "";
         }
         if (selectedVehicleSeenOption == kYes &&
             selectedVehicleImages.isNotEmpty) {
@@ -384,17 +412,21 @@ class RecordPtpEntity with EquatableMixin {
         }
         break;
       case RecordPtpWhichForm.followupVisit:
-        data[RecordPtpRequestMapper.personContacted] = selectPersonContactedEntity?.name ?? "";
+        data[RecordPtpRequestMapper.personContacted] =
+            selectPersonContactedEntity?.name ?? "";
         data[RecordPtpRequestMapper.address] = contactFullAddress;
         if (allocatedAccountEntity?.lineOfBusiness == kBFE) {
-          data[RecordPtpRequestMapper.followUpDate] = calenderDate?.replaceAll('/', '-');
+          data[RecordPtpRequestMapper.followUpDate] =
+              calenderDate?.replaceAll('/', '-');
         } else {
-          data[RecordPtpRequestMapper.followUpDate] = DateTimeHelper.changeDateFormatRecordPtp(date);
+          data[RecordPtpRequestMapper.followUpDate] =
+              DateTimeHelper.changeDateFormatRecordPtp(date);
         }
         data[RecordPtpRequestMapper.isVehicleSeen] =
             selectedVehicleSeenOption == kYes ? true : false;
         if (selectedVehicleSeenOption == kYes) {
-          data[RecordPtpRequestMapper.vehicleIsWith] = selectVehicleWithEntity?.name ?? "";
+          data[RecordPtpRequestMapper.vehicleIsWith] =
+              selectVehicleWithEntity?.name ?? "";
         }
         if (selectedVehicleSeenOption == kYes &&
             selectedVehicleImages.isNotEmpty) {
@@ -405,12 +437,14 @@ class RecordPtpEntity with EquatableMixin {
       case RecordPtpWhichForm.willNotPayCall:
         break;
       case RecordPtpWhichForm.willNotPayVisit:
-        data[RecordPtpRequestMapper.personContacted] = selectPersonContactedEntity?.name ?? "";
+        data[RecordPtpRequestMapper.personContacted] =
+            selectPersonContactedEntity?.name ?? "";
         data[RecordPtpRequestMapper.isVehicleSeen] =
             selectedVehicleSeenOption == kYes ? true : false;
         data[RecordPtpRequestMapper.isInsuranceClaimSeen] =
             selectedInsuranceClaimFormOption == kYes ? true : false;
-        data[RecordPtpRequestMapper.isFIRSeen] = selectedHaveSeenFIROption == kYes ? true : false;
+        data[RecordPtpRequestMapper.isFIRSeen] =
+            selectedHaveSeenFIROption == kYes ? true : false;
         if (selectSubDispositionEntity?.name == kInsuranceClaimPending) {
           if (selectedInsuranceClaimFormOption == kYes &&
               selectedInsuranceClaimFormImages.isNotEmpty) {
@@ -435,26 +469,30 @@ class RecordPtpEntity with EquatableMixin {
               uploadedVehicleImages?.map((e) => e.toMap()).toList() ?? [];
         }
         if (selectedVehicleSeenOption == kYes) {
-          data[RecordPtpRequestMapper.vehicleIsWith] = selectVehicleWithEntity?.name ?? "";
+          data[RecordPtpRequestMapper.vehicleIsWith] =
+              selectVehicleWithEntity?.name ?? "";
         }
         break;
       case RecordPtpWhichForm.canNotPayCall:
         if (selectSubDispositionEntity?.name == kCustomerExpired) {
           if (selectedDeathCertificateImages.isNotEmpty) {
-            data[RecordPtpRequestMapper.deathCertificateImageData] = uploadedDeathCertificateImages
-                    ?.map((e) => e.toMap())
-                    .toList() ??
-                [];
+            data[RecordPtpRequestMapper.deathCertificateImageData] =
+                uploadedDeathCertificateImages
+                        ?.map((e) => e.toMap())
+                        .toList() ??
+                    [];
           }
         }
         break;
       case RecordPtpWhichForm.canNotPayVisit:
-        data[RecordPtpRequestMapper.personContacted] = selectPersonContactedEntity?.name ?? "";
+        data[RecordPtpRequestMapper.personContacted] =
+            selectPersonContactedEntity?.name ?? "";
         data[RecordPtpRequestMapper.isVehicleSeen] =
             selectedVehicleSeenOption == kYes ? true : false;
         data[RecordPtpRequestMapper.isInsuranceClaimSeen] =
             selectedInsuranceClaimFormOption == kYes ? true : false;
-        data[RecordPtpRequestMapper.isFIRSeen] = selectedHaveSeenFIROption == kYes ? true : false;
+        data[RecordPtpRequestMapper.isFIRSeen] =
+            selectedHaveSeenFIROption == kYes ? true : false;
         if (selectSubDispositionEntity?.name == kInsuranceClaimPending) {
           if (selectedInsuranceClaimFormOption == kYes &&
               selectedInsuranceClaimFormImages.isNotEmpty) {
@@ -475,10 +513,11 @@ class RecordPtpEntity with EquatableMixin {
         }
         if (selectSubDispositionEntity?.name == kCustomerExpired) {
           if (selectedDeathCertificateImages.isNotEmpty) {
-            data[RecordPtpRequestMapper.deathCertificateImageData] = uploadedDeathCertificateImages
-                    ?.map((e) => e.toMap())
-                    .toList() ??
-                [];
+            data[RecordPtpRequestMapper.deathCertificateImageData] =
+                uploadedDeathCertificateImages
+                        ?.map((e) => e.toMap())
+                        .toList() ??
+                    [];
           }
         }
         if (selectedVehicleSeenOption == kYes &&
@@ -487,17 +526,20 @@ class RecordPtpEntity with EquatableMixin {
               uploadedVehicleImages?.map((e) => e.toMap()).toList() ?? [];
         }
         if (selectedVehicleSeenOption == kYes) {
-          data[RecordPtpRequestMapper.vehicleIsWith] = selectVehicleWithEntity?.name ?? "";
+          data[RecordPtpRequestMapper.vehicleIsWith] =
+              selectVehicleWithEntity?.name ?? "";
         }
         break;
       case RecordPtpWhichForm.customerNonContactableCall:
         data[RecordPtpRequestMapper.contactNo] = contactNumberText;
         break;
       case RecordPtpWhichForm.customerNonContactableVisit:
-        data[RecordPtpRequestMapper.personContacted] = selectPersonContactedEntity?.name ?? "";
+        data[RecordPtpRequestMapper.personContacted] =
+            selectPersonContactedEntity?.name ?? "";
         data[RecordPtpRequestMapper.address] = contactFullAddress;
         if (selectSubDispositionEntity?.name == kDoorLocked) {
-          data[RecordPtpRequestMapper.visitTypeProof] = selectProofOfVisitEntity?.name ?? "";
+          data[RecordPtpRequestMapper.visitTypeProof] =
+              selectProofOfVisitEntity?.name ?? "";
           if (selectProofOfVisitEntity?.name == kOther) {
             data[RecordPtpRequestMapper.mentionText] = mentionText ?? "";
           }
@@ -506,7 +548,8 @@ class RecordPtpEntity with EquatableMixin {
           data[RecordPtpRequestMapper.isVehicleSeen] =
               selectedVehicleSeenOption == kYes ? true : false;
           if (selectedVehicleSeenOption == kYes) {
-            data[RecordPtpRequestMapper.vehicleIsWith] = selectVehicleWithEntity?.name ?? "";
+            data[RecordPtpRequestMapper.vehicleIsWith] =
+                selectVehicleWithEntity?.name ?? "";
             if (selectedVehicleImages.isNotEmpty) {
               data[RecordPtpRequestMapper.vehicleImageData] =
                   uploadedVehicleImages?.map((e) => e.toMap()).toList() ?? [];
@@ -534,11 +577,13 @@ class RecordPtpEntity with EquatableMixin {
       case RecordPtpWhichForm.paymentDoneByCustomerCall:
         break;
       case RecordPtpWhichForm.paymentDoneByCustomerVisit:
-        data[RecordPtpRequestMapper.personContacted] = selectPersonContactedEntity?.name ?? "";
+        data[RecordPtpRequestMapper.personContacted] =
+            selectPersonContactedEntity?.name ?? "";
         data[RecordPtpRequestMapper.isVehicleSeen] =
             selectedVehicleSeenOption == kYes ? true : false;
         if (selectedVehicleSeenOption == kYes) {
-          data[RecordPtpRequestMapper.vehicleIsWith] = selectVehicleWithEntity?.name ?? "";
+          data[RecordPtpRequestMapper.vehicleIsWith] =
+              selectVehicleWithEntity?.name ?? "";
           if (selectedVehicleImages.isNotEmpty) {
             data[RecordPtpRequestMapper.vehicleImageData] =
                 uploadedVehicleImages?.map((e) => e.toMap()).toList() ?? [];
@@ -548,11 +593,13 @@ class RecordPtpEntity with EquatableMixin {
       case RecordPtpWhichForm.sendPaymentLinkCall:
         break;
       case RecordPtpWhichForm.sendPaymentLinkVisit:
-        data[RecordPtpRequestMapper.personContacted] = selectPersonContactedEntity?.name ?? "";
+        data[RecordPtpRequestMapper.personContacted] =
+            selectPersonContactedEntity?.name ?? "";
         data[RecordPtpRequestMapper.isVehicleSeen] =
             selectedVehicleSeenOption == kYes ? true : false;
         if (selectedVehicleSeenOption == kYes) {
-          data[RecordPtpRequestMapper.vehicleIsWith] = selectVehicleWithEntity?.name ?? "";
+          data[RecordPtpRequestMapper.vehicleIsWith] =
+              selectVehicleWithEntity?.name ?? "";
           if (selectedVehicleImages.isNotEmpty) {
             data[RecordPtpRequestMapper.vehicleImageData] =
                 uploadedVehicleImages?.map((e) => e.toMap()).toList() ?? [];
@@ -560,11 +607,13 @@ class RecordPtpEntity with EquatableMixin {
         }
         break;
       case RecordPtpWhichForm.collectPaymentVisit:
-        data[RecordPtpRequestMapper.personContacted] = selectPersonContactedEntity?.name ?? "";
+        data[RecordPtpRequestMapper.personContacted] =
+            selectPersonContactedEntity?.name ?? "";
         data[RecordPtpRequestMapper.isVehicleSeen] =
             selectedVehicleSeenOption == kYes ? true : false;
         if (selectedVehicleSeenOption == kYes) {
-          data[RecordPtpRequestMapper.vehicleIsWith] = selectVehicleWithEntity?.name ?? "";
+          data[RecordPtpRequestMapper.vehicleIsWith] =
+              selectVehicleWithEntity?.name ?? "";
           if (selectedVehicleImages.isNotEmpty) {
             data[RecordPtpRequestMapper.vehicleImageData] =
                 uploadedVehicleImages?.map((e) => e.toMap()).toList() ?? [];
@@ -581,7 +630,8 @@ class RecordPtpEntity with EquatableMixin {
           },
         );
         if (listTransactionDetails.isNotEmpty) {
-          data[RecordPtpRequestMapper.transactionDetails] = listTransactionDetails;
+          data[RecordPtpRequestMapper.transactionDetails] =
+              listTransactionDetails;
         }
         break;
       default:

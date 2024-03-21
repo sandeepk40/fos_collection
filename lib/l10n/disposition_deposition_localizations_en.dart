@@ -1,14 +1,17 @@
 import 'disposition_deposition_localizations.dart';
 
 /// The translations for English (`en`).
-class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLocalizations {
-  DispositionAndDepositionLocalizationsEn([String locale = 'en']) : super(locale);
+class DispositionAndDepositionLocalizationsEn
+    extends DispositionAndDepositionLocalizations {
+  DispositionAndDepositionLocalizationsEn([String locale = 'en'])
+      : super(locale);
 
   @override
   String get ptpRecordedSuccessfullyMessage => 'PTP recorded successfully.';
 
   @override
-  String get configCollectionsDataStorageFailureMessage => 'Config CollectionsData Storage Failure';
+  String get configCollectionsDataStorageFailureMessage =>
+      'Config CollectionsData Storage Failure';
 
   @override
   String get dispositionStorageFailureMessage => 'Disposition Storage Failure';
@@ -47,13 +50,15 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   String get subtitleText => 'Subtitle Text';
 
   @override
-  String get captureAdditionalVehicleImagesText => 'Capture Additional Vehicle images';
+  String get captureAdditionalVehicleImagesText =>
+      'Capture Additional Vehicle images';
 
   @override
   String get youCanUploadMax4ImagesText => 'You can upload max 4 images.';
 
   @override
-  String get vehicleTooltipText => 'Capture vehicle for all 4 sides \n(Front, back and both sides)';
+  String get vehicleTooltipText =>
+      'Capture vehicle for all 4 sides \n(Front, back and both sides)';
 
   @override
   String get addText => 'Add';
@@ -92,16 +97,20 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   String get acknowledgementSlipText => 'Acknowledgment slip';
 
   @override
-  String get acknowledgmentImageTooltipText => 'Acceptable file formats: .pdf, .jpeg, .png, .tiff. Maximum size per image: 2 MB';
+  String get acknowledgmentImageTooltipText =>
+      'Acceptable file formats: .pdf, .jpeg, .png, .tiff. Maximum size per image: 2 MB';
 
   @override
-  String get ensurePISAmountCorrectText => 'Ensure the pay-in slip amount and acknowledgement slip is Correct';
+  String get ensurePISAmountCorrectText =>
+      'Ensure the pay-in slip amount and acknowledgement slip is Correct';
 
   @override
-  String get pleaseVisitBranchForSubmissionText => 'Please visit branch for submission of bank acknowledgement copy';
+  String get pleaseVisitBranchForSubmissionText =>
+      'Please visit branch for submission of bank acknowledgement copy';
 
   @override
-  String get detailsUpdatedSuccessfullyForCashierAckText => 'Details updated successfully for cashier acknowledgement';
+  String get detailsUpdatedSuccessfullyForCashierAckText =>
+      'Details updated successfully for cashier acknowledgement';
 
   @override
   String get receiptNumberText => 'Receipt no.';
@@ -212,13 +221,16 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   String get captureDeathCertificatesText => 'Capture death certificate';
 
   @override
-  String get youHaveUnsavedInformationText => 'You have unsaved information. Are you sure you want to go back?';
+  String get youHaveUnsavedInformationText =>
+      'You have unsaved information. Are you sure you want to go back?';
 
   @override
-  String get pleaseCompleteDepositionToProceedText => 'Please complete\ndeposition to proceed';
+  String get pleaseCompleteDepositionToProceedText =>
+      'Please complete\ndeposition to proceed';
 
   @override
-  String get acceptableTooltipText => 'Acceptable file formats: .pdf, .jpeg, .png. Maximum size per image: 2 MB';
+  String get acceptableTooltipText =>
+      'Acceptable file formats: .pdf, .jpeg, .png. Maximum size per image: 2 MB';
 
   @override
   String get cameraText => 'Camera';
@@ -251,7 +263,8 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   String get haveYouSeenTheVehicleText => 'Have you seen the vehicle?';
 
   @override
-  String get haveYouSeenTheInsuranceClaimFormText => 'Have you seen insurance claim form?';
+  String get haveYouSeenTheInsuranceClaimFormText =>
+      'Have you seen insurance claim form?';
 
   @override
   String get haveYouSeenTheFIRText => 'Have you seen the FIR?';
@@ -284,10 +297,12 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   String get addAttachmentText => 'Add Attachment';
 
   @override
-  String get doYouWantToDeleteThisRecordText => 'Do you want to delete this record?';
+  String get doYouWantToDeleteThisRecordText =>
+      'Do you want to delete this record?';
 
   @override
-  String get doYouWantToDeleteThisItemText => 'Do you want to delete this item?';
+  String get doYouWantToDeleteThisItemText =>
+      'Do you want to delete this item?';
 
   @override
   String get ticketIdText => 'Ticket ID';
@@ -296,10 +311,12 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   String get sendPaymentLinkText => 'Send payment link';
 
   @override
-  String get yourTicketHasBeenRaisedSuccessfullyText => 'Your ticket has been raised successfully';
+  String get yourTicketHasBeenRaisedSuccessfullyText =>
+      'Your ticket has been raised successfully';
 
   @override
-  String get totalReceivedAmountLessErrorText => 'Total received amount cannot be lesser than total transaction amount';
+  String get totalReceivedAmountLessErrorText =>
+      'Total received amount cannot be lesser than total transaction amount';
 
   @override
   String get momRecordedSuccessfullyText => 'MOM recorded successfully.';
@@ -350,7 +367,8 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   String get ddDateText => 'DD date';
 
   @override
-  String get paymentReceiptGeneratedAndMOMRecordedSuccessfully => 'Payment receipt generated and MOM recorded successfully';
+  String get paymentReceiptGeneratedAndMOMRecordedSuccessfully =>
+      'Payment receipt generated and MOM recorded successfully';
 
   @override
   String get pleaseComeOnlineMsg => 'Please come online to perform deposition.';
@@ -358,5 +376,14 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   @override
   String dailyCashLimitErrorMessage(String kDailyCashCollectionLimit) {
     return 'Installment amount exceeds daily cash collection limit of ₹. $kDailyCashCollectionLimit. Please use any other payment mode other than cash.';
+  }
+
+  @override
+  String get consumedLimitErrorText =>
+      'Cluster level cash limit exceeded for this customer. Please collect payment using Cheque/DD or digital mode';
+
+  @override
+  String consumedLimitCollectPaymentCashErrorText(String allowedAmount) {
+    return 'Based on cluster cash limit, max. of Rs.$allowedAmount cash payment is only allowed currently.';
   }
 }

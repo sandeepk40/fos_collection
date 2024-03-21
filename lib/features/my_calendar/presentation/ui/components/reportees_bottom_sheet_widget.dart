@@ -7,19 +7,19 @@ import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/radiobutton/radio_button_widget.dart";
 import "package:flutter/material.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
-import "../../../domain/entities/repostee_details_entity.dart";
+import "../../../domain/entities/reportee_entity.dart";
 
 class ReposteesBottomSheetWidget extends StatelessWidget {
   ReposteesBottomSheetWidget(
       {Key? key,
-      required this.reporteeDetails,
+      required this.reportees,
       this.viewCalendar,
       this.selectedReportee})
       : super(key: key);
 
-  final List<ReporteeDetailsEntity> reporteeDetails;
-  ReporteeDetailsEntity? selectedReportee;
-  Function(ReporteeDetailsEntity?)? viewCalendar;
+  final List<ReporteeEntity> reportees;
+  ReporteeEntity? selectedReportee;
+  Function(ReporteeEntity?)? viewCalendar;
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +56,7 @@ class ReposteesBottomSheetWidget extends StatelessWidget {
             Expanded(
               child: SingleChildScrollView(
                 child: RadioButtonWidget(
-                  optionsList: reporteeDetails
+                  optionsList: reportees
                       .map((item) =>
                           item.name ??
                           context.dispositionAndDepositionLocalization
@@ -67,9 +67,9 @@ class ReposteesBottomSheetWidget extends StatelessWidget {
                     if (name ==
                         context.dispositionAndDepositionLocalization
                             .myCalendarText) {
-                      selectedReportee = reporteeDetails.first;
+                      selectedReportee = reportees.first;
                     } else {
-                      selectedReportee = reporteeDetails
+                      selectedReportee = reportees
                           .where((element) => element.name == name)
                           .first;
                     }

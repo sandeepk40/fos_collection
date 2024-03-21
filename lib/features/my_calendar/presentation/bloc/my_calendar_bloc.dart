@@ -25,7 +25,7 @@ import "../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../common/user/domain/repository/user_info_repository.dart";
 import "../../data/datasource/week_view_calendar_api.dart";
 import "../../data/repository_impl/week_view_calendar_repository_impl.dart";
-import "../../domain/entities/repostee_details_entity.dart";
+import "../../domain/entities/reportee_entity.dart";
 import "../../domain/entities/week_view_calendar_entity.dart";
 import "../../domain/repositories/week_view_calendar_repository.dart";
 
@@ -74,14 +74,14 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
       Emitter<MyCalendarDataState> emit) async {
     bool isConnected = await connectivityInfo.isConnected();
     UserInfoEntity userInfoEntity = await userInfoRepository.getUserInfo();
-    List<ReporteeDetailsEntity> reportees = userInfoEntity.reporteesList
+    List<ReporteeEntity> reportees = userInfoEntity.reporteesList
             ?.map((obj) =>
-                ReporteeDetailsEntity(name: obj.userName, sapCode: obj.sapCode))
+        ReporteeEntity(name: obj.userName, sapCode: obj.sapCode))
             .toList() ??
         [];
     if (reportees.isNotEmpty) {
       reportees.sort((a, b) => (a.name ?? "").compareTo(b.name ?? ""));
-      reportees.insert(0, ReporteeDetailsEntity());
+      reportees.insert(0, ReporteeEntity());
     }
 
     emit(state.copyWith(
@@ -94,7 +94,7 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
       activitiesCalendar: [],
       userInfoEntity: userInfoEntity,
       selectedReportee: event.selectedReporteeDetailsEntity,
-      reporteeDetailsEntity: reportees,
+      reporteeEntity: reportees,
       calendarNudgeType: CalendarNudgeType.none,
       isConnected: isConnected,
       myCalendarScreenStatus: MyCalendarScreenStatus.loading,

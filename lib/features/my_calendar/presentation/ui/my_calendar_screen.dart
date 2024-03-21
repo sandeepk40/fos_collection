@@ -339,7 +339,7 @@ class _CalendarViewState extends State<CalendarView> {
       context: buildContext,
       builder: (context) {
         return ReposteesBottomSheetWidget(
-          reporteeDetails: myCalendarDataState.reporteeDetailsEntity ?? [],
+          reportees: myCalendarDataState.reporteeEntity ?? [],
           viewCalendar: (reporteeDetails) {
             Navigator.of(buildContext).pop();
             myCalendarScreenActions?.callIntialHeatIntensityApiEvent(

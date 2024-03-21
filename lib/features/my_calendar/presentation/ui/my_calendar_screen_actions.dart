@@ -6,7 +6,7 @@ import "package:table_calendar/table_calendar.dart";
 
 import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
-import "../../domain/entities/repostee_details_entity.dart";
+import "../../domain/entities/reportee_entity.dart";
 import "../bloc/my_calendar_bloc.dart";
 
 class MyCalendarScreenActions {
@@ -23,7 +23,7 @@ class MyCalendarScreenActions {
   }
 
   void callIntialHeatIntensityApiEvent(BuildContext context,
-      {required ReporteeDetailsEntity? reporteeDetailsEntity}) {
+      {required ReporteeEntity? reporteeDetailsEntity}) {
     BlocProvider.of<MyCalendarBloc>(context).add(IntialHeatIntensityApiEvent(
         selectedReporteeDetailsEntity: reporteeDetailsEntity));
   }

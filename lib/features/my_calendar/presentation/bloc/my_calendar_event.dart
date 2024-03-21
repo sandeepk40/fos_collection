@@ -24,7 +24,7 @@ class ChangeCalendarFormat extends MyCalendarEvent {
 }
 
 class IntialHeatIntensityApiEvent extends MyCalendarEvent {
-  ReporteeDetailsEntity? selectedReporteeDetailsEntity;
+  ReporteeEntity? selectedReporteeDetailsEntity;
 
   IntialHeatIntensityApiEvent({this.selectedReporteeDetailsEntity});
 }

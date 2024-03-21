@@ -11,6 +11,7 @@ import "../../../../../../core/extensions/collection_localization_extension.dart
 import "../../../../../../core/utils/common_utils.dart";
 import "../../../../../common/master_config.dart";
 import "../../../../../data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
+import "../../../../disposition_widget_keys.dart";
 import "../../../domain/entities/record_ptp_enums.dart";
 import "../../bloc/record_ptp_bloc.dart";
 
@@ -24,6 +25,7 @@ class SubDispositionWidget extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: Constants.kPadding20),
       child: DropdownMenuWidget(
+          key: RecordPTPWidgetKeys.subDispositionWidgetKey,
           hintText: "Sub-Disposition",
           isMandatory: true,
           enable: (state.recordPtpEntity?.selectDispositionEntity?.name ==

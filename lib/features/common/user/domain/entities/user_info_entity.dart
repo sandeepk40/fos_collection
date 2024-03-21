@@ -1,5 +1,7 @@
 import "package:equatable/equatable.dart";
 
+import "../../data/models/user_info_response_model.dart";
+
 class UserInfoEntity with EquatableMixin {
   final String? empCode;
   final String? name;
@@ -9,6 +11,8 @@ class UserInfoEntity with EquatableMixin {
   final String? mobileNo;
   final UserRole? userRole;
   final UserType? userType;
+  final UserAccessType? userAccessType;
+  final List<Reportee>? reporteesList;
 
   UserInfoEntity(
       {this.empCode,
@@ -18,19 +22,39 @@ class UserInfoEntity with EquatableMixin {
       this.emailId,
       this.mobileNo,
       this.userRole = UserRole.businessAndCollections,
-      this.userType = UserType.blm});
+      this.userType = UserType.blm,
+      this.userAccessType = UserAccessType.fieldExecutive,
+      this.reporteesList});
 
   UserInfoEntity copyWith(
-      {String? name, UserRole? userRole, UserType? userType}) {
+      {String? name,
+      UserRole? userRole,
+      UserType? userType,
+      UserAccessType? userAccessType,
+      List<Reportee>? reporteesList}) {
     return UserInfoEntity(
-        empCode: empCode,
-        name: name ?? this.name,
-        designationCode: designationCode,
-        branchCode: branchCode,
-        emailId: emailId,
-        mobileNo: mobileNo,
-        userRole: userRole ?? this.userRole,
-        userType: userType ?? this.userType);
+      empCode: empCode,
+      name: name ?? this.name,
+      designationCode: designationCode,
+      branchCode: branchCode,
+      emailId: emailId,
+      mobileNo: mobileNo,
+      userRole: userRole ?? this.userRole,
+      userType: userType ?? this.userType,
+      userAccessType: userAccessType ?? this.userAccessType,
+      reporteesList: reporteesList ?? this.reporteesList,
+    );
+  }
+
+  bool isSupervisor() {
+    switch (userAccessType) {
+      case UserAccessType.fieldExecutive:
+        return false;
+      case UserAccessType.abmOrACM:
+        return true;
+      default:
+        return false;
+    }
   }
 
   @override
@@ -42,9 +66,13 @@ class UserInfoEntity with EquatableMixin {
         emailId,
         mobileNo,
         userRole,
-        userType
+        userType,
+        userAccessType,
+        reporteesList
       ];
 }
+
+enum UserAccessType { fieldExecutive, abmOrACM }
 
 enum UserType {
   bau,

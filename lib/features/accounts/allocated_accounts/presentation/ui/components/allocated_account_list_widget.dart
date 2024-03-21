@@ -1,9 +1,6 @@
 import "package:flutter/material.dart";
-import "package:flutter_bloc/flutter_bloc.dart";
-
 import "../../../../../../core/utils/common_utils.dart";
 import "../../../../../common/account/domain/entities/allocated_account_entity.dart";
-import "../../bloc/allocated_accounts_bloc.dart";
 import "../allocated_accounts_actions.dart";
 import "allocated_account_card.dart";
 

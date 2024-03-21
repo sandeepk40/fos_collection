@@ -803,9 +803,6 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get yourScanProcessHasBeenInitiatedUpdatedDays => 'Your Scan NACH process \n has been initiated . \n Details will be updated in XX days';
 
   @override
-  String get download => 'Download';
-
-  @override
   String get reason => 'Reason';
 
   @override
@@ -828,4 +825,7 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get okText => 'Ok';
+
+  @override
+  String get download => 'Download';
 }

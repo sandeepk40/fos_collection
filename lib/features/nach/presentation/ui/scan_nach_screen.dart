@@ -72,7 +72,7 @@ class ScanNatchView extends StatelessWidget {
               kebabMenuButton(
                   key: GlobalKey(),
                   popList: [
-                    context.collectionCommonLocalization.download
+                    context.allocatedAccountLocalization.download
                   ],
                   onItemSelected: (onItemSelected) {
                     switch (onItemSelected) {

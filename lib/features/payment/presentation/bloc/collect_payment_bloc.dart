@@ -186,7 +186,25 @@ class CollectPaymentBloc
         emit(state.copyWith(key: UniqueKey(), showDynamicQrCode: true));
       }
     } else {
-      await callSubmitApi(emit);
+      double currentDayTotalCollectedPayment =
+          (paymentEntity.recordPtpEntity.totalConsumedLimit?.toDouble() ?? 0) +
+              (paymentEntity.totalTransactionAmount ?? 0);
+      if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name ==
+              kCash &&
+          (currentDayTotalCollectedPayment >
+              MasterConfig.dataConfig.kDailyCashCollectionLimit)) {
+        emit(state.copyWith(
+            key: UniqueKey(),
+            showLoader: false,
+            succesAlert: false,
+            allowedAmount: (MasterConfig.dataConfig.kDailyCashCollectionLimit -
+                    (paymentEntity.recordPtpEntity.totalConsumedLimit ?? 0))
+                .toString(),
+            showClusterLimitError: true,
+            showMessage: ""));
+      } else {
+        await callSubmitApi(emit);
+      }
     }
   }
 

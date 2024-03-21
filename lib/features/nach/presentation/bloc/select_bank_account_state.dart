@@ -15,6 +15,8 @@ enum SelectBankAccountStatus {
   addBankAccountFailure,
   pennyDropNameMatchSuccess,
   pennyDropFailure,
+  participateBankListLoading,
+  participateBankListFailure,
   none,
 }
 

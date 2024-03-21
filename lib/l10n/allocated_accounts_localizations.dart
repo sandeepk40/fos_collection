@@ -1734,6 +1734,12 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'Ok'**
   String get okText;
+
+  /// No description provided for @download.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get download;
 }
 
 class _AllocatedAccountLocalizationsDelegate extends LocalizationsDelegate<AllocatedAccountLocalizations> {

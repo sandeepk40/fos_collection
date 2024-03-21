@@ -825,4 +825,7 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get okText => 'Ok';
+
+  @override
+  String get download => 'Download';
 }

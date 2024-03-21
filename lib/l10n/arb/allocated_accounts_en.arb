@@ -266,7 +266,6 @@
   "documentsUploadedSuccessfully":"Documents uploaded successfully.",
   "ok":"Ok",
   "yourScanProcessHasBeenInitiatedUpdatedDays":"Your Scan NACH process \n has been initiated . \n Details will be updated in XX days",
-
   "selectAchMandate": "Select mode for ACH mandate",
   "reason" : "Reason",
   "signatureMismatched" : "Signature mismatched",
@@ -275,5 +274,6 @@
   "mandateRectification": "Mandate Rectification",
   "rejected": "Rejected",
   "linkSentToRegisteredMobile": "Link is sent to the selected/registered mobile number and Email",
-  "okText": "Ok"
+  "okText": "Ok",
+  "download":"Download"
 }

@@ -25,11 +25,13 @@ class PerformanceDetailsBloc extends Bloc<PerformanceDetailsEvent, PerformanceDe
       ) async {
     emit(PerformanceDetailsLoadingState());
     try {
-      final  result = await repository.getReporteesPerformanceDetails(event.requestModel, event.userId);
-     if(result is Success<PerformanceDetailsEntity>){
-       // emit the performance Details loaded state
+      final Result<PerformanceDetailsResponseModel> result = await repository.getReporteesPerformanceDetails(
+          event.requestModel, event.userId
+      );
+     if(result is Success<PerformanceDetailsResponseModel>){
+       emit(PerformanceDetailsLoadedState(result.data));
      }else {
-       // emit the error state
+       emit(PerformanceDetailsErrorState('Unknown error occurred'));
      }
     } catch (e) {
       emit(PerformanceDetailsErrorState('Unknown error occurred'));

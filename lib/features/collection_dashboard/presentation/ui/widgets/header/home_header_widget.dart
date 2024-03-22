@@ -14,12 +14,15 @@ class HomeHeaderWidget extends StatelessWidget {
   final String xoXoDayIncentive;
   final String xoXoDayUrl;
   final Function(String url) onXOXOClick;
+  final bool isSuperVisor;
 
   const HomeHeaderWidget(
       {super.key,
       required this.xoXoDayIncentive,
       required this.xoXoDayUrl,
-      required this.onXOXOClick});
+      required this.onXOXOClick,
+      bool? isSuperVisor})
+      : isSuperVisor = isSuperVisor ?? false;
 
   @override
   Widget build(BuildContext context) {
@@ -46,8 +49,8 @@ class HomeHeaderWidget extends StatelessWidget {
                       height: Constants.kSize24,
                     ),
                     Padding(
-                      padding:
-                          const EdgeInsets.only(top: Constants.kPadding1,left: Constants.kPadding4),
+                      padding: const EdgeInsets.only(
+                          top: Constants.kPadding1, left: Constants.kPadding4),
                       child: Text(
                         xoXoDayIncentive,
                         style: TextStyle(
@@ -63,7 +66,8 @@ class HomeHeaderWidget extends StatelessWidget {
                           Padding(
                             padding: const EdgeInsets.only(
                                 top: Constants.kPadding1,
-                                right: Constants.kPadding4,left: Constants.kPadding4),
+                                right: Constants.kPadding4,
+                                left: Constants.kPadding4),
                             child: Text(
                               context.collectionCommonLocalization
                                   .incentiveThisMonth,
@@ -103,11 +107,11 @@ class HomeHeaderWidget extends StatelessWidget {
                           bottomLeft: Radius.circular(14))),
                   child: Padding(
                     padding: const EdgeInsets.all(Constants.kPadding6),
-                    child:  Row(
+                    child: Row(
                       children: [
                         Padding(
-                          padding: const EdgeInsets.only(
-                              left: Constants.kPadding4),
+                          padding:
+                              const EdgeInsets.only(left: Constants.kPadding4),
                           child: Image.asset(
                             context.getAsset(AppAsset.xoxo_day_img),
                             package: "dls",
@@ -115,8 +119,8 @@ class HomeHeaderWidget extends StatelessWidget {
                           ),
                         ),
                         Padding(
-                          padding: const EdgeInsets.only(
-                              left: Constants.kPadding4),
+                          padding:
+                              const EdgeInsets.only(left: Constants.kPadding4),
                           child: Icon(
                             FOSIcons.up_arrow_right,
                             color: context.getColor(AppColor.primary_black),

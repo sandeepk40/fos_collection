@@ -2,6 +2,7 @@ import "package:dls/widgets/cards/amount_formatter_extension.dart";
 
 import "../../../../core/utils/fos_number_formatter.dart";
 import "../../../common/master_config.dart";
+import "../../../common/user/domain/entities/user_info_entity.dart";
 import "../../data/models/remote/landing_page_response_model.dart";
 import "../entities/home_screen_entity.dart";
 import "mapper_collection_summary_entity.dart";
@@ -24,30 +25,42 @@ class MapperHomeScreenEntity {
             mapperCollectionSummaryEntity ?? MapperCollectionSummaryEntity();
 
   HomeScreenEntity transform(
-      CollectionDashboard collectionDashboard, userType) {
+    CollectionDashboard collectionDashboard,
+    userType,
+    UserAccessType userAccessType,
+    bool isSupervisor,
+  ) {
     final performanceMetricList = mapperPerformanceMetricEntity.transform(
-        items: collectionDashboard.performance!);
-    final myTasksList =
-        mapperMyTaskEntity.transform(items: collectionDashboard.myTasks!);
+      items: collectionDashboard.performance!,
+    );
+    final myTasksList = mapperMyTaskEntity.transform(
+      items: collectionDashboard.myTasks!,
+    );
     final collectionSummaryList = mapperCollectionSummaryEntity.transform(
-        item: collectionDashboard.collectionSummary!);
+      item: collectionDashboard.collectionSummary!,
+    );
     return HomeScreenEntity(
         xoxodayIncentive:
             "${FosNumberFormatter.formatAmount(collectionDashboard.incentiveThisMonth?.xoxodayIncentive ?? 0, symbol: "₹ ")}",
         xoxodayUrl: collectionDashboard.incentiveThisMonth?.xoxodayUrl,
         performanceMetricList:
             mapperPerformanceMetricEntity.filterBasedOnUserType(
-                items: performanceMetricList,
-                userType: userType,
-                configData: MasterConfig.dataConfig.dashboardDataEntities),
+          items: performanceMetricList,
+          userType: userType,
+          configData: MasterConfig.dataConfig.dashboardDataEntities,
+          userAccessType: userAccessType,
+        ),
         myTasksList: mapperMyTaskEntity.filterBasedOnUserType(
-            items: myTasksList,
-            userType: userType,
-            configData: MasterConfig.dataConfig.dashboardDataEntities),
+          items: myTasksList,
+          userType: userType,
+          configData: MasterConfig.dataConfig.dashboardDataEntities,
+          userAccessType: userAccessType,
+        ),
         myCollectionSummary:
             mapperCollectionSummaryEntity.filterBasedOnUserType(
           items: collectionSummaryList,
           userType: userType,
-        ));
+        ),
+        isSuperVisor: isSupervisor);
   }
 }

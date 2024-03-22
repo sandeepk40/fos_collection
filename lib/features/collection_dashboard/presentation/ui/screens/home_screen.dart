@@ -25,6 +25,7 @@ import "../../../../my_calendar/presentation/ui/my_calendar_screen.dart";
 import "../../../../deposition/unbatched_deposition/presentation/bloc/deposition_bloc.dart";
 import "../../../../deposition/unbatched_deposition/presentation/ui/unbatched_deposition_screen.dart";
 import "../../../../notifications/presentation/ui/notification_listing_screen.dart";
+import "../../../../performance/presentation/ui/performance_details_screen.dart";
 import "../../../domain/entities/my_task/my_task_type.dart";
 import "../../../../roll_rate/presentation/ui/roll_rate_screen.dart";
 import "../../bloc/collection_dashboard_bloc.dart";
@@ -318,6 +319,13 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                           MaterialPageRoute(builder: (context) {
                                     return MyCalendarScreen();
                                   }));
+                                  break;
+                                case 3:
+                                  collectionGlobalNavigatorKey.currentState
+                                      ?.push(
+                                      MaterialPageRoute(builder: (context) {
+                                        return PerformanceDetailsScreen();
+                                      }));
                                   break;
                                 default:
                                   break;

@@ -92,6 +92,10 @@ class QuickUtilitiesDetails extends StatelessWidget {
           title: context.collectionCommonLocalization.myCalender,
           imageName: "calender",
         ),
+        QuickUtilitiesModel(
+          title: context.collectionCommonLocalization.myCalender,
+          imageName: "calender",
+        ),
       ];
     }
   }

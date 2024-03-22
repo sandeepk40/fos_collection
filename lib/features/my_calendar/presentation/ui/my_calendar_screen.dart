@@ -2,6 +2,7 @@ import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
@@ -25,6 +26,7 @@ import "../bloc/my_calendar_bloc.dart";
 import "components/calendar_accounts_list_widget.dart";
 import '../../../../core/components/calendar/calendar_widget.dart';
 import '../../../../core/components/calendar/toggle_button_calendar_widget.dart';
+import "components/reportees_bottom_sheet_widget.dart";
 import "my_calendar_screen_actions.dart";
 
 class MyCalendarScreen extends StatelessWidget {
@@ -67,12 +69,52 @@ class _CalendarViewState extends State<CalendarView> {
         key: MyCalendarWidgetKeys.scaffold,
         backgroundColor: context.getColor(AppColor.primary_background_white),
         appBar: AppBarFullScreenWidget(
-          titleWidget: Padding(
-            padding: const EdgeInsets.only(left: Constants.kPadding16),
-            child: Text(
-              context.collectionCommonLocalization.myCalendar,
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
+          titleWidget: BlocBuilder<MyCalendarBloc, MyCalendarDataState>(
+            builder: (context, state) {
+              if (state.userInfoEntity != null &&
+                  state.userInfoEntity!.isSupervisor()) {
+                return Padding(
+                  padding: const EdgeInsets.only(left: Constants.kSize4),
+                  child: InkWell(
+                    onTap: () {
+                      if (state.isConnected ?? true) {
+                        _showBottomSheetReportees(
+                            context, state, widget.calendarScreenActions);
+                      }
+                    },
+                    child: Row(
+                      children: [
+                        Text(
+                          state.selectedReportee != null
+                              ? state.selectedReportee?.sapCode != null
+                                  ? "${context.dispositionAndDepositionLocalization.calendar} (${state.selectedReportee?.name})"
+                                  : context
+                                      .collectionCommonLocalization.myCalendar
+                              : context.collectionCommonLocalization.myCalendar,
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                        const SizedBox(width: Constants.kSize4),
+                        Center(
+                          child: Icon(
+                              color: state.isConnected ?? true
+                                  ? AppColors.primaryDarkBlack
+                                  : AppColors.primaryDisabledGrey,
+                              FOSIcons.drop_down_down_arrow),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              } else {
+                return Padding(
+                  padding: const EdgeInsets.only(left: Constants.kSize4),
+                  child: Text(
+                    context.collectionCommonLocalization.myCalendar,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                );
+              }
+            },
           ),
           centerTitle: false,
           automaticallyImplyLeading: false,
@@ -99,15 +141,13 @@ class _CalendarViewState extends State<CalendarView> {
                             ? [true, false]
                             : [false, true],
                     onToggleSelectioncallback: (value) async {
-                      if (await CommonUtils.getNetworkStatus()) {
-                        if (context != null && context.mounted) {
-                          widget.calendarScreenActions?.onChangeCalendarFormat(
-                              context: context,
-                              isToggle: true,
-                              toggleCalendarformat: value == 0
-                                  ? CalendarFormat.week
-                                  : CalendarFormat.month);
-                        }
+                      if (state.isConnected == true) {
+                        widget.calendarScreenActions?.onChangeCalendarFormat(
+                            context: context,
+                            isToggle: true,
+                            toggleCalendarformat: value == 0
+                                ? CalendarFormat.week
+                                : CalendarFormat.month);
                       }
                     },
                   );
@@ -282,6 +322,33 @@ class _CalendarViewState extends State<CalendarView> {
         );
       },
       barrierDismissible: false,
+    );
+  }
+
+  void _showBottomSheetReportees(
+      BuildContext buildContext,
+      MyCalendarDataState myCalendarDataState,
+      MyCalendarScreenActions? myCalendarScreenActions) {
+    showModalBottomSheet<dynamic>(
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(Constants.kSize16),
+            topRight: Radius.circular(Constants.kSize16)),
+      ),
+      useSafeArea: true,
+      context: buildContext,
+      builder: (context) {
+        return ReposteesBottomSheetWidget(
+          reportees: myCalendarDataState.reporteeEntity ?? [],
+          viewCalendar: (reporteeDetails) {
+            Navigator.of(buildContext).pop();
+            myCalendarScreenActions?.callIntialHeatIntensityApiEvent(
+                buildContext,
+                reporteeDetailsEntity: reporteeDetails);
+          },
+          selectedReportee: myCalendarDataState.selectedReportee,
+        );
+      },
     );
   }
 

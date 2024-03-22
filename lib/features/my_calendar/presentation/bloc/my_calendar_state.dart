@@ -24,6 +24,7 @@ class MyCalendarDataState extends Equatable {
       this.errorMessage,
       this.activitiesCalendar,
       this.calendarNudgeType,
+      this.userInfoEntity,
       this.selectedDate,
       this.rangeStartDate,
       this.isConnected,
@@ -35,10 +36,14 @@ class MyCalendarDataState extends Equatable {
       this.cycleDueAllocatedAccounts,
       this.followUpAllocatedAccounts,
       this.calendarActivityType,
+      this.reporteeEntity,
+      this.selectedReportee,
       this.myCalendarScreenStatus});
 
   CalendarFormat toggleCalendarFormat;
   CalendarFormat currentCalendarFormat;
+  List<ReporteeEntity>? reporteeEntity;
+  ReporteeEntity? selectedReportee;
   MyCalendarScreenStatus? myCalendarScreenStatus;
   DateTime? selectedDate;
   final DateTime? rangeStartDate;
@@ -49,6 +54,7 @@ class MyCalendarDataState extends Equatable {
   final int? ptpCount;
   final int? cycleDueCount;
   final int? followUpCount;
+  final UserInfoEntity? userInfoEntity;
   final CalendarNudgeType? calendarNudgeType;
   List<AllocatedAccountEntity>? allAllocatedAccounts;
   List<AllocatedAccountEntity>? ptpAllocatedAccounts;
@@ -81,7 +87,10 @@ class MyCalendarDataState extends Equatable {
       final int? followUpCount,
       final bool? isConnected,
       final CalendarActivityType? calendarActivityType,
+      final UserInfoEntity? userInfoEntity,
       List<DateTime>? highIntensityDates,
+      List<ReporteeEntity>? reporteeEntity,
+      ReporteeEntity? selectedReportee,
       List<DateTime>? lowIntensityDates}) {
     return MyCalendarDataState(
       key: key ?? this.key,
@@ -108,8 +117,12 @@ class MyCalendarDataState extends Equatable {
       followUpCount: followUpCount ?? this.followUpCount,
       allCount: allCount ?? this.allCount,
       isConnected: isConnected ?? this.isConnected,
+      userInfoEntity: userInfoEntity ?? this.userInfoEntity,
       highIntensityDates: highIntensityDates ?? this.highIntensityDates,
       lowIntensityDates: lowIntensityDates ?? this.lowIntensityDates,
+      selectedReportee: selectedReportee ?? this.selectedReportee,
+      reporteeEntity:
+      reporteeEntity ?? this.reporteeEntity,
     );
   }
 
@@ -137,5 +150,8 @@ class MyCalendarDataState extends Equatable {
         isConnected,
         highIntensityDates,
         lowIntensityDates,
+        userInfoEntity,
+    reporteeEntity,
+        selectedReportee,
       ];
 }

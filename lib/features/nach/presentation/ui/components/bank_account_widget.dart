@@ -13,12 +13,15 @@ class BankAccountWidget extends StatelessWidget {
   final SelectBankAccountEntity? selectBankAccountEntity;
   final String? selectedAccount;
   final Function(String value)? selectBankAccount;
+  final hideCheckBoxSelection;
 
-  const BankAccountWidget(
-      {super.key,
-      this.selectBankAccountEntity,
-      this.selectedAccount,
-      this.selectBankAccount});
+  const BankAccountWidget({
+    super.key,
+    this.selectBankAccountEntity,
+    this.selectedAccount,
+    this.selectBankAccount,
+    this.hideCheckBoxSelection = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -52,17 +55,21 @@ class BankAccountWidget extends StatelessWidget {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Radio<String>(
-                      fillColor: MaterialStateColor.resolveWith(
-                          (states) => radioButtonColor()),
-                      value:
-                          selectBankAccountEntity?.accountNumber.toString() ??
-                              "",
-                      groupValue: selectedAccount ?? "",
-                      onChanged: (value) {
-                        selectBankAccount!(value!);
-                      },
-                    ),
+                    if (!hideCheckBoxSelection) ...[
+                      Radio<String>(
+                        fillColor: MaterialStateColor.resolveWith(
+                            (states) => radioButtonColor()),
+                        value:
+                            selectBankAccountEntity?.accountNumber.toString() ??
+                                "",
+                        groupValue: selectedAccount ?? "",
+                        onChanged: (value) {
+                          selectBankAccount!(value!);
+                        },
+                      ),
+                    ] else ...[
+                      SizedBox(width: Constants.kSize8),
+                    ],
                     Expanded(
                       child: Padding(
                         padding: const EdgeInsets.only(
@@ -87,18 +94,18 @@ class BankAccountWidget extends StatelessWidget {
                                             "",
                                         style: Theme.of(context)
                                             .textTheme
-                                            .bodySmall!
-                                            .copyWith(
-                                                fontWeight: FontWeight.w600,
+                                            .displayMedium
+                                            ?.copyWith(
                                                 color: _getAccountStatus()
                                                     ? AppColors
                                                         .primaryDisabledGrey
-                                                    : AppColors.primaryBlack),
+                                                    : AppColors
+                                                        .primaryDarkGrey),
                                         maxLines: 2,
                                       ),
                                       Padding(
                                         padding: const EdgeInsets.only(
-                                            top: Constants.kSize2),
+                                            top: Constants.kSize5),
                                         child: Text(
                                           selectBankAccountEntity
                                                   ?.customerType ??
@@ -107,11 +114,11 @@ class BankAccountWidget extends StatelessWidget {
                                               .textTheme
                                               .bodySmall
                                               ?.copyWith(
-                                                  fontWeight: FontWeight.w400,
                                                   color: _getAccountStatus()
                                                       ? AppColors
                                                           .primaryDisabledGrey
-                                                      : AppColors.primaryBlack),
+                                                      : AppColors
+                                                          .primaryDarkGrey),
                                         ),
                                       ),
                                     ],
@@ -154,15 +161,13 @@ class BankAccountWidget extends StatelessWidget {
                                                     .bankName,
                                                 style: Theme.of(context)
                                                     .textTheme
-                                                    .bodyMedium
+                                                    .bodySmall
                                                     ?.copyWith(
-                                                        fontWeight:
-                                                            FontWeight.w400,
                                                         color: _getAccountStatus()
                                                             ? AppColors
                                                                 .primaryDisabledGrey
                                                             : AppColors
-                                                                .primaryBlack),
+                                                                .primaryDarkGrey),
                                               )),
                                               WidgetSpan(
                                                 child: Text(
@@ -178,15 +183,14 @@ class BankAccountWidget extends StatelessWidget {
                                         ),
                                         Padding(
                                           padding: const EdgeInsets.only(
-                                              top: Constants.kSize2),
+                                              top: Constants.kSize5),
                                           child: Text(
                                             selectBankAccountEntity?.bankName ??
                                                 "",
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .bodySmall!
-                                                .copyWith(
-                                                    fontWeight: FontWeight.w600,
+                                                .displayMedium
+                                                ?.copyWith(
                                                     color: _getAccountStatus()
                                                         ? AppColors
                                                             .primaryDisabledGrey
@@ -213,10 +217,8 @@ class BankAccountWidget extends StatelessWidget {
                                                     .accountNumber,
                                                 style: Theme.of(context)
                                                     .textTheme
-                                                    .bodyMedium
+                                                    .bodySmall
                                                     ?.copyWith(
-                                                        fontWeight:
-                                                            FontWeight.w400,
                                                         color: _getAccountStatus()
                                                             ? AppColors
                                                                 .primaryDisabledGrey
@@ -237,7 +239,7 @@ class BankAccountWidget extends StatelessWidget {
                                         ),
                                         Padding(
                                           padding: const EdgeInsets.only(
-                                              top: Constants.kSize2),
+                                              top: Constants.kSize5),
                                           child: Text(
                                             selectBankAccountEntity
                                                     ?.accountNumber
@@ -245,9 +247,8 @@ class BankAccountWidget extends StatelessWidget {
                                                 "",
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .bodySmall!
-                                                .copyWith(
-                                                    fontWeight: FontWeight.w600,
+                                                .displayMedium
+                                                ?.copyWith(
                                                     color: _getAccountStatus()
                                                         ? AppColors
                                                             .primaryDisabledGrey
@@ -268,7 +269,9 @@ class BankAccountWidget extends StatelessWidget {
                   ],
                 ),
               ),
-              if (_getAccountStatus())
+              if (_getAccountStatus() ||
+                  selectBankAccountEntity?.accountStatus ==
+                      NACHConstants.kRejected)
                 Positioned(
                   right: 0,
                   child: Container(
@@ -284,7 +287,7 @@ class BankAccountWidget extends StatelessWidget {
                           horizontal: Constants.kSize10,
                           vertical: Constants.kSize4),
                       child: Text(
-                        context.allocatedAccountLocalization.inactive,
+                        _getLocalizedAccountStatus(context),
                         style: Theme.of(context).textTheme.labelMedium,
                       ),
                     ),
@@ -311,5 +314,15 @@ class BankAccountWidget extends StatelessWidget {
   bool _getAccountStatus() {
     return (selectBankAccountEntity?.accountStatus.isNotEmpty ?? false) &&
         selectBankAccountEntity?.accountStatus == NACHConstants.kInActive;
+  }
+
+  String _getLocalizedAccountStatus(BuildContext context) {
+    switch (selectBankAccountEntity?.accountStatus) {
+      case NACHConstants.kInActive:
+        return context.allocatedAccountLocalization.inactive;
+      case NACHConstants.kRejected:
+        return context.allocatedAccountLocalization.rejected;
+    }
+    return "";
   }
 }

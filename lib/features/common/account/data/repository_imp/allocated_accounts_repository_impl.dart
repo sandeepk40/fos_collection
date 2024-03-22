@@ -142,6 +142,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
               pageNumber: accountListingReqModel?.pageNumber,
               pageSize: accountListingReqModel?.pageSize,
               calendarDate: accountListingReqModel?.calendarDate,
+              userDateId: accountListingReqModel?.sapCode,
               collectionStatus: valueCollectionStatus,
               ageing: valueAgeing,
               rollRate: valueRollRate,

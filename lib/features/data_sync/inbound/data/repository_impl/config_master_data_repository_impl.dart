@@ -209,9 +209,22 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
               usertype: UserType.bfe,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
-
+        case "Performance-field-BFE-ABM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              userMode: UserAccessType.abmOrACM,
+              item: DashboardItem.performance,
+              usertype: UserType.bfe,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
         case "Performance-field-BLM":
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.performance,
+              usertype: UserType.blm,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+        case "Performance-field-BLM-ABM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              userMode: UserAccessType.abmOrACM,
               item: DashboardItem.performance,
               usertype: UserType.blm,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
@@ -223,9 +236,22 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
               usertype: UserType.cnp,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
-
+        case "Performance-field-CNP-ABM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              userMode: UserAccessType.abmOrACM,
+              item: DashboardItem.performance,
+              usertype: UserType.cnp,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
         case "Performance-field-CBD":
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.performance,
+              usertype: UserType.cbd,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+        case "Performance-field-CBD-ABM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              userMode: UserAccessType.abmOrACM,
               item: DashboardItem.performance,
               usertype: UserType.cbd,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
@@ -237,41 +263,79 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
               usertype: UserType.bre,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
-
+        case "Performance-field-BRE-ABM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              userMode: UserAccessType.abmOrACM,
+              item: DashboardItem.performance,
+              usertype: UserType.bre,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
         case "Performance-field-BCV":
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
               item: DashboardItem.performance,
               usertype: UserType.bcv,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
-
+        case "Performance-field-BCV-ABM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              userMode: UserAccessType.abmOrACM,
+              item: DashboardItem.performance,
+              usertype: UserType.bcv,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
         case "Performance-field-BAU":
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
               item: DashboardItem.performance,
               usertype: UserType.bau,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
-
+        case "Performance-field-BAU-ABM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              userMode: UserAccessType.abmOrACM,
+              item: DashboardItem.performance,
+              usertype: UserType.bau,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
         case "Performance-field-CHB":
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
               item: DashboardItem.performance,
               usertype: UserType.chb,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
-
+        case "Performance-field-CHB-ABM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              userMode: UserAccessType.abmOrACM,
+              item: DashboardItem.performance,
+              usertype: UserType.chb,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
         case "Performance-field-CSB":
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
               item: DashboardItem.performance,
               usertype: UserType.csb,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
-
+        case "Performance-field-CSB-ABM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              userMode: UserAccessType.abmOrACM,
+              item: DashboardItem.performance,
+              usertype: UserType.csb,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
         case "Performance-field-BSO":
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
               item: DashboardItem.performance,
               usertype: UserType.bso,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
+        case "Performance-field-BSO-ABM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              userMode: UserAccessType.abmOrACM,
+              item: DashboardItem.performance,
+              usertype: UserType.bso,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+
 
         case "MyTasks-field-BSO":
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
@@ -279,11 +343,24 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
               usertype: UserType.bso,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
-
+        case "MyTasks-field-BSO-ABM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              userMode: UserAccessType.abmOrACM,
+              item: DashboardItem.myTask,
+              usertype: UserType.bso,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
         case "MyTasks-field-BAU":
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
               item: DashboardItem.myTask,
               usertype: UserType.bau,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+        case "MyTasks-field-BAU-ABM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              userMode: UserAccessType.abmOrACM,
+              item: DashboardItem.myTask,
+              usertype: UserType.bso,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
 
@@ -293,23 +370,48 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
               usertype: UserType.chb,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
-
+        case "MyTasks-field-CHB-ABM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              userMode: UserAccessType.abmOrACM,
+              item: DashboardItem.myTask,
+              usertype: UserType.bso,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
         case "MyTasks-field-BRE":
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
               item: DashboardItem.myTask,
               usertype: UserType.bre,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
-
+        case "MyTasks-field-BRE-ABM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              userMode: UserAccessType.abmOrACM,
+              item: DashboardItem.myTask,
+              usertype: UserType.bre,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
         case "MyTasks-field-BCV":
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
               item: DashboardItem.myTask,
               usertype: UserType.bcv,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
-
+        case "MyTasks-field-BCV-ABM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              userMode: UserAccessType.abmOrACM,
+              item: DashboardItem.myTask,
+              usertype: UserType.bcv,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
         case "MyTasks-field-BFE":
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              item: DashboardItem.myTask,
+              usertype: UserType.bfe,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
+        case "MyTasks-field-BFE-ABM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              userMode: UserAccessType.abmOrACM,
               item: DashboardItem.myTask,
               usertype: UserType.bfe,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
@@ -321,6 +423,13 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
               usertype: UserType.cnp,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
+        case "MyTasks-field-CNP-ABM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              userMode: UserAccessType.abmOrACM,
+              item: DashboardItem.myTask,
+              usertype: UserType.cnp,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
 
         case "MyTasks-field-CBD":
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
@@ -328,21 +437,39 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
               usertype: UserType.cbd,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
-
+        case "MyTasks-field-CBD-ABM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              userMode: UserAccessType.abmOrACM,
+              item: DashboardItem.myTask,
+              usertype: UserType.cbd,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
         case "MyTasks-field-BLM":
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
               item: DashboardItem.myTask,
               usertype: UserType.blm,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
-
+        case "MyTasks-field-BLM-ABM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              userMode: UserAccessType.abmOrACM,
+              item: DashboardItem.myTask,
+              usertype: UserType.blm,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
         case "MyTasks-field-CSB":
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
               item: DashboardItem.myTask,
               usertype: UserType.csb,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
-
+        case "MyTasks-field-CSB-ABM":
+          MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
+              userMode: UserAccessType.abmOrACM,
+              item: DashboardItem.myTask,
+              usertype: UserType.csb,
+              values: getValues<DashboardDataValueEntity>(item.configValues)));
+          break;
         case "Penny Drop Name Percentage":
           MasterConfig.dataConfig.pennyDropNameMatchingEntities =
               getPennyDropNameMatchingValues(item.configValues);
@@ -374,13 +501,13 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
   List<PennyDropAndNameMatchingEntity> getPennyDropNameMatchingValues<T>(
       List<ConfigResponseDataValue>? configValues) {
     return (configValues?.map((e) {
-                List<String> values = (e.value?.splitWithTrim("~") ?? []);
-                return PennyDropAndNameMatchingEntity(
-                    lowerLimit: int.tryParse(values.safe(0) ?? "") ?? 0,
-                    higherLimit: int.tryParse(values.safe(1) ?? "") ?? 0,
-                    nameMatchRange: values.safe(2));
-            }).toList() ??
-            []);
+          List<String> values = (e.value?.splitWithTrim("~") ?? []);
+          return PennyDropAndNameMatchingEntity(
+              lowerLimit: int.tryParse(values.safe(0) ?? "") ?? 0,
+              higherLimit: int.tryParse(values.safe(1) ?? "") ?? 0,
+              nameMatchRange: values.safe(2));
+        }).toList() ??
+        []);
   }
 
   DashboardItemFormat getEnumForFormat(String? value) {

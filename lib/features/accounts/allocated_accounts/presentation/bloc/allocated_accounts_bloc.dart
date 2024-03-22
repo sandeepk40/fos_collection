@@ -308,7 +308,7 @@ class AllocatedAccountsBloc
       List<SubCategoryEntity> colStatusList) {
     if (filterMasterList.isNotEmpty) {
       for (var catFilter in filterMasterList) {
-        if (catFilter.type == AllocatedAccountsConstants.CollectionStatusText) {
+        if (catFilter.type == AllocatedAccountsConstants.kCollectionStatusText) {
           catFilter.filterSelectedCount = colStatusList.length;
           for (var subFilter in catFilter.subCategories!) {
             bool isRecordUpdated = false;
@@ -401,7 +401,7 @@ class AllocatedAccountsBloc
       collectionStatusMasterData = filterMasterList
               .firstWhere((element) =>
                   element.type ==
-                  AllocatedAccountsConstants.CollectionStatusText)
+                  AllocatedAccountsConstants.kCollectionStatusText)
               .subCategories ??
           [];
     } catch (_) {
@@ -499,7 +499,7 @@ class AllocatedAccountsBloc
     selectedCollectionStatusList.clear();
     if (filterMasterList.isNotEmpty) {
       for (var catFilter in filterMasterList) {
-        if (catFilter.type == AllocatedAccountsConstants.CollectionStatusText) {
+        if (catFilter.type == AllocatedAccountsConstants.kCollectionStatusText) {
           for (var subFilter in catFilter.subCategories!) {
             if (subFilter.isOptionSelected) {
               selectedCollectionStatusList.add(SubCategoryEntity(

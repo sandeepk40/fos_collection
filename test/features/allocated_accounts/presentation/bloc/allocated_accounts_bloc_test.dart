@@ -63,7 +63,7 @@ void init() {
       callStatusRepository: mockCallStatusRepository);
   allocatedAccountsBloc.filterMasterList = [
     CategoryEntity(
-        name: AllocatedAccountsConstants.CollectionStatusText,
+        name: AllocatedAccountsConstants.kCollectionStatusText,
         type: "",
         subCategories: subList,
         viewType: 0,
@@ -513,7 +513,7 @@ void main() {
     allocatedAccountsBloc.add(UpdateDataOnApplyFilterEvent([
       CategoryEntity(
           name: "",
-          type: AllocatedAccountsConstants.CollectionStatusText,
+          type: AllocatedAccountsConstants.kCollectionStatusText,
           subCategories: [],
           viewType: 0,
           order: 0)

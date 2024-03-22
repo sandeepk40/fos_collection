@@ -21,13 +21,9 @@ class MockRollRateRepository extends Mock implements RollRateRepository {}
 
 void main() {
   late RollRateScreenBloc rollRateScreenBloc;
-  late MockRollRateApi mockRollRateApi;
-  late MockDio mockDio;
   late MockRollRateRepository mockRollRateRepository;
 
   setUp(() => {
-        mockDio = MockDio(),
-        mockRollRateApi = MockRollRateApi(mockDio),
         mockRollRateRepository = MockRollRateRepository(),
         rollRateScreenBloc =
             RollRateScreenBloc(roleRateRepository: mockRollRateRepository)

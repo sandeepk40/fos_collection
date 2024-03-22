@@ -42,7 +42,6 @@ void main() {
       final updatedState = originalState.copyWith(
           state_key: ValueKey(1),
           networkStatus: true,
-          errorMessage: null,
           isNotificationItemClicked: true,
           selectedNotification: NotificationEntity(),
           notificationList:[]

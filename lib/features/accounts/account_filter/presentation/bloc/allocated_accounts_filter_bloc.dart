@@ -83,7 +83,7 @@ class AllocatedAccountsFilterBloc
                   : selectedCount;
             } else {
               if (catFilter.viewType ==
-                  AllocatedAccountsConstants.SortOptionViewTypeIndex) {
+                  AllocatedAccountsConstants.kSortOptionViewTypeIndex) {
                 element.isOptionSelected = false;
                 element.isApplied = false;
               } else {

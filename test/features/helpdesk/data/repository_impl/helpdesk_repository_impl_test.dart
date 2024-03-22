@@ -72,8 +72,7 @@ void main() {
           briefDescription: "unable to scan QR code",
           applicationName: "FOS APP",
           subCategory1: "Collections issues",
-          subCategory2: "QR code not generated",
-          attachments: null);
+          subCategory2: "QR code not generated");
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
       when(() => mockHelpdeskCreateTicketApi.createTicket(requestModel))
@@ -93,8 +92,7 @@ void main() {
               briefDescription: "unable to scan QR code",
               applicationName: "FOS APP",
               subCategory1: "Collections issues",
-              subCategory2: "QR code not generated",
-              attachments: null))).thenAnswer(
+              subCategory2: "QR code not generated"))).thenAnswer(
           (_) => Future.value(getFailureResponseOnInternetNotConnected()));
 
       Result<HelpdeskCreateTicketResponseModel> result =
@@ -104,8 +102,7 @@ void main() {
                   briefDescription: "Unable to scan QR code",
                   applicationName: "FOS APP",
                   subCategory1: "Collections issues",
-                  subCategory2: "QR code not generated",
-                  attachments: null));
+                  subCategory2: "QR code not generated"));
       //Assert
       expect(result.status, Status.Failure);
     });

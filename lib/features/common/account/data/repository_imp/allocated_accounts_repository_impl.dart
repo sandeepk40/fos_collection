@@ -106,33 +106,20 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
           accountListingReqModel?.additionalFilterAttributes?[kRepoSuggested];
       var isLegalSuggested =
           accountListingReqModel?.additionalFilterAttributes?[kLegalSuggested];
-      if(valueCollectionStatus.toString().isEmpty){
-        if(isVisitRequest??false){
-          valueCollectionStatus = kVisitRequestsValue;
-        }
-        if(isSettlementRequest??false){
-          valueCollectionStatus = kSettlementRequestValue;
-        }
-        if(isRepoSuggested??false){
-          valueCollectionStatus = kRepoSuggestedValue;
-        }
-        if(isLegalSuggested??false){
-          valueCollectionStatus = kLegalSuggested;
-        }
-      }
+
       if(valueCollectionStatus != null){
-        if(isVisitRequest??false){
-          valueCollectionStatus = valueCollectionStatus+","+kVisitRequestsValue;
-        }
-        if(isSettlementRequest??false){
-          valueCollectionStatus = valueCollectionStatus+","+kSettlementRequestValue;
-        }
-        if(isRepoSuggested??false){
-          valueCollectionStatus = valueCollectionStatus+","+kRepoSuggestedValue;
-        }
-        if(isLegalSuggested??false){
-          valueCollectionStatus = valueCollectionStatus+","+kLegalSuggested;
-        }
+        final splitNames= valueCollectionStatus.split(',');
+        isVisitRequest?? false ? splitNames.add(kVisitRequestsValue) : "";
+        isSettlementRequest?? false ? splitNames.add(kSettlementRequestValue) : "";
+        isRepoSuggested?? false ? splitNames.add(kRepoSuggestedValue) : "";
+        isLegalSuggested?? false ? splitNames.add(kLegalSuggested) : "";
+
+        valueCollectionStatus = splitNames.join(",");
+      }else{
+        isVisitRequest?? false ? valueCollectionStatus = kVisitRequestsValue : null;
+        isSettlementRequest?? false ? valueCollectionStatus = kSettlementRequestValue : null;
+        isRepoSuggested?? false ? valueCollectionStatus = kRepoSuggestedValue : null;
+        isLegalSuggested?? false ? valueCollectionStatus = kLegalSuggested : null;
       }
       var isLastCurrentMonthUnpaidValue = accountListingReqModel
           ?.additionalFilterAttributes?[kIsLastCurrentMonthUnpaid];

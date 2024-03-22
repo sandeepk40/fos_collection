@@ -15,11 +15,15 @@ import "home_collection_summary_item.dart";
 
 class HomeCollectionSummaryWidget extends StatelessWidget {
   final List<CollectionSummaryEntity> myCollectionSummary;
+  final bool isSuperVisor;
 
-  HomeCollectionSummaryWidget({required this.myCollectionSummary});
+  HomeCollectionSummaryWidget(
+      {required this.myCollectionSummary, bool? isSuperVisor})
+      : isSuperVisor = isSuperVisor ?? false;
 
   late ValueNotifier<CollectionSummaryEntity> selectedCollectionSummaryNotifier;
   CollectionSummaryEntity? collectionSummaryEntity;
+
   @override
   Widget build(BuildContext context) {
     selectedCollectionSummaryNotifier =
@@ -34,8 +38,13 @@ class HomeCollectionSummaryWidget extends StatelessWidget {
                 padding: const EdgeInsets.only(
                     top: Constants.kPadding24, bottom: Constants.kSize12),
                 child: HeaderTitleWidget(
-                  iconData: FOSIcons.collection_summary,
-                  title: context.collectionCommonLocalization.collectionSummary,
+                  iconData: isSuperVisor
+                      ? FOSIcons.performance_icon
+                      : FOSIcons.collection_summary,
+                  trailingIconData: isSuperVisor ? FOSIcons.arrow_icon : null,
+                  title: isSuperVisor
+                      ? context.collectionCommonLocalization.myTeamsActivity
+                      : context.collectionCommonLocalization.collectionSummary,
                 ),
               ),
               Card(
@@ -123,8 +132,11 @@ class HomeCollectionSummaryWidget extends StatelessWidget {
         return context.collectionCommonLocalization.cashDDCheque;
       case CollectionSummaryMetricsType.digitalCollection:
         return context.collectionCommonLocalization.digitalPayments;
+      case CollectionSummaryMetricsType.cashInHand:
+        return context.collectionCommonLocalization.cashInHand;
       case CollectionSummaryMetricsType.undefined:
         return context.collectionCommonLocalization.undefined;
+
     }
   }
 }

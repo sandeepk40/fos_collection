@@ -4,5 +4,7 @@ enum CollectionSummaryActivityType {
   receiptsIssued,
   ptpCount,
   ptpDuevsBroken,
+  threePlusBrokenPtp,
+  employeesLoggedIn,
   undefined
 }

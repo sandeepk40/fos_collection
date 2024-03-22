@@ -119,7 +119,7 @@ void main() {
             width: 400,
             child: HomeMyTasksWidget(
               myTasksEntityList: myTasksList,
-              onItemSelected: (MyTaskType) {},
+              onItemSelected: (myTaskType) {},
             ),
           )));
       await tester.pumpWidgetBuilder(builder.build(),

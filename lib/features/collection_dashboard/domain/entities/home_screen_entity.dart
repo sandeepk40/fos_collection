@@ -8,6 +8,7 @@ class HomeScreenEntity {
   late List<PerformanceMetricEntity> performanceMetricList;
   late List<MyTaskEntity> myTasksList;
   late List<CollectionSummaryEntity> myCollectionSummary;
+  late bool isSuperVisor;
 
   HomeScreenEntity({
     String? xoxodayIncentive,
@@ -15,11 +16,13 @@ class HomeScreenEntity {
     List<PerformanceMetricEntity>? performanceMetricList,
     List<MyTaskEntity>? myTasksList,
     List<CollectionSummaryEntity>? myCollectionSummary,
+    bool? isSuperVisor,
   }) {
     this.xoxodayIncentive = xoxodayIncentive ?? "";
     this.xoxodayUrl = xoxodayUrl ?? "";
     this.performanceMetricList = performanceMetricList ?? [];
     this.myTasksList = myTasksList ?? [];
     this.myCollectionSummary = myCollectionSummary ?? [];
+    this.isSuperVisor = isSuperVisor ?? false;
   }
 }

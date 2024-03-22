@@ -22,15 +22,11 @@ class MockNotificationsRepository extends Mock implements NotificationsRepositor
 class MockNotificationsDataSource extends Mock implements NotificationsDbDataSource {}
 
 void main() {
-  late MockNavigatorObserver mockNavigatorObserver;
-  late MockBuildContext mockBuildContext;
   late MockNotificationsRepository mockNotificationsRepository;
   late MockNotificationsDataSource mockNotificationsSource;
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
-    mockNavigatorObserver = MockNavigatorObserver();
-    mockBuildContext = MockBuildContext();
     mockNotificationsRepository = MockNotificationsRepository();
     mockNotificationsSource = MockNotificationsDataSource();
     WidgetsFlutterBinding.ensureInitialized();

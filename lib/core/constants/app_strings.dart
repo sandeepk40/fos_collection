@@ -419,6 +419,7 @@ const String kAlphaNumericRegXText = "[0-9a-zA-Z]";
 const String kTotalOverDueAmountErrorMessage =
     "Total received amount cannot be lesser than total transaction amount";
 const String kTravelDebt = "Travel debt";
+
 String kTravelDebtErrorMessage() {
   return "Travel debit limit of ₹${MasterConfig.dataConfig.kTravelDebtExceedLimit} has exceeded";
 }
@@ -510,9 +511,6 @@ const String kMahindraNumber = "(27366843287473847)";
 const String kEvolutePrefix = "ES";
 const String kVisiontekPrefix = "97";
 const String kFilterAll = "All";
-const String kAccountList = "accountList";
-const String kRollRate = "rollRate";
-const String kCalender = "calender";
 const String kLegalFilesContainerKey = "legal_files";
 const String kDashBoardStorageFailure = "DashBoardDataStorageFailure";
 const String kDocumentNotAvailableMsg = "Documents are not available";

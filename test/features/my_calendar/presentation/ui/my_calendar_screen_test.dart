@@ -5,7 +5,6 @@ import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
-import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/common/user/user_info_imports.dart";
 import "package:fos_collection/features/my_calendar/data/repository_impl/week_view_calendar_repository_impl.dart";
 import "package:fos_collection/features/my_calendar/domain/repositories/week_view_calendar_repository.dart";

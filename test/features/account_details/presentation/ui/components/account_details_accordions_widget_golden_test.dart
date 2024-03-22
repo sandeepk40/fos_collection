@@ -27,12 +27,12 @@ void main() {
           fatherName: "",
           mobileNumber: "",
           altMobileNumber: "",
-          currentAddress:
-              ContactAddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
-          permanentAddress:
-              ContactAddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
-          officeAddress:
-              ContactAddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
+          currentAddress: ContactAddressEntity(
+              addressLine1: "", addressLine2: "", city: "", state: ""),
+          permanentAddress: ContactAddressEntity(
+              addressLine1: "", addressLine2: "", city: "", state: ""),
+          officeAddress: ContactAddressEntity(
+              addressLine1: "", addressLine2: "", city: "", state: ""),
           segment: "",
           segmentSubType: "");
     } else {
@@ -41,10 +41,10 @@ void main() {
         clusterId: "",
         entityName: "",
         constitution: "",
-        registeredAddress:
-            ContactAddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
-        businessAddress:
-            ContactAddressEntity(addressLine1: "", addressLine2: "", city: "", state: ""),
+        registeredAddress: ContactAddressEntity(
+            addressLine1: "", addressLine2: "", city: "", state: ""),
+        businessAddress: ContactAddressEntity(
+            addressLine1: "", addressLine2: "", city: "", state: ""),
         officePhoneNo: "",
         representativeName: "",
         representativeDesignation: "",
@@ -68,12 +68,16 @@ void main() {
             "Accordions List",
             Expanded(
                 child: AccountDetailsAccordionsWidget(
-                    entity: getAccountDetails(), printData: (PaymentHistoryItemEntity , PaymentHistoryEntity ) {  },)))
+              entity: getAccountDetails(),
+              printData: (paymentHistoryItemEntity, paymentHistoryEntity) {},
+            )))
         ..addScenario(
             "Borrower/CoBorrower/Guarantor",
             Expanded(
               child: AccountDetailsAccordionsWidget(
-                  entity: getAccountDetails(isExpanded: true), printData: (PaymentHistoryItemEntity , PaymentHistoryEntity ) {  },),
+                entity: getAccountDetails(isExpanded: true),
+                printData: (paymentHistoryItemEntity, paymentHistoryEntity) {},
+              ),
             ));
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: materialAppWrapper(

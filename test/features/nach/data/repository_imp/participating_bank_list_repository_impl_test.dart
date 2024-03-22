@@ -65,7 +65,7 @@ void main() {
 
     test("Participating bank list Failure Status", () async {
       var expectedResponse =
-          ParticipatingBankListResponseModel(status: "failure", data: null);
+          ParticipatingBankListResponseModel(status: "failure");
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));

@@ -16,11 +16,13 @@ class MapperPerformanceMetricEntity {
   List<PerformanceMetricEntity> filterBasedOnUserType(
       {required List<PerformanceMetricEntity> items,
       required UserType userType,
-      required List<DashboardDataEntity> configData}) {
+      required List<DashboardDataEntity> configData,
+      required UserAccessType userAccessType}) {
     var masterConfigValues = configData
         .where((element) =>
             element.usertype == userType &&
-            element.item == DashboardItem.performance)
+            element.item == DashboardItem.performance &&
+            element.userMode == userAccessType)
         .map((element) => element.values)
         .toList()
         .expand((values) => values)

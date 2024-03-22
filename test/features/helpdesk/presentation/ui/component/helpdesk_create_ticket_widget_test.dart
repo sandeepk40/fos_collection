@@ -4,7 +4,6 @@ import "package:flutter_test/flutter_test.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_collection/features/helpdesk/presentation/bloc/helpdesk_create_ticket_bloc.dart";
 import "package:fos_collection/features/helpdesk/data/repository_impl/helpdesk_repository_impl.dart";
-import "package:fos_collection/features/helpdesk/domain/repositories/helpdesk_repository.dart";
 import "package:fos_collection/features/helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "package:mocktail/mocktail.dart";
 import "../../../../common/testable_widget_wrapper.dart";
@@ -22,13 +21,8 @@ class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}
 
 void main() {
-  late MockNavigatorObserver mockNavigatorObserver;
-  late MockBuildContext mockBuildContext;
-
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
-    mockNavigatorObserver = MockNavigatorObserver();
-    mockBuildContext = MockBuildContext();
     WidgetsFlutterBinding.ensureInitialized();
   });
 
@@ -78,13 +72,13 @@ void main() {
     await tester.tap(dropdownSubIssueItemFinder);
     await tester.pumpAndSettle();
     // Finder for the editable text field
-    final textFieldFinder = find.byKey(Key('k_add_comments'));
+    final textFieldFinder = find.byKey(Key("k_add_comments"));
     expect(textFieldFinder, findsOneWidget);
     // Enter text into the editable text field
-    await tester.enterText(textFieldFinder, 'Test Comments');
+    await tester.enterText(textFieldFinder, "Test Comments");
     await tester.pumpAndSettle();
     // Finder for the submit button
-    final submitButtonFinder = find.byKey(Key('k_submit'));
+    final submitButtonFinder = find.byKey(Key("k_submit"));
     expect(submitButtonFinder, findsOneWidget);
     await tester.dragUntilVisible(
       submitButtonFinder, find.byType(SingleChildScrollView),

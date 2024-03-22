@@ -1,4 +1,3 @@
-import "dart:async";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/extensions/enum_extensions.dart";
@@ -42,7 +41,7 @@ void init() {
   );
   accountsSearchBloc.filterMasterList = [
     CategoryEntity(
-        name: AllocatedAccountsConstants.CollectionStatusText,
+        name: AllocatedAccountsConstants.kCollectionStatusText,
         type: "",
         subCategories: subList,
         viewType: 0,
@@ -121,12 +120,10 @@ void main() {
             listAccounts: listAllocatedAccounts,
             filterListWithSelectedItems: filterList,
             collectionStatusList: subList,
-            selectedFilterCount: 0,
             searchFilterModel: sfe,
             totalAllocatedAccounts: 10,
             isSearched: true,
             status: AccountsSearchStatus.onSearchsuccess,
-            loadMore: false,
             searchText: "RAKESH"),
       ];
       expectLater(accountsSearchBloc.stream, emitsInOrder(expectedStates));

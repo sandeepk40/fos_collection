@@ -259,7 +259,7 @@ class MockAllocatedAccountsFiltersRemoteDataSource extends Mock
   Future<List<CategoryEntity>> fetchFilterMap() async {
     List<CategoryEntity> mainFilterList = <CategoryEntity>[];
     AllocatedAccountsFiltersResponseModel.fromJson(filterMasterResponse)
-        ?.filterData
+        .filterData
         ?.forEach((element) {
       List<SubCategoryEntity> subCategories = <SubCategoryEntity>[];
       if (element.values?.isNotEmpty ?? true) {
@@ -301,7 +301,7 @@ class MockAllocatedAccountsDbSource extends Mock
       int currentPage, int itemsPerPage, Map? filterSortSearch,
       {String? searchText, String? calendarDate}) {
     return [
-      AllocatedAccountDB( "1234567", DateTime.now(),accountStatus: "SBC")
+      AllocatedAccountDB("1234567", DateTime.now(), accountStatus: "SBC")
     ];
   }
 }

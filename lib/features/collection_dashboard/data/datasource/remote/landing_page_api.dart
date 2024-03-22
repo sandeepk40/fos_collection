@@ -10,5 +10,7 @@ abstract class LandingPageApi {
   factory LandingPageApi(Dio dio) = _LandingPageApi;
 
   @GET("account/allocateduserdata")
-  Future<LandingPageResponseModel> fetchLandingPageDetails();
+  Future<LandingPageResponseModel> fetchLandingPageDetails(
+    @Query("abm") bool isSupervisor,
+  );
 }

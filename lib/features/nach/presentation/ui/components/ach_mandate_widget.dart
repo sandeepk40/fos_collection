@@ -7,13 +7,13 @@ import "../../../nach_constants.dart";
 class ACHMandateWidget extends StatelessWidget {
   final String achName;
   final String selectedAchValue;
-  final Function(String value)? selectACHValue;
+  final Function(String value)? onNachSelectedValue;
   final bool isValidACH;
   ACHMandateWidget(
       {super.key,
       required this.achName,
       required this.selectedAchValue,
-      required this.selectACHValue,
+      required this.onNachSelectedValue,
       required this.isValidACH});
   @override
   Widget build(BuildContext context) {
@@ -32,7 +32,7 @@ class ACHMandateWidget extends StatelessWidget {
                 value: achName,
                 groupValue: selectedAchValue,
                 onChanged: (value) {
-                  selectACHValue!(value ?? "");
+                  onNachSelectedValue!(value ?? "");
                 }),
             Text(
               achName,

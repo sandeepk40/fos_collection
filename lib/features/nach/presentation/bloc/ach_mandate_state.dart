@@ -1,5 +1,7 @@
 import "package:equatable/equatable.dart";
 
+import "../../../../core/entity/contact_number_entity.dart";
+
 enum ACHMandateStatus {
   initial,
   success,
@@ -18,6 +20,7 @@ class ACHMandateState extends Equatable {
   final String errorMessage;
   final bool isUPIValid;
   final String eMandateStatus;
+  final List<ContactNumberEntity>? listContactNumber;
 
   ACHMandateState(
       {this.achMandateList = const [],
@@ -26,6 +29,7 @@ class ACHMandateState extends Equatable {
       this.selectedContactNumber = "",
       this.errorMessage = "",
       this.isUPIValid = false,
+      this.listContactNumber = const [],
       this.eMandateStatus = ""});
 
   ACHMandateState copyWith(
@@ -35,6 +39,7 @@ class ACHMandateState extends Equatable {
       String? selectedContactNumber,
       String? errorMessage,
       bool? isUPIValid,
+      List<ContactNumberEntity>? listContactNumber,
       String? eMandateStatus}) {
     return ACHMandateState(
         status: status ?? this.status,
@@ -44,6 +49,7 @@ class ACHMandateState extends Equatable {
             selectedContactNumber ?? this.selectedContactNumber,
         errorMessage: errorMessage ?? this.errorMessage,
         isUPIValid: isUPIValid ?? this.isUPIValid,
+        listContactNumber: listContactNumber ?? this.listContactNumber,
         eMandateStatus: eMandateStatus ?? this.eMandateStatus);
   }
 
@@ -55,6 +61,7 @@ class ACHMandateState extends Equatable {
         selectedContactNumber,
         errorMessage,
         isUPIValid,
-        eMandateStatus
+        eMandateStatus,
+        listContactNumber
       ];
 }

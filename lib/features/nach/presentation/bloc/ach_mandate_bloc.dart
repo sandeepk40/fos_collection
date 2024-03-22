@@ -1,8 +1,6 @@
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
-
-import "../../../../core/entity/contact_number_entity.dart";
 import "../../../common/master_config.dart";
 import "../../data/repository_impl/ach_mandate_repository_impl.dart";
 import "../../domain/entities/emandate_entity.dart";
@@ -18,7 +16,6 @@ class ACHMandateBloc extends Bloc<ACHMandateEvent, ACHMandateState> {
     NACHConstants.kScanNach,
     NACHConstants.kUpi
   ];
-  List<ContactNumberEntity>? listContactNumber;
   late AchMandatoryRepository mandatoryRepository;
 
   ACHMandateBloc({AchMandatoryRepository? mandatoryRepository})
@@ -40,8 +37,8 @@ class ACHMandateBloc extends Bloc<ACHMandateEvent, ACHMandateState> {
   Future<void> _getEMandateStatusValue(
       ACHProceedButtonEvent event, Emitter<ACHMandateState> emit) async {
     emit(state.copyWith(status: ACHMandateStatus.loading));
-    final Result<EMandateEntity> result =
-        await mandatoryRepository.getEMandateStatus(state.selectedContactNumber);
+    final Result<EMandateEntity> result = await mandatoryRepository
+        .getEMandateStatus(state.selectedContactNumber);
     if (result is Success<EMandateEntity>) {
       emit(state.copyWith(
           eMandateStatus: result.data.eMandateStatus,
@@ -54,8 +51,8 @@ class ACHMandateBloc extends Bloc<ACHMandateEvent, ACHMandateState> {
   Future<void> _getAchMandateList(
       ACHMandateInitialEvent event, Emitter<ACHMandateState> emit) async {
     emit(state.copyWith(status: ACHMandateStatus.loading));
-    listContactNumber = event.listContactNumber;
     emit(state.copyWith(
+        listContactNumber: event.listContactNumber,
         achMandateList: achMandateList,
         isUPIValid: (event.installmentAmount ?? 0.0) <
                 MasterConfig.dataConfig.installmentAmountLimit
@@ -84,7 +81,7 @@ class ACHMandateBloc extends Bloc<ACHMandateEvent, ACHMandateState> {
 
   String _getSelectedContactText(int selectedIndex) {
     return (selectedIndex != -1
-            ? (listContactNumber?[selectedIndex].phoneNumber)
+            ? (state.listContactNumber?[selectedIndex].phoneNumber)
             : "") ??
         "";
   }

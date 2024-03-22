@@ -18,20 +18,18 @@ import "package:network/repository/models/result.dart";
 import "../models/ptp_mom_master_data_offline_resp.dart";
 
 class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
-  late final PTPMOMMasterDataApi _ptpMomMasterDataApi;
-  late final PTPMOMMasterDataDBSource dataSource;
-  late final NetworkConnectivityInfo _networkInfo;
+  final PTPMOMMasterDataApi _ptpMomMasterDataApi;
+  final PTPMOMMasterDataDBSource dataSource;
+  final NetworkConnectivityInfo _networkInfo;
 
   PTPMOMMasterDataRepositoryImpl({
     required this.dataSource,
     PTPMOMMasterDataApi? ptpMomMasterDataApi,
     NetworkConnectivityInfo? networkInfo,
-  }) {
-    _ptpMomMasterDataApi = ptpMomMasterDataApi ??
-        PTPMOMMasterDataApi(CollectionNetworkClient()
-            .dio); // CollectionNetworkClient().dio // DioHelper.getDioClientMockoon()
-    _networkInfo = networkInfo ?? NetworkConnectivityInfo();
-  }
+  })  : _ptpMomMasterDataApi = ptpMomMasterDataApi ??
+            PTPMOMMasterDataApi(CollectionNetworkClient().dio),
+        // CollectionNetworkClient().dio // DioHelper.getDioClientMockoon()
+        _networkInfo = networkInfo ?? NetworkConnectivityInfo();
 
   @override
   Future<Result<PTPMOMMasterDataOfflineEntity>> fetchPtpMomMasterData() async {
@@ -213,7 +211,7 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
           if ((accountType?.isEmpty ?? true) &&
               finOneList.isNotEmpty &&
               autoFinList.isNotEmpty) {
-            return Result.success(""); // pass which accountType you needed
+            return Result.success("");
           } else if (accountType == ApiParamsConstants.finnOne &&
               finOneList.isNotEmpty) {
             return Result.success(finOneList[0]);
@@ -221,7 +219,7 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
               autoFinList.isNotEmpty) {
             return Result.success(autoFinList[0]);
           } else {
-            return Result.failure(ErrorResponse("", [kFailedText]));
+            return Result.success("");
           }
         case APIStatus.failure:
           return Result.failure(

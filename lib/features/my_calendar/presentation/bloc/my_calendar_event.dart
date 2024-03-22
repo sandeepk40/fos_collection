@@ -23,7 +23,11 @@ class ChangeCalendarFormat extends MyCalendarEvent {
   });
 }
 
-class IntialHeatIntensityApiEvent extends MyCalendarEvent {}
+class IntialHeatIntensityApiEvent extends MyCalendarEvent {
+  ReporteeEntity? selectedReporteeDetailsEntity;
+
+  IntialHeatIntensityApiEvent({this.selectedReporteeDetailsEntity});
+}
 
 class ChangedCalendarMonthEvent extends MyCalendarEvent {}
 

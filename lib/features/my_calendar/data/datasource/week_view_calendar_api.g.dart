@@ -22,11 +22,13 @@ class _WeekViewCalendarApi implements WeekViewCalendarApi {
   Future<WeekViewCalendarRespModel> fetchCalendarWeekView(
     String? startDate,
     String? endDate,
+    String? userDateId,
   ) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'startDate': startDate,
       r'endDate': endDate,
+      r'userDateId': userDateId,
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};

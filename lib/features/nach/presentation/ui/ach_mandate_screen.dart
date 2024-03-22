@@ -139,7 +139,7 @@ class ACHMandateView extends StatelessWidget {
                                   isValidACH: state.isUPIValid,
                                   selectedAchValue: state.selectedAchValue,
                                   achName: state.achMandateList[index],
-                                  selectACHValue: (selectedValue) {
+                                  onNachSelectedValue: (selectedValue) {
                                     if (selectedValue == NACHConstants.kUpi &&
                                         state.isUPIValid) {
                                       return;

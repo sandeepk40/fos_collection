@@ -1,6 +1,6 @@
 @Library('MfSharedPipeline') _
 
-buildMobileAppCI {
+buildMobileCommonsCI {
     gitUrl = 'https://bitbucket.org/mmfss/fos-coll-mobile.git'
     gitCredentials = 'fos-jenkins-bitbucket-access-token'
     branch = 'feature/phase2_collection'

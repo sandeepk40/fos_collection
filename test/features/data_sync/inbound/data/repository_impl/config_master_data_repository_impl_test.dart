@@ -2,16 +2,14 @@ import "package:database/collection/data_sync/config_master_data_db_source_impl.
 import "package:database/collection/data_sync/tables/api_response_db.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/utils/date_time_helper.dart";
-import "package:fos_collection/features/common/master_config.dart";
 import "package:fos_collection/features/data_sync/inbound/data/datasource/config_api.dart";
 import "package:fos_collection/features/data_sync/inbound/data/models/config_response_model.dart";
 import "package:fos_collection/features/data_sync/inbound/data/repository_impl/config_master_data_repository_impl.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/repository/config_master_data_repository.dart";
 import "package:mocktail/mocktail.dart";
-import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
-import "../../mock_data/config_response.dart";
+import "../../mock_data/mock_config_response.dart";
 
 class MockConfigApi extends Mock implements ConfigApi {}
 
@@ -45,7 +43,7 @@ void main() {
       // Arrange
       var responseData = ApiResponseDB(
         "fetchMasterConfigData",
-        rawJson: jsonString,
+        rawJson: configRespJsonStringSuccess,
         syncDate: DateTimeHelper.dayOfToday(),
       );
 
@@ -64,7 +62,7 @@ void main() {
       // Arrange
       var responseData = ApiResponseDB(
         "fetchMasterConfigData",
-        rawJson: jsonString,
+        rawJson: configRespJsonStringSuccess,
         syncDate: DateTimeHelper.dayOfToday(),
       );
 
@@ -85,7 +83,7 @@ void main() {
       // Arrange
       var responseData = ApiResponseDB(
         "fetchMasterConfigData",
-        rawJson: jsonString,
+        rawJson: configRespJsonStringSuccess,
         syncDate: DateTime(2024, 11, 8),
       );
 
@@ -99,7 +97,7 @@ void main() {
               syncDate: any(named: "syncDate")))
           .thenAnswer((_) => Future.value(true));
       when(() => mockConfigApi.fetchConfigData())
-          .thenAnswer((_) => Future.value(successResponse));
+          .thenAnswer((_) => Future.value(configRespModelSuccess));
 
       // Act
       final result = await configMasterDataRepository.fetchMasterConfigData();
@@ -115,7 +113,7 @@ void main() {
       // Arrange
       var responseData = ApiResponseDB(
         "fetchMasterConfigData",
-        rawJson: jsonString,
+        rawJson: configRespJsonStringSuccess,
         syncDate: DateTime(2024, 11, 8),
       );
       var failureResponse = ConfigResponseModel(status: "failure", data: []);

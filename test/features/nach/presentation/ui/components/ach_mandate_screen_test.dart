@@ -114,7 +114,9 @@ void main() {
               ..add(ACHMandateInitialEvent(
                   installmentAmount: 17000,
                   listContactNumber: getContactNumbers())),
-            child: ACHMandateView(),
+            child: ACHMandateView(
+              listContactNumber: getContactNumbers(),
+            ),
           ),
         );
         await tester.pumpWidget(widget);

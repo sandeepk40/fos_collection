@@ -10,14 +10,14 @@ void main() {
   var builder;
 
   setUp(
-        () {
+    () {
       builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 1);
     },
   );
 
   testGoldens(
     "ACH Mandate Widget",
-        (tester) async {
+    (tester) async {
       builder
         ..addScenario(
             "ACH Selected",
@@ -27,7 +27,7 @@ void main() {
                 selectedAchValue: NACHConstants.kEMandate,
                 achName: NACHConstants.kEMandate,
                 isValidACH: true,
-                selectACHValue: (value){},
+                onNachSelectedValue: (value) {},
               ),
             ))
         ..addScenario(
@@ -38,7 +38,7 @@ void main() {
                 selectedAchValue: NACHConstants.kScanNach,
                 achName: NACHConstants.kEMandate,
                 isValidACH: false,
-                selectACHValue: (value){},
+                onNachSelectedValue: (value) {},
               ),
             ));
       await tester.pumpWidgetBuilder(builder.build(),
@@ -49,7 +49,7 @@ void main() {
 
   testGoldens(
     "ACH Mandate Widget Disabled",
-        (tester) async {
+    (tester) async {
       builder
         ..addScenario(
             "ACH Selected",
@@ -59,7 +59,7 @@ void main() {
                 selectedAchValue: NACHConstants.kEMandate,
                 achName: NACHConstants.kEMandate,
                 isValidACH: true,
-                selectACHValue: (value){},
+                onNachSelectedValue: (value) {},
               ),
             ))
         ..addScenario(
@@ -70,7 +70,7 @@ void main() {
                 selectedAchValue: NACHConstants.kScanNach,
                 achName: NACHConstants.kUpi,
                 isValidACH: true,
-                selectACHValue: (value){},
+                onNachSelectedValue: (value) {},
               ),
             ));
       await tester.pumpWidgetBuilder(builder.build(),

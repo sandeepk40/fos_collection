@@ -29,7 +29,8 @@ void main() {
     ''';
 
     // Act
-    final configResponseModel = ConfigResponseModel.fromJson(jsonDecode(jsonString));
+    final configResponseModel =
+        ConfigResponseModel.fromJson(jsonDecode(jsonString));
 
     // Assert
     expect(configResponseModel.status, "success");
@@ -44,8 +45,12 @@ void main() {
     expect(configResponseModel.data![0].configValues![0].isChildPresent, true);
 
     expect(configResponseModel.data![0].configValues![0].children!.length, 1);
-    expect(configResponseModel.data![0].configValues![0].children![0].value, "childValue1");
-    expect(configResponseModel.data![0].configValues![0].children![0].isChildPresent, false);
+    expect(configResponseModel.data![0].configValues![0].children![0].value,
+        "childValue1");
+    expect(
+        configResponseModel
+            .data![0].configValues![0].children![0].isChildPresent,
+        false);
   });
 
   test("ConfigResponseModel.toJson() converts object to JSON correctly", () {
@@ -63,7 +68,6 @@ void main() {
                 ConfigResponseDataValue(
                   value: "childValue1",
                   isChildPresent: false,
-                  children: null,
                 )
               ],
             )
@@ -71,7 +75,6 @@ void main() {
         )
       ],
       errorCode: "200",
-      errorResponse: null,
     );
 
     // Act
@@ -90,9 +93,11 @@ void main() {
     expect(jsonString["data"][0]["configValues"][0]["isChildPresent"], true);
 
     expect(jsonString["data"][0]["configValues"][0]["children"].length, 1);
-    expect(jsonString["data"][0]["configValues"][0]["children"][0]["value"], "childValue1");
-    expect(jsonString["data"][0]["configValues"][0]["children"][0]["isChildPresent"], false);
+    expect(jsonString["data"][0]["configValues"][0]["children"][0]["value"],
+        "childValue1");
+    expect(
+        jsonString["data"][0]["configValues"][0]["children"][0]
+            ["isChildPresent"],
+        false);
   });
-
-
 }

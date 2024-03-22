@@ -1,13 +1,6 @@
-import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
-import "package:dls/colors/app_color.dart";
-import "package:dls/colors/app_theme_context_extension.dart";
-import "package:dls/fonts/app_fonts.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:dls/widgets/appbar/new_dashboard_appbar_widget.dart";
-import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
-import "package:dls/widgets/toggle_button/toggle_widget.dart";
-import "package:localization/localization.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:network/utils/connectivity_info.dart";
@@ -20,10 +13,7 @@ import "../../../../accounts/allocated_accounts/filter_type.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
-import "../../../../my_calendar/presentation/bloc/my_calendar_bloc.dart";
 import "../../../../my_calendar/presentation/ui/my_calendar_screen.dart";
-import "../../../../deposition/unbatched_deposition/presentation/bloc/deposition_bloc.dart";
-import "../../../../deposition/unbatched_deposition/presentation/ui/unbatched_deposition_screen.dart";
 import "../../../../notifications/presentation/ui/notification_listing_screen.dart";
 import "../../../domain/entities/my_task/my_task_type.dart";
 import "../../../../roll_rate/presentation/ui/roll_rate_screen.dart";
@@ -179,7 +169,6 @@ class _HomeScreenViewState extends State<HomeScreenView> {
             color: AppColors.primaryBlack,
             height: Constants.kSize20,
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
               children: <Widget>[
                 Container(
                   height: 20,
@@ -392,6 +381,18 @@ class _HomeScreenViewState extends State<HomeScreenView> {
       case MyTaskType.repoStockCount:
         filterType =
             FilterType(filterEnum: FilterEnum.repoStock, isFilter: false);
+        break;
+      case MyTaskType.casesToday:
+        // TODO: Handle this case.
+        break;
+      case MyTaskType.cashTobeDepositied:
+        // TODO: Handle this case.
+        break;
+      case MyTaskType.fiAssigned:
+        // TODO: Handle this case.
+        break;
+      case MyTaskType.undefined:
+        // TODO: Handle this case.
         break;
     }
     collectionGlobalNavigatorKey.currentState

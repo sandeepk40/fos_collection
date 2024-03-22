@@ -1,17 +1,11 @@
-import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
-import "package:dls/colors/app_color.dart";
-import "package:dls/colors/app_theme_context_extension.dart";
-import "package:dls/fonts/app_fonts.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:dls/widgets/appbar/new_dashboard_appbar_widget.dart";
-import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
-import "package:dls/widgets/toggle_button/toggle_widget.dart";
-import "package:localization/localization.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
+
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
@@ -20,26 +14,25 @@ import "../../../../accounts/allocated_accounts/filter_type.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
-import "../../../../my_calendar/presentation/bloc/my_calendar_bloc.dart";
 import "../../../../my_calendar/presentation/ui/my_calendar_screen.dart";
-import "../../../../deposition/unbatched_deposition/presentation/bloc/deposition_bloc.dart";
-import "../../../../deposition/unbatched_deposition/presentation/ui/unbatched_deposition_screen.dart";
 import "../../../../notifications/presentation/ui/notification_listing_screen.dart";
-import "../../../domain/entities/my_task/my_task_type.dart";
 import "../../../../roll_rate/presentation/ui/roll_rate_screen.dart";
-import "../../bloc/collection_dashboard_bloc.dart";
-import "home_screen_search.dart";
 import "../../../../widgets/offline_widget.dart";
+import "../../../data/models/quick_utilities_model.dart";
+import "../../../domain/entities/my_task/my_task_type.dart";
+import "../../bloc/collection_dashboard_bloc.dart";
 import "../../bloc/home/home_screen_bloc.dart";
 import "../widgets/collection_summary/home_collection_summary_widget.dart";
 import "../widgets/header/home_header_widget.dart";
 import "../widgets/home_quick_utilities.dart";
 import "../widgets/mytasks/home_my_tasks_widget.dart";
 import "../widgets/performance/home_performance_widget.dart";
+import "home_screen_search.dart";
 
 class HomeScreen extends StatelessWidget {
   final Function(int) onToggleButtonTapped;
   final Function onLogout;
+
   HomeScreen(
       {Key? key, required this.onToggleButtonTapped, required this.onLogout})
       : super(key: key);
@@ -85,9 +78,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
   void initState() {
     super.initState();
     context.read<HomeScreenBloc>().add(GetLandingCollectionsEvent());
-    context
-        .read<HomeScreenBloc>()
-        .add(UpdateNotificationCountEvent());
+    context.read<HomeScreenBloc>().add(UpdateNotificationCountEvent());
   }
 
   @override
@@ -155,31 +146,37 @@ class _HomeScreenViewState extends State<HomeScreenView> {
       physics: NeverScrollableScrollPhysics(),
       slivers: <Widget>[
         SliverAppBar(
-          expandedHeight: 150,
+          expandedHeight:
+              state.homeScreenEntity?.isSuperVisor ?? false ? 50 : 150,
           backgroundColor: AppColors.primaryBlack,
           title: Container(
             alignment: Alignment.topLeft,
             child: Text(
-                context.collectionCommonLocalization.collectionDashboardText),
+              context.collectionCommonLocalization.collectionDashboardText,
+              style: TextStyle(fontSize: Constants.kSize15),
+            ),
           ),
-          flexibleSpace: HomeHeaderWidget(
-            xoXoDayIncentive: state.homeScreenEntity?.xoxodayIncentive ?? "",
-            xoXoDayUrl: state.homeScreenEntity?.xoxodayUrl ?? "",
-            onXOXOClick: (String url) {
-              if (state.isNetworkStatus) {
-                context
-                    .read<HomeScreenBloc>()
-                    .add(XOXOUrlLaunchTapEvent(url: url));
-              }
-            },
-          ),
+          flexibleSpace: state.homeScreenEntity?.isSuperVisor ?? false
+              ? null
+              : HomeHeaderWidget(
+                  isSuperVisor: state.homeScreenEntity?.isSuperVisor,
+                  xoXoDayIncentive:
+                      state.homeScreenEntity?.xoxodayIncentive ?? "",
+                  xoXoDayUrl: state.homeScreenEntity?.xoxodayUrl ?? "",
+                  onXOXOClick: (String url) {
+                    if (state.isNetworkStatus) {
+                      context
+                          .read<HomeScreenBloc>()
+                          .add(XOXOUrlLaunchTapEvent(url: url));
+                    }
+                  },
+                ),
         ),
         SliverToBoxAdapter(
           child: Container(
             color: AppColors.primaryBlack,
             height: Constants.kSize20,
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
               children: <Widget>[
                 Container(
                   height: 20,
@@ -225,6 +222,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                 .isNotEmpty ??
                             false,
                         child: HomePerformanceWidget(
+                          isSuperVisor: state.homeScreenEntity?.isSuperVisor,
                           performanceMetricList:
                               state.homeScreenEntity?.performanceMetricList ??
                                   [],
@@ -278,6 +276,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                 .isNotEmpty ??
                             false,
                         child: HomeCollectionSummaryWidget(
+                            isSuperVisor: state.homeScreenEntity?.isSuperVisor,
                             myCollectionSummary:
                                 state.homeScreenEntity?.myCollectionSummary ??
                                     []),
@@ -285,13 +284,14 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                       Column(
                         children: [
                           const SizedBox(height: Constants.kSize16),
-                          const QuickUtilitiesHeader(),
+                          QuickUtilitiesHeader(),
                           const SizedBox(height: Constants.kSize16),
                           QuickUtilitiesDetails(
+                            isSuperVisor: state.homeScreenEntity?.isSuperVisor,
                             isOnline: state.isNetworkStatus,
-                            onPressedTile: (index) {
-                              switch (index) {
-                                case 0:
+                            onPressedTile: (menu) {
+                              switch (menu) {
+                                case QuickUtilMenu.account:
                                   collectionGlobalNavigatorKey.currentState
                                       ?.push(
                                           MaterialPageRoute(builder: (context) {
@@ -302,7 +302,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                           .read<HomeScreenBloc>()
                                           .add(GetLandingCollectionsEvent()));
                                   break;
-                                case 1:
+                                case QuickUtilMenu.rollRate:
                                   collectionGlobalNavigatorKey.currentState
                                       ?.push(
                                           MaterialPageRoute(builder: (context) {
@@ -312,13 +312,15 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                           .add(GetLandingCollectionsEvent()));
                                   ;
                                   break;
-                                case 2:
+                                case QuickUtilMenu.calendar:
                                   collectionGlobalNavigatorKey.currentState
                                       ?.push(
                                           MaterialPageRoute(builder: (context) {
                                     return MyCalendarScreen();
                                   }));
                                   break;
+
+                                case QuickUtilMenu.feTracking:
                                 default:
                                   break;
                               }
@@ -392,6 +394,18 @@ class _HomeScreenViewState extends State<HomeScreenView> {
       case MyTaskType.repoStockCount:
         filterType =
             FilterType(filterEnum: FilterEnum.repoStock, isFilter: false);
+        break;
+      case MyTaskType.casesToday:
+        // TODO: Handle this case.
+        break;
+      case MyTaskType.cashTobeDepositied:
+        // TODO: Handle this case.
+        break;
+      case MyTaskType.fiAssigned:
+        // TODO: Handle this case.
+        break;
+      case MyTaskType.undefined:
+        // TODO: Handle this case.
         break;
     }
     collectionGlobalNavigatorKey.currentState

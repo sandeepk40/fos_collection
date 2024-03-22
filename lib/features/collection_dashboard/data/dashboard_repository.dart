@@ -47,8 +47,8 @@ class DashboardRepositoryImpl extends DashboardRepository {
   }
 
   @override
-  Future<Result<HomeScreenEntity>> fetchDashboardDetails(
-      UserType userType, String empId) async {
+  Future<Result<HomeScreenEntity>> fetchDashboardDetails(UserType userType,
+      String empId, UserAccessType userAccessType, bool isSupervisor) async {
     if (await networkInfo.isInternetAvailable() == false) {
       LandingPageData? landingPageData =
           _landingPageDataDBSource.getLandingPageData(empId);
@@ -60,12 +60,12 @@ class DashboardRepositoryImpl extends DashboardRepository {
     }
     try {
       LandingPageResponseModel response =
-          await _landingPageApi.fetchLandingPageDetails();
+          await _landingPageApi.fetchLandingPageDetails(isSupervisor);
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           if (response.data != null) {
-            final homeScreenEntity =
-                _mapperHomeScreenEntity.transform(response.data!, userType);
+            final homeScreenEntity = _mapperHomeScreenEntity.transform(
+                response.data!, userType, userAccessType,isSupervisor);
             final dashboardDBData =
                 _mappingDataIntoLandingPageDB(homeScreenEntity, empId);
             final dashBoardOfflineData = await _landingPageDataDBSource

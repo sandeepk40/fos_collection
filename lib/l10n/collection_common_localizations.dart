@@ -858,6 +858,30 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'days'**
   String get days;
+
+  /// No description provided for @myTeamsActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'My team\'s activity'**
+  String get myTeamsActivity;
+
+  /// No description provided for @feTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'FE Tracking'**
+  String get feTracking;
+
+  /// No description provided for @threePlusBrokenPtp.
+  ///
+  /// In en, this message translates to:
+  /// **'3+ broken PTPs'**
+  String get threePlusBrokenPtp;
+
+  /// No description provided for @employeesLoggedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Employees logged In'**
+  String get employeesLoggedIn;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

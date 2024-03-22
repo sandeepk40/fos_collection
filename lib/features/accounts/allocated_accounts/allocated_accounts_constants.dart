@@ -25,9 +25,9 @@ class AllocatedAccountsConstants {
   static const String kSearchWidgetXIconKey = "search_widget_x_icon";
   static const double kSize50 = 50;
   static const int kMaxLength15 = 15;
-  static const String CollectionStatusText = "CollectionStatus";
-  static const String SortByText = "sortBy";
-  static const int SortOptionViewTypeIndex = 2;
+  static const String kCollectionStatusText = "CollectionStatus";
+  static const String kSortByText = "sortBy";
+  static const int kSortOptionViewTypeIndex = 2;
   static const String kCallStarted = "STARTED";
   static const String kCallCompleted = "COMPLETED";
   static const int kFrequencyForPeriodicCall = 20;

@@ -1,43 +1,38 @@
-import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/core/constants/app_strings.dart";
-import "package:fos_collection/features/accounts/account_details/domain/entities/contact_address_entity.dart";
-import "package:fos_collection/features/accounts/account_details/domain/entities/borrower_details_entity.dart";
-import 'package:fos_collection/core/entity/contact_number_entity.dart';
-import "package:golden_toolkit/golden_toolkit.dart";
+// import "package:flutter_test/flutter_test.dart";
+// import "package:fos_collection/core/constants/app_strings.dart";
+// import "package:fos_collection/features/accounts/account_details/domain/entities/contact_address_entity.dart";
+// import "package:fos_collection/features/accounts/account_details/domain/entities/borrower_details_entity.dart";
+// import "package:fos_collection/core/entity/contact_number_entity.dart";
+// import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {
-  var builder;
-  final deviceBuilder = DeviceBuilder()
-    ..overrideDevicesForAllScenarios(devices: [
-      Device.phone,
-      Device.iphone11,
-    ]);
-  setUp(
-    () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},
-  );
-
-  List<ContactNumberEntity> numbers = [];
-  numbers.add(
-      ContactNumberEntity(phoneNumber: "9999999999", type: kPrimaryNumber));
-  numbers.add(
-      ContactNumberEntity(phoneNumber: "8888888888", type: kAlternateNumber));
-  var entity = BorrowerDetailsEntity(
-      isIndividual: true,
-      firstName: "",
-      middleName: "",
-      lastName: "",
-      fatherName: "",
-      mobileNumber: "",
-      altMobileNumber: "",
-      currentAddress: ContactAddressEntity(
-          addressLine1: "", addressLine2: "", city: "", state: ""),
-      permanentAddress: ContactAddressEntity(
-          addressLine1: "", addressLine2: "", city: "", state: ""),
-      officeAddress: ContactAddressEntity(
-          addressLine1: "", addressLine2: "", city: "", state: ""),
-      segment: "",
-      segmentSubType: "",
-      contactNumbers: numbers);
+  // var builder;
+  // setUp(
+  //   () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},
+  // );
+  //
+  // List<ContactNumberEntity> numbers = [];
+  // numbers.add(
+  //     ContactNumberEntity(phoneNumber: "9999999999", type: kPrimaryNumber));
+  // numbers.add(
+  //     ContactNumberEntity(phoneNumber: "8888888888", type: kAlternateNumber));
+  // var entity = BorrowerDetailsEntity(
+  //     isIndividual: true,
+  //     firstName: "",
+  //     middleName: "",
+  //     lastName: "",
+  //     fatherName: "",
+  //     mobileNumber: "",
+  //     altMobileNumber: "",
+  //     currentAddress: ContactAddressEntity(
+  //         addressLine1: "", addressLine2: "", city: "", state: ""),
+  //     permanentAddress: ContactAddressEntity(
+  //         addressLine1: "", addressLine2: "", city: "", state: ""),
+  //     officeAddress: ContactAddressEntity(
+  //         addressLine1: "", addressLine2: "", city: "", state: ""),
+  //     segment: "",
+  //     segmentSubType: "",
+  //     contactNumbers: numbers);
 
   //TODO: need to check an make it test cases pass
   // testGoldens(

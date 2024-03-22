@@ -1,6 +1,5 @@
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "package:fos_collection/features/helpdesk/data/model/raise_a_ticket_data.dart";
 import "package:fos_collection/features/helpdesk/presentation/bloc/helpdesk_create_ticket_bloc.dart";
 
@@ -12,9 +11,7 @@ void main() {
         state_key: ValueKey(1),
         data: RaiseATicketData(),
         status: HelpDeskCreateTicketStatus.loading,
-        alert: null,
         isShowLoader: false,
-        isReset: false,
       );
 
       // Act
@@ -22,7 +19,6 @@ void main() {
         state_key: ValueKey(1),
         data: RaiseATicketData(),
         status: HelpDeskCreateTicketStatus.success,
-        alert: null,
         isShowLoader: true,
         isReset: true,
       );
@@ -42,17 +38,13 @@ void main() {
         state_key: ValueKey(1),
         data: RaiseATicketData(),
         status: HelpDeskCreateTicketStatus.loading,
-        alert: null,
         isShowLoader: false,
-        isReset: false,
       );
       final state2 = HelpDeskLoadedState(
         state_key: ValueKey(1),
         data: RaiseATicketData(),
         status: HelpDeskCreateTicketStatus.loading,
-        alert: null,
         isShowLoader: false,
-        isReset: false,
       );
 
       // Act & Assert

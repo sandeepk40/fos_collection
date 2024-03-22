@@ -293,8 +293,7 @@ void main() {
     });
 
     test("LandingPage API With no data ", () async {
-      var expectedResponse =
-          LandingPageResponseModel(status: "success", data: null);
+      var expectedResponse = LandingPageResponseModel(status: "success");
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
@@ -305,8 +304,6 @@ void main() {
       expect(result.status, Status.Failure);
     });
     test("LandingPage API when Network is not connected", () async {
-      LandingPageResponseModel landingPageResponseModel =
-          LandingPageResponseModel(status: "failure", data: null);
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(false));
@@ -321,12 +318,7 @@ void main() {
 
     test("LandingPage API Failure Status", () async {
       var expectedResponse = LandingPageResponseModel(
-          status: "failure",
-          data: CollectionDashboard(
-              incentiveThisMonth: null,
-              performance: null,
-              myTasks: null,
-              collectionSummary: null));
+          status: "failure", data: CollectionDashboard());
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));

@@ -15,7 +15,7 @@ void main (){
     };
   });
 
-  test('object has correct properties', () {
+  test("object has correct properties", () {
     final requestModel = HelpdeskCreateTicketRequestModel.fromJson(json);
     expect(requestModel.email, "");
     expect(requestModel.briefDescription, "");

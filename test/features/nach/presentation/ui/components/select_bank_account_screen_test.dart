@@ -1,7 +1,6 @@
 import "package:database/master/master_database_connector.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/widgets/buttons/outlined_buttons/outlined_button_widget.dart";
-import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";

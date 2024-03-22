@@ -42,7 +42,7 @@ void init() {
   );
   accountsSearchBloc.filterMasterList = [
     CategoryEntity(
-        name: AllocatedAccountsConstants.CollectionStatusText,
+        name: AllocatedAccountsConstants.kCollectionStatusText,
         type: "",
         subCategories: subList,
         viewType: 0,

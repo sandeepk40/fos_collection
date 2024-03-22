@@ -1,5 +1,4 @@
 import "package:dls/theme/app_theme.dart";
-import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/textarea_with_character_count.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
@@ -21,7 +20,6 @@ void main() {
               maxLines: 5,
               maxLength: 100,
               isMandatory: true,
-              textValue: "",
             ));
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: materialAppWrapper(

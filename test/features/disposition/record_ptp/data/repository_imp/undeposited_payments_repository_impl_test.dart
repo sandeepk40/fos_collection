@@ -109,7 +109,7 @@ void main() {
         () async {
       //TODO: handle for offline after done with implementation for offline
       UnDepositedPaymentsResponseModel unDepositedPaymentsResponseModel =
-          UnDepositedPaymentsResponseModel(status: "failure", data: null);
+          UnDepositedPaymentsResponseModel(status: "failure");
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(false));
@@ -124,7 +124,7 @@ void main() {
 
     test("Fetch UnDeposited payment list when API failure", () async {
       UnDepositedPaymentsResponseModel unDepositedPaymentsResponseModel =
-          UnDepositedPaymentsResponseModel(status: "failure", data: null);
+          UnDepositedPaymentsResponseModel(status: "failure");
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));

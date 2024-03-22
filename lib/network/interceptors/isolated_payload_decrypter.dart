@@ -9,7 +9,7 @@ import "package:flutter/cupertino.dart" as cupertino;
 import "package:logger/logger.dart";
 
 import "../utils/isolated_convert_to_string.dart";
-import "../isolated_logger.dart" as Logger;
+import "../isolated_logger.dart" as logger;
 
 class IsolatedPayloadDecrypter {
   late String _aesKey;
@@ -22,7 +22,7 @@ class IsolatedPayloadDecrypter {
       {required String payload,
       Function(Map<dynamic, dynamic>)? completion,
       bool isAsync = false}) {
-    Logger.log(
+    logger.log(
         level: FOSLogLevel.info,
         module: "Payload Decryption",
         message:

@@ -55,7 +55,6 @@ void main() {
   late PaymentHistoryRepositoryImpl paymentHistoryRepositoryImpl;
   late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
   late MockAllocatedAccountsDbDataSourceImpl mockAllocatedAccountsDbDataSource;
-  late AllocatedAccountsDbDataSource mockAccountListingDbDataSource;
   late MockDio mockDio;
   late MockPaymentHistoryApi mockPaymentHistoryApi;
   late MockUserInfoRepository mockUserInfoRepository;
@@ -68,8 +67,6 @@ void main() {
         mockPaymentHistoryApi = MockPaymentHistoryApi(mockDio),
         mockUserInfoRepository = MockUserInfoRepository(),
         mockAllocatedAccountsDbDataSource =
-            MockAllocatedAccountsDbDataSourceImpl(),
-        mockAccountListingDbDataSource =
             MockAllocatedAccountsDbDataSourceImpl(),
         mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
         userInfoDataDBSource = MockUserInfoDataDBSourceImpl(),

@@ -755,6 +755,78 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get tryAgain => 'Try Again';
 
   @override
+  String get achMandate => 'ACH Mandate';
+
+  @override
+  String get eMandate => 'E-Mandate';
+
+  @override
+  String get eNach => 'E-Nach';
+
+  @override
+  String get scanNach => 'Scan Nach';
+
+  @override
+  String get upi => 'UPI';
+
+  @override
+  String get mobileNumber => 'Mobile Number';
+
+  @override
+  String get eMandateENachUPILinkText => 'For E-mandate/ E-NACH/ UPI we will trigger a link to the customer\'s selected and registered mobile number.';
+
+  @override
+  String get nachForm => 'NACH Form';
+
+  @override
+  String get uploadNachForm => 'Upload NACH form';
+
+  @override
+  String get uploadBankStatementCancelledCheque => 'Upload Bank Statement/Cancelled Cheque';
+
+  @override
+  String get bankStatementCancelledCheque => 'Bank Statement/Cancelled Cheque';
+
+  @override
+  String get documentsUploadedSuccessfully => 'Documents uploaded successfully.';
+
+  @override
+  String get ok => 'Ok';
+
+  @override
+  String get yourScanProcessHasBeenInitiatedUpdatedDays => 'Your Scan NACH process \n has been initiated . \n Details will be updated in XX days';
+
+  @override
+  String get selectAchMandate => 'Select mode for ACH mandate';
+
+  @override
+  String get reason => 'Reason';
+
+  @override
+  String get signatureMismatched => 'Signature mismatched';
+
+  @override
+  String get register => 'Register';
+
+  @override
+  String get rectify => 'Rectify';
+
+  @override
+  String get mandateRectification => 'Mandate Rectification';
+
+  @override
+  String get rejected => 'Rejected';
+
+  @override
+  String get linkSentToRegisteredMobile => 'Link is sent to the selected/registered mobile number and Email';
+
+  @override
+  String get okText => 'Ok';
+
+  @override
+  String get download => 'Download';
+
+  @override
   String get technicalError => 'Technical error';
 
   @override

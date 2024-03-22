@@ -1591,6 +1591,150 @@ abstract class AllocatedAccountLocalizations {
   /// **'Try Again'**
   String get tryAgain;
 
+  /// No description provided for @achMandate.
+  ///
+  /// In en, this message translates to:
+  /// **'ACH Mandate'**
+  String get achMandate;
+
+  /// No description provided for @eMandate.
+  ///
+  /// In en, this message translates to:
+  /// **'E-Mandate'**
+  String get eMandate;
+
+  /// No description provided for @eNach.
+  ///
+  /// In en, this message translates to:
+  /// **'E-Nach'**
+  String get eNach;
+
+  /// No description provided for @scanNach.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan Nach'**
+  String get scanNach;
+
+  /// No description provided for @upi.
+  ///
+  /// In en, this message translates to:
+  /// **'UPI'**
+  String get upi;
+
+  /// No description provided for @mobileNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile Number'**
+  String get mobileNumber;
+
+  /// No description provided for @eMandateENachUPILinkText.
+  ///
+  /// In en, this message translates to:
+  /// **'For E-mandate/ E-NACH/ UPI we will trigger a link to the customer\'s selected and registered mobile number.'**
+  String get eMandateENachUPILinkText;
+
+  /// No description provided for @nachForm.
+  ///
+  /// In en, this message translates to:
+  /// **'NACH Form'**
+  String get nachForm;
+
+  /// No description provided for @uploadNachForm.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload NACH form'**
+  String get uploadNachForm;
+
+  /// No description provided for @uploadBankStatementCancelledCheque.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload Bank Statement/Cancelled Cheque'**
+  String get uploadBankStatementCancelledCheque;
+
+  /// No description provided for @bankStatementCancelledCheque.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank Statement/Cancelled Cheque'**
+  String get bankStatementCancelledCheque;
+
+  /// No description provided for @documentsUploadedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents uploaded successfully.'**
+  String get documentsUploadedSuccessfully;
+
+  /// No description provided for @ok.
+  ///
+  /// In en, this message translates to:
+  /// **'Ok'**
+  String get ok;
+
+  /// No description provided for @yourScanProcessHasBeenInitiatedUpdatedDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Scan NACH process \n has been initiated . \n Details will be updated in XX days'**
+  String get yourScanProcessHasBeenInitiatedUpdatedDays;
+
+  /// No description provided for @selectAchMandate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select mode for ACH mandate'**
+  String get selectAchMandate;
+
+  /// No description provided for @reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get reason;
+
+  /// No description provided for @signatureMismatched.
+  ///
+  /// In en, this message translates to:
+  /// **'Signature mismatched'**
+  String get signatureMismatched;
+
+  /// No description provided for @register.
+  ///
+  /// In en, this message translates to:
+  /// **'Register'**
+  String get register;
+
+  /// No description provided for @rectify.
+  ///
+  /// In en, this message translates to:
+  /// **'Rectify'**
+  String get rectify;
+
+  /// No description provided for @mandateRectification.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandate Rectification'**
+  String get mandateRectification;
+
+  /// No description provided for @rejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get rejected;
+
+  /// No description provided for @linkSentToRegisteredMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Link is sent to the selected/registered mobile number and Email'**
+  String get linkSentToRegisteredMobile;
+
+  /// No description provided for @okText.
+  ///
+  /// In en, this message translates to:
+  /// **'Ok'**
+  String get okText;
+
+  /// No description provided for @download.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get download;
+
   /// No description provided for @technicalError.
   ///
   /// In en, this message translates to:

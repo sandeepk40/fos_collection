@@ -92,7 +92,6 @@ void main() async {
       callStatusRepository: CallStatusRepositoryImpl(
           networkInfo: MockNetworkConnectivityInfo(),
           callStatusInfoApi: MockCallStatusCompletedApi()));
-  late MockNavigatorObserver mockNavigatorObserver;
   late MockLatLongRepository mockLatLongRepository;
   late MockLegalHistoryRepository mockLegalHistoryRepository;
 
@@ -127,7 +126,7 @@ void main() async {
         accountListingDbDataSource: allocatedAccountsDbDataSource);
   });
 
-  AccountDetailsBloc _getAccountDetailsBloc() {
+  AccountDetailsBloc getAccountDetailsBloc() {
     return AccountDetailsBloc(
         legalHistoryRepo: mockLegalHistoryRepository,
         resendReceiptRepo: mockResendReceiptRepository,
@@ -262,7 +261,7 @@ void main() async {
 
   testWidgets("Account Details Screen - Tap on Customer Details Whatsapp",
       (WidgetTester tester) async {
-    final accountDetailsBloc = _getAccountDetailsBloc();
+    final accountDetailsBloc = getAccountDetailsBloc();
     final widget = getTestableWidgetWrapper(accountDetailsBloc);
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
@@ -279,7 +278,7 @@ void main() async {
 
   testWidgets("Account Details Screen - Tap on Customer Details SMS",
       (WidgetTester tester) async {
-    final accountDetailsBloc = _getAccountDetailsBloc();
+    final accountDetailsBloc = getAccountDetailsBloc();
     final widget = getTestableWidgetWrapper(accountDetailsBloc);
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
@@ -295,7 +294,7 @@ void main() async {
 
   testWidgets("Account Details Screen - Tap on Customer Details Location",
       (WidgetTester tester) async {
-    final accountDetailsBloc = _getAccountDetailsBloc();
+    final accountDetailsBloc = getAccountDetailsBloc();
     final widget = getTestableWidgetWrapper(accountDetailsBloc);
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));

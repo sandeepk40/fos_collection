@@ -6,7 +6,7 @@ import "package:network/error_handler/interceptor_error_response.dart";
 
 import "isolated_payload_decrypter.dart";
 import "../../features/data_sync/outbound/data/models/isolated_network_config_model.dart";
-import "../isolated_logger.dart" as Logger;
+import "../isolated_logger.dart" as logger;
 
 class IsolatedErrorInterceptor extends Interceptor {
   final FirebaseAnalytics? analytics;
@@ -26,32 +26,32 @@ class IsolatedErrorInterceptor extends Interceptor {
     var errorResponse = {};
     var aesKey = err.requestOptions.extra[AES_KEY];
 
-    Logger.log(
+    logger.log(
         level: FOSLogLevel.error,
         module: "Error Intercept",
         message: "============== API CALL ERROR ==============");
-    Logger.log(
+    logger.log(
         level: FOSLogLevel.error,
         module: "Error Intercept",
         message: "Access token: ${configModel.accessToken}");
-    Logger.log(
+    logger.log(
         level: FOSLogLevel.error,
         module: "Error Intercept",
         message: "Access token expiry time: ${configModel.accessTokenExpiry}");
 
-    Logger.log(
+    logger.log(
         level: FOSLogLevel.error,
         module: "Error Intercept",
         message:
             "${err.requestOptions.uri.toString()},Error Type: ${err.type.toString()} Status Code: ${err.response?.statusCode}");
-    Logger.log(
+    logger.log(
         level: FOSLogLevel.error,
         module: "Error Intercept",
         message:
             "${err.requestOptions.uri.toString()}, Response Code: ${err.response?.data.toString()}");
 
     if (err.response?.statusCode == 401) {
-      Logger.log(
+      logger.log(
           level: FOSLogLevel.info,
           module: "Error Intercept",
           message: "Access Token is invalid");
@@ -68,47 +68,47 @@ class IsolatedErrorInterceptor extends Interceptor {
         errorResponse = IsolatedPayloadDecrypter(aesKey: aesKey).decryptPayload(
                 payload: err.response?.data?["responseEncryptedData"] ?? "") ??
             {};
-        Logger.log(
+        logger.log(
             level: FOSLogLevel.error,
             module: "Decryption",
             message:
                 "Decrypted error response successful, Response data: ${errorResponse.toString()}");
       } catch (e) {
-        Logger.log(
+        logger.log(
             level: FOSLogLevel.error,
             module: "Decryption",
             message:
                 "========= Payload Decryption Failure Started, AES: ${aesKey.toString()} =========");
 
-        Logger.log(
+        logger.log(
             level: FOSLogLevel.error,
             module: "Decryption",
             message: "Catch error: ${e.toString()}");
 
-        Logger.log(
+        logger.log(
             level: FOSLogLevel.error,
             module: "Decryption",
             message: "Url: ${err.requestOptions.uri.toString()}");
 
-        Logger.log(
+        logger.log(
             level: FOSLogLevel.error,
             module: "Decryption",
             message:
                 "ENCRYPTED RESPONSE BODY: ${err.response?.data?["responseEncryptedData"]}");
 
-        Logger.log(
+        logger.log(
             level: FOSLogLevel.error,
             module: "Decryption",
             message:
                 "ENCRYPTED REQUEST BODY: ${err.requestOptions.data?["requestEncryptedData"]}");
 
-        Logger.log(
+        logger.log(
             level: FOSLogLevel.error,
             module: "Decryption",
             message:
                 "UNENCRYPTED REQUEST BODY: ${err.requestOptions.extra[unencryptedPayload]}");
 
-        Logger.log(
+        logger.log(
             level: FOSLogLevel.error,
             module: "Decryption",
             message:

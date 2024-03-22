@@ -13,7 +13,7 @@ import "package:pointycastle/asymmetric/pkcs1.dart";
 import "package:pointycastle/asymmetric/rsa.dart";
 
 import "../utils/isolated_convert_to_string.dart";
-import "../isolated_logger.dart" as Logger;
+import "../isolated_logger.dart" as logger;
 
 class IsolatedPayloadEncrypter {
   late RSAPublicKey _rsaKey;
@@ -62,7 +62,7 @@ class IsolatedPayloadEncrypter {
     final encrypter = encrypt.Encrypter(AES(key, mode: AESMode.cbc));
     String jsonString = json.encode(payload);
     final encrypted = encrypter.encrypt(jsonString, iv: _iv);
-    Logger.log(
+    logger.log(
         level: FOSLogLevel.info,
         module: "NETWORK",
         message:

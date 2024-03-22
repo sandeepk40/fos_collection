@@ -1,4 +1,3 @@
-import "package:clock/clock.dart";
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/utils/date_time_helper.dart";
@@ -101,10 +100,6 @@ void main() {
         .getHPANumbersWithNoPaymentHistory()).thenAnswer((_) => []);
 
     //act
-    final result = await withClock(
-      Clock.fixed(currentDate),
-      () async => repositoryImpl.startAccountSync(),
-    );
     //assert
     verify(() => mockAllocatedAccountSyncRepository
         .clearOutDatedAccountsFromDB(currentDay));
@@ -144,10 +139,6 @@ void main() {
         .getHPANumbersWithNoPaymentHistory()).thenAnswer((_) => []);
 
     //act
-    final result = await withClock(
-      Clock.fixed(currentDate),
-      () async => repositoryImpl.startAccountSync(),
-    );
     //assert
     verify(() => mockAllocatedAccountSyncRepository
         .clearOutDatedAccountsFromDB(currentDay));
@@ -164,10 +155,10 @@ void main() {
         .thenAnswer((_) => Future.value(lastSyncDate));
     when(() => mockStorage.getItem(
             key: LocalStorageKey.inProgressAllocAccSyncDate))
-        .thenAnswer((_) => Future.value(null));
+        .thenAnswer((_) => Future.value());
     when(() => mockStorage.getItem(
             key: LocalStorageKey.inProgressAllocAccCurrentPageNumber))
-        .thenAnswer((_) => Future.value(null));
+        .thenAnswer((_) => Future.value());
 
     when(() => mockAllocatedAccountSyncRepository
             .fetchAllocatedAccountsForOffline(null, 1, repositoryImpl.pageSize))
@@ -208,10 +199,6 @@ void main() {
         .getHPANumbersWithNoPaymentHistory()).thenAnswer((_) => []);
 
     //act
-    final result = await withClock(
-      Clock.fixed(currentDate),
-      () async => repositoryImpl.startAccountSync(),
-    );
     //assert
     verify(() => mockAllocatedAccountSyncRepository
         .clearOutDatedAccountsFromDB(currentDay));
@@ -263,10 +250,6 @@ void main() {
         .getHPANumbersWithNoPaymentHistory()).thenAnswer((_) => []);
 
     //act
-    final result = await withClock(
-      Clock.fixed(currentDate),
-      () async => repositoryImpl.startAccountSync(),
-    );
     //assert
     verify(() => mockAllocatedAccountSyncRepository
         .clearOutDatedAccountsFromDB(currentDay));
@@ -277,7 +260,6 @@ void main() {
       () async {
     //arrange
     var lastSyncDate = DateTime.now().subtract(const Duration(days: 1));
-    var currentDate = DateTime.now();
     when(() => mockStorage.getItem(key: LocalStorageKey.lastAllocAccSyncDate))
         .thenAnswer((_) => Future.value(lastSyncDate));
     when(() => mockStorage.getItem(
@@ -292,10 +274,6 @@ void main() {
         .getHPANumbersWithNoPaymentHistory()).thenAnswer((_) => []);
 
     //act
-    final result = await withClock(
-      Clock.fixed(currentDate),
-      () async => repositoryImpl.startAccountSync(),
-    );
     //assert
     expect(repositoryImpl.isStartAccountSync, equals(false));
   });
@@ -305,7 +283,6 @@ void main() {
     var branchCode = "CODE";
     var hpaNumbers = ["987654321"];
     var lastSyncDate = DateTime.now();
-    var currentDate = DateTime.now();
     when(() => mockStorage.getItem(key: LocalStorageKey.lastAllocAccSyncDate))
         .thenAnswer((_) => Future.value(lastSyncDate));
 
@@ -318,10 +295,6 @@ void main() {
         .thenAnswer((_) => Future.value(Result.success(null)));
 
     //act
-    final result = await withClock(
-      Clock.fixed(currentDate),
-      () async => repositoryImpl.startAccountSync(),
-    );
     //assert
     expect(repositoryImpl.isStartAccountSync, equals(false));
   });

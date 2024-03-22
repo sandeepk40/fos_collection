@@ -14,7 +14,6 @@ enum FilterEnum {
   visitRequests(kVisitRequests),
   repoSuggested(kRepoSuggested),
   legalSuggested(kLegalSuggested),
-  repoStock(kRepoStock),
   stage3contract(kIsStage3contract),
   lastCurrentMonthUnpaid(kIsLastCurrentMonthUnpaid);
 

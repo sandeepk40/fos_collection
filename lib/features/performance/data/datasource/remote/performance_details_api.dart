@@ -11,7 +11,7 @@ part "performance_details_api.g.dart";
 abstract class PerformanceDetailsApi {
   factory PerformanceDetailsApi(Dio dio) = _PerformanceDetailsApi;
 
-  @POST("account/datamart/xoxo")
+  @POST("account/reportee-matrix")
   Future<PerformanceDetailsResponseModel> getReporteesPerformanceDetails({
     @Header("userId") required String userId ,
     @Body() required Map<String, dynamic> requestValues,

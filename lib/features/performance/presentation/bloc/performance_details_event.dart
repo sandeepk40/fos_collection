@@ -1,21 +1,13 @@
-part of 'performance_details_bloc.dart';
+import "package:equatable/equatable.dart";
+import "package:flutter/cupertino.dart";
 
+@immutable
 abstract class PerformanceDetailsEvent extends Equatable {
   const PerformanceDetailsEvent();
-
   @override
-  List<Object?> get props => [];
+  List<Object> get props => [];
 }
 
-class FetchPerformanceDetailsEvent extends PerformanceDetailsEvent {
-  final PerformanceDetailsRequestModel requestModel;
-  final String userId;
-
-  const FetchPerformanceDetailsEvent({
-    required this.requestModel,
-    required this.userId,
-  });
-
-  @override
-  List<Object?> get props => [requestModel, userId];
+class PerformanceDetailsInitialEvent extends PerformanceDetailsEvent {
+  const PerformanceDetailsInitialEvent();
 }

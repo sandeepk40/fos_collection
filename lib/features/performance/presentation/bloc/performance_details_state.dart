@@ -1,31 +1,41 @@
-part of 'performance_details_bloc.dart';
+import "package:equatable/equatable.dart";
+
+import "../../domain/entities/performance_entity.dart";
 
 
-abstract class PerformanceDetailsState extends Equatable {
-  const PerformanceDetailsState();
-
-  @override
-  List<Object?> get props => [];
+enum PerformanceDetailsStatus {
+  initial,
+  success,
+  loading,
+  failure,
+  none,
 }
 
-class PerformanceDetailsInitialState extends PerformanceDetailsState {}
-
-class PerformanceDetailsLoadingState extends PerformanceDetailsState {}
-
-class PerformanceDetailsLoadedState extends PerformanceDetailsState {
-  final PerformanceDetailsResponseModel responseModel;
-
-  const PerformanceDetailsLoadedState(this.responseModel);
-
-  @override
-  List<Object?> get props => [responseModel];
-}
-
-class PerformanceDetailsErrorState extends PerformanceDetailsState {
+class PerformanceDetailsState extends Equatable {
+  final PerformanceDetailsStatus status;
   final String errorMessage;
+  final List<PerformanceDetailsEntity>? data;
 
-  const PerformanceDetailsErrorState(this.errorMessage);
+  const PerformanceDetailsState(
+      {this.status = PerformanceDetailsStatus.none,
+        this.errorMessage = "",
+        this.data});
+
+  PerformanceDetailsState copyWith({
+    String? errorMessage,
+    PerformanceDetailsStatus? status,
+    List<PerformanceDetailsEntity>? data
+  }) {
+    return PerformanceDetailsState(
+        errorMessage: errorMessage ?? this.errorMessage,
+        status: status ?? this.status,
+        data: data ?? this.data);
+  }
 
   @override
-  List<Object?> get props => [errorMessage];
+  List<Object?> get props => <Object?>[
+    status,
+    errorMessage,
+    data
+  ];
 }

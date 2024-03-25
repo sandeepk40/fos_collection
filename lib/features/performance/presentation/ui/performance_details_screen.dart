@@ -4,7 +4,6 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
-import "package:dls/widgets/chips/applications_chip_widget.dart";
 import "package:dls/widgets/sticky_table/data_table_cell_widget.dart";
 import "package:dls/widgets/sticky_table/header_row.dart";
 import "package:dls/widgets/sticky_table/sticky_column.dart";
@@ -15,17 +14,21 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../core/components/custom_loading_indicator.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
-import "../../../../core/extensions/enum_extensions.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
-
+import "../bloc/performance_details_bloc.dart";
+import "../bloc/performance_details_event.dart";
+import "../bloc/performance_details_state.dart";
 
 class PerformanceDetailsScreen extends StatelessWidget {
   PerformanceDetailsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return PerformanceDetailsScreenView();
+    return BlocProvider(
+      create: (context) => PerformanceDetailsScreenBloc()..add(PerformanceDetailsInitialEvent()),
+      child: PerformanceDetailsScreenView(),
+    );
   }
 }
 
@@ -265,4 +268,3 @@ String _formatFooterLabel(HeaderRow column, StickyRow row) {
       return "${row.value}";
   }
 }
-

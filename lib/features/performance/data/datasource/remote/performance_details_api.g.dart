@@ -20,12 +20,12 @@ class _PerformanceDetailsApi implements PerformanceDetailsApi {
 
   @override
   Future<PerformanceDetailsResponseModel> getReporteesPerformanceDetails({
-    required String UserId,
+    required String userId,
     required Map<String, dynamic> requestValues,
   }) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{r'userId': UserId};
+    final _headers = <String, dynamic>{r'userId': userId};
     _headers.removeWhere((k, v) => v == null);
     final _data = <String, dynamic>{};
     _data.addAll(requestValues);
@@ -37,7 +37,7 @@ class _PerformanceDetailsApi implements PerformanceDetailsApi {
     )
             .compose(
               _dio.options,
-              'account/datamart/xoxo',
+              'account/reportee-matrix',
               queryParameters: queryParameters,
               data: _data,
             )

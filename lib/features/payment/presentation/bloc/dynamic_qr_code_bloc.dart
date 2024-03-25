@@ -1,13 +1,13 @@
-import 'dart:async';
+import "dart:async";
 
-import 'package:bloc/bloc.dart';
+import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
-import 'package:meta/meta.dart';
+import "package:meta/meta.dart";
 
-part 'dynamic_qr_code_event.dart';
+part "dynamic_qr_code_event.dart";
 
-part 'dynamic_qr_code_state.dart';
+part "dynamic_qr_code_state.dart";
 
 class DynamicQrCodeBloc
     extends Bloc<DynamicQrCodeEvent, DynamicQrCodeDataState> {

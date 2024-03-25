@@ -106,7 +106,7 @@ class MediaUploadOutboundSyncEventImpl implements MediaUploadOutboundSyncEvent {
       }
     }
     if (uploadFiles.isNotEmpty) {
-      return await _getMediaUploadDetails(uploadFiles: uploadFiles);
+      return _getMediaUploadDetails(uploadFiles: uploadFiles);
     }
     return true;
   }

@@ -5,7 +5,6 @@ import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/list_extensions.dart";
 import "../../../../../core/utils/date_time_helper.dart";
-import "../../../../../core/utils/network_helper.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/master_config.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";

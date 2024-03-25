@@ -3,8 +3,8 @@ import "dart:collection";
 import "package:dls/assets/constants.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:fos_collection/features/accounts/account_details/presentation/ui/components/no_data_found_widget.dart";
-import "package:fos_collection/features/accounts/account_details/presentation/ui/components/table_widget.dart" as table;
+import "no_data_found_widget.dart";
+import "table_widget.dart" as table;
 
 import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";

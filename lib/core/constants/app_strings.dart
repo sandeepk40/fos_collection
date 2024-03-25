@@ -116,9 +116,9 @@ const String kRepresentativeMobileNo = "Representative mobile no.";
 const String kRepresentativeEmailId = "Representative email-ID";
 const String kLocationPermissionPermanentlyDenied =
     "Location permissions are permanently denied, we cannot request permissions.";
-const String FILTER_AND_SORT = "Filter & Sort";
-const String APPLY = "Apply";
-const String CLEAR_ALL = "Clear all";
+const String filterAndSort = "Filter & Sort";
+const String apply = "Apply";
+const String clearAll = "Clear all";
 const String kSubmit = "Submit";
 const String kVisit = "Visit";
 

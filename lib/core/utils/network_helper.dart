@@ -5,7 +5,6 @@ class DioHelper {
     Dio dio = Dio(
       BaseOptions(
         baseUrl: "http://localhost:3001/",
-        responseType: ResponseType.json,
       ),
     );
     return dio;
@@ -15,7 +14,6 @@ class DioHelper {
     return Dio(
       BaseOptions(
         baseUrl: "https://api-dev.mmfsl.com/",
-        responseType: ResponseType.json,
       ),
     );
   }

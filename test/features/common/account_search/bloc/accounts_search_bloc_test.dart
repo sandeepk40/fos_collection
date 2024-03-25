@@ -14,6 +14,7 @@ import "package:network/repository/models/result.dart";
 
 class MockAllocatedAccountsRepository extends Mock
     implements AllocatedAccountsRepository {}
+
 late MockAllocatedAccountsRepository mockAllocatedAccountsRepository;
 late AccountsSearchBloc accountsSearchBloc;
 List<SubCategoryEntity> subList = [SubCategoryEntity(name: "CollectionStatus")];
@@ -64,7 +65,7 @@ void main() {
     loanAccountNumber: "LOREM123456354",
     amount: "10000",
     dDate: "23 Sep 2023",
-    caseType: CaseType.PD,
+    caseType: CaseType.pd,
     ccReferred: true,
     openingDPD: "10",
     currentDPD: "20",
@@ -97,14 +98,13 @@ void main() {
       // Assert
       verify(
           () => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()));
-
     });
 
     test("filter customer name when OnSearchTypeEvent is added", () async {
       // Arrange
       when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
           .thenAnswer(
-            (_) => Future.value(
+        (_) => Future.value(
           Success(AllocatedAccountDataEntity(
             listAllocatedAccounts,
             10,

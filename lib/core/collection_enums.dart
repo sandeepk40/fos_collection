@@ -1,9 +1,8 @@
-enum CaseType { PD, SBC, HBC, NPC, BD, DL }
+enum CaseType { pd, sbc, hbc, npc, bd, dl }
 
 enum RiskType { veryLowRisk, lowRisk, mediumRisk, highRisk, veryHighRisk, none }
 
 enum APIName { recordPrint }
-
 
 enum ContactActionItemType {
   call,
@@ -77,7 +76,7 @@ enum PtpMomHistoryAttachmentTypes {
 
 enum DispositionHistoryFilterType { ptpHistory, allMom }
 
-enum DispositionHistoryActionCodes { PTP, PTP_WALKIN_BR }
+enum DispositionHistoryActionCodes { ptp, ptpWalkInBR }
 
 enum CalendarEventType {
   highIntensity,

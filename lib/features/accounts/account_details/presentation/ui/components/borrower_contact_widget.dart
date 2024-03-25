@@ -2,11 +2,9 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
-import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/constants/app_colors.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
-import "../../bloc/account_details_bloc.dart";
 import "../../../domain/entities/borrower_details_entity.dart";
 import "../../../../../../core/components/custom_button.dart";
 import "../../../../../../core/components/custom_radio_button.dart";
@@ -38,10 +36,10 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
   @override
   Widget build(BuildContext context) {
     String buttonText = "";
-    String mobile_number = borrowerDetailsEntity.isIndividual
+    String mobileNumber = borrowerDetailsEntity.isIndividual
         ? borrowerDetailsEntity.mobileNumber.toString()
         : borrowerDetailsEntity.representativeMobileNo.toString();
-    String alt_mobile_number = borrowerDetailsEntity.isIndividual
+    String altMobileNumber = borrowerDetailsEntity.isIndividual
         ? borrowerDetailsEntity.altMobileNumber.toString()
         : borrowerDetailsEntity.officePhoneNo.toString();
     switch (actionItemType) {
@@ -82,23 +80,23 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
                   fontSize: 18),
             )),
         CustomRadioButton(
-          actualValue: mobile_number,
+          actualValue: mobileNumber,
           label:
-              "${context.allocatedAccountLocalization.primaryContactText}\n\n$mobile_number",
+              "${context.allocatedAccountLocalization.primaryContactText}\n\n$mobileNumber",
           fontSize: 18.0,
           group: selectedValue,
           radioColor: context.getColor(AppColor.primary_black),
           textColor: context.getColor(AppColor.primary_black),
           onPressed: () => {
             setState(() {
-              selectedValue = mobile_number;
+              selectedValue = mobileNumber;
             })
           },
         ),
         Visibility(
             visible: borrowerDetailsEntity.contactNumbers
                     ?.firstWhere(
-                        (element) => element.phoneNumber == mobile_number)
+                        (element) => element.phoneNumber == mobileNumber)
                     .isInvalidContactNumber ==
                 true,
             child: Row(
@@ -124,23 +122,23 @@ class BorrowerContactWidgetState extends State<BorrowerContactWidget> {
           ),
         ),
         CustomRadioButton(
-          actualValue: alt_mobile_number,
+          actualValue: altMobileNumber,
           label:
-              "${context.allocatedAccountLocalization.alternateContactText}\n\n$alt_mobile_number",
+              "${context.allocatedAccountLocalization.alternateContactText}\n\n$altMobileNumber",
           fontSize: 18.0,
           group: selectedValue,
           radioColor: context.getColor(AppColor.primary_black),
           textColor: context.getColor(AppColor.primary_black),
           onPressed: () => {
             setState(() {
-              selectedValue = alt_mobile_number;
+              selectedValue = altMobileNumber;
             })
           },
         ),
         Visibility(
             visible: borrowerDetailsEntity.contactNumbers
                     ?.firstWhere(
-                        (element) => element.phoneNumber == mobile_number)
+                        (element) => element.phoneNumber == mobileNumber)
                     .isInvalidContactNumber ==
                 true,
             child: Row(

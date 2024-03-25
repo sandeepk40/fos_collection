@@ -6,8 +6,6 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
-import "package:flutter/widgets.dart";
-
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 
 class HomeHeaderWidget extends StatelessWidget {

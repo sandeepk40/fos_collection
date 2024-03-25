@@ -60,7 +60,7 @@ AllocatedAccountEntity allocatedAccountEntity = AllocatedAccountEntity(
     loanAccountNumber: "LOREM123456354",
     amount: "10000",
     dDate: "23 Sep 2023",
-    caseType: CaseType.PD,
+    caseType: CaseType.pd,
     ccReferred: true,
     openingDPD: "10",
     currentDPD: "20",
@@ -117,7 +117,8 @@ CollectPaymentFieldChangeEvent getCollectionFieldChangeEvent(
         DenominationEntity("500", 1, 500)
       ],
       transactionList: [
-        TransactionTypeData(name: "Insurance", value: 200, selectedChildName: "MLS", code: 1),
+        TransactionTypeData(
+            name: "Insurance", value: 200, selectedChildName: "MLS", code: 1),
       ]);
 }
 
@@ -130,7 +131,7 @@ RecordPtpEntity getRecordPtpEntity(
       loanAccountNumber: "LOREM123456354",
       amount: "10000",
       dDate: "23 Sep 2023",
-      caseType: CaseType.PD,
+      caseType: CaseType.pd,
       ccReferred: true,
       openingDPD: "10",
       currentDPD: "20",

@@ -86,7 +86,8 @@ class _SearchWidgetState extends State<SearchWidgetComponent> {
                               ],
                               decoration: InputDecoration(
                                   counterText: "",
-                                  hintText: context.collectionCommonLocalization.searchFieldHintTextText,
+                                  hintText: context.collectionCommonLocalization
+                                      .searchFieldHintTextText,
                                   border: InputBorder.none),
                             ),
                           ),
@@ -138,8 +139,8 @@ class _SearchWidgetState extends State<SearchWidgetComponent> {
             inputFormatters: [
               FilteringTextInputFormatter.allow(RegExp(kSearchRegXText))
             ],
-            labelText: widget.label ?? "",
-            hintText: widget.hint ?? "",
+            labelText: widget.label,
+            hintText: widget.hint,
             focusNode: _focusNode,
             onChanged: (value) {
               if (value.isEmpty) {

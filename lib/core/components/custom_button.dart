@@ -14,15 +14,15 @@ class CustomButton extends StatefulWidget {
   final OutlinedBorder? shape;
   const CustomButton(
       {Key? key,
-        this.label,
-        this.prefixIcon,
-        this.suffixIcon,
-        this.borderColor,
-        this.icon,
-        this.onPressed,
-        this.backgroundColor,
-        this.style,
-        this.shape})
+      this.label,
+      this.prefixIcon,
+      this.suffixIcon,
+      this.borderColor,
+      this.icon,
+      this.onPressed,
+      this.backgroundColor,
+      this.style,
+      this.shape})
       : super(key: key);
 
   @override
@@ -40,17 +40,15 @@ class CustomButtonState extends State<CustomButton> {
             side: BorderSide(
                 color: widget.borderColor == null
                     ? Colors.transparent
-                    : widget.borderColor!,
-                width: 1),
-
+                    : widget.borderColor!),
             shape: widget.shape != null
                 ? widget.shape!
                 : widget.icon != null
-                ? const CircleBorder()
-                : RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(10.0),
-            ) // and this
-        ),
+                    ? const CircleBorder()
+                    : RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10.0),
+                      ) // and this
+            ),
         onPressed: widget.onPressed!,
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -59,7 +57,7 @@ class CustomButtonState extends State<CustomButton> {
             if (widget.icon != null) ...[widget.icon!],
             if (widget.prefixIcon != null) ...[widget.prefixIcon!],
             if (widget.label != null) ...[
-              Text(widget.label!, style: widget.style ),
+              Text(widget.label!, style: widget.style),
             ],
             if (widget.suffixIcon != null) ...[widget.suffixIcon!],
           ],

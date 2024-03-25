@@ -57,7 +57,7 @@ void main() {
       loanAccountNumber: "LOREM123456354",
       amount: "10000",
       dDate: "23 Sep 2023",
-      caseType: CaseType.PD,
+      caseType: CaseType.pd,
       ccReferred: true,
       openingDPD: "10",
       currentDPD: "20",
@@ -277,7 +277,7 @@ void main() {
     test("Allocated Account Offline Success Response", () async {
       List<AllocatedAccountDB> list = [];
       AllocatedAccountDB allocatedAccountDB = AllocatedAccountDB(
-           "",DateTime.now(),
+          "", DateTime.now(),
           amount: 0, accountStatus: "PD");
       list.add(allocatedAccountDB);
       AllocatedAccountsReqEntity allocatedAccountsReqEntity =

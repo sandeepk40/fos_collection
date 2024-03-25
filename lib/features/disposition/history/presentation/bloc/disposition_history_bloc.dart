@@ -1,9 +1,8 @@
-import 'dart:async';
+import "dart:async";
 
-import 'package:bloc/bloc.dart';
+import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
-import 'package:meta/meta.dart';
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
@@ -14,9 +13,9 @@ import "../../data/repository_impl/disposition_history_repository_impl.dart";
 import "../../domain/entities/disposition_history_entity.dart";
 import "../../domain/repositories/disposition_history_repository.dart";
 
-part 'disposition_history_event.dart';
+part "disposition_history_event.dart";
 
-part 'disposition_history_state.dart';
+part "disposition_history_state.dart";
 
 class DispositionHistoryBloc
     extends Bloc<DispositionHistoryEvent, DispositionHistoryDataState> {
@@ -41,9 +40,9 @@ class DispositionHistoryBloc
     return ptpMomHistoryFilterType == DispositionHistoryFilterType.ptpHistory
         ? dispositionHistoryEntity
             .where((obj) =>
-                obj.actionCode == DispositionHistoryActionCodes.PTP.name ||
+                obj.actionCode == DispositionHistoryActionCodes.ptp.name ||
                 obj.actionCode ==
-                    DispositionHistoryActionCodes.PTP_WALKIN_BR.name)
+                    DispositionHistoryActionCodes.ptpWalkInBR.name)
             .toList()
         : dispositionHistoryEntity.take(6).toList();
   }

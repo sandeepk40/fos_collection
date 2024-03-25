@@ -15,7 +15,7 @@ class AllocatedAccountOfflineEntityMapper {
         (models ?? []).whereType<AllocatedAccountOfflineModel>().toList();
     DateTime currentDate = DateTimeHelper.dayOfToday();
     return tempModels.map((e) {
-      CaseType? caseType = getAccountStatus(e.accountStatus ?? "");
+      CaseType? caseType = getAccountStatus(e.accountStatus);
       DateTime? dlDate = parseDateFromString(e.disposalLossDate ?? "");
       DateTime? bdDate = parseDateFromString(e.badDebtDate ?? "");
       DateTime? dueDate = parseDateFromString(e.dueDate ?? "");
@@ -26,20 +26,19 @@ class AllocatedAccountOfflineEntityMapper {
       // DateTime? lastRecieptDate = parseDateFromString(e.lastRecieptDate);
       // DateTime? ccReferredDate = parseDateFromString(e.ccReferredDate);
 
-      return AllocatedAccountDB( e.loanAccountNumber,currentDate,
-
+      return AllocatedAccountDB(e.loanAccountNumber, currentDate,
           firstName: e.firstName,
           lastName: e.lastName,
-          amount: (caseType == CaseType.DL)
+          amount: (caseType == CaseType.dl)
               ? e.disposalLossAmount ?? 0.0
               : e.overdueDemand ?? 0.0,
           riskRating: e.riskRating,
           accountStatus: e.accountStatus,
           middleName: e.middleName,
           currentDemand: e.currentDemand,
-          dDate: caseType == CaseType.DL
+          dDate: caseType == CaseType.dl
               ? dlDate
-              : (caseType == CaseType.BD ? bdDate : dueDate),
+              : (caseType == CaseType.bd ? bdDate : dueDate),
           openingDpd: int.tryParse(e.openingDPD ?? ""),
           currentDpd: int.tryParse(e.currentDPD ?? ""),
           ccReferred: e.isCCReferred,
@@ -119,7 +118,7 @@ class AllocatedAccountOfflineEntityMapper {
               nextInstallmentAmout: e.loanDetails?.nextInstallmentAmout),
           vehicleDetails: VehicleDetailsDB(e.loanAccountNumber,
               serialNumber: e.vehicleDetails?.serialNumber ?? "",
-              vehicleColor: e.vehicleDetails?.vehicleColour??"",
+              vehicleColor: e.vehicleDetails?.vehicleColour ?? "",
               vehicleMakeAndModel:
                   e.vehicleDetails?.vehicleMakeAndModel ?? ""));
     }).toList();
@@ -147,17 +146,17 @@ class AllocatedAccountOfflineEntityMapper {
   static CaseType? getAccountStatus(String status) {
     switch (status) {
       case "PD":
-        return CaseType.PD;
+        return CaseType.pd;
       case "SBC":
-        return CaseType.SBC;
+        return CaseType.sbc;
       case "HBC":
-        return CaseType.HBC;
+        return CaseType.hbc;
       case "NPC":
-        return CaseType.NPC;
+        return CaseType.npc;
       case "BD":
-        return CaseType.BD;
+        return CaseType.bd;
       case "DL":
-        return CaseType.DL;
+        return CaseType.dl;
       default:
         return null;
     }

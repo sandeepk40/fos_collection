@@ -224,7 +224,7 @@ class PaymentScreenView extends StatelessWidget {
                             currentDPD: allocatedAccountEntity.currentDPD,
                             lastEmiDate: allocatedAccountEntity.lastEmiDate,
                             caseType:
-                                allocatedAccountEntity.caseType ?? CaseType.PD,
+                                allocatedAccountEntity.caseType ?? CaseType.pd,
                             riskRatingText:
                                 allocatedAccountEntity.riskRatingText,
                             riskRatingColor:

@@ -1,4 +1,3 @@
-import "../../../../core/extensions/dashboard_item_format_extension.dart";
 import "../../../../core/extensions/enum_extensions.dart";
 import "../../../common/master_config.dart";
 import "../../../common/user/domain/entities/user_info_entity.dart";

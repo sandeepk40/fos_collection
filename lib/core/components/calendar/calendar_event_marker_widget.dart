@@ -26,6 +26,5 @@ class CalendarEventMarkerWidget extends StatelessWidget {
         ),
       ),
     );
-    ;
   }
 }

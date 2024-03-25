@@ -1,16 +1,13 @@
 import "package:dls/assets/constants.dart";
-import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
-import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../../../core/constants/app_colors.dart";
 import "../../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
-import "../../../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "../../../../../common/cloud_telephony/widget/call_widget.dart";
 import "../../../../../widgets/key_value_widget.dart";
 import "../../../allocated_accounts_constants.dart";
@@ -76,9 +73,9 @@ class AllocatedAccountCard extends StatelessWidget {
                   child: Text(
                     accountName,
                     style: AppFonts.georamaSemiBold14.copyWith(
-                        color: (caseType == CaseType.BD ||
-                                caseType == CaseType.DL ||
-                                caseType == CaseType.NPC)
+                        color: (caseType == CaseType.bd ||
+                                caseType == CaseType.dl ||
+                                caseType == CaseType.npc)
                             ? context.getColor(AppColor.primary_red)
                             : context.getColor(AppColor.primary_dark_grey)),
                   ),
@@ -94,13 +91,13 @@ class AllocatedAccountCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         KeyValueWidget(
-                            caseType == CaseType.DL
+                            caseType == CaseType.dl
                                 ? "${context.allocatedAccountLocalization.disposalLossAmountText} "
                                 : "${context.allocatedAccountLocalization.overdueDemandText} ",
                             amount.toString(),
                             isBold: true),
                         const SizedBox(height: Constants.kPadding4),
-                        caseType == CaseType.DL || caseType == CaseType.BD
+                        caseType == CaseType.dl || caseType == CaseType.bd
                             ? const SizedBox()
                             : KeyValueWidget(
                                 "${context.allocatedAccountLocalization.currentDemandText} ",
@@ -116,7 +113,7 @@ class AllocatedAccountCard extends StatelessWidget {
                   title: riskRatingText,
                   isCCReferred: ccReferred,
                   riskTypeEnum:
-                      (caseType == CaseType.BD || caseType == CaseType.DL)
+                      (caseType == CaseType.bd || caseType == CaseType.dl)
                           ? RiskType.none
                           : riskType ?? RiskType.none,
                 ),
@@ -127,7 +124,7 @@ class AllocatedAccountCard extends StatelessWidget {
                 const SizedBox(height: Constants.kPadding8),
                 Container(
                   padding: const EdgeInsets.only(right: Constants.kPadding20),
-                  child: caseType == CaseType.BD || caseType == CaseType.DL
+                  child: caseType == CaseType.bd || caseType == CaseType.dl
                       ? _BottomBadDebtSection(
                           caseType: caseType,
                           dDate: dDate,
@@ -151,14 +148,14 @@ class AllocatedAccountCard extends StatelessWidget {
 
   ShapeDecoration _getCardDecoration(BuildContext context) {
     var borderColor = ccReferred
-        ? (caseType == CaseType.BD ||
-                caseType == CaseType.DL ||
-                caseType == CaseType.NPC)
+        ? (caseType == CaseType.bd ||
+                caseType == CaseType.dl ||
+                caseType == CaseType.npc)
             ? context.getColor(AppColor.primary_red)
             : context.getColor(AppColor.primary_dark_grey)
-        : (caseType == CaseType.BD ||
-                caseType == CaseType.DL ||
-                caseType == CaseType.NPC)
+        : (caseType == CaseType.bd ||
+                caseType == CaseType.dl ||
+                caseType == CaseType.npc)
             ? context.getColor(AppColor.primary_red)
             : Colors.transparent;
     return ShapeDecoration(
@@ -261,7 +258,7 @@ class _BottomBadDebtSection extends StatelessWidget {
       children: [
         Expanded(
           child: _KeyValueColumn(
-            fieldKey: caseType == CaseType.BD
+            fieldKey: caseType == CaseType.bd
                 ? context.allocatedAccountLocalization.bdDateText
                 : context.allocatedAccountLocalization.dlDateText,
             fieldValue: dDate,

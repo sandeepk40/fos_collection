@@ -23,7 +23,6 @@ import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../common/user/domain/repository/user_info_repository.dart";
 import "package:database/collection/notifications/notifications_db_datasourse.dart";
 import "../../../../notifications/data/repository_impl/notifications_repository_impl.dart";
-import "../../../../notifications/domain/entities/notification_entity.dart";
 import "../../../../notifications/domain/repositories/notifications_repository.dart";
 import "../../../data/dashboard_repository.dart";
 import "../../../domain/entities/home_screen_entity.dart";

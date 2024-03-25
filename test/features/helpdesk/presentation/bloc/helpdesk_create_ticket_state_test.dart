@@ -8,7 +8,7 @@ void main() {
     test("copyWith should create a new instance with updated values", () {
       // Arrange
       final originalState = HelpDeskLoadedState(
-        state_key: ValueKey(1),
+        key: ValueKey(1),
         data: RaiseATicketData(),
         status: HelpDeskCreateTicketStatus.loading,
         isShowLoader: false,
@@ -16,7 +16,7 @@ void main() {
 
       // Act
       final updatedState = originalState.copyWith(
-        state_key: ValueKey(1),
+        key: ValueKey(1),
         data: RaiseATicketData(),
         status: HelpDeskCreateTicketStatus.success,
         isShowLoader: true,
@@ -25,7 +25,7 @@ void main() {
 
       // Assert
       expect(updatedState.status, equals(HelpDeskCreateTicketStatus.success));
-      expect(updatedState.state_key, equals(ValueKey(1)));
+      expect(updatedState.key, equals(ValueKey(1)));
       expect(updatedState.data, equals(RaiseATicketData()));
       expect(updatedState.isShowLoader, equals(true));
       expect(updatedState.isReset, equals(true));
@@ -35,13 +35,13 @@ void main() {
     test("props should reflect equality correctly", () {
       // Arrange
       final state1 = HelpDeskLoadedState(
-        state_key: ValueKey(1),
+        key: ValueKey(1),
         data: RaiseATicketData(),
         status: HelpDeskCreateTicketStatus.loading,
         isShowLoader: false,
       );
       final state2 = HelpDeskLoadedState(
-        state_key: ValueKey(1),
+        key: ValueKey(1),
         data: RaiseATicketData(),
         status: HelpDeskCreateTicketStatus.loading,
         isShowLoader: false,

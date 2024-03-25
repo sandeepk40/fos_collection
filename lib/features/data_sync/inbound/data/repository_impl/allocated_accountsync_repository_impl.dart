@@ -1,13 +1,9 @@
-import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:intl/intl.dart";
 import "package:network/repository/models/result.dart";
-
 import "../../../../../core/constants/app_constants.dart";
-import "../../../../../core/constants/app_strings.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../accounts/account_details/data/datasource/remote/payment_history_api.dart";
 import "../../../../accounts/account_details/data/model/payment_history_response_model.dart";
-import "../../../../accounts/account_details/domain/entities/payment_history_entity.dart";
 import "../../domain/entities/allocated_account_offline_entity.dart";
 import "../../domain/repository/allocated_accountsync_repository.dart";
 import "../datasource/allocated_accountsync_api.dart";
@@ -81,8 +77,7 @@ class AllocatedAccountSyncRepositoryImpl
     try {
       PaymentHistoryResponseModel response =
           await _paymentHistoryApi.fetchPaymentHistory(
-              hpaNumber: hpaNumbers.join(","),
-              agentBranchCode: branchCode ?? "");
+              hpaNumber: hpaNumbers.join(","), agentBranchCode: branchCode);
 
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:

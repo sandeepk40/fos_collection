@@ -1,5 +1,3 @@
-import "package:dls/widgets/cards/amount_formatter_extension.dart";
-
 import "../../../../core/utils/fos_number_formatter.dart";
 import "../../../common/master_config.dart";
 import "../../../common/user/domain/entities/user_info_entity.dart";

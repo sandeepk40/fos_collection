@@ -2,9 +2,7 @@ import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
-import "package:dls/widgets/cards/amount_formatter_extension.dart";
 import "package:flutter/material.dart";
-
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../../core/extensions/dashboard_item_format_extension.dart";
 import "../../../../../../core/utils/fos_number_formatter.dart";
@@ -42,8 +40,7 @@ class HomePerformanceWidget extends StatelessWidget {
             children: [
               HeaderTitleWidget(
                 iconData: FOSIcons.performance_icon,
-                trailingIconData:
-                    isSuperVisor ? FOSIcons.arrow_icon : null,
+                trailingIconData: isSuperVisor ? FOSIcons.arrow_icon : null,
                 title: context.collectionCommonLocalization.performance,
               ),
               Padding(

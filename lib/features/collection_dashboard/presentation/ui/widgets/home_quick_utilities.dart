@@ -108,8 +108,6 @@ class _QuickUtilitiesDetailsState extends State<QuickUtilitiesDetails> {
     );
   }
 
-
-
   void _validateMenu() {
     if (widget.isSuperVisor) {
       menuList.insert(0, QuickUtilitiesModel(menu: QuickUtilMenu.feTracking));
@@ -134,7 +132,6 @@ class ImageTextWithColumnWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     var container = Container(
       width: 60,
       height: 60,
@@ -150,7 +147,7 @@ class ImageTextWithColumnWidget extends StatelessWidget {
         SizedBox(
           width: imageWidth,
           height: imageHeight,
-          child: (badgeCount ?? '').isNotEmpty
+          child: (badgeCount ?? "").isNotEmpty
               ? Badge(
                   label: Text(badgeCount!),
                   child: container,

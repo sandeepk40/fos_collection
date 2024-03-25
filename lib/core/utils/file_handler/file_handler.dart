@@ -2,8 +2,6 @@ import "dart:convert";
 import "dart:io";
 import "package:path/path.dart" as path;
 import "package:uuid/uuid.dart";
-
-import "package:path/path.dart";
 import "../../collection_enums.dart";
 import "file_system.dart";
 import "package:path_provider/path_provider.dart";
@@ -90,7 +88,7 @@ class FileHandler {
       await filePath?.writeAsBytes(decodeData.buffer.asUint8List());
       return filePath;
     } catch (e) {
-      throw Exception('Error parsing asset file!');
+      throw Exception("Error parsing asset file!");
     }
   }
 
@@ -99,7 +97,7 @@ class FileHandler {
       File file = File(filePath);
       return fileSystem.deleteFile(file);
     } catch (e) {
-      throw Exception('Error parsing asset file!');
+      throw Exception("Error parsing asset file!");
     }
   }
 }

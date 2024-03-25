@@ -1,14 +1,11 @@
-import 'dart:async';
-
-import 'package:bloc/bloc.dart';
+import "dart:async";
+import "package:bloc/bloc.dart";
 import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
-import 'package:meta/meta.dart';
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:table_calendar/table_calendar.dart";
-
 import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/utils/date_time_helper.dart";
@@ -19,7 +16,6 @@ import "../../../common/account/data/repository_imp/allocated_accounts_repositor
 import "../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../common/account/domain/entities/allocated_account_request_entity.dart";
 import "../../../common/account/domain/repositories/allocated_accounts_repository.dart";
-import "../../../common/user/data/models/user_info_response_model.dart";
 import "../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../common/user/domain/repository/user_info_repository.dart";
@@ -28,10 +24,8 @@ import "../../data/repository_impl/week_view_calendar_repository_impl.dart";
 import "../../domain/entities/reportee_entity.dart";
 import "../../domain/entities/week_view_calendar_entity.dart";
 import "../../domain/repositories/week_view_calendar_repository.dart";
-
-part 'my_calendar_event.dart';
-
-part 'my_calendar_state.dart';
+part "my_calendar_event.dart";
+part "my_calendar_state.dart";
 
 class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
   late AllocatedAccountsRepository accountListingRepository;
@@ -76,7 +70,7 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
     UserInfoEntity userInfoEntity = await userInfoRepository.getUserInfo();
     List<ReporteeEntity> reportees = userInfoEntity.reporteesList
             ?.map((obj) =>
-        ReporteeEntity(name: obj.userName, sapCode: obj.sapCode))
+                ReporteeEntity(name: obj.userName, sapCode: obj.sapCode))
             .toList() ??
         [];
     if (reportees.isNotEmpty) {

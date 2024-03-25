@@ -1,5 +1,3 @@
-
-
 import "package:dls/assets/constants.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:flutter/material.dart";
@@ -12,8 +10,9 @@ import "../../../../disposition/record_ptp/presentation/ui/components/image_capt
 import "../../../../helpdesk/presentation/bloc/helpdesk_create_ticket_bloc.dart";
 
 class UploadNachBottomSheet extends StatelessWidget {
-  UploadNachBottomSheet(
-      {super.key,});
+  UploadNachBottomSheet({
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -32,12 +31,12 @@ class UploadNachBottomSheet extends StatelessWidget {
               verticalSpace16,
               ImageCaptureWidget(
                 //isImageMandatory: true,
-                leadingTitleWidget: Text('date'),
+                leadingTitleWidget: Text("date"),
                 title: context.allocatedAccountLocalization.nachForm,
-                toolTiptext: context.dispositionAndDepositionLocalization
-                    .acceptableTooltipText,
-                subTitle: context.collectionCommonLocalization
-                    .captureAdditionalImagesText,
+                toolTiptext: context
+                    .dispositionAndDepositionLocalization.acceptableTooltipText,
+                subTitle: context
+                    .collectionCommonLocalization.captureAdditionalImagesText,
                 onCaptureSuccess: (imageList) {
                   for (var element in imageList) {
                     if (element.mimeType == kVideoMime ||
@@ -62,13 +61,13 @@ class UploadNachBottomSheet extends StatelessWidget {
               verticalSpace16,
               ImageCaptureWidget(
                 isImageMandatory: true,
-                title: context.allocatedAccountLocalization
-                    .bankStatementCancelledCheque,
+                title: context
+                    .allocatedAccountLocalization.bankStatementCancelledCheque,
                 //context.dispositionAndDepositionLocalization.nachForm,
-                toolTiptext: context.dispositionAndDepositionLocalization
-                    .acceptableTooltipText,
-                subTitle: context.collectionCommonLocalization
-                    .captureAdditionalImagesText,
+                toolTiptext: context
+                    .dispositionAndDepositionLocalization.acceptableTooltipText,
+                subTitle: context
+                    .collectionCommonLocalization.captureAdditionalImagesText,
                 onCaptureSuccess: (imageList) {
                   for (var element in imageList) {
                     if (element.mimeType == kVideoMime ||
@@ -85,21 +84,17 @@ class UploadNachBottomSheet extends StatelessWidget {
                 imageList: [],
               ),
               verticalSpace16,
-
             ],
           ),
-
           Padding(
             padding: const EdgeInsets.only(
                 top: Constants.kPadding20,
                 right: Constants.kPadding12,
                 bottom: Constants.kPadding12),
             child: FilledButtonWidget(
-              title: 'Submit',
+              title: "Submit",
               width: Constants.kSize128,
               onButtonPress: () {
-
-
                 /*showDialog(context: context, builder: (context){
                     return BankAccountWidget();
                   });*/
@@ -109,10 +104,9 @@ class UploadNachBottomSheet extends StatelessWidget {
         ],
       ),
     );
-
   }
 
   Widget get verticalSpace16 => const SizedBox(
-    height: 16,
-  );
+        height: 16,
+      );
 }

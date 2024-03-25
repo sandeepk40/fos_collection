@@ -29,16 +29,16 @@ class AllocatedAccountOfflineEntityMapper {
       return AllocatedAccountDB(e.loanAccountNumber, currentDate,
           firstName: e.firstName,
           lastName: e.lastName,
-          amount: (caseType == CaseType.dl)
+          amount: (caseType == CaseType.DL)
               ? e.disposalLossAmount ?? 0.0
               : e.overdueDemand ?? 0.0,
           riskRating: e.riskRating,
           accountStatus: e.accountStatus,
           middleName: e.middleName,
           currentDemand: e.currentDemand,
-          dDate: caseType == CaseType.dl
+          dDate: caseType == CaseType.DL
               ? dlDate
-              : (caseType == CaseType.bd ? bdDate : dueDate),
+              : (caseType == CaseType.BD ? bdDate : dueDate),
           openingDpd: int.tryParse(e.openingDPD ?? ""),
           currentDpd: int.tryParse(e.currentDPD ?? ""),
           ccReferred: e.isCCReferred,
@@ -146,17 +146,17 @@ class AllocatedAccountOfflineEntityMapper {
   static CaseType? getAccountStatus(String status) {
     switch (status) {
       case "PD":
-        return CaseType.pd;
+        return CaseType.PD;
       case "SBC":
-        return CaseType.sbc;
+        return CaseType.SBC;
       case "HBC":
-        return CaseType.hbc;
+        return CaseType.HBC;
       case "NPC":
-        return CaseType.npc;
+        return CaseType.NPC;
       case "BD":
-        return CaseType.bd;
+        return CaseType.BD;
       case "DL":
-        return CaseType.dl;
+        return CaseType.DL;
       default:
         return null;
     }

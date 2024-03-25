@@ -47,12 +47,12 @@ void main() async {
           accountListingNPCBDDLCard(
               isCCReferred: true,
               risktype: RiskType.mediumRisk,
-              caseType: CaseType.npc),
+              caseType: CaseType.NPC),
         )
         ..addScenario(
           "NPC Card",
           accountListingNPCBDDLCard(
-              risktype: RiskType.veryLowRisk, caseType: CaseType.npc),
+              risktype: RiskType.veryLowRisk, caseType: CaseType.NPC),
         );
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: collectionMaterialWidgetWrapper());
@@ -67,14 +67,14 @@ void main() async {
       builder
         ..addScenario(
           "BD Card CCReferred",
-          accountListingNPCBDDLCard(isCCReferred: true, caseType: CaseType.bd),
+          accountListingNPCBDDLCard(isCCReferred: true, caseType: CaseType.BD),
         )
         ..addScenario(
           "BD Card With RiskType and CCReferred",
           accountListingNPCBDDLCard(
               isCCReferred: true,
               risktype: RiskType.lowRisk,
-              caseType: CaseType.bd),
+              caseType: CaseType.BD),
         );
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: collectionMaterialWidgetWrapper());
@@ -90,12 +90,12 @@ void main() async {
       builder
         ..addScenario(
           "BD Card",
-          accountListingNPCBDDLCard(caseType: CaseType.bd),
+          accountListingNPCBDDLCard(caseType: CaseType.BD),
         )
         ..addScenario(
           "BD Card With RiskType",
           accountListingNPCBDDLCard(
-              risktype: RiskType.lowRisk, caseType: CaseType.bd),
+              risktype: RiskType.lowRisk, caseType: CaseType.BD),
         );
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: collectionMaterialWidgetWrapper());
@@ -111,14 +111,14 @@ void main() async {
       builder
         ..addScenario(
           "DL Card CCReferred",
-          accountListingNPCBDDLCard(isCCReferred: true, caseType: CaseType.dl),
+          accountListingNPCBDDLCard(isCCReferred: true, caseType: CaseType.DL),
         )
         ..addScenario(
           "DL Card With RiskType and CCReferred",
           accountListingNPCBDDLCard(
               isCCReferred: true,
               risktype: RiskType.veryHighRisk,
-              caseType: CaseType.dl),
+              caseType: CaseType.DL),
         );
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: collectionMaterialWidgetWrapper());
@@ -134,12 +134,12 @@ void main() async {
       builder
         ..addScenario(
           "DL Card",
-          accountListingNPCBDDLCard(caseType: CaseType.dl),
+          accountListingNPCBDDLCard(caseType: CaseType.DL),
         )
         ..addScenario(
           "DL Card With RiskType",
           accountListingNPCBDDLCard(
-              risktype: RiskType.highRisk, caseType: CaseType.dl),
+              risktype: RiskType.highRisk, caseType: CaseType.DL),
         );
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: collectionMaterialWidgetWrapper());
@@ -166,7 +166,7 @@ void main() async {
         currentDPD: "10",
         dDate: "05 Jun 23",
         contactNumberEntity: [],
-        caseType: CaseType.pd);
+        caseType: CaseType.PD);
   }
 
   testGoldens(
@@ -175,14 +175,14 @@ void main() async {
       builder
         ..addScenario(
           "Pd Card With CCReferral Only",
-          accountListingCard(isCCReferred: true, caseType: CaseType.pd),
+          accountListingCard(isCCReferred: true, caseType: CaseType.PD),
         )
         ..addScenario(
           "Pd Card With CCReferred",
           accountListingCard(
               isCCReferred: true,
               risktype: RiskType.highRisk,
-              caseType: CaseType.pd),
+              caseType: CaseType.PD),
         );
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: collectionMaterialWidgetWrapper());
@@ -197,14 +197,14 @@ void main() async {
       builder
         ..addScenario(
           "SBC Card",
-          accountListingCard(caseType: CaseType.sbc),
+          accountListingCard(caseType: CaseType.SBC),
         )
         ..addScenario(
           "SBC Card With CCReferred",
           accountListingCard(
               isCCReferred: true,
               risktype: RiskType.highRisk,
-              caseType: CaseType.sbc),
+              caseType: CaseType.SBC),
         );
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: collectionMaterialWidgetWrapper());
@@ -219,14 +219,14 @@ void main() async {
       builder
         ..addScenario(
           "HBC Card",
-          accountListingCard(isCCReferred: true, caseType: CaseType.hbc),
+          accountListingCard(isCCReferred: true, caseType: CaseType.HBC),
         )
         ..addScenario(
           "HBC Card With CCReferred",
           accountListingCard(
               isCCReferred: true,
               risktype: RiskType.highRisk,
-              caseType: CaseType.hbc),
+              caseType: CaseType.HBC),
         );
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: collectionMaterialWidgetWrapper());

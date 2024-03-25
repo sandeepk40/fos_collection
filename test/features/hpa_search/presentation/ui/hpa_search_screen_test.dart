@@ -38,7 +38,7 @@ void main() {
       loanAccountNumber: "LOREM123456354",
       amount: "10000",
       dDate: "23 Sep 2023",
-      caseType: CaseType.pd,
+      caseType: CaseType.PD,
       ccReferred: true,
       openingDPD: "10",
       currentDPD: "20",

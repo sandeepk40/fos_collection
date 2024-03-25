@@ -1,4 +1,4 @@
-enum CaseType { pd, sbc, hbc, npc, bd, dl }
+enum CaseType { PD, SBC, HBC, NPC, BD, DL }
 
 enum RiskType { veryLowRisk, lowRisk, mediumRisk, highRisk, veryHighRisk, none }
 
@@ -76,7 +76,7 @@ enum PtpMomHistoryAttachmentTypes {
 
 enum DispositionHistoryFilterType { ptpHistory, allMom }
 
-enum DispositionHistoryActionCodes { ptp, ptpWalkInBR }
+enum DispositionHistoryActionCodes { PTP, PTP_WALKIN_BR }
 
 enum CalendarEventType {
   highIntensity,

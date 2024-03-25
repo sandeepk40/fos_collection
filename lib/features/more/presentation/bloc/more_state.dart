@@ -1,4 +1,4 @@
-part of 'more_bloc.dart';
+part of "more_bloc.dart";
 
 enum MoreStatus {
   initial,

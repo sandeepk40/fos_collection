@@ -3,13 +3,11 @@ import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
-import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:dls/colors/app_color.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
-
 import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
@@ -78,40 +76,36 @@ class NotificationListingScreenViewState
             }
           }
         }, builder: (context, state) {
-          if (state is NotificationState) {
-            return Column(
-              children: [
-                FutureBuilder<bool>(
-                  future: NetworkConnectivityInfo().isConnected(),
-                  builder: (context, snapshot) {
-                    if (snapshot.connectionState == ConnectionState.waiting) {
-                      return const SizedBox();
-                    } else if (snapshot.hasError) {
-                      return const SizedBox();
-                    } else {
-                      return snapshot.requireData
-                          ? const SizedBox()
-                          : OfflineWidget(localStorage: Storage.localManager);
-                    }
-                  },
-                ),
-                state.notificationList.isNotEmpty
-                    ? showListView(state)
-                    : Container(
-                        height: Constants.kSiz350,
-                        child: Center(
-                          child: Text(
-                            context.collectionCommonLocalization
-                                .noNotificationMessage,
-                            style: AppFonts.georamaRegular16,
-                          ),
+          return Column(
+            children: [
+              FutureBuilder<bool>(
+                future: NetworkConnectivityInfo().isConnected(),
+                builder: (context, snapshot) {
+                  if (snapshot.connectionState == ConnectionState.waiting) {
+                    return const SizedBox();
+                  } else if (snapshot.hasError) {
+                    return const SizedBox();
+                  } else {
+                    return snapshot.requireData
+                        ? const SizedBox()
+                        : OfflineWidget(localStorage: Storage.localManager);
+                  }
+                },
+              ),
+              state.notificationList.isNotEmpty
+                  ? showListView(state)
+                  : Container(
+                      height: Constants.kSiz350,
+                      child: Center(
+                        child: Text(
+                          context.collectionCommonLocalization
+                              .noNotificationMessage,
+                          style: AppFonts.georamaRegular16,
                         ),
-                      )
-              ],
-            );
-          } else {
-            return Container();
-          }
+                      ),
+                    )
+            ],
+          );
         }),
       ),
     );
@@ -146,9 +140,8 @@ class NotificationListingScreenViewState
         itemBuilder: (context, index) {
           return UnReadNotificationCardWidget(state.notificationList[index],
               onTap: (item) {
-            context
-                .read<NotificationBloc>()
-                .add(UpdateReadStatus(notificationId : item.notificationId ?? ""));
+            context.read<NotificationBloc>().add(
+                UpdateReadStatus(notificationId: item.notificationId ?? ""));
           });
         });
   }

@@ -98,7 +98,7 @@ void main() {
 
       var expectedState1 = helpdeskBloc.state.copyWith(
           data: expected,
-          state_key: ValueKey(helpdeskBloc.count),
+          key: ValueKey(helpdeskBloc.count),
           status: HelpDeskCreateTicketStatus.none);
 
       final expectedStates = [expectedState1];
@@ -119,7 +119,7 @@ void main() {
 
       var expectedState1 = helpdeskBloc.state.copyWith(
           data: expected,
-          state_key: ValueKey(helpdeskBloc.count + 1),
+          key: ValueKey(helpdeskBloc.count + 1),
           status: HelpDeskCreateTicketStatus.none);
       final expectedStates = [expectedState1];
       expectLater(helpdeskBloc.stream, emitsInOrder(expectedStates));
@@ -139,7 +139,7 @@ void main() {
 
       var expectedState1 = helpdeskBloc.state.copyWith(
           data: expected,
-          state_key: ValueKey(helpdeskBloc.count + 1),
+          key: ValueKey(helpdeskBloc.count + 1),
           status: HelpDeskCreateTicketStatus.none);
       final expectedStates = [expectedState1];
       expectLater(helpdeskBloc.stream, emitsInOrder(expectedStates));
@@ -162,15 +162,15 @@ void main() {
 
       var expectedState1 = helpdeskBloc.state.copyWith(
           data: expected,
-          state_key: ValueKey(helpdeskBloc.count + 1),
+          key: ValueKey(helpdeskBloc.count + 1),
           status: HelpDeskCreateTicketStatus.none);
       var expectedState2 = helpdeskBloc.state.copyWith(
           data: expected,
-          state_key: ValueKey(helpdeskBloc.count + 2),
+          key: ValueKey(helpdeskBloc.count + 2),
           status: HelpDeskCreateTicketStatus.none);
       var expectedState3 = helpdeskBloc.state.copyWith(
           data: expected,
-          state_key: ValueKey(helpdeskBloc.count + 3),
+          key: ValueKey(helpdeskBloc.count + 3),
           status: HelpDeskCreateTicketStatus.none);
       final expectedStates = [expectedState1, expectedState2, expectedState3];
       expectLater(helpdeskBloc.stream, emitsInOrder(expectedStates));
@@ -200,11 +200,11 @@ void main() {
       expected1.files = [];
       var expectedState1 = helpdeskBloc.state.copyWith(
           data: expected,
-          state_key: ValueKey(helpdeskBloc.count + 1),
+          key: ValueKey(helpdeskBloc.count + 1),
           status: HelpDeskCreateTicketStatus.none);
       var expectedState2 = helpdeskBloc.state.copyWith(
           data: expected1,
-          state_key: ValueKey(helpdeskBloc.count + 2),
+          key: ValueKey(helpdeskBloc.count + 2),
           status: HelpDeskCreateTicketStatus.none);
       final expectedStates = [expectedState1, expectedState2];
       expectLater(helpdeskBloc.stream, emitsInOrder(expectedStates));
@@ -225,7 +225,7 @@ void main() {
       final expectedStates = [
         HelpDeskLoadedState(
             status: HelpDeskCreateTicketStatus.none,
-            state_key: ValueKey(helpdeskBloc.count + 1),
+            key: ValueKey(helpdeskBloc.count + 1),
             data: expected),
       ];
       expectLater(helpdeskBloc.stream, emitsInOrder(expectedStates));
@@ -246,7 +246,7 @@ void main() {
       final expectedStates = [
         HelpDeskLoadedState(
             status: HelpDeskCreateTicketStatus.none,
-            state_key: ValueKey(helpdeskBloc.count + 1),
+            key: ValueKey(helpdeskBloc.count + 1),
             data: expected),
       ];
       expectLater(helpdeskBloc.stream, emitsInOrder(expectedStates));
@@ -265,12 +265,12 @@ void main() {
       final expectedStates = [
         HelpDeskLoadedState(
             status: HelpDeskCreateTicketStatus.loading,
-            state_key: ValueKey(helpdeskBloc.count + 1),
+            key: ValueKey(helpdeskBloc.count + 1),
             isShowLoader: true,
             data: expected),
         HelpDeskLoadedState(
             status: HelpDeskCreateTicketStatus.failure,
-            state_key: ValueKey(helpdeskBloc.count + 2),
+            key: ValueKey(helpdeskBloc.count + 2),
             isShowLoader: false,
             data: expected),
       ];
@@ -290,7 +290,7 @@ void main() {
       final expectedStates = [
         HelpDeskLoadedState(
             status: HelpDeskCreateTicketStatus.none,
-            state_key: ValueKey(helpdeskBloc.count),
+            key: ValueKey(helpdeskBloc.count),
             isReset: true,
             data: expected)
       ];

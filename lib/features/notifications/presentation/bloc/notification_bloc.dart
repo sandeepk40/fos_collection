@@ -3,7 +3,6 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
-
 import "../../../../core/constants/app_constants.dart";
 import "../../../../network/network_service.dart";
 import "package:database/collection/notifications/notifications_db_datasourse.dart";
@@ -11,9 +10,7 @@ import "../../data/datasource/remote/notifications_api.dart";
 import "../../data/repository_impl/notifications_repository_impl.dart";
 import "../../domain/entities/notification_entity.dart";
 import "../../domain/repositories/notifications_repository.dart";
-
 part "notification_event.dart";
-
 part "notification_state.dart";
 
 class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
@@ -47,7 +44,7 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
     emit(state.copyWith(
         notificationList: notificationList,
         isNotificationItemClicked: false,
-        state_key: ValueKey(count),
+        key: ValueKey(count),
         networkStatus: await networkConnectivityInfo.isConnected()));
   }
 
@@ -63,7 +60,7 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
         isNotificationItemClicked: true,
         selectedNotification: notificationList.firstWhere(
             (element) => element.notificationId == event.notificationId),
-        state_key: ValueKey(count),
+        key: ValueKey(count),
         networkStatus: await networkConnectivityInfo.isConnected()));
   }
 

@@ -97,6 +97,7 @@ class MockAllocatedAccountApiNoData extends Mock
     bool? isAgeing2FF,
     bool? isAgeing3FF,
     bool? isAgeing412FF,
+    bool? is3BrokenPTP,
     bool? isLastCurrentMonthUnpaid,
     String? repoStock,
   }) async {
@@ -126,6 +127,7 @@ class MockAllocatedAccountApi extends Mock implements AllocatedAccountApi {
     bool? isAgeing2FF,
     bool? isAgeing3FF,
     bool? isAgeing412FF,
+    bool? is3BrokenPTP,
     bool? isLastCurrentMonthUnpaid,
     String? repoStock,
     String? userDateId,
@@ -196,6 +198,7 @@ class MockAllocatedAccountFailure extends Mock implements AllocatedAccountApi {
     bool? isAgeing2FF,
     bool? isAgeing3FF,
     bool? isAgeing412FF,
+    bool? is3BrokenPTP,
     bool? isLastCurrentMonthUnpaid,
     String? repoStock,
   }) async {

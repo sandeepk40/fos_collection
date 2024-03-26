@@ -1,5 +1,3 @@
-import "dart:typed_data";
-
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_pdfview/flutter_pdfview.dart";
@@ -20,28 +18,21 @@ class PdfViewWidget extends StatelessWidget {
               Expanded(
                 child: PDFView(
                   filePath: state.filePath ?? "",
-                  enableSwipe: true,
-                  swipeHorizontal: false,
-                  autoSpacing: true,
-                  pageFling: true,
-                  pageSnap: true,
-                  defaultPage: 0,
                   fitPolicy: FitPolicy.BOTH,
-                  preventLinkNavigation: false,
                   // if set to true the link is handled in flutter
-                  onRender: (_pages) {},
+                  onRender: (pages) {},
                   onError: (error) {
                     debugPrint(error.toString());
                   },
                   onPageError: (page, error) {
-                    debugPrint('$page: ${error.toString()}');
+                    debugPrint("$page: ${error.toString()}");
                   },
                   onViewCreated: (PDFViewController pdfViewController) {
                     //_controller.complete(pdfViewController);
                   },
                   onLinkHandler: (String? uri) {},
                   onPageChanged: (int? page, int? total) {
-                    debugPrint('page change: $page/$total');
+                    debugPrint("page change: $page/$total");
                   },
                 ),
               )

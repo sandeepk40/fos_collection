@@ -1,6 +1,6 @@
-part of 'collect_payment_bloc.dart';
+part of "collect_payment_bloc.dart";
 
-class CollectPaymentDataState {
+class CollectPaymentDataState  {
   CollectionPaymentEntity? paymentEntity;
   Key? key;
   bool? isSubmitEnable;

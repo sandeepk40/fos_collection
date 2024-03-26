@@ -15,7 +15,7 @@ final failureResponse = json.decode(
 
 class MockLandingPageSuccessApi extends Mock implements LandingPageApi {
   @override
-  Future<LandingPageResponseModel> fetchLandingPageDetails() async {
+  Future<LandingPageResponseModel> fetchLandingPageDetails(isSupervisor) async {
     final value = LandingPageResponseModel.fromJson(landingPageAPIResponse);
     return Future.value(value);
   }
@@ -23,7 +23,7 @@ class MockLandingPageSuccessApi extends Mock implements LandingPageApi {
 
 class MockLandingPageNoResponseApi extends Mock implements LandingPageApi {
   @override
-  Future<LandingPageResponseModel> fetchLandingPageDetails() async {
+  Future<LandingPageResponseModel> fetchLandingPageDetails(isSupervisor) async {
     final value =
         LandingPageResponseModel.fromJson(landingPageAPINoDataResponse);
     return Future.value(value);
@@ -32,7 +32,7 @@ class MockLandingPageNoResponseApi extends Mock implements LandingPageApi {
 
 class MockRollRateFailureApi extends Mock implements LandingPageApi {
   @override
-  Future<LandingPageResponseModel> fetchLandingPageDetails() async {
+  Future<LandingPageResponseModel> fetchLandingPageDetails(isSupervisor) async {
     final value = LandingPageResponseModel.fromJson(failureResponse);
     return Future.value(value);
   }

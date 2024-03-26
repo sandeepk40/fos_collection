@@ -43,8 +43,7 @@ void main() {
       designationCode: "L4DH",
       empCode: "24004088",
       emailId: "AGARWALLA.ROHIT@MAHINDRA.COM",
-      mobileNo: "9678006780",
-      userRole: UserRole.businessAndCollections);
+      mobileNo: "9678006780");
   listUserInfoEntity.add(userInfoEntity);
 
   test("Network Status when connected", () async {

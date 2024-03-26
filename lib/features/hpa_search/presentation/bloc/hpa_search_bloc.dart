@@ -1,7 +1,7 @@
-import 'dart:async';
-import 'package:bloc/bloc.dart';
+import "dart:async";
+import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
-import 'package:meta/meta.dart';
+import "package:meta/meta.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../core/constants/app_constants.dart";
@@ -12,10 +12,8 @@ import "../../../common/account/data/repository_imp/allocated_accounts_repositor
 import "../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../common/account/domain/entities/allocated_account_request_entity.dart";
 import "../../../common/account/domain/repositories/allocated_accounts_repository.dart";
-
-part 'hpa_search_event.dart';
-
-part 'hpa_search_state.dart';
+part "hpa_search_event.dart";
+part "hpa_search_state.dart";
 
 class HpaSearchBloc extends Bloc<HpaSearchEvent, HpaSearchDataState> {
   late AllocatedAccountsRepository allocatedAccountsRepository;

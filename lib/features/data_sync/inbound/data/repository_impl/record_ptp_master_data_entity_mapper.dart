@@ -11,10 +11,10 @@ class PTPMOMMasterDataEntityMapper {
   static List<PTPMOMDispositionDataDB> mapToDispositionDbModel(
       List<DispositionDataOfflineModelEntity>? dispositionModel) {
     return dispositionModel!
-        .map((e) => PTPMOMDispositionDataDB('${id++}', e.name, e.actionCode,
+        .map((e) => PTPMOMDispositionDataDB("${id++}", e.name, e.actionCode,
             subDispositionData: e.subDispositionDataEntity
                 .map((e) => PTPMOMSubDispositionDataDB(
-                      '${id++}',
+                      "${id++}",
                       e.name,
                       e.actionCode,
                       e.contactMode,
@@ -31,10 +31,10 @@ class PTPMOMMasterDataEntityMapper {
       PTPMOMConfigCollectionsDataEntity configListModel) {
     id = 0;
     return [
-      PTPMOMConfigCollectionsDataDB('${id++}',
+      PTPMOMConfigCollectionsDataDB("${id++}",
           configListData: configListModel.configDataEntity
                   ?.map((e) => ConfigurationsResponseListDataDB(
-                      '${id++}', e.ConfigName,
+                      "${id++}", e.configName,
                       configValues: e.configListEntity ?? []))
                   .toList() ??
               [])

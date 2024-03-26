@@ -43,8 +43,7 @@ class BottomSheetDropDownWidget extends StatelessWidget {
                               left: Constants.kPadding4,
                               right: Constants.kPadding4),
                           child: _LabelText(
-                              text: helperText ?? "",
-                              isRequired: isMandatoryField),
+                              text: helperText, isRequired: isMandatoryField),
                         ),
                       )
                     : IgnorePointer(),

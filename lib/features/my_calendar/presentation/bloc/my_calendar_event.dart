@@ -1,4 +1,4 @@
-part of 'my_calendar_bloc.dart';
+part of "my_calendar_bloc.dart";
 
 @immutable
 abstract class MyCalendarEvent {}

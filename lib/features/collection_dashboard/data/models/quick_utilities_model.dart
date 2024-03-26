@@ -1,6 +1,12 @@
 class QuickUtilitiesModel {
-  QuickUtilitiesModel({required this.title, required this.imageName,  this.badgeCount});
+  QuickUtilitiesModel(
+      {required this.menu,
+      this.title = "",
+      this.badgeCount});
+
   final String title;
-  final String imageName;
+  final QuickUtilMenu menu;
   final String? badgeCount;
 }
+
+enum QuickUtilMenu { feTracking, account, rollRate, calendar }

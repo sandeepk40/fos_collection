@@ -4,7 +4,6 @@ import "package:flutter_test/flutter_test.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_collection/features/helpdesk/presentation/bloc/helpdesk_create_ticket_bloc.dart";
 import "package:fos_collection/features/helpdesk/data/repository_impl/helpdesk_repository_impl.dart";
-import "package:fos_collection/features/helpdesk/domain/repositories/helpdesk_repository.dart";
 import "package:fos_collection/features/helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "package:mocktail/mocktail.dart";
 import "../../../../common/testable_widget_wrapper.dart";
@@ -18,36 +17,28 @@ class MockBuildContext extends Mock implements BuildContext {}
 
 class MockDio extends Mock implements Dio {}
 
-class MockNetworkConnectivityInfo extends Mock implements NetworkConnectivityInfo {}
+class MockNetworkConnectivityInfo extends Mock
+    implements NetworkConnectivityInfo {}
 
 void main() {
-
-  late MockNavigatorObserver mockNavigatorObserver;
-  late MockBuildContext mockBuildContext;
-
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
-    mockNavigatorObserver = MockNavigatorObserver();
-    mockBuildContext = MockBuildContext();
     WidgetsFlutterBinding.ensureInitialized();
   });
 
-  testWidgets('Helpdesk Actions Test', (WidgetTester tester) async {
-
+  testWidgets("Helpdesk Actions Test", (WidgetTester tester) async {
     final HelpdeskRepositoryImpl helpdeskRepositoryImpl =
-    HelpdeskRepositoryImpl(
-        networkInfo: MockNetworkConnectivityInfo(),
-        helpdeskCreateTicketApi: HelpdeskCreateTicketApi(MockDio()));
+        HelpdeskRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            helpdeskCreateTicketApi: HelpdeskCreateTicketApi(MockDio()));
 
-    final HelpDeskBloc helpdeskCreateTicketBloc = HelpDeskBloc(
-        helpdeskRepository:helpdeskRepositoryImpl
-    );
+    final HelpDeskBloc helpdeskCreateTicketBloc =
+        HelpDeskBloc(helpdeskRepository: helpdeskRepositoryImpl);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<HelpDeskBloc>(
           create: (_) => helpdeskCreateTicketBloc,
-          child:  RaiseATicketScreenView()
-      ),
+          child: RaiseATicketScreenView()),
     );
 
     await tester.pumpWidget(widget);
@@ -70,13 +61,13 @@ void main() {
     await tester.tap(dropdown2Finder.first);
     await tester.pumpAndSettle();
     // Finder for the editable text field
-    final textFieldFinder = find.byKey(Key('k_add_comments'));
+    final textFieldFinder = find.byKey(Key("k_add_comments"));
     expect(textFieldFinder, findsOneWidget);
     // Enter text into the editable text field
-    await tester.enterText(textFieldFinder, 'Test Text');
+    await tester.enterText(textFieldFinder, "Test Text");
     await tester.pumpAndSettle();
     // Finder for the submit button
-    final submitButtonFinder = find.byKey(Key('k_submit'));
+    final submitButtonFinder = find.byKey(Key("k_submit"));
     expect(submitButtonFinder, findsOneWidget);
     await tester.dragUntilVisible(
       submitButtonFinder, // what you want to find
@@ -89,7 +80,7 @@ void main() {
     // Add assertions here based on the expected behavior after submitting,
     // for example, you can check if a success message is displayed or navigate to a new screen.
     // Example: Assert that a success message is displayed
-   /* final successMessageFinder = find.text('Form Submitted Successfully');
+    /* final successMessageFinder = find.text('Form Submitted Successfully');
     expect(successMessageFinder, findsOneWidget);*/
   });
 }

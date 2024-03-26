@@ -220,7 +220,7 @@ class _TextFieldSearchState extends State<TextFieldSearch> {
       itemCount: filteredList!.length,
       itemBuilder: (context, i) {
         return GestureDetector(
-            key: ValueKey('search_list_detector_${i}'),
+            key: ValueKey("search_list_detector_$i"),
             onTap: () {
               // set the controller value to what was selected
               setState(() {

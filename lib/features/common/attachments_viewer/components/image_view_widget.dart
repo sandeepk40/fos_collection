@@ -1,8 +1,6 @@
 import "dart:io";
-import "dart:typed_data";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-
 import "../bloc/attachments_bloc.dart";
 
 class ImageViewWidget extends StatelessWidget {
@@ -19,7 +17,6 @@ class ImageViewWidget extends StatelessWidget {
           child: Image.file(
             File(state.filePath ?? ""),
             fit: BoxFit.cover,
-            alignment: Alignment.center,
             repeat: ImageRepeat.repeat,
           ),
         );

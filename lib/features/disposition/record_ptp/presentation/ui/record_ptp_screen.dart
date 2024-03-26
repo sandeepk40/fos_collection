@@ -1,6 +1,5 @@
 import "package:dls/assets/app_asset.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
-import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
@@ -12,13 +11,12 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:fos_collection/features/disposition/disposition_widget_keys.dart";
-import "package:fos_collection/features/disposition/record_ptp/utils/disposition_utils.dart";
+import "../../../disposition_widget_keys.dart";
+import "../../utils/disposition_utils.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 import "../../../../../core/components/search_widget_component.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
-import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
@@ -37,7 +35,6 @@ import "../bloc/payment_link_event.dart";
 import "../bloc/record_ptp_bloc.dart";
 import "components/mode_of_contact_widget.dart";
 import "components/record_ptp_mom_field_widget.dart";
-import "package:localization/localization.dart";
 import "payment_link_screen.dart";
 import "view_soa_screen.dart";
 
@@ -393,18 +390,6 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                               "";
                           RecordPtpEntity? recordPtpEntity =
                               context.read<RecordPtpBloc>().recordPtpMomEntity;
-                          String? contactNo;
-                          if (state.recordPtpEntity?.allocatedAccountEntity
-                                  ?.contactNumberList?.isNotEmpty ??
-                              false) {
-                            ContactNumberEntity? contactNumberEntity = state
-                                .recordPtpEntity
-                                ?.allocatedAccountEntity
-                                ?.contactNumberList
-                                ?.firstWhere((element) =>
-                                    element.type == kPrimaryNumber);
-                            contactNo = contactNumberEntity?.phoneNumber;
-                          }
                           return FilledButtonWidget(
                             onButtonPress: isShowSubmit == true
                                 ? () async {

@@ -155,7 +155,7 @@ class AccountDetailsDataState extends Equatable {
       stateCounter: stateCounter ?? this.stateCounter,
       latitude: latitude ?? this.latitude,
       longitude: longitude ?? this.longitude,
-      isPrinterConnected: isPrinterConnected ?? this.isPrinterConnected,
+      isPrinterConnected: isPrinterConnected,
       legalHistoryDocs: legalHistoryDocs ?? this.legalHistoryDocs,
       legalHistoryPDFDocs: legalHistoryPDFDocs ?? this.legalHistoryPDFDocs,
       docSubType: docSubType ?? this.docSubType,

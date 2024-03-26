@@ -1,4 +1,4 @@
-part of 'scan_natch_bloc.dart';
+part of "scan_natch_bloc.dart";
 
 enum ScanNatchStatus {
   initial,
@@ -17,21 +17,22 @@ class ScanNatchState extends Equatable {
     this.selectedNachFormFile = const [],
   });
 
-
   ScanNatchState copyWith({
     List<XFile>? selectedBankStatementFile,
     List<XFile>? selectedNachFormFile,
   }) {
     return ScanNatchState(
-      selectedBankStatementFile: selectedBankStatementFile ??
-          this.selectedBankStatementFile,
+      selectedBankStatementFile:
+          selectedBankStatementFile ?? this.selectedBankStatementFile,
       selectedNachFormFile: selectedNachFormFile ?? this.selectedNachFormFile,
     );
   }
 
   @override
-  List<Object> get props => [selectedBankStatementFile, selectedNachFormFile,];
-
+  List<Object> get props => [
+        selectedBankStatementFile,
+        selectedNachFormFile,
+      ];
 }
 //
 // @immutable

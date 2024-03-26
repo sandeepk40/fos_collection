@@ -1,4 +1,4 @@
-part of 'view_pay_in_slip_bloc.dart';
+part of "view_pay_in_slip_bloc.dart";
 
 abstract class ViewPayInSlipEvent extends Equatable {
   const ViewPayInSlipEvent();

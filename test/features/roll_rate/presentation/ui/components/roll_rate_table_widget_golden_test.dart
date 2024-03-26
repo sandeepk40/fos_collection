@@ -3,7 +3,8 @@ import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/roll_rate/domain/entities/roll_rate_entity.dart";
 import "package:fos_collection/features/roll_rate/presentation/ui/widgets/roll_rate_table_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
-import '../../../../common/testable_widget_wrapper.dart';
+
+import "../../../../common/testable_widget_wrapper.dart";
 
 void main() {
   var builder;

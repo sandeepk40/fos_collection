@@ -33,12 +33,6 @@ void main() {
   late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
   late MockPISDetailsSuccessApi mockPisDetailsSuccessApi;
   late MockPISDetailsFailureApi mockPisDetailsFailureApi;
-  late MockPISDetailsSuccessWithPendingStatusApi
-      mockPISDetailsSuccessWithPendingStatusApi;
-  late MockPISDetailsSuccessWithCompletedStatusApi
-      mockPISDetailsSuccessWithCompletedStatusApi;
-  late MockPISDetailsSuccessWithRejectedStatusApi
-      mockPISDetailsSuccessWithRejectedStatusApi;
   late MockNavigatorObserver navigatorObserver;
   late MockPISDetailsActions mockActions;
 
@@ -49,12 +43,6 @@ void main() {
     mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
     mockPisDetailsSuccessApi = MockPISDetailsSuccessApi();
     mockPisDetailsFailureApi = MockPISDetailsFailureApi();
-    mockPISDetailsSuccessWithPendingStatusApi =
-        MockPISDetailsSuccessWithPendingStatusApi();
-    mockPISDetailsSuccessWithCompletedStatusApi =
-        MockPISDetailsSuccessWithCompletedStatusApi();
-    mockPISDetailsSuccessWithRejectedStatusApi =
-        MockPISDetailsSuccessWithRejectedStatusApi();
     navigatorObserver = MockNavigatorObserver();
     mockActions = MockPISDetailsActions();
   });

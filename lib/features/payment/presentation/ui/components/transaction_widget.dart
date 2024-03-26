@@ -4,7 +4,6 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:collection/collection.dart";
-import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
@@ -14,8 +13,6 @@ import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
-import "../../../../../core/utils/functions_utils.dart";
-import "../../../../common/master_config.dart";
 import "../../../../disposition/record_ptp/domain/entities/record_ptp_entity.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../domain/entities/transaction_type_entity.dart";
@@ -106,7 +103,7 @@ class TransactionWidget extends StatelessWidget {
           },
         ),
         (accountType.contains(kAutofin) &&
-                    (transactionList.length ?? 0) < list.length) &&
+                    (transactionList.length) < list.length) &&
                 !subDispostion.contains(kDynamicQR)
             ? Padding(
                 padding: const EdgeInsets.only(bottom: Constants.kSize16),
@@ -162,8 +159,7 @@ class _TransactionRow extends StatefulWidget {
   bool isEditable;
 
   _TransactionRow(
-      {super.key,
-      required this.index,
+      {required this.index,
       required this.transactionTypeEntity,
       required this.onValueChanged,
       required this.onDeletePressed,
@@ -294,7 +290,7 @@ class _TransactionRowState extends State<_TransactionRow> {
                       :  widget.transactionTypeEntity.children?.first.name,
                   errorIcon: FOSIcons.error_icon,
                   errorText: kRequiredFieldMsg,
-                  dropdownItems: widget.transactionTypeEntity?.children?.map((e) => e.name).toList() ?? [""],
+                  dropdownItems: widget.transactionTypeEntity.children?.map((e) => e.name).toList() ?? [""],
                   width: CommonUtils.getDropDownWidth(context),
                   onSelected: (String value) {
                     setState(() {

@@ -30,9 +30,7 @@ class AllocatedAccountsFilterBloc
     List<CategoryEntity>? filterCategories = _resetFilterData();
 
     emit(FilterDataState(
-        filterList: filterCategories,
-        status: FilterDataStatus.valueUpdated,
-        currentSelectedFilterIndex: 0));
+        filterList: filterCategories, status: FilterDataStatus.valueUpdated));
   }
 
   FutureOr<void> _onUpdateSelectedFilterSubCategoryDataEvent(
@@ -83,7 +81,7 @@ class AllocatedAccountsFilterBloc
                   : selectedCount;
             } else {
               if (catFilter.viewType ==
-                  AllocatedAccountsConstants.SortOptionViewTypeIndex) {
+                  AllocatedAccountsConstants.kSortOptionViewTypeIndex) {
                 element.isOptionSelected = false;
                 element.isApplied = false;
               } else {
@@ -118,7 +116,6 @@ class AllocatedAccountsFilterBloc
   FutureOr<void> _onUpdateSelectedFilterCategoryDataEvent(
       UpdateSelectedCategoryEvent event, Emitter<FilterDataState> emit) async {
     CategoryEntity? selectedCategory = event.selectedFilter;
-    int? selectedCatIndex = event.selectedIndex;
     currentSelectedFilterIndex = event.selectedIndex!;
 
     List<CategoryEntity>? filterCategories =
@@ -127,7 +124,7 @@ class AllocatedAccountsFilterBloc
     emit(FilterDataState(
         filterList: filterCategories,
         status: FilterDataStatus.valueUpdated,
-        currentSelectedFilterIndex: currentSelectedFilterIndex!));
+        currentSelectedFilterIndex: currentSelectedFilterIndex));
   }
 
   FutureOr<void> _onUpdateFilterDataEvent(

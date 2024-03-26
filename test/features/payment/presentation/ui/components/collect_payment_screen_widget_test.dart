@@ -10,7 +10,6 @@ import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/components/search_widget_component.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/entity/contact_number_entity.dart";
-import "package:fos_collection/core/utils/common_utils.dart";
 import "package:fos_collection/core/utils/file_handler/file_handler.dart";
 import "package:fos_collection/features/accounts/account_details/data/datasource/remote/account_details_api.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";

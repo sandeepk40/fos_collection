@@ -1,5 +1,6 @@
 import "dart:convert";
 
+import "package:fos_collection/features/accounts/account_details/data/model/payment_history_response_model.dart";
 import "package:fos_collection/features/payment/data/model/receipt_number_res_model.dart";
 
 const String allocatedAccountOfflineRespSuccessJsonString = """
@@ -474,3 +475,91 @@ String respFailureJsonString = """
    """;
 
 final respMapFailure = json.decode(respFailureJsonString);
+
+var paymentHistoryRespJsonStrSuccess = '''
+{
+  "status": "success",
+  "data": [
+    {
+      "hpaNo": "8938530",
+      "natchStatus": false,
+      "paymentHistory": [
+        {
+          "paymentId": 690,
+          "receiptNo": "61",
+          "amount": 10950,
+          "date": "2023-05-10 00:00:00",
+          "mode": "LOCAL CHEQUE",
+          "denomination": [],
+          "mobileNumber": "",
+          "instrumentNo": "",
+          "instrumentDate": "",
+          "ifscCode": "",
+          "isReceiptPrintable": false,
+          "transactionDetails": []
+        }
+      ],
+      "principalPlaceForBusiness": "ANJANI SPARSH - SHOP NO.1,2 ,1069997,ABUTTING ROAD-OFF RAMDEV PARK ROAD,NEAR WOODLAND INN HOTEL,2751704165401107040,MAHARASHTRA,Thane,401107,9594950057",
+      "mahindraFinanceBranchAddress": "Plot No 203, Flat no 10-2-198, 2nd Floor, Main Road,SECUNDERABAD Post office,East Marredpally Road,Opp. HDFC BANK,SECUNDERABAD,TELANGANA,Hyderabad Urban,500026,040-27806867",
+      "branch": "HYDERABAD",
+      "state": "TELANGANA",
+      "gstinnumber": "27AAACM2931R1Z3"
+    },
+    {
+      "hpaNo": "8938622",
+      "natchStatus": false,
+      "paymentHistory": [
+        {
+          "paymentId": 773,
+          "receiptNo": "17",
+          "amount": 17500,
+          "date": "2023-05-06 00:00:00",
+          "mode": "LOCAL CHEQUE",
+          "denomination": [],
+          "mobileNumber": "",
+          "instrumentNo": "",
+          "instrumentDate": "",
+          "ifscCode": "",
+          "isReceiptPrintable": false,
+          "transactionDetails": []
+        }
+      ],
+      "principalPlaceForBusiness": "ANJANI SPARSH - SHOP NO.1,2 ,1069997,ABUTTING ROAD-OFF RAMDEV PARK ROAD,NEAR WOODLAND INN HOTEL,2751704165401107040,MAHARASHTRA,Thane,401107,9594950057",
+      "mahindraFinanceBranchAddress": "UPPER GROUND FLOOR ,3/8,AWAS VIKAS COLONY,NULL,NEAR NAMAN KRISHNA PEROL PUMP,09184180400041804000,UTTAR PRADESH,Mainpuri,205001,05672-234165",
+      "branch": "MAINPURI",
+      "state": "UTTAR PRADESH",
+      "gstinnumber": "27AAACM2931R1Z3"
+    },
+    {
+      "hpaNo": "8938760",
+      "natchStatus": false,
+      "paymentHistory": [
+        {
+          "paymentId": 891,
+          "receiptNo": "95",
+          "amount": 6370,
+          "date": "2023-05-10 00:00:00",
+          "mode": "LOCAL CHEQUE",
+          "denomination": [],
+          "mobileNumber": "",
+          "instrumentNo": "",
+          "instrumentDate": "",
+          "ifscCode": "",
+          "isReceiptPrintable": false,
+          "transactionDetails": []
+        }
+      ],
+      "principalPlaceForBusiness": "ANJANI SPARSH - SHOP NO.1,2 ,1069997,ABUTTING ROAD-OFF RAMDEV PARK ROAD,NEAR WOODLAND INN HOTEL,2751704165401107040,MAHARASHTRA,Thane,401107,9594950057",
+      "mahindraFinanceBranchAddress": "First Floor,Building Opp. Delhi Public Sc,NULL,Muradpur,Near Delhi Public School,RAJAURI  NAC ,JAMMU AND KASHMIR,Rajauri,185131,NULL",
+      "branch": "RAJOURI-J&K",
+      "state": "JAMMU AND KASHMIR",
+      "gstinnumber": "27AAACM2931R1Z3"
+    }
+  ]
+}
+''';
+var paymentHistoryRespMapSuccess =
+    json.decode(paymentHistoryRespJsonStrSuccess);
+
+var paymentHistoryResponseModelSuccess =
+    PaymentHistoryResponseModel.fromJson(paymentHistoryRespMapSuccess);

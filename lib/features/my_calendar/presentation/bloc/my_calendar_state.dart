@@ -1,4 +1,4 @@
-part of 'my_calendar_bloc.dart';
+part of "my_calendar_bloc.dart";
 
 enum MyCalendarScreenStatus {
   initial,
@@ -121,8 +121,7 @@ class MyCalendarDataState extends Equatable {
       highIntensityDates: highIntensityDates ?? this.highIntensityDates,
       lowIntensityDates: lowIntensityDates ?? this.lowIntensityDates,
       selectedReportee: selectedReportee ?? this.selectedReportee,
-      reporteeEntity:
-      reporteeEntity ?? this.reporteeEntity,
+      reporteeEntity: reporteeEntity ?? this.reporteeEntity,
     );
   }
 
@@ -151,7 +150,7 @@ class MyCalendarDataState extends Equatable {
         highIntensityDates,
         lowIntensityDates,
         userInfoEntity,
-    reporteeEntity,
+        reporteeEntity,
         selectedReportee,
       ];
 }

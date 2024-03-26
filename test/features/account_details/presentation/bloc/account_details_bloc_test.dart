@@ -10,7 +10,7 @@ import "package:fos_collection/features/accounts/account_details/data/model/acco
 import "package:fos_collection/features/accounts/account_details/data/model/get_statcard_request_model.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/legal_history_request_model.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/legal_history_response_model.dart"
-    as legalHistoryRes;
+    as legal_history_res;
 import "package:fos_collection/features/accounts/account_details/data/model/record_print_request_model.dart";
 import "package:fos_collection/features/accounts/account_details/data/repository_imp/get_statcard_repository_impl.dart";
 import "package:fos_collection/features/accounts/account_details/domain/entities/get_statcard_entity.dart";
@@ -148,19 +148,6 @@ void main() {
     ];
     return coBorrowers;
   }
-
-  List<ContactNumberEntity> listContactNumberEntity = [
-    ContactNumberEntity(
-        id: 650,
-        isInvalidContactNumber: false,
-        phoneNumber: "8057575453",
-        type: "PRIMARYMOBILENO"),
-    ContactNumberEntity(
-        id: 2044,
-        isInvalidContactNumber: false,
-        phoneNumber: "8095770008",
-        type: "ALTERNATEMOBILENO")
-  ];
 
   List<GuarantorEntity> guarantorDetails({String title = ""}) {
     List<GuarantorEntity> guarantor = [
@@ -519,9 +506,6 @@ void main() {
           .thenAnswer((_) => Future.value(userInfo));
       accountDetailsEntity = accountDetailsEntity.copyWith(
           paymentHistoryEntity: PaymentHistoryEntity(isLoading: true));
-      var failureEntity = PaymentHistoryEntity(status: kFail);
-      var accDetailsEntity =
-          accountDetailsEntity.copyWith(paymentHistoryEntity: failureEntity);
       accountDetailsBloc.emit(accountDetailsBloc.state
           .copyWith(accountDetailsEntity: accountDetailsEntity));
       final expectedStates = [
@@ -784,8 +768,8 @@ void main() {
                 docSubType: DocSubTypes.recallNotice.subType,
               )))
           .thenAnswer((_) => Future.value(Success(
-              legalHistoryRes.LegalHistoryResult(
-                  result: [legalHistoryRes.Result()]))));
+              legal_history_res.LegalHistoryResult(
+                  result: [legal_history_res.Result()]))));
       accountDetailsBloc
           .add(GetLegalHistoryEvent(docSubTypes: DocSubTypes.recallNotice));
       final expectedStates = [

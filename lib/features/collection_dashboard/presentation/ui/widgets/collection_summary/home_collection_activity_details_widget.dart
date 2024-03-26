@@ -62,6 +62,10 @@ class HomeCollectionActivityDetailsWidget extends StatelessWidget {
         return context.collectionCommonLocalization.noOfPTPsTaken;
       case CollectionSummaryActivityType.ptpDuevsBroken:
         return context.collectionCommonLocalization.noOfBrokenPTPvsDue;
+      case CollectionSummaryActivityType.threePlusBrokenPtp:
+        return context.collectionCommonLocalization.threePlusBrokenPtp;
+      case CollectionSummaryActivityType.employeesLoggedIn:
+        return context.collectionCommonLocalization.employeesLoggedIn;
       case CollectionSummaryActivityType.undefined:
         return context.collectionCommonLocalization.undefined;
     }

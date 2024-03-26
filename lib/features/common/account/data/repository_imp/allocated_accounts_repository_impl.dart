@@ -98,6 +98,36 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
           accountListingReqModel?.additionalFilterAttributes?[kIsAgeing3FF];
       var isAgeing412FFValue =
           accountListingReqModel?.additionalFilterAttributes?[kIsAgeing412FF];
+      var isSettlementRequest = accountListingReqModel
+          ?.additionalFilterAttributes?[kSettlementRequest];
+      var isVisitRequest =
+          accountListingReqModel?.additionalFilterAttributes?[kVisitRequests];
+      var isRepoSuggested =
+          accountListingReqModel?.additionalFilterAttributes?[kRepoSuggested];
+      var isLegalSuggested =
+          accountListingReqModel?.additionalFilterAttributes?[kLegalSuggested];
+
+      if (valueCollectionStatus != null) {
+        final splitNames = valueCollectionStatus.split(',');
+        isVisitRequest ?? false ? splitNames.add(kVisitRequestsValue) : "";
+        isSettlementRequest ?? false
+            ? splitNames.add(kSettlementRequestValue)
+            : "";
+        isRepoSuggested ?? false ? splitNames.add(kRepoSuggestedValue) : "";
+        isLegalSuggested ?? false ? splitNames.add(kLegalSuggested) : "";
+
+        valueCollectionStatus = splitNames.join(",");
+      } else {
+        isVisitRequest ?? false
+            ? valueCollectionStatus = kVisitRequestsValue
+            : isSettlementRequest ?? false
+                ? valueCollectionStatus = kSettlementRequestValue
+                : isRepoSuggested ?? false
+                    ? valueCollectionStatus = kRepoSuggestedValue
+                    : isLegalSuggested ?? false
+                        ? valueCollectionStatus = kLegalSuggested
+                        : null;
+      }
       var isLastCurrentMonthUnpaidValue = accountListingReqModel
           ?.additionalFilterAttributes?[kIsLastCurrentMonthUnpaid];
       String? sortOrder = AllocatedAccountsConstants.sortOrderMap[valueSortBy];

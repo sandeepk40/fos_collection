@@ -6,7 +6,6 @@ import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
 import "package:image_picker/image_picker.dart";
-import "package:meta/meta.dart";
 import "package:network/repository/models/result.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../common/master_config.dart";
@@ -22,9 +21,7 @@ import "package:network/utils/connectivity_info.dart";
 import "../../../../network/network_service.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "package:network/endpoints/common/error_response.dart";
-
 part "helpdesk_create_ticket_event.dart";
-
 part "helpdesk_create_ticket_state.dart";
 
 class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
@@ -55,7 +52,7 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
     _checkSubmitValid();
     emit(state.copyWith(
         data: data,
-        state_key: ValueKey(count),
+        key: ValueKey(count),
         status: HelpDeskCreateTicketStatus.none));
   }
 
@@ -68,7 +65,7 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
     _checkSubmitValid();
     emit(state.copyWith(
         data: data,
-        state_key: ValueKey(count),
+        key: ValueKey(count),
         status: HelpDeskCreateTicketStatus.none));
   }
 
@@ -79,7 +76,7 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
     _checkSubmitValid();
     emit(state.copyWith(
         data: data,
-        state_key: ValueKey(count),
+        key: ValueKey(count),
         status: HelpDeskCreateTicketStatus.none));
   }
 
@@ -89,7 +86,7 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
     data.files.addAll(event.fileList);
     emit(state.copyWith(
         data: data,
-        state_key: ValueKey(count),
+        key: ValueKey(count),
         status: HelpDeskCreateTicketStatus.none));
   }
 
@@ -100,7 +97,7 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
     _checkSubmitValid();
     emit(state.copyWith(
         data: data,
-        state_key: ValueKey(count),
+        key: ValueKey(count),
         status: HelpDeskCreateTicketStatus.none));
   }
 
@@ -114,7 +111,7 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
     emit(state.copyWith(
         data: data,
         isReset: true,
-        state_key: ValueKey(count),
+        key: ValueKey(count),
         status: HelpDeskCreateTicketStatus.none));
   }
 
@@ -124,7 +121,7 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
     data.files.removeAt(event.index);
     emit(state.copyWith(
         data: data,
-        state_key: ValueKey(count),
+        key: ValueKey(count),
         status: HelpDeskCreateTicketStatus.none));
   }
 
@@ -135,7 +132,7 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
         isShowLoader: true,
         data: data,
         isReset: false,
-        state_key: ValueKey(count),
+        key: ValueKey(count),
         status: HelpDeskCreateTicketStatus.loading));
     var attachment;
     if (data.files.isNotEmpty) {
@@ -157,8 +154,7 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
       final Result<HelpdeskCreateTicketResponseModel> resultCreateTicket =
           await repository.createTicket(request);
       if (resultCreateTicket is Success<HelpdeskCreateTicketResponseModel>) {
-        handleCreateTicketSuccess(
-            emit, resultCreateTicket.data as HelpdeskCreateTicketResponseModel);
+        handleCreateTicketSuccess(emit, resultCreateTicket.data);
       } else if (resultCreateTicket is Fail) {
         handleCreateTicketFailure(emit, resultCreateTicket as Fail);
       }
@@ -169,7 +165,6 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
               <String>["FOS APP lacks information- email"])));
     }
   }
-
 
   Future<void> _addDataForIssueList() async {
     data.issueList.addAll(
@@ -204,7 +199,7 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
             image: AppAsset.document_failed,
             title: kRaiseTicketSubmitFailureMessage,
             description: ""),
-        state_key: ValueKey(count),
+        key: ValueKey(count),
         status: HelpDeskCreateTicketStatus.failure));
   }
 
@@ -221,7 +216,7 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
             image: AppAsset.application_success,
             title: kRaiseTicketSubmitSuccessMessage,
             description: kTicketId + ticketId),
-        state_key: ValueKey(100),
+        key: ValueKey(100),
         status: HelpDeskCreateTicketStatus.success));
   }
 

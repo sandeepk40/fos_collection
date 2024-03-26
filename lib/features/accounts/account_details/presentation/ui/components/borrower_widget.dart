@@ -3,13 +3,13 @@ import "dart:collection";
 import "package:dls/assets/constants.dart";
 import "package:flutter/material.dart";
 import "no_data_found_widget.dart";
-import "table_widget.dart" as tableWidget;
+import "table_widget.dart" as table_widget;
 
 class BorrowerWidget extends StatelessWidget {
   const BorrowerWidget(
       {super.key, required this.borrowerTableData, required this.tableHeading});
   final String tableHeading;
-  final LinkedHashMap<String, List<tableWidget.TableCell>>? borrowerTableData;
+  final LinkedHashMap<String, List<table_widget.TableCell>>? borrowerTableData;
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +27,7 @@ class BorrowerTableWidget extends StatelessWidget {
       {Key? key, required this.borrowerTableData, required this.tableHeading})
       : super(key: key);
   final String tableHeading;
-  final LinkedHashMap<String, List<tableWidget.TableCell>>? borrowerTableData;
+  final LinkedHashMap<String, List<table_widget.TableCell>>? borrowerTableData;
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +36,7 @@ class BorrowerTableWidget extends StatelessWidget {
       child: SingleChildScrollView(
         child: Column(
           children: [
-            tableWidget.TableWidget(keyValueHash: borrowerTableData!),
+            table_widget.TableWidget(keyValueHash: borrowerTableData!),
           ],
         ),
       ),

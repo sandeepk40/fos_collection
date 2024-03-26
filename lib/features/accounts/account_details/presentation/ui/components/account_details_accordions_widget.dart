@@ -128,7 +128,6 @@ class AccountDetailsAccordionsWidget extends StatelessWidget {
           bureauHistoryEntity: entity.bureauHistoryEntity,
         );
     }
-    return const IgnorePointer();
   }
 
   double? setContentHeight(AccAccordionType content) {

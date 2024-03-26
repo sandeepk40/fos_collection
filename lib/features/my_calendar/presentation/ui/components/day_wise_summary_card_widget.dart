@@ -1,10 +1,8 @@
 import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
-import 'package:flutter/material.dart';
-import 'package:dls/colors/app_colors.dart';
-import 'package:dls/fonts/app_fonts.dart';
-
+import "package:flutter/material.dart";
+import "package:dls/fonts/app_fonts.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
@@ -89,9 +87,8 @@ class DayWiseSummaryCardWidget extends StatelessWidget {
                 children: [
                   ClipRRect(
                     borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(Constants.kSize10),
-                      bottomLeft: Radius.circular(Constants.kSize10)
-                    ),
+                        topLeft: Radius.circular(Constants.kSize10),
+                        bottomLeft: Radius.circular(Constants.kSize10)),
                     child: Container(
                       width: Constants.kSize5,
                       height: Constants.kSize80,

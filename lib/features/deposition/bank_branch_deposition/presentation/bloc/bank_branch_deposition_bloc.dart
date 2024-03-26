@@ -253,12 +253,14 @@ class BankBranchDepositionBloc
         bankBranchDepositionEntity.latitude = "${position.latitude}";
         bankBranchDepositionEntity.longitude = "${position.longitude}";
       } else {
-        handleLocationPermissionFailure(kLocationPermissionPermanentlyDenied);
+        handleLocationPermissionFailure(
+            kLocationPermissionPermanentlyDenied, emit);
       }
     });
   }
 
-  void handleLocationPermissionFailure(String message) {
+  void handleLocationPermissionFailure(
+      String message, Emitter<BankBranchDepositionState> emit) {
     emit(state.copyWith(
       key: UniqueKey(),
       errorMessage: message,
@@ -286,9 +288,11 @@ class BankBranchDepositionBloc
   bool _validateData() {
     if (bankBranchDepositionEntity.placeOfDepositType == null) {
       return false;
-    } else if (bankBranchDepositionEntity.placeOfDepositType == PlaceOfDepositType.mmfslBranch) {
+    } else if (bankBranchDepositionEntity.placeOfDepositType ==
+        PlaceOfDepositType.mmfslBranch) {
       return true;
-    } else if (bankBranchDepositionEntity.placeOfDepositType == PlaceOfDepositType.bank) {
+    } else if (bankBranchDepositionEntity.placeOfDepositType ==
+        PlaceOfDepositType.bank) {
       if (bankBranchDepositionEntity.listBankBranchAckPisEntity.isEmpty) {
         return false;
       }

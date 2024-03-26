@@ -8,9 +8,7 @@ import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:fos_collection/features/nach/presentation/ui/mandate_rectification_screen.dart";
-import "package:fos_collection/features/nach/presentation/ui/scan_nach_screen.dart";
-
+import "scan_nach_screen.dart";
 import "../../../../core/components/custom_loading_indicator.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_route.dart";

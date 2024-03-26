@@ -136,7 +136,7 @@ class FilterScreen extends StatelessWidget {
                                                 .currentSelectedFilterIndex]
                                             .viewType ==
                                         AllocatedAccountsConstants
-                                            .SortOptionViewTypeIndex
+                                            .kSortOptionViewTypeIndex
                                     ? RadioButtonView(
                                         state
                                             .filterList[state

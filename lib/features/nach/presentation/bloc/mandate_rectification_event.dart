@@ -1,4 +1,4 @@
-part of 'mandate_rectification_bloc.dart';
+part of "mandate_rectification_bloc.dart";
 
 abstract class MandateRectificationEvent extends Equatable {}
 

@@ -19,9 +19,10 @@ class _LandingPageApi implements LandingPageApi {
   String? baseUrl;
 
   @override
-  Future<LandingPageResponseModel> fetchLandingPageDetails() async {
+  Future<LandingPageResponseModel> fetchLandingPageDetails(
+      bool isSupervisor) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'abm': isSupervisor};
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(

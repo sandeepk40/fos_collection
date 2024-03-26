@@ -51,7 +51,7 @@ DepositionListData _$DepositionListDataFromJson(Map<String, dynamic> json) =>
           [],
       totalChequeAmount: (json['totalChequeAmount'] as num?)?.toDouble() ?? 0.0,
       totalChequeReceipts: json['totalChequeReceipts'] as int? ?? 0,
-      DDList: (json['dd'] as List<dynamic>?)
+      dDList: (json['dd'] as List<dynamic>?)
               ?.map((e) => ReceiptData.fromJson(e as Map<String, dynamic>))
               .toList() ??
           [],
@@ -70,7 +70,7 @@ Map<String, dynamic> _$DepositionListDataToJson(DepositionListData instance) =>
       'cheque': instance.chequeList,
       'totalChequeAmount': instance.totalChequeAmount,
       'totalChequeReceipts': instance.totalChequeReceipts,
-      'dd': instance.DDList,
+      'dd': instance.dDList,
       'totalDDAmount': instance.totalDDAmount,
       'totalDDReceipts': instance.totalDDReceipts,
     };

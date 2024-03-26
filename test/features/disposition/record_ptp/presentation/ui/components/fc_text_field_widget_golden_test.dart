@@ -1,7 +1,7 @@
 import "package:dls/theme/app_theme.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
-import 'package:fos_collection/features/common/components/fc_text_field_widget.dart';
+import "package:fos_collection/features/common/components/fc_text_field_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {
@@ -20,7 +20,6 @@ void main() {
             FcTextField(
               hintText: "I am a hint text",
               labelText: "Name",
-              textValue: "",
             ))
         ..addScenario(
             "With Verify button",
@@ -31,7 +30,6 @@ void main() {
               suffixHelperText: "Verify",
               trailingIcon: Icon(Icons.close),
               leadingIcon: Icon(Icons.search),
-              textValue: "",
             ))
         ..addScenario(
           "With Supporting Disabled",
@@ -43,7 +41,6 @@ void main() {
             trailingIcon: Icon(Icons.close),
             leadingIcon: Icon(Icons.search),
             editEnabled: false,
-            textValue: "",
           ),
         )
         ..addScenario(
@@ -57,7 +54,6 @@ void main() {
               trailingIcon: Icon(Icons.close),
               leadingIcon: Icon(Icons.search),
               isError: true,
-              textValue: "",
             ))
         ..addScenario(
             "With error",
@@ -72,7 +68,6 @@ void main() {
               trailingIcon: Icon(Icons.close),
               leadingIcon: Icon(Icons.search),
               isError: true,
-              textValue: "",
             ));
 
       await tester.pumpWidgetBuilder(builder.build(),

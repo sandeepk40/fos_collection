@@ -54,12 +54,7 @@ void main() {
   late UnDepositedPaymentsRepositoryImpl unDepositedPaymentsRepositoryImpl;
   late MockBankBranchDepositionSuccessApi mockBankBranchDepositionSuccessApi;
   late MockBankBranchDepositionFailureApi mockBankBranchDepositionFailureApi;
-  late MockBankBranchDepositionSuccessApi
-      mockBankBranchDepositionBusinessSuccessApi;
-  late MockBankBranchDepositionFailureApi
-      mockBankBranchDepositionBusinessFailureApi;
 
-  late MockMmfslBranchListFailureApi mockMmfslBranchListFailureApi;
   late MockMmfslBranchListSuccessApi mockMmfslBranchListSuccessApi;
   late MockUserBankListSuccessApi mockUserBankListSuccessApi;
   late MockUserBankListFailureApi mockUserBankListFailureApi;
@@ -68,7 +63,6 @@ void main() {
   late MockNavigatorObserver mockNavigatorObserver;
   late MockBankBranchDepositionActions mockActions;
   late MockSystemStatusManagerNoData mockSystemStatusManagerNoData;
-  late MockSystemStatusManagerData mockSystemStatusManagerData;
   late MockUnDepositedPaymentsDbDataSource mockUnDepositedPaymentsDbDataSource;
   late UserInfoRepositoryImpl mockUserInfoRepositoryImpl;
   late UserAccountDatabaseConnector mockUserInfoDataDBSource;
@@ -81,7 +75,6 @@ void main() {
     mockActions = MockBankBranchDepositionActions();
     mockBankBranchDepositionSuccessApi = MockBankBranchDepositionSuccessApi();
     mockBankBranchDepositionFailureApi = MockBankBranchDepositionFailureApi();
-    mockMmfslBranchListFailureApi = MockMmfslBranchListFailureApi();
     mockMmfslBranchListSuccessApi = MockMmfslBranchListSuccessApi();
     mockUserBankListFailureApi = MockUserBankListFailureApi();
     mockUserBankListSuccessApi = MockUserBankListSuccessApi();
@@ -91,12 +84,7 @@ void main() {
         userInfoApi: MockUserInfoApi(MockDio()),
         userAccountDatabaseConnector: mockUserInfoDataDBSource);
 
-    mockBankBranchDepositionBusinessSuccessApi =
-        MockBankBranchDepositionSuccessApi();
-    mockBankBranchDepositionBusinessFailureApi =
-        MockBankBranchDepositionFailureApi();
     mockSystemStatusManagerNoData = MockSystemStatusManagerNoData();
-    mockSystemStatusManagerData = MockSystemStatusManagerData();
     mockUnDepositedPaymentsDbDataSource = MockUnDepositedPaymentsDbDataSource();
     mockUnDepositedPaymentsApi = MockUnDepositedPaymentsApi();
     unDepositedPaymentsRepositoryImpl = UnDepositedPaymentsRepositoryImpl(

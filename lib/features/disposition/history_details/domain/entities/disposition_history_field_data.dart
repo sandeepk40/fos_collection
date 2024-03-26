@@ -4,7 +4,7 @@ import "disposition_history_field_entity.dart";
 
 class DispositionHistoryFieldData extends Equatable {
   String title;
-  dynamic? titleValue;
+  dynamic titleValue;
   List<DispositionHistoryFieldEntity>? attachmentEnity;
 
   DispositionHistoryFieldData(

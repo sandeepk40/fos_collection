@@ -11,7 +11,6 @@ import "package:fos_collection/features/data_sync/outbound/data/models/record_pt
 import "package:fos_collection/features/data_sync/outbound/data/repository_impl/ptp_outbound_sync_event.dart";
 import "package:fos_collection/features/data_sync/outbound/domain/repository/outbound_sync_event.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
-import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_idempotent_res_model.dart";
 import "package:test/test.dart";
 import "package:mocktail/mocktail.dart";
 
@@ -287,11 +286,6 @@ void main() {
     RecordPtpDB recordPtpDB =
         await RecordPtpRequestMapper(fileHandler: fileHandler)
             .createRecordPtp(recordPtpEntity: recordPtpEntity);
-
-    RecordPtpIdempotentIdResponseModel idempotentIdResponseModel =
-        RecordPtpIdempotentIdResponseModel.fromJson(
-            idempotentIdResponseFailure);
-
     when(() => mockDBSource.getPtpRecord(id: recordPtpDB.id))
         .thenAnswer((_) => recordPtpDB);
     when(() => mockRecordPtpApi.createRecordPtpUniqueIdempotentId(

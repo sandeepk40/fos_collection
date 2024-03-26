@@ -6,8 +6,6 @@ import "package:fos_collection/features/deposition/bank_branch_deposition/data/r
 import "package:fos_collection/features/deposition/bank_branch_deposition/data/repository_imp/mmfsl_branch_list_repository_impl.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/data/repository_imp/user_bank_list_repository_impl.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/presentation/bloc/bank_branch_deposition_bloc.dart";
-import "package:fos_collection/features/deposition/bank_branch_deposition/data/repository_imp/bank_branch_deposition_repository_impl.dart";
-import "package:fos_collection/features/deposition/bank_branch_deposition/data/repository_imp/mmfsl_branch_list_repository_impl.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:mocktail/mocktail.dart";
 

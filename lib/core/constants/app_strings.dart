@@ -116,9 +116,9 @@ const String kRepresentativeMobileNo = "Representative mobile no.";
 const String kRepresentativeEmailId = "Representative email-ID";
 const String kLocationPermissionPermanentlyDenied =
     "Location permissions are permanently denied, we cannot request permissions.";
-const String FILTER_AND_SORT = "Filter & Sort";
-const String APPLY = "Apply";
-const String CLEAR_ALL = "Clear all";
+const String filterAndSort = "Filter & Sort";
+const String apply = "Apply";
+const String clearAll = "Clear all";
 const String kSubmit = "Submit";
 const String kVisit = "Visit";
 
@@ -419,6 +419,7 @@ const String kAlphaNumericRegXText = "[0-9a-zA-Z]";
 const String kTotalOverDueAmountErrorMessage =
     "Total received amount cannot be lesser than total transaction amount";
 const String kTravelDebt = "Travel debt";
+
 String kTravelDebtErrorMessage() {
   return "Travel debit limit of ₹${MasterConfig.dataConfig.kTravelDebtExceedLimit} has exceeded";
 }
@@ -510,9 +511,6 @@ const String kMahindraNumber = "(27366843287473847)";
 const String kEvolutePrefix = "ES";
 const String kVisiontekPrefix = "97";
 const String kFilterAll = "All";
-const String kAccountList = "accountList";
-const String kRollRate = "rollRate";
-const String kCalender = "calender";
 const String kLegalFilesContainerKey = "legal_files";
 const String kDashBoardStorageFailure = "DashBoardDataStorageFailure";
 const String kDocumentNotAvailableMsg = "Documents are not available";
@@ -520,3 +518,13 @@ const String kDocumentNotAvailableMsg = "Documents are not available";
 const String kColumnFirstName = "firstName";
 const String kColumnMiddleName = "middleName";
 const String kColumnLastName = "lastName";
+
+const String kSettlementRequest = "isSettlementRequest";
+const String kVisitRequests = "isVisitRequest";
+const String kRepoSuggested = "isRepoSuggested";
+const String kLegalSuggested = "isLegalSuggested";
+
+const String kSettlementRequestValue = "Settlement Request";
+const String kVisitRequestsValue = "Supervisor Visit Needed";
+const String kRepoSuggestedValue = "Repo Suggested";
+const String kLegalSuggestedValue = "Legal Suggested";

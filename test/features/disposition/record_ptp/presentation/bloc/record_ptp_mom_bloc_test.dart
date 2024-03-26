@@ -3,13 +3,11 @@ import "package:dls/assets/app_asset.dart";
 import "package:flutter/foundation.dart";
 import "package:flutter/services.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/extensions/number_extensions.dart";
 import "package:fos_collection/core/utils/date_time_helper.dart"
     as date_time_helper;
 import "package:fos_collection/core/entity/contact_number_entity.dart";
-import "package:fos_collection/features/accounts/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/account_details_repository.dart";
 import "package:fos_collection/features/common/account/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
@@ -20,19 +18,14 @@ import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mo
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_response_model.dart";
-import "package:fos_collection/features/disposition/record_ptp/domain/entities/consumed_limit_entity.dart";
-import "package:fos_collection/features/disposition/record_ptp/domain/entities/customer_traceable_entity.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_entity.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_enums.dart";
-import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_hpa_search_entity.dart";
-import "package:fos_collection/features/disposition/record_ptp/domain/entities/supervisor_visit_entity.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/repositories/record_ptp_repository_manager.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/repositories/undeposited_payments_repository.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:image_picker/image_picker.dart";
 import "package:mocktail/mocktail.dart";
-import "package:network/assets/constants.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
@@ -147,15 +140,10 @@ void main() {
   PtpMomFieldError fieldError = PtpMomFieldError();
   final String success = "success";
   final String failure = "failure";
-  final String hpaNumber = "123";
   final String mentionText = "";
   final String selectHaveSeenInsuranceFormOption = "";
   final String selectedHaveSeenFIROption = "";
   final bool isRequestForSupervisorVisit = false;
-  RecordPtpHpaSearchEntity hpaNumberEntity =
-      RecordPtpHpaSearchEntity(contactNumberEntity: contactEntities);
-  AccountDetailsRequestModel accountDetailsRequestModel =
-      AccountDetailsRequestModel(hpaNumber: hpaNumber);
   RecordPtpAlert successRecordPtpMomAlert = RecordPtpAlert(
       image: AppAsset.document_success,
       title: "PTP recorded successfully.",
@@ -166,8 +154,6 @@ void main() {
       title:
           "Disposition could not be registered successfully. Please retry after some time or contact helpdesk.",
       description: "");
-
-  List<ConfigurationsDataEntity>? configDataEntity = [];
 
   void locationPluginMethod() {
     MethodChannel("flutter.baseflow.com/geolocator")

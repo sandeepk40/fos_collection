@@ -7,9 +7,6 @@ import "package:network/error_handler/error_interceptor.dart";
 import "package:network/networkmanager/firebase_performance_interceptor.dart";
 import "package:network_logger/network_logger.dart";
 
-int DEVELOPER_CLICK_COUNT_VALUE = 0;
-String USER_ID = "";
-
 class CollectionNetworkClient {
   static CollectionNetworkClient? _dioClient;
   static late Dio _dio;

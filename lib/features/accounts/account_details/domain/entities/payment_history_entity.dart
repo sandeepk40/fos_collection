@@ -131,24 +131,23 @@ class PaymentHistoryItemEntity extends Equatable {
 
   PaymentHistoryItemEntity copyWith() {
     return PaymentHistoryItemEntity(
-      paymentId: paymentId,
-      receiptNo: receiptNo,
-      amount: amount,
-      paymentDate: paymentDate,
-      paymentMode: paymentMode,
-      denominationList: denominationList,
-      mobileNo: mobileNo,
-      instrumentNo: instrumentNo,
-      instrumentDate: instrumentDate,
-      ifscCode: ifscCode,
-      transactionDetails: transactionDetails,
-        isReceiptPrintable: isReceiptPrintable
-    );
+        paymentId: paymentId,
+        receiptNo: receiptNo,
+        amount: amount,
+        paymentDate: paymentDate,
+        paymentMode: paymentMode,
+        denominationList: denominationList,
+        mobileNo: mobileNo,
+        instrumentNo: instrumentNo,
+        instrumentDate: instrumentDate,
+        ifscCode: ifscCode,
+        transactionDetails: transactionDetails,
+        isReceiptPrintable: isReceiptPrintable);
   }
 
   @override
-  List<Object?> get props =>
-      [paymentId,
+  List<Object?> get props => [
+        paymentId,
         receiptNo,
         amount,
         paymentDate,
@@ -159,7 +158,8 @@ class PaymentHistoryItemEntity extends Equatable {
         instrumentNo,
         instrumentDate,
         ifscCode,
-        transactionDetails,];
+        transactionDetails,
+      ];
 }
 
 class PaymentReceiptEntity {
@@ -225,7 +225,7 @@ class PaymentReceiptEntity {
       receiptNo: itemEntity.receiptNo,
       receiptAmt: itemEntity.amount.toString(),
       txtInstallment:
-          '${itemEntity.transactionDetails?.isNotEmpty == true ? itemEntity?.transactionDetails?.first?.value : 0.0}',
+          "${itemEntity.transactionDetails?.isNotEmpty == true ? itemEntity.transactionDetails?.first.value : 0.0}",
       txtTotal: itemEntity.amount.toString(),
       pymtType: itemEntity.paymentMode ?? "",
       denominationList: itemEntity.denominationList,
@@ -235,10 +235,10 @@ class PaymentReceiptEntity {
           itemEntity.ifscCode ?? ""),
       custName: accountEntity.customerName,
       custMobile: itemEntity.mobileNo,
-      custAddress: accountEntity.addressEntity?.first?.address() ?? "",
-      empName: '${userInfoEntity.name}  ${userInfoEntity.empCode}',
+      custAddress: accountEntity.addressEntity?.first.address() ?? "",
+      empName: "${userInfoEntity.name}  ${userInfoEntity.empCode}",
       outstanding: itemEntity.amount.toString(),
-      asOnDate: DateFormat('yyyy-MM-dd').format(DateTime.now()),
+      asOnDate: DateFormat("yyyy-MM-dd").format(DateTime.now()),
       gstinNo: paymentHistoryEntity.gstinnumber,
       branchAddr: paymentHistoryEntity.mahindraFinanceBranchAddress,
     );

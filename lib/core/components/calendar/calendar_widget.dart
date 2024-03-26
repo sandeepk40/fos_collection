@@ -4,7 +4,7 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 import "package:table_calendar/table_calendar.dart";
-import '../../collection_enums.dart';
+import "../../collection_enums.dart";
 import "../../utils/date_time_helper.dart";
 import "calendar_event_marker_widget.dart";
 

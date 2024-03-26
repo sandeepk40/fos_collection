@@ -84,7 +84,6 @@ class RecordPtpHpaSearchEntity extends Equatable {
           contactNumberEntity?.map((e) => e.copyWith()).toList(),
       contactAddressEntity:
           contactAddressEntity?.map((e) => e.copyWith()).toList(),
-      isCustomerVehicleTracebleStatus: false,
       chequeReturnCharges: chequeReturnCharges,
       aic: aic,
       cashHandlingCharges: cashHandlingCharges,

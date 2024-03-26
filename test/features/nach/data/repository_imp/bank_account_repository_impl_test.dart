@@ -159,7 +159,7 @@ void main() {
 
     test("Verify bank accounts Failure Status", () async {
       var expectedResponse =
-          VerifyAccountStatusResponseModel(status: "failure", data: null);
+          VerifyAccountStatusResponseModel(status: "failure");
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));

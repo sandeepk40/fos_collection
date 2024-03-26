@@ -37,7 +37,7 @@ class CollectionDashboard {
   Map<String, num?>? performance;
   @JsonKey(name: "myTasks", defaultValue: {})
   Map<String, num?>? myTasks;
-  @JsonKey(name:"collectionSummary")
+  @JsonKey(name: "collectionSummary")
   CollectionSummary? collectionSummary;
 
   CollectionDashboard({
@@ -83,62 +83,77 @@ class CollectionSummary {
     this.activityDetails,
   });
 
-  @JsonKey(name: "totalCollectionMtd", defaultValue: 0.0)
+  @JsonKey(name: "totalCollectionMtd", defaultValue: -1)
   num? totalCollectionMtd;
-  @JsonKey(name: "cashDDChkCollectionMtd", defaultValue: 0.0)
+  @JsonKey(name: "cashDDChkCollectionMtd", defaultValue: -1)
   num? cashDDChkCollectionMtd;
-  @JsonKey(name: "digitalCollectionMtd", defaultValue: 0.0)
+  @JsonKey(name: "digitalCollectionMtd", defaultValue: -1)
   num? digitalCollectionMtd;
-  @JsonKey(name: "totalCollectionFtd", defaultValue: 0.0)
+  @JsonKey(name: "cashInHandMtd", defaultValue: -1)
+  num? cashInHandMtd;
+  @JsonKey(name: "totalCollectionFtd", defaultValue: -1)
   num? totalCollectionFtd;
-  @JsonKey(name: "cashDDChkCollectionFtd", defaultValue: 0.0)
+  @JsonKey(name: "cashDDChkCollectionFtd", defaultValue: -1)
   num? cashDDChkCollectionFtd;
-  @JsonKey(name: "digitalCollectionFtd", defaultValue: 0.0)
+  @JsonKey(name: "digitalCollectionFtd", defaultValue: -1)
   num? digitalCollectionFtd;
+  @JsonKey(name: "cashInHandFtd", defaultValue: -1)
+  num? cashInHandFtd;
   ActivityDetails? activityDetails;
 
   factory CollectionSummary.fromJson(Map<String, dynamic> json) =>
       _$CollectionSummaryFromJson(json);
 
   Map<String, dynamic> toJson() => _$CollectionSummaryToJson(this);
-
 }
 
 @JsonSerializable()
 class ActivityDetails {
-  @JsonKey(name: "customerContactedMtd", defaultValue: 0.0)
+  @JsonKey(name: "customerContactedMtd")
   num? customerContactedMtd;
-  @JsonKey(name: "customerVisitedMtd", defaultValue: 0.0)
+  @JsonKey(name: "customerVisitedMtd")
   num? customerVisitedMtd;
-  @JsonKey(name: "receiptsIssuedMtd", defaultValue: 0.0)
+  @JsonKey(name: "receiptsIssuedMtd")
   num? receiptsIssuedMtd;
-  @JsonKey(name: "ptpCountMtd", defaultValue: 0.0)
+  @JsonKey(name: "ptpCountMtd")
   num? ptpCountMtd;
   @JsonKey(name: "ptpDuevsBrokenMtd", defaultValue: "")
   String? ptpDuevsBrokenMtd;
-  @JsonKey(name: "customerContactedFtd", defaultValue: 0.0)
+  @JsonKey(name: "threePlusBrokenPtpMtd")
+  num? threePlusBrokenPtpMtd;
+  @JsonKey(name: "employeesLogedInMTD", defaultValue: "")
+  String? employeesLoggedInMtd;
+
+  @JsonKey(name: "customerContactedFtd")
   num? customerContactedFtd;
-  @JsonKey(name: "customerVisitedFtd", defaultValue: 0.0)
+  @JsonKey(name: "customerVisitedFtd")
   num? customerVisitedFtd;
-  @JsonKey(name: "receiptsIssuedFtd", defaultValue: 0.0)
+  @JsonKey(name: "receiptsIssuedFtd")
   num? receiptsIssuedFtd;
-  @JsonKey(name: "ptpCountFtd", defaultValue: 0.0)
+  @JsonKey(name: "ptpCountFtd")
   num? ptpCountFtd;
   @JsonKey(name: "ptpDuevsBrokenFtd", defaultValue: "")
   String? ptpDuevsBrokenFtd;
+  @JsonKey(name: "threePlusBrokenPtpFtd")
+  num? threePlusBrokenPtpFtd;
+  @JsonKey(name: "employeesLogedInFTD", defaultValue: "")
+  String? employeesLoggedInFtd;
 
-  ActivityDetails({
-    this.customerContactedMtd,
-    this.customerVisitedMtd,
-    this.receiptsIssuedMtd,
-    this.ptpCountMtd,
-    this.ptpDuevsBrokenMtd,
-    this.customerContactedFtd,
-    this.customerVisitedFtd,
-    this.receiptsIssuedFtd,
-    this.ptpCountFtd,
-    this.ptpDuevsBrokenFtd,
-  });
+  ActivityDetails(
+      {this.customerContactedMtd,
+      this.customerVisitedMtd,
+      this.receiptsIssuedMtd,
+      this.ptpCountMtd,
+      this.ptpDuevsBrokenMtd,
+      this.threePlusBrokenPtpMtd,
+      this.employeesLoggedInMtd,
+      this.customerContactedFtd,
+      this.customerVisitedFtd,
+      this.receiptsIssuedFtd,
+      this.ptpCountFtd,
+      this.ptpDuevsBrokenFtd,
+      this.threePlusBrokenPtpFtd,
+      this.employeesLoggedInFtd});
 
   factory ActivityDetails.fromJson(Map<String, dynamic> json) =>
       _$ActivityDetailsFromJson(json);

@@ -5,7 +5,6 @@ import "package:equatable/equatable.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/collection_enums.dart";
-import "../../../../../core/utils/network_helper.dart";
 import "../../../../../network/network_service.dart";
 import "../../data/datasource/remote/view_pay_in_slip_api.dart";
 import "../../data/repository_imp/view_pay_in_slip_repository_impl.dart";

@@ -1,6 +1,6 @@
 import "package:flutter/material.dart";
 
-import 'custom_loading_indicator.dart';
+import "custom_loading_indicator.dart";
 
 class TransparentLoaderWidget extends StatelessWidget {
   @override

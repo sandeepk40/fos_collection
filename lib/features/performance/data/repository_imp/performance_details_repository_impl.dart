@@ -42,7 +42,7 @@ class PerformanceDetailsRepositoryImpl extends PerformanceDetailsRepository {
                 ),
               userId: userId);
 
-      switch (checkResponseStatus(responseModel.status.toLowerCase())) {
+      /*switch (checkResponseStatus(responseModel.status.toLowerCase())) {
         case APIStatus.success:
           return Result.success(
               PerformanceTableEntity(
@@ -51,8 +51,8 @@ class PerformanceDetailsRepositoryImpl extends PerformanceDetailsRepository {
               );
         case APIStatus.failure:
           return Result.failure(responseModel.errorResponse);
-      }
-     // return Result.success(PerformanceTableEntity(headerRows: [], performanceMetrics: []));
+      }*/
+     return Result.success(PerformanceTableEntity(headerRows: [], performanceMetrics: []));
 
     } catch (e) {
       return Result.apiFailure(e);

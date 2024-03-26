@@ -101,11 +101,9 @@ class DispositionHistoryDetailsRepositoryImpl
               title: control, titleValue: ptpMomHistoryDetailsModel.comments));
           break;
         case kRequestSuperVisorVisit:
-          if (ptpMomHistoryDetailsModel.enableSRVisit != null) {
-            listFields.add(DispositionHistoryFieldData(
-                title: control,
-                titleValue: ptpMomHistoryDetailsModel.enableSRVisit));
-          }
+          listFields.add(DispositionHistoryFieldData(
+              title: control,
+              titleValue: ptpMomHistoryDetailsModel.enableSRVisit));
           break;
         case kHaveYouSeenVehicle:
           listFields.add(DispositionHistoryFieldData(

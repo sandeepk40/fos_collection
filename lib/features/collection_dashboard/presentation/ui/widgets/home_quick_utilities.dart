@@ -2,7 +2,6 @@ import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:flutter/material.dart";
-import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../data/models/quick_utilities_model.dart";
 
@@ -30,16 +29,44 @@ class QuickUtilitiesHeader extends StatelessWidget {
   }
 }
 
-class QuickUtilitiesDetails extends StatelessWidget {
-  QuickUtilitiesDetails({super.key, required this.onPressedTile, this.isOnline=true});
+class QuickUtilitiesDetails extends StatefulWidget {
+  final bool isSuperVisor;
 
-  final Function onPressedTile;
+  QuickUtilitiesDetails(
+      {super.key,
+      required this.onPressedTile,
+      this.isOnline = true,
+      bool? isSuperVisor})
+      : isSuperVisor = isSuperVisor ?? false;
+
+  final Function(QuickUtilMenu menu) onPressedTile;
   bool isOnline;
-  List<QuickUtilitiesModel> list = [];
+
+  @override
+  State<QuickUtilitiesDetails> createState() => _QuickUtilitiesDetailsState();
+}
+
+class _QuickUtilitiesDetailsState extends State<QuickUtilitiesDetails> {
+  List<QuickUtilitiesModel> menuList = [
+    QuickUtilitiesModel(
+      menu: QuickUtilMenu.account,
+    ),
+    QuickUtilitiesModel(
+      menu: QuickUtilMenu.rollRate,
+    ),
+    QuickUtilitiesModel(
+      menu: QuickUtilMenu.calendar,
+    ),
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    _validateMenu();
+  }
 
   @override
   Widget build(BuildContext context) {
-    _getQuickUtilitiesList(context);
     return Container(
       padding: const EdgeInsets.symmetric(
           horizontal: Constants.kPadding10, vertical: Constants.kPadding10),
@@ -57,19 +84,21 @@ class QuickUtilitiesDetails extends StatelessWidget {
         height: Constants.kSize100,
         child: ListView.builder(
           scrollDirection: Axis.horizontal,
-          itemCount: list.length,
+          itemCount: menuList.length,
           itemBuilder: (context, index) {
             return InkWell(
               onTap: () {
-                (index == 1 && !isOnline) ? null : onPressedTile(index);
+                (menuList[index].menu == QuickUtilMenu.rollRate &&
+                        !widget.isOnline)
+                    ? null
+                    : widget.onPressedTile(menuList[index].menu);
               },
               child: SizedBox(
                 width: Constants.kSize100,
                 child: ImageTextWithColumnWidget(
-                  isOnline : isOnline,
-                  imageName: list[index].imageName,
-                  title: list[index].title,
-                  badgeCount: list[index].badgeCount,
+                  isOnline: widget.isOnline,
+                  menu: menuList[index].menu,
+                  badgeCount: menuList[index].badgeCount,
                 ),
               ),
             );
@@ -79,7 +108,14 @@ class QuickUtilitiesDetails extends StatelessWidget {
     );
   }
 
-  void _getQuickUtilitiesList(BuildContext context) {
+  void _validateMenu() {
+    if (widget.isSuperVisor) {
+      menuList.insert(0, QuickUtilitiesModel(menu: QuickUtilMenu.feTracking));
+      menuList.removeWhere((element) => element.menu == QuickUtilMenu.rollRate);
+    }
+  }
+
+ /* void _getQuickUtilitiesList(BuildContext context) {
     if (list.isEmpty) {
       list = [
         QuickUtilitiesModel(
@@ -98,7 +134,7 @@ class QuickUtilitiesDetails extends StatelessWidget {
         ),
       ];
     }
-  }
+  }*/
 }
 
 class ImageTextWithColumnWidget extends StatelessWidget {
@@ -107,43 +143,22 @@ class ImageTextWithColumnWidget extends StatelessWidget {
       this.imageWidth = 44.0,
       this.imageHeight = 44.0,
       this.isOnline = false,
-      required this.imageName,
-      required this.title,
+      required this.menu,
       this.badgeCount});
 
   final double imageWidth, imageHeight;
-  final String imageName;
-  final String title;
   final bool isOnline;
   final String? badgeCount;
+  final QuickUtilMenu menu;
 
   @override
   Widget build(BuildContext context) {
-    var icon;
-    switch (imageName) {
-      case kAccountList:
-        {
-          icon = Icon(
-              color: AppColors.primaryDarkBlack, FOSIcons.outline_view_list);
-          break;
-        }
-      case kRollRate:
-        {
-          icon = Icon(color: isOnline ? AppColors.primaryDarkBlack : AppColors.primaryDisabledGrey , FOSIcons.roll_rate);
-          break;
-        }
-      case kCalender:
-        {
-          icon = Icon(color: AppColors.primaryDarkBlack, FOSIcons.calendar);
-          break;
-        }
-    }
     var container = Container(
       width: 60,
       height: 60,
       decoration: BoxDecoration(
           shape: BoxShape.circle, color: AppColors.primaryLightGrey1),
-      child: icon,
+      child: _loadIcon(menu),
     );
     return Column(
       children: [
@@ -153,7 +168,7 @@ class ImageTextWithColumnWidget extends StatelessWidget {
         SizedBox(
           width: imageWidth,
           height: imageHeight,
-          child: (badgeCount ?? '').isNotEmpty
+          child: (badgeCount ?? "").isNotEmpty
               ? Badge(
                   label: Text(badgeCount!),
                   child: container,
@@ -164,12 +179,47 @@ class ImageTextWithColumnWidget extends StatelessWidget {
           height: 10,
         ),
         Text(
-          title,
+          _loadTitle(context, menu),
           style: TextStyle(
               fontSize: Constants.kSize10, color: AppColors.primaryDarkGrey),
           textAlign: TextAlign.center,
         ),
       ],
     );
+  }
+
+  String _loadTitle(BuildContext context, QuickUtilMenu menu) {
+    switch (menu) {
+      case QuickUtilMenu.feTracking:
+        return context.collectionCommonLocalization.feTracking;
+      case QuickUtilMenu.account:
+        return context.collectionCommonLocalization.myListOfAccountsText;
+      case QuickUtilMenu.rollRate:
+        return context.collectionCommonLocalization.rollRate;
+      case QuickUtilMenu.calendar:
+        return context.collectionCommonLocalization.myCalender;
+    }
+  }
+
+  Icon _loadIcon(QuickUtilMenu menu) {
+    switch (menu) {
+      case QuickUtilMenu.feTracking:
+        return Icon(
+            color: isOnline
+                ? AppColors.primaryDarkBlack
+                : AppColors.primaryDisabledGrey,
+            FOSIcons.ep_location);
+      case QuickUtilMenu.account:
+        return Icon(
+            color: AppColors.primaryDarkBlack, FOSIcons.outline_view_list);
+      case QuickUtilMenu.rollRate:
+        return Icon(
+            color: isOnline
+                ? AppColors.primaryDarkBlack
+                : AppColors.primaryDisabledGrey,
+            FOSIcons.ep_location);
+      case QuickUtilMenu.calendar:
+        return Icon(color: AppColors.primaryDarkBlack, FOSIcons.calendar);
+    }
   }
 }

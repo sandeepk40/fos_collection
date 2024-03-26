@@ -1,6 +1,6 @@
 import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_colors.dart";
-import 'package:flutter/material.dart';
+import "package:flutter/material.dart";
 
 class MyTaskTileWidget extends StatefulWidget {
   BoxConstraints constraints;
@@ -35,9 +35,10 @@ class _MyTaskTileWidgetState extends State<MyTaskTileWidget> {
                 Padding(
                   padding: const EdgeInsets.only(left: 6, right: 6, top: 8),
                   child: Text(
-                    '₹XX.XX L',
-                    style:
-                    TextStyle(fontSize: Constants.kSize10, color: AppColors.primaryWhite),
+                    "₹XX.XX L",
+                    style: TextStyle(
+                        fontSize: Constants.kSize10,
+                        color: AppColors.primaryWhite),
                   ),
                 ),
                 Padding(
@@ -47,8 +48,9 @@ class _MyTaskTileWidgetState extends State<MyTaskTileWidget> {
                     "cashToBeDeposited",
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style:
-                    TextStyle(fontSize: Constants.kSize10, color: AppColors.primaryWhite),
+                    style: TextStyle(
+                        fontSize: Constants.kSize10,
+                        color: AppColors.primaryWhite),
                   ),
                 ),
               ],

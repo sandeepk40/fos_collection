@@ -1,5 +1,4 @@
 import "dart:io";
-import "dart:typed_data";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/fonts/app_fonts.dart";
@@ -7,7 +6,6 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:flutter/foundation.dart";
 import "package:flutter/gestures.dart";
 import "package:flutter/material.dart";
-import "package:flutter/services.dart";
 import "package:flutter_pdfview/flutter_pdfview.dart";
 import "package:path_provider/path_provider.dart";
 import "package:pdf/widgets.dart" as pw;
@@ -157,7 +155,7 @@ class _ViewLegalHistoryScreenState extends State<ViewLegalHistoryScreen> {
     if (await docsDir.exists()) {
       await docsDir.delete(recursive: true);
     }
-    final makeDir = await Directory("${dir.path}/$kAccountDetailsDocFolder")
+    await Directory("${dir.path}/$kAccountDetailsDocFolder")
         .create(recursive: true)
         .then((value) async {
       final path = "${value.path}/${DateTime.now().millisecondsSinceEpoch}.pdf";

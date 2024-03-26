@@ -1,4 +1,4 @@
-part of 'collect_payment_bloc.dart';
+part of "collect_payment_bloc.dart";
 
 @immutable
 abstract class CollectPaymentEvent extends Equatable {

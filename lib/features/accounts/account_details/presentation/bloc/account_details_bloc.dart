@@ -40,7 +40,8 @@ import "../../data/datasource/remote/resend_receipt_api.dart";
 import "../../data/model/account_details_request_model.dart";
 import "../../data/model/get_statcard_request_model.dart";
 import "../../data/model/legal_history_request_model.dart";
-import "../../data/model/legal_history_response_model.dart" as legalHistoryRes;
+import "../../data/model/legal_history_response_model.dart"
+    as legal_history_res;
 import "../../data/model/record_print_request_model.dart";
 import "../../data/repository_imp/account_details_repository_impl.dart";
 import "../../data/repository_imp/get_statcard_repository_impl.dart";
@@ -253,10 +254,6 @@ class AccountDetailsBloc
     emit(state.copyWith(
         status: AccountDetailStatus.accountDetailsSuccess,
         accountDetailsEntity: accountDetailsEntity));
-  }
-
-  Future<bool> _getNetworkStatus() async {
-    return NetworkConnectivityInfo().isConnected();
   }
 
   Future<void> _getPaymentHistory(Emitter<AccountDetailsDataState> emit,
@@ -591,11 +588,11 @@ class AccountDetailsBloc
             hpaNumber: hpaNumber,
             docSubType: event.docSubTypes.subType));
     if (result is Success<dynamic> &&
-        result.data is legalHistoryRes.LegalHistoryResult) {
+        result.data is legal_history_res.LegalHistoryResult) {
       List<Uint8List> legalHistoryDocs = [];
       List<Uint8List> legalHistoryPDFDocs = [];
-      legalHistoryRes.LegalHistoryResult legalHistory =
-          result.data as legalHistoryRes.LegalHistoryResult;
+      legal_history_res.LegalHistoryResult legalHistory =
+          result.data as legal_history_res.LegalHistoryResult;
       if ((legalHistory.result?.length ?? 0) > 0) {
         legalHistory.result?.forEach((legalFile) {
           if (legalFile.fileData != null && legalFile.fileData!.isNotEmpty) {

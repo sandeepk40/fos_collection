@@ -156,7 +156,7 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
         oneMoreTryForFailureHPA = false;
         final hpaNumbers =
             allocatedAccountSyncDBSource.getHPANumbersWithNoPaymentHistory();
-        await fetchPaymentHistory(hpaNumbers, branchCode ?? "");
+        await fetchPaymentHistory(hpaNumbers, branchCode);
       }
       return; // Base case: no more records to process
     }

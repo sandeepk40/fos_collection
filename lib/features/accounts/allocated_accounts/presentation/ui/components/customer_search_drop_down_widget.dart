@@ -3,11 +3,8 @@ import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
-import "dart:async";
-
 import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-
 import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
@@ -15,7 +12,6 @@ import "../../../../../../core/extensions/context_extensions.dart";
 import "../../../../../../core/utils/common_utils.dart";
 import "../../../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../../../common/account_search/bloc/accounts_search_bloc.dart";
-import "../../bloc/allocated_accounts_bloc.dart";
 
 class CustomerSearchDropDownWidget extends StatefulWidget {
   /// A default list of values that can be used for an initial list of elements to select from
@@ -354,7 +350,7 @@ class _TextFieldSearchState extends State<CustomerSearchDropDownWidget> {
           setState(() {
             updateList(state.listAccounts);
           });
-        }  else if (state.status == AccountsSearchStatus.failure) {
+        } else if (state.status == AccountsSearchStatus.failure) {
           context.showSnackBarView(kFailedText);
         }
       },
@@ -396,13 +392,13 @@ class _TextFieldSearchState extends State<CustomerSearchDropDownWidget> {
                                 ],
                                 onChanged: (value) {
                                   setState(() {
-                                    if ((value ?? "").length >= kSearchTextLength3 &&
+                                    if ((value).length >= kSearchTextLength3 &&
                                         CommonUtils.containsOnlyChars(value)) {
                                       _wasEmpty = true;
                                       widget.onChange?.call(value);
                                     } else if (_wasEmpty &&
-                                        (value ?? "").length == kSearchTextLength2 &&
-                                        (value ?? "").length == kSearchTextLength1 &&
+                                        (value).length == kSearchTextLength2 &&
+                                        (value).length == kSearchTextLength1 &&
                                         CommonUtils.containsOnlyChars(value)) {
                                       updateList([]);
                                     } else if (value.isEmpty) {

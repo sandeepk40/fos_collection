@@ -387,4 +387,16 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get days => 'days';
+
+  @override
+  String get myTeamsActivity => 'My team\'s activity';
+
+  @override
+  String get feTracking => 'FE Tracking';
+
+  @override
+  String get threePlusBrokenPtp => '3+ broken PTPs';
+
+  @override
+  String get employeesLoggedIn => 'Employees logged In';
 }

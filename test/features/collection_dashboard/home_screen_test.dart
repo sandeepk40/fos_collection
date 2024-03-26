@@ -1,11 +1,8 @@
 import "package:flutter/material.dart";
-import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/collection_dashboard/presentation/bloc/home/home_screen_bloc.dart";
-import "package:fos_collection/features/collection_dashboard/presentation/ui/screens/home_screen.dart";
 import "package:mocktail/mocktail.dart";
 import "package:bloc_test/bloc_test.dart" as bloc_test;
-import "package:mocktail/mocktail.dart" as mocktail;
 
 class HomeScreenBlocMock
     extends bloc_test.MockBloc<HomeScreenEvent, HomeScreenCompletedState>
@@ -14,17 +11,14 @@ class HomeScreenBlocMock
 class MockBuildContext extends Mock implements BuildContext {}
 
 void main() {
-  Widget makeTestableWidget({Widget? child, required HomeScreenBloc bloc}) {
+ /* Widget makeTestableWidget({Widget? child, required HomeScreenBloc bloc}) {
     return BlocProvider<HomeScreenBloc>(
       create: (context) => bloc,
       child: MaterialApp(home: child),
     );
-  }
-
-  late MockBuildContext mockBuildContext;
+  }*/
 
   setUp(() {
-    mockBuildContext = MockBuildContext();
   });
 
   // testWidgets("renders HomeScreen Initial State", (WidgetTester tester) async {

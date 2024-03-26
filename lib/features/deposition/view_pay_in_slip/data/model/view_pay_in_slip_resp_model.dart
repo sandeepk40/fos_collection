@@ -1,5 +1,3 @@
-import "dart:ffi";
-
 import "package:json_annotation/json_annotation.dart";
 import "package:network/endpoints/common/error_response.dart";
 part "view_pay_in_slip_resp_model.g.dart";

@@ -10,43 +10,32 @@ void main() {
   var builder;
 
   setUp(
-        () => {builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 1)},
+    () => {builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 1)},
   );
 
-
-  Widget mainFilterCard(
-      {
-        required SubFilterTypeEnum viewType
-      }) {
+  Widget mainFilterCard({required SubFilterTypeEnum viewType}) {
     List<SubCategoryEntity>? items = [
-      SubCategoryEntity(name: "High")..isApplied=true,
+      SubCategoryEntity(name: "High")..isApplied = true,
       SubCategoryEntity(name: "Medium"),
       SubCategoryEntity(name: "Low"),
     ];
 
-    List<CategoryEntity>? listOfFilter = [
-      CategoryEntity(name: "Collection Status",type:"CollectionStatus",subCategories: items,  viewType: 0, order: 0, isSelected: true),
-    ];
     return Container(
-        width: 300,
-        height: 343,
-        child: RadioButtonView(items,(value){}));
+        width: 300, height: 343, child: RadioButtonView(items, (value) {}));
   }
 
   testGoldens(
     "Filter Main Listing Card",
-        (tester) async {
+    (tester) async {
       builder
         ..addScenario(
           "Filter Main Listing Card selected",
-          mainFilterCard(viewType:  SubFilterTypeEnum.radioSingleSelectView
-          ),
+          mainFilterCard(viewType: SubFilterTypeEnum.radioSingleSelectView),
         )
-      ..addScenario(
-        "Filter Main Listing Card selected",
-        mainFilterCard(viewType:  SubFilterTypeEnum.checkBoxMultiSelectView
-        ),
-      );
+        ..addScenario(
+          "Filter Main Listing Card selected",
+          mainFilterCard(viewType: SubFilterTypeEnum.checkBoxMultiSelectView),
+        );
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: materialAppWrapper(
             theme: AppTheme.lightTheme,
@@ -56,6 +45,4 @@ void main() {
       await screenMatchesGolden(tester, "radio_button_view_golden_test_npc");
     },
   );
-
-
 }

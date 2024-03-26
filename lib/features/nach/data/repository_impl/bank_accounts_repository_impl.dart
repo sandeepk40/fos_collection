@@ -1,9 +1,7 @@
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
-
 import "../../../../core/constants/app_strings.dart";
-import "../../../../core/utils/network_helper.dart";
 import "../../../../network/network_service.dart";
 import "../../domain/entities/select_bank_account_entity.dart";
 import "../../domain/entities/verify_account_status_request_entity.dart";
@@ -37,7 +35,7 @@ class BankDetailsRepositoryImpl extends BankAccountsRepository {
     }
     try {
       GetBankAccountsResponseModel response =
-          await _getBankAccountsApi.getBankAccounts(hpaNo: hpaNumber ?? "");
+          await _getBankAccountsApi.getBankAccounts(hpaNo: hpaNumber);
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           if (response.data != null) {

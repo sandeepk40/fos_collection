@@ -6,7 +6,6 @@ import "package:fos_collection/features/disposition/record_ptp/presentation/ui/c
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/insurance_claim_form_image_widget.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/vehicle_image_widget.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/vehicle_insurance_image_widget.dart";
-import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/vehicle_with_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
 import "../../../../../common/testable_widget_wrapper.dart";

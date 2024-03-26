@@ -5,7 +5,6 @@ import "package:database/collection/data_sync/outbound_sync_event_db_source_impl
 import "package:database/collection/data_sync/tables/post_api_db.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
-import "package:fos_collection/core/utils/file_handler/file_handler.dart";
 import "package:fos_collection/features/accounts/account_details/data/datasource/remote/record_payment_print_api.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/record_print_request_model.dart";
 import "package:fos_collection/features/data_sync/outbound/data/repository_impl/post_event_outbound_sync_event.dart";
@@ -28,13 +27,11 @@ void main() {
   late MockRecordPrintApi mockRecordPrintApi;
   late MockCommonServiceRepository mockCommonServiceRepository;
 
-  late MockFileSystem mockFileSystem;
   setUp(() {
     registerFallbackValue(FakeResponse());
 
     mockRecordPrintApi = MockRecordPrintApi();
     mockDBSource = MockOutboundSyncEventDBSource();
-    mockFileSystem = MockFileSystem();
     mockCommonServiceRepository = MockCommonServiceRepository();
     postEventOutboundSyncEvent = PostEventOutboundSyncEventImpl(
       dbSource: mockDBSource,

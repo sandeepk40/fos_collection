@@ -1,5 +1,3 @@
-import "dart:ffi";
-
 import "package:json_annotation/json_annotation.dart";
 part "isolated_network_config_model.g.dart";
 

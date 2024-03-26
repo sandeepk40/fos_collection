@@ -146,7 +146,6 @@ void main() {
 
   test("fetchFilterMap: failure case", () async {
     // Arrange
-    final data = json.decode(jsonString);
     final mockResponse =
         Response(requestOptions: RequestOptions(), statusCode: 400);
     when(() => mockDio.get(any()))

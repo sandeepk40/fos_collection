@@ -13,6 +13,7 @@ import "package:fos_collection/features/nach/presentation/ui/scan_nach_screen.da
 
 import "../../../../core/components/custom_loading_indicator.dart";
 import "../../../../core/constants/app_constants.dart";
+import "../../../../core/constants/app_route.dart";
 import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/utils/common_utils.dart";
@@ -56,6 +57,9 @@ class ACHMandateView extends StatelessWidget {
       switch (state.status) {
         case ACHMandateStatus.failure:
           CommonUtils.showSnackBar(state.errorMessage, context);
+          break;
+        case ACHMandateStatus.eMandateSuccess:
+          _showSuccessPopUp(context);
           break;
         default:
           break;
@@ -136,7 +140,7 @@ class ACHMandateView extends StatelessWidget {
                                   isValidACH: state.isUPIValid,
                                   selectedAchValue: state.selectedAchValue,
                                   achName: state.achMandateList[index],
-                                  selectACHValue: (selectedValue) {
+                                  onNachSelectedValue: (selectedValue) {
                                     if (selectedValue == NACHConstants.kUpi &&
                                         state.isUPIValid) {
                                       return;
@@ -226,9 +230,6 @@ class ACHMandateView extends StatelessWidget {
                                           state
                                               .selectedContactNumber.isNotEmpty)
                                   ? () {
-
-
-
                                       _proceedButtonAction(
                                           context, state.selectedAchValue);
                                     }
@@ -244,6 +245,7 @@ class ACHMandateView extends StatelessWidget {
   void _proceedButtonAction(BuildContext context, String selectedAchValue) {
     switch (selectedAchValue) {
       case NACHConstants.kEMandate:
+        // context.read<ACHMandateBloc>().add(ACHProceedButtonEvent());
         _showSuccessPopUp(context);
         break;
       case NACHConstants.kENach:
@@ -251,9 +253,7 @@ class ACHMandateView extends StatelessWidget {
       case NACHConstants.kScanNach:
         Navigator.push(
           context,
-          MaterialPageRoute(
-              builder: (context) =>
-              const /*ScanNatchScreen()*/MandateRectificationScreen()),
+          MaterialPageRoute(builder: (context) => const ScanNatchScreen()),
         );
         break;
       case NACHConstants.kUpi:
@@ -274,15 +274,23 @@ class ACHMandateView extends StatelessWidget {
               context.allocatedAccountLocalization.linkSentToRegisteredMobile,
           secondaryButtonTitle: context.allocatedAccountLocalization.okText,
           onSecondaryButtonClick: () {
-            Navigator.of(context).pop();
+            _navigateToAccountDetailsScreen(context);
           },
           isCloseButtonVisible: true,
           onCloseButtonClick: () {
-            Navigator.of(context).pop();
+            _navigateToAccountDetailsScreen(context);
           },
         );
       },
       barrierDismissible: false,
     );
+  }
+
+  void _navigateToAccountDetailsScreen(BuildContext context) {
+    Navigator.of(context).pop();
+    collectionGlobalNavigatorKey.currentState?.popUntil((route) {
+      return route.settings.name == AppRouteNames.accountDetails ||
+          route.isFirst;
+    });
   }
 }

@@ -130,11 +130,6 @@ AllocatedAccountOfflineModel _$AllocatedAccountOfflineModelFromJson(
                   ContactAddressListModel.fromJson(e as Map<String, dynamic>))
               .toList() ??
           [],
-      paymentHistory: (json['paymentHistory'] as List<dynamic>?)
-              ?.map((e) => PaymentHistoryOfflineModel.fromJson(
-                  e as Map<String, dynamic>))
-              .toList() ??
-          [],
       loanAccountBranchCode: json['branchCode'] as String? ?? '',
       isCycleDue: json['isCycleDue'] as bool? ?? false,
       isPTP: json['isPTP'] as bool? ?? false,
@@ -215,7 +210,6 @@ Map<String, dynamic> _$AllocatedAccountOfflineModelToJson(
       'entityName': instance.entityName,
       'contactNumbers': instance.contactNumberList,
       'contactAddress': instance.contactAddressList,
-      'paymentHistory': instance.paymentHistory,
       'branchCode': instance.loanAccountBranchCode,
       'isPTP': instance.isPTP,
       'isCycleDue': instance.isCycleDue,
@@ -271,27 +265,6 @@ Map<String, dynamic> _$ContactAddressListModelToJson(
       'addressLine3': instance.addressLine3,
       'city': instance.city,
       'state': instance.state,
-    };
-
-PaymentHistoryOfflineModel _$PaymentHistoryOfflineModelFromJson(
-        Map<String, dynamic> json) =>
-    PaymentHistoryOfflineModel(
-      receiptNo: json['receiptNo'] as String? ?? '',
-      paymentMode: json['mode'] as String? ?? '',
-      mobileNo: json['mobileNumber'] as String? ?? '',
-      amount: (json['amount'] as num?)?.toDouble() ?? 0.0,
-      paymentDate: json['date'] as String? ?? '',
-    )..paymentId = json['paymentId'] as int? ?? 0;
-
-Map<String, dynamic> _$PaymentHistoryOfflineModelToJson(
-        PaymentHistoryOfflineModel instance) =>
-    <String, dynamic>{
-      'paymentId': instance.paymentId,
-      'receiptNo': instance.receiptNo,
-      'amount': instance.amount,
-      'date': instance.paymentDate,
-      'mode': instance.paymentMode,
-      'mobileNumber': instance.mobileNo,
     };
 
 VehicleDetails _$VehicleDetailsFromJson(Map<String, dynamic> json) =>

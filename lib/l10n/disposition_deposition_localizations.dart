@@ -1080,6 +1080,24 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'No matching items.'**
   String get noSearchFoundText;
+
+  /// No description provided for @selectOneToViewTheirCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Select one to view their calendar'**
+  String get selectOneToViewTheirCalendar;
+
+  /// No description provided for @viewCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'View Calendar'**
+  String get viewCalendar;
+
+  /// No description provided for @calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get calendar;
 }
 
 class _DispositionAndDepositionLocalizationsDelegate extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {

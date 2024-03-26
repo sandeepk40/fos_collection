@@ -53,6 +53,7 @@ enum DashboardItem {
   myTask,
 }
 
+
 enum DashboardItemFormat {
   percentage,
   amount,
@@ -74,10 +75,11 @@ class DashboardDataValueEntity {
 class DashboardDataEntity {
   final DashboardItem item;
   final UserType usertype;
+  final UserAccessType userMode;
   final List<DashboardDataValueEntity> values;
 
   const DashboardDataEntity(
-      {required this.item, required this.usertype, required this.values});
+      {required this.item, required this.usertype,  this.userMode=UserAccessType.fieldExecutive, required this.values});
 }
 
 class PennyDropAndNameMatchingEntity {

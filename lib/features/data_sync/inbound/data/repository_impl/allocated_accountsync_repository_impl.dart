@@ -17,27 +17,21 @@ import "allocated_account_offline_entity_mapper.dart";
 
 class AllocatedAccountSyncRepositoryImpl
     implements AllocatedAccountSyncRepository {
-  late final AllocatedAccountSyncApi _accountSyncApi;
-  late final PaymentHistoryApi _paymentHistoryApi;
-  late final AllocatedAccountSyncDBSource _accountSyncDb;
+  final AllocatedAccountSyncApi _accountSyncApi;
+  final PaymentHistoryApi _paymentHistoryApi;
+  final AllocatedAccountSyncDBSource _accountSyncDb;
 
-  AllocatedAccountSyncRepositoryImpl(
-      [AllocatedAccountSyncApi? accountSyncApi,
-      PaymentHistoryApi? paymentHistoryApi,
-      AllocatedAccountSyncDBSource? accountSyncDb]) {
-    // Dio dio = Dio(
-    //   BaseOptions(
-    //     baseUrl: "https://api-dev.mmfsl.com/",
-    //     responseType: ResponseType.json,
-    //   ),
-    // );
-    _accountSyncApi = accountSyncApi ??
-        AllocatedAccountSyncApi(CollectionNetworkClient().dio);
-    _paymentHistoryApi =
-        paymentHistoryApi ?? PaymentHistoryApi(CollectionNetworkClient().dio);
-    _accountSyncDb = accountSyncDb ??
-        AllocatedAccountSyncDBSourceImpl(buildNumber: databaseSchemaVersion);
-  }
+  AllocatedAccountSyncRepositoryImpl({
+    AllocatedAccountSyncApi? accountSyncApi,
+    PaymentHistoryApi? paymentHistoryApi,
+    AllocatedAccountSyncDBSource? accountSyncDb,
+  })  : _accountSyncApi = accountSyncApi ??
+            AllocatedAccountSyncApi(CollectionNetworkClient().dio),
+        _paymentHistoryApi = paymentHistoryApi ??
+            PaymentHistoryApi(CollectionNetworkClient().dio),
+        _accountSyncDb = accountSyncDb ??
+            AllocatedAccountSyncDBSourceImpl(
+                buildNumber: databaseSchemaVersion);
 
   @override
   Future<Result<AllocatedAccountOfflineDataEntity>>
@@ -71,8 +65,6 @@ class AllocatedAccountSyncRepositoryImpl
         case APIStatus.failure:
           return Result.failure(response.errorResponse);
       }
-    } on Exception catch (e) {
-      return Result.apiFailure(e);
     } catch (e) {
       return Result.apiFailure(e);
     }
@@ -109,8 +101,6 @@ class AllocatedAccountSyncRepositoryImpl
         case APIStatus.failure:
           return Result.failure(response.errorResponse);
       }
-    } on Exception catch (e) {
-      return Result.apiFailure(e);
     } catch (e) {
       return Result.apiFailure(e);
     }

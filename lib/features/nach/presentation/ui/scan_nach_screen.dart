@@ -200,7 +200,7 @@ class ScanNatchView extends StatelessWidget {
                               context.allocatedAccountLocalization.ok,
                               onSecondaryButtonClick: () {
                                 Navigator.pop(context);
-                                _showBottomSheet(context);
+                                //_showBottomSheet(context);
                               },
                               additionalText: context.allocatedAccountLocalization
                                   .yourScanProcessHasBeenInitiatedUpdatedDays);
@@ -226,21 +226,4 @@ class ScanNatchView extends StatelessWidget {
     height: 16,
   );
 
-  void _showBottomSheet(BuildContext buildContext) {
-    showModalBottomSheet(
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(Constants.kPadding16),
-            topRight: Radius.circular(Constants.kPadding16)),
-      ),
-      context: buildContext,
-      builder: (context) {
-        return FractionallySizedBox(
-          heightFactor: 0.8,
-          child: UploadNachBottomSheet(),
-        );
-      },
-    );
-  }
 }

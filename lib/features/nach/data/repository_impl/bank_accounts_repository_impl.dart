@@ -24,8 +24,8 @@ class BankDetailsRepositoryImpl extends BankAccountsRepository {
   }) {
     _getBankAccountsApi = getBankAccountsApi ??
         GetBankAccountsApi(
-          CollectionNetworkClient().dio,
-          //DioHelper.getDioClientMockoon(),
+          //CollectionNetworkClient().dio,
+          DioHelper.getDioClientMockoon(),
         );
   }
 

@@ -60,6 +60,8 @@ class UnBatchedDepositionScreen extends StatelessWidget {
               popList: [
                 context
                     .dispositionAndDepositionLocalization.reportErrorOnReceipt,
+                context
+                    .dispositionAndDepositionLocalization.removeReportedError,
                 context.dispositionAndDepositionLocalization.viewPayInSlipText,
                 context
                     .dispositionAndDepositionLocalization.cancelPayInSlipsText,
@@ -72,13 +74,18 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                         ?.onReportErrorKebabMenuTap(context);
                     break;
                   case 1:
-                    unbatchedDepositionActions?.onViewPISKebabMenuTap();
+                    unbatchedDepositionActions
+                        ?.onRemoveErrReceiptsKebabMenuTap(context);
+
                     break;
                   case 2:
+                    unbatchedDepositionActions?.onViewPISKebabMenuTap();
+                    break;
+                  case 3:
                     unbatchedDepositionActions
                         ?.onCancelPISKebabMenuTap(context);
                     break;
-                  case 3:
+                  case 4:
                     unbatchedDepositionActions?.onHelpDeskKebabMenuTap();
                     break;
                 }

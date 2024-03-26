@@ -29,7 +29,7 @@ class QuickUtilitiesHeader extends StatelessWidget {
   }
 }
 
-class QuickUtilitiesDetails extends StatefulWidget {
+class QuickUtilitiesDetails extends StatelessWidget {
   final bool isSuperVisor;
 
   QuickUtilitiesDetails(
@@ -42,11 +42,6 @@ class QuickUtilitiesDetails extends StatefulWidget {
   final Function(QuickUtilMenu menu) onPressedTile;
   bool isOnline;
 
-  @override
-  State<QuickUtilitiesDetails> createState() => _QuickUtilitiesDetailsState();
-}
-
-class _QuickUtilitiesDetailsState extends State<QuickUtilitiesDetails> {
   List<QuickUtilitiesModel> menuList = [
     QuickUtilitiesModel(
       menu: QuickUtilMenu.account,
@@ -60,13 +55,8 @@ class _QuickUtilitiesDetailsState extends State<QuickUtilitiesDetails> {
   ];
 
   @override
-  void initState() {
-    super.initState();
-    _validateMenu();
-  }
-
-  @override
   Widget build(BuildContext context) {
+    _validateMenu();
     return Container(
       padding: const EdgeInsets.symmetric(
           horizontal: Constants.kPadding10, vertical: Constants.kPadding10),
@@ -88,15 +78,14 @@ class _QuickUtilitiesDetailsState extends State<QuickUtilitiesDetails> {
           itemBuilder: (context, index) {
             return InkWell(
               onTap: () {
-                (menuList[index].menu == QuickUtilMenu.rollRate &&
-                        !widget.isOnline)
+                (menuList[index].menu == QuickUtilMenu.rollRate && !isOnline)
                     ? null
-                    : widget.onPressedTile(menuList[index].menu);
+                    : onPressedTile(menuList[index].menu);
               },
               child: SizedBox(
                 width: Constants.kSize100,
                 child: ImageTextWithColumnWidget(
-                  isOnline: widget.isOnline,
+                  isOnline: isOnline,
                   menu: menuList[index].menu,
                   badgeCount: menuList[index].badgeCount,
                 ),
@@ -109,7 +98,7 @@ class _QuickUtilitiesDetailsState extends State<QuickUtilitiesDetails> {
   }
 
   void _validateMenu() {
-    if (widget.isSuperVisor) {
+    if (isSuperVisor) {
       menuList.insert(0, QuickUtilitiesModel(menu: QuickUtilMenu.feTracking));
       menuList.removeWhere((element) => element.menu == QuickUtilMenu.rollRate);
     }

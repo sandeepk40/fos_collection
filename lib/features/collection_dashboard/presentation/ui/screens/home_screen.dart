@@ -287,52 +287,56 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                 state.homeScreenEntity?.myCollectionSummary ??
                                     []),
                       ),
-                      Column(
-                        children: [
-                          const SizedBox(height: Constants.kSize16),
-                          QuickUtilitiesHeader(),
-                          const SizedBox(height: Constants.kSize16),
-                          QuickUtilitiesDetails(
-                            isSuperVisor: state.homeScreenEntity?.isSuperVisor,
-                            isOnline: state.isNetworkStatus,
-                            onPressedTile: (menu) {
-                              switch (menu) {
-                                case QuickUtilMenu.account:
-                                  collectionGlobalNavigatorKey.currentState
-                                      ?.push(
-                                          MaterialPageRoute(builder: (context) {
-                                    return AllocatedAccountsPage(
-                                        allocatedAccountsActions:
-                                            AllocatedAccountsActions());
-                                  })).then((value) => context
-                                          .read<HomeScreenBloc>()
-                                          .add(GetLandingCollectionsEvent()));
-                                  break;
-                                case QuickUtilMenu.rollRate:
-                                  collectionGlobalNavigatorKey.currentState
-                                      ?.push(
-                                          MaterialPageRoute(builder: (context) {
-                                    return RollRateScreen();
-                                  })).then((value) => context
-                                          .read<HomeScreenBloc>()
-                                          .add(GetLandingCollectionsEvent()));
-                                  ;
-                                  break;
-                                case QuickUtilMenu.calendar:
-                                  collectionGlobalNavigatorKey.currentState
-                                      ?.push(
-                                          MaterialPageRoute(builder: (context) {
-                                    return MyCalendarScreen();
-                                  }));
-                                  break;
-                                case QuickUtilMenu.feTracking:
-                                default:
-                                  break;
-                              }
-                            },
-                          ),
-                          const SizedBox(height: Constants.kSize16),
-                        ],
+                      Visibility(
+                        visible: state.homeScreenEntity != null,
+                        child: Column(
+                          children: [
+                            const SizedBox(height: Constants.kSize16),
+                            QuickUtilitiesHeader(),
+                            const SizedBox(height: Constants.kSize16),
+                            QuickUtilitiesDetails(
+                              isSuperVisor: state.homeScreenEntity?.isSuperVisor,
+                              isOnline: state.isNetworkStatus,
+                              onPressedTile: (menu) {
+                                switch (menu) {
+                                  case QuickUtilMenu.account:
+                                    collectionGlobalNavigatorKey.currentState
+                                        ?.push(
+                                            MaterialPageRoute(builder: (context) {
+                                      return AllocatedAccountsPage(
+                                          allocatedAccountsActions:
+                                              AllocatedAccountsActions());
+                                    })).then((value) => context
+                                            .read<HomeScreenBloc>()
+                                            .add(GetLandingCollectionsEvent()));
+                                    break;
+                                  case QuickUtilMenu.rollRate:
+                                    collectionGlobalNavigatorKey.currentState
+                                        ?.push(
+                                            MaterialPageRoute(builder: (context) {
+                                      return RollRateScreen();
+                                    })).then((value) => context
+                                            .read<HomeScreenBloc>()
+                                            .add(GetLandingCollectionsEvent()));
+                                    ;
+                                    break;
+                                  case QuickUtilMenu.calendar:
+                                    collectionGlobalNavigatorKey.currentState
+                                        ?.push(
+                                            MaterialPageRoute(builder: (context) {
+                                      return MyCalendarScreen();
+                                    }));
+                                    break;
+
+                                  case QuickUtilMenu.feTracking:
+                                  default:
+                                    break;
+                                }
+                              },
+                            ),
+                            const SizedBox(height: Constants.kSize16),
+                          ],
+                        ),
                       ),
                     ],
                   ),
@@ -358,7 +362,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
     switch (type) {
       case MyTaskType.is3PlusBrokenPTP:
         filterType =
-            FilterType(filterEnum: FilterEnum.brokenPTP, isFilter: true);
+            FilterType(filterEnum: FilterEnum.threeBrokenPTP, isFilter: false);
         break;
       case MyTaskType.ffContracts:
         filterType =

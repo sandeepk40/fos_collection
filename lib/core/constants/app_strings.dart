@@ -294,6 +294,7 @@ const String kIsAgeing1FF = "isAgeing1FF";
 const String kIsAgeing2FF = "isAgeing2FF";
 const String kIsAgeing3FF = "isAgeing3FF";
 const String kIsAgeing412FF = "isAgeing412FF";
+const String kIs3BrokenPTP = "is3BrokenPTP";
 const String kUnpaidCCcases = "unpaidCC";
 const String kRepoStock = "RepoStock";
 const String kIsStage3contract = "isStage3contract";

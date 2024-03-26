@@ -15,6 +15,7 @@ import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../domain/entities/select_bank_account_entity.dart";
 import "../bloc/mandate_rectification_bloc.dart";
 import "components/bank_account_widget.dart";
+import "components/upload_nach_bottom_sheet.dart";
 
 class MandateRectificationScreen extends StatelessWidget {
   const MandateRectificationScreen({super.key});
@@ -175,6 +176,7 @@ class MandateRectificationView extends StatelessWidget {
                           height: Constants.kSize40,
                           width: Constants.kSize128,
                           onButtonPress: () {
+                            _showBottomSheet(context);
                             // showAddBankAccountBottomSheet(context);
                           },
                         ),
@@ -230,6 +232,24 @@ class MandateRectificationView extends StatelessWidget {
               ),
             ],
           ),
+        );
+      },
+    );
+  }
+
+  void _showBottomSheet(BuildContext buildContext) {
+    showModalBottomSheet(
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(Constants.kPadding16),
+            topRight: Radius.circular(Constants.kPadding16)),
+      ),
+      context: buildContext,
+      builder: (context) {
+        return FractionallySizedBox(
+          heightFactor: 0.8,
+          child: UploadNachBottomSheet(),
         );
       },
     );

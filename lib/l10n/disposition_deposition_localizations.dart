@@ -1098,6 +1098,18 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'Calendar'**
   String get calendar;
+
+  /// No description provided for @removeReportedError.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove Reported Error'**
+  String get removeReportedError;
+
+  /// No description provided for @removeReportedErrButtonPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove reported error on'**
+  String get removeReportedErrButtonPrefix;
 }
 
 class _DispositionAndDepositionLocalizationsDelegate extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {

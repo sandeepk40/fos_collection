@@ -357,7 +357,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
     switch (type) {
       case MyTaskType.is3PlusBrokenPTP:
         filterType =
-            FilterType(filterEnum: FilterEnum.brokenPTP, isFilter: true);
+            FilterType(filterEnum: FilterEnum.threeBrokenPTP, isFilter: false);
         break;
       case MyTaskType.ffContracts:
         filterType =

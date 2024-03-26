@@ -57,14 +57,12 @@ List<ContactNumberEntity> getContactNumbers(){
       type: "PRIMARYMOBILENO",
       id: 35,
       isInvalidContactNumber: false,
-      isMobileNo: null,
       phoneNumber: "9619803979"
     ),
     ContactNumberEntity(
         type: "ALTERNATEMOBILENO",
         id: 36,
         isInvalidContactNumber: false,
-        isMobileNo: null,
         phoneNumber: "7025940353"
     )
   ];

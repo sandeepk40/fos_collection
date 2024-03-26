@@ -60,6 +60,9 @@ class ACHMandateView extends StatelessWidget {
         case ACHMandateStatus.eMandateSuccess:
           _showSuccessPopUp(context);
           break;
+        case ACHMandateStatus.eMandateFailure:
+          CommonUtils.showSnackBar(state.errorMessage, context);
+          break;
         default:
           break;
       }
@@ -244,8 +247,8 @@ class ACHMandateView extends StatelessWidget {
   void _proceedButtonAction(BuildContext context, String selectedAchValue) {
     switch (selectedAchValue) {
       case NACHConstants.kEMandate:
-        // context.read<ACHMandateBloc>().add(ACHProceedButtonEvent());
-        _showSuccessPopUp(context);
+         context.read<ACHMandateBloc>().add(ACHProceedButtonEvent());
+        //_showSuccessPopUp(context);
         break;
       case NACHConstants.kENach:
         break;

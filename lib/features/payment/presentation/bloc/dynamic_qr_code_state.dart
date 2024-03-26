@@ -1,4 +1,4 @@
-part of 'dynamic_qr_code_bloc.dart';
+part of "dynamic_qr_code_bloc.dart";
 
 enum DynamicQrCodeStatus { initial, loaded, loading }
 

@@ -32,7 +32,6 @@ class UserLocationDbDataSourceImpl extends UserLocationDbDataSource {
       required DateTime currentDate}) async {
     return _userLocationDataDBSource.storeUserLocationData(UserLocationData(
         dateTime: currentDate, latitude: latitude, longitude: longitude));
-    ;
   }
 
   @override

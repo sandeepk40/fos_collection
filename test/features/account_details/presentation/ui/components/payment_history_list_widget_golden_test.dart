@@ -39,7 +39,7 @@ void main() {
           "Payment History List",
           PaymentHistoryListWidget(
             paymentHistoryEntity: entity.paymentHistoryEntity,
-            printData: (PaymentHistoryItemEntity, PaymentHistoryEntity) {},
+            printData: (paymentHistoryItemEntity, paymentHistoryEntity) {},
           ));
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: collectionMaterialWidgetWrapper());

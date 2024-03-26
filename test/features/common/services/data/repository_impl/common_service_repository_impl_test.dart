@@ -6,7 +6,6 @@ import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/features/common/services/data/models/send_error_api_details_req.dart";
 import "package:network/assets/constants.dart";
 import "package:realm/realm.dart";
-import "package:retrofit/dio.dart";
 import "package:mocktail/mocktail.dart";
 import "package:flutter_test/flutter_test.dart";
 

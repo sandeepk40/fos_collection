@@ -1,4 +1,4 @@
-part of 'hpa_search_bloc.dart';
+part of "hpa_search_bloc.dart";
 
 @immutable
 abstract class HpaSearchState extends Equatable {}

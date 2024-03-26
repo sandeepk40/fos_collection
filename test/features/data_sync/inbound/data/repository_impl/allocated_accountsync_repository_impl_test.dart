@@ -54,7 +54,6 @@ void main() {
                 allocatedAccountOfflineResp.offlineData?.allocatedAccounts,
             totalCount: 100));
     when(() => mockApi.fetchAllocatedAccountsForOffline(
-        lastSyncDate: null,
         pageNumber: 0,
         pageSize: 50,
         isOffline: true)).thenAnswer((_) => Future.value(response));
@@ -85,7 +84,6 @@ void main() {
       ),
     );
     when(() => mockApi.fetchAllocatedAccountsForOffline(
-        lastSyncDate: null,
         pageNumber: 0,
         pageSize: 50,
         isOffline: true)).thenAnswer((_) => Future.value(response));
@@ -107,7 +105,6 @@ void main() {
     AllocatedAccountOfflineResp response = AllocatedAccountOfflineResp.fromJson(
         allocatedAccountOfflineRespMapFailure);
     when(() => mockApi.fetchAllocatedAccountsForOffline(
-        lastSyncDate: null,
         pageNumber: 0,
         pageSize: 50,
         isOffline: true)).thenAnswer((_) => Future.value(response));
@@ -125,7 +122,6 @@ void main() {
   test("fetchAllocatedAccountsForOffline, failure => Api Error", () async {
     // Arrange
     when(() => mockApi.fetchAllocatedAccountsForOffline(
-        lastSyncDate: null,
         pageNumber: 0,
         pageSize: 50,
         isOffline: true)).thenAnswer((_) => throw Exception("Api Error"));
@@ -142,7 +138,6 @@ void main() {
   test("fetchAllocatedAccountsForOffline, failure => Api Error", () async {
     // Arrange
     when(() => mockApi.fetchAllocatedAccountsForOffline(
-        lastSyncDate: null,
         pageNumber: 0,
         pageSize: 50,
         isOffline: true)).thenAnswer((_) => throw Error());

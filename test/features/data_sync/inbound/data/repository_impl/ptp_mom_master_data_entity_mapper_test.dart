@@ -639,15 +639,15 @@ void main() {
     ]);
   });
 
-  String jsonStringFailure = """
-    {
-  "status": "failure",
-  "errorMessages": {
-     "code": "0",
-     "messages": [] 
-   }
-    }
-   """;
+  // String jsonStringFailure = """
+  //   {
+  // "status": "failure",
+  // "errorMessages": {
+  //    "code": "0",
+  //    "messages": []
+  //  }
+  //   }
+  //  """;
 
   //TODO - FIX the test cases
   // test("PTP MOM Master Data Model Mapping: failure", () {

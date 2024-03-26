@@ -27,7 +27,7 @@ void main() {
                   mobileNo: "123655467547"),
               showPrintReceipt: true,
               paymentHistoryEntity: paymentHistoryEntity,
-              printData: (PaymentHistoryItemEntity, PaymentHistoryEntity) {},
+              printData: (paymentHistoryItemEntity, paymentHistoryEntity) {},
             ))
         ..addScenario(
             "Payment History List Item with showPrintReceipt false",
@@ -40,7 +40,7 @@ void main() {
                   mobileNo: "123655467547"),
               showPrintReceipt: false,
               paymentHistoryEntity: paymentHistoryEntity,
-              printData: (PaymentHistoryItemEntity, PaymentHistoryEntity) {},
+              printData: (paymentHistoryItemEntity, paymentHistoryEntity) {},
             ))
         ..addScenario(
             "Payment History List Item with showPrintReceipt true and Resend Receipt true",
@@ -53,7 +53,7 @@ void main() {
                   mobileNo: "123655467547"),
               showPrintReceipt: true,
               paymentHistoryEntity: paymentHistoryEntity,
-              printData: (PaymentHistoryItemEntity, PaymentHistoryEntity) {},
+              printData: (paymentHistoryItemEntity, paymentHistoryEntity) {},
             ));
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: collectionMaterialWidgetWrapper());

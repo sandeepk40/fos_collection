@@ -5,7 +5,7 @@ import "package:network/assets/constants.dart";
 
 import "isolated_payload_decrypter.dart";
 import "isolated_payload_encrypter.dart";
-import "../isolated_logger.dart" as Logger;
+import "../isolated_logger.dart" as logger;
 
 class IsolatedEncryptionInterceptor extends Interceptor {
   final String _rsaKey;
@@ -26,12 +26,12 @@ class IsolatedEncryptionInterceptor extends Interceptor {
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     var payload = options.data;
-    Logger.log(
+    logger.log(
         level: FOSLogLevel.info,
         module: "Encryption",
         message: "===== Body (Un-Encrypted) =========");
     dynamic logData = removeBase64DataForLogging(options.data);
-    Logger.log(
+    logger.log(
         level: FOSLogLevel.debug,
         module: "Encryption",
         message: logData.toString());
@@ -49,7 +49,7 @@ class IsolatedEncryptionInterceptor extends Interceptor {
       options.data = {"requestEncryptedData": payload};
     }
 
-    Logger.log(
+    logger.log(
         level: FOSLogLevel.debug,
         module: "Encryption",
         message:
@@ -77,7 +77,7 @@ class IsolatedEncryptionInterceptor extends Interceptor {
             },
             isAsync: isDocDownload);
         response.data = decryptedData;
-        Logger.log(
+        logger.log(
             level: FOSLogLevel.info,
             module: "NETWORK",
             message: "Payload decryption successful");
@@ -85,35 +85,35 @@ class IsolatedEncryptionInterceptor extends Interceptor {
           super.onResponse(response, handler);
         }
       } catch (e, s) {
-        Logger.log(
+        logger.log(
             level: FOSLogLevel.error,
             module: "Decryption",
             message:
                 "========= Payload Decryption Failure Started, AES: ${aesKey.toString()} =========");
-        Logger.log(
+        logger.log(
             level: FOSLogLevel.error,
             module: "Decryption",
             message: "Catch error: ${e.toString()}");
 
-        Logger.log(
+        logger.log(
             level: FOSLogLevel.error,
             module: "Decryption",
             message:
                 "Url: ${response.realUri.toString()}, Headers: ${response.requestOptions.headers.toString()}");
 
-        Logger.log(
+        logger.log(
             level: FOSLogLevel.error,
             module: "Decryption",
             message:
                 "UNENCRYPTED REQUEST BODY: ${response.requestOptions.extra[unencryptedPayload]}");
 
-        Logger.log(
+        logger.log(
             level: FOSLogLevel.error,
             module: "Decryption",
             message:
                 "ENCRYPTED REQUEST BODY: ${response.requestOptions.data?["requestEncryptedData"]}");
 
-        Logger.log(
+        logger.log(
             level: FOSLogLevel.error,
             module: "Decryption",
             message:
@@ -128,7 +128,7 @@ class IsolatedEncryptionInterceptor extends Interceptor {
           "error": e.toString(),
           "stacktrace": s.toString()
         });
-        Logger.log(
+        logger.log(
             level: FOSLogLevel.error,
             module: "Decryption",
             message:

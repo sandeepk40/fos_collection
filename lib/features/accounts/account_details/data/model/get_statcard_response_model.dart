@@ -1,5 +1,3 @@
-import "dart:typed_data";
-
 import "package:json_annotation/json_annotation.dart";
 import "package:network/endpoints/common/error_response.dart";
 part "get_statcard_response_model.g.dart";

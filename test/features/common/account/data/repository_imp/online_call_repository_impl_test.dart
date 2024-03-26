@@ -46,8 +46,7 @@ void main() {
     //             status: "success",
     //             call_id: "501b9e18-33fc-4bbc-a92b-443bd2ca4cad")));
     OnlineCallResponseModel responseModel = OnlineCallResponseModel(
-        status: "success",
-        data: null);
+        status: "success");
 
     test("Network Status when connected", () async {
       when(() => mockNetworkConnectivityInfo.isConnected())

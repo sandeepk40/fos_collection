@@ -45,12 +45,10 @@ void main() {
           PayInSlipBankDetailModel(
             branchCode: "10013197",
             branchName: "HDFC - CA - 002323223",
-            tcCode: null,
           ),
           PayInSlipBankDetailModel(
             branchCode: "1600",
             branchName: "SCB-CMS-OBC-GUWAHATI",
-            tcCode: null,
           ),
         ],
         reason: "Pay-in slip & bank acknowledgement slip amount mismatch",

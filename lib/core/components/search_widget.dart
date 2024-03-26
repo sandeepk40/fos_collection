@@ -70,7 +70,7 @@ class _SearchWidgetState extends State<SearchWidget> {
                         ],
                         onChanged: (value) {
                           setState(() {
-                            widget?.onChanged?.call(value);
+                            widget.onChanged?.call(value);
 
                             // Pass the latest value to the parent widget.
                           });

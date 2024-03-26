@@ -73,9 +73,7 @@ void main() {
 
   Widget buildSortWidget() {
     FilterCategoryEntity filterCategoryEntity = FilterCategoryEntity(
-        categoryName: "Sort",
-        isSelected: false,
-        filterCategoryType: FilterCategoryType.sort);
+        categoryName: "Sort", filterCategoryType: FilterCategoryType.sort);
     return SizedBox(
       width: 100.0,
       height: 40.0,

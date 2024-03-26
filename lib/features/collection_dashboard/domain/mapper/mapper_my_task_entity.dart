@@ -1,4 +1,3 @@
-import "../../../../core/extensions/dashboard_item_format_extension.dart";
 import "../../../../core/extensions/enum_extensions.dart";
 import "../../../common/master_config.dart";
 import "../../../common/user/domain/entities/user_info_entity.dart";
@@ -20,11 +19,13 @@ class MapperMyTaskEntity {
   List<MyTaskEntity> filterBasedOnUserType(
       {required List<MyTaskEntity> items,
       required UserType userType,
-      required List<DashboardDataEntity> configData}) {
+      required List<DashboardDataEntity> configData,
+      required UserAccessType userAccessType}) {
     var masterConfigValues = configData
         .where((element) =>
             element.usertype == userType &&
-            element.item == DashboardItem.myTask)
+            element.item == DashboardItem.myTask &&
+            element.userMode == userAccessType)
         .map((element) => element.values)
         .toList()
         .expand((values) => values)
@@ -32,8 +33,8 @@ class MapperMyTaskEntity {
         .toList();
 
     var result = items
-        .where((taskItem) => masterConfigValues
-            .any((element) => element.key == taskItem.type))
+        .where((taskItem) =>
+            masterConfigValues.any((element) => element.key == taskItem.type))
         .toList();
 
     for (var taskItem in result) {
@@ -42,8 +43,7 @@ class MapperMyTaskEntity {
           .firstWhere((element) => element?.key == taskItem.type,
               orElse: () => null);
       if (configValue != null) {
-        var index = masterConfigValues
-            .indexOf(configValue);
+        var index = masterConfigValues.indexOf(configValue);
         taskItem.title = configValue.value;
         taskItem.format = configValue.format;
         taskItem.order = index;

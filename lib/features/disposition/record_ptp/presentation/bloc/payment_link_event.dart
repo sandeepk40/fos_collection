@@ -1,7 +1,6 @@
 import "package:equatable/equatable.dart";
 import "package:flutter/foundation.dart";
 
-import "../../../../../core/entity/contact_number_entity.dart";
 import "../../domain/entities/record_ptp_entity.dart";
 
 @immutable

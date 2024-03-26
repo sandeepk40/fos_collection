@@ -1,18 +1,12 @@
-import 'dart:async';
-import "dart:ffi";
-import "dart:io";
-
-import 'package:bloc/bloc.dart';
+import "dart:async";
+import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
-import 'package:meta/meta.dart';
-
+import "package:meta/meta.dart";
 import "../../../../core/collection_enums.dart";
 import "../../../../core/utils/file_handler/file_handler.dart";
 import "../../../../core/utils/file_handler/file_system.dart";
-
-part 'attachments_event.dart';
-
-part 'attachments_state.dart';
+part "attachments_event.dart";
+part "attachments_state.dart";
 
 class AttachmentsBloc extends Bloc<AttachmentsEvent, AttachmentsDataState> {
   late FileHandler? _fileHandler;

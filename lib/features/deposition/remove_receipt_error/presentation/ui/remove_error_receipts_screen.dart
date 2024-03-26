@@ -74,8 +74,6 @@ class RemoveErrorReceiptsScreen extends StatelessWidget {
                 context.collectionCommonLocalization.failureText);
           } else if (state.removeErrorReceiptsStatus ==
               RemoveErrorReceiptsStatus.updateReceiptStatusSuccess) {
-            context.showSnackBarView(
-                state.updateReceiptsStatusEntity?.message ?? "");
             removeErrorReceiptsActions?.onBackButtonTap(reloadPage: true);
           }
         },

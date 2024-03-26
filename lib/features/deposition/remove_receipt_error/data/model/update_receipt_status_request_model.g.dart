@@ -9,7 +9,7 @@ part of 'update_receipt_status_request_model.dart';
 UpdateReceiptStatusRequestModel _$UpdateReceiptStatusRequestModelFromJson(
         Map<String, dynamic> json) =>
     UpdateReceiptStatusRequestModel(
-      receiptIds: (json['receiptIds'] as List<dynamic>?)
+      receiptIds: (json['receiptNo'] as List<dynamic>?)
           ?.map((e) => e as String)
           .toList(),
     );
@@ -17,5 +17,5 @@ UpdateReceiptStatusRequestModel _$UpdateReceiptStatusRequestModelFromJson(
 Map<String, dynamic> _$UpdateReceiptStatusRequestModelToJson(
         UpdateReceiptStatusRequestModel instance) =>
     <String, dynamic>{
-      'receiptIds': instance.receiptIds,
+      'receiptNo': instance.receiptIds,
     };

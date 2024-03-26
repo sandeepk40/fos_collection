@@ -10,7 +10,9 @@ GetErrorReceiptsResponseModel _$GetErrorReceiptsResponseModelFromJson(
         Map<String, dynamic> json) =>
     GetErrorReceiptsResponseModel(
       status: json['status'] as String? ?? '',
-      data: ErrorReceipts.fromJson(json['data'] as Map<String, dynamic>),
+      data: json['data'] == null
+          ? null
+          : ErrorReceipts.fromJson(json['data'] as Map<String, dynamic>),
       errorCode: json['errorCode'] as String? ?? '',
       errorResponse: json['errorMessages'] == null
           ? null

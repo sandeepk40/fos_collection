@@ -8,7 +8,7 @@ class GetErrorReceiptsResponseModel {
   late String status;
 
   @JsonKey(name: "data")
-  late ErrorReceipts data;
+  late ErrorReceipts? data;
 
   @JsonKey(name: "errorCode", defaultValue: "")
   late String? errorCode;
@@ -18,7 +18,7 @@ class GetErrorReceiptsResponseModel {
 
   GetErrorReceiptsResponseModel({
     required this.status,
-    required this.data,
+    this.data,
     this.errorCode = "",
     this.errorResponse,
   });

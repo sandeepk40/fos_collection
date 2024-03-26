@@ -3,7 +3,7 @@ part "update_receipt_status_request_model.g.dart";
 
 @JsonSerializable()
 class UpdateReceiptStatusRequestModel {
-  @JsonKey(name: "receiptIds")
+  @JsonKey(name: "receiptNo")
   List<String>? receiptIds;
 
   UpdateReceiptStatusRequestModel({this.receiptIds});

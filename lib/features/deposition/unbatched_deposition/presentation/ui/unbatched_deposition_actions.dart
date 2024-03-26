@@ -6,6 +6,8 @@ import "../../../../../core/constants/app_route.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../cancel_pay_in_slip/presentation/bloc/cancel_pis_bloc.dart";
 import "../../../cancel_pay_in_slip/presentation/ui/cancel_pay_in_slip_screen.dart";
+import "../../../remove_receipt_error/presentation/bloc/remove_error_receipts_bloc.dart";
+import "../../../remove_receipt_error/presentation/ui/remove_error_receipts_screen.dart";
 import "../../../view_pay_in_slip/presentation/bloc/view_pay_in_slip_bloc.dart";
 import "../../../view_pay_in_slip/presentation/ui/view_pay_in_slip_screen.dart";
 import "../../../report_error_on_receipt/presentation/bloc/report_error_on_receipt_bloc.dart";
@@ -89,5 +91,24 @@ class UnbatchedDepositionActions {
         },
       ),
     );
+  }
+
+  Future<void> onRemoveErrReceiptsKebabMenuTap(context) async {
+    collectionGlobalNavigatorKey.currentState?.push(
+      MaterialPageRoute(
+        builder: (context) {
+          return BlocProvider(
+            create: (context) =>
+                RemoveErrorReceiptsBloc()..add(GetErrorReceiptsEvent()),
+            child: RemoveErrorReceiptsScreen(),
+          );
+        },
+      ),
+    ).then((value) {
+      if (value as bool) {
+        BlocProvider.of<DepositionBloc>(context)
+            .add(GetDepositionUnBatchedPaymentsEvent());
+      }
+    });
   }
 }

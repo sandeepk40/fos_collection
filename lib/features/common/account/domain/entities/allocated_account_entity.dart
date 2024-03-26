@@ -60,7 +60,8 @@ class AllocatedAccountEntity with EquatableMixin {
       this.contactNumberList = const [],
       this.addressEntity = const [],
       this.loanDetailsEntity,
-      this.vehicleDetailsEntity});
+      this.vehicleDetailsEntity,
+      this.is3BrokenPTP});
 
   final String accountName;
   final String loanAccountNumber;
@@ -107,6 +108,7 @@ class AllocatedAccountEntity with EquatableMixin {
   final String? loanAccountBranchCode;
   final LoanDetailsEntity? loanDetailsEntity;
   final CollateralDetailsEntity? vehicleDetailsEntity;
+  final bool? is3BrokenPTP;
 
   AllocatedAccountEntity copyWith(
       {String? accountName,
@@ -154,7 +156,8 @@ class AllocatedAccountEntity with EquatableMixin {
       List<ContactNumberEntity>? contactNumberList,
       List<AddressEntity>? addressEntity,
       LoanDetailsEntity? loanDetailsEntity,
-      CollateralDetailsEntity? vehicleDetailsEntity}) {
+      CollateralDetailsEntity? vehicleDetailsEntity,
+      bool? is3BrokenPTP}) {
     return AllocatedAccountEntity(
         accountName: accountName ?? this.accountName,
         loanAccountNumber: loanAccountNumber ?? this.loanAccountNumber,
@@ -205,8 +208,8 @@ class AllocatedAccountEntity with EquatableMixin {
         contactNumberList: contactNumberList ?? this.contactNumberList,
         addressEntity: addressEntity ?? this.addressEntity,
         loanDetailsEntity: loanDetailsEntity ?? this.loanDetailsEntity,
-        vehicleDetailsEntity:
-            vehicleDetailsEntity ?? this.vehicleDetailsEntity);
+        vehicleDetailsEntity: vehicleDetailsEntity ?? this.vehicleDetailsEntity,
+        is3BrokenPTP: is3BrokenPTP ?? this.is3BrokenPTP);
   }
 
   @override
@@ -245,6 +248,7 @@ class AllocatedAccountEntity with EquatableMixin {
         ptpDate,
         followupDate,
         loanDetailsEntity,
-        vehicleDetailsEntity
+        vehicleDetailsEntity,
+        is3BrokenPTP,
       ];
 }

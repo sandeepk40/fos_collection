@@ -139,6 +139,9 @@ class AllocatedAccountModel {
   @JsonKey(name: "isPTP", defaultValue: false)
   final bool? isPTP;
 
+  @JsonKey(name: "is3BrokenPTP", defaultValue: false)
+  final bool? is3BrokenPTP;
+
   @JsonKey(name: "isCycleDue", defaultValue: false)
   final bool? isCycleDue;
 
@@ -188,8 +191,8 @@ class AllocatedAccountModel {
       this.isCycleDue,
       this.clusterId,
       this.contactNumberList,
-      this.loanAccountBranchCode
-      });
+      this.loanAccountBranchCode,
+      this.is3BrokenPTP});
 
   factory AllocatedAccountModel.fromJson(Map<String, dynamic> json) =>
       _$AllocatedAccountModelFromJson(json);
@@ -211,16 +214,18 @@ class ContactNumberListModel {
   @JsonKey(name: "invalidContactNumber", defaultValue: false)
   final bool? invalidContactNumber;
 
-   @JsonKey(name: "isMobileNo", defaultValue: false,)
+  @JsonKey(
+    name: "isMobileNo",
+    defaultValue: false,
+  )
   final bool? isMobileNo;
 
-  ContactNumberListModel({
-    this.primaryBorrowerContactNumberId,
-    this.primaryBorrowerContactNumberType,
-    this.contactNumber,
-    this.invalidContactNumber,
-    this.isMobileNo
-  });
+  ContactNumberListModel(
+      {this.primaryBorrowerContactNumberId,
+      this.primaryBorrowerContactNumberType,
+      this.contactNumber,
+      this.invalidContactNumber,
+      this.isMobileNo});
 
   factory ContactNumberListModel.fromJson(Map<String, dynamic> json) =>
       _$ContactNumberListModelFromJson(json);

@@ -8,7 +8,6 @@ import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../bloc/scan_natch_bloc.dart";
-import "components/upload_nach_bottom_sheet.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/extensions/context_extensions.dart";

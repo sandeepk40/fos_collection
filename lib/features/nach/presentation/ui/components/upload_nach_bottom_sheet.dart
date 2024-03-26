@@ -2,15 +2,13 @@ import "package:dls/assets/constants.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:fos_collection/features/nach/presentation/bloc/upload_nach_bloc.dart";
-import "package:fos_collection/features/nach/presentation/bloc/upload_nach_event.dart";
-import "package:fos_collection/features/nach/presentation/bloc/upload_nach_state.dart";
-
+import "../../bloc/upload_nach_bloc.dart";
+import "../../bloc/upload_nach_event.dart";
+import "../../bloc/upload_nach_state.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../disposition/record_ptp/presentation/ui/components/image_capture_component.dart";
-import "../../../../helpdesk/presentation/bloc/helpdesk_create_ticket_bloc.dart";
 
 class UploadNachBottomSheet extends StatelessWidget {
   const UploadNachBottomSheet({super.key});
@@ -55,8 +53,6 @@ class UploadNachBottomSheetView extends StatelessWidget {
                 ),
                 verticalSpace16,
                 ImageCaptureWidget(
-                  //isImageMandatory: true,
-                  //leadingTitleWidget: Text("date"),
                   title: context.allocatedAccountLocalization.nachForm,
                   toolTiptext: context.dispositionAndDepositionLocalization
                       .acceptableTooltipText,
@@ -74,7 +70,6 @@ class UploadNachBottomSheetView extends StatelessWidget {
                         .read<UploadNachBloc>()
                         .add(UploadNachUploadNachEvent(imageList));
                   },
-
                   onImageDeleted: (imageList) {
                     context
                         .read<UploadNachBloc>()
@@ -94,7 +89,6 @@ class UploadNachBottomSheetView extends StatelessWidget {
                   isImageMandatory: true,
                   title: context.allocatedAccountLocalization
                       .bankStatementCancelledCheque,
-                  //context.dispositionAndDepositionLocalization.nachForm,
                   toolTiptext: context.dispositionAndDepositionLocalization
                       .acceptableTooltipText,
                   subTitle: context
@@ -128,7 +122,7 @@ class UploadNachBottomSheetView extends StatelessWidget {
                   right: Constants.kPadding12,
                   bottom: Constants.kPadding12),
               child: FilledButtonWidget(
-                title: "Submit",
+                title: kSubmit,
                 width: Constants.kSize128,
                 onButtonPress: () {
                   /*showDialog(context: context, builder: (context){

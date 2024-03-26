@@ -11,10 +11,10 @@ import "../../domain/entities/performance_entity.dart";
 import "performance_details_response_model.dart";
 
 class PerformanceDetailsEntityMapper {
-  static List<PerformanceDetailsEntity> performanceEntityList(
+  static List<PerformanceEntity> performanceEntityList(
       PerformanceDetailsResponseModel performanceDetailsResponseModel) {
     return performanceDetailsResponseModel.data
-        ?.map((e) => PerformanceDetailsEntity(
+        ?.map((e) => PerformanceEntity(
             sapCode: e.sapCode ?? "",
             reporteeName: e.reporteeName ?? "",
             contractCount: e.contractCount,

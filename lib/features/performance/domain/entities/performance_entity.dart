@@ -1,6 +1,6 @@
 import "package:equatable/equatable.dart";
 
-class PerformanceDetailsEntity with EquatableMixin {
+class PerformanceEntity with EquatableMixin {
   final String sapCode;
   final String reporteeName;
   final int? contractCount;
@@ -20,7 +20,7 @@ class PerformanceDetailsEntity with EquatableMixin {
   final int? ageing2FFPercent;
   final int? ageing3FFPercent;
 
-  PerformanceDetailsEntity({
+  PerformanceEntity({
     required this.sapCode,
     required this.reporteeName,
     this.contractCount,

@@ -1,5 +1,7 @@
 import "package:json_annotation/json_annotation.dart";
 
+import "../../../common/user/data/models/user_info_response_model.dart";
+
 part "performance_details_request_model.g.dart";
 
 @JsonSerializable(explicitToJson: true)
@@ -16,22 +18,4 @@ class PerformanceDetailsRequestModel {
 
   Map<String, dynamic> toJson() =>
       _$PerformanceDetailsRequestModelToJson(this);
-}
-
-@JsonSerializable(explicitToJson: true)
-class Reportee {
-  String sapCode;
-  String userName;
-
-  Reportee({
-    required this.sapCode,
-    required this.userName
-  });
-
-  factory Reportee.fromJson(
-      Map<String, dynamic> json) =>
-      _$ReporteeFromJson(json);
-
-  Map<String, dynamic> toJson() =>
-      _$ReporteeToJson(this);
 }

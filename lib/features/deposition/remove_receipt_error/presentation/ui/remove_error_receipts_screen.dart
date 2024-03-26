@@ -187,8 +187,8 @@ class RemoveErrorReceiptsScreen extends StatelessWidget {
                                         .getColor(
                                             AppColor.primary_background_grey)
                                         .withOpacity(0.13),
-                                    spreadRadius: 2,
-                                    blurRadius: 5,
+                                    spreadRadius: Constants.kSize2,
+                                    blurRadius: Constants.kSize5,
                                     offset: Offset(0, 0),
                                   ),
                                 ],

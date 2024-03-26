@@ -59,7 +59,7 @@ class RemoveErrorReceiptsBloc
         removeErrorReceiptsStatus: RemoveErrorReceiptsStatus.initial));
 
     final Result<ErrorReceiptsEntity> result =
-        await getErrorReceiptsRepository.getGetErrorReceipts();
+        await getErrorReceiptsRepository.getErrorReceipts();
     if (result is Success<ErrorReceiptsEntity>) {
       ErrorReceiptsEntity? errReceipts = result.data;
       emit(state.copyWith(

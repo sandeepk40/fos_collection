@@ -253,7 +253,7 @@ class ACHMandateView extends StatelessWidget {
       case NACHConstants.kScanNach:
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => const ScanNatchScreen()),
+          MaterialPageRoute(builder: (context) => const /*ScanNatchScreen()*/MandateRectificationScreen()),
         );
         break;
       case NACHConstants.kUpi:

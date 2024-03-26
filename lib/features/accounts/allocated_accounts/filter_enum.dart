@@ -11,6 +11,10 @@ enum FilterEnum {
   ageing412FF(kIsAgeing412FF),
   unpaidCCcases(kUnpaidCCcases),
   repoStock(kRepoStock),
+  settlementRequest(kSettlementRequest),
+  visitRequests(kVisitRequests),
+  repoSuggested(kRepoSuggested),
+  legalSuggested(kLegalSuggested),
   stage3contract(kIsStage3contract),
   lastCurrentMonthUnpaid(kIsLastCurrentMonthUnpaid);
 

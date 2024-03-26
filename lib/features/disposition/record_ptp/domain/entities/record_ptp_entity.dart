@@ -318,7 +318,7 @@ class RecordPtpEntity with EquatableMixin {
           allocatedAccountEntity?.customerName?.trim();
     } else if (allocatedAccountEntity?.accountName != null) {
       data[RecordPtpRequestMapper.customerName] =
-          allocatedAccountEntity?.accountName?.trim();
+          allocatedAccountEntity?.accountName.trim();
     }
 
     data[RecordPtpRequestMapper.allocatedUser] = userId;

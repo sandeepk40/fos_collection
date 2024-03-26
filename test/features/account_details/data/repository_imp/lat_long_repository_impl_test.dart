@@ -1,8 +1,8 @@
 import "package:dio/dio.dart";
 import "package:flutter_test/flutter_test.dart";
-import 'package:fos_collection/features/common/latlong/data/datasource/remote/lat_long_api.dart';
-import 'package:fos_collection/features/common/latlong/data/model/lat_long_response_model.dart';
-import 'package:fos_collection/features/common/latlong/data/repository_imp/lat_long_repository_impl.dart';
+import "package:fos_collection/features/common/latlong/data/datasource/remote/lat_long_api.dart";
+import "package:fos_collection/features/common/latlong/data/model/lat_long_response_model.dart";
+import "package:fos_collection/features/common/latlong/data/repository_imp/lat_long_repository_impl.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
@@ -55,11 +55,14 @@ void main() {
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockLatLongApi.fetchLatLong(address: "")).thenAnswer((_) =>
-          Future.value(LatLongResponseModel(
+      when(() => mockLatLongApi.fetchLatLong(address: ""))
+          .thenAnswer((_) => Future.value(LatLongResponseModel(
               status: "success",
-              resultData: ResultData(
-                  results: [GeometryData(geometry: Geometry(location: LocationData()),)]))));
+              resultData: ResultData(results: [
+                GeometryData(
+                  geometry: Geometry(location: LocationData()),
+                )
+              ]))));
       final result = await latLongRepositoryImpl.fetchLatLong(address: "");
       expect(result.status, Status.Success);
     });
@@ -70,7 +73,9 @@ void main() {
           .thenAnswer((_) => Future.value(true));
       when(() => mockLatLongApi.fetchLatLong(address: "")).thenAnswer((_) =>
           Future.value(LatLongResponseModel(
-              errorResponse: ErrorResponse("", []), status: "failure", resultData: null)));
+              errorResponse: ErrorResponse("", []),
+              status: "failure",
+              resultData: null)));
       final result = await latLongRepositoryImpl.fetchLatLong(address: "");
       expect(result.status, Status.Failure);
     });

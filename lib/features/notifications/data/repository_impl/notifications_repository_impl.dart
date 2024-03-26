@@ -1,8 +1,6 @@
 import "package:network/repository/models/result.dart";
-
 import "../../../../../network/network_service.dart";
 import "package:network/utils/connectivity_info.dart";
-
 import "../../../../core/constants/app_constants.dart";
 import "../../domain/entities/notification_entity.dart";
 import "../../domain/repositories/notifications_repository.dart";
@@ -29,7 +27,6 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
         networkConnectivityInfo ?? NetworkConnectivityInfo();
   }
 
-  @override
   Future<Result<List<NotificationEntity>>> fetchNotifications() async {
     try {
       NotificationsResponseModel response =
@@ -66,10 +63,11 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
     if (!isNetworkConnected) {
       notificationDays = kNotificationThresholdPeriodOffline;
       DateTime nDaysBeforeDate = _getNDaysBefore(notificationDays);
-      var notificationDBList = notificationsDbDataSource.fetchReceivedNotifications(nDaysBeforeDate);
+      var notificationDBList =
+          notificationsDbDataSource.fetchReceivedNotifications(nDaysBeforeDate);
       return Result.success(_userNotificationList(notificationDBList));
     } else {
-     return await fetchNotifications();
+      return fetchNotifications();
     }
   }
 
@@ -90,7 +88,7 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
   }
 
   @override
-  Future<int?> getUnReadNotificationCount() async{
+  Future<int?> getUnReadNotificationCount() async {
     bool isNetworkConnected = await networkConnectivityInfo.isConnected();
     int notificationDays = kNotificationThresholdPeriod;
     if (!isNetworkConnected) {

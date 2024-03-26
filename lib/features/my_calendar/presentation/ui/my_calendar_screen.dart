@@ -15,7 +15,6 @@ import "../../../../core/constants/app_constants.dart";
 import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/extensions/context_extensions.dart";
-import "../../../../core/utils/common_utils.dart";
 import "../../../../core/utils/timer_service.dart";
 import "../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
@@ -24,8 +23,8 @@ import "../../../widgets/offline_widget.dart";
 import "../../my_calendar_widget_keys.dart";
 import "../bloc/my_calendar_bloc.dart";
 import "components/calendar_accounts_list_widget.dart";
-import '../../../../core/components/calendar/calendar_widget.dart';
-import '../../../../core/components/calendar/toggle_button_calendar_widget.dart';
+import "../../../../core/components/calendar/calendar_widget.dart";
+import "../../../../core/components/calendar/toggle_button_calendar_widget.dart";
 import "components/reportees_bottom_sheet_widget.dart";
 import "my_calendar_screen_actions.dart";
 

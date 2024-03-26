@@ -48,7 +48,7 @@ void main() {
               child: PaymentHistoryWidget(
                 paymentHistoryEntity: entity.paymentHistoryEntity,
                 isOffline: false,
-                printData: (PaymentHistoryItemEntity, PaymentHistoryEntity) {},
+                printData: (paymentHistoryItemEntity, paymentHistoryEntity) {},
               ),
             ))
         ..addScenario(
@@ -58,7 +58,7 @@ void main() {
               child: PaymentHistoryWidget(
                 paymentHistoryEntity: getErrorState(),
                 isOffline: false,
-                printData: (PaymentHistoryItemEntity, PaymentHistoryEntity) {},
+                printData: (paymentHistoryItemEntity, paymentHistoryEntity) {},
               ),
             ));
       await tester.pumpWidgetBuilder(builder.build(),

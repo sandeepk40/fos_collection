@@ -6,7 +6,7 @@ import "package:uuid/uuid.dart";
 import "package:network/assets/constants.dart";
 
 import "../../features/data_sync/outbound/data/models/isolated_network_config_model.dart";
-import "../isolated_logger.dart" as Logger;
+import "../isolated_logger.dart" as logger;
 
 class IsolatedAuthorizationInterceptor extends Interceptor {
   final FirebaseAnalytics? analytics;
@@ -31,7 +31,7 @@ class IsolatedAuthorizationInterceptor extends Interceptor {
         options.headers["x-correlation-id"] = uuid.v4();
       } else {
         /// access and refresh tokens are expired
-        Logger.log(
+        logger.log(
             level: FOSLogLevel.info,
             module: "NETWORK",
             message: "Access and Refresh Token is Null");
@@ -57,15 +57,15 @@ class IsolatedAuthorizationInterceptor extends Interceptor {
       } else {
         options.headers["Accept"] = "application/json";
       }
-      Logger.log(
+      logger.log(
           level: FOSLogLevel.info,
           module: "NETWORK",
           message: "============== API CALL REQUEST ==============");
-      Logger.log(
+      logger.log(
           level: FOSLogLevel.info,
           module: "NETWORK",
           message: options.baseUrl + options.path);
-      Logger.log(
+      logger.log(
           level: FOSLogLevel.debug,
           module: "NETWORK",
           message: "Headers: ${options.headers.toString()}");
@@ -75,15 +75,15 @@ class IsolatedAuthorizationInterceptor extends Interceptor {
 
   @override
   void onResponse(Response response, ResponseInterceptorHandler handler) {
-    Logger.log(
+    logger.log(
         level: FOSLogLevel.info,
         module: "NETWORK",
         message: "============== API CALL RESPONSE ==============");
-    Logger.log(
+    logger.log(
         level: FOSLogLevel.info,
         module: "NETWORK",
         message: response.realUri.toString());
-    Logger.log(
+    logger.log(
         level: FOSLogLevel.info,
         module: "NETWORK",
         message: "Response Status code: ${response.statusCode}");

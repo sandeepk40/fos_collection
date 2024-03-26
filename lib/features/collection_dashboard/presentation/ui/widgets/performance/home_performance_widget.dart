@@ -2,9 +2,7 @@ import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
-import "package:dls/widgets/cards/amount_formatter_extension.dart";
 import "package:flutter/material.dart";
-
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../../core/extensions/dashboard_item_format_extension.dart";
 import "../../../../../../core/utils/fos_number_formatter.dart";
@@ -15,8 +13,13 @@ import "home_performance_item.dart";
 
 class HomePerformanceWidget extends StatelessWidget {
   final List<PerformanceMetricEntity> performanceMetricList;
+  final bool isSuperVisor;
 
-  const HomePerformanceWidget({super.key, required this.performanceMetricList});
+  const HomePerformanceWidget({
+    super.key,
+    required this.performanceMetricList,
+    bool? isSuperVisor,
+  }) : isSuperVisor = isSuperVisor ?? false;
 
   @override
   Widget build(BuildContext context) {
@@ -37,6 +40,7 @@ class HomePerformanceWidget extends StatelessWidget {
             children: [
               HeaderTitleWidget(
                 iconData: FOSIcons.performance_icon,
+                trailingIconData: isSuperVisor ? FOSIcons.arrow_icon : null,
                 title: context.collectionCommonLocalization.performance,
               ),
               Padding(
@@ -55,8 +59,7 @@ class HomePerformanceWidget extends StatelessWidget {
                   itemBuilder: (BuildContext context, int index) {
                     final listItem = performanceMetricList[index];
                     return HomePerformanceItem(
-                      title:
-                          _formatValue(listItem),
+                      title: _formatValue(listItem),
                       subTitle: listItem.title ?? "",
                     );
                   },

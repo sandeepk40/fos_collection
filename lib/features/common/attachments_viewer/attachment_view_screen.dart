@@ -4,7 +4,7 @@ import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:fos_collection/core/collection_enums.dart";
+import "../../../core/collection_enums.dart";
 import "../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../core/utils/secure_screen_helper.dart";
 import "bloc/attachments_bloc.dart";

@@ -122,7 +122,6 @@ class DispositionHistoryDetails extends StatelessWidget {
         return context.dispositionAndDepositionLocalization.ptpAmount;
       case kPtpDate:
         return context.dispositionAndDepositionLocalization.ptpDate;
-        ;
       case kTime:
         return context.dispositionAndDepositionLocalization.ptpTime;
       case kChooseAddress:

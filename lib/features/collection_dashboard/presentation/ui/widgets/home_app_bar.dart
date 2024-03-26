@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import "package:flutter/material.dart";
+import "package:flutter/services.dart";
 
 class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
   const HomeAppBar({
@@ -28,15 +28,14 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
     return AppBar(
       title: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.start,
         children: [
           Text(
             title,
             style: titleStyle,
           ),
-          if ((subTitle ?? '').isNotEmpty) ...[
+          if ((subTitle ?? "").isNotEmpty) ...[
             Text(
-              subTitle ?? '',
+              subTitle ?? "",
               style: subTitleStyle,
             ),
           ]

@@ -1,40 +1,12 @@
-import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/accounts/account_details/domain/entities/contact_address_entity.dart";
-import "package:golden_toolkit/golden_toolkit.dart";
+// import "package:flutter_test/flutter_test.dart";
+// import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {
-  var builder;
-
-  setUp(
-    () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},
-  );
-
-  List<ContactAddressEntity> getAddressList() {
-    List<ContactAddressEntity> listRecordPtpAdressEntity = [];
-    ContactAddressEntity recordPtpMomAddressEntity;
-    recordPtpMomAddressEntity = ContactAddressEntity();
-    recordPtpMomAddressEntity.type = "Permanent address";
-    recordPtpMomAddressEntity.addressLine1 = "345-B, 2/7, Shanti Mahal Bldg.";
-    recordPtpMomAddressEntity.addressLine2 =
-        "S.K Marg,Palghar, Maharashtra 401404";
-    listRecordPtpAdressEntity.add(recordPtpMomAddressEntity);
-
-    recordPtpMomAddressEntity = ContactAddressEntity();
-    recordPtpMomAddressEntity.type = "Current address";
-    recordPtpMomAddressEntity.addressLine1 = "345-B, 2/7, Shanti Mahal Bldg.";
-    recordPtpMomAddressEntity.addressLine2 =
-        "S.K Marg,Palghar, Maharashtra 401404";
-    listRecordPtpAdressEntity.add(recordPtpMomAddressEntity);
-
-    recordPtpMomAddressEntity = ContactAddressEntity();
-    recordPtpMomAddressEntity.type = "Office address";
-    recordPtpMomAddressEntity.addressLine1 = "345-B, 2/7, Shanti Mahal Bldg.";
-    recordPtpMomAddressEntity.addressLine2 =
-        "S.K Marg,Palghar, Maharashtra 401404";
-    listRecordPtpAdressEntity.add(recordPtpMomAddressEntity);
-
-    return listRecordPtpAdressEntity;
-  }
+  // var builder;
+  //
+  // setUp(
+  //   () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},
+  // );
 
   //TODO: We need to fix
   /*

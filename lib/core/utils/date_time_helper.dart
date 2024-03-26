@@ -44,7 +44,7 @@ class DateTimeHelper {
 
   static String getMonthFromDate(String inputDate) {
     final inputFormat = DateFormat(DateFormater.yyyyMMdd);
-    final outputFormat = DateFormat(DateFormater.MMM);
+    final outputFormat = DateFormat(DateFormater.mmm);
     final parsedDate = inputFormat.parse(inputDate);
     final formattedDate = outputFormat.format(parsedDate);
     return formattedDate;
@@ -130,7 +130,7 @@ class DateTimeHelper {
   }
 
   static String getDayName(DateTime dateTime) {
-    String dayName = DateFormat('EE').format(dateTime);
+    String dayName = DateFormat("EE").format(dateTime);
     return dayName.toUpperCase();
   }
 
@@ -151,7 +151,7 @@ class DateTimeHelper {
 
     while (currentTime.hour < endTime ||
         (currentTime.hour == endTime && currentTime.minute == 0)) {
-      String period = currentTime.period == DayPeriod.am ? 'AM' : 'PM';
+      String period = currentTime.period == DayPeriod.am ? "AM" : "PM";
       String formattedTime =
           '${currentTime.hourOfPeriod}:${currentTime.minute.toString().padLeft(2, '0')} $period';
       timeSlots.add(formattedTime);

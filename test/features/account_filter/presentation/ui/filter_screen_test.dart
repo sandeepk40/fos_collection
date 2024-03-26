@@ -9,7 +9,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 
-import '../../../common/testable_widget_wrapper.dart';
+import "../../../common/testable_widget_wrapper.dart";
 
 class AllocatedAccountsFilterBlocMock
     extends bloc_test.MockBloc<AllocatedAccountsFilterEvent, FilterDataState>
@@ -31,11 +31,7 @@ void main() {
     );
   }
 
-  late MockBuildContext mockBuildContext;
-
-  setUp(() {
-    mockBuildContext = MockBuildContext();
-  });
+  setUp(() {});
 
   List<SubCategoryEntity> items = [
     SubCategoryEntity(name: "High"),
@@ -59,10 +55,8 @@ void main() {
     final bloc = AllocatedAccountsFilterBlocMock();
     try {
       // arrange
-      mocktail.when(() => bloc.state).thenReturn(FilterDataState(
-          filterList: [],
-          status: FilterDataStatus.loaded,
-          currentSelectedFilterIndex: 0));
+      mocktail.when(() => bloc.state).thenReturn(
+          FilterDataState(filterList: [], status: FilterDataStatus.loaded));
       //act
       await tester.pumpWidget(makeTestableWidget(
         child: page,
@@ -84,9 +78,7 @@ void main() {
     try {
       // arrange
       mocktail.when(() => bloc.state).thenReturn(FilterDataState(
-          filterList: filterData,
-          currentSelectedFilterIndex: 0,
-          status: FilterDataStatus.loaded));
+          filterList: filterData, status: FilterDataStatus.loaded));
       //act
       await tester.pumpWidget(makeTestableWidget(
         child: page,

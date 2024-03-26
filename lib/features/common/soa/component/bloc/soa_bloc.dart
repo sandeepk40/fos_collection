@@ -26,7 +26,7 @@ class SOABloc extends Bloc<SOAEvent, SOADataState> {
           soaDataApi: SOADataApi(CollectionNetworkClient().dio),
         );
     on<GetSOADetailsEvent>(_getSOADetails);
-    on<NoContractExitEvent>(_NoContractExit);
+    on<NoContractExitEvent>(_noContractExit);
   }
 
   FutureOr<void> _getSOADetails(
@@ -43,7 +43,7 @@ class SOABloc extends Bloc<SOAEvent, SOADataState> {
     }
   }
 
-  FutureOr<void> _NoContractExit(
+  FutureOr<void> _noContractExit(
       NoContractExitEvent event, Emitter<SOADataState> emit) async {
     emit(state.copyWith(status: SOAStatus.failure));
   }
@@ -78,7 +78,7 @@ class SOABloc extends Bloc<SOAEvent, SOADataState> {
       await filePath.writeAsBytes(decodeData.buffer.asUint8List());
       return filePath;
     } catch (e) {
-      throw Exception('Error parsing asset file!');
+      throw Exception("Error parsing asset file!");
     }
   }
 }

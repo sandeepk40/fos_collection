@@ -3,7 +3,6 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/cards/amount_formatter_extension.dart";
 import "package:flutter/material.dart";
-import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../../core/extensions/dashboard_item_format_extension.dart";
 import "../../../../../../core/utils/fos_number_formatter.dart";
 import "../../../../../common/master_config.dart";

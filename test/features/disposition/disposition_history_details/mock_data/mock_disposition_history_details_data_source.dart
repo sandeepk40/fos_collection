@@ -2,7 +2,6 @@ import "dart:convert";
 
 import "package:dio/dio.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
-import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/disposition/history_details/data/datasource/remote/disposition_history_details_api.dart";
 import "package:fos_collection/features/disposition/history_details/data/model/disposition_history_details_res_model.dart";
 import "package:fos_collection/features/disposition/history_details/domain/entities/disposition_history_details_entity.dart";
@@ -10,8 +9,6 @@ import "package:fos_collection/features/disposition/history_details/domain/repos
 import "package:fos_collection/features/disposition/history_details/presentation/bloc/disposition_history_details_bloc.dart";
 import "package:fos_collection/features/disposition/history_details/presentation/ui/disposition_history_details_actions.dart";
 import "package:mocktail/mocktail.dart";
-import "package:network/endpoints/common/error_response.dart";
-import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
 import "../../../common/testable_widget_wrapper.dart";

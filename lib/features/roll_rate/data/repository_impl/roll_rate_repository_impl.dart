@@ -61,8 +61,9 @@ class RollRateRepositoryImpl extends RollRateRepository {
     groupedByAgeingMap.forEach((key, entry) {
       var totalContracts =
           entry.map((e) => e.noOfContracts).reduce((a, b) => a + b);
-      entry.forEach(
-          (e) => e.percentage = (e.noOfContracts / totalContracts) * 100);
+      for (var e in entry) {
+        e.percentage = (e.noOfContracts / totalContracts) * 100;
+      }
     });
     if (groupedByAgeingMap.keys.length > 1) {
       final groupedByParameter = groupBy(listData, (e) => e.parameter);
@@ -98,7 +99,7 @@ class RollRateRepositoryImpl extends RollRateRepository {
             parameter: e.parameter ?? "",
             noOfContracts: e.noOfContracts?.toInt() ?? 0,
             ageing: e.ageing ?? "",
-            percentage: double.parse(e.percentage ?? "0") ?? 0.0))
+            percentage: double.parse(e.percentage ?? "0")))
         .toList();
     return listData;
   }

@@ -25,7 +25,6 @@ import "bank_branch_deposition_actions.dart";
 import "components/add_bank_branch_ack_pis_widget.dart";
 import "components/bank_branch_deposition_key_value_widget.dart";
 import "components/place_of_deposit_widget.dart";
-import "components/searchable_drop_down_widget.dart";
 
 class BankBranchDepositionScreen extends StatelessWidget {
   BankBranchDepositionScreen({

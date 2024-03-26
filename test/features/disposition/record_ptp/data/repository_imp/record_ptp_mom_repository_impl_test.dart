@@ -3,7 +3,6 @@ import "package:database/collection/data_sync/tables/collect_payment_db.dart";
 import "package:database/collection/data_sync/tables/record_ptp_db.dart";
 import "package:dio/dio.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/utils/file_handler/file_handler.dart";
 import "package:fos_collection/features/data_sync/outbound/domain/repository/Isolate_outbound_sync_manager.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
@@ -56,9 +55,6 @@ void main() {
   late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
   late MockCloudUploadRepository mockCloudUploadRepository;
   late MockDio mockDio;
-  String hpaNumber = "123";
-  String success = "success";
-  String failure = "failure";
   RecordPtpEntity recordPtpEntity = RecordPtpEntity();
 
   setUp(() {
@@ -79,7 +75,6 @@ void main() {
     );
   });
 
-  //TODO: Need to Fix
   group("Record PTP MOM", () {
     test("Network Status when connected", () async {
       when(() => mockNetworkConnectivityInfo.isConnected())

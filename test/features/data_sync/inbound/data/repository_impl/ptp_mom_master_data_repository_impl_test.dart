@@ -47,9 +47,9 @@ void main() {
   test("fetchPTPMOMMasterDataFromAPI, success case", () async {
     List<SubDispositionDataOfflineModelResp>? subDispositionData = [
       SubDispositionDataOfflineModelResp(
-        name: 'Customer not answering call',
+        name: "Customer not answering call",
         actionCode: "CNC_NT_ANS_CALL",
-        contactMode: 'Call',
+        contactMode: "Call",
         autoFollowupDays: 0,
         autoFollowupMonthEnd: false,
         autoFollowupUnpaid: false,
@@ -59,19 +59,19 @@ void main() {
 
     List<DispositionDataOfflineModelResp>? dispositionData = [
       DispositionDataOfflineModelResp(
-          name: 'Customer Non Contactable',
+          name: "Customer Non Contactable",
           actionCode: "",
           subDispositionData: subDispositionData)
     ];
 
     List<SubDispositionDataOfflineModelEntity> subDispositionDataEntity = [
-      SubDispositionDataOfflineModelEntity('Customer not answering call',
-          'CNC_NT_ANS_CALL', 'Call', 0, false, false, false)
+      SubDispositionDataOfflineModelEntity("Customer not answering call",
+          "CNC_NT_ANS_CALL", "Call", 0, false, false, false)
     ];
 
     List<DispositionDataOfflineModelEntity> dispositionDataEntity = [
       DispositionDataOfflineModelEntity(
-          'Customer Non Contactable', '', subDispositionDataEntity)
+          "Customer Non Contactable", "", subDispositionDataEntity)
     ];
 
     var responseEntity = PTPMOMMasterDataOfflineEntity(dispositionDataEntity);
@@ -96,25 +96,25 @@ void main() {
 
   test("fetchPTPMOMMasterDataFromLocalDB, success case", () async {
     List<SubDispositionDataOfflineModelEntity> subDispositionDataEntity = [
-      SubDispositionDataOfflineModelEntity('Customer not answering call',
-          'CNC_NT_ANS_CALL', 'Call', 0, false, false, false)
+      SubDispositionDataOfflineModelEntity("Customer not answering call",
+          "CNC_NT_ANS_CALL", "Call", 0, false, false, false)
     ];
 
     List<DispositionDataOfflineModelEntity> dispositionDataEntity = [
-      DispositionDataOfflineModelEntity('Customer Non Contactable',
-          'CNC_NT_ANS_CALL', subDispositionDataEntity)
+      DispositionDataOfflineModelEntity("Customer Non Contactable",
+          "CNC_NT_ANS_CALL", subDispositionDataEntity)
     ];
 
     var responseEntity = PTPMOMMasterDataOfflineEntity(dispositionDataEntity);
 
     List<PTPMOMSubDispositionDataDB> subDispositionDB = [
-      PTPMOMSubDispositionDataDB('1', 'Customer not answering call',
-          'CNC_NT_ANS_CALL', 'Call', 0, false, false, false)
+      PTPMOMSubDispositionDataDB("1", "Customer not answering call",
+          "CNC_NT_ANS_CALL", "Call", 0, false, false, false)
     ];
 
     List<PTPMOMDispositionDataDB> dispositionDB = [
       PTPMOMDispositionDataDB(
-          '1', 'Customer Non Contactable', 'CNC_NT_ANS_CALL',
+          "1", "Customer Non Contactable", "CNC_NT_ANS_CALL",
           subDispositionData: subDispositionDB)
     ];
 
@@ -132,8 +132,8 @@ void main() {
   void getPTPMOMResponseData() {
     List<SubDispositionDataOfflineModelResp>? subDispositionData = [
       SubDispositionDataOfflineModelResp(
-        name: 'Customer not answering call',
-        contactMode: 'Call',
+        name: "Customer not answering call",
+        contactMode: "Call",
         actionCode: "CNC_NT_ANS_CALL",
         autoFollowupDays: 0,
         autoFollowupMonthEnd: false,
@@ -144,7 +144,7 @@ void main() {
 
     List<DispositionDataOfflineModelResp>? dispositionData = [
       DispositionDataOfflineModelResp(
-          name: 'Customer Non Contactable',
+          name: "Customer Non Contactable",
           subDispositionData: subDispositionData,
           actionCode: "CNC_NT_ANS_CALL")
     ];
@@ -299,19 +299,19 @@ void main() {
         personContactedDataEntity: personContactedDataEntity);
 
     List<ConfigurationsResponseListDataDB> configRespDB = [
-      ConfigurationsResponseListDataDB('1', 'VehicleWith', configValues: [
+      ConfigurationsResponseListDataDB("1", "VehicleWith", configValues: [
         "Customer",
       ]),
-      ConfigurationsResponseListDataDB('2', 'ProofOfVisit', configValues: [
+      ConfigurationsResponseListDataDB("2", "ProofOfVisit", configValues: [
         "Factory photo",
       ]),
-      ConfigurationsResponseListDataDB('2', 'PersonContacted', configValues: [
+      ConfigurationsResponseListDataDB("2", "PersonContacted", configValues: [
         "Customer Relative / Friend/ Other",
       ])
     ];
 
     List<PTPMOMConfigCollectionsDataDB> configListCollectionDB = [
-      PTPMOMConfigCollectionsDataDB('1', configListData: configRespDB)
+      PTPMOMConfigCollectionsDataDB("1", configListData: configRespDB)
     ];
 
     when(() => mockDBSource.getConfigCollectionsData())
@@ -471,8 +471,6 @@ void main() {
 
   test("getReceiptNumbers from first launch app, throw exception", () async {
     // Arrange
-    ReceiptNumberResponseModel response =
-        ReceiptNumberResponseModel.fromJson(respMapFailure);
 
     when(() => mockDBSource.getAllAutoFinUnassignedReceiptNo())
         .thenAnswer((_) => []);

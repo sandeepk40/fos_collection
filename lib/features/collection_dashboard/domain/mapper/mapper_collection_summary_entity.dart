@@ -13,15 +13,19 @@ class MapperCollectionSummaryEntity {
           collectionSummaryMetrics: [
             CollectionSummaryMetricsEntity(
               type: CollectionSummaryMetricsType.totalCollection,
-              value: item.totalCollectionFtd?.toDouble() ?? 0,
+              value: item.totalCollectionFtd?.toDouble() ?? -1,
             ),
             CollectionSummaryMetricsEntity(
               type: CollectionSummaryMetricsType.cashDdChkCollection,
-              value: item.cashDDChkCollectionFtd?.toDouble() ?? 0,
+              value: item.cashDDChkCollectionFtd?.toDouble() ?? -1,
             ),
             CollectionSummaryMetricsEntity(
               type: CollectionSummaryMetricsType.digitalCollection,
-              value: item.digitalCollectionFtd?.toDouble() ?? 0,
+              value: item.digitalCollectionFtd?.toDouble() ?? -1,
+            ),
+            CollectionSummaryMetricsEntity(
+              type: CollectionSummaryMetricsType.cashInHand,
+              value: item.cashInHandFtd?.toDouble() ?? -1,
             )
           ],
           activityDetails: [
@@ -29,40 +33,54 @@ class MapperCollectionSummaryEntity {
                 type: CollectionSummaryActivityType.customersContacted,
                 value: item.activityDetails?.customerContactedFtd
                         ?.toStringAsFixed(0) ??
-                    "0"),
+                    ""),
             CollectionSummaryActivityEntity(
                 type: CollectionSummaryActivityType.customersVisited,
                 value: item.activityDetails?.customerVisitedFtd
                         ?.toStringAsFixed(0) ??
-                    "0"),
+                    ""),
             CollectionSummaryActivityEntity(
                 type: CollectionSummaryActivityType.receiptsIssued,
                 value: item.activityDetails?.receiptsIssuedFtd
                         ?.toStringAsFixed(0) ??
-                    "0"),
+                    ""),
             CollectionSummaryActivityEntity(
                 type: CollectionSummaryActivityType.ptpCount,
                 value: item.activityDetails?.ptpCountFtd?.toStringAsFixed(0) ??
-                    "0"),
+                    ""),
             CollectionSummaryActivityEntity(
                 type: CollectionSummaryActivityType.ptpDuevsBroken,
                 value:
-                    item.activityDetails?.ptpDuevsBrokenFtd?.toString() ?? "0")
+                    item.activityDetails?.ptpDuevsBrokenFtd?.toString() ?? ""),
+            CollectionSummaryActivityEntity(
+                type: CollectionSummaryActivityType.threePlusBrokenPtp,
+                value:
+                    item.activityDetails?.threePlusBrokenPtpFtd?.toString() ??
+                        ""),
+            CollectionSummaryActivityEntity(
+                type: CollectionSummaryActivityType.employeesLoggedIn,
+                value: item.activityDetails?.employeesLoggedInFtd?.toString() ??
+                    "")
           ]),
+
       CollectionSummaryEntity(
           type: CollectionSummaryType.mtd,
           collectionSummaryMetrics: [
             CollectionSummaryMetricsEntity(
               type: CollectionSummaryMetricsType.totalCollection,
-              value: item.totalCollectionMtd?.toDouble() ?? 0,
+              value: item.totalCollectionMtd?.toDouble() ?? -1,
             ),
             CollectionSummaryMetricsEntity(
               type: CollectionSummaryMetricsType.cashDdChkCollection,
-              value: item.cashDDChkCollectionMtd?.toDouble() ?? 0,
+              value: item.cashDDChkCollectionMtd?.toDouble() ?? -1,
             ),
             CollectionSummaryMetricsEntity(
               type: CollectionSummaryMetricsType.digitalCollection,
-              value: item.digitalCollectionMtd?.toDouble() ?? 0,
+              value: item.digitalCollectionMtd?.toDouble() ?? -1,
+            ),
+            CollectionSummaryMetricsEntity(
+              type: CollectionSummaryMetricsType.cashInHand,
+              value: item.cashInHandMtd?.toDouble() ?? -1,
             )
           ],
           activityDetails: [
@@ -70,25 +88,35 @@ class MapperCollectionSummaryEntity {
                 type: CollectionSummaryActivityType.customersContacted,
                 value: item.activityDetails?.customerContactedMtd
                         ?.toStringAsFixed(0) ??
-                    "0"),
+                    ""),
             CollectionSummaryActivityEntity(
                 type: CollectionSummaryActivityType.customersVisited,
                 value: item.activityDetails?.customerVisitedMtd
                         ?.toStringAsFixed(0) ??
-                    "0"),
+                    ""),
             CollectionSummaryActivityEntity(
                 type: CollectionSummaryActivityType.receiptsIssued,
                 value: item.activityDetails?.receiptsIssuedMtd
                         ?.toStringAsFixed(0) ??
-                    "0"),
+                    ""),
             CollectionSummaryActivityEntity(
                 type: CollectionSummaryActivityType.ptpCount,
                 value: item.activityDetails?.ptpCountMtd?.toStringAsFixed(0) ??
-                    "0"),
+                    ""),
             CollectionSummaryActivityEntity(
                 type: CollectionSummaryActivityType.ptpDuevsBroken,
                 value:
-                    item.activityDetails?.ptpDuevsBrokenMtd?.toString() ?? "0")
+                    item.activityDetails?.ptpDuevsBrokenMtd?.toString() ?? ""),
+            CollectionSummaryActivityEntity(
+                type: CollectionSummaryActivityType.threePlusBrokenPtp,
+                value:
+                    item.activityDetails?.threePlusBrokenPtpMtd?.toString() ??
+                        ""),
+            CollectionSummaryActivityEntity(
+                type: CollectionSummaryActivityType.employeesLoggedIn,
+                value:
+                    item.activityDetails?.employeesLoggedInMtd?.toString() ??
+                        "")
           ]),
     ];
   }
@@ -110,59 +138,16 @@ class MapperCollectionSummaryEntity {
   List<CollectionSummaryMetricsEntity> filterBasedMetricsOnUserType(
       {required List<CollectionSummaryMetricsEntity> items,
       required UserType userType}) {
-    return items.where((value) {
-      switch (userType) {
-        case UserType.bau:
-        case UserType.bfe:
-        case UserType.blm:
-        case UserType.bre:
-        case UserType.bso:
-        case UserType.bcv:
-        case UserType.csb:
-        case UserType.chb:
-        case UserType.cnp:
-        case UserType.cbd:
-        case UserType.bdm:
-        case UserType.bpl:
-        case UserType.b2w:
-          return (value.type == CollectionSummaryMetricsType.totalCollection ||
-                  value.type ==
-                      CollectionSummaryMetricsType.cashDdChkCollection ||
-                  value.type == CollectionSummaryMetricsType.digitalCollection)
-              ? true
-              : false;
-      }
+    return items.where((metrics) {
+      return metrics.value >= 0;
     }).toList();
   }
 
   List<CollectionSummaryActivityEntity> filterBasedActivityOnUserType(
       {required List<CollectionSummaryActivityEntity> items,
       required UserType userType}) {
-    return items.where((value) {
-      switch (userType) {
-        case UserType.bau:
-        case UserType.bfe:
-        case UserType.blm:
-        case UserType.bre:
-        case UserType.bso:
-        case UserType.bcv:
-        case UserType.csb:
-        case UserType.chb:
-        case UserType.cnp:
-        case UserType.cbd:
-        case UserType.bdm:
-        case UserType.bpl:
-        case UserType.b2w:
-          return (value.type ==
-                      CollectionSummaryActivityType.customersContacted ||
-                  value.type ==
-                      CollectionSummaryActivityType.customersVisited ||
-                  value.type == CollectionSummaryActivityType.receiptsIssued ||
-                  value.type == CollectionSummaryActivityType.ptpCount ||
-                  value.type == CollectionSummaryActivityType.ptpDuevsBroken)
-              ? true
-              : false;
-      }
+    return items.where((activityDetail) {
+      return activityDetail.value.isNotEmpty;
     }).toList();
   }
 }

@@ -82,6 +82,9 @@ class UploadNachBottomSheetView extends StatelessWidget {
 
                     },
 
+                    onImageDownload: (){
+
+                    },
                     onImageDeleted: (imageList) {
 
                       context

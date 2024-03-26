@@ -325,14 +325,6 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                     return MyCalendarScreen();
                                   }));
                                   break;
-                                /*case 3:
-                                  collectionGlobalNavigatorKey.currentState
-                                      ?.push(
-                                      MaterialPageRoute(builder: (context) {
-                                        return PerformanceDetailsScreen();
-                                      }));
-                                  break;*/
-
                                 case QuickUtilMenu.feTracking:
                                 default:
                                   break;
@@ -451,4 +443,11 @@ class _HomeScreenViewState extends State<HomeScreenView> {
         ?.read<CollectionDashboardBloc>()
         .add(TabChangeEvent(tabIndex: 3));
   }
+
+  void  _openPerformanceDetailScreen()  {
+    Navigator.push(context, MaterialPageRoute(builder: (context) {
+      return PerformanceDetailsScreen();
+    }));
+  }
+
 }

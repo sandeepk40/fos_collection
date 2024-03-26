@@ -29,7 +29,7 @@ class PerformanceDetailsScreenBloc
       UserInfoRepository? userInfoRepository,
       ConfigMasterDataRepository? configMasterDataRepository})
       : super(
-            PerformanceDetailsState(status: PerformanceDetailsStatus.initial)) {
+            PerformanceDetailsState(status: PerformanceDetailsStatus.initial, data: {})) {
     this.performanceDetailsRepository = performanceDetailsRepository ??
         PerformanceDetailsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo());
@@ -57,12 +57,12 @@ class PerformanceDetailsScreenBloc
             PerformanceDetailsRequestModel(
                 reportees: userInfoEntity?.reporteesList),
             userInfoEntity?.empCode ?? "",
-            userInfoEntity?.userType,
-            userInfoEntity?.userRole
+            userInfoEntity?.userType ?? UserType.blm,
+            userInfoEntity?.userRole ?? UserRole.none
         );
     if (result is Success<PerformanceTableEntity?>) {
       emit(state.copyWith(
-          data: result.data?.performanceMetrics,
+          data: result.data?.performanceMatrix,
           headerRows: result.data?.headerRows,
           status: PerformanceDetailsStatus.success));
     } else if (result is Fail) {

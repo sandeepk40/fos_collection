@@ -1,17 +1,16 @@
 import "package:dls/widgets/sticky_table/header_row.dart";
-
-import "../../../collection_dashboard/domain/entities/performance/performance_metric_entity.dart";
-import "performance_entity.dart";
+import "package:dls/widgets/sticky_table/sticky_column.dart";
+import "package:dls/widgets/sticky_table/sticky_row.dart";
 
 class PerformanceTableEntity {
-  late List<PerformanceMetricEntity> performanceMetrics;
   late List<HeaderRow> headerRows;
+  late Map<StickyColumn,List<StickyRow>> performanceMatrix;
 
   PerformanceTableEntity({
-    required List<PerformanceMetricEntity>? performanceMetrics,
+    required Map<StickyColumn,List<StickyRow>>? performanceMatrix,
     required List<HeaderRow> headerRows
   }) {
-    this.performanceMetrics = performanceMetrics ?? [];
+    this.performanceMatrix = performanceMatrix ?? {};
     this.headerRows = headerRows ?? [];
   }
 }

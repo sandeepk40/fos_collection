@@ -115,7 +115,7 @@ class _QuickUtilitiesDetailsState extends State<QuickUtilitiesDetails> {
     }
   }
 
- /* void _getQuickUtilitiesList(BuildContext context) {
+  /*void _getQuickUtilitiesList(BuildContext context) {
     if (list.isEmpty) {
       list = [
         QuickUtilitiesModel(

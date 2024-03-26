@@ -50,7 +50,7 @@ class PerformanceDetailsScreenView extends StatelessWidget {
         return Scaffold(
           appBar: AppBarFullScreenWidget(
             titleWidget: Text(
-              context.collectionCommonLocalization.rollRateTitle,
+              "Performance",
               style: Theme.of(context).textTheme.titleMedium,
             ),
             centerTitle: false,
@@ -89,7 +89,7 @@ class PerformanceDetailsScreenView extends StatelessWidget {
           body: state.status == PerformanceDetailsStatus.loading
               ? Center(child: CustomLoadingIndicator())
               : Center(
-                  child: Flexible(
+                 // child: Flexible(
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(16, 24, 0, 0),
                       child: StickyTableWidget(
@@ -210,27 +210,10 @@ class PerformanceDetailsScreenView extends StatelessWidget {
                             ),
                           );
                         },
-                        bodyData: Map.fromEntries([
-                          MapEntry(StickyColumn(title: "User 1"), [
-                            StickyRow(order: 0, value: 0.00),
-                            StickyRow(order: 2, value: 2.00),
-                            StickyRow(order: 4, value: true),
-                            StickyRow(order: 5, value: 50.00),
-                          ]),
-                          MapEntry(StickyColumn(title: "User 2"), [
-                            StickyRow(order: 0, value: 0.00),
-                            StickyRow(order: 2, value: 2.00),
-                            StickyRow(order: 5, value: 50.00),
-                          ]),
-                          MapEntry(StickyColumn(title: "User 3"), [
-                            StickyRow(order: 0, value: 0.00),
-                            StickyRow(order: 4, value: false),
-                            StickyRow(order: 5, value: 50.00),
-                          ])
-                        ]),
+                        bodyData: state.data
                       ),
                     ),
-                  ),
+                  //),
                 ),
         );
       },

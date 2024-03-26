@@ -10,6 +10,8 @@ import "../entities/performance_table_entity.dart";
 abstract class PerformanceDetailsRepository {
   Future<Result<PerformanceTableEntity?>> getReporteesPerformanceDetails(
         PerformanceDetailsRequestModel performanceDetailsRequestModel,
-        String userId, UserType? userType, UserRole? userRole,
+        String userId,
+        UserType userType,
+        UserRole userRole
       );
 }

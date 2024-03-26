@@ -40,10 +40,10 @@ class PerformanceDetailsRepositoryImpl extends PerformanceDetailsRepository {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
-      PerformanceDetailsResponseModel responseModel =
-          await _performanceDetailsApi.getReporteesPerformanceDetails();
+     /* PerformanceDetailsResponseModel responseModel =
+          await _performanceDetailsApi.getReporteesPerformanceDetails();*/
 
-      switch (checkResponseStatus(responseModel.status.toLowerCase())) {
+      /*switch (checkResponseStatus(responseModel.status.toLowerCase())) {
         case APIStatus.success:
           List<PerformanceMetrics> list = responseModel.data ?? [];
           List<DashboardDataEntity> performanceEntity =
@@ -62,8 +62,8 @@ class PerformanceDetailsRepositoryImpl extends PerformanceDetailsRepository {
               headerRows: headerRows));
         case APIStatus.failure:
           return Result.failure(responseModel.errorResponse);
-      }
-      /*List<DashboardDataEntity> dashboardDataEntity = MasterConfig.dataConfig.dashboardDataEntities;
+      }*/
+      List<DashboardDataEntity> dashboardDataEntity = MasterConfig.dataConfig.dashboardDataEntities;
       List<HeaderRow> headerRows = createHeaderRowsFromDashboardDataEntity(dashboardDataEntity);
       return Result.success(
           PerformanceTableEntity(
@@ -71,7 +71,6 @@ class PerformanceDetailsRepositoryImpl extends PerformanceDetailsRepository {
               headerRows: headerRows
           )
       );
-    */
     } catch (e) {
       return Result.apiFailure(e);
     }

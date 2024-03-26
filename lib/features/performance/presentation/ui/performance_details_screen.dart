@@ -50,7 +50,7 @@ class PerformanceDetailsScreenView extends StatelessWidget {
         return Scaffold(
           appBar: AppBarFullScreenWidget(
             titleWidget: Text(
-              "Performance",
+              context.collectionCommonLocalization.performance,
               style: Theme.of(context).textTheme.titleMedium,
             ),
             centerTitle: false,

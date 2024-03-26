@@ -74,34 +74,33 @@ class ChipFilterWidget extends StatelessWidget {
 
   void _tapOnFilterOrSortChip(bool isFilterChipTapped, BuildContext context,
       List<CategoryEntity> filterList) {
-    Future<List<CategoryEntity>?> future =
-        showModalBottomSheet<List<CategoryEntity>>(
-            context: context,
-            isScrollControlled: true,
-            shape: const RoundedRectangleBorder(
-              borderRadius: BorderRadius.vertical(
-                top: Radius.circular(Constants.kSize12),
-              ),
-            ),
-            backgroundColor: Colors.white,
-            clipBehavior: Clip.antiAliasWithSaveLayer,
-            builder: (BuildContext context) {
-              return SizedBox(
-                  height: MediaQuery.of(context).size.height * 0.75,
-                  child: BlocProvider(
-                      create: (BuildContext context) {
-                        AllocatedAccountsFilterBloc filterBloc =
-                            AllocatedAccountsFilterBloc();
-                        // filterBloc.selectedFilterList = widget.selectedFilterList;
-                        filterBloc
-                          ..add(UpdateFilterDateEvent(
-                              filterList: filterListWithSelectedItems,
-                              isSortOptionSelected: !isFilterChipTapped));
-                        return filterBloc;
-                      },
-                      child: FilterScreen(filterListWithSelectedItems,
-                          updateSelectedFiltersClosure, onCloseFilter)));
-            });
+    showModalBottomSheet<List<CategoryEntity>>(
+        context: context,
+        isScrollControlled: true,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(Constants.kSize12),
+          ),
+        ),
+        backgroundColor: Colors.white,
+        clipBehavior: Clip.antiAliasWithSaveLayer,
+        builder: (BuildContext context) {
+          return SizedBox(
+              height: MediaQuery.of(context).size.height * 0.75,
+              child: BlocProvider(
+                  create: (BuildContext context) {
+                    AllocatedAccountsFilterBloc filterBloc =
+                        AllocatedAccountsFilterBloc();
+                    // filterBloc.selectedFilterList = widget.selectedFilterList;
+                    filterBloc
+                      ..add(UpdateFilterDateEvent(
+                          filterList: filterListWithSelectedItems,
+                          isSortOptionSelected: !isFilterChipTapped));
+                    return filterBloc;
+                  },
+                  child: FilterScreen(filterListWithSelectedItems,
+                      updateSelectedFiltersClosure, onCloseFilter)));
+        });
   }
 
   void updateSelectedFilters(int count, List<CategoryEntity> selectedFilters) {

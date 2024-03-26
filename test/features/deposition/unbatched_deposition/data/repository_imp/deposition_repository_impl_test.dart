@@ -60,7 +60,7 @@ void main() {
                         accountType: "FINNONE",
                         branch: "JNP")
                   ],
-                  DDList: [
+                  dDList: [
                     ReceiptData(
                         receiptNo: "1004260265",
                         hpaNo: "6564053",

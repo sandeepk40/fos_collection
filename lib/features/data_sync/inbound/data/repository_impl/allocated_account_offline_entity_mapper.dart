@@ -15,7 +15,7 @@ class AllocatedAccountOfflineEntityMapper {
         (models ?? []).whereType<AllocatedAccountOfflineModel>().toList();
     DateTime currentDate = DateTimeHelper.dayOfToday();
     return tempModels.map((e) {
-      CaseType? caseType = getAccountStatus(e.accountStatus ?? "");
+      CaseType? caseType = getAccountStatus(e.accountStatus);
       DateTime? dlDate = parseDateFromString(e.disposalLossDate ?? "");
       DateTime? bdDate = parseDateFromString(e.badDebtDate ?? "");
       DateTime? dueDate = parseDateFromString(e.dueDate ?? "");
@@ -26,8 +26,7 @@ class AllocatedAccountOfflineEntityMapper {
       // DateTime? lastRecieptDate = parseDateFromString(e.lastRecieptDate);
       // DateTime? ccReferredDate = parseDateFromString(e.ccReferredDate);
 
-      return AllocatedAccountDB( e.loanAccountNumber,currentDate,
-
+      return AllocatedAccountDB(e.loanAccountNumber, currentDate,
           firstName: e.firstName,
           lastName: e.lastName,
           amount: (caseType == CaseType.DL)
@@ -119,7 +118,7 @@ class AllocatedAccountOfflineEntityMapper {
               nextInstallmentAmout: e.loanDetails?.nextInstallmentAmout),
           vehicleDetails: VehicleDetailsDB(e.loanAccountNumber,
               serialNumber: e.vehicleDetails?.serialNumber ?? "",
-              vehicleColor: e.vehicleDetails?.vehicleColour??"",
+              vehicleColor: e.vehicleDetails?.vehicleColour ?? "",
               vehicleMakeAndModel:
                   e.vehicleDetails?.vehicleMakeAndModel ?? ""));
     }).toList();

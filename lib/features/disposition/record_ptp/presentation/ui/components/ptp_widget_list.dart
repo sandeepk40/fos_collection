@@ -1,8 +1,8 @@
 import "package:dls/colors/app_color.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/supervisor_visit_widget.dart";
-import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/vehicle_insurance_image_widget.dart";
+import "supervisor_visit_widget.dart";
+import "vehicle_insurance_image_widget.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../disposition_widget_keys.dart";
 import "../../../domain/entities/record_ptp_enums.dart";
@@ -20,7 +20,6 @@ import "please_mention_widget.dart";
 import "ptp_date_widget.dart";
 import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/constants/app_strings.dart";
-import "../../../../../../core/utils/common_utils.dart";
 import "../../bloc/record_ptp_bloc.dart";
 import "amount_field_widget.dart";
 import "time_dropdown_widget.dart";

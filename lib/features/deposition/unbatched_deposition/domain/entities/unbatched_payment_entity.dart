@@ -88,18 +88,20 @@ class UnBatchedPaymentEntity extends Equatable {
 }
 
 class ReceiptDataEntity extends Equatable {
-  ReceiptDataEntity(
-      {this.receiptNo,
-      this.hpaNo,
-      this.branch,
-      this.receiptDate,
-      this.customerName,
-      this.receiptAmount,
-      this.accountType,
-      this.paymentMode,
-      this.hasError,
-      this.errorReportedDate,
-      this.status});
+  ReceiptDataEntity({
+    this.receiptNo,
+    this.hpaNo,
+    this.branch,
+    this.receiptDate,
+    this.customerName,
+    this.receiptAmount,
+    this.accountType,
+    this.paymentMode,
+    this.hasError,
+    this.errorReportedDate,
+    this.status,
+    this.isSelected = false,
+  });
   final String? receiptNo;
   final String? hpaNo;
   final double? receiptAmount;
@@ -111,6 +113,8 @@ class ReceiptDataEntity extends Equatable {
   final String? errorReportedDate;
   final bool? hasError;
   final String? status;
+  bool isSelected;
+
   @override
   List<Object?> get props => [
         receiptNo,
@@ -123,7 +127,8 @@ class ReceiptDataEntity extends Equatable {
         paymentMode,
         hasError,
         errorReportedDate,
-        status
+        status,
+        isSelected
       ];
 }
 

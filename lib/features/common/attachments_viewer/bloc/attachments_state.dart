@@ -1,4 +1,4 @@
-part of 'attachments_bloc.dart';
+part of "attachments_bloc.dart";
 
 enum AttachmentsDataStateStatus {
   fileCreated,

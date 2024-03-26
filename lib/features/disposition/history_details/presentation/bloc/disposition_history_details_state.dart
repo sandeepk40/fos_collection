@@ -1,4 +1,4 @@
-part of 'disposition_history_details_bloc.dart';
+part of "disposition_history_details_bloc.dart";
 
 enum DispositionHistoryDetailsStatus {
   loading,

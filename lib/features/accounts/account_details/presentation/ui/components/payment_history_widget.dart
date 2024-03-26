@@ -119,7 +119,7 @@ class PaymentHistoryWidget extends StatelessWidget {
     coBorrowerEntity?.forEach((element) {
       count++;
       borrowerCoBorrowersMap.putIfAbsent(
-          "${NACHConstants.kCoBorrower} $count", () => element.name() ?? "");
+          "${NACHConstants.kCoBorrower} $count", () => element.name());
     });
     Navigator.push(context, MaterialPageRoute(builder: (context) {
       return SelectBankAccountScreen(

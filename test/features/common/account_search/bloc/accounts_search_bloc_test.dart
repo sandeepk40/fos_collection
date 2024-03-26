@@ -1,4 +1,3 @@
-import "dart:async";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/extensions/enum_extensions.dart";
@@ -15,6 +14,7 @@ import "package:network/repository/models/result.dart";
 
 class MockAllocatedAccountsRepository extends Mock
     implements AllocatedAccountsRepository {}
+
 late MockAllocatedAccountsRepository mockAllocatedAccountsRepository;
 late AccountsSearchBloc accountsSearchBloc;
 List<SubCategoryEntity> subList = [SubCategoryEntity(name: "CollectionStatus")];
@@ -42,7 +42,7 @@ void init() {
   );
   accountsSearchBloc.filterMasterList = [
     CategoryEntity(
-        name: AllocatedAccountsConstants.CollectionStatusText,
+        name: AllocatedAccountsConstants.kCollectionStatusText,
         type: "",
         subCategories: subList,
         viewType: 0,
@@ -98,14 +98,13 @@ void main() {
       // Assert
       verify(
           () => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()));
-
     });
 
     test("filter customer name when OnSearchTypeEvent is added", () async {
       // Arrange
       when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
           .thenAnswer(
-            (_) => Future.value(
+        (_) => Future.value(
           Success(AllocatedAccountDataEntity(
             listAllocatedAccounts,
             10,
@@ -121,12 +120,10 @@ void main() {
             listAccounts: listAllocatedAccounts,
             filterListWithSelectedItems: filterList,
             collectionStatusList: subList,
-            selectedFilterCount: 0,
             searchFilterModel: sfe,
             totalAllocatedAccounts: 10,
             isSearched: true,
             status: AccountsSearchStatus.onSearchsuccess,
-            loadMore: false,
             searchText: "RAKESH"),
       ];
       expectLater(accountsSearchBloc.stream, emitsInOrder(expectedStates));

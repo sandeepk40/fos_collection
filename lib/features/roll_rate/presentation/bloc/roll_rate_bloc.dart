@@ -39,7 +39,7 @@ class RollRateScreenBloc extends Bloc<RollRateEvent, RollRateState> {
     final Result<Map<String, List<RollRateEntity>?>> result =
         await roleRateRepository.fetchRollRateData();
     if (result is Success<Map<String, List<RollRateEntity>?>>) {
-      var filters = result.data.keys.toList() ?? [];
+      var filters = result.data.keys.toList();
       emit(state.copyWith(
           filtersChipList: filters,
           data: result.data,

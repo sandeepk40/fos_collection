@@ -1,12 +1,11 @@
 import "dart:async";
-import "package:bloc/bloc.dart";
 import "package:connectivity_plus/connectivity_plus.dart";
 import "package:database/master/tables/bank_master.dart";
 import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
-import "package:meta/meta.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
@@ -277,7 +276,7 @@ class CollectPaymentBloc
     } else {
       isValidIfsc = false;
     }
-    _checkValidationsAndEmit();
+    _checkValidationsAndEmit(emit);
   }
 
   FutureOr<void> _initialSetup(InitialCollectPaymentEvent event,
@@ -292,10 +291,9 @@ class CollectPaymentBloc
           TransactionTypeData(
               name: CommonUtils.getAutoFinTransactionList().first.name,
               value: CommonUtils.getAmount(
-                      transactionType:
-                          CommonUtils.getAutoFinTransactionList().first.name,
-                      recordPtpEntity: paymentEntity.recordPtpEntity) ??
-                  0,
+                  transactionType:
+                      CommonUtils.getAutoFinTransactionList().first.name,
+                  recordPtpEntity: paymentEntity.recordPtpEntity),
               code: 0),
         ];
       }
@@ -306,10 +304,9 @@ class CollectPaymentBloc
           TransactionTypeData(
               name: CommonUtils.getFinOneTransactionList().first.name,
               value: CommonUtils.getAmount(
-                      transactionType:
-                          CommonUtils.getFinOneTransactionList().first.name,
-                      recordPtpEntity: paymentEntity.recordPtpEntity) ??
-                  0,
+                  transactionType:
+                      CommonUtils.getFinOneTransactionList().first.name,
+                  recordPtpEntity: paymentEntity.recordPtpEntity),
               code: 0),
         ];
       }
@@ -398,8 +395,13 @@ class CollectPaymentBloc
           _getContactNumberText();
           break;
         }
+      case CollectPaymentEnum.totalTransactionAmount:
+        // TODO: Handle this case.
+        break;
+      default:
+        break;
     }
-    _checkValidationsAndEmit();
+    _checkValidationsAndEmit(emit);
   }
 
   void _getContactNumberText() {
@@ -414,7 +416,7 @@ class CollectPaymentBloc
             : "";
   }
 
-  void _checkValidationsAndEmit() {
+  void _checkValidationsAndEmit(Emitter<CollectPaymentDataState> emit) {
     List<CollectionPaymentFieldError>? listCollectionPaymentFieldError = [];
     bool isDataValid = true;
 
@@ -479,7 +481,7 @@ class CollectPaymentBloc
             .contains(kCheque) ||
         paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
             .contains(kDD)) {
-      String confirmAccountNumber = paymentEntity.confirmAccountNumber ?? "";
+      String confirmAccountNumber = paymentEntity.confirmAccountNumber;
       if (confirmAccountNumber.isNotEmpty &&
           confirmAccountNumber.length > kMaxLength16) {
         isDataValid = false;

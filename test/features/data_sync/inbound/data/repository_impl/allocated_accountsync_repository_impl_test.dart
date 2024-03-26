@@ -1,5 +1,7 @@
+import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/accounts/account_details/data/datasource/remote/payment_history_api.dart";
+import "package:fos_collection/features/accounts/account_details/data/model/payment_history_response_model.dart";
 import "package:fos_collection/features/data_sync/inbound/data/models/allocated_account_offline_resp.dart";
 import "package:fos_collection/features/data_sync/inbound/data/repository_impl/allocated_accountsync_repository_impl.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/allocated_account_offline_entity.dart";
@@ -18,6 +20,8 @@ class MockPaymentHistoryApi extends Mock implements PaymentHistoryApi {}
 class MockAllocatedAccountSyncDBSource extends Mock
     implements AllocatedAccountSyncDBSource {}
 
+class FakePaymentHistoryDataDB extends Fake implements PaymentHistoryDataDB {}
+
 void main() {
   late AllocatedAccountSyncRepositoryImpl repositoryImpl;
   late MockAllocatedAccountSyncApi mockApi;
@@ -25,13 +29,15 @@ void main() {
   late MockPaymentHistoryApi mockPaymentHistoryApi;
 
   setUp(() {
+    registerFallbackValue(FakePaymentHistoryDataDB());
+
     mockApi = MockAllocatedAccountSyncApi();
     mockDBSource = MockAllocatedAccountSyncDBSource();
     mockPaymentHistoryApi = MockPaymentHistoryApi();
     repositoryImpl = AllocatedAccountSyncRepositoryImpl(
-      mockApi,
-      mockPaymentHistoryApi,
-      mockDBSource,
+      accountSyncApi: mockApi,
+      paymentHistoryApi: mockPaymentHistoryApi,
+      accountSyncDb: mockDBSource,
     );
   });
 
@@ -48,7 +54,6 @@ void main() {
                 allocatedAccountOfflineResp.offlineData?.allocatedAccounts,
             totalCount: 100));
     when(() => mockApi.fetchAllocatedAccountsForOffline(
-        lastSyncDate: null,
         pageNumber: 0,
         pageSize: 50,
         isOffline: true)).thenAnswer((_) => Future.value(response));
@@ -79,7 +84,6 @@ void main() {
       ),
     );
     when(() => mockApi.fetchAllocatedAccountsForOffline(
-        lastSyncDate: null,
         pageNumber: 0,
         pageSize: 50,
         isOffline: true)).thenAnswer((_) => Future.value(response));
@@ -101,7 +105,6 @@ void main() {
     AllocatedAccountOfflineResp response = AllocatedAccountOfflineResp.fromJson(
         allocatedAccountOfflineRespMapFailure);
     when(() => mockApi.fetchAllocatedAccountsForOffline(
-        lastSyncDate: null,
         pageNumber: 0,
         pageSize: 50,
         isOffline: true)).thenAnswer((_) => Future.value(response));
@@ -119,7 +122,6 @@ void main() {
   test("fetchAllocatedAccountsForOffline, failure => Api Error", () async {
     // Arrange
     when(() => mockApi.fetchAllocatedAccountsForOffline(
-        lastSyncDate: null,
         pageNumber: 0,
         pageSize: 50,
         isOffline: true)).thenAnswer((_) => throw Exception("Api Error"));
@@ -136,7 +138,6 @@ void main() {
   test("fetchAllocatedAccountsForOffline, failure => Api Error", () async {
     // Arrange
     when(() => mockApi.fetchAllocatedAccountsForOffline(
-        lastSyncDate: null,
         pageNumber: 0,
         pageSize: 50,
         isOffline: true)).thenAnswer((_) => throw Error());
@@ -161,5 +162,68 @@ void main() {
     // Expect
     verify(() => mockDBSource.clearAllocatedAccountsOldThan(any()));
     expect(result, true);
+  });
+
+  test("fetchPaymentHistory, success", () async {
+    var hpaNumbers = ["76543210"];
+    var branchCode = "CODE";
+    // Arrange
+    when(() => mockPaymentHistoryApi.fetchPaymentHistory(
+            hpaNumber: hpaNumbers.join(","), agentBranchCode: branchCode))
+        .thenAnswer((_) => Future.value(paymentHistoryResponseModelSuccess));
+    when(() => mockDBSource.updatePaymentHistory(any()))
+        .thenAnswer((_) => Future.value(true));
+    // Act
+    Result result =
+        await repositoryImpl.fetchPaymentHistory(hpaNumbers, branchCode);
+    // Expect
+    expect((result is Success<void>), true);
+  });
+
+  test("fetchPaymentHistory, failure", () async {
+    var hpaNumbers = ["76543210"];
+    var branchCode = "CODE";
+    // Arrange
+    when(() => mockPaymentHistoryApi.fetchPaymentHistory(
+            hpaNumber: hpaNumbers.join(","), agentBranchCode: branchCode))
+        .thenAnswer((_) =>
+            Future.value(PaymentHistoryResponseModel.fromJson(respMapFailure)));
+    when(() => mockDBSource.updatePaymentHistory(any()))
+        .thenAnswer((_) => Future.value(true));
+    // Act
+    Result result =
+        await repositoryImpl.fetchPaymentHistory(hpaNumbers, branchCode);
+    // Expect
+    expect((result is Fail<void>), true);
+  });
+
+  test("fetchPaymentHistory, storage failure", () async {
+    var hpaNumbers = ["76543210"];
+    var branchCode = "CODE";
+    // Arrange
+    when(() => mockPaymentHistoryApi.fetchPaymentHistory(
+            hpaNumber: hpaNumbers.join(","), agentBranchCode: branchCode))
+        .thenAnswer((_) => Future.value(paymentHistoryResponseModelSuccess));
+    when(() => mockDBSource.updatePaymentHistory(any()))
+        .thenAnswer((_) => Future.value(false));
+    // Act
+    Result result =
+        await repositoryImpl.fetchPaymentHistory(hpaNumbers, branchCode);
+    // Expect
+    expect((result is Fail<void>), true);
+  });
+
+  test("fetchPaymentHistory, throw exception", () async {
+    var hpaNumbers = ["76543210"];
+    var branchCode = "CODE";
+    // Arrange
+    when(() => mockPaymentHistoryApi.fetchPaymentHistory(
+        hpaNumber: hpaNumbers.join(","),
+        agentBranchCode: branchCode)).thenAnswer((_) => throw Exception());
+    // Act
+    Result result =
+        await repositoryImpl.fetchPaymentHistory(hpaNumbers, branchCode);
+    // Expect
+    expect((result is Fail<void>), true);
   });
 }

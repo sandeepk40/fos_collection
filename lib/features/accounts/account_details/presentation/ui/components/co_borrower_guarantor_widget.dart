@@ -4,7 +4,7 @@ import "../../../../../../core/constants/app_strings.dart";
 import "../../../domain/entities/co_borrower_guarantor_entity.dart";
 import "../../../domain/entities/guarantor_entity.dart";
 import "no_data_found_widget.dart";
-import "table_widget.dart" as tableWidget;
+import "table_widget.dart" as table_widget;
 
 class CoBorrowerGuarantorWidget extends StatelessWidget {
   final List<CoBorrowerEntity>? coBorrowers;
@@ -29,7 +29,8 @@ class CoBorrowerGuarantorWidget extends StatelessWidget {
         break;
     }
 
-    return coBorrowerGuarantorList != null || coBorrowerGuarantorList!.isNotEmpty
+    return coBorrowerGuarantorList != null ||
+            coBorrowerGuarantorList!.isNotEmpty
         ? ListView.builder(
             shrinkWrap: true,
             itemCount: coBorrowerGuarantorList?.length,
@@ -38,7 +39,7 @@ class CoBorrowerGuarantorWidget extends StatelessWidget {
                 padding: const EdgeInsets.all(Constants.kSize16),
                 child: Column(
                   children: [
-                    tableWidget.TableWidget(
+                    table_widget.TableWidget(
                         keyValueHash: coBorrowerGuarantorList![index]
                             .getDetails(index + 1)),
                   ],

@@ -12,7 +12,7 @@ void main() {
     () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},
   );
 
-  List<BottomNavigationBarItem> _getBottomListItems() {
+  List<BottomNavigationBarItem> getBottomListItems() {
     return [
       BottomNavigationBarItem(
           icon: Column(
@@ -52,35 +52,35 @@ void main() {
         ..addScenario(
           "Selected Home",
           BottomTabBar(
-              bottomListItems: _getBottomListItems(),
+              bottomListItems: getBottomListItems(),
               selectedIndex: 0,
               onTapped: (value) {}),
         )
         ..addScenario(
           "Selected PTP/MOM",
           BottomTabBar(
-              bottomListItems: _getBottomListItems(),
+              bottomListItems: getBottomListItems(),
               selectedIndex: 1,
               onTapped: (value) {}),
         )
         ..addScenario(
           "Selected Payment",
           BottomTabBar(
-              bottomListItems: _getBottomListItems(),
+              bottomListItems: getBottomListItems(),
               selectedIndex: 2,
               onTapped: (value) {}),
         )
         ..addScenario(
           "Selected Deposition",
           BottomTabBar(
-              bottomListItems: _getBottomListItems(),
+              bottomListItems: getBottomListItems(),
               selectedIndex: 3,
               onTapped: (value) {}),
         )
         ..addScenario(
           "Selected More",
           BottomTabBar(
-              bottomListItems: _getBottomListItems(),
+              bottomListItems: getBottomListItems(),
               selectedIndex: 4,
               onTapped: (value) {}),
         );

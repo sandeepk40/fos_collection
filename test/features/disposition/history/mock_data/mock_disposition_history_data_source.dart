@@ -142,7 +142,6 @@ class MockDispositionHistoryActions extends Mock
   @override
   void onBackButtonTap() {}
 
-  @override
   void onTapDispositionHistoryFilter(BuildContext context,
       DispositionHistoryFilterType ptpMomHistoryFilterType) {}
 

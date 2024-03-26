@@ -73,7 +73,7 @@ void main() {
 
     test("RollRate list when Network is not connected", () async {
       RollRateResponseModel rollRateResponseModel =
-          RollRateResponseModel(status: "failure", data: null);
+          RollRateResponseModel(status: "failure");
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(false));

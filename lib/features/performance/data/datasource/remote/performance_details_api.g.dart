@@ -19,19 +19,15 @@ class _PerformanceDetailsApi implements PerformanceDetailsApi {
   String? baseUrl;
 
   @override
-  Future<PerformanceDetailsResponseModel> getReporteesPerformanceDetails({
-    required String userId,
-    required Map<String, dynamic> requestValues,
-  }) async {
+  Future<PerformanceDetailsResponseModel>
+      getReporteesPerformanceDetails() async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{r'userId': userId};
-    _headers.removeWhere((k, v) => v == null);
-    final _data = <String, dynamic>{};
-    _data.addAll(requestValues);
+    final _headers = <String, dynamic>{};
+    final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
         _setStreamType<PerformanceDetailsResponseModel>(Options(
-      method: 'POST',
+      method: 'GET',
       headers: _headers,
       extra: _extra,
     )

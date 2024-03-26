@@ -1,9 +1,7 @@
 import "package:dls/widgets/sticky_table/header_row.dart";
+import "package:dls/widgets/sticky_table/sticky_column.dart";
+import "package:dls/widgets/sticky_table/sticky_row.dart";
 import "package:equatable/equatable.dart";
-
-import "../../../collection_dashboard/domain/entities/performance/performance_metric_entity.dart";
-import "../../domain/entities/performance_entity.dart";
-
 
 enum PerformanceDetailsStatus {
   initial,
@@ -16,20 +14,20 @@ enum PerformanceDetailsStatus {
 class PerformanceDetailsState extends Equatable {
   final PerformanceDetailsStatus status;
   final String errorMessage;
-  final List<PerformanceMetricEntity>? data;
+  final Map<StickyColumn, List<StickyRow>> data;
   final List<HeaderRow>? headerRows;
 
   const PerformanceDetailsState(
       {this.status = PerformanceDetailsStatus.none,
         this.errorMessage = "",
-        this.data,
+        required this.data,
         this.headerRows
       });
 
   PerformanceDetailsState copyWith({
     String? errorMessage,
     PerformanceDetailsStatus? status,
-    List<PerformanceMetricEntity>? data,
+    Map<StickyColumn, List<StickyRow>>? data,
     List<HeaderRow>? headerRows
   }) {
     return PerformanceDetailsState(

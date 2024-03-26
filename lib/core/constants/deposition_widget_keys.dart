@@ -32,3 +32,12 @@ class BankBranchDepositionWidgetKeys {
   static final dialogKey = Key("CustomDialogBoxWidget");
   static final loaderKey = ValueKey("k_showLoader_ImageViewWidget");
 }
+
+class RemoveErrReceiptsWidgetKeys {
+  static final loadingIndicator = Key("loading_indicator");
+  static final backButton = Key("back_button");
+  static final selectAllCheckbox = Key("select_all_checkbox");
+  static final cashListview = Key("cash_receipts_listview");
+  static final chequeListview = Key("cheque_receipts_listview");
+  static final ddListview = Key("dd_receipts_listview");
+}

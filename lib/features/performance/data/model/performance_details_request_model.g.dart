@@ -19,13 +19,3 @@ Map<String, dynamic> _$PerformanceDetailsRequestModelToJson(
     <String, dynamic>{
       'reportees': instance.reportees?.map((e) => e.toJson()).toList(),
     };
-
-Reportee _$ReporteeFromJson(Map<String, dynamic> json) => Reportee(
-      sapCode: json['sapCode'] as String,
-      userName: json['userName'] as String,
-    );
-
-Map<String, dynamic> _$ReporteeToJson(Reportee instance) => <String, dynamic>{
-      'sapCode': instance.sapCode,
-      'userName': instance.userName,
-    };

@@ -50,7 +50,7 @@ class PerformanceDetailsScreenView extends StatelessWidget {
         return Scaffold(
           appBar: AppBarFullScreenWidget(
             titleWidget: Text(
-              context.collectionCommonLocalization.rollRateTitle,
+              "Performance",
               style: Theme.of(context).textTheme.titleMedium,
             ),
             centerTitle: false,
@@ -88,36 +88,35 @@ class PerformanceDetailsScreenView extends StatelessWidget {
           ),
           body: state.status == PerformanceDetailsStatus.loading
               ? Center(child: CustomLoadingIndicator())
-              : Container(
-                child: Center(
-                    child: Flexible(
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(16, 24, 0, 0),
-                        child: StickyTableWidget(
-                          cellBodyHeight: 56,
-                          cellWidth: 110,
-                          firstHeaderCellBuilder: () {
-                            return Container(
-                              decoration: BoxDecoration(
-                                color: context.getColor(AppColor.secondary_light_blue2),
-                                borderRadius: BorderRadius.only(
-                                    topLeft: Radius.circular(10)),
-                                border: Border.all(
-                                  color: Colors.white10,
-                                ),
+              : Center(
+                 // child: Flexible(
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 24, 0, 0),
+                      child: StickyTableWidget(
+                        cellBodyHeight: 56,
+                        cellWidth: 110,
+                        firstHeaderCellBuilder: () {
+                          return Container(
+                            decoration: BoxDecoration(
+                              color: context.getColor(AppColor.secondary_light_blue2),
+                              borderRadius: BorderRadius.only(
+                                  topLeft: Radius.circular(10)),
+                              border: Border.all(
+                                color: Colors.white10,
                               ),
-                              child: Center(
-                                child: Text(
-                                  "Executive\n (Total no. of contract)",
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                      fontSize: 12.0,
-                                      fontWeight: FontWeight.w500),
-                                ),
+                            ),
+                            child: Center(
+                              child: Text(
+                                "Executive\n (Total no. of contract)",
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                    fontSize: 12.0,
+                                    fontWeight: FontWeight.w500),
                               ),
-                            );
-                          },
-                          headerRowList:  state.headerRows?.map((headerRowData) {
+                            ),
+                          );
+                        },
+                        headerRowList:state.headerRows?.map((headerRowData) {
                             // Extracting data from headerRowData
                             int order = headerRowData.order;
                             String title = headerRowData.title;
@@ -130,127 +129,87 @@ class PerformanceDetailsScreenView extends StatelessWidget {
                               formatType: formatType,
                             );
                           }).toList() ?? [],
-                            //[
-                          //   HeaderRow(
-                          //       order: 0,
-                          //       title: "Total collections",
-                          //       formatType: HeaderFormatType.numeric),
-                          //   HeaderRow(
-                          //     order: 2,
-                          //     title: "Digital payments",
-                          //   ),
-                          //   HeaderRow(
-                          //       order: 4,
-                          //       title: "Employee logged In",
-                          //       formatType: HeaderFormatType.yesOrNo),
-                          //   HeaderRow(
-                          //       order: 5,
-                          //       title: "Collection Effeciency",
-                          //       formatType: HeaderFormatType.percent),
-                          // ],
-
-
-
-
-                          headerRowBuilder:
-                              (int index, HeaderRow element, bool isCornerItem) {
-                            return Container(
-                              decoration: BoxDecoration(
-                                color: context.getColor(AppColor.secondary_light_blue2),
-                                borderRadius: BorderRadius.only(
-                                    topRight:
-                                        Radius.circular(isCornerItem ? 10 : 0)),
-                              ),
-                              child: DataTableCellWidget(
-                                value: _formatHeaderLabel(element),
-                                fontWeight: FontWeight.w500,
-                              ),
-                            );
-                          },
-                          stickyColumnItemBuilder: (StickyColumn column,
-                              List<StickyRow> rows, bool isCornerItem) {
-                            return Container(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.only(
-                                    bottomLeft:
-                                        Radius.circular(isCornerItem ? 10 : 0)),
-                              ),
-                              child: DataTableCellWidget(
-                                border: Border(
-                                  left: BorderSide(
-                                    color: Colors.black12,
-                                    width: 0.5,
-                                  ),
-                                  bottom: isCornerItem
-                                      ? BorderSide(
-                                          color: Colors.black12,
-                                          width: 0.5,
-                                        )
-                                      : BorderSide.none,
+                        headerRowBuilder:
+                            (int index, HeaderRow element, bool isCornerItem) {
+                          return Container(
+                            decoration: BoxDecoration(
+                              color: context.getColor(AppColor.secondary_light_blue2),
+                              borderRadius: BorderRadius.only(
+                                  topRight:
+                                      Radius.circular(isCornerItem ? 10 : 0)),
+                            ),
+                            child: DataTableCellWidget(
+                              value: _formatHeaderLabel(element),
+                              fontWeight: FontWeight.w500,
+                            ),
+                          );
+                        },
+                        stickyColumnItemBuilder: (StickyColumn column,
+                            List<StickyRow> rows, bool isCornerItem) {
+                          return Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.only(
+                                  bottomLeft:
+                                      Radius.circular(isCornerItem ? 10 : 0)),
+                            ),
+                            child: DataTableCellWidget(
+                              border: Border(
+                                left: BorderSide(
+                                  color: Colors.black12,
+                                  width: 0.5,
                                 ),
-                                fontWeight: isCornerItem
-                                    ? FontWeight.w600
-                                    : FontWeight.w400,
-                                value: "${column.title}\n(${rows.length})",
+                                bottom: isCornerItem
+                                    ? BorderSide(
+                                        color: Colors.black12,
+                                        width: 0.5,
+                                      )
+                                    : BorderSide.none,
                               ),
-                            );
-                          },
-                          dataItemBuilder: (HeaderRow column, StickyRow row,
-                              bool isLastRow, bool isFooter) {
-                            return Container(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.only(
-                                    bottomRight:
-                                        Radius.circular(isLastRow ? 10 : 0)),
-                              ),
-                              child: DataTableCellWidget(
-                                value: isFooter
-                                    ? "${_formatFooterLabel(column, row)}"
-                                    : "${_formatDataLabel(column, row)}",
-                                color: Colors.white,
-                                border: Border(
-                                  left: BorderSide(
-                                    color: Colors.black12,
-                                    width: 0.5,
-                                  ),
-                                  right: BorderSide(
-                                    color: Colors.black12,
-                                    width: 0.5,
-                                  ),
-                                  bottom: isLastRow
-                                      ? BorderSide(
-                                          color: Colors.black12,
-                                          width: 0.5,
-                                        )
-                                      : BorderSide.none,
+                              fontWeight: isCornerItem
+                                  ? FontWeight.w600
+                                  : FontWeight.w400,
+                              value: "${column.title}\n(${rows.length})",
+                            ),
+                          );
+                        },
+                        dataItemBuilder: (HeaderRow column, StickyRow row,
+                            bool isLastRow, bool isFooter) {
+                          return Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.only(
+                                  bottomRight:
+                                      Radius.circular(isLastRow ? 10 : 0)),
+                            ),
+                            child: DataTableCellWidget(
+                              value: isFooter
+                                  ? "${_formatFooterLabel(column, row)}"
+                                  : "${_formatDataLabel(column, row)}",
+                              color: Colors.white,
+                              border: Border(
+                                left: BorderSide(
+                                  color: Colors.black12,
+                                  width: 0.5,
                                 ),
-                                fontWeight: FontWeight.w600,
+                                right: BorderSide(
+                                  color: Colors.black12,
+                                  width: 0.5,
+                                ),
+                                bottom: isLastRow
+                                    ? BorderSide(
+                                        color: Colors.black12,
+                                        width: 0.5,
+                                      )
+                                    : BorderSide.none,
                               ),
-                            );
-                          },
-                          bodyData: Map.fromEntries([
-                            MapEntry(StickyColumn(title: "User 1"), [
-                              StickyRow(order: 0, value: 0.00),
-                              StickyRow(order: 2, value: 2.00),
-                              StickyRow(order: 4, value: true),
-                              StickyRow(order: 5, value: 50.00),
-                            ]),
-                            MapEntry(StickyColumn(title: "User 2"), [
-                              StickyRow(order: 0, value: 0.00),
-                              StickyRow(order: 2, value: 2.00),
-                              StickyRow(order: 5, value: 50.00),
-                            ]),
-                            MapEntry(StickyColumn(title: "User 3"), [
-                              StickyRow(order: 0, value: 0.00),
-                              StickyRow(order: 4, value: false),
-                              StickyRow(order: 5, value: 50.00),
-                            ])
-                          ]),
-                        ),
+                              fontWeight: FontWeight.w600,
+                            ),
+                          );
+                        },
+                        bodyData: state.data,
                       ),
                     ),
-                  ),
-              ),
+                  //),
+                ),
         );
       },
     );

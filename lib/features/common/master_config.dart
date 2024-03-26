@@ -1,3 +1,5 @@
+import "package:dls/widgets/sticky_table/header_row.dart";
+
 import "user/domain/entities/user_info_entity.dart";
 import "../data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
 
@@ -38,6 +40,8 @@ class _MasterDataConfig {
   int chequeDdDueDayMaxLimit = 4;
   List<DashboardDataEntity> dashboardDataEntities = [];
   List<PennyDropAndNameMatchingEntity> pennyDropNameMatchingEntities = [];
+  ////Remove this once not used
+ // List<HeaderRow> getPerformanceTableHeaderRowData = [];
   double installmentAmountLimit = 15000;
 }
 

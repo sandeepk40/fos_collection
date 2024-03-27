@@ -511,4 +511,10 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
 
   @override
   String get calendar => 'Calendar';
+
+  @override
+  String get removeReportedError => 'Remove Reported Error';
+
+  @override
+  String get removeReportedErrButtonPrefix => 'Remove reported error on';
 }

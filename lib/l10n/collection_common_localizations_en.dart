@@ -399,4 +399,7 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get employeesLoggedIn => 'Employees logged In';
+
+  @override
+  String get collectionsDashboardText => 'Collections Dashboard';
 }

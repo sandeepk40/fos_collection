@@ -58,7 +58,8 @@ class PerformanceDetailsScreenBloc
                 reportees: userInfoEntity?.reporteesList),
             userInfoEntity?.empCode ?? "",
             userInfoEntity?.userType ?? UserType.blm,
-            userInfoEntity?.userRole ?? UserRole.none
+            userInfoEntity?.userRole ?? UserRole.none,
+            userInfoEntity?.userAccessType ?? UserAccessType.fieldExecutive
         );
     if (result is Success<PerformanceTableEntity?>) {
       emit(state.copyWith(

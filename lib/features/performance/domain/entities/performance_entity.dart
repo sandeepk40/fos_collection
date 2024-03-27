@@ -4,21 +4,21 @@ class PerformanceEntity with EquatableMixin {
   final String sapCode;
   final String reporteeName;
   final int? contractCount;
-  final int? collectionEfficiencyPercent;
-  final int? cdEfficiencyPercent;
-  final int? fwdFlowPercent;
-  final int? is30Plus6Mob;
+  final double? collectionEfficiencyPercent;
+  final double? cdEfficiencyPercent;
+  final double? fwdFlowPercent;
+  final double? is30Plus6Mob;
   final int? pnpaCount;
-  final int? nilOdPercent;
-  final int? earlyDeliqPercent;
-  final int? ageing0PerfPercent;
-  final int? npaResolutionPercent;
+  final double? nilOdPercent;
+  final double? earlyDeliqPercent;
+  final double? ageing0PerfPercent;
+  final double? npaResolutionPercent;
   final int? bdBook;
   final double? amountCollected;
   final double? incentive;
-  final int? ageing1FFPercent;
-  final int? ageing2FFPercent;
-  final int? ageing3FFPercent;
+  final double? ageing1FFPercent;
+  final double? ageing2FFPercent;
+  final double? ageing3FFPercent;
 
   PerformanceEntity({
     required this.sapCode,

@@ -49,22 +49,22 @@ PerformanceMetrics _$PerformanceMetricsFromJson(Map<String, dynamic> json) =>
       sapCode: json['sapCode'] as String? ?? '',
       reporteeName: json['reporteeName'] as String? ?? '',
       collectionEfficiencyPercent:
-          json['collectionEfficiencyPercent'] as int? ?? 0,
-      cdEfficiencyPercent: json['cdEfficiencyPercent'] as int? ?? 0,
-      fwdFlowPercent: json['fwdFlowPercent'] as int? ?? 0,
-      is30Plus6Mob: json['is30Plus6Mob'] as int? ?? 0,
-      pnpaCount: json['pnpaCount'] as int? ?? 0,
-      nilOdPercent: json['nilOdPercent'] as int? ?? 0,
-      earlyDeliqPercent: json['earlyDeliqPercent'] as int? ?? 0,
-      ageing0PerfPercent: json['ageing0PerfPercent'] as int? ?? 0,
-      npaResolutionPercent: json['npaResolutionPercent'] as int? ?? 0,
-      bdBook: json['bdBook'] as int? ?? 0,
-      amountCollected: (json['amountCollected'] as num?)?.toDouble() ?? 0.0,
-      incentive: (json['incentive'] as num?)?.toDouble() ?? 0.0,
-      ageing1FFPercent: json['ageing1FFPercent'] as int? ?? 0,
-      ageing2FFPercent: json['ageing2FFPercent'] as int? ?? 0,
-      ageing3FFPercent: json['ageing3FFPercent'] as int? ?? 0,
-    )..contractCount = json['contractCount'] as int? ?? 0;
+          json['collectionEfficiencyPercent'] as num? ?? 0,
+      cdEfficiencyPercent: json['cdEfficiencyPercent'] as num? ?? 0,
+      fwdFlowPercent: json['fwdFlowPercent'] as num? ?? 0,
+      is30Plus6Mob: json['is30Plus6Mob'] as num? ?? 0,
+      pnpaCount: json['pnpaCount'] as num? ?? 0,
+      nilOdPercent: json['nilOdPercent'] as num? ?? 0,
+      earlyDeliqPercent: json['earlyDeliqPercent'] as num? ?? 0,
+      ageing0PerfPercent: json['ageing0PerfPercent'] as num? ?? 0,
+      npaResolutionPercent: json['npaResolutionPercent'] as num? ?? 0,
+      bdBook: json['bdBook'] as num? ?? 0,
+      amountCollected: json['amountCollected'] as num? ?? 0.0,
+      incentive: json['incentive'] as num? ?? 0.0,
+      ageing1FFPercent: json['ageing1FFPercent'] as num? ?? 0,
+      ageing2FFPercent: json['ageing2FFPercent'] as num? ?? 0,
+      ageing3FFPercent: json['ageing3FFPercent'] as num? ?? 0,
+    )..contractCount = json['contractCount'] as num? ?? 0;
 
 Map<String, dynamic> _$PerformanceMetricsToJson(PerformanceMetrics instance) =>
     <String, dynamic>{

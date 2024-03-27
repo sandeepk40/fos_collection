@@ -55,24 +55,6 @@ class PerformanceDetailsScreenView extends StatelessWidget {
             ),
             centerTitle: false,
             automaticallyImplyLeading: false,
-            trailingIcons: <Widget>[
-              kebabMenuButton(
-                  key: GlobalKey(),
-                  popList: [
-                    context.collectionCommonLocalization.raiseATicketText,
-                  ],
-                  onItemSelected: (onItemSelected) {
-                    switch (onItemSelected) {
-                      case 0:
-                        {
-                          collectionGlobalNavigatorKey.currentState
-                              ?.push(MaterialPageRoute(builder: (context) {
-                            return RaiseATicketScreen();
-                          }));
-                        }
-                    }
-                  })
-            ],
             leadingIcon: IconButton(
               icon: Icon(
                 FOSIcons.back_icon,
@@ -106,7 +88,7 @@ class PerformanceDetailsScreenView extends StatelessWidget {
                             ),
                             child: Center(
                               child: Text(
-                                "Executive\n (Total no. of contract)",
+                                context.collectionCommonLocalization.performanceTableFieldName,
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                     fontSize: 12.0,

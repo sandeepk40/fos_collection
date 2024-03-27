@@ -12,6 +12,7 @@ abstract class PerformanceDetailsRepository {
         PerformanceDetailsRequestModel performanceDetailsRequestModel,
         String userId,
         UserType userType,
-        UserRole userRole
+        UserRole userRole,
+        UserAccessType userAccessType
       );
 }

@@ -17,22 +17,22 @@ class PerformanceDetailsEntityMapper {
         ?.map((e) => PerformanceEntity(
             sapCode: e.sapCode ?? "",
             reporteeName: e.reporteeName ?? "",
-            contractCount: e.contractCount,
-            collectionEfficiencyPercent: e.collectionEfficiencyPercent,
-            cdEfficiencyPercent: e.cdEfficiencyPercent,
-            fwdFlowPercent: e.fwdFlowPercent,
-            is30Plus6Mob: e.is30Plus6Mob,
-            pnpaCount: e.pnpaCount,
-            nilOdPercent: e.nilOdPercent,
-            earlyDeliqPercent: e.earlyDeliqPercent,
-            ageing0PerfPercent: e.ageing0PerfPercent,
-            npaResolutionPercent: e.npaResolutionPercent,
-            bdBook: e.bdBook,
-            amountCollected: e.amountCollected,
-            incentive: e.incentive,
-            ageing1FFPercent: e.ageing1FFPercent,
-            ageing2FFPercent: e.ageing2FFPercent,
-            ageing3FFPercent: e.ageing3FFPercent
+            contractCount: e.contractCount?.toInt(),
+            collectionEfficiencyPercent: e.collectionEfficiencyPercent?.toDouble(),
+            cdEfficiencyPercent: e.cdEfficiencyPercent?.toDouble(),
+            fwdFlowPercent: e.fwdFlowPercent?.toDouble(),
+            is30Plus6Mob: e.is30Plus6Mob?.toDouble(),
+            pnpaCount: e.pnpaCount?.toInt(),
+            nilOdPercent: e.nilOdPercent?.toDouble(),
+            earlyDeliqPercent: e.earlyDeliqPercent?.toDouble(),
+            ageing0PerfPercent: e.ageing0PerfPercent?.toDouble(),
+            npaResolutionPercent: e.npaResolutionPercent?.toDouble(),
+            bdBook: e.bdBook?.toInt(),
+            amountCollected: e.amountCollected?.toDouble(),
+            incentive: e.incentive?.toDouble(),
+            ageing1FFPercent: e.ageing1FFPercent?.toDouble(),
+            ageing2FFPercent: e.ageing2FFPercent?.toDouble(),
+            ageing3FFPercent: e.ageing3FFPercent?.toDouble()
     ))
         .toList() ?? [];
   }

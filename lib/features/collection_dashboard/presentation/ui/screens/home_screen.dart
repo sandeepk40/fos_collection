@@ -228,11 +228,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                           performanceMetricList:
                               state.homeScreenEntity?.performanceMetricList ??
                                   [],
-                          onGoActionTapped: () =>
-                            Navigator.push(context, MaterialPageRoute(builder: (context) {
-                              return PerformanceDetailsScreen();
-                            })),
-                        ),
+                          onGoActionTapped: () => _openPerformanceDetailScreen())
                       ),
                       Visibility(
                         visible:
@@ -452,8 +448,8 @@ class _HomeScreenViewState extends State<HomeScreenView> {
         .add(TabChangeEvent(tabIndex: 3));
   }
 
-  Future<void> _openPerformanceDetailScreen() async {
-   await Navigator.push(context, MaterialPageRoute(builder: (context) {
+  Future<void> _openPerformanceDetailScreen()  async {
+    Navigator.push(context, MaterialPageRoute(builder: (context) {
       return PerformanceDetailsScreen();
     }));
   }

@@ -40,7 +40,7 @@ class PerformanceDetailsRepositoryImpl extends PerformanceDetailsRepository {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
-     /* PerformanceDetailsResponseModel responseModel =
+      /* PerformanceDetailsResponseModel responseModel =
           await _performanceDetailsApi.getReporteesPerformanceDetails();*/
 
       /*switch (checkResponseStatus(responseModel.status.toLowerCase())) {
@@ -63,14 +63,17 @@ class PerformanceDetailsRepositoryImpl extends PerformanceDetailsRepository {
         case APIStatus.failure:
           return Result.failure(responseModel.errorResponse);
       }*/
-      List<DashboardDataEntity> dashboardDataEntity = MasterConfig.dataConfig.dashboardDataEntities;
-      List<HeaderRow> headerRows = createHeaderRowsFromDashboardDataEntity(dashboardDataEntity);
-      return Result.success(
-          PerformanceTableEntity(
-              performanceMatrix: transform({}, dashboardDataEntity),
-              headerRows: headerRows
-          )
-      );
+      List<DashboardDataEntity> dashboardDataEntity = MasterConfig
+          .dataConfig.dashboardDataEntities
+          .where((element) =>
+              element.screenType == ScreenType.dashboard &&
+              element.usertype == userType)
+          .toList();
+      List<HeaderRow> headerRows =
+          createHeaderRowsFromDashboardDataEntity(dashboardDataEntity);
+      return Result.success(PerformanceTableEntity(
+          performanceMatrix: transform({}, dashboardDataEntity),
+          headerRows: headerRows));
     } catch (e) {
       return Result.apiFailure(e);
     }
@@ -80,7 +83,7 @@ class PerformanceDetailsRepositoryImpl extends PerformanceDetailsRepository {
       List<DashboardDataEntity> dashboardDataEntities) {
     List<HeaderRow> headerRows = [];
     // List of user type names
-    List<String> allowedUserTypeNames = [
+    /* List<String> allowedUserTypeNames = [
       'bau',
       'bcv',
       'bfe',
@@ -94,20 +97,20 @@ class PerformanceDetailsRepositoryImpl extends PerformanceDetailsRepository {
       'bdm',
       'bpl',
       'b2w'
-    ];
+    ];*/
 
     for (var dashboardDataEntity in dashboardDataEntities) {
       // Check if the user type name is in the allowed list
-      if (allowedUserTypeNames.contains(dashboardDataEntity.usertype.name)) {
-        dashboardDataEntity.values.forEach((valueEntity) {
-          HeaderRow headerRow = HeaderRow(
-            order: headerRows.length,
-            title: valueEntity.value ?? "",
-            formatType: _getHeaderFormatType(valueEntity.format),
-          );
-          headerRows.add(headerRow);
-        });
-      }
+      //if (allowedUserTypeNames.contains(dashboardDataEntity.usertype.name)) {
+      dashboardDataEntity.values.forEach((valueEntity) {
+        HeaderRow headerRow = HeaderRow(
+          order: dashboardDataEntity.usertype.index,
+          title: valueEntity.value ?? "",
+          formatType: _getHeaderFormatType(valueEntity.format),
+        );
+        headerRows.add(headerRow);
+      });
+      //}
     }
 
     return headerRows;

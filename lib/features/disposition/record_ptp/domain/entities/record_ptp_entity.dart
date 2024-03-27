@@ -125,6 +125,7 @@ class RecordPtpEntity with EquatableMixin {
   int? selectedAddressIndex;
   int? selectedPhoneIndex;
   String? contactNumberText;
+  bool? isValidContactNumber;
   String? contactAddressText;
   String? contactFullAddress;
   bool? isAllocatedUser;
@@ -185,6 +186,7 @@ class RecordPtpEntity with EquatableMixin {
         selectedAddressIndex,
         selectedPhoneIndex,
         contactNumberText,
+        isValidContactNumber,
         contactAddressText,
         isAllocatedUser,
         isOffline,
@@ -358,6 +360,8 @@ class RecordPtpEntity with EquatableMixin {
     if ((contactNumberEntity?.phoneNumber ?? "").isNotEmpty) {
       data[RecordPtpRequestMapper.contactNo] =
           contactNumberEntity?.phoneNumber.toString();
+      data[RecordPtpRequestMapper.isValidContactNumber] =
+          contactNumberEntity?.isInvalidContactNumber.toString();
     }
     switch (whichCase) {
       case RecordPtpWhichForm.promiseToPayCall:
@@ -381,6 +385,8 @@ class RecordPtpEntity with EquatableMixin {
               DateTimeHelper.changeDateFormatRecordPtp(date);
         }
         data[RecordPtpRequestMapper.contactNo] = contactNumberText;
+        data[RecordPtpRequestMapper.isValidContactNumber] =
+            isValidContactNumber;
         break;
       case RecordPtpWhichForm.promiseToPayVisit:
         data[RecordPtpRequestMapper.personContacted] =
@@ -568,6 +574,8 @@ class RecordPtpEntity with EquatableMixin {
         break;
       case RecordPtpWhichForm.customerNonContactableCall:
         data[RecordPtpRequestMapper.contactNo] = contactNumberText;
+        data[RecordPtpRequestMapper.isValidContactNumber] =
+            isValidContactNumber;
         break;
       case RecordPtpWhichForm.customerNonContactableVisit:
         data[RecordPtpRequestMapper.personContacted] =

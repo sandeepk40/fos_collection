@@ -4,6 +4,11 @@ import "package:dls/assets/app_asset.dart";
 import "package:flutter/cupertino.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
+import "../../../../../core/entity/contact_number_entity.dart";
+import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
+import "../../../../common/account/data/datasource/remote/allocated_account_api.dart";
+import "../../../../common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
+import "../../../../common/account/domain/repositories/allocated_accounts_repository.dart";
 import "record_ptp_bloc.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
@@ -22,15 +27,22 @@ class PaymentLinkBloc extends Bloc<PaymentLinkEvent, PaymentLinkDataState> {
   RecordPtpEntity? ptpEntity;
   late RecordPtpRepositoryManager recordPtpMomRepository;
   late SystemStatusManager systemStatusManager;
-
+  late AllocatedAccountsRepository allocatedAccountsRepository;
   PaymentLinkBloc({
     RecordPtpRepositoryManager? recordPtpMomRepository,
+    AllocatedAccountsRepository? allocatedAccountsRepository,
     SystemStatusManager? systemStatusManager,
   }) : super(PaymentLinkDataState()) {
     this.recordPtpMomRepository = recordPtpMomRepository ??
         RecordPtpRepositoryManagerImpl(
             networkInfo: NetworkConnectivityInfo(),
             recordPtpMomApi: RecordPtpApi(CollectionNetworkClient().dio));
+    this.allocatedAccountsRepository = allocatedAccountsRepository ??
+        AllocatedAccountsRepositoryImpl(
+            networkInfo: NetworkConnectivityInfo(),
+            accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
+            allocatedAccountApi:
+                AllocatedAccountApi(CollectionNetworkClient().dio));
     this.systemStatusManager = systemStatusManager ??
         SystemStatusManagerImpl(
             completeRequestList: [
@@ -107,8 +119,27 @@ class PaymentLinkBloc extends Bloc<PaymentLinkEvent, PaymentLinkDataState> {
         await recordPtpMomRepository.recordPtpMom(recordPtpEntity: ptpEntity);
     if (result is Success<RecordPtpResponseModel>) {
       handleRecordPtpSuccess(emit, result);
+      if (ptpEntity?.selectDispositionEntity?.name == kSendPaymentLink) {
+        await updateInvalidContactStatusToDB();
+      }
     } else if (result is Fail) {
       handleRecordPtpMomFailure(emit, result as Fail);
+    }
+  }
+
+  Future<void> updateInvalidContactStatusToDB() async {
+    ContactNumberEntity? contactNumberList = ptpEntity?.selectedPhoneIndex != -1
+        ? (ptpEntity?.allocatedAccountEntity
+            ?.contactNumberList?[ptpEntity?.selectedPhoneIndex ?? 0])
+        : null;
+    if (contactNumberList != null) {
+      if (contactNumberList.isInvalidContactNumber == false) {
+        await allocatedAccountsRepository.updateAllocatedAccounts(
+            hpaNumber:
+                ptpEntity?.allocatedAccountEntity?.loanAccountNumber ?? "",
+            contactNumberId: contactNumberList.id,
+            invalidContactNumberStatus: true);
+      }
     }
   }
 
@@ -141,6 +172,12 @@ class PaymentLinkBloc extends Bloc<PaymentLinkEvent, PaymentLinkDataState> {
             ?.contactNumberList?[ptpEntity?.selectedPhoneIndex ?? 0]
             .phoneNumber)
         : "";
+    ptpEntity?.isValidContactNumber = ptpEntity?.selectedPhoneIndex != -1
+        ? (ptpEntity
+            ?.allocatedAccountEntity
+            ?.contactNumberList?[ptpEntity?.selectedPhoneIndex ?? 0]
+            .isInvalidContactNumber)
+        : false;
   }
 
   bool validateContact() {

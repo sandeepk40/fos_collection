@@ -27,6 +27,7 @@ class RecordPtpRequestMapper {
   static const String comments = "comments";
   static const String followUpDate = "followUpDate";
   static const String contactNo = "contactNo";
+  static const String isValidContactNumber = "isInvalidContactNo";
   static const String personContacted = "personContacted";
   static const String isVehicleSeen = "isVehicleSeen";
   static const String vehicleIsWith = "vehicleIsWith";

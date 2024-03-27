@@ -146,10 +146,11 @@ class _HomeScreenViewState extends State<HomeScreenView> {
       physics: NeverScrollableScrollPhysics(),
       slivers: <Widget>[
         SliverAppBar(
-          expandedHeight:
-              state.homeScreenEntity == null
-                  ? 50
-                  : (state.homeScreenEntity?.isSuperVisor ?? false ? 50 : 150),
+          expandedHeight: state.homeScreenEntity == null
+              ? Constants.kSize50
+              : (state.homeScreenEntity?.isSuperVisor ?? false
+                  ? Constants.kSize50
+                  : Constants.kSize150),
           backgroundColor: AppColors.primaryBlack,
           title: Container(
             alignment: Alignment.topLeft,

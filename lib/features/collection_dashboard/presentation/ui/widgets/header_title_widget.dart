@@ -43,10 +43,6 @@ class HeaderTitleWidget extends StatelessWidget {
         Visibility(
           visible: trailingIconData != null,
           child: IconButton(
-            /*onPressed: () =>
-                Navigator.push(context, MaterialPageRoute(builder: (context) {
-              return PerformanceDetailsScreen();
-            })),*/
             onPressed: onGoActionTapped,
             icon: Icon(
               trailingIconData,

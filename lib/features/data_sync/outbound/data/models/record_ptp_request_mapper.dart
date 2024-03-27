@@ -89,6 +89,7 @@ class RecordPtpRequestMapper {
     if (dbModel.contactNumber != null) {
       data[contactNo] = dbModel.contactNumber;
     }
+  
     if (dbModel.personContacted != null) {
       data[personContacted] = dbModel.personContacted;
     }
@@ -255,6 +256,7 @@ class RecordPtpRequestMapper {
       comments: json[comments] as String?,
       followUpDate: json[followUpDate] as String?,
       contactNumber: json[contactNo] as String?,
+    
       isVehicleSeen: json[isVehicleSeen] as bool?,
       vehicleIsWith: json[vehicleIsWith] as String?,
       vehicleImages: vehicleImageList,

@@ -74,6 +74,7 @@ class RecordPtpEntity with EquatableMixin {
     this.superVisorVisitStatus,
     this.customerTraceableStatusTypes,
     this.totalConsumedLimit,
+    this.isValidContactNumber,
   });
 
   AllocatedAccountEntity? allocatedAccountEntity;
@@ -361,7 +362,7 @@ class RecordPtpEntity with EquatableMixin {
       data[RecordPtpRequestMapper.contactNo] =
           contactNumberEntity?.phoneNumber.toString();
       data[RecordPtpRequestMapper.isValidContactNumber] =
-          contactNumberEntity?.isInvalidContactNumber.toString();
+          contactNumberEntity?.isInvalidContactNumber;
     }
     switch (whichCase) {
       case RecordPtpWhichForm.promiseToPayCall:

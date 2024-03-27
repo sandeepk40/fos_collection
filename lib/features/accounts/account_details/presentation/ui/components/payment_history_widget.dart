@@ -3,11 +3,13 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../common/soa/component/bloc/soa_bloc.dart";
 import "../../../../../nach/nach_constants.dart";
+import "../../../../../nach/presentation/ui/mandate_rectification_screen.dart";
 import "../../../../../nach/presentation/ui/select_bank_account_screen.dart";
 import "../../../domain/entities/borrower_details_entity.dart";
 import "../../../domain/entities/co_borrower_guarantor_entity.dart";
@@ -121,7 +123,8 @@ class PaymentHistoryWidget extends StatelessWidget {
       borrowerCoBorrowersMap.putIfAbsent(
           "${NACHConstants.kCoBorrower} $count", () => element.name());
     });
-    Navigator.push(context, MaterialPageRoute(builder: (context) {
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (context) {
       return SelectBankAccountScreen(
         installmentAmount: installmentAmount ?? 0.0,
         listContactNumber: listContactNumber ?? [],

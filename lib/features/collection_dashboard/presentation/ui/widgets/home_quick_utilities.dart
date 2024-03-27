@@ -103,27 +103,6 @@ class QuickUtilitiesDetails extends StatelessWidget {
       menuList.removeWhere((element) => element.menu == QuickUtilMenu.rollRate);
     }
   }
-
-  /*void _getQuickUtilitiesList(BuildContext context) {
-    if (list.isEmpty) {
-      list = [
-        QuickUtilitiesModel(
-            title: context.collectionCommonLocalization.myListOfAccountsText,
-            imageName: kAccountList),
-        QuickUtilitiesModel(
-            title: context.collectionCommonLocalization.rollRate,
-            imageName: kRollRate),
-        QuickUtilitiesModel(
-          title: context.collectionCommonLocalization.myCalender,
-          imageName: "calender",
-        ),
-        QuickUtilitiesModel(
-          title: context.collectionCommonLocalization.myCalender,
-          imageName: "calender",
-        ),
-      ];
-    }
-  }*/
 }
 
 class ImageTextWithColumnWidget extends StatelessWidget {

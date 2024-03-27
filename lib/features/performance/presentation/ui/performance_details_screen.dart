@@ -115,19 +115,7 @@ class PerformanceDetailsScreenView extends StatelessWidget {
                             ),
                           );
                         },
-                        headerRowList:state.headerRows?.map((headerRowData) {
-                            // Extracting data from headerRowData
-                            int order = headerRowData.order;
-                            String title = headerRowData.title;
-                            HeaderFormatType? formatType = headerRowData.formatType;
-
-                            // Creating a HeaderRow object
-                            return HeaderRow(
-                              order: order,
-                              title: title,
-                              formatType: formatType,
-                            );
-                          }).toList() ?? [],
+                        headerRowList:state.headerRows ?? [],
                         headerRowBuilder:
                             (int index, HeaderRow element, bool isCornerItem) {
                           return Container(

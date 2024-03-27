@@ -102,7 +102,7 @@ class PerformanceDetailsRepositoryImpl extends PerformanceDetailsRepository {
         dashboardDataEntity.values.forEach((valueEntity) {
           HeaderRow headerRow = HeaderRow(
             order: headerRows.length,
-            title: valueEntity.key ?? "",
+            title: valueEntity.value ?? "",
             formatType: _getHeaderFormatType(valueEntity.format),
           );
           headerRows.add(headerRow);

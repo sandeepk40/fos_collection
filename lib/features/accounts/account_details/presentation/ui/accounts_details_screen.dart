@@ -614,8 +614,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                         "${NACHConstants.kCoBorrower} $count",
                                         () => element.name());
                                   });
-                                  Navigator.push(context,
-                                      MaterialPageRoute(builder: (context) {
+                                  collectionGlobalNavigatorKey.currentState
+                                      ?.push(
+                                          MaterialPageRoute(builder: (context) {
                                     return SelectBankAccountScreen(
                                       installmentAmount: state
                                               .accountDetailsEntity

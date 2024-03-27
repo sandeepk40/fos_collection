@@ -147,7 +147,9 @@ class _HomeScreenViewState extends State<HomeScreenView> {
       slivers: <Widget>[
         SliverAppBar(
           expandedHeight:
-              state.homeScreenEntity?.isSuperVisor ?? false ? 50 : 150,
+              state.homeScreenEntity == null
+                  ? 50
+                  : (state.homeScreenEntity?.isSuperVisor ?? false ? 50 : 150),
           backgroundColor: AppColors.primaryBlack,
           title: Container(
             alignment: Alignment.topLeft,
@@ -156,21 +158,23 @@ class _HomeScreenViewState extends State<HomeScreenView> {
               style: TextStyle(fontSize: Constants.kSize15),
             ),
           ),
-          flexibleSpace: state.homeScreenEntity?.isSuperVisor ?? false
+          flexibleSpace: state.homeScreenEntity == null
               ? null
-              : HomeHeaderWidget(
-                  isSuperVisor: state.homeScreenEntity?.isSuperVisor,
-                  xoXoDayIncentive:
-                      state.homeScreenEntity?.xoxodayIncentive ?? "",
-                  xoXoDayUrl: state.homeScreenEntity?.xoxodayUrl ?? "",
-                  onXOXOClick: (String url) {
-                    if (state.isNetworkStatus) {
-                      context
-                          .read<HomeScreenBloc>()
-                          .add(XOXOUrlLaunchTapEvent(url: url));
-                    }
-                  },
-                ),
+              : (state.homeScreenEntity?.isSuperVisor ?? false
+                  ? null
+                  : HomeHeaderWidget(
+                      isSuperVisor: state.homeScreenEntity?.isSuperVisor,
+                      xoXoDayIncentive:
+                          state.homeScreenEntity?.xoxodayIncentive ?? "",
+                      xoXoDayUrl: state.homeScreenEntity?.xoxodayUrl ?? "",
+                      onXOXOClick: (String url) {
+                        if (state.isNetworkStatus) {
+                          context
+                              .read<HomeScreenBloc>()
+                              .add(XOXOUrlLaunchTapEvent(url: url));
+                        }
+                      },
+                    )),
         ),
         SliverToBoxAdapter(
           child: Container(

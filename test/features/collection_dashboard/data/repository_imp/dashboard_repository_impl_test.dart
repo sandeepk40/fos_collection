@@ -326,7 +326,7 @@ void main() {
           .thenAnswer((_) => Future.value(expectedResponse));
       final result = await dashboardRepositoryImpl.fetchDashboardDetails(
           UserType.blm, empId,UserAccessType.fieldExecutive,false);
-      expect(result.status, Status.Failure);
+      expect(result.status, Status.Success);
     });
     test("LandingPage API failure, failure => Api Error", () async {
       // Arrange

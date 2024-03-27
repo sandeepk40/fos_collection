@@ -126,6 +126,7 @@ class HomeScreenSearch extends StatelessWidget {
                       const ValueKey("k_home_screen_search_accountList"),
                   listAccounts: state.listAccounts,
                   actions: homeScreenSearchActions,
+                  isSupervisor: state.userInfoEntity?.isSupervisor() ?? false,
                 )
               ],
             );
@@ -158,7 +159,11 @@ class AccountsListSearchWidget extends StatelessWidget {
   final Key? accountListKey;
   HomeScreenSearchActions? actions;
   AccountsListSearchWidget(
-      {required this.listAccounts, this.accountListKey, this.actions});
+      {required this.listAccounts,
+      this.accountListKey,
+      this.actions,
+      this.isSupervisor = false});
+  final bool isSupervisor;
 
   @override
   Widget build(BuildContext context) {
@@ -187,20 +192,24 @@ class AccountsListSearchWidget extends StatelessWidget {
             contactNumberEntity: listAccounts[index].contactNumberList ?? [],
             key: const ValueKey("k_home_screen_search_account_card"),
             onTapCard: () {
-              if (listAccounts[index].allocatedUser != null &&
-                  !listAccounts[index].allocatedUser!) {
-                _nonAllocatedUserPopup(
-                    context, listAccounts[index].loanAccountNumber);
+              final listAccount = listAccounts[index];
+              if (isSupervisor) {
+                if (listAccount.allocatedUser != null &&
+                    ((listAccount.allocatedUser ?? false) ||
+                        (listAccount.isAllocatedToMyReportee ?? false))) {
+                  _navigateToAccountDetailScreen(context, listAccount);
+                } else {
+                  _nonAllocatedUserPopup(
+                      context, listAccount.loanAccountNumber);
+                }
               } else {
-                Navigator.push(context, MaterialPageRoute(builder: (context) {
-                  return AccountDetailsScreen(
-                    hpaNumber: listAccounts[index].loanAccountNumber,
-                    contactNumbers: listAccounts[index].contactNumberList ?? [],
-                    userName: listAccounts[index].accountName,
-                    customerEmail: listAccounts[index].customerEmail ?? "",
-                    contactAddresses: listAccounts[index].addressEntity ?? [],
-                  );
-                }));
+                if (listAccount.allocatedUser != null &&
+                    !listAccount.allocatedUser!) {
+                  _nonAllocatedUserPopup(
+                      context, listAccount.loanAccountNumber);
+                } else {
+                  _navigateToAccountDetailScreen(context, listAccount);
+                }
               }
             },
           );
@@ -209,6 +218,19 @@ class AccountsListSearchWidget extends StatelessWidget {
         }
       },
     );
+  }
+
+  void _navigateToAccountDetailScreen(
+      BuildContext context, AllocatedAccountEntity listAccount) {
+    Navigator.push(context, MaterialPageRoute(builder: (context) {
+      return AccountDetailsScreen(
+        hpaNumber: listAccount.loanAccountNumber,
+        contactNumbers: listAccount.contactNumberList ?? [],
+        userName: listAccount.accountName,
+        customerEmail: listAccount.customerEmail ?? "",
+        contactAddresses: listAccount.addressEntity ?? [],
+      );
+    }));
   }
 
   void _nonAllocatedUserPopup(BuildContext context, String hpaNumber) {

@@ -63,6 +63,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
         "$kColumnHPANumber == \$0 OR $kColumnVehicleRegNumber == \$0 ",
         [searchText],
       );
+      filteredResult.sort((a, b) => (a.customerName??"").compareTo(b.customerName??""));
       return filteredResult;
     }
 

@@ -10,9 +10,9 @@ PerformanceDetailsResponseModel _$PerformanceDetailsResponseModelFromJson(
         Map<String, dynamic> json) =>
     PerformanceDetailsResponseModel(
       status: json['status'] as String? ?? '',
-      data: (json['data'] as List<dynamic>?)
-          ?.map((e) => PerformanceMetrics.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      data: json['data'] == null
+          ? null
+          : PerformanceData.fromJson(json['data'] as Map<String, dynamic>),
       errorCode: json['errorCode'] as String? ?? '',
       errorResponse: json['errorMessages'] == null
           ? null
@@ -27,6 +27,21 @@ Map<String, dynamic> _$PerformanceDetailsResponseModelToJson(
       'data': instance.data,
       'errorCode': instance.errorCode,
       'errorMessages': instance.errorResponse,
+    };
+
+PerformanceData _$PerformanceDataFromJson(Map<String, dynamic> json) =>
+    PerformanceData(
+      reporteesPerformanceMatrix: (json['reporteePerformanceData']
+              as List<dynamic>?)
+          ?.map((e) => PerformanceMetrics.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      totalContactCount: json['totalContactCount'] as int? ?? 0,
+    );
+
+Map<String, dynamic> _$PerformanceDataToJson(PerformanceData instance) =>
+    <String, dynamic>{
+      'reporteePerformanceData': instance.reporteesPerformanceMatrix,
+      'totalContactCount': instance.totalContactCount,
     };
 
 PerformanceMetrics _$PerformanceMetricsFromJson(Map<String, dynamic> json) =>

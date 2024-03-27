@@ -11,7 +11,7 @@ class PerformanceDetailsResponseModel {
   late String status;
 
   @JsonKey(name: "data")
-  late List<PerformanceMetrics>? data;
+  late PerformanceData? data;
 
   @JsonKey(name: "errorCode", defaultValue: "")
   late String? errorCode;
@@ -32,6 +32,27 @@ class PerformanceDetailsResponseModel {
 
   Map<String, dynamic> toJson() =>
       _$PerformanceDetailsResponseModelToJson(this);
+}
+
+@JsonSerializable()
+class PerformanceData {
+  @JsonKey(name: "reporteePerformanceData")
+  late List<PerformanceMetrics>? reporteesPerformanceMatrix;
+
+  @JsonKey(name: "totalContactCount", defaultValue: 0)
+  late int? totalContactCount;
+
+  PerformanceData({
+    this.reporteesPerformanceMatrix,
+    this.totalContactCount
+  });
+
+  factory PerformanceData.fromJson(
+      Map<String, dynamic> json) =>
+      _$PerformanceDataFromJson(json);
+
+  Map<String, dynamic> toJson() =>
+      _$PerformanceDataToJson(this);
 }
 
 @JsonSerializable()

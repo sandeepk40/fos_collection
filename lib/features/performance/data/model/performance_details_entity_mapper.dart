@@ -13,7 +13,7 @@ import "performance_details_response_model.dart";
 class PerformanceDetailsEntityMapper {
   static List<PerformanceEntity> performanceEntityList(
       PerformanceDetailsResponseModel performanceDetailsResponseModel) {
-    return performanceDetailsResponseModel.data
+    return performanceDetailsResponseModel.data?.reporteesPerformanceMatrix
         ?.map((e) => PerformanceEntity(
             sapCode: e.sapCode ?? "",
             reporteeName: e.reporteeName ?? "",

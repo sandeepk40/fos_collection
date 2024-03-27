@@ -40,12 +40,13 @@ class PerformanceDetailsRepositoryImpl extends PerformanceDetailsRepository {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
-      /* PerformanceDetailsResponseModel responseModel =
-          await _performanceDetailsApi.getReporteesPerformanceDetails();*/
+       /*PerformanceDetailsResponseModel responseModel =
+          await _performanceDetailsApi.getReporteesPerformanceDetails();
 
-      /*switch (checkResponseStatus(responseModel.status.toLowerCase())) {
+      switch (checkResponseStatus(responseModel.status.toLowerCase())) {
         case APIStatus.success:
-          List<PerformanceMetrics> list = responseModel.data ?? [];
+          List<PerformanceMetrics> list = responseModel.data?.reporteesPerformanceMatrix ?? [];
+          int totalNoOfContracts = responseModel.data?.totalContactCount ?? 0;
           List<DashboardDataEntity> performanceEntity =
               MasterConfig.dataConfig.dashboardDataEntities;
           List<HeaderRow> headerRows =
@@ -58,7 +59,7 @@ class PerformanceDetailsRepositoryImpl extends PerformanceDetailsRepository {
           }
           return Result.success(PerformanceTableEntity(
               performanceMatrix:
-                  transform(performanceMetricsMap, performanceEntity),
+                  transform(performanceMetricsMap, performanceEntity, totalNoOfContracts),
               headerRows: headerRows));
         case APIStatus.failure:
           return Result.failure(responseModel.errorResponse);
@@ -72,7 +73,7 @@ class PerformanceDetailsRepositoryImpl extends PerformanceDetailsRepository {
       List<HeaderRow> headerRows =
           createHeaderRowsFromDashboardDataEntity(dashboardDataEntity);
       return Result.success(PerformanceTableEntity(
-          performanceMatrix: transform({}, dashboardDataEntity),
+          performanceMatrix: transform({}, dashboardDataEntity,40),
           headerRows: headerRows));
     } catch (e) {
       return Result.apiFailure(e);
@@ -82,26 +83,7 @@ class PerformanceDetailsRepositoryImpl extends PerformanceDetailsRepository {
   List<HeaderRow> createHeaderRowsFromDashboardDataEntity(
       List<DashboardDataEntity> dashboardDataEntities) {
     List<HeaderRow> headerRows = [];
-    // List of user type names
-    /* List<String> allowedUserTypeNames = [
-      'bau',
-      'bcv',
-      'bfe',
-      'blm',
-      'bre',
-      'bso',
-      'csb',
-      'chb',
-      'cnp',
-      'cbd',
-      'bdm',
-      'bpl',
-      'b2w'
-    ];*/
-
     for (var dashboardDataEntity in dashboardDataEntities) {
-      // Check if the user type name is in the allowed list
-      //if (allowedUserTypeNames.contains(dashboardDataEntity.usertype.name)) {
       dashboardDataEntity.values.forEach((valueEntity) {
         HeaderRow headerRow = HeaderRow(
           order: dashboardDataEntity.usertype.index,
@@ -110,9 +92,7 @@ class PerformanceDetailsRepositoryImpl extends PerformanceDetailsRepository {
         );
         headerRows.add(headerRow);
       });
-      //}
     }
-
     return headerRows;
   }
 
@@ -149,18 +129,32 @@ Map<String, dynamic> performanceEntityValues(
 
 Map<StickyColumn, List<StickyRow>> transform(
     Map<Reportee, Map<String, dynamic>> performanceMetricsMap,
-    List<DashboardDataEntity> performanceEntity) {
-  return performanceMetricsMap.map((key, metrics) => MapEntry(
-      StickyColumn(title: key.userName ?? ""),
-      _getStickyRow(metrics, performanceEntity)));
+    List<DashboardDataEntity> performanceEntity, int? totalNoOfContracts) {
+  Map<StickyColumn, List<StickyRow>> metricsMap =  performanceMetricsMap.map((key, metrics) => MapEntry(
+       StickyColumn(title: _formatTitle(key.userName, metrics)),
+      _getStickyRows(metrics, performanceEntity)));
+  return _appendFooter(metricsMap, totalNoOfContracts) ?? metricsMap;
 }
 
-List<StickyRow<dynamic>> _getStickyRow(
+Map<StickyColumn, List<StickyRow>> _appendFooter(Map<StickyColumn, List<StickyRow>> metricsMap, int? totalNoOfContracts) {
+  final footerMap = {StickyColumn(title: "Total($totalNoOfContracts)"): _getFooterStickyRows(metricsMap)};
+  metricsMap.addEntries(footerMap.entries);
+  return metricsMap;
+}
+
+List<StickyRow<dynamic>> _getFooterStickyRows(Map<StickyColumn, List<StickyRow>> metricsMap) {
+  return [];
+}
+
+String _formatTitle(String? userName, Map<String, dynamic> metrics) {
+    return "$userName(${metrics['contractCount']})";
+}
+
+List<StickyRow<dynamic>> _getStickyRows(
     Map<String, dynamic> metrics, List<DashboardDataEntity> performanceEntity) {
   return metrics.entries
       .map((e) => StickyRow(
-          order: performanceEntity
-              .indexWhere((element) => element.item.name == e.key),
+          order: performanceEntity.firstWhere((element) => element.item.name == e.key).usertype.index,
           value: e.value))
       .toList();
 }

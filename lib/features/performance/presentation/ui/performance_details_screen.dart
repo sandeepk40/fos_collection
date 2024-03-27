@@ -89,7 +89,6 @@ class PerformanceDetailsScreenView extends StatelessWidget {
           body: state.status == PerformanceDetailsStatus.loading
               ? Center(child: CustomLoadingIndicator())
               : Center(
-                 // child: Flexible(
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(16, 24, 0, 0),
                       child: StickyTableWidget(
@@ -208,7 +207,6 @@ class PerformanceDetailsScreenView extends StatelessWidget {
                         bodyData: state.data,
                       ),
                     ),
-                  //),
                 ),
         );
       },

@@ -551,6 +551,20 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
           MasterConfig.dataConfig.pennyDropNameMatchingEntities =
               getPennyDropNameMatchingValues(item.configValues);
           break;
+        case "Nach-Rectifiable-reject-reasons":
+          MasterConfig.dataConfig.nachRectifiableRejectReasonList =
+              getValueListString(item.configValues);
+          break;
+        case "Nach-Non-rectifiable-reject-reasons":
+          MasterConfig.dataConfig.nachNonRectifiableRejectReasonList =
+              getValueListString(item.configValues);
+          break;
+        case "UPI-Nach-installment-amount":
+          var value = getFirstValue<double>(item.configValues);
+          if (value != null) {
+            MasterConfig.dataConfig.nachUpiInstallmentAmountLimit = value;
+          }
+          break;
         default:
           break;
       }

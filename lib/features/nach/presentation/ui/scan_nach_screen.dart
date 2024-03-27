@@ -8,7 +8,6 @@ import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../bloc/scan_natch_bloc.dart";
-import "components/upload_nach_bottom_sheet.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/extensions/context_extensions.dart";
@@ -80,83 +79,84 @@ class ScanNatchView extends StatelessWidget {
         body: Padding(
           padding: const EdgeInsets.all(Constants.kPadding18),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      context.allocatedAccountLocalization.uploadNachForm,
-                      style: Theme.of(context).textTheme.displayLarge,
-                    ),
-                    verticalSpace16,
-                    ImageCaptureWidget(
-                      isImageMandatory: true,
-                      title: context.allocatedAccountLocalization.nachForm,
-                      toolTiptext: context.dispositionAndDepositionLocalization
-                          .acceptableTooltipText,
-                      subTitle: context.collectionCommonLocalization
-                          .captureAdditionalImagesText,
-                      onCaptureSuccess: (imageList) {
-                        for (var element in imageList) {
-                          if (element.mimeType == kVideoMime ||
-                              element.mimeType == kTextMime) {
-                            imageList.remove(element);
-                            context.showSnackBarView(kUnsupportedFormat);
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        context.allocatedAccountLocalization.uploadNachForm,
+                        style: Theme.of(context).textTheme.displayLarge,
+                      ),
+                      verticalSpace16,
+                      ImageCaptureWidget(
+                        isImageMandatory: true,
+                        title: context.allocatedAccountLocalization.nachForm,
+                        toolTiptext: context.dispositionAndDepositionLocalization
+                            .acceptableTooltipText,
+                        subTitle: context.collectionCommonLocalization
+                            .captureAdditionalImagesText,
+                        onCaptureSuccess: (imageList) {
+                          for (var element in imageList) {
+                            if (element.mimeType == kVideoMime ||
+                                element.mimeType == kTextMime) {
+                              imageList.remove(element);
+                              context.showSnackBarView(kUnsupportedFormat);
+                            }
                           }
-                        }
-                        context
-                            .read<ScanNatchBloc>()
-                            .add(ScanNatchUploadNachEvent(imageList));
-                      },
-                      onImageDeleted: (imageList) {
-                        context
-                            .read<ScanNatchBloc>()
-                            .add(ScanNatchDeleteNachEvent());
-                      },
-                      isMultipleImageRequired: false,
-                      imageList: snapshot.selectedNachFormFile,
-                    ),
-                    verticalSpace16,
-                    Text(
-                      context.allocatedAccountLocalization
-                          .uploadBankStatementCancelledCheque,
-                      style: Theme.of(context).textTheme.displayLarge,
-                    ),
-                    verticalSpace16,
-                    ImageCaptureWidget(
-                      //isImageMandatory: true,
-                      title: context.allocatedAccountLocalization
-                          .bankStatementCancelledCheque,
-                      //context.dispositionAndDepositionLocalization.nachForm,
-                      isMultipleImageRequired: false,
-                      toolTiptext: context.dispositionAndDepositionLocalization
-                          .acceptableTooltipText,
-                      subTitle: context.collectionCommonLocalization
-                          .captureAdditionalImagesText,
-                      onCaptureSuccess: (imageList) {
-                        for (var element in imageList) {
-                          if (element.mimeType == kVideoMime ||
-                              element.mimeType == kTextMime) {
-                            imageList.remove(element);
-                            context.showSnackBarView(kUnsupportedFormat);
+                          context
+                              .read<ScanNatchBloc>()
+                              .add(ScanNatchUploadNachEvent(imageList));
+                        },
+                        onImageDeleted: (imageList) {
+                          context
+                              .read<ScanNatchBloc>()
+                              .add(ScanNatchDeleteNachEvent());
+                        },
+                        isMultipleImageRequired: false,
+                        imageList: snapshot.selectedNachFormFile,
+                      ),
+                      verticalSpace16,
+                      Text(
+                        context.allocatedAccountLocalization
+                            .uploadBankStatementCancelledCheque,
+                        style: Theme.of(context).textTheme.displayLarge,
+                      ),
+                      verticalSpace16,
+                      ImageCaptureWidget(
+                        //isImageMandatory: true,
+                        title: context.allocatedAccountLocalization
+                            .bankStatementCancelledCheque,
+                        //context.dispositionAndDepositionLocalization.nachForm,
+                        isMultipleImageRequired: false,
+                        toolTiptext: context.dispositionAndDepositionLocalization
+                            .acceptableTooltipText,
+                        subTitle: context.collectionCommonLocalization
+                            .captureAdditionalImagesText,
+                        onCaptureSuccess: (imageList) {
+                          for (var element in imageList) {
+                            if (element.mimeType == kVideoMime ||
+                                element.mimeType == kTextMime) {
+                              imageList.remove(element);
+                              context.showSnackBarView(kUnsupportedFormat);
+                            }
                           }
-                        }
-                        context
-                            .read<ScanNatchBloc>()
-                            .add(ScanNatchUploadBankStatementEvent(imageList));
-                      },
-                      onImageDeleted: (imageList) {
-                        context
-                            .read<ScanNatchBloc>()
-                            .add(ScanNatchDeleteBankStatementEvent());
-                      },
+                          context
+                              .read<ScanNatchBloc>()
+                              .add(ScanNatchUploadBankStatementEvent(imageList));
+                        },
+                        onImageDeleted: (imageList) {
+                          context
+                              .read<ScanNatchBloc>()
+                              .add(ScanNatchDeleteBankStatementEvent());
+                        },
 
-                      imageList: snapshot.selectedBankStatementFile,
-                    ),
-                    verticalSpace16
-                  ],
+                        imageList: snapshot.selectedBankStatementFile,
+                      ),
+                      verticalSpace16
+                    ],
+                  ),
                 ),
               ),
               Padding(
@@ -183,7 +183,7 @@ class ScanNatchView extends StatelessWidget {
                                       context.allocatedAccountLocalization.ok,
                                   onSecondaryButtonClick: () {
                                     Navigator.pop(context);
-                                    _showBottomSheet(context);
+                                    //_showBottomSheet(context);
                                   },
                                   additionalText: context
                                       .allocatedAccountLocalization
@@ -208,22 +208,4 @@ class ScanNatchView extends StatelessWidget {
   Widget get verticalSpace16 => const SizedBox(
         height: 16,
       );
-
-  void _showBottomSheet(BuildContext buildContext) {
-    showModalBottomSheet(
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(Constants.kPadding16),
-            topRight: Radius.circular(Constants.kPadding16)),
-      ),
-      context: buildContext,
-      builder: (context) {
-        return FractionallySizedBox(
-          heightFactor: 0.8,
-          child: UploadNachBottomSheet(),
-        );
-      },
-    );
-  }
 }

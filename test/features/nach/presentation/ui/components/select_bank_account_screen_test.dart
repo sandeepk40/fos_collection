@@ -619,6 +619,11 @@ void main() {
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
 
     expect(find.byType(PennyDropDialogWidget), findsOneWidget);
+
+    final closeIcon = find.byIcon(Icons.close).first;
+    expect(closeIcon, findsOneWidget);
+    await tester.tap(closeIcon);
+    await tester.pumpAndSettle(const Duration(milliseconds: 4000));
   });
 
   testWidgets("Select bank account Screen success Empty List resp",

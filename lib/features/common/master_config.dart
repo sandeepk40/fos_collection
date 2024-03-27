@@ -38,7 +38,9 @@ class _MasterDataConfig {
   int chequeDdDueDayMaxLimit = 4;
   List<DashboardDataEntity> dashboardDataEntities = [];
   List<PennyDropAndNameMatchingEntity> pennyDropNameMatchingEntities = [];
-  double installmentAmountLimit = 15000;
+  double nachUpiInstallmentAmountLimit = 15000;
+  List<String> nachRectifiableRejectReasonList = [];
+  List<String> nachNonRectifiableRejectReasonList = [];
 }
 
 class NestedConfigDropdown {

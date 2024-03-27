@@ -155,7 +155,13 @@ class _HomeScreenViewState extends State<HomeScreenView> {
           title: Container(
             alignment: Alignment.topLeft,
             child: Text(
-              context.collectionCommonLocalization.collectionDashboardText,
+              state.homeScreenEntity == null
+                  ? ""
+                  : (state.homeScreenEntity?.isSuperVisor ?? false
+                      ? context
+                          .collectionCommonLocalization.collectionsDashboardText
+                      : context.collectionCommonLocalization
+                          .collectionDashboardText),
               style: TextStyle(fontSize: Constants.kSize15),
             ),
           ),

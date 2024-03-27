@@ -401,5 +401,8 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get employeesLoggedIn => 'Employees logged In';
 
   @override
+  String get collectionsDashboardText => 'Collections Dashboard';
+
+  @override
   String get performanceTableFieldName => 'Executive \n (Total no. of contract)';
 }

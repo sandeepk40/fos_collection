@@ -883,6 +883,12 @@ abstract class CollectionCommonLocalizations {
   /// **'Employees logged In'**
   String get employeesLoggedIn;
 
+  /// No description provided for @collectionsDashboardText.
+  ///
+  /// In en, this message translates to:
+  /// **'Collections Dashboard'**
+  String get collectionsDashboardText;
+
   /// No description provided for @performanceTableFieldName.
   ///
   /// In en, this message translates to:

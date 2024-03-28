@@ -134,7 +134,10 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
                   collectionGlobalNavigatorKey.currentState
                       ?.push(MaterialPageRoute(builder: (context) {
                     return PaymentScreen(
-                        allocatedAccountEntity: state.allocatedAccountEntity!);
+                      allocatedAccountEntity: state.allocatedAccountEntity!,
+                      isSupervisor:
+                          state.userInfoEntity?.isSupervisor() ?? false,
+                    );
                   }));
                 } else if (widget.navigationFrom ==
                     NavigationFrom.ptpMomBottomTab) {

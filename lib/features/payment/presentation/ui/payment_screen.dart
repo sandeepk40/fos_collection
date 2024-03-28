@@ -48,6 +48,7 @@ class PaymentScreen extends StatelessWidget {
       child: PaymentScreenView(
         allocatedAccountEntity: allocatedAccountEntity,
         paymentScreenActions: paymentScreenActions ?? PaymentScreenActions(),
+        isSupervisor: isSupervisor,
       ),
     );
   }

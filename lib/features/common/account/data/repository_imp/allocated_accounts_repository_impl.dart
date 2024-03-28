@@ -256,6 +256,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
               followupDate: account.followupDate,
               isCycleDue: checkCalendarDateSame(calendarDate, account.dDate),
               isPTP: checkCalendarDateSame(calendarDate, account.ptpDate),
+              is3BrokenPTP:account.is3BrokenPTP,
               contactNumberList: account.contactNumberDBList
                   .map(
                     (e) => ContactNumberEntity(
@@ -289,6 +290,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                   makeAndModel:
                       account.vehicleDetails?.vehicleMakeAndModel ?? "",
                   vehicleColor: account.vehicleDetails?.vehicleColor)),
+
         )
         .toList();
   }

@@ -19,7 +19,8 @@ class _AchMandateApi implements AchMandateApi {
   String? baseUrl;
 
   @override
-  Future<EMandateResponseModel> getEMandateResult({String? mobileNumber}) async {
+  Future<EMandateResponseModel> getEMandateResult(
+      {String? mobileNumber}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{r'mobileNumber': mobileNumber};
     queryParameters.removeWhere((k, v) => v == null);

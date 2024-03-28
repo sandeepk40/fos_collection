@@ -62,6 +62,9 @@ const String kCollectionPropensity = "Collection propensity";
 const String kRepaymentScheduleView = "Repayment schedule";
 const String kView = "View";
 const String kRegister = "Register";
+const String kContinue = "Continue";
+const String kSwap = "Swap";
+const String kRectify = "Rectify";
 //bureau_history_entity.dart
 const String kOffUsLastPaymentDate = "Off-us last payment date";
 const String kOffUsPaymentAmount = "Off-us payment amount";
@@ -365,6 +368,7 @@ const String kLastReceiptIssuedMobileNo = "Last Receipt Issued Mobile No.";
 const String kFail = "failure";
 const String kActive = "Active";
 const String kInActive = "Inactive";
+const String kDeclined = "Declined";
 const String noAgentDetailFound =
     "Agent mobile number is not found. Please check.";
 const String kCallPlaced = "Call successfully placed";

@@ -3,6 +3,7 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/entity/contact_number_entity.dart";
@@ -123,15 +124,30 @@ class PaymentHistoryWidget extends StatelessWidget {
       borrowerCoBorrowersMap.putIfAbsent(
           "${NACHConstants.kCoBorrower} $count", () => element.name());
     });
-    collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
-      return SelectBankAccountScreen(
-        installmentAmount: installmentAmount ?? 0.0,
-        listContactNumber: listContactNumber ?? [],
-        hpaNumber: paymentHistoryEntity?.hpaNo ?? "",
-        borrowerCoBorrowersMap: borrowerCoBorrowersMap,
-        isIndividual: isIndividual,
-      );
-    }));
+
+    switch (paymentHistoryEntity?.nachCurrentStatusTypes) {
+      case NachCurrentStatusTypes.active:
+        break;
+      case NachCurrentStatusTypes.inActive:
+        break;
+      case NachCurrentStatusTypes.pending:
+        break;
+      case NachCurrentStatusTypes.declined:
+        break;
+      case NachCurrentStatusTypes.rejected:
+        break;
+      default:
+        collectionGlobalNavigatorKey.currentState
+            ?.push(MaterialPageRoute(builder: (context) {
+          return SelectBankAccountScreen(
+            installmentAmount: installmentAmount ?? 0.0,
+            listContactNumber: listContactNumber ?? [],
+            hpaNumber: paymentHistoryEntity?.hpaNo ?? "",
+            borrowerCoBorrowersMap: borrowerCoBorrowersMap,
+            isIndividual: isIndividual,
+          );
+        }));
+        break;
+    }
   }
 }

@@ -1,5 +1,6 @@
 import "dart:collection";
 import "package:equatable/equatable.dart";
+import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../data/model/payment_history_response_model.dart";
 import "../../presentation/ui/components/table_widget.dart";
@@ -11,6 +12,7 @@ class PaymentHistoryEntity extends Equatable {
   List<PaymentHistoryItemEntity>? payments;
   String? lastReceiptIssuedMobileNo;
   String? currentNACHMandateStatus;
+  NachCurrentStatusTypes? nachCurrentStatusTypes;
   bool? isLoading;
   String? status;
   String? state;
@@ -36,6 +38,7 @@ class PaymentHistoryEntity extends Equatable {
     this.branch,
     this.gstinnumber,
     this.userId,
+    this.nachCurrentStatusTypes,
   });
 
   PaymentHistoryEntity copyWith(
@@ -51,6 +54,7 @@ class PaymentHistoryEntity extends Equatable {
       String? mahindraFinanceBranchAddress,
       String? branch,
       String? userId,
+      NachCurrentStatusTypes? nachCurrentStatusTypes,
       String? gstinnumber}) {
     return PaymentHistoryEntity(
         currentNACHMandateStatus:
@@ -68,6 +72,8 @@ class PaymentHistoryEntity extends Equatable {
         gstinnumber: gstinnumber ?? this.gstinnumber,
         mahindraFinanceBranchAddress:
             mahindraFinanceBranchAddress ?? this.mahindraFinanceBranchAddress,
+        nachCurrentStatusTypes:
+            nachCurrentStatusTypes ?? this.nachCurrentStatusTypes,
         principalPlaceForBusiness:
             principalPlaceForBusiness ?? this.principalPlaceForBusiness);
   }
@@ -85,9 +91,25 @@ class PaymentHistoryEntity extends Equatable {
     ];
     paymentHistoryTableData[kCurrentNACHMandateStatus] = [
       TableCell(cellText: currentNACHMandateStatus ?? ""),
-      TableCell(cellText: kRegister, isHyperLink: true)
+      TableCell(cellText: getNachHyperLinkButtonTitle(), isHyperLink: true)
     ];
     return paymentHistoryTableData;
+  }
+
+  String getNachHyperLinkButtonTitle() {
+    switch (nachCurrentStatusTypes) {
+      case NachCurrentStatusTypes.active:
+        return kSwap;
+      case NachCurrentStatusTypes.inActive:
+        return kRegister;
+      case NachCurrentStatusTypes.rejected:
+        return kRectify;
+      case NachCurrentStatusTypes.declined:
+      case NachCurrentStatusTypes.pending:
+        return kContinue;
+      default:
+        return kRegister;
+    }
   }
 
   @override

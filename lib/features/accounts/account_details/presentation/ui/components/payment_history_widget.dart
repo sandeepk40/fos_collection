@@ -135,6 +135,16 @@ class PaymentHistoryWidget extends StatelessWidget {
       case NachCurrentStatusTypes.declined:
         break;
       case NachCurrentStatusTypes.rejected:
+        collectionGlobalNavigatorKey.currentState
+            ?.push(MaterialPageRoute(builder: (context) {
+          return MandateRectificationScreen(
+            installmentAmount: installmentAmount ?? 0.0,
+            listContactNumber: listContactNumber ?? [],
+            hpaNumber: paymentHistoryEntity?.hpaNo ?? "",
+            borrowerCoBorrowersMap: borrowerCoBorrowersMap,
+            isIndividual: isIndividual,
+          );
+        }));
         break;
       default:
         collectionGlobalNavigatorKey.currentState

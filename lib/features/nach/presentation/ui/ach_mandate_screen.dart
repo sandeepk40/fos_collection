@@ -267,9 +267,10 @@ class ACHMandateView extends StatelessWidget {
   void _proceedButtonAction(BuildContext context, String selectedAchValue) {
     switch (selectedAchValue) {
       case NACHConstants.kEMandate:
-        context.read<ACHMandateBloc>().add(ACHProceedButtonEvent());
+        _getEMandateUPIStatus(context);
         break;
       case NACHConstants.kENach:
+        _getEMandateUPIStatus(context);
         break;
       case NACHConstants.kScanNach:
         Navigator.push(
@@ -278,10 +279,15 @@ class ACHMandateView extends StatelessWidget {
         );
         break;
       case NACHConstants.kUpi:
+        _getEMandateUPIStatus(context);
         break;
       default:
         break;
     }
+  }
+
+  void _getEMandateUPIStatus(BuildContext context) {
+    context.read<ACHMandateBloc>().add(ACHProceedButtonEvent());
   }
 
   void _showSuccessPopUp(BuildContext buildContext) {

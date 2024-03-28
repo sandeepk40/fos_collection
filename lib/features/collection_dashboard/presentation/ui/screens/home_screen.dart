@@ -146,31 +146,42 @@ class _HomeScreenViewState extends State<HomeScreenView> {
       physics: NeverScrollableScrollPhysics(),
       slivers: <Widget>[
         SliverAppBar(
-          expandedHeight:
-              state.homeScreenEntity?.isSuperVisor ?? false ? 50 : 150,
+          expandedHeight: state.homeScreenEntity == null
+              ? Constants.kSize50
+              : (state.homeScreenEntity?.isSuperVisor ?? false
+                  ? Constants.kSize50
+                  : Constants.kSize150),
           backgroundColor: AppColors.primaryBlack,
           title: Container(
             alignment: Alignment.topLeft,
             child: Text(
-              context.collectionCommonLocalization.collectionDashboardText,
+              state.homeScreenEntity == null
+                  ? ""
+                  : (state.homeScreenEntity?.isSuperVisor ?? false
+                      ? context
+                          .collectionCommonLocalization.collectionsDashboardText
+                      : context.collectionCommonLocalization
+                          .collectionDashboardText),
               style: TextStyle(fontSize: Constants.kSize15),
             ),
           ),
-          flexibleSpace: state.homeScreenEntity?.isSuperVisor ?? false
+          flexibleSpace: state.homeScreenEntity == null
               ? null
-              : HomeHeaderWidget(
-                  isSuperVisor: state.homeScreenEntity?.isSuperVisor,
-                  xoXoDayIncentive:
-                      state.homeScreenEntity?.xoxodayIncentive ?? "",
-                  xoXoDayUrl: state.homeScreenEntity?.xoxodayUrl ?? "",
-                  onXOXOClick: (String url) {
-                    if (state.isNetworkStatus) {
-                      context
-                          .read<HomeScreenBloc>()
-                          .add(XOXOUrlLaunchTapEvent(url: url));
-                    }
-                  },
-                ),
+              : (state.homeScreenEntity?.isSuperVisor ?? false
+                  ? null
+                  : HomeHeaderWidget(
+                      isSuperVisor: state.homeScreenEntity?.isSuperVisor,
+                      xoXoDayIncentive:
+                          state.homeScreenEntity?.xoxodayIncentive ?? "",
+                      xoXoDayUrl: state.homeScreenEntity?.xoxodayUrl ?? "",
+                      onXOXOClick: (String url) {
+                        if (state.isNetworkStatus) {
+                          context
+                              .read<HomeScreenBloc>()
+                              .add(XOXOUrlLaunchTapEvent(url: url));
+                        }
+                      },
+                    )),
         ),
         SliverToBoxAdapter(
           child: Container(
@@ -285,53 +296,56 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                 state.homeScreenEntity?.myCollectionSummary ??
                                     []),
                       ),
-                      Column(
-                        children: [
-                          const SizedBox(height: Constants.kSize16),
-                          QuickUtilitiesHeader(),
-                          const SizedBox(height: Constants.kSize16),
-                          QuickUtilitiesDetails(
-                            isSuperVisor: state.homeScreenEntity?.isSuperVisor,
-                            isOnline: state.isNetworkStatus,
-                            onPressedTile: (menu) {
-                              switch (menu) {
-                                case QuickUtilMenu.account:
-                                  collectionGlobalNavigatorKey.currentState
-                                      ?.push(
-                                          MaterialPageRoute(builder: (context) {
-                                    return AllocatedAccountsPage(
-                                        allocatedAccountsActions:
-                                            AllocatedAccountsActions());
-                                  })).then((value) => context
-                                          .read<HomeScreenBloc>()
-                                          .add(GetLandingCollectionsEvent()));
-                                  break;
-                                case QuickUtilMenu.rollRate:
-                                  collectionGlobalNavigatorKey.currentState
-                                      ?.push(
-                                          MaterialPageRoute(builder: (context) {
-                                    return RollRateScreen();
-                                  })).then((value) => context
-                                          .read<HomeScreenBloc>()
-                                          .add(GetLandingCollectionsEvent()));
-                                  ;
-                                  break;
-                                case QuickUtilMenu.calendar:
-                                  collectionGlobalNavigatorKey.currentState
-                                      ?.push(
-                                          MaterialPageRoute(builder: (context) {
-                                    return MyCalendarScreen();
-                                  }));
-                                  break;
+                      Visibility(
+                        visible: state.homeScreenEntity != null,
+                        child: Column(
+                          children: [
+                            const SizedBox(height: Constants.kSize16),
+                            QuickUtilitiesHeader(),
+                            const SizedBox(height: Constants.kSize16),
+                            QuickUtilitiesDetails(
+                              isSuperVisor: state.homeScreenEntity?.isSuperVisor,
+                              isOnline: state.isNetworkStatus,
+                              onPressedTile: (menu) {
+                                switch (menu) {
+                                  case QuickUtilMenu.account:
+                                    collectionGlobalNavigatorKey.currentState
+                                        ?.push(
+                                            MaterialPageRoute(builder: (context) {
+                                      return AllocatedAccountsPage(
+                                          allocatedAccountsActions:
+                                              AllocatedAccountsActions());
+                                    })).then((value) => context
+                                            .read<HomeScreenBloc>()
+                                            .add(GetLandingCollectionsEvent()));
+                                    break;
+                                  case QuickUtilMenu.rollRate:
+                                    collectionGlobalNavigatorKey.currentState
+                                        ?.push(
+                                            MaterialPageRoute(builder: (context) {
+                                      return RollRateScreen();
+                                    })).then((value) => context
+                                            .read<HomeScreenBloc>()
+                                            .add(GetLandingCollectionsEvent()));
+                                    ;
+                                    break;
+                                  case QuickUtilMenu.calendar:
+                                    collectionGlobalNavigatorKey.currentState
+                                        ?.push(
+                                            MaterialPageRoute(builder: (context) {
+                                      return MyCalendarScreen();
+                                    }));
+                                    break;
 
-                                case QuickUtilMenu.feTracking:
-                                default:
-                                  break;
-                              }
-                            },
-                          ),
-                          const SizedBox(height: Constants.kSize16),
-                        ],
+                                  case QuickUtilMenu.feTracking:
+                                  default:
+                                    break;
+                                }
+                              },
+                            ),
+                            const SizedBox(height: Constants.kSize16),
+                          ],
+                        ),
                       ),
                     ],
                   ),

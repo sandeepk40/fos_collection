@@ -55,7 +55,7 @@ class ACHMandateBloc extends Bloc<ACHMandateEvent, ACHMandateState> {
         listContactNumber: event.listContactNumber,
         achMandateList: achMandateList,
         isUPIValid: (event.installmentAmount ?? 0.0) <
-                MasterConfig.dataConfig.installmentAmountLimit
+                MasterConfig.dataConfig.nachUpiInstallmentAmountLimit
             ? true
             : false,
         status: ACHMandateStatus.success));

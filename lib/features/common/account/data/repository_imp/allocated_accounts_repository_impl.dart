@@ -330,6 +330,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                 AllocatedAccountsUtils.getRiskType(account.riskRating ?? "")
                     .riskTypeColor,
             allocatedUser: account.allocatedUser,
+            isAllocatedToMyReportee: account.isAllocatedToMyReportee,
             aic: account.aic,
             legalCharges: account.legalCharges,
             vehicleReleaseCharges: account.vehicleReleaseCharges,

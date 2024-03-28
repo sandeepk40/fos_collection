@@ -8,29 +8,62 @@ import "package:dls/widgets/buttons/outlined_buttons/outlined_button_widget.dart
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "select_bank_account_screen.dart";
 import "../../../../core/components/no_data_found_widget.dart";
 import "../../../../core/constants/app_constants.dart";
+import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../domain/entities/select_bank_account_entity.dart";
 import "../bloc/mandate_rectification_bloc.dart";
 import "components/bank_account_widget.dart";
+import "components/upload_nach_bottom_sheet.dart";
 
 class MandateRectificationScreen extends StatelessWidget {
-  const MandateRectificationScreen({super.key});
+  const MandateRectificationScreen({
+    super.key,
+    required this.borrowerCoBorrowersMap,
+    required this.listContactNumber,
+    required this.hpaNumber,
+    required this.isIndividual,
+    required this.installmentAmount,
+  });
+  final Map<String, String> borrowerCoBorrowersMap;
+  final List<ContactNumberEntity> listContactNumber;
+  final String hpaNumber;
+  final bool isIndividual;
+  final double installmentAmount;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) =>
           MandateRectificationBloc()..add(MandateRectificationInitialEvent()),
-      child: MandateRectificationView(),
+      child: MandateRectificationView(
+        borrowerCoBorrowersMap: borrowerCoBorrowersMap,
+        listContactNumber: listContactNumber,
+        hpaNumber: hpaNumber,
+        isIndividual: isIndividual,
+        installmentAmount: installmentAmount,
+      ),
     );
   }
 }
 
 class MandateRectificationView extends StatelessWidget {
-  const MandateRectificationView({super.key});
+  const MandateRectificationView({
+    super.key,
+    required this.borrowerCoBorrowersMap,
+    required this.listContactNumber,
+    required this.hpaNumber,
+    required this.isIndividual,
+    required this.installmentAmount,
+  });
+  final Map<String, String> borrowerCoBorrowersMap;
+  final List<ContactNumberEntity> listContactNumber;
+  final String hpaNumber;
+  final bool isIndividual;
+  final double installmentAmount;
 
   bool isBankAccountListNotEmpty(List<SelectBankAccountEntity>? list) {
     return list?.isNotEmpty ?? false ? true : false;
@@ -92,7 +125,6 @@ class MandateRectificationView extends StatelessWidget {
                           Padding(
                             padding: const EdgeInsets.only(
                                 top: Constants.kPadding20,
-                                bottom: Constants.kPadding16,
                                 left: Constants.kPadding16,
                                 right: Constants.kPadding16),
                             child: ListView.builder(
@@ -175,6 +207,17 @@ class MandateRectificationView extends StatelessWidget {
                           height: Constants.kSize40,
                           width: Constants.kSize128,
                           onButtonPress: () {
+                            collectionGlobalNavigatorKey.currentState
+                                ?.push(MaterialPageRoute(builder: (context) {
+                              return SelectBankAccountScreen(
+                                installmentAmount: installmentAmount,
+                                listContactNumber: listContactNumber,
+                                hpaNumber: hpaNumber,
+                                borrowerCoBorrowersMap: borrowerCoBorrowersMap,
+                                isIndividual: isIndividual,
+                              );
+                            }));
+                            // _showBottomSheet(context);
                             // showAddBankAccountBottomSheet(context);
                           },
                         ),
@@ -192,6 +235,7 @@ class MandateRectificationView extends StatelessWidget {
                         child: FilledButtonWidget(
                           title: context.allocatedAccountLocalization.rectify,
                           width: Constants.kSize128,
+                          onButtonPress: state.isRectifyEnable ? () {} : null,
                           // onButtonPress: getBankAccountList(state
                           //     .selectBankAccountListEntity
                           //     ?.accountList) &&
@@ -230,6 +274,24 @@ class MandateRectificationView extends StatelessWidget {
               ),
             ],
           ),
+        );
+      },
+    );
+  }
+
+  void _showBottomSheet(BuildContext buildContext) {
+    showModalBottomSheet(
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(Constants.kPadding16),
+            topRight: Radius.circular(Constants.kPadding16)),
+      ),
+      context: buildContext,
+      builder: (context) {
+        return FractionallySizedBox(
+          heightFactor: 0.8,
+          child: UploadNachBottomSheet(),
         );
       },
     );

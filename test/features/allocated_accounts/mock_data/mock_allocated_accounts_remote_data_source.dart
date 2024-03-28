@@ -1,5 +1,6 @@
 import "dart:convert";
 import "package:database/collection/data_sync/tables/allocated_account_db.dart";
+import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:database/collection/data_sync/allocated_accounts_filters_db_datasource.dart";
 import "package:fos_collection/features/accounts/account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
@@ -307,6 +308,19 @@ class MockAllocatedAccountsDbSource extends Mock
       {String? searchText, String? calendarDate,bool? is3BrokenPTP}) {
     return [
       AllocatedAccountDB("1234567", DateTime.now(), accountStatus: "SBC")
+    ];
+  }
+}
+
+class MockAllocatedAccountsDbSourceWithContractStatus extends Mock
+    implements AllocatedAccountsDbDataSource {
+  @override
+  List<AllocatedAccountDB> fetchAccountListing(
+      int currentPage, int itemsPerPage, Map? filterSortSearch,
+      {String? searchText, String? calendarDate}) {
+    return [
+      AllocatedAccountDB("1234567", DateTime.now(),
+          accountStatus: "SBC", contractStatus: kDL, repoStatus: "R")
     ];
   }
 }

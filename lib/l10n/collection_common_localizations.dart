@@ -882,6 +882,12 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'Employees logged In'**
   String get employeesLoggedIn;
+
+  /// No description provided for @collectionsDashboardText.
+  ///
+  /// In en, this message translates to:
+  /// **'Collections Dashboard'**
+  String get collectionsDashboardText;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

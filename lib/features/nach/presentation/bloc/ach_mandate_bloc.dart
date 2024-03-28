@@ -44,6 +44,7 @@ class ACHMandateBloc extends Bloc<ACHMandateEvent, ACHMandateState> {
             state.loanAccountNumber, state.selectedAchValue);
     if (result is Success<EMandateEntity>) {
       emit(state.copyWith(
+          showLoader: false,
           eMandateStatus: result.data.eMandateStatus,
           status: ACHMandateStatus.eMandateSuccess));
     } else if (result is Fail) {
@@ -55,6 +56,7 @@ class ACHMandateBloc extends Bloc<ACHMandateEvent, ACHMandateState> {
       ACHMandateInitialEvent event, Emitter<ACHMandateState> emit) async {
     emit(state.copyWith(showLoader: true));
     emit(state.copyWith(
+        showLoader: false,
         loanAccountNumber: event.loanAccountNumber,
         listContactNumber: event.listContactNumber,
         achMandateList: achMandateList,

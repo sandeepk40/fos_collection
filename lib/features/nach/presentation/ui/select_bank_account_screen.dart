@@ -565,6 +565,7 @@ class SelectBankAccountView extends StatelessWidget {
               collectionGlobalNavigatorKey.currentState
                   ?.push(MaterialPageRoute(builder: (context) {
                 return ACHMandateScreen(
+                  loanAccountNumber: accountState.hpaNumber,
                   listContactNumber: listContactNumber ?? [],
                   installmentAmount: installmentAmount ?? 0.0,
                 );

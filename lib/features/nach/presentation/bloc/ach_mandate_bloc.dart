@@ -31,14 +31,17 @@ class ACHMandateBloc extends Bloc<ACHMandateEvent, ACHMandateState> {
   void handleFailure(
       Emitter<ACHMandateState> emit, Fail failure, ACHMandateStatus status) {
     emit(state.copyWith(
-        errorMessage: failure.errorMessage ?? "", status: status));
+        showLoader: false,
+        errorMessage: failure.errorMessage ?? "",
+        status: status));
   }
 
   Future<void> _getEMandateStatusValue(
       ACHProceedButtonEvent event, Emitter<ACHMandateState> emit) async {
-    emit(state.copyWith(status: ACHMandateStatus.loading));
-    final Result<EMandateEntity> result = await mandatoryRepository
-        .getEMandateStatus(state.selectedContactNumber);
+    emit(state.copyWith(showLoader: true));
+    final Result<EMandateEntity> result =
+        await mandatoryRepository.getEMandateStatus(state.selectedContactNumber,
+            state.loanAccountNumber, state.selectedAchValue);
     if (result is Success<EMandateEntity>) {
       emit(state.copyWith(
           eMandateStatus: result.data.eMandateStatus,
@@ -50,8 +53,9 @@ class ACHMandateBloc extends Bloc<ACHMandateEvent, ACHMandateState> {
 
   Future<void> _getAchMandateList(
       ACHMandateInitialEvent event, Emitter<ACHMandateState> emit) async {
-    emit(state.copyWith(status: ACHMandateStatus.loading));
+    emit(state.copyWith(showLoader: true));
     emit(state.copyWith(
+        loanAccountNumber: event.loanAccountNumber,
         listContactNumber: event.listContactNumber,
         achMandateList: achMandateList,
         isUPIValid: (event.installmentAmount ?? 0.0) <

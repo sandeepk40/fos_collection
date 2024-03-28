@@ -24,13 +24,16 @@ class AchMandateRepositoryImpl extends AchMandatoryRepository {
   }
 
   @override
-  Future<Result<EMandateEntity>> getEMandateStatus(String mobileNumber) async {
+  Future<Result<EMandateEntity>> getEMandateStatus(
+      String mobileNumber, String loanAccountNumber, String requestType) async {
     if (await networkInfo.isInternetAvailable() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
-      EMandateResponseModel response =
-          await _achMandateApi.getEMandateResult(mobileNumber: mobileNumber);
+      EMandateResponseModel response = await _achMandateApi.getEMandateResult(
+          mobileNumber: mobileNumber,
+          loanAccountNumber: loanAccountNumber,
+          requestType: requestType);
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           if (response.data != null) {

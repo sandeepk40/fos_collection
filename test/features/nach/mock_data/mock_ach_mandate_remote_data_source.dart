@@ -18,7 +18,9 @@ final failureResponse = json.decode(
 class MockAchMandateSuccessApi extends Mock implements AchMandateApi {
   @override
   Future<EMandateResponseModel> getEMandateResult(
-      {String? mobileNumber}) async {
+      {String? mobileNumber,
+      String? requestType,
+      String? loanAccountNumber}) async {
     final value = EMandateResponseModel.fromJson(getEMandateAPIResponse);
     return Future.value(value);
   }
@@ -27,7 +29,9 @@ class MockAchMandateSuccessApi extends Mock implements AchMandateApi {
 class MockAchMandateNoResponseApi extends Mock implements AchMandateApi {
   @override
   Future<EMandateResponseModel> getEMandateResult(
-      {String? mobileNumber}) async {
+      {String? mobileNumber,
+      String? requestType,
+      String? loanAccountNumber}) async {
     final value = EMandateResponseModel.fromJson(getEMandateAPINoDataResponse);
     return Future.value(value);
   }
@@ -36,7 +40,9 @@ class MockAchMandateNoResponseApi extends Mock implements AchMandateApi {
 class MockAchMandateFailureApi extends Mock implements AchMandateApi {
   @override
   Future<EMandateResponseModel> getEMandateResult(
-      {String? mobileNumber}) async {
+      {String? mobileNumber,
+      String? requestType,
+      String? loanAccountNumber}) async {
     final value = EMandateResponseModel.fromJson(failureResponse);
     return Future.value(value);
   }
@@ -50,21 +56,18 @@ class MockNetworkConnectivityInfo extends Mock
   }
 }
 
-List<ContactNumberEntity> getContactNumbers(){
-
+List<ContactNumberEntity> getContactNumbers() {
   List<ContactNumberEntity> contactNumberList = [
     ContactNumberEntity(
-      type: "PRIMARYMOBILENO",
-      id: 35,
-      isInvalidContactNumber: false,
-      phoneNumber: "9619803979"
-    ),
+        type: "PRIMARYMOBILENO",
+        id: 35,
+        isInvalidContactNumber: false,
+        phoneNumber: "9619803979"),
     ContactNumberEntity(
         type: "ALTERNATEMOBILENO",
         id: 36,
         isInvalidContactNumber: false,
-        phoneNumber: "7025940353"
-    )
+        phoneNumber: "7025940353")
   ];
 
   return contactNumberList;

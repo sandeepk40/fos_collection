@@ -115,6 +115,7 @@ void main() {
       childWidget: BlocProvider<ACHMandateBloc>(
         create: (_) => achMandateBloc
           ..add(ACHMandateInitialEvent(
+              loanAccountNumber: "",
               installmentAmount: 17000,
               listContactNumber: getContactNumbers())),
         child: ACHMandateView(
@@ -199,108 +200,108 @@ void main() {
   });
 
   testWidgets("ACH Mandate Screen Dialog with Ok button",
-          (WidgetTester tester) async {
-        MockAchMandateSuccessApi mockAchMandateSuccessApi =
+      (WidgetTester tester) async {
+    MockAchMandateSuccessApi mockAchMandateSuccessApi =
         MockAchMandateSuccessApi();
 
-        achMandateRepositoryImpl = AchMandateRepositoryImpl(
-          networkInfo: MockNetworkConnectivityInfo(),
-          achMandateApi: mockAchMandateSuccessApi,
-        );
+    achMandateRepositoryImpl = AchMandateRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      achMandateApi: mockAchMandateSuccessApi,
+    );
 
-        final ACHMandateBloc achMandateBloc =
+    final ACHMandateBloc achMandateBloc =
         ACHMandateBloc(mandatoryRepository: achMandateRepositoryImpl);
 
-        mockNavigatorObserver = MockNavigatorObserver();
+    mockNavigatorObserver = MockNavigatorObserver();
 
-        final TestableWidgetWrapper widget = TestableWidgetWrapper(
-          mockObserver: mockNavigatorObserver,
-          childWidget: BlocProvider<ACHMandateBloc>(
-            create: (_) => achMandateBloc
-              ..add(ACHMandateInitialEvent(
-                  installmentAmount: 17000,
-                  listContactNumber: getContactNumbers())),
-            child: ACHMandateView(
-              listContactNumber: getContactNumbers(),
-            ),
-          ),
-        );
-        await tester.pumpWidget(widget);
-        await tester.binding.setSurfaceSize(Size(1064, 768));
-        await tester.pumpAndSettle(const Duration(milliseconds: 400));
-        expect(find.byType(ACHMandateView), findsWidgets);
-        await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
+      childWidget: BlocProvider<ACHMandateBloc>(
+        create: (_) => achMandateBloc
+          ..add(ACHMandateInitialEvent(
+              installmentAmount: 17000,
+              listContactNumber: getContactNumbers())),
+        child: ACHMandateView(
+          listContactNumber: getContactNumbers(),
+        ),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    expect(find.byType(ACHMandateView), findsWidgets);
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
 
-        final proceedButton = find.text("Proceed").first;
-        expect(proceedButton, findsOneWidget);
+    final proceedButton = find.text("Proceed").first;
+    expect(proceedButton, findsOneWidget);
 
-        achMandateBloc.emit(ACHMandateState(
-            selectedAchValue: NACHConstants.kEMandate,
-            selectedContactNumber: "9619803979"));
+    achMandateBloc.emit(ACHMandateState(
+        selectedAchValue: NACHConstants.kEMandate,
+        selectedContactNumber: "9619803979"));
 
-        await tester.pumpWidget(widget);
-        await tester.tap(proceedButton);
-        await tester.pumpAndSettle(const Duration(milliseconds: 4000));
+    await tester.pumpWidget(widget);
+    await tester.tap(proceedButton);
+    await tester.pumpAndSettle(const Duration(milliseconds: 4000));
 
-        expect(find.byType(PennyDropDialogWidget), findsOneWidget);
+    expect(find.byType(PennyDropDialogWidget), findsOneWidget);
 
-        final okButton = find.text("Ok").first;
-        expect(okButton, findsOneWidget);
-        await tester.tap(okButton);
-        await tester.pumpAndSettle(const Duration(milliseconds: 4000));
-      });
+    final okButton = find.text("Ok").first;
+    expect(okButton, findsOneWidget);
+    await tester.tap(okButton);
+    await tester.pumpAndSettle(const Duration(milliseconds: 4000));
+  });
 
   testWidgets("ACH Mandate Screen Dialog with Close button",
-          (WidgetTester tester) async {
-        MockAchMandateSuccessApi mockAchMandateSuccessApi =
+      (WidgetTester tester) async {
+    MockAchMandateSuccessApi mockAchMandateSuccessApi =
         MockAchMandateSuccessApi();
 
-        achMandateRepositoryImpl = AchMandateRepositoryImpl(
-          networkInfo: MockNetworkConnectivityInfo(),
-          achMandateApi: mockAchMandateSuccessApi,
-        );
+    achMandateRepositoryImpl = AchMandateRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      achMandateApi: mockAchMandateSuccessApi,
+    );
 
-        final ACHMandateBloc achMandateBloc =
+    final ACHMandateBloc achMandateBloc =
         ACHMandateBloc(mandatoryRepository: achMandateRepositoryImpl);
 
-        mockNavigatorObserver = MockNavigatorObserver();
+    mockNavigatorObserver = MockNavigatorObserver();
 
-        final TestableWidgetWrapper widget = TestableWidgetWrapper(
-          mockObserver: mockNavigatorObserver,
-          childWidget: BlocProvider<ACHMandateBloc>(
-            create: (_) => achMandateBloc
-              ..add(ACHMandateInitialEvent(
-                  installmentAmount: 17000,
-                  listContactNumber: getContactNumbers())),
-            child: ACHMandateView(
-              listContactNumber: getContactNumbers(),
-            ),
-          ),
-        );
-        await tester.pumpWidget(widget);
-        await tester.binding.setSurfaceSize(Size(1064, 768));
-        await tester.pumpAndSettle(const Duration(milliseconds: 400));
-        expect(find.byType(ACHMandateView), findsWidgets);
-        await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
+      childWidget: BlocProvider<ACHMandateBloc>(
+        create: (_) => achMandateBloc
+          ..add(ACHMandateInitialEvent(
+              installmentAmount: 17000,
+              listContactNumber: getContactNumbers())),
+        child: ACHMandateView(
+          listContactNumber: getContactNumbers(),
+        ),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    expect(find.byType(ACHMandateView), findsWidgets);
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
 
-        final proceedButton = find.text("Proceed").first;
-        expect(proceedButton, findsOneWidget);
+    final proceedButton = find.text("Proceed").first;
+    expect(proceedButton, findsOneWidget);
 
-        achMandateBloc.emit(ACHMandateState(
-            selectedAchValue: NACHConstants.kEMandate,
-            selectedContactNumber: "9619803979"));
+    achMandateBloc.emit(ACHMandateState(
+        selectedAchValue: NACHConstants.kEMandate,
+        selectedContactNumber: "9619803979"));
 
-        await tester.pumpWidget(widget);
-        await tester.tap(proceedButton);
-        await tester.pumpAndSettle(const Duration(milliseconds: 4000));
+    await tester.pumpWidget(widget);
+    await tester.tap(proceedButton);
+    await tester.pumpAndSettle(const Duration(milliseconds: 4000));
 
-        expect(find.byType(PennyDropDialogWidget), findsOneWidget);
+    expect(find.byType(PennyDropDialogWidget), findsOneWidget);
 
-        final closeIcon = find.byIcon(Icons.close).first;
-        expect(closeIcon, findsOneWidget);
-        await tester.tap(closeIcon);
-        await tester.pumpAndSettle(const Duration(milliseconds: 4000));
-      });
+    final closeIcon = find.byIcon(Icons.close).first;
+    expect(closeIcon, findsOneWidget);
+    await tester.tap(closeIcon);
+    await tester.pumpAndSettle(const Duration(milliseconds: 4000));
+  });
 
   testWidgets("ACH Mandate Screen Proceed Button with UPI",
       (WidgetTester tester) async {
@@ -393,7 +394,7 @@ void main() {
 
   testWidgets("ACH Mandate Screen with Failure", (WidgetTester tester) async {
     MockAchMandateFailureApi mockAchMandateFailureApi =
-    MockAchMandateFailureApi();
+        MockAchMandateFailureApi();
 
     achMandateRepositoryImpl = AchMandateRepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),
@@ -401,7 +402,7 @@ void main() {
     );
 
     final ACHMandateBloc achMandateBloc =
-    ACHMandateBloc(mandatoryRepository: achMandateRepositoryImpl);
+        ACHMandateBloc(mandatoryRepository: achMandateRepositoryImpl);
 
     mockNavigatorObserver = MockNavigatorObserver();
 

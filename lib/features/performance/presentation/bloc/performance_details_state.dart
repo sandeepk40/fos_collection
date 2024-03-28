@@ -1,7 +1,8 @@
-import "package:dls/widgets/sticky_table/header_row.dart";
-import "package:dls/widgets/sticky_table/sticky_column.dart";
-import "package:dls/widgets/sticky_table/sticky_row.dart";
 import "package:equatable/equatable.dart";
+
+import "../../../collection_dashboard/domain/entities/performance/performance_metric_entity.dart";
+import "../../../common/master_config.dart";
+import "../../../my_calendar/domain/entities/reportee_entity.dart";
 
 enum PerformanceDetailsStatus {
   initial,
@@ -14,27 +15,31 @@ enum PerformanceDetailsStatus {
 class PerformanceDetailsState extends Equatable {
   final PerformanceDetailsStatus status;
   final String errorMessage;
-  final Map<StickyColumn, List<StickyRow>> data;
-  final List<HeaderRow>? headerRows;
+  final Map<ReporteeEntity, List<PerformanceMetricEntity>> bodyData;
+  final List<DashboardDataValueEntity>? headerRows;
+  final int totalCount;
 
   const PerformanceDetailsState(
       {this.status = PerformanceDetailsStatus.none,
         this.errorMessage = "",
-        required this.data,
-        this.headerRows
+        required this.bodyData,
+        this.headerRows,
+        this.totalCount = 0,
       });
 
   PerformanceDetailsState copyWith({
     String? errorMessage,
     PerformanceDetailsStatus? status,
-    Map<StickyColumn, List<StickyRow>>? data,
-    List<HeaderRow>? headerRows
+    Map<ReporteeEntity, List<PerformanceMetricEntity>>? data,
+    List<DashboardDataValueEntity>? headerRows,
+    int? totalCount
   }) {
     return PerformanceDetailsState(
         errorMessage: errorMessage ?? this.errorMessage,
         status: status ?? this.status,
-        data: data ?? this.data,
-        headerRows: headerRows ?? this.headerRows
+        bodyData: data ?? bodyData,
+        headerRows: headerRows ?? this.headerRows,
+        totalCount: totalCount ?? this.totalCount
     );
   }
 
@@ -42,7 +47,8 @@ class PerformanceDetailsState extends Equatable {
   List<Object?> get props => <Object?>[
     status,
     errorMessage,
-    data,
-    headerRows
+    bodyData,
+    headerRows,
+    totalCount
   ];
 }

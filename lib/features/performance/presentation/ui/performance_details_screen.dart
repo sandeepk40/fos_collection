@@ -3,19 +3,13 @@ import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
-import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
-import "package:dls/widgets/sticky_table/data_table_cell_widget.dart";
-import "package:dls/widgets/sticky_table/header_row.dart";
-import "package:dls/widgets/sticky_table/sticky_column.dart";
-import "package:dls/widgets/sticky_table/sticky_row.dart";
-import "package:dls/widgets/sticky_table/sticky_table_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+
 import "../../../../core/components/custom_loading_indicator.dart";
-import "../../../../core/constants/app_constants.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/utils/common_utils.dart";
-import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "../../../widgets/performance_table_widget.dart";
 import "../bloc/performance_details_bloc.dart";
 import "../bloc/performance_details_event.dart";
 import "../bloc/performance_details_state.dart";
@@ -71,167 +65,17 @@ class PerformanceDetailsScreenView extends StatelessWidget {
           body: state.status == PerformanceDetailsStatus.loading
               ? Center(child: CustomLoadingIndicator())
               : Center(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 24, 0, 0),
-                      child: StickyTableWidget(
-                        cellBodyHeight: 56,
-                        cellWidth: 110,
-                        firstHeaderCellBuilder: () {
-                          return Container(
-                            decoration: BoxDecoration(
-                              color: context.getColor(AppColor.secondary_light_blue2),
-                              borderRadius: BorderRadius.only(
-                                  topLeft: Radius.circular(10)),
-                              border: Border.all(
-                                color: Colors.white10,
-                              ),
-                            ),
-                            child: Center(
-                              child: Text(
-                                context.collectionCommonLocalization.performanceTableFieldName,
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                    fontSize: 12.0,
-                                    fontWeight: FontWeight.w500),
-                              ),
-                            ),
-                          );
-                        },
-                        headerRowList:state.headerRows ?? [],
-                        headerRowBuilder:
-                            (int index, HeaderRow element, bool isCornerItem) {
-                          return Container(
-                            decoration: BoxDecoration(
-                              color: context.getColor(AppColor.secondary_light_blue2),
-                              borderRadius: BorderRadius.only(
-                                  topRight:
-                                      Radius.circular(isCornerItem ? 10 : 0)),
-                            ),
-                            child: DataTableCellWidget(
-                              value: _formatHeaderLabel(element),
-                              fontWeight: FontWeight.w500,
-                            ),
-                          );
-                        },
-                        stickyColumnItemBuilder: (StickyColumn column,
-                            List<StickyRow> rows, bool isCornerItem) {
-                          return Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.only(
-                                  bottomLeft:
-                                      Radius.circular(isCornerItem ? 10 : 0)),
-                            ),
-                            child: DataTableCellWidget(
-                              border: Border(
-                                left: BorderSide(
-                                  color: Colors.black12,
-                                  width: 0.5,
-                                ),
-                                bottom: isCornerItem
-                                    ? BorderSide(
-                                        color: Colors.black12,
-                                        width: 0.5,
-                                      )
-                                    : BorderSide.none,
-                              ),
-                              fontWeight: isCornerItem
-                                  ? FontWeight.w600
-                                  : FontWeight.w400,
-                              value: "${column.title}\n(${rows.length})",
-                            ),
-                          );
-                        },
-                        dataItemBuilder: (HeaderRow column, StickyRow row,
-                            bool isLastRow, bool isFooter) {
-                          return Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.only(
-                                  bottomRight:
-                                      Radius.circular(isLastRow ? 10 : 0)),
-                            ),
-                            child: DataTableCellWidget(
-                              value: isFooter
-                                  ? "${_formatFooterLabel(column, row)}"
-                                  : "${_formatDataLabel(column, row)}",
-                              color: Colors.white,
-                              border: Border(
-                                left: BorderSide(
-                                  color: Colors.black12,
-                                  width: 0.5,
-                                ),
-                                right: BorderSide(
-                                  color: Colors.black12,
-                                  width: 0.5,
-                                ),
-                                bottom: isLastRow
-                                    ? BorderSide(
-                                        color: Colors.black12,
-                                        width: 0.5,
-                                      )
-                                    : BorderSide.none,
-                              ),
-                              fontWeight: FontWeight.w600,
-                            ),
-                          );
-                        },
-                        bodyData: state.data,
-                      ),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 24, 0, 0),
+                    child: PerformanceTableWidget(
+                      totalContract: state.totalCount,
+                      headerRows: state.headerRows ?? [],
+                      bodyData: state.bodyData,
                     ),
+                  ),
                 ),
         );
       },
     );
-  }
-}
-
-String _formatHeaderLabel(HeaderRow headerRow) {
-  switch (headerRow.formatType) {
-    case HeaderFormatType.amount:
-      return headerRow.title + "(L)";
-    case HeaderFormatType.percent:
-      return headerRow.title + "(%)";
-    case HeaderFormatType.numeric:
-    case HeaderFormatType.checkBox:
-    case HeaderFormatType.yesOrNo:
-    case HeaderFormatType.none:
-    default:
-      return headerRow.title;
-  }
-}
-
-String _formatDataLabel(HeaderRow column, StickyRow row) {
-  if (row.value == null) {
-    return "No Data";
-  }
-  switch (column.formatType) {
-    case HeaderFormatType.amount:
-      return "${row.value} L";
-    case HeaderFormatType.yesOrNo:
-      return (row.value as bool) ? "YES" : "NO";
-
-    case HeaderFormatType.percent:
-    case HeaderFormatType.numeric:
-    case HeaderFormatType.yesOrNo:
-    case HeaderFormatType.none:
-    default:
-      return "${row.value}";
-  }
-}
-
-String _formatFooterLabel(HeaderRow column, StickyRow row) {
-  if (row.value == null) {
-    return "No Data";
-  }
-  switch (column.formatType) {
-    case HeaderFormatType.amount:
-      return "${row.value} L";
-
-    case HeaderFormatType.percent:
-    case HeaderFormatType.yesOrNo:
-    case HeaderFormatType.numeric:
-    case HeaderFormatType.yesOrNo:
-    case HeaderFormatType.none:
-    default:
-      return "${row.value}";
   }
 }

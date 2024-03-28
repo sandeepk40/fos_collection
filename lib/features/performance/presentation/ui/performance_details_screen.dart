@@ -66,7 +66,7 @@ class PerformanceDetailsScreenView extends StatelessWidget {
               ? Center(child: CustomLoadingIndicator())
               : Center(
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 24, 0, 0),
+                    padding: const EdgeInsets.fromLTRB(Constants.kPadding16, Constants.kPadding24, 0, 0),
                     child: PerformanceTableWidget(
                       totalContract: state.totalCount,
                       headerRows: state.headerRows ?? [],

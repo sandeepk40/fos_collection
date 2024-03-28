@@ -16,6 +16,8 @@ import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accoun
 import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../my_calendar/presentation/ui/my_calendar_screen.dart";
 import "../../../../notifications/presentation/ui/notification_listing_screen.dart";
+import "../../../../performance/presentation/ui/performance_details_screen.dart";
+import "../../../domain/entities/my_task/my_task_type.dart";
 import "../../../../roll_rate/presentation/ui/roll_rate_screen.dart";
 import "../../../../widgets/offline_widget.dart";
 import "../../../data/models/quick_utilities_model.dart";
@@ -237,7 +239,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                           performanceMetricList:
                               state.homeScreenEntity?.performanceMetricList ??
                                   [],
-                        ),
+                          onGoActionTapped: () => _openPerformanceDetailScreen())
                       ),
                       Visibility(
                         visible:
@@ -456,4 +458,13 @@ class _HomeScreenViewState extends State<HomeScreenView> {
         ?.read<CollectionDashboardBloc>()
         .add(TabChangeEvent(tabIndex: 3));
   }
+
+  Future<void> _openPerformanceDetailScreen()  async {
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(
+        builder: (context) {
+          return PerformanceDetailsScreen();
+        }));
+  }
+
 }

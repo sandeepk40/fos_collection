@@ -1,0 +1,14 @@
+import "package:dio/dio.dart";
+import "package:retrofit/http.dart";
+
+import "../../model/performance_details_response_model.dart";
+
+part "performance_details_api.g.dart";
+
+@RestApi()
+abstract class PerformanceDetailsApi {
+  factory PerformanceDetailsApi(Dio dio) = _PerformanceDetailsApi;
+
+  @GET("account/reportee-matrix")
+  Future<PerformanceDetailsResponseModel> getReporteesPerformanceDetails();
+}

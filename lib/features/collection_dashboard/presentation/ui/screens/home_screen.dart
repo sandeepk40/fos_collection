@@ -460,16 +460,11 @@ class _HomeScreenViewState extends State<HomeScreenView> {
   }
 
   Future<void> _openPerformanceDetailScreen()  async {
-
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(
         builder: (context) {
           return PerformanceDetailsScreen();
         }));
-
-  /*  Navigator.push(context, MaterialPageRoute(builder: (context) {
-      return PerformanceDetailsScreen();
-    }));*/
   }
 
 }

@@ -130,6 +130,9 @@ class AllocatedAccountModel {
   @JsonKey(name: "isAllocatedUser", defaultValue: false)
   final bool? allocatedUser;
 
+  @JsonKey(name: "isAllocatedToMyReportee", defaultValue: false)
+  final bool? isAllocatedToMyReportee;
+
   @JsonKey(name: "isIndivdual", defaultValue: true)
   final bool? isIndividual;
 
@@ -178,6 +181,7 @@ class AllocatedAccountModel {
       this.disposalLossAmount,
       this.disposalLossDate,
       this.allocatedUser,
+      this.isAllocatedToMyReportee,
       this.totalOutstanding,
       this.chequeReturnCharges,
       this.vehicleReleaseCharges,

@@ -130,10 +130,7 @@ class BankBranchDepositionEntity with EquatableMixin {
     if (paymentMode == kCheque.toUpperCase() || paymentMode == kDD) {
       return [kMMFSLBranch];
     } else {
-      // Changes asked by Disha
-      // KBank will be added in future
-      return [kMMFSLBranch];
-      // return [kBank, kMMFSLBranch];
+      return [kBank, kMMFSLBranch];
     }
   }
 

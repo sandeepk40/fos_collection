@@ -119,9 +119,7 @@ class PaymentLinkBloc extends Bloc<PaymentLinkEvent, PaymentLinkDataState> {
         await recordPtpMomRepository.recordPtpMom(recordPtpEntity: ptpEntity);
     if (result is Success<RecordPtpResponseModel>) {
       handleRecordPtpSuccess(emit, result);
-      if (ptpEntity?.selectDispositionEntity?.name == kSendPaymentLink) {
-        await updateInvalidContactStatusToDB();
-      }
+      await updateInvalidContactStatusToDB();
     } else if (result is Fail) {
       handleRecordPtpMomFailure(emit, result as Fail);
     }
@@ -133,12 +131,12 @@ class PaymentLinkBloc extends Bloc<PaymentLinkEvent, PaymentLinkDataState> {
             ?.contactNumberList?[ptpEntity?.selectedPhoneIndex ?? 0])
         : null;
     if (contactNumberList != null) {
-      if (contactNumberList.isInvalidContactNumber == false) {
+      if (contactNumberList.isInvalidContactNumber ?? false) {
         await allocatedAccountsRepository.updateAllocatedAccounts(
             hpaNumber:
                 ptpEntity?.allocatedAccountEntity?.loanAccountNumber ?? "",
             contactNumberId: contactNumberList.id,
-            invalidContactNumberStatus: true);
+            invalidContactNumberStatus: false);
       }
     }
   }
@@ -172,12 +170,6 @@ class PaymentLinkBloc extends Bloc<PaymentLinkEvent, PaymentLinkDataState> {
             ?.contactNumberList?[ptpEntity?.selectedPhoneIndex ?? 0]
             .phoneNumber)
         : "";
-    ptpEntity?.isValidContactNumber = ptpEntity?.selectedPhoneIndex != -1
-        ? (ptpEntity
-            ?.allocatedAccountEntity
-            ?.contactNumberList?[ptpEntity?.selectedPhoneIndex ?? 0]
-            .isInvalidContactNumber)
-        : false;
   }
 
   bool validateContact() {

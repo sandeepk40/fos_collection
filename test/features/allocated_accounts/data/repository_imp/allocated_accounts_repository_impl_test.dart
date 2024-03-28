@@ -286,7 +286,7 @@ void main() {
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(false));
       when(() => mockAllocatedAccountsDbDataSource.fetchAccountListing(
-          0, 10, null)).thenReturn(list);
+          0, 10, null,is3BrokenPTP: false)).thenReturn(list);
       //Assert
       Result<AllocatedAccountDataEntity> result =
           await allocatedAccountsRepositoryImpl

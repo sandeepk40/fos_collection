@@ -56,7 +56,8 @@ void main() {
     when(() => mockApi.fetchAllocatedAccountsForOffline(
         pageNumber: 0,
         pageSize: 50,
-        isOffline: true)).thenAnswer((_) => Future.value(response));
+        isOffline: true,
+        is3BrokenPTP: true)).thenAnswer((_) => Future.value(response));
     when(() => mockDBSource.storeAllocatedAccounts(any()))
         .thenAnswer((_) => Future.value(true));
 
@@ -86,7 +87,8 @@ void main() {
     when(() => mockApi.fetchAllocatedAccountsForOffline(
         pageNumber: 0,
         pageSize: 50,
-        isOffline: true)).thenAnswer((_) => Future.value(response));
+        isOffline: true,
+        is3BrokenPTP: true)).thenAnswer((_) => Future.value(response));
     when(() => mockDBSource.storeAllocatedAccounts(any()))
         .thenAnswer((_) => Future.value(false));
 
@@ -107,7 +109,8 @@ void main() {
     when(() => mockApi.fetchAllocatedAccountsForOffline(
         pageNumber: 0,
         pageSize: 50,
-        isOffline: true)).thenAnswer((_) => Future.value(response));
+        isOffline: true,
+        is3BrokenPTP: true)).thenAnswer((_) => Future.value(response));
 
     // Act
     Result<AllocatedAccountOfflineDataEntity> result =
@@ -124,7 +127,8 @@ void main() {
     when(() => mockApi.fetchAllocatedAccountsForOffline(
         pageNumber: 0,
         pageSize: 50,
-        isOffline: true)).thenAnswer((_) => throw Exception("Api Error"));
+        isOffline: true,
+        is3BrokenPTP: true)).thenAnswer((_) => throw Exception("Api Error"));
 
     // Act
     Result<AllocatedAccountOfflineDataEntity> result =
@@ -140,7 +144,8 @@ void main() {
     when(() => mockApi.fetchAllocatedAccountsForOffline(
         pageNumber: 0,
         pageSize: 50,
-        isOffline: true)).thenAnswer((_) => throw Error());
+        isOffline: true,
+        is3BrokenPTP: true)).thenAnswer((_) => throw Error());
 
     // Act
     Result<AllocatedAccountOfflineDataEntity> result =

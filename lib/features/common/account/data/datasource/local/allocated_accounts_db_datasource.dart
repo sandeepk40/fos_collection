@@ -8,7 +8,7 @@ import "../../../../../../core/utils/date_time_helper.dart";
 abstract class AllocatedAccountsDbDataSource {
   List<AllocatedAccountDB> fetchAccountListing(
       int currentPage, int itemsPerPage, Map? filterSortSearch,
-      {String? searchText, String? calendarDate});
+      {String? searchText, String? calendarDate, bool? is3BrokenPTP});
 }
 
 class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
@@ -48,7 +48,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
   @override
   List<AllocatedAccountDB> fetchAccountListing(
       int currentPage, int itemsPerPage, Map? query,
-      {String? searchText, String? calendarDate}) {
+      {String? searchText, String? calendarDate, bool? is3BrokenPTP}) {
     if (query != null && query.isNotEmpty) {
       var formedQuery = buildQuery(query);
       if (formedQuery?.isNotEmpty ?? false) {
@@ -65,13 +65,15 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
       );
       return filteredResult;
     }
-
     if (calendarDate != null && calendarDate.isNotEmpty) {
       final filteredResult = dbSource
           .getAllocatedAccountsForCalenderDate(
               DateTimeHelper.getCalendarDateFromString(calendarDate))
           .toList();
       return filteredResult;
+    }
+    if (is3BrokenPTP ?? false) {
+      return dbSource.getAllocatedAccountsFor3brokenPtp();
     }
 
     return buildSortDefaultQuery();

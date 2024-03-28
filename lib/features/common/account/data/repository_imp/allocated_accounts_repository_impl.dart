@@ -54,7 +54,9 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                 AllocatedAccountsConstants.kPageSize,
             query,
             searchText: accountListingReqModel?.searchText,
-            calendarDate: accountListingReqModel?.calendarDate);
+            calendarDate: accountListingReqModel?.calendarDate,
+            is3BrokenPTP:accountListingReqModel?.additionalFilterAttributes?["is3BrokenPTP"]??false
+        );
 
     List<AllocatedAccountEntity> accountListEntity =
         mapAccountListingOfflineEntity(
@@ -70,6 +72,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
         ((accountListingReqModel?.searchText?.isNotEmpty ?? false) &&
             (accountListingReqModel?.searchText?.isAlphabeticalText() ??
                 false))) {
+
       return Result.success(fetchAllocatedAccountListingOffline(
           accountListingReqModel: accountListingReqModel));
     }

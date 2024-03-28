@@ -58,6 +58,8 @@ enum DashboardItem {
 enum DashboardItemFormat {
   percentage,
   amount,
+  yesOrNo,
+  invalid,
   none,
 }
 

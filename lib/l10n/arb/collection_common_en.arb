@@ -132,5 +132,6 @@
  "feTracking": "FE Tracking",
  "threePlusBrokenPtp": "3+ broken PTPs",
  "employeesLoggedIn": "Employees logged In",
- "collectionsDashboardText": "Collections Dashboard"
+ "collectionsDashboardText": "Collections Dashboard",
+ "performanceTableFieldName": "Executive \n (Total no. of contract)"
  }

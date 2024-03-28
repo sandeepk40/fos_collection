@@ -402,4 +402,7 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get collectionsDashboardText => 'Collections Dashboard';
+
+  @override
+  String get performanceTableFieldName => 'Executive \n (Total no. of contract)';
 }

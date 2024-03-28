@@ -888,6 +888,12 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'Collections Dashboard'**
   String get collectionsDashboardText;
+
+  /// No description provided for @performanceTableFieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Executive \n (Total no. of contract)'**
+  String get performanceTableFieldName;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

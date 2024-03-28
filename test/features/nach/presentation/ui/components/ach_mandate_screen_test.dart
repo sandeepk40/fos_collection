@@ -12,7 +12,7 @@ import "package:fos_collection/features/nach/presentation/bloc/ach_mandate_event
 import "package:fos_collection/features/nach/presentation/bloc/ach_mandate_state.dart";
 import "package:fos_collection/features/nach/presentation/ui/ach_mandate_screen.dart";
 import "package:fos_collection/features/nach/presentation/ui/components/ach_mandate_widget.dart";
-import "package:fos_collection/features/nach/presentation/ui/components/penny_drop_dialog_widget.dart";
+import "package:fos_collection/features/nach/presentation/ui/components/nach_status_dialog_widget.dart";
 import "package:mocktail/mocktail.dart";
 
 import "../../../../common/testable_widget_wrapper.dart";
@@ -196,7 +196,7 @@ void main() {
     await tester.tap(proceedButton);
     await tester.pumpAndSettle(const Duration(milliseconds: 4000));
 
-    expect(find.byType(PennyDropDialogWidget), findsOneWidget);
+    expect(find.byType(NACHStatusDialogWidget), findsOneWidget);
   });
 
   testWidgets("ACH Mandate Screen Dialog with Ok button",
@@ -243,7 +243,7 @@ void main() {
     await tester.tap(proceedButton);
     await tester.pumpAndSettle(const Duration(milliseconds: 4000));
 
-    expect(find.byType(PennyDropDialogWidget), findsOneWidget);
+    expect(find.byType(NACHStatusDialogWidget), findsOneWidget);
 
     final okButton = find.text("Ok").first;
     expect(okButton, findsOneWidget);
@@ -295,7 +295,7 @@ void main() {
     await tester.tap(proceedButton);
     await tester.pumpAndSettle(const Duration(milliseconds: 4000));
 
-    expect(find.byType(PennyDropDialogWidget), findsOneWidget);
+    expect(find.byType(NACHStatusDialogWidget), findsOneWidget);
 
     final closeIcon = find.byIcon(Icons.close).first;
     expect(closeIcon, findsOneWidget);

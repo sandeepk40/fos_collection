@@ -9,6 +9,7 @@ import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "components/nach_status_dialog_widget.dart";
 import "scan_nach_screen.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_route.dart";
@@ -23,7 +24,6 @@ import "../bloc/ach_mandate_bloc.dart";
 import "../bloc/ach_mandate_event.dart";
 import "../bloc/ach_mandate_state.dart";
 import "components/ach_mandate_widget.dart";
-import "components/penny_drop_dialog_widget.dart";
 
 class ACHMandateScreen extends StatelessWidget {
   final List<ContactNumberEntity>? listContactNumber;
@@ -294,7 +294,7 @@ class ACHMandateView extends StatelessWidget {
     showDialog(
       context: buildContext,
       builder: (BuildContext context) {
-        return PennyDropDialogWidget(
+        return NACHStatusDialogWidget(
           key: NachWidgetKeys.pennyDropDialogKey,
           image: AppAsset.document_success,
           title:

@@ -13,7 +13,8 @@ import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/extensions/context_extensions.dart";
 import "../../../disposition/record_ptp/presentation/ui/components/image_capture_component.dart";
 import "package:flutter/material.dart";
-import "components/penny_drop_dialog_widget.dart";
+
+import "components/nach_status_dialog_widget.dart";
 
 class ScanNatchScreen extends StatelessWidget {
   const ScanNatchScreen({super.key});
@@ -175,7 +176,7 @@ class ScanNatchView extends StatelessWidget {
                             useRootNavigator: false,
                             context: context,
                             builder: (BuildContext context) {
-                              return PennyDropDialogWidget(
+                              return NACHStatusDialogWidget(
                                   image: AppAsset.document_success,
                                   title: context.allocatedAccountLocalization
                                       .documentsUploadedSuccessfully,

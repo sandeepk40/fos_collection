@@ -14,7 +14,7 @@ import "package:fos_collection/features/nach/presentation/bloc/select_bank_accou
 import "package:fos_collection/features/nach/presentation/bloc/select_bank_account_event.dart";
 import "package:fos_collection/features/nach/presentation/bloc/select_bank_account_state.dart";
 import "package:fos_collection/features/nach/presentation/ui/components/add_contact_bottom_sheet.dart";
-import "package:fos_collection/features/nach/presentation/ui/components/penny_drop_dialog_widget.dart";
+import "package:fos_collection/features/nach/presentation/ui/components/nach_status_dialog_widget.dart";
 import "package:fos_collection/features/nach/presentation/ui/select_bank_account_screen.dart";
 import "package:mocktail/mocktail.dart";
 
@@ -208,7 +208,7 @@ void main() {
     await tester.tap(proceedButton);
     await tester.pumpAndSettle(const Duration(milliseconds: 4000));
 
-    expect(find.byType(PennyDropDialogWidget), findsOneWidget);
+    expect(find.byType(NACHStatusDialogWidget), findsOneWidget);
   });
 
   testWidgets("Select bank account Screen On Select bank account  ",
@@ -618,7 +618,7 @@ void main() {
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
 
-    expect(find.byType(PennyDropDialogWidget), findsOneWidget);
+    expect(find.byType(NACHStatusDialogWidget), findsOneWidget);
 
     final closeIcon = find.byIcon(Icons.close).first;
     expect(closeIcon, findsOneWidget);
@@ -681,7 +681,7 @@ void main() {
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
 
-    expect(find.byType(PennyDropDialogWidget), findsOneWidget);
+    expect(find.byType(NACHStatusDialogWidget), findsOneWidget);
 
     final changeAccountButton = find.text("Change account").first;
     expect(changeAccountButton, findsOneWidget);

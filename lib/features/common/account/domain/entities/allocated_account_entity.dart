@@ -30,6 +30,7 @@ class AllocatedAccountEntity with EquatableMixin {
       this.riskRatingText = "",
       this.riskRatingColor,
       this.allocatedUser,
+      this.isAllocatedToMyReportee,
       this.vehicleRegNumber,
       this.legalInitiated,
       this.lineOfBusiness,
@@ -77,6 +78,7 @@ class AllocatedAccountEntity with EquatableMixin {
   final String riskRatingText;
   final Color? riskRatingColor;
   final bool? allocatedUser;
+  final bool? isAllocatedToMyReportee;
   final String? vehicleRegNumber;
   final bool? legalInitiated;
   final String? lineOfBusiness;
@@ -125,6 +127,7 @@ class AllocatedAccountEntity with EquatableMixin {
       String? riskRatingText,
       Color? riskRatingColor,
       bool? allocatedUser,
+      bool? isAllocatedToMyReportee,
       String? vehicleRegNumber,
       bool? legalInitiated,
       String? lineOfBusiness,
@@ -173,6 +176,8 @@ class AllocatedAccountEntity with EquatableMixin {
         riskRatingText: riskRatingText ?? this.riskRatingText,
         riskRatingColor: riskRatingColor ?? this.riskRatingColor,
         allocatedUser: allocatedUser ?? this.allocatedUser,
+        isAllocatedToMyReportee:
+            isAllocatedToMyReportee ?? this.isAllocatedToMyReportee,
         vehicleRegNumber: vehicleRegNumber ?? this.vehicleRegNumber,
         legalInitiated: legalInitiated ?? this.legalInitiated,
         lineOfBusiness: lineOfBusiness ?? this.lineOfBusiness,
@@ -229,6 +234,7 @@ class AllocatedAccountEntity with EquatableMixin {
         riskRatingText,
         riskRatingColor,
         allocatedUser,
+        isAllocatedToMyReportee,
         contactNumberList,
         loanAccountBranchCode,
         vehicleRegNumber,

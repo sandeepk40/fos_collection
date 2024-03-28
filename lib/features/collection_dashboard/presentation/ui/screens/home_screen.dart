@@ -146,31 +146,42 @@ class _HomeScreenViewState extends State<HomeScreenView> {
       physics: NeverScrollableScrollPhysics(),
       slivers: <Widget>[
         SliverAppBar(
-          expandedHeight:
-              state.homeScreenEntity?.isSuperVisor ?? false ? 50 : 150,
+          expandedHeight: state.homeScreenEntity == null
+              ? Constants.kSize50
+              : (state.homeScreenEntity?.isSuperVisor ?? false
+                  ? Constants.kSize50
+                  : Constants.kSize150),
           backgroundColor: AppColors.primaryBlack,
           title: Container(
             alignment: Alignment.topLeft,
             child: Text(
-              context.collectionCommonLocalization.collectionDashboardText,
+              state.homeScreenEntity == null
+                  ? ""
+                  : (state.homeScreenEntity?.isSuperVisor ?? false
+                      ? context
+                          .collectionCommonLocalization.collectionsDashboardText
+                      : context.collectionCommonLocalization
+                          .collectionDashboardText),
               style: TextStyle(fontSize: Constants.kSize15),
             ),
           ),
-          flexibleSpace: state.homeScreenEntity?.isSuperVisor ?? false
+          flexibleSpace: state.homeScreenEntity == null
               ? null
-              : HomeHeaderWidget(
-                  isSuperVisor: state.homeScreenEntity?.isSuperVisor,
-                  xoXoDayIncentive:
-                      state.homeScreenEntity?.xoxodayIncentive ?? "",
-                  xoXoDayUrl: state.homeScreenEntity?.xoxodayUrl ?? "",
-                  onXOXOClick: (String url) {
-                    if (state.isNetworkStatus) {
-                      context
-                          .read<HomeScreenBloc>()
-                          .add(XOXOUrlLaunchTapEvent(url: url));
-                    }
-                  },
-                ),
+              : (state.homeScreenEntity?.isSuperVisor ?? false
+                  ? null
+                  : HomeHeaderWidget(
+                      isSuperVisor: state.homeScreenEntity?.isSuperVisor,
+                      xoXoDayIncentive:
+                          state.homeScreenEntity?.xoxodayIncentive ?? "",
+                      xoXoDayUrl: state.homeScreenEntity?.xoxodayUrl ?? "",
+                      onXOXOClick: (String url) {
+                        if (state.isNetworkStatus) {
+                          context
+                              .read<HomeScreenBloc>()
+                              .add(XOXOUrlLaunchTapEvent(url: url));
+                        }
+                      },
+                    )),
         ),
         SliverToBoxAdapter(
           child: Container(

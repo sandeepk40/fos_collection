@@ -11,6 +11,8 @@ import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:network/utils/connectivity_info.dart";
+import "package:storage/storage_manager.dart";
 import "../../../../core/components/contact_list_bottom_sheet.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/entity/contact_number_entity.dart";
@@ -18,6 +20,7 @@ import "../../../../core/extensions/context_extensions.dart";
 import "../../../../core/utils/timer_service.dart";
 import "../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
+import "../../../widgets/offline_widget.dart";
 import "payment_screen_actions.dart";
 import "../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../core/constants/app_strings.dart";
@@ -32,9 +35,11 @@ import "../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 class PaymentScreen extends StatelessWidget {
   AllocatedAccountEntity allocatedAccountEntity;
   PaymentScreenActions? paymentScreenActions;
-
+  final bool isSupervisor;
   PaymentScreen(
-      {required this.allocatedAccountEntity, this.paymentScreenActions});
+      {required this.allocatedAccountEntity,
+      this.paymentScreenActions,
+      this.isSupervisor = false});
 
   @override
   Widget build(BuildContext context) {
@@ -52,9 +57,12 @@ class PaymentScreenView extends StatelessWidget {
   AllocatedAccountEntity allocatedAccountEntity;
   PaymentScreenActions? paymentScreenActions;
   TimerService? timerService;
+  final bool isSupervisor;
 
   PaymentScreenView(
-      {required this.allocatedAccountEntity, this.paymentScreenActions});
+      {required this.allocatedAccountEntity,
+      this.paymentScreenActions,
+      this.isSupervisor = false});
 
   // Note:- Call functionality Start
   void showContactListBottomSheet(BuildContext buildContext,
@@ -194,6 +202,20 @@ class PaymentScreenView extends StatelessWidget {
           children: [
             Column(
               children: [
+                FutureBuilder<bool>(
+                  future: NetworkConnectivityInfo().isConnected(),
+                  builder: (context, snapshot) {
+                    if (snapshot.connectionState == ConnectionState.waiting) {
+                      return const SizedBox();
+                    } else if (snapshot.hasError) {
+                      return const SizedBox();
+                    } else {
+                      return snapshot.requireData
+                          ? const SizedBox()
+                          : OfflineWidget(localStorage: Storage.localManager);
+                    }
+                  },
+                ),
                 SearchWidgetComponent(
                   isDisableSearch: true,
                   hpaNumber: allocatedAccountEntity.loanAccountNumber,
@@ -234,7 +256,11 @@ class PaymentScreenView extends StatelessWidget {
                                 allocatedAccountEntity.contactNumberList ?? [],
                             onTapCard: () {
                               if (allocatedAccountEntity.allocatedUser ==
-                                  true) {
+                                      true ||
+                                  (isSupervisor &&
+                                      allocatedAccountEntity
+                                              .isAllocatedToMyReportee ==
+                                          true)) {
                                 paymentScreenActions?.openAccountDetailsScreen(
                                     context,
                                     allocatedAccountEntity:

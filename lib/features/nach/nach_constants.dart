@@ -39,4 +39,7 @@ class NACHConstants {
   static const String kENach = "E-Nach";
   static const String kScanNach = "Scan Nach";
   static const String kUpi = "UPI";
+  static const String kMobileNumberKey = "mobileNo";
+  static const String kRequestTypeKey = "requestType";
+  static const String kLoanAccountNumberKey = "requestnumber";
 }

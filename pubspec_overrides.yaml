@@ -1,22 +1,24 @@
-# melos_managed_dependency_overrides: config,database,dls,fnc,fos_mobile_common,localization,logger,network,notifications,storage
+
+# melos_managed_dependency_overrides: config,dls,localization,network,storage
 dependency_overrides:
   config:
     path: ../packages/config
-  database:
-    path: ../packages/database
   dls:
     path: ../packages/dls
-  fnc:
-    path: ../packages/fnc
-  fos_mobile_common:
-    path: ../packages/fos_mobile_common
   localization:
     path: ../packages/localization
-  logger:
-    path: ../packages/logger
   network:
     path: ../packages/network
-  notifications:
-    path: ../packages/notifications
   storage:
     path: ../packages/storage
+  database:
+    path: ../packages/database
+  notifications:
+    path: ../packages/notifications
+  fnc:
+    path: ../packages/fnc
+  logger:
+    path: ../packages/logger
+  fos_mobile_common:
+    path: ../packages/fos_mobile_common
+

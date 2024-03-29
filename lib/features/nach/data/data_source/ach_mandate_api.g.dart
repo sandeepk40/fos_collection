@@ -20,12 +20,12 @@ class _AchMandateApi implements AchMandateApi {
 
   @override
   Future<EMandateResponseModel> getEMandateResult(
-      {String? mobileNumber}) async {
+      {required Map<String, dynamic> requestValues}) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'mobileNumber': mobileNumber};
-    queryParameters.removeWhere((k, v) => v == null);
+    final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
-    final Map<String, dynamic>? _data = null;
+    final _data = <String, dynamic>{};
+    _data.addAll(requestValues);
     final _result = await _dio.fetch<Map<String, dynamic>>(
         _setStreamType<EMandateResponseModel>(Options(
       method: 'POST',

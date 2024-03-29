@@ -2,6 +2,7 @@ import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:database/user/user_account_database_connector.dart";
 import "package:database/user/user_account_database_connectorImpl.dart";
 
+import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../network/network_service.dart";
@@ -13,7 +14,6 @@ import "../../domain/repositories/payment_history_repository.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../domain/entities/payment_history_entity.dart";
 import "package:network/repository/models/result.dart";
-
 
 class PaymentHistoryRepositoryImpl extends PaymentHistoryRepository {
   final NetworkConnectivityInfo networkInfo;
@@ -62,9 +62,9 @@ class PaymentHistoryRepositoryImpl extends PaymentHistoryRepository {
               ? paymentHistoryData.paymentHistory?.first.mobileNo
               : "",
       currentNACHMandateStatus:
-          (paymentHistoryData.currentNACHMandateStatus ?? false)
-              ? kActive
-              : kInActive,
+          paymentHistoryData.currentNACHMandateStatus ?? "",
+      nachCurrentStatusTypes:
+          getNachType(paymentHistoryData.currentNACHMandateStatus ?? ""),
       payments: paymentHistoryData.paymentHistory
           ?.map((e) => PaymentHistoryItemEntity(
               paymentId: e.paymentId,
@@ -88,6 +88,23 @@ class PaymentHistoryRepositoryImpl extends PaymentHistoryRepository {
       state: paymentHistoryData.state,
       hpaNo: paymentHistoryData.hpaNo,
     );
+  }
+
+  NachCurrentStatusTypes getNachType(String currentNACHMandateStatus) {
+    switch (currentNACHMandateStatus) {
+      case kActive:
+        return NachCurrentStatusTypes.active;
+      case kInActive:
+        return NachCurrentStatusTypes.inActive;
+      case kDeclined:
+        return NachCurrentStatusTypes.declined;
+      case kPending:
+        return NachCurrentStatusTypes.pending;
+      case kRejected:
+        return NachCurrentStatusTypes.rejected;
+      default:
+        return NachCurrentStatusTypes.none;
+    }
   }
 
   PaymentHistoryEntity _fetchOfflinePaymentHistory(String hpaNumber) {

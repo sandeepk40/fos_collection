@@ -36,7 +36,7 @@ PaymentHistoryData _$PaymentHistoryDataFromJson(Map<String, dynamic> json) =>
               ?.map((e) => PaymentsData.fromJson(e as Map<String, dynamic>))
               .toList() ??
           [],
-      currentNACHMandateStatus: json['natchStatus'] as bool? ?? false,
+      currentNACHMandateStatus: json['natchStatus'] as String? ?? '',
       principalPlaceForBusiness:
           json['principalPlaceForBusiness'] as String? ?? '',
       mahindraFinanceBranchAddress:
@@ -107,7 +107,7 @@ PaymentsData _$PaymentsDataFromJson(Map<String, dynamic> json) => PaymentsData(
               ?.map((e) => TransactionType.fromJson(e as Map<String, dynamic>))
               .toList() ??
           [],
-      isReceiptPrintable: json['isReceiptPrintable'] as bool? ?? true,
+      isReceiptPrintable: json['isReceiptPrintable'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$PaymentsDataToJson(PaymentsData instance) =>

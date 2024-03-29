@@ -36,6 +36,7 @@ class _MasterDataConfig {
   String viewSOAUnderMaintenance = "ContrLvlMainatInProg.html";
   int cashDueDayMaxLimit = 2;
   int chequeDdDueDayMaxLimit = 4;
+  int offlineUsageLockDays = 2;
   List<DashboardDataEntity> dashboardDataEntities = [];
   List<PennyDropAndNameMatchingEntity> pennyDropNameMatchingEntities = [];
   double nachUpiInstallmentAmountLimit = 15000;

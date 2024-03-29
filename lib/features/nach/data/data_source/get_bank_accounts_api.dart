@@ -12,8 +12,4 @@ abstract class GetBankAccountsApi {
   @GET("bankaccount/getaccounts")
   Future<GetBankAccountsResponseModel> getBankAccounts(
       {@Query("hpaNo") String? hpaNo});
-
-  @POST("bankaccount/verifyBankAccount")
-  Future<VerifyAccountStatusResponseModel> verifyBankAccountStatus(
-      {@Body() required Map<String, dynamic> requestValues});
 }

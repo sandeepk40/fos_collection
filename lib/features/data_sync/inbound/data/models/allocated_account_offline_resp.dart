@@ -99,6 +99,9 @@ class AllocatedAccountOfflineModel {
   @JsonKey(name: "brokenPTP", defaultValue: false)
   final bool? brokenPTP;
 
+  @JsonKey(name: "is3BrokenPTP", defaultValue: false)
+  final bool? is3BrokenPTP;
+
   @JsonKey(name: "allocationDate", defaultValue: "")
   final String? allocationDate;
 
@@ -281,6 +284,7 @@ class AllocatedAccountOfflineModel {
       required this.accountStatus,
       this.openPTP,
       this.brokenPTP,
+      this.is3BrokenPTP,
       this.allocationDate,
       this.assetClassificationNPA,
       this.partiallyPaid,

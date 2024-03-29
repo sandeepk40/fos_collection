@@ -1,10 +1,12 @@
 @Library('MfSharedPipeline') _
 
-buildMobileCommonsCI {
-    gitUrl = 'https://bitbucket.org/mmfss/fos-coll-mobile.git'
+buildMobileCollectionsAppCI {
+    gitUrl = 'https://bitbucket.org/mmfss/fos-mobile-app.git'
     gitCredentials = 'fos-jenkins-bitbucket-access-token'
-    branch = 'feature/phase2_collection'
+    branch = 'main'
     project = 'foscoll'
-    enableSonarScanFor = 'mobile-app'
+    enableSonarScanFor = 'coll-mobile-app'
     enableGitleaksScan = true
+    enableTest = true
+    enableCoverage = true
 }

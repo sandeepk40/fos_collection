@@ -62,10 +62,9 @@ class PaymentHistoryRepositoryImpl extends PaymentHistoryRepository {
               ? paymentHistoryData.paymentHistory?.first.mobileNo
               : "",
       currentNACHMandateStatus:
-          (paymentHistoryData.currentNACHMandateStatus ?? false)
-              ? kActive
-              : kInActive,
-      nachCurrentStatusTypes: getNachType(kActive),
+          paymentHistoryData.currentNACHMandateStatus ?? "",
+      nachCurrentStatusTypes:
+          getNachType(paymentHistoryData.currentNACHMandateStatus ?? ""),
       payments: paymentHistoryData.paymentHistory
           ?.map((e) => PaymentHistoryItemEntity(
               paymentId: e.paymentId,

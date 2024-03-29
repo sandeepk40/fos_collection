@@ -36,7 +36,7 @@ PaymentHistoryData _$PaymentHistoryDataFromJson(Map<String, dynamic> json) =>
               ?.map((e) => PaymentsData.fromJson(e as Map<String, dynamic>))
               .toList() ??
           [],
-      currentNACHMandateStatus: json['natchStatus'] as bool? ?? false,
+      currentNACHMandateStatus: json['natchStatus'] as String? ?? '',
       principalPlaceForBusiness:
           json['principalPlaceForBusiness'] as String? ?? '',
       mahindraFinanceBranchAddress:

@@ -482,7 +482,7 @@ var paymentHistoryRespJsonStrSuccess = '''
   "data": [
     {
       "hpaNo": "8938530",
-      "natchStatus": false,
+      "natchStatus": "",
       "paymentHistory": [
         {
           "paymentId": 690,
@@ -507,7 +507,7 @@ var paymentHistoryRespJsonStrSuccess = '''
     },
     {
       "hpaNo": "8938622",
-      "natchStatus": false,
+      "natchStatus": "",
       "paymentHistory": [
         {
           "paymentId": 773,
@@ -532,7 +532,7 @@ var paymentHistoryRespJsonStrSuccess = '''
     },
     {
       "hpaNo": "8938760",
-      "natchStatus": false,
+      "natchStatus": "",
       "paymentHistory": [
         {
           "paymentId": 891,

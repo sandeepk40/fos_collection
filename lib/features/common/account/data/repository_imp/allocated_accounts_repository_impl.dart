@@ -98,8 +98,40 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
           accountListingReqModel?.additionalFilterAttributes?[kIsAgeing3FF];
       var isAgeing412FFValue =
           accountListingReqModel?.additionalFilterAttributes?[kIsAgeing412FF];
+      var isSettlementRequest = accountListingReqModel
+          ?.additionalFilterAttributes?[kSettlementRequest];
+      var isVisitRequest =
+          accountListingReqModel?.additionalFilterAttributes?[kVisitRequests];
+      var isRepoSuggested =
+          accountListingReqModel?.additionalFilterAttributes?[kRepoSuggested];
+      var isLegalSuggested =
+          accountListingReqModel?.additionalFilterAttributes?[kLegalSuggested];
+
+      if (valueCollectionStatus != null) {
+        final splitNames = valueCollectionStatus.split(',');
+        isVisitRequest ?? false ? splitNames.add(kVisitRequestsValue) : "";
+        isSettlementRequest ?? false
+            ? splitNames.add(kSettlementRequestValue)
+            : "";
+        isRepoSuggested ?? false ? splitNames.add(kRepoSuggestedValue) : "";
+        isLegalSuggested ?? false ? splitNames.add(kLegalSuggested) : "";
+
+        valueCollectionStatus = splitNames.join(",");
+      } else {
+        isVisitRequest ?? false
+            ? valueCollectionStatus = kVisitRequestsValue
+            : isSettlementRequest ?? false
+                ? valueCollectionStatus = kSettlementRequestValue
+                : isRepoSuggested ?? false
+                    ? valueCollectionStatus = kRepoSuggestedValue
+                    : isLegalSuggested ?? false
+                        ? valueCollectionStatus = kLegalSuggested
+                        : null;
+      }
       var isLastCurrentMonthUnpaidValue = accountListingReqModel
           ?.additionalFilterAttributes?[kIsLastCurrentMonthUnpaid];
+      var is3BrokenPTP = accountListingReqModel
+          ?.additionalFilterAttributes?[kIs3BrokenPTP];
       String? sortOrder = AllocatedAccountsConstants.sortOrderMap[valueSortBy];
       AllocatedAccountRespModel response =
           await _allocatedAccountApi.fetchAllocatedAccounts(
@@ -121,6 +153,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
               isAgeing2FF: isAgeing2FFValue,
               isAgeing3FF: isAgeing3FFValue,
               isAgeing412FF: isAgeing412FFValue,
+              is3BrokenPTP: is3BrokenPTP,
               isLastCurrentMonthUnpaid: isLastCurrentMonthUnpaidValue,
               repoStock: accountListingReqModel?.repoStock,
               sortOrder: sortOrder);
@@ -294,6 +327,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                 AllocatedAccountsUtils.getRiskType(account.riskRating ?? "")
                     .riskTypeColor,
             allocatedUser: account.allocatedUser,
+            isAllocatedToMyReportee: account.isAllocatedToMyReportee,
             aic: account.aic,
             legalCharges: account.legalCharges,
             vehicleReleaseCharges: account.vehicleReleaseCharges,
@@ -307,6 +341,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             entityName: account.entityName,
             clusterId: account.clusterId,
             loanAccountBranchCode: account.loanAccountBranchCode,
+            is3BrokenPTP: account.is3BrokenPTP,
             contactNumberList: account.contactNumberList
                 ?.map(
                   (e) => ContactNumberEntity(

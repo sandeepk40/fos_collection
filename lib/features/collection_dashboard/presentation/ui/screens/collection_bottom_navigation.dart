@@ -175,7 +175,7 @@ class _CollectionBottomNavigationViewState
                           bottomListItems: bottomList,
                           selectedIndex: _currentPageNotifier.value,
                           onTapped: (index) {
-                            if (isOnline != null && !isOnline && index == 3) {
+                            if (!isOnline && index == 3) {
                               return;
                             }
                             context

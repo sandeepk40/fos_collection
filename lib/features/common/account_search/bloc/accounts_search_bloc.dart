@@ -127,7 +127,7 @@ class AccountsSearchBloc
       collectionStatusMasterData = filterMasterList
               .firstWhere((element) =>
                   element.type ==
-                  AllocatedAccountsConstants.CollectionStatusText)
+                  AllocatedAccountsConstants.kCollectionStatusText)
               .subCategories ??
           [];
     } catch (_) {

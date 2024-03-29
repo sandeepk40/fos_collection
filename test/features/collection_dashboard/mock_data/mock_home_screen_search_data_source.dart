@@ -17,6 +17,7 @@ final onlineCallResponse = json.decode(
     '''{"status":"success","data":{"message":"Call successfully placed","status":"success","call_id":"501b9e18-33fc-4bbc-a92b-443bd2ca4cad"}}''');
 class MockHomeScreenSearchActions extends Mock
     implements HomeScreenSearchActions {
+  @override
   Future<void> onHelpDeskKebabMenuTap() async {
     collectionGlobalNavigatorKey.currentState?.push(raiseATicketScreen);
   }

@@ -9,6 +9,10 @@ extension DashboardItemFormatExt on DashboardItemFormat {
         return "₹$value";
       case DashboardItemFormat.none:
       return "$value";
+      case DashboardItemFormat.invalid:
+        return "$value";
+      case DashboardItemFormat.yesOrNo:
+        return "$value";
     }
   }
 }

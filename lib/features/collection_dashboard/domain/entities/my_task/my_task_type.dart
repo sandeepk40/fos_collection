@@ -13,5 +13,9 @@ enum MyTaskType {
   ageing4to12FF,
   fiAssigned,
   repoStockCount,
+  settlementRequest,
+  visitRequests,
+  legalSuggested,
+  repoSuggested,
   undefined,
 }

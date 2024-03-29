@@ -109,8 +109,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     await FlutterBluePlus.bondedDevices.then((value) {
       for (var element in value) {
         setState(() {
-          if (element.name.startsWith(kVisiontekPrefix) ||
-              element.name.startsWith(kEvolutePrefix)) {
+          if (element.platformName.startsWith(kVisiontekPrefix) ||
+              element.platformName.startsWith(kEvolutePrefix)) {
             deviceList.add(element);
           }
         });
@@ -612,10 +612,11 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                     count++;
                                     borrowerCoBorrowersMap.putIfAbsent(
                                         "${NACHConstants.kCoBorrower} $count",
-                                        () => element.name() ?? "");
+                                        () => element.name());
                                   });
-                                  Navigator.push(context,
-                                      MaterialPageRoute(builder: (context) {
+                                  collectionGlobalNavigatorKey.currentState
+                                      ?.push(
+                                          MaterialPageRoute(builder: (context) {
                                     return SelectBankAccountScreen(
                                       installmentAmount: state
                                               .accountDetailsEntity
@@ -647,8 +648,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                               context)
                                           .add(PrintDataEvent(
                                               printerName:
-                                                  deviceList.first.name,
-                                              printerId: deviceList.first.id
+                                                  deviceList.first.platformName,
+                                              printerId: deviceList
+                                                  .first.remoteId
                                                   .toString(),
                                               historyEntity: historyEntity,
                                               itemEntity: itemEntity));
@@ -673,14 +675,14 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                               .add(PrintDataEvent(
                                                   printerName: deviceList
                                                       .firstWhere((element) =>
-                                                          element.name
+                                                          element.platformName
                                                               .contains(value))
-                                                      .name,
+                                                      .platformName,
                                                   printerId: deviceList
                                                       .firstWhere((element) =>
-                                                          element.name
+                                                          element.platformName
                                                               .contains(value))
-                                                      .id
+                                                      .remoteId
                                                       .toString(),
                                                   historyEntity: historyEntity,
                                                   itemEntity: itemEntity));

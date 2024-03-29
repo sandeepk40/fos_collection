@@ -32,20 +32,6 @@ void main() {
             networkInfo: mockNetworkConnectivityInfo,
             reportErrReceiptApi: mockReportErrReceiptApi)
       });
-  ReportErrReceiptResponseModel reportErrReceiptResponseModel =
-      ReportErrReceiptResponseModel(
-          status: "success",
-          receiptData: ReceiptData(
-              receiptAmount: 1234.0,
-              hpaNo: "12345",
-              branch: "JNP",
-              customerName: "Jethalal",
-              accountType: "FINONE",
-              paymentMode: "Cash",
-              receiptDate: "2024-01-16T00:00:00",
-              receiptNo: "12242425",
-              hasError: true,
-              errorReportedDate: "24 Jan 2024"));
 
   ReportErrReceiptResponseModel reportErrReceiptFailureResponseModel =
       ReportErrReceiptResponseModel(status: "failure", receiptData: null);

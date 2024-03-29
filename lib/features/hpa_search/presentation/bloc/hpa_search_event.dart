@@ -1,7 +1,7 @@
-part of 'hpa_search_bloc.dart';
+part of "hpa_search_bloc.dart";
 
 @immutable
-abstract class HpaSearchEvent {}
+abstract class HpaSearchEvent extends Equatable {}
 
 class HpaNumberSearchEvent extends HpaSearchEvent {
   final AllocatedAccountsReqEntity? allocatedAccountsReqEntity;
@@ -9,5 +9,5 @@ class HpaNumberSearchEvent extends HpaSearchEvent {
   HpaNumberSearchEvent({this.allocatedAccountsReqEntity, this.navigationFrom});
 
   @override
-  List<Object?> get props => [allocatedAccountsReqEntity,navigationFrom];
+  List<Object?> get props => [allocatedAccountsReqEntity, navigationFrom];
 }

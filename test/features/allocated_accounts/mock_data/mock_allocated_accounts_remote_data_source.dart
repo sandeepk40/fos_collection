@@ -1,5 +1,6 @@
 import "dart:convert";
 import "package:database/collection/data_sync/tables/allocated_account_db.dart";
+import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:database/collection/data_sync/allocated_accounts_filters_db_datasource.dart";
 import "package:fos_collection/features/accounts/account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
@@ -115,6 +116,7 @@ class MockAllocatedAccountSuccessApiWithSingleContact extends Mock
     bool? isLastCurrentMonthUnpaid,
     String? repoStock,
     String? userDateId,
+    bool? is3BrokenPTP,
   }) async {
     final value = AllocatedAccountRespModel.fromJson(
         allocatedAccountResponseSingleContact);
@@ -145,6 +147,7 @@ class MockAllocatedAccountSuccessApiWithMultipleContacts extends Mock
     bool? isAgeing2FF,
     bool? isAgeing3FF,
     bool? isAgeing412FF,
+    bool? is3BrokenPTP,
     bool? isLastCurrentMonthUnpaid,
     String? repoStock,
     String? userDateId,
@@ -178,6 +181,7 @@ class MockAllocatedAccountSuccessApi extends Mock
     bool? isAgeing2FF,
     bool? isAgeing3FF,
     bool? isAgeing412FF,
+    bool? is3BrokenPTP,
     bool? isLastCurrentMonthUnpaid,
     String? repoStock,
     String? userDateId,
@@ -210,6 +214,7 @@ class MockAllocatedAccountNoSearchResponseApi extends Mock
     bool? isAgeing2FF,
     bool? isAgeing3FF,
     bool? isAgeing412FF,
+    bool? is3BrokenPTP,
     bool? isLastCurrentMonthUnpaid,
     String? repoStock,
     String? userDateId,
@@ -243,6 +248,7 @@ class MockAllocatedAccountSearchResponseApi extends Mock
     bool? isAgeing2FF,
     bool? isAgeing3FF,
     bool? isAgeing412FF,
+    bool? is3BrokenPTP,
     bool? isLastCurrentMonthUnpaid,
     String? repoStock,
     String? userDateId,
@@ -259,7 +265,7 @@ class MockAllocatedAccountsFiltersRemoteDataSource extends Mock
   Future<List<CategoryEntity>> fetchFilterMap() async {
     List<CategoryEntity> mainFilterList = <CategoryEntity>[];
     AllocatedAccountsFiltersResponseModel.fromJson(filterMasterResponse)
-        ?.filterData
+        .filterData
         ?.forEach((element) {
       List<SubCategoryEntity> subCategories = <SubCategoryEntity>[];
       if (element.values?.isNotEmpty ?? true) {
@@ -301,7 +307,20 @@ class MockAllocatedAccountsDbSource extends Mock
       int currentPage, int itemsPerPage, Map? filterSortSearch,
       {String? searchText, String? calendarDate}) {
     return [
-      AllocatedAccountDB( "1234567", DateTime.now(),accountStatus: "SBC")
+      AllocatedAccountDB("1234567", DateTime.now(), accountStatus: "SBC")
+    ];
+  }
+}
+
+class MockAllocatedAccountsDbSourceWithContractStatus extends Mock
+    implements AllocatedAccountsDbDataSource {
+  @override
+  List<AllocatedAccountDB> fetchAccountListing(
+      int currentPage, int itemsPerPage, Map? filterSortSearch,
+      {String? searchText, String? calendarDate}) {
+    return [
+      AllocatedAccountDB("1234567", DateTime.now(),
+          accountStatus: "SBC", contractStatus: kDL, repoStatus: "R")
     ];
   }
 }
@@ -406,6 +425,7 @@ class MockAllocatedAccountNoResponseApi extends Mock
     bool? isAgeing2FF,
     bool? isAgeing3FF,
     bool? isAgeing412FF,
+    bool? is3BrokenPTP,
     bool? isLastCurrentMonthUnpaid,
     String? repoStock,
     String? userDateId,

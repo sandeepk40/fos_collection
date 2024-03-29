@@ -1,6 +1,5 @@
 import "package:dio/dio.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/accounts/account_details/data/datasource/remote/resend_receipt_api.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/resend_receipt_request_model.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/resend_receipt_response_model.dart";

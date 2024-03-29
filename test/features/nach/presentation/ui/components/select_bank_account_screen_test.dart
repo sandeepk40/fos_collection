@@ -1,7 +1,6 @@
 import "package:database/master/master_database_connector.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/widgets/buttons/outlined_buttons/outlined_button_widget.dart";
-import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
@@ -620,6 +619,11 @@ void main() {
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
 
     expect(find.byType(PennyDropDialogWidget), findsOneWidget);
+
+    final closeIcon = find.byIcon(Icons.close).first;
+    expect(closeIcon, findsOneWidget);
+    await tester.tap(closeIcon);
+    await tester.pumpAndSettle(const Duration(milliseconds: 4000));
   });
 
   testWidgets("Select bank account Screen success Empty List resp",

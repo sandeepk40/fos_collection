@@ -1,8 +1,5 @@
 import "package:equatable/equatable.dart";
 
-import "../../data/model/soa_res_model.dart";
-import "../../domain/entities/soa_entity.dart";
-
 enum SOAStatus {
   initial,
   success,

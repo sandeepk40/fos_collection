@@ -859,17 +859,59 @@ abstract class CollectionCommonLocalizations {
   /// **'days'**
   String get days;
 
-  /// No description provided for @accessDisabled.
+  /// No description provided for @myTeamsActivity.
   ///
   /// In en, this message translates to:
-  /// **'Access Disabled'**
-  String get accessDisabled;
+  /// **'My team\'s activity'**
+  String get myTeamsActivity;
 
-  /// No description provided for @youUsedApplicationInOfflineModeBeyondLimit.
+  /// No description provided for @feTracking.
   ///
   /// In en, this message translates to:
-  /// **'You used the application in offline mode beyond allowed duration.\nPlease contact helpdesk'**
-  String get youUsedApplicationInOfflineModeBeyondLimit;
+  /// **'FE Tracking'**
+  String get feTracking;
+
+  /// No description provided for @threePlusBrokenPtp.
+  ///
+  /// In en, this message translates to:
+  /// **'3+ broken PTPs'**
+  String get threePlusBrokenPtp;
+
+  /// No description provided for @employeesLoggedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Employees logged In'**
+  String get employeesLoggedIn;
+
+  /// No description provided for @collectionsDashboardText.
+  ///
+  /// In en, this message translates to:
+  /// **'Collections Dashboard'**
+  String get collectionsDashboardText;
+
+  /// No description provided for @performanceTableFieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Executive \n (Total no. of contract)'**
+  String get performanceTableFieldName;
+
+  /// No description provided for @performanceTableNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'No Data'**
+  String get performanceTableNoData;
+
+  /// No description provided for @performanceTableYes.
+  ///
+  /// In en, this message translates to:
+  /// **'YES'**
+  String get performanceTableYes;
+
+  /// No description provided for @performanceTableNo.
+  ///
+  /// In en, this message translates to:
+  /// **'-'**
+  String get performanceTableNo;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

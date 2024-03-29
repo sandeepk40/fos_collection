@@ -49,14 +49,12 @@ void main() {
         hpaNumber: "8172928",
         isSendPaymentLinkStatus: true,
         isCollectPaymentStatus: false,
-        isAllocatedUser: true,
       );
       final event2 = GetAllocatedAccountEvent(
         allocatedAccountDataEntity: mockAllocatedAccountDataEntity,
         hpaNumber: "8172928",
         isSendPaymentLinkStatus: true,
         isCollectPaymentStatus: false,
-        isAllocatedUser: true,
       );
 
       // Act & Assert

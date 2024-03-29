@@ -59,7 +59,7 @@ class DepositionListData {
   late int? totalChequeReceipts;
 
   @JsonKey(name: "dd", defaultValue: [])
-  late List<ReceiptData>? DDList;
+  late List<ReceiptData>? dDList;
 
   @JsonKey(name: "totalDDAmount", defaultValue: 0.0)
   late double? totalDDAmount;
@@ -77,7 +77,7 @@ class DepositionListData {
       this.chequeList,
       this.totalChequeAmount,
       this.totalChequeReceipts,
-      this.DDList,
+      this.dDList,
       this.totalDDAmount,
       this.totalDDReceipts});
 

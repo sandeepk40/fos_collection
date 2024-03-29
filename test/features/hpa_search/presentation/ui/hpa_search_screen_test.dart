@@ -57,7 +57,7 @@ void main() {
     try {
       // arrange
       mocktail.when(() => bloc.state).thenReturn(
-          HpaSearchDataState(hpaSearchStatus: HpaSearchStatus.intial));
+          HpaSearchDataState(hpaSearchStatus: HpaSearchStatus.initial));
       //act
       await tester.pumpWidget(makeTestableWidget(
         child: page,

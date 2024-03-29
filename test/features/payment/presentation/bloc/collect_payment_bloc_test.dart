@@ -1,5 +1,6 @@
 import "package:flutter/foundation.dart";
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/common/user_location/data/local/user_location_db_data_source.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/record_ptp_repository_manager_impl.dart";
@@ -21,6 +22,9 @@ class MockUserInfoRepository extends Mock implements UserInfoRepository {}
 class MockUserLocationDbDataSourceImpl extends Mock
     implements UserLocationDbDataSourceImpl {}
 
+class MockAllocatedAccountsRepository extends Mock
+    implements AllocatedAccountsRepository {}
+
 void main() {
   late CollectPaymentBloc collectPaymentBloc;
   late MockSystemStatusManager mockSystemStatusManager;
@@ -37,6 +41,7 @@ void main() {
         mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl(),
         collectPaymentBloc = CollectPaymentBloc(
           recordPtpMomRepository: mockRecordPtpRepository,
+          allocatedAccountsRepository: MockAllocatedAccountsRepository(),
           paymentRepository: mockPaymentRepository,
           userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
           systemStatusManager: mockSystemStatusManager,

@@ -31,6 +31,7 @@ abstract class AllocatedAccountApi {
       @Query(kIsAgeing412FF) bool? isAgeing412FF,
       @Query(kIsLastCurrentMonthUnpaid) bool? isLastCurrentMonthUnpaid,
       @Query("status") String? repoStock,
-      @Query("userDateId") String? userDateId,
+          @Query("userDateId") String? userDateId,
+          @Query(kIs3BrokenPTP) bool? is3BrokenPTP,
       });
 }

@@ -15,7 +15,6 @@ import "../../../disposition/history/presentation/bloc/disposition_history_bloc.
 import "../../../disposition/history/presentation/ui/disposition_history_screen.dart";
 import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../common/account/domain/entities/allocated_account_request_entity.dart";
-import "../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../payment/presentation/ui/payment_screen.dart";
 
@@ -135,7 +134,10 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
                   collectionGlobalNavigatorKey.currentState
                       ?.push(MaterialPageRoute(builder: (context) {
                     return PaymentScreen(
-                        allocatedAccountEntity: state.allocatedAccountEntity!);
+                      allocatedAccountEntity: state.allocatedAccountEntity!,
+                      isSupervisor:
+                          state.userInfoEntity?.isSupervisor() ?? false,
+                    );
                   }));
                 } else if (widget.navigationFrom ==
                     NavigationFrom.ptpMomBottomTab) {

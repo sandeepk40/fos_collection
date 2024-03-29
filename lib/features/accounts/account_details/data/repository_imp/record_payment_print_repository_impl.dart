@@ -8,7 +8,6 @@ import "package:realm/realm.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../network/network_service.dart";
-import "../../../../disposition/record_ptp/data/model/record_ptp_response_model.dart";
 import "../../domain/repositories/record_payment_print_repository.dart";
 import "../datasource/remote/record_payment_print_api.dart";
 import "package:network/utils/connectivity_info.dart";

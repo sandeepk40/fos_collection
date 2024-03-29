@@ -34,13 +34,13 @@ class PTPMOMConfigCollectionsDataEntity with EquatableMixin {
 }
 
 class ConfigurationsDataEntity with EquatableMixin {
-  final String ConfigName;
+  final String configName;
   final List<String>? configListEntity;
 
-  ConfigurationsDataEntity(this.ConfigName, this.configListEntity);
+  ConfigurationsDataEntity(this.configName, this.configListEntity);
 
   @override
-  List<Object?> get props => [ConfigName, configListEntity];
+  List<Object?> get props => [configName, configListEntity];
 
 // ConfigurationsDataEntity copyWith() {
 //   return ConfigurationsDataEntity(

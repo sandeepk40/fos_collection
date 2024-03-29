@@ -3,7 +3,6 @@ import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
-import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
@@ -110,9 +109,9 @@ class DenominationWidget extends StatelessWidget {
               key: ValueKey("addNewDenominationItem"),
               onPressed: () {
                 List<String> filterList = list;
-                denominationList!.forEach((element) {
+                for (var element in denominationList!) {
                   filterList.remove(element.value);
-                });
+                }
                 onAddPressed(filterList.first);
               },
               child: Row(

@@ -74,7 +74,7 @@ void main() {
 
     test("Add bank account when Network is not connected", () async {
       AddBankAccountResponseModel responseModel =
-          AddBankAccountResponseModel(status: "failure", data: null);
+          AddBankAccountResponseModel(status: "failure");
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(false));
@@ -91,7 +91,7 @@ void main() {
 
     test("Add bank account Failure Status", () async {
       var expectedResponse = AddBankAccountResponseModel(
-          status: "failure", data: AddBankAccountDataModel(message: null));
+          status: "failure", data: AddBankAccountDataModel());
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));

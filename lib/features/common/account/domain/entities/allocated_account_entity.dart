@@ -30,6 +30,7 @@ class AllocatedAccountEntity with EquatableMixin {
       this.riskRatingText = "",
       this.riskRatingColor,
       this.allocatedUser,
+      this.isAllocatedToMyReportee,
       this.vehicleRegNumber,
       this.legalInitiated,
       this.lineOfBusiness,
@@ -60,7 +61,8 @@ class AllocatedAccountEntity with EquatableMixin {
       this.contactNumberList = const [],
       this.addressEntity = const [],
       this.loanDetailsEntity,
-      this.vehicleDetailsEntity});
+      this.vehicleDetailsEntity,
+      this.is3BrokenPTP});
 
   final String accountName;
   final String loanAccountNumber;
@@ -76,6 +78,7 @@ class AllocatedAccountEntity with EquatableMixin {
   final String riskRatingText;
   final Color? riskRatingColor;
   final bool? allocatedUser;
+  final bool? isAllocatedToMyReportee;
   final String? vehicleRegNumber;
   final bool? legalInitiated;
   final String? lineOfBusiness;
@@ -107,6 +110,7 @@ class AllocatedAccountEntity with EquatableMixin {
   final String? loanAccountBranchCode;
   final LoanDetailsEntity? loanDetailsEntity;
   final CollateralDetailsEntity? vehicleDetailsEntity;
+  final bool? is3BrokenPTP;
 
   AllocatedAccountEntity copyWith(
       {String? accountName,
@@ -123,6 +127,7 @@ class AllocatedAccountEntity with EquatableMixin {
       String? riskRatingText,
       Color? riskRatingColor,
       bool? allocatedUser,
+      bool? isAllocatedToMyReportee,
       String? vehicleRegNumber,
       bool? legalInitiated,
       String? lineOfBusiness,
@@ -154,7 +159,8 @@ class AllocatedAccountEntity with EquatableMixin {
       List<ContactNumberEntity>? contactNumberList,
       List<AddressEntity>? addressEntity,
       LoanDetailsEntity? loanDetailsEntity,
-      CollateralDetailsEntity? vehicleDetailsEntity}) {
+      CollateralDetailsEntity? vehicleDetailsEntity,
+      bool? is3BrokenPTP}) {
     return AllocatedAccountEntity(
         accountName: accountName ?? this.accountName,
         loanAccountNumber: loanAccountNumber ?? this.loanAccountNumber,
@@ -170,6 +176,8 @@ class AllocatedAccountEntity with EquatableMixin {
         riskRatingText: riskRatingText ?? this.riskRatingText,
         riskRatingColor: riskRatingColor ?? this.riskRatingColor,
         allocatedUser: allocatedUser ?? this.allocatedUser,
+        isAllocatedToMyReportee:
+            isAllocatedToMyReportee ?? this.isAllocatedToMyReportee,
         vehicleRegNumber: vehicleRegNumber ?? this.vehicleRegNumber,
         legalInitiated: legalInitiated ?? this.legalInitiated,
         lineOfBusiness: lineOfBusiness ?? this.lineOfBusiness,
@@ -205,8 +213,8 @@ class AllocatedAccountEntity with EquatableMixin {
         contactNumberList: contactNumberList ?? this.contactNumberList,
         addressEntity: addressEntity ?? this.addressEntity,
         loanDetailsEntity: loanDetailsEntity ?? this.loanDetailsEntity,
-        vehicleDetailsEntity:
-            vehicleDetailsEntity ?? this.vehicleDetailsEntity);
+        vehicleDetailsEntity: vehicleDetailsEntity ?? this.vehicleDetailsEntity,
+        is3BrokenPTP: is3BrokenPTP ?? this.is3BrokenPTP);
   }
 
   @override
@@ -226,6 +234,7 @@ class AllocatedAccountEntity with EquatableMixin {
         riskRatingText,
         riskRatingColor,
         allocatedUser,
+        isAllocatedToMyReportee,
         contactNumberList,
         loanAccountBranchCode,
         vehicleRegNumber,
@@ -245,6 +254,7 @@ class AllocatedAccountEntity with EquatableMixin {
         ptpDate,
         followupDate,
         loanDetailsEntity,
-        vehicleDetailsEntity
+        vehicleDetailsEntity,
+        is3BrokenPTP,
       ];
 }

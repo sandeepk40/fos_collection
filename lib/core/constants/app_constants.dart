@@ -35,7 +35,7 @@ int kMaximumThresHold = 10;
 int kMinimumThresHold = 3;
 int kSearchTextLength1 = 1;
 int kSearchTextLength2 = 2;
-int kSearchTextLength3= 3;
+int kSearchTextLength3 = 3;
 const int kOutboundSynPeriodInSecond = 300;
 
 List<String> kShowPrintReceiptModes = ["cash", "dd", "cheque"];
@@ -99,7 +99,7 @@ class DateFormater {
   static const String yyyyMMdd = "yyyy-MM-dd";
   static const String ddMMMyyyy = "dd MMM yyyy";
   static const String ddMMMyy = "dd MMM yy";
-  static const String MMM = "MMM";
+  static const String mmm = "MMM";
   static const String dd = "dd";
   static const String mmmyyyy = "MMM yyyy";
   static const String yyyyMMddTHHmmss = "yyyy-MM-dd'T'HH:mm:ss";

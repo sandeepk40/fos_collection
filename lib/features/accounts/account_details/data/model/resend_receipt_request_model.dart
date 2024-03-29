@@ -1,4 +1,3 @@
-import "../../../../../core/utils/date_time_helper.dart";
 import "../../domain/entities/payment_history_entity.dart";
 
 class ResendReceiptRequestMapper {
@@ -12,7 +11,7 @@ class ResendReceiptRequestMapper {
   static String clusterIdKey = "clusterId";
 
   static Map<String, dynamic> toJson(PaymentHistoryItemEntity? paymentEntity,
-      String? hpaNo, String? recipientMail,String? clusterId) {
+      String? hpaNo, String? recipientMail, String? clusterId) {
     Map<String, dynamic> request = {};
     request[hpaNumberKey] = hpaNo ?? "";
     request[recipientMailKey] = recipientMail ?? "";

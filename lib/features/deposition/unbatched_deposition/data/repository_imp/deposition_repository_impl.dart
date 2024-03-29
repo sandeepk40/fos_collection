@@ -78,9 +78,9 @@ class DepositionRepositoryImpl extends DepositionUnBatchedPaymentRepository {
               totalAmount: depositionListData?.totalOfflineCashAmount,
               totalReceipts: depositionListData?.totalOfflineCashReceipts)
           : null,
-      dDListDetails: depositionListData?.DDList != null
+      dDListDetails: depositionListData?.dDList != null
           ? UnBatchedPaymentTypeEntity(
-              paymentTypeList: depositionListData?.DDList
+              paymentTypeList: depositionListData?.dDList
                   ?.map(
                     (e) => ReceiptDataEntity(
                         receiptNo: e.receiptNo,

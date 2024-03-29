@@ -65,6 +65,7 @@
  "cycleDue":"Cycle Due",
  "followUp":"Follow up",
  "total":"Total",
+ "uploading" : "Uploading...",
  "performance": "Performance",
  "collectEfficiency": "Collection efficiency",
  "cdEfficiency": "CD efficiency",
@@ -127,6 +128,15 @@
  "receiptErrorNotificationBodyPrefix": "Kindly resolve the error on receipt number",
  "receiptErrorNotificationBodySuffix": "by visiting the branch. This is pending for last",
  "days": "days",
+ "myTeamsActivity": "My team's activity",
+ "feTracking": "FE Tracking",
+ "threePlusBrokenPtp": "3+ broken PTPs",
+ "employeesLoggedIn": "Employees logged In",
+ "collectionsDashboardText": "Collections Dashboard",
+ "performanceTableFieldName": "Executive \n (Total no. of contract)",
+ "performanceTableNoData": "No Data",
+ "performanceTableYes": "YES",
+ "performanceTableNo": "-",
  "accessDisabled": "Access Disabled",
  "youUsedApplicationInOfflineModeBeyondLimit": "You used the application in offline mode beyond allowed duration.\nPlease contact helpdesk"
  }

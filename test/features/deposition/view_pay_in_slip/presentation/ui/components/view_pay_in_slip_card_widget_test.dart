@@ -75,7 +75,6 @@ void main() {
                 branchCode: "SAD",
               ),
             ],
-            branch: "",
           ),
         )
         ..addScenario(

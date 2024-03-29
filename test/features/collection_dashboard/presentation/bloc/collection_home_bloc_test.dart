@@ -100,7 +100,7 @@ void main() {
         .thenAnswer((_) => Future.value(1));
     when(() => mockStorage.getItem(
             key: UserAppAccessConstants.lastAppAccessDateKey))
-        .thenAnswer((_) => Future.value(DateTime.now()));
+        .thenAnswer((_) => Future.value(clock.now()));
     when(() => mockStorage.setItem(
         key: UserAppAccessConstants.offlineAppAccessCountKey,
         value: 0)).thenAnswer((_) => Future.value());
@@ -175,13 +175,52 @@ void main() {
 
     // Arrange: Stubbing
     stubbingSuccess(currentDate: currentDate);
-
+    when(() => mockStorage.getItem(
+        key: UserAppAccessConstants.offlineAppAccessCountKey))
+        .thenAnswer((_) => Future.value(1));
+    when(() => mockStorage.getItem(
+        key: UserAppAccessConstants.lastAppAccessDateKey))
+        .thenAnswer((_) => Future.value(clock.now()));
+    when(() => mockStorage.setItem(
+        key: UserAppAccessConstants.offlineAppAccessCountKey,
+        value: 0)).thenAnswer((_) => Future.value());
+    when(() => mockStorage.setItem(
+        key: UserAppAccessConstants.lastAppAccessDateKey,
+        value: currentDate)).thenAnswer((_) => Future.value());
     //assert Later
     final expectedStates = [
       CollectionDashboardDataState(
           status: CollectionDashboardStatus.initial,
           tabIndex: 0,
           toastMessage: CollectionDashboardToastMessage.outboundSyncFinished),
+    ];
+    expectLater(bloc.stream, emitsInOrder(expectedStates));
+
+    //action
+    await withClock(
+      Clock.fixed(currentDate),
+      () async => bloc.onSyncCompleted(),
+    );
+  });
+
+  test("bloc should emit outboundSyncStarted when invoke onSyncCompleted",
+      () async {
+    var currentDate = DateTime.now();
+
+    // Arrange: Stubbing
+    stubbingSuccess(currentDate: currentDate);
+    when(() => mockStorage.getItem(
+        key: UserAppAccessConstants.offlineAppAccessCountKey))
+        .thenAnswer((_) => Future.value(3));
+    when(() => mockStorage.getItem(
+        key: UserAppAccessConstants.lastAppAccessDateKey))
+        .thenAnswer((_) => Future.value(DateTime(2024,3,24)));
+    //assert Later
+    final expectedStates = [
+      CollectionDashboardDataState(
+          status: CollectionDashboardStatus.initial,
+          tabIndex: 0,
+          alert: CollectionDashboardAlert.lockUser),
     ];
     expectLater(bloc.stream, emitsInOrder(expectedStates));
 

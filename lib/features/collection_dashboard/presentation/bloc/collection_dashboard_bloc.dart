@@ -181,18 +181,16 @@ class CollectionDashboardBloc
         0;
     DateTime lastAppAccessDate = await localStorage.getItem(
             key: UserAppAccessConstants.lastAppAccessDateKey) ??
-        DateTime.now();
+        clock.now();
     if (userOfflineAppAcessCount >=
             MasterConfig.dataConfig.offlineUsageLockDays &&
-        ((DateTime.now()).difference(lastAppAccessDate) >=
-            Duration(days: 1))) {
+        ((clock.now()).difference(lastAppAccessDate) >= Duration(days: 1))) {
       emit(state.copyWith(alert: CollectionDashboardAlert.lockUser));
     } else {
       localStorage.setItem(
           key: UserAppAccessConstants.offlineAppAccessCountKey, value: 0);
       localStorage.setItem(
-          key: UserAppAccessConstants.lastAppAccessDateKey,
-          value: clock.now());
+          key: UserAppAccessConstants.lastAppAccessDateKey, value: clock.now());
       emit(state.copyWith(
           toastMessage: CollectionDashboardToastMessage.outboundSyncFinished));
     }

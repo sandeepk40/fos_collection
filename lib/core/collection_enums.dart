@@ -124,3 +124,12 @@ enum DocSubTypes {
   const DocSubTypes(this.typeName);
   final String typeName;
 }
+
+enum NachCurrentStatusTypes {
+  active,
+  inActive,
+  pending,
+  declined,
+  rejected,
+  none;
+}

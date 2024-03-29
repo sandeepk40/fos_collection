@@ -7,6 +7,7 @@ import "../../../../network/network_service.dart";
 import "../../domain/entities/emandate_entity.dart";
 import "../../domain/repository/ach_mandatory_repository.dart";
 import "../data_source/ach_mandate_api.dart";
+import "../model/ach_mandate_request_model.dart";
 import "../model/emandate_response_model.dart";
 
 class AchMandateRepositoryImpl extends AchMandatoryRepository {
@@ -24,13 +25,17 @@ class AchMandateRepositoryImpl extends AchMandatoryRepository {
   }
 
   @override
-  Future<Result<EMandateEntity>> getEMandateStatus(String mobileNumber) async {
+  Future<Result<EMandateEntity>> getEMandateStatus(
+      String mobileNumber, String loanAccountNumber, String requestType) async {
     if (await networkInfo.isInternetAvailable() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
-      EMandateResponseModel response =
-          await _achMandateApi.getEMandateResult(mobileNumber: mobileNumber);
+      EMandateResponseModel response = await _achMandateApi.getEMandateResult(
+          requestValues: ACHMandateRequestModel.toJson(
+              mobileNumber: mobileNumber,
+              loanAccountNumber: loanAccountNumber,
+              requestType: requestType));
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           if (response.data != null) {

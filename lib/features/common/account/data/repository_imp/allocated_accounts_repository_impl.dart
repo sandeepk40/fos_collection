@@ -55,7 +55,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             query,
             searchText: accountListingReqModel?.searchText,
             calendarDate: accountListingReqModel?.calendarDate,
-            is3BrokenPTP:accountListingReqModel?.additionalFilterAttributes?["is3BrokenPTP"]??false
+            is3BrokenPTP:accountListingReqModel?.additionalFilterAttributes?["is3BrokenPTP"]
         );
 
     List<AllocatedAccountEntity> accountListEntity =

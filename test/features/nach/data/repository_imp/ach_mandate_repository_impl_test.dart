@@ -1,6 +1,7 @@
 import "package:dio/dio.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/nach/data/data_source/ach_mandate_api.dart";
+import "package:fos_collection/features/nach/data/model/ach_mandate_request_model.dart";
 import "package:fos_collection/features/nach/data/model/emandate_response_model.dart";
 import "package:fos_collection/features/nach/data/repository_impl/ach_mandate_repository_impl.dart";
 import "package:fos_collection/features/nach/domain/entities/emandate_entity.dart";
@@ -39,11 +40,12 @@ void main() {
     // Stub the `sound` method.
     when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(false));
-    when(() => mockAchMandateApi.getEMandateResult(requestValues: {
-          "mobileNumber": "9619803979",
-          "loanAccountNumber": "",
-          "requestType": ""
-        })).thenAnswer((_) => Future.value(eMandateResponseModel));
+    when(() => mockAchMandateApi.getEMandateResult(
+            requestValues: ACHMandateRequestModel.toJson(
+                mobileNumber: "9619803979",
+                loanAccountNumber: "",
+                requestType: "")))
+        .thenAnswer((_) => Future.value(eMandateResponseModel));
     // act
     Result<EMandateEntity> result =
         await achMandateRepositoryImpl.getEMandateStatus("9619803979", "", "");
@@ -56,11 +58,12 @@ void main() {
     // Stub the `sound` method.
     when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(true));
-    when(() => mockAchMandateApi.getEMandateResult(requestValues: {
-          "mobileNumber": "9619803979",
-          "loanAccountNumber": "",
-          "requestType": ""
-        })).thenAnswer((_) => Future.value(expectedResponse));
+    when(() => mockAchMandateApi.getEMandateResult(
+            requestValues: ACHMandateRequestModel.toJson(
+                mobileNumber: "9619803979",
+                loanAccountNumber: "",
+                requestType: "")))
+        .thenAnswer((_) => Future.value(expectedResponse));
     // act
     Result<EMandateEntity> result =
         await achMandateRepositoryImpl.getEMandateStatus("9619803979", "", "");
@@ -71,11 +74,11 @@ void main() {
     // Arrange
     when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(true));
-    when(() => mockAchMandateApi.getEMandateResult(requestValues: {
-          "mobileNumber": "9619803979",
-          "loanAccountNumber": "",
-          "requestType": ""
-        })).thenAnswer((_) => throw Exception("Api Error"));
+    when(() => mockAchMandateApi.getEMandateResult(
+        requestValues: ACHMandateRequestModel.toJson(
+            mobileNumber: "9619803979",
+            loanAccountNumber: "",
+            requestType: ""))).thenAnswer((_) => throw Exception("Api Error"));
     // act
     Result<EMandateEntity> result =
         await achMandateRepositoryImpl.getEMandateStatus("9619803979", "", "");

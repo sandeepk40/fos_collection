@@ -283,7 +283,7 @@ class SelectBankAccountBloc
 
   Future<void> _onIFSCCodeChange(
       OnChangeIFSCCodeEvent event, Emitter<SelectBankAccountState> emit) async {
-    if (event.ifscCode?.isNotEmpty ?? false) {
+    if (event.ifscCode?.trim().isNotEmpty ?? false) {
       if ((event.ifscCode?.length ?? 0) < NACHConstants.kIfscCodeMaxLength) {
         addBankAccountEntity?.ifscCode = null;
         addBankAccountEntity?.bankName = null;

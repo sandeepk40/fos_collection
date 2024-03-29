@@ -894,6 +894,24 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'Executive \n (Total no. of contract)'**
   String get performanceTableFieldName;
+
+  /// No description provided for @performanceTableNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'No Data'**
+  String get performanceTableNoData;
+
+  /// No description provided for @performanceTableYes.
+  ///
+  /// In en, this message translates to:
+  /// **'YES'**
+  String get performanceTableYes;
+
+  /// No description provided for @performanceTableNo.
+  ///
+  /// In en, this message translates to:
+  /// **'-'**
+  String get performanceTableNo;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

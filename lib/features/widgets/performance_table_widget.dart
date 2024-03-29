@@ -1,3 +1,4 @@
+import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/sticky_table/data_table_cell_widget.dart";
@@ -73,7 +74,7 @@ class _PerformanceTableWidgetState extends State<PerformanceTableWidget> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 24, 0, 0),
+      padding: const EdgeInsets.fromLTRB(Constants.kPadding16, Constants.kPadding24, Constants.kPadding0,  Constants.kPadding0),
       child: StickyTableWidget<PerformanceMetricEntity>(
         emptyCellFill: (order) {
           return StickyRow<PerformanceMetricEntity>(
@@ -85,8 +86,8 @@ class _PerformanceTableWidgetState extends State<PerformanceTableWidget> {
                 format: DashboardItemFormat.invalid),
           );
         },
-        cellBodyHeight: 66,
-        cellWidth: 120,
+        cellBodyHeight: Constants.kSize68,
+        cellWidth: Constants.kSize120,
         footerLeftCornerItem: () {
           return StickyColumn(
               title:
@@ -155,7 +156,7 @@ class _PerformanceTableWidgetState extends State<PerformanceTableWidget> {
             decoration: BoxDecoration(
               color: context.getColor(AppColor.secondary_light_blue2),
               borderRadius: BorderRadius.only(
-                  topRight: Radius.circular(isCornerItem ? 10 : 0)),
+                  topRight: Radius.circular(isCornerItem ? Constants.kSize10 : 0)),
             ),
             child: DataTableCellWidget(
               value: _formatHeaderLabel(element),
@@ -168,7 +169,7 @@ class _PerformanceTableWidgetState extends State<PerformanceTableWidget> {
           return Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(isCornerItem ? 10 : 0)),
+                  bottomLeft: Radius.circular(isCornerItem ?  Constants.kSize10  : 0)),
             ),
             child: DataTableCellWidget(
               border: Border(
@@ -195,7 +196,7 @@ class _PerformanceTableWidgetState extends State<PerformanceTableWidget> {
           return Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.only(
-                  bottomRight: Radius.circular(isLastRow ? 10 : 0)),
+                  bottomRight: Radius.circular(isLastRow ?  Constants.kSize10  : 0)),
             ),
             child: DataTableCellWidget(
               value: isFooter
@@ -278,11 +279,11 @@ class _PerformanceTableWidgetState extends State<PerformanceTableWidget> {
 
   String _formatValue(PerformanceMetricEntity? performanceMetricEntity) {
     if (performanceMetricEntity == null) {
-      return "No Data";
+      return context.collectionCommonLocalization.performanceTableNoData;
     }
     switch (performanceMetricEntity.format) {
       case DashboardItemFormat.invalid:
-        return "No Data";
+        return context.collectionCommonLocalization.performanceTableNoData;
 
       case DashboardItemFormat.amount:
         return "${FosNumberFormatter.formatAmount(performanceMetricEntity.value, symbol: "${performanceMetricEntity.format.applyTo()}")}";
@@ -291,7 +292,7 @@ class _PerformanceTableWidgetState extends State<PerformanceTableWidget> {
         return "${performanceMetricEntity.value.toStringAsFixed(2)}";
 
       case DashboardItemFormat.yesOrNo:
-        return "${performanceMetricEntity.value == 0 ? "-" : "YES"}";
+        return "${performanceMetricEntity.value == 0 ? context.collectionCommonLocalization.performanceTableNo : context.collectionCommonLocalization.performanceTableYes}";
 
       default:
         return performanceMetricEntity.format
@@ -302,12 +303,12 @@ class _PerformanceTableWidgetState extends State<PerformanceTableWidget> {
   String _formatFooterLabel(
       HeaderRow column, StickyRow<PerformanceMetricEntity?> row) {
     if (row.value == null) {
-      return "No Data";
+      return  context.collectionCommonLocalization.performanceTableNoData;
     }
     final performanceMetricEntity = row.value!;
     switch (row.value?.format) {
       case DashboardItemFormat.invalid:
-        return "No Data";
+        return  context.collectionCommonLocalization.performanceTableNoData;
       case DashboardItemFormat.amount:
         return "${FosNumberFormatter.formatAmount(performanceMetricEntity.value, symbol: "${performanceMetricEntity.format.applyTo()}")}";
       case DashboardItemFormat.percentage:

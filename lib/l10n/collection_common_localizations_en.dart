@@ -405,4 +405,13 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get performanceTableFieldName => 'Executive \n (Total no. of contract)';
+
+  @override
+  String get performanceTableNoData => 'No Data';
+
+  @override
+  String get performanceTableYes => 'YES';
+
+  @override
+  String get performanceTableNo => '-';
 }

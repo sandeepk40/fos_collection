@@ -133,5 +133,8 @@
  "threePlusBrokenPtp": "3+ broken PTPs",
  "employeesLoggedIn": "Employees logged In",
  "collectionsDashboardText": "Collections Dashboard",
- "performanceTableFieldName": "Executive \n (Total no. of contract)"
+ "performanceTableFieldName": "Executive \n (Total no. of contract)",
+ "performanceTableNoData": "No Data",
+ "performanceTableYes": "YES",
+ "performanceTableNo": "-"
  }

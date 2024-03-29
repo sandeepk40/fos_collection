@@ -15,5 +15,5 @@ abstract class AllocatedAccountSyncApi {
       @Query("pageNumber") int? pageNumber,
       @Query("pageSize") int? pageSize,
       @Query("isOffline") bool? isOffline,
-      @Query("is3BrokenPTP") bool? is3BrokenPTP,});
+    });
 }

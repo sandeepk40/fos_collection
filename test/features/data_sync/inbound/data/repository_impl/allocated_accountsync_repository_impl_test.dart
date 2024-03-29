@@ -54,10 +54,10 @@ void main() {
                 allocatedAccountOfflineResp.offlineData?.allocatedAccounts,
             totalCount: 100));
     when(() => mockApi.fetchAllocatedAccountsForOffline(
-        pageNumber: 0,
-        pageSize: 50,
-        isOffline: true,
-        is3BrokenPTP: true)).thenAnswer((_) => Future.value(response));
+          pageNumber: 0,
+          pageSize: 50,
+          isOffline: true,
+        )).thenAnswer((_) => Future.value(response));
     when(() => mockDBSource.storeAllocatedAccounts(any()))
         .thenAnswer((_) => Future.value(true));
 
@@ -85,10 +85,10 @@ void main() {
       ),
     );
     when(() => mockApi.fetchAllocatedAccountsForOffline(
-        pageNumber: 0,
-        pageSize: 50,
-        isOffline: true,
-        is3BrokenPTP: true)).thenAnswer((_) => Future.value(response));
+          pageNumber: 0,
+          pageSize: 50,
+          isOffline: true,
+        )).thenAnswer((_) => Future.value(response));
     when(() => mockDBSource.storeAllocatedAccounts(any()))
         .thenAnswer((_) => Future.value(false));
 
@@ -107,10 +107,10 @@ void main() {
     AllocatedAccountOfflineResp response = AllocatedAccountOfflineResp.fromJson(
         allocatedAccountOfflineRespMapFailure);
     when(() => mockApi.fetchAllocatedAccountsForOffline(
-        pageNumber: 0,
-        pageSize: 50,
-        isOffline: true,
-        is3BrokenPTP: true)).thenAnswer((_) => Future.value(response));
+          pageNumber: 0,
+          pageSize: 50,
+          isOffline: true,
+        )).thenAnswer((_) => Future.value(response));
 
     // Act
     Result<AllocatedAccountOfflineDataEntity> result =
@@ -125,10 +125,10 @@ void main() {
   test("fetchAllocatedAccountsForOffline, failure => Api Error", () async {
     // Arrange
     when(() => mockApi.fetchAllocatedAccountsForOffline(
-        pageNumber: 0,
-        pageSize: 50,
-        isOffline: true,
-        is3BrokenPTP: true)).thenAnswer((_) => throw Exception("Api Error"));
+          pageNumber: 0,
+          pageSize: 50,
+          isOffline: true,
+        )).thenAnswer((_) => throw Exception("Api Error"));
 
     // Act
     Result<AllocatedAccountOfflineDataEntity> result =
@@ -142,10 +142,10 @@ void main() {
   test("fetchAllocatedAccountsForOffline, failure => Api Error", () async {
     // Arrange
     when(() => mockApi.fetchAllocatedAccountsForOffline(
-        pageNumber: 0,
-        pageSize: 50,
-        isOffline: true,
-        is3BrokenPTP: true)).thenAnswer((_) => throw Error());
+          pageNumber: 0,
+          pageSize: 50,
+          isOffline: true,
+        )).thenAnswer((_) => throw Error());
 
     // Act
     Result<AllocatedAccountOfflineDataEntity> result =

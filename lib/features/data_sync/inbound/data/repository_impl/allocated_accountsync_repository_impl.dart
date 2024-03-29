@@ -43,7 +43,6 @@ class AllocatedAccountSyncRepositoryImpl
         pageNumber: pageNumber,
         pageSize: pageSize,
         isOffline: true,
-        is3BrokenPTP: true,
       );
       switch (checkResponseStatus(response.status?.toLowerCase() ?? "")) {
         case APIStatus.success:

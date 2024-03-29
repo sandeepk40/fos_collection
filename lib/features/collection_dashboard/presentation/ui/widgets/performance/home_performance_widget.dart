@@ -14,14 +14,17 @@ import "home_performance_item.dart";
 class HomePerformanceWidget extends StatelessWidget {
   final List<PerformanceMetricEntity> performanceMetricList;
   final bool isSuperVisor;
+  final bool isOnline ;
   final void Function()? onGoActionTapped;
 
   const HomePerformanceWidget({
     super.key,
     required this.performanceMetricList,
     bool? isSuperVisor,
+    required this.isOnline,
     this.onGoActionTapped,
   }) : isSuperVisor = isSuperVisor ?? false;
+
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +45,7 @@ class HomePerformanceWidget extends StatelessWidget {
             children: [
               HeaderTitleWidget(
                 iconData: FOSIcons.performance_icon,
-                trailingIconData: isSuperVisor ? FOSIcons.arrow_icon : null,
+                trailingIconData:( isSuperVisor && isOnline)? FOSIcons.arrow_icon : null,
                 title: context.collectionCommonLocalization.performance,
                 onGoActionTapped: onGoActionTapped,
               ),

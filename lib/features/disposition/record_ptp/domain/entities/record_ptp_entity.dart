@@ -359,6 +359,16 @@ class RecordPtpEntity with EquatableMixin {
       data[RecordPtpRequestMapper.contactNo] =
           contactNumberEntity?.phoneNumber.toString();
     }
+
+    if (selectedPhoneIndex != -1 &&
+        selectModeOfContact == kCall &&
+        selectDispositionEntity?.name != kCustomerNonContactble) {
+      ContactNumberEntity? invalidContactNumberEntity =
+          allocatedAccountEntity?.contactNumberList?[selectedPhoneIndex ?? 0];
+      if (invalidContactNumberEntity?.isInvalidContactNumber ?? false) {
+        data[RecordPtpRequestMapper.isValidContactNumber] = true;
+      }
+    }
     switch (whichCase) {
       case RecordPtpWhichForm.promiseToPayCall:
         data[RecordPtpRequestMapper.ptpAmount] = amount?.toDouble();

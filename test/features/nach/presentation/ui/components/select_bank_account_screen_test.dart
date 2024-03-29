@@ -9,6 +9,8 @@ import "package:fos_collection/features/nach/data/data_source/get_bank_accounts_
 import "package:fos_collection/features/nach/data/repository_impl/add_bank_account_repository_impl.dart";
 import "package:fos_collection/features/nach/data/repository_impl/bank_accounts_repository_impl.dart";
 import "package:fos_collection/features/nach/data/repository_impl/participating_bank_list_repository_impl.dart";
+import "package:fos_collection/features/nach/data/repository_impl/penny_drop_repository_impl.dart";
+import "package:fos_collection/features/nach/domain/repository/penny_drop_repository.dart";
 import "package:fos_collection/features/nach/nach_widget_keys.dart";
 import "package:fos_collection/features/nach/presentation/bloc/select_bank_account_bloc.dart";
 import "package:fos_collection/features/nach/presentation/bloc/select_bank_account_event.dart";
@@ -25,6 +27,8 @@ class MockGetBankAccountsApi extends Mock implements GetBankAccountsApi {}
 
 class MockAMasterDatabaseConnector extends Mock
     implements MasterDatabaseConnector {}
+
+class MockPennyDropRepository extends Mock implements PennyDropRepository {}
 
 void main() {
   late BankDetailsRepositoryImpl bankDetailsRepositoryImpl;
@@ -67,6 +71,7 @@ void main() {
     final SelectBankAccountBloc selectBankAccountBloc = SelectBankAccountBloc(
         bankAccountsRepository: bankDetailsRepositoryImpl,
         addBankAccountRepository: addBankAccountRepositoryImpl,
+        pennyDropRepository: MockPennyDropRepository(),
         participatingBankListRepository: participatingBankListRepositoryImpl);
 
     mockNavigatorObserver = MockNavigatorObserver();
@@ -116,6 +121,7 @@ void main() {
     final SelectBankAccountBloc selectBankAccountBloc = SelectBankAccountBloc(
         bankAccountsRepository: bankDetailsRepositoryImpl,
         addBankAccountRepository: addBankAccountRepositoryImpl,
+        pennyDropRepository: MockPennyDropRepository(),
         participatingBankListRepository: participatingBankListRepositoryImpl);
 
     mockNavigatorObserver = MockNavigatorObserver();
@@ -159,6 +165,9 @@ void main() {
     MockParticipatingBankListSuccessApi mockParticipatingBankListSuccessApi =
         MockParticipatingBankListSuccessApi();
 
+    MockVerifyBankAccountsSuccessApi mockVerifyBankAccountsSuccessApi =
+        MockVerifyBankAccountsSuccessApi();
+
     bankDetailsRepositoryImpl = BankDetailsRepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       getBankAccountsApi: mockGetBankAccountsSuccessApi,
@@ -168,12 +177,18 @@ void main() {
         masterDatabaseConnector: mockAMasterDatabaseConnector,
         addBankAccountApi: mockAddBankAccountSuccessApi);
 
+    PennyDropRepositoryImpl pennyDropRepositoryImpl = PennyDropRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      pennyDropApi: mockVerifyBankAccountsSuccessApi,
+    );
+
     participatingBankListRepositoryImpl = ParticipatingBankListRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
         participatingBankListApi: mockParticipatingBankListSuccessApi);
     final SelectBankAccountBloc selectBankAccountBloc = SelectBankAccountBloc(
         bankAccountsRepository: bankDetailsRepositoryImpl,
         addBankAccountRepository: addBankAccountRepositoryImpl,
+        pennyDropRepository: pennyDropRepositoryImpl,
         participatingBankListRepository: participatingBankListRepositoryImpl);
 
     mockNavigatorObserver = MockNavigatorObserver();
@@ -237,6 +252,7 @@ void main() {
     final SelectBankAccountBloc selectBankAccountBloc = SelectBankAccountBloc(
         bankAccountsRepository: bankDetailsRepositoryImpl,
         addBankAccountRepository: addBankAccountRepositoryImpl,
+        pennyDropRepository: MockPennyDropRepository(),
         participatingBankListRepository: participatingBankListRepositoryImpl);
 
     mockNavigatorObserver = MockNavigatorObserver();
@@ -291,6 +307,7 @@ void main() {
     final SelectBankAccountBloc selectBankAccountBloc = SelectBankAccountBloc(
         bankAccountsRepository: bankDetailsRepositoryImpl,
         addBankAccountRepository: addBankAccountRepositoryImpl,
+        pennyDropRepository: MockPennyDropRepository(),
         participatingBankListRepository: participatingBankListRepositoryImpl);
 
     mockNavigatorObserver = MockNavigatorObserver();
@@ -347,6 +364,7 @@ void main() {
     final SelectBankAccountBloc selectBankAccountBloc = SelectBankAccountBloc(
         bankAccountsRepository: bankDetailsRepositoryImpl,
         addBankAccountRepository: addBankAccountRepositoryImpl,
+        pennyDropRepository: MockPennyDropRepository(),
         participatingBankListRepository: participatingBankListRepositoryImpl);
 
     mockNavigatorObserver = MockNavigatorObserver();
@@ -430,6 +448,7 @@ void main() {
     final SelectBankAccountBloc selectBankAccountBloc = SelectBankAccountBloc(
         bankAccountsRepository: bankDetailsRepositoryImpl,
         addBankAccountRepository: addBankAccountRepositoryImpl,
+        pennyDropRepository: MockPennyDropRepository(),
         participatingBankListRepository: participatingBankListRepositoryImpl);
 
     mockNavigatorObserver = MockNavigatorObserver();
@@ -662,6 +681,7 @@ void main() {
     final SelectBankAccountBloc selectBankAccountBloc = SelectBankAccountBloc(
         bankAccountsRepository: bankDetailsRepositoryImpl,
         addBankAccountRepository: addBankAccountRepositoryImpl,
+        pennyDropRepository: MockPennyDropRepository(),
         participatingBankListRepository: participatingBankListRepositoryImpl);
 
     mockNavigatorObserver = MockNavigatorObserver();
@@ -783,7 +803,11 @@ void main() {
 
     bankDetailsRepositoryImpl = BankDetailsRepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),
-      getBankAccountsApi: mockVerifyBankAccountsSuccessApi,
+      getBankAccountsApi: MockGetBankAccountsSuccessApi(),
+    );
+    PennyDropRepositoryImpl pennyDropRepositoryImpl = PennyDropRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      pennyDropApi: mockVerifyBankAccountsSuccessApi,
     );
     addBankAccountRepositoryImpl = AddBankAccountRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
@@ -796,6 +820,7 @@ void main() {
     final SelectBankAccountBloc selectBankAccountBloc = SelectBankAccountBloc(
         bankAccountsRepository: bankDetailsRepositoryImpl,
         addBankAccountRepository: addBankAccountRepositoryImpl,
+        pennyDropRepository: pennyDropRepositoryImpl,
         participatingBankListRepository: participatingBankListRepositoryImpl);
 
     mockNavigatorObserver = MockNavigatorObserver();
@@ -846,12 +871,16 @@ void main() {
 
     bankDetailsRepositoryImpl = BankDetailsRepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),
-      getBankAccountsApi: mockVerifyBankAccountsSuccessApi,
+      getBankAccountsApi: MockGetBankAccountsSuccessApi(),
     );
     addBankAccountRepositoryImpl = AddBankAccountRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
         masterDatabaseConnector: mockAMasterDatabaseConnector,
         addBankAccountApi: mockAddBankAccountSuccessApi);
+    PennyDropRepositoryImpl pennyDropRepositoryImpl = PennyDropRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      pennyDropApi: mockVerifyBankAccountsSuccessApi,
+    );
 
     participatingBankListRepositoryImpl = ParticipatingBankListRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
@@ -859,6 +888,7 @@ void main() {
     final SelectBankAccountBloc selectBankAccountBloc = SelectBankAccountBloc(
         bankAccountsRepository: bankDetailsRepositoryImpl,
         addBankAccountRepository: addBankAccountRepositoryImpl,
+        pennyDropRepository: pennyDropRepositoryImpl,
         participatingBankListRepository: participatingBankListRepositoryImpl);
 
     mockNavigatorObserver = MockNavigatorObserver();
@@ -920,6 +950,7 @@ void main() {
     final SelectBankAccountBloc selectBankAccountBloc = SelectBankAccountBloc(
         bankAccountsRepository: bankDetailsRepositoryImpl,
         addBankAccountRepository: addBankAccountRepositoryImpl,
+        pennyDropRepository: MockPennyDropRepository(),
         participatingBankListRepository: participatingBankListRepositoryImpl);
 
     mockNavigatorObserver = MockNavigatorObserver();
@@ -969,6 +1000,7 @@ void main() {
     final SelectBankAccountBloc selectBankAccountBloc = SelectBankAccountBloc(
         bankAccountsRepository: bankDetailsRepositoryImpl,
         addBankAccountRepository: addBankAccountRepositoryImpl,
+        pennyDropRepository: MockPennyDropRepository(),
         participatingBankListRepository: participatingBankListRepositoryImpl);
 
     mockNavigatorObserver = MockNavigatorObserver();

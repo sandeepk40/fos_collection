@@ -6,11 +6,14 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:path_provider/path_provider.dart";
+import "../../../common/user/user_info_imports.dart";
 import "../../../nach/presentation/bloc/select_bank_account_event.dart";
 import "../../../nach/presentation/bloc/select_bank_account_state.dart";
+import "../../data/data_source/penny_drop_api.dart";
 import "../../data/repository_impl/add_bank_account_repository_impl.dart";
 import "../../data/repository_impl/bank_accounts_repository_impl.dart";
 import "../../data/repository_impl/participating_bank_list_repository_impl.dart";
+import "../../data/repository_impl/penny_drop_repository_impl.dart";
 import "../../domain/entities/add_bank_account_entity.dart";
 import "../../domain/entities/participating_banks_entity.dart";
 import "../../domain/entities/select_bank_account_entity.dart";
@@ -19,6 +22,7 @@ import "../../domain/entities/verify_account_status_response_entity.dart";
 import "../../domain/repository/add_bank_account_repository.dart";
 import "../../domain/repository/bank_accounts_repository.dart";
 import "../../domain/repository/participating_bank_list_repository.dart";
+import "../../domain/repository/penny_drop_repository.dart";
 import "../../nach_constants.dart";
 import "package:collection/collection.dart";
 
@@ -28,10 +32,12 @@ class SelectBankAccountBloc
   late AddBankAccountRepository addBankAccountRepository;
   late ParticipatingBankListRepository participatingBankListRepository;
   AddBankAccountEntity? addBankAccountEntity;
+  late PennyDropRepository pennyDropRepository;
 
   SelectBankAccountBloc(
       {BankAccountsRepository? bankAccountsRepository,
       AddBankAccountRepository? addBankAccountRepository,
+      PennyDropRepository? pennyDropRepository,
       ParticipatingBankListRepository? participatingBankListRepository})
       : super(SelectBankAccountState(status: SelectBankAccountStatus.initial)) {
     this.bankAccountsRepository = bankAccountsRepository ??
@@ -42,6 +48,10 @@ class SelectBankAccountBloc
         ParticipatingBankListRepositoryImpl(
           networkInfo: NetworkConnectivityInfo(),
         );
+    this.pennyDropRepository = pennyDropRepository ??
+        PennyDropRepositoryImpl(
+            networkInfo: NetworkConnectivityInfo(),
+            pennyDropApi: PennyDropApi(CollectionNetworkClient().dio));
     addBankAccountEntity = AddBankAccountEntity();
     on<SelectBankAccountInitialEvent>(_getBankAccountsList);
     on<OnChangeSelectBankAccountEvent>(_getSelectedAccount);
@@ -99,7 +109,7 @@ class SelectBankAccountBloc
     );
 
     final Result<VerifyBankAccountStatusResponseEntity> result =
-        await bankAccountsRepository.verifyBankAccountStatus(
+        await pennyDropRepository.verifyBankAccountStatus(
             requestEntity: requestEntity);
     if (result is Success<VerifyBankAccountStatusResponseEntity>) {
       emit(state.copyWith(

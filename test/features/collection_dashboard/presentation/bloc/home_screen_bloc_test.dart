@@ -38,6 +38,7 @@ late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
 late MockNotificationRepository mockNotificationRepository;
 late MockDashboardRepository mockDashboardRepository;
 late URLLauncherHelper urlLauncherHelper;
+
 void init() {
   mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
   mockUserInfoRepository = MockUserInfoRepository();
@@ -141,8 +142,10 @@ void main() {
             userType: userInfoEntity.userType)),
       );
       when(() => mockDashboardRepository.fetchDashboardDetails(
-              UserType.blm, empId, UserAccessType.fieldExecutive, false))
-          .thenAnswer(
+          userType: UserType.blm,
+          empId: empId,
+          userAccessType: UserAccessType.fieldExecutive,
+          isSuperVisor: false)).thenAnswer(
         (_) => Future.value(Success(HomeScreenEntity(
             myCollectionSummary: [],
             myTasksList: [],
@@ -154,11 +157,17 @@ void main() {
       homeScreenBloc.add(GetLandingCollectionsEvent());
       await untilCalled(() => mockUserInfoRepository.getUserInfo());
       await untilCalled(() => mockDashboardRepository.fetchDashboardDetails(
-          UserType.blm, empId, UserAccessType.fieldExecutive, false));
+          userType: UserType.blm,
+          empId: empId,
+          userAccessType: UserAccessType.fieldExecutive,
+          isSuperVisor: false));
       // Assert
       verify(() => mockUserInfoRepository.getUserInfo());
       verify(() => mockDashboardRepository.fetchDashboardDetails(
-          UserType.blm, empId, UserAccessType.fieldExecutive, false));
+          userType: UserType.blm,
+          empId: empId,
+          userAccessType: UserAccessType.fieldExecutive,
+          isSuperVisor: false));
     });
   });
 
@@ -182,7 +191,10 @@ void main() {
           userType: userInfoEntity.userType)),
     );
     when(() => mockDashboardRepository.fetchDashboardDetails(
-        UserType.blm, empId, UserAccessType.fieldExecutive, false)).thenAnswer(
+        userType: UserType.blm,
+        empId: empId,
+        userAccessType: UserAccessType.fieldExecutive,
+        isSuperVisor: false)).thenAnswer(
       (_) => Future.value(Success(HomeScreenEntity(
           myCollectionSummary: [],
           myTasksList: [],
@@ -208,12 +220,18 @@ void main() {
     await untilCalled(() => mockUserInfoRepository.getUserInfo());
     await untilCalled(() => mockUserInfoRepository.fetchUserInfoData());
     await untilCalled(() => mockDashboardRepository.fetchDashboardDetails(
-        UserType.blm, empId, UserAccessType.fieldExecutive, false));
+        userType: UserType.blm,
+        empId: empId,
+        userAccessType: UserAccessType.fieldExecutive,
+        isSuperVisor: false));
     // Assert
     verify(() => mockUserInfoRepository.getUserInfo());
     verify(() => mockUserInfoRepository.fetchUserInfoData());
     verify(() => mockDashboardRepository.fetchDashboardDetails(
-        UserType.blm, empId, UserAccessType.fieldExecutive, false));
+        userType: UserType.blm,
+        empId: empId,
+        userAccessType: UserAccessType.fieldExecutive,
+        isSuperVisor: false));
   });
 
   test("Emit Error States User Data", () async {
@@ -235,7 +253,10 @@ void main() {
           userType: userInfoEntity.userType)),
     );
     when(() => mockDashboardRepository.fetchDashboardDetails(
-        UserType.blm, empId, UserAccessType.fieldExecutive, false)).thenAnswer(
+        userType: UserType.blm,
+        empId: empId,
+        userAccessType: UserAccessType.fieldExecutive,
+        isSuperVisor: false)).thenAnswer(
       (_) => Future.value(Success(HomeScreenEntity(
           myCollectionSummary: [],
           myTasksList: [],
@@ -253,12 +274,18 @@ void main() {
     await untilCalled(() => mockUserInfoRepository.getUserInfo());
     await untilCalled(() => mockUserInfoRepository.fetchUserInfoData());
     await untilCalled(() => mockDashboardRepository.fetchDashboardDetails(
-        UserType.blm, empId, UserAccessType.fieldExecutive, false));
+        userType: UserType.blm,
+        empId: empId,
+        userAccessType: UserAccessType.fieldExecutive,
+        isSuperVisor: false));
     // Assert
     verify(() => mockUserInfoRepository.getUserInfo());
     verify(() => mockUserInfoRepository.fetchUserInfoData());
     verify(() => mockDashboardRepository.fetchDashboardDetails(
-        UserType.blm, empId, UserAccessType.fieldExecutive, false));
+        userType: UserType.blm,
+        empId: empId,
+        userAccessType: UserAccessType.fieldExecutive,
+        isSuperVisor: false));
   });
 
   test("emits XOXOUrlLaunchTapState when XOXOUrlLaunchTapEvent is added",

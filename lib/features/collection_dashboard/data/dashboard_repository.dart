@@ -47,21 +47,25 @@ class DashboardRepositoryImpl extends DashboardRepository {
   }
 
   @override
-  Future<Result<HomeScreenEntity>> fetchDashboardDetails(UserType userType,
-      String empId, UserAccessType userAccessType, bool isSupervisor) async {
+  Future<Result<HomeScreenEntity>> fetchDashboardDetails({
+    required UserType userType,
+    required String empId,
+    required UserAccessType userAccessType,
+    required bool isSuperVisor,
+  }) async {
     if (await networkInfo.isInternetAvailable() == false) {
       LandingPageData? landingPageData =
           _landingPageDataDBSource.getLandingPageData(empId);
       if (landingPageData != null) {
         final homeScreenEntity =
-            _getDataFromLandingPageDB(landingPageData, isSupervisor);
+            _getDataFromLandingPageDB(landingPageData, isSuperVisor);
         return Result.success(homeScreenEntity);
       }
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
       LandingPageResponseModel response =
-          await _landingPageApi.fetchLandingPageDetails(isSupervisor);
+          await _landingPageApi.fetchLandingPageDetails(isSuperVisor);
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           if (response.data != null) {
@@ -69,7 +73,7 @@ class DashboardRepositoryImpl extends DashboardRepository {
                 collectionDashboard: response.data!,
                 userType: userType,
                 userAccessType: userAccessType,
-                isSupervisor: isSupervisor,
+                isSupervisor: isSuperVisor,
                 screenType: ScreenType.landing);
             final dashboardDBData =
                 _mappingDataIntoLandingPageDB(homeScreenEntity, empId);
@@ -86,7 +90,7 @@ class DashboardRepositoryImpl extends DashboardRepository {
               performanceMetricList: [],
               xoxodayIncentive: "",
               xoxodayUrl: "",
-              isSuperVisor: isSupervisor,
+              isSuperVisor: isSuperVisor,
             ));
           }
         case APIStatus.failure:
@@ -96,7 +100,7 @@ class DashboardRepositoryImpl extends DashboardRepository {
             performanceMetricList: [],
             xoxodayIncentive: "",
             xoxodayUrl: "",
-            isSuperVisor: isSupervisor,
+            isSuperVisor: isSuperVisor,
           ));
       }
     } catch (e) {

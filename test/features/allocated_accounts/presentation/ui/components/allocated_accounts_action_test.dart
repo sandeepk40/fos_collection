@@ -105,7 +105,12 @@ void main() async {
     List<ContactNumberEntity>? contactNumberList = [];
     //Tap on Account Card
     allocatedAccountsActions.onCardTap(
-        "123456", contactNumberList, [], "Testing", "", false);
+        loanAccountNumber: "123456",
+        contactNumberList: contactNumberList,
+        contactAddressList: [],
+        userName: "Testing",
+        customerEmail: "",
+        legalInitiated: false);
     await tester.pumpAndSettle();
     expect(find.byType(AccountDetailsScreen), findsNothing);
   });

@@ -211,14 +211,14 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
               riskType:
                   AllocatedAccountsUtils.getRiskType(account.riskRating ?? ""),
               dDate: account.dDate != null
-                  ? DateFormat(DateTimeHelper.dateFormat_ddMMMyyyy)
+                  ? DateFormat(DateTimeHelper.dateFormatDdMmmYyyy)
                       .format(account.dDate!.toLocal())
                   : "",
               ccReferred: account.ccReferred ?? false,
               openingDPD: account.openingDpd.toString(),
               currentDPD: account.currentDpd.toString(),
               lastEmiDate: account.lastEmiDate != null
-                  ? DateFormat(DateTimeHelper.dateFormat_ddMMMyyyy)
+                  ? DateFormat(DateTimeHelper.dateFormatDdMmmYyyy)
                       .format(account.lastEmiDate!)
                   : "",
               caseType:

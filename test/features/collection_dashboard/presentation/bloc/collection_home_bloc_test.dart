@@ -96,16 +96,16 @@ void main() {
     when(() => mockPTPMOMMasterDataRepository.getReceiptNumbers())
         .thenAnswer((_) => Future.value(Result.success("")));
     when(() => mockStorage.getItem(
-            key: UserAppAccessConstants.offlineAppAccessCountKey))
+            key: LocalStorageConstants.offlineAppAccessCountKey))
         .thenAnswer((_) => Future.value(1));
     when(() => mockStorage.getItem(
-            key: UserAppAccessConstants.lastAppAccessDateKey))
+            key: LocalStorageConstants.lastAppAccessDateKey))
         .thenAnswer((_) => Future.value(clock.now()));
     when(() => mockStorage.setItem(
-        key: UserAppAccessConstants.offlineAppAccessCountKey,
+        key: LocalStorageConstants.offlineAppAccessCountKey,
         value: 0)).thenAnswer((_) => Future.value());
     when(() => mockStorage.setItem(
-        key: UserAppAccessConstants.lastAppAccessDateKey,
+        key: LocalStorageConstants.lastAppAccessDateKey,
         value: currentDate)).thenAnswer((_) => Future.value());
     when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(true));
@@ -176,16 +176,16 @@ void main() {
     // Arrange: Stubbing
     stubbingSuccess(currentDate: currentDate);
     when(() => mockStorage.getItem(
-        key: UserAppAccessConstants.offlineAppAccessCountKey))
+        key: LocalStorageConstants.offlineAppAccessCountKey))
         .thenAnswer((_) => Future.value(1));
     when(() => mockStorage.getItem(
-        key: UserAppAccessConstants.lastAppAccessDateKey))
+        key: LocalStorageConstants.lastAppAccessDateKey))
         .thenAnswer((_) => Future.value(clock.now()));
     when(() => mockStorage.setItem(
-        key: UserAppAccessConstants.offlineAppAccessCountKey,
+        key: LocalStorageConstants.offlineAppAccessCountKey,
         value: 0)).thenAnswer((_) => Future.value());
     when(() => mockStorage.setItem(
-        key: UserAppAccessConstants.lastAppAccessDateKey,
+        key: LocalStorageConstants.lastAppAccessDateKey,
         value: currentDate)).thenAnswer((_) => Future.value());
     //assert Later
     final expectedStates = [
@@ -210,10 +210,10 @@ void main() {
     // Arrange: Stubbing
     stubbingSuccess(currentDate: currentDate);
     when(() => mockStorage.getItem(
-        key: UserAppAccessConstants.offlineAppAccessCountKey))
+        key: LocalStorageConstants.offlineAppAccessCountKey))
         .thenAnswer((_) => Future.value(3));
     when(() => mockStorage.getItem(
-        key: UserAppAccessConstants.lastAppAccessDateKey))
+        key: LocalStorageConstants.lastAppAccessDateKey))
         .thenAnswer((_) => Future.value(DateTime(2024,3,24)));
     //assert Later
     final expectedStates = [

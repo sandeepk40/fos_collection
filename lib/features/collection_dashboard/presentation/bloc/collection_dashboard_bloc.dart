@@ -5,8 +5,8 @@ import "package:database/collection/data_sync/allocated_accountsync_db_source_im
 import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:network/assets/constants.dart";
 import "package:network/utils/connectivity_info.dart";
+import "package:storage/assets/local_storage_constants.dart";
 import "package:storage/storage_manager.dart";
 import "package:database/collection/upload_debug/upload_debug_db_datasource.dart";
 
@@ -177,10 +177,10 @@ class CollectionDashboardBloc
   @override
   Future<void> onSyncCompleted() async {
     int userOfflineAppAcessCount = await localStorage.getItem(
-            key: UserAppAccessConstants.offlineAppAccessCountKey) ??
+            key: LocalStorageConstants.offlineAppAccessCountKey) ??
         0;
     DateTime lastAppAccessDate = await localStorage.getItem(
-            key: UserAppAccessConstants.lastAppAccessDateKey) ??
+            key: LocalStorageConstants.lastAppAccessDateKey) ??
         clock.now();
     if (userOfflineAppAcessCount >=
             MasterConfig.dataConfig.offlineUsageLockDays &&
@@ -188,12 +188,12 @@ class CollectionDashboardBloc
       emit(state.copyWith(alert: CollectionDashboardAlert.lockUser));
     } else {
       localStorage.setItem(
-          key: UserAppAccessConstants.offlineAppAccessCountKey, value: 0);
+          key: LocalStorageConstants.offlineAppAccessCountKey, value: 0);
       localStorage.setItem(
-          key: UserAppAccessConstants.lastAppAccessDateKey, value: clock.now());
-      emit(state.copyWith(
-          toastMessage: CollectionDashboardToastMessage.outboundSyncFinished));
+          key: LocalStorageConstants.lastAppAccessDateKey, value: clock.now());
     }
+    emit(state.copyWith(
+        toastMessage: CollectionDashboardToastMessage.outboundSyncFinished));
   }
 
   @override

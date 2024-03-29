@@ -671,10 +671,11 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     if (result is Success<RecordPtpResponseModel>) {
       await updateSuperVisorVisitStatusToDB();
       handleRecordPtpSuccess(emit, result);
-      if (recordPtpMomEntity.selectDispositionEntity?.name ==
-              kCustomerNonContactble &&
-          recordPtpMomEntity.selectSubDispositionEntity?.actionCode ==
-              kWrongContactActionCode) {
+      if ((recordPtpMomEntity.selectDispositionEntity?.name ==
+                  kCustomerNonContactble &&
+              recordPtpMomEntity.selectSubDispositionEntity?.actionCode ==
+                  kWrongContactActionCode) ||
+          (recordPtpMomEntity.selectedPhoneIndex != -1)) {
         await updateInvalidContactStatusToDB();
       }
     } else if (result is Fail) {
@@ -701,14 +702,16 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
                 ?.contactNumberList?[recordPtpMomEntity.selectedPhoneIndex!])
             : null;
     if (contactNumberList != null) {
-      if (contactNumberList.isInvalidContactNumber == false) {
-        await allocatedAccountsRepository.updateAllocatedAccounts(
-            hpaNumber:
-                recordPtpMomEntity.allocatedAccountEntity?.loanAccountNumber ??
-                    "",
-            contactNumberId: contactNumberList.id,
-            invalidContactNumberStatus: true);
-      }
+      await allocatedAccountsRepository.updateAllocatedAccounts(
+          hpaNumber:
+              recordPtpMomEntity.allocatedAccountEntity?.loanAccountNumber ??
+                  "",
+          contactNumberId: contactNumberList.id,
+          invalidContactNumberStatus:
+              recordPtpMomEntity.selectSubDispositionEntity?.actionCode ==
+                      kWrongContactActionCode
+                  ? true
+                  : false);
     }
   }
 

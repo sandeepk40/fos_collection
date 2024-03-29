@@ -5,7 +5,7 @@ import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/accounts/account_details/data/datasource/remote/legal_history_api.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/legal_history_request_model.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/legal_history_response_model.dart"
-    as legalHistoryRes;
+    as legal_history_res;
 import "package:fos_collection/features/accounts/account_details/data/repository_imp/legal_history_repository_impl.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/doc_sub_type_enum_extensions.dart";
 import "package:mocktail/mocktail.dart";
@@ -28,7 +28,6 @@ void main() {
   late MockDio mockDio;
   late MockLegalHistoryApi mockLegalHistoryApi;
   String hpaNo = "1234";
-  String customerEmail = "test@testmail.com";
 
   setUp(() => {
         mockDio = MockDio(),
@@ -67,11 +66,11 @@ void main() {
               docSubType: DocSubTypes.recallNotice.subType,
               containerKey: kLegalFilesContainerKey))
           .thenAnswer((_) => Future.value(
-              legalHistoryRes.LegalHistoryResponseModel(
-                status: "success",
-                  data: legalHistoryRes.LegalHistoryData(
-                      result: legalHistoryRes.LegalHistoryResult(
-                          result: [legalHistoryRes.Result()])))));
+              legal_history_res.LegalHistoryResponseModel(
+                  status: "success",
+                  data: legal_history_res.LegalHistoryData(
+                      result: legal_history_res.LegalHistoryResult(
+                          result: [legal_history_res.Result()])))));
       final result = await legalHistoryRepositoryImpl.getLegalHistory(
           legalHistoryRequestModel: LegalHistoryRequestModel(
               hpaNumber: hpaNo,
@@ -88,8 +87,9 @@ void main() {
               hpaNumber: hpaNo,
               docSubType: DocSubTypes.recallNotice.subType,
               containerKey: kLegalFilesContainerKey))
-          .thenAnswer((_) => Future.value(legalHistoryRes.LegalHistoryResponseModel(
-              errorResponse: ErrorResponse("", []), status: "failure")));
+          .thenAnswer((_) => Future.value(
+              legal_history_res.LegalHistoryResponseModel(
+                  errorResponse: ErrorResponse("", []), status: "failure")));
       final result = await legalHistoryRepositoryImpl.getLegalHistory(
           legalHistoryRequestModel: LegalHistoryRequestModel(
               hpaNumber: hpaNo,

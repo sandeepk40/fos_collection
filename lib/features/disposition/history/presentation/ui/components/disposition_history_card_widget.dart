@@ -86,7 +86,7 @@ class DispositionHistoryCardWidget extends StatelessWidget {
                               padding:
                                   const EdgeInsets.only(left: Constants.kSize3),
                               child: Text(
-                                "${ptpMomHistoryEntity.modeOfContact ?? ""}",
+                                "${ptpMomHistoryEntity.modeOfContact}",
                                 style: AppFonts.georamaMedium12.copyWith(
                                     fontWeight: FontWeight.w500,
                                     color: context
@@ -113,7 +113,7 @@ class DispositionHistoryCardWidget extends StatelessWidget {
                                 padding: const EdgeInsets.only(
                                     left: Constants.kSize3),
                                 child: Text(
-                                  "${ptpMomHistoryEntity.disposition ?? ""}",
+                                  "${ptpMomHistoryEntity.disposition}",
                                   style: AppFonts.georamaMedium12.copyWith(
                                       fontWeight: FontWeight.w500,
                                       color: context.getColor(
@@ -140,7 +140,7 @@ class DispositionHistoryCardWidget extends StatelessWidget {
                                 padding: const EdgeInsets.only(
                                     left: Constants.kSize3),
                                 child: Text(
-                                  "${ptpMomHistoryEntity.subDisposition ?? ""}",
+                                  "${ptpMomHistoryEntity.subDisposition}",
                                   style: AppFonts.georamaMedium12.copyWith(
                                       fontWeight: FontWeight.w500,
                                       color: context.getColor(

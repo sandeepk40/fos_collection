@@ -1,6 +1,7 @@
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/app_asset_context_extension.dart";
 import "package:dls/assets/constants.dart";
+import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
@@ -10,8 +11,8 @@ import "package:flutter/material.dart";
 
 import "../../../../../core/extensions/collection_localization_extension.dart";
 
-class PennyDropDialogWidget extends StatelessWidget {
-  PennyDropDialogWidget(
+class NACHStatusDialogWidget extends StatelessWidget {
+  NACHStatusDialogWidget(
       {Key? key,
       this.image,
       required this.title,
@@ -27,7 +28,9 @@ class PennyDropDialogWidget extends StatelessWidget {
       this.onSecondaryButtonClick,
       this.isCloseButtonVisible = false,
       this.onCloseButtonClick,
-      this.titleTextStyle})
+      this.titleTextStyle,
+      this.accountNumber,
+      this.isInfoIconVisible = false})
       : super(key: key);
 
   final AppAsset? image;
@@ -48,6 +51,8 @@ class PennyDropDialogWidget extends StatelessWidget {
   final VoidCallback? onCloseButtonClick;
   final TextStyle? titleTextStyle;
   late ValueNotifier<bool>? declarationCheckBoxNotifier;
+  final String? accountNumber;
+  final bool isInfoIconVisible;
 
   @override
   Widget build(BuildContext context) {
@@ -201,6 +206,47 @@ class PennyDropDialogWidget extends StatelessWidget {
                                   ],
                                 ))
                             : IgnorePointer(),
+                        accountNumber != null &&
+                                (accountNumber?.isNotEmpty ?? false)
+                            ? Padding(
+                                padding: const EdgeInsets.only(
+                                  left: Constants.kPadding20,
+                                  top: Constants.kPadding20,
+                                  right: Constants.kPadding20,
+                                ),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                        context.allocatedAccountLocalization
+                                            .accountNumber,
+                                        textAlign: TextAlign.center,
+                                        style: titleTextStyle ??
+                                            Theme.of(context)
+                                                .textTheme
+                                                .bodyMedium
+                                                ?.copyWith(
+                                                    fontSize: Constants.kSize14,
+                                                    fontWeight: FontWeight.w400,
+                                                    color: context.getColor(
+                                                        AppColor
+                                                            .primary_black))),
+                                    Text(accountNumber ?? "",
+                                        textAlign: TextAlign.center,
+                                        style: titleTextStyle ??
+                                            Theme.of(context)
+                                                .textTheme
+                                                .bodyMedium
+                                                ?.copyWith(
+                                                    fontSize: Constants.kSize14,
+                                                    fontWeight: FontWeight.w600,
+                                                    color: context.getColor(
+                                                        AppColor
+                                                            .primary_black))),
+                                  ],
+                                ))
+                            : IgnorePointer(),
                         additionalText != null &&
                                 (additionalText?.isNotEmpty ?? false)
                             ? Padding(
@@ -209,18 +255,40 @@ class PennyDropDialogWidget extends StatelessWidget {
                                   right: Constants.kPadding20,
                                   top: Constants.kPadding12,
                                 ),
-                                child: Container(
-                                  child: Text(additionalText ?? "",
-                                      textAlign: TextAlign.center,
-                                      style: titleTextStyle ??
-                                          Theme.of(context)
-                                              .textTheme
-                                              .bodyMedium
-                                              ?.copyWith(
-                                                  fontSize: Constants.kSize14,
-                                                  fontWeight: FontWeight.w400,
-                                                  color: context.getColor(
-                                                      AppColor.primary_black))),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Visibility(
+                                      visible: isInfoIconVisible,
+                                      child: Padding(
+                                        padding: const EdgeInsets.only(
+                                            right: Constants.kPadding8),
+                                        child: Icon(
+                                          FOSIcons.info_blue,
+                                          color: context.getColor(
+                                              AppColor.secondary_orange),
+                                          size: Constants.kSize18,
+                                        ),
+                                      ),
+                                    ),
+                                    Flexible(
+                                      child: Text(additionalText ?? "",
+                                          textAlign: TextAlign.center,
+                                          style: titleTextStyle ??
+                                              Theme.of(context)
+                                                  .textTheme
+                                                  .bodyMedium
+                                                  ?.copyWith(
+                                                      fontSize:
+                                                          Constants.kSize14,
+                                                      fontWeight:
+                                                          FontWeight.w400,
+                                                      color: context.getColor(
+                                                          AppColor
+                                                              .primary_black))),
+                                    ),
+                                  ],
                                 ))
                             : IgnorePointer(),
                         declarationText != null &&
@@ -307,8 +375,9 @@ class PennyDropDialogWidget extends StatelessWidget {
                         else if (secondaryButtonTitle != null &&
                             (secondaryButtonTitle?.isNotEmpty ?? false))
                           Container(
-                            constraints:
-                                BoxConstraints(maxWidth: Constants.kSize135,),
+                            constraints: BoxConstraints(
+                              maxWidth: Constants.kSize135,
+                            ),
                             child: Padding(
                               padding: const EdgeInsets.only(
                                   top: Constants.kPadding20,

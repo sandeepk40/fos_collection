@@ -14,11 +14,6 @@ void main() {
     () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},
   );
 
-  List<CategoryEntity> selectedFilterClosure(List<CategoryEntity> value) {
-    return value;
-  }
-
-  void updateCounter(int count) {}
   var subCategoryList = [
     "New Allocations",
     "Open PTP",
@@ -37,7 +32,6 @@ void main() {
     List<SubCategoryEntity>? filterSubCategory = [];
     for (var item in subCategoryList) {
       SubCategoryEntity sce = SubCategoryEntity(name: item);
-      var boolList = [true, false];
       filterSubCategory.add(sce);
     }
     filterSubCategory[0].isApplied = true;
@@ -50,17 +44,21 @@ void main() {
         viewType: 0,
         order: 0);
 
-    FilterCategoryEntity filterItem = FilterCategoryEntity(categoryName: "Filters");
-    FilterCategoryEntity sortItem  = FilterCategoryEntity(categoryName: "Sort");
+    FilterCategoryEntity filterItem =
+        FilterCategoryEntity(categoryName: "Filters");
+    FilterCategoryEntity sortItem = FilterCategoryEntity(categoryName: "Sort");
     List<FilterCategoryEntity>? listFilterCategories = [filterItem];
 
-    SearchFilterEntity sfe = SearchFilterEntity(filterItem: filterItem, sortItem: sortItem,listFilterCategories: listFilterCategories);
+    SearchFilterEntity sfe = SearchFilterEntity(
+        filterItem: filterItem,
+        sortItem: sortItem,
+        listFilterCategories: listFilterCategories);
     filterCategory.add(ce);
     return SizedBox(
       width: 700.0,
       height: 40.0,
-      child: ChipFilterWidget(
-          filterCategory, filterSubCategory, 0, sfe,  (value){}, (value){}, (){}),
+      child: ChipFilterWidget(filterCategory, filterSubCategory, 0, sfe,
+          (value) {}, (value) {}, () {}),
     );
   }
 

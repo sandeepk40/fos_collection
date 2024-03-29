@@ -4,7 +4,6 @@ enum RiskType { veryLowRisk, lowRisk, mediumRisk, highRisk, veryHighRisk, none }
 
 enum APIName { recordPrint }
 
-
 enum ContactActionItemType {
   call,
   whatsApp,
@@ -124,4 +123,13 @@ enum DocSubTypes {
 
   const DocSubTypes(this.typeName);
   final String typeName;
+}
+
+enum NachCurrentStatusTypes {
+  active,
+  inActive,
+  pending,
+  declined,
+  rejected,
+  none;
 }

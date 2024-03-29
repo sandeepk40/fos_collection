@@ -13,7 +13,6 @@ import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
-import "package:url_launcher/url_launcher.dart";
 
 class MockOnlineCallRepository extends Mock
     implements OnlineCallRepositoryImpl {}

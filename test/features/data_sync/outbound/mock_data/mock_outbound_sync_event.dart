@@ -8,7 +8,6 @@ import "package:fos_collection/features/disposition/record_ptp/data/model/record
 import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_response_model.dart";
 import "package:fos_collection/features/payment/data/model/collect_payment_res_model.dart";
 import "package:mocktail/mocktail.dart";
-import "package:flutter_test/flutter_test.dart";
 import "package:dio/dio.dart";
 import "package:retrofit/dio.dart";
 
@@ -132,16 +131,17 @@ final recordPrintResponseFailure = json.decode('''
    }
    ''');
 
-HttpResponse<RecordPrintResponseModel> recordPrintSuccessResponse = HttpResponse(
+HttpResponse<RecordPrintResponseModel> recordPrintSuccessResponse =
+    HttpResponse(
   RecordPrintResponseModel.fromJson(recordPrintResponseSuccess),
   Response(requestOptions: RequestOptions()),
 );
 
-HttpResponse<RecordPrintResponseModel> recordPrintFailureResponse = HttpResponse(
+HttpResponse<RecordPrintResponseModel> recordPrintFailureResponse =
+    HttpResponse(
   RecordPrintResponseModel.fromJson(recordPrintResponseFailure),
   Response(requestOptions: RequestOptions()),
 );
-
 
 HttpResponse<RecordPtpIdempotentIdResponseModel> idempotentIdSuccessResponse =
     HttpResponse(

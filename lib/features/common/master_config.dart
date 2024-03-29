@@ -38,7 +38,9 @@ class _MasterDataConfig {
   int chequeDdDueDayMaxLimit = 4;
   List<DashboardDataEntity> dashboardDataEntities = [];
   List<PennyDropAndNameMatchingEntity> pennyDropNameMatchingEntities = [];
-  double installmentAmountLimit = 15000;
+  double nachUpiInstallmentAmountLimit = 15000;
+  List<String> nachRectifiableRejectReasonList = [];
+  List<String> nachNonRectifiableRejectReasonList = [];
 }
 
 class NestedConfigDropdown {
@@ -53,11 +55,18 @@ enum DashboardItem {
   myTask,
 }
 
-
 enum DashboardItemFormat {
   percentage,
   amount,
+  yesOrNo,
+  invalid,
   none,
+}
+
+enum ScreenType {
+  landing,
+  dashboard,
+  common,
 }
 
 class DashboardDataValueEntity {
@@ -76,10 +85,15 @@ class DashboardDataEntity {
   final DashboardItem item;
   final UserType usertype;
   final UserAccessType userMode;
+  final ScreenType screenType;
   final List<DashboardDataValueEntity> values;
 
   const DashboardDataEntity(
-      {required this.item, required this.usertype,  this.userMode=UserAccessType.fieldExecutive, required this.values});
+      {required this.item,
+      required this.usertype,
+      this.userMode = UserAccessType.fieldExecutive,
+      this.screenType = ScreenType.landing,
+      required this.values});
 }
 
 class PennyDropAndNameMatchingEntity {

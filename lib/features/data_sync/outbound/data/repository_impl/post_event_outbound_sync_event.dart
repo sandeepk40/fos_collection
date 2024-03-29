@@ -14,16 +14,14 @@ import "../../../../../core/error/network_error_helper.dart";
 import "../../../../accounts/account_details/data/model/record_print_response_model.dart";
 
 class PostEventOutboundSyncEventImpl implements PostEventOutboundSyncEvent {
-
   late OutboundSyncEventDBSource dbSource;
   late CommonServiceRepository commonServiceRepository;
   late final RecordPrintApi recordPrintApi;
 
-  PostEventOutboundSyncEventImpl({
-    required this.recordPrintApi,
-    required this.dbSource,
-    required this.commonServiceRepository
-  });
+  PostEventOutboundSyncEventImpl(
+      {required this.recordPrintApi,
+      required this.dbSource,
+      required this.commonServiceRepository});
 
   @override
   Future<bool> execute({required String id}) async {
@@ -57,7 +55,6 @@ class PostEventOutboundSyncEventImpl implements PostEventOutboundSyncEvent {
     return false;
   }
 
-
   Future<Result<dynamic>> _paymentRecordReceipt(
       {required RecordPrintRequestModel recordPrintRequestModel}) async {
     try {
@@ -75,7 +72,7 @@ class PostEventOutboundSyncEventImpl implements PostEventOutboundSyncEvent {
                 response: httpResponse.response,
                 page: ApiPageConstants.accountDetailPage);
           }
-          return Result.failure(ErrorResponse(responseModel.status ?? "",
+          return Result.failure(ErrorResponse(responseModel.status,
               responseModel.errorResponse?.messages ?? []));
       }
     } catch (e) {

@@ -318,7 +318,7 @@ class RecordPtpEntity with EquatableMixin {
           allocatedAccountEntity?.customerName?.trim();
     } else if (allocatedAccountEntity?.accountName != null) {
       data[RecordPtpRequestMapper.customerName] =
-          allocatedAccountEntity?.accountName?.trim();
+          allocatedAccountEntity?.accountName.trim();
     }
 
     data[RecordPtpRequestMapper.allocatedUser] = userId;
@@ -358,6 +358,15 @@ class RecordPtpEntity with EquatableMixin {
     if ((contactNumberEntity?.phoneNumber ?? "").isNotEmpty) {
       data[RecordPtpRequestMapper.contactNo] =
           contactNumberEntity?.phoneNumber.toString();
+    }
+
+    if (selectedPhoneIndex != -1 &&
+        selectDispositionEntity?.name != kCustomerNonContactble) {
+      ContactNumberEntity? invalidContactNumberEntity =
+          allocatedAccountEntity?.contactNumberList?[selectedPhoneIndex ?? 0];
+      if (invalidContactNumberEntity?.isInvalidContactNumber ?? false) {
+        data[RecordPtpRequestMapper.isValidContactNumber] = true;
+      }
     }
     switch (whichCase) {
       case RecordPtpWhichForm.promiseToPayCall:

@@ -755,9 +755,6 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get tryAgain => 'Try Again';
 
   @override
-  String get technicalError => 'Technical error';
-
-  @override
   String get achMandate => 'ACH Mandate';
 
   @override
@@ -767,7 +764,7 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get eNach => 'E-Nach';
 
   @override
-  String get scanNach => 'Scan NACH';
+  String get scanNach => 'Scan Nach';
 
   @override
   String get upi => 'UPI';
@@ -777,9 +774,6 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get eMandateENachUPILinkText => 'For E-mandate/ E-NACH/ UPI we will trigger a link to the customer\'s selected and registered mobile number.';
-
-  @override
-  String get selectAchMandate => 'Select mode for ACH mandate';
 
   @override
   String get nachForm => 'NACH Form';
@@ -801,6 +795,9 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get yourScanProcessHasBeenInitiatedUpdatedDays => 'Your Scan NACH process \n has been initiated . \n Details will be updated in XX days';
+
+  @override
+  String get selectAchMandate => 'Select mode for ACH mandate';
 
   @override
   String get reason => 'Reason';
@@ -828,4 +825,22 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get download => 'Download';
+
+  @override
+  String get technicalError => 'Technical error';
+
+  @override
+  String get threePlusBrokenPTPs => '3+ Broken PTPs';
+
+  @override
+  String get eMandatePending => 'E-Mandate Pending';
+
+  @override
+  String get eMandateDeclined => 'E-Mandate Declined';
+
+  @override
+  String get beneficiaryAccountNo => 'Beneficiary Account No: ';
+
+  @override
+  String get mandateSetUpOnTheSameAccount => 'Do you want to proceed with mandate set up on the same account?';
 }

@@ -62,6 +62,9 @@ const String kCollectionPropensity = "Collection propensity";
 const String kRepaymentScheduleView = "Repayment schedule";
 const String kView = "View";
 const String kRegister = "Register";
+const String kContinue = "Continue";
+const String kSwap = "Swap";
+const String kRectify = "Rectify";
 //bureau_history_entity.dart
 const String kOffUsLastPaymentDate = "Off-us last payment date";
 const String kOffUsPaymentAmount = "Off-us payment amount";
@@ -116,9 +119,9 @@ const String kRepresentativeMobileNo = "Representative mobile no.";
 const String kRepresentativeEmailId = "Representative email-ID";
 const String kLocationPermissionPermanentlyDenied =
     "Location permissions are permanently denied, we cannot request permissions.";
-const String FILTER_AND_SORT = "Filter & Sort";
-const String APPLY = "Apply";
-const String CLEAR_ALL = "Clear all";
+const String filterAndSort = "Filter & Sort";
+const String apply = "Apply";
+const String clearAll = "Clear all";
 const String kSubmit = "Submit";
 const String kVisit = "Visit";
 
@@ -294,6 +297,7 @@ const String kIsAgeing1FF = "isAgeing1FF";
 const String kIsAgeing2FF = "isAgeing2FF";
 const String kIsAgeing3FF = "isAgeing3FF";
 const String kIsAgeing412FF = "isAgeing412FF";
+const String kIs3BrokenPTP = "is3BrokenPTP";
 const String kUnpaidCCcases = "unpaidCC";
 const String kRepoStock = "RepoStock";
 const String kIsStage3contract = "isStage3contract";
@@ -364,6 +368,7 @@ const String kLastReceiptIssuedMobileNo = "Last Receipt Issued Mobile No.";
 const String kFail = "failure";
 const String kActive = "Active";
 const String kInActive = "Inactive";
+const String kDeclined = "Declined";
 const String noAgentDetailFound =
     "Agent mobile number is not found. Please check.";
 const String kCallPlaced = "Call successfully placed";
@@ -419,6 +424,7 @@ const String kAlphaNumericRegXText = "[0-9a-zA-Z]";
 const String kTotalOverDueAmountErrorMessage =
     "Total received amount cannot be lesser than total transaction amount";
 const String kTravelDebt = "Travel debt";
+
 String kTravelDebtErrorMessage() {
   return "Travel debit limit of ₹${MasterConfig.dataConfig.kTravelDebtExceedLimit} has exceeded";
 }
@@ -510,9 +516,6 @@ const String kMahindraNumber = "(27366843287473847)";
 const String kEvolutePrefix = "ES";
 const String kVisiontekPrefix = "97";
 const String kFilterAll = "All";
-const String kAccountList = "accountList";
-const String kRollRate = "rollRate";
-const String kCalender = "calender";
 const String kLegalFilesContainerKey = "legal_files";
 const String kDashBoardStorageFailure = "DashBoardDataStorageFailure";
 const String kDocumentNotAvailableMsg = "Documents are not available";
@@ -520,3 +523,13 @@ const String kDocumentNotAvailableMsg = "Documents are not available";
 const String kColumnFirstName = "firstName";
 const String kColumnMiddleName = "middleName";
 const String kColumnLastName = "lastName";
+
+const String kSettlementRequest = "isSettlementRequest";
+const String kVisitRequests = "isVisitRequest";
+const String kRepoSuggested = "isRepoSuggested";
+const String kLegalSuggested = "isLegalSuggested";
+
+const String kSettlementRequestValue = "Settlement Request";
+const String kVisitRequestsValue = "Supervisor Visit Needed";
+const String kRepoSuggestedValue = "Repo Suggested";
+const String kLegalSuggestedValue = "Legal Suggested";

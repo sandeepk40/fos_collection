@@ -1,4 +1,4 @@
-part of 'disposition_history_bloc.dart';
+part of "disposition_history_bloc.dart";
 
 @immutable
 abstract class DispositionHistoryEvent {}

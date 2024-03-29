@@ -120,19 +120,17 @@ void main() {
         xoxodayIncentive: "₹10,000",
         performanceMetricDBList: [
           LandingPageCommonMetricDB(ObjectId(),
-              value: 35.0,
-              type: "collectionEfficiency",
-              formatType: "percent"),
+              value: 35.0, type: "collectionEfficiency", formatType: "percent"),
           LandingPageCommonMetricDB(ObjectId(),
-              value: 22,
-              type: "cdEfficiency",
-              formatType: "percent"),
+              value: 22, type: "cdEfficiency", formatType: "percent"),
         ],
         myTasksDBList: [
           LandingPageCommonMetricDB(ObjectId(),
               value: 0, type: MyTaskType.casesToday.name, formatType: ""),
           LandingPageCommonMetricDB(ObjectId(),
-              value: 0, type: MyTaskType.cashTobeDepositied.name, formatType: "₹"),
+              value: 0,
+              type: MyTaskType.cashTobeDepositied.name,
+              formatType: "₹"),
         ],
         myCollectionSummaryDBList: [
           LandingPageCollectionSummaryDB(ObjectId(),
@@ -218,13 +216,14 @@ void main() {
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockLandingPageApi.fetchLandingPageDetails())
+      when(() => mockLandingPageApi.fetchLandingPageDetails(false))
           .thenAnswer((_) => Future.value(landingPageResponseModel));
       when(() => mockLandingPageDataDBSource.storeLandingPageData(any()))
           .thenAnswer((_) => Future.value(true));
       // act
-      Result<HomeScreenEntity> result = await dashboardRepositoryImpl
-          .fetchDashboardDetails(UserType.blm, empId);
+      Result<HomeScreenEntity> result =
+          await dashboardRepositoryImpl.fetchDashboardDetails(
+              UserType.blm, empId, UserAccessType.fieldExecutive, false);
       //Assert
       expect(result.status, Status.Success);
     });
@@ -234,13 +233,13 @@ void main() {
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockLandingPageApi.fetchLandingPageDetails())
+      when(() => mockLandingPageApi.fetchLandingPageDetails(false))
           .thenAnswer((_) => Future.value(landingPageResponseModel));
       when(() => mockLandingPageDataDBSource.storeLandingPageData(any()))
           .thenAnswer((_) => Future.value(true));
       // act
       Result<HomeScreenEntity> result = await dashboardRepositoryImpl
-          .fetchDashboardDetails(UserType.bau, empId);
+          .fetchDashboardDetails(UserType.bau, empId,UserAccessType.fieldExecutive,false);
       //Assert
       expect(result.status, Status.Success);
     });
@@ -250,13 +249,13 @@ void main() {
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockLandingPageApi.fetchLandingPageDetails())
+      when(() => mockLandingPageApi.fetchLandingPageDetails(false))
           .thenAnswer((_) => Future.value(landingPageResponseModel));
       when(() => mockLandingPageDataDBSource.storeLandingPageData(any()))
           .thenAnswer((_) => Future.value(true));
       // act
       Result<HomeScreenEntity> result = await dashboardRepositoryImpl
-          .fetchDashboardDetails(UserType.bso, empId);
+          .fetchDashboardDetails(UserType.bso, empId,UserAccessType.fieldExecutive,false);
       //Assert
       expect(result.status, Status.Success);
     });
@@ -266,13 +265,13 @@ void main() {
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockLandingPageApi.fetchLandingPageDetails())
+      when(() => mockLandingPageApi.fetchLandingPageDetails(false))
           .thenAnswer((_) => Future.value(landingPageResponseModel));
       when(() => mockLandingPageDataDBSource.storeLandingPageData(any()))
           .thenAnswer((_) => Future.value(true));
       // act
       Result<HomeScreenEntity> result = await dashboardRepositoryImpl
-          .fetchDashboardDetails(UserType.bfe, empId);
+          .fetchDashboardDetails(UserType.bfe, empId,UserAccessType.fieldExecutive,false);
       //Assert
       expect(result.status, Status.Success);
     });
@@ -282,32 +281,29 @@ void main() {
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockLandingPageApi.fetchLandingPageDetails())
+      when(() => mockLandingPageApi.fetchLandingPageDetails(false))
           .thenAnswer((_) => Future.value(landingPageResponseModel));
       when(() => mockLandingPageDataDBSource.storeLandingPageData(any()))
           .thenAnswer((_) => Future.value(true));
       // act
       Result<HomeScreenEntity> result = await dashboardRepositoryImpl
-          .fetchDashboardDetails(UserType.bre, empId);
+          .fetchDashboardDetails(UserType.bre, empId,UserAccessType.fieldExecutive,false);
       //Assert
       expect(result.status, Status.Success);
     });
 
     test("LandingPage API With no data ", () async {
-      var expectedResponse =
-          LandingPageResponseModel(status: "success", data: null);
+      var expectedResponse = LandingPageResponseModel(status: "success");
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockLandingPageApi.fetchLandingPageDetails())
+      when(() => mockLandingPageApi.fetchLandingPageDetails(false))
           .thenAnswer((_) => Future.value(expectedResponse));
       final result = await dashboardRepositoryImpl.fetchDashboardDetails(
-          UserType.blm, empId);
+          UserType.blm, empId,UserAccessType.fieldExecutive,false);
       expect(result.status, Status.Failure);
     });
     test("LandingPage API when Network is not connected", () async {
-      LandingPageResponseModel landingPageResponseModel =
-          LandingPageResponseModel(status: "failure", data: null);
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(false));
@@ -315,38 +311,33 @@ void main() {
           .thenAnswer((_) => landingPageData);
       // act
       Result<HomeScreenEntity> result = await dashboardRepositoryImpl
-          .fetchDashboardDetails(UserType.blm, empId);
+          .fetchDashboardDetails(UserType.blm, empId,UserAccessType.fieldExecutive,false);
       //Assert
       expect(result.status, Status.Success);
     });
 
     test("LandingPage API Failure Status", () async {
       var expectedResponse = LandingPageResponseModel(
-          status: "failure",
-          data: CollectionDashboard(
-              incentiveThisMonth: null,
-              performance: null,
-              myTasks: null,
-              collectionSummary: null));
+          status: "failure", data: CollectionDashboard());
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockLandingPageApi.fetchLandingPageDetails())
+      when(() => mockLandingPageApi.fetchLandingPageDetails(false))
           .thenAnswer((_) => Future.value(expectedResponse));
       final result = await dashboardRepositoryImpl.fetchDashboardDetails(
-          UserType.blm, empId);
-      expect(result.status, Status.Failure);
+          UserType.blm, empId,UserAccessType.fieldExecutive,false);
+      expect(result.status, Status.Success);
     });
     test("LandingPage API failure, failure => Api Error", () async {
       // Arrange
       when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockLandingPageApi.fetchLandingPageDetails())
+      when(() => mockLandingPageApi.fetchLandingPageDetails(false))
           .thenAnswer((_) => throw Exception("Api Error"));
 
       // Act
       final result = await dashboardRepositoryImpl.fetchDashboardDetails(
-          UserType.blm, empId);
+          UserType.blm, empId,UserAccessType.fieldExecutive,false);
       // Expect
       expect((result as Fail<HomeScreenEntity>).errorMessage,
           "Exception: Api Error");

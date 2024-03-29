@@ -27,11 +27,6 @@ void main() {
 
     test("toJson converts CallStatusResponseModel to a valid JSON", () {
       // Arrange
-      var dataModel = CallStatusDetailsResponseModel(
-        message: "Knowlarity info",
-        status: "STARTED",
-        call_id: "29918d9b-dc13-4db1-902c-e752d3b663c2",
-      ).toJson();
       final model = CallStatusResponseModel(
         status: "success",
         data: CallStatusDetailsResponseModel(

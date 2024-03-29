@@ -1,4 +1,4 @@
-part of 'scan_natch_bloc.dart';
+part of "scan_natch_bloc.dart";
 
 @immutable
 abstract class ScanNatchEvent extends Equatable {}

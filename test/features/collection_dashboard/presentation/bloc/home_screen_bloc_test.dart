@@ -1,5 +1,4 @@
 import "package:flutter_test/flutter_test.dart";
-import "package:database/collection/notifications/notifications_db_datasourse.dart";
 import "package:flutter/services.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/extensions/enum_extensions.dart";
@@ -56,7 +55,7 @@ void init() {
 }
 
 void main() {
-  void launchUri(bool canLaunch) {
+  void launchUri({required bool canLaunch}) {
     MethodChannel("plugins.flutter.io/url_launcher")
         .setMockMethodCallHandler((MethodCall methodCall) async {
       if (methodCall.method == "canLaunch") {
@@ -142,7 +141,8 @@ void main() {
             userType: userInfoEntity.userType)),
       );
       when(() => mockDashboardRepository.fetchDashboardDetails(
-          UserType.blm, empId)).thenAnswer(
+              UserType.blm, empId, UserAccessType.fieldExecutive, false))
+          .thenAnswer(
         (_) => Future.value(Success(HomeScreenEntity(
             myCollectionSummary: [],
             myTasksList: [],
@@ -153,12 +153,12 @@ void main() {
       // Act
       homeScreenBloc.add(GetLandingCollectionsEvent());
       await untilCalled(() => mockUserInfoRepository.getUserInfo());
-      await untilCalled(() =>
-          mockDashboardRepository.fetchDashboardDetails(UserType.blm, empId));
+      await untilCalled(() => mockDashboardRepository.fetchDashboardDetails(
+          UserType.blm, empId, UserAccessType.fieldExecutive, false));
       // Assert
       verify(() => mockUserInfoRepository.getUserInfo());
-      verify(() =>
-          mockDashboardRepository.fetchDashboardDetails(UserType.blm, empId));
+      verify(() => mockDashboardRepository.fetchDashboardDetails(
+          UserType.blm, empId, UserAccessType.fieldExecutive, false));
     });
   });
 
@@ -181,9 +181,8 @@ void main() {
           userRole: userInfoEntity.userRole,
           userType: userInfoEntity.userType)),
     );
-    when(() =>
-            mockDashboardRepository.fetchDashboardDetails(UserType.blm, empId))
-        .thenAnswer(
+    when(() => mockDashboardRepository.fetchDashboardDetails(
+        UserType.blm, empId, UserAccessType.fieldExecutive, false)).thenAnswer(
       (_) => Future.value(Success(HomeScreenEntity(
           myCollectionSummary: [],
           myTasksList: [],
@@ -208,13 +207,13 @@ void main() {
     homeScreenBloc.add(GetLandingCollectionsEvent());
     await untilCalled(() => mockUserInfoRepository.getUserInfo());
     await untilCalled(() => mockUserInfoRepository.fetchUserInfoData());
-    await untilCalled(() =>
-        mockDashboardRepository.fetchDashboardDetails(UserType.blm, empId));
+    await untilCalled(() => mockDashboardRepository.fetchDashboardDetails(
+        UserType.blm, empId, UserAccessType.fieldExecutive, false));
     // Assert
     verify(() => mockUserInfoRepository.getUserInfo());
     verify(() => mockUserInfoRepository.fetchUserInfoData());
-    verify(() =>
-        mockDashboardRepository.fetchDashboardDetails(UserType.blm, empId));
+    verify(() => mockDashboardRepository.fetchDashboardDetails(
+        UserType.blm, empId, UserAccessType.fieldExecutive, false));
   });
 
   test("Emit Error States User Data", () async {
@@ -235,9 +234,8 @@ void main() {
           userRole: userInfoEntity.userRole,
           userType: userInfoEntity.userType)),
     );
-    when(() =>
-            mockDashboardRepository.fetchDashboardDetails(UserType.blm, empId))
-        .thenAnswer(
+    when(() => mockDashboardRepository.fetchDashboardDetails(
+        UserType.blm, empId, UserAccessType.fieldExecutive, false)).thenAnswer(
       (_) => Future.value(Success(HomeScreenEntity(
           myCollectionSummary: [],
           myTasksList: [],
@@ -254,25 +252,25 @@ void main() {
     homeScreenBloc.add(GetLandingCollectionsEvent());
     await untilCalled(() => mockUserInfoRepository.getUserInfo());
     await untilCalled(() => mockUserInfoRepository.fetchUserInfoData());
-    await untilCalled(() =>
-        mockDashboardRepository.fetchDashboardDetails(UserType.blm, empId));
+    await untilCalled(() => mockDashboardRepository.fetchDashboardDetails(
+        UserType.blm, empId, UserAccessType.fieldExecutive, false));
     // Assert
     verify(() => mockUserInfoRepository.getUserInfo());
     verify(() => mockUserInfoRepository.fetchUserInfoData());
-    verify(() =>
-        mockDashboardRepository.fetchDashboardDetails(UserType.blm, empId));
+    verify(() => mockDashboardRepository.fetchDashboardDetails(
+        UserType.blm, empId, UserAccessType.fieldExecutive, false));
   });
 
   test("emits XOXOUrlLaunchTapState when XOXOUrlLaunchTapEvent is added",
       () async {
-    launchUri(true);
+    launchUri(canLaunch: true);
     homeScreenBloc.add(XOXOUrlLaunchTapEvent(url: "https://www.google.com/"));
   });
 
   test(
       "emits XOXOUrlLaunchTapState when XOXOUrlLaunchTapEvent With Error State",
       () async {
-    launchUri(false);
+    launchUri(canLaunch: false);
     homeScreenBloc.add(XOXOUrlLaunchTapEvent(url: "https://www.google.com/"));
   });
   test(

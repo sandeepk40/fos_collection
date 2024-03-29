@@ -181,5 +181,8 @@
   "noSearchFoundText":"No matching items.",
   "selectOneToViewTheirCalendar":"Select one to view their calendar",
   "viewCalendar":"View Calendar",
-  "calendar":"Calendar"
-}
+  "calendar":"Calendar",
+  "removeReportedError":"Remove Reported Error",
+  "removeReportedErrButtonPrefix":"Remove reported error on"
+
+  }

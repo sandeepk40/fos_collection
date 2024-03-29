@@ -1591,12 +1591,6 @@ abstract class AllocatedAccountLocalizations {
   /// **'Try Again'**
   String get tryAgain;
 
-  /// No description provided for @technicalError.
-  ///
-  /// In en, this message translates to:
-  /// **'Technical error'**
-  String get technicalError;
-
   /// No description provided for @achMandate.
   ///
   /// In en, this message translates to:
@@ -1618,7 +1612,7 @@ abstract class AllocatedAccountLocalizations {
   /// No description provided for @scanNach.
   ///
   /// In en, this message translates to:
-  /// **'Scan NACH'**
+  /// **'Scan Nach'**
   String get scanNach;
 
   /// No description provided for @upi.
@@ -1638,12 +1632,6 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'For E-mandate/ E-NACH/ UPI we will trigger a link to the customer\'s selected and registered mobile number.'**
   String get eMandateENachUPILinkText;
-
-  /// No description provided for @selectAchMandate.
-  ///
-  /// In en, this message translates to:
-  /// **'Select mode for ACH mandate'**
-  String get selectAchMandate;
 
   /// No description provided for @nachForm.
   ///
@@ -1686,6 +1674,12 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'Your Scan NACH process \n has been initiated . \n Details will be updated in XX days'**
   String get yourScanProcessHasBeenInitiatedUpdatedDays;
+
+  /// No description provided for @selectAchMandate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select mode for ACH mandate'**
+  String get selectAchMandate;
 
   /// No description provided for @reason.
   ///
@@ -1740,6 +1734,42 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'Download'**
   String get download;
+
+  /// No description provided for @technicalError.
+  ///
+  /// In en, this message translates to:
+  /// **'Technical error'**
+  String get technicalError;
+
+  /// No description provided for @threePlusBrokenPTPs.
+  ///
+  /// In en, this message translates to:
+  /// **'3+ Broken PTPs'**
+  String get threePlusBrokenPTPs;
+
+  /// No description provided for @eMandatePending.
+  ///
+  /// In en, this message translates to:
+  /// **'E-Mandate Pending'**
+  String get eMandatePending;
+
+  /// No description provided for @eMandateDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'E-Mandate Declined'**
+  String get eMandateDeclined;
+
+  /// No description provided for @beneficiaryAccountNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Beneficiary Account No: '**
+  String get beneficiaryAccountNo;
+
+  /// No description provided for @mandateSetUpOnTheSameAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you want to proceed with mandate set up on the same account?'**
+  String get mandateSetUpOnTheSameAccount;
 }
 
 class _AllocatedAccountLocalizationsDelegate extends LocalizationsDelegate<AllocatedAccountLocalizations> {

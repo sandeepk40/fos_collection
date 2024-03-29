@@ -47,25 +47,30 @@ class DashboardRepositoryImpl extends DashboardRepository {
   }
 
   @override
-  Future<Result<HomeScreenEntity>> fetchDashboardDetails(
-      UserType userType, String empId) async {
+  Future<Result<HomeScreenEntity>> fetchDashboardDetails(UserType userType,
+      String empId, UserAccessType userAccessType, bool isSupervisor) async {
     if (await networkInfo.isInternetAvailable() == false) {
       LandingPageData? landingPageData =
           _landingPageDataDBSource.getLandingPageData(empId);
       if (landingPageData != null) {
-        final homeScreenEntity = _getDataFromLandingPageDB(landingPageData);
+        final homeScreenEntity =
+            _getDataFromLandingPageDB(landingPageData, isSupervisor);
         return Result.success(homeScreenEntity);
       }
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
       LandingPageResponseModel response =
-          await _landingPageApi.fetchLandingPageDetails();
+          await _landingPageApi.fetchLandingPageDetails(isSupervisor);
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           if (response.data != null) {
-            final homeScreenEntity =
-                _mapperHomeScreenEntity.transform(response.data!, userType);
+            final homeScreenEntity = _mapperHomeScreenEntity.transform(
+                collectionDashboard: response.data!,
+                userType: userType,
+                userAccessType: userAccessType,
+                isSupervisor: isSupervisor,
+                screenType: ScreenType.landing);
             final dashboardDBData =
                 _mappingDataIntoLandingPageDB(homeScreenEntity, empId);
             final dashBoardOfflineData = await _landingPageDataDBSource
@@ -75,10 +80,24 @@ class DashboardRepositoryImpl extends DashboardRepository {
             }
             return Result.success(homeScreenEntity);
           } else {
-            return Result.apiFailure("No Data");
+            return Result.apiFailure(HomeScreenEntity(
+              myCollectionSummary: [],
+              myTasksList: [],
+              performanceMetricList: [],
+              xoxodayIncentive: "",
+              xoxodayUrl: "",
+              isSuperVisor: isSupervisor,
+            ));
           }
         case APIStatus.failure:
-          return Result.failure(response.errorResponse);
+          return Result.success(HomeScreenEntity(
+            myCollectionSummary: [],
+            myTasksList: [],
+            performanceMetricList: [],
+            xoxodayIncentive: "",
+            xoxodayUrl: "",
+            isSuperVisor: isSupervisor,
+          ));
       }
     } catch (e) {
       return Result.apiFailure(e);
@@ -146,7 +165,8 @@ class DashboardRepositoryImpl extends DashboardRepository {
     );
   }
 
-  HomeScreenEntity _getDataFromLandingPageDB(LandingPageData landingPageData) {
+  HomeScreenEntity _getDataFromLandingPageDB(
+      LandingPageData landingPageData, bool isSupervisor) {
     List<PerformanceMetricEntity> performanceMetricList = [];
     List<MyTaskEntity> myTasksList = [];
     List<CollectionSummaryEntity> myCollectionSummary = [];
@@ -211,6 +231,7 @@ class DashboardRepositoryImpl extends DashboardRepository {
       performanceMetricList: performanceMetricList,
       myTasksList: myTasksList,
       myCollectionSummary: myCollectionSummary,
+      isSuperVisor: isSupervisor,
     );
   }
 }

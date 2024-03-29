@@ -31,7 +31,7 @@ import "../bloc/select_bank_account_bloc.dart";
 import "ach_mandate_screen.dart";
 import "components/add_contact_bottom_sheet.dart";
 import "components/bank_account_widget.dart";
-import "components/penny_drop_dialog_widget.dart";
+import "components/nach_status_dialog_widget.dart";
 
 class SelectBankAccountScreen extends StatelessWidget {
   final Map<String, String> borrowerCoBorrowersMap;
@@ -491,7 +491,7 @@ class SelectBankAccountView extends StatelessWidget {
     showDialog(
       context: buildContext,
       builder: (BuildContext context) {
-        return PennyDropDialogWidget(
+        return NACHStatusDialogWidget(
           key: NachWidgetKeys.pennyDropDialogKey,
           image: (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
                           "") ==
@@ -565,6 +565,7 @@ class SelectBankAccountView extends StatelessWidget {
               collectionGlobalNavigatorKey.currentState
                   ?.push(MaterialPageRoute(builder: (context) {
                 return ACHMandateScreen(
+                  loanAccountNumber: accountState.hpaNumber,
                   listContactNumber: listContactNumber ?? [],
                   installmentAmount: installmentAmount ?? 0.0,
                 );

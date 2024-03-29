@@ -72,6 +72,8 @@ AllocatedAccountModel _$AllocatedAccountModelFromJson(
           (json['disposalLossAmount'] as num?)?.toDouble() ?? 0.0,
       disposalLossDate: json['disposalLossDate'] as String? ?? '',
       allocatedUser: json['isAllocatedUser'] as bool? ?? false,
+      isAllocatedToMyReportee:
+          json['isAllocatedToMyReportee'] as bool? ?? false,
       totalOutstanding: (json['totalOutstanding'] as num?)?.toDouble() ?? 0.0,
       chequeReturnCharges:
           (json['chequeReturnCharges'] as num?)?.toDouble() ?? 0.0,
@@ -93,6 +95,7 @@ AllocatedAccountModel _$AllocatedAccountModelFromJson(
               .toList() ??
           [],
       loanAccountBranchCode: json['branchCode'] as String? ?? '',
+      is3BrokenPTP: json['is3BrokenPTP'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$AllocatedAccountModelToJson(
@@ -124,9 +127,11 @@ Map<String, dynamic> _$AllocatedAccountModelToJson(
       'accountStatus': instance.accountStatus,
       'disposalLossDate': instance.disposalLossDate,
       'isAllocatedUser': instance.allocatedUser,
+      'isAllocatedToMyReportee': instance.isAllocatedToMyReportee,
       'isIndivdual': instance.isIndividual,
       'isFollowup': instance.isFollowup,
       'isPTP': instance.isPTP,
+      'is3BrokenPTP': instance.is3BrokenPTP,
       'isCycleDue': instance.isCycleDue,
       'entityName': instance.entityName,
       'clusterId': instance.clusterId,

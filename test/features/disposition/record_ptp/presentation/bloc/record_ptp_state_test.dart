@@ -12,7 +12,6 @@ void main() {
     test("copyWith should create a new instance with updated values", () {
       // Arrange
       final originalState = RecordPtpDataState(
-        ptpMomState: RecordPtpStateStatus.initial,
         recordPtpEntity: RecordPtpEntity(),
         fieldError: PtpMomFieldError(),
         showLoader: false,
@@ -48,7 +47,8 @@ void main() {
       expect(updatedState.showMessage, equals("Updated"));
       expect(updatedState.collectPaymentScreenNavigation, equals(false));
       expect(updatedState.isUnDepositedPayments, equals(false));
-      expect(updatedState.unDepositedPaymentsErrMsg, equals("Some thing wrong"));
+      expect(
+          updatedState.unDepositedPaymentsErrMsg, equals("Some thing wrong"));
       expect(updatedState.stateCounter, equals(99));
       expect(updatedState.restriction, equals([RestrictionType.network]));
       expect(updatedState.key, isNot(equals(originalState.key)));
@@ -64,7 +64,6 @@ void main() {
         recordPtpEntity: RecordPtpEntity(),
         fieldError: PtpMomFieldError(),
         showLoader: true,
-        showMessage: null,
         recordPtpMomAlert: RecordPtpAlert(
             image: AppAsset.document_failed,
             title: kPtpFailure,
@@ -72,12 +71,12 @@ void main() {
         collectPaymentScreenNavigation: true,
         isUnDepositedPayments: false,
         unDepositedPaymentsErrMsg: "Error",
-        restriction: null,
         key: UniqueKey(),
       );
 
       // Assert
-      expect(updatedState.ptpMomState, equals(RecordPtpStateStatus.updateField));
+      expect(
+          updatedState.ptpMomState, equals(RecordPtpStateStatus.updateField));
       expect(updatedState.showLoader, equals(true));
       expect(updatedState.showMessage, isNull);
       expect(updatedState.restriction, isNull);
@@ -99,6 +98,5 @@ void main() {
       expect(state1.props, equals(state2.props));
       expect(state1, equals(state2));
     });
-
   });
 }

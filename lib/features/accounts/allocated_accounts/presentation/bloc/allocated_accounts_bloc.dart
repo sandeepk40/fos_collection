@@ -1,5 +1,4 @@
 import "dart:async";
-import "dart:io";
 import "package:equatable/equatable.dart";
 import "package:bloc/bloc.dart";
 import "package:flutter/cupertino.dart";
@@ -9,20 +8,14 @@ import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../../../common/account/data/datasource/remote/allocated_account_api.dart";
-import "../../../../common/account/data/datasource/remote/call_status_api.dart";
-import "../../../../common/account/data/datasource/remote/online_call_api.dart";
 import "../../../../common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
-import "../../../../common/account/data/repository_imp/call_status_repository_impl.dart";
-import "../../../../common/account/data/repository_imp/online_call_repository_impl.dart";
 import "../../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../../common/account/domain/entities/allocated_account_request_entity.dart";
-import "../../../../common/account/domain/entities/call_status_entity.dart";
 import "../../../../common/account/domain/entities/filter_category_entity.dart";
 import "../../../../common/account/domain/entities/search_filter_entity.dart";
 import "../../../../common/account/domain/repositories/allocated_accounts_repository.dart";
 import "../../../../common/account/domain/repositories/call_status_repository.dart";
 import "../../../../common/account/domain/repositories/online_call_repository.dart";
-import "package:url_launcher/url_launcher.dart";
 import "package:database/collection/data_sync/allocated_accounts_filters_db_datasource.dart";
 import "../../../account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
 import "../../../account_filter/data/repository_imp/allocated_accounts_filters_repository_impl.dart";
@@ -138,7 +131,8 @@ class AllocatedAccountsBloc
               _getSelectedFilterData(filterMasterList);
         }
       } else {
-        if (event.selectedFilter?.filterEnum?.name == FilterEnum.repoStock.name) {
+        if (event.selectedFilter?.filterEnum?.name ==
+            FilterEnum.repoStock.name) {
           reqEntity.repoStock = "R";
         } else {
           Map<String, bool> additionalAppliedFilter = <String, bool>{};
@@ -308,7 +302,8 @@ class AllocatedAccountsBloc
       List<SubCategoryEntity> colStatusList) {
     if (filterMasterList.isNotEmpty) {
       for (var catFilter in filterMasterList) {
-        if (catFilter.type == AllocatedAccountsConstants.CollectionStatusText) {
+        if (catFilter.type ==
+            AllocatedAccountsConstants.kCollectionStatusText) {
           catFilter.filterSelectedCount = colStatusList.length;
           for (var subFilter in catFilter.subCategories!) {
             bool isRecordUpdated = false;
@@ -401,7 +396,7 @@ class AllocatedAccountsBloc
       collectionStatusMasterData = filterMasterList
               .firstWhere((element) =>
                   element.type ==
-                  AllocatedAccountsConstants.CollectionStatusText)
+                  AllocatedAccountsConstants.kCollectionStatusText)
               .subCategories ??
           [];
     } catch (_) {
@@ -474,8 +469,7 @@ class AllocatedAccountsBloc
     List<SubCategoryEntity> subFilterList = [];
     if (sourceSubList.isNotEmpty) {
       for (var element in sourceSubList) {
-        subFilterList.add(SubCategoryEntity(
-            name: element.name, isOptionSelected: false, isApplied: false));
+        subFilterList.add(SubCategoryEntity(name: element.name));
       }
     }
     return subFilterList;
@@ -499,7 +493,8 @@ class AllocatedAccountsBloc
     selectedCollectionStatusList.clear();
     if (filterMasterList.isNotEmpty) {
       for (var catFilter in filterMasterList) {
-        if (catFilter.type == AllocatedAccountsConstants.CollectionStatusText) {
+        if (catFilter.type ==
+            AllocatedAccountsConstants.kCollectionStatusText) {
           for (var subFilter in catFilter.subCategories!) {
             if (subFilter.isOptionSelected) {
               selectedCollectionStatusList.add(SubCategoryEntity(

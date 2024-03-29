@@ -249,7 +249,6 @@
   "inactiveAccount": "Inactive Account",
   "pleaseTryAfterSomeTime": "Please try after some time",
   "tryAgain": "Try Again",
-  "technicalError": "Technical error",
   "achMandate": "ACH Mandate",
   "eMandate": "E-Mandate",
   "eNach": "E-Nach",
@@ -257,8 +256,6 @@
   "upi": "UPI",
   "mobileNumber": "Mobile Number",
   "eMandateENachUPILinkText": "For E-mandate/ E-NACH/ UPI we will trigger a link to the customer's selected and registered mobile number.",
-  "selectAchMandate": "Select mode for ACH mandate",
-  "scanNach":"Scan NACH",
   "nachForm":"NACH Form",
   "uploadNachForm":"Upload NACH form",
   "uploadBankStatementCancelledCheque":"Upload Bank Statement/Cancelled Cheque",
@@ -275,5 +272,11 @@
   "rejected": "Rejected",
   "linkSentToRegisteredMobile": "Link is sent to the selected/registered mobile number and Email",
   "okText": "Ok",
-  "download":"Download"
+  "download":"Download",
+  "technicalError": "Technical error",
+  "threePlusBrokenPTPs": "3+ Broken PTPs",
+  "eMandatePending": "E-Mandate Pending",
+  "eMandateDeclined": "E-Mandate Declined",
+  "beneficiaryAccountNo": "Beneficiary Account No: ",
+  "mandateSetUpOnTheSameAccount": "Do you want to proceed with mandate set up on the same account?"
 }

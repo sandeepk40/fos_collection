@@ -34,8 +34,8 @@ class PaymentHistoryData {
   @JsonKey(name: "hpaNo", defaultValue: "")
   late String? hpaNo;
 
-  @JsonKey(name: "natchStatus", defaultValue: false)
-  late bool? currentNACHMandateStatus;
+  @JsonKey(name: "natchStatus", defaultValue: "")
+  late String? currentNACHMandateStatus;
 
   @JsonKey(name: "paymentHistory", defaultValue: [])
   late List<PaymentsData>? paymentHistory;

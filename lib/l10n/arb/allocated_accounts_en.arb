@@ -274,5 +274,9 @@
   "okText": "Ok",
   "download":"Download",
   "technicalError": "Technical error",
-  "threePlusBrokenPTPs": "3+ Broken PTPs"
+  "threePlusBrokenPTPs": "3+ Broken PTPs",
+  "eMandatePending": "E-Mandate Pending",
+  "eMandateDeclined": "E-Mandate Declined",
+  "beneficiaryAccountNo": "Beneficiary Account No: ",
+  "mandateSetUpOnTheSameAccount": "Do you want to proceed with mandate set up on the same account?"
 }

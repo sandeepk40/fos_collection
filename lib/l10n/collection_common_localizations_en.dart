@@ -167,9 +167,6 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get noLogFound => 'No debug log is found !';
 
   @override
-  String get uploading => 'Uploading...';
-
-  @override
   String get myCalendar => 'My Calendar';
 
   @override
@@ -201,6 +198,9 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get total => 'Total';
+
+  @override
+  String get uploading => 'Uploading...';
 
   @override
   String get performance => 'Performance';
@@ -414,4 +414,10 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get performanceTableNo => '-';
+
+  @override
+  String get accessDisabled => 'Access Disabled';
+
+  @override
+  String get youUsedApplicationInOfflineModeBeyondLimit => 'You used the application in offline mode beyond allowed duration.\nPlease contact helpdesk';
 }

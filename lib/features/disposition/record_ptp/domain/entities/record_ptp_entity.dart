@@ -361,7 +361,6 @@ class RecordPtpEntity with EquatableMixin {
     }
 
     if (selectedPhoneIndex != -1 &&
-        selectModeOfContact == kCall &&
         selectDispositionEntity?.name != kCustomerNonContactble) {
       ContactNumberEntity? invalidContactNumberEntity =
           allocatedAccountEntity?.contactNumberList?[selectedPhoneIndex ?? 0];

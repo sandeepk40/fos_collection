@@ -1,14 +1,18 @@
+import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../common/soa/component/bloc/soa_bloc.dart";
 import "../../../../../nach/nach_constants.dart";
+import "../../../../../nach/nach_widget_keys.dart";
+import "../../../../../nach/presentation/ui/components/nach_status_dialog_widget.dart";
 import "../../../../../nach/presentation/ui/mandate_rectification_screen.dart";
 import "../../../../../nach/presentation/ui/select_bank_account_screen.dart";
 import "../../../domain/entities/borrower_details_entity.dart";
@@ -123,6 +127,55 @@ class PaymentHistoryWidget extends StatelessWidget {
       borrowerCoBorrowersMap.putIfAbsent(
           "${NACHConstants.kCoBorrower} $count", () => element.name());
     });
+
+    switch (paymentHistoryEntity?.nachCurrentStatusTypes) {
+      case NachCurrentStatusTypes.active:
+        break;
+      case NachCurrentStatusTypes.inActive:
+        break;
+      case NachCurrentStatusTypes.pending:
+        _showSuccessPopUp(
+            buildContext: context,
+            borrowerCoBorrowersMap: borrowerCoBorrowersMap,
+            isIndividual: isIndividual,
+            statusTitle: context.allocatedAccountLocalization.eMandatePending,
+            accountName: "",
+            accountNumber: "",
+            image: AppAsset.document_warning);
+        break;
+      case NachCurrentStatusTypes.declined:
+        _showSuccessPopUp(
+            buildContext: context,
+            borrowerCoBorrowersMap: borrowerCoBorrowersMap,
+            isIndividual: isIndividual,
+            statusTitle: context.allocatedAccountLocalization.eMandateDeclined,
+            accountName: "",
+            accountNumber: "",
+            image: AppAsset.document_failed);
+        break;
+      case NachCurrentStatusTypes.rejected:
+        collectionGlobalNavigatorKey.currentState
+            ?.push(MaterialPageRoute(builder: (context) {
+          return MandateRectificationScreen(
+            installmentAmount: installmentAmount ?? 0.0,
+            listContactNumber: listContactNumber ?? [],
+            hpaNumber: paymentHistoryEntity?.hpaNo ?? "",
+            borrowerCoBorrowersMap: borrowerCoBorrowersMap,
+            isIndividual: isIndividual,
+          );
+        }));
+        break;
+      default:
+        _navigateSelectBankAccountScreen(
+            borrowerCoBorrowersMap: borrowerCoBorrowersMap,
+            isIndividual: isIndividual);
+        break;
+    }
+  }
+
+  void _navigateSelectBankAccountScreen(
+      {required Map<String, String> borrowerCoBorrowersMap,
+      required bool isIndividual}) {
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
       return SelectBankAccountScreen(
@@ -133,5 +186,46 @@ class PaymentHistoryWidget extends StatelessWidget {
         isIndividual: isIndividual,
       );
     }));
+  }
+
+  void _showSuccessPopUp(
+      {required BuildContext buildContext,
+      required Map<String, String> borrowerCoBorrowersMap,
+      required bool isIndividual,
+      String? statusTitle,
+      String? accountNumber,
+      String? accountName,
+      AppAsset? image}) {
+    showDialog(
+      context: buildContext,
+      builder: (BuildContext context) {
+        return NACHStatusDialogWidget(
+          key: NachWidgetKeys.pennyDropDialogKey,
+          image: image,
+          title: statusTitle ?? "",
+          beneficiaryName: accountName,
+          accountNumber: accountNumber,
+          isInfoIconVisible: true,
+          additionalText:
+              context.allocatedAccountLocalization.mandateSetUpOnTheSameAccount,
+          secondaryButtonTitle: context.allocatedAccountLocalization.yesText,
+          onSecondaryButtonClick: () {
+            Navigator.of(context).pop();
+          },
+          primaryButtonTitle: context.allocatedAccountLocalization.noText,
+          onPrimaryButtonClick: () {
+            Navigator.of(context).pop();
+            _navigateSelectBankAccountScreen(
+                borrowerCoBorrowersMap: borrowerCoBorrowersMap,
+                isIndividual: isIndividual);
+          },
+          isCloseButtonVisible: true,
+          onCloseButtonClick: () {
+            Navigator.of(context).pop();
+          },
+        );
+      },
+      barrierDismissible: false,
+    );
   }
 }

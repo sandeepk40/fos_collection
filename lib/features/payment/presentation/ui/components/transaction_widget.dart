@@ -4,11 +4,11 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:collection/collection.dart";
+import "package:dls/widgets/drop_down/drop_down_menu_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:localization/localization.dart";
-import "../../../../../core/components/drodown_menu_widget.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
@@ -59,8 +59,7 @@ class TransactionWidget extends StatelessWidget {
                   }).toList()
                 : list;
             if (index != 0) {
-              filterList.insert(
-                  0, transactionList[transactionList.length - 1]);
+              filterList.insert(0, transactionList[transactionList.length - 1]);
             }
 
             return _TransactionRow(
@@ -112,11 +111,13 @@ class TransactionWidget extends StatelessWidget {
                   onPressed: () {
                     List<TransactionTypeData> filterList = list;
                     for (var element in transactionList) {
-
-                      filterList.removeWhere((e) => e.name.startsWith(element.name));
+                      filterList
+                          .removeWhere((e) => e.name.startsWith(element.name));
                     }
                     TransactionTypeData temp = filterList.first;
-                    temp.value = CommonUtils.getAmount(transactionType: temp.name, recordPtpEntity: recordPtpEntity!);
+                    temp.value = CommonUtils.getAmount(
+                        transactionType: temp.name,
+                        recordPtpEntity: recordPtpEntity!);
                     onAddPressed(filterList.first);
                   },
                   child: Row(
@@ -251,10 +252,12 @@ class _TransactionRowState extends State<_TransactionRow> {
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: Constants.kPadding20),
         child: DropdownMenuWidget(
-            hintText: (widget.subDispostion.contains(kDynamicQR) ? false : true) &&
-                widget.isEditable ? context
-                .dispositionAndDepositionLocalization.transactionTypeText:
-            widget.transactionTypeEntity.name,
+            hintText:
+                (widget.subDispostion.contains(kDynamicQR) ? false : true) &&
+                        widget.isEditable
+                    ? context.dispositionAndDepositionLocalization
+                        .transactionTypeText
+                    : widget.transactionTypeEntity.name,
             isMandatory: true,
             enable:
                 (widget.subDispostion.contains(kDynamicQR) ? false : true) &&
@@ -266,31 +269,43 @@ class _TransactionRowState extends State<_TransactionRow> {
             width: CommonUtils.getDropDownWidth(context),
             onSelected: (String value) {
               setState(() {
-                TransactionTypeData? temp = widget.insurancelist.firstWhereOrNull((e) => e.name.contains(value));
+                TransactionTypeData? temp = widget.insurancelist
+                    .firstWhereOrNull((e) => e.name.contains(value));
                 if (temp != null) {
                   widget.transactionTypeEntity.name = temp.name;
                   widget.transactionTypeEntity.children = temp.children;
                   widget.transactionTypeEntity.selectedChildName =
                       widget.transactionTypeEntity.children?.first.name ?? "";
                 }
-                amountController.text = CommonUtils.getAmount(transactionType: value,recordPtpEntity: widget.recordPtpEntity!).round().toString();
+                amountController.text = CommonUtils.getAmount(
+                        transactionType: value,
+                        recordPtpEntity: widget.recordPtpEntity!)
+                    .round()
+                    .toString();
               });
             }),
-      ), widget.transactionTypeEntity.children?.isNotEmpty == true
+      ),
+      widget.transactionTypeEntity.children?.isNotEmpty == true
           ? Padding(
               padding: const EdgeInsets.only(
                   left: Constants.kPadding20,
                   right: Constants.kPadding20,
                   top: Constants.kPadding10),
               child: DropdownMenuWidget(
-                  hintText: "$kTypeOfInsurance ${widget.transactionTypeEntity.name}",
+                  hintText:
+                      "$kTypeOfInsurance ${widget.transactionTypeEntity.name}",
                   isMandatory: true,
-                  selectedItem: widget.transactionTypeEntity.selectedChildName?.isNotEmpty == true
+                  selectedItem: widget.transactionTypeEntity.selectedChildName
+                              ?.isNotEmpty ==
+                          true
                       ? widget.transactionTypeEntity.selectedChildName
-                      :  widget.transactionTypeEntity.children?.first.name,
+                      : widget.transactionTypeEntity.children?.first.name,
                   errorIcon: FOSIcons.error_icon,
                   errorText: kRequiredFieldMsg,
-                  dropdownItems: widget.transactionTypeEntity.children?.map((e) => e.name).toList() ?? [""],
+                  dropdownItems: widget.transactionTypeEntity.children
+                          ?.map((e) => e.name)
+                          .toList() ??
+                      [""],
                   width: CommonUtils.getDropDownWidth(context),
                   onSelected: (String value) {
                     setState(() {

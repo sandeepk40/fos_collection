@@ -6,10 +6,11 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
+import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "components/nach_status_dialog_widget.dart";
 import "scan_nach_screen.dart";
-import "../../../../core/components/custom_loading_indicator.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_route.dart";
 import "../../../../core/entity/contact_number_entity.dart";
@@ -23,12 +24,16 @@ import "../bloc/ach_mandate_bloc.dart";
 import "../bloc/ach_mandate_event.dart";
 import "../bloc/ach_mandate_state.dart";
 import "components/ach_mandate_widget.dart";
-import "components/penny_drop_dialog_widget.dart";
 
 class ACHMandateScreen extends StatelessWidget {
   final List<ContactNumberEntity>? listContactNumber;
   final double? installmentAmount;
-  ACHMandateScreen({super.key, this.listContactNumber, this.installmentAmount});
+  final String? loanAccountNumber;
+  ACHMandateScreen(
+      {super.key,
+      this.listContactNumber,
+      this.installmentAmount,
+      this.loanAccountNumber});
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +41,8 @@ class ACHMandateScreen extends StatelessWidget {
       create: (context) => ACHMandateBloc()
         ..add(ACHMandateInitialEvent(
             listContactNumber: listContactNumber,
-            installmentAmount: installmentAmount)),
+            installmentAmount: installmentAmount,
+            loanAccountNumber: loanAccountNumber)),
       child: ACHMandateView(
         listContactNumber: listContactNumber ?? [],
       ),
@@ -107,11 +113,11 @@ class ACHMandateView extends StatelessWidget {
             },
           ),
         ),
-        body: state.status == ACHMandateStatus.loading
-            ? Center(child: CustomLoadingIndicator())
-            : state.status == ACHMandateStatus.failure
-                ? IgnorePointer()
-                : Column(
+        body: state.status == ACHMandateStatus.failure
+            ? IgnorePointer()
+            : Stack(
+                children: [
+                  Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Padding(
@@ -239,6 +245,21 @@ class ACHMandateView extends StatelessWidget {
                       ),
                     ],
                   ),
+                  if (state.showLoader == true) ...[
+                    Container(
+                      key: ValueKey("k_showLoader_ImageViewWidget"),
+                      color: Colors.transparent,
+                      child: Center(
+                        child: ImageViewWidget(
+                          asset: AppAsset.circular_loader,
+                          height: Constants.kSize60,
+                          width: Constants.kSize60,
+                        ),
+                      ),
+                    )
+                  ],
+                ],
+              ),
       );
     });
   }
@@ -246,10 +267,10 @@ class ACHMandateView extends StatelessWidget {
   void _proceedButtonAction(BuildContext context, String selectedAchValue) {
     switch (selectedAchValue) {
       case NACHConstants.kEMandate:
-         context.read<ACHMandateBloc>().add(ACHProceedButtonEvent());
-        //_showSuccessPopUp(context);
+        _getEMandateUPIStatus(context);
         break;
       case NACHConstants.kENach:
+        _getEMandateUPIStatus(context);
         break;
       case NACHConstants.kScanNach:
         Navigator.push(
@@ -258,17 +279,22 @@ class ACHMandateView extends StatelessWidget {
         );
         break;
       case NACHConstants.kUpi:
+        _getEMandateUPIStatus(context);
         break;
       default:
         break;
     }
   }
 
+  void _getEMandateUPIStatus(BuildContext context) {
+    context.read<ACHMandateBloc>().add(ACHProceedButtonEvent());
+  }
+
   void _showSuccessPopUp(BuildContext buildContext) {
     showDialog(
       context: buildContext,
       builder: (BuildContext context) {
-        return PennyDropDialogWidget(
+        return NACHStatusDialogWidget(
           key: NachWidgetKeys.pennyDropDialogKey,
           image: AppAsset.document_success,
           title:

@@ -8,7 +8,6 @@ import "package:fos_collection/features/data_sync/inbound/domain/repository/ptp_
 import "package:fos_collection/features/data_sync/outbound/domain/repository/Isolate_outbound_sync_manager.dart";
 import "package:fos_collection/features/notifications/domain/repositories/notifications_repository.dart";
 import "package:mocktail/mocktail.dart";
-import "package:network/assets/constants.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/repository/allocated_accountsync_manager.dart";

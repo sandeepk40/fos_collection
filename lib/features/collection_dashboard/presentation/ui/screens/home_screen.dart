@@ -239,6 +239,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                           performanceMetricList:
                               state.homeScreenEntity?.performanceMetricList ??
                                   [],
+                          isOnline: state.isNetworkStatus,
                           onGoActionTapped: () => _openPerformanceDetailScreen())
                       ),
                       Visibility(

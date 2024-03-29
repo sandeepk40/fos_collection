@@ -14,5 +14,6 @@ abstract class AllocatedAccountSyncApi {
       {@Query("lastSynchDate") String? lastSyncDate,
       @Query("pageNumber") int? pageNumber,
       @Query("pageSize") int? pageSize,
-      @Query("isOffline") bool? isOffline});
+      @Query("isOffline") bool? isOffline,
+    });
 }

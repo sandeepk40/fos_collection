@@ -387,4 +387,10 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get days => 'days';
+
+  @override
+  String get accessDisabled => 'Access Disabled';
+
+  @override
+  String get youUsedApplicationInOfflineModeBeyondLimit => 'You used the application in offline mode beyond allowed duration.\nPlease contact helpdesk';
 }

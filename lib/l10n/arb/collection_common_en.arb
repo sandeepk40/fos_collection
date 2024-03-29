@@ -65,7 +65,6 @@
  "cycleDue":"Cycle Due",
  "followUp":"Follow up",
  "total":"Total",
- "uploading" : "Uploading...",
  "performance": "Performance",
  "collectEfficiency": "Collection efficiency",
  "cdEfficiency": "CD efficiency",
@@ -127,5 +126,7 @@
  "ccNotificationBodySuffix": "new cases to you that require your action.",
  "receiptErrorNotificationBodyPrefix": "Kindly resolve the error on receipt number",
  "receiptErrorNotificationBodySuffix": "by visiting the branch. This is pending for last",
- "days": "days"
+ "days": "days",
+ "accessDisabled": "Access Disabled",
+ "youUsedApplicationInOfflineModeBeyondLimit": "You used the application in offline mode beyond allowed duration.\nPlease contact helpdesk"
  }

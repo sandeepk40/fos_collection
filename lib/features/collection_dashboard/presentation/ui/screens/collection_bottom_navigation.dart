@@ -1,4 +1,5 @@
 import "dart:io";
+import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
@@ -18,6 +19,7 @@ import "../../../../deposition/unbatched_deposition/presentation/ui/unbatched_de
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../hpa_search/presentation/bloc/hpa_search_bloc.dart";
 import "../../../../hpa_search/presentation/ui/hpa_search_screen.dart";
+import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../bloc/collection_dashboard_bloc.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/utils/user_restrictions_dialog_helper.dart";
@@ -90,6 +92,8 @@ class _CollectionBottomNavigationViewState
         } else if (state.alert == CollectionDashboardAlert.noLogToUpload) {
           UserRestrictionsDialogHelper.showPopupForMoreScreen(
               context, context.collectionCommonLocalization.noLogFound, "");
+        } else if (state.alert == CollectionDashboardAlert.lockUser) {
+          showLockUserDialog(context);
         }
         if (state.tabIndex == 4 && tabIndexOnChanged != 4) {
           showMoreUtilities(isOnline: isOnline);
@@ -442,6 +446,42 @@ class _CollectionBottomNavigationViewState
           ),
         ),
       ),
+    );
+  }
+
+  Future showLockUserDialog(BuildContext buildContext) {
+    return showDialog(
+      context: buildContext,
+      builder: (BuildContext context) {
+        return WillPopScope(
+          onWillPop: () async {
+            // Prevent back button popup is shown
+            return false;
+          },
+          child: CustomDialogBoxWidget(
+            image: AppAsset.withdraw_prompt,
+            title:context.collectionCommonLocalization.accessDisabled,
+            subTitle: RichText(
+                textAlign: TextAlign.center,
+                text: TextSpan(children: [
+                  TextSpan(
+                      text:
+                          context.collectionCommonLocalization.youUsedApplicationInOfflineModeBeyondLimit,
+                      style: AppFonts.georamaRegular14)
+                ])),
+            primaryButtonTitle:
+                context.collectionCommonLocalization.raiseATicketText,
+            onPrimaryButtonClick: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (context) => const RaiseATicketScreen()),
+              );
+            },
+          ),
+        );
+      },
+      barrierDismissible: false,
     );
   }
 }

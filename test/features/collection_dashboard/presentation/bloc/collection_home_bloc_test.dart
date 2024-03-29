@@ -1,17 +1,18 @@
+import "package:clock/clock.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
 import "package:fos_collection/features/common/services/data/respository_impl/common_service_repository_impl.dart";
 import "package:fos_collection/features/data_sync/inbound/data/repository_impl/config_master_data_repository_impl.dart";
-import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
-import "package:fos_collection/features/data_sync/inbound/domain/repository/config_master_data_repository.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
 import "package:fos_collection/features/data_sync/outbound/domain/repository/Isolate_outbound_sync_manager.dart";
 import "package:fos_collection/features/notifications/domain/repositories/notifications_repository.dart";
 import "package:mocktail/mocktail.dart";
+import "package:network/assets/constants.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/repository/allocated_accountsync_manager.dart";
+import "package:storage/storage.dart";
 
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}
@@ -34,6 +35,8 @@ class MockIsolateOutboundSyncManager extends Mock
 class MockConfigMasterDataRepository extends Mock
     implements ConfigMasterDataRepositoryImpl {}
 
+class MockStorage extends Mock implements Storage {}
+
 void main() {
   late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
   late MockAllocatedAccountSyncManager mockAllocatedAccountSyncManager;
@@ -43,6 +46,7 @@ void main() {
   late MockCommonServiceRepository mockCommonServiceRepository;
   late MockIsolateOutboundSyncManager mockIsolateOutboundSyncManager;
   late MockConfigMasterDataRepository mockConfigMasterDataRepository;
+  late MockStorage mockStorage;
 
   setUp(() {
     mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
@@ -52,6 +56,7 @@ void main() {
     mockPTPMOMMasterDataRepository = MockPTPMOMMasterDataRepository();
     mockIsolateOutboundSyncManager = MockIsolateOutboundSyncManager();
     mockConfigMasterDataRepository = MockConfigMasterDataRepository();
+    mockStorage = MockStorage();
     bloc = CollectionDashboardBloc(
         connectivityInfo: mockNetworkConnectivityInfo,
         accountSyncManager: mockAllocatedAccountSyncManager,
@@ -59,7 +64,8 @@ void main() {
         notificationsRepository: mockNotificationsRepository,
         commonServiceRepository: mockCommonServiceRepository,
         isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
-        configMasterDataRepository: mockConfigMasterDataRepository);
+        configMasterDataRepository: mockConfigMasterDataRepository,
+        localStorage: mockStorage);
   });
 
   tearDown(() {
@@ -73,7 +79,7 @@ void main() {
             tabIndex: 0, status: CollectionDashboardStatus.initial)));
   });
 
-  void stubbingSuccess() {
+  void stubbingSuccess({DateTime? currentDate}) {
     when(() => mockNetworkConnectivityInfo.isConnected())
         .thenAnswer((_) => Future.value(true));
     when(() => mockIsolateOutboundSyncManager.executeOutbound())
@@ -89,6 +95,20 @@ void main() {
         .thenAnswer((_) => Future.value(true));
     when(() => mockPTPMOMMasterDataRepository.getReceiptNumbers())
         .thenAnswer((_) => Future.value(Result.success("")));
+    when(() => mockStorage.getItem(
+            key: UserAppAccessConstants.offlineAppAccessCountKey))
+        .thenAnswer((_) => Future.value(1));
+    when(() => mockStorage.getItem(
+            key: UserAppAccessConstants.lastAppAccessDateKey))
+        .thenAnswer((_) => Future.value(DateTime.now()));
+    when(() => mockStorage.setItem(
+        key: UserAppAccessConstants.offlineAppAccessCountKey,
+        value: 0)).thenAnswer((_) => Future.value());
+    when(() => mockStorage.setItem(
+        key: UserAppAccessConstants.lastAppAccessDateKey,
+        value: currentDate)).thenAnswer((_) => Future.value());
+    when(() => mockNetworkConnectivityInfo.isInternetAvailable())
+        .thenAnswer((_) => Future.value(true));
   }
 
   test(
@@ -131,7 +151,7 @@ void main() {
     bloc.onSyncStarted();
   });
 
-  test("bloc should emit outboundSyncStarted when invoke onSyncStarted",
+  test("bloc should emit outboundSyncStarted when invoke onSyncInProgress",
       () async {
     // Arrange: Stubbing
     stubbingSuccess();
@@ -149,10 +169,12 @@ void main() {
     bloc.onSyncInProgress();
   });
 
-  test("bloc should emit outboundSyncStarted when invoke onSyncStarted",
+  test("bloc should emit outboundSyncStarted when invoke onSyncCompleted",
       () async {
+    var currentDate = DateTime.now();
+
     // Arrange: Stubbing
-    stubbingSuccess();
+    stubbingSuccess(currentDate: currentDate);
 
     //assert Later
     final expectedStates = [
@@ -164,7 +186,10 @@ void main() {
     expectLater(bloc.stream, emitsInOrder(expectedStates));
 
     //action
-    bloc.onSyncCompleted();
+    await withClock(
+      Clock.fixed(currentDate),
+      () async => bloc.onSyncCompleted(),
+    );
   });
 
   test("bloc should emit outboundSyncStarted when invoke onSyncFailed",

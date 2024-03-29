@@ -858,6 +858,18 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'days'**
   String get days;
+
+  /// No description provided for @accessDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Access Disabled'**
+  String get accessDisabled;
+
+  /// No description provided for @youUsedApplicationInOfflineModeBeyondLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You used the application in offline mode beyond allowed duration.\nPlease contact helpdesk'**
+  String get youUsedApplicationInOfflineModeBeyondLimit;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

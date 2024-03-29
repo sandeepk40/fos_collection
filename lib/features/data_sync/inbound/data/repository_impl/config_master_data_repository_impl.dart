@@ -607,6 +607,8 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
         return DashboardItemFormat.percentage;
       case "amount":
         return DashboardItemFormat.amount;
+      case "yesOrNo":
+        return DashboardItemFormat.yesOrNo;
       default:
         return DashboardItemFormat.none;
     }

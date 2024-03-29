@@ -1,3 +1,5 @@
+import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
+import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
@@ -6,6 +8,9 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/utils/file_handler/file_handler.dart";
 import "package:fos_collection/core/utils/file_handler/file_system.dart";
+import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
+import "package:fos_collection/features/common/account/domain/entities/allocated_account_request_entity.dart";
+import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/components/contact_number_list_widget.dart";
 import "package:fos_collection/features/common/components/contact_numbers_widget.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/record_ptp_repository_manager_impl.dart";
@@ -13,8 +18,112 @@ import "package:fos_collection/features/disposition/record_ptp/presentation/bloc
 import "package:fos_collection/features/disposition/record_ptp/presentation/bloc/payment_link_event.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/fc_contact_details_widget.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/payment_link_screen.dart";
+import "package:mocktail/mocktail.dart";
+import "package:network/repository/models/result.dart";
 import "../../../../common/testable_widget_wrapper.dart";
 import "../../../../payment/mock_data/mock_collect_payment_remote_data_source.dart";
+
+class MockAllocatedAccountsRepository extends Mock
+    implements AllocatedAccountsRepository {
+  @override
+  AllocatedAccountEntity? fetchAccountForSelectedHPA(String? hpaNumber) {
+    // TODO: implement fetchAccountForSelectedHPA
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<Result<AllocatedAccountDataEntity>> fetchAllocatedAccounts(
+      AllocatedAccountsReqEntity? accountListingReqModel) {
+    // TODO: implement fetchAllocatedAccounts
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<void> updateAllocatedAccounts(
+      {required String hpaNumber,
+      int? contactNumberId,
+      bool? invalidContactNumberStatus,
+      String? superVisorVisitStatus}) {
+    // TODO: implement updateAllocatedAccounts
+    return Future.value(true);
+  }
+}
+
+class MockAllocatedAccountSyncDBSource implements AllocatedAccountSyncDBSource {
+  @override
+  Future<bool> addPaymentHistory(
+      {required AllocatedAccountDB allocatedAccount,
+      required PaymentHistoryDB paymentHistoryDB}) {
+    // TODO: implement addPaymentHistory
+    return Future.value(true);
+  }
+
+  @override
+  Future<bool> clearAllocatedAccountsOldThan(DateTime date) {
+    // TODO: implement clearAllocatedAccountsOldThan
+    throw UnimplementedError();
+  }
+
+  @override
+  void close() {
+    // TODO: implement close
+  }
+
+  @override
+  AllocatedAccountDB? findAllocatedAccount(String hpaNumber) {
+    // TODO: implement findAllocatedAccount
+    return AllocatedAccountDB("1234567", DateTime.now());
+  }
+
+  @override
+  List<AllocatedAccountDB> getAllocatedAccounts(String query,
+      [List<Object?> args = const []]) {
+    // TODO: implement getAllocatedAccounts
+    throw UnimplementedError();
+  }
+
+  @override
+  List<AllocatedAccountDB> getAllocatedAccountsForCalenderDate(
+      DateTime calendarDate) {
+    // TODO: implement getAllocatedAccountsForCalenderDate
+    throw UnimplementedError();
+  }
+
+  @override
+  List<String> getHPANumbersWithNoPaymentHistory() {
+    // TODO: implement getHPANumbersWithNoPaymentHistory
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<bool> storeAllocatedAccounts(List<AllocatedAccountDB> accounts) {
+    // TODO: implement storeAllocatedAccounts
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<bool> updateAllocatedAccounts(
+      {required String hpaNumber,
+      int? contactNumberId,
+      bool? invalidContactNumberStatus,
+      String? superVisorVisitStatus}) {
+    // TODO: implement updateAllocatedAccounts
+    return Future.value(true);
+  }
+
+  @override
+  Future<bool> updatePaymentHistory(PaymentHistoryDataDB paymentHistoryData) {
+    // TODO: implement updatePaymentHistory
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<bool> updateReceiptsPrintableFlag(
+      {required bool receiptNoFlag, required String receiptNo}) {
+    // TODO: implement updateReceiptsPrintableFlag
+    throw UnimplementedError();
+  }
+}
 
 void main() {
   late FileHandler fileHandler;
@@ -45,6 +154,7 @@ void main() {
 
     PaymentLinkBloc paymentLinkBloc = PaymentLinkBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
+        allocatedAccountsRepository: MockAllocatedAccountsRepository(),
         systemStatusManager: MockSystemStatusManager());
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -74,6 +184,7 @@ void main() {
 
     PaymentLinkBloc paymentLinkBloc = PaymentLinkBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
+        allocatedAccountsRepository: MockAllocatedAccountsRepository(),
         systemStatusManager: MockSystemStatusManager());
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -98,7 +209,8 @@ void main() {
     expect(find.byType(OverDueDetailWidget), findsOneWidget);
     await tester.tap(textField, warnIfMissed: false);
   });
-  testWidgets("Collect Payment select contact number tap State", (WidgetTester tester) async {
+  testWidgets("Collect Payment select contact number tap State",
+      (WidgetTester tester) async {
     final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
         RecordPtpRepositoryManagerImpl(
       networkInfo: MockNetworkConnectivityInfo(),
@@ -111,6 +223,7 @@ void main() {
 
     PaymentLinkBloc paymentLinkBloc = PaymentLinkBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
+        allocatedAccountsRepository: MockAllocatedAccountsRepository(),
         systemStatusManager: MockSystemStatusManager());
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -132,7 +245,8 @@ void main() {
     expect(find.byType(ContactNumberListWidget), findsOneWidget);
     await tester.tap(find.byType(FcContactDetailsWidget, skipOffstage: false));
   });
-  testWidgets("Collect Payment submit button tap State", (WidgetTester tester) async {
+  testWidgets("Collect Payment submit button tap State",
+      (WidgetTester tester) async {
     final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
         RecordPtpRepositoryManagerImpl(
       networkInfo: MockNetworkConnectivityInfo(),
@@ -145,6 +259,7 @@ void main() {
 
     PaymentLinkBloc paymentLinkBloc = PaymentLinkBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
+        allocatedAccountsRepository: MockAllocatedAccountsRepository(),
         systemStatusManager: MockSystemStatusManager());
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -167,14 +282,14 @@ void main() {
     await tester.tap(find.byType(FcContactDetailsWidget, skipOffstage: false));
     await tester.pumpAndSettle();
 
-    final submitButton =
-    find.byType(FilledButtonWidget, skipOffstage: false);
+    final submitButton = find.byType(FilledButtonWidget, skipOffstage: false);
     expect(submitButton, findsOneWidget);
     // Tap on Submit button
     await tester.tap(submitButton, warnIfMissed: false);
     await tester.pumpAndSettle();
   });
-  testWidgets("Collect Payment submit button failure tap State", (WidgetTester tester) async {
+  testWidgets("Collect Payment submit button failure tap State",
+      (WidgetTester tester) async {
     final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
         RecordPtpRepositoryManagerImpl(
       networkInfo: MockNetworkConnectivityInfo(),
@@ -187,6 +302,7 @@ void main() {
 
     PaymentLinkBloc paymentLinkBloc = PaymentLinkBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
+        allocatedAccountsRepository: MockAllocatedAccountsRepository(),
         systemStatusManager: MockSystemStatusManager());
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -209,8 +325,7 @@ void main() {
     await tester.tap(find.byType(FcContactDetailsWidget, skipOffstage: false));
     await tester.pumpAndSettle();
 
-    final submitButton =
-    find.byType(FilledButtonWidget, skipOffstage: false);
+    final submitButton = find.byType(FilledButtonWidget, skipOffstage: false);
     expect(submitButton, findsOneWidget);
     // Tap on Submit button
     await tester.tap(submitButton, warnIfMissed: false);

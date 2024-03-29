@@ -187,7 +187,11 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
           } else {
             if (dbEntries.contains(elementValue)) {
               var columName = dbColumnName(elementValue);
-              buildQuery += "$columName = true OR ";
+              if(columName == kColumnAIC){
+                buildQuery += "$columName > 0 AND amount <=0 AND currentDemand <=0 OR ";
+              } else {
+                buildQuery += "$columName = true OR ";
+              }
             }
           }
         }

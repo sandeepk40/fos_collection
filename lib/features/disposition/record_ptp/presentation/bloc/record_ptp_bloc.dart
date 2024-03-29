@@ -675,8 +675,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
                   kCustomerNonContactble &&
               recordPtpMomEntity.selectSubDispositionEntity?.actionCode ==
                   kWrongContactActionCode) ||
-          (recordPtpMomEntity.selectedPhoneIndex != -1 &&
-              recordPtpMomEntity.selectModeOfContact == kCall)) {
+          (recordPtpMomEntity.selectedPhoneIndex != -1)) {
         await updateInvalidContactStatusToDB();
       }
     } else if (result is Fail) {

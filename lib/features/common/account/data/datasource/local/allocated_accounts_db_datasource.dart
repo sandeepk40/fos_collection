@@ -8,7 +8,7 @@ import "../../../../../../core/utils/date_time_helper.dart";
 abstract class AllocatedAccountsDbDataSource {
   List<AllocatedAccountDB> fetchAccountListing(
       int currentPage, int itemsPerPage, Map? filterSortSearch,
-      {String? searchText, String? calendarDate});
+      {String? searchText, String? calendarDate, bool? is3BrokenPTP});
 }
 
 class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
@@ -48,7 +48,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
   @override
   List<AllocatedAccountDB> fetchAccountListing(
       int currentPage, int itemsPerPage, Map? query,
-      {String? searchText, String? calendarDate}) {
+      {String? searchText, String? calendarDate, bool? is3BrokenPTP}) {
     if (query != null && query.isNotEmpty) {
       var formedQuery = buildQuery(query);
       if (formedQuery?.isNotEmpty ?? false) {
@@ -63,10 +63,10 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
         "$kColumnHPANumber == \$0 OR $kColumnVehicleRegNumber == \$0 ",
         [searchText],
       );
-      filteredResult.sort((a, b) => (a.customerName??"").compareTo(b.customerName??""));
+      filteredResult.sort(
+          (a, b) => (a.customerName ?? "").compareTo(b.customerName ?? ""));
       return filteredResult;
     }
-
     if (calendarDate != null && calendarDate.isNotEmpty) {
       final filteredResult = dbSource
           .getAllocatedAccountsForCalenderDate(
@@ -75,25 +75,34 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
       return filteredResult;
     }
 
-    return buildSortDefaultQuery();
+    return buildSortDefaultQuery(is3BrokenPTP: is3BrokenPTP);
   }
 
   //tODO - RAMPAL - REVISIT US
-  List<AllocatedAccountDB> buildSortDefaultQuery() {
+  List<AllocatedAccountDB> buildSortDefaultQuery({bool? is3BrokenPTP}) {
     List<AllocatedAccountDB> listAllocatedAccounts = [];
     String buildQuery = "";
 
     buildQuery = "$kColumnUnpaidMonth = true";
+    if (is3BrokenPTP != null) {
+      buildQuery = buildQuery + " AND $kColumnIs3BrokenPTP = $is3BrokenPTP";
+    }
     var accountListUnpaid = dbSource.getAllocatedAccounts(buildQuery);
     listAllocatedAccounts.addAll(sortByDateAmount(accountListUnpaid));
 
     buildQuery =
         '$kColumnPartiallyPaid = true AND $kColumnFrequency = "$kMonthly"';
+    if (is3BrokenPTP != null) {
+      buildQuery = buildQuery + " AND $kColumnIs3BrokenPTP = $is3BrokenPTP";
+    }
     var accountListPartially = dbSource.getAllocatedAccounts(buildQuery);
     listAllocatedAccounts.addAll(sortByDateAmount(accountListPartially));
 
     buildQuery =
         '$kColumnPartiallyPaid = true AND $kColumnFrequency = "$kQuarterly"';
+    if (is3BrokenPTP != null) {
+      buildQuery = buildQuery + " AND $kColumnIs3BrokenPTP = $is3BrokenPTP";
+    }
     var accountListPartiallyQuarterly =
         dbSource.getAllocatedAccounts(buildQuery);
     listAllocatedAccounts
@@ -101,17 +110,26 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
 
     buildQuery =
         '$kColumnPartiallyPaid = true AND $kColumnFrequency = "$kHalfYearly"';
+    if (is3BrokenPTP != null) {
+      buildQuery = buildQuery + " AND $kColumnIs3BrokenPTP = $is3BrokenPTP";
+    }
     var accountListPartiallyHalfYearly =
         dbSource.getAllocatedAccounts(buildQuery);
     listAllocatedAccounts
         .addAll(sortByDateAmount(accountListPartiallyHalfYearly));
 
     buildQuery = '$kColumnFullyPaid = true AND $kColumnFrequency = "$kMonthly"';
+    if (is3BrokenPTP != null) {
+      buildQuery = buildQuery + " AND $kColumnIs3BrokenPTP = $is3BrokenPTP";
+    }
     var accountListFullyPaid = dbSource.getAllocatedAccounts(buildQuery);
     listAllocatedAccounts.addAll(sortByDateAmount(accountListFullyPaid));
 
     buildQuery =
         '$kColumnFullyPaid = true AND $kColumnFrequency = "$kQuarterly"';
+    if (is3BrokenPTP != null) {
+      buildQuery = buildQuery + " AND $kColumnIs3BrokenPTP = $is3BrokenPTP";
+    }
     var accountListFullyPaidQuarterly =
         dbSource.getAllocatedAccounts(buildQuery);
     listAllocatedAccounts
@@ -119,6 +137,9 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
 
     buildQuery =
         '$kColumnFullyPaid = true AND $kColumnFrequency = "$kHalfYearly"';
+    if (is3BrokenPTP != null) {
+      buildQuery = buildQuery + " AND $kColumnIs3BrokenPTP = $is3BrokenPTP";
+    }
     var accountListFullyPaidHalfYearly =
         dbSource.getAllocatedAccounts(buildQuery);
     listAllocatedAccounts
@@ -166,7 +187,11 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
           } else {
             if (dbEntries.contains(elementValue)) {
               var columName = dbColumnName(elementValue);
-              buildQuery += "$columName = true OR ";
+              if(columName == kColumnAIC){
+                buildQuery += "$columName > 0 AND amount <=0 AND currentDemand <=0 OR ";
+              } else {
+                buildQuery += "$columName = true OR ";
+              }
             }
           }
         }

@@ -119,8 +119,8 @@ class AllocatedAccountOfflineEntityMapper {
           vehicleDetails: VehicleDetailsDB(e.loanAccountNumber,
               serialNumber: e.vehicleDetails?.serialNumber ?? "",
               vehicleColor: e.vehicleDetails?.vehicleColour ?? "",
-              vehicleMakeAndModel:
-                  e.vehicleDetails?.vehicleMakeAndModel ?? ""));
+              vehicleMakeAndModel: e.vehicleDetails?.vehicleMakeAndModel ?? ""),
+          is3BrokenPTP: e.is3BrokenPTP);
     }).toList();
   }
 

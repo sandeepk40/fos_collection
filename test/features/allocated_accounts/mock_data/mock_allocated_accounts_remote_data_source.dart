@@ -305,7 +305,7 @@ class MockAllocatedAccountsDbSource extends Mock
   @override
   List<AllocatedAccountDB> fetchAccountListing(
       int currentPage, int itemsPerPage, Map? filterSortSearch,
-      {String? searchText, String? calendarDate}) {
+      {String? searchText, String? calendarDate,bool? is3BrokenPTP}) {
     return [
       AllocatedAccountDB("1234567", DateTime.now(), accountStatus: "SBC")
     ];
@@ -317,7 +317,7 @@ class MockAllocatedAccountsDbSourceWithContractStatus extends Mock
   @override
   List<AllocatedAccountDB> fetchAccountListing(
       int currentPage, int itemsPerPage, Map? filterSortSearch,
-      {String? searchText, String? calendarDate}) {
+      {String? searchText, String? calendarDate,bool? is3BrokenPTP}) {
     return [
       AllocatedAccountDB("1234567", DateTime.now(),
           accountStatus: "SBC", contractStatus: kDL, repoStatus: "R")

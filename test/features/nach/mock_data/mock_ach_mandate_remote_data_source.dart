@@ -18,9 +18,7 @@ final failureResponse = json.decode(
 class MockAchMandateSuccessApi extends Mock implements AchMandateApi {
   @override
   Future<EMandateResponseModel> getEMandateResult(
-      {String? mobileNumber,
-      String? requestType,
-      String? loanAccountNumber}) async {
+      {required Map<String, dynamic> requestValues}) async {
     final value = EMandateResponseModel.fromJson(getEMandateAPIResponse);
     return Future.value(value);
   }
@@ -29,9 +27,7 @@ class MockAchMandateSuccessApi extends Mock implements AchMandateApi {
 class MockAchMandateNoResponseApi extends Mock implements AchMandateApi {
   @override
   Future<EMandateResponseModel> getEMandateResult(
-      {String? mobileNumber,
-      String? requestType,
-      String? loanAccountNumber}) async {
+      {required Map<String, dynamic> requestValues}) async {
     final value = EMandateResponseModel.fromJson(getEMandateAPINoDataResponse);
     return Future.value(value);
   }
@@ -40,9 +36,7 @@ class MockAchMandateNoResponseApi extends Mock implements AchMandateApi {
 class MockAchMandateFailureApi extends Mock implements AchMandateApi {
   @override
   Future<EMandateResponseModel> getEMandateResult(
-      {String? mobileNumber,
-      String? requestType,
-      String? loanAccountNumber}) async {
+      {required Map<String, dynamic> requestValues}) async {
     final value = EMandateResponseModel.fromJson(failureResponse);
     return Future.value(value);
   }

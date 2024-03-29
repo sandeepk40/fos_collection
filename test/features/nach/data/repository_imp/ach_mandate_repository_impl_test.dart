@@ -39,11 +39,14 @@ void main() {
     // Stub the `sound` method.
     when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(false));
-    when(() => mockAchMandateApi.getEMandateResult(mobileNumber: "9619803979",loanAccountNumber: "",requestType: ""))
-        .thenAnswer((_) => Future.value(eMandateResponseModel));
+    when(() => mockAchMandateApi.getEMandateResult(requestValues: {
+          "mobileNumber": "9619803979",
+          "loanAccountNumber": "",
+          "requestType": ""
+        })).thenAnswer((_) => Future.value(eMandateResponseModel));
     // act
     Result<EMandateEntity> result =
-        await achMandateRepositoryImpl.getEMandateStatus("9619803979","","");
+        await achMandateRepositoryImpl.getEMandateStatus("9619803979", "", "");
     //Assert
     expect(result.status, Status.Failure);
   });
@@ -53,11 +56,14 @@ void main() {
     // Stub the `sound` method.
     when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(true));
-    when(() => mockAchMandateApi.getEMandateResult(mobileNumber: "9619803979",loanAccountNumber: "",requestType: ""))
-        .thenAnswer((_) => Future.value(expectedResponse));
+    when(() => mockAchMandateApi.getEMandateResult(requestValues: {
+          "mobileNumber": "9619803979",
+          "loanAccountNumber": "",
+          "requestType": ""
+        })).thenAnswer((_) => Future.value(expectedResponse));
     // act
     Result<EMandateEntity> result =
-        await achMandateRepositoryImpl.getEMandateStatus("9619803979","","");
+        await achMandateRepositoryImpl.getEMandateStatus("9619803979", "", "");
     expect(result.status, Status.Failure);
   });
 
@@ -65,11 +71,14 @@ void main() {
     // Arrange
     when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(true));
-    when(() => mockAchMandateApi.getEMandateResult(mobileNumber: "9619803979",loanAccountNumber: "",requestType: ""))
-        .thenAnswer((_) => throw Exception("Api Error"));
+    when(() => mockAchMandateApi.getEMandateResult(requestValues: {
+          "mobileNumber": "9619803979",
+          "loanAccountNumber": "",
+          "requestType": ""
+        })).thenAnswer((_) => throw Exception("Api Error"));
     // act
     Result<EMandateEntity> result =
-        await achMandateRepositoryImpl.getEMandateStatus("9619803979","","");
+        await achMandateRepositoryImpl.getEMandateStatus("9619803979", "", "");
     // Expect
     expect(
         (result as Fail<EMandateEntity>).errorMessage, "Exception: Api Error");

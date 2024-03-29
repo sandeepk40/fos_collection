@@ -7,6 +7,7 @@ import "../../../../network/network_service.dart";
 import "../../domain/entities/emandate_entity.dart";
 import "../../domain/repository/ach_mandatory_repository.dart";
 import "../data_source/ach_mandate_api.dart";
+import "../model/ach_mandate_request_model.dart";
 import "../model/emandate_response_model.dart";
 
 class AchMandateRepositoryImpl extends AchMandatoryRepository {
@@ -31,9 +32,10 @@ class AchMandateRepositoryImpl extends AchMandatoryRepository {
     }
     try {
       EMandateResponseModel response = await _achMandateApi.getEMandateResult(
-          mobileNumber: mobileNumber,
-          loanAccountNumber: loanAccountNumber,
-          requestType: requestType);
+          requestValues: ACHMandateRequestModel.toJson(
+              mobileNumber: mobileNumber,
+              loanAccountNumber: loanAccountNumber,
+              requestType: requestType));
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           if (response.data != null) {

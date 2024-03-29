@@ -1,5 +1,6 @@
 import "package:flutter/foundation.dart";
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/record_ptp_repository_manager_impl.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/bloc/payment_link_bloc.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/bloc/payment_link_event.dart";
@@ -11,16 +12,22 @@ class MockSystemStatusManager extends Mock implements SystemStatusManagerImpl {}
 class MockRecordPtpRepository extends Mock
     implements RecordPtpRepositoryManagerImpl {}
 
+class MockAllocatedAccountsRepository extends Mock
+    implements AllocatedAccountsRepository {}
+
 void main() {
   late PaymentLinkBloc paymentLinkBloc;
   late MockSystemStatusManager mockSystemStatusManager;
   late MockRecordPtpRepository mockRecordPtpRepository;
+  late MockAllocatedAccountsRepository mockAllocatedAccountsRepository;
 
   setUp(() => {
         mockSystemStatusManager = MockSystemStatusManager(),
         mockRecordPtpRepository = MockRecordPtpRepository(),
+        mockAllocatedAccountsRepository = MockAllocatedAccountsRepository(),
         paymentLinkBloc = PaymentLinkBloc(
             recordPtpMomRepository: mockRecordPtpRepository,
+            allocatedAccountsRepository: mockAllocatedAccountsRepository,
             systemStatusManager: mockSystemStatusManager)
       });
 

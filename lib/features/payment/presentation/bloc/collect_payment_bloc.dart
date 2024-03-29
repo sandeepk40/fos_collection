@@ -14,7 +14,11 @@ import "../../../../core/constants/app_strings.dart";
 import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../../network/network_service.dart";
+import "../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
+import "../../../common/account/data/datasource/remote/allocated_account_api.dart";
+import "../../../common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "../../../common/account/domain/entities/contact_address_entity.dart";
+import "../../../common/account/domain/repositories/allocated_accounts_repository.dart";
 import "../../../common/master_config.dart";
 import "../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../common/user/domain/entities/user_info_entity.dart";
@@ -49,12 +53,14 @@ class CollectPaymentBloc
   late SystemStatusManager systemStatusManager;
   late UserInfoRepository userInfoRepository;
   late UserLocationDbDataSourceImpl userLocationDbDataSourceImpl;
+  late AllocatedAccountsRepository allocatedAccountsRepository;
 
   CollectPaymentBloc(
       {RecordPtpRepositoryManager? recordPtpMomRepository,
       PaymentRepositoryManager? paymentRepository,
       UserInfoRepository? userInfoRepo,
       UserLocationDbDataSourceImpl? userLocationDbDataSourceImpl,
+      AllocatedAccountsRepository? allocatedAccountsRepository,
       SystemStatusManager? systemStatusManager})
       : super(CollectPaymentDataState()) {
     on<InitialCollectPaymentEvent>(_initialSetup);
@@ -65,6 +71,12 @@ class CollectPaymentBloc
     on<DenominationListEvent>(_denominationList);
     on<FailurePaymentEvent>(_failurePayment);
     on<PaymentOverDueInfoTappedEvent>(_infoButtonClicked);
+    this.allocatedAccountsRepository = allocatedAccountsRepository ??
+        AllocatedAccountsRepositoryImpl(
+            networkInfo: NetworkConnectivityInfo(),
+            accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
+            allocatedAccountApi:
+                AllocatedAccountApi(CollectionNetworkClient().dio));
     this.paymentRepository = paymentRepository ??
         PaymentRepositoryManagerImpl(
           networkInfo: NetworkConnectivityInfo(),
@@ -215,8 +227,28 @@ class CollectPaymentBloc
         recordPtpEntity: paymentEntity.recordPtpEntity);
     if (result is Success<RecordPtpResponseModel>) {
       await handleRecordPtpMomSuccess(emit, result.data);
+      await updateInvalidContactStatusToDB();
     } else if (result is Fail) {
       await handleCollectPaymentFailure(emit, result.errorMessage ?? "");
+    }
+  }
+
+  Future<void> updateInvalidContactStatusToDB() async {
+    ContactNumberEntity? contactNumberList =
+        paymentEntity.recordPtpEntity.selectedPhoneIndex != -1
+            ? (paymentEntity
+                    .recordPtpEntity.allocatedAccountEntity?.contactNumberList?[
+                paymentEntity.recordPtpEntity.selectedPhoneIndex ?? 0])
+            : null;
+    if (contactNumberList != null) {
+      if (contactNumberList.isInvalidContactNumber ?? false) {
+        await allocatedAccountsRepository.updateAllocatedAccounts(
+            hpaNumber: paymentEntity.recordPtpEntity.allocatedAccountEntity
+                    ?.loanAccountNumber ??
+                "",
+            contactNumberId: contactNumberList.id,
+            invalidContactNumberStatus: false);
+      }
     }
   }
 
@@ -244,6 +276,7 @@ class CollectPaymentBloc
         await paymentRepository.submitCollectPayment(paymentEntity);
     if (result is Success<CollectPaymentResponseModel>) {
       await handleCollectPaymentSuccess(emit, result.data);
+      await updateInvalidContactStatusToDB();
     } else if (result is Fail) {
       await handleCollectPaymentFailure(emit, result.errorMessage ?? "");
     }

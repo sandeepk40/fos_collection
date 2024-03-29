@@ -40,9 +40,9 @@ class DispositionHistoryBloc
     return ptpMomHistoryFilterType == DispositionHistoryFilterType.ptpHistory
         ? dispositionHistoryEntity
             .where((obj) =>
-                obj.actionCode == DispositionHistoryActionCodes.ptp.name ||
+                obj.actionCode == DispositionHistoryActionCodes.ptp.actionCode ||
                 obj.actionCode ==
-                    DispositionHistoryActionCodes.ptpWalkInBr.name)
+                    DispositionHistoryActionCodes.ptpWalkInBr.actionCode)
             .toList()
         : dispositionHistoryEntity.take(6).toList();
   }

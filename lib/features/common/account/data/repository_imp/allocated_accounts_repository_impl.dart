@@ -222,7 +222,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                       .format(account.lastEmiDate!)
                   : "",
               caseType:
-                  CaseType.values.byName(account.accountStatus.toString()),
+                  CaseType.values.byName(account.accountStatus.toString().toLowerCase()),
               riskRatingText:
                   AllocatedAccountsUtils.getRiskType(account.riskRating ?? "")
                       .riskTypeText,
@@ -308,15 +308,15 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                         account.lastName?.trim() ?? ""))
                 : account.entityName ?? "",
             amount: CommonUtils.formatAmountWithCommas(
-                (account.accountStatus.toString() == CaseType.dl.name)
+                (account.accountStatus.toString() == CaseType.dl.name.toUpperCase())
                     ? account.disposalLossAmount ?? 0
                     : account.overdueDemand ?? 0),
             currentDemand: account.currentDemand,
             riskType:
                 AllocatedAccountsUtils.getRiskType(account.riskRating ?? ""),
-            dDate: (account.accountStatus == CaseType.dl.name)
+            dDate: (account.accountStatus == CaseType.dl.name.toUpperCase())
                 ? account.disposalLossDate ?? ""
-                : account.accountStatus == CaseType.bd.name
+                : account.accountStatus == CaseType.bd.name.toUpperCase()
                     ? account.badDebtDate ?? ""
                     : account.dueDate ?? "",
             ccReferred: account.isCCReferred ?? false,
@@ -324,7 +324,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             currentDPD: account.currentDPD,
             lastEmiDate:
                 account.lastEMIDate != null ? account.lastEMIDate ?? "" : "",
-            caseType: CaseType.values.byName(account.accountStatus.toString()),
+            caseType: CaseType.values.byName(account.accountStatus.toString().toLowerCase()),
             riskRatingText:
                 AllocatedAccountsUtils.getRiskType(account.riskRating ?? "")
                     .riskTypeText,

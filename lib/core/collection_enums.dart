@@ -76,7 +76,13 @@ enum PtpMomHistoryAttachmentTypes {
 
 enum DispositionHistoryFilterType { ptpHistory, allMom }
 
-enum DispositionHistoryActionCodes { ptp, ptpWalkInBr }
+enum DispositionHistoryActionCodes {
+  ptp("PTP"),
+  ptpWalkInBr("PTP_WALKIN_BR");
+
+  final String actionCode;
+  const DispositionHistoryActionCodes(this.actionCode);
+}
 
 enum CalendarEventType {
   highIntensity,

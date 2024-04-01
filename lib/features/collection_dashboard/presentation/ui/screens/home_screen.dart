@@ -329,7 +329,6 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                     })).then((value) => context
                                             .read<HomeScreenBloc>()
                                             .add(GetLandingCollectionsEvent()));
-                                    ;
                                     break;
                                   case QuickUtilMenu.calendar:
                                     collectionGlobalNavigatorKey.currentState

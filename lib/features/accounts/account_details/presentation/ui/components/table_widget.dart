@@ -11,7 +11,7 @@ class TableWidget extends StatefulWidget {
   const TableWidget({super.key, required this.keyValueHash, this.callBacksMap});
 
   @override
-  _TableWidgetState createState() => _TableWidgetState();
+  State<TableWidget> createState() => _TableWidgetState();
 }
 
 class _TableWidgetState extends State<TableWidget> {

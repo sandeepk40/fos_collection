@@ -78,9 +78,10 @@ class QuickUtilitiesDetails extends StatelessWidget {
           itemBuilder: (context, index) {
             return InkWell(
               onTap: () {
-                (menuList[index].menu == QuickUtilMenu.rollRate && !isOnline)
-                    ? null
-                    : onPressedTile(menuList[index].menu);
+                if (!(menuList[index].menu == QuickUtilMenu.rollRate &&
+                    !isOnline)) {
+                  onPressedTile(menuList[index].menu);
+                }
               },
               child: SizedBox(
                 width: Constants.kSize100,

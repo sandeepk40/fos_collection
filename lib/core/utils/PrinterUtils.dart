@@ -14,7 +14,7 @@ class PrinterUtils{
   static late StringBuffer receiptBuffer, transactionBuffer, bottomBuffer;
   static String qrCodeQueryStr  = "";
   static String formatString(String key, String value) {
-    return '${key.padRight(30 - key.length, ' ')}: $value\n';
+    return "${key.padRight(30 - key.length)}: $value\n";
   }
 
   static Future<void> printVisionTekReceipt(FlutterBluetoothVt97PrinterPlugin flutterBluetoothVt97PrinterPlugin,
@@ -174,7 +174,7 @@ class PrinterUtils{
 
   static void fetchDetails(PaymentReceiptEntity receiptEntity,PaymentHistoryItemEntity itemEntity) {
 
-    qrCodeQueryStr  = "{\"RefType\":\"RT\",\"RefNo\":\"${receiptEntity.receiptNo}\",\"HeaderKey\":\"B+<HeaderKey>\"}";
+    qrCodeQueryStr  = '{"RefType":"RT","RefNo":"${receiptEntity.receiptNo}","HeaderKey":"B+<HeaderKey>"}';
 
     receiptBuffer = StringBuffer();
     receiptBuffer.write(formatString(kState, receiptEntity.state ?? ""));

@@ -65,7 +65,7 @@ class DashboardRepositoryImpl extends DashboardRepository {
     }
     try {
       LandingPageResponseModel response =
-          await _landingPageApi.fetchLandingPageDetails(isSuperVisor);
+          await _landingPageApi.fetchLandingPageDetails(isSupervisor: isSuperVisor);
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           if (response.data != null) {

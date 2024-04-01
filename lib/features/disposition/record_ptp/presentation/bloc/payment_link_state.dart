@@ -34,7 +34,7 @@ class PaymentLinkDataState {
     return PaymentLinkDataState(
         key: key ?? this.key,
         ptpMomState: ptpMomState ?? this.ptpMomState,
-        recordPtpEntity: ptpEntity ?? this.recordPtpEntity,
+        recordPtpEntity: ptpEntity ?? recordPtpEntity,
         isSubmitEnable: isSubmitEnable ?? this.isSubmitEnable,
         showLoader: showLoader ?? this.showLoader,
         recordPtpMomAlert: recordPtpMomAlert ?? this.recordPtpMomAlert,

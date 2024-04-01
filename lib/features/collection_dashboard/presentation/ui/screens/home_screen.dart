@@ -21,7 +21,6 @@ import "../../../domain/entities/my_task/my_task_type.dart";
 import "../../../../roll_rate/presentation/ui/roll_rate_screen.dart";
 import "../../../../widgets/offline_widget.dart";
 import "../../../data/models/quick_utilities_model.dart";
-import "../../../domain/entities/my_task/my_task_type.dart";
 import "../../bloc/collection_dashboard_bloc.dart";
 import "../../bloc/home/home_screen_bloc.dart";
 import "../widgets/collection_summary/home_collection_summary_widget.dart";

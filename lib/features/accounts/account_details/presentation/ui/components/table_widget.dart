@@ -45,7 +45,7 @@ class _TableWidgetState extends State<TableWidget> {
       tableRows.add(_buildTableRow(context, key, value));
       List<Widget> dividers = [];
       dividers.add(verticalDivider());
-      for (var element in value) {
+      for (var _ in value) {
         dividers.add(verticalDivider());
       }
       tableRows.add(TableRow(children: dividers));

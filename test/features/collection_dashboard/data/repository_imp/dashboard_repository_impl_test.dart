@@ -216,7 +216,7 @@ void main() {
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockLandingPageApi.fetchLandingPageDetails(false))
+      when(() => mockLandingPageApi.fetchLandingPageDetails(isSupervisor: false))
           .thenAnswer((_) => Future.value(landingPageResponseModel));
       when(() => mockLandingPageDataDBSource.storeLandingPageData(any()))
           .thenAnswer((_) => Future.value(true));
@@ -236,7 +236,7 @@ void main() {
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockLandingPageApi.fetchLandingPageDetails(false))
+      when(() => mockLandingPageApi.fetchLandingPageDetails(isSupervisor: false))
           .thenAnswer((_) => Future.value(landingPageResponseModel));
       when(() => mockLandingPageDataDBSource.storeLandingPageData(any()))
           .thenAnswer((_) => Future.value(true));
@@ -256,7 +256,7 @@ void main() {
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockLandingPageApi.fetchLandingPageDetails(false))
+      when(() => mockLandingPageApi.fetchLandingPageDetails(isSupervisor: false))
           .thenAnswer((_) => Future.value(landingPageResponseModel));
       when(() => mockLandingPageDataDBSource.storeLandingPageData(any()))
           .thenAnswer((_) => Future.value(true));
@@ -276,7 +276,7 @@ void main() {
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockLandingPageApi.fetchLandingPageDetails(false))
+      when(() => mockLandingPageApi.fetchLandingPageDetails(isSupervisor: false))
           .thenAnswer((_) => Future.value(landingPageResponseModel));
       when(() => mockLandingPageDataDBSource.storeLandingPageData(any()))
           .thenAnswer((_) => Future.value(true));
@@ -296,7 +296,7 @@ void main() {
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockLandingPageApi.fetchLandingPageDetails(false))
+      when(() => mockLandingPageApi.fetchLandingPageDetails(isSupervisor: false))
           .thenAnswer((_) => Future.value(landingPageResponseModel));
       when(() => mockLandingPageDataDBSource.storeLandingPageData(any()))
           .thenAnswer((_) => Future.value(true));
@@ -316,7 +316,7 @@ void main() {
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockLandingPageApi.fetchLandingPageDetails(false))
+      when(() => mockLandingPageApi.fetchLandingPageDetails(isSupervisor: false))
           .thenAnswer((_) => Future.value(expectedResponse));
       final result = await dashboardRepositoryImpl.fetchDashboardDetails(
           userType: UserType.blm,
@@ -348,7 +348,7 @@ void main() {
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockLandingPageApi.fetchLandingPageDetails(false))
+      when(() => mockLandingPageApi.fetchLandingPageDetails(isSupervisor: false))
           .thenAnswer((_) => Future.value(expectedResponse));
       final result = await dashboardRepositoryImpl.fetchDashboardDetails(
           userType: UserType.blm,
@@ -361,7 +361,7 @@ void main() {
       // Arrange
       when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockLandingPageApi.fetchLandingPageDetails(false))
+      when(() => mockLandingPageApi.fetchLandingPageDetails(isSupervisor: false))
           .thenAnswer((_) => throw Exception("Api Error"));
 
       // Act

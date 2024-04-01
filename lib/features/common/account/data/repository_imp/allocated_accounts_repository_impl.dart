@@ -111,7 +111,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
           accountListingReqModel?.additionalFilterAttributes?[kLegalSuggested];
 
       if (valueCollectionStatus != null) {
-        final splitNames = valueCollectionStatus.split(',');
+        final splitNames = valueCollectionStatus.split(",");
         isVisitRequest ?? false ? splitNames.add(kVisitRequestsValue) : "";
         isSettlementRequest ?? false
             ? splitNames.add(kSettlementRequestValue)

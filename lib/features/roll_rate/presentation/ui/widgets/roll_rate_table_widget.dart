@@ -34,7 +34,7 @@ class RollRateTableWidget extends StatelessWidget {
       tableRows.add(_buildTableRow(context, key, value));
       List<Widget> dividers = [];
       dividers.add(VerticalDividerWidget());
-      for (var element in value) {
+      for (var _ in value) {
         dividers.add(VerticalDividerWidget());
       }
       tableRows.add(TableRow(children: dividers));
@@ -46,7 +46,6 @@ class RollRateTableWidget extends StatelessWidget {
 TableRow _buildTableRow(
     BuildContext context, String key, List<RollRateTableCell> values) {
   List<Widget> tableCells = [];
-  bool isHeader = false;
 
   FontWeight fontWeight(RollRateTableCell value) {
     if (value.isBoldText ?? false) {
@@ -57,7 +56,6 @@ TableRow _buildTableRow(
   }
 
   for (var value in values) {
-    isHeader = value.isHeader ?? false;
     tableCells.add(Padding(
       padding: const EdgeInsets.all(Constants.kPadding12),
       child: Text(value.cellText,

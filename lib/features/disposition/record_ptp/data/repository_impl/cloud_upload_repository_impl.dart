@@ -10,7 +10,7 @@ import "../../domain/entities/media_upload_entity.dart";
 import "../../domain/entities/media_upload_request_entity.dart";
 import "../../domain/entities/record_ptp_entity.dart";
 import "../../domain/entities/record_ptp_enums.dart";
-import "../../domain/repositories/cloud _upload_repository.dart";
+import "../../domain/repositories/cloud_upload_repository.dart";
 import "../datasource/remote/record_ptp_api.dart";
 import "../model/media_upload_response_model.dart";
 

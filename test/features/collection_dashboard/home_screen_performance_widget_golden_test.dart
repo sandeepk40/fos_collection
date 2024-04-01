@@ -42,13 +42,28 @@ void main() {
   );
 
   testGoldens(
-    "Home Screen Performance Widget",
+    "Home Screen Performance Widget Online",
     (tester) async {
       builder.addScenario(
           "Performance",
           Flexible(
               child: HomePerformanceWidget(
-                  performanceMetricList: performanceMetricList)));
+                  performanceMetricList: performanceMetricList, isOnline: true,)));
+      await tester.pumpWidgetBuilder(builder.build(),
+          wrapper: collectionMaterialWidgetWrapper());
+      await screenMatchesGolden(
+          tester, "home_screen_performance_widget_golden");
+    },
+  );
+
+  testGoldens(
+    "Home Screen Performance Widget Offline",
+        (tester) async {
+      builder.addScenario(
+          "Performance",
+          Flexible(
+              child: HomePerformanceWidget(
+                performanceMetricList: performanceMetricList, isOnline: false,)));
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: collectionMaterialWidgetWrapper());
       await screenMatchesGolden(

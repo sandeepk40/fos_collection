@@ -54,7 +54,9 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                 AllocatedAccountsConstants.kPageSize,
             query,
             searchText: accountListingReqModel?.searchText,
-            calendarDate: accountListingReqModel?.calendarDate);
+            calendarDate: accountListingReqModel?.calendarDate,
+            is3BrokenPTP:accountListingReqModel?.additionalFilterAttributes?["is3BrokenPTP"]
+        );
 
     List<AllocatedAccountEntity> accountListEntity =
         mapAccountListingOfflineEntity(
@@ -70,6 +72,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
         ((accountListingReqModel?.searchText?.isNotEmpty ?? false) &&
             (accountListingReqModel?.searchText?.isAlphabeticalText() ??
                 false))) {
+
       return Result.success(fetchAllocatedAccountListingOffline(
           accountListingReqModel: accountListingReqModel));
     }
@@ -253,6 +256,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
               followupDate: account.followupDate,
               isCycleDue: checkCalendarDateSame(calendarDate, account.dDate),
               isPTP: checkCalendarDateSame(calendarDate, account.ptpDate),
+              is3BrokenPTP:account.is3BrokenPTP,
               contactNumberList: account.contactNumberDBList
                   .map(
                     (e) => ContactNumberEntity(
@@ -286,6 +290,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                   makeAndModel:
                       account.vehicleDetails?.vehicleMakeAndModel ?? "",
                   vehicleColor: account.vehicleDetails?.vehicleColor)),
+
         )
         .toList();
   }

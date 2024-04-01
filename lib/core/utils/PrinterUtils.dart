@@ -17,87 +17,87 @@ class PrinterUtils{
     return '${key.padRight(30 - key.length, ' ')}: ${value}\n';
   }
 
-  static Future<void> printVisionTekReceipt(FlutterBluetoothVt97PrinterPlugin _flutterBluetoothVt97PrinterPlugin,
+  static Future<void> printVisionTekReceipt(FlutterBluetoothVt97PrinterPlugin flutterBluetoothVt97PrinterPlugin,
       PaymentHistoryEntity paymentHistoryEntity,
       PaymentHistoryItemEntity paymentHistoryItemEntity,
       PaymentReceiptEntity receiptEntity) async {
     fetchDetails(receiptEntity,paymentHistoryItemEntity);
     try {
 
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData("    ", kFontBold, kFontSize1, kFontAlignCenter);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData("    ", kFontBold, kFontSize1, kFontAlignCenter);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData(kMahindraFINANCE, kFontBold, kFontSize1, kFontAlignCenter);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData(" ", kFontBold, kFontSize1, kFontAlignCenter);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData(
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData("    ", kFontBold, kFontSize1, kFontAlignCenter);
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData("    ", kFontBold, kFontSize1, kFontAlignCenter);
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData(kMahindraFINANCE, kFontBold, kFontSize1, kFontAlignCenter);
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData(" ", kFontBold, kFontSize1, kFontAlignCenter);
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData(
           "$kMahindraFINANCE : $kMahindraNumber ", kFontNormal, kFontSize1, kFontAlignLeft);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData(kSubHead, kFontNormal, kFontSize1, kFontAlignLeft);
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData(kSubHead, kFontNormal, kFontSize1, kFontAlignLeft);
 
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData(
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData(
           formatString(kBRANCH,paymentHistoryEntity?.branch ?? ""), kFontNormal, kFontSize1, kFontAlignLeft);
 
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData(kReceiptRegular, kFontNormal, kFontSize1, kFontAlignLeft);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData(
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData(kReceiptRegular, kFontNormal, kFontSize1, kFontAlignLeft);
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData(
           DASH_LINE, kFontBold, kFontSize1, kFontAlignLeft);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData(details, kFontNormal, kFontSize1, kFontAlignLeft);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData(
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData(details, kFontNormal, kFontSize1, kFontAlignLeft);
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData(
           DASH_LINE, kFontBold, kFontSize1, kFontAlignLeft);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData(kTransactionDetails, kFontNormal, kFontSize1, kFontAlignCenter);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData(
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData(kTransactionDetails, kFontNormal, kFontSize1, kFontAlignCenter);
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData(
           DASH_LINE, kFontBold, kFontSize1, kFontAlignLeft);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData(trans_details, kFontNormal, kFontSize1, kFontAlignLeft);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData(bottom_details, kFontNormal, kFontSize1, kFontAlignLeft);
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData(trans_details, kFontNormal, kFontSize1, kFontAlignLeft);
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData(bottom_details, kFontNormal, kFontSize1, kFontAlignLeft);
 
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData(kCustExecutiveSign, kFontNormal, kFontSize1, kFontAlignCenter);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData(formatString(kPlaceOfBusiness, paymentHistoryEntity.principalPlaceForBusiness ?? ""), kFontNormal, kFontSize1, kFontAlignLeft);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData(receiptEntity.branchAddr ?? "", kFontNormal, kFontSize1, kFontAlignLeft);
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData(kCustExecutiveSign, kFontNormal, kFontSize1, kFontAlignCenter);
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData(formatString(kPlaceOfBusiness, paymentHistoryEntity.principalPlaceForBusiness ?? ""), kFontNormal, kFontSize1, kFontAlignLeft);
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData(receiptEntity.branchAddr ?? "", kFontNormal, kFontSize1, kFontAlignLeft);
 
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData(formatString(kGSTINNo,receiptEntity.gstinNo ?? ""), kFontNormal, kFontSize1, kFontAlignLeft);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData( kDeclaration, kFontNormal, kFontSize1, kFontAlignLeft);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData("    ", kFontBold, kFontSize1, kFontAlignCenter);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekQRCode(kQrCodeUrl+qrCodeQueryStr);
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData(formatString(kGSTINNo,receiptEntity.gstinNo ?? ""), kFontNormal, kFontSize1, kFontAlignLeft);
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData( kDeclaration, kFontNormal, kFontSize1, kFontAlignLeft);
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData("    ", kFontBold, kFontSize1, kFontAlignCenter);
+      flutterBluetoothVt97PrinterPlugin.printVisiontekQRCode(kQrCodeUrl+qrCodeQueryStr);
 
 
       ///second print
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData("    ", kFontBold, kFontSize1, kFontAlignCenter);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData("    ", kFontBold, kFontSize1, kFontAlignCenter);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData(kMahindraFINANCE, kFontBold, kFontSize1, kFontAlignCenter);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData(" ", kFontBold, kFontSize1, kFontAlignCenter);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData(
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData("    ", kFontBold, kFontSize1, kFontAlignCenter);
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData("    ", kFontBold, kFontSize1, kFontAlignCenter);
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData(kMahindraFINANCE, kFontBold, kFontSize1, kFontAlignCenter);
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData(" ", kFontBold, kFontSize1, kFontAlignCenter);
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData(
           kDuplicateAccount, kFontNormal, kFontSize1, kFontAlignLeft);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData(
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData(
           "$kMahindraFINANCE : $kMahindraNumber ", kFontNormal, kFontSize1, kFontAlignLeft);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData(kSubHead, kFontNormal, kFontSize1, kFontAlignLeft);
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData(kSubHead, kFontNormal, kFontSize1, kFontAlignLeft);
 
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData(
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData(
           formatString(kBRANCH,paymentHistoryEntity?.branch ?? ""), kFontNormal, kFontSize1, kFontAlignLeft);
 
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData(kReceiptRegular, kFontNormal, kFontSize1, kFontAlignLeft);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData(
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData(kReceiptRegular, kFontNormal, kFontSize1, kFontAlignLeft);
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData(
           DASH_LINE, kFontBold, kFontSize1, kFontAlignLeft);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData(details, kFontNormal, kFontSize1, kFontAlignLeft);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData(
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData(details, kFontNormal, kFontSize1, kFontAlignLeft);
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData(
           DASH_LINE, kFontBold, kFontSize1, kFontAlignLeft);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData(kTransactionDetails, kFontNormal, kFontSize1, kFontAlignCenter);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData(
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData(kTransactionDetails, kFontNormal, kFontSize1, kFontAlignCenter);
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData(
           DASH_LINE, kFontBold, kFontSize1, kFontAlignLeft);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData(trans_details, kFontNormal, kFontSize1, kFontAlignLeft);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData(bottom_details, kFontNormal, kFontSize1, kFontAlignLeft);
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData(trans_details, kFontNormal, kFontSize1, kFontAlignLeft);
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData(bottom_details, kFontNormal, kFontSize1, kFontAlignLeft);
 
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData(kCustExecutiveSign, kFontNormal, kFontSize1, kFontAlignCenter);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData(formatString(kPlaceOfBusiness, paymentHistoryEntity.principalPlaceForBusiness ?? ""), kFontNormal, kFontSize1, kFontAlignLeft);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData(receiptEntity.branchAddr ?? "", kFontNormal, kFontSize1, kFontAlignLeft);
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData(kCustExecutiveSign, kFontNormal, kFontSize1, kFontAlignCenter);
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData(formatString(kPlaceOfBusiness, paymentHistoryEntity.principalPlaceForBusiness ?? ""), kFontNormal, kFontSize1, kFontAlignLeft);
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData(receiptEntity.branchAddr ?? "", kFontNormal, kFontSize1, kFontAlignLeft);
 
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData(formatString(kGSTINNo,receiptEntity.gstinNo ?? ""), kFontNormal, kFontSize1, kFontAlignLeft);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData( kDeclaration, kFontNormal, kFontSize1, kFontAlignLeft);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekData("    ", kFontBold, kFontSize1, kFontAlignCenter);
-      _flutterBluetoothVt97PrinterPlugin.printVisiontekQRCode(kQrCodeUrl+qrCodeQueryStr);
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData(formatString(kGSTINNo,receiptEntity.gstinNo ?? ""), kFontNormal, kFontSize1, kFontAlignLeft);
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData( kDeclaration, kFontNormal, kFontSize1, kFontAlignLeft);
+      flutterBluetoothVt97PrinterPlugin.printVisiontekData("    ", kFontBold, kFontSize1, kFontAlignCenter);
+      flutterBluetoothVt97PrinterPlugin.printVisiontekQRCode(kQrCodeUrl+qrCodeQueryStr);
 
     }catch(e){
       debugPrint(e.toString());
     }
   }
 
-  static Future<void> printEvoluteReceipt(FlutterBluetoothVt97PrinterPlugin _flutterBluetoothVt97PrinterPlugin,
+  static Future<void> printEvoluteReceipt(FlutterBluetoothVt97PrinterPlugin flutterBluetoothVt97PrinterPlugin,
       PaymentHistoryEntity paymentHistoryEntity,
       PaymentHistoryItemEntity paymentHistoryItemEntity,
       PaymentReceiptEntity receiptEntity) async {
@@ -105,67 +105,67 @@ class PrinterUtils{
     try {
 
       String title = "    \n     \n    $kMahindraFINANCE \n";
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData(title, kFontSize2);
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData(
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData(title, kFontSize2);
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData(
           "$kMahindraFINANCE : $kMahindraNumber ", kFontSize1);
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData(kSubHead, kFontSize1);
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData(kSubHead, kFontSize1);
 
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData(
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData(
           formatString(kBRANCH,paymentHistoryEntity?.branch ?? ""), kFontSize1);
 
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData(kReceiptRegular, kFontSize1);
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData(
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData(kReceiptRegular, kFontSize1);
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData(
           DASH_LINE, kFontSize1);
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData(details, kFontSize1);
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData(
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData(details, kFontSize1);
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData(
           DASH_LINE, kFontSize1);
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData(kTransactionDetails,  kFontSize1);
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData(
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData(kTransactionDetails,  kFontSize1);
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData(
           DASH_LINE, kFontSize1);
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData(trans_details, kFontSize1);
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData(bottom_details, kFontSize1);
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData(trans_details, kFontSize1);
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData(bottom_details, kFontSize1);
 
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData(kCustExecutiveSign, kFontSize1);
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData(formatString(kPlaceOfBusiness, paymentHistoryEntity.principalPlaceForBusiness ?? ""), kFontSize1);
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData(receiptEntity.branchAddr ?? "", kFontSize1);
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData(kCustExecutiveSign, kFontSize1);
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData(formatString(kPlaceOfBusiness, paymentHistoryEntity.principalPlaceForBusiness ?? ""), kFontSize1);
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData(receiptEntity.branchAddr ?? "", kFontSize1);
 
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData(formatString(kGSTINNo,receiptEntity.gstinNo ?? ""), kFontSize1);
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData( kDeclaration, kFontSize1);
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData("    ", kFontSize2);
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteQRCode(kQrCodeUrl+qrCodeQueryStr);
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData(formatString(kGSTINNo,receiptEntity.gstinNo ?? ""), kFontSize1);
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData( kDeclaration, kFontSize1);
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData("    ", kFontSize2);
+      flutterBluetoothVt97PrinterPlugin.printEvoluteQRCode(kQrCodeUrl+qrCodeQueryStr);
 
 
       ///second print
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData(title, kFontSize2);
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData(
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData(title, kFontSize2);
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData(
           kDuplicateAccount, kFontSize1);
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData(
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData(
           "$kMahindraFINANCE : $kMahindraNumber ", kFontSize1);
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData(kSubHead, kFontSize1);
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData(kSubHead, kFontSize1);
 
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData(
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData(
           formatString(kBRANCH,paymentHistoryEntity?.branch ?? ""), kFontSize1);
 
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData(kReceiptRegular, kFontSize1);
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData(
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData(kReceiptRegular, kFontSize1);
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData(
           DASH_LINE, kFontSize1);
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData(details, kFontSize1);
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData(
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData(details, kFontSize1);
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData(
           DASH_LINE, kFontSize1);
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData(kTransactionDetails, kFontSize1);
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData(
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData(kTransactionDetails, kFontSize1);
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData(
           DASH_LINE, kFontSize1);
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData(trans_details, kFontSize1);
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData(bottom_details, kFontSize1);
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData(trans_details, kFontSize1);
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData(bottom_details, kFontSize1);
 
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData(kCustExecutiveSign, kFontSize1);
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData(formatString(kPlaceOfBusiness, paymentHistoryEntity.principalPlaceForBusiness ?? ""), kFontSize1);
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData(receiptEntity.branchAddr ?? "", kFontSize1);
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData(kCustExecutiveSign, kFontSize1);
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData(formatString(kPlaceOfBusiness, paymentHistoryEntity.principalPlaceForBusiness ?? ""), kFontSize1);
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData(receiptEntity.branchAddr ?? "", kFontSize1);
 
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData(formatString(kGSTINNo,receiptEntity.gstinNo ?? ""), kFontSize1);
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData( kDeclaration, kFontSize1);
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteData("    ", kFontSize2);
-      _flutterBluetoothVt97PrinterPlugin.printEvoluteQRCode(kQrCodeUrl+qrCodeQueryStr);
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData(formatString(kGSTINNo,receiptEntity.gstinNo ?? ""), kFontSize1);
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData( kDeclaration, kFontSize1);
+      flutterBluetoothVt97PrinterPlugin.printEvoluteData("    ", kFontSize2);
+      flutterBluetoothVt97PrinterPlugin.printEvoluteQRCode(kQrCodeUrl+qrCodeQueryStr);
 
     }catch(e){
       debugPrint(e.toString());

@@ -10,5 +10,5 @@ abstract class AchMandateApi {
 
   @POST("bankaccount/sendEmandateSMS")
   Future<EMandateResponseModel> getEMandateResult(
-      {@Query("mobileNumber") String? mobileNumber});
+      {@Body() required Map<String, dynamic> requestValues});
 }

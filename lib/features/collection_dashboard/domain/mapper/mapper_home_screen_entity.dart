@@ -22,12 +22,13 @@ class MapperHomeScreenEntity {
         mapperCollectionSummaryEntity =
             mapperCollectionSummaryEntity ?? MapperCollectionSummaryEntity();
 
-  HomeScreenEntity transform(
-    CollectionDashboard collectionDashboard,
-    userType,
-    UserAccessType userAccessType,
-    bool isSupervisor,
-  ) {
+  HomeScreenEntity transform({
+    required CollectionDashboard collectionDashboard,
+    required userType,
+    required UserAccessType userAccessType,
+    required bool isSupervisor,
+    required ScreenType screenType,
+  }) {
     final performanceMetricList = mapperPerformanceMetricEntity.transform(
       items: collectionDashboard.performance!,
     );
@@ -45,6 +46,7 @@ class MapperHomeScreenEntity {
             mapperPerformanceMetricEntity.filterBasedOnUserType(
           items: performanceMetricList,
           userType: userType,
+          screenType: screenType,
           configData: MasterConfig.dataConfig.dashboardDataEntities,
           userAccessType: userAccessType,
         ),

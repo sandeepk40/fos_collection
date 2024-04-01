@@ -21,48 +21,22 @@ dependencies:
   retrofit: 4.0.1
   json_annotation: 4.8.1
   url_launcher: 6.1.11
-  # Internal plugins
-  storage:
+  # Internal plugins ->
+  storage: 0.0.1
+  network: 0.0.1
+  config: 0.0.1
+  localization: 0.0.1
+  dls: 0.0.1
+  database: 0.0.1
+  notifications: 0.0.1
+  fnc: 0.0.1
+  logger: 0.0.1
+  fos_mobile_common: 0.0.1
+  fos_mobile_plugin:
     git:
-      url: git@bitbucket.org:mmfss/fos-mobile-storage.git
-      version: 1.0.0
-  network:
-    git:
-      url: git@bitbucket.org:mmfss/fos-mobile-network.git
-      version: 1.0.0
-  config:
-    git:
-      url: git@bitbucket.org:mmfss/fos-mobile-config.git
-      version: 1.0.0
-  localization:
-    git:
-      url: git@bitbucket.org:mmfss/fos-mobile-localization.git
-      version: 1.0.0
-  dls:
-    git:
-      url: git@bitbucket.org:mmfss/fos-mobile-dls.git
-      version: 1.0.0
-  database:
-    git:
-      url: git@bitbucket.org:mmfss/fos-mobile-database.git
-      version: 1.0.0
-  notifications:
-    git:
-      url: git@bitbucket.org:mmfss/fos-mobile-notifications.git
-      version: 1.0.0
-  fnc:
-    git:
-      url: git@bitbucket.org:mmfss/fos-mobile-fns.git
-      version: 1.0.0
-  logger:
-    git:
-      url: git@bitbucket.org:mmfss/fos-mobile-logger.git
-      version: 1.0.0
-  fos_mobile_common:
-    git:
-      url: git@bitbucket.org:mmfss/fos-mobile-common.git
-      version: 1.0.0
-  # <-
+      url: git@bitbucket.org:mmfss/fos-mobile-plugin.git
+      ver: 0.0.1
+  # Internal plugins <-
   dotted_border: ^2.1.0
   image_picker: 1.0.4
   file_picker: 5.3.1
@@ -73,10 +47,6 @@ dependencies:
     sdk: flutter
   flutter_pdfview: ^1.2.7
   screen_protector: ^1.3.0
-  fos_mobile_plugin:
-    git:
-      url: git@bitbucket.org:mmfss/fos-mobile-plugin.git
-      ver: 0.0.1
   app_settings: ^5.1.1
   flutter_blue_plus: ^1.31.12
   table_calendar: ^3.0.8

@@ -831,4 +831,16 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get threePlusBrokenPTPs => '3+ Broken PTPs';
+
+  @override
+  String get eMandatePending => 'E-Mandate Pending';
+
+  @override
+  String get eMandateDeclined => 'E-Mandate Declined';
+
+  @override
+  String get beneficiaryAccountNo => 'Beneficiary Account No: ';
+
+  @override
+  String get mandateSetUpOnTheSameAccount => 'Do you want to proceed with mandate set up on the same account?';
 }

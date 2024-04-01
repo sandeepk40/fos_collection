@@ -1746,6 +1746,30 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'3+ Broken PTPs'**
   String get threePlusBrokenPTPs;
+
+  /// No description provided for @eMandatePending.
+  ///
+  /// In en, this message translates to:
+  /// **'E-Mandate Pending'**
+  String get eMandatePending;
+
+  /// No description provided for @eMandateDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'E-Mandate Declined'**
+  String get eMandateDeclined;
+
+  /// No description provided for @beneficiaryAccountNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Beneficiary Account No: '**
+  String get beneficiaryAccountNo;
+
+  /// No description provided for @mandateSetUpOnTheSameAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you want to proceed with mandate set up on the same account?'**
+  String get mandateSetUpOnTheSameAccount;
 }
 
 class _AllocatedAccountLocalizationsDelegate extends LocalizationsDelegate<AllocatedAccountLocalizations> {

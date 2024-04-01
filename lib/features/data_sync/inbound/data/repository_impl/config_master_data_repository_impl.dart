@@ -151,6 +151,13 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
             MasterConfig.dataConfig.chequeDdDueDayMaxLimit = value;
           }
           break;
+
+          case "offlineUsageLockDays":
+          var value = getFirstValue<int>(item.configValues);
+          if (value != null) {
+            MasterConfig.dataConfig.offlineUsageLockDays = value;
+          }
+          break;
         case "PersonContacted":
           MasterConfig.dispositionDropdown.personContactedList =
               getValueList(item.configValues);
@@ -607,6 +614,8 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
         return DashboardItemFormat.percentage;
       case "amount":
         return DashboardItemFormat.amount;
+      case "yesOrNo":
+        return DashboardItemFormat.yesOrNo;
       default:
         return DashboardItemFormat.none;
     }

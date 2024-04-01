@@ -3,6 +3,7 @@ import "dart:convert";
 import "package:fos_collection/features/nach/data/data_source/add_bank_account_api.dart";
 import "package:fos_collection/features/nach/data/data_source/get_bank_accounts_api.dart";
 import "package:fos_collection/features/nach/data/data_source/participating_bank_list_api.dart";
+import "package:fos_collection/features/nach/data/data_source/penny_drop_api.dart";
 import "package:fos_collection/features/nach/data/model/add_bank_account_response_model.dart";
 import "package:fos_collection/features/nach/data/model/get_bank_accounts_response_model.dart";
 import "package:fos_collection/features/nach/data/model/participating_bank_list_response_model.dart";
@@ -125,8 +126,7 @@ class MockParticipatingBankListFailureApi extends Mock
   }
 }
 
-class MockVerifyBankAccountsSuccessApi extends Mock
-    implements GetBankAccountsApi {
+class MockVerifyBankAccountsSuccessApi extends Mock implements PennyDropApi {
   @override
   Future<VerifyAccountStatusResponseModel> verifyBankAccountStatus(
       {required Map<String, dynamic> requestValues}) async {
@@ -136,8 +136,7 @@ class MockVerifyBankAccountsSuccessApi extends Mock
   }
 }
 
-class MockVerifyBankAccountsNoResponseApi extends Mock
-    implements GetBankAccountsApi {
+class MockVerifyBankAccountsNoResponseApi extends Mock implements PennyDropApi {
   @override
   Future<VerifyAccountStatusResponseModel> verifyBankAccountStatus(
       {required Map<String, dynamic> requestValues}) async {
@@ -147,8 +146,7 @@ class MockVerifyBankAccountsNoResponseApi extends Mock
   }
 }
 
-class MockVerifyBankAccountsFailureApi extends Mock
-    implements GetBankAccountsApi {
+class MockVerifyBankAccountsFailureApi extends Mock implements PennyDropApi {
   @override
   Future<VerifyAccountStatusResponseModel> verifyBankAccountStatus(
       {required Map<String, dynamic> requestValues}) async {

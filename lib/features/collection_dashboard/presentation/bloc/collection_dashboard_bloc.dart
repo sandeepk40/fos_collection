@@ -1,10 +1,12 @@
 import "dart:async";
 
+import "package:clock/clock.dart";
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:network/utils/connectivity_info.dart";
+import "package:storage/assets/local_storage_constants.dart";
 import "package:storage/storage_manager.dart";
 import "package:database/collection/upload_debug/upload_debug_db_datasource.dart";
 
@@ -12,6 +14,7 @@ import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
+import "../../../common/master_config.dart";
 import "../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../data_sync/inbound/data/repository_impl/allocated_accountsync_manager_impl.dart";
 import "../../../data_sync/inbound/data/repository_impl/allocated_accountsync_repository_impl.dart";
@@ -43,6 +46,7 @@ class CollectionDashboardBloc
   late CommonServiceRepository commonServiceRepository;
   late IsolateOutboundSyncManager isolateOutboundSyncManager;
   late ConfigMasterDataRepository configMasterDataRepository;
+  late Storage localStorage;
 
   CollectionDashboardBloc(
       {NetworkConnectivityInfo? connectivityInfo,
@@ -51,7 +55,8 @@ class CollectionDashboardBloc
       NotificationsRepository? notificationsRepository,
       CommonServiceRepository? commonServiceRepository,
       IsolateOutboundSyncManager? isolateOutboundSyncManager,
-      ConfigMasterDataRepository? configMasterDataRepository})
+      ConfigMasterDataRepository? configMasterDataRepository,
+      Storage? localStorage})
       : super(const CollectionDashboardDataState(
             tabIndex: 0, status: CollectionDashboardStatus.initial)) {
     this.connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo();
@@ -82,6 +87,7 @@ class CollectionDashboardBloc
 
     this.configMasterDataRepository =
         configMasterDataRepository ?? ConfigMasterDataRepositoryImpl();
+    this.localStorage = localStorage ?? Storage.localManager;
     on<TabChangeEvent>(_onTabChange);
     on<StartAccountSyncEvent>(_onDataSync);
     on<FetchNotificationEvent>(_onFetchNotification);
@@ -169,7 +175,23 @@ class CollectionDashboardBloc
   }
 
   @override
-  void onSyncCompleted() {
+  Future<void> onSyncCompleted() async {
+    int userOfflineAppAcessCount = await localStorage.getItem(
+            key: LocalStorageConstants.offlineAppAccessCountKey) ??
+        0;
+    DateTime lastAppAccessDate = await localStorage.getItem(
+            key: LocalStorageConstants.lastAppAccessDateKey) ??
+        clock.now();
+    if (userOfflineAppAcessCount >=
+            MasterConfig.dataConfig.offlineUsageLockDays &&
+        ((clock.now()).difference(lastAppAccessDate) >= Duration(days: 1))) {
+      emit(state.copyWith(alert: CollectionDashboardAlert.lockUser));
+    } else {
+      localStorage.setItem(
+          key: LocalStorageConstants.offlineAppAccessCountKey, value: 0);
+      localStorage.setItem(
+          key: LocalStorageConstants.lastAppAccessDateKey, value: clock.now());
+    }
     emit(state.copyWith(
         toastMessage: CollectionDashboardToastMessage.outboundSyncFinished));
   }

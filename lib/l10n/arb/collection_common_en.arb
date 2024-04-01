@@ -53,7 +53,6 @@
  "debugSuccessTitle" : "Log information uploaded successfully",
  "debugSuccessSubTitle" : "Issue will be resolved shortly",
  "noLogFound" : "No debug log is found !",
- "uploading" : "Uploading...",
  "myCalendar":"My Calendar",
  "day":"Day",
  "week":"Week",
@@ -132,5 +131,11 @@
  "feTracking": "FE Tracking",
  "threePlusBrokenPtp": "3+ broken PTPs",
  "employeesLoggedIn": "Employees logged In",
- "collectionsDashboardText": "Collections Dashboard"
+ "collectionsDashboardText": "Collections Dashboard",
+ "performanceTableFieldName": "Executive \n (Total no. of contract)",
+ "performanceTableNoData": "No Data",
+ "performanceTableYes": "YES",
+ "performanceTableNo": "-",
+ "accessDisabled": "Access Disabled",
+ "youUsedApplicationInOfflineModeBeyondLimit": "You used the application in offline mode beyond allowed duration.\nPlease contact helpdesk"
  }

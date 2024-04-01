@@ -1,7 +1,7 @@
 import "package:dls/assets/app_asset.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/nach/presentation/ui/components/penny_drop_dialog_widget.dart";
+import "package:fos_collection/features/nach/presentation/ui/components/nach_status_dialog_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
 import "../../../../common/testable_widget_wrapper.dart";
@@ -23,7 +23,7 @@ void main() {
         ..addScenario(
             "PennyDrop successful",
             Expanded(
-              child: PennyDropDialogWidget(
+              child: NACHStatusDialogWidget(
                 image: AppAsset.document_success,
                 title: "Penny drop successful!",
                 beneficiaryName: "Balram Naidu Shadija",
@@ -37,7 +37,7 @@ void main() {
         ..addScenario(
             "Inactive account",
             Expanded(
-              child: PennyDropDialogWidget(
+              child: NACHStatusDialogWidget(
                 image: AppAsset.document_failed,
                 title: "Inactive account",
                 additionalText: "Provide other bank account details.",
@@ -60,7 +60,7 @@ void main() {
         ..addScenario(
             "Name mismatch with checkbox",
             Expanded(
-              child: PennyDropDialogWidget(
+              child: NACHStatusDialogWidget(
                 image: AppAsset.document_failed,
                 title: "Name Mismatch found",
                 beneficiaryName: "Balram Naidu Shadija",
@@ -78,7 +78,7 @@ void main() {
         ..addScenario(
             "Name mismatch",
             Expanded(
-              child: PennyDropDialogWidget(
+              child: NACHStatusDialogWidget(
                 image: AppAsset.document_failed,
                 title: "Name Mismatch found",
                 additionalText: "Provide other bank account details.",

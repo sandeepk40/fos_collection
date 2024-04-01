@@ -53,15 +53,15 @@ class PaymentLinkDataState {
     this.restriction,
   });
 
-  @override
-  List<Object?> get props => [
-        key,
-        recordPtpEntity,
-        isSubmitEnable,
-        showLoader,
-        recordPtpMomAlert,
-        showInfoView,
-        restriction,
-        ptpMomState
-      ];
+  // @override
+  // List<Object?> get props => [
+  //       key,
+  //       recordPtpEntity,
+  //       isSubmitEnable,
+  //       showLoader,
+  //       recordPtpMomAlert,
+  //       showInfoView,
+  //       restriction,
+  //       ptpMomState
+  //     ];
 }

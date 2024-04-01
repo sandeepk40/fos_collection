@@ -41,7 +41,7 @@ SOAResponseDataModel _$SOAResponseDataModelFromJson(
       ipAddress: json['ipAddress'] as String? ?? '',
       imageurl: json['imageurl'] as String? ?? '',
       signature: json['signature'] as String? ?? '',
-      appn_no: json['appn_no'] as String? ?? '',
+      appnNo: json['appn_no'] as String? ?? '',
     );
 
 Map<String, dynamic> _$SOAResponseDataModelToJson(
@@ -58,5 +58,5 @@ Map<String, dynamic> _$SOAResponseDataModelToJson(
       'ipAddress': instance.ipAddress,
       'imageurl': instance.imageurl,
       'signature': instance.signature,
-      'appn_no': instance.appn_no,
+      'appn_no': instance.appnNo,
     };

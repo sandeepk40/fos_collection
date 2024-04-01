@@ -76,15 +76,16 @@ class CloudUploadRepositoryImpl implements CloudUploadRepository {
 
     List<MediaUploadEntity> uploadedMediaEntity = [];
     Fail? fail;
-    await Future.wait([...uploadMedia])
-        .then((results) => results.forEach((result) {
-              if (result is Success<MediaUploadEntity>) {
-                uploadedMediaEntity.add(result.data);
-              } else if (result is Fail) {
-                fail = result;
-                return;
-              }
-            }));
+    await Future.wait([...uploadMedia]).then((results) {
+      for (final result in results) {
+        if (result is Success<MediaUploadEntity>) {
+          uploadedMediaEntity.add(result.data);
+        } else if (result is Fail) {
+          fail = result;
+          return;
+        }
+      }
+    });
     if (fail != null) {
       return Result.failure(
           ErrorResponse(fail?.errorCode ?? "", [fail?.errorMessage ?? ""]));

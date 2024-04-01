@@ -65,7 +65,7 @@ class SOAResponseDataModel {
   late String? signature;
 
   @JsonKey(name: "appn_no", defaultValue: "")
-  String? appn_no;
+  String? appnNo;
 
   SOAResponseDataModel({
     required this.status,
@@ -79,7 +79,7 @@ class SOAResponseDataModel {
     this.ipAddress,
     this.imageurl,
     this.signature,
-    this.appn_no,
+    this.appnNo,
   });
 
   factory SOAResponseDataModel.fromJson(Map<String, dynamic> json) =>

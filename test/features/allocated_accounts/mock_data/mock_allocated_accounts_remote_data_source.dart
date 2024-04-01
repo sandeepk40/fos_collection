@@ -55,7 +55,7 @@ class MockCallStatusStartedApi extends Mock implements CallStatusApi {
     final CallStatusResponseModel response = CallStatusResponseModel(
         status: "success",
         data: CallStatusDetailsResponseModel(
-            call_id: "123456", message: "test", status: "STARTED"));
+            callId: "123456", message: "test", status: "STARTED"));
     return Future.value(response);
   }
 }
@@ -66,7 +66,7 @@ class MockCallStatusCompletedApi extends Mock implements CallStatusApi {
     final CallStatusResponseModel response = CallStatusResponseModel(
         status: "success",
         data: CallStatusDetailsResponseModel(
-            call_id: "123456", message: "test", status: "COMPLETED"));
+            callId: "123456", message: "test", status: "COMPLETED"));
 
     return Future.value(response);
   }

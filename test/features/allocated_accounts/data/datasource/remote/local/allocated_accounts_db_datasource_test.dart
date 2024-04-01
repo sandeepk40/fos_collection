@@ -159,7 +159,8 @@ void main() {
       mapFilters.putIfAbsent("Rollrate", () => "Forward flow");
       mapFilters.putIfAbsent("Actions", () => "Pre-Approved settlement offer");
       mapFilters.putIfAbsent("frequencyOfPayments", () => "Monthly");
-      mapFilters.putIfAbsent("sortBy", () => "Due date (Ascending)");
+      mapFilters.putIfAbsent("riskRating", () => "riskRating");
+      mapFilters.putIfAbsent("sortby", () => "Due date (Ascending)");
       allocatedAccountsReqEntity.pageSize = 10;
       allocatedAccountsReqEntity.pageNumber = 1;
       allocatedAccountsReqEntity.searchText = "";

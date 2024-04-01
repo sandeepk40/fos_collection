@@ -5,9 +5,9 @@
 *isolated_network_config_model.dart
 *isolated_outbound_sync_manager_impl.dart
 *outbound_sync_manager.dart
+lib/network/*
 *app_strings.dart
 *app_constants.dart
 *file_system.dart
 *_localizations.dart
 *_localizations_en.dart
-

@@ -1,5 +1,4 @@
 *.g.dart
-lib/network/*
 *PrinterUtils.dart
 *_service.dart
 *_actions.dart
@@ -11,3 +10,4 @@ lib/network/*
 *file_system.dart
 *_localizations.dart
 *_localizations_en.dart
+**network/*.dart

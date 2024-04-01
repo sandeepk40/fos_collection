@@ -308,15 +308,15 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                         account.lastName?.trim() ?? ""))
                 : account.entityName ?? "",
             amount: CommonUtils.formatAmountWithCommas(
-                (account.accountStatus.toString() == CaseType.DL.name)
+                (account.accountStatus.toString() == CaseType.dl.name)
                     ? account.disposalLossAmount ?? 0
                     : account.overdueDemand ?? 0),
             currentDemand: account.currentDemand,
             riskType:
                 AllocatedAccountsUtils.getRiskType(account.riskRating ?? ""),
-            dDate: (account.accountStatus == CaseType.DL.name)
+            dDate: (account.accountStatus == CaseType.dl.name)
                 ? account.disposalLossDate ?? ""
-                : account.accountStatus == CaseType.BD.name
+                : account.accountStatus == CaseType.bd.name
                     ? account.badDebtDate ?? ""
                     : account.dueDate ?? "",
             ccReferred: account.isCCReferred ?? false,

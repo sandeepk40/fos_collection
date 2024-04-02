@@ -31,6 +31,7 @@ class DropdownMenuWidget1<T> extends StatelessWidget {
   final bool enableSearch;
   final bool enable;
   final Function(T selectedValue) onSelected;
+
   @override
   Widget build(BuildContext context) {
     return _DropdownWidget(
@@ -103,9 +104,8 @@ class _DropdownWidgetState<T> extends State<_DropdownWidget<T>> {
             child: DropdownMenu<T>(
               key: ValueKey(Object.hashAll(widget.dropdownItems)),
               enabled: widget.enable,
-              width: widget.width ??
-                  MediaQuery.of(context).size.width -
-                      72, //72- is to align with screen, pass the width from ui
+              width: widget.width ?? MediaQuery.of(context).size.width - 72,
+              //72- is to align with screen, pass the width from ui
               inputDecorationTheme: InputDecorationTheme(
                 filled: !widget.enable,
                 fillColor: context.getColor(AppColor.primary_light_grey2),
@@ -143,7 +143,9 @@ class _DropdownWidgetState<T> extends State<_DropdownWidget<T>> {
               //TODO widget.selectedItem!= null ? widget.selectedItem : widget.hintText
               initialSelection: widget.selectedItem ?? widget.hintText as T,
               onSelected: (T? value) {
-                widget.onSelected(value!);
+                if (value != null) {
+                  widget.onSelected(value);
+                }
                 // setState(() {
                 //   isExpanded= !isExpanded;
                 // });
@@ -197,6 +199,7 @@ class _LabelTextWidget extends StatelessWidget {
   final String text;
   final bool isRequired;
   final bool isEnabled;
+
   @override
   Widget build(BuildContext context) {
     return Text.rich(
@@ -231,6 +234,7 @@ class _ErrorTextWidget extends StatelessWidget {
       : super(key: key);
   final String errorText;
   final IconData? errorIcon;
+
   @override
   Widget build(BuildContext context) {
     return Container(

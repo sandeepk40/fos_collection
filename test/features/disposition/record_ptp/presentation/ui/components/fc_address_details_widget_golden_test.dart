@@ -7,7 +7,7 @@
 //TODO: We need to fix
 
 void main() {
-  // var builder;
+  // late GoldenBuilder builder;
   //
   // setUp(
   //   () => {builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 1)},

@@ -66,10 +66,12 @@ class HomeCollectionSummaryWidget extends StatelessWidget {
                               right: Constants.kSize12, top: Constants.kSize8),
                           child: CollectionToggleButtonWidget(
                               onToggleSelectionCallback: (val) {
-                                selectedCollectionSummaryNotifier.value =
-                                    myCollectionSummary.firstWhere(
-                                        (element) => element.type == val,
-                                        orElse: null);
+                                if (myCollectionSummary
+                                    .any((element) => element.type == val)) {
+                                  selectedCollectionSummaryNotifier.value =
+                                      myCollectionSummary.firstWhere(
+                                          (element) => element.type == val);
+                                }
                               },
                               initial:
                                   selectedCollectionSummaryNotifier.value.type,
@@ -136,7 +138,6 @@ class HomeCollectionSummaryWidget extends StatelessWidget {
         return context.collectionCommonLocalization.cashInHand;
       case CollectionSummaryMetricsType.undefined:
         return context.collectionCommonLocalization.undefined;
-
     }
   }
 }

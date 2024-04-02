@@ -126,15 +126,15 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
 
         valueCollectionStatus = splitNames.join(",");
       } else {
-        isVisitRequest ?? false
-            ? valueCollectionStatus = kVisitRequestsValue
-            : isSettlementRequest ?? false
-                ? valueCollectionStatus = kSettlementRequestValue
-                : isRepoSuggested ?? false
-                    ? valueCollectionStatus = kRepoSuggestedValue
-                    : isLegalSuggested ?? false
-                        ? valueCollectionStatus = kLegalSuggested
-                        : null;
+        if (isVisitRequest ?? false) {
+          valueCollectionStatus = kVisitRequestsValue;
+        } else if (isSettlementRequest ?? false) {
+          valueCollectionStatus = kSettlementRequestValue;
+        } else if (isRepoSuggested ?? false) {
+          valueCollectionStatus = kRepoSuggestedValue;
+        } else if (isLegalSuggested ?? false) {
+          valueCollectionStatus = kLegalSuggested;
+        }
       }
       var isLastCurrentMonthUnpaidValue = accountListingReqModel
           ?.additionalFilterAttributes?[kIsLastCurrentMonthUnpaid];

@@ -4,7 +4,7 @@ import "package:fos_collection/features/disposition/record_ptp/presentation/ui/c
 import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {
-  var builder;
+  late GoldenBuilder builder;
 
   setUp(
     () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},

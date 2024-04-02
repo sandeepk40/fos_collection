@@ -1,41 +1,64 @@
-import "package:flutter_test/flutter_test.dart";
+/*import 'package:dls/bloc/scan_natch_bloc.dart';
+import 'package:dls/widgets/scan_nach_screen.dart';*/
+import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
 import "package:fos_collection/features/nach/presentation/bloc/scan_natch_bloc.dart";
 import "package:fos_collection/features/nach/presentation/ui/scan_nach_screen.dart";
+import "package:image_picker/image_picker.dart";
+import "package:mocktail/mocktail.dart";
+/*import 'package:mockito/annotations.dart';
+import 'package:mockito/mockito.dart';*/
 
+//@GenerateMocks([ScanNatchBloc])
 void main() {
-  late ScanNatchBloc scanNatchBloc;
-  setUp(() => {
-    scanNatchBloc = ScanNatchBloc(),
+  var scanNatchBloc;
+  var xFile = XFile("test/resources/test_image.png");
+  setUp(() {
+    scanNatchBloc= ScanNatchBloc();
+
 
   });
+  testWidgets('ScanNatchScreen renders correctly initially',
+          (WidgetTester tester) async {
+        final mockBloc = scanNatchBloc;
+        when(mockBloc.state).thenReturn(ScanNatchState());
 
-  group('Scan Natch Bloc test', () {
+        await tester.pumpWidget(
+          BlocProvider<ScanNatchBloc>(
+            create: (context) => mockBloc,
+            child: const ScanNatchScreen(),
+          ),
+        );
 
-    test('Natch form upload test', () async {
-      // expect(Counter().value, 0);
-      scanNatchBloc.add(ScanNatchUploadNachEvent([]));
-      expect(0, 0);
+        // Assert title
+        expect(find.text('scanNach'), findsOneWidget);
 
-    });
+        // Assert button disabled initially (no images uploaded)
+        final filledButton = find.widgetWithText(FilledButtonWidget, 'proceed');
+        expect(filledButton, findsOneWidget);
+        expect((filledButton.evaluate() as ElevatedButton).enabled, false);
+      });
 
+  testWidgets('ScanNatchScreen: proceed button enabled on image selection',
+          (WidgetTester tester) async {
+        final mockBloc = scanNatchBloc;
+        when(mockBloc.state).thenReturn(ScanNatchState(
+          selectedNachFormFile: [xFile],
+          selectedBankStatementFile: [xFile],
+        ));
 
-    testWidgets('Natch form upload test', (tester) async {
-      // Test code goes here.
-      await tester.pumpWidget( ScanNatchView());
-      final uploadNachForm = find.text( 'Upload NACH form');
-      final nachForm = find.text('NACH Form');
-      final uploadBankStatementCancelledCheque = find.text('Upload Bank Statement/Cancelled Cheque');
-      final bankStatementCancelledCheque = find.text('Bank Statement/Cancelled Cheque');
-      final proceed = find.text('Proceed');
+        await tester.pumpWidget(
+          BlocProvider<ScanNatchBloc>(
+            create: (context) => mockBloc,
+            child: const ScanNatchScreen(),
+          ),
+        );
 
-      // Use the `findsOneWidget` matcher provided by flutter_test to verify
-      // that the Text widgets appear exactly once in the widget tree.
-      expect(uploadNachForm, findsOneWidget);
-      expect(nachForm, findsOneWidget);
-      expect(uploadBankStatementCancelledCheque, findsOneWidget);
-      expect(bankStatementCancelledCheque, findsOneWidget);
-      expect(proceed, findsOneWidget);
-    });
-
-  });
+        // Assert button enabled
+        final filledButton = find.widgetWithText(FilledButtonWidget, 'proceed');
+        expect(filledButton, findsOneWidget);
+        expect((filledButton.evaluate() as ElevatedButton).enabled, true);
+      });
 }

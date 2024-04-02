@@ -31,7 +31,7 @@ class CallStatusRepositoryImpl extends CallStatusRepository {
           CallStatusEntity callStatusEntity = CallStatusEntity();
           callStatusEntity.status = response.data?.status;
           callStatusEntity.message = response.data?.message;
-          callStatusEntity.callId = response.data?.call_id;
+          callStatusEntity.callId = response.data?.callId;
           return Result.success(callStatusEntity);
         case APIStatus.failure:
           return Result.failure(ErrorResponse(

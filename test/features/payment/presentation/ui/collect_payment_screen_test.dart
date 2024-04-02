@@ -6,7 +6,6 @@ import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/utils/file_handler/file_system.dart";
-import "package:fos_collection/features/common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_request_entity.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";

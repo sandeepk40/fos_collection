@@ -8,7 +8,7 @@ class ModeOfContactWidget extends StatelessWidget {
   final String title;
   final bool isMandatory;
   final List<String>? radioOptions;
-  final selectedOption;
+  final String? selectedOption;
   final TextStyle? titleTextStyle;
   final Function(String)? onSelected;
   final bool? isEnabled;

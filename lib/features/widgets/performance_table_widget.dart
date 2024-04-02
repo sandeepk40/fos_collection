@@ -48,7 +48,7 @@ class _PerformanceTableWidgetState extends State<PerformanceTableWidget> {
     bodyData = widget.bodyData.map((key, value) {
       return MapEntry(
           StickyColumn(
-              title: "${key.name}\n(${key.contractCount?.toInt()})" ?? "-"),
+              title: "${key.name}\n(${key.contractCount?.toInt()})"),
           value.map((element) {
             return StickyRow(order: element.order, value: element);
           }).toList());

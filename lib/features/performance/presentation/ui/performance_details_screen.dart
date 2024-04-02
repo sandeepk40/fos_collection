@@ -7,6 +7,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../../../../core/components/custom_loading_indicator.dart";
+import "../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../widgets/performance_table_widget.dart";
@@ -51,6 +52,7 @@ class PerformanceDetailsScreenView extends StatelessWidget {
             automaticallyImplyLeading: false,
             leadingIcon: IconButton(
               icon: Icon(
+                key: PerformanceDetailsWidgetKeys.performanceBackKey,
                 FOSIcons.back_icon,
                 size: Constants.kSize16,
                 color: context.getColor(AppColor.primary_dark_grey),
@@ -66,7 +68,8 @@ class PerformanceDetailsScreenView extends StatelessWidget {
               ? Center(child: CustomLoadingIndicator())
               : Center(
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(Constants.kPadding16, Constants.kPadding24, 0, 0),
+                    padding: const EdgeInsets.fromLTRB(
+                        Constants.kPadding16, Constants.kPadding24, 0, 0),
                     child: PerformanceTableWidget(
                       totalContract: state.totalCount,
                       headerRows: state.headerRows ?? [],

@@ -5,7 +5,7 @@ import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mo
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/media_upload_response_model.dart";
-import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/cloud%20_upload_repository_impl.dart";
+import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/cloud_upload_repository_impl.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_entity.dart";
 import "package:image_picker/image_picker.dart";
 import "package:mocktail/mocktail.dart";

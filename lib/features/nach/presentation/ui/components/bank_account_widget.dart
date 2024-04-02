@@ -13,7 +13,7 @@ class BankAccountWidget extends StatelessWidget {
   final SelectBankAccountEntity? selectBankAccountEntity;
   final String? selectedAccount;
   final Function(String value)? selectBankAccount;
-  final hideCheckBoxSelection;
+  final bool hideCheckBoxSelection;
 
   const BankAccountWidget({
     super.key,

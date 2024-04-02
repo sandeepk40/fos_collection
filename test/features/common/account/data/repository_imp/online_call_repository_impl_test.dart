@@ -35,7 +35,7 @@ void main() {
 
   group("Online Call Response", () {
     OnlineCallRequestModel requestModel = OnlineCallRequestModel(
-        agent_number: "+919123456789", customer_number: "+919187654321");
+        agentNumber: "+919123456789", customerNumber: "+919187654321");
 
     //TODO - Gopi fix it
     // OnlineCallResponseModel responseModel = OnlineCallResponseModel(

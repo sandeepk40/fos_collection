@@ -6,7 +6,7 @@ import "package:fos_collection/core/components/bottom_navigation_bar.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {
-  var builder;
+  late GoldenBuilder builder;
 
   setUp(
     () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},

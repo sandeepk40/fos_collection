@@ -24,7 +24,9 @@ import "../../data/repository_impl/week_view_calendar_repository_impl.dart";
 import "../../domain/entities/reportee_entity.dart";
 import "../../domain/entities/week_view_calendar_entity.dart";
 import "../../domain/repositories/week_view_calendar_repository.dart";
+
 part "my_calendar_event.dart";
+
 part "my_calendar_state.dart";
 
 class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
@@ -86,6 +88,7 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
       cycleDueAllocatedAccounts: [],
       ptpAllocatedAccounts: [],
       activitiesCalendar: [],
+      isUpdateCalendar: true,
       userInfoEntity: userInfoEntity,
       selectedReportee: event.selectedReporteeDetailsEntity,
       reporteeEntity: reportees,

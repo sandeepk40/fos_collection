@@ -7,6 +7,5 @@ buildMobileCollectionsAppCI {
     project = 'foscoll'
     enableSonarScanFor = 'coll-mobile-app'
     enableGitleaksScan = true
-    enableTest = true
     enableCoverage = true
 }

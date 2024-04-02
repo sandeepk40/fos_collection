@@ -1095,36 +1095,6 @@ class MockUnDepositedPayments implements UnDepositedPaymentsApi {
   }
 }
 
-UnDepositedPaymentsResponseModel getUnDepositedPaymentsResponseModel() {
-  UnDepositedPaymentsResponseModel unDepositedPaymentsResponseModel =
-      UnDepositedPaymentsResponseModel(
-    status: "success",
-    data: UnDepositedPaymentsResponseData(
-      unDepositedPaymentsList: [
-        UnDepositedPayment(
-            hpaNo: "5410777",
-            handOverStatus: "CREATED",
-            batchStatus: "UNBATCHED",
-            receiptDate: "2024-01-02",
-            receiptAmount: 2000,
-            receiptNo: "70000089151",
-            paymentMode: "CASH",
-            totalAmount: 10000),
-        UnDepositedPayment(
-            hpaNo: "5354540",
-            handOverStatus: "CREATED",
-            batchStatus: "UNBATCHED",
-            receiptDate: "2024-01-05",
-            receiptAmount: 2000,
-            receiptNo: "70000089151",
-            paymentMode: "DD",
-            totalAmount: 20000),
-      ],
-    ),
-  );
-  return unDepositedPaymentsResponseModel;
-}
-
 class MockUnDepositedPaymentsDB extends Mock
     implements UnDepositedPaymentsDbDataSource {
   @override

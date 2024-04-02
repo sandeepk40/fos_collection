@@ -151,6 +151,13 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
             MasterConfig.dataConfig.chequeDdDueDayMaxLimit = value;
           }
           break;
+
+          case "offlineUsageLockDays":
+          var value = getFirstValue<int>(item.configValues);
+          if (value != null) {
+            MasterConfig.dataConfig.offlineUsageLockDays = value;
+          }
+          break;
         case "PersonContacted":
           MasterConfig.dispositionDropdown.personContactedList =
               getValueList(item.configValues);

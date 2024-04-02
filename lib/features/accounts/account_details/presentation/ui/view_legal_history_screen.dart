@@ -18,6 +18,7 @@ class ViewLegalHistoryScreen extends StatefulWidget {
       required this.fileDataList,
       required this.pdfFileDataList,
       required this.legalHistoryTitle});
+
   final List<Uint8List> fileDataList;
   final List<Uint8List> pdfFileDataList;
   final String legalHistoryTitle;
@@ -128,7 +129,7 @@ class _ViewLegalHistoryScreenState extends State<ViewLegalHistoryScreen> {
           onPageChanged: (int? page, int? total) {
             currentPageIndex = page ?? 0;
           },
-          gestureRecognizers: Set()
+          gestureRecognizers: <Factory<OneSequenceGestureRecognizer>>{}
             ..add(Factory<PanGestureRecognizer>(() => PanGestureRecognizer()))
             ..add(Factory<ScaleGestureRecognizer>(
                 () => ScaleGestureRecognizer())),

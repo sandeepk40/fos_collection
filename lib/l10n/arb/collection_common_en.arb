@@ -53,7 +53,6 @@
  "debugSuccessTitle" : "Log information uploaded successfully",
  "debugSuccessSubTitle" : "Issue will be resolved shortly",
  "noLogFound" : "No debug log is found !",
- "uploading" : "Uploading...",
  "myCalendar":"My Calendar",
  "day":"Day",
  "week":"Week",
@@ -136,5 +135,7 @@
  "performanceTableFieldName": "Executive \n (Total no. of contract)",
  "performanceTableNoData": "No Data",
  "performanceTableYes": "YES",
- "performanceTableNo": "-"
+ "performanceTableNo": "-",
+ "accessDisabled": "Access Disabled",
+ "youUsedApplicationInOfflineModeBeyondLimit": "You used the application in offline mode beyond allowed duration.\nPlease contact helpdesk"
  }

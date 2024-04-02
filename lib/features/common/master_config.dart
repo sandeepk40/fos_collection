@@ -4,11 +4,9 @@ import "../data_sync/inbound/domain/entities/ptp_mom_config_collections_data_ent
 class MasterConfig {
   static bool isConfigUpdated = false;
 
-  static final _MasterDataConfig dataConfig = _MasterDataConfig();
-  static final _MasterDispositionDropdown dispositionDropdown =
-      _MasterDispositionDropdown();
-  static final _MasterPaymentDropdown paymentDropdown =
-      _MasterPaymentDropdown();
+  static final dataConfig = _MasterDataConfig();
+  static final dispositionDropdown = _MasterDispositionDropdown();
+  static final paymentDropdown = _MasterPaymentDropdown();
   static List<NestedConfigDropdown> helpdeskIssueTypesDropDropdownList = [];
 }
 
@@ -36,6 +34,7 @@ class _MasterDataConfig {
   String viewSOAUnderMaintenance = "ContrLvlMainatInProg.html";
   int cashDueDayMaxLimit = 2;
   int chequeDdDueDayMaxLimit = 4;
+  int offlineUsageLockDays = 2;
   List<DashboardDataEntity> dashboardDataEntities = [];
   List<PennyDropAndNameMatchingEntity> pennyDropNameMatchingEntities = [];
   double nachUpiInstallmentAmountLimit = 15000;

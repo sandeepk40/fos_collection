@@ -3,8 +3,8 @@ import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 
 class CalendarEventMarkerWidget extends StatelessWidget {
-  Color markerColor;
-  DateTime eventDate;
+  final Color markerColor;
+  final DateTime eventDate;
 
   CalendarEventMarkerWidget(
       {Key? key, required this.markerColor, required this.eventDate})

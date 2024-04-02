@@ -77,7 +77,7 @@ class CustomerSearchDropDownWidget extends StatefulWidget {
   }) : super(key: key);
 
   @override
-  _TextFieldSearchState createState() => _TextFieldSearchState();
+  State<CustomerSearchDropDownWidget> createState() => _TextFieldSearchState();
 }
 
 class _TextFieldSearchState extends State<CustomerSearchDropDownWidget> {

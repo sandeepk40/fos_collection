@@ -23,6 +23,7 @@ enum CollectionDashboardToastMessage {
 enum CollectionDashboardAlert {
   uploadSuccess,
   noLogToUpload,
+  lockUser,
 }
 
 class CollectionDashboardDataState extends CollectionDashboardState {

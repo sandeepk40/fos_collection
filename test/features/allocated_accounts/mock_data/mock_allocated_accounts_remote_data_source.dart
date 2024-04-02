@@ -55,7 +55,7 @@ class MockCallStatusStartedApi extends Mock implements CallStatusApi {
     final CallStatusResponseModel response = CallStatusResponseModel(
         status: "success",
         data: CallStatusDetailsResponseModel(
-            call_id: "123456", message: "test", status: "STARTED"));
+            callId: "123456", message: "test", status: "STARTED"));
     return Future.value(response);
   }
 }
@@ -66,7 +66,7 @@ class MockCallStatusCompletedApi extends Mock implements CallStatusApi {
     final CallStatusResponseModel response = CallStatusResponseModel(
         status: "success",
         data: CallStatusDetailsResponseModel(
-            call_id: "123456", message: "test", status: "COMPLETED"));
+            callId: "123456", message: "test", status: "COMPLETED"));
 
     return Future.value(response);
   }
@@ -305,7 +305,7 @@ class MockAllocatedAccountsDbSource extends Mock
   @override
   List<AllocatedAccountDB> fetchAccountListing(
       int currentPage, int itemsPerPage, Map? filterSortSearch,
-      {String? searchText, String? calendarDate,bool? is3BrokenPTP}) {
+      {String? searchText, String? calendarDate, bool? is3BrokenPTP}) {
     return [
       AllocatedAccountDB("1234567", DateTime.now(), accountStatus: "SBC")
     ];
@@ -317,7 +317,7 @@ class MockAllocatedAccountsDbSourceWithContractStatus extends Mock
   @override
   List<AllocatedAccountDB> fetchAccountListing(
       int currentPage, int itemsPerPage, Map? filterSortSearch,
-      {String? searchText, String? calendarDate,bool? is3BrokenPTP}) {
+      {String? searchText, String? calendarDate, bool? is3BrokenPTP}) {
     return [
       AllocatedAccountDB("1234567", DateTime.now(),
           accountStatus: "SBC", contractStatus: kDL, repoStatus: "R")
@@ -440,12 +440,12 @@ class MockAllocatedAccountsActions extends Mock
     implements AllocatedAccountsActions {
   @override
   Future<void> onCardTap(
-      String loanAccountNumber,
+      {required String loanAccountNumber,
       List<ContactNumberEntity>? contactNumberList,
-      List<AddressEntity>? addressList,
+      List<AddressEntity>? contactAddressList,
       String? userName,
       String? customerEmail,
-      bool? legalInitiated) async {
+      bool? legalInitiated}) async {
     //return nothing
   }
 

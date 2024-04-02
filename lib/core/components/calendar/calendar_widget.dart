@@ -363,8 +363,8 @@ class _CalendarWidgetState extends State<CalendarWidget> {
 }
 
 class CalendarWeekDayView extends StatelessWidget {
-  CalendarWeekDay calendarWeekDay;
-  TextStyle? weekDayStyle;
+  final CalendarWeekDay calendarWeekDay;
+  final TextStyle? weekDayStyle;
 
   String getWeekDayValue(CalendarWeekDay calendarDaysFormat) {
     switch (calendarDaysFormat) {

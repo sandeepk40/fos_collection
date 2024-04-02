@@ -9,6 +9,7 @@ import "package:fos_collection/features/data_sync/inbound/data/models/ptp_mom_co
 import "package:fos_collection/features/data_sync/inbound/data/models/ptp_mom_master_data_offline_resp.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/datasource/remote/undeposited_payments_api.dart";
+import "package:fos_collection/features/disposition/record_ptp/data/model/consumed_limit_response_model.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/cutsomer_traceable_response_model.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/media_upload_response_model.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_idempotent_res_model.dart";
@@ -913,6 +914,55 @@ final dispositionMasterDataSuccessResponse = json.decode('''
 }
    ''');
 
+final customerTraceableDetailsSuccessResponse = json.decode('''{
+  "status": "success",
+  "data": "CNC-NON-TRACEABLE-VIEW"
+}
+''');
+
+final supervisorVisitSuccessResponse = json.decode('''{
+  "status": "success",
+  "data": "ENABLE_SR_FLAG"
+}
+''');
+
+final totalConsumedLimitSuccessResponse = json.decode('''{
+  "status": "success",
+  "data": {
+    "totalConsumedLimit": 0
+  }
+}
+''');
+
+final unDepositedPaymentSuccessResponse = json.decode('''{
+  "status": "success",
+  "data": {
+    "unDepositedPaymentsList": [
+      {
+        "hpaNo": "5410777",
+        "handOverStatus": "CREATED",
+        "batchStatus": "UNBATCHED",
+        "receiptDate": "2024-01-02",
+        "receiptAmount": 2000,
+        "receiptNo": "70000089151",
+        "paymentMode": "CASH",
+        "totalAmount": 10000
+      },
+      {
+        "hpaNo": "5354540",
+        "handOverStatus": "CREATED",
+        "batchStatus": "UNBATCHED",
+        "receiptDate": "2024-01-05",
+        "receiptAmount": 2000,
+        "receiptNo": "70000089151",
+        "paymentMode": "DD",
+        "totalAmount": 20000
+      }
+    ]
+  }
+}
+''');
+
 class MockRecordPtpApi extends Mock implements RecordPtpApi {
   @override
   Future<HttpResponse<RecordPtpIdempotentIdResponseModel>>
@@ -925,15 +975,18 @@ class MockRecordPtpApi extends Mock implements RecordPtpApi {
       {required String? hpaNumber,
       required String? dispositionType,
       required String? contactMode}) {
-    // TODO: implement getCustomerTraceableDetails
-    throw UnimplementedError();
+    CustomerTraceableResponseModel responseModel =
+        CustomerTraceableResponseModel.fromJson(
+            customerTraceableDetailsSuccessResponse);
+    return Future.value(responseModel);
   }
 
   @override
   Future<SuperVisorVisitResponseModel> getSuperVisorVisitDetails(
       {required String? hpaNumber}) {
-    // TODO: implement getSuperVisorVisitDetails
-    throw UnimplementedError();
+    SuperVisorVisitResponseModel responseModel =
+        SuperVisorVisitResponseModel.fromJson(supervisorVisitSuccessResponse);
+    return Future.value(responseModel);
   }
 
   @override
@@ -947,6 +1000,16 @@ class MockRecordPtpApi extends Mock implements RecordPtpApi {
   Future<HttpResponse<MediaUploadResponseModel>> uploadMediaFilesToS3(
       {required Map<String, dynamic> requestValues}) {
     return Future.value(mediaUploadSuccessResponse);
+  }
+
+  @override
+  Future<ConsumedLimitResponseModel> getConsumedLimit(
+      {required String clusterId,
+      required String receiptDate,
+      String? amount}) {
+    ConsumedLimitResponseModel responseModel =
+        ConsumedLimitResponseModel.fromJson(totalConsumedLimitSuccessResponse);
+    return Future.value(responseModel);
   }
 }
 
@@ -1025,7 +1088,10 @@ class MockRecordPtpScreenActions extends Mock
 class MockUnDepositedPayments implements UnDepositedPaymentsApi {
   @override
   Future<UnDepositedPaymentsResponseModel> getUnDepositedPayments() async {
-    return Future.value(getUnDepositedPaymentsResponseModel());
+    UnDepositedPaymentsResponseModel responseModel =
+        UnDepositedPaymentsResponseModel.fromJson(
+            unDepositedPaymentSuccessResponse);
+    return Future.value(responseModel);
   }
 }
 

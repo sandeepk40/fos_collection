@@ -132,7 +132,7 @@ class IsolateOutboundSyncManagerImpl implements IsolateOutboundSyncManager {
       RootIsolateToken rootIsolateToken = RootIsolateToken.instance!;
 
       ReceivePort receivePort = ReceivePort();
-      await Isolate.spawn(_isolatedOutboundSyncCall, [
+      final isolate = await Isolate.spawn(_isolatedOutboundSyncCall, [
         receivePort.sendPort,
         configModel.toJson(),
         rootIsolateToken,
@@ -161,6 +161,8 @@ class IsolateOutboundSyncManagerImpl implements IsolateOutboundSyncManager {
         }
         if (message is bool) {
           isIsolateRunning = false;
+          receivePort.close();
+          isolate.kill();
         }
       });
     } else {

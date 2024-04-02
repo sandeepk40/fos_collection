@@ -1,17 +1,26 @@
 import "dart:convert";
 
+import "package:database/collection/undeposited_payments/tables/undeposited_payments_db.dart";
+import "package:database/collection/undeposited_payments/undeposited_payments_db_source_impl.dart";
+import "package:flutter/src/widgets/framework.dart";
+import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/features/data_sync/inbound/data/datasource/ptp_mom_master_data_api.dart";
 import "package:fos_collection/features/data_sync/inbound/data/models/ptp_mom_config_collections_data_response.dart";
 import "package:fos_collection/features/data_sync/inbound/data/models/ptp_mom_master_data_offline_resp.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
+import "package:fos_collection/features/disposition/record_ptp/data/datasource/remote/undeposited_payments_api.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/cutsomer_traceable_response_model.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/media_upload_response_model.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_idempotent_res_model.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_response_model.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/supervisor_visit_response_model.dart";
+import "package:fos_collection/features/disposition/record_ptp/data/model/undeposited_payments_response_model.dart";
+import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_entity.dart";
+import "package:fos_collection/features/disposition/record_ptp/presentation/ui/record_ptp_screen_actions.dart";
 import "package:mocktail/mocktail.dart";
 import "package:retrofit/dio.dart";
 
+import "../../../common/testable_widget_wrapper.dart";
 import "../../../data_sync/outbound/mock_data/mock_outbound_sync_event.dart";
 
 final dispositionMasterDataSuccessResponse = json.decode('''
@@ -989,5 +998,72 @@ class MockPTPMOMMasterDataApi extends Mock implements PTPMOMMasterDataApi {
   Future<PTPMOMMasterDataOfflineResp> fetchPtpMomMasterData() {
     return Future.value(PTPMOMMasterDataOfflineResp.fromJson(
         dispositionMasterDataSuccessResponse));
+  }
+}
+
+class MockRecordPtpScreenActions extends Mock
+    implements RecordPtpScreenActions {
+  @override
+  Future<void> viewSOANavigation(
+      {required BuildContext context,
+      required String hpaNumber,
+      required String userID}) async {
+    collectionGlobalNavigatorKey.currentState?.push(viewSOAScreenNavigator);
+  }
+
+  @override
+  Future<void> paymentLinkANavigation(RecordPtpEntity recordPtpEntity) async {
+    collectionGlobalNavigatorKey.currentState?.push(sendPaymentLinkNavigator);
+  }
+
+  @override
+  Future<void> collectPaymentNavigation(BuildContext context) async {
+    collectionGlobalNavigatorKey.currentState?.push(collectPaymentNavigator);
+  }
+}
+
+class MockUnDepositedPayments implements UnDepositedPaymentsApi {
+  @override
+  Future<UnDepositedPaymentsResponseModel> getUnDepositedPayments() async {
+    return Future.value(getUnDepositedPaymentsResponseModel());
+  }
+}
+
+UnDepositedPaymentsResponseModel getUnDepositedPaymentsResponseModel() {
+  UnDepositedPaymentsResponseModel unDepositedPaymentsResponseModel =
+      UnDepositedPaymentsResponseModel(
+    status: "success",
+    data: UnDepositedPaymentsResponseData(
+      unDepositedPaymentsList: [
+        UnDepositedPayment(
+            hpaNo: "5410777",
+            handOverStatus: "CREATED",
+            batchStatus: "UNBATCHED",
+            receiptDate: "2024-01-02",
+            receiptAmount: 2000,
+            receiptNo: "70000089151",
+            paymentMode: "CASH",
+            totalAmount: 10000),
+        UnDepositedPayment(
+            hpaNo: "5354540",
+            handOverStatus: "CREATED",
+            batchStatus: "UNBATCHED",
+            receiptDate: "2024-01-05",
+            receiptAmount: 2000,
+            receiptNo: "70000089151",
+            paymentMode: "DD",
+            totalAmount: 20000),
+      ],
+    ),
+  );
+  return unDepositedPaymentsResponseModel;
+}
+
+class MockUnDepositedPaymentsDB extends Mock
+    implements UnDepositedPaymentsDbDataSource {
+  @override
+  bool saveUnDepositedPayments(
+      List<UnDepositedPaymentsDB> unDepositedPayments) {
+    return true;
   }
 }

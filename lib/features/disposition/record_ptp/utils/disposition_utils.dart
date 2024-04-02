@@ -77,7 +77,6 @@ class DispositionUtils {
       case kPaymentDoneByCustomer:
         return kViewSOA;
       case kSendPaymentLink:
-        return kProceed;
       case kCollectPayment:
         return kProceed;
       default:

@@ -1,7 +1,13 @@
+import "package:dls/assets/f_o_s_icons_icons.dart";
+import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/core/components/contact_list_bottom_sheet.dart";
+import "package:fos_collection/core/components/custom_button.dart";
+import "package:fos_collection/core/components/custom_radio_button.dart";
 import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dart";
+import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/features/accounts/account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
 import "package:fos_collection/features/accounts/account_filter/data/repository_imp/allocated_accounts_filters_repository_impl.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/allocated_accounts_constants.dart";
@@ -9,11 +15,15 @@ import "package:fos_collection/features/accounts/allocated_accounts/presentation
 import "package:fos_collection/features/accounts/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/presentation/ui/components/allocated_account_list_widget.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/presentation/ui/components/chip_filter_widget.dart";
+import "package:fos_collection/features/accounts/allocated_accounts/presentation/ui/components/customer_search_drop_down_widget.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
+import "package:fos_collection/features/common/account/domain/entities/filter_category_entity.dart";
+import "package:fos_collection/features/common/account/domain/entities/search_filter_entity.dart";
 import "package:fos_collection/features/common/account_search/bloc/accounts_search_bloc.dart";
 import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
+import "package:fos_collection/features/common/cloud_telephony/widget/call_widget.dart";
 import "package:mocktail/mocktail.dart";
 import "../../../../common/testable_widget_wrapper.dart";
 import "../../../data/datasource/remote/local/allocated_accounts_db_datasource_test.dart";
@@ -28,6 +38,7 @@ void main() async {
   late AllocatedAccountsFiltersRepositoryImpl filterRepositoryImpl;
   late MockAllocatedAccountsFiltersDbDataSource mockFiltersDbDataSource;
   late MockAllocatedAccountsActions mockActions;
+  late MockNavigatorObserver mockNavigatorObserver;
 
   final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
       onlineCallRepo: OnlineCallRepositoryImpl(
@@ -55,6 +66,75 @@ void main() async {
     mockFiltersDbDataSource = MockAllocatedAccountsFiltersDbDataSource();
     filterRepositoryImpl = AllocatedAccountsFiltersRepositoryImpl(
         filterApi, mockFiltersDbDataSource);
+  });
+
+  testWidgets("Allocated Accounts - Tap on CustomerSearchDropDownWidget",
+      (WidgetTester tester) async {
+    final MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi =
+        MockAllocatedAccountSuccessApi();
+    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
+        MockAllocatedAccountsDbSource();
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
+    final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
+        AllocatedAccountsRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            dbSource: mockAllocatedAccountSyncDBSource,
+            accountListingDbDataSource: mockAllocatedAccountsDbSource);
+
+    final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
+      accountListingRepo: accountsRepositoryImpl,
+      filterRepositoryRepo: filterRepositoryImpl,
+    );
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+        childWidget: MultiBlocProvider(
+      providers: [
+        BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
+        BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        BlocProvider<AccountsSearchBloc>(create: (_) => accountsSearchBloc),
+      ],
+      child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
+    ));
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    FilterCategoryEntity listItemSort = FilterCategoryEntity(
+        categoryName: AllocatedAccountsConstants.kSortBy,
+        filterCategoryType: FilterCategoryType.sort);
+    FilterCategoryEntity listItemFilter = FilterCategoryEntity(
+        categoryName: AllocatedAccountsConstants.kFilter,
+        filterCategoryType: FilterCategoryType.filter);
+    SearchFilterEntity sfe =
+        SearchFilterEntity(filterItem: listItemFilter, sortItem: listItemSort);
+
+    accountsBloc.emit(AllocatedAccountsWithFilterDataState(
+      isSearched: true,
+      searchFilterModel: sfe,
+    ));
+    await tester.pumpAndSettle();
+
+    final appBarFullScreenWidget =
+        find.byType(AppBarFullScreenWidget, skipOffstage: false);
+    expect(appBarFullScreenWidget, findsOneWidget);
+    await tester.pumpAndSettle();
+
+    final searchIcon =
+        find.byIcon(FOSIcons.search_icon, skipOffstage: false).first;
+    expect(searchIcon, findsOneWidget);
+    await tester.tap(searchIcon);
+    await tester.pumpAndSettle();
+
+    final customerSearchDropDownWidget =
+        find.byType(CustomerSearchDropDownWidget, skipOffstage: false);
+    expect(customerSearchDropDownWidget, findsOneWidget);
+    await tester.pumpAndSettle();
+
+    var searchText = find.byKey(ValueKey("search_widget_x_icon"));
+    await tester.enterText(searchText, "LOR");
+    expect(find.text("LOR"), findsOneWidget);
+    await tester.pumpAndSettle();
   });
 
   testWidgets("Allocated Accounts - Listing Page with Data",
@@ -143,6 +223,7 @@ void main() async {
     expect(
         find.byKey(AllocatedAccountsWidgetKeys.noDataFoundKey), findsOneWidget);
   });
+
   testWidgets("Allocated Accounts - Listing Page - Collection Chip Tapped",
       (WidgetTester tester) async {
     final MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi =
@@ -389,6 +470,7 @@ void main() async {
     await tester.pumpAndSettle();
     expect(find.byType(ListView), findsWidgets);
   });
+
   testWidgets(
       "Allocated Accounts - Filter & Sort Screen Select Filters and Apply Filter",
       (WidgetTester tester) async {
@@ -669,6 +751,7 @@ void main() async {
     await tester.pumpAndSettle();
     expect(find.byType(AllocatedAccountsListWidget), findsWidgets);
   });
+
   testWidgets("Allocated Accounts - Filter and Sort Screen Tap on X Icon",
       (WidgetTester tester) async {
     final MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi =
@@ -757,6 +840,455 @@ void main() async {
         .first;
     expect(callIcon, findsOneWidget);
     await tester.tap(callIcon);
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets(
+      "AllocatedAccount - Cloud Telephony - Multiple Contact - show bottom sheet",
+      (WidgetTester tester) async {
+    loggedInUserMobileNumber = "9876543211";
+
+    final MockAllocatedAccountSuccessApiWithMultipleContacts
+        mockAllocatedAccountSuccessApiWithMultipleContacts =
+        MockAllocatedAccountSuccessApiWithMultipleContacts();
+    final MockOnlineCallApi mockOnlineCallApi = MockOnlineCallApi();
+    final MockCallStatusApi mockCallStatusApi = MockCallStatusApi();
+    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
+        MockAllocatedAccountsDbSource();
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
+    final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
+        AllocatedAccountsRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            allocatedAccountApi:
+                mockAllocatedAccountSuccessApiWithMultipleContacts,
+            dbSource: mockAllocatedAccountSyncDBSource,
+            accountListingDbDataSource: mockAllocatedAccountsDbSource);
+    final OnlineCallRepositoryImpl callRepositoryImpl =
+        OnlineCallRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            onlineCallApi: mockOnlineCallApi);
+    final CallStatusRepositoryImpl callStatusRepositoryImpl =
+        CallStatusRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            callStatusInfoApi: mockCallStatusApi);
+    final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
+        accountListingRepo: accountsRepositoryImpl,
+        filterRepositoryRepo: filterRepositoryImpl,
+        onlineCallRepo: callRepositoryImpl,
+        callStatusRepository: callStatusRepositoryImpl);
+
+    final CloudTelephonyBloc cloudTelephonyBloc1 = CloudTelephonyBloc(
+        connectivityInfo: MockNetworkConnectivityInfo(),
+        onlineCallRepo: callRepositoryImpl,
+        callStatusRepository: callStatusRepositoryImpl);
+
+    mockNavigatorObserver = MockNavigatorObserver();
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+        mockObserver: mockNavigatorObserver,
+        childWidget: MultiBlocProvider(
+          providers: [
+            BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
+            BlocProvider<CloudTelephonyBloc>(
+                create: (_) => cloudTelephonyBloc1),
+            BlocProvider<AccountsSearchBloc>(create: (_) => accountsSearchBloc),
+          ],
+          child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
+        ));
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byType(AllocatedAccountsView), findsWidgets);
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    final accountCard = find
+        .byKey(AllocatedAccountsWidgetKeys.accountCardKey, skipOffstage: false)
+        .first;
+    expect(accountCard, findsOneWidget);
+    await tester.pumpAndSettle();
+
+    final callWidget = find.byType(CallWidget).first;
+    expect(callWidget, findsOneWidget);
+    await tester.pumpAndSettle();
+
+    final callIcon = find.byIcon(FOSIcons.phone_icon).first;
+    expect(callIcon, findsOneWidget);
+    await tester.tap(callIcon);
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byType(ContactListBottomSheet), findsOneWidget);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(GetContactListWidget), findsOneWidget);
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets("AllocatedAccount - Cloud Telephony - No Data",
+      (WidgetTester tester) async {
+    final MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi =
+        MockAllocatedAccountSuccessApi();
+    MockAllocatedAccountSuccessApiWithMultipleContacts();
+    final MockOnlineCallApi mockOnlineCallApi = MockOnlineCallApi();
+    final MockCallStatusApi mockCallStatusApi = MockCallStatusApi();
+    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
+        MockAllocatedAccountsDbSource();
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
+    final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
+        AllocatedAccountsRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            dbSource: mockAllocatedAccountSyncDBSource,
+            accountListingDbDataSource: mockAllocatedAccountsDbSource);
+    final OnlineCallRepositoryImpl callRepositoryImpl =
+        OnlineCallRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            onlineCallApi: mockOnlineCallApi);
+    final CallStatusRepositoryImpl callStatusRepositoryImpl =
+        CallStatusRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            callStatusInfoApi: mockCallStatusApi);
+    final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
+        accountListingRepo: accountsRepositoryImpl,
+        filterRepositoryRepo: filterRepositoryImpl,
+        onlineCallRepo: callRepositoryImpl,
+        callStatusRepository: callStatusRepositoryImpl);
+
+    final CloudTelephonyBloc cloudTelephonyBloc1 = CloudTelephonyBloc(
+        onlineCallRepo: callRepositoryImpl,
+        callStatusRepository: callStatusRepositoryImpl);
+
+    mockNavigatorObserver = MockNavigatorObserver();
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+        mockObserver: mockNavigatorObserver,
+        childWidget: MultiBlocProvider(
+          providers: [
+            BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
+            BlocProvider<CloudTelephonyBloc>(
+                create: (_) => cloudTelephonyBloc1),
+            BlocProvider<AccountsSearchBloc>(create: (_) => accountsSearchBloc),
+          ],
+          child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
+        ));
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byType(AllocatedAccountsView), findsWidgets);
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    final accountCard = find
+        .byKey(AllocatedAccountsWidgetKeys.accountCardKey, skipOffstage: false)
+        .first;
+    expect(accountCard, findsOneWidget);
+    await tester.pumpAndSettle();
+
+    final callWidget = find.byType(CallWidget).first;
+    expect(callWidget, findsOneWidget);
+    await tester.pumpAndSettle();
+
+    final callIcon = find.byIcon(FOSIcons.phone_icon).first;
+    expect(callIcon, findsOneWidget);
+    await tester.tap(callIcon);
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+  });
+
+  testWidgets(
+      "AllocatedAccount - Cloud Telephony - Multiple Contact-Call Started-Call Completed ",
+      (WidgetTester tester) async {
+    loggedInUserMobileNumber = "9876543211";
+    final MockAllocatedAccountSuccessApiWithMultipleContacts
+        mockAllocatedAccountSuccessApiWithMultipleContacts =
+        MockAllocatedAccountSuccessApiWithMultipleContacts();
+    final MockOnlineCallApi mockOnlineCallApi = MockOnlineCallApi();
+    final MockCallStatusApi mockCallStatusApi = MockCallStatusApi();
+    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
+        MockAllocatedAccountsDbSource();
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
+    final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
+        AllocatedAccountsRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            allocatedAccountApi:
+                mockAllocatedAccountSuccessApiWithMultipleContacts,
+            dbSource: mockAllocatedAccountSyncDBSource,
+            accountListingDbDataSource: mockAllocatedAccountsDbSource);
+    final OnlineCallRepositoryImpl callRepositoryImpl =
+        OnlineCallRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            onlineCallApi: mockOnlineCallApi);
+    final CallStatusRepositoryImpl callStatusRepositoryImpl =
+        CallStatusRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            callStatusInfoApi: mockCallStatusApi);
+    final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
+        accountListingRepo: accountsRepositoryImpl,
+        filterRepositoryRepo: filterRepositoryImpl,
+        onlineCallRepo: callRepositoryImpl,
+        callStatusRepository: callStatusRepositoryImpl);
+
+    final CloudTelephonyBloc cloudTelephonyBloc1 = CloudTelephonyBloc(
+        connectivityInfo: MockNetworkConnectivityInfo(),
+        onlineCallRepo: callRepositoryImpl,
+        callStatusRepository: callStatusRepositoryImpl);
+
+    mockNavigatorObserver = MockNavigatorObserver();
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+        mockObserver: mockNavigatorObserver,
+        childWidget: MultiBlocProvider(
+          providers: [
+            BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
+            BlocProvider<CloudTelephonyBloc>(
+                create: (_) => cloudTelephonyBloc1),
+            BlocProvider<AccountsSearchBloc>(create: (_) => accountsSearchBloc),
+          ],
+          child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
+        ));
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byType(AllocatedAccountsView), findsWidgets);
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    final accountCard = find
+        .byKey(AllocatedAccountsWidgetKeys.accountCardKey, skipOffstage: false)
+        .first;
+    expect(accountCard, findsOneWidget);
+    await tester.pumpAndSettle();
+
+    final callWidget = find.byType(CallWidget).first;
+    expect(callWidget, findsOneWidget);
+    await tester.pumpAndSettle();
+
+    final callIcon = find.byIcon(FOSIcons.phone_icon).first;
+    expect(callIcon, findsOneWidget);
+    await tester.tap(callIcon);
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byType(ContactListBottomSheet), findsOneWidget);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(GetContactListWidget), findsOneWidget);
+    await tester.pumpAndSettle();
+
+    final customRadioButton = find.byType(CustomRadioButton).first;
+    expect(customRadioButton, findsOneWidget);
+    await tester.tap(customRadioButton);
+    await tester.pumpAndSettle();
+
+    final button = find.byType(Radio<String>).last;
+    expect(button, findsOneWidget);
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(GetCallNowButtonWidget), findsOneWidget);
+    await tester.pumpAndSettle();
+
+    final customCallNowButton = find.byType(CustomButton).first;
+    expect(customCallNowButton, findsOneWidget);
+    await tester.tap(customCallNowButton);
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets(
+      "AllocatedAccount - Cloud Telephony - Multiple Contact-Call Not Connected ",
+      (WidgetTester tester) async {
+    loggedInUserMobileNumber = "9876543211";
+
+    final MockAllocatedAccountSuccessApiWithMultipleContacts
+        mockAllocatedAccountSuccessApiWithMultipleContacts =
+        MockAllocatedAccountSuccessApiWithMultipleContacts();
+    final MockOnlineCallApi mockOnlineCallApi = MockOnlineCallApi();
+    final MockCallStatusApiNotConnected mockCallStatusApiNotConnected =
+        MockCallStatusApiNotConnected();
+    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
+        MockAllocatedAccountsDbSource();
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
+    final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
+        AllocatedAccountsRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            allocatedAccountApi:
+                mockAllocatedAccountSuccessApiWithMultipleContacts,
+            dbSource: mockAllocatedAccountSyncDBSource,
+            accountListingDbDataSource: mockAllocatedAccountsDbSource);
+    final OnlineCallRepositoryImpl callRepositoryImpl =
+        OnlineCallRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            onlineCallApi: mockOnlineCallApi);
+    final CallStatusRepositoryImpl callStatusRepositoryImpl =
+        CallStatusRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            callStatusInfoApi: mockCallStatusApiNotConnected);
+    final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
+        accountListingRepo: accountsRepositoryImpl,
+        filterRepositoryRepo: filterRepositoryImpl,
+        onlineCallRepo: callRepositoryImpl,
+        callStatusRepository: callStatusRepositoryImpl);
+
+    final CloudTelephonyBloc cloudTelephonyBloc1 = CloudTelephonyBloc(
+        connectivityInfo: MockNetworkConnectivityInfo(),
+        onlineCallRepo: callRepositoryImpl,
+        callStatusRepository: callStatusRepositoryImpl);
+
+    mockNavigatorObserver = MockNavigatorObserver();
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+        mockObserver: mockNavigatorObserver,
+        childWidget: MultiBlocProvider(
+          providers: [
+            BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
+            BlocProvider<CloudTelephonyBloc>(
+                create: (_) => cloudTelephonyBloc1),
+            BlocProvider<AccountsSearchBloc>(create: (_) => accountsSearchBloc),
+          ],
+          child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
+        ));
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byType(AllocatedAccountsView), findsWidgets);
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    final accountCard = find
+        .byKey(AllocatedAccountsWidgetKeys.accountCardKey, skipOffstage: false)
+        .first;
+    expect(accountCard, findsOneWidget);
+    await tester.pumpAndSettle();
+
+    final callWidget = find.byType(CallWidget).first;
+    expect(callWidget, findsOneWidget);
+    await tester.pumpAndSettle();
+
+    final callIcon = find.byIcon(FOSIcons.phone_icon).first;
+    expect(callIcon, findsOneWidget);
+    await tester.tap(callIcon);
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byType(ContactListBottomSheet), findsOneWidget);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(GetContactListWidget), findsOneWidget);
+    await tester.pumpAndSettle();
+
+    final customRadioButton = find.byType(CustomRadioButton).first;
+    expect(customRadioButton, findsOneWidget);
+    await tester.tap(customRadioButton);
+    await tester.pumpAndSettle();
+
+    final button = find.byType(Radio<String>).last;
+    expect(button, findsOneWidget);
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(GetCallNowButtonWidget), findsOneWidget);
+    await tester.pumpAndSettle();
+
+    final customCallNowButton = find.byType(CustomButton).first;
+    expect(customCallNowButton, findsOneWidget);
+    await tester.tap(customCallNowButton);
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets(
+      "AllocatedAccount - Cloud Telephony - Multiple Contact-Call Failure ",
+      (WidgetTester tester) async {
+    loggedInUserMobileNumber = "9876543211";
+
+    final MockAllocatedAccountSuccessApiWithMultipleContacts
+        mockAllocatedAccountSuccessApiWithMultipleContacts =
+        MockAllocatedAccountSuccessApiWithMultipleContacts();
+    final MockOnlineCallApi mockOnlineCallApi = MockOnlineCallApi();
+    final MockCallStatusFailureApi mockCallStatusFailureApi =
+        MockCallStatusFailureApi();
+    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
+        MockAllocatedAccountsDbSource();
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
+    final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
+        AllocatedAccountsRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            allocatedAccountApi:
+                mockAllocatedAccountSuccessApiWithMultipleContacts,
+            dbSource: mockAllocatedAccountSyncDBSource,
+            accountListingDbDataSource: mockAllocatedAccountsDbSource);
+    final OnlineCallRepositoryImpl callRepositoryImpl =
+        OnlineCallRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            onlineCallApi: mockOnlineCallApi);
+    final CallStatusRepositoryImpl callStatusRepositoryImpl =
+        CallStatusRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            callStatusInfoApi: mockCallStatusFailureApi);
+    final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
+        accountListingRepo: accountsRepositoryImpl,
+        filterRepositoryRepo: filterRepositoryImpl,
+        onlineCallRepo: callRepositoryImpl,
+        callStatusRepository: callStatusRepositoryImpl);
+
+    final CloudTelephonyBloc cloudTelephonyBloc1 = CloudTelephonyBloc(
+        connectivityInfo: MockNetworkConnectivityInfo(),
+        onlineCallRepo: callRepositoryImpl,
+        callStatusRepository: callStatusRepositoryImpl);
+
+    mockNavigatorObserver = MockNavigatorObserver();
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+        mockObserver: mockNavigatorObserver,
+        childWidget: MultiBlocProvider(
+          providers: [
+            BlocProvider<AllocatedAccountsBloc>(create: (_) => accountsBloc),
+            BlocProvider<CloudTelephonyBloc>(
+                create: (_) => cloudTelephonyBloc1),
+            BlocProvider<AccountsSearchBloc>(create: (_) => accountsSearchBloc),
+          ],
+          child: AllocatedAccountsView(allocatedAccountsActions: mockActions),
+        ));
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byType(AllocatedAccountsView), findsWidgets);
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    final accountCard = find
+        .byKey(AllocatedAccountsWidgetKeys.accountCardKey, skipOffstage: false)
+        .first;
+    expect(accountCard, findsOneWidget);
+    await tester.pumpAndSettle();
+
+    final callWidget = find.byType(CallWidget).first;
+    expect(callWidget, findsOneWidget);
+    await tester.pumpAndSettle();
+
+    final callIcon = find.byIcon(FOSIcons.phone_icon).first;
+    expect(callIcon, findsOneWidget);
+    await tester.tap(callIcon);
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byType(ContactListBottomSheet), findsOneWidget);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(GetContactListWidget), findsOneWidget);
+    await tester.pumpAndSettle();
+
+    final customRadioButton = find.byType(CustomRadioButton).first;
+    expect(customRadioButton, findsOneWidget);
+    await tester.tap(customRadioButton);
+    await tester.pumpAndSettle();
+
+    final button = find.byType(Radio<String>).last;
+    expect(button, findsOneWidget);
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(GetCallNowButtonWidget), findsOneWidget);
+    await tester.pumpAndSettle();
+
+    final customCallNowButton = find.byType(CustomButton).first;
+    expect(customCallNowButton, findsOneWidget);
+    await tester.tap(customCallNowButton);
     await tester.pumpAndSettle();
   });
 }

@@ -24,7 +24,7 @@ import "package:mocktail/mocktail.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
-import "../../../allocated_accounts/mock_data/mock_allocated_accounts_remote_data_source.dart";
+import '../../../common/account/mock_data/mock_allocated_accounts_remote_data_source.dart';
 import "../../../common/testable_widget_wrapper.dart";
 import "../../mock_data/mock_collect_payment_remote_data_source.dart";
 

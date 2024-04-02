@@ -52,6 +52,10 @@ class DateTimeHelper {
     return date;
   }
 
+  static String changeDateFormatCalendarDate(DateTime datetime) {
+    return DateFormat(DateFormater.yyyyMMdd).format(datetime);
+  }
+
   static List<DateTime> getNextCalenderDays(
       int numberOfDays, DateTime dateTime, bool isOnlyCurrentMonth) {
     List<DateTime> daysList = [];

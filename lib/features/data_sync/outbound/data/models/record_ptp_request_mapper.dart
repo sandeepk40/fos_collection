@@ -57,6 +57,9 @@ class RecordPtpRequestMapper {
   static const String transactionDetails =
       "transactionDetails"; // List<Map<String, dynamic>>
   static const String dispositionSubmitDate = "dispositionSubmitDate";
+  static const String medicalReportImageData = "medicalReportData";
+  static const String notaryAgreementImageData = "notaryAgreementData";
+  static const String vehicleSeizeImageData = "vehicleSeizeData";
 
   Future<Map<String, dynamic>> toJson({required RecordPtpDB dbModel}) async {
     Map<String, dynamic> data = {

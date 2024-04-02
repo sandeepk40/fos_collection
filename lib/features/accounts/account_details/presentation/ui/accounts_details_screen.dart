@@ -371,9 +371,13 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       } else if (state.status ==
                           AccountDetailStatus.showBottomSheet) {
                         performActionOnClick(
-                            state.actionType, context, widget.hpaNumber,
-                            listContactNumberEntity:
-                                state.contactNumberListEntity);
+                          state.actionType,
+                          context,
+                          widget.hpaNumber,
+                          state.accountDetailsEntity?.allocatedToCurrentUser,
+                          listContactNumberEntity:
+                              state.contactNumberListEntity,
+                        );
                       } else if (state.status ==
                           AccountDetailStatus.legalHistorySuccess) {
                         Navigator.pop(context);
@@ -548,7 +552,11 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                       break;
                                     case ContactActionItemType.location:
                                       performActionOnClick(
-                                          actionType, context, widget.hpaNumber,
+                                          actionType,
+                                          context,
+                                          widget.hpaNumber,
+                                          state.accountDetailsEntity
+                                              ?.allocatedToCurrentUser,
                                           contactAddressListEntity: state
                                               .accountDetailsEntity
                                               ?.borrowerDetailsEntity
@@ -557,20 +565,36 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                               .accountDetailsEntity?.isOffline);
                                       break;
                                     case ContactActionItemType.viewStatCard:
-                                      performActionOnClick(actionType, context,
-                                          widget.hpaNumber);
+                                      performActionOnClick(
+                                          actionType,
+                                          context,
+                                          widget.hpaNumber,
+                                          state.accountDetailsEntity
+                                              ?.allocatedToCurrentUser);
                                       break;
                                     case ContactActionItemType.recordPTPMOM:
-                                      performActionOnClick(actionType, context,
-                                          widget.hpaNumber);
+                                      performActionOnClick(
+                                          actionType,
+                                          context,
+                                          widget.hpaNumber,
+                                          state.accountDetailsEntity
+                                              ?.allocatedToCurrentUser);
                                       break;
                                     case ContactActionItemType.collectPayment:
-                                      performActionOnClick(actionType, context,
-                                          widget.hpaNumber);
+                                      performActionOnClick(
+                                          actionType,
+                                          context,
+                                          widget.hpaNumber,
+                                          state.accountDetailsEntity!
+                                              .allocatedToCurrentUser);
                                       break;
                                     case ContactActionItemType.paymentLink:
-                                      performActionOnClick(actionType, context,
-                                          widget.hpaNumber);
+                                      performActionOnClick(
+                                          actionType,
+                                          context,
+                                          widget.hpaNumber,
+                                          state.accountDetailsEntity
+                                              ?.allocatedToCurrentUser);
                                       break;
                                     default:
                                       break;
@@ -909,8 +933,11 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     );
   }
 
-  Future<dynamic>? performActionOnClick(ContactActionItemType? actionItemType,
-      BuildContext buildContext, String? hpaNumber,
+  Future<dynamic>? performActionOnClick(
+      ContactActionItemType? actionItemType,
+      BuildContext buildContext,
+      String? hpaNumber,
+      bool? allocatedToCurrentUser,
       {List<ContactNumberEntity>? listContactNumberEntity,
       List<ContactAddressEntity>? contactAddressListEntity,
       bool? isOffline}) {
@@ -937,7 +964,10 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       case ContactActionItemType.recordPTPMOM:
         return collectionGlobalNavigatorKey.currentState
             ?.push(MaterialPageRoute(builder: (context) {
-          return RecordPtpPage(hpaNumber: hpaNumber ?? "");
+          return RecordPtpPage(
+            hpaNumber: hpaNumber ?? "",
+            isAllocatedUser: allocatedToCurrentUser ?? true,
+          );
         })).then((value) {
           context.read<AccountDetailsBloc>().add(GetAccountDetailsEvent(
               listContactNumbers: widget.listContactNumber,
@@ -950,6 +980,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
             ?.push(MaterialPageRoute(builder: (context) {
           return RecordPtpPage(
             hpaNumber: hpaNumber ?? "",
+            isAllocatedUser: allocatedToCurrentUser ?? true,
             isCollectPaymentStatus: true,
           );
         }));
@@ -958,6 +989,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
             ?.push(MaterialPageRoute(builder: (context) {
           return RecordPtpPage(
             hpaNumber: hpaNumber ?? "",
+            isAllocatedUser: allocatedToCurrentUser ?? true,
             isSendPaymentLinkStatus: true,
           );
         }));

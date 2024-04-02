@@ -16,7 +16,7 @@ import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
-import "../../mock_data/mock_allocated_accounts_remote_data_source.dart";
+import '../../../common/account/mock_data/mock_allocated_accounts_remote_data_source.dart';
 
 class MockAllocatedAccountsRepository extends Mock
     implements AllocatedAccountsRepository {}

@@ -36,7 +36,7 @@ import "package:network/utils/connectivity_info.dart";
 
 import "../../../../account_details/mock_data/mock_account_details_remote_data_source.dart";
 import "../../../../account_details/presentation/ui/components/account_details_screen_widget_test.dart";
-import "../../../../allocated_accounts/mock_data/mock_allocated_accounts_remote_data_source.dart";
+import '../../../../common/account/mock_data/mock_allocated_accounts_remote_data_source.dart';
 import "../../../../common/testable_widget_wrapper.dart";
 import "../../../../deposition/bank_branch_deposition/mock_data/mock_bank_branch_deposition_remote_data_source.dart";
 import "../../../../deposition/unbatched_deposition/mock_data/mock_unbatched_deposition_api.dart";

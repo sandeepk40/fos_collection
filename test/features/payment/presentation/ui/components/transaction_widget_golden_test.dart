@@ -33,7 +33,7 @@ void main() {
     NestedConfigDropdown(value: "Travel debt"),
   ];
 
-  var builder;
+  late GoldenBuilder builder;
   List<TransactionTypeData>? transactionList = [
     TransactionTypeData(name: kInstallmentAmount, value: 0, code: 1)
   ];

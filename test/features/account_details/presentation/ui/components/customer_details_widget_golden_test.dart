@@ -11,7 +11,7 @@
 // import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {
-  // var builder;
+  // late GoldenBuilder builder;
   // final deviceBuilder = DeviceBuilder()
   //   ..overrideDevicesForAllScenarios(devices: [
   //     Device.phone,

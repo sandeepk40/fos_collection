@@ -21,7 +21,9 @@ import "package:network/utils/connectivity_info.dart";
 import "../../../../network/network_service.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "package:network/endpoints/common/error_response.dart";
+
 part "helpdesk_create_ticket_event.dart";
+
 part "helpdesk_create_ticket_state.dart";
 
 class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
@@ -134,7 +136,7 @@ class HelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
         isReset: false,
         key: ValueKey(count),
         status: HelpDeskCreateTicketStatus.loading));
-    var attachment;
+    List<dynamic>? attachment;
     if (data.files.isNotEmpty) {
       attachment = [];
       for (var file in data.files) {

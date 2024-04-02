@@ -12,6 +12,9 @@ import "package:fos_collection/features/common/account/data/model/allocated_acco
 import "package:fos_collection/features/common/account/domain/repositories/call_status_repository.dart";
 import "package:fos_collection/features/common/account/domain/repositories/online_call_repository.dart";
 import "package:fos_collection/features/common/user/data/datasource/remote/user_info_api.dart";
+import "package:fos_collection/features/common/user/data/models/user_info_response_model.dart";
+import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
+import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/my_calendar/data/datasource/week_view_calendar_api.dart";
 import "package:fos_collection/features/my_calendar/data/model/week_view_calendar_res_model.dart";
 import "package:fos_collection/features/my_calendar/presentation/bloc/my_calendar_bloc.dart";
@@ -72,6 +75,17 @@ AllocatedAccountRespModel allocatedAccountFailureRes =
 class MockOnlineCallRepository extends Mock implements OnlineCallRepository {}
 
 class MockCallStatusRepository extends Mock implements CallStatusRepository {}
+
+class MockUserInfoRepository extends Mock implements UserInfoRepository {
+  @override
+  Future<UserInfoEntity> getUserInfo() {
+    return Future.value(
+        UserInfoEntity(userAccessType: UserAccessType.abmOrACM, reporteesList: [
+      Reportee(userName: "Test", sapCode: "1000005597"),
+      Reportee(userName: "Test1", sapCode: "1000005597")
+    ]));
+  }
+}
 
 class MockAllocatedAccountApiNoData extends Mock
     implements AllocatedAccountApi {
@@ -140,7 +154,8 @@ class MockUserInfoApi extends Mock implements UserInfoApi {
   MockUserInfoApi(MockDio mockDio);
 }
 
-class MockUserInfoDataDBSource extends Mock implements UserAccountDatabaseConnector {}
+class MockUserInfoDataDBSource extends Mock
+    implements UserAccountDatabaseConnector {}
 
 class MockNetWorkConnectivity extends Mock implements NetworkConnectivityInfo {
   @override
@@ -152,8 +167,7 @@ class MockNetWorkConnectivity extends Mock implements NetworkConnectivityInfo {
 class MockMyCalendarApiNoData extends Mock implements WeekViewCalendarApi {
   @override
   Future<WeekViewCalendarRespModel> fetchCalendarWeekView(
-      String? userDateId,
-      String? startDate, String? endDate) async {
+      String? userDateId, String? startDate, String? endDate) async {
     return activitiesNotFoundRespModel;
   }
 }
@@ -161,7 +175,7 @@ class MockMyCalendarApiNoData extends Mock implements WeekViewCalendarApi {
 class MockMyCalendarApiFailure extends Mock implements WeekViewCalendarApi {
   @override
   Future<WeekViewCalendarRespModel> fetchCalendarWeekView(
-      String? startDate, String? endDate,String? userDateId) async {
+      String? startDate, String? endDate, String? userDateId) async {
     return calendarActivitiesFailure;
   }
 }
@@ -169,8 +183,7 @@ class MockMyCalendarApiFailure extends Mock implements WeekViewCalendarApi {
 class MockWeekViewCalendarApi extends Mock implements WeekViewCalendarApi {
   @override
   Future<WeekViewCalendarRespModel> fetchCalendarWeekView(
-      String? userDateId,
-      String? startDate, String? endDate) async {
+      String? userDateId, String? startDate, String? endDate) async {
     return activitiesCalendarRespModel;
   }
 }
@@ -240,7 +253,7 @@ class MockAllocatedAccountsDbSource extends Mock
   @override
   List<AllocatedAccountDB> fetchAccountListing(
       int currentPage, int itemsPerPage, Map? filterSortSearch,
-      {String? searchText, String? calendarDate,bool? is3BrokenPTP}) {
+      {String? searchText, String? calendarDate, bool? is3BrokenPTP}) {
     return [
       AllocatedAccountDB(
         "",

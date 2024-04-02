@@ -172,6 +172,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
       hpaNumber: accountDetailsData.loanAccountNumber,
       loanAccountBranchCode: accountDetailsData.loanAccountBranchCode,
       allocatedUser: accountDetailsData.allocatedUser,
+      allocatedToCurrentUser: accountDetailsData.allocatedToCurrentUser,
       accountType: accountDetailsData.accountType,
       isOffline: false,
       customerDetailsEntity: CustomerDetailsEntity(

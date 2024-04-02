@@ -13,8 +13,8 @@ class GetInitialDetailsEvent extends BankBranchDepositionEvent {
   final BankBranchDepositionEntity bankBranchDepositionEntity;
   GetInitialDetailsEvent({required this.bankBranchDepositionEntity});
 
-  @override
-  List<Object?> get props => [bankBranchDepositionEntity];
+  // @override
+  // List<Object?> get props => [bankBranchDepositionEntity];
 }
 
 class SearchBankBranchAndCode extends BankBranchDepositionEvent {

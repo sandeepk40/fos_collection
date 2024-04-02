@@ -22,12 +22,12 @@ class AllocatedAccountsActions {
   }
 
   Future<void> onCardTap(
-      String loanAccountNumber,
+      {required String loanAccountNumber,
       List<ContactNumberEntity>? contactNumberList,
       List<AddressEntity>? contactAddressList,
       String? userName,
       String? customerEmail,
-      bool? legalInitiated) async {
+      bool? legalInitiated}) async {
     collectionGlobalNavigatorKey.currentState?.push(MaterialPageRoute(
         settings: RouteSettings(name: AppRouteNames.accountDetails),
         builder: (context) {

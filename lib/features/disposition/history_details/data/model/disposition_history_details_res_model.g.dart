@@ -42,36 +42,36 @@ Map<String, dynamic> _$HistoryDataResToJson(HistoryDataRes instance) =>
 
 HistoryDetailsModel _$HistoryDetailsModelFromJson(Map<String, dynamic> json) =>
     HistoryDetailsModel(
-      json['loanAccountNumber'] as String? ?? '',
-      json['personContacted'] as String? ?? '',
-      json['referenceNumber'] as String? ?? '',
-      json['modeOfContact'] as String? ?? '',
-      json['creationDate'] as String? ?? '',
-      json['disposition'] as String? ?? '',
-      json['subDisposition'] as String? ?? '',
-      json['actionCode'] as String? ?? '',
-      json['ptpAmount'] as int? ?? 0,
-      json['ptpDate'] as String? ?? '',
-      json['followUpDate'] as String? ?? '',
-      json['contactNumber'] as String? ?? '',
-      json['contactAddress'] as String? ?? '',
-      json['comments'] as String? ?? '',
-      json['deathCertificate'] as String? ?? '',
-      (json['latitude'] as num?)?.toDouble() ?? 0.0,
-      (json['longitude'] as num?)?.toDouble() ?? 0.0,
-      json['vehicleIsWith'] as String? ?? '',
-      json['time'] as String? ?? '',
-      json['visitTypeProof'] as String? ?? '',
-      json['mentionText'] as String? ?? '',
-      (json['dispositionDocuments'] as List<dynamic>?)
+      loanAccountNumber: json['loanAccountNumber'] as String? ?? '',
+      personContacted: json['personContacted'] as String? ?? '',
+      referenceNumber: json['referenceNumber'] as String? ?? '',
+      modeOfContact: json['modeOfContact'] as String? ?? '',
+      creationDate: json['creationDate'] as String? ?? '',
+      disposition: json['disposition'] as String? ?? '',
+      subDisposition: json['subDisposition'] as String? ?? '',
+      actionCode: json['actionCode'] as String? ?? '',
+      ptpAmount: json['ptpAmount'] as int? ?? 0,
+      ptpDate: json['ptpDate'] as String? ?? '',
+      followUpDate: json['followUpDate'] as String? ?? '',
+      contactNumber: json['contactNumber'] as String? ?? '',
+      contactAddress: json['contactAddress'] as String? ?? '',
+      comments: json['comments'] as String? ?? '',
+      deathCertificate: json['deathCertificate'] as String? ?? '',
+      latitude: (json['latitude'] as num?)?.toDouble() ?? 0.0,
+      longitude: (json['longitude'] as num?)?.toDouble() ?? 0.0,
+      vehicleIsWith: json['vehicleIsWith'] as String? ?? '',
+      time: json['time'] as String? ?? '',
+      visitTypeProof: json['visitTypeProof'] as String? ?? '',
+      mentionText: json['mentionText'] as String? ?? '',
+      dispositionDocuments: (json['dispositionDocuments'] as List<dynamic>?)
               ?.map((e) =>
                   DispositionDocuments.fromJson(e as Map<String, dynamic>))
               .toList() ??
           [],
-      json['enableSRVisit'] as bool? ?? false,
-      json['firSeen'] as bool? ?? false,
-      json['insuranceClaimSeen'] as bool? ?? false,
-      json['vehicleSeen'] as bool? ?? false,
+      enableSRVisit: json['enableSRVisit'] as bool? ?? false,
+      firSeen: json['firSeen'] as bool? ?? false,
+      insuranceClaimSeen: json['insuranceClaimSeen'] as bool? ?? false,
+      vehicleSeen: json['vehicleSeen'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$HistoryDetailsModelToJson(

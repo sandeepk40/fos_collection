@@ -20,7 +20,7 @@ class _LandingPageApi implements LandingPageApi {
 
   @override
   Future<LandingPageResponseModel> fetchLandingPageDetails(
-      bool isSupervisor) async {
+      {required bool isSupervisor}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{r'abm': isSupervisor};
     final _headers = <String, dynamic>{};

@@ -8,7 +8,7 @@ import "../../../../../core/utils/file_handler/file_system.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/master_config.dart";
 import "../../../../data_sync/outbound/data/models/record_ptp_request_mapper.dart";
-import "../../../../data_sync/outbound/domain/repository/Isolate_outbound_sync_manager.dart";
+import "../../../../data_sync/outbound/domain/repository/isolate_outbound_sync_manager.dart";
 import "../../domain/entities/consumed_limit_entity.dart";
 import "../../domain/entities/customer_traceable_entity.dart";
 import "../../domain/entities/record_ptp_entity.dart";
@@ -16,7 +16,7 @@ import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../domain/entities/supervisor_visit_entity.dart";
-import "../../domain/repositories/cloud _upload_repository.dart";
+import "../../domain/repositories/cloud_upload_repository.dart";
 import "../../domain/repositories/record_ptp_repository_manager.dart";
 import "../../utils/disposition_utils.dart";
 import "../datasource/remote/record_ptp_api.dart";
@@ -25,7 +25,7 @@ import "../model/cutsomer_traceable_response_model.dart";
 import "../model/record_ptp_idempotent_res_model.dart";
 import "../model/record_ptp_response_model.dart";
 import "../model/supervisor_visit_response_model.dart";
-import "cloud _upload_repository_impl.dart";
+import "cloud_upload_repository_impl.dart";
 
 class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
   final NetworkConnectivityInfo networkInfo;

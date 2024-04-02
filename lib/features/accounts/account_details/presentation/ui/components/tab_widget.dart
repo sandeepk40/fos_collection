@@ -24,7 +24,7 @@ class TabWidget extends StatefulWidget {
   }) : super(key: key);
 
   @override
-  _TabWidgetState createState() => _TabWidgetState();
+  State<TabWidget> createState() => _TabWidgetState();
 }
 
 class _TabWidgetState extends State<TabWidget>

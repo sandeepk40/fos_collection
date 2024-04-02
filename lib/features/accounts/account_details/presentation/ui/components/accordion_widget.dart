@@ -29,7 +29,7 @@ class AccordionWidget extends StatefulWidget {
       this.jsonKey});
 
   @override
-  _AccordionSection createState() => _AccordionSection();
+  State<AccordionWidget> createState() => _AccordionSection();
 }
 
 class _AccordionSection extends State<AccordionWidget> {
@@ -240,7 +240,7 @@ class ContentWidget extends StatefulWidget {
       : super(key: key);
 
   @override
-  _ContentWidgetState createState() => _ContentWidgetState();
+  State<ContentWidget> createState() => _ContentWidgetState();
 }
 
 class _ContentWidgetState extends State<ContentWidget> {

@@ -17,12 +17,11 @@ import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../domain/entities/denomination_entity.dart";
 
 class DenominationWidget extends StatelessWidget {
-  late List<DenominationEntity>? denominationList;
-  Function onValueChanged;
-  Function(String) onDeletePressed;
-  Function(String) onAddPressed;
-  List<String> list = List<String>.from(CommonUtils.getDenominationList());
-  List<String> selectedValues = [];
+  final List<DenominationEntity>? denominationList;
+  final Function onValueChanged;
+  final Function(String) onDeletePressed;
+  final Function(String) onAddPressed;
+  final List<String> list = List<String>.from(CommonUtils.getDenominationList());
 
   DenominationWidget(
       {super.key,

@@ -8,5 +8,5 @@ class ReporteeEntity extends Equatable {
   ReporteeEntity({this.name, this.sapCode, this.contractCount = 0});
 
   @override
-  List<Object?> get props => [name, sapCode, this.contractCount];
+  List<Object?> get props => [name, sapCode, contractCount];
 }

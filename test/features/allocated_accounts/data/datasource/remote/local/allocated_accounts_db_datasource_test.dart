@@ -69,12 +69,76 @@ void main() {
     });
 
     test(
+        "fetchAccountListing with brokenPTP true should return a list of AllocatedAccountDB",
+        () {
+      // Arrange
+      const currentPage = 1;
+      const itemsPerPage = 10;
+      final mockAccountList = [];
+
+      when(() => mockDBSource.getAllocatedAccounts(
+              "unpaidThisMonth = true AND $kColumnIs3BrokenPTP = false"))
+          .thenAnswer((_) => mockResults);
+
+      when(() => mockDBSource.getAllocatedAccounts(
+              '$kColumnPartiallyPaid = true AND $kColumnFrequency = "$kMonthly" AND $kColumnIs3BrokenPTP = false'))
+          .thenAnswer((_) => mockResults);
+
+      when(() => mockDBSource.getAllocatedAccounts(
+              '$kColumnPartiallyPaid = true AND $kColumnFrequency = "$kQuarterly" AND $kColumnIs3BrokenPTP = false'))
+          .thenAnswer((_) => mockResults);
+
+      when(() => mockDBSource.getAllocatedAccounts(
+              '$kColumnPartiallyPaid = true AND $kColumnFrequency = "$kHalfYearly" AND $kColumnIs3BrokenPTP = false'))
+          .thenAnswer((_) => mockResults);
+
+      when(() => mockDBSource.getAllocatedAccounts(
+              '$kColumnFullyPaid = true AND $kColumnFrequency = "$kMonthly" AND $kColumnIs3BrokenPTP = false'))
+          .thenAnswer((_) => mockResults);
+
+      when(() => mockDBSource.getAllocatedAccounts(
+              '$kColumnFullyPaid = true AND $kColumnFrequency = "$kQuarterly" AND $kColumnIs3BrokenPTP = false'))
+          .thenAnswer((_) => mockResults);
+
+      when(() => mockDBSource.getAllocatedAccounts(
+              '$kColumnFullyPaid = true AND $kColumnFrequency = "$kHalfYearly" AND $kColumnIs3BrokenPTP = false'))
+          .thenAnswer((_) => mockResults);
+
+      // when(() => mockResults.toList()).thenReturn([]);
+      // Act
+      final result = dataSource.fetchAccountListing(
+          currentPage, itemsPerPage, null,
+          is3BrokenPTP: false);
+      // Assert
+      expect(result, isA<List<AllocatedAccountDB>>());
+      expect(result, equals(mockAccountList));
+    });
+    test(
+        "fetchAccountListing with calendarDate should return a list of AllocatedAccountDB",
+        () {
+      // Arrange
+      const currentPage = 1;
+      const itemsPerPage = 10;
+      final mockAccountList = [];
+
+      when(() => mockDBSource.getAllocatedAccountsForCalenderDate(any()))
+          .thenAnswer((_) => mockResults);
+
+      // Act
+      final result = dataSource.fetchAccountListing(
+          currentPage, itemsPerPage, null,
+          calendarDate: "2024-11-8");
+      // Assert
+      expect(result, isA<List<AllocatedAccountDB>>());
+      expect(result, equals(mockAccountList));
+    });
+    test(
         "fetchAccountListing should return an empty list if no data is available",
         () {
       // Arrange
       final mockAccountList = [
-        AllocatedAccountDB( "", DateTime.now(),amount: 10, accountStatus: "PD"),
-        AllocatedAccountDB("", DateTime.now(),amount: 20, accountStatus: "BD")
+        AllocatedAccountDB("", DateTime.now(), amount: 10, accountStatus: "PD"),
+        AllocatedAccountDB("", DateTime.now(), amount: 20, accountStatus: "BD")
       ];
       // Act
       final result = dataSource.sortByDateAmount(mockAccountList);
@@ -95,7 +159,8 @@ void main() {
       mapFilters.putIfAbsent("Rollrate", () => "Forward flow");
       mapFilters.putIfAbsent("Actions", () => "Pre-Approved settlement offer");
       mapFilters.putIfAbsent("frequencyOfPayments", () => "Monthly");
-      mapFilters.putIfAbsent("sortBy", () => "Due date (Ascending)");
+      mapFilters.putIfAbsent("riskRating", () => "riskRating");
+      mapFilters.putIfAbsent("sortby", () => "Due date (Ascending)");
       allocatedAccountsReqEntity.pageSize = 10;
       allocatedAccountsReqEntity.pageNumber = 1;
       allocatedAccountsReqEntity.searchText = "";

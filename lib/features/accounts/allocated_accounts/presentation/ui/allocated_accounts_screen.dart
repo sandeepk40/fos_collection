@@ -164,13 +164,6 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
     );
   }
 
-  void _navigateToRecordPTP(String hpaNumber) {
-    collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
-      return RecordPtpPage(hpaNumber: hpaNumber);
-    }));
-  }
-
   void _stopTimer() {
     debugPrint("timerService Allocated Account $timerService");
     timerService?.cancelTimer();
@@ -216,7 +209,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                 CloudTelephonyStateStatus.callCompleted) {
               _stopTimer();
               Navigator.pop(context);
-              _navigateToRecordPTP(state.hpaNumber ?? "");
+              widget.allocatedAccountsActions?.navigateToRecordPTP(state.hpaNumber ?? "");
             } else if (state.status ==
                 CloudTelephonyStateStatus.callStatusFailure) {
               _stopTimer();
@@ -225,7 +218,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                 showContactListBottomSheet(
                     context, state.contactNumberListEntity);
               } else {
-                _navigateToRecordPTP(state.hpaNumber ?? "");
+                widget.allocatedAccountsActions?.navigateToRecordPTP(state.hpaNumber ?? "");
               }
             }
           },

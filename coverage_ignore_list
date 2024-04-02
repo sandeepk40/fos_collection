@@ -1,3 +1,8 @@
+lib/network/interceptors/*
+lib/network/utils/*
+*isolated_logger.dart
+*isolated_network_client.dart
+*network_service.dart
 *.g.dart
 *PrinterUtils.dart
 *_service.dart
@@ -10,4 +15,3 @@
 *file_system.dart
 *_localizations.dart
 *_localizations_en.dart
-**network/*.dart

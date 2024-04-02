@@ -55,8 +55,8 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             query,
             searchText: accountListingReqModel?.searchText,
             calendarDate: accountListingReqModel?.calendarDate,
-            is3BrokenPTP:accountListingReqModel?.additionalFilterAttributes?["is3BrokenPTP"]
-        );
+            is3BrokenPTP: accountListingReqModel
+                ?.additionalFilterAttributes?["is3BrokenPTP"]);
 
     List<AllocatedAccountEntity> accountListEntity =
         mapAccountListingOfflineEntity(
@@ -72,7 +72,6 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
         ((accountListingReqModel?.searchText?.isNotEmpty ?? false) &&
             (accountListingReqModel?.searchText?.isAlphabeticalText() ??
                 false))) {
-
       return Result.success(fetchAllocatedAccountListingOffline(
           accountListingReqModel: accountListingReqModel));
     }
@@ -111,30 +110,36 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
           accountListingReqModel?.additionalFilterAttributes?[kLegalSuggested];
 
       if (valueCollectionStatus != null) {
-        final splitNames = valueCollectionStatus.split(',');
-        isVisitRequest ?? false ? splitNames.add(kVisitRequestsValue) : "";
-        isSettlementRequest ?? false
-            ? splitNames.add(kSettlementRequestValue)
-            : "";
-        isRepoSuggested ?? false ? splitNames.add(kRepoSuggestedValue) : "";
-        isLegalSuggested ?? false ? splitNames.add(kLegalSuggested) : "";
+        final splitNames = valueCollectionStatus.split(",");
+        if (isVisitRequest ?? false) {
+          splitNames.add(kVisitRequestsValue);
+        }
+        if (isSettlementRequest ?? false) {
+          splitNames.add(kSettlementRequestValue);
+        }
+        if (isRepoSuggested ?? false) {
+          splitNames.add(kRepoSuggestedValue);
+        }
+        if (isLegalSuggested ?? false) {
+          splitNames.add(kLegalSuggested);
+        }
 
         valueCollectionStatus = splitNames.join(",");
       } else {
-        isVisitRequest ?? false
-            ? valueCollectionStatus = kVisitRequestsValue
-            : isSettlementRequest ?? false
-                ? valueCollectionStatus = kSettlementRequestValue
-                : isRepoSuggested ?? false
-                    ? valueCollectionStatus = kRepoSuggestedValue
-                    : isLegalSuggested ?? false
-                        ? valueCollectionStatus = kLegalSuggested
-                        : null;
+        if (isVisitRequest ?? false) {
+          valueCollectionStatus = kVisitRequestsValue;
+        } else if (isSettlementRequest ?? false) {
+          valueCollectionStatus = kSettlementRequestValue;
+        } else if (isRepoSuggested ?? false) {
+          valueCollectionStatus = kRepoSuggestedValue;
+        } else if (isLegalSuggested ?? false) {
+          valueCollectionStatus = kLegalSuggested;
+        }
       }
       var isLastCurrentMonthUnpaidValue = accountListingReqModel
           ?.additionalFilterAttributes?[kIsLastCurrentMonthUnpaid];
-      var is3BrokenPTP = accountListingReqModel
-          ?.additionalFilterAttributes?[kIs3BrokenPTP];
+      var is3BrokenPTP =
+          accountListingReqModel?.additionalFilterAttributes?[kIs3BrokenPTP];
       String? sortOrder = AllocatedAccountsConstants.sortOrderMap[valueSortBy];
       AllocatedAccountRespModel response =
           await _allocatedAccountApi.fetchAllocatedAccounts(
@@ -211,18 +216,18 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
               riskType:
                   AllocatedAccountsUtils.getRiskType(account.riskRating ?? ""),
               dDate: account.dDate != null
-                  ? DateFormat(DateTimeHelper.dateFormat_ddMMMyyyy)
+                  ? DateFormat(DateTimeHelper.dateFormatDdMmmYyyy)
                       .format(account.dDate!.toLocal())
                   : "",
               ccReferred: account.ccReferred ?? false,
               openingDPD: account.openingDpd.toString(),
               currentDPD: account.currentDpd.toString(),
               lastEmiDate: account.lastEmiDate != null
-                  ? DateFormat(DateTimeHelper.dateFormat_ddMMMyyyy)
+                  ? DateFormat(DateTimeHelper.dateFormatDdMmmYyyy)
                       .format(account.lastEmiDate!)
                   : "",
-              caseType:
-                  CaseType.values.byName(account.accountStatus.toString()),
+              caseType: CaseType.values
+                  .byName(account.accountStatus.toString().toLowerCase()),
               riskRatingText:
                   AllocatedAccountsUtils.getRiskType(account.riskRating ?? "")
                       .riskTypeText,
@@ -256,7 +261,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
               followupDate: account.followupDate,
               isCycleDue: checkCalendarDateSame(calendarDate, account.dDate),
               isPTP: checkCalendarDateSame(calendarDate, account.ptpDate),
-              is3BrokenPTP:account.is3BrokenPTP,
+              is3BrokenPTP: account.is3BrokenPTP,
               contactNumberList: account.contactNumberDBList
                   .map(
                     (e) => ContactNumberEntity(
@@ -290,7 +295,6 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                   makeAndModel:
                       account.vehicleDetails?.vehicleMakeAndModel ?? "",
                   vehicleColor: account.vehicleDetails?.vehicleColor)),
-
         )
         .toList();
   }
@@ -308,15 +312,16 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                         account.lastName?.trim() ?? ""))
                 : account.entityName ?? "",
             amount: CommonUtils.formatAmountWithCommas(
-                (account.accountStatus.toString() == CaseType.DL.name)
+                (account.accountStatus.toString() ==
+                        CaseType.dl.name.toUpperCase())
                     ? account.disposalLossAmount ?? 0
                     : account.overdueDemand ?? 0),
             currentDemand: account.currentDemand,
             riskType:
                 AllocatedAccountsUtils.getRiskType(account.riskRating ?? ""),
-            dDate: (account.accountStatus == CaseType.DL.name)
+            dDate: (account.accountStatus == CaseType.dl.name.toUpperCase())
                 ? account.disposalLossDate ?? ""
-                : account.accountStatus == CaseType.BD.name
+                : account.accountStatus == CaseType.bd.name.toUpperCase()
                     ? account.badDebtDate ?? ""
                     : account.dueDate ?? "",
             ccReferred: account.isCCReferred ?? false,
@@ -324,7 +329,8 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             currentDPD: account.currentDPD,
             lastEmiDate:
                 account.lastEMIDate != null ? account.lastEMIDate ?? "" : "",
-            caseType: CaseType.values.byName(account.accountStatus.toString()),
+            caseType: CaseType.values
+                .byName(account.accountStatus.toString().toLowerCase()),
             riskRatingText:
                 AllocatedAccountsUtils.getRiskType(account.riskRating ?? "")
                     .riskTypeText,

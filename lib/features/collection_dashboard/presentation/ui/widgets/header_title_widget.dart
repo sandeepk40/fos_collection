@@ -2,9 +2,6 @@ import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
-import "package:realm/realm.dart";
-
-import "../../../../performance/presentation/ui/performance_details_screen.dart";
 
 class HeaderTitleWidget extends StatelessWidget {
   final String title;

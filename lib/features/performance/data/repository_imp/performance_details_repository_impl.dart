@@ -86,7 +86,8 @@ class PerformanceDetailsRepositoryImpl extends PerformanceDetailsRepository {
                   ),
                 ),
               ),
-              headerRows: masterConfigData));
+              headerRows: masterConfigData)
+          );
         case APIStatus.failure:
           return Result.failure(responseModel.errorResponse);
       }

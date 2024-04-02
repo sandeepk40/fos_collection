@@ -6,7 +6,7 @@ import "package:fos_collection/features/common/account/domain/entities/filter_ca
 import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {
-  var builder;
+  late GoldenBuilder builder;
 
   setUp(
     () => {builder = GoldenBuilder.grid(columns: 3, widthToHeightRatio: 1)},

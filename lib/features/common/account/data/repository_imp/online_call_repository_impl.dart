@@ -27,9 +27,9 @@ class OnlineCallRepositoryImpl extends OnlineCallRepository {
     }
     try {
       final OnlineCallRequestModel requestModel = OnlineCallRequestModel(
-        agent_number:
+        agentNumber:
             agentNumber!.length == 10 ? "+91$agentNumber" : agentNumber,
-        customer_number: customerNumber?.length == 10
+        customerNumber: customerNumber?.length == 10
             ? "+91${customerNumber ?? ""}"
             : customerNumber ?? "",
       );
@@ -40,7 +40,7 @@ class OnlineCallRepositoryImpl extends OnlineCallRepository {
           CallStatusEntity callStatusEntity = CallStatusEntity();
           callStatusEntity.status = response.data?.status;
           callStatusEntity.message = response.data?.message;
-          callStatusEntity.callId = response.data?.call_id;
+          callStatusEntity.callId = response.data?.callId;
           return Result.success(callStatusEntity);
         case APIStatus.failure:
           return Result.failure(ErrorResponse(

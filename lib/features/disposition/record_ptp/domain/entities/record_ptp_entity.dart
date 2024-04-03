@@ -49,6 +49,7 @@ class RecordPtpEntity with EquatableMixin {
     this.selectedProofOfImages = const [],
     this.selectedFIRImages = const [],
     this.selectedDeathCertificateImages = const [],
+    this.selectedConsentLetterImages = const [],
     this.uploadedVehicleImages,
     this.uploadedVehicleInsuranceImages,
     this.uploadedInsuranceClaimFormImages,
@@ -110,6 +111,7 @@ class RecordPtpEntity with EquatableMixin {
   List<XFile> selectedProofOfImages;
   List<XFile> selectedFIRImages;
   List<XFile> selectedDeathCertificateImages;
+  List<XFile> selectedConsentLetterImages;
   List<MediaUploadEntity>? uploadedVehicleImages;
   List<MediaUploadEntity>? uploadedVehicleInsuranceImages;
   List<MediaUploadEntity>? uploadedInsuranceClaimFormImages;
@@ -193,6 +195,7 @@ class RecordPtpEntity with EquatableMixin {
         superVisorVisitStatus,
         customerTraceableStatusTypes,
         totalConsumedLimit,
+        selectedConsentLetterImages,
       ];
 
   RecordPtpWhichForm? whichFormCase() {
@@ -284,8 +287,16 @@ class RecordPtpEntity with EquatableMixin {
         selectPersonContactedEntity != null &&
         selectSubDispositionEntity != null) {
       return RecordPtpWhichForm.collectPaymentVisit;
+    } else if (selectModeOfContact == kCall &&
+        selectDispositionEntity != null &&
+        selectDispositionEntity!.name == kCustomerReadyToSettle) {
+      return RecordPtpWhichForm.customerReadySettleCall;
+    } else if (selectModeOfContact == kVisit &&
+        selectDispositionEntity != null &&
+        selectDispositionEntity!.name == kCustomerReadyToSettle &&
+        selectPersonContactedEntity != null) {
+      return RecordPtpWhichForm.customerReadySettleVisit;
     }
-
     return null;
   }
 

@@ -515,7 +515,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             case kCashActionCode:
             case kChequeActionCode:
             case kDdActionCode:
-              await _restrictNonDigitalPayment(emit);
+              //await _restrictNonDigitalPayment(emit);
               break;
             default:
               break;
@@ -579,6 +579,10 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       case RecordPtpFieldSelect.deathCertificateImages:
         recordPtpMomEntity.selectedDeathCertificateImages =
             event.selectedDeathCertificateImages ?? [];
+        break;
+      case RecordPtpFieldSelect.consentLetterImages:
+        recordPtpMomEntity.selectedConsentLetterImages =
+            event.selectedConsentLetterImages ?? [];
         break;
       case RecordPtpFieldSelect.proofOfVisit:
         recordPtpMomEntity.selectProofOfVisitEntity =
@@ -834,6 +838,12 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   bool validateProofOfVisit() {
     return recordPtpMomEntity.selectProofOfVisitEntity == null ? false : true;
+  }
+
+  bool validateConsentLetter() {
+    return recordPtpMomEntity.selectedConsentLetterImages.isEmpty
+        ? false
+        : true;
   }
 
   bool validateMentionText() {
@@ -1127,6 +1137,13 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         return isSubDispositionValid &&
             isHaveYouSeenTheVehicleValid &&
             isCollectPaymentCashValid;
+      case RecordPtpWhichForm.customerReadySettleCall:
+        return validateConsentLetter();
+      case RecordPtpWhichForm.customerReadySettleVisit:
+        bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
+        return isHaveYouSeenTheVehicleValid
+            ? (validateVehicleWith() && validateConsentLetter())
+            : (isHaveYouSeenTheVehicleValid && validateConsentLetter());
       default:
         break;
     }

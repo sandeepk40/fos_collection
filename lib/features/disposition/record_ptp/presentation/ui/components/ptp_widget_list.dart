@@ -218,6 +218,12 @@ class PTPWidgetList extends StatelessWidget {
                 state.recordPtpEntity?.selectedVehicleInsuranceImages ?? [],
           ));
           break;
+        case PTPMoMFields.consentLetter:
+          widgetList.add(VehicleInsuranceImageWidget(
+            selectedVehicleInsuranceImages:
+                state.recordPtpEntity?.selectedVehicleInsuranceImages ?? [],
+          ));
+          break;
         default:
           // Handle unknown control type or add more cases
           break;

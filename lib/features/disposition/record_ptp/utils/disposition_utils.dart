@@ -35,6 +35,8 @@ class DispositionUtils {
         return PTPMoMFields.deathCertificate;
       case kVehicleInsurance:
         return PTPMoMFields.vehicleInsurance;
+      case kConsentLetter:
+        return PTPMoMFields.consentLetter;
       default:
         return PTPMoMFields.none;
     }
@@ -162,6 +164,17 @@ class DispositionUtils {
       kHaveYouSeenVehicle,
     ];
 
+    uiControls[kCustomerReadyToSettle + kCallText] = [
+      kAddComments,
+      kConsentLetter,
+      kRequestSuperVisorVisit,
+    ];
+
+    uiControls[kCustomerReadyToSettle + kVisitText] = [
+      kAddComments,
+      kRequestSuperVisorVisit,
+      kHaveYouSeenVehicle,
+    ];
     return uiControls;
   }
 

@@ -183,6 +183,6 @@
   "viewCalendar":"View Calendar",
   "calendar":"Calendar",
   "removeReportedError":"Remove Reported Error",
-  "removeReportedErrButtonPrefix":"Remove reported error on"
-
+  "removeReportedErrButtonPrefix":"Remove reported error on",
+  "contentLetter": "Consent letter for settlement"
   }

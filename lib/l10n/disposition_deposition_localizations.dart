@@ -1110,6 +1110,12 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'Remove reported error on'**
   String get removeReportedErrButtonPrefix;
+
+  /// No description provided for @contentLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Consent letter for settlement'**
+  String get contentLetter;
 }
 
 class _DispositionAndDepositionLocalizationsDelegate extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {

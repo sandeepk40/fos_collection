@@ -55,6 +55,7 @@ enum PTPMoMFields {
   haveYouSeenFIR,
   vehicleSeized,
   deathCertificate,
+  consentLetter,
   none
 }
 

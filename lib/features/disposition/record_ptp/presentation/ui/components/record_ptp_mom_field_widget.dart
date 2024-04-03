@@ -88,8 +88,9 @@ class RecordPtpMomFieldWidget extends StatelessWidget {
                 kPromiseToPay &&
             state.recordPtpEntity?.selectDispositionEntity?.name !=
                 kPromiseToPayBranch &&
+            state.recordPtpEntity?.selectDispositionEntity?.name != kFollowUp &&
             state.recordPtpEntity?.selectDispositionEntity?.name !=
-                kFollowUp) ...[
+                kCustomerReadyToSettle) ...[
           SubDispositionWidget(state: state),
         ],
         PTPWidgetList(

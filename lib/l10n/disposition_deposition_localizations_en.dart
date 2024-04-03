@@ -517,4 +517,7 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
 
   @override
   String get removeReportedErrButtonPrefix => 'Remove reported error on';
+
+  @override
+  String get contentLetter => 'Consent letter for settlement';
 }

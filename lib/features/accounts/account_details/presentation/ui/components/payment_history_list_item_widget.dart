@@ -131,12 +131,11 @@ class _PaymentHistoryListItemWidgetState
                       Theme.of(context).platform == TargetPlatform.android),
                   child: Expanded(
                     child: InkWell(
-                      onTap: widget.itemEntity.isReceiptPrintable == false
+                      onTap: widget.itemEntity.isReceiptPrintable == true
                           ? () {
                               if (isEnablePrintReceipt == false) {
                                 askPermission(context);
                               }
-                              onPrintReceipt(context);
                             }
                           : null,
                       child: Text(
@@ -188,15 +187,6 @@ class _PaymentHistoryListItemWidgetState
         ),
       ),
     );
-  }
-
-  void onPrintReceipt(BuildContext context) {
-    context.read<AccountDetailsBloc>().add(PrintReceiptEvent(
-        amount: widget.itemEntity.amount.toString(),
-        mobileNumber: widget.paymentHistoryEntity.contactNo ?? "",
-        mode: widget.itemEntity.paymentMode ?? "",
-        receiptNo: widget.itemEntity.receiptNo ?? "",
-        hpa: widget.paymentHistoryEntity.hpaNo ?? ""));
   }
 
   void onResendReceipt(BuildContext context) {

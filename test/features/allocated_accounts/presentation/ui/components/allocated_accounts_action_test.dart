@@ -17,9 +17,9 @@ import "package:fos_collection/features/common/account_search/bloc/accounts_sear
 import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "package:fos_collection/features/helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "package:mocktail/mocktail.dart";
+import '../../../../common/account/data/datasource/local/allocated_accounts_db_datasource_test.dart';
 import "../../../../common/testable_widget_wrapper.dart";
-import "../../../data/datasource/remote/local/allocated_accounts_db_datasource_test.dart";
-import "../../../mock_data/mock_allocated_accounts_remote_data_source.dart";
+import '../../../../common/account/mock_data/mock_allocated_accounts_remote_data_source.dart';
 
 void main() async {
   late AllocatedAccountsActions allocatedAccountsActions;

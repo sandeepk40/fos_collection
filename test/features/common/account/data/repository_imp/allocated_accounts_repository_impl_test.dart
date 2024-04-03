@@ -14,8 +14,8 @@ import "package:network/repository/models/result.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
+import "../../../../data_sync/inbound/data/repository_impl/allocated_accountsync_repository_impl_test.dart";
 
-import "../datasource/remote/local/allocated_accounts_db_datasource_test.dart";
 
 class MockAllocatedAccountApi extends Mock implements AllocatedAccountApi {
   MockAllocatedAccountApi(MockDio mockDio);

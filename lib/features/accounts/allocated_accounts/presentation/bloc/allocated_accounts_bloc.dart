@@ -169,7 +169,6 @@ class AllocatedAccountsBloc
     var reporteeList = userInfoEntity.reporteesList ?? [];
     var filterByFE = filterList
         .firstWhereOrNull((element) => element.name == kMapKeyFilterByFE);
-    filterByFE = CategoryEntity(name: "Filter by FE", type: "FilterByFE", subCategories: [], viewType: 1, order: 6);
     if (filterByFE != null) {
       if (userInfoEntity.isSupervisor()) {
         var selectAll = SubCategoryEntity(name: kSelectAll);
@@ -183,10 +182,9 @@ class AllocatedAccountsBloc
             filterByFE.subCategories?.add(subCategory);
           }
         }
+        filterList.add(filterByFE);
       }
     }
-    filterList.add(filterByFE);
-
     return filterList;
   }
 

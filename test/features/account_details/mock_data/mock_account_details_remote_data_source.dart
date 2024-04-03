@@ -1,10 +1,17 @@
 import "dart:convert";
 
+import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:fos_collection/features/accounts/account_details/data/datasource/remote/account_details_api.dart";
 import "package:fos_collection/features/accounts/account_details/data/datasource/remote/payment_history_api.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/account_details_response_model.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/payment_history_response_model.dart";
+import "package:fos_collection/features/common/account/data/datasource/remote/call_status_api.dart";
+import "package:fos_collection/features/common/account/data/datasource/remote/online_call_api.dart";
+import "package:fos_collection/features/common/account/data/model/call_status_resp_model.dart";
+import "package:fos_collection/features/common/account/data/model/online_call_model/online_call_request_model.dart";
+import "package:fos_collection/features/common/account/data/model/online_call_model/online_call_response_model.dart";
 import "package:mocktail/mocktail.dart";
+import "package:network/utils/connectivity_info.dart";
 
 final accountDetailsSuccessResponse = json.decode('''{
   "status": "success",
@@ -213,6 +220,14 @@ final failureResponse = json.decode('''
 final paymentHistorySuccessResponse = json.decode(
     '''{"status":"success","data":[{"hpaNo":"7552900","natchStatus":false,"paymentHistory":[{"paymentId":46,"receiptNo":"65565675","amount":8000000.0,"mode":"DD","date":"2023-09-05","mobileNumber":"65565675"},{"paymentId":13,"receiptNo":"65565675","amount":69900.0,"mode":"DD","date":"2023-09-05","mobileNumber":"65565675"},{"paymentId":1144,"receiptNo":"65565675","amount":69900.0,"mode":"CASH","date":"2022-12-06","mobileNumber":"65565675"},{"paymentId":9,"receiptNo":"65565675","amount":7467.0,"mode":"CASH","date":"2020-12-10","mobileNumber":"65565675"}]}]}''');
 
+final onlineCallResponse = json.decode(
+    '''{"status":"success","data":{"message":"Call successfully placed","status":"success","call_id":"501b9e18-33fc-4bbc-a92b-443bd2ca4cad"}}''');
+
+final callStatusResponse = json.decode(
+    '''{"status":"success","data":{"message":"Knowlarity info","status":"COMPLETED","call_id":"501b9e18-33fc-4bbc-a92b-443bd2ca4cad"}}''');
+final callStatusResponseNotConnected = json.decode(
+    '''{"status":"success","data":{"message":"Knowlarity info","status":"Not Connected","call_id":"501b9e18-33fc-4bbc-a92b-443bd2ca4cad"}}''');
+
 class MockAccountDetailsApi extends Mock implements AccountDetailsApi {
   @override
   Future<AccountDetailsResponseModel> fetchAccountDetails(
@@ -227,8 +242,7 @@ class MockAccountDetailsFailureApi extends Mock implements AccountDetailsApi {
   @override
   Future<AccountDetailsResponseModel> fetchAccountDetails(
       {String? hpaNumber}) async {
-    final value =
-        AccountDetailsResponseModel.fromJson(failureResponse);
+    final value = AccountDetailsResponseModel.fromJson(failureResponse);
     return Future.value(value);
   }
 }
@@ -236,7 +250,7 @@ class MockAccountDetailsFailureApi extends Mock implements AccountDetailsApi {
 class MockPaymentHistoryApi extends Mock implements PaymentHistoryApi {
   @override
   Future<PaymentHistoryResponseModel> fetchPaymentHistory(
-      {String? hpaNumber,String? agentBranchCode}) async {
+      {String? hpaNumber, String? agentBranchCode}) async {
     final value =
         PaymentHistoryResponseModel.fromJson(paymentHistorySuccessResponse);
     return Future.value(value);
@@ -246,9 +260,78 @@ class MockPaymentHistoryApi extends Mock implements PaymentHistoryApi {
 class MockPaymentHistoryFailureApi extends Mock implements PaymentHistoryApi {
   @override
   Future<PaymentHistoryResponseModel> fetchPaymentHistory(
-      {String? hpaNumber,String? agentBranchCode}) async {
-    final value =
-    PaymentHistoryResponseModel.fromJson(failureResponse);
+      {String? hpaNumber, String? agentBranchCode}) async {
+    final value = PaymentHistoryResponseModel.fromJson(failureResponse);
     return Future.value(value);
   }
+}
+
+class MockOnlineCallFailureApi extends Mock implements OnlineCallApi {
+  @override
+  Future<OnlineCallResponseModel> requestOnlineCall(
+      {OnlineCallRequestModel? onlineCallRequestModel}) async {
+    final value = OnlineCallResponseModel.fromJson(failureResponse);
+    return Future.value(value);
+  }
+}
+
+class MockOnlineCallApi extends Mock implements OnlineCallApi {
+  @override
+  Future<OnlineCallResponseModel> requestOnlineCall(
+      {OnlineCallRequestModel? onlineCallRequestModel}) async {
+    final value = OnlineCallResponseModel.fromJson(onlineCallResponse);
+    return Future.value(value);
+  }
+}
+
+class MockCallStatusApi extends Mock implements CallStatusApi {
+  @override
+  Future<CallStatusResponseModel> getCallStatus({String? callerId}) async {
+    final value = CallStatusResponseModel.fromJson(callStatusResponse);
+    return Future.value(value);
+  }
+}
+
+class MockCallStatusApiNotConnected extends Mock implements CallStatusApi {
+  @override
+  Future<CallStatusResponseModel> getCallStatus({String? callerId}) async {
+    final value =
+        CallStatusResponseModel.fromJson(callStatusResponseNotConnected);
+    return Future.value(value);
+  }
+}
+
+class MockCallStatusFailureApi extends Mock implements CallStatusApi {
+  @override
+  Future<CallStatusResponseModel> getCallStatus({String? callerId}) async {
+    final value = CallStatusResponseModel.fromJson(failureResponse);
+    return Future.value(value);
+  }
+}
+
+class MockNetworkConnectivityInfo extends Mock
+    implements NetworkConnectivityInfo {
+  @override
+  Future<bool> isConnected() async {
+    return true;
+  }
+}
+
+List<ContactNumberEntity> getContactNumbers() {
+  List<ContactNumberEntity> contactNumberList = [
+    ContactNumberEntity(
+        type: "PRIMARYMOBILENO",
+        id: 3,
+        isInvalidContactNumber: false,
+        phoneNumber: "1234567890",
+        isMobileNo: false),
+    ContactNumberEntity(
+        type: "ALTERNATEMOBILENO",
+        id: 4,
+        isInvalidContactNumber: false,
+        phoneNumber: "1234567890",
+        isMobileNo: false)
+  ];
+
+  return contactNumberList;
 }

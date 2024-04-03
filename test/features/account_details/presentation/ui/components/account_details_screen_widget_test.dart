@@ -4,7 +4,11 @@ import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/core/components/contact_list_bottom_sheet.dart";
+import "package:fos_collection/core/components/custom_button.dart";
+import "package:fos_collection/core/components/custom_radio_button.dart";
 import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dart";
+import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/accounts/account_details/data/repository_imp/account_details_repository_impl.dart";
@@ -16,6 +20,7 @@ import "package:fos_collection/features/accounts/account_details/presentation/ui
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/address_list_bottom_sheet.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/contact_action_item_widget.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/no_contact_number_found_bottomsheet.dart";
+import "package:fos_collection/features/common/cloud_telephony/widget/call_widget.dart";
 import "package:fos_collection/features/common/latlong/domain/repositories/lat_long_repository.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/resend_receipt_repository.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/bloc/account_details_bloc.dart";
@@ -30,7 +35,6 @@ import "package:fos_collection/features/common/user/domain/repository/user_info_
 import "package:fos_collection/features/common/user_location/data/local/user_location_db_data_source.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
-import "../../../../allocated_accounts/mock_data/mock_allocated_accounts_remote_data_source.dart";
 import "../../../../collection_dashboard/presentation/bloc/home_screen_bloc_test.dart";
 import "../../../../common/testable_widget_wrapper.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -84,6 +88,7 @@ void main() async {
   late MockUserLocationDbDataSourceImpl mockUserLocationDbDataSourceImpl;
   late MockRecordPaymentPrintRepository mockRecordPaymentPrintRepository;
   late MockGetStatCardRepository mockGetStatCardRepository;
+  late MockNavigatorObserver mockNavigatorObserver;
 
   final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
       onlineCallRepo: OnlineCallRepositoryImpl(
@@ -91,11 +96,12 @@ void main() async {
           onlineCallApi: MockOnlineCallApi()),
       callStatusRepository: CallStatusRepositoryImpl(
           networkInfo: MockNetworkConnectivityInfo(),
-          callStatusInfoApi: MockCallStatusCompletedApi()));
+          callStatusInfoApi: MockCallStatusApi()));
+
   late MockLatLongRepository mockLatLongRepository;
   late MockLegalHistoryRepository mockLegalHistoryRepository;
 
-  setUpAll(() {
+  setUpAll(() async{
     TestWidgetsFlutterBinding.ensureInitialized();
     WidgetsFlutterBinding.ensureInitialized();
     mockAccountDetailsApi = MockAccountDetailsApi();
@@ -411,5 +417,117 @@ void main() async {
     await tester.tap(floatingButton, warnIfMissed: false);
     await tester.pumpAndSettle(Duration(milliseconds: 1000));
     expect(floatingButton, findsNothing);
+  });
+
+  testWidgets("Account Details Screen - Cloud Telephony",
+      (WidgetTester tester) async {
+    loggedInUserMobileNumber = "9876543211";
+
+    final MockOnlineCallApi mockOnlineCallApi = MockOnlineCallApi();
+    final MockCallStatusApi mockCallStatusApi = MockCallStatusApi();
+
+    final OnlineCallRepositoryImpl callRepositoryImpl =
+        OnlineCallRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            onlineCallApi: mockOnlineCallApi);
+    final CallStatusRepositoryImpl callStatusRepositoryImpl =
+        CallStatusRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            callStatusInfoApi: mockCallStatusApi);
+
+    final CloudTelephonyBloc cloudTelephonyBloc1 = CloudTelephonyBloc(
+        connectivityInfo: MockNetworkConnectivityInfo(),
+        onlineCallRepo: callRepositoryImpl,
+        callStatusRepository: callStatusRepositoryImpl);
+
+    AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+        legalHistoryRepo: mockLegalHistoryRepository,
+        resendReceiptRepo: mockResendReceiptRepository,
+        userInfoRepo: mockUserInfoRepository,
+        accountDetailsRepo: accountDetailsRepositoryImpl,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+        paymentHistoryRepo: paymentHistoryRepositoryImpl,
+        latLongRepo: mockLatLongRepository,
+        recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
+        getStatCardRepository: mockGetStatCardRepository,
+        allocatedAccountsRepository: mockAllocatedAccountsRepository);
+
+    mockNavigatorObserver = MockNavigatorObserver();
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
+      childWidget: MultiBlocProvider(
+        providers: [
+          BlocProvider<AccountDetailsBloc>(
+            create: (_) => accountDetailsBloc
+              ..add(
+                GetAccountDetailsEvent(
+                  listContactNumbers:[],
+                  customerEmail: "",
+                  accountDetailsRequestModel:
+                      AccountDetailsRequestModel(hpaNumber: ""),
+                ),
+              ),
+          ),
+          BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc1),
+        ],
+        child: AccountDetailsView(
+            contactAddresses: [],
+            hpaNumber: "9442496",
+            listContactNumber: getContactNumbers(),
+            customerEmail: ""),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byType(AccountDetailsView), findsWidgets);
+
+    expect(find.byType(CustomerDetailsWidget), findsOneWidget);
+
+    final contactActionItemWidget = find.byType(ContactActionItemWidget).first;
+    expect(contactActionItemWidget, findsOneWidget);
+
+    final callWidget = find.byType(CallWidget);
+    expect(callWidget, findsOneWidget);
+    await tester.tap(callWidget);
+    await tester.pumpAndSettle();
+
+
+    final callIcon = find.byKey(ValueKey("CustomerDetails_Call_Action"));
+    expect(callIcon, findsOneWidget);
+    await tester.tap(callIcon);
+    await tester.pump(const Duration(milliseconds: 4000));
+    //await tester.pumpAndSettle();
+    //await tester.pump();
+    //await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    final contactListBottomSheet = find.byType(ContactListBottomSheet,skipOffstage: false);
+    expect(contactListBottomSheet, findsOneWidget);
+    //await tester.pumpAndSettle();
+
+    final getContactListWidget = find.byType(GetContactListWidget);
+    expect(getContactListWidget, findsOneWidget);
+
+
+    final customRadioButton = find.byType(CustomRadioButton).first;
+    expect(customRadioButton, findsWidgets);
+    //await tester.tap(customRadioButton);
+    //await tester.pumpAndSettle();
+
+    final button = find.byType(Radio<String>).last;
+    expect(button, findsOneWidget);
+    await tester.tap(button);
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    //await Future.delayed(const Duration(milliseconds: 100));
+
+    //final getCallNowButtonWidget = find.byType(GetCallNowButtonWidget);
+    //expect(getCallNowButtonWidget, findsOneWidget);
+
+    /*final customCallNowButton = find.byType(CustomButton).first;
+    expect(customCallNowButton, findsOneWidget);
+    await tester.tap(customCallNowButton, warnIfMissed: false);
+    await tester.pumpAndSettle();*/
   });
 }

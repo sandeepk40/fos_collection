@@ -1,4 +1,5 @@
 import "dart:async";
+import "package:collection/collection.dart";
 import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:equatable/equatable.dart";
 import "package:bloc/bloc.dart";
@@ -98,7 +99,7 @@ class AllocatedAccountsBloc
     currentPage = 1;
     listAccounts.clear();
     var userInfo = await userInfoRepository?.getUserInfo();
-    reporteeList = userInfo!.reporteesList!;
+    reporteeList = userInfo?.reporteesList ?? [];
 
     if (filterMasterList.isEmpty) {
       List<CategoryEntity> filterList =
@@ -380,7 +381,7 @@ class AllocatedAccountsBloc
             monthOnBook36Text.toLowerCase()) {
       return kNewMonthOnBook36Text;
     }else if (category.type.toLowerCase() == kMapKeyFilterByFE.toLowerCase()){
-      return reporteeList.firstWhere((element) => element.userName! == subCategoryEntity.name).sapCode ?? "";
+      return reporteeList.firstWhereOrNull((element) => element.userName! == subCategoryEntity.name)?.sapCode ?? "";
     } else {
       return subCategoryEntity.name;
     }

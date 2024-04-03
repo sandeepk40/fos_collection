@@ -97,6 +97,7 @@ void main() {
                 height: 500,
                 child: HomeCollectionSummaryWidget(
                   myCollectionSummary: [ftdEntity, mtdEntity],
+                  isOnline: false,
                 )));
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: collectionMaterialWidgetWrapper());

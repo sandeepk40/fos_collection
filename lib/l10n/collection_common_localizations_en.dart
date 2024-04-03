@@ -404,20 +404,26 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get collectionsDashboardText => 'Collections Dashboard';
 
   @override
-  String get performanceTableFieldName => 'Executive \n (Total no. of contract)';
-
-  @override
-  String get performanceTableNoData => 'No Data';
-
-  @override
-  String get performanceTableYes => 'YES';
-
-  @override
-  String get performanceTableNo => '-';
-
-  @override
   String get accessDisabled => 'Access Disabled';
 
   @override
   String get youUsedApplicationInOfflineModeBeyondLimit => 'You used the application in offline mode beyond allowed duration.\nPlease contact helpdesk';
+
+  @override
+  String get myTeamsActivityTitle => 'My Team\'s Activity';
+
+  @override
+  String get collectionTableTotal => 'Total';
+
+  @override
+  String get collectionTableFieldsName => 'Executive \n (Total no. of contract)';
+
+  @override
+  String get collectionTableNoData => 'No Data';
+
+  @override
+  String get collectionTableYes => 'YES';
+
+  @override
+  String get collectionTableNo => '-';
 }

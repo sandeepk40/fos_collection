@@ -889,30 +889,6 @@ abstract class CollectionCommonLocalizations {
   /// **'Collections Dashboard'**
   String get collectionsDashboardText;
 
-  /// No description provided for @performanceTableFieldName.
-  ///
-  /// In en, this message translates to:
-  /// **'Executive \n (Total no. of contract)'**
-  String get performanceTableFieldName;
-
-  /// No description provided for @performanceTableNoData.
-  ///
-  /// In en, this message translates to:
-  /// **'No Data'**
-  String get performanceTableNoData;
-
-  /// No description provided for @performanceTableYes.
-  ///
-  /// In en, this message translates to:
-  /// **'YES'**
-  String get performanceTableYes;
-
-  /// No description provided for @performanceTableNo.
-  ///
-  /// In en, this message translates to:
-  /// **'-'**
-  String get performanceTableNo;
-
   /// No description provided for @accessDisabled.
   ///
   /// In en, this message translates to:
@@ -924,6 +900,42 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'You used the application in offline mode beyond allowed duration.\nPlease contact helpdesk'**
   String get youUsedApplicationInOfflineModeBeyondLimit;
+
+  /// No description provided for @myTeamsActivityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Team\'s Activity'**
+  String get myTeamsActivityTitle;
+
+  /// No description provided for @collectionTableTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get collectionTableTotal;
+
+  /// No description provided for @collectionTableFieldsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Executive \n (Total no. of contract)'**
+  String get collectionTableFieldsName;
+
+  /// No description provided for @collectionTableNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'No Data'**
+  String get collectionTableNoData;
+
+  /// No description provided for @collectionTableYes.
+  ///
+  /// In en, this message translates to:
+  /// **'YES'**
+  String get collectionTableYes;
+
+  /// No description provided for @collectionTableNo.
+  ///
+  /// In en, this message translates to:
+  /// **'-'**
+  String get collectionTableNo;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

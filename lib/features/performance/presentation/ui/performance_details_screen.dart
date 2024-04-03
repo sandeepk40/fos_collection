@@ -3,6 +3,9 @@ import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
+import "package:dls/widgets/sticky_table/header_row.dart";
+import "package:dls/widgets/sticky_table/sticky_column.dart";
+import "package:dls/widgets/sticky_table/sticky_row.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 
@@ -10,7 +13,10 @@ import "../../../../core/components/custom_loading_indicator.dart";
 import "../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/utils/common_utils.dart";
-import "../../../widgets/performance_table_widget.dart";
+import "../../../collection_dashboard/domain/entities/performance/performance_metric_entity.dart";
+import "../../../widgets/collections_sticky_table/collection_metric_entity.dart";
+import "../../../widgets/collections_sticky_table/collections_sticky_table_widget.dart";
+import "../../../widgets/collections_sticky_table/header_format_type_extensions.dart";
 import "../bloc/performance_details_bloc.dart";
 import "../bloc/performance_details_event.dart";
 import "../bloc/performance_details_state.dart";
@@ -70,10 +76,34 @@ class PerformanceDetailsScreenView extends StatelessWidget {
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(
                         Constants.kPadding16, Constants.kPadding24, 0, 0),
-                    child: PerformanceTableWidget(
+                    child: CollectionsStickyTableWidget(
                       totalContract: state.totalCount,
-                      headerRows: state.headerRows ?? [],
-                      bodyData: state.bodyData,
+                      headers: state.headerRows?.map((e) {
+                            return HeaderRow(
+                              order: state.headerRows!.indexOf(e),
+                              title: e.value ?? "*",
+                              formatType: e.format.mapToTableHeaderFormatType(),
+                            );
+                          }).toList() ??
+                          [],
+                      bodyData: state.bodyData
+                          .map((key, List<PerformanceMetricEntity> value) {
+                        return MapEntry(
+                            StickyColumn(
+                                title:
+                                    "${key.name}\n(${key.contractCount?.toInt()})" ??
+                                        "-"),
+                            value.map((element) {
+                              return StickyRow(
+                                  order: element.order,
+                                  value: CollectionsMetricEntity(
+                                      value: element.value,
+                                      type: element.type,
+                                      title: element.title,
+                                      order: element.order,
+                                      format: element.format));
+                            }).toList());
+                      }),
                     ),
                   ),
                 ),

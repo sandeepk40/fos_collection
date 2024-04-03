@@ -13,6 +13,11 @@ class AllocatedAccountsFiltersRepositoryImpl extends AllocatedAccountsFiltersRep
   @override
   Future<List<CategoryEntity>> fetchFilterData() async {
     var filters = dbDataSource.fetchFilters();
+    filters.add(AllocatedAccountsFilterDB('Supervisor referred', "Supervisor referred", true, 1,values: [
+        "Pending request", "FE revisit" , "Supervisor self visit", "Supervisor joint visit"
+    ]));
+    filters.add(AllocatedAccountsFilterDB('Filter By FE', "Filter By FE", true, 1,values: [
+    ]));
     if (filters.isNotEmpty) {
       return dbMapToModel(filters);
     } else {
@@ -47,7 +52,12 @@ class AllocatedAccountsFiltersRepositoryImpl extends AllocatedAccountsFiltersRep
   List<CategoryEntity> dbMapToModel(
       List<AllocatedAccountsFilterDB> dbModels) {
     return dbModels
-        .map((e) => CategoryEntity(
+        .map((e) {
+          print("\n type ${e.type},typeDisplayName ${e.typeDisplayName},multiSelect ${ e.multiSelect} values ${e.values.map((e) {
+            print("${e}");
+            return e;
+          }).toList()}");
+          return CategoryEntity(
               type: e.type,
               name: e.typeDisplayName,
               viewType: e.multiSelect ? 0 : 2,
@@ -55,7 +65,8 @@ class AllocatedAccountsFiltersRepositoryImpl extends AllocatedAccountsFiltersRep
               subCategories: e.values
                   .map((value) => SubCategoryEntity(name: value))
                   .toList(),
-            ))
+            );
+        })
         .toList();
   }
 }

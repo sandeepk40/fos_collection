@@ -1,5 +1,5 @@
 import "dart:async";
-import "package:collection/collection.dart";
+
 import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:equatable/equatable.dart";
 import "package:bloc/bloc.dart";
@@ -19,7 +19,6 @@ import "../../../../common/account/domain/repositories/allocated_accounts_reposi
 import "../../../../common/account/domain/repositories/call_status_repository.dart";
 import "../../../../common/account/domain/repositories/online_call_repository.dart";
 import "package:database/collection/data_sync/allocated_accounts_filters_db_datasource.dart";
-import "../../../../common/user/data/models/user_info_response_model.dart";
 import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../../common/user/domain/repository/user_info_repository.dart";
 import "../../../account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
@@ -43,7 +42,7 @@ class AllocatedAccountsBloc
   late AllocatedAccountsFiltersRepository filterRepository;
   late NetworkConnectivityInfo connectivityInfo;
   late UserInfoRepository? userInfoRepository;
-  List<Reportee> reporteeList = [];
+
 
   int currentPage = 1;
   int counter = 0;
@@ -60,16 +59,13 @@ class AllocatedAccountsBloc
       {AllocatedAccountsRepository? accountListingRepo,
       AllocatedAccountsFiltersRepository? filterRepositoryRepo,
       OnlineCallRepository? onlineCallRepo,
+        UserInfoRepository? userInfoRepository,
       CallStatusRepository? callStatusRepository,
-      UserInfoRepository? userInfoRepository,
       NetworkConnectivityInfo? connectivityInfo})
       : super(AllocatedAccountsWithFilterDataState(
             status: AllocatedAccountsStatus.initial)) {
     this.connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo();
-    this.userInfoRepository = userInfoRepository ??
-        UserInfoRepositoryImpl(
-            userAccountDatabaseConnector: UserAccountDatabaseConnectorImpl(
-                buildNumber: databaseSchemaVersion));
+
     accountListingRepository = accountListingRepo ??
         AllocatedAccountsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
@@ -80,7 +76,14 @@ class AllocatedAccountsBloc
         AllocatedAccountsFiltersRepositoryImpl(
             AllocatedAccountsFiltersDataSourceImpl(),
             AllocatedAccountsFiltersDbDataSourceImpl(
-                buildNumber: databaseSchemaVersion));
+                buildNumber: databaseSchemaVersion),
+            this.userInfoRepository = userInfoRepository ??
+                UserInfoRepositoryImpl(
+                    userAccountDatabaseConnector: UserAccountDatabaseConnectorImpl(
+                        buildNumber: databaseSchemaVersion))
+
+            );
+
 
     on<GetAllocatedAccountsEvent>(_onFetchAllocatedAccountsWithFilter);
     on<LoadMoreAllocatedAccountsEvent>(_onFetchLoadMoreAllocatedAccounts);
@@ -98,12 +101,10 @@ class AllocatedAccountsBloc
     emit(state.copyWith(status: AllocatedAccountsStatus.loading));
     currentPage = 1;
     listAccounts.clear();
-    var userInfo = await userInfoRepository?.getUserInfo();
-    reporteeList = userInfo?.reporteesList ?? [];
 
     if (filterMasterList.isEmpty) {
       List<CategoryEntity> filterList =
-          await filterRepository.fetchFilterData(reporteeList);
+          await filterRepository.fetchFilterData();
       //TODO Check Success/Failure
       if (filterList.isNotEmpty) filterMasterList = filterList;
     }
@@ -381,7 +382,7 @@ class AllocatedAccountsBloc
             monthOnBook36Text.toLowerCase()) {
       return kNewMonthOnBook36Text;
     }else if (category.type.toLowerCase() == kMapKeyFilterByFE.toLowerCase()){
-      return reporteeList.firstWhereOrNull((element) => element.userName! == subCategoryEntity.name)?.sapCode ?? "";
+      return subCategoryEntity.sapCode;
     } else {
       return subCategoryEntity.name;
     }

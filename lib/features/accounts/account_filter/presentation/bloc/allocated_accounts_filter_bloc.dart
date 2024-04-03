@@ -25,7 +25,7 @@ class AllocatedAccountsFilterBloc
   late UserInfoRepository? userInfoRepository;
   List<Reportee> reporteeList = [];
 
-  AllocatedAccountsFilterBloc()
+  AllocatedAccountsFilterBloc({UserInfoRepository? userInfoRepository,})
       : super(FilterDataState(status: FilterDataStatus.initial))  {
     this.userInfoRepository = userInfoRepository ??
         UserInfoRepositoryImpl(

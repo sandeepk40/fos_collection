@@ -22,16 +22,9 @@ class AllocatedAccountsFilterBloc
   List<CategoryEntity>? filterDataList = [];
   int currentSelectedFilterIndex = 0;
   List<CategoryEntity>? selectedFilterCategories = [];
-  late UserInfoRepository? userInfoRepository;
-  List<Reportee> reporteeList = [];
 
-  AllocatedAccountsFilterBloc({UserInfoRepository? userInfoRepository,})
+  AllocatedAccountsFilterBloc()
       : super(FilterDataState(status: FilterDataStatus.initial))  {
-    this.userInfoRepository = userInfoRepository ??
-        UserInfoRepositoryImpl(
-            userAccountDatabaseConnector: UserAccountDatabaseConnectorImpl(
-                buildNumber: databaseSchemaVersion));
-
     on<UpdateFilterDateEvent>(_onUpdateFilterDataEvent);
     on<UpdateSelectedCategoryEvent>(_onUpdateSelectedFilterCategoryDataEvent);
     on<UpdateSelectedSubCategoryEvent>(
@@ -52,7 +45,7 @@ class AllocatedAccountsFilterBloc
       Emitter<FilterDataState> emit) async {
     SubCategoryEntity? selectedSubCategory = event.selectedFilter;
     List<CategoryEntity>? filterCategories =
-        _getUpdatedSubFilterData(selectedSubCategory);
+    _getUpdatedSubFilterData(selectedSubCategory);
 
     emit(FilterDataState(
         filterList: filterCategories,
@@ -136,7 +129,7 @@ class AllocatedAccountsFilterBloc
     if (filterDataList!.isNotEmpty) {
       for (var element in filterDataList!) {
         element.isSelected =
-            (element.name == selectedCategory?.name) ? true : false;
+        (element.name == selectedCategory?.name) ? true : false;
         filterCategories.add(element);
       }
     }
@@ -149,7 +142,7 @@ class AllocatedAccountsFilterBloc
     currentSelectedFilterIndex = event.selectedIndex!;
 
     List<CategoryEntity>? filterCategories =
-        _getUpdatedFilterData(selectedCategory);
+    _getUpdatedFilterData(selectedCategory);
 
     emit(FilterDataState(
         filterList: filterCategories,
@@ -160,8 +153,6 @@ class AllocatedAccountsFilterBloc
   FutureOr<void> _onUpdateFilterDataEvent(
       UpdateFilterDateEvent event, Emitter<FilterDataState> emit) async {
     List<CategoryEntity>? filterCategories = event.filterList;
-    var userInfo = await userInfoRepository?.getUserInfo();
-    reporteeList = userInfo?.reporteesList ?? [] ;
     filterDataList = event.filterList;
     bool isSortOptionSelected = event.isSortOptionSelected;
     int sortByFilterIndex = 0;
@@ -174,7 +165,7 @@ class AllocatedAccountsFilterBloc
       }
     }
     int currentSelectedIndex =
-        isSortOptionSelected ? sortByFilterIndex : currentSelectedFilterIndex;
+    isSortOptionSelected ? sortByFilterIndex : currentSelectedFilterIndex;
     currentSelectedFilterIndex = currentSelectedIndex;
     emit(FilterDataState(
         filterList: filterCategories,

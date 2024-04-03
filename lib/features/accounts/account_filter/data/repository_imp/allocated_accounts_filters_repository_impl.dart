@@ -13,46 +13,23 @@ import "package:database/collection/data_sync/allocated_accounts_filters_db_data
 import "../datasource/remote/allocated_accounts_filters_remote_datasource.dart";
 import "package:database/collection/data_sync/tables/allocated_accounts_filters_db.dart";
 
-class AllocatedAccountsFiltersRepositoryImpl extends AllocatedAccountsFiltersRepository {
+class AllocatedAccountsFiltersRepositoryImpl
+    extends AllocatedAccountsFiltersRepository {
   final AllocatedAccountsFiltersRemoteDataSource dataSource;
   final AllocatedAccountsFiltersDbDataSource dbDataSource;
   final UserInfoRepository userInfoRepository;
- // late final UserAccountDatabaseConnector userAccountDatabaseConnectorImpl;
 
-
-  AllocatedAccountsFiltersRepositoryImpl(this.dataSource, this.dbDataSource, this.userInfoRepository);
+  AllocatedAccountsFiltersRepositoryImpl(
+      this.dataSource, this.dbDataSource, this.userInfoRepository);
 
   @override
   Future<List<CategoryEntity>> fetchFilterData() async {
-    // final UserProfileDB userProfileDB =
-    // userAccountDatabaseConnectorImpl.queryUserInfo();
-    var userInfo = await userInfoRepository?.getUserInfo();
-    var reporteeList = userInfo?.reporteesList ?? [];
     var filters = dbDataSource.fetchFilters();
     if (filters.isNotEmpty) {
       return dbMapToModel(filters);
     } else {
       try {
         var filters = await dataSource.fetchFilterMap();
-        var filterByFE = filters
-            .firstWhereOrNull((element) => element.name == kMapKeyFilterByFE);
-
-        filterByFE = CategoryEntity(name: "Filter by FE", type: "test", subCategories: [], viewType: 1, order: 6);
-        if (filterByFE != null) {
-          if (userInfo?.isSupervisor() ?? false) {
-            var selectAll = SubCategoryEntity(name: kSelectAll);
-            var myContracts = SubCategoryEntity(name: kMyContracts, sapCode: userInfo?.empCode?.toString() ?? "");
-            filterByFE.subCategories?.add(selectAll);
-            filterByFE.subCategories?.add(myContracts);
-            if (reporteeList != null) {
-              for (int i = 0; i <= reporteeList.length; i++) {
-                var subCategory =
-                    SubCategoryEntity(name: reporteeList[i].userName ?? "",sapCode: reporteeList[i].sapCode ?? "" );
-                filterByFE.subCategories?.add(subCategory);
-              }
-            }
-          }
-        }
         var filterData = modelMapToDB(filters);
         dbDataSource.saveFilters(filterData);
 

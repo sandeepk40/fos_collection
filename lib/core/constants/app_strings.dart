@@ -334,6 +334,7 @@ const String kMapKeyCollectionStatus = "CollectionStatus";
 const String kMapKeyAgeing = "Ageing";
 const String kMapKeyRollRate = "Rollrate";
 const String kMapKeyActions = "Actions";
+const String kMapKeyFilterByFE = "Fitler by FE";
 const String kMapKeyFrequencyOfPayments = "frequencyOfPayments";
 const String kMapKeySortBy = "sortBy";
 const String kMapKeyRiskRating = "RiskRating";

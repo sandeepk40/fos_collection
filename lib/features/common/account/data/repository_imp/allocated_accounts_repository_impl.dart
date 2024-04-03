@@ -76,7 +76,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
           accountListingReqModel: accountListingReqModel));
     }
     try {
-      var valueCollectionStatus = accountListingReqModel
+      var   valueCollectionStatus = accountListingReqModel
           ?.filterSortAttributes?[kMapKeyCollectionStatus.toLowerCase()];
       var valueAgeing = accountListingReqModel
           ?.filterSortAttributes?[kMapKeyAgeing.toLowerCase()];

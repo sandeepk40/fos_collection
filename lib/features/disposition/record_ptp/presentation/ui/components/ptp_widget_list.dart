@@ -1,6 +1,10 @@
 import "package:dls/colors/app_color.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "fir_image_copy_widget.dart";
+import "govt_letter_image_widget.dart";
+import "medical_report_image_widget.dart";
+import "notary_agreement_image_widget.dart";
 import "supervisor_visit_widget.dart";
 import "vehicle_insurance_image_widget.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
@@ -216,6 +220,34 @@ class PTPWidgetList extends StatelessWidget {
           widgetList.add(VehicleInsuranceImageWidget(
             selectedVehicleInsuranceImages:
                 state.recordPtpEntity?.selectedVehicleInsuranceImages ?? [],
+          ));
+          break;
+        case PTPMoMFields.medicalReport:
+          widgetList.add(MedicalReportImageWidget(
+            selectedMedicalReportImages:
+                state.recordPtpEntity?.selectedMedicalReportsImages ?? [],
+          ));
+          break;
+        case PTPMoMFields.fir:
+          widgetList.add(Column(
+            children: [
+              FIRImageCopyWidget(
+                  selectedFIRImages:
+                      state.recordPtpEntity?.selectedFIRImages ?? [],
+                  showDivider: true),
+            ],
+          ));
+          break;
+        case PTPMoMFields.notaryAgreement:
+          widgetList.add(NotaryAgreementImageWidget(
+            selectedNotaryAgreementImages:
+                state.recordPtpEntity?.selectedNotaryAgreementImages ?? [],
+          ));
+          break;
+        case PTPMoMFields.govtLetterForVehicleSeize:
+          widgetList.add(GovtLetterImageWidget(
+            selectedGovtLetterImages:
+                state.recordPtpEntity?.selectedGovtLetterImages ?? [],
           ));
           break;
         default:

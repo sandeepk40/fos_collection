@@ -568,7 +568,7 @@ abstract class AllocatedAccountLocalizations {
   /// No description provided for @clusterIdText.
   ///
   /// In en, this message translates to:
-  /// **'CIF/Cluster ID'**
+  /// **'Cluster ID (Total # of accounts)'**
   String get clusterIdText;
 
   /// No description provided for @nameText.

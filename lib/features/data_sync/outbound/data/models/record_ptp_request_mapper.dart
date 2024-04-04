@@ -57,6 +57,9 @@ class RecordPtpRequestMapper {
   static const String transactionDetails =
       "transactionDetails"; // List<Map<String, dynamic>>
   static const String dispositionSubmitDate = "dispositionSubmitDate";
+  static const String medicalReportImageData = "medicalReportImageData";
+  static const String notaryAgreementImageData = "notaryAgreementImageData";
+  static const String vehicleSeizeImageData = "vehicleSeizeImageData";
 
   Future<Map<String, dynamic>> toJson({required RecordPtpDB dbModel}) async {
     Map<String, dynamic> data = {
@@ -89,7 +92,7 @@ class RecordPtpRequestMapper {
     if (dbModel.contactNumber != null) {
       data[contactNo] = dbModel.contactNumber;
     }
-  
+
     if (dbModel.personContacted != null) {
       data[personContacted] = dbModel.personContacted;
     }
@@ -165,6 +168,16 @@ class RecordPtpRequestMapper {
         _createUploadFileRecords(fileRecords: dbModel.vehicleInsuranceImages);
     data[vehicleInsuranceImageData] = vehicleInsuranceImageList;
 
+    var medicalReportImageList =
+        _createUploadFileRecords(fileRecords: dbModel.medicalReportImages);
+    data[medicalReportImageData] = medicalReportImageList;
+    var notaryAgreementImageList =
+        _createUploadFileRecords(fileRecords: dbModel.notaryAgreementImages);
+    data[notaryAgreementImageData] = notaryAgreementImageList;
+    var vehicleSeizeImageList =
+        _createUploadFileRecords(fileRecords: dbModel.vehicleSeizeImages);
+    data[vehicleSeizeImageData] = vehicleSeizeImageList;
+
     return data;
   }
 
@@ -235,8 +248,27 @@ class RecordPtpRequestMapper {
 
     List<RecordPtpFileDB> vehicleInsuranceImageList = [];
     if ((json[vehicleInsuranceImageData] as List<dynamic>?) != null) {
-      imageProofList = await _createFiles(
+      vehicleInsuranceImageList = await _createFiles(
           files: recordPtpEntity.selectedVehicleInsuranceImages,
+          fileHandler: fileHandler);
+    }
+
+    List<RecordPtpFileDB> medicalReportImageList = [];
+    if ((json[medicalReportImageData] as List<dynamic>?) != null) {
+      medicalReportImageList = await _createFiles(
+          files: recordPtpEntity.selectedMedicalReportsImages,
+          fileHandler: fileHandler);
+    }
+    List<RecordPtpFileDB> notaryAgreementImageList = [];
+    if ((json[notaryAgreementImageData] as List<dynamic>?) != null) {
+      notaryAgreementImageList = await _createFiles(
+          files: recordPtpEntity.selectedNotaryAgreementImages,
+          fileHandler: fileHandler);
+    }
+    List<RecordPtpFileDB> vehicleSeizeImageList = [];
+    if ((json[vehicleSeizeImageData] as List<dynamic>?) != null) {
+      vehicleSeizeImageList = await _createFiles(
+          files: recordPtpEntity.selectedGovtLetterImages,
           fileHandler: fileHandler);
     }
 
@@ -256,7 +288,6 @@ class RecordPtpRequestMapper {
       comments: json[comments] as String?,
       followUpDate: json[followUpDate] as String?,
       contactNumber: json[contactNo] as String?,
-    
       isVehicleSeen: json[isVehicleSeen] as bool?,
       vehicleIsWith: json[vehicleIsWith] as String?,
       vehicleImages: vehicleImageList,
@@ -280,6 +311,9 @@ class RecordPtpRequestMapper {
       enableSRVisit: json[enableSRVisit] as bool?,
       transactionDetails: transactionDetailList,
       vehicleInsuranceImages: vehicleInsuranceImageList,
+      medicalReportImages: medicalReportImageList,
+      notaryAgreementImages: notaryAgreementImageList,
+      vehicleSeizeImages: vehicleSeizeImageList,
     );
   }
 

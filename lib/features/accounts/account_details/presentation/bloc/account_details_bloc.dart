@@ -15,6 +15,7 @@ import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
+import "../../../../../core/utils/network_helper.dart";
 import "../../../../../core/utils/printer_utils.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../network/network_service.dart";
@@ -128,10 +129,12 @@ class AccountDetailsBloc
 
     accountDetailsRepository = accountDetailsRepo ??
         AccountDetailsRepositoryImpl(
-            accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
-            networkInfo: NetworkConnectivityInfo(),
-            accountDetailsApi:
-                AccountDetailsApi(CollectionNetworkClient().dio));
+          accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
+          networkInfo: NetworkConnectivityInfo(),
+          accountDetailsApi: AccountDetailsApi(
+            CollectionNetworkClient().dio,
+          ),
+        );
     paymentHistoryRepository = paymentHistoryRepo ??
         PaymentHistoryRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),

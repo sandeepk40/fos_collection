@@ -580,6 +580,20 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         recordPtpMomEntity.selectedDeathCertificateImages =
             event.selectedDeathCertificateImages ?? [];
         break;
+        case RecordPtpFieldSelect.medicalReports:
+        recordPtpMomEntity.selectedMedicalReportsImages =
+            event.selectedMedicalReportImages ?? [];
+        break;
+
+        case RecordPtpFieldSelect.notaryAgreement:
+        recordPtpMomEntity.selectedNotaryAgreementImages =
+            event.selectedNotaryAgreementImages ?? [];
+        break;
+
+        case RecordPtpFieldSelect.govtLetter:
+        recordPtpMomEntity.selectedGovtLetterImages =
+            event.selectedGovtLetterImages ?? [];
+        break;
       case RecordPtpFieldSelect.proofOfVisit:
         recordPtpMomEntity.selectProofOfVisitEntity =
             event.selectProofOfVisitEntity;
@@ -1056,7 +1070,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             "${kCanNotPayVehicleTheftStolen.toLowerCase()}") {
           return validateVehicleTheftStolen();
         } else if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
-                kVehicleSeized ||
+                kVehicleSeizedByGovt ||
             recordPtpMomEntity.selectSubDispositionEntity?.name ==
                 kVehicleSeizedAgency) {
           bool isSubDispositionValid = validateSubDisposition();
@@ -1080,7 +1094,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           return validateVehicleTheftStolen();
         }
         if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
-                kVehicleSeized ||
+                kVehicleSeizedByGovt ||
             recordPtpMomEntity.selectSubDispositionEntity?.name ==
                 kVehicleSeizedAgency) {
           bool isSubDispositionValid = validateSubDisposition();

@@ -1,4 +1,4 @@
-enum CaseType { PD, SBC, HBC, NPC, BD, DL }
+enum CaseType { pd, sbc, hbc, npc, bd, dl }
 
 enum RiskType { veryLowRisk, lowRisk, mediumRisk, highRisk, veryHighRisk, none }
 
@@ -55,6 +55,10 @@ enum PTPMoMFields {
   haveYouSeenFIR,
   vehicleSeized,
   deathCertificate,
+  medicalReport,
+  fir,
+  notaryAgreement,
+  govtLetterForVehicleSeize,
   none
 }
 
@@ -76,7 +80,13 @@ enum PtpMomHistoryAttachmentTypes {
 
 enum DispositionHistoryFilterType { ptpHistory, allMom }
 
-enum DispositionHistoryActionCodes { PTP, PTP_WALKIN_BR }
+enum DispositionHistoryActionCodes {
+  ptp("PTP"),
+  ptpWalkInBr("PTP_WALKIN_BR");
+
+  final String actionCode;
+  const DispositionHistoryActionCodes(this.actionCode);
+}
 
 enum CalendarEventType {
   highIntensity,

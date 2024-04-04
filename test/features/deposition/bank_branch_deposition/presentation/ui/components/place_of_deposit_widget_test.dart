@@ -9,7 +9,7 @@ import "package:fos_collection/features/deposition/bank_branch_deposition/presen
 import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {
-  var builder;
+  late GoldenBuilder builder;
 
   setUp(
     () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 2)},

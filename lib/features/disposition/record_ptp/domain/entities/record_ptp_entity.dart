@@ -14,67 +14,72 @@ import "record_ptp_enums.dart";
 import "package:image_picker/image_picker.dart";
 
 class RecordPtpEntity with EquatableMixin {
-  RecordPtpEntity({
-    this.allocatedAccountEntity,
-    this.modeOfContact = const [],
-    this.selectModeOfContact,
-    this.transactionType,
-    this.personContactedEntities = const [],
-    this.selectPersonContactedEntity,
-    this.dispositionEntities = const [],
-    this.selectDispositionEntity,
-    this.subDispositionEntities = const [],
-    this.selectSubDispositionEntity,
-    this.amount,
-    this.date,
-    this.calenderDate,
-    this.time,
-    this.vehicleWithEntities = const [],
-    this.selectVehicleWithEntity,
-    this.proofOfVisitEntities = const [],
-    this.selectProofOfVisitEntity,
-    this.addressEntities = const [],
-    this.selectAddressEntity,
-    this.contactEntities = const [],
-    this.selectContactEntity,
-    this.comments,
-    this.mentionText,
-    this.haveYouSeenVehicleOptions = const [],
-    this.selectedVehicleSeenOption,
-    this.selectedHaveSeenFIROption,
-    this.selectedInsuranceClaimFormOption,
-    this.selectedVehicleImages = const [],
-    this.selectedVehicleInsuranceImages = const [],
-    this.selectedInsuranceClaimFormImages = const [],
-    this.selectedProofOfImages = const [],
-    this.selectedFIRImages = const [],
-    this.selectedDeathCertificateImages = const [],
-    this.uploadedVehicleImages,
-    this.uploadedVehicleInsuranceImages,
-    this.uploadedInsuranceClaimFormImages,
-    this.uploadedFIRImages,
-    this.uploadedProofOfImages,
-    this.uploadedDeathCertificateImages,
-    this.selectedSupervisorVisitStatus,
-    this.longitude,
-    this.latitude,
-    this.isSendPaymentLinkStatus,
-    this.isCollectPaymentStatus,
-    this.isModeOfContactEnable,
-    this.selectedAddressIndex = -1,
-    this.selectedPhoneIndex = -1,
-    this.contactNumberText = "",
-    this.contactAddressText = "",
-    this.contactFullAddress = "",
-    this.isAllocatedUser,
-    this.isOffline,
-    this.isSubmitEnable,
-    this.ptpDateList,
-    this.userId,
-    this.superVisorVisitStatus,
-    this.customerTraceableStatusTypes,
-    this.totalConsumedLimit,
-  });
+  RecordPtpEntity(
+      {this.allocatedAccountEntity,
+      this.modeOfContact = const [],
+      this.selectModeOfContact,
+      this.transactionType,
+      this.personContactedEntities = const [],
+      this.selectPersonContactedEntity,
+      this.dispositionEntities = const [],
+      this.selectDispositionEntity,
+      this.subDispositionEntities = const [],
+      this.selectSubDispositionEntity,
+      this.amount,
+      this.date,
+      this.calenderDate,
+      this.time,
+      this.vehicleWithEntities = const [],
+      this.selectVehicleWithEntity,
+      this.proofOfVisitEntities = const [],
+      this.selectProofOfVisitEntity,
+      this.addressEntities = const [],
+      this.selectAddressEntity,
+      this.contactEntities = const [],
+      this.selectContactEntity,
+      this.comments,
+      this.mentionText,
+      this.haveYouSeenVehicleOptions = const [],
+      this.selectedVehicleSeenOption,
+      this.selectedHaveSeenFIROption,
+      this.selectedInsuranceClaimFormOption,
+      this.selectedVehicleImages = const [],
+      this.selectedVehicleInsuranceImages = const [],
+      this.selectedInsuranceClaimFormImages = const [],
+      this.selectedProofOfImages = const [],
+      this.selectedFIRImages = const [],
+      this.selectedDeathCertificateImages = const [],
+      this.uploadedVehicleImages,
+      this.uploadedVehicleInsuranceImages,
+      this.uploadedInsuranceClaimFormImages,
+      this.uploadedFIRImages,
+      this.uploadedProofOfImages,
+      this.uploadedDeathCertificateImages,
+      this.selectedSupervisorVisitStatus,
+      this.longitude,
+      this.latitude,
+      this.isSendPaymentLinkStatus,
+      this.isCollectPaymentStatus,
+      this.isModeOfContactEnable,
+      this.selectedAddressIndex = -1,
+      this.selectedPhoneIndex = -1,
+      this.contactNumberText = "",
+      this.contactAddressText = "",
+      this.contactFullAddress = "",
+      this.isAllocatedUser,
+      this.isOffline,
+      this.isSubmitEnable,
+      this.ptpDateList,
+      this.userId,
+      this.superVisorVisitStatus,
+      this.customerTraceableStatusTypes,
+      this.totalConsumedLimit,
+      this.selectedMedicalReportsImages = const [],
+      this.selectedNotaryAgreementImages = const [],
+      this.selectedGovtLetterImages = const [],
+      this.uploadMedicalReportsImages,
+      this.uploadNotaryAgreementImages,
+      this.uploadGovtLetterImages});
 
   AllocatedAccountEntity? allocatedAccountEntity;
   List<String> modeOfContact;
@@ -110,12 +115,18 @@ class RecordPtpEntity with EquatableMixin {
   List<XFile> selectedProofOfImages;
   List<XFile> selectedFIRImages;
   List<XFile> selectedDeathCertificateImages;
+  List<XFile> selectedMedicalReportsImages;
+  List<XFile> selectedGovtLetterImages;
+  List<XFile> selectedNotaryAgreementImages;
   List<MediaUploadEntity>? uploadedVehicleImages;
   List<MediaUploadEntity>? uploadedVehicleInsuranceImages;
   List<MediaUploadEntity>? uploadedInsuranceClaimFormImages;
   List<MediaUploadEntity>? uploadedProofOfImages;
   List<MediaUploadEntity>? uploadedFIRImages;
   List<MediaUploadEntity>? uploadedDeathCertificateImages;
+  List<MediaUploadEntity>? uploadMedicalReportsImages;
+  List<MediaUploadEntity>? uploadGovtLetterImages;
+  List<MediaUploadEntity>? uploadNotaryAgreementImages;
   bool? selectedSupervisorVisitStatus;
   double? longitude;
   double? latitude;
@@ -193,6 +204,12 @@ class RecordPtpEntity with EquatableMixin {
         superVisorVisitStatus,
         customerTraceableStatusTypes,
         totalConsumedLimit,
+        selectedMedicalReportsImages,
+        selectedGovtLetterImages,
+        selectedNotaryAgreementImages,
+        uploadMedicalReportsImages,
+        uploadGovtLetterImages,
+        uploadNotaryAgreementImages
       ];
 
   RecordPtpWhichForm? whichFormCase() {
@@ -503,6 +520,27 @@ class RecordPtpEntity with EquatableMixin {
           data[RecordPtpRequestMapper.vehicleIsWith] =
               selectVehicleWithEntity?.name ?? "";
         }
+
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kCustomerCriticallyIll.toLowerCase()}") {
+          data[RecordPtpRequestMapper.medicalReportImageData] =
+              uploadMedicalReportsImages?.map((e) => e.toMap()).toList() ?? [];
+        }
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kCustomerInJail.toLowerCase()}") {
+          data[RecordPtpRequestMapper.firData] =
+              uploadedFIRImages?.map((e) => e.toMap()).toList() ?? [];
+        }
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kCustomerHasSubleasedTheVehicle.toLowerCase()}") {
+          data[RecordPtpRequestMapper.notaryAgreementImageData] =
+              uploadNotaryAgreementImages?.map((e) => e.toMap()).toList() ?? [];
+        }
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kVehicleSeizedByGovt.toLowerCase()}") {
+          data[RecordPtpRequestMapper.vehicleSeizeImageData] =
+              uploadGovtLetterImages?.map((e) => e.toMap()).toList() ?? [];
+        }
         break;
       case RecordPtpWhichForm.canNotPayCall:
         if (selectSubDispositionEntity?.name == kCustomerExpired) {
@@ -574,6 +612,27 @@ class RecordPtpEntity with EquatableMixin {
           data[RecordPtpRequestMapper.vehicleIsWith] =
               selectVehicleWithEntity?.name ?? "";
         }
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kCustomerCriticallyIll.toLowerCase()}") {
+          data[RecordPtpRequestMapper.medicalReportImageData] =
+              uploadMedicalReportsImages?.map((e) => e.toMap()).toList() ?? [];
+        }
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kCustomerInJail.toLowerCase()}") {
+          data[RecordPtpRequestMapper.firData] =
+              uploadedFIRImages?.map((e) => e.toMap()).toList() ?? [];
+        }
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kCustomerHasSubleasedTheVehicle.toLowerCase()}") {
+          data[RecordPtpRequestMapper.notaryAgreementImageData] =
+              uploadNotaryAgreementImages?.map((e) => e.toMap()).toList() ?? [];
+        }
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kVehicleSeizedByGovt.toLowerCase()}") {
+          data[RecordPtpRequestMapper.vehicleSeizeImageData] =
+              uploadGovtLetterImages?.map((e) => e.toMap()).toList() ?? [];
+        }
+
         break;
       case RecordPtpWhichForm.customerNonContactableCall:
         data[RecordPtpRequestMapper.contactNo] = contactNumberText;
@@ -739,6 +798,32 @@ class RecordPtpEntity with EquatableMixin {
               mediaFilesList: selectedVehicleInsuranceImages,
               uploadMediaType: UploadMediaType.vehicleInsuranceImages));
         }
+
+        if (selectSubDispositionEntity?.name == kCustomerCriticallyIll) {
+          if (selectedMedicalReportsImages.isNotEmpty) {
+            uploadFiles.add(UploadMediaS3Model(
+                mediaFilesList: selectedMedicalReportsImages,
+                uploadMediaType: UploadMediaType.medicalReportImages));
+          }
+        }
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kCustomerInJail.toLowerCase()}") {
+          uploadFiles.add(UploadMediaS3Model(
+              mediaFilesList: selectedFIRImages,
+              uploadMediaType: UploadMediaType.firImage));
+        }
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kCustomerHasSubleasedTheVehicle.toLowerCase()}") {
+          uploadFiles.add(UploadMediaS3Model(
+              mediaFilesList: selectedNotaryAgreementImages,
+              uploadMediaType: UploadMediaType.notaryAgreementImages));
+        }
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kVehicleSeizedByGovt.toLowerCase()}") {
+          uploadFiles.add(UploadMediaS3Model(
+              mediaFilesList: selectedGovtLetterImages,
+              uploadMediaType: UploadMediaType.govtLetterImage));
+        }
         break;
       case RecordPtpWhichForm.canNotPayCall:
         if (selectSubDispositionEntity?.name == kCustomerExpired) {
@@ -773,6 +858,34 @@ class RecordPtpEntity with EquatableMixin {
                 mediaFilesList: selectedDeathCertificateImages,
                 uploadMediaType: UploadMediaType.deathCertificateImage));
           }
+        }
+
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            kCustomerCriticallyIll.toLowerCase()) {
+          if (selectedMedicalReportsImages.isNotEmpty) {
+            uploadFiles.add(UploadMediaS3Model(
+                mediaFilesList: selectedMedicalReportsImages,
+                uploadMediaType: UploadMediaType.medicalReportImages));
+          }
+        }
+
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kCustomerInJail.toLowerCase()}") {
+          uploadFiles.add(UploadMediaS3Model(
+              mediaFilesList: selectedFIRImages,
+              uploadMediaType: UploadMediaType.firImage));
+        }
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kCustomerHasSubleasedTheVehicle.toLowerCase()}") {
+          uploadFiles.add(UploadMediaS3Model(
+              mediaFilesList: selectedNotaryAgreementImages,
+              uploadMediaType: UploadMediaType.notaryAgreementImages));
+        }
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kVehicleSeizedByGovt.toLowerCase()}") {
+          uploadFiles.add(UploadMediaS3Model(
+              mediaFilesList: selectedGovtLetterImages,
+              uploadMediaType: UploadMediaType.govtLetterImage));
         }
         if (selectedVehicleSeenOption == kYes &&
             selectedVehicleImages.isNotEmpty) {
@@ -847,6 +960,15 @@ class RecordPtpEntity with EquatableMixin {
           break;
         case UploadMediaType.deathCertificateImage:
           uploadedDeathCertificateImages = element.value;
+          break;
+        case UploadMediaType.medicalReportImages:
+          uploadMedicalReportsImages = element.value;
+          break;
+        case UploadMediaType.notaryAgreementImages:
+          uploadNotaryAgreementImages = element.value;
+          break;
+        case UploadMediaType.govtLetterImage:
+          uploadGovtLetterImages = element.value;
           break;
         default:
           break;

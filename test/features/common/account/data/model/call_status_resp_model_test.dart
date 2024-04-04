@@ -22,7 +22,7 @@ void main() {
       expect(result.status, "success");
       expect(result.data?.message, "Knowlarity info");
       expect(result.data?.status, "STARTED");
-      expect(result.data?.call_id, "29918d9b-dc13-4db1-902c-e752d3b663c2");
+      expect(result.data?.callId, "29918d9b-dc13-4db1-902c-e752d3b663c2");
     });
 
     test("toJson converts CallStatusResponseModel to a valid JSON", () {
@@ -32,7 +32,7 @@ void main() {
         data: CallStatusDetailsResponseModel(
           message: "Knowlarity info",
           status: "STARTED",
-          call_id: "29918d9b-dc13-4db1-902c-e752d3b663c2",
+          callId: "29918d9b-dc13-4db1-902c-e752d3b663c2",
         ),
       );
 
@@ -45,7 +45,7 @@ void main() {
       expect(result["data"], isA<CallStatusDetailsResponseModel>());
       expect(result["data"].message, "Knowlarity info");
       expect(result["data"].status, "STARTED");
-      expect(result["data"].call_id, "29918d9b-dc13-4db1-902c-e752d3b663c2");
+      expect(result["data"].callId, "29918d9b-dc13-4db1-902c-e752d3b663c2");
     });
 
     test("fromJson handles null values gracefully", () {
@@ -80,7 +80,7 @@ void main() {
       // Assert
       expect(result.message, "Knowlarity info");
       expect(result.status, "STARTED");
-      expect(result.call_id, "29918d9b-dc13-4db1-902c-e752d3b663c2");
+      expect(result.callId, "29918d9b-dc13-4db1-902c-e752d3b663c2");
     });
 
     test("toJson converts CallStatusDetailsResponseModel to a valid JSON", () {
@@ -88,7 +88,7 @@ void main() {
       final model = CallStatusDetailsResponseModel(
         message: "Knowlarity info",
         status: "STARTED",
-        call_id: "29918d9b-dc13-4db1-902c-e752d3b663c2",
+        callId: "29918d9b-dc13-4db1-902c-e752d3b663c2",
       );
 
       // Act
@@ -114,7 +114,7 @@ void main() {
       // Assert
       expect(result.message, isNull);
       expect(result.status, isNull);
-      expect(result.call_id, isNull);
+      expect(result.callId, isNull);
     });
   });
 }

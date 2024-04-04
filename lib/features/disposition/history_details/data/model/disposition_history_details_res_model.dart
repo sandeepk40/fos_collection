@@ -125,34 +125,34 @@ class HistoryDetailsModel {
   @JsonKey(name: "dispositionDocuments", defaultValue: [])
   final List<DispositionDocuments> dispositionDocuments;
 
-  HistoryDetailsModel(
-      this.loanAccountNumber,
-      this.personContacted,
-      this.referenceNumber,
-      this.modeOfContact,
-      this.creationDate,
-      this.disposition,
-      this.subDisposition,
-      this.actionCode,
-      this.ptpAmount,
-      this.ptpDate,
-      this.followUpDate,
-      this.contactNumber,
-      this.contactAddress,
-      this.comments,
-      this.deathCertificate,
-      this.latitude,
-      this.longitude,
-      this.vehicleIsWith,
-      this.time,
-      this.visitTypeProof,
-      this.mentionText,
-      this.dispositionDocuments,
-      this.enableSRVisit,
-      this.firSeen,
-      this.insuranceClaimSeen,
-      this.vehicleSeen
-      );
+  HistoryDetailsModel({
+    required this.loanAccountNumber,
+    required this.personContacted,
+    required this.referenceNumber,
+    required this.modeOfContact,
+    required this.creationDate,
+    required this.disposition,
+    required this.subDisposition,
+    required this.actionCode,
+    required this.ptpAmount,
+    required this.ptpDate,
+    required this.followUpDate,
+    required this.contactNumber,
+    required this.contactAddress,
+    required this.comments,
+    required this.deathCertificate,
+    required this.latitude,
+    required this.longitude,
+    required this.vehicleIsWith,
+    required this.time,
+    required this.visitTypeProof,
+    required this.mentionText,
+    required this.dispositionDocuments,
+    required this.enableSRVisit,
+    required this.firSeen,
+    required this.insuranceClaimSeen,
+    required this.vehicleSeen,
+  });
 
   factory HistoryDetailsModel.fromJson(Map<String, dynamic> json) =>
       _$HistoryDetailsModelFromJson(json);

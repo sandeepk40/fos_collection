@@ -9,7 +9,7 @@ import "package:golden_toolkit/golden_toolkit.dart";
 import "../../../../../common/testable_widget_wrapper.dart";
 
 void main() {
-  var builder;
+  late GoldenBuilder builder;
 
   setUp(
     () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},

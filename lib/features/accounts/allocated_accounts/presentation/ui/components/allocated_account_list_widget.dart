@@ -41,15 +41,15 @@ class AllocatedAccountsListWidget extends StatelessWidget {
           riskRatingText: listAccounts[index].riskRatingText,
           riskRatingColor: listAccounts[index].riskRatingColor!,
           contactNumberEntity: listAccounts[index].contactNumberList ?? [],
-          is3BrokenPTP: listAccounts[index].is3BrokenPTP??false,
+          is3BrokenPTP: listAccounts[index].is3BrokenPTP ?? false,
           onTapCard: () {
             allocatedAccountsActions?.onCardTap(
-                listAccounts[index].loanAccountNumber,
-                listAccounts[index].contactNumberList,
-                listAccounts[index].addressEntity,
-                listAccounts[index].accountName,
-                listAccounts[index].customerEmail,
-                listAccounts[index].legalInitiated);
+                loanAccountNumber: listAccounts[index].loanAccountNumber,
+                contactNumberList: listAccounts[index].contactNumberList,
+                contactAddressList: listAccounts[index].addressEntity,
+                userName: listAccounts[index].accountName,
+                customerEmail: listAccounts[index].customerEmail,
+                legalInitiated: listAccounts[index].legalInitiated);
           },
         );
       },

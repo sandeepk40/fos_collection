@@ -25,6 +25,7 @@ class ImageCaptureWidget extends StatelessWidget {
   final List<XFile> imageList;
   final Function(List<XFile>) onCaptureSuccess;
   final Function(List<XFile>) onImageDeleted;
+  final Function()? onImageDownload;
   late ImageSource imageSource;
   final bool isCameraOnly;
   final String? toolTiptext;
@@ -42,6 +43,7 @@ class ImageCaptureWidget extends StatelessWidget {
       required this.imageList,
       required this.onCaptureSuccess,
       required this.onImageDeleted,
+      this.onImageDownload,
       this.toolTiptext = "",
       this.isImageMandatory = false,
       this.isFileUpload = false,
@@ -86,6 +88,7 @@ class ImageCaptureWidget extends StatelessWidget {
                 subTitle,
                 isCameraOnly: isCameraOnly,
                 isMultipleImageRequired: isMultipleImageRequired,
+            onImageDownload: onImageDownload,
                 onImageButtonPressed: (context, imageSource) =>
                     _onImageButtonPressed(context, imageSource!),
                 _showBottomSheet, (index) {
@@ -201,6 +204,7 @@ class ImageGalleryWidget extends StatelessWidget {
   final Function(BuildContext, ImageSource? imageSource)? onImageButtonPressed;
   final Function(BuildContext) onCaptureImageCLicked;
   final Function(int index) onImageDeleted;
+  final Function()? onImageDownload;
   final Widget? leadingTitleWidget;
   final EdgeInsets? contentPaddingTitleWidget;
 
@@ -208,6 +212,7 @@ class ImageGalleryWidget extends StatelessWidget {
       this.onCaptureImageCLicked, this.onImageDeleted,
       {super.key,
       this.isCameraOnly,
+      this.onImageDownload,
       this.onImageButtonPressed,
       this.isMultipleImageRequired = true,
       this.leadingTitleWidget,
@@ -237,12 +242,17 @@ class ImageGalleryWidget extends StatelessWidget {
                           key: GlobalKey(),
                           popList: [
                             context
-                                .dispositionAndDepositionLocalization.deleteText
+                                .dispositionAndDepositionLocalization.deleteText,
+                            if(onImageDownload!=null)context.allocatedAccountLocalization.download
                           ],
                           onItemSelected: (value) {
-                            if (imageList.isNotEmpty) {
+                            if (imageList.isNotEmpty&&value==0) {
                               onImageDeleted(0);
                             }
+                            if(onImageDownload!=null&&value==1){
+                              onImageDownload!();
+                            }
+
                           }),
                       contentPadding: contentPaddingTitleWidget ??
                           EdgeInsets.symmetric(horizontal: Constants.kSize16),

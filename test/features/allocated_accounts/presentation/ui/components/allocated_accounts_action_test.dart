@@ -15,12 +15,15 @@ import "package:fos_collection/features/common/account/data/repository_imp/call_
 import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
 import "package:fos_collection/features/common/account_search/bloc/accounts_search_bloc.dart";
 import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
+import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
+import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "package:mocktail/mocktail.dart";
+import '../../../../common/account/data/datasource/local/allocated_accounts_db_datasource_test.dart';
 import "../../../../common/testable_widget_wrapper.dart";
-import "../../../data/datasource/remote/local/allocated_accounts_db_datasource_test.dart";
-import "../../../mock_data/mock_allocated_accounts_remote_data_source.dart";
+import '../../../../common/account/mock_data/mock_allocated_accounts_remote_data_source.dart';
 
+class MockUserInfoRepository extends Mock implements UserInfoRepository {}
 void main() async {
   late AllocatedAccountsActions allocatedAccountsActions;
   late MockOnlineCallApi mockOnlineCallApi;
@@ -34,6 +37,14 @@ void main() async {
   late MockCallStatusCompletedApi mockCallStatusCompletedApi;
   late CallStatusRepositoryImpl callStatusRepositoryImpl;
   late MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource;
+  late MockUserInfoRepository mockUserInfoRepository;
+  UserInfoEntity userInfoEntity = UserInfoEntity(
+      name: "Swapnil",
+      branchCode: "HO",
+      designationCode: "L4DH",
+      empCode: "24004088",
+      emailId: "AGARWALLA.ROHIT@MAHINDRA.COM",
+      mobileNo: "9678006780");
 
   final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
       onlineCallRepo: OnlineCallRepositoryImpl(
@@ -60,6 +71,7 @@ void main() async {
     mockAllocatedAccountSuccessApi = MockAllocatedAccountSuccessApi();
     mockAllocatedAccountsDbSource = MockAllocatedAccountsDbSource();
     mockAllocatedAccountSyncDBSource = MockAllocatedAccountSyncDBSource();
+    mockUserInfoRepository = MockUserInfoRepository();
     accountsRepositoryImpl = AllocatedAccountsRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
         allocatedAccountApi: mockAllocatedAccountSuccessApi,
@@ -76,6 +88,17 @@ void main() async {
     callStatusRepositoryImpl = CallStatusRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
         callStatusInfoApi: mockCallStatusCompletedApi);
+    when(() => mockUserInfoRepository.getUserInfo()).thenAnswer(
+          (_) => Future.value(UserInfoEntity(
+          name: userInfoEntity.name,
+          branchCode: userInfoEntity.branchCode,
+          designationCode: userInfoEntity.designationCode,
+          emailId: userInfoEntity.emailId,
+          mobileNo: userInfoEntity.mobileNo,
+          empCode: userInfoEntity.empCode,
+          userRole: userInfoEntity.userRole,
+          userType: userInfoEntity.userType)),
+    );
   });
   testWidgets("Allocated Accounts - Actions  Navigate to Account Details",
       (WidgetTester tester) async {
@@ -83,7 +106,7 @@ void main() async {
         accountListingRepo: accountsRepositoryImpl,
         filterRepositoryRepo: filterRepositoryImpl,
         onlineCallRepo: onlineCallRepositoryImpl,
-        callStatusRepository: callStatusRepositoryImpl);
+        callStatusRepository: callStatusRepositoryImpl,userInfoRepository: mockUserInfoRepository);
 
     final widget = TestableWidgetWrapperWithoutNavigator(
       childWidget: MultiBlocProvider(
@@ -105,7 +128,12 @@ void main() async {
     List<ContactNumberEntity>? contactNumberList = [];
     //Tap on Account Card
     allocatedAccountsActions.onCardTap(
-        "123456", contactNumberList, [], "Testing", "", false);
+        loanAccountNumber: "123456",
+        contactNumberList: contactNumberList,
+        contactAddressList: [],
+        userName: "Testing",
+        customerEmail: "",
+        legalInitiated: false);
     await tester.pumpAndSettle();
     expect(find.byType(AccountDetailsScreen), findsNothing);
   });
@@ -115,7 +143,7 @@ void main() async {
         accountListingRepo: accountsRepositoryImpl,
         filterRepositoryRepo: filterRepositoryImpl,
         onlineCallRepo: onlineCallRepositoryImpl,
-        callStatusRepository: callStatusRepositoryImpl);
+        callStatusRepository: callStatusRepositoryImpl,userInfoRepository: mockUserInfoRepository);
 
     final widget = TestableWidgetWrapperWithoutNavigator(
       childWidget: MultiBlocProvider(
@@ -145,7 +173,7 @@ void main() async {
         accountListingRepo: accountsRepositoryImpl,
         filterRepositoryRepo: filterRepositoryImpl,
         onlineCallRepo: onlineCallRepositoryImpl,
-        callStatusRepository: callStatusRepositoryImpl);
+        callStatusRepository: callStatusRepositoryImpl,userInfoRepository: mockUserInfoRepository);
 
     final widget = TestableWidgetWrapperWithoutNavigator(
       childWidget: MultiBlocProvider(

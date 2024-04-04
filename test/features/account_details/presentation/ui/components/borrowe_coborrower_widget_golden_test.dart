@@ -11,7 +11,7 @@ import "package:fos_collection/features/accounts/account_details/presentation/ui
 import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {
-  var builder;
+  late GoldenBuilder builder;
 
   setUp(
     () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},
@@ -97,7 +97,7 @@ void main() {
 
   AccountDetailsEntity getAccountDetails(
       {bool isIndividual = false, bool isExpanded = false}) {
-    var borrwerEntity;
+    BorrowerDetailsEntity? borrwerEntity;
     if (isIndividual) {
       borrwerEntity = BorrowerDetailsEntity(
           borrowerTitle: "Basic Profile",

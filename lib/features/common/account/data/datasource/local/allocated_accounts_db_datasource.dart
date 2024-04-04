@@ -85,7 +85,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
 
     buildQuery = "$kColumnUnpaidMonth = true";
     if (is3BrokenPTP != null) {
-      buildQuery = buildQuery + " AND $kColumnIs3BrokenPTP = $is3BrokenPTP";
+      buildQuery = "$buildQuery AND $kColumnIs3BrokenPTP = $is3BrokenPTP";
     }
     var accountListUnpaid = dbSource.getAllocatedAccounts(buildQuery);
     listAllocatedAccounts.addAll(sortByDateAmount(accountListUnpaid));
@@ -93,7 +93,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
     buildQuery =
         '$kColumnPartiallyPaid = true AND $kColumnFrequency = "$kMonthly"';
     if (is3BrokenPTP != null) {
-      buildQuery = buildQuery + " AND $kColumnIs3BrokenPTP = $is3BrokenPTP";
+      buildQuery = "$buildQuery AND $kColumnIs3BrokenPTP = $is3BrokenPTP";
     }
     var accountListPartially = dbSource.getAllocatedAccounts(buildQuery);
     listAllocatedAccounts.addAll(sortByDateAmount(accountListPartially));
@@ -101,7 +101,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
     buildQuery =
         '$kColumnPartiallyPaid = true AND $kColumnFrequency = "$kQuarterly"';
     if (is3BrokenPTP != null) {
-      buildQuery = buildQuery + " AND $kColumnIs3BrokenPTP = $is3BrokenPTP";
+      buildQuery = "$buildQuery AND $kColumnIs3BrokenPTP = $is3BrokenPTP";
     }
     var accountListPartiallyQuarterly =
         dbSource.getAllocatedAccounts(buildQuery);
@@ -111,7 +111,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
     buildQuery =
         '$kColumnPartiallyPaid = true AND $kColumnFrequency = "$kHalfYearly"';
     if (is3BrokenPTP != null) {
-      buildQuery = buildQuery + " AND $kColumnIs3BrokenPTP = $is3BrokenPTP";
+      buildQuery = "$buildQuery AND $kColumnIs3BrokenPTP = $is3BrokenPTP";
     }
     var accountListPartiallyHalfYearly =
         dbSource.getAllocatedAccounts(buildQuery);
@@ -120,7 +120,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
 
     buildQuery = '$kColumnFullyPaid = true AND $kColumnFrequency = "$kMonthly"';
     if (is3BrokenPTP != null) {
-      buildQuery = buildQuery + " AND $kColumnIs3BrokenPTP = $is3BrokenPTP";
+      buildQuery = "$buildQuery AND $kColumnIs3BrokenPTP = $is3BrokenPTP";
     }
     var accountListFullyPaid = dbSource.getAllocatedAccounts(buildQuery);
     listAllocatedAccounts.addAll(sortByDateAmount(accountListFullyPaid));
@@ -128,7 +128,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
     buildQuery =
         '$kColumnFullyPaid = true AND $kColumnFrequency = "$kQuarterly"';
     if (is3BrokenPTP != null) {
-      buildQuery = buildQuery + " AND $kColumnIs3BrokenPTP = $is3BrokenPTP";
+      buildQuery = "$buildQuery AND $kColumnIs3BrokenPTP = $is3BrokenPTP";
     }
     var accountListFullyPaidQuarterly =
         dbSource.getAllocatedAccounts(buildQuery);
@@ -138,7 +138,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
     buildQuery =
         '$kColumnFullyPaid = true AND $kColumnFrequency = "$kHalfYearly"';
     if (is3BrokenPTP != null) {
-      buildQuery = buildQuery + " AND $kColumnIs3BrokenPTP = $is3BrokenPTP";
+      buildQuery = "$buildQuery AND $kColumnIs3BrokenPTP = $is3BrokenPTP";
     }
     var accountListFullyPaidHalfYearly =
         dbSource.getAllocatedAccounts(buildQuery);
@@ -195,12 +195,22 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
             }
           }
         }
+
+        if (buildQuery.trim().endsWith("OR")) {
+          buildQuery = buildQuery.substring(0, buildQuery.length - 3);
+        }
+
+        buildQuery += " AND ";
       }
+
     });
 
-    if (buildQuery.trim().endsWith("OR")) {
-      buildQuery = buildQuery.substring(0, buildQuery.length - 3);
+
+    if (buildQuery.trim().endsWith("AND")) {
+      buildQuery = buildQuery.substring(0, buildQuery.length - 4);
     }
+
+
     var valueOfSortBy = query?["sortby"] as String?;
     if (valueOfSortBy?.isNotEmpty ?? false) {
       if (buildQuery.isNotEmpty) {

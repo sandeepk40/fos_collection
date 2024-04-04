@@ -50,7 +50,7 @@ class CommonUtils {
       }
       String formattedHour = hourIn12HourFormat.toString().padLeft(2, "0");
       String formattedMinute = lastSyncDate.minute.toString().padLeft(2, "0");
-      return "${DateFormat(DateTimeHelper.dateFormat_ddMMMyyyy).format(lastSyncDate)} | $formattedHour:$formattedMinute $period";
+      return "${DateFormat(DateTimeHelper.dateFormatDdMmmYyyy).format(lastSyncDate)} | $formattedHour:$formattedMinute $period";
     } else {
       return "";
     }
@@ -189,7 +189,7 @@ class CommonUtils {
       if (subDisposition == kInsuranceClaimPending) {
         uiControlsFields.add(kSeenInsuranceClaimForm);
       }
-      if (subDisposition != kVehicleSeized ||
+      if (subDisposition != kVehicleSeizedByGovt ||
           subDisposition != kCustomerNonContactble ||
           subDisposition != kCustomerShifted ||
           subDisposition.toLowerCase() !=

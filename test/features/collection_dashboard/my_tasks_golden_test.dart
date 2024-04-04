@@ -5,7 +5,7 @@ import "package:fos_collection/features/collection_dashboard/presentation/ui/wid
 import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {
-  var builder;
+  late GoldenBuilder builder;
 
   setUp(
         () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},

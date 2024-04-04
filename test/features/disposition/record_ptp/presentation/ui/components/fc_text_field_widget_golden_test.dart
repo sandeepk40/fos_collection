@@ -5,7 +5,7 @@ import "package:fos_collection/features/common/components/fc_text_field_widget.d
 import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {
-  var builder;
+  late GoldenBuilder builder;
 
   setUp(
     () => {builder = GoldenBuilder.grid(columns: 3, widthToHeightRatio: 1)},

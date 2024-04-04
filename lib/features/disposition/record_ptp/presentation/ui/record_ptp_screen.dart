@@ -21,22 +21,16 @@ import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
 import "../../../../../core/utils/user_restrictions_dialog_helper.dart";
-import "../../../../common/soa/component/bloc/soa_bloc.dart";
-import "../../../../payment/presentation/bloc/collect_payment_bloc.dart";
-import "../../../../payment/presentation/ui/collect_payment_screen.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../history/presentation/bloc/disposition_history_bloc.dart";
 import "../../../history/presentation/ui/disposition_history_screen.dart";
 import "../../domain/entities/record_ptp_entity.dart";
 import "../../domain/entities/record_ptp_enums.dart";
-import "../bloc/payment_link_bloc.dart";
-import "../bloc/payment_link_event.dart";
 import "../bloc/record_ptp_bloc.dart";
 import "components/mode_of_contact_widget.dart";
 import "components/record_ptp_mom_field_widget.dart";
-import "payment_link_screen.dart";
-import "view_soa_screen.dart";
+import "record_ptp_screen_actions.dart";
 
 class RecordPtpPage extends StatelessWidget {
   const RecordPtpPage(
@@ -61,6 +55,7 @@ class RecordPtpPage extends StatelessWidget {
           isSendPaymentLinkStatus: isSendPaymentLinkStatus,
           isCollectPaymentStatus: isCollectPaymentStatus,
           isAllocatedUser: isAllocatedUser,
+          recordPtpScreenActions: RecordPtpScreenActions(),
         ),
       ),
     );
@@ -73,12 +68,14 @@ class RecordPtpView extends StatefulWidget {
       this.hpaNumber = "",
       this.isSendPaymentLinkStatus,
       this.isCollectPaymentStatus,
-      this.isAllocatedUser = true});
+      this.isAllocatedUser = true,
+      this.recordPtpScreenActions});
 
   final String hpaNumber;
   final bool? isSendPaymentLinkStatus;
   final bool? isCollectPaymentStatus;
   final bool isAllocatedUser;
+  final RecordPtpScreenActions? recordPtpScreenActions;
 
   @override
   State<RecordPtpView> createState() => _RecordPtpViewState();
@@ -194,18 +191,7 @@ class _RecordPtpViewState extends State<RecordPtpView> {
             CommonUtils.showSnackBar(state.showMessage.toString(), context);
           }
           if (state.collectPaymentScreenNavigation == true) {
-            RecordPtpEntity? recordPtpEntity =
-                context.read<RecordPtpBloc>().recordPtpMomEntity;
-            collectionGlobalNavigatorKey.currentState?.push(
-              MaterialPageRoute(
-                builder: (context) => BlocProvider(
-                  create: (context) => CollectPaymentBloc()
-                    ..add(InitialCollectPaymentEvent(
-                        recordPtpEntity: recordPtpEntity)),
-                  child: CollectPaymentScreen(),
-                ),
-              ),
-            );
+            widget.recordPtpScreenActions?.collectPaymentNavigation(context);
           }
           if (state.restriction != null && state.restriction!.isNotEmpty) {
             List<RestrictionType> restriction = state.restriction!;
@@ -395,49 +381,19 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                                 ? () async {
                                     switch (buttonTitle) {
                                       case kViewSOA:
-                                        collectionGlobalNavigatorKey
-                                            .currentState
-                                            ?.push(
-                                          MaterialPageRoute(
-                                            builder: (buildContext) {
-                                              return MultiBlocProvider(
-                                                providers: [
-                                                  BlocProvider.value(
-                                                      value: BlocProvider.of<
-                                                              RecordPtpBloc>(
-                                                          context)),
-                                                  BlocProvider<SOABloc>(
-                                                    create: (BuildContext
-                                                            context) =>
-                                                        SOABloc(),
-                                                  ),
-                                                ],
-                                                child: ViewSOAScreen(
-                                                    contractNo: hpaNo,
-                                                    empCode: state
-                                                        .recordPtpEntity
-                                                        ?.userId),
-                                              );
-                                            },
-                                          ),
-                                        );
+                                        widget.recordPtpScreenActions
+                                            ?.viewSOANavigation(
+                                                context: context,
+                                                hpaNumber: hpaNo ?? "",
+                                                userID: state.recordPtpEntity
+                                                        ?.userId ??
+                                                    "");
                                         break;
                                       case kProceed:
                                         if (disposition == kSendPaymentLink) {
-                                          await Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                              builder: (context) =>
-                                                  BlocProvider(
-                                                create: (context) =>
-                                                    PaymentLinkBloc()
-                                                      ..add(InitialPaymentLinkEvent(
-                                                          recordPtpEntity:
-                                                              recordPtpEntity)),
-                                                child: PaymentLinkScreen(),
-                                              ),
-                                            ),
-                                          );
+                                          widget.recordPtpScreenActions
+                                              ?.paymentLinkANavigation(
+                                                  recordPtpEntity);
                                         } else if (disposition ==
                                             kCollectPayment) {
                                           context.read<RecordPtpBloc>().add(

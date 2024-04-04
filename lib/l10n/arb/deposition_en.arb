@@ -183,6 +183,8 @@
   "viewCalendar":"View Calendar",
   "calendar":"Calendar",
   "removeReportedError":"Remove Reported Error",
-  "removeReportedErrButtonPrefix":"Remove reported error on"
-
+  "removeReportedErrButtonPrefix":"Remove reported error on",
+  "notaryAgreementText":"Notary agreement",
+  "govtLetterForVehicleSeizeText":"Govt letter for vehicle seize",
+  "medicalReportText":"Medical report"
   }

@@ -19,6 +19,9 @@ final bankBranchDepositionScreen =
     MaterialPageRoute(builder: (_) => Container());
 final recordPtpScreen = MaterialPageRoute(builder: (_) => Container());
 final accountDetailsScreen = MaterialPageRoute(builder: (_) => Container());
+final viewSOAScreenNavigator = MaterialPageRoute(builder: (_) => Container());
+final sendPaymentLinkNavigator = MaterialPageRoute(builder: (_) => Container());
+final collectPaymentNavigator = MaterialPageRoute(builder: (_) => Container());
 
 class TestableWidgetWrapper extends StatelessWidget {
   TestableWidgetWrapper(

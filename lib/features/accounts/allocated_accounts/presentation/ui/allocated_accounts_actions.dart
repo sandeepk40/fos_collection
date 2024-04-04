@@ -4,6 +4,7 @@ import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_route.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../common/account/domain/entities/contact_address_entity.dart";
+import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../account_details/presentation/ui/accounts_details_screen.dart";
 
@@ -38,5 +39,12 @@ class AllocatedAccountsActions {
               customerEmail: customerEmail ?? "",
               contactAddresses: contactAddressList ?? []);
         }));
+  }
+
+  Future<void> navigateToRecordPTP(String hpaNumber) async{
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (context) {
+      return RecordPtpPage(hpaNumber: hpaNumber);
+    }));
   }
 }

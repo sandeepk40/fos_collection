@@ -23,6 +23,7 @@ class CalendarWidget extends StatefulWidget {
   List<DateTime>? highIntensityDates;
   List<DateTime>? lowIntensityDates;
   bool? isOffline;
+  bool? isUpdateCalendar;
 
   CalendarWidget(
       {Key? key,
@@ -36,6 +37,7 @@ class CalendarWidget extends StatefulWidget {
       this.selectedDate,
       this.rangeStartDate,
       this.isOffline,
+      this.isUpdateCalendar,
       this.rangeEndDate,
       this.highIntensityDates,
       this.lowIntensityDates,
@@ -217,6 +219,13 @@ class _CalendarWidgetState extends State<CalendarWidget> {
       _focusedDay = widget.selectedDate ?? DateTime.now();
       _previousMonth = DateTime.now();
       currentSelectedCalendarFormat = widget.selectedCalendarFormat;
+    }
+
+    if (widget.isUpdateCalendar == true) {
+      _selectedDay = widget.selectedCalendarFormat == CalendarFormat.week
+          ? DateTime.now()
+          : null;
+      _focusedDay = DateTime.now();
     }
 
     return Column(

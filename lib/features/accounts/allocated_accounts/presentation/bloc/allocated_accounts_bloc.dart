@@ -166,8 +166,7 @@ class AllocatedAccountsBloc
     final userInfoEntity = await userInfoRepository.getUserInfo();
     if (userInfoEntity.isSupervisor()) {
       filterList.removeWhere((element) =>
-          element.type ==
-          AllocatedAccountsConstants.kSupervisorReferredFilterType);
+          element.type == kMapKeySupervisorReferred);
     }
     return filterList;
   }

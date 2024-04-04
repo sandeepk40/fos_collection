@@ -339,6 +339,7 @@ const String kMapKeyRollRate = "Rollrate";
 const String kMapKeyActions = "Actions";
 const String kMapKeyFrequencyOfPayments = "frequencyOfPayments";
 const String kMapKeySortBy = "sortBy";
+const String kMapKeySupervisorReferred = "supervisorReferred";
 const String kMapKeyRiskRating = "RiskRating";
 const String kPrimaryNumber = "PRIMARYMOBILENO";
 const String kAlternateNumber = "ALTERNATEMOBILENO";

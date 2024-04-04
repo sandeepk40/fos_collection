@@ -39,7 +39,7 @@ class DispositionUtils {
         return PTPMoMFields.medicalReport;
       case kCustomerHasSubleasedTheVehicle:
         return PTPMoMFields.notaryAgreement;
-      case kVehicleSeized:
+      case kVehicleSeizedByGovt:
         return PTPMoMFields.govtLetterForVehicleSeize;
       case kCustomerInJail:
         return PTPMoMFields.fir;
@@ -341,17 +341,17 @@ class DispositionUtils {
       ];
     }
 
-    if (subDisposition.toLowerCase() == kVehicleSeized.toLowerCase()) {
+    if (subDisposition.toLowerCase() == kVehicleSeizedByGovt.toLowerCase()) {
       uiControls[kWillNotPay + kVisitText] = [
         kAddComments,
         kRequestSuperVisorVisit,
-        kVehicleSeized
+        kVehicleSeizedByGovt
       ];
 
       uiControls[kCanNotPay + kVisitText] = [
         kAddComments,
         kRequestSuperVisorVisit,
-        kVehicleSeized
+        kVehicleSeizedByGovt
       ];
     }
 

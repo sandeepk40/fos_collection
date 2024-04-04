@@ -229,21 +229,25 @@ class PTPWidgetList extends StatelessWidget {
           ));
           break;
         case PTPMoMFields.fir:
-          widgetList.add(FIRImageCopyWidget(
-            selectedFIRImages:
-                state.recordPtpEntity?.selectedMedicalReportsImages ?? [],
+          widgetList.add(Column(
+            children: [
+              FIRImageCopyWidget(
+                  selectedFIRImages:
+                      state.recordPtpEntity?.selectedFIRImages ?? [],
+                  showDivider: true),
+            ],
           ));
           break;
         case PTPMoMFields.notaryAgreement:
           widgetList.add(NotaryAgreementImageWidget(
             selectedNotaryAgreementImages:
-                state.recordPtpEntity?.selectedMedicalReportsImages ?? [],
+                state.recordPtpEntity?.selectedNotaryAgreementImages ?? [],
           ));
           break;
         case PTPMoMFields.govtLetterForVehicleSeize:
           widgetList.add(GovtLetterImageWidget(
             selectedGovtLetterImages:
-                state.recordPtpEntity?.selectedMedicalReportsImages ?? [],
+                state.recordPtpEntity?.selectedGovtLetterImages ?? [],
           ));
           break;
         default:

@@ -24,16 +24,16 @@ class GovtLetterImageWidget extends StatelessWidget {
         context.dispositionAndDepositionLocalization.acceptableTooltipText,
         imageList: selectedGovtLetterImages,
         onCaptureSuccess: (imageList) {
-         /* context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
-            selectField: RecordPtpFieldSelect.medicalReports,
-            selectedVehicleInsuranceImages: imageList,
-          ));*/
+          context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
+            selectField: RecordPtpFieldSelect.govtLetter,
+            selectedGovtLetterImages: imageList,
+          ));
         },
         onImageDeleted: (imageList) {
-          /*context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
-            selectField: RecordPtpFieldSelect.medicalReports,
-            selectedVehicleInsuranceImages: imageList,
-          ))*/;
+          context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
+            selectField: RecordPtpFieldSelect.govtLetter,
+            selectedGovtLetterImages: imageList,
+          ));
         },
       ),
     );

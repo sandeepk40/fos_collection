@@ -526,6 +526,21 @@ class RecordPtpEntity with EquatableMixin {
           data[RecordPtpRequestMapper.medicalReportImageData] =
               uploadMedicalReportsImages?.map((e) => e.toMap()).toList() ?? [];
         }
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kCustomerInJail.toLowerCase()}") {
+          data[RecordPtpRequestMapper.firData] =
+              uploadedFIRImages?.map((e) => e.toMap()).toList() ?? [];
+        }
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kCustomerHasSubleasedTheVehicle.toLowerCase()}") {
+          data[RecordPtpRequestMapper.notaryAgreementImageData] =
+              uploadNotaryAgreementImages?.map((e) => e.toMap()).toList() ?? [];
+        }
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kVehicleSeizedByGovt.toLowerCase()}") {
+          data[RecordPtpRequestMapper.vehicleSeizeImageData] =
+              uploadGovtLetterImages?.map((e) => e.toMap()).toList() ?? [];
+        }
         break;
       case RecordPtpWhichForm.canNotPayCall:
         if (selectSubDispositionEntity?.name == kCustomerExpired) {
@@ -597,6 +612,27 @@ class RecordPtpEntity with EquatableMixin {
           data[RecordPtpRequestMapper.vehicleIsWith] =
               selectVehicleWithEntity?.name ?? "";
         }
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kCustomerCriticallyIll.toLowerCase()}") {
+          data[RecordPtpRequestMapper.medicalReportImageData] =
+              uploadMedicalReportsImages?.map((e) => e.toMap()).toList() ?? [];
+        }
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kCustomerInJail.toLowerCase()}") {
+          data[RecordPtpRequestMapper.firData] =
+              uploadedFIRImages?.map((e) => e.toMap()).toList() ?? [];
+        }
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kCustomerHasSubleasedTheVehicle.toLowerCase()}") {
+          data[RecordPtpRequestMapper.notaryAgreementImageData] =
+              uploadNotaryAgreementImages?.map((e) => e.toMap()).toList() ?? [];
+        }
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kVehicleSeizedByGovt.toLowerCase()}") {
+          data[RecordPtpRequestMapper.vehicleSeizeImageData] =
+              uploadGovtLetterImages?.map((e) => e.toMap()).toList() ?? [];
+        }
+
         break;
       case RecordPtpWhichForm.customerNonContactableCall:
         data[RecordPtpRequestMapper.contactNo] = contactNumberText;
@@ -770,6 +806,24 @@ class RecordPtpEntity with EquatableMixin {
                 uploadMediaType: UploadMediaType.medicalReportImages));
           }
         }
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kCustomerInJail.toLowerCase()}") {
+          uploadFiles.add(UploadMediaS3Model(
+              mediaFilesList: selectedFIRImages,
+              uploadMediaType: UploadMediaType.firImage));
+        }
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kCustomerHasSubleasedTheVehicle.toLowerCase()}") {
+          uploadFiles.add(UploadMediaS3Model(
+              mediaFilesList: selectedNotaryAgreementImages,
+              uploadMediaType: UploadMediaType.notaryAgreementImages));
+        }
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kVehicleSeizedByGovt.toLowerCase()}") {
+          uploadFiles.add(UploadMediaS3Model(
+              mediaFilesList: selectedGovtLetterImages,
+              uploadMediaType: UploadMediaType.govtLetterImage));
+        }
         break;
       case RecordPtpWhichForm.canNotPayCall:
         if (selectSubDispositionEntity?.name == kCustomerExpired) {
@@ -806,12 +860,32 @@ class RecordPtpEntity with EquatableMixin {
           }
         }
 
-        if (selectSubDispositionEntity?.name == kCustomerCriticallyIll) {
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            kCustomerCriticallyIll.toLowerCase()) {
           if (selectedMedicalReportsImages.isNotEmpty) {
             uploadFiles.add(UploadMediaS3Model(
                 mediaFilesList: selectedMedicalReportsImages,
                 uploadMediaType: UploadMediaType.medicalReportImages));
           }
+        }
+
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kCustomerInJail.toLowerCase()}") {
+          uploadFiles.add(UploadMediaS3Model(
+              mediaFilesList: selectedFIRImages,
+              uploadMediaType: UploadMediaType.firImage));
+        }
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kCustomerHasSubleasedTheVehicle.toLowerCase()}") {
+          uploadFiles.add(UploadMediaS3Model(
+              mediaFilesList: selectedNotaryAgreementImages,
+              uploadMediaType: UploadMediaType.notaryAgreementImages));
+        }
+        if (selectSubDispositionEntity?.name.toLowerCase() ==
+            "${kVehicleSeizedByGovt.toLowerCase()}") {
+          uploadFiles.add(UploadMediaS3Model(
+              mediaFilesList: selectedGovtLetterImages,
+              uploadMediaType: UploadMediaType.govtLetterImage));
         }
         if (selectedVehicleSeenOption == kYes &&
             selectedVehicleImages.isNotEmpty) {

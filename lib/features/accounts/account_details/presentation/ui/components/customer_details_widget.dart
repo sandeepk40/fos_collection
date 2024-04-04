@@ -3,6 +3,7 @@ import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
+import "package:fos_collection/features/accounts/account_details/presentation/ui/components/settlement_alert_widget.dart";
 import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/components/blue_nudge_widget.dart";
 import "../../../../../../core/constants/app_colors.dart";
@@ -121,6 +122,17 @@ class CustomerDetailsWidget extends StatelessWidget {
                 ),
               );
             }),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(
+              left: Constants.kPadding16,
+              right: Constants.kPadding16,
+            ),
+            child: SettlementAlertWidget(
+              title: context.allocatedAccountLocalization
+                  .preApprovedSettlementOfferAvailable,
+              prefixIcon: FOSIcons.info_blue,
+            ),
           ),
           Padding(
             padding: const EdgeInsets.only(

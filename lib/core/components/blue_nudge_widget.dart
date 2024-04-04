@@ -7,24 +7,30 @@ import "package:flutter/material.dart";
 class BlueNudgeWidget extends StatelessWidget {
   final String title;
   final IconData prefixIcon;
-  final IconData suffixIcon;
+  final IconData? suffixIcon;
   final TextStyle? fontStyle;
   final double? textRightPadding;
   final double? textLeftPadding;
   final double? textTopPadding;
   final double? textBottomPadding;
   final double? width;
+  final Color? backgroundColor;
+  final Color? prefixIconColor;
+  final double? prefixIconSize;
 
   const BlueNudgeWidget({
     required this.title,
     required this.prefixIcon,
-    required this.suffixIcon,
+    this.suffixIcon,
     this.fontStyle,
     this.textRightPadding,
     this.textLeftPadding,
     this.textTopPadding,
     this.textBottomPadding,
     this.width,
+    this.backgroundColor,
+    this.prefixIconColor,
+    this.prefixIconSize,
   });
 
   @override
@@ -39,7 +45,7 @@ class BlueNudgeWidget extends StatelessWidget {
               Constants.kBorderRadius10,
             ),
           ),
-          color: context.getColor(
+          color: backgroundColor ?? context.getColor(
             AppColor.secondary_light_blue1,
           ),
         ),
@@ -55,8 +61,8 @@ class BlueNudgeWidget extends StatelessWidget {
               Icon(
                   key: key,
                   prefixIcon,
-                  size: Constants.kSize16,
-                  color: context.getColor(AppColor.primary_red)),
+                  size: prefixIconSize ?? Constants.kSize16,
+                  color: prefixIconColor ?? context.getColor(AppColor.primary_red)),
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.only(left: Constants.kPadding8),

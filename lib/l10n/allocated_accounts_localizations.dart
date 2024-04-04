@@ -1770,6 +1770,24 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'Do you want to proceed with mandate set up on the same account?'**
   String get mandateSetUpOnTheSameAccount;
+
+  /// No description provided for @settlementOfferAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Settlement offer available'**
+  String get settlementOfferAvailable;
+
+  /// No description provided for @preApprovedSettlementOfferAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Pre-approved settlement offer available'**
+  String get preApprovedSettlementOfferAvailable;
+
+  /// No description provided for @settlementValidTill.
+  ///
+  /// In en, this message translates to:
+  /// **'Settlement valid till'**
+  String get settlementValidTill;
 }
 
 class _AllocatedAccountLocalizationsDelegate extends LocalizationsDelegate<AllocatedAccountLocalizations> {

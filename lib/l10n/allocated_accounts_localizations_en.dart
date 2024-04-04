@@ -843,4 +843,13 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get mandateSetUpOnTheSameAccount => 'Do you want to proceed with mandate set up on the same account?';
+
+  @override
+  String get settlementOfferAvailable => 'Settlement offer available';
+
+  @override
+  String get preApprovedSettlementOfferAvailable => 'Pre-approved settlement offer available';
+
+  @override
+  String get settlementValidTill => 'Settlement valid till';
 }

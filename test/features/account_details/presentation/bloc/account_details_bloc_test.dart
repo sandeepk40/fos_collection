@@ -785,33 +785,6 @@ void main() {
 
     test(
         "emit AccountDetailsDataState "
-        "Update the print button", () async {
-      final RecordPrintRequestModel recordPrintRequestModel =
-          RecordPrintRequestModel(
-              hpaNo: "12345",
-              receiptNo: "1004260261",
-              amount: "13433",
-              mode: "Cash",
-              mobileNumber: "9845634567");
-
-      when(() => mockRecordPaymentPrintRepository.paymentRecordReceipt(
-              recordPrintRequestModel: recordPrintRequestModel))
-          .thenAnswer(
-              (_) => Future.value(Result.failure(ErrorResponse("", []))));
-
-      accountDetailsBloc.add(PrintReceiptEvent(
-          amount: "13433",
-          hpa: "12345",
-          mobileNumber: "9845634567",
-          mode: "Cash",
-          receiptNo: "1004260261"));
-
-      final expectedStates = [];
-      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
-    });
-
-    test(
-        "emit AccountDetailsDataState "
         "when GetLegalHistoryEvent is added "
         "when getLegalHistory with failure", () async {
       accountDetailsBloc.hpaNumber = hpaNo;

@@ -74,11 +74,7 @@ class AllocatedAccountsBloc
             AllocatedAccountsFiltersDataSourceImpl(),
             AllocatedAccountsFiltersDbDataSourceImpl(
                 buildNumber: databaseSchemaVersion),
-            this.userInfoRepository = userInfoRepository ??
-                UserInfoRepositoryImpl(
-                    userAccountDatabaseConnector:
-                        UserAccountDatabaseConnectorImpl(
-                            buildNumber: databaseSchemaVersion)));
+            );
 
     on<GetAllocatedAccountsEvent>(_onFetchAllocatedAccountsWithFilter);
     on<LoadMoreAllocatedAccountsEvent>(_onFetchLoadMoreAllocatedAccounts);

@@ -17,10 +17,9 @@ class AllocatedAccountsFiltersRepositoryImpl
     extends AllocatedAccountsFiltersRepository {
   final AllocatedAccountsFiltersRemoteDataSource dataSource;
   final AllocatedAccountsFiltersDbDataSource dbDataSource;
-  final UserInfoRepository userInfoRepository;
 
   AllocatedAccountsFiltersRepositoryImpl(
-      this.dataSource, this.dbDataSource, this.userInfoRepository);
+      this.dataSource, this.dbDataSource);
 
   @override
   Future<List<CategoryEntity>> fetchFilterData() async {

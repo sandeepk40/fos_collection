@@ -24,10 +24,9 @@ void main() {
   setUp(() {
     mockFiltersDataSource = MockFiltersDataSource();
     mockFiltersDbDataSource = MockFiltersDbDataSource();
-    mockUserInfoRepository = MockUserInfoRepository();
     mockFilterRepository = MockFilterRepository();
     filterRepositoryImpl =
-        AllocatedAccountsFiltersRepositoryImpl(mockFiltersDataSource, mockFiltersDbDataSource, mockUserInfoRepository);
+        AllocatedAccountsFiltersRepositoryImpl(mockFiltersDataSource, mockFiltersDbDataSource);
   });
 
   List<AllocatedAccountsFilterDB> listMasterAllocatedAccountsFilterDB =

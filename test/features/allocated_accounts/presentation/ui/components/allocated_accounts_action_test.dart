@@ -83,7 +83,7 @@ void main() async {
     filterApi = MockAllocatedAccountsFiltersRemoteDataSource();
     mockFiltersDbDataSource = MockAllocatedAccountsFiltersDbDataSource();
     filterRepositoryImpl = AllocatedAccountsFiltersRepositoryImpl(
-        filterApi, mockFiltersDbDataSource, mockUserInfoRepository);
+        filterApi, mockFiltersDbDataSource);
     mockCallStatusCompletedApi = MockCallStatusCompletedApi();
     callStatusRepositoryImpl = CallStatusRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),

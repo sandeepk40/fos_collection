@@ -91,7 +91,7 @@ class AllocatedAccountsFilterBloc
             }
           }
           else {
-            for (var element in catFilter.subCategories!) {
+            for (var element in catFilter.subCategories ?? []) {
 
               if (element.name == selectedSubCategory?.name) {
                 element.isOptionSelected = !selectedSubCategory!.isOptionSelected;

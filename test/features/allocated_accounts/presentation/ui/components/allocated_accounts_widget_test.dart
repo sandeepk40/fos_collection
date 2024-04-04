@@ -77,7 +77,7 @@ void main() async {
     filterApi = MockAllocatedAccountsFiltersRemoteDataSource();
     mockFiltersDbDataSource = MockAllocatedAccountsFiltersDbDataSource();
     filterRepositoryImpl = AllocatedAccountsFiltersRepositoryImpl(
-        filterApi, mockFiltersDbDataSource, mockUserInfoRepository);
+        filterApi, mockFiltersDbDataSource);
     mockUserInfoRepository = MockUserInfoRepository();
     when(() => mockUserInfoRepository.getUserInfo()).thenAnswer(
       (_) => Future.value(UserInfoEntity(

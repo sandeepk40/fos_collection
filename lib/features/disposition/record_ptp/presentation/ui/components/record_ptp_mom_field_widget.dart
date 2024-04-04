@@ -29,7 +29,7 @@ class RecordPtpMomFieldWidget extends StatelessWidget {
             padding:
                 const EdgeInsets.symmetric(horizontal: Constants.kPadding20),
             child: DropdownMenuWidget(
-                key: ValueKey("k_person_contact_drop_down"),
+                key: RecordPTPWidgetKeys.personContactedWidgetKey,
                 hintText: "Person contacted",
                 isMandatory: true,
                 selectedItem:

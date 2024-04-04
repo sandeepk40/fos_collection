@@ -157,7 +157,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                                 ),
                               );
                         },
-                        isReceiptsWithError: selectedFilter ==
+                        isScrollToMaxExtent: selectedFilter ==
                             DepositionChipFilterType.receiptsWithError,
                       ),
                     ),

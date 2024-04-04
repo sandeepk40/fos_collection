@@ -22,7 +22,10 @@ enum RecordPtpFieldSelect {
   haveYouSeenFIR,
   proofIfImages,
   mentionText,
-  supervisorVisit
+  supervisorVisit,
+  medicalReports,
+  notaryAgreement,
+  govtLetter
 }
 
 enum RecordPtpWhichForm {
@@ -55,4 +58,7 @@ enum UploadMediaType {
   firImage,
   deathCertificateImage,
   vehicleInsuranceImages,
+  medicalReportImages,
+  notaryAgreementImages,
+  govtLetterImage,
 }

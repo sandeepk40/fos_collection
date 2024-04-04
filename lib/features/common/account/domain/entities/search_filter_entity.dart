@@ -17,6 +17,7 @@ class SearchFilterEntity extends Equatable {
   List<Object?> get props => [
     filterItem,
     sortItem,
+    filterByFeItem,
     listFilterCategories,
   ];
 }

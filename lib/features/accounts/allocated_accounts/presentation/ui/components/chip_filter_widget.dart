@@ -64,6 +64,16 @@ class ChipFilterWidget extends StatelessWidget {
                 child: SearchFilterItem(
                     filterCategory: searchFilterModel.sortItem)),
             SizedBox(width: spaceBetweenItems),
+            GestureDetector(
+                key: AllocatedAccountsWidgetKeys.sortFilterByFEKey,
+                onTap: () {
+                  _tapOnFilterOrSortChip(
+                      false, context, filterListWithSelectedItems);
+                },
+                child: searchFilterModel.filterByFeItem != null ? SearchFilterItem(
+                    filterCategory: searchFilterModel.filterByFeItem!):
+                SizedBox(width: spaceBetweenItems)),
+            SizedBox(width: spaceBetweenItems),
             _CollectionFilterChipsWidget(
                 collectionStatusList, selectedFilterClosure)
           ],

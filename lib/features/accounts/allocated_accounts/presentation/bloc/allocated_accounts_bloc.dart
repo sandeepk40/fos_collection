@@ -49,6 +49,7 @@ class AllocatedAccountsBloc
   int totalAllocatedAccounts = 0;
   List<AllocatedAccountEntity> listAccounts = [];
   AllocatedAccountsReqEntity? accountsReqEntity;
+  SearchFilterEntity? filterModel;
   bool isSearchEnabled = false;
   String? searchText;
   List<CategoryEntity> filterMasterList = [];
@@ -297,7 +298,7 @@ class AllocatedAccountsBloc
         emit, AllocatedAccountsStatus.success);
   }
 
-  //Private function
+  //Private functionxx
   FutureOr<void> _updateFilterAndAllocatedAccountsData(
       Emitter<AllocatedAccountsWithFilterDataState> emit,
       AllocatedAccountsStatus status,
@@ -316,8 +317,21 @@ class AllocatedAccountsBloc
       filterCategoryType: FilterCategoryType.filter,
     );
 
-    SearchFilterEntity filterModel =
-    SearchFilterEntity(filterItem: listItemFilter, sortItem: listItemSort, filterByFeItem: listItemFilterByFE);
+    final userInfoEntity = await userInfoRepository.getUserInfo();
+    var filterByFE =  filterMasterList
+        .firstWhereOrNull((element) => element.name == kMapKeyFilterByFE);
+    filterByFE =  CategoryEntity(name: "Filter by FE", type: "FilterbyFE", subCategories: [], viewType: 1, order: 6);
+    if(filterByFE != null) {
+      if(userInfoEntity.isSupervisor())  {
+        filterModel =
+       SearchFilterEntity(filterItem: listItemFilter, sortItem: listItemSort, filterByFeItem: listItemFilterByFE);
+      }
+    }
+    else {
+      filterModel =
+          SearchFilterEntity(
+              filterItem: listItemFilter, sortItem: listItemSort);
+    }
 
     List<CategoryEntity>? deepCopyData =
     _getFilterDataDeepCopy(filterMasterList);

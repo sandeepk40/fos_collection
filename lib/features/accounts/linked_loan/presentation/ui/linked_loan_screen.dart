@@ -11,6 +11,7 @@ import "package:retrofit/http.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../../allocated_accounts/presentation/ui/components/chip_filter_widget.dart";
+import "components/linked_loan_card_widget.dart";
 import "components/linked_loan_header_widget.dart";
 
 class LinkedLoanScreen extends StatelessWidget {
@@ -96,6 +97,12 @@ class LinkedLoanView extends StatelessWidget {
           // ),
           // ),
           // ),
+          ListView.builder(
+            itemCount: 1,
+            itemBuilder: (BuildContext context, int index) {
+              return LinkedLoanCardWidget();
+            },
+          )
         ],
       ),
     );

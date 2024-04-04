@@ -76,8 +76,10 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
           accountListingReqModel: accountListingReqModel));
     }
     try {
-      var valueCollectionStatus = accountListingReqModel
+      var   valueCollectionStatus = accountListingReqModel
           ?.filterSortAttributes?[kMapKeyCollectionStatus.toLowerCase()];
+      var   valueFilterByFE = accountListingReqModel
+          ?.filterSortAttributes?[kMapKeyFilterByFEAPI.toLowerCase()];
       var valueAgeing = accountListingReqModel
           ?.filterSortAttributes?[kMapKeyAgeing.toLowerCase()];
       var valueRollRate = accountListingReqModel
@@ -151,6 +153,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
               ageing: valueAgeing,
               rollRate: valueRollRate,
               actions: valueActions,
+              filterByFE: valueFilterByFE,
               frequencyOfPayments: valueFrequencyOfPayments,
               riskRating: valueRiskRating,
               sortBy: valueSortBy,

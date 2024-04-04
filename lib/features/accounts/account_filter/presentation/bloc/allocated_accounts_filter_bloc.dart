@@ -1,8 +1,15 @@
 import "dart:async";
 
 import "package:bloc/bloc.dart";
+import "package:database/user/user_account_database_connectorImpl.dart";
+import "package:dls/assets/string_constants.dart";
 import "package:equatable/equatable.dart";
 import "package:meta/meta.dart";
+import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_strings.dart";
+import "../../../../common/user/data/models/user_info_response_model.dart";
+import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
+import "../../../../common/user/domain/repository/user_info_repository.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../domain/entities/category_entity.dart";
 
@@ -17,7 +24,7 @@ class AllocatedAccountsFilterBloc
   List<CategoryEntity>? selectedFilterCategories = [];
 
   AllocatedAccountsFilterBloc()
-      : super(FilterDataState(status: FilterDataStatus.initial)) {
+      : super(FilterDataState(status: FilterDataStatus.initial))  {
     on<UpdateFilterDateEvent>(_onUpdateFilterDataEvent);
     on<UpdateSelectedCategoryEvent>(_onUpdateSelectedFilterCategoryDataEvent);
     on<UpdateSelectedSubCategoryEvent>(
@@ -38,7 +45,7 @@ class AllocatedAccountsFilterBloc
       Emitter<FilterDataState> emit) async {
     SubCategoryEntity? selectedSubCategory = event.selectedFilter;
     List<CategoryEntity>? filterCategories =
-        _getUpdatedSubFilterData(selectedSubCategory);
+    _getUpdatedSubFilterData(selectedSubCategory);
 
     emit(FilterDataState(
         filterList: filterCategories,
@@ -72,25 +79,41 @@ class AllocatedAccountsFilterBloc
         if (idx == currentSelectedFilterIndex) {
           //Sub cat
           CategoryEntity catFilter = filterDataList![idx];
-          for (var element in catFilter.subCategories!) {
-            if (element.name == selectedSubCategory?.name) {
-              element.isOptionSelected = !selectedSubCategory!.isOptionSelected;
-              element.isApplied = !selectedSubCategory.isApplied;
+          if(selectedSubCategory?.name == kSelectAll){
+            selectedSubCategory?.isOptionSelected = !selectedSubCategory.isOptionSelected;
+            selectedSubCategory?.isApplied = !selectedSubCategory.isApplied;
+            for(var element in catFilter.subCategories ?? [] ){
+              element.isOptionSelected = selectedSubCategory?.isOptionSelected ??  false;
+              element.isApplied = selectedSubCategory?.isOptionSelected ?? false;
               selectedCount = element.isOptionSelected
                   ? selectedCount = selectedCount + 1
                   : selectedCount;
-            } else {
-              if (catFilter.viewType ==
-                  AllocatedAccountsConstants.kSortOptionViewTypeIndex) {
-                element.isOptionSelected = false;
-                element.isApplied = false;
+            }
+          }
+          else {
+            for (var element in catFilter.subCategories!) {
+
+              if (element.name == selectedSubCategory?.name) {
+                element.isOptionSelected = !selectedSubCategory!.isOptionSelected;
+                element.isApplied = !selectedSubCategory.isApplied;
+                selectedCount = element.isOptionSelected
+                    ? selectedCount = selectedCount + 1
+                    : selectedCount;
               } else {
-                if (element.isOptionSelected) {
-                  selectedCount = selectedCount + 1;
+                if (catFilter.viewType ==
+                    AllocatedAccountsConstants.kSortOptionViewTypeIndex) {
+                  element.isOptionSelected = false;
+                  element.isApplied = false;
+                } else {
+                  if (element.isOptionSelected) {
+                    selectedCount = selectedCount + 1;
+                  }
                 }
               }
             }
           }
+
+
           catFilter.filterSelectedCount = selectedCount;
           filterCategories.add(catFilter);
         } else {
@@ -106,7 +129,7 @@ class AllocatedAccountsFilterBloc
     if (filterDataList!.isNotEmpty) {
       for (var element in filterDataList!) {
         element.isSelected =
-            (element.name == selectedCategory?.name) ? true : false;
+        (element.name == selectedCategory?.name) ? true : false;
         filterCategories.add(element);
       }
     }
@@ -119,7 +142,7 @@ class AllocatedAccountsFilterBloc
     currentSelectedFilterIndex = event.selectedIndex!;
 
     List<CategoryEntity>? filterCategories =
-        _getUpdatedFilterData(selectedCategory);
+    _getUpdatedFilterData(selectedCategory);
 
     emit(FilterDataState(
         filterList: filterCategories,
@@ -131,18 +154,21 @@ class AllocatedAccountsFilterBloc
       UpdateFilterDateEvent event, Emitter<FilterDataState> emit) async {
     List<CategoryEntity>? filterCategories = event.filterList;
     filterDataList = event.filterList;
-    bool isSortOptionSelected = event.isSortOptionSelected;
+    int isSortOptionSelected = event.isSortOptionSelected;
     int sortByFilterIndex = 0;
     if (filterDataList!.isNotEmpty) {
       for (int idx = 0; idx < filterDataList!.length; idx++) {
-        if (filterDataList![idx].viewType == 2) {
+        if (filterDataList![idx].viewType == 2 && isSortOptionSelected == 1) {
+          sortByFilterIndex = idx;
+          break;
+        }
+        else if(filterDataList![idx].name == kMapKeyFilterByFE && isSortOptionSelected == 2 ){
           sortByFilterIndex = idx;
           break;
         }
       }
     }
-    int currentSelectedIndex =
-        isSortOptionSelected ? sortByFilterIndex : currentSelectedFilterIndex;
+    int currentSelectedIndex = sortByFilterIndex;
     currentSelectedFilterIndex = currentSelectedIndex;
     emit(FilterDataState(
         filterList: filterCategories,

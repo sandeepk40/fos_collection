@@ -19,23 +19,29 @@ class CategoryEntity extends Equatable {
   });
 
   @override
-  List<Object?> get props =>
-      [name, type, subCategories, viewType, order, filterSelectedCount,isSelected];
+  List<Object?> get props => [
+        name,
+        type,
+        subCategories,
+        viewType,
+        order,
+        filterSelectedCount,
+        isSelected
+      ];
 }
 
 class SubCategoryEntity extends Equatable {
   final String name;
   bool isApplied;
   bool isOptionSelected;
+  String value;
 
   SubCategoryEntity(
       {required this.name,
       this.isApplied = false,
-      this.isOptionSelected = false});
+      this.isOptionSelected = false,
+      this.value = ""});
+
   @override
-  List<Object?> get props => [
-        name,
-        isApplied,
-        isOptionSelected,
-      ];
+  List<Object?> get props => [name, isApplied, isOptionSelected, value];
 }

@@ -5,6 +5,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../../../../../../core/constants/allocated_accounts_widget_keys.dart";
+import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../common/account/domain/entities/search_filter_entity.dart";
 import "../../../../account_filter/domain/entities/category_entity.dart";
 import "../../../../account_filter/presentation/bloc/allocated_accounts_filter_bloc.dart";
@@ -49,7 +50,7 @@ class ChipFilterWidget extends StatelessWidget {
                 onTap: () async {
                   // Display bottom sheet for filters
                   _tapOnFilterOrSortChip(
-                      true, context, filterListWithSelectedItems);
+                      0, context, filterListWithSelectedItems);
                 },
                 child: SearchFilterItem(
                     filterCategory: searchFilterModel.filterItem,
@@ -59,10 +60,23 @@ class ChipFilterWidget extends StatelessWidget {
                 key: AllocatedAccountsWidgetKeys.sortChipKey,
                 onTap: () {
                   _tapOnFilterOrSortChip(
-                      false, context, filterListWithSelectedItems);
+                      1, context, filterListWithSelectedItems);
                 },
                 child: SearchFilterItem(
                     filterCategory: searchFilterModel.sortItem)),
+            SizedBox(width: spaceBetweenItems),
+            GestureDetector(
+                key: AllocatedAccountsWidgetKeys.sortFilterByFEKey,
+                onTap: () {
+                  _tapOnFilterOrSortChip(
+                      2, context, filterListWithSelectedItems);
+                },
+                child: searchFilterModel.filterByFeItem != null ? SearchFilterItem(
+                    filterCategory: searchFilterModel.filterByFeItem!,
+                    selectedFilterCount: filterListWithSelectedItems.firstWhere((element) =>
+                    element.name == kMapKeyFilterByFE).filterSelectedCount,
+                ):
+                SizedBox(width: spaceBetweenItems)),
             SizedBox(width: spaceBetweenItems),
             _CollectionFilterChipsWidget(
                 collectionStatusList, selectedFilterClosure)
@@ -72,7 +86,7 @@ class ChipFilterWidget extends StatelessWidget {
     );
   }
 
-  void _tapOnFilterOrSortChip(bool isFilterChipTapped, BuildContext context,
+  void _tapOnFilterOrSortChip(int isFilterChipTapped, BuildContext context,
       List<CategoryEntity> filterList) {
     showModalBottomSheet<List<CategoryEntity>>(
         context: context,
@@ -95,7 +109,7 @@ class ChipFilterWidget extends StatelessWidget {
                     filterBloc
                       ..add(UpdateFilterDateEvent(
                           filterList: filterListWithSelectedItems,
-                          isSortOptionSelected: !isFilterChipTapped));
+                          isSortOptionSelected: isFilterChipTapped));
                     return filterBloc;
                   },
                   child: FilterScreen(filterListWithSelectedItems,

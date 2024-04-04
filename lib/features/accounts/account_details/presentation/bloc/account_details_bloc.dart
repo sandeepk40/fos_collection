@@ -132,8 +132,7 @@ class AccountDetailsBloc
           accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
           networkInfo: NetworkConnectivityInfo(),
           accountDetailsApi: AccountDetailsApi(
-            DioHelper.getDioClientMockoon(),
-            // CollectionNetworkClient().dio,
+            CollectionNetworkClient().dio,
           ),
         );
     paymentHistoryRepository = paymentHistoryRepo ??

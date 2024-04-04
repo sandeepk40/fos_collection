@@ -9,10 +9,10 @@ class FetchAllocatedAccountsFilterDataEvent extends AllocatedAccountsFilterEvent
 class UpdateFilterDateEvent extends AllocatedAccountsFilterEvent {
   const UpdateFilterDateEvent({
     this.filterList = const [],
-    this.isSortOptionSelected = false
+    this.isSortOptionSelected = 0
   });
   final List<CategoryEntity> filterList;
-  final bool isSortOptionSelected;
+  final int isSortOptionSelected;
 
 }
 

@@ -15,6 +15,7 @@ abstract class AllocatedAccountApi {
       @Query("pageSize") int? pageSize,
       @Query("collectionStatus") String? collectionStatus,
       @Query("ageing") String? ageing,
+      @Query(kMapKeyFilterByFEAPI) String? filterByFE,
       @Query("rollRate") String? rollRate,
       @Query("actions") String? actions,
       @Query("frequencyOfPayments") String? frequencyOfPayments,

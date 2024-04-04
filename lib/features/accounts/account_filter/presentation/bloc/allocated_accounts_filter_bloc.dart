@@ -154,18 +154,21 @@ class AllocatedAccountsFilterBloc
       UpdateFilterDateEvent event, Emitter<FilterDataState> emit) async {
     List<CategoryEntity>? filterCategories = event.filterList;
     filterDataList = event.filterList;
-    bool isSortOptionSelected = event.isSortOptionSelected;
+    int isSortOptionSelected = event.isSortOptionSelected;
     int sortByFilterIndex = 0;
     if (filterDataList!.isNotEmpty) {
       for (int idx = 0; idx < filterDataList!.length; idx++) {
-        if (filterDataList![idx].viewType == 2) {
+        if (filterDataList![idx].viewType == 2 && isSortOptionSelected == 1) {
+          sortByFilterIndex = idx;
+          break;
+        }
+        else if(filterDataList![idx].name == kMapKeyFilterByFE && isSortOptionSelected == 2 ){
           sortByFilterIndex = idx;
           break;
         }
       }
     }
-    int currentSelectedIndex =
-    isSortOptionSelected ? sortByFilterIndex : currentSelectedFilterIndex;
+    int currentSelectedIndex = sortByFilterIndex;
     currentSelectedFilterIndex = currentSelectedIndex;
     emit(FilterDataState(
         filterList: filterCategories,

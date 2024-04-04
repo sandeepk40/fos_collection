@@ -34,14 +34,14 @@ class SubCategoryEntity extends Equatable {
   final String name;
   bool isApplied;
   bool isOptionSelected;
-  String sapCode;
+  String value;
 
   SubCategoryEntity(
       {required this.name,
       this.isApplied = false,
       this.isOptionSelected = false,
-      this.sapCode = ""});
+      this.value = ""});
 
   @override
-  List<Object?> get props => [name, isApplied, isOptionSelected, sapCode];
+  List<Object?> get props => [name, isApplied, isOptionSelected, value];
 }

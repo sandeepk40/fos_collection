@@ -23,7 +23,7 @@ class AllocatedAccountsFilterBloc
   int currentSelectedFilterIndex = 0;
   List<CategoryEntity>? selectedFilterCategories = [];
 
-  AllocatedAccountsFilterBloc({UserInfoRepository? userInfoRepository,})
+  AllocatedAccountsFilterBloc()
       : super(FilterDataState(status: FilterDataStatus.initial))  {
     on<UpdateFilterDateEvent>(_onUpdateFilterDataEvent);
     on<UpdateSelectedCategoryEvent>(_onUpdateSelectedFilterCategoryDataEvent);

@@ -517,4 +517,13 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
 
   @override
   String get removeReportedErrButtonPrefix => 'Remove reported error on';
+
+  @override
+  String get notaryAgreementText => 'Notary agreement';
+
+  @override
+  String get govtLetterForVehicleSeizeText => 'Govt letter for vehicle seize';
+
+  @override
+  String get medicalReportText => 'Medical report';
 }

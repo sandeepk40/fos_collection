@@ -1760,7 +1760,7 @@ void main() {
           kCanNotPay, "", subDispositionDataEntity);
       SubDispositionDataOfflineModelEntity subDispositionEntity =
           SubDispositionDataOfflineModelEntity(
-              kVehicleSeized, "", "", 0, false, false, false);
+              kVehicleSeizedByGovt, "", "", 0, false, false, false);
       recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
           selectDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
@@ -1920,7 +1920,7 @@ void main() {
           kWillNotPay, "", subDispositionDataEntity);
       SubDispositionDataOfflineModelEntity subDispositionEntity =
           SubDispositionDataOfflineModelEntity(
-              kVehicleSeized, "", "", 0, false, false, false);
+              kVehicleSeizedByGovt, "", "", 0, false, false, false);
       recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
           selectDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =

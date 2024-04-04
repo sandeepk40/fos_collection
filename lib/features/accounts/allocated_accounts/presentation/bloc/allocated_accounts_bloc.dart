@@ -1,4 +1,5 @@
 import "dart:async";
+import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:equatable/equatable.dart";
 import "package:bloc/bloc.dart";
 import "package:flutter/cupertino.dart";
@@ -17,6 +18,8 @@ import "../../../../common/account/domain/repositories/allocated_accounts_reposi
 import "../../../../common/account/domain/repositories/call_status_repository.dart";
 import "../../../../common/account/domain/repositories/online_call_repository.dart";
 import "package:database/collection/data_sync/allocated_accounts_filters_db_datasource.dart";
+import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
+import "../../../../common/user/domain/repository/user_info_repository.dart";
 import "../../../account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
 import "../../../account_filter/data/repository_imp/allocated_accounts_filters_repository_impl.dart";
 import "../../../account_filter/domain/entities/category_entity.dart";
@@ -37,6 +40,7 @@ class AllocatedAccountsBloc
   late AllocatedAccountsRepository accountListingRepository;
   late AllocatedAccountsFiltersRepository filterRepository;
   late NetworkConnectivityInfo connectivityInfo;
+  late UserInfoRepository userInfoRepository;
 
   int currentPage = 1;
   int counter = 0;
@@ -49,13 +53,14 @@ class AllocatedAccountsBloc
   List<SubCategoryEntity> selectedCollectionStatusList = [];
   List<ContactNumberEntity> contactNumberListEntity = [];
 
-  AllocatedAccountsBloc(
-      {AllocatedAccountsRepository? accountListingRepo,
-      AllocatedAccountsFiltersRepository? filterRepositoryRepo,
-      OnlineCallRepository? onlineCallRepo,
-      CallStatusRepository? callStatusRepository,
-      NetworkConnectivityInfo? connectivityInfo})
-      : super(AllocatedAccountsWithFilterDataState(
+  AllocatedAccountsBloc({
+    AllocatedAccountsRepository? accountListingRepo,
+    AllocatedAccountsFiltersRepository? filterRepositoryRepo,
+    OnlineCallRepository? onlineCallRepo,
+    CallStatusRepository? callStatusRepository,
+    NetworkConnectivityInfo? connectivityInfo,
+    UserInfoRepository? userInfoRepository,
+  }) : super(AllocatedAccountsWithFilterDataState(
             status: AllocatedAccountsStatus.initial)) {
     this.connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo();
     accountListingRepository = accountListingRepo ??
@@ -68,6 +73,10 @@ class AllocatedAccountsBloc
         AllocatedAccountsFiltersRepositoryImpl(
             AllocatedAccountsFiltersDataSourceImpl(),
             AllocatedAccountsFiltersDbDataSourceImpl(
+                buildNumber: databaseSchemaVersion));
+    this.userInfoRepository = userInfoRepository ??
+        UserInfoRepositoryImpl(
+            userAccountDatabaseConnector: UserAccountDatabaseConnectorImpl(
                 buildNumber: databaseSchemaVersion));
 
     on<GetAllocatedAccountsEvent>(_onFetchAllocatedAccountsWithFilter);
@@ -90,8 +99,10 @@ class AllocatedAccountsBloc
     if (filterMasterList.isEmpty) {
       List<CategoryEntity> filterList =
           await filterRepository.fetchFilterData();
+      final filtersBasedOnUsertype =
+          await _filterOptionsBasedOnUserType(filterList);
       //TODO Check Success/Failure
-      if (filterList.isNotEmpty) filterMasterList = filterList;
+      if (filterList.isNotEmpty) filterMasterList = filtersBasedOnUsertype;
     }
     AllocatedAccountsReqEntity reqEntity = AllocatedAccountsReqEntity();
     if (event.hpaNumbers.isNotEmpty) {
@@ -146,6 +157,16 @@ class AllocatedAccountsBloc
 
     _updateFilterAndAllocatedAccountsData(
         emit, AllocatedAccountsStatus.success);
+  }
+
+  Future<List<CategoryEntity>> _filterOptionsBasedOnUserType(
+      List<CategoryEntity> filterList) async {
+    final userInfoEntity = await userInfoRepository.getUserInfo();
+    if (userInfoEntity.isSupervisor()) {
+      filterList.removeWhere((element) =>
+          element.type == AllocatedAccountsConstants.kSupervisorReferredFilterType);
+    }
+    return filterList;
   }
 
   //Load More records

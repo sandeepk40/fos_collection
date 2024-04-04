@@ -16,7 +16,7 @@ import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
-import "../../mock_data/mock_allocated_accounts_remote_data_source.dart";
+import '../../../common/account/mock_data/mock_allocated_accounts_remote_data_source.dart';
 
 class MockAllocatedAccountsRepository extends Mock
     implements AllocatedAccountsRepository {}
@@ -93,7 +93,7 @@ void main() {
     loanAccountNumber: "LOREM123456354",
     amount: "10000",
     dDate: "23 Sep 2023",
-    caseType: CaseType.PD,
+    caseType: CaseType.pd,
     ccReferred: true,
     openingDPD: "10",
     currentDPD: "20",

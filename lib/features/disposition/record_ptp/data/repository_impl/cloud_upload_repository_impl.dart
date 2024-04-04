@@ -10,7 +10,7 @@ import "../../domain/entities/media_upload_entity.dart";
 import "../../domain/entities/media_upload_request_entity.dart";
 import "../../domain/entities/record_ptp_entity.dart";
 import "../../domain/entities/record_ptp_enums.dart";
-import "../../domain/repositories/cloud _upload_repository.dart";
+import "../../domain/repositories/cloud_upload_repository.dart";
 import "../datasource/remote/record_ptp_api.dart";
 import "../model/media_upload_response_model.dart";
 
@@ -76,15 +76,16 @@ class CloudUploadRepositoryImpl implements CloudUploadRepository {
 
     List<MediaUploadEntity> uploadedMediaEntity = [];
     Fail? fail;
-    await Future.wait([...uploadMedia])
-        .then((results) => results.forEach((result) {
-              if (result is Success<MediaUploadEntity>) {
-                uploadedMediaEntity.add(result.data);
-              } else if (result is Fail) {
-                fail = result;
-                return;
-              }
-            }));
+    await Future.wait([...uploadMedia]).then((results) {
+      for (final result in results) {
+        if (result is Success<MediaUploadEntity>) {
+          uploadedMediaEntity.add(result.data);
+        } else if (result is Fail) {
+          fail = result;
+          return;
+        }
+      }
+    });
     if (fail != null) {
       return Result.failure(
           ErrorResponse(fail?.errorCode ?? "", [fail?.errorMessage ?? ""]));

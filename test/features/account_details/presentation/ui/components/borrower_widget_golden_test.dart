@@ -10,7 +10,7 @@ import "package:fos_collection/features/accounts/account_details/presentation/ui
 import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {
-  var builder;
+  late GoldenBuilder builder;
 
   setUp(
     () => {builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 1)},
@@ -18,7 +18,7 @@ void main() {
 
   LinkedHashMap<String, List<table_widget.TableCell>>? borrowerDetails(
       {bool isIndividual = false}) {
-    var entity;
+    late BorrowerDetailsEntity entity;
     if (isIndividual) {
       entity = BorrowerDetailsEntity(
           isIndividual: true,

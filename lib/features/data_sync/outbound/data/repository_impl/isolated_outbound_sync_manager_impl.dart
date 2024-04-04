@@ -22,7 +22,7 @@ import "../../../../common/services/data/datasource/common_service_api.dart";
 import "../../../../common/services/data/respository_impl/common_service_repository_impl.dart";
 import "../../../../disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "../../../../payment/data/datasource/remote/collect_payment_api.dart";
-import "../../domain/repository/Isolate_outbound_sync_manager.dart";
+import "../../domain/repository/isolate_outbound_sync_manager.dart";
 import "../../domain/repository/outbound_sync_manager.dart";
 import "../models/isolated_network_config_model.dart";
 import "media_upload_outbound_sync_event.dart";
@@ -132,7 +132,7 @@ class IsolateOutboundSyncManagerImpl implements IsolateOutboundSyncManager {
       RootIsolateToken rootIsolateToken = RootIsolateToken.instance!;
 
       ReceivePort receivePort = ReceivePort();
-      await Isolate.spawn(_isolatedOutboundSyncCall, [
+      final isolate = await Isolate.spawn(_isolatedOutboundSyncCall, [
         receivePort.sendPort,
         configModel.toJson(),
         rootIsolateToken,
@@ -161,6 +161,8 @@ class IsolateOutboundSyncManagerImpl implements IsolateOutboundSyncManager {
         }
         if (message is bool) {
           isIsolateRunning = false;
+          receivePort.close();
+          isolate.kill();
         }
       });
     } else {

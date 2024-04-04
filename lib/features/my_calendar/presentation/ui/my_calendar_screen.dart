@@ -73,8 +73,10 @@ class _CalendarViewState extends State<CalendarView> {
               if (state.userInfoEntity != null &&
                   state.userInfoEntity!.isSupervisor()) {
                 return Padding(
+                  key: MyCalendarWidgetKeys.reporteesView,
                   padding: const EdgeInsets.only(left: Constants.kSize4),
                   child: InkWell(
+                    key: MyCalendarWidgetKeys.dropDownReportee,
                     onTap: () {
                       if (state.isConnected ?? true) {
                         _showBottomSheetReportees(
@@ -248,6 +250,7 @@ class _CalendarViewState extends State<CalendarView> {
                                 ?.callAllocatedAccountApiEvent(context,
                                     date: selectedDate);
                           },
+                          isUpdateCalendar: state.isUpdateCalendar,
                           calendarFormat: state.currentCalendarFormat,
                           availableFormats: {
                             CalendarFormat.week:
@@ -338,6 +341,7 @@ class _CalendarViewState extends State<CalendarView> {
       context: buildContext,
       builder: (context) {
         return ReposteesBottomSheetWidget(
+          key: MyCalendarWidgetKeys.bottomSheetReportee,
           reportees: myCalendarDataState.reporteeEntity ?? [],
           viewCalendar: (reporteeDetails) {
             Navigator.of(buildContext).pop();

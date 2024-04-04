@@ -37,7 +37,7 @@ import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../data/model/account_details_request_model.dart";
 import "../../domain/entities/contact_address_entity.dart";
 import "../bloc/account_details_bloc.dart";
-import "components/DeviceListWidget.dart";
+import "components/device_list_widget.dart";
 import "components/account_details_accordions_widget.dart";
 import "components/address_list_bottom_sheet.dart";
 import "components/customer_details_widget.dart";

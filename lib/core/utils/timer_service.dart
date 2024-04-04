@@ -14,6 +14,6 @@ class TimerService {
   }
 
   bool isActiveTimerStatus() {
-    return _timer != null ? _timer.isActive : false;
+    return _timer.isActive;
   }
 }

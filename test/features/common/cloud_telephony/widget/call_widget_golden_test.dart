@@ -16,7 +16,7 @@ class MockNetworkConnectivityInfo extends Mock
 class MockCallStatusRepository extends Mock implements CallStatusRepository {}
 
 void main() async {
-  var builder;
+  late GoldenBuilder builder;
   setUp(
     () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},
   );

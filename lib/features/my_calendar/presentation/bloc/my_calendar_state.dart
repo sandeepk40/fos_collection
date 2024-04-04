@@ -28,6 +28,7 @@ class MyCalendarDataState extends Equatable {
       this.selectedDate,
       this.rangeStartDate,
       this.isConnected,
+      this.isUpdateCalendar,
       this.highIntensityDates,
       this.lowIntensityDates,
       this.rangeEndDate,
@@ -63,6 +64,7 @@ class MyCalendarDataState extends Equatable {
   List<WeekViewCalendarEntity>? activitiesCalendar;
   CalendarActivityType? calendarActivityType;
   bool? isConnected;
+  bool? isUpdateCalendar;
   List<DateTime>? highIntensityDates;
   List<DateTime>? lowIntensityDates;
 
@@ -86,6 +88,7 @@ class MyCalendarDataState extends Equatable {
       final int? cycleDueCount,
       final int? followUpCount,
       final bool? isConnected,
+      final bool? isUpdateCalendar,
       final CalendarActivityType? calendarActivityType,
       final UserInfoEntity? userInfoEntity,
       List<DateTime>? highIntensityDates,
@@ -122,6 +125,7 @@ class MyCalendarDataState extends Equatable {
       lowIntensityDates: lowIntensityDates ?? this.lowIntensityDates,
       selectedReportee: selectedReportee ?? this.selectedReportee,
       reporteeEntity: reporteeEntity ?? this.reporteeEntity,
+      isUpdateCalendar: isUpdateCalendar ?? false,
     );
   }
 
@@ -152,5 +156,6 @@ class MyCalendarDataState extends Equatable {
         userInfoEntity,
         reporteeEntity,
         selectedReportee,
+        isUpdateCalendar,
       ];
 }

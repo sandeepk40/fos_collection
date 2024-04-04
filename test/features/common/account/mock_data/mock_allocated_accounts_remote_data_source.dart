@@ -1,5 +1,6 @@
 import "dart:convert";
 import "package:database/collection/data_sync/tables/allocated_account_db.dart";
+import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:database/collection/data_sync/allocated_accounts_filters_db_datasource.dart";
@@ -20,6 +21,9 @@ import "package:fos_collection/features/common/account/domain/entities/contact_a
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:realm/realm.dart";
+
+import "../../testable_widget_wrapper.dart";
+
 
 final allocatedAccountsResponse1 = json.decode(
     '''{"status":"success","data":{"totalCount":24,"allocatedAccounts":[{"loanAccountNumber":"96457","overdueDemand":40004000,"currentDemand":8590,"riskRating":"medium","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"15 Jul 2023","isCCReferred":false,"accountStatus":"PD","allocatedUser":true,"firstName":"ANWAR   ALAM","middleName":""},{"loanAccountNumber":"96457001","overdueDemand":40004000,"currentDemand":8590,"riskRating":"medium","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"15 Jul 2023","isCCReferred":false,"accountStatus":"BD","allocatedUser":true,"firstName":"ANWAR ALAM","middleName":"","lastName":""},{"loanAccountNumber":"896457","overdueDemand":40004000,"currentDemand":8590,"riskRating":"high","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"05 Mar 2023","isCCReferred":true,"accountStatus":"NPC","allocatedUser":true,"firstName":"RAJENDRA KUMAR SHARMA","lastName":""},{"loanAccountNumber":"896457","overdueDemand":40004000,"currentDemand":8590,"riskRating":"high","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"05 Mar 2023","isCCReferred":false,"accountStatus":"HBC","allocatedUser":true,"firstName":"DINESH KUMAR","lastName":"SHARMA"}]}}''');
@@ -46,6 +50,11 @@ final allocatedAccountResponseSingleContact = json.decode(
 final onlineCallResponse = json.decode(
     '''{"status":"success","data":{"message":"Call successfully placed","status":"success","call_id":"501b9e18-33fc-4bbc-a92b-443bd2ca4cad"}}''');
 
+final callStatusResponse = json.decode(
+    '''{"status":"success","data":{"message":"Knowlarity info","status":"COMPLETED","call_id":"501b9e18-33fc-4bbc-a92b-443bd2ca4cad"}}''');
+final callStatusResponseNotConnected = json.decode(
+    '''{"status":"success","data":{"message":"Knowlarity info","status":"Not Connected","call_id":"501b9e18-33fc-4bbc-a92b-443bd2ca4cad"}}''');
+
 final failureResponse = json.decode(
     '''{"status":"failure","data":null,"errorCode":"400","errorResponse":{"code":"400","messages":[""]}}''');
 
@@ -55,7 +64,7 @@ class MockCallStatusStartedApi extends Mock implements CallStatusApi {
     final CallStatusResponseModel response = CallStatusResponseModel(
         status: "success",
         data: CallStatusDetailsResponseModel(
-            call_id: "123456", message: "test", status: "STARTED"));
+            callId: "123456", message: "test", status: "STARTED"));
     return Future.value(response);
   }
 }
@@ -66,7 +75,7 @@ class MockCallStatusCompletedApi extends Mock implements CallStatusApi {
     final CallStatusResponseModel response = CallStatusResponseModel(
         status: "success",
         data: CallStatusDetailsResponseModel(
-            call_id: "123456", message: "test", status: "COMPLETED"));
+            callId: "123456", message: "test", status: "COMPLETED"));
 
     return Future.value(response);
   }
@@ -86,6 +95,31 @@ class MockOnlineCallApi extends Mock implements OnlineCallApi {
   Future<OnlineCallResponseModel> requestOnlineCall(
       {OnlineCallRequestModel? onlineCallRequestModel}) async {
     final value = OnlineCallResponseModel.fromJson(onlineCallResponse);
+    return Future.value(value);
+  }
+}
+
+class MockCallStatusApi extends Mock implements CallStatusApi {
+  @override
+  Future<CallStatusResponseModel> getCallStatus({String? callerId}) async {
+    final value = CallStatusResponseModel.fromJson(callStatusResponse);
+    return Future.value(value);
+  }
+}
+
+class MockCallStatusApiNotConnected extends Mock implements CallStatusApi {
+  @override
+  Future<CallStatusResponseModel> getCallStatus({String? callerId}) async {
+    final value = CallStatusResponseModel.fromJson(callStatusResponseNotConnected);
+    return Future.value(value);
+  }
+}
+
+
+class MockCallStatusFailureApi extends Mock implements CallStatusApi {
+  @override
+  Future<CallStatusResponseModel> getCallStatus({String? callerId}) async {
+    final value = CallStatusResponseModel.fromJson(failureResponse);
     return Future.value(value);
   }
 }
@@ -305,7 +339,7 @@ class MockAllocatedAccountsDbSource extends Mock
   @override
   List<AllocatedAccountDB> fetchAccountListing(
       int currentPage, int itemsPerPage, Map? filterSortSearch,
-      {String? searchText, String? calendarDate,bool? is3BrokenPTP}) {
+      {String? searchText, String? calendarDate, bool? is3BrokenPTP}) {
     return [
       AllocatedAccountDB("1234567", DateTime.now(), accountStatus: "SBC")
     ];
@@ -317,7 +351,7 @@ class MockAllocatedAccountsDbSourceWithContractStatus extends Mock
   @override
   List<AllocatedAccountDB> fetchAccountListing(
       int currentPage, int itemsPerPage, Map? filterSortSearch,
-      {String? searchText, String? calendarDate,bool? is3BrokenPTP}) {
+      {String? searchText, String? calendarDate, bool? is3BrokenPTP}) {
     return [
       AllocatedAccountDB("1234567", DateTime.now(),
           accountStatus: "SBC", contractStatus: kDL, repoStatus: "R")
@@ -440,17 +474,22 @@ class MockAllocatedAccountsActions extends Mock
     implements AllocatedAccountsActions {
   @override
   Future<void> onCardTap(
-      String loanAccountNumber,
+      {required String loanAccountNumber,
       List<ContactNumberEntity>? contactNumberList,
-      List<AddressEntity>? addressList,
+      List<AddressEntity>? contactAddressList,
       String? userName,
       String? customerEmail,
-      bool? legalInitiated) async {
+      bool? legalInitiated}) async {
     //return nothing
   }
 
   @override
   Future<void> onHelpDeskKebabMenuTap() async {
     //return nothing
+  }
+
+  @override
+  Future<void> navigateToRecordPTP(String hpaNumber) async{
+    collectionGlobalNavigatorKey.currentState?.push(recordPtpScreen);
   }
 }

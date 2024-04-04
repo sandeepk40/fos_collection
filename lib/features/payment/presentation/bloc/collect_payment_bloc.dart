@@ -384,11 +384,6 @@ class CollectPaymentBloc
           paymentEntity.calenderDate = event.selectedFieldValue ?? "";
           break;
         }
-      case CollectPaymentEnum.ifsc:
-        {
-          paymentEntity.ifsc = event.selectedFieldValue ?? "";
-          break;
-        }
       case CollectPaymentEnum.accountHolderName:
         {
           paymentEntity.accountHolderName = event.selectedFieldValue ?? "";

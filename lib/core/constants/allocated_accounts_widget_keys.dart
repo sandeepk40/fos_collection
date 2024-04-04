@@ -58,3 +58,7 @@ class AccountDetailWidgetKeys {
   static final floatingButtonKey =
       ValueKey("floating_action_button_scroll_to_top");
 }
+
+class PerformanceDetailsWidgetKeys {
+  static final performanceBackKey = Key("performance_back_key");
+}

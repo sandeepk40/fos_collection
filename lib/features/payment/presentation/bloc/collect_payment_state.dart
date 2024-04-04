@@ -62,20 +62,20 @@ class CollectPaymentDataState  {
       this.restriction,
       this.isSubmitEnable = false});
 
-  @override
-  List<Object?> get props => [
-        key,
-        paymentEntity,
-        listCollectionPaymentFieldError,
-        showLoader,
-        showInfoView,
-        showDynamicQrCode,
-        succesAlert,
-        showClusterLimitError,
-        allowedAmount,
-        showLoader,
-        showMessage,
-        restriction,
-        ptpMomState,
-      ];
+  // @override
+  // List<Object?> get props => [
+  //       key,
+  //       paymentEntity,
+  //       listCollectionPaymentFieldError,
+  //       showLoader,
+  //       showInfoView,
+  //       showDynamicQrCode,
+  //       succesAlert,
+  //       showClusterLimitError,
+  //       allowedAmount,
+  //       showLoader,
+  //       showMessage,
+  //       restriction,
+  //       ptpMomState,
+  //     ];
 }

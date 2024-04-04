@@ -7,8 +7,8 @@ import "package:image_picker/image_picker.dart";
 import "../../../../../common/testable_widget_wrapper.dart";
 
 void main() {
-  var builder;
-  var builderGrid;
+  late GoldenBuilder builder;
+  late GoldenBuilder builderGrid;
   var xFile = XFile("test/resources/test_image.png");
   setUp(
     () {

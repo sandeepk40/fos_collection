@@ -101,7 +101,7 @@ class FcTextField extends StatefulWidget {
 
 class _OutlinedTextFieldWidgetState extends State<FcTextField> {
   late TextEditingController _textEditingController;
-  var _visibility = true;
+  final _visibility = true;
 
   @override
   void initState() {

@@ -1,5 +1,3 @@
-import "package:flutter_blue_plus/flutter_blue_plus.dart";
-
 import "../../../common/master_config.dart";
 import "../../../common/user/domain/entities/user_info_entity.dart";
 import "../entities/performance/performance_metric_entity.dart";

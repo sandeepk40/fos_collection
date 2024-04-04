@@ -10,4 +10,7 @@ class MyCalendarWidgetKeys {
   static final failureSnakbar = Key("failure");
   static final toggleButton = Key("toggle_button");
   static final allocatedAccounts = Key("allocated_accounts");
+  static final reporteesView = Key("reportee_view");
+  static final dropDownReportee = Key("drop_down_reportee");
+  static final bottomSheetReportee = Key("bottom_sheet_reportee");
 }

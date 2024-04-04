@@ -110,7 +110,10 @@ class PTPWidgetList extends StatelessWidget {
           break;
         case PTPMoMFields.haveYouSeenVehicle:
           widgetList.add(
-            HaveYouSeenVehicleWidget(state: state),
+            HaveYouSeenVehicleWidget(
+              key: RecordPTPWidgetKeys.haveYouSeenVehicleWidgetKey,
+              state: state,
+            ),
           );
           break;
         case PTPMoMFields.superVisorVisit:

@@ -23,6 +23,7 @@ class CalendarWidget extends StatefulWidget {
   List<DateTime>? highIntensityDates;
   List<DateTime>? lowIntensityDates;
   bool? isOffline;
+  bool? isUpdateCalendar;
 
   CalendarWidget(
       {Key? key,
@@ -36,6 +37,7 @@ class CalendarWidget extends StatefulWidget {
       this.selectedDate,
       this.rangeStartDate,
       this.isOffline,
+      this.isUpdateCalendar,
       this.rangeEndDate,
       this.highIntensityDates,
       this.lowIntensityDates,
@@ -219,6 +221,13 @@ class _CalendarWidgetState extends State<CalendarWidget> {
       currentSelectedCalendarFormat = widget.selectedCalendarFormat;
     }
 
+    if (widget.isUpdateCalendar == true) {
+      _selectedDay = widget.selectedCalendarFormat == CalendarFormat.week
+          ? DateTime.now()
+          : null;
+      _focusedDay = DateTime.now();
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -363,8 +372,8 @@ class _CalendarWidgetState extends State<CalendarWidget> {
 }
 
 class CalendarWeekDayView extends StatelessWidget {
-  CalendarWeekDay calendarWeekDay;
-  TextStyle? weekDayStyle;
+  final CalendarWeekDay calendarWeekDay;
+  final TextStyle? weekDayStyle;
 
   String getWeekDayValue(CalendarWeekDay calendarDaysFormat) {
     switch (calendarDaysFormat) {

@@ -31,10 +31,11 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
   late AllocatedAccountSyncDBSource _dbSource;
   late AllocatedAccountApi _allocatedAccountApi;
 
-  AllocatedAccountsRepositoryImpl({required this.networkInfo,
-    required this.accountListingDbDataSource,
-    AllocatedAccountSyncDBSource? dbSource,
-    AllocatedAccountApi? allocatedAccountApi}) {
+  AllocatedAccountsRepositoryImpl(
+      {required this.networkInfo,
+      required this.accountListingDbDataSource,
+      AllocatedAccountSyncDBSource? dbSource,
+      AllocatedAccountApi? allocatedAccountApi}) {
     _allocatedAccountApi = allocatedAccountApi ??
         AllocatedAccountApi(CollectionNetworkClient().dio);
     _dbSource = dbSource ??
@@ -44,23 +45,23 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
   AllocatedAccountDataEntity fetchAllocatedAccountListingOffline(
       {AllocatedAccountsReqEntity? accountListingReqModel}) {
     Map<String, String?>? query =
-    accountListingReqModel?.filterSortAttributes?.cast<String, String?>();
+        accountListingReqModel?.filterSortAttributes?.cast<String, String?>();
 
     List<AllocatedAccountDB> accountList =
-    accountListingDbDataSource.fetchAccountListing(
-        accountListingReqModel?.pageNumber ?? 0,
-        accountListingReqModel?.pageSize ??
-            AllocatedAccountsConstants.kPageSize,
-        query,
-        searchText: accountListingReqModel?.searchText,
-        calendarDate: accountListingReqModel?.calendarDate,
-        is3BrokenPTP: accountListingReqModel
-            ?.additionalFilterAttributes?["is3BrokenPTP"]);
+        accountListingDbDataSource.fetchAccountListing(
+            accountListingReqModel?.pageNumber ?? 0,
+            accountListingReqModel?.pageSize ??
+                AllocatedAccountsConstants.kPageSize,
+            query,
+            searchText: accountListingReqModel?.searchText,
+            calendarDate: accountListingReqModel?.calendarDate,
+            is3BrokenPTP: accountListingReqModel
+                ?.additionalFilterAttributes?["is3BrokenPTP"]);
 
     List<AllocatedAccountEntity> accountListEntity =
-    mapAccountListingOfflineEntity(
-        accountListing: accountList,
-        calendarDate: accountListingReqModel?.calendarDate);
+        mapAccountListingOfflineEntity(
+            accountListing: accountList,
+            calendarDate: accountListingReqModel?.calendarDate);
     return AllocatedAccountDataEntity(accountListEntity, accountList.length);
   }
 
@@ -94,21 +95,21 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
       var isStage3contractValue = accountListingReqModel
           ?.additionalFilterAttributes?[kIsStage3contract];
       var isAgeing1FFValue =
-      accountListingReqModel?.additionalFilterAttributes?[kIsAgeing1FF];
+          accountListingReqModel?.additionalFilterAttributes?[kIsAgeing1FF];
       var isAgeing2FFValue =
-      accountListingReqModel?.additionalFilterAttributes?[kIsAgeing2FF];
+          accountListingReqModel?.additionalFilterAttributes?[kIsAgeing2FF];
       var isAgeing3FFValue =
-      accountListingReqModel?.additionalFilterAttributes?[kIsAgeing3FF];
+          accountListingReqModel?.additionalFilterAttributes?[kIsAgeing3FF];
       var isAgeing412FFValue =
-      accountListingReqModel?.additionalFilterAttributes?[kIsAgeing412FF];
+          accountListingReqModel?.additionalFilterAttributes?[kIsAgeing412FF];
       var isSettlementRequest = accountListingReqModel
           ?.additionalFilterAttributes?[kSettlementRequest];
       var isVisitRequest =
-      accountListingReqModel?.additionalFilterAttributes?[kVisitRequests];
+          accountListingReqModel?.additionalFilterAttributes?[kVisitRequests];
       var isRepoSuggested =
-      accountListingReqModel?.additionalFilterAttributes?[kRepoSuggested];
+          accountListingReqModel?.additionalFilterAttributes?[kRepoSuggested];
       var isLegalSuggested =
-      accountListingReqModel?.additionalFilterAttributes?[kLegalSuggested];
+          accountListingReqModel?.additionalFilterAttributes?[kLegalSuggested];
 
       if (valueCollectionStatus != null) {
         final splitNames = valueCollectionStatus.split(",");
@@ -140,7 +141,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
       var isLastCurrentMonthUnpaidValue = accountListingReqModel
           ?.additionalFilterAttributes?[kIsLastCurrentMonthUnpaid];
       var is3BrokenPTP =
-      accountListingReqModel?.additionalFilterAttributes?[kIs3BrokenPTP];
+          accountListingReqModel?.additionalFilterAttributes?[kIs3BrokenPTP];
       String? sortOrder = AllocatedAccountsConstants.sortOrderMap[valueSortBy];
       AllocatedAccountRespModel response =
       await _allocatedAccountApi.fetchAllocatedAccounts(
@@ -171,7 +172,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
       switch (checkResponseStatus(response.status)) {
         case APIStatus.success:
           List<AllocatedAccountEntity> accounts =
-          mapAccountListingEntity(response.data?.allocatedAccounts ?? []);
+              mapAccountListingEntity(response.data?.allocatedAccounts ?? []);
           return Result.success(
               AllocatedAccountDataEntity(accounts, response.data?.totalCount));
         case APIStatus.failure:
@@ -186,62 +187,56 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
   AllocatedAccountEntity? fetchAccountForSelectedHPA(String? hpaNumber) {
     List<AllocatedAccountDB> account = accountListingDbDataSource
         .fetchAccountListing(1, AllocatedAccountsConstants.kPageSize, {},
-        searchText: hpaNumber);
+            searchText: hpaNumber);
     List<AllocatedAccountEntity> accountListEntity =
-    mapAccountListingOfflineEntity(accountListing: account);
+        mapAccountListingOfflineEntity(accountListing: account);
     return accountListEntity.isNotEmpty ? accountListEntity.first : null;
   }
 
   bool checkCalendarDateSame(String? calendarDate, DateTime? date) {
     return (calendarDate != null && calendarDate.isNotEmpty)
         ? date != null
-        ? date.toLocal() ==
-        DateTimeHelper.getCalendarDateFromString(calendarDate)
-        ? true
-        : false
-        : false
+            ? date.toLocal() ==
+                    DateTimeHelper.getCalendarDateFromString(calendarDate)
+                ? true
+                : false
+            : false
         : false;
   }
 
   List<AllocatedAccountEntity> mapAccountListingOfflineEntity(
       {required List<AllocatedAccountDB> accountListing,
-        String? calendarDate}) {
+      String? calendarDate}) {
     return accountListing
         .map(
-          (account) =>
-          AllocatedAccountEntity(
+          (account) => AllocatedAccountEntity(
               loanAccountNumber: account.hpaNumber,
-              accountName: account.firstName
-                  .toString()
-                  .isNotEmpty
-                  ? '${account.firstName.toString()} ${(account.middleName ??
-                  "")} ${account.lastName}'
+              accountName: account.firstName.toString().isNotEmpty
+                  ? '${account.firstName.toString()} ${(account.middleName ?? "")} ${account.lastName}'
                   : account.entityName ?? "",
               amount: CommonUtils.formatAmountWithCommas(account.amount ?? 0),
               currentDemand: account.currentDemand,
               riskType:
-              AllocatedAccountsUtils.getRiskType(account.riskRating ?? ""),
+                  AllocatedAccountsUtils.getRiskType(account.riskRating ?? ""),
               dDate: account.dDate != null
                   ? DateFormat(DateTimeHelper.dateFormatDdMmmYyyy)
-                  .format(account.dDate!.toLocal())
+                      .format(account.dDate!.toLocal())
                   : "",
               ccReferred: account.ccReferred ?? false,
               openingDPD: account.openingDpd.toString(),
               currentDPD: account.currentDpd.toString(),
               lastEmiDate: account.lastEmiDate != null
                   ? DateFormat(DateTimeHelper.dateFormatDdMmmYyyy)
-                  .format(account.lastEmiDate!)
+                      .format(account.lastEmiDate!)
                   : "",
               caseType: CaseType.values
                   .byName(account.accountStatus.toString().toLowerCase()),
               riskRatingText:
-              AllocatedAccountsUtils
-                  .getRiskType(account.riskRating ?? "")
-                  .riskTypeText,
+                  AllocatedAccountsUtils.getRiskType(account.riskRating ?? "")
+                      .riskTypeText,
               riskRatingColor:
-              AllocatedAccountsUtils
-                  .getRiskType(account.riskRating ?? "")
-                  .riskTypeColor,
+                  AllocatedAccountsUtils.getRiskType(account.riskRating ?? "")
+                      .riskTypeColor,
               legalInitiated: account.legalInitiated,
               vehicleRegNumber: account.vehicleRegNumber,
               lineOfBusiness: account.lineOfBusiness,
@@ -264,7 +259,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
               loanAccountBranchCode: account.loanAccountBranchCode,
               allocatedUser: true,
               isFollowup:
-              checkCalendarDateSame(calendarDate, account.followupDate),
+                  checkCalendarDateSame(calendarDate, account.followupDate),
               ptpDate: account.ptpDate,
               followupDate: account.followupDate,
               isCycleDue: checkCalendarDateSame(calendarDate, account.dDate),
@@ -272,28 +267,26 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
               is3BrokenPTP: account.is3BrokenPTP,
               contactNumberList: account.contactNumberDBList
                   .map(
-                    (e) =>
-                    ContactNumberEntity(
+                    (e) => ContactNumberEntity(
                         id: e.primaryBorrowerContactNumberId,
                         type: e.primaryBorrowerContactNumberType,
                         isInvalidContactNumber: e.invalidContactNumber ?? true,
                         phoneNumber: e.contactNumber,
                         isMobileNo: e.isMobileNo),
-              )
+                  )
                   .toList(),
               addressEntity: account.contactAddressDBList
                   .map(
-                    (e) =>
-                    AddressEntity(
+                    (e) => AddressEntity(
                         primaryBorrowerAddressId: e.primaryBorrowerAddressId,
                         primaryBorrowerAddressType:
-                        e.primaryBorrowerAddressType,
+                            e.primaryBorrowerAddressType,
                         addressLine1: e.addressLine1,
                         addressLine2: e.addressLine2,
                         addressLine3: e.addressLine3,
                         state: e.state,
                         city: e.city),
-              )
+                  )
                   .toList(),
               loanDetailsEntity: LoanDetailsEntity(
                 hpa: account.loanDetails?.loanAccountNumber ?? "",
@@ -303,55 +296,50 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
               vehicleDetailsEntity: CollateralDetailsEntity(
                   serialNumber: account.vehicleDetails?.serialNumber ?? "",
                   makeAndModel:
-                  account.vehicleDetails?.vehicleMakeAndModel ?? "",
+                      account.vehicleDetails?.vehicleMakeAndModel ?? "",
                   vehicleColor: account.vehicleDetails?.vehicleColor)),
-    )
+        )
         .toList();
   }
 
   List<AllocatedAccountEntity> mapAccountListingEntity(
       List<AllocatedAccountModel> accountListing) {
     return accountListing
-        .map((account) =>
-        AllocatedAccountEntity(
+        .map((account) => AllocatedAccountEntity(
             loanAccountNumber: account.loanAccountNumber,
-            accountName: account.firstName
-                .toString()
-                .isNotEmpty
+            accountName: account.firstName.toString().isNotEmpty
                 ? (account.firstName.toString().trim() +
-                CommonUtils.appendLeadingSpace(
-                    (account.middleName?.trim() ?? "")) +
-                CommonUtils.appendLeadingSpace(
-                    account.lastName?.trim() ?? ""))
+                    CommonUtils.appendLeadingSpace(
+                        (account.middleName?.trim() ?? "")) +
+                    CommonUtils.appendLeadingSpace(
+                        account.lastName?.trim() ?? ""))
                 : account.entityName ?? "",
             amount: CommonUtils.formatAmountWithCommas(
                 (account.accountStatus.toString() ==
-                    CaseType.dl.name.toUpperCase())
+                        CaseType.dl.name.toUpperCase())
                     ? account.disposalLossAmount ?? 0
                     : account.overdueDemand ?? 0),
             currentDemand: account.currentDemand,
             riskType:
-            AllocatedAccountsUtils.getRiskType(account.riskRating ?? ""),
+                AllocatedAccountsUtils.getRiskType(account.riskRating ?? ""),
             dDate: (account.accountStatus == CaseType.dl.name.toUpperCase())
                 ? account.disposalLossDate ?? ""
                 : account.accountStatus == CaseType.bd.name.toUpperCase()
-                ? account.badDebtDate ?? ""
-                : account.dueDate ?? "",
+                    ? account.badDebtDate ?? ""
+                    : account.dueDate ?? "",
             ccReferred: account.isCCReferred ?? false,
             openingDPD: account.openingDPD,
             currentDPD: account.currentDPD,
             lastEmiDate:
-            account.lastEMIDate != null ? account.lastEMIDate ?? "" : "",
+                account.lastEMIDate != null ? account.lastEMIDate ?? "" : "",
             caseType: CaseType.values
                 .byName(account.accountStatus.toString().toLowerCase()),
             riskRatingText:
-            AllocatedAccountsUtils
-                .getRiskType(account.riskRating ?? "")
-                .riskTypeText,
+                AllocatedAccountsUtils.getRiskType(account.riskRating ?? "")
+                    .riskTypeText,
             riskRatingColor:
-            AllocatedAccountsUtils
-                .getRiskType(account.riskRating ?? "")
-                .riskTypeColor,
+                AllocatedAccountsUtils.getRiskType(account.riskRating ?? "")
+                    .riskTypeColor,
             allocatedUser: account.allocatedUser,
             isAllocatedToMyReportee: account.isAllocatedToMyReportee,
             aic: account.aic,
@@ -370,23 +358,23 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
             is3BrokenPTP: account.is3BrokenPTP,
             contactNumberList: account.contactNumberList
                 ?.map(
-                  (e) =>
-                  ContactNumberEntity(
+                  (e) => ContactNumberEntity(
                       id: e.primaryBorrowerContactNumberId,
                       type: e.primaryBorrowerContactNumberType,
                       isInvalidContactNumber: e.invalidContactNumber ?? true,
                       phoneNumber: e.contactNumber,
                       isMobileNo: e.isMobileNo),
-            )
+                )
                 .toList()))
         .toList();
   }
 
   @override
-  Future<bool> updateAllocatedAccounts({required String hpaNumber,
-    int? contactNumberId,
-    bool? invalidContactNumberStatus,
-    String? superVisorVisitStatus}) async {
+  Future<bool> updateAllocatedAccounts(
+      {required String hpaNumber,
+      int? contactNumberId,
+      bool? invalidContactNumberStatus,
+      String? superVisorVisitStatus}) async {
     return _dbSource.updateAllocatedAccounts(
         hpaNumber: hpaNumber,
         contactNumberId: contactNumberId,

@@ -189,7 +189,7 @@ class CommonUtils {
       if (subDisposition == kInsuranceClaimPending) {
         uiControlsFields.add(kSeenInsuranceClaimForm);
       }
-      if (subDisposition != kVehicleSeized ||
+      if (subDisposition != kVehicleSeizedByGovt ||
           subDisposition != kCustomerNonContactble ||
           subDisposition != kCustomerShifted ||
           subDisposition.toLowerCase() !=

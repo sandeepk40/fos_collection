@@ -7,6 +7,8 @@ import "package:fos_collection/features/accounts/account_filter/domain/entities/
 import "package:fos_collection/features/accounts/account_filter/domain/repositories/allocated_accounts_filters_repository.dart";
 import "package:mocktail/mocktail.dart";
 
+import "../../../allocated_accounts/presentation/bloc/allocated_accounts_bloc_test.dart";
+
 class MockFiltersDataSource extends Mock implements AllocatedAccountsFiltersRemoteDataSource {}
 
 class MockFiltersDbDataSource extends Mock implements AllocatedAccountsFiltersDbDataSource {}
@@ -22,9 +24,10 @@ void main() {
   setUp(() {
     mockFiltersDataSource = MockFiltersDataSource();
     mockFiltersDbDataSource = MockFiltersDbDataSource();
+    mockUserInfoRepository = MockUserInfoRepository();
     mockFilterRepository = MockFilterRepository();
     filterRepositoryImpl =
-        AllocatedAccountsFiltersRepositoryImpl(mockFiltersDataSource, mockFiltersDbDataSource);
+        AllocatedAccountsFiltersRepositoryImpl(mockFiltersDataSource, mockFiltersDbDataSource, mockUserInfoRepository);
   });
 
   List<AllocatedAccountsFilterDB> listMasterAllocatedAccountsFilterDB =

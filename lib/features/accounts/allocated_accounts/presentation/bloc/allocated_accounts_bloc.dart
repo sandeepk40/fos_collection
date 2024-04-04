@@ -1,5 +1,5 @@
 import "dart:async";
-import "package:database/user/user_account_database_connectorImpl.dart";
+import "package:collection/collection.dart";
 import "package:equatable/equatable.dart";
 import "package:bloc/bloc.dart";
 import "package:flutter/cupertino.dart";
@@ -18,7 +18,7 @@ import "../../../../common/account/domain/repositories/allocated_accounts_reposi
 import "../../../../common/account/domain/repositories/call_status_repository.dart";
 import "../../../../common/account/domain/repositories/online_call_repository.dart";
 import "package:database/collection/data_sync/allocated_accounts_filters_db_datasource.dart";
-import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
+import "../../../../common/user/data/models/user_info_response_model.dart";
 import "../../../../common/user/domain/repository/user_info_repository.dart";
 import "../../../account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
 import "../../../account_filter/data/repository_imp/allocated_accounts_filters_repository_impl.dart";
@@ -47,6 +47,7 @@ class AllocatedAccountsBloc
   int totalAllocatedAccounts = 0;
   List<AllocatedAccountEntity> listAccounts = [];
   AllocatedAccountsReqEntity? accountsReqEntity;
+  SearchFilterEntity? filterModel;
   bool isSearchEnabled = false;
   String? searchText;
   List<CategoryEntity> filterMasterList = [];
@@ -136,7 +137,7 @@ class AllocatedAccountsBloc
             }
           }
           reqEntity.filterSortAttributes =
-              _getSelectedFilterData(filterMasterList);
+              await _getSelectedFilterData(filterMasterList);
         }
       } else {
         if (event.selectedFilter?.filterEnum?.name ==
@@ -159,9 +160,25 @@ class AllocatedAccountsBloc
   Future<List<CategoryEntity>> _filterOptionsBasedOnUserType(
       List<CategoryEntity> filterList) async {
     final userInfoEntity = await userInfoRepository.getUserInfo();
-    if (userInfoEntity.isSupervisor()) {
-      filterList.removeWhere((element) =>
-          element.type == AllocatedAccountsConstants.kSupervisorReferredFilterType);
+    List<Reportee> reporteeList = userInfoEntity.reporteesList ?? [];
+    var filterByFE = filterList
+        .firstWhereOrNull((element) => element.name == kMapKeyFilterByFE);
+    filterByFE?.subCategories?.clear();
+
+    if (filterByFE != null) {
+      if (userInfoEntity.isSupervisor()) {
+        var selectAll = SubCategoryEntity(name: kSelectAll);
+        var myContracts = SubCategoryEntity(
+            name: kMyContracts,
+            value: userInfoEntity.empCode?.toString() ?? "");
+        filterByFE.subCategories?.add(selectAll);
+        filterByFE.subCategories?.add(myContracts);
+        final reporteeSubcategory = reporteeList.map((e) => SubCategoryEntity(
+            name: e?.userName ?? "-", value: e?.sapCode ?? "-"));
+        filterByFE.subCategories?.addAll(reporteeSubcategory);
+      } else {
+        filterList.removeWhere((element) => element.name == kMapKeyFilterByFE);
+      }
     }
     return filterList;
   }
@@ -176,7 +193,8 @@ class AllocatedAccountsBloc
       ));
       currentPage = currentPage + 1;
       AllocatedAccountsReqEntity reqEntity = AllocatedAccountsReqEntity();
-      reqEntity.filterSortAttributes = _getSelectedFilterData(filterMasterList);
+      reqEntity.filterSortAttributes =
+          await _getSelectedFilterData(filterMasterList);
       await _fetchAllocatedAccounts(emit, reqEntity);
 
       _updateFilterAndAllocatedAccountsData(
@@ -236,7 +254,8 @@ class AllocatedAccountsBloc
     _updateMasterFilterListFromCollectionChips(selectedCollectionStatusList);
 
     AllocatedAccountsReqEntity reqEntity = AllocatedAccountsReqEntity();
-    reqEntity.filterSortAttributes = _getSelectedFilterData(filterMasterList);
+    reqEntity.filterSortAttributes =
+        await _getSelectedFilterData(filterMasterList);
 
     listAccounts.clear();
     currentPage = 1;
@@ -262,7 +281,7 @@ class AllocatedAccountsBloc
     selectedCollectionStatusList.clear();
     _updateSelectedCollectionStatusListFromMasterFilterList();
     AllocatedAccountsReqEntity reqEntity = AllocatedAccountsReqEntity();
-    reqEntity.filterSortAttributes = _getSelectedFilterData(filterList);
+    reqEntity.filterSortAttributes = await _getSelectedFilterData(filterList);
     await _fetchAllocatedAccounts(emit, reqEntity);
     _updateFilterAndAllocatedAccountsData(
         emit, AllocatedAccountsStatus.success);
@@ -286,13 +305,28 @@ class AllocatedAccountsBloc
     FilterCategoryEntity listItemSort = FilterCategoryEntity(
         categoryName: AllocatedAccountsConstants.kSortBy,
         filterCategoryType: FilterCategoryType.sort);
+    FilterCategoryEntity listItemFilterByFE = FilterCategoryEntity(
+        categoryName: AllocatedAccountsConstants.kFilterByFE,
+        filterCategoryType: FilterCategoryType.filter);
     FilterCategoryEntity listItemFilter = FilterCategoryEntity(
       categoryName: AllocatedAccountsConstants.kFilter,
       filterCategoryType: FilterCategoryType.filter,
     );
 
-    SearchFilterEntity filterModel =
-        SearchFilterEntity(filterItem: listItemFilter, sortItem: listItemSort);
+     final userInfoEntity = await userInfoRepository.getUserInfo();
+    var filterByFE = filterMasterList
+        .firstWhereOrNull((element) => element.name == kMapKeyFilterByFE);
+    if (filterByFE != null) {
+       if(userInfoEntity.isSupervisor())  {
+      filterModel = SearchFilterEntity(
+          filterItem: listItemFilter,
+          sortItem: listItemSort,
+          filterByFeItem: listItemFilterByFE);
+       }
+    } else {
+      filterModel = SearchFilterEntity(
+          filterItem: listItemFilter, sortItem: listItemSort);
+    }
 
     List<CategoryEntity>? deepCopyData =
         _getFilterDataDeepCopy(filterMasterList);
@@ -346,8 +380,8 @@ class AllocatedAccountsBloc
     }
   }
 
-  Map<String, String?> _getSelectedFilterData(
-      List<CategoryEntity> selectedFilters) {
+  Future<Map<String, String?>> _getSelectedFilterData(
+      List<CategoryEntity> selectedFilters) async {
     var selectedFilterData = <String, String?>{};
     if (selectedFilters.isNotEmpty) {
       for (var category in selectedFilters) {
@@ -364,8 +398,23 @@ class AllocatedAccountsBloc
           // comment out below line if any issue comes for filter and sort please
           // check for mentioned collection status
           // var options = Uri.encodeComponent(subCategory!.join(", "));
-          selectedFilterData[category.type.toLowerCase()] =
-              subCategory?.join(", ");
+          if (category.name.toLowerCase() == kMapKeyFilterByFE.toLowerCase()) {
+            final userInfoEntity = await userInfoRepository.getUserInfo();
+            var reporteeList = userInfoEntity.reporteesList ?? [];
+            List<String> sapCode = [];
+            for (var value in subCategory ?? []) {
+              sapCode.add(reporteeList
+                      .firstWhere((element) => element.userName == value)
+                      .sapCode ??
+                  "");
+            }
+            sapCode.remove("");
+            selectedFilterData[category.type.toLowerCase()] =
+                sapCode?.join(", ");
+          } else {
+            selectedFilterData[category.type.toLowerCase()] =
+                subCategory?.join(", ");
+          }
         } else {
           selectedFilterData[category.type.toLowerCase()] = null;
         }

@@ -131,9 +131,9 @@ class _PaymentHistoryListItemWidgetState
                       Theme.of(context).platform == TargetPlatform.android),
                   child: Expanded(
                     child: InkWell(
-                      onTap: widget.itemEntity.isReceiptPrintable == true
+                      onTap: widget.itemEntity.isReceiptPrintable == false
                           ? () {
-                              if (isEnablePrintReceipt == false) {
+                              if (isEnablePrintReceipt == true) {
                                 askPermission(context);
                               }
                             }

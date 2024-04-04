@@ -5,12 +5,12 @@ import "package:flutter/material.dart";
 
 import "../../../../../../core/constants/app_strings.dart";
 
-class LinkedLoansHeader extends StatelessWidget {
+class LinkedLoanHeader extends StatelessWidget {
   final String headerTitle;
   final String headerSubTitle;
   final Function() onCallClick;
   final Function() onLocationClick;
-  const LinkedLoansHeader({
+  const LinkedLoanHeader({
     super.key,
     required this.headerTitle,
     required this.headerSubTitle,

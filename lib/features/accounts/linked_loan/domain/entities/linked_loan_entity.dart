@@ -1,16 +1,16 @@
 import "package:equatable/equatable.dart";
 
-class LinkedLoansEntity extends Equatable {
+class LinkedLoanEntity extends Equatable {
   String headerTitle;
 
-  LinkedLoansEntity({
+  LinkedLoanEntity({
     required this.headerTitle,
   });
 
-  LinkedLoansEntity copyWith({
+  LinkedLoanEntity copyWith({
     String? headerTitle,
   }) {
-    return LinkedLoansEntity(
+    return LinkedLoanEntity(
       headerTitle: headerTitle ?? this.headerTitle,
     );
   }

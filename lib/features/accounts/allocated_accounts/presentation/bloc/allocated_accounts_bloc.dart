@@ -1,5 +1,4 @@
 import "dart:async";
-import "package:collection/collection.dart";
 import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:equatable/equatable.dart";
 import "package:bloc/bloc.dart";
@@ -163,25 +162,10 @@ class AllocatedAccountsBloc
   Future<List<CategoryEntity>> _filterOptionsBasedOnUserType(
       List<CategoryEntity> filterList) async {
     final userInfoEntity = await userInfoRepository.getUserInfo();
-    if (!userInfoEntity.isSupervisor()) {
-      filterList
-          .removeWhere((element) => element.type == "Supervisor referred");
-
-     /* var filterByFE = filterList
-          .firstWhereOrNull((element) => element.type == "Filter By FE");
-      if (filterByFE != null) {
-        //
-        filterByFE.subCategories?.add(SubCategoryEntity(name: "Select All"));
-        filterByFE.subCategories?.add(SubCategoryEntity(name: "My Contracts"));
-
-        var reportees = userInfoEntity.reporteesList?.map((e) {
-          return SubCategoryEntity(name: e.userName ?? "-");
-        }).toList();
-        filterByFE.subCategories?.addAll(reportees ?? []);
-      }*/
-    } /*else {
-      filterList.removeWhere((element) => element.type == "Filter By FE");
-    }*/
+    if (userInfoEntity.isSupervisor()) {
+      filterList.removeWhere((element) =>
+          element.type == AllocatedAccountsConstants.kSupervisorReferredFilterType);
+    }
     return filterList;
   }
 

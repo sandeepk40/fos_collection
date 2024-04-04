@@ -10,6 +10,7 @@ import "package:retrofit/http.dart";
 
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
+import "../../../allocated_accounts/presentation/ui/components/chip_filter_widget.dart";
 import "components/linked_loan_header_widget.dart";
 
 class LinkedLoanScreen extends StatelessWidget {
@@ -77,6 +78,24 @@ class LinkedLoanView extends StatelessWidget {
             onCallClick: () {},
             onLocationClick: () {},
           ),
+          // Visibility(
+          //   visible: true,
+          //   child: Padding(
+          //     padding: EdgeInsets.only(
+          //         top: Constants.kPadding20,
+          //         left: Constants.kPadding10,
+          //         bottom: Constants.kPadding10),
+          //     child:
+          //     ChipFilterWidget([],
+          //       [],
+          //       4,
+          //       SearchFilterEntity(),
+          //       selectedFilterClosure,
+          //       applyFiltersClosure,
+          //       onCloseFilter,
+          // ),
+          // ),
+          // ),
         ],
       ),
     );

@@ -16,7 +16,7 @@ import "../../../../core/utils/common_utils.dart";
 import "../../../collection_dashboard/domain/entities/performance/performance_metric_entity.dart";
 import "../../../widgets/collections_sticky_table/collection_metric_entity.dart";
 import "../../../widgets/collections_sticky_table/collections_sticky_table_widget.dart";
-import "../../../widgets/collections_sticky_table/header_format_type_extensions.dart";
+import "../../../widgets/collections_sticky_table/format_type_extensions.dart";
 import "../bloc/performance_details_bloc.dart";
 import "../bloc/performance_details_event.dart";
 import "../bloc/performance_details_state.dart";

@@ -936,6 +936,30 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'-'**
   String get collectionTableNo;
+
+  /// No description provided for @customersCannotPay.
+  ///
+  /// In en, this message translates to:
+  /// **'No. of customers that cannot pay'**
+  String get customersCannotPay;
+
+  /// No description provided for @customersWillNotPay.
+  ///
+  /// In en, this message translates to:
+  /// **'No. of customers that will not pay'**
+  String get customersWillNotPay;
+
+  /// No description provided for @customersNonContactable.
+  ///
+  /// In en, this message translates to:
+  /// **'No. of customers non-contactable'**
+  String get customersNonContactable;
+
+  /// No description provided for @distance.
+  ///
+  /// In en, this message translates to:
+  /// **'Kms travelled'**
+  String get distance;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

@@ -45,11 +45,11 @@ void main() {
             value: "1"),
         CollectionSummaryActivityEntity(
             unit: "%",
-            type: CollectionSummaryActivityType.customersVisited,
+            type: CollectionSummaryActivityType.customerVisited,
             value: "1"),
         CollectionSummaryActivityEntity(
             unit: "%",
-            type: CollectionSummaryActivityType.customersContacted,
+            type: CollectionSummaryActivityType.customerContacted,
             value: "1"),
       ]);
   CollectionSummaryEntity mtdEntity = CollectionSummaryEntity(
@@ -79,11 +79,11 @@ void main() {
             value: "1"),
         CollectionSummaryActivityEntity(
             unit: "%",
-            type: CollectionSummaryActivityType.customersVisited,
+            type: CollectionSummaryActivityType.customerVisited,
             value: "1"),
         CollectionSummaryActivityEntity(
             unit: "%",
-            type: CollectionSummaryActivityType.customersContacted,
+            type: CollectionSummaryActivityType.customerContacted,
             value: "1"),
       ]);
 

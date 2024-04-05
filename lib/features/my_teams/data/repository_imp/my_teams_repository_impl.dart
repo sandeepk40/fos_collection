@@ -5,6 +5,8 @@ import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../core/utils/network_helper.dart";
 import "../../../../network/network_service.dart";
+import "../../../collection_dashboard/domain/entities/collection_summary/collection_summary_activity_type.dart";
+import "../../../collection_dashboard/domain/entities/collection_summary/collection_summary_metrics_type.dart";
 import "../../../collection_dashboard/domain/entities/collection_summary/collection_summary_type.dart";
 import "../../../common/master_config.dart";
 import "../../../common/user/domain/entities/user_info_entity.dart";
@@ -61,59 +63,54 @@ class MyTeamsRepositoryImpl extends MyTeamsRepository {
                           value?.collectionSummary.totalContactCount ?? 0,
                       type: key,
                       dataItems: value?.collectionSummary.items ?? [],
-                      masterConfiguration: [
-                        DashboardDataValueEntity(
-                            key: "totalCollection",
-                            value: "Total Collection",
-                            format: DashboardItemFormat.amount),
-                        DashboardDataValueEntity(
-                            key: "cashDDChkCollection",
-                            value: "Cash DD ChkCollection",
-                            format: DashboardItemFormat.amount),
-                        DashboardDataValueEntity(
-                            key: "digitalCollection",
-                            value: "Digital Collection",
-                            format: DashboardItemFormat.amount),
-                        DashboardDataValueEntity(
-                            key: "cashInHand",
-                            value: "Cash In Hand",
-                            format: DashboardItemFormat.amount),
-                      ]),
+                      masterConfiguration: CollectionSummaryMetricsType.values
+                          .where((value) =>
+                              value != CollectionSummaryMetricsType.undefined)
+                          .map(
+                            (e) => DashboardDataValueEntity(
+                                key: e.name,
+                                value: e.name,
+                                format: DashboardItemFormat.amount),
+                          )
+                          .toList()),
                   activities: filterByMasterConfig(
                       totalContracts:
                           value?.activityDetails.totalContactCount ?? 0,
                       type: key,
                       dataItems: value?.activityDetails.items ?? [],
-                      masterConfiguration: [
-                        DashboardDataValueEntity(
-                            key: "customerContacted",
-                            value: "No. of customers contacted",
-                            format: DashboardItemFormat.amount),
-                        DashboardDataValueEntity(
-                            key: "customerVisited",
-                            value: "No. of visits",
-                            format: DashboardItemFormat.amount),
-                        DashboardDataValueEntity(
-                            key: "receiptsIssued",
-                            value: "No. of receipts issued",
-                            format: DashboardItemFormat.amount),
-                        DashboardDataValueEntity(
-                            key: "ptpCount",
-                            value: "No. of PTPs taken",
-                            format: DashboardItemFormat.amount),
-                        DashboardDataValueEntity(
-                            key: "ptpDuevsBroken",
-                            value: "No. of broken PTPs vs. due",
-                            format: DashboardItemFormat.outOf),
-                        DashboardDataValueEntity(
-                            key: "distance",
-                            value: "Kms travelled",
-                            format: DashboardItemFormat.distance),
-                        DashboardDataValueEntity(
-                            key: "employeesLogedIn",
-                            value: "Employees logged in",
-                            format: DashboardItemFormat.checkBox),
-                      ]),
+                      masterConfiguration: CollectionSummaryActivityType.values
+                          .where((value) =>
+                              value != CollectionSummaryActivityType.undefined)
+                          .map((e) {
+                        var formatType = DashboardItemFormat.none;
+                        switch (e) {
+                          case CollectionSummaryActivityType.customerContacted:
+                          case CollectionSummaryActivityType.customerVisited:
+                          case CollectionSummaryActivityType.receiptsIssued:
+                          case CollectionSummaryActivityType.ptpCount:
+
+                          case CollectionSummaryActivityType.threePlusBrokenPtp:
+                          case CollectionSummaryActivityType.customersCannotPay:
+                          case CollectionSummaryActivityType
+                              .customersWillNotPay:
+                          case CollectionSummaryActivityType
+                              .customersNonContactable:
+                          case CollectionSummaryActivityType.undefined:
+                            formatType = DashboardItemFormat.none;
+                            break;
+                          case CollectionSummaryActivityType.ptpDuevsBroken:
+                            formatType = DashboardItemFormat.outOf;
+                            break;
+                          case CollectionSummaryActivityType.employeesLoggedIn:
+                            formatType = DashboardItemFormat.checkBox;
+                            break;
+                          case CollectionSummaryActivityType.distance:
+                            formatType = DashboardItemFormat.distance;
+                            break;
+                        }
+                        return DashboardDataValueEntity(
+                            key: e.name, value: e.name, format: formatType);
+                      }).toList()),
                 ));
           });
 
@@ -149,7 +146,8 @@ class MyTeamsRepositoryImpl extends MyTeamsRepository {
     }).toList();
 
     final reporteesMetricsData =
-        Map<ReporteeEntity, List<CollectionsMetricEntity>>.fromEntries(reporteesData);
+        Map<ReporteeEntity, List<CollectionsMetricEntity>>.fromEntries(
+            reporteesData);
 
     final teamsMetricsData = TeamsMetricsData<CollectionsMetricEntity>(
       headerRows: masterConfiguration,
@@ -166,8 +164,8 @@ class MyTeamsRepositoryImpl extends MyTeamsRepository {
     return teamsMetricsData;
   }
 
-
-  List<CollectionsMetricEntity> matchToConfigData(List<CollectionsMetricEntity> result,
+  List<CollectionsMetricEntity> matchToConfigData(
+      List<CollectionsMetricEntity> result,
       List<DashboardDataValueEntity> masterConfigValues) {
     for (var item in result) {
       var configValue = masterConfigValues
@@ -187,7 +185,8 @@ class MyTeamsRepositoryImpl extends MyTeamsRepository {
     return result;
   }
 
-  List<CollectionsMetricEntity> transform({required Map<String, dynamic> items}) {
+  List<CollectionsMetricEntity> transform(
+      {required Map<String, dynamic> items}) {
     return items.entries
         .map((entry) => CollectionsMetricEntity(
               value: getValueType(entry.value),

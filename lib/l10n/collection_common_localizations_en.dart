@@ -426,4 +426,16 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get collectionTableNo => '-';
+
+  @override
+  String get customersCannotPay => 'No. of customers that cannot pay';
+
+  @override
+  String get customersWillNotPay => 'No. of customers that will not pay';
+
+  @override
+  String get customersNonContactable => 'No. of customers non-contactable';
+
+  @override
+  String get distance => 'Kms travelled';
 }

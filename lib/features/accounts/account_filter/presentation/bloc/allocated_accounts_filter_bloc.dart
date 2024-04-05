@@ -24,7 +24,7 @@ class AllocatedAccountsFilterBloc
   List<CategoryEntity>? selectedFilterCategories = [];
 
   AllocatedAccountsFilterBloc()
-      : super(FilterDataState(status: FilterDataStatus.initial))  {
+      : super(FilterDataState(status: FilterDataStatus.initial)) {
     on<UpdateFilterDateEvent>(_onUpdateFilterDataEvent);
     on<UpdateSelectedCategoryEvent>(_onUpdateSelectedFilterCategoryDataEvent);
     on<UpdateSelectedSubCategoryEvent>(
@@ -45,7 +45,7 @@ class AllocatedAccountsFilterBloc
       Emitter<FilterDataState> emit) async {
     SubCategoryEntity? selectedSubCategory = event.selectedFilter;
     List<CategoryEntity>? filterCategories =
-    _getUpdatedSubFilterData(selectedSubCategory);
+        _getUpdatedSubFilterData(selectedSubCategory);
 
     emit(FilterDataState(
         filterList: filterCategories,
@@ -129,7 +129,7 @@ class AllocatedAccountsFilterBloc
     if (filterDataList!.isNotEmpty) {
       for (var element in filterDataList!) {
         element.isSelected =
-        (element.name == selectedCategory?.name) ? true : false;
+            (element.name == selectedCategory?.name) ? true : false;
         filterCategories.add(element);
       }
     }
@@ -142,7 +142,7 @@ class AllocatedAccountsFilterBloc
     currentSelectedFilterIndex = event.selectedIndex!;
 
     List<CategoryEntity>? filterCategories =
-    _getUpdatedFilterData(selectedCategory);
+        _getUpdatedFilterData(selectedCategory);
 
     emit(FilterDataState(
         filterList: filterCategories,

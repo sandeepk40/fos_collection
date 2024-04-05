@@ -4,13 +4,11 @@ import "package:database/collection/data_sync/allocated_accounts_filters_db_data
 import "../datasource/remote/allocated_accounts_filters_remote_datasource.dart";
 import "package:database/collection/data_sync/tables/allocated_accounts_filters_db.dart";
 
-class AllocatedAccountsFiltersRepositoryImpl
-    extends AllocatedAccountsFiltersRepository {
+class AllocatedAccountsFiltersRepositoryImpl extends AllocatedAccountsFiltersRepository {
   final AllocatedAccountsFiltersRemoteDataSource dataSource;
   final AllocatedAccountsFiltersDbDataSource dbDataSource;
 
-  AllocatedAccountsFiltersRepositoryImpl(
-      this.dataSource, this.dbDataSource);
+  AllocatedAccountsFiltersRepositoryImpl(this.dataSource, this.dbDataSource);
 
   @override
   Future<List<CategoryEntity>> fetchFilterData() async {
@@ -20,6 +18,7 @@ class AllocatedAccountsFiltersRepositoryImpl
     } else {
       try {
         var filters = await dataSource.fetchFilterMap();
+
         var filterData = modelMapToDB(filters);
         dbDataSource.saveFilters(filterData);
 
@@ -45,7 +44,8 @@ class AllocatedAccountsFiltersRepositoryImpl
         .toList();
   }
 
-  List<CategoryEntity> dbMapToModel(List<AllocatedAccountsFilterDB> dbModels) {
+  List<CategoryEntity> dbMapToModel(
+      List<AllocatedAccountsFilterDB> dbModels) {
     return dbModels
         .map((e) => CategoryEntity(
               type: e.type,

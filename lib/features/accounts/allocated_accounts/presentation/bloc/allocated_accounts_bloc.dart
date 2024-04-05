@@ -168,12 +168,11 @@ class AllocatedAccountsBloc
   Future<List<CategoryEntity>> _filterOptionsBasedOnUserType(
       List<CategoryEntity> filterList) async {
     final userInfoEntity = await userInfoRepository.getUserInfo();
-    if (userInfoEntity.isSupervisor()) {
-      filterList.removeWhere((element) =>
-          element.type == AllocatedAccountsConstants.kSupervisorReferredFilterType);
-    }
-
     isSupervisor = userInfoEntity.isSupervisor();
+    if (isSupervisor) {
+      filterList.removeWhere((element) =>
+          element.type == kMapKeySupervisorReferred);
+    }
     List<Reportee> reporteeList = userInfoEntity.reporteesList ?? [];
     var filterByFE = filterList
         .firstWhereOrNull((element) => element.name == kMapKeyFilterByFE);

@@ -32,9 +32,6 @@ class AllocatedAccountsConstants {
   static const String kCallStarted = "STARTED";
   static const String kCallCompleted = "COMPLETED";
   static const int kFrequencyForPeriodicCall = 20;
-  static const String kSupervisorReferredFilterType = "Supervisor referred";
-
-
   static const Map<String, String> sortQueryMap = {
     "Due date (Ascending)": "Duedate",
     "Due day (Ascending)": "Dueday",

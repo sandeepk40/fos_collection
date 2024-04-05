@@ -1,10 +1,12 @@
 import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 
+import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
+import "../../domain/entities/alert_type_entity.dart";
 import "../../domain/entities/contact_address_entity.dart";
 import "../../domain/entities/collateral_details_entity.dart";
 import "../../domain/entities/location_history_entity.dart";
@@ -28,6 +30,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
   final NetworkConnectivityInfo networkInfo;
   late final AccountDetailsApi _accountDetailsApi;
   final AllocatedAccountsDbDataSource accountListingDbDataSource;
+
   AccountDetailsRepositoryImpl(
       {required this.networkInfo,
       required AccountDetailsApi? accountDetailsApi,
@@ -168,7 +171,16 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
 
   AccountDetailsEntity mapAccountDetailsEntity(
       AccountDetailsData accountDetailsData) {
+    List<AlertTypeEntity> alerts = [];
+
+    AlertTypeEntity alertTypeEntity =
+        AlertTypeEntity(AlertType.preApprovedSettlement);
+    AlertTypeEntity alertTypeEntity1 = AlertTypeEntity(AlertType.nachInActive);
+    alerts.add(alertTypeEntity);
+    alerts.add(alertTypeEntity1);
+
     return AccountDetailsEntity(
+      alerts: alerts,
       hpaNumber: accountDetailsData.loanAccountNumber,
       loanAccountBranchCode: accountDetailsData.loanAccountBranchCode,
       allocatedUser: accountDetailsData.allocatedUser,

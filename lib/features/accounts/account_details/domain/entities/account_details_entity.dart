@@ -1,6 +1,7 @@
 import "dart:collection";
 import "dart:core";
 import "package:equatable/equatable.dart";
+import "alert_type_entity.dart";
 import "location_history_entity.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_strings.dart";
@@ -35,6 +36,7 @@ class AccountDetailsEntity extends Equatable {
   BureauHistoryEntity? bureauHistoryEntity;
   List<AccordionEntity>? accordionsEntity;
   List<String>? borrowerCoBorrowerTabs;
+  List<AlertTypeEntity>? alerts;
   bool? isOffline;
   LocationHistoryEntity? locationHistoryEntity;
 
@@ -56,6 +58,7 @@ class AccountDetailsEntity extends Equatable {
       this.borrowerCoBorrowerTabs,
       this.accordionsEntity,
       this.isOffline,
+      this.alerts,
       this.locationHistoryEntity});
 
   AccountDetailsEntity copyWith(
@@ -73,6 +76,7 @@ class AccountDetailsEntity extends Equatable {
         loanAccountBranchCode: loanAccountBranchCode ?? "",
         allocatedUser: allocatedUser ?? "",
         accountType: accountType ?? "",
+        alerts: alerts,
         isOffline: isOffline ?? this.isOffline,
         borrowerDetailsEntity: borrowerDetailsEntity,
         borrowerCoBorrowerTabs:

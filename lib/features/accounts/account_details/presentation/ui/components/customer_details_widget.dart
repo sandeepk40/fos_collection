@@ -3,7 +3,7 @@ import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
-import "package:fos_collection/features/accounts/account_details/presentation/ui/components/settlement_alert_widget.dart";
+import "package:fos_collection/features/accounts/account_details/presentation/ui/components/alert_widget.dart";
 import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/components/blue_nudge_widget.dart";
 import "../../../../../../core/constants/app_colors.dart";
@@ -128,11 +128,21 @@ class CustomerDetailsWidget extends StatelessWidget {
               left: Constants.kPadding16,
               right: Constants.kPadding16,
             ),
-            child: SettlementAlertWidget(
-              title: context.allocatedAccountLocalization
-                  .preApprovedSettlementOfferAvailable,
-              prefixIcon: FOSIcons.info_blue,
-            ),
+            child: ListView.separated(
+                shrinkWrap: true,
+                itemCount: accountDetailsEntity.alerts!.length,
+                itemBuilder: (BuildContext context, int index) {
+                  return AlertWidget(
+                    alertType: accountDetailsEntity.alerts![index].alertType,
+                    showInfoWindow: true,
+                    title: context.allocatedAccountLocalization
+                        .preApprovedSettlementOfferAvailable,
+                    prefixIcon: FOSIcons.info_blue,
+                  );
+                },
+                separatorBuilder: (BuildContext context, int index) {
+                  return SizedBox(height: Constants.kSize14);
+                }),
           ),
           Padding(
             padding: const EdgeInsets.only(
@@ -151,9 +161,9 @@ class CustomerDetailsWidget extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(
-            height: Constants.kSize16,
-          ),
+          // const SizedBox(
+          //   height: Constants.kSize16,
+          // ),
         ],
       ),
     );

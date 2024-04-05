@@ -131,6 +131,13 @@ enum DocSubTypes {
   final String typeName;
 }
 
+enum AlertType{
+  preApprovedSettlement,
+  settlement,
+  nachInActive,
+  none,
+}
+
 enum NachCurrentStatusTypes {
   active,
   inActive,

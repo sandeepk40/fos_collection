@@ -5,36 +5,48 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 
+import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/components/info_window_widget.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 
-class SettlementAlertWidget extends StatelessWidget {
+class AlertWidget extends StatelessWidget {
   final String title;
-  final IconData prefixIcon;
   final TextStyle? fontStyle;
   final double? textRightPadding;
   final double? textLeftPadding;
   final double? textTopPadding;
   final double? textBottomPadding;
   final double? width;
-  final bool? showInfoWindow;
+  final bool showInfoWindow;
+  Function(AlertType)? onClickAlert;
+  AlertType? alertType;
+  final Color? prefixIconColor;
+  final Color? sufixIconColor;
+  final IconData? prefixIcon;
+  final IconData? suffixIcon;
+  String? infoWindowTitleKey;
+  String? infoWindowTitleValue;
 
-  const SettlementAlertWidget({
+  AlertWidget({
     required this.title,
-    required this.prefixIcon,
+    this.prefixIcon,
+    this.suffixIcon,
+    this.prefixIconColor,
+    this.sufixIconColor,
     this.fontStyle,
     this.textRightPadding,
     this.textLeftPadding,
     this.textTopPadding,
     this.textBottomPadding,
     this.width,
-    this.showInfoWindow,
+    this.showInfoWindow = false,
+    this.onClickAlert,
+    this.alertType,
   });
 
   @override
   Widget build(BuildContext context) {
-    ValueNotifier<bool> valueNotifierInfoWindow =
-        ValueNotifier(showInfoWindow ?? false);
+    ValueNotifier<bool> valueNotifierInfoWindow = ValueNotifier(false);
 
     return Column(
       children: [
@@ -53,8 +65,7 @@ class SettlementAlertWidget extends StatelessWidget {
                       child: RichText(
                         text: TextSpan(children: [
                           TextSpan(
-                              text:
-                                  "${context.allocatedAccountLocalization.settlementValidTill}: ",
+                              text: "${context.allocatedAccountLocalization.settlementValidTill}: ",
                               style: AppFonts.georamaRegular12),
                           TextSpan(
                               text: "27-May-2024",
@@ -82,48 +93,55 @@ class SettlementAlertWidget extends StatelessWidget {
         ),
         InkWell(
           onTap: () {
-            valueNotifierInfoWindow.value = !valueNotifierInfoWindow.value;
+            if (alertType == AlertType.nachInActive) {
+              onClickAlert?.call(alertType ?? AlertType.none);
+            } else {
+              if (showInfoWindow) {
+                valueNotifierInfoWindow.value = !valueNotifierInfoWindow.value;
+              }
+            }
           },
-          child: Padding(
-            padding: const EdgeInsets.only(bottom: Constants.kPadding14),
-            child: Container(
-              width: width,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.all(
-                  Radius.circular(
-                    Constants.kBorderRadius10,
-                  ),
-                ),
-                color: context.getColor(
-                  AppColor.secondary_light_blue2,
+          child: Container(
+            width: width,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.all(
+                Radius.circular(
+                  Constants.kBorderRadius10,
                 ),
               ),
-              child: Padding(
-                padding: EdgeInsets.fromLTRB(
-                  textLeftPadding ?? Constants.kPadding14,
-                  textTopPadding ?? Constants.kPadding12,
-                  textRightPadding ?? Constants.kPadding14,
-                  textBottomPadding ?? Constants.kPadding12,
-                ),
-                child: Row(
-                  children: [
-                    Icon(
-                        key: key,
-                        prefixIcon,
-                        size: Constants.kSize20,
-                        color: context.getColor(AppColor.secondary_blue)),
-                    Expanded(
-                      child: Padding(
-                        padding:
-                            const EdgeInsets.only(left: Constants.kPadding8),
-                        child: Text(
-                          title,
-                          style: fontStyle ?? AppFonts.georamaMedium14,
-                        ),
+              color: context.getColor(
+                AppColor.secondary_light_blue2,
+              ),
+            ),
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(
+                textLeftPadding ?? Constants.kPadding14,
+                textTopPadding ?? Constants.kPadding12,
+                textRightPadding ?? Constants.kPadding14,
+                textBottomPadding ?? Constants.kPadding12,
+              ),
+              child: Row(
+                children: [
+                  Icon(
+                      key: key,
+                      prefixIcon,
+                      size: Constants.kSize20,
+                      color: context.getColor(AppColor.secondary_blue)),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: Constants.kPadding8),
+                      child: Text(
+                        title,
+                        style: fontStyle ?? AppFonts.georamaMedium14,
                       ),
-                    )
-                  ],
-                ),
+                    ),
+                  ),
+                  Icon(
+                      key: key,
+                      suffixIcon,
+                      size: Constants.kSize16,
+                      color: context.getColor(AppColor.secondary_blue)),
+                ],
               ),
             ),
           ),

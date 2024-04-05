@@ -78,6 +78,8 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
     try {
       var valueCollectionStatus = accountListingReqModel
           ?.filterSortAttributes?[kMapKeyCollectionStatus.toLowerCase()];
+      var   valueFilterByFE = accountListingReqModel
+          ?.filterSortAttributes?[kMapKeyFilterByFEAPI.toLowerCase()];
       var valueAgeing = accountListingReqModel
           ?.filterSortAttributes?[kMapKeyAgeing.toLowerCase()];
       var valueRollRate = accountListingReqModel
@@ -144,30 +146,31 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
           accountListingReqModel?.additionalFilterAttributes?[kIs3BrokenPTP];
       String? sortOrder = AllocatedAccountsConstants.sortOrderMap[valueSortBy];
       AllocatedAccountRespModel response =
-      await _allocatedAccountApi.fetchAllocatedAccounts(
-          pageNumber: accountListingReqModel?.pageNumber,
-          pageSize: accountListingReqModel?.pageSize,
-          calendarDate: accountListingReqModel?.calendarDate,
-          userDateId: accountListingReqModel?.sapCode,
-          collectionStatus: valueCollectionStatus,
-          ageing: valueAgeing,
-          rollRate: valueRollRate,
-          actions: valueActions,
-          frequencyOfPayments: valueFrequencyOfPayments,
-          riskRating: valueRiskRating,
-          sortBy: valueSortBy,
-          searchText: accountListingReqModel?.searchText,
-          globalSearch: accountListingReqModel?.globalSearch,
-          isStage3contract: isStage3contractValue,
-          isAgeing1FF: isAgeing1FFValue,
-          isAgeing2FF: isAgeing2FFValue,
-          isAgeing3FF: isAgeing3FFValue,
-          isAgeing412FF: isAgeing412FFValue,
-          is3BrokenPTP: is3BrokenPTP,
-          isLastCurrentMonthUnpaid: isLastCurrentMonthUnpaidValue,
-          repoStock: accountListingReqModel?.repoStock,
-          sortOrder: sortOrder,
-          supervisorReferred: valueSupervisorReferred);
+          await _allocatedAccountApi.fetchAllocatedAccounts(
+              pageNumber: accountListingReqModel?.pageNumber,
+              pageSize: accountListingReqModel?.pageSize,
+              calendarDate: accountListingReqModel?.calendarDate,
+              userDateId: accountListingReqModel?.sapCode,
+              collectionStatus: valueCollectionStatus,
+              ageing: valueAgeing,
+              rollRate: valueRollRate,
+              actions: valueActions,
+              filterByFE: valueFilterByFE,
+              frequencyOfPayments: valueFrequencyOfPayments,
+              riskRating: valueRiskRating,
+              sortBy: valueSortBy,
+              searchText: accountListingReqModel?.searchText,
+              globalSearch: accountListingReqModel?.globalSearch,
+              isStage3contract: isStage3contractValue,
+              isAgeing1FF: isAgeing1FFValue,
+              isAgeing2FF: isAgeing2FFValue,
+              isAgeing3FF: isAgeing3FFValue,
+              isAgeing412FF: isAgeing412FFValue,
+              is3BrokenPTP: is3BrokenPTP,
+              isLastCurrentMonthUnpaid: isLastCurrentMonthUnpaidValue,
+              repoStock: accountListingReqModel?.repoStock,
+              sortOrder: sortOrder,
+              supervisorReferred: valueSupervisorReferred);
 
       switch (checkResponseStatus(response.status)) {
         case APIStatus.success:

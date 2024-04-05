@@ -197,7 +197,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
         }
 
         if (buildQuery.trim().endsWith("OR")) {
-          buildQuery = buildQuery.trim().substring(0, buildQuery.length - 3);
+          buildQuery = buildQuery.substring(0, buildQuery.length - 3);
         }
 
         buildQuery += " AND ";

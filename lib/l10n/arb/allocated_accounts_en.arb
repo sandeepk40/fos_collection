@@ -278,5 +278,8 @@
   "eMandatePending": "E-Mandate Pending",
   "eMandateDeclined": "E-Mandate Declined",
   "beneficiaryAccountNo": "Beneficiary Account No: ",
-  "mandateSetUpOnTheSameAccount": "Do you want to proceed with mandate set up on the same account?"
+  "mandateSetUpOnTheSameAccount": "Do you want to proceed with mandate set up on the same account?",
+  "businessLine": "Business line: ",
+  "executive": "Executive",
+  "contactNumber": "Contact number"
 }

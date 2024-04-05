@@ -843,4 +843,13 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get mandateSetUpOnTheSameAccount => 'Do you want to proceed with mandate set up on the same account?';
+
+  @override
+  String get businessLine => 'Business line: ';
+
+  @override
+  String get executive => 'Executive';
+
+  @override
+  String get contactNumber => 'Contact number';
 }

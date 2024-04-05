@@ -1,11 +1,17 @@
 import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
+import "package:dls/widgets/tags/offer_tag_widget.dart";
 import "package:flutter/material.dart";
 
+import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/constants/app_colors.dart";
+import "../../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../common/cloud_telephony/widget/call_widget.dart";
 import "../../../../../widgets/key_value_widget.dart";
+import "../../../../allocated_accounts/presentation/ui/components/risk_type_widget.dart";
+import "alert_label_with_icon_widget.dart";
 
 class LinkedLoanCardWidget extends StatelessWidget {
   const LinkedLoanCardWidget({super.key});
@@ -13,46 +19,115 @@ class LinkedLoanCardWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      child: Stack(
-        children: [
-          Container(
-            padding: const EdgeInsets.only(
-                left: Constants.kPadding20,
-                top: Constants.kPadding16,
-                bottom: Constants.kPadding16),
-            margin: const EdgeInsets.symmetric(
-                horizontal: Constants.kPadding20,
-                vertical: Constants.kPadding10),
-            decoration: _getShadowDecoration(context),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
+      onTap: () {},
+      child: Container(
+        padding: const EdgeInsets.only(
+            left: Constants.kPadding20,
+            top: Constants.kPadding16,
+            bottom: Constants.kPadding16),
+        margin: const EdgeInsets.symmetric(
+            horizontal: Constants.kPadding20, vertical: Constants.kPadding10),
+        decoration: _getShadowDecoration(context),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const SizedBox(height: Constants.kPadding4),
-                KeyValueWidget(
-                    "${context.collectionCommonLocalization.hpaText}: ",
-                    "POCL"),
-                const SizedBox(height: Constants.kPadding4),
-                KeyValueWidget(
-                    "${context.collectionCommonLocalization.hpaText}: ",
-                    "LOREM327872"),
-                const SizedBox(height: Constants.kPadding4),
-                Row(
-                  children: [
-                    Column(
-                      children: [
-                        const SizedBox(height: Constants.kPadding4),
-                        KeyValueWidget(
-                            "${context.collectionCommonLocalization.hpaText}: ",
-                            "LOREM327872"),
-                      ],
-                    )
-                  ],
+                RiskTypeWidget(
+                  color: context.getColor(AppColor.primary_red),
+                  riskTypeEnum: RiskType.veryHighRisk,
+                  title: "NPA",
+                ),
+                OfferTagWidget(
+                  text: "Update (5)",
+                  isLeftClip: true,
                 )
               ],
             ),
-          ),
-        ],
+            const SizedBox(height: Constants.kPadding4),
+            KeyValueWidget(
+                "${context.allocatedAccountLocalization.businessLine}: ",
+                "POCL"),
+            const SizedBox(height: Constants.kPadding4),
+            KeyValueWidget("${context.collectionCommonLocalization.hpaText}: ",
+                "LOREM327872"),
+            const SizedBox(height: Constants.kPadding20),
+            Padding(
+              padding: EdgeInsets.only(right: 20),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "${context.allocatedAccountLocalization.executive}",
+                        // textAlign: TextAlign.left,
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                      Text(
+                        "Sharad Dusane",
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                    ],
+                  ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "${context.allocatedAccountLocalization.contactNumber}",
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                      Text(
+                        "1234556666",
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                    ],
+                  ),
+                  CallWidget(
+                    isPositionRequired: false,
+                    contactNumberEntity: [ContactNumberEntity()],
+                    hpaNumber: "",
+                  )
+                ],
+              ),
+            ),
+            const SizedBox(height: Constants.kPadding8),
+            Padding(
+              padding: EdgeInsets.only(right: 20),
+              child: Divider(
+                  thickness: Constants.kSize1,
+                  color: context.getColor(AppColor.primary_light_grey1)),
+            ),
+            const SizedBox(height: Constants.kPadding20),
+            Row(
+              children: [
+                Icon(
+                  Icons.info_outlined,
+                  color: context.getColor(AppColor.secondary_dark_blue),
+                  size: Constants.kSize20,
+                ),
+                SizedBox(width: Constants.kPadding4),
+                Text(
+                  "Customer not traceable and vehicle traceable",
+                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                      color: context.getColor(AppColor.secondary_dark_blue)),
+                ),
+              ],
+            ),
+            const SizedBox(height: Constants.kPadding10),
+            ListView.builder(
+              physics: NeverScrollableScrollPhysics(),
+              shrinkWrap: true,
+              itemCount: 3,
+              itemBuilder: (BuildContext context, int index) {
+                return AlertLabelWithIconWidget();
+              },
+            )
+          ],
+        ),
       ),
     );
   }
@@ -61,11 +136,10 @@ class LinkedLoanCardWidget extends StatelessWidget {
     return ShapeDecoration(
       color: context.getColor(AppColor.primary_white),
       shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(
-            Constants.kBorderRadius10,
-          ),
-          side:
-              BorderSide(color: context.getColor(AppColor.primary_dark_grey))),
+        borderRadius: BorderRadius.circular(
+          Constants.kBorderRadius10,
+        ),
+      ),
       shadows: const [
         BoxShadow(
           color: kShadowColor,

@@ -6,9 +6,11 @@ import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
 import "package:retrofit/http.dart";
 
 import "../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../../allocated_accounts/presentation/ui/components/chip_filter_widget.dart";
 import "components/linked_loan_card_widget.dart";
@@ -19,7 +21,12 @@ class LinkedLoanScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return LinkedLoanView();
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (context) => CloudTelephonyBloc()),
+      ],
+      child: LinkedLoanView(),
+    );
   }
 }
 
@@ -68,7 +75,9 @@ class LinkedLoanView extends StatelessWidget {
             color: context.getColor(AppColor.primary_dark_grey),
             semanticLabel: AllocatedAccountsConstants.kBackButtonLabel,
           ),
-          onPressed: () {},
+          onPressed: () {
+            Navigator.pop(context);
+          },
         ),
       ),
       body: Column(
@@ -97,11 +106,14 @@ class LinkedLoanView extends StatelessWidget {
           // ),
           // ),
           // ),
-          ListView.builder(
-            itemCount: 1,
-            itemBuilder: (BuildContext context, int index) {
-              return LinkedLoanCardWidget();
-            },
+          Expanded(
+            child: ListView.builder(
+              // shrinkWrap: true,
+              itemCount: 4,
+              itemBuilder: (BuildContext context, int index) {
+                return LinkedLoanCardWidget();
+              },
+            ),
           )
         ],
       ),

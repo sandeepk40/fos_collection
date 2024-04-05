@@ -1770,6 +1770,24 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'Do you want to proceed with mandate set up on the same account?'**
   String get mandateSetUpOnTheSameAccount;
+
+  /// No description provided for @businessLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Business line: '**
+  String get businessLine;
+
+  /// No description provided for @executive.
+  ///
+  /// In en, this message translates to:
+  /// **'Executive'**
+  String get executive;
+
+  /// No description provided for @contactNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact number'**
+  String get contactNumber;
 }
 
 class _AllocatedAccountLocalizationsDelegate extends LocalizationsDelegate<AllocatedAccountLocalizations> {

@@ -3,6 +3,7 @@ import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:flutter/material.dart";
 
+import "../../../../../../core/constants/app_colors.dart";
 import "../../../../../../core/constants/app_strings.dart";
 
 class LinkedLoanHeaderWidget extends StatelessWidget {
@@ -21,7 +22,7 @@ class LinkedLoanHeaderWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: AppColors.primaryBlack,
+      decoration:_getHeaderDecoration(),
       padding: EdgeInsets.all(Constants.kSize18),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -119,5 +120,14 @@ class LinkedLoanHeaderWidget extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  BoxDecoration _getHeaderDecoration() {
+    return  BoxDecoration(
+        gradient:
+        LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [kLinkedLoanHeaderGradientColor1,kLinkedLoanHeaderGradientColor2]));
   }
 }

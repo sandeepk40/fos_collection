@@ -97,11 +97,13 @@ class LinkedLoanView extends StatelessWidget {
           // ),
           // ),
           // ),
-          ListView.builder(
-            itemCount: 1,
-            itemBuilder: (BuildContext context, int index) {
-              return LinkedLoanCardWidget();
-            },
+          Expanded(
+            child: ListView.builder(
+              itemCount: 1,
+              itemBuilder: (BuildContext context, int index) {
+                return LinkedLoanCardWidget();
+              },
+            ),
           )
         ],
       ),

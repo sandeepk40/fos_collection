@@ -21,105 +21,103 @@ class LinkedLoanHeaderWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-        margin: EdgeInsets.only(top: Constants.kPadding32),
-        color: AppColors.primaryBlack,
-        child: Padding(
-          padding: const EdgeInsets.only(
-              left: Constants.kPadding16,
-              top: Constants.kPadding24,
-              bottom: Constants.kPadding12),
-          child: Row(
+      color: AppColors.primaryBlack,
+      padding: EdgeInsets.all(Constants.kSize18),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    "Loreum Ipsum Pvt ltd",
-                    style: TextStyle(
-                      fontSize: Constants.kSize24,
-                      color: AppColors.primaryWhite,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(
-                        top: Constants.kPadding1, left: Constants.kPadding4),
-                    child: Text(
-                      "Total # of Accounts:15",
-                      style: TextStyle(
-                        fontSize: Constants.kSize20,
-                        color: AppColors.primaryWhite,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                ],
+              Text(
+                headerTitle,
+                style: TextStyle(
+                  fontSize: Constants.kSize20,
+                  color: AppColors.primaryWhite,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  InkWell(
-                    key: ValueKey("LinkedDetails_Call_Action"),
-                    onTap: () {},
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: <Widget>[
-                        Icon(
-                          FOSIcons.phone_icon,
-                          color: AppColors.primaryWhite,
-                          size: Constants.kSize16,
-                        ),
-                        const SizedBox(
-                          height: Constants.kSize8,
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.all(Constants.kSize8),
-                          child: Text(
-                            kCall,
-                            style: Theme.of(context).textTheme.bodySmall,
-                            textAlign: TextAlign.center,
-                          ),
-                        ), // <-- Text
-                      ],
-                    ),
-                  )
-                ],
+              const SizedBox(
+                height: Constants.kSize8,
               ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  InkWell(
-                    key: ValueKey("LinkedDetails_Location_Action"),
-                    onTap: () {},
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: <Widget>[
-                        Icon(
-                          FOSIcons.ep_location,
-                          color: AppColors.primaryWhite,
-                          size: Constants.kSize16,
-                        ),
-                        const SizedBox(
-                          height: Constants.kSize8,
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.all(Constants.kSize8),
-                          child: Text(
-                            kLocation,
-                            style: Theme.of(context).textTheme.bodySmall,
-                            textAlign: TextAlign.center,
-                          ),
-                        ), // <-- Text
-                      ],
-                    ),
-                  )
-                ],
+              Padding(
+                padding: EdgeInsets.only(top: Constants.kSize3),
+                child: Text(
+                  headerSubTitle,
+                  style: TextStyle(
+                    fontSize: Constants.kSize16,
+                    color: AppColors.primaryWhite,
+                    fontWeight: FontWeight.w300,
+                  ),
+                ),
               ),
             ],
           ),
-        ));
+          Column(
+            children: [
+              InkWell(
+                key: ValueKey("LinkedDetails_Call_Action"),
+                onTap: () {},
+                child: Column(
+                  children: <Widget>[
+                    Icon(
+                      FOSIcons.phone_icon,
+                      color: AppColors.primaryWhite,
+                      size: Constants.kSize24,
+                    ),
+                    const SizedBox(
+                      height: Constants.kSize8,
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.all(Constants.kSize3),
+                      child: Text(
+                        kCall,
+                        style: TextStyle(
+                          fontSize: Constants.kSize16,
+                          color: AppColors.primaryWhite,
+                          fontWeight: FontWeight.w300,
+                        ),
+                      ),
+                    ), // <-- Text
+                  ],
+                ),
+              )
+            ],
+          ),
+          Column(
+            children: [
+              InkWell(
+                key: ValueKey("LinkedDetails_Location_Action"),
+                onTap: () {},
+                child: Column(
+                  children: <Widget>[
+                    Icon(
+                      FOSIcons.ep_location,
+                      color: AppColors.primaryWhite,
+                      size: Constants.kSize24,
+                    ),
+                    const SizedBox(
+                      height: Constants.kSize8,
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.all(Constants.kSize3),
+                      child: Text(
+                        kLocation,
+                        style: TextStyle(
+                          fontSize: Constants.kSize16,
+                          color: AppColors.primaryWhite,
+                          fontWeight: FontWeight.w300,
+                        ),
+                      ),
+                    ), // <-- Text
+                  ],
+                ),
+              )
+            ],
+          ),
+        ],
+      ),
+    );
   }
 }

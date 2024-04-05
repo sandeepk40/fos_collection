@@ -79,6 +79,7 @@ AccountDetailsData _$AccountDetailsDataFromJson(Map<String, dynamic> json) =>
           ? null
           : VehicleDetails.fromJson(
               json['vehicleDetails'] as Map<String, dynamic>),
+      allocatedToCurrentUser: json['allocatedToCurrentUser'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$AccountDetailsDataToJson(AccountDetailsData instance) =>
@@ -95,6 +96,7 @@ Map<String, dynamic> _$AccountDetailsDataToJson(AccountDetailsData instance) =>
       'locationHistory': instance.locationHistory,
       'branchCode': instance.loanAccountBranchCode,
       'allocatedUser': instance.allocatedUser,
+      'allocatedToCurrentUser': instance.allocatedToCurrentUser,
     };
 
 PrimaryBorrower _$PrimaryBorrowerFromJson(Map<String, dynamic> json) =>

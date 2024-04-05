@@ -62,6 +62,9 @@ class RecordPtpFieldChangeEvent extends RecordPtpEvent {
   final List<XFile>? selectedFIRImages;
   final List<XFile>? selectedDeathCertificateImages;
   final List<XFile>? selectedConsentLetterImages;
+  final List<XFile>? selectedMedicalReportImages;
+  final List<XFile>? selectedGovtLetterImages;
+  final List<XFile>? selectedNotaryAgreementImages;
   final bool? isSupervisorVisit;
 
   RecordPtpFieldChangeEvent({
@@ -91,6 +94,9 @@ class RecordPtpFieldChangeEvent extends RecordPtpEvent {
     this.selectedAddressIndex,
     this.selectedContactNumberIndex,
     this.selectedConsentLetterImages,
+    this.selectedMedicalReportImages,
+    this.selectedGovtLetterImages,
+    this.selectedNotaryAgreementImages,
   });
 
   @override
@@ -122,6 +128,9 @@ class RecordPtpFieldChangeEvent extends RecordPtpEvent {
         selectedAddressIndex,
         selectedContactNumberIndex,
         selectedConsentLetterImages,
+        selectedGovtLetterImages,
+        selectedMedicalReportImages,
+        selectedNotaryAgreementImages
       ];
 }
 

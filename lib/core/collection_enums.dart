@@ -56,6 +56,10 @@ enum PTPMoMFields {
   vehicleSeized,
   deathCertificate,
   consentLetter,
+  medicalReport,
+  fir,
+  notaryAgreement,
+  govtLetterForVehicleSeize,
   none
 }
 

@@ -59,15 +59,18 @@ import 'disposition_deposition_localizations_en.dart';
 /// be consistent with the languages listed in the DispositionAndDepositionLocalizations.supportedLocales
 /// property.
 abstract class DispositionAndDepositionLocalizations {
-  DispositionAndDepositionLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  DispositionAndDepositionLocalizations(String locale)
+      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
   static DispositionAndDepositionLocalizations of(BuildContext context) {
-    return Localizations.of<DispositionAndDepositionLocalizations>(context, DispositionAndDepositionLocalizations)!;
+    return Localizations.of<DispositionAndDepositionLocalizations>(
+        context, DispositionAndDepositionLocalizations)!;
   }
 
-  static const LocalizationsDelegate<DispositionAndDepositionLocalizations> delegate = _DispositionAndDepositionLocalizationsDelegate();
+  static const LocalizationsDelegate<DispositionAndDepositionLocalizations>
+      delegate = _DispositionAndDepositionLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -79,7 +82,8 @@ abstract class DispositionAndDepositionLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
     delegate,
     GlobalMaterialLocalizations.delegate,
     GlobalCupertinoLocalizations.delegate,
@@ -87,9 +91,7 @@ abstract class DispositionAndDepositionLocalizations {
   ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en')
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
 
   /// No description provided for @ptpRecordedSuccessfullyMessage.
   ///
@@ -1116,35 +1118,56 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'Consent letter for settlement'**
   String get contentLetter;
+
+  /// No description provided for @notaryAgreementText.
+  ///
+  /// In en, this message translates to:
+  /// **'Notary agreement'**
+  String get notaryAgreementText;
+
+  /// No description provided for @govtLetterForVehicleSeizeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Govt letter for vehicle seize'**
+  String get govtLetterForVehicleSeizeText;
+
+  /// No description provided for @medicalReportText.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical report'**
+  String get medicalReportText;
 }
 
-class _DispositionAndDepositionLocalizationsDelegate extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {
+class _DispositionAndDepositionLocalizationsDelegate
+    extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {
   const _DispositionAndDepositionLocalizationsDelegate();
 
   @override
   Future<DispositionAndDepositionLocalizations> load(Locale locale) {
-    return SynchronousFuture<DispositionAndDepositionLocalizations>(lookupDispositionAndDepositionLocalizations(locale));
+    return SynchronousFuture<DispositionAndDepositionLocalizations>(
+        lookupDispositionAndDepositionLocalizations(locale));
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en'].contains(locale.languageCode);
 
   @override
-  bool shouldReload(_DispositionAndDepositionLocalizationsDelegate old) => false;
+  bool shouldReload(_DispositionAndDepositionLocalizationsDelegate old) =>
+      false;
 }
 
-DispositionAndDepositionLocalizations lookupDispositionAndDepositionLocalizations(Locale locale) {
-
-
+DispositionAndDepositionLocalizations
+    lookupDispositionAndDepositionLocalizations(Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en': return DispositionAndDepositionLocalizationsEn();
+    case 'en':
+      return DispositionAndDepositionLocalizationsEn();
   }
 
   throw FlutterError(
-    'DispositionAndDepositionLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-    'an issue with the localizations generation tool. Please file an issue '
-    'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.'
-  );
+      'DispositionAndDepositionLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+      'an issue with the localizations generation tool. Please file an issue '
+      'on GitHub with a reproducible sample app and the gen-l10n configuration '
+      'that was used.');
 }

@@ -127,6 +127,7 @@ void main() {
   List<XFile> selectedInsuranceClaimFormImages = [];
   List<XFile> selectedProofOfImages = [];
   List<XFile> selectedFIRImages = [];
+  List<XFile> selectedConsentLetterImages = [];
 
   final double amount = 10.00;
   final DateTime date = DateTime.now();
@@ -223,6 +224,8 @@ void main() {
     recordPtpMomBloc.recordPtpMomEntity.vehicleWithEntities =
         vehicleWithDataEntity;
     recordPtpMomBloc.recordPtpMomEntity.selectedVehicleImages = vehicleImages;
+    recordPtpMomBloc.recordPtpMomEntity.selectedConsentLetterImages =
+        selectedConsentLetterImages;
     recordPtpMomBloc.recordPtpMomEntity.proofOfVisitEntities =
         proofOfVisitDataEntity;
     recordPtpMomBloc.recordPtpMomEntity.selectedInsuranceClaimFormImages =
@@ -516,6 +519,23 @@ void main() {
       recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
           selectField: RecordPtpFieldSelect.vehicleImages,
           selectedVehicleImages: vehicleImages));
+      final expectedStates = [
+        RecordPtpDataState(
+            stateCounter: 1,
+            ptpMomState: RecordPtpStateStatus.updateField,
+            fieldError: fieldError,
+            showLoader: false,
+            recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
+      ];
+      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
+        "with selectField as Consent Letter Images", () async {
+      recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+          selectField: RecordPtpFieldSelect.consentLetterImages,
+          selectedConsentLetterImages: selectedConsentLetterImages));
       final expectedStates = [
         RecordPtpDataState(
             stateCounter: 1,
@@ -1018,6 +1038,82 @@ void main() {
           selectDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
           subDispositionEntity;
+      recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
+          personContactedEntity;
+      setFormData();
+      setDialogData(status: success);
+      when(() => mockAllocatedAccountsRepository.updateAllocatedAccounts(
+              hpaNumber: "", superVisorVisitStatus: kSuperVisorStatusHide))
+          .thenAnswer((_) => Future.value());
+      when(() => mockRecordPtpMomRepository.recordPtpMom(
+              recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
+          .thenAnswer((_) => Future.value(
+                Success(RecordPtpResponseModel(
+                    status: "",
+                    recordPtpMomResponseData: RecordPtpMomResponseData())),
+              ));
+      when(() => mockSystemStatusManager.requestAllRestrictions())
+          .thenAnswer((_) => Future.value());
+      when(() =>
+              mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
+          .thenAnswer((_) => []);
+      recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
+      var loadingState =
+          recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
+      var updatedState = recordPtpMomBloc.state.copyWith(
+          stateCounter: 1,
+          showLoader: false,
+          recordPtpMomAlert: successRecordPtpMomAlert);
+      final expectedStates = [loadingState, updatedState];
+      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit RecordPtpDataState when RecordPtpFieldSubmitEvent is added "
+        "with RecordPtpWhichForm as CustomerReadyToSettle Call and success result",
+        () async {
+      recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kCall;
+      var selectDispositionEntity = DispositionDataOfflineModelEntity(
+          kCustomerReadyToSettle, "", subDispositionDataEntity);
+      recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
+          selectDispositionEntity;
+      setFormData();
+      setDialogData(status: success);
+      when(() => mockAllocatedAccountsRepository.updateAllocatedAccounts(
+              hpaNumber: "", superVisorVisitStatus: kSuperVisorStatusHide))
+          .thenAnswer((_) => Future.value());
+      when(() => mockRecordPtpMomRepository.recordPtpMom(
+              recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
+          .thenAnswer((_) => Future.value(
+                Success(RecordPtpResponseModel(
+                    status: "",
+                    recordPtpMomResponseData: RecordPtpMomResponseData())),
+              ));
+      when(() => mockSystemStatusManager.requestAllRestrictions())
+          .thenAnswer((_) => Future.value());
+      when(() =>
+              mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
+          .thenAnswer((_) => []);
+      recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
+      var loadingState =
+          recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
+      var updatedState = recordPtpMomBloc.state.copyWith(
+          stateCounter: 1,
+          showLoader: false,
+          recordPtpMomAlert: successRecordPtpMomAlert);
+      final expectedStates = [loadingState, updatedState];
+      expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "emit RecordPtpDataState when RecordPtpFieldSubmitEvent is added "
+        "with RecordPtpWhichForm as CustomerReadyToSettle Visit and success result",
+        () async {
+      recordPtpMomBloc.recordPtpMomEntity.selectModeOfContact = kVisit;
+      var selectDispositionEntity = DispositionDataOfflineModelEntity(
+          kCustomerReadyToSettle, "", subDispositionDataEntity);
+      recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
+          selectDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectPersonContactedEntity =
           personContactedEntity;
       setFormData();
@@ -1760,7 +1856,7 @@ void main() {
           kCanNotPay, "", subDispositionDataEntity);
       SubDispositionDataOfflineModelEntity subDispositionEntity =
           SubDispositionDataOfflineModelEntity(
-              kVehicleSeized, "", "", 0, false, false, false);
+              kVehicleSeizedByGovt, "", "", 0, false, false, false);
       recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
           selectDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =
@@ -1920,7 +2016,7 @@ void main() {
           kWillNotPay, "", subDispositionDataEntity);
       SubDispositionDataOfflineModelEntity subDispositionEntity =
           SubDispositionDataOfflineModelEntity(
-              kVehicleSeized, "", "", 0, false, false, false);
+              kVehicleSeizedByGovt, "", "", 0, false, false, false);
       recordPtpMomBloc.recordPtpMomEntity.selectDispositionEntity =
           selectDispositionEntity;
       recordPtpMomBloc.recordPtpMomEntity.selectSubDispositionEntity =

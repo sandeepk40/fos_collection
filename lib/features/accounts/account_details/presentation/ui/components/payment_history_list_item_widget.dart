@@ -133,10 +133,9 @@ class _PaymentHistoryListItemWidgetState
                     child: InkWell(
                       onTap: widget.itemEntity.isReceiptPrintable == false
                           ? () {
-                              if (isEnablePrintReceipt == false) {
+                              if (isEnablePrintReceipt == true) {
                                 askPermission(context);
                               }
-                              onPrintReceipt(context);
                             }
                           : null,
                       child: Text(
@@ -188,15 +187,6 @@ class _PaymentHistoryListItemWidgetState
         ),
       ),
     );
-  }
-
-  void onPrintReceipt(BuildContext context) {
-    context.read<AccountDetailsBloc>().add(PrintReceiptEvent(
-        amount: widget.itemEntity.amount.toString(),
-        mobileNumber: widget.paymentHistoryEntity.contactNo ?? "",
-        mode: widget.itemEntity.paymentMode ?? "",
-        receiptNo: widget.itemEntity.receiptNo ?? "",
-        hpa: widget.paymentHistoryEntity.hpaNo ?? ""));
   }
 
   void onResendReceipt(BuildContext context) {

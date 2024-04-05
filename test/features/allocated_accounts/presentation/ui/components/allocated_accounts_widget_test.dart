@@ -24,6 +24,8 @@ import "package:fos_collection/features/common/account/domain/entities/search_fi
 import "package:fos_collection/features/common/account_search/bloc/accounts_search_bloc.dart";
 import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "package:fos_collection/features/common/cloud_telephony/widget/call_widget.dart";
+import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
+import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:mocktail/mocktail.dart";
 import '../../../../common/account/data/datasource/local/allocated_accounts_db_datasource_test.dart';
 import "../../../../common/testable_widget_wrapper.dart";
@@ -33,12 +35,15 @@ class MockNavigatorObserver extends Mock implements NavigatorObserver {}
 
 class MockBuildContext extends Mock implements BuildContext {}
 
+class MockUserInfoRepository extends Mock implements UserInfoRepository {}
+
 void main() async {
   late AllocatedAccountsFiltersRemoteDataSource filterApi;
   late AllocatedAccountsFiltersRepositoryImpl filterRepositoryImpl;
   late MockAllocatedAccountsFiltersDbDataSource mockFiltersDbDataSource;
   late MockAllocatedAccountsActions mockActions;
   late MockNavigatorObserver mockNavigatorObserver;
+  late MockUserInfoRepository mockUserInfoRepository;
 
   final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
       onlineCallRepo: OnlineCallRepositoryImpl(
@@ -57,6 +62,13 @@ void main() async {
 
   final AccountsSearchBloc accountsSearchBloc =
       AccountsSearchBloc(accountListingRepo: accountsRepositoryImpl);
+  UserInfoEntity userInfoEntity = UserInfoEntity(
+      name: "Swapnil",
+      branchCode: "HO",
+      designationCode: "L4DH",
+      empCode: "24004088",
+      emailId: "AGARWALLA.ROHIT@MAHINDRA.COM",
+      mobileNo: "9678006780");
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -66,6 +78,18 @@ void main() async {
     mockFiltersDbDataSource = MockAllocatedAccountsFiltersDbDataSource();
     filterRepositoryImpl = AllocatedAccountsFiltersRepositoryImpl(
         filterApi, mockFiltersDbDataSource);
+    mockUserInfoRepository = MockUserInfoRepository();
+    when(() => mockUserInfoRepository.getUserInfo()).thenAnswer(
+      (_) => Future.value(UserInfoEntity(
+          name: userInfoEntity.name,
+          branchCode: userInfoEntity.branchCode,
+          designationCode: userInfoEntity.designationCode,
+          emailId: userInfoEntity.emailId,
+          mobileNo: userInfoEntity.mobileNo,
+          empCode: userInfoEntity.empCode,
+          userRole: userInfoEntity.userRole,
+          userType: userInfoEntity.userType)),
+    );
   });
 
   testWidgets("Allocated Accounts - Tap on CustomerSearchDropDownWidget",
@@ -86,6 +110,7 @@ void main() async {
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
       accountListingRepo: accountsRepositoryImpl,
       filterRepositoryRepo: filterRepositoryImpl,
+      userInfoRepository: mockUserInfoRepository,
     );
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
         childWidget: MultiBlocProvider(
@@ -155,6 +180,7 @@ void main() async {
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
       accountListingRepo: accountsRepositoryImpl,
       filterRepositoryRepo: filterRepositoryImpl,
+      userInfoRepository: mockUserInfoRepository,
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -208,6 +234,7 @@ void main() async {
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
       accountListingRepo: accountsRepositoryImpl,
       filterRepositoryRepo: filterRepositoryImpl,
+      userInfoRepository: mockUserInfoRepository,
     );
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
         childWidget: MultiBlocProvider(
@@ -240,8 +267,10 @@ void main() async {
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
-        accountListingRepo: accountsRepositoryImpl,
-        filterRepositoryRepo: filterRepositoryImpl);
+      accountListingRepo: accountsRepositoryImpl,
+      filterRepositoryRepo: filterRepositoryImpl,
+      userInfoRepository: mockUserInfoRepository,
+    );
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
         childWidget: MultiBlocProvider(
       providers: [
@@ -291,6 +320,7 @@ void main() async {
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
       accountListingRepo: accountsRepositoryImpl,
       filterRepositoryRepo: filterRepositoryImpl,
+      userInfoRepository: mockUserInfoRepository,
     );
     final AccountsSearchBloc accountsSearchBloc =
         AccountsSearchBloc(accountListingRepo: accountsRepositoryImpl);
@@ -362,8 +392,10 @@ void main() async {
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
-        accountListingRepo: accountsRepositoryImpl,
-        filterRepositoryRepo: filterRepositoryImpl);
+      accountListingRepo: accountsRepositoryImpl,
+      filterRepositoryRepo: filterRepositoryImpl,
+      userInfoRepository: mockUserInfoRepository,
+    );
     final AccountsSearchBloc accountsSearchBloc =
         AccountsSearchBloc(accountListingRepo: accountsRepositoryImpl);
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -414,6 +446,7 @@ void main() async {
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
       accountListingRepo: accountsRepositoryImpl,
       filterRepositoryRepo: filterRepositoryImpl,
+      userInfoRepository: mockUserInfoRepository,
     );
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
         childWidget: MultiBlocProvider(
@@ -451,6 +484,7 @@ void main() async {
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
       accountListingRepo: accountsRepositoryImpl,
       filterRepositoryRepo: filterRepositoryImpl,
+      userInfoRepository: mockUserInfoRepository,
     );
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
         childWidget: MultiBlocProvider(
@@ -490,6 +524,7 @@ void main() async {
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
       accountListingRepo: accountsRepositoryImpl,
       filterRepositoryRepo: filterRepositoryImpl,
+      userInfoRepository: mockUserInfoRepository,
     );
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
         childWidget: MultiBlocProvider(
@@ -564,6 +599,7 @@ void main() async {
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
       accountListingRepo: accountsRepositoryImpl,
       filterRepositoryRepo: filterRepositoryImpl,
+      userInfoRepository: mockUserInfoRepository,
     );
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
         childWidget: MultiBlocProvider(
@@ -643,6 +679,7 @@ void main() async {
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
       accountListingRepo: accountsRepositoryImpl,
       filterRepositoryRepo: filterRepositoryImpl,
+      userInfoRepository: mockUserInfoRepository,
     );
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
         childWidget: MultiBlocProvider(
@@ -690,6 +727,7 @@ void main() async {
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
       accountListingRepo: accountsRepositoryImpl,
       filterRepositoryRepo: filterRepositoryImpl,
+      userInfoRepository: mockUserInfoRepository,
     );
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
         childWidget: MultiBlocProvider(
@@ -770,6 +808,7 @@ void main() async {
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
       accountListingRepo: accountsRepositoryImpl,
       filterRepositoryRepo: filterRepositoryImpl,
+      userInfoRepository: mockUserInfoRepository,
     );
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
         childWidget: MultiBlocProvider(
@@ -822,6 +861,7 @@ void main() async {
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
       accountListingRepo: accountsRepositoryImpl,
       filterRepositoryRepo: filterRepositoryImpl,
+      userInfoRepository: mockUserInfoRepository,
     );
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
         childWidget: MultiBlocProvider(
@@ -873,10 +913,12 @@ void main() async {
             networkInfo: MockNetworkConnectivityInfo(),
             callStatusInfoApi: mockCallStatusApi);
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
-        accountListingRepo: accountsRepositoryImpl,
-        filterRepositoryRepo: filterRepositoryImpl,
-        onlineCallRepo: callRepositoryImpl,
-        callStatusRepository: callStatusRepositoryImpl);
+      accountListingRepo: accountsRepositoryImpl,
+      filterRepositoryRepo: filterRepositoryImpl,
+      onlineCallRepo: callRepositoryImpl,
+      callStatusRepository: callStatusRepositoryImpl,
+      userInfoRepository: mockUserInfoRepository,
+    );
 
     final CloudTelephonyBloc cloudTelephonyBloc1 = CloudTelephonyBloc(
         connectivityInfo: MockNetworkConnectivityInfo(),
@@ -950,10 +992,12 @@ void main() async {
             networkInfo: MockNetworkConnectivityInfo(),
             callStatusInfoApi: mockCallStatusApi);
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
-        accountListingRepo: accountsRepositoryImpl,
-        filterRepositoryRepo: filterRepositoryImpl,
-        onlineCallRepo: callRepositoryImpl,
-        callStatusRepository: callStatusRepositoryImpl);
+      accountListingRepo: accountsRepositoryImpl,
+      filterRepositoryRepo: filterRepositoryImpl,
+      onlineCallRepo: callRepositoryImpl,
+      callStatusRepository: callStatusRepositoryImpl,
+      userInfoRepository: mockUserInfoRepository,
+    );
 
     final CloudTelephonyBloc cloudTelephonyBloc1 = CloudTelephonyBloc(
         onlineCallRepo: callRepositoryImpl,
@@ -1023,10 +1067,12 @@ void main() async {
             networkInfo: MockNetworkConnectivityInfo(),
             callStatusInfoApi: mockCallStatusApi);
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
-        accountListingRepo: accountsRepositoryImpl,
-        filterRepositoryRepo: filterRepositoryImpl,
-        onlineCallRepo: callRepositoryImpl,
-        callStatusRepository: callStatusRepositoryImpl);
+      accountListingRepo: accountsRepositoryImpl,
+      filterRepositoryRepo: filterRepositoryImpl,
+      onlineCallRepo: callRepositoryImpl,
+      callStatusRepository: callStatusRepositoryImpl,
+      userInfoRepository: mockUserInfoRepository,
+    );
 
     final CloudTelephonyBloc cloudTelephonyBloc1 = CloudTelephonyBloc(
         connectivityInfo: MockNetworkConnectivityInfo(),
@@ -1123,10 +1169,12 @@ void main() async {
             networkInfo: MockNetworkConnectivityInfo(),
             callStatusInfoApi: mockCallStatusApiNotConnected);
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
-        accountListingRepo: accountsRepositoryImpl,
-        filterRepositoryRepo: filterRepositoryImpl,
-        onlineCallRepo: callRepositoryImpl,
-        callStatusRepository: callStatusRepositoryImpl);
+      accountListingRepo: accountsRepositoryImpl,
+      filterRepositoryRepo: filterRepositoryImpl,
+      onlineCallRepo: callRepositoryImpl,
+      callStatusRepository: callStatusRepositoryImpl,
+      userInfoRepository: mockUserInfoRepository,
+    );
 
     final CloudTelephonyBloc cloudTelephonyBloc1 = CloudTelephonyBloc(
         connectivityInfo: MockNetworkConnectivityInfo(),
@@ -1223,10 +1271,12 @@ void main() async {
             networkInfo: MockNetworkConnectivityInfo(),
             callStatusInfoApi: mockCallStatusFailureApi);
     final AllocatedAccountsBloc accountsBloc = AllocatedAccountsBloc(
-        accountListingRepo: accountsRepositoryImpl,
-        filterRepositoryRepo: filterRepositoryImpl,
-        onlineCallRepo: callRepositoryImpl,
-        callStatusRepository: callStatusRepositoryImpl);
+      accountListingRepo: accountsRepositoryImpl,
+      filterRepositoryRepo: filterRepositoryImpl,
+      onlineCallRepo: callRepositoryImpl,
+      callStatusRepository: callStatusRepositoryImpl,
+      userInfoRepository: mockUserInfoRepository,
+    );
 
     final CloudTelephonyBloc cloudTelephonyBloc1 = CloudTelephonyBloc(
         connectivityInfo: MockNetworkConnectivityInfo(),

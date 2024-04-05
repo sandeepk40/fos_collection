@@ -53,7 +53,16 @@ class MockResendReceiptRepository extends Mock
     implements ResendReceiptRepository {}
 
 class MockAllocatedAccountSyncDBSource extends Mock
-    implements AllocatedAccountSyncDBSource {}
+    implements AllocatedAccountSyncDBSource {
+  @override
+  Future<bool> updateAllocatedAccounts(
+      {required String hpaNumber,
+      int? contactNumberId,
+      bool? invalidContactNumberStatus,
+      String? superVisorVisitStatus}) {
+    return Future.value(true);
+  }
+}
 
 class MockLatLongRepository extends Mock implements LatLongRepository {}
 

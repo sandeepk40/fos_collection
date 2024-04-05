@@ -195,15 +195,26 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
             }
           }
         }
+
+        if (buildQuery.trim().endsWith("OR")) {
+          buildQuery = buildQuery.substring(0, buildQuery.length - 3);
+        }
+
+        buildQuery += " AND ";
       }
+
     });
 
-    if (buildQuery.trim().endsWith("OR")) {
-      buildQuery = buildQuery.substring(0, buildQuery.length - 3);
+
+    if (buildQuery.trim().endsWith("AND")) {
+      buildQuery = buildQuery.substring(0, buildQuery.length - 4);
     }
+
+
     var valueOfSortBy = query?["sortby"] as String?;
+    buildQuery = buildQuery.trim();
     if (valueOfSortBy?.isNotEmpty ?? false) {
-      if (buildQuery.isNotEmpty) {
+      if (buildQuery.isNotEmpty && !buildQuery.endsWith("AND")) {
         buildQuery += " AND ${sortBy(valueOfSortBy)}";
       } else {
         buildQuery += sortBy(valueOfSortBy);

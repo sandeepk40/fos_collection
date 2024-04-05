@@ -46,7 +46,7 @@ class LinkedLoanCardWidget extends StatelessWidget {
                 )
               ],
             ),
-            const SizedBox(height: Constants.kPadding4),
+            const SizedBox(height: Constants.kPadding10),
             KeyValueWidget(
                 "${context.allocatedAccountLocalization.businessLine}: ",
                 "POCL"),

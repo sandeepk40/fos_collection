@@ -108,8 +108,7 @@ class LinkedLoanView extends StatelessWidget {
           // ),
           Expanded(
             child: ListView.builder(
-              // shrinkWrap: true,
-              itemCount: 4,
+              itemCount: 1,
               itemBuilder: (BuildContext context, int index) {
                 return LinkedLoanCardWidget();
               },

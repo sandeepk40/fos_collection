@@ -1,6 +1,7 @@
 import "package:dls/colors/app_color.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "consent_letter_image_widget.dart";
 import "supervisor_visit_widget.dart";
 import "vehicle_insurance_image_widget.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
@@ -219,9 +220,9 @@ class PTPWidgetList extends StatelessWidget {
           ));
           break;
         case PTPMoMFields.consentLetter:
-          widgetList.add(VehicleInsuranceImageWidget(
-            selectedVehicleInsuranceImages:
-                state.recordPtpEntity?.selectedVehicleInsuranceImages ?? [],
+          widgetList.add(ConsentLetterImageWidget(
+            selectedConsentLetterImages:
+                state.recordPtpEntity?.selectedConsentLetterImages ?? [],
           ));
           break;
         default:

@@ -57,6 +57,7 @@ class RecordPtpRequestMapper {
   static const String transactionDetails =
       "transactionDetails"; // List<Map<String, dynamic>>
   static const String dispositionSubmitDate = "dispositionSubmitDate";
+  static const String consentLetterImageData = "consentLetterImageData";
 
   Future<Map<String, dynamic>> toJson({required RecordPtpDB dbModel}) async {
     Map<String, dynamic> data = {
@@ -89,7 +90,7 @@ class RecordPtpRequestMapper {
     if (dbModel.contactNumber != null) {
       data[contactNo] = dbModel.contactNumber;
     }
-  
+
     if (dbModel.personContacted != null) {
       data[personContacted] = dbModel.personContacted;
     }
@@ -164,6 +165,10 @@ class RecordPtpRequestMapper {
     var vehicleInsuranceImageList =
         _createUploadFileRecords(fileRecords: dbModel.vehicleInsuranceImages);
     data[vehicleInsuranceImageData] = vehicleInsuranceImageList;
+
+    var consentLetterImageList =
+        _createUploadFileRecords(fileRecords: dbModel.consentLetterImages);
+    data[consentLetterImageData] = consentLetterImageList;
 
     return data;
   }
@@ -240,6 +245,13 @@ class RecordPtpRequestMapper {
           fileHandler: fileHandler);
     }
 
+    List<RecordPtpFileDB> consentLetterImageList = [];
+    if ((json[consentLetterImageData] as List<dynamic>?) != null) {
+      imageProofList = await _createFiles(
+          files: recordPtpEntity.selectedConsentLetterImages,
+          fileHandler: fileHandler);
+    }
+
     return RecordPtpDB(
       ObjectId().toString(),
       hpaNumber: json[hpaNo] as String? ?? "",
@@ -256,7 +268,6 @@ class RecordPtpRequestMapper {
       comments: json[comments] as String?,
       followUpDate: json[followUpDate] as String?,
       contactNumber: json[contactNo] as String?,
-    
       isVehicleSeen: json[isVehicleSeen] as bool?,
       vehicleIsWith: json[vehicleIsWith] as String?,
       vehicleImages: vehicleImageList,
@@ -280,6 +291,7 @@ class RecordPtpRequestMapper {
       enableSRVisit: json[enableSRVisit] as bool?,
       transactionDetails: transactionDetailList,
       vehicleInsuranceImages: vehicleInsuranceImageList,
+      consentLetterImages: consentLetterImageList,
     );
   }
 

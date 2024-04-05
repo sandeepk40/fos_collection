@@ -118,6 +118,7 @@ class RecordPtpEntity with EquatableMixin {
   List<MediaUploadEntity>? uploadedProofOfImages;
   List<MediaUploadEntity>? uploadedFIRImages;
   List<MediaUploadEntity>? uploadedDeathCertificateImages;
+  List<MediaUploadEntity>? uploadedConsentLetterImages;
   bool? selectedSupervisorVisitStatus;
   double? longitude;
   double? latitude;
@@ -690,6 +691,30 @@ class RecordPtpEntity with EquatableMixin {
               listTransactionDetails;
         }
         break;
+      case RecordPtpWhichForm.customerReadySettleCall:
+        if (selectedConsentLetterImages.isNotEmpty) {
+          data[RecordPtpRequestMapper.consentLetterImageData] =
+              uploadedConsentLetterImages?.map((e) => e.toMap()).toList() ?? [];
+        }
+        break;
+      case RecordPtpWhichForm.customerReadySettleVisit:
+        data[RecordPtpRequestMapper.personContacted] =
+            selectPersonContactedEntity?.name ?? "";
+        data[RecordPtpRequestMapper.isVehicleSeen] =
+            selectedVehicleSeenOption == kYes ? true : false;
+        if (selectedVehicleSeenOption == kYes) {
+          data[RecordPtpRequestMapper.vehicleIsWith] =
+              selectVehicleWithEntity?.name ?? "";
+          if (selectedVehicleImages.isNotEmpty) {
+            data[RecordPtpRequestMapper.vehicleImageData] =
+                uploadedVehicleImages?.map((e) => e.toMap()).toList() ?? [];
+          }
+        }
+        if (selectedConsentLetterImages.isNotEmpty) {
+          data[RecordPtpRequestMapper.consentLetterImageData] =
+              uploadedConsentLetterImages?.map((e) => e.toMap()).toList() ?? [];
+        }
+        break;
       default:
         break;
     }
@@ -831,6 +856,26 @@ class RecordPtpEntity with EquatableMixin {
           }
         }
         break;
+      case RecordPtpWhichForm.customerReadySettleCall:
+        if (selectedConsentLetterImages.isNotEmpty) {
+          uploadFiles.add(UploadMediaS3Model(
+              mediaFilesList: selectedConsentLetterImages,
+              uploadMediaType: UploadMediaType.consentLetterImages));
+        }
+        break;
+      case RecordPtpWhichForm.customerReadySettleVisit:
+        if (selectedConsentLetterImages.isNotEmpty) {
+          uploadFiles.add(UploadMediaS3Model(
+              mediaFilesList: selectedConsentLetterImages,
+              uploadMediaType: UploadMediaType.consentLetterImages));
+        }
+        if (selectedVehicleSeenOption == kYes &&
+            selectedVehicleImages.isNotEmpty) {
+          uploadFiles.add(UploadMediaS3Model(
+              mediaFilesList: selectedVehicleImages,
+              uploadMediaType: UploadMediaType.vehicleImage));
+        }
+        break;
       default:
         break;
     }
@@ -858,6 +903,9 @@ class RecordPtpEntity with EquatableMixin {
           break;
         case UploadMediaType.deathCertificateImage:
           uploadedDeathCertificateImages = element.value;
+          break;
+        case UploadMediaType.consentLetterImages:
+          uploadedConsentLetterImages = element.value;
           break;
         default:
           break;

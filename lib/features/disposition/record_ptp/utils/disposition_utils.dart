@@ -166,13 +166,14 @@ class DispositionUtils {
 
     uiControls[kCustomerReadyToSettle + kCallText] = [
       kAddComments,
-      kConsentLetter,
       kRequestSuperVisorVisit,
+      kConsentLetter,
     ];
 
     uiControls[kCustomerReadyToSettle + kVisitText] = [
       kAddComments,
       kRequestSuperVisorVisit,
+      kConsentLetter,
       kHaveYouSeenVehicle,
     ];
     return uiControls;

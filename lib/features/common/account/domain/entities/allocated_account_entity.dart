@@ -62,7 +62,9 @@ class AllocatedAccountEntity with EquatableMixin {
       this.addressEntity = const [],
       this.loanDetailsEntity,
       this.vehicleDetailsEntity,
-      this.is3BrokenPTP});
+      this.is3BrokenPTP,
+      this.approvedSettlement,
+      this.preApprovedSettlementOffer});
 
   final String accountName;
   final String loanAccountNumber;
@@ -111,56 +113,61 @@ class AllocatedAccountEntity with EquatableMixin {
   final LoanDetailsEntity? loanDetailsEntity;
   final CollateralDetailsEntity? vehicleDetailsEntity;
   final bool? is3BrokenPTP;
+  final bool? preApprovedSettlementOffer;
+  final bool? approvedSettlement;
 
-  AllocatedAccountEntity copyWith(
-      {String? accountName,
-      String? loanAccountNumber,
-      String? amount,
-      double? currentDemand,
-      String? lastEmiDate,
-      String? dDate,
-      String? openingDPD,
-      String? currentDPD,
-      RiskType? riskType,
-      CaseType? caseType,
-      bool? ccReferred,
-      String? riskRatingText,
-      Color? riskRatingColor,
-      bool? allocatedUser,
-      bool? isAllocatedToMyReportee,
-      String? vehicleRegNumber,
-      bool? legalInitiated,
-      String? lineOfBusiness,
-      String? contractStatus,
-      String? clusterId,
-      String? customerEmail,
-      String? customerName,
-      String? repoStatus,
-      double? totalOverdue,
-      double? aic,
-      double? chequeReturnCharges,
-      double? legalCharges,
-      double? vehicleReleaseCharges,
-      double? cashHandlingCharges,
-      double? totalOutstanding,
-      bool? assetClassificationNPA,
-      bool? thirtyPlusSixtyOnBooks,
-      String? accountType,
-      bool? isIndividual,
-      bool? isFollowup,
-      bool? isPTP,
-      bool? isCycleDue,
-      String? entityName,
-      DateTime? ptpDate,
-      DateTime? followupDate,
-      String? superVisorVisitStatus,
-      bool? isCustomerVehicleTracebleStatus,
-      String? loanAccountBranchCode,
-      List<ContactNumberEntity>? contactNumberList,
-      List<AddressEntity>? addressEntity,
-      LoanDetailsEntity? loanDetailsEntity,
-      CollateralDetailsEntity? vehicleDetailsEntity,
-      bool? is3BrokenPTP}) {
+  AllocatedAccountEntity copyWith({
+    String? accountName,
+    String? loanAccountNumber,
+    String? amount,
+    double? currentDemand,
+    String? lastEmiDate,
+    String? dDate,
+    String? openingDPD,
+    String? currentDPD,
+    RiskType? riskType,
+    CaseType? caseType,
+    bool? ccReferred,
+    String? riskRatingText,
+    Color? riskRatingColor,
+    bool? allocatedUser,
+    bool? isAllocatedToMyReportee,
+    String? vehicleRegNumber,
+    bool? legalInitiated,
+    String? lineOfBusiness,
+    String? contractStatus,
+    String? clusterId,
+    String? customerEmail,
+    String? customerName,
+    String? repoStatus,
+    double? totalOverdue,
+    double? aic,
+    double? chequeReturnCharges,
+    double? legalCharges,
+    double? vehicleReleaseCharges,
+    double? cashHandlingCharges,
+    double? totalOutstanding,
+    bool? assetClassificationNPA,
+    bool? thirtyPlusSixtyOnBooks,
+    String? accountType,
+    bool? isIndividual,
+    bool? isFollowup,
+    bool? isPTP,
+    bool? isCycleDue,
+    String? entityName,
+    DateTime? ptpDate,
+    DateTime? followupDate,
+    String? superVisorVisitStatus,
+    bool? isCustomerVehicleTracebleStatus,
+    String? loanAccountBranchCode,
+    List<ContactNumberEntity>? contactNumberList,
+    List<AddressEntity>? addressEntity,
+    LoanDetailsEntity? loanDetailsEntity,
+    CollateralDetailsEntity? vehicleDetailsEntity,
+    bool? is3BrokenPTP,
+    bool? preApprovedSettlementOffer,
+    bool? approvedSettlement,
+  }) {
     return AllocatedAccountEntity(
         accountName: accountName ?? this.accountName,
         loanAccountNumber: loanAccountNumber ?? this.loanAccountNumber,
@@ -214,7 +221,10 @@ class AllocatedAccountEntity with EquatableMixin {
         addressEntity: addressEntity ?? this.addressEntity,
         loanDetailsEntity: loanDetailsEntity ?? this.loanDetailsEntity,
         vehicleDetailsEntity: vehicleDetailsEntity ?? this.vehicleDetailsEntity,
-        is3BrokenPTP: is3BrokenPTP ?? this.is3BrokenPTP);
+        is3BrokenPTP: is3BrokenPTP ?? this.is3BrokenPTP,
+        approvedSettlement: approvedSettlement ?? this.approvedSettlement,
+        preApprovedSettlementOffer:
+            preApprovedSettlementOffer ?? this.preApprovedSettlementOffer);
   }
 
   @override
@@ -256,5 +266,7 @@ class AllocatedAccountEntity with EquatableMixin {
         loanDetailsEntity,
         vehicleDetailsEntity,
         is3BrokenPTP,
+        preApprovedSettlementOffer,
+        approvedSettlement
       ];
 }

@@ -16,10 +16,16 @@ import "home_collection_summary_item.dart";
 class HomeCollectionSummaryWidget extends StatelessWidget {
   final List<CollectionSummaryEntity> myCollectionSummary;
   final bool isSuperVisor;
+  final bool isOnline;
 
-  HomeCollectionSummaryWidget(
-      {required this.myCollectionSummary, bool? isSuperVisor})
-      : isSuperVisor = isSuperVisor ?? false;
+  final void Function()? onGoActionTapped;
+
+  HomeCollectionSummaryWidget({
+    required this.myCollectionSummary,
+    bool? isSuperVisor,
+    required this.isOnline,
+    this.onGoActionTapped,
+  }) : isSuperVisor = isSuperVisor ?? false;
 
   late ValueNotifier<CollectionSummaryEntity> selectedCollectionSummaryNotifier;
   CollectionSummaryEntity? collectionSummaryEntity;
@@ -41,10 +47,11 @@ class HomeCollectionSummaryWidget extends StatelessWidget {
                   iconData: isSuperVisor
                       ? FOSIcons.performance_icon
                       : FOSIcons.collection_summary,
-                  trailingIconData: isSuperVisor ? FOSIcons.arrow_icon : null,
+                  trailingIconData:( isSuperVisor && isOnline)? FOSIcons.arrow_icon : null,
                   title: isSuperVisor
                       ? context.collectionCommonLocalization.myTeamsActivity
                       : context.collectionCommonLocalization.collectionSummary,
+                  onGoActionTapped: onGoActionTapped,
                 ),
               ),
               Card(

@@ -187,12 +187,14 @@ class AllocatedAccountsBloc
             value: userInfoEntity.empCode?.toString() ?? "");
         filterByFE.subCategories?.add(selectAll);
         filterByFE.subCategories?.add(myContracts);
-        final reporteeSubcategory = reporteeList.map((e) => SubCategoryEntity(
-            name: e?.userName ?? "-", value: e?.sapCode ?? "-"));
+        final reporteeSubcategory = reporteeList.map((e) =>
+            SubCategoryEntity(
+                name: e?.userName ?? "-", value: e?.sapCode ?? "-"));
         filterByFE.subCategories?.addAll(reporteeSubcategory);
       } else {
         filterList.removeWhere((element) => element.name == kMapKeyFilterByFE);
       }
+    }
     return filterList;
   }
 
@@ -320,7 +322,7 @@ class AllocatedAccountsBloc
         filterCategoryType: FilterCategoryType.sort);
     FilterCategoryEntity listItemFilterByFE = FilterCategoryEntity(
         categoryName: AllocatedAccountsConstants.kFilterByFE,
-        filterCategoryType: FilterCategoryType.filter);
+        filterCategoryType: FilterCategoryType.filterByFE);
     FilterCategoryEntity listItemFilter = FilterCategoryEntity(
       categoryName: AllocatedAccountsConstants.kFilter,
       filterCategoryType: FilterCategoryType.filter,
@@ -414,13 +416,12 @@ class AllocatedAccountsBloc
           if (category.name.toLowerCase() == kMapKeyFilterByFE.toLowerCase()) {
             final userInfoEntity = await userInfoRepository.getUserInfo();
             var reporteeList = userInfoEntity.reporteesList ?? [];
-            List<String> sapCode = [];
-            for (var value in subCategory ?? []) {
-              sapCode.add(reporteeList
-                      .firstWhere((element) => element.userName == value)
-                      .sapCode ??
-                  "");
-            }
+            List<String> sapCode = subCategory
+                ?.map((value) => reporteeList
+                .firstWhere((element) => element.userName == value)
+                .sapCode ?? "")
+                .where((code) => code.isNotEmpty)
+                .toList() ?? [];
             sapCode.remove("");
             selectedFilterData[category.type.toLowerCase()] =
                 sapCode?.join(", ");

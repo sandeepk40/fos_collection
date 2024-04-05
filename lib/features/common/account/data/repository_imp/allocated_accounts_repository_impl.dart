@@ -169,7 +169,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
               is3BrokenPTP: is3BrokenPTP,
               isLastCurrentMonthUnpaid: isLastCurrentMonthUnpaidValue,
               repoStock: accountListingReqModel?.repoStock,
-              sortOrder: sortOrder);
+              sortOrder: sortOrder,
               supervisorReferred: valueSupervisorReferred);
 
       switch (checkResponseStatus(response.status)) {

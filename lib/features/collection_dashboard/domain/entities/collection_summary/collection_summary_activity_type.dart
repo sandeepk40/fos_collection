@@ -1,10 +1,14 @@
 enum CollectionSummaryActivityType {
-  customersContacted,
-  customersVisited,
+  customerContacted,
+  customerVisited,
   receiptsIssued,
   ptpCount,
   ptpDuevsBroken,
   threePlusBrokenPtp,
+  customersCannotPay,
+  customersWillNotPay,
+  customersNonContactable,
+  distance,
   employeesLoggedIn,
   undefined
 }

@@ -71,15 +71,21 @@ class ChipFilterWidget extends StatelessWidget {
                   _tapOnFilterOrSortChip(
                       2, context, filterListWithSelectedItems);
                 },
-                child: searchFilterModel.filterByFeItem != null ? SearchFilterItem(
-                    filterCategory: searchFilterModel.filterByFeItem!,
-                    selectedFilterCount: filterListWithSelectedItems.firstWhere((element) =>
-                    element.name == kMapKeyFilterByFE).filterSelectedCount,
-                ):
-                SizedBox(width: spaceBetweenItems)),
-            SizedBox(width: spaceBetweenItems),
-            _CollectionFilterChipsWidget(
-                collectionStatusList, selectedFilterClosure)
+                child: searchFilterModel.filterByFeItem != null ? Row(
+                  children: [
+                    SearchFilterItem(
+                        filterCategory: searchFilterModel.filterByFeItem!,
+                        selectedFilterCount: filterListWithSelectedItems.firstWhere((element) =>
+                        element.name == kMapKeyFilterByFE).filterSelectedCount,
+                    ),
+                SizedBox(width: spaceBetweenItems),
+                    _CollectionFilterChipsWidget(
+                        collectionStatusList, selectedFilterClosure)
+                  ]):
+                _CollectionFilterChipsWidget(
+                    collectionStatusList, selectedFilterClosure)
+            ),
+
           ],
         ),
       ),

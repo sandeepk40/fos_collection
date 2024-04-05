@@ -59,6 +59,9 @@ enum DashboardItemFormat {
   amount,
   yesOrNo,
   invalid,
+  outOf,
+  distance,
+  checkBox,
   none,
 }
 

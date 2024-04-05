@@ -25,6 +25,7 @@ abstract class AllocatedAccountApi {
       @Query("calendarDate") String? calendarDate,
       @Query("searchText") String? searchText,
       @Query("globalSearch") bool? globalSearch,
+      @Query(kMapKeySupervisorReferred) String? supervisorReferred,
       @Query(kIsStage3contract) bool? isStage3contract,
       @Query(kIsAgeing1FF) bool? isAgeing1FF,
       @Query(kIsAgeing2FF) bool? isAgeing2FF,

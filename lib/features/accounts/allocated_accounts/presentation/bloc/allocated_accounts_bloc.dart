@@ -56,6 +56,8 @@ class AllocatedAccountsBloc
   List<CategoryEntity> filterMasterList = [];
   List<SubCategoryEntity> selectedCollectionStatusList = [];
   List<ContactNumberEntity> contactNumberListEntity = [];
+  Map<String, bool> additionalAppliedFilter = {};
+  String? repoStock;
 
   AllocatedAccountsBloc({
     AllocatedAccountsRepository? accountListingRepo,
@@ -73,13 +75,11 @@ class AllocatedAccountsBloc
             accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
             allocatedAccountApi:
                 AllocatedAccountApi(CollectionNetworkClient().dio));
-
     filterRepository = filterRepositoryRepo ??
         AllocatedAccountsFiltersRepositoryImpl(
             AllocatedAccountsFiltersDataSourceImpl(),
             AllocatedAccountsFiltersDbDataSourceImpl(
-                buildNumber: databaseSchemaVersion),
-            );
+                buildNumber: databaseSchemaVersion));
     this.userInfoRepository = userInfoRepository ??
         UserInfoRepositoryImpl(
             userAccountDatabaseConnector: UserAccountDatabaseConnectorImpl(
@@ -150,9 +150,9 @@ class AllocatedAccountsBloc
       } else {
         if (event.selectedFilter?.filterEnum?.name ==
             FilterEnum.repoStock.name) {
-          reqEntity.repoStock = "R";
+          repoStock = "R";
+          reqEntity.repoStock = repoStock;
         } else {
-          Map<String, bool> additionalAppliedFilter = <String, bool>{};
           additionalAppliedFilter[
               event.selectedFilter?.filterEnum?.name ?? "".toString()] = true;
           reqEntity.additionalFilterAttributes = additionalAppliedFilter;
@@ -168,6 +168,11 @@ class AllocatedAccountsBloc
   Future<List<CategoryEntity>> _filterOptionsBasedOnUserType(
       List<CategoryEntity> filterList) async {
     final userInfoEntity = await userInfoRepository.getUserInfo();
+    if (userInfoEntity.isSupervisor()) {
+      filterList.removeWhere((element) =>
+          element.type == AllocatedAccountsConstants.kSupervisorReferredFilterType);
+    }
+
     isSupervisor = userInfoEntity.isSupervisor();
     List<Reportee> reporteeList = userInfoEntity.reporteesList ?? [];
     var filterByFE = filterList
@@ -188,7 +193,6 @@ class AllocatedAccountsBloc
       } else {
         filterList.removeWhere((element) => element.name == kMapKeyFilterByFE);
       }
-    }
     return filterList;
   }
 
@@ -232,7 +236,7 @@ class AllocatedAccountsBloc
     reqEntity.searchText = event.searchText?.toUpperCase();
     currentPage = 1;
     listAccounts.clear();
-    await _fetchAllocatedAccounts(emit, reqEntity);
+    await _fetchAllocatedAccounts(emit, reqEntity, isSearch: true);
     _updateFilterAndAllocatedAccountsData(emit, AllocatedAccountsStatus.success,
         searchText: searchText!, isSearchEnabled: true);
   }
@@ -450,9 +454,16 @@ class AllocatedAccountsBloc
   //Allocated Accounts API Calls
   FutureOr<void> _fetchAllocatedAccounts(
       Emitter<AllocatedAccountsWithFilterDataState> emit,
-      AllocatedAccountsReqEntity reqEntity) async {
+      AllocatedAccountsReqEntity reqEntity,
+      {bool isSearch = false}) async {
     reqEntity.pageNumber = currentPage;
     reqEntity.pageSize = AllocatedAccountsConstants.kPageSize;
+
+    if (!isSearch) {
+      reqEntity.additionalFilterAttributes = additionalAppliedFilter;
+      reqEntity.repoStock = repoStock;
+    }
+
     final Result<AllocatedAccountDataEntity> result =
         await accountListingRepository.fetchAllocatedAccounts(reqEntity);
     if (result is Success<AllocatedAccountDataEntity>) {

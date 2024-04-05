@@ -343,6 +343,7 @@ const String kSelectAll = "Select All";
 const String kMyContracts = "My Contracts";
 const String kMapKeyFrequencyOfPayments = "frequencyOfPayments";
 const String kMapKeySortBy = "sortBy";
+const String kMapKeySupervisorReferred = "supervisorReferred";
 const String kMapKeyRiskRating = "RiskRating";
 const String kPrimaryNumber = "PRIMARYMOBILENO";
 const String kAlternateNumber = "ALTERNATEMOBILENO";

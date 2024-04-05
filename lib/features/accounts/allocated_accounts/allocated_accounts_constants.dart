@@ -46,5 +46,5 @@ class AllocatedAccountsConstants {
     "Ageing": "desc",
     "TotalOverdueAmt": "desc"
   };
-  static const String kSupervisorReferredFilterType = "Supervisor referred";
+
 }

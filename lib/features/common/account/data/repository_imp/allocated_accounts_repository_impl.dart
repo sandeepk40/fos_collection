@@ -76,7 +76,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
           accountListingReqModel: accountListingReqModel));
     }
     try {
-      var   valueCollectionStatus = accountListingReqModel
+      var valueCollectionStatus = accountListingReqModel
           ?.filterSortAttributes?[kMapKeyCollectionStatus.toLowerCase()];
       var   valueFilterByFE = accountListingReqModel
           ?.filterSortAttributes?[kMapKeyFilterByFEAPI.toLowerCase()];
@@ -90,6 +90,8 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
           ?.filterSortAttributes?[kMapKeyFrequencyOfPayments.toLowerCase()];
       var valueSortBy = accountListingReqModel
           ?.filterSortAttributes?[kMapKeySortBy.toLowerCase()];
+      var valueSupervisorReferred = accountListingReqModel
+          ?.filterSortAttributes?[kMapKeySupervisorReferred.toLowerCase()];
       var valueRiskRating = accountListingReqModel
           ?.filterSortAttributes?[kMapKeyRiskRating.toLowerCase()];
       var isStage3contractValue = accountListingReqModel
@@ -135,7 +137,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
         } else if (isRepoSuggested ?? false) {
           valueCollectionStatus = kRepoSuggestedValue;
         } else if (isLegalSuggested ?? false) {
-          valueCollectionStatus = kLegalSuggested;
+          valueCollectionStatus = kLegalSuggestedValue;
         }
       }
       var isLastCurrentMonthUnpaidValue = accountListingReqModel
@@ -168,6 +170,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
               isLastCurrentMonthUnpaid: isLastCurrentMonthUnpaidValue,
               repoStock: accountListingReqModel?.repoStock,
               sortOrder: sortOrder);
+              supervisorReferred: valueSupervisorReferred);
 
       switch (checkResponseStatus(response.status)) {
         case APIStatus.success:

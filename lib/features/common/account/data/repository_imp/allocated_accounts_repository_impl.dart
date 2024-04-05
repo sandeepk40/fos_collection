@@ -268,6 +268,8 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
               isCycleDue: checkCalendarDateSame(calendarDate, account.dDate),
               isPTP: checkCalendarDateSame(calendarDate, account.ptpDate),
               is3BrokenPTP: account.is3BrokenPTP,
+              preApprovedSettlementOffer: account.preApprovedSettlementOffer,
+              approvedSettlement: account.approvedSettlement,
               contactNumberList: account.contactNumberDBList
                   .map(
                     (e) => ContactNumberEntity(

@@ -88,8 +88,9 @@ class RecordPtpMomFieldWidget extends StatelessWidget {
                 kPromiseToPay &&
             state.recordPtpEntity?.selectDispositionEntity?.name !=
                 kPromiseToPayBranch &&
+            state.recordPtpEntity?.selectDispositionEntity?.name != kFollowUp &&
             state.recordPtpEntity?.selectDispositionEntity?.name !=
-                kFollowUp) ...[
+                kCustomerReadyToSettle) ...[
           SubDispositionWidget(state: state),
         ],
         PTPWidgetList(
@@ -142,6 +143,13 @@ class RecordPtpMomFieldWidget extends StatelessWidget {
         [];
     if (state.recordPtpEntity?.selectModeOfContact == kCall) {
       dispositionNameList.remove(kCollectPayment);
+    }
+    if (state.recordPtpEntity?.allocatedAccountEntity
+                ?.preApprovedSettlementOffer ==
+            false &&
+        state.recordPtpEntity?.allocatedAccountEntity?.approvedSettlement ==
+            false) {
+      dispositionNameList.remove(kCustomerReadyToSettle);
     }
     if (state.recordPtpEntity?.isOffline ?? false) {
       dispositionNameList.remove(kPaymentDoneByCustomer);

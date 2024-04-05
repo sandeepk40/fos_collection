@@ -8,8 +8,10 @@ import "../../../../../../core/components/blue_nudge_widget.dart";
 import "../../../../../../core/constants/app_colors.dart";
 import "../../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../domain/entities/AlertEntity.dart";
 import "../../../domain/entities/account_details_entity.dart";
 import "contact_action_item_widget.dart";
+import "customer_alert_list_widget.dart";
 
 class CustomerDetailsWidget extends StatelessWidget {
   final AccountDetailsEntity accountDetailsEntity;
@@ -127,7 +129,16 @@ class CustomerDetailsWidget extends StatelessWidget {
                 left: Constants.kPadding16,
                 right: Constants.kPadding16,
                 top: Constants.kPadding12),
-            child: InkWell(
+             child: CustomerAlertListWidget(
+               alerts: [
+                 AlertEntity(alertTitle: "NACH(InActive)"),
+                 AlertEntity(alertTitle: "Pre Settlement approved"),
+                 AlertEntity(alertTitle: "Settlement Approved"),
+                 AlertEntity(alertTitle: "AIC Charges")
+               ],
+               isExpanded: true,
+             ),
+            /*child: InkWell(
               onTap: () {
                 onRegisterNACHTap!();
               },
@@ -137,7 +148,7 @@ class CustomerDetailsWidget extends StatelessWidget {
                 suffixIcon: FOSIcons.arrow_icon,
                 width: MediaQuery.of(context).size.width,
               ),
-            ),
+            ),*/
           ),
           const SizedBox(
             height: Constants.kSize16,

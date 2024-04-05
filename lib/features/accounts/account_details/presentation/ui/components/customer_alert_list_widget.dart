@@ -54,11 +54,16 @@ class CustomerAlertListWidget extends StatelessWidget {
                         onTap: () {
                           //onRegisterNACHTap!();
                         },
-                        child: BlueNudgeWidget(
-                          title: alerts?.first.alertTitle ?? "",
-                          prefixIcon: FOSIcons.error_icon,
-                          suffixIcon: FOSIcons.arrow_icon,
-                          width: MediaQuery.of(context).size.width,
+                        child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: alerts?.getRange(1, alerts?.length ?? 0).map((e) =>
+                              BlueNudgeWidget(
+                              title: e.alertTitle ?? "",
+                              prefixIcon: FOSIcons.error_icon,
+                              suffixIcon: FOSIcons.arrow_icon,
+                              width: MediaQuery.of(context).size.width
+                            ),
+                        ).toList() ??[],
                         ),
                       ),
                     ),

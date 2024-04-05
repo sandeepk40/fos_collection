@@ -257,6 +257,9 @@ LoanDetails _$LoanDetailsFromJson(Map<String, dynamic> json) => LoanDetails(
       vehicleReleaseCharges:
           (json['vehicleReleaseCharges'] as num?)?.toDouble() ?? 0.0,
       repoStatus: json['repoStatus'] as String? ?? '',
+      isPresettlementApproved:
+          json['isPresettlementApproved'] as bool? ?? false,
+      isSettlementApproved: json['isSettlementApproved'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$LoanDetailsToJson(LoanDetails instance) =>
@@ -298,6 +301,8 @@ Map<String, dynamic> _$LoanDetailsToJson(LoanDetails instance) =>
       'loanTenure': instance.loanTenure,
       'loanRate': instance.loanRate,
       'repoStatus': instance.repoStatus,
+      'isPresettlementApproved': instance.isPresettlementApproved,
+      'isSettlementApproved': instance.isSettlementApproved,
       'repaymentSchedule': instance.repaymentSchedule,
     };
 

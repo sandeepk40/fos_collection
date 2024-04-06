@@ -61,6 +61,7 @@ class RecordPtpFieldChangeEvent extends RecordPtpEvent {
   final List<XFile>? selectedProofOfImages;
   final List<XFile>? selectedFIRImages;
   final List<XFile>? selectedDeathCertificateImages;
+  final List<XFile>? selectedConsentLetterImages;
   final List<XFile>? selectedMedicalReportImages;
   final List<XFile>? selectedGovtLetterImages;
   final List<XFile>? selectedNotaryAgreementImages;
@@ -92,6 +93,7 @@ class RecordPtpFieldChangeEvent extends RecordPtpEvent {
     this.calenderDate,
     this.selectedAddressIndex,
     this.selectedContactNumberIndex,
+    this.selectedConsentLetterImages,
     this.selectedMedicalReportImages,
     this.selectedGovtLetterImages,
     this.selectedNotaryAgreementImages,
@@ -125,6 +127,7 @@ class RecordPtpFieldChangeEvent extends RecordPtpEvent {
         calenderDate,
         selectedAddressIndex,
         selectedContactNumberIndex,
+        selectedConsentLetterImages,
         selectedGovtLetterImages,
         selectedMedicalReportImages,
         selectedNotaryAgreementImages

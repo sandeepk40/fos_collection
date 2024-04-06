@@ -55,7 +55,7 @@ void main() {
 
       // Act
       filterBloc.add(UpdateFilterDateEvent(
-          filterList: getListMainCategories(), isSortOptionSelected: true));
+          filterList: getListMainCategories(), isSortOptionSelected: 0));
       await Future.delayed(const Duration(seconds: 1), () {});
       // Assert
       assert(filterBloc.filterDataList?.first.name.isEmpty == true);

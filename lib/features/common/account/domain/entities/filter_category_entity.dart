@@ -22,5 +22,6 @@ class FilterCategoryEntity extends Equatable {
 enum FilterCategoryType{
   filter,
   sort,
+  filterByFE,
   none
 }

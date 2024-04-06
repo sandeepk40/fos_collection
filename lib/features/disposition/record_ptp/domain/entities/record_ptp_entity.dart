@@ -77,6 +77,8 @@ class RecordPtpEntity with EquatableMixin {
       this.selectedMedicalReportsImages = const [],
       this.selectedNotaryAgreementImages = const [],
       this.selectedGovtLetterImages = const [],
+      this.selectedConsentLetterImages = const [],
+      this.uploadedConsentLetterImages,
       this.uploadMedicalReportsImages,
       this.uploadNotaryAgreementImages,
       this.uploadGovtLetterImages});
@@ -115,6 +117,7 @@ class RecordPtpEntity with EquatableMixin {
   List<XFile> selectedProofOfImages;
   List<XFile> selectedFIRImages;
   List<XFile> selectedDeathCertificateImages;
+  List<XFile> selectedConsentLetterImages;
   List<XFile> selectedMedicalReportsImages;
   List<XFile> selectedGovtLetterImages;
   List<XFile> selectedNotaryAgreementImages;
@@ -124,6 +127,7 @@ class RecordPtpEntity with EquatableMixin {
   List<MediaUploadEntity>? uploadedProofOfImages;
   List<MediaUploadEntity>? uploadedFIRImages;
   List<MediaUploadEntity>? uploadedDeathCertificateImages;
+  List<MediaUploadEntity>? uploadedConsentLetterImages;
   List<MediaUploadEntity>? uploadMedicalReportsImages;
   List<MediaUploadEntity>? uploadGovtLetterImages;
   List<MediaUploadEntity>? uploadNotaryAgreementImages;
@@ -204,6 +208,7 @@ class RecordPtpEntity with EquatableMixin {
         superVisorVisitStatus,
         customerTraceableStatusTypes,
         totalConsumedLimit,
+        selectedConsentLetterImages,
         selectedMedicalReportsImages,
         selectedGovtLetterImages,
         selectedNotaryAgreementImages,
@@ -301,8 +306,16 @@ class RecordPtpEntity with EquatableMixin {
         selectPersonContactedEntity != null &&
         selectSubDispositionEntity != null) {
       return RecordPtpWhichForm.collectPaymentVisit;
+    } else if (selectModeOfContact == kCall &&
+        selectDispositionEntity != null &&
+        selectDispositionEntity!.name == kCustomerReadyToSettle) {
+      return RecordPtpWhichForm.customerReadySettleCall;
+    } else if (selectModeOfContact == kVisit &&
+        selectDispositionEntity != null &&
+        selectDispositionEntity!.name == kCustomerReadyToSettle &&
+        selectPersonContactedEntity != null) {
+      return RecordPtpWhichForm.customerReadySettleVisit;
     }
-
     return null;
   }
 
@@ -537,7 +550,9 @@ class RecordPtpEntity with EquatableMixin {
               uploadNotaryAgreementImages?.map((e) => e.toMap()).toList() ?? [];
         }
         if (selectSubDispositionEntity?.name.toLowerCase() ==
-            "${kVehicleSeizedByGovt.toLowerCase()}") {
+                "${kVehicleSeizedByGovt.toLowerCase()}" ||
+            selectSubDispositionEntity?.name.toLowerCase() ==
+                "${kVehicleSeizedAgency.toLowerCase()}") {
           data[RecordPtpRequestMapper.vehicleSeizeImageData] =
               uploadGovtLetterImages?.map((e) => e.toMap()).toList() ?? [];
         }
@@ -628,7 +643,9 @@ class RecordPtpEntity with EquatableMixin {
               uploadNotaryAgreementImages?.map((e) => e.toMap()).toList() ?? [];
         }
         if (selectSubDispositionEntity?.name.toLowerCase() ==
-            "${kVehicleSeizedByGovt.toLowerCase()}") {
+                "${kVehicleSeizedByGovt.toLowerCase()}" ||
+            selectSubDispositionEntity?.name.toLowerCase() ==
+                "${kVehicleSeizedAgency.toLowerCase()}") {
           data[RecordPtpRequestMapper.vehicleSeizeImageData] =
               uploadGovtLetterImages?.map((e) => e.toMap()).toList() ?? [];
         }
@@ -738,6 +755,30 @@ class RecordPtpEntity with EquatableMixin {
               listTransactionDetails;
         }
         break;
+      case RecordPtpWhichForm.customerReadySettleCall:
+        if (selectedConsentLetterImages.isNotEmpty) {
+          data[RecordPtpRequestMapper.consentLetterImageData] =
+              uploadedConsentLetterImages?.map((e) => e.toMap()).toList() ?? [];
+        }
+        break;
+      case RecordPtpWhichForm.customerReadySettleVisit:
+        data[RecordPtpRequestMapper.personContacted] =
+            selectPersonContactedEntity?.name ?? "";
+        data[RecordPtpRequestMapper.isVehicleSeen] =
+            selectedVehicleSeenOption == kYes ? true : false;
+        if (selectedVehicleSeenOption == kYes) {
+          data[RecordPtpRequestMapper.vehicleIsWith] =
+              selectVehicleWithEntity?.name ?? "";
+          if (selectedVehicleImages.isNotEmpty) {
+            data[RecordPtpRequestMapper.vehicleImageData] =
+                uploadedVehicleImages?.map((e) => e.toMap()).toList() ?? [];
+          }
+        }
+        if (selectedConsentLetterImages.isNotEmpty) {
+          data[RecordPtpRequestMapper.consentLetterImageData] =
+              uploadedConsentLetterImages?.map((e) => e.toMap()).toList() ?? [];
+        }
+        break;
       default:
         break;
     }
@@ -819,7 +860,9 @@ class RecordPtpEntity with EquatableMixin {
               uploadMediaType: UploadMediaType.notaryAgreementImages));
         }
         if (selectSubDispositionEntity?.name.toLowerCase() ==
-            "${kVehicleSeizedByGovt.toLowerCase()}") {
+                "${kVehicleSeizedByGovt.toLowerCase()}" ||
+            selectSubDispositionEntity?.name.toLowerCase() ==
+                "${kVehicleSeizedAgency.toLowerCase()}") {
           uploadFiles.add(UploadMediaS3Model(
               mediaFilesList: selectedGovtLetterImages,
               uploadMediaType: UploadMediaType.govtLetterImage));
@@ -882,7 +925,9 @@ class RecordPtpEntity with EquatableMixin {
               uploadMediaType: UploadMediaType.notaryAgreementImages));
         }
         if (selectSubDispositionEntity?.name.toLowerCase() ==
-            "${kVehicleSeizedByGovt.toLowerCase()}") {
+                "${kVehicleSeizedByGovt.toLowerCase()}" ||
+            selectSubDispositionEntity?.name.toLowerCase() ==
+                "${kVehicleSeizedAgency.toLowerCase()}") {
           uploadFiles.add(UploadMediaS3Model(
               mediaFilesList: selectedGovtLetterImages,
               uploadMediaType: UploadMediaType.govtLetterImage));
@@ -933,6 +978,26 @@ class RecordPtpEntity with EquatableMixin {
           }
         }
         break;
+      case RecordPtpWhichForm.customerReadySettleCall:
+        if (selectedConsentLetterImages.isNotEmpty) {
+          uploadFiles.add(UploadMediaS3Model(
+              mediaFilesList: selectedConsentLetterImages,
+              uploadMediaType: UploadMediaType.consentLetterImages));
+        }
+        break;
+      case RecordPtpWhichForm.customerReadySettleVisit:
+        if (selectedConsentLetterImages.isNotEmpty) {
+          uploadFiles.add(UploadMediaS3Model(
+              mediaFilesList: selectedConsentLetterImages,
+              uploadMediaType: UploadMediaType.consentLetterImages));
+        }
+        if (selectedVehicleSeenOption == kYes &&
+            selectedVehicleImages.isNotEmpty) {
+          uploadFiles.add(UploadMediaS3Model(
+              mediaFilesList: selectedVehicleImages,
+              uploadMediaType: UploadMediaType.vehicleImage));
+        }
+        break;
       default:
         break;
     }
@@ -960,6 +1025,9 @@ class RecordPtpEntity with EquatableMixin {
           break;
         case UploadMediaType.deathCertificateImage:
           uploadedDeathCertificateImages = element.value;
+          break;
+        case UploadMediaType.consentLetterImages:
+          uploadedConsentLetterImages = element.value;
           break;
         case UploadMediaType.medicalReportImages:
           uploadMedicalReportsImages = element.value;

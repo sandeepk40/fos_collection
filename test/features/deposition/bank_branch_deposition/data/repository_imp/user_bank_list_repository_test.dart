@@ -39,11 +39,12 @@ void main() {
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockUserBankListApi.getBankListMappedToUser())
+      when(() => mockUserBankListApi.getBankListMappedToUser(branchCode: "ABH"))
           .thenAnswer((_) => Future.value(userMappedBankResponseModel));
       // act
       Result<List<MappedBankDetailEntity>> result =
-          await userBankListRepositoryImpl.getBankListMappedToUser();
+          await userBankListRepositoryImpl.getBankListMappedToUser(
+              branchCode: "ABH");
 
       //Assert
       expect(result.status, Status.Success);
@@ -58,7 +59,8 @@ void main() {
           .thenAnswer((_) => Future.value(false));
       // act
       Result<List<MappedBankDetailEntity>> result =
-          await userBankListRepositoryImpl.getBankListMappedToUser();
+          await userBankListRepositoryImpl.getBankListMappedToUser(
+              branchCode: "ABH");
       //Assert
       expect(result.status, Status.Failure);
     });
@@ -69,12 +71,13 @@ void main() {
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockUserBankListApi.getBankListMappedToUser())
+      when(() => mockUserBankListApi.getBankListMappedToUser(branchCode: "ABH"))
           .thenAnswer((_) => Future.value(userMappedBankFailureResponseModel));
 
       // act
       Result<List<MappedBankDetailEntity>> result =
-          await userBankListRepositoryImpl.getBankListMappedToUser();
+          await userBankListRepositoryImpl.getBankListMappedToUser(
+              branchCode: "ABH");
 
       //Assert
       expect(result.status, Status.Failure);
@@ -84,15 +87,16 @@ void main() {
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
-      when(() => mockUserBankListApi.getBankListMappedToUser())
+      when(() => mockUserBankListApi.getBankListMappedToUser(branchCode: "ABH"))
           .thenThrow(NotFoundFailure());
 
       // act
       Result<List<MappedBankDetailEntity>> result =
-          await userBankListRepositoryImpl.getBankListMappedToUser();
+          await userBankListRepositoryImpl.getBankListMappedToUser(
+              branchCode: "ABH");
 
       //Assert
-      expect(mockUserBankListApi.getBankListMappedToUser,
+      expect(mockUserBankListApi.getBankListMappedToUser(branchCode: ""),
           throwsA(isA<NotFoundFailure>()));
       expect(result.status, Status.Failure);
     });

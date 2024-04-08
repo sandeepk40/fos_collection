@@ -20,13 +20,14 @@ class UserBankListRepositoryImpl extends UserBankListRepository {
         userBankListApi ?? UserBankListApi(CollectionNetworkClient().dio);
   }
   @override
-  Future<Result<List<MappedBankDetailEntity>>> getBankListMappedToUser() async {
+  Future<Result<List<MappedBankDetailEntity>>> getBankListMappedToUser(
+      {required String branchCode}) async {
     if (await networkInfo.isConnected() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
-      UserMappedBankResponseModel responseModel =
-          await _userBankListApi.getBankListMappedToUser();
+      UserMappedBankResponseModel responseModel = await _userBankListApi
+          .getBankListMappedToUser(branchCode: branchCode);
       final listMappedBaknDetails = _mapUserMappedBankDetails(responseModel);
       switch (checkResponseStatus(responseModel.status.toLowerCase())) {
         case APIStatus.success:

@@ -68,7 +68,8 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
         await linkedLoanFilterRepository.fetchLinkedLoansFilterData();
     if (result is Success<List<CategoryEntity>>) {
       filterMasterList = result.data;
-      _updateFilterAndAllocatedAccountsData(emit, LinkedLoanStatus.success);
+      _updateFilterAndAllocatedAccountsData(emit, LinkedLoanStatus.success,
+          isInitialLoad: true);
     } else if (result is Fail) {
       _handleFailure(emit, result as Fail, LinkedLoanStatus.failure);
     }
@@ -193,10 +194,10 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
   }
 
   List<SubCategoryEntity> _getNewSubFilterCatData(
-      List<SubCategoryEntity> sourceSubList, CategoryEntity categoryEntity) {
+      List<SubCategoryEntity> sourceSubList, CategoryEntity categoryEntity,{required bool isInitialLoad}) {
     List<SubCategoryEntity> subFilterList = [];
     if (sourceSubList.isNotEmpty) {
-      if (categoryEntity.type == LinkedLoanConstants.kExecutive) {
+      if (categoryEntity.type == LinkedLoanConstants.kExecutive && isInitialLoad) {
         subFilterList.add(SubCategoryEntity(name: kSelectAll));
         subFilterList.add(SubCategoryEntity(name: kMyContracts));
       }
@@ -211,12 +212,13 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
   }
 
   List<CategoryEntity>? _getFilterDataDeepCopy(
-      List<CategoryEntity> sourceFilterList) {
+      List<CategoryEntity> sourceFilterList,
+      {bool? isInitialLoad}) {
     List<CategoryEntity>? deepCopyFilterData = [];
     if (sourceFilterList.isNotEmpty) {
       for (var filterCat in sourceFilterList) {
         List<SubCategoryEntity> newSubCatData =
-            _getNewSubFilterCatData(filterCat.subCategories!, filterCat);
+            _getNewSubFilterCatData(filterCat.subCategories!, filterCat,isInitialLoad: isInitialLoad ?? false);
 
         CategoryEntity newCategoryData = CategoryEntity(
           name: filterCat.name,
@@ -246,7 +248,8 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
   }
 
   FutureOr<void> _updateFilterAndAllocatedAccountsData(
-      Emitter<LinkedLoanState> emit, LinkedLoanStatus status) async {
+      Emitter<LinkedLoanState> emit, LinkedLoanStatus status,
+      {bool isInitialLoad = false}) async {
     FilterCategoryEntity listItemFilter = FilterCategoryEntity(
       categoryName: LinkedLoanConstants.kFilter,
       filterCategoryType: FilterCategoryType.filter,
@@ -255,7 +258,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
         SearchFilterEntity(filterItem: listItemFilter);
 
     List<CategoryEntity>? deepCopyData =
-        _getFilterDataDeepCopy(filterMasterList);
+        _getFilterDataDeepCopy(filterMasterList, isInitialLoad: isInitialLoad);
     List<SubCategoryEntity> collectionStatusDataList =
         _getCollectionStatusFromMasterFilterList(filterMasterList);
     int selectedFilterCount = _getFilterCounts(filterMasterList);

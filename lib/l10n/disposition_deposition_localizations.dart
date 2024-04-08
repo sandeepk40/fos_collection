@@ -1110,6 +1110,24 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'Remove reported error on'**
   String get removeReportedErrButtonPrefix;
+
+  /// No description provided for @notaryAgreementText.
+  ///
+  /// In en, this message translates to:
+  /// **'Notary agreement'**
+  String get notaryAgreementText;
+
+  /// No description provided for @govtLetterForVehicleSeizeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Govt letter for vehicle seize'**
+  String get govtLetterForVehicleSeizeText;
+
+  /// No description provided for @medicalReportText.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical report'**
+  String get medicalReportText;
 }
 
 class _DispositionAndDepositionLocalizationsDelegate extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {

@@ -36,6 +36,7 @@ class AccountDetailsEntity extends Equatable {
   BureauHistoryEntity? bureauHistoryEntity;
   List<AccordionEntity>? accordionsEntity;
   List<String>? borrowerCoBorrowerTabs;
+  bool? allocatedToCurrentUser;
   List<AlertTypeEntity>? alerts;
   bool? isOffline;
   LocationHistoryEntity? locationHistoryEntity;
@@ -58,42 +59,48 @@ class AccountDetailsEntity extends Equatable {
       this.borrowerCoBorrowerTabs,
       this.accordionsEntity,
       this.isOffline,
+      this.allocatedToCurrentUser,
       this.alerts,
       this.locationHistoryEntity});
 
-  AccountDetailsEntity copyWith(
-      {CustomerDetailsEntity? customerDetailsEntity,
-      List<AccordionEntity>? accordionsEntity,
-      List<String>? borrowerCoBorrowerTabs,
-      List<CoBorrowerEntity>? coBorrowerEntity,
-      List<GuarantorEntity>? guarantorEntity,
-      PaymentHistoryEntity? paymentHistoryEntity,
-      LocationHistoryEntity? locationHistoryEntity,
-      LegalHistoryEntity? legalHistoryEntity,
-      bool? isOffline}) {
+  AccountDetailsEntity copyWith({
+    CustomerDetailsEntity? customerDetailsEntity,
+    List<AccordionEntity>? accordionsEntity,
+    List<String>? borrowerCoBorrowerTabs,
+    List<CoBorrowerEntity>? coBorrowerEntity,
+    List<GuarantorEntity>? guarantorEntity,
+    PaymentHistoryEntity? paymentHistoryEntity,
+    LocationHistoryEntity? locationHistoryEntity,
+    LegalHistoryEntity? legalHistoryEntity,
+    bool? isOffline,
+    bool? allocatedToCurrentUser,
+  }) {
     return AccountDetailsEntity(
-        hpaNumber: hpaNumber ?? "",
-        loanAccountBranchCode: loanAccountBranchCode ?? "",
-        allocatedUser: allocatedUser ?? "",
-        accountType: accountType ?? "",
-        alerts: alerts,
-        isOffline: isOffline ?? this.isOffline,
-        borrowerDetailsEntity: borrowerDetailsEntity,
-        borrowerCoBorrowerTabs:
-            borrowerCoBorrowerTabs ?? this.borrowerCoBorrowerTabs,
-        bureauHistoryEntity: bureauHistoryEntity,
-        coBorrowerEntity: coBorrowerEntity ?? this.coBorrowerEntity,
-        guarantorEntity: guarantorEntity ?? this.guarantorEntity,
-        collateralDetailsEntity: collateralDetailsEntity,
-        customerDetailsEntity:
-            customerDetailsEntity ?? this.customerDetailsEntity,
-        legalHistoryEntity: legalHistoryEntity ?? this.legalHistoryEntity,
-        linkedLoanEntity: linkedLoanEntity,
-        loanDetailsEntity: loanDetailsEntity,
-        paymentHistoryEntity: paymentHistoryEntity ?? this.paymentHistoryEntity,
-        accordionsEntity: accordionsEntity ?? this.accordionsEntity,
-        locationHistoryEntity:
-            locationHistoryEntity ?? this.locationHistoryEntity);
+      hpaNumber: hpaNumber ?? "",
+      loanAccountBranchCode: loanAccountBranchCode ?? "",
+      allocatedUser: allocatedUser ?? "",
+      accountType: accountType ?? "",
+      isOffline: isOffline ?? this.isOffline,
+      borrowerDetailsEntity: borrowerDetailsEntity,
+      borrowerCoBorrowerTabs:
+          borrowerCoBorrowerTabs ?? this.borrowerCoBorrowerTabs,
+      bureauHistoryEntity: bureauHistoryEntity,
+      coBorrowerEntity: coBorrowerEntity ?? this.coBorrowerEntity,
+      guarantorEntity: guarantorEntity ?? this.guarantorEntity,
+      collateralDetailsEntity: collateralDetailsEntity,
+      customerDetailsEntity:
+          customerDetailsEntity ?? this.customerDetailsEntity,
+      legalHistoryEntity: legalHistoryEntity ?? this.legalHistoryEntity,
+      linkedLoanEntity: linkedLoanEntity,
+      loanDetailsEntity: loanDetailsEntity,
+      paymentHistoryEntity: paymentHistoryEntity ?? this.paymentHistoryEntity,
+      accordionsEntity: accordionsEntity ?? this.accordionsEntity,
+      allocatedToCurrentUser:
+          allocatedToCurrentUser ?? this.allocatedToCurrentUser,
+      alerts: alerts,
+      locationHistoryEntity:
+          locationHistoryEntity ?? this.locationHistoryEntity,
+    );
   }
 
   List<AccordionEntity>? getAccordions() {

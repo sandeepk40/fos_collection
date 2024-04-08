@@ -114,6 +114,7 @@ class MockAllocatedAccountApiNoData extends Mock
     bool? is3BrokenPTP,
     bool? isLastCurrentMonthUnpaid,
     String? repoStock,
+    String? supervisorReferred,
   }) async {
     return allocatedAccountSuccessNoData;
   }
@@ -145,6 +146,7 @@ class MockAllocatedAccountApi extends Mock implements AllocatedAccountApi {
     bool? isLastCurrentMonthUnpaid,
     String? repoStock,
     String? userDateId,
+    String? supervisorReferred,
   }) async {
     return allocatedAccountSuccessRes;
   }
@@ -214,6 +216,7 @@ class MockAllocatedAccountFailure extends Mock implements AllocatedAccountApi {
     bool? is3BrokenPTP,
     bool? isLastCurrentMonthUnpaid,
     String? repoStock,
+    String? supervisorReferred,
   }) async {
     return allocatedAccountFailureRes;
   }

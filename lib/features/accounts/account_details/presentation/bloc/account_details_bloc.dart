@@ -15,6 +15,7 @@ import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
+import "../../../../../core/utils/network_helper.dart";
 import "../../../../../core/utils/printer_utils.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../network/network_service.dart";
@@ -128,10 +129,12 @@ class AccountDetailsBloc
 
     accountDetailsRepository = accountDetailsRepo ??
         AccountDetailsRepositoryImpl(
-            accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
-            networkInfo: NetworkConnectivityInfo(),
-            accountDetailsApi:
-                AccountDetailsApi(CollectionNetworkClient().dio));
+          accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
+          networkInfo: NetworkConnectivityInfo(),
+          accountDetailsApi: AccountDetailsApi(
+            CollectionNetworkClient().dio,
+          ),
+        );
     paymentHistoryRepository = paymentHistoryRepo ??
         PaymentHistoryRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
@@ -164,7 +167,6 @@ class AccountDetailsBloc
     on<ContactApplicationClickEvent>(_selectApplicationForContact);
     on<GetStatCardClickEvent>(_getStatCard);
     on<GetLegalHistoryEvent>(_getLegalHistory);
-    on<PrintReceiptEvent>(_onPrintReceiptClick);
   }
 
   int uniqueStateCounter() {
@@ -426,18 +428,18 @@ class AccountDetailsBloc
         });
       }
     }
+
+    final RecordPrintRequestModel recordPrintRequestModel =
+    RecordPrintRequestModel(
+        hpaNo: event.historyEntity.hpaNo ?? "",
+        receiptNo: event.itemEntity.receiptNo ?? "",
+        amount: event.itemEntity.amount.toString(),
+        mode: event.itemEntity.paymentMode ?? "",
+        mobileNumber: event.historyEntity.contactNo ?? "");
+    _onPrintReceiptClick(recordPrintRequestModel, emit);
   }
 
-  FutureOr<void> _onPrintReceiptClick(
-      PrintReceiptEvent event, Emitter<AccountDetailsDataState> emit) async {
-    final RecordPrintRequestModel recordPrintRequestModel =
-        RecordPrintRequestModel(
-            hpaNo: event.hpa,
-            receiptNo: event.receiptNo,
-            amount: event.amount,
-            mode: event.mode,
-            mobileNumber: event.mobileNumber);
-
+  FutureOr<void> _onPrintReceiptClick(RecordPrintRequestModel recordPrintRequestModel, Emitter<AccountDetailsDataState> emit) async {
     final Result<dynamic>? result =
         await recordPaymentPrintRepository?.paymentRecordReceipt(
             recordPrintRequestModel: recordPrintRequestModel);

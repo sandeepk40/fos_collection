@@ -242,7 +242,7 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get noText => 'No';
 
   @override
-  String get clusterIdText => 'CIF/Cluster ID';
+  String get clusterIdText => 'Cluster ID (Total # of accounts)';
 
   @override
   String get nameText => 'Name';

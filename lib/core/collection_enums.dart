@@ -55,6 +55,10 @@ enum PTPMoMFields {
   haveYouSeenFIR,
   vehicleSeized,
   deathCertificate,
+  medicalReport,
+  fir,
+  notaryAgreement,
+  govtLetterForVehicleSeize,
   none
 }
 
@@ -135,6 +139,7 @@ enum AlertType{
   preApprovedSettlement,
   settlement,
   nachInActive,
+  info,
   none,
 }
 

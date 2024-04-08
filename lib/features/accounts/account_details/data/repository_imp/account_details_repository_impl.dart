@@ -174,8 +174,8 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
     List<AlertTypeEntity> alerts = [];
 
     AlertTypeEntity alertTypeEntity =
-        AlertTypeEntity(AlertType.preApprovedSettlement);
-    AlertTypeEntity alertTypeEntity1 = AlertTypeEntity(AlertType.nachInActive);
+        AlertTypeEntity(AlertType.nachInActive);
+    AlertTypeEntity alertTypeEntity1 = AlertTypeEntity(AlertType.preApprovedSettlement);
     alerts.add(alertTypeEntity);
     alerts.add(alertTypeEntity1);
 
@@ -184,6 +184,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
       hpaNumber: accountDetailsData.loanAccountNumber,
       loanAccountBranchCode: accountDetailsData.loanAccountBranchCode,
       allocatedUser: accountDetailsData.allocatedUser,
+      allocatedToCurrentUser: accountDetailsData.allocatedToCurrentUser,
       accountType: accountDetailsData.accountType,
       isOffline: false,
       customerDetailsEntity: CustomerDetailsEntity(

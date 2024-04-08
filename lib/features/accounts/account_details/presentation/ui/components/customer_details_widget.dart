@@ -9,8 +9,10 @@ import "../../../../../../core/components/blue_nudge_widget.dart";
 import "../../../../../../core/constants/app_colors.dart";
 import "../../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../domain/entities/AlertEntity.dart";
 import "../../../domain/entities/account_details_entity.dart";
 import "contact_action_item_widget.dart";
+import "customer_alert_list_widget.dart";
 
 class CustomerDetailsWidget extends StatelessWidget {
   final AccountDetailsEntity accountDetailsEntity;
@@ -19,6 +21,7 @@ class CustomerDetailsWidget extends StatelessWidget {
   final List<ContactNumberEntity> listContactNumber;
   final Function(ContactActionItemType actionType)? onActionTap;
   final Function()? onRegisterNACHTap;
+  final bool isExpanded;
 
   const CustomerDetailsWidget(
       {Key? key,
@@ -27,7 +30,9 @@ class CustomerDetailsWidget extends StatelessWidget {
       this.userName = "",
       required this.listContactNumber,
       this.onActionTap,
-      this.onRegisterNACHTap})
+      this.onRegisterNACHTap,
+      this.isExpanded = false,
+      })
       : super(key: key);
 
   @override
@@ -130,7 +135,7 @@ class CustomerDetailsWidget extends StatelessWidget {
             ),
             child: ListView.separated(
                 shrinkWrap: true,
-                itemCount: accountDetailsEntity.alerts!.length,
+                itemCount: isExpanded ?accountDetailsEntity.alerts!.length : 1,
                 itemBuilder: (BuildContext context, int index) {
                   return AlertWidget(
                     alertType: accountDetailsEntity.alerts![index].alertType,
@@ -144,26 +149,21 @@ class CustomerDetailsWidget extends StatelessWidget {
                   return SizedBox(height: Constants.kSize14);
                 }),
           ),
-          Padding(
-            padding: const EdgeInsets.only(
-                left: Constants.kPadding16,
-                right: Constants.kPadding16,
-                top: Constants.kPadding12),
-            child: InkWell(
-              onTap: () {
-                onRegisterNACHTap!();
-              },
-              child: BlueNudgeWidget(
-                title: context.allocatedAccountLocalization.registerNach,
-                prefixIcon: FOSIcons.error_icon,
-                suffixIcon: FOSIcons.arrow_icon,
-                width: MediaQuery.of(context).size.width,
+          InkWell(
+            onTap: () {
+
+            },
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+              child: Text(
+                isExpanded ? "View less" : "View more",
+                style: TextStyle(color: Colors.blue),
               ),
             ),
           ),
-          // const SizedBox(
-          //   height: Constants.kSize16,
-          // ),
+           const SizedBox(
+             height: Constants.kSize16,
+           ),
         ],
       ),
     );

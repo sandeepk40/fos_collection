@@ -34,6 +34,7 @@ import '../../../../common/account/mock_data/mock_allocated_accounts_remote_data
 import "../../../../collection_dashboard/presentation/bloc/home_screen_bloc_test.dart";
 import "../../../../common/testable_widget_wrapper.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../payment/presentation/ui/components/collect_payment_screen_widget_test.dart";
 import "../../../mock_data/mock_account_details_remote_data_source.dart";
 
 class MockNetworkConnectivityInfo extends Mock
@@ -53,7 +54,16 @@ class MockResendReceiptRepository extends Mock
     implements ResendReceiptRepository {}
 
 class MockAllocatedAccountSyncDBSource extends Mock
-    implements AllocatedAccountSyncDBSource {}
+    implements AllocatedAccountSyncDBSource {
+  @override
+  Future<bool> updateAllocatedAccounts(
+      {required String hpaNumber,
+      int? contactNumberId,
+      bool? invalidContactNumberStatus,
+      String? superVisorVisitStatus}) {
+    return Future.value(true);
+  }
+}
 
 class MockLatLongRepository extends Mock implements LatLongRepository {}
 

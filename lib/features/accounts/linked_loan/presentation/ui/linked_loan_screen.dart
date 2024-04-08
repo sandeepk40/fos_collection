@@ -18,7 +18,6 @@ import "components/linked_loan_header_widget.dart";
 
 class LinkedLoanScreen extends StatelessWidget {
   const LinkedLoanScreen({super.key});
-
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
@@ -30,8 +29,19 @@ class LinkedLoanScreen extends StatelessWidget {
   }
 }
 
-class LinkedLoanView extends StatelessWidget {
+class LinkedLoanView extends StatefulWidget {
   const LinkedLoanView({super.key});
+
+  @override
+  State<LinkedLoanView> createState() => _LinkedLoanViewState();
+}
+
+class _LinkedLoanViewState extends State<LinkedLoanView> {
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {

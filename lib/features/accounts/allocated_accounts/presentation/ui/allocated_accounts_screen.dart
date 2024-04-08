@@ -22,7 +22,7 @@ import "../../../../collection_dashboard/presentation/bloc/collection_dashboard_
 import "../../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../../widgets/offline_widget.dart";
-import "../../../account_filter/domain/entities/category_entity.dart";
+import '../../../../../core/components/filter/domain/category_entity.dart';
 import "../../allocated_accounts_constants.dart";
 import "../../filter_type.dart";
 import "../bloc/allocated_accounts_bloc.dart";

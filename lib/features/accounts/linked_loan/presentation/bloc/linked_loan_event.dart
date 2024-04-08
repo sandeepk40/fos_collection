@@ -1,4 +1,28 @@
 part of 'linked_loan_bloc.dart';
 
 @immutable
-abstract class LinkedLoanEvent {}
+abstract class LinkedLoanEvent extends Equatable {
+  const LinkedLoanEvent();
+  @override
+  List<Object> get props => [];
+}
+
+class LinkedLoanInitialEvent extends LinkedLoanEvent {
+  const LinkedLoanInitialEvent();
+}
+
+class UpdateSelectedChipEvent extends LinkedLoanEvent {
+  final SubCategoryEntity selectedChip;
+  const UpdateSelectedChipEvent(this.selectedChip);
+
+  @override
+  List<Object> get props => [selectedChip];
+}
+class UpdateDataOnApplyFilterListEvent extends LinkedLoanEvent {
+  final List<CategoryEntity> filterData;
+  const UpdateDataOnApplyFilterListEvent(this.filterData);
+
+  @override
+  List<Object> get props => [filterData];
+}
+class FilterRefreshEvent extends LinkedLoanEvent {}

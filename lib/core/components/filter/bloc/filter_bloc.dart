@@ -3,7 +3,7 @@ import "dart:async";
 import "package:bloc/bloc.dart";
 import "package:meta/meta.dart";
 
-import "../../../../features/accounts/account_filter/domain/entities/category_entity.dart";
+import '../domain/category_entity.dart';
 import "../../../../features/accounts/allocated_accounts/allocated_accounts_constants.dart";
 
 part "filter_event.dart";

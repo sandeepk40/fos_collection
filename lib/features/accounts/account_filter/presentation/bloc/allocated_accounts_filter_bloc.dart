@@ -4,7 +4,7 @@ import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
 import "package:meta/meta.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
-import "../../domain/entities/category_entity.dart";
+import '../../../../../core/components/filter/domain/category_entity.dart';
 
 part "allocated_accounts_filter_event.dart";
 

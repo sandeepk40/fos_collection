@@ -13,6 +13,12 @@ extension DashboardItemFormatExt on DashboardItemFormat {
         return "$value";
       case DashboardItemFormat.yesOrNo:
         return "$value";
+      case DashboardItemFormat.outOf:
+        return "$value";
+      case DashboardItemFormat.distance:
+        return "$value";
+      case DashboardItemFormat.checkBox:
+        return "$value";
     }
   }
 }

@@ -3,11 +3,8 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-
-import "../../../../../../core/components/filter/bloc/filter_bloc.dart";
 import "../../../../../../core/components/filter/domain/category_entity.dart";
 import "../../../../../../core/components/filter/domain/search_filter_entity.dart";
-import "../../../../../../core/components/filter/presentation/ui/filter_widget.dart";
 import "../../../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../account_filter/presentation/bloc/allocated_accounts_filter_bloc.dart";
 import "../../../../account_filter/presentation/ui/filter_screen.dart";

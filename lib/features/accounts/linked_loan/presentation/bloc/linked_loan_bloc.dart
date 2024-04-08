@@ -11,7 +11,9 @@ import "../../../../../core/utils/network_helper.dart";
 import "../../../../../network/network_service.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../data/datasource/remote/linked_loan_filter_api.dart";
+import "../../data/repository_imp/linked_loan_filter_repository_impl.dart";
 import "../../data/repository_imp/linked_loan_repository_impl.dart";
+import "../../domain/repositories/linked_loan_filter_repository.dart";
 import "../../domain/repositories/linked_loan_repository.dart";
 import "../../linked_loan_constants.dart";
 
@@ -20,14 +22,19 @@ part "linked_loan_state.dart";
 
 class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
   late LinkedLoanRepository linkedLoanRepository;
+  late LinkedLoanFilterRepository linkedLoanFilterRepository;
   List<CategoryEntity> filterMasterList = [];
   List<SubCategoryEntity> selectedCollectionStatusList = [];
-
-
-  LinkedLoanBloc({LinkedLoanRepository? linkedLoanRepository})
+  LinkedLoanBloc(
+      {LinkedLoanRepository? linkedLoanRepository,
+      LinkedLoanFilterRepository? linkedLoanFilterRepository})
       : super(LinkedLoanState(status: LinkedLoanStatus.initial)) {
     this.linkedLoanRepository = linkedLoanRepository ??
         LinkedLoanRepositoryImpl(
+          networkInfo: NetworkConnectivityInfo(),
+        );
+    this.linkedLoanFilterRepository = linkedLoanFilterRepository ??
+        LinkedLoanFilterRepositoryImpl(
           networkInfo: NetworkConnectivityInfo(),
           linkedLoanFilterApi: LinkedLoanFilterApi(
             //CollectionNetworkClient().dio
@@ -57,7 +64,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
       LinkedLoanInitialEvent event, Emitter<LinkedLoanState> emit) async {
     emit(state.copyWith(status: LinkedLoanStatus.loading));
     final Result<List<CategoryEntity>> result =
-        await linkedLoanRepository.fetchLinkedLoansFilterData();
+        await linkedLoanFilterRepository.fetchLinkedLoansFilterData();
     if (result is Success<List<CategoryEntity>>) {
       filterMasterList = result.data;
       _updateFilterAndAllocatedAccountsData(emit, LinkedLoanStatus.success);
@@ -134,8 +141,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
       List<SubCategoryEntity> colStatusList) {
     if (filterMasterList.isNotEmpty) {
       for (var catFilter in filterMasterList) {
-        if (catFilter.type ==
-            LinkedLoanConstants.kContractStatus) {
+        if (catFilter.type == LinkedLoanConstants.kContractStatus) {
           catFilter.filterSelectedCount = colStatusList.length;
           for (var subFilter in catFilter.subCategories!) {
             bool isRecordUpdated = false;

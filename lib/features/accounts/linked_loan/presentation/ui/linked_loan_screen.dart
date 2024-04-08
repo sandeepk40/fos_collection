@@ -8,6 +8,7 @@ import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
+import "../../../../../core/components/filter_chip/filter_chip_widget.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
 import '../../../../../core/components/filter/domain/category_entity.dart';
@@ -105,7 +106,7 @@ class LinkedLoanView extends StatelessWidget {
                           top: Constants.kPadding20,
                           left: Constants.kPadding10,
                           bottom: Constants.kPadding10),
-                      child: ChipFilterWidget(
+                      child: FilterChipWidget(
                           state.filterListWithSelectedItems,
                           state.collectionStatusList,
                           state.selectedFilterCount,

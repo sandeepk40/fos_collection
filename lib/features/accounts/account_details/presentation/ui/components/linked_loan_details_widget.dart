@@ -6,6 +6,7 @@ import "package:flutter/material.dart";
 import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "../../../../linked_loan/presentation/ui/linked_loan_screen.dart";
 import "no_data_found_widget.dart";
 
 import "../../../domain/entities/account_details_entity.dart";
@@ -60,7 +61,7 @@ class LinkedLoanDetailsWidget extends StatelessWidget {
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
       //TODO: Replace with Linked Loan Detail Screen
-      return RaiseATicketScreen();
+      return LinkedLoanScreen();
     }));
   }
 }

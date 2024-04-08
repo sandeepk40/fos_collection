@@ -10,39 +10,39 @@ part of 'linked_loan_filter_api.dart';
 
 class _LinkedLoanFilterApi implements LinkedLoanFilterApi {
   _LinkedLoanFilterApi(
-      this._dio, {
-        this.baseUrl,
-      });
+    this._dio, {
+    this.baseUrl,
+  });
 
   final Dio _dio;
 
   String? baseUrl;
 
   @override
-  Future<AllocatedAccountsFiltersResponseModel>
-  fetchLinkedLoansFilterData() async {
+  Future<LinkedLoanFiltersResponseModel>
+      fetchLinkedLoansFilterData() async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<AllocatedAccountsFiltersResponseModel>(Options(
-          method: 'GET',
-          headers: _headers,
-          extra: _extra,
-        )
+        _setStreamType<LinkedLoanFiltersResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
             .compose(
-          _dio.options,
-          'account/linkedloansfilter',
-          queryParameters: queryParameters,
-          data: _data,
-        )
+              _dio.options,
+              'account/linkedloansfilter',
+              queryParameters: queryParameters,
+              data: _data,
+            )
             .copyWith(
-            baseUrl: _combineBaseUrls(
+                baseUrl: _combineBaseUrls(
               _dio.options.baseUrl,
               baseUrl,
             ))));
-    final value = AllocatedAccountsFiltersResponseModel.fromJson(_result.data!);
+    final value = LinkedLoanFiltersResponseModel.fromJson(_result.data!);
     return value;
   }
 
@@ -60,9 +60,9 @@ class _LinkedLoanFilterApi implements LinkedLoanFilterApi {
   }
 
   String _combineBaseUrls(
-      String dioBaseUrl,
-      String? baseUrl,
-      ) {
+    String dioBaseUrl,
+    String? baseUrl,
+  ) {
     if (baseUrl == null || baseUrl.trim().isEmpty) {
       return dioBaseUrl;
     }

@@ -7,8 +7,6 @@ import "../../../../../../core/components/filter/domain/category_entity.dart";
 import "../../../../../../core/components/filter/domain/search_filter_entity.dart";
 import "../../../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../../../core/constants/app_strings.dart";
-import "../../../../../common/account/domain/entities/search_filter_entity.dart";
-import "../../../../account_filter/domain/entities/category_entity.dart";
 import "../../../../account_filter/presentation/bloc/allocated_accounts_filter_bloc.dart";
 import "../../../../account_filter/presentation/ui/filter_screen.dart";
 import "../../../../../../core/components/filter_chip/item_search_filter_widget.dart";
@@ -72,10 +70,10 @@ class ChipFilterWidget extends StatelessWidget {
                   _tapOnFilterOrSortChip(
                       2, context, filterListWithSelectedItems);
                 },
-                child: searchFilterModel.filterByFeItem != null ? Row(
+                child: searchFilterModel?.filterByFeItem != null ? Row(
                   children: [
                     SearchFilterItem(
-                        filterCategory: searchFilterModel.filterByFeItem!,
+                        filterCategory: searchFilterModel?.filterByFeItem!,
                         selectedFilterCount: filterListWithSelectedItems.firstWhere((element) =>
                         element.name == kMapKeyFilterByFE).filterSelectedCount,
                     ),

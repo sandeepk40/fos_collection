@@ -15,12 +15,13 @@ import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accoun
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../my_calendar/presentation/ui/my_calendar_screen.dart";
+import "../../../../my_teams/presentation/ui/my_teams_details_screen.dart";
 import "../../../../notifications/presentation/ui/notification_listing_screen.dart";
 import "../../../../performance/presentation/ui/performance_details_screen.dart";
-import "../../../domain/entities/my_task/my_task_type.dart";
 import "../../../../roll_rate/presentation/ui/roll_rate_screen.dart";
 import "../../../../widgets/offline_widget.dart";
 import "../../../data/models/quick_utilities_model.dart";
+import "../../../domain/entities/my_task/my_task_type.dart";
 import "../../bloc/collection_dashboard_bloc.dart";
 import "../../bloc/home/home_screen_bloc.dart";
 import "../widgets/collection_summary/home_collection_summary_widget.dart";
@@ -294,6 +295,8 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                             false,
                         child: HomeCollectionSummaryWidget(
                             isSuperVisor: state.homeScreenEntity?.isSuperVisor,
+                            isOnline: state.isNetworkStatus,
+                            //onGoActionTapped: () => _openMyTeamsDetailScreen(),
                             myCollectionSummary:
                                 state.homeScreenEntity?.myCollectionSummary ??
                                     []),
@@ -466,4 +469,10 @@ class _HomeScreenViewState extends State<HomeScreenView> {
         }));
   }
 
+  Future<void> _openMyTeamsDetailScreen() async {
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (context) {
+      return MyTeamsDetailsScreen();
+    }));
+  }
 }

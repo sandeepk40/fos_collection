@@ -172,6 +172,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
       hpaNumber: accountDetailsData.loanAccountNumber,
       loanAccountBranchCode: accountDetailsData.loanAccountBranchCode,
       allocatedUser: accountDetailsData.allocatedUser,
+      allocatedToCurrentUser: accountDetailsData.allocatedToCurrentUser,
       accountType: accountDetailsData.accountType,
       isOffline: false,
       customerDetailsEntity: CustomerDetailsEntity(
@@ -314,6 +315,10 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
               installmentAmount:
                   accountDetailsData.loanDetails?.nextInstallmentAmount,
               repoStatus: accountDetailsData.loanDetails?.repoStatus,
+              preApprovedSettlementOffer:
+                  accountDetailsData.loanDetails?.isPresettlementApproved,
+              approvedSettlement:
+                  accountDetailsData.loanDetails?.isSettlementApproved,
             )
           : null,
       linkedLoanEntity: accountDetailsData.linkedLoanDetails

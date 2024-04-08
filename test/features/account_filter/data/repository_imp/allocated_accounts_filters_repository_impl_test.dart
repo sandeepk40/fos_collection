@@ -7,6 +7,8 @@ import 'package:fos_collection/core/components/filter/domain/category_entity.dar
 import "package:fos_collection/features/accounts/account_filter/domain/repositories/allocated_accounts_filters_repository.dart";
 import "package:mocktail/mocktail.dart";
 
+import "../../../allocated_accounts/presentation/bloc/allocated_accounts_bloc_test.dart";
+
 class MockFiltersDataSource extends Mock implements AllocatedAccountsFiltersRemoteDataSource {}
 
 class MockFiltersDbDataSource extends Mock implements AllocatedAccountsFiltersDbDataSource {}

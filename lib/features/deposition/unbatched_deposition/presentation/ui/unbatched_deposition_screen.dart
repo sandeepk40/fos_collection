@@ -135,29 +135,32 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Padding(
-                        padding: const EdgeInsets.symmetric(
-                            vertical: Constants.kPadding16,
-                            horizontal: Constants.kPadding8),
-                        child: ApplicationChipWidget<DepositionChipFilterType>(
-                          title: "",
-                          isMandatory: false,
-                          spacing: Constants.kPadding8,
-                          options: DepositionChipFilterType.values,
-                          chipLabelBuilder: (DepositionChipFilterType option) {
-                            return _getFilterName(option, context);
-                          },
-                          chipSuperScriptBuilder:
-                              (DepositionChipFilterType option) => null,
-                          defaultSelection: selectedFilter,
-                          onChipSelection: (DepositionChipFilterType? val) {
-                            context.read<DepositionBloc>().add(
-                                  OnTapDepositionChipFilterTypeEvent(
-                                    depositionChipFilterType:
-                                        val ?? DepositionChipFilterType.cash,
-                                  ),
-                                );
-                          },
-                        )),
+                      padding: const EdgeInsets.symmetric(
+                          vertical: Constants.kPadding16,
+                          horizontal: Constants.kPadding8),
+                      child: ApplicationChipWidget<DepositionChipFilterType>(
+                        title: "",
+                        isMandatory: false,
+                        spacing: Constants.kPadding8,
+                        options: DepositionChipFilterType.values,
+                        chipLabelBuilder: (DepositionChipFilterType option) {
+                          return _getFilterName(option, context);
+                        },
+                        chipSuperScriptBuilder:
+                            (DepositionChipFilterType option) => null,
+                        defaultSelection: selectedFilter,
+                        onChipSelection: (DepositionChipFilterType? val) {
+                          context.read<DepositionBloc>().add(
+                                OnTapDepositionChipFilterTypeEvent(
+                                  depositionChipFilterType:
+                                      val ?? DepositionChipFilterType.cash,
+                                ),
+                              );
+                        },
+                        isScrollToMaxExtent: selectedFilter ==
+                            DepositionChipFilterType.receiptsWithError,
+                      ),
+                    ),
                     selectedFilter == DepositionChipFilterType.receiptsWithError
                         ? (unBatchedPaymentListEntity
                                     ?.receiptsWithError?.keys.isNotEmpty ??

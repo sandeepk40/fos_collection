@@ -394,6 +394,10 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       lineOfBusiness: accountDetailsEntity.loanDetailsEntity?.lineOfBusiness,
       contractStatus: accountDetailsEntity.loanDetailsEntity?.contractStatus,
       repoStatus: accountDetailsEntity.loanDetailsEntity?.repoStatus,
+      preApprovedSettlementOffer:
+          accountDetailsEntity.loanDetailsEntity?.preApprovedSettlementOffer,
+      approvedSettlement:
+          accountDetailsEntity.loanDetailsEntity?.approvedSettlement,
       totalOverdue: accountDetailsEntity.loanDetailsEntity?.totalOverdue,
       amount:
           accountDetailsEntity.loanDetailsEntity?.overdueDemand.toString() ??
@@ -580,17 +584,21 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         recordPtpMomEntity.selectedDeathCertificateImages =
             event.selectedDeathCertificateImages ?? [];
         break;
-        case RecordPtpFieldSelect.medicalReports:
+      case RecordPtpFieldSelect.consentLetterImages:
+        recordPtpMomEntity.selectedConsentLetterImages =
+            event.selectedConsentLetterImages ?? [];
+        break;
+      case RecordPtpFieldSelect.medicalReports:
         recordPtpMomEntity.selectedMedicalReportsImages =
             event.selectedMedicalReportImages ?? [];
         break;
 
-        case RecordPtpFieldSelect.notaryAgreement:
+      case RecordPtpFieldSelect.notaryAgreement:
         recordPtpMomEntity.selectedNotaryAgreementImages =
             event.selectedNotaryAgreementImages ?? [];
         break;
 
-        case RecordPtpFieldSelect.govtLetter:
+      case RecordPtpFieldSelect.govtLetter:
         recordPtpMomEntity.selectedGovtLetterImages =
             event.selectedGovtLetterImages ?? [];
         break;
@@ -848,6 +856,12 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   bool validateProofOfVisit() {
     return recordPtpMomEntity.selectProofOfVisitEntity == null ? false : true;
+  }
+
+  bool validateConsentLetter() {
+    return recordPtpMomEntity.selectedConsentLetterImages.isEmpty
+        ? false
+        : true;
   }
 
   bool validateMentionText() {
@@ -1141,6 +1155,13 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         return isSubDispositionValid &&
             isHaveYouSeenTheVehicleValid &&
             isCollectPaymentCashValid;
+      case RecordPtpWhichForm.customerReadySettleCall:
+        return validateConsentLetter();
+      case RecordPtpWhichForm.customerReadySettleVisit:
+        bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
+        return isHaveYouSeenTheVehicleValid
+            ? (validateVehicleWith() && validateConsentLetter())
+            : (isHaveYouSeenTheVehicleValid && validateConsentLetter());
       default:
         break;
     }

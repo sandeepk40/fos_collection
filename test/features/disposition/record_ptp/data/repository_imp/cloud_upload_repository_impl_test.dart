@@ -13,7 +13,6 @@ import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:retrofit/dio.dart";
 
-
 class MockRecordPtpMomApi extends Mock implements RecordPtpApi {
   MockRecordPtpMomApi(MockDio mockDio);
 }
@@ -285,6 +284,291 @@ void main() {
       expect(result.status, Status.Success);
     });
 
+    test(
+        "Upload Images to S3 server => WillNotPayVisit With CustomerCriticalIll",
+        () async {
+      RecordPtpEntity recordPtpEntity = RecordPtpEntity();
+      recordPtpEntity.selectModeOfContact = kVisit;
+      recordPtpEntity.selectDispositionEntity =
+          DispositionDataOfflineModelEntity(kWillNotPay, "", []);
+      recordPtpEntity.selectPersonContactedEntity =
+          ConfigurationsDataCommonEntity("");
+      recordPtpEntity.selectSubDispositionEntity =
+          SubDispositionDataOfflineModelEntity(
+              kCustomerCriticallyIll, "", "", 0, false, false, false);
+      recordPtpEntity.selectedHaveSeenFIROption = kYes;
+      recordPtpEntity.selectedMedicalReportsImages = [
+        XFile("test/resources/test_image.png")
+      ];
+      recordPtpEntity.selectedVehicleImages = [
+        XFile("test/resources/test_image.png")
+      ];
+      when(() => mockNetworkConnectivityInfo.isConnected())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
+              requestValues: uploadRequest))
+          .thenAnswer((_) => Future.value(HttpResponse(
+              responseModel, Response(requestOptions: RequestOptions()))));
+      // act
+      var result =
+          await cloudUploadRepositoryImpl.uploadMediaToS3(recordPtpEntity);
+      //Assert
+      expect(result.status, Status.Success);
+    });
+
+    test("Upload Images to S3 server => WillNotPayVisit With Customer In Jail",
+        () async {
+      RecordPtpEntity recordPtpEntity = RecordPtpEntity();
+      recordPtpEntity.selectModeOfContact = kVisit;
+      recordPtpEntity.selectDispositionEntity =
+          DispositionDataOfflineModelEntity(kWillNotPay, "", []);
+      recordPtpEntity.selectPersonContactedEntity =
+          ConfigurationsDataCommonEntity("");
+      recordPtpEntity.selectSubDispositionEntity =
+          SubDispositionDataOfflineModelEntity(
+              kCustomerInJail, "", "", 0, false, false, false);
+      recordPtpEntity.selectedHaveSeenFIROption = kYes;
+      recordPtpEntity.selectedFIRImages = [
+        XFile("test/resources/test_image.png")
+      ];
+      recordPtpEntity.selectedVehicleImages = [
+        XFile("test/resources/test_image.png")
+      ];
+      when(() => mockNetworkConnectivityInfo.isConnected())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
+              requestValues: uploadRequest))
+          .thenAnswer((_) => Future.value(HttpResponse(
+              responseModel, Response(requestOptions: RequestOptions()))));
+      // act
+      var result =
+          await cloudUploadRepositoryImpl.uploadMediaToS3(recordPtpEntity);
+      //Assert
+      expect(result.status, Status.Success);
+    });
+
+    test(
+        "Upload Images to S3 server => WillNotPayVisit With CustomerCriticalIll",
+        () async {
+      RecordPtpEntity recordPtpEntity = RecordPtpEntity();
+      recordPtpEntity.selectModeOfContact = kVisit;
+      recordPtpEntity.selectDispositionEntity =
+          DispositionDataOfflineModelEntity(kWillNotPay, "", []);
+      recordPtpEntity.selectPersonContactedEntity =
+          ConfigurationsDataCommonEntity("");
+      recordPtpEntity.selectSubDispositionEntity =
+          SubDispositionDataOfflineModelEntity(
+              kCustomerHasSubleasedTheVehicle, "", "", 0, false, false, false);
+      recordPtpEntity.selectedHaveSeenFIROption = kYes;
+      recordPtpEntity.selectedNotaryAgreementImages = [
+        XFile("test/resources/test_image.png")
+      ];
+      recordPtpEntity.selectedVehicleImages = [
+        XFile("test/resources/test_image.png")
+      ];
+      when(() => mockNetworkConnectivityInfo.isConnected())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
+              requestValues: uploadRequest))
+          .thenAnswer((_) => Future.value(HttpResponse(
+              responseModel, Response(requestOptions: RequestOptions()))));
+      // act
+      var result =
+          await cloudUploadRepositoryImpl.uploadMediaToS3(recordPtpEntity);
+      //Assert
+      expect(result.status, Status.Success);
+    });
+
+    test(
+        "Upload Images to S3 server => WillNotPayVisit With VehicleSeizedByGovt",
+        () async {
+      RecordPtpEntity recordPtpEntity = RecordPtpEntity();
+      recordPtpEntity.selectModeOfContact = kVisit;
+      recordPtpEntity.selectDispositionEntity =
+          DispositionDataOfflineModelEntity(kWillNotPay, "", []);
+      recordPtpEntity.selectPersonContactedEntity =
+          ConfigurationsDataCommonEntity("");
+      recordPtpEntity.selectSubDispositionEntity =
+          SubDispositionDataOfflineModelEntity(
+              kVehicleSeizedByGovt, "", "", 0, false, false, false);
+      recordPtpEntity.selectedHaveSeenFIROption = kYes;
+      recordPtpEntity.selectedGovtLetterImages = [
+        XFile("test/resources/test_image.png")
+      ];
+      recordPtpEntity.selectedVehicleImages = [
+        XFile("test/resources/test_image.png")
+      ];
+      when(() => mockNetworkConnectivityInfo.isConnected())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
+              requestValues: uploadRequest))
+          .thenAnswer((_) => Future.value(HttpResponse(
+              responseModel, Response(requestOptions: RequestOptions()))));
+      // act
+      var result =
+          await cloudUploadRepositoryImpl.uploadMediaToS3(recordPtpEntity);
+      //Assert
+      expect(result.status, Status.Success);
+    });
+
+    test(
+        "Upload Images to S3 server => CanNotPayVisit With CustomerCriticalIll",
+        () async {
+      RecordPtpEntity recordPtpEntity = RecordPtpEntity();
+      recordPtpEntity.selectModeOfContact = kVisit;
+      recordPtpEntity.selectDispositionEntity =
+          DispositionDataOfflineModelEntity(kCanNotPay, "", []);
+      recordPtpEntity.selectPersonContactedEntity =
+          ConfigurationsDataCommonEntity("");
+      recordPtpEntity.selectSubDispositionEntity =
+          SubDispositionDataOfflineModelEntity(
+              kCustomerCriticallyIll, "", "", 0, false, false, false);
+      recordPtpEntity.selectedHaveSeenFIROption = kYes;
+      recordPtpEntity.selectedMedicalReportsImages = [
+        XFile("test/resources/test_image.png")
+      ];
+      recordPtpEntity.selectedVehicleImages = [
+        XFile("test/resources/test_image.png")
+      ];
+      when(() => mockNetworkConnectivityInfo.isConnected())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
+              requestValues: uploadRequest))
+          .thenAnswer((_) => Future.value(HttpResponse(
+              responseModel, Response(requestOptions: RequestOptions()))));
+      // act
+      var result =
+          await cloudUploadRepositoryImpl.uploadMediaToS3(recordPtpEntity);
+      //Assert
+      expect(result.status, Status.Success);
+    });
+
+    test("Upload Images to S3 server => CanNotPayVisit With Customer In Jail",
+        () async {
+      RecordPtpEntity recordPtpEntity = RecordPtpEntity();
+      recordPtpEntity.selectModeOfContact = kVisit;
+      recordPtpEntity.selectDispositionEntity =
+          DispositionDataOfflineModelEntity(kCanNotPay, "", []);
+      recordPtpEntity.selectPersonContactedEntity =
+          ConfigurationsDataCommonEntity("");
+      recordPtpEntity.selectSubDispositionEntity =
+          SubDispositionDataOfflineModelEntity(
+              kCustomerInJail, "", "", 0, false, false, false);
+      recordPtpEntity.selectedHaveSeenFIROption = kYes;
+      recordPtpEntity.selectedFIRImages = [
+        XFile("test/resources/test_image.png")
+      ];
+      recordPtpEntity.selectedVehicleImages = [
+        XFile("test/resources/test_image.png")
+      ];
+      when(() => mockNetworkConnectivityInfo.isConnected())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
+              requestValues: uploadRequest))
+          .thenAnswer((_) => Future.value(HttpResponse(
+              responseModel, Response(requestOptions: RequestOptions()))));
+      // act
+      var result =
+          await cloudUploadRepositoryImpl.uploadMediaToS3(recordPtpEntity);
+      //Assert
+      expect(result.status, Status.Success);
+    });
+
+    test(
+        "Upload Images to S3 server => CanNotPayVisit With CustomerCriticalIll",
+        () async {
+      RecordPtpEntity recordPtpEntity = RecordPtpEntity();
+      recordPtpEntity.selectModeOfContact = kVisit;
+      recordPtpEntity.selectDispositionEntity =
+          DispositionDataOfflineModelEntity(kCanNotPay, "", []);
+      recordPtpEntity.selectPersonContactedEntity =
+          ConfigurationsDataCommonEntity("");
+      recordPtpEntity.selectSubDispositionEntity =
+          SubDispositionDataOfflineModelEntity(
+              kCustomerHasSubleasedTheVehicle, "", "", 0, false, false, false);
+      recordPtpEntity.selectedHaveSeenFIROption = kYes;
+      recordPtpEntity.selectedNotaryAgreementImages = [
+        XFile("test/resources/test_image.png")
+      ];
+      recordPtpEntity.selectedVehicleImages = [
+        XFile("test/resources/test_image.png")
+      ];
+      when(() => mockNetworkConnectivityInfo.isConnected())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
+              requestValues: uploadRequest))
+          .thenAnswer((_) => Future.value(HttpResponse(
+              responseModel, Response(requestOptions: RequestOptions()))));
+      // act
+      var result =
+          await cloudUploadRepositoryImpl.uploadMediaToS3(recordPtpEntity);
+      //Assert
+      expect(result.status, Status.Success);
+    });
+
+    test(
+        "Upload Images to S3 server => CanNotPayVisit With VehicleSeizedByGovt",
+        () async {
+      RecordPtpEntity recordPtpEntity = RecordPtpEntity();
+      recordPtpEntity.selectModeOfContact = kVisit;
+      recordPtpEntity.selectDispositionEntity =
+          DispositionDataOfflineModelEntity(kCanNotPay, "", []);
+      recordPtpEntity.selectPersonContactedEntity =
+          ConfigurationsDataCommonEntity("");
+      recordPtpEntity.selectSubDispositionEntity =
+          SubDispositionDataOfflineModelEntity(
+              kVehicleSeizedByGovt, "", "", 0, false, false, false);
+      recordPtpEntity.selectedHaveSeenFIROption = kYes;
+      recordPtpEntity.selectedGovtLetterImages = [
+        XFile("test/resources/test_image.png")
+      ];
+      recordPtpEntity.selectedVehicleImages = [
+        XFile("test/resources/test_image.png")
+      ];
+      when(() => mockNetworkConnectivityInfo.isConnected())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
+              requestValues: uploadRequest))
+          .thenAnswer((_) => Future.value(HttpResponse(
+              responseModel, Response(requestOptions: RequestOptions()))));
+      // act
+      var result =
+          await cloudUploadRepositoryImpl.uploadMediaToS3(recordPtpEntity);
+      //Assert
+      expect(result.status, Status.Success);
+    });
+
+    test("Upload Images to S3 server => CanNotPayCall With CustomerExpired",
+        () async {
+      RecordPtpEntity recordPtpEntity = RecordPtpEntity();
+      recordPtpEntity.selectModeOfContact = kCall;
+      recordPtpEntity.selectDispositionEntity =
+          DispositionDataOfflineModelEntity(kCanNotPay, "", []);
+      recordPtpEntity.selectPersonContactedEntity =
+          ConfigurationsDataCommonEntity("");
+      recordPtpEntity.selectSubDispositionEntity =
+          SubDispositionDataOfflineModelEntity(
+              kCustomerExpired, "", "", 0, false, false, false);
+      recordPtpEntity.selectedHaveSeenFIROption = kYes;
+      recordPtpEntity.selectedMedicalReportsImages = [
+        XFile("test/resources/test_image.png")
+      ];
+      recordPtpEntity.selectedVehicleImages = [
+        XFile("test/resources/test_image.png")
+      ];
+      when(() => mockNetworkConnectivityInfo.isConnected())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
+              requestValues: uploadRequest))
+          .thenAnswer((_) => Future.value(HttpResponse(
+              responseModel, Response(requestOptions: RequestOptions()))));
+      // act
+      var result =
+          await cloudUploadRepositoryImpl.uploadMediaToS3(recordPtpEntity);
+      //Assert
+      expect(result.status, Status.Success);
+    });
+
     test("Upload Images to S3 server => WillNotPayVisit With CustomerExpired",
         () async {
       RecordPtpEntity recordPtpEntity = RecordPtpEntity();
@@ -298,6 +582,54 @@ void main() {
               kCustomerExpired, "", "", 0, false, false, false);
       recordPtpEntity.selectedVehicleSeenOption = kYes;
       recordPtpEntity.selectedDeathCertificateImages = [
+        XFile("test/resources/test_image.png")
+      ];
+      when(() => mockNetworkConnectivityInfo.isConnected())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
+              requestValues: uploadRequest))
+          .thenAnswer((_) => Future.value(HttpResponse(
+              responseModel, Response(requestOptions: RequestOptions()))));
+      // act
+      var result =
+          await cloudUploadRepositoryImpl.uploadMediaToS3(recordPtpEntity);
+      //Assert
+      expect(result.status, Status.Success);
+    });
+
+    test("Upload Images to S3 server => CustomerReadySettle call", () async {
+      RecordPtpEntity recordPtpEntity = RecordPtpEntity();
+      recordPtpEntity.selectModeOfContact = kCall;
+      recordPtpEntity.selectDispositionEntity =
+          DispositionDataOfflineModelEntity(kCustomerReadyToSettle, "", []);
+      recordPtpEntity.selectedConsentLetterImages = [
+        XFile("test/resources/test_image.png")
+      ];
+      when(() => mockNetworkConnectivityInfo.isConnected())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
+              requestValues: uploadRequest))
+          .thenAnswer((_) => Future.value(HttpResponse(
+              responseModel, Response(requestOptions: RequestOptions()))));
+      // act
+      var result =
+          await cloudUploadRepositoryImpl.uploadMediaToS3(recordPtpEntity);
+      //Assert
+      expect(result.status, Status.Success);
+    });
+
+    test("Upload Images to S3 server => CustomerReadySettle Visit", () async {
+      RecordPtpEntity recordPtpEntity = RecordPtpEntity();
+      recordPtpEntity.selectModeOfContact = kVisit;
+      recordPtpEntity.selectDispositionEntity =
+          DispositionDataOfflineModelEntity(kCustomerReadyToSettle, "", []);
+      recordPtpEntity.selectPersonContactedEntity =
+          ConfigurationsDataCommonEntity("");
+      recordPtpEntity.selectedVehicleSeenOption = kYes;
+      recordPtpEntity.selectedConsentLetterImages = [
+        XFile("test/resources/test_image.png")
+      ];
+      recordPtpEntity.selectedVehicleImages = [
         XFile("test/resources/test_image.png")
       ];
       when(() => mockNetworkConnectivityInfo.isConnected())

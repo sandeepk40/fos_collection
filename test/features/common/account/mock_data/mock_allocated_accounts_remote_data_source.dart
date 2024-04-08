@@ -138,6 +138,7 @@ class MockAllocatedAccountSuccessApiWithSingleContact extends Mock
     String? actions,
     String? frequencyOfPayments,
     String? riskRating,
+    String? filterByFE,
     String? sortBy,
     String? sortOrder,
     String? searchText,
@@ -149,6 +150,7 @@ class MockAllocatedAccountSuccessApiWithSingleContact extends Mock
     bool? isAgeing412FF,
     bool? isLastCurrentMonthUnpaid,
     String? repoStock,
+    String? supervisorReferred,
     String? userDateId,
     bool? is3BrokenPTP,
   }) async {
@@ -168,6 +170,7 @@ class MockAllocatedAccountSuccessApiWithMultipleContacts extends Mock
     int? pageSize,
     String? collectionStatus,
     String? ageing,
+    String? filterByFE,
     String? rollRate,
     String? actions,
     String? frequencyOfPayments,
@@ -184,6 +187,7 @@ class MockAllocatedAccountSuccessApiWithMultipleContacts extends Mock
     bool? is3BrokenPTP,
     bool? isLastCurrentMonthUnpaid,
     String? repoStock,
+    String? supervisorReferred,
     String? userDateId,
   }) async {
     final value = AllocatedAccountRespModel.fromJson(
@@ -203,6 +207,7 @@ class MockAllocatedAccountSuccessApi extends Mock
     String? collectionStatus,
     String? ageing,
     String? rollRate,
+    String? filterByFE,
     String? actions,
     String? frequencyOfPayments,
     String? riskRating,
@@ -218,6 +223,7 @@ class MockAllocatedAccountSuccessApi extends Mock
     bool? is3BrokenPTP,
     bool? isLastCurrentMonthUnpaid,
     String? repoStock,
+    String? supervisorReferred,
     String? userDateId,
   }) async {
     final value = AllocatedAccountRespModel.fromJson(allocatedAccountsResponse);
@@ -236,6 +242,7 @@ class MockAllocatedAccountNoSearchResponseApi extends Mock
     String? collectionStatus,
     String? ageing,
     String? rollRate,
+    String? filterByFE,
     String? actions,
     String? frequencyOfPayments,
     String? riskRating,
@@ -251,6 +258,7 @@ class MockAllocatedAccountNoSearchResponseApi extends Mock
     bool? is3BrokenPTP,
     bool? isLastCurrentMonthUnpaid,
     String? repoStock,
+    String? supervisorReferred,
     String? userDateId,
   }) async {
     final value = AllocatedAccountRespModel.fromJson(
@@ -270,6 +278,7 @@ class MockAllocatedAccountSearchResponseApi extends Mock
     String? collectionStatus,
     String? ageing,
     String? rollRate,
+    String? filterByFE,
     String? actions,
     String? frequencyOfPayments,
     String? riskRating,
@@ -285,6 +294,7 @@ class MockAllocatedAccountSearchResponseApi extends Mock
     bool? is3BrokenPTP,
     bool? isLastCurrentMonthUnpaid,
     String? repoStock,
+    String? supervisorReferred,
     String? userDateId,
   }) async {
     final value =
@@ -447,6 +457,7 @@ class MockAllocatedAccountNoResponseApi extends Mock
     String? collectionStatus,
     String? ageing,
     String? rollRate,
+    String? filterByFE,
     String? actions,
     String? frequencyOfPayments,
     String? riskRating,
@@ -462,6 +473,7 @@ class MockAllocatedAccountNoResponseApi extends Mock
     bool? is3BrokenPTP,
     bool? isLastCurrentMonthUnpaid,
     String? repoStock,
+    String? supervisorReferred,
     String? userDateId,
   }) async {
     final value =

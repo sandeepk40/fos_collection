@@ -79,6 +79,7 @@ AccountDetailsData _$AccountDetailsDataFromJson(Map<String, dynamic> json) =>
           ? null
           : VehicleDetails.fromJson(
               json['vehicleDetails'] as Map<String, dynamic>),
+      allocatedToCurrentUser: json['allocatedToCurrentUser'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$AccountDetailsDataToJson(AccountDetailsData instance) =>
@@ -95,6 +96,7 @@ Map<String, dynamic> _$AccountDetailsDataToJson(AccountDetailsData instance) =>
       'locationHistory': instance.locationHistory,
       'branchCode': instance.loanAccountBranchCode,
       'allocatedUser': instance.allocatedUser,
+      'allocatedToCurrentUser': instance.allocatedToCurrentUser,
     };
 
 PrimaryBorrower _$PrimaryBorrowerFromJson(Map<String, dynamic> json) =>
@@ -255,6 +257,9 @@ LoanDetails _$LoanDetailsFromJson(Map<String, dynamic> json) => LoanDetails(
       vehicleReleaseCharges:
           (json['vehicleReleaseCharges'] as num?)?.toDouble() ?? 0.0,
       repoStatus: json['repoStatus'] as String? ?? '',
+      isPresettlementApproved:
+          json['isPresettlementApproved'] as bool? ?? false,
+      isSettlementApproved: json['isSettlementApproved'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$LoanDetailsToJson(LoanDetails instance) =>
@@ -296,6 +301,8 @@ Map<String, dynamic> _$LoanDetailsToJson(LoanDetails instance) =>
       'loanTenure': instance.loanTenure,
       'loanRate': instance.loanRate,
       'repoStatus': instance.repoStatus,
+      'isPresettlementApproved': instance.isPresettlementApproved,
+      'isSettlementApproved': instance.isSettlementApproved,
       'repaymentSchedule': instance.repaymentSchedule,
     };
 

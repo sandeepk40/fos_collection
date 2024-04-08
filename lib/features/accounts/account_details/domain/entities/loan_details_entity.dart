@@ -46,6 +46,8 @@ class LoanDetailsEntity {
   double? rate;
   List<RepaymentScheduleEntity>? repaymentScheduleEntity;
   String? repoStatus;
+  bool? preApprovedSettlementOffer;
+  bool? approvedSettlement;
 
   LoanDetailsEntity(
       {this.hpa,
@@ -85,7 +87,9 @@ class LoanDetailsEntity {
       this.installmentAmount,
       this.rate,
       this.tenure,
-      this.repoStatus});
+      this.repoStatus,
+      this.approvedSettlement,
+      this.preApprovedSettlementOffer});
 
   LinkedHashMap<String, List<TableCell>> loanDetails() {
     LinkedHashMap<String, List<TableCell>> data = LinkedHashMap();
@@ -136,7 +140,7 @@ class LoanDetailsEntity {
     data[kTotalOverdue] = [
       TableCell(
           cellText:
-              "${CommonUtils.formatAmountWithCommas( CommonUtils.computeTotalOverDueAmountInLoan(this))}")
+              "${CommonUtils.formatAmountWithCommas(CommonUtils.computeTotalOverDueAmountInLoan(this))}")
     ];
     data[kChequeReturnCharges] = [
       TableCell(

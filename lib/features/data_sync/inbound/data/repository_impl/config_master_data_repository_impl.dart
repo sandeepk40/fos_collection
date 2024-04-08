@@ -458,7 +458,7 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
               userMode: UserAccessType.abmOrACM,
               item: DashboardItem.myTask,
-              usertype: UserType.bso,
+              usertype: UserType.chb,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
         case "MyTasks-field-BRE":

@@ -57,6 +57,7 @@ class RecordPtpRequestMapper {
   static const String transactionDetails =
       "transactionDetails"; // List<Map<String, dynamic>>
   static const String dispositionSubmitDate = "dispositionSubmitDate";
+  static const String consentLetterImageData = "consentLetterImageData";
   static const String medicalReportImageData = "medicalReportImageData";
   static const String notaryAgreementImageData = "notaryAgreementImageData";
   static const String vehicleSeizeImageData = "vehicleSeizeImageData";
@@ -168,6 +169,10 @@ class RecordPtpRequestMapper {
         _createUploadFileRecords(fileRecords: dbModel.vehicleInsuranceImages);
     data[vehicleInsuranceImageData] = vehicleInsuranceImageList;
 
+    var consentLetterImageList =
+        _createUploadFileRecords(fileRecords: dbModel.consentLetterImages);
+    data[consentLetterImageData] = consentLetterImageList;
+
     var medicalReportImageList =
         _createUploadFileRecords(fileRecords: dbModel.medicalReportImages);
     data[medicalReportImageData] = medicalReportImageList;
@@ -253,6 +258,13 @@ class RecordPtpRequestMapper {
           fileHandler: fileHandler);
     }
 
+    List<RecordPtpFileDB> consentLetterImageList = [];
+    if ((json[consentLetterImageData] as List<dynamic>?) != null) {
+      imageProofList = await _createFiles(
+          files: recordPtpEntity.selectedConsentLetterImages,
+          fileHandler: fileHandler);
+    }
+
     List<RecordPtpFileDB> medicalReportImageList = [];
     if ((json[medicalReportImageData] as List<dynamic>?) != null) {
       medicalReportImageList = await _createFiles(
@@ -311,6 +323,7 @@ class RecordPtpRequestMapper {
       enableSRVisit: json[enableSRVisit] as bool?,
       transactionDetails: transactionDetailList,
       vehicleInsuranceImages: vehicleInsuranceImageList,
+      consentLetterImages: consentLetterImageList,
       medicalReportImages: medicalReportImageList,
       notaryAgreementImages: notaryAgreementImageList,
       vehicleSeizeImages: vehicleSeizeImageList,

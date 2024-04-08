@@ -52,9 +52,9 @@ class HomeCollectionActivityDetailsWidget extends StatelessWidget {
   String mapToSubTitle(
       BuildContext context, CollectionSummaryActivityType type) {
     switch (type) {
-      case CollectionSummaryActivityType.customersContacted:
+      case CollectionSummaryActivityType.customerContacted:
         return context.collectionCommonLocalization.noOfCustomersContacted;
-      case CollectionSummaryActivityType.customersVisited:
+      case CollectionSummaryActivityType.customerVisited:
         return context.collectionCommonLocalization.noOfVisits;
       case CollectionSummaryActivityType.receiptsIssued:
         return context.collectionCommonLocalization.noOfReceiptsIssued;
@@ -67,6 +67,10 @@ class HomeCollectionActivityDetailsWidget extends StatelessWidget {
       case CollectionSummaryActivityType.employeesLoggedIn:
         return context.collectionCommonLocalization.employeesLoggedIn;
       case CollectionSummaryActivityType.undefined:
+      case CollectionSummaryActivityType.customersCannotPay:
+      case CollectionSummaryActivityType.customersWillNotPay:
+      case CollectionSummaryActivityType.customersNonContactable:
+      case CollectionSummaryActivityType.distance:
         return context.collectionCommonLocalization.undefined;
     }
   }

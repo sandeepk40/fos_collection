@@ -6,6 +6,8 @@ import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/components/contact_list_bottom_sheet.dart";
 import "package:fos_collection/core/components/custom_button.dart";
 import "package:fos_collection/core/components/custom_radio_button.dart";
+import "package:fos_collection/core/components/filter/domain/filter_category_entity.dart";
+import "package:fos_collection/core/components/filter/domain/search_filter_entity.dart";
 import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/features/accounts/account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
@@ -19,17 +21,15 @@ import "package:fos_collection/features/accounts/allocated_accounts/presentation
 import "package:fos_collection/features/common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
-import "package:fos_collection/features/common/account/domain/entities/filter_category_entity.dart";
-import "package:fos_collection/features/common/account/domain/entities/search_filter_entity.dart";
 import "package:fos_collection/features/common/account_search/bloc/accounts_search_bloc.dart";
 import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "package:fos_collection/features/common/cloud_telephony/widget/call_widget.dart";
 import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:mocktail/mocktail.dart";
-import '../../../../common/account/data/datasource/local/allocated_accounts_db_datasource_test.dart';
+import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource_test.dart";
 import "../../../../common/testable_widget_wrapper.dart";
-import '../../../../common/account/mock_data/mock_allocated_accounts_remote_data_source.dart';
+import "../../../../common/account/mock_data/mock_allocated_accounts_remote_data_source.dart";
 
 class MockNavigatorObserver extends Mock implements NavigatorObserver {}
 

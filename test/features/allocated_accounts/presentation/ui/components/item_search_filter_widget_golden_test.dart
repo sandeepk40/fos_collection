@@ -1,8 +1,8 @@
 import "package:dls/theme/app_theme.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/accounts/allocated_accounts/presentation/ui/components/item_search_filter_widget.dart";
-import "package:fos_collection/features/common/account/domain/entities/filter_category_entity.dart";
+import 'package:fos_collection/core/components/filter_chip/item_search_filter_widget.dart';
+import "package:fos_collection/core/components/filter/domain/filter_category_entity.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {
@@ -14,10 +14,7 @@ void main() {
 
   Widget buildFilterWidget() {
     FilterCategoryEntity filterCategoryEntity = FilterCategoryEntity(
-        categoryName: "Filter",
-        isSelected: true,
-        count: 2,
-        filterCategoryType: FilterCategoryType.filter);
+        categoryName: "Filter", filterCategoryType: FilterCategoryType.filter);
     return SizedBox(
       width: 100.0,
       height: 40.0,
@@ -35,10 +32,9 @@ void main() {
     );
   }
 
-  Widget buildFilterCategoryWidget(
-      {bool isSelected = false, int selectedFilterCount = 0}) {
-    FilterCategoryEntity filterCategoryEntity = FilterCategoryEntity(
-        isSelected: isSelected, categoryName: "New Allocation");
+  Widget buildFilterCategoryWidget({int selectedFilterCount = 0}) {
+    FilterCategoryEntity filterCategoryEntity =
+        FilterCategoryEntity(categoryName: "New Allocation");
     return SizedBox(
       width: 150.0,
       height: 40.0,
@@ -63,7 +59,7 @@ void main() {
 
   Widget buildFilterCategoryWidgetWithCount() {
     FilterCategoryEntity filterCategoryEntity =
-        FilterCategoryEntity(categoryName: "New Allocation", count: 10);
+        FilterCategoryEntity(categoryName: "New Allocation");
     return SizedBox(
       width: 150.0,
       height: 40.0,
@@ -103,7 +99,7 @@ void main() {
         )
         ..addScenario(
           "Filter Selected Category Widget",
-          buildFilterCategoryWidget(isSelected: true, selectedFilterCount: 2),
+          buildFilterCategoryWidget(selectedFilterCount: 2),
         )
         ..addScenario(
           "Filter Selected Category Widget With Type",

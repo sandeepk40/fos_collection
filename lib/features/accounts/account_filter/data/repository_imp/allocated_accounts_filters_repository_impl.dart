@@ -1,4 +1,4 @@
-import "../../domain/entities/category_entity.dart";
+import '../../../../../core/components/filter/domain/category_entity.dart';
 import "../../domain/repositories/allocated_accounts_filters_repository.dart";
 import "package:database/collection/data_sync/allocated_accounts_filters_db_datasource.dart";
 import "../datasource/remote/allocated_accounts_filters_remote_datasource.dart";

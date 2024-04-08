@@ -9,11 +9,17 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:retrofit/http.dart";
 
+import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../../core/components/custom_loading_indicator.dart";
+import "../../../../../core/components/filter_chip/filter_chip_widget.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
+import "../../../../../core/utils/common_utils.dart";
+import '../../../../../core/components/filter/domain/category_entity.dart';
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../../allocated_accounts/presentation/ui/components/chip_filter_widget.dart";
 import "components/linked_loan_card_widget.dart";
+import "../bloc/linked_loan_bloc.dart";
 import "components/linked_loan_header_widget.dart";
 
 class LinkedLoanScreen extends StatelessWidget {
@@ -22,7 +28,7 @@ class LinkedLoanScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (context) => CloudTelephonyBloc()),
+        BlocProvider(create: (context) => LinkedLoanBloc()..add(LinkedLoanInitialEvent())),
       ],
       child: LinkedLoanView(),
     );
@@ -45,87 +51,120 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: context.getColor(AppColor.primary_background_white),
-      appBar: AppBarFullScreenWidget(
-        titleWidget: Text(
-          context.allocatedAccountLocalization.linkedLoanDetailsLabelText,
-          style: AppFonts.georamaMedium16,
-        ),
-        centerTitle: false,
-        automaticallyImplyLeading: false,
-        trailingIcons: <Widget>[
-          IconButton(
+    return BlocConsumer<LinkedLoanBloc, LinkedLoanState>(
+        listener: (context, state) {
+      switch (state.status) {
+        case LinkedLoanStatus.failure:
+          CommonUtils.showSnackBar(state.errorMessage, context);
+          break;
+        default:
+          break;
+      }
+    }, builder: (context, state) {
+      return Scaffold(
+        backgroundColor: context.getColor(AppColor.primary_background_white),
+        appBar: AppBarFullScreenWidget(
+          titleWidget: Text(
+            context.allocatedAccountLocalization.linkedLoanDetailsLabelText,
+            style: AppFonts.georamaMedium16,
+          ),
+          centerTitle: false,
+          automaticallyImplyLeading: false,
+          trailingIcons: <Widget>[
+            IconButton(
+              icon: Icon(
+                FOSIcons.search_icon,
+                size: Constants.kSize16,
+                color: context.getColor(AppColor.primary_dark_grey),
+                semanticLabel: AllocatedAccountsConstants.kSearchIconLabel,
+              ),
+              onPressed: () {},
+            ),
+            kebabMenuButton(
+                key: GlobalKey(),
+                popList: [
+                  context.collectionCommonLocalization.raiseATicketText,
+                  context.allocatedAccountLocalization.addContactNumberText,
+                  context.allocatedAccountLocalization.addAddressText
+                ],
+                onItemSelected: (onItemSelected) {
+                  switch (onItemSelected) {
+                    case 0:
+                      break;
+                  }
+                }),
+          ],
+          leadingIcon: IconButton(
             icon: Icon(
-              FOSIcons.search_icon,
+              FOSIcons.back_icon,
               size: Constants.kSize16,
               color: context.getColor(AppColor.primary_dark_grey),
-              semanticLabel: AllocatedAccountsConstants.kSearchIconLabel,
+              semanticLabel: AllocatedAccountsConstants.kBackButtonLabel,
             ),
-            onPressed: () {},
+            onPressed: () {
+              Navigator.of(context).pop();
+            },
           ),
-          kebabMenuButton(
-              key: GlobalKey(),
-              popList: [
-                context.collectionCommonLocalization.raiseATicketText,
-                context.allocatedAccountLocalization.addContactNumberText,
-                context.allocatedAccountLocalization.addAddressText
-              ],
-              onItemSelected: (onItemSelected) {
-                switch (onItemSelected) {
-                  case 0:
-                    break;
-                }
-              }),
-        ],
-        leadingIcon: IconButton(
-          icon: Icon(
-            FOSIcons.back_icon,
-            size: Constants.kSize16,
-            color: context.getColor(AppColor.primary_dark_grey),
-            semanticLabel: AllocatedAccountsConstants.kBackButtonLabel,
-          ),
-          onPressed: () {
-            Navigator.pop(context);
-          },
         ),
-      ),
-      body: Column(
-        children: [
-          LinkedLoanHeaderWidget(
-            headerTitle: "Loream ipsum Dollar",
-            headerSubTitle: "Total # of Accounts: 15",
-            onCallClick: () {},
-            onLocationClick: () {},
-          ),
-          // Visibility(
-          //   visible: true,
-          //   child: Padding(
-          //     padding: EdgeInsets.only(
-          //         top: Constants.kPadding20,
-          //         left: Constants.kPadding10,
-          //         bottom: Constants.kPadding10),
-          //     child:
-          //     ChipFilterWidget([],
-          //       [],
-          //       4,
-          //       SearchFilterEntity(),
-          //       selectedFilterClosure,
-          //       applyFiltersClosure,
-          //       onCloseFilter,
-          // ),
-          // ),
-          // ),
-          Expanded(
-            child: ListView.builder(
-              itemCount: 1,
-              itemBuilder: (BuildContext context, int index) {
-                return LinkedLoanCardWidget();
-              },
-            ),
-          )
-        ],
-      ),
-    );
+        body: state.status == LinkedLoanStatus.loading
+            ? Center(child: CustomLoadingIndicator())
+            : Column(
+                children: [
+                  LinkedLoanHeaderWidget(
+                    headerTitle: "Loream ipsum Dollar",
+                    headerSubTitle: "Total # of Accounts: 15",
+                    onCallClick: () {},
+                    onLocationClick: () {},
+                  ),
+                  Visibility(
+                    visible: true,//TODO: Based Search Icon click handle this visibility
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                          top: Constants.kPadding20,
+                          left: Constants.kPadding10,
+                          bottom: Constants.kPadding10),
+                      child: FilterChipWidget(
+                          state.filterListWithSelectedItems,
+                          state.collectionStatusList,
+                          state.selectedFilterCount,
+                          state.searchFilterModel, (selectedFilterClosure) {
+                        getSelectedFilterClosure(
+                            context, selectedFilterClosure);
+                      }, (selectedFilterList) {
+                        applyFiltersClosure(context, selectedFilterList);
+                      }, () {
+                        onCloseFilter(context);
+                      }),
+                    ),
+                  ),
+                  Expanded(
+                    child: ListView.builder(
+                      itemCount: 1,
+                      itemBuilder: (BuildContext context, int index) {
+                        return LinkedLoanCardWidget();
+                      },
+                    ),
+                  )
+                ],
+              ),
+      );
+    });
+  }
+
+  void getSelectedFilterClosure(
+      BuildContext context, SubCategoryEntity selectedCategory) {
+    SubCategoryEntity selectedChip = selectedCategory;
+    context.read<LinkedLoanBloc>().add(UpdateSelectedChipEvent(selectedChip));
+  }
+
+  void applyFiltersClosure(
+      BuildContext context, List<CategoryEntity> selectedFilterList) {
+    context
+        .read<LinkedLoanBloc>()
+        .add(UpdateDataOnApplyFilterListEvent(selectedFilterList));
+  }
+
+  void onCloseFilter(BuildContext context) {
+    context.read<LinkedLoanBloc>().add(FilterRefreshEvent());
   }
 }

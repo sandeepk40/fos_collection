@@ -1,6 +1,7 @@
 import "package:dls/colors/app_color.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "consent_letter_image_widget.dart";
 import "fir_image_copy_widget.dart";
 import "govt_letter_image_widget.dart";
 import "medical_report_image_widget.dart";
@@ -220,6 +221,12 @@ class PTPWidgetList extends StatelessWidget {
           widgetList.add(VehicleInsuranceImageWidget(
             selectedVehicleInsuranceImages:
                 state.recordPtpEntity?.selectedVehicleInsuranceImages ?? [],
+          ));
+          break;
+        case PTPMoMFields.consentLetter:
+          widgetList.add(ConsentLetterImageWidget(
+            selectedConsentLetterImages:
+                state.recordPtpEntity?.selectedConsentLetterImages ?? [],
           ));
           break;
         case PTPMoMFields.medicalReport:

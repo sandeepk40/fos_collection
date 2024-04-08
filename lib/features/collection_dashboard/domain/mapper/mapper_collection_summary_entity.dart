@@ -30,12 +30,12 @@ class MapperCollectionSummaryEntity {
           ],
           activityDetails: [
             CollectionSummaryActivityEntity(
-                type: CollectionSummaryActivityType.customersContacted,
+                type: CollectionSummaryActivityType.customerContacted,
                 value: item.activityDetails?.customerContactedFtd
                         ?.toStringAsFixed(0) ??
                     ""),
             CollectionSummaryActivityEntity(
-                type: CollectionSummaryActivityType.customersVisited,
+                type: CollectionSummaryActivityType.customerVisited,
                 value: item.activityDetails?.customerVisitedFtd
                         ?.toStringAsFixed(0) ??
                     ""),
@@ -85,12 +85,12 @@ class MapperCollectionSummaryEntity {
           ],
           activityDetails: [
             CollectionSummaryActivityEntity(
-                type: CollectionSummaryActivityType.customersContacted,
+                type: CollectionSummaryActivityType.customerContacted,
                 value: item.activityDetails?.customerContactedMtd
                         ?.toStringAsFixed(0) ??
                     ""),
             CollectionSummaryActivityEntity(
-                type: CollectionSummaryActivityType.customersVisited,
+                type: CollectionSummaryActivityType.customerVisited,
                 value: item.activityDetails?.customerVisitedMtd
                         ?.toStringAsFixed(0) ??
                     ""),

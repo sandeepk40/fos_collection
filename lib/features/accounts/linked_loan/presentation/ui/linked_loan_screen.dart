@@ -7,17 +7,12 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:retrofit/http.dart";
-
-import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/filter_chip/filter_chip_widget.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
-import "../../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "../../../../../core/utils/common_utils.dart";
-import '../../../../../core/components/filter/domain/category_entity.dart';
+import "../../../../../core/components/filter/domain/category_entity.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
-import "../../../allocated_accounts/presentation/ui/components/chip_filter_widget.dart";
 import "components/linked_loan_card_widget.dart";
 import "../bloc/linked_loan_bloc.dart";
 import "components/linked_loan_header_widget.dart";

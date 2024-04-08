@@ -537,3 +537,5 @@ const String kSettlementRequestValue = "Settlement Request";
 const String kVisitRequestsValue = "Supervisor Visit Needed";
 const String kRepoSuggestedValue = "Repo Suggested";
 const String kLegalSuggestedValue = "Legal Suggested";
+const String kSelectAll = "Select All";
+const String kMyContracts = "My Contracts";

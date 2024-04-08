@@ -3,7 +3,8 @@ import "dart:async";
 import "package:bloc/bloc.dart";
 import "package:meta/meta.dart";
 
-import '../domain/category_entity.dart';
+import "../../../constants/app_strings.dart";
+import "../domain/category_entity.dart";
 import "../../../../features/accounts/allocated_accounts/allocated_accounts_constants.dart";
 
 part "filter_event.dart";
@@ -14,8 +15,7 @@ class FilterBloc extends Bloc<FilterEvent, FilterDataState> {
   int currentSelectedFilterIndex = 0;
   List<CategoryEntity>? selectedFilterCategories = [];
 
-  FilterBloc()
-      : super(FilterDataState(status: FilterDataStatus.initial)) {
+  FilterBloc() : super(FilterDataState(status: FilterDataStatus.initial)) {
     on<UpdateFilterDataEvent>(_onUpdateFilterDataEvent);
     on<UpdateSelectedCategoryEvent>(_onUpdateSelectedFilterCategoryDataEvent);
     on<UpdateSelectedSubCategoryEvent>(
@@ -70,21 +70,37 @@ class FilterBloc extends Bloc<FilterEvent, FilterDataState> {
         if (idx == currentSelectedFilterIndex) {
           //Sub cat
           CategoryEntity catFilter = filterDataList![idx];
-          for (var element in catFilter.subCategories!) {
-            if (element.name == selectedSubCategory?.name) {
-              element.isOptionSelected = !selectedSubCategory!.isOptionSelected;
-              element.isApplied = !selectedSubCategory.isApplied;
+          if (selectedSubCategory?.name == kSelectAll) {
+            selectedSubCategory?.isOptionSelected =
+                !selectedSubCategory.isOptionSelected;
+            selectedSubCategory?.isApplied = !selectedSubCategory.isApplied;
+            for (var element in catFilter.subCategories ?? []) {
+              element.isOptionSelected =
+                  selectedSubCategory?.isOptionSelected ?? false;
+              element.isApplied =
+                  selectedSubCategory?.isOptionSelected ?? false;
               selectedCount = element.isOptionSelected
                   ? selectedCount = selectedCount + 1
                   : selectedCount;
-            } else {
-              if (catFilter.viewType ==
-                  AllocatedAccountsConstants.kSortOptionViewTypeIndex) {
-                element.isOptionSelected = false;
-                element.isApplied = false;
+            }
+          } else {
+            for (var element in catFilter.subCategories ?? []) {
+              if (element.name == selectedSubCategory?.name) {
+                element.isOptionSelected =
+                    !selectedSubCategory!.isOptionSelected;
+                element.isApplied = !selectedSubCategory.isApplied;
+                selectedCount = element.isOptionSelected
+                    ? selectedCount = selectedCount + 1
+                    : selectedCount;
               } else {
-                if (element.isOptionSelected) {
-                  selectedCount = selectedCount + 1;
+                if (catFilter.viewType ==
+                    AllocatedAccountsConstants.kSortOptionViewTypeIndex) {
+                  element.isOptionSelected = false;
+                  element.isApplied = false;
+                } else {
+                  if (element.isOptionSelected) {
+                    selectedCount = selectedCount + 1;
+                  }
                 }
               }
             }

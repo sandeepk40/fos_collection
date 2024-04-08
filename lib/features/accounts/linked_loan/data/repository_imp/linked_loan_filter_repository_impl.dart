@@ -46,17 +46,12 @@ class LinkedLoanFilterRepositoryImpl extends LinkedLoanFilterRepository {
                   subCategories.add(SubCategoryEntity(name: filterOptions));
                 });
                 if (element.type?.isNotEmpty ?? true) {
-                  bool multiSelect = element.multiSelect ?? true;
-                  int viewType = 0;
-                  if (!multiSelect) {
-                    viewType = 2;
-                  }
                   mainFilterList.add(CategoryEntity(
                       name: element.typeDisplayName ?? "",
                       type: element.type ?? "",
                       subCategories: subCategories,
                       order: element.displayOrder ?? 0,
-                      viewType: viewType));
+                      viewType: 0));
                 }
               }
             });

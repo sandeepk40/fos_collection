@@ -7,6 +7,7 @@ import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/components/filter/domain/category_entity.dart";
 import "../../../../../core/components/filter/domain/filter_category_entity.dart";
 import "../../../../../core/components/filter/domain/search_filter_entity.dart";
+import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/utils/network_helper.dart";
 import "../../../../../network/network_service.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
@@ -192,9 +193,13 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
   }
 
   List<SubCategoryEntity> _getNewSubFilterCatData(
-      List<SubCategoryEntity> sourceSubList) {
+      List<SubCategoryEntity> sourceSubList, CategoryEntity categoryEntity) {
     List<SubCategoryEntity> subFilterList = [];
     if (sourceSubList.isNotEmpty) {
+      if (categoryEntity.type == LinkedLoanConstants.kExecutive) {
+        subFilterList.add(SubCategoryEntity(name: kSelectAll));
+        subFilterList.add(SubCategoryEntity(name: kMyContracts));
+      }
       for (var element in sourceSubList) {
         subFilterList.add(SubCategoryEntity(
             name: element.name,
@@ -211,7 +216,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
     if (sourceFilterList.isNotEmpty) {
       for (var filterCat in sourceFilterList) {
         List<SubCategoryEntity> newSubCatData =
-            _getNewSubFilterCatData(filterCat.subCategories!);
+            _getNewSubFilterCatData(filterCat.subCategories!, filterCat);
 
         CategoryEntity newCategoryData = CategoryEntity(
           name: filterCat.name,

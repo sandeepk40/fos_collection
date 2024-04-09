@@ -658,6 +658,84 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                     );
                                   }));
                                 },
+                                onAlertTap: (alertType){
+                                  switch(alertType){
+                                    case AlertType.linkedLoans:
+                                      collectionGlobalNavigatorKey.currentState
+                                          ?.push(MaterialPageRoute(builder: (context) {
+                                        //TODO: Replace with Linked Loan Detail Screen
+                                        return RaiseATicketScreen();
+                                      }));
+                                      break;
+
+                                    case  AlertType.nachStatus:
+                                      if (state.accountDetailsEntity?.isOffline ??
+                                          false) {
+                                        return;
+                                      }
+                                      int count = 0;
+                                      Map<String, String> borrowerCoBorrowersMap =
+                                      {};
+                                      bool isIndividual = state
+                                          .accountDetailsEntity
+                                          ?.borrowerDetailsEntity
+                                          ?.isIndividual ??
+                                          false;
+                                      if (isIndividual) {
+                                        borrowerCoBorrowersMap.putIfAbsent(
+                                            NACHConstants.kBorrower,
+                                                () =>
+                                            state.accountDetailsEntity
+                                                ?.borrowerDetailsEntity
+                                                ?.name() ??
+                                                "");
+                                      } else {
+                                        borrowerCoBorrowersMap.putIfAbsent(
+                                            NACHConstants.kBorrower,
+                                                () =>
+                                            state
+                                                .accountDetailsEntity
+                                                ?.borrowerDetailsEntity
+                                                ?.entityName ??
+                                                "");
+                                      }
+                                      state.accountDetailsEntity?.coBorrowerEntity
+                                          ?.forEach((element) {
+                                        count++;
+                                        borrowerCoBorrowersMap.putIfAbsent(
+                                            "${NACHConstants.kCoBorrower} $count",
+                                                () => element.name());
+                                      });
+                                      collectionGlobalNavigatorKey.currentState
+                                          ?.push(
+                                          MaterialPageRoute(builder: (context) {
+                                            return SelectBankAccountScreen(
+                                              installmentAmount: state
+                                                  .accountDetailsEntity
+                                                  ?.loanDetailsEntity
+                                                  ?.installmentAmount ??
+                                                  0.0,
+                                              listContactNumber:
+                                              widget.listContactNumber,
+                                              hpaNumber: state.accountDetailsEntity
+                                                  ?.hpaNumber ??
+                                                  "",
+                                              borrowerCoBorrowersMap:
+                                              borrowerCoBorrowersMap,
+                                              isIndividual: isIndividual,
+                                            );
+                                          }));
+                                      break;
+
+                                    case AlertType.settlement:
+                                    case AlertType.preApprovedSettlement:
+                                    case AlertType.info:
+                                      break;
+
+                                    case AlertType.none:
+                                      break;
+                                  }
+                                },
                               ),
                               const SizedBox(
                                 height: Constants.kPadding24,

@@ -79,6 +79,7 @@ class AccountDetailsDataState extends Equatable {
     this.docType,
     this.fileName,
     this.statCardData,
+    this.alerts
   });
 
   final String? callerId;
@@ -109,6 +110,7 @@ class AccountDetailsDataState extends Equatable {
   final FileType? docType;
   final String? statCardData;
   final String? fileName;
+  final List<AlertEntity>? alerts;
 
   AccountDetailsDataState copyWith({
     String? callerId,
@@ -135,6 +137,7 @@ class AccountDetailsDataState extends Equatable {
     FileType? docType,
     String? statCardData,
     String? fileName,
+    List<AlertEntity>? alerts
   }) {
     return AccountDetailsDataState(
       callerId: callerId ?? this.callerId,
@@ -162,6 +165,7 @@ class AccountDetailsDataState extends Equatable {
       docType: docType ?? this.docType,
       statCardData: statCardData ?? this.statCardData,
       fileName: fileName ?? this.fileName,
+      alerts: alerts ?? this.alerts
     );
   }
 
@@ -185,6 +189,7 @@ class AccountDetailsDataState extends Equatable {
         isPrinterConnected,
         legalHistoryDocs,
         legalHistoryPDFDocs,
-        docSubType
+        docSubType,
+        alerts
       ];
 }

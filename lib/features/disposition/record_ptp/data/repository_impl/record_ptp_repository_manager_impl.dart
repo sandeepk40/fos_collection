@@ -10,6 +10,7 @@ import "../../../../common/master_config.dart";
 import "../../../../data_sync/outbound/data/models/record_ptp_request_mapper.dart";
 import "../../../../data_sync/outbound/domain/repository/isolate_outbound_sync_manager.dart";
 import "../../domain/entities/consumed_limit_entity.dart";
+import "../../domain/entities/consumed_limit_entity.dart";
 import "../../domain/entities/customer_traceable_entity.dart";
 import "../../domain/entities/record_ptp_entity.dart";
 import "package:network/endpoints/common/error_response.dart";

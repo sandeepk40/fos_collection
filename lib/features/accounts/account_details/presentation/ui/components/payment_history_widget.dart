@@ -129,11 +129,11 @@ class PaymentHistoryWidget extends StatelessWidget {
     });
 
     switch (paymentHistoryEntity?.nachCurrentStatusTypes) {
-      case NachCurrentStatusTypes.active:
+      case NachStatus.active:
         break;
-      case NachCurrentStatusTypes.inActive:
+      case NachStatus.inActive:
         break;
-      case NachCurrentStatusTypes.pending:
+      case NachStatus.pending:
         _showSuccessPopUp(
             buildContext: context,
             borrowerCoBorrowersMap: borrowerCoBorrowersMap,
@@ -143,7 +143,7 @@ class PaymentHistoryWidget extends StatelessWidget {
             accountNumber: "",
             image: AppAsset.document_warning);
         break;
-      case NachCurrentStatusTypes.declined:
+      case NachStatus.declined:
         _showSuccessPopUp(
             buildContext: context,
             borrowerCoBorrowersMap: borrowerCoBorrowersMap,
@@ -153,7 +153,7 @@ class PaymentHistoryWidget extends StatelessWidget {
             accountNumber: "",
             image: AppAsset.document_failed);
         break;
-      case NachCurrentStatusTypes.rejected:
+      case NachStatus.rejected:
         collectionGlobalNavigatorKey.currentState
             ?.push(MaterialPageRoute(builder: (context) {
           return MandateRectificationScreen(

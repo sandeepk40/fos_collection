@@ -1,3 +1,5 @@
+import "collection_enums.dart";
+
 enum CaseType { pd, sbc, hbc, npc, bd, dl }
 
 enum RiskType { veryLowRisk, lowRisk, mediumRisk, highRisk, veryHighRisk, none }
@@ -139,16 +141,24 @@ enum DocSubTypes {
 enum AlertType{
   preApprovedSettlement,
   settlement,
-  nachInActive,
+  nachStatus,
+  linkedLoans,
   info,
   none,
 }
 
-enum NachCurrentStatusTypes {
+enum NachStatus {
   active,
   inActive,
   pending,
   declined,
   rejected,
+  initiated,
   none;
+}
+
+extension NachCurrentStatus on NachStatus {
+  String get stringValue {
+    return toString();
+  }
 }

@@ -50,6 +50,7 @@ import "../../data/repository_imp/legal_history_repository_impl.dart";
 import "../../data/repository_imp/payment_history_repository_impl.dart";
 import "../../data/repository_imp/record_payment_print_repository_impl.dart";
 import "../../data/repository_imp/resend_receipt_repository_impl.dart";
+import "../../domain/entities/AlertEntity.dart";
 import "../../domain/entities/accordion_entity.dart";
 import "../../domain/entities/account_details_entity.dart";
 import "../../domain/entities/customer_details_entity.dart";

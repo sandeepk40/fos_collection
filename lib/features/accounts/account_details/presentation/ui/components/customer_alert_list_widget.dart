@@ -63,7 +63,6 @@ class CustomerAlertListWidget extends StatelessWidget {
                               title: e.alertTitle ?? "",
                               prefixIcon: e.prefixIcon,
                               suffixIcon: e.suffixIcon,
-                              alertType: AlertType.nachInActive,
                               width: MediaQuery.of(context).size.width
                             ),
                         ).toList() ??[],

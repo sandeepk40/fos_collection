@@ -341,6 +341,24 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     }
   }
 
+  /*Future<void> _getConsumedLimit(Emitter<RecordPtpDataState> emit) async {
+    final Result<ConsumedLimitEntity> result =
+        await recordPtpMomRepository.getConsumedLimit(
+            clusterId:
+                recordPtpMomEntity.allocatedAccountEntity?.clusterId ?? "",
+            receiptDate:
+                date_time_helper.DateTimeHelper.changeDateFormatCalendarDate(
+                    DateTime.now()),
+            amount: "0");
+    if (result is Success<ConsumedLimitEntity>) {
+      recordPtpMomEntity.totalConsumedLimit =
+          int.tryParse(result.data.totalConsumedLimit ?? "");
+      _updateUIBasedOnFields(emit);
+    } else if (result is Fail) {
+      emit(state.copyWith(showLoader: false));
+    }
+  }*/
+
   Future<void> _getUnDepositedPayments(Emitter<RecordPtpDataState> emit) async {
     //Calling UnDepositedPayments Api
     final Result<List<UnDepositedPaymentsEntity>> result =

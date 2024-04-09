@@ -21,6 +21,7 @@ class CustomerDetailsWidget extends StatelessWidget {
   final List<ContactNumberEntity> listContactNumber;
   final Function(ContactActionItemType actionType)? onActionTap;
   final Function()? onRegisterNACHTap;
+  final Function(AlertType alertType)? onAlertTap;
   final bool isExpanded;
 
   const CustomerDetailsWidget(
@@ -31,6 +32,7 @@ class CustomerDetailsWidget extends StatelessWidget {
       required this.listContactNumber,
       this.onActionTap,
       this.onRegisterNACHTap,
+      this.onAlertTap,
       this.isExpanded = false,
       })
       : super(key: key);
@@ -138,11 +140,12 @@ class CustomerDetailsWidget extends StatelessWidget {
                 itemCount: isExpanded ?accountDetailsEntity.alerts!.length : 1,
                 itemBuilder: (BuildContext context, int index) {
                   return AlertWidget(
-                    alertType: accountDetailsEntity.alerts![index].alertType,
-                    showInfoWindow: true,
-                    title: context.allocatedAccountLocalization
-                        .preApprovedSettlementOfferAvailable,
-                    prefixIcon: FOSIcons.info_blue,
+                    alertEntity: accountDetailsEntity.alerts![index],
+                    showInfoWindow: accountDetailsEntity.alerts![index].alertType == AlertType.info,
+                    title: accountDetailsEntity.alerts![index].alertTitle,
+                    prefixIcon: accountDetailsEntity.alerts![index].alertType == AlertType.info ? FOSIcons.info_blue : FOSIcons.whatsapp_icon,
+                    suffixIcon: accountDetailsEntity.alerts![index].alertType != AlertType.info ? FOSIcons.arrow_left : null,
+                    onClickAlert: onAlertTap!(accountDetailsEntity.alerts![index].alertType ??  AlertType.none),
                   );
                 },
                 separatorBuilder: (BuildContext context, int index) {
@@ -168,4 +171,5 @@ class CustomerDetailsWidget extends StatelessWidget {
       ),
     );
   }
+
 }

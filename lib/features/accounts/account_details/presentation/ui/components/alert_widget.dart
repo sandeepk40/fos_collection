@@ -8,6 +8,7 @@ import "package:flutter/material.dart";
 import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/components/info_window_widget.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../domain/entities/AlertEntity.dart";
 
 class AlertWidget extends StatelessWidget {
   final String title;
@@ -19,7 +20,7 @@ class AlertWidget extends StatelessWidget {
   final double? width;
   final bool showInfoWindow;
   Function(AlertType)? onClickAlert;
-  AlertType? alertType;
+  AlertEntity? alertEntity;
   final Color? prefixIconColor;
   final Color? sufixIconColor;
   final IconData? prefixIcon;
@@ -41,7 +42,7 @@ class AlertWidget extends StatelessWidget {
     this.width,
     this.showInfoWindow = false,
     this.onClickAlert,
-    this.alertType,
+    this.alertEntity,
   });
 
   @override
@@ -93,13 +94,28 @@ class AlertWidget extends StatelessWidget {
         ),
         InkWell(
           onTap: () {
-            if (alertType == AlertType.nachInActive) {
-              onClickAlert?.call(alertType ?? AlertType.none);
+            switch(alertEntity?.alertType ?? "none"){
+              case "preApprovedSettlement":
+              case "settlement":
+              case "nachStatus":
+                  onClickAlert?.call(alertEntity?.alertType ?? AlertType.none);
+                  break;
+              case "linkedLoans":
+                  break;
+              case "info":
+                  valueNotifierInfoWindow.value = !valueNotifierInfoWindow.value;
+                    break;
+              case "none":
+                    break;
+            }
+
+            /*if (alertEntity?.alertType == AlertType.nachStatus && alertEntity?.nachCurrentStatusTypes == NachStatus.inActive.stringValue) {
+              onClickAlert?.call(alertEntity?.alertType ?? AlertType.none);
             } else {
               if (showInfoWindow) {
                 valueNotifierInfoWindow.value = !valueNotifierInfoWindow.value;
               }
-            }
+            }*/
           },
           child: Container(
             width: width,

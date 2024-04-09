@@ -1,6 +1,7 @@
 import "dart:collection";
 import "dart:core";
 import "package:equatable/equatable.dart";
+import "AlertEntity.dart";
 import "alert_type_entity.dart";
 import "location_history_entity.dart";
 import "../../../../../core/collection_enums.dart";
@@ -37,7 +38,7 @@ class AccountDetailsEntity extends Equatable {
   List<AccordionEntity>? accordionsEntity;
   List<String>? borrowerCoBorrowerTabs;
   bool? allocatedToCurrentUser;
-  List<AlertTypeEntity>? alerts;
+  List<AlertEntity>? alerts;
   bool? isOffline;
   LocationHistoryEntity? locationHistoryEntity;
 

@@ -197,6 +197,7 @@ void main() {
             dueDay: "",
             frequency: "",
             futureSOH: 0.0,
+            aum: 0.0,
             instalmentType: "",
             legalCharges: 0.0,
             lineOfBusiness: "",

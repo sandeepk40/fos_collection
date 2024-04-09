@@ -286,6 +286,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
               dueDay: accountDetailsData.loanDetails?.dueDay,
               frequency: accountDetailsData.loanDetails?.frequency,
               futureSOH: accountDetailsData.loanDetails?.futureSOH,
+              aum: accountDetailsData.loanDetails?.aum,
               instalmentType: accountDetailsData.loanDetails?.instalmentType,
               legalCharges: accountDetailsData.loanDetails?.legalCharges,
               lineOfBusiness: accountDetailsData.loanDetails?.lineOfBusiness,

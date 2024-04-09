@@ -19,9 +19,10 @@ class _UserBankListApi implements UserBankListApi {
   String? baseUrl;
 
   @override
-  Future<UserMappedBankResponseModel> getBankListMappedToUser() async {
+  Future<UserMappedBankResponseModel> getBankListMappedToUser(
+      {required String branchCode}) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'branchCode': branchCode};
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(

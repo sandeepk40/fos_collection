@@ -412,6 +412,15 @@ class DispositionAndDepositionLocalizationsEn
   }
 
   @override
+  String get consumedLimitErrorText =>
+      'Cluster level cash limit exceeded for this customer. Please collect payment using Cheque/DD or digital mode';
+
+  @override
+  String consumedLimitCollectPaymentCashErrorText(String allowedAmount) {
+    return 'Based on cluster cash limit, max. of Rs.$allowedAmount cash payment is only allowed currently.';
+  }
+
+  @override
   String get ptpMomHistory => 'PTP/MOM history';
 
   @override

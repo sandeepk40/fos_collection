@@ -1,6 +1,8 @@
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
+import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_colors.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 
 import "../../../../../../core/constants/app_colors.dart";
@@ -22,38 +24,38 @@ class LinkedLoanHeaderWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration:_getHeaderDecoration(),
-      padding: EdgeInsets.all(Constants.kSize18),
+      decoration: _getHeaderDecoration(context),
+      padding: EdgeInsets.symmetric(
+          horizontal: Constants.kSize20, vertical: Constants.kSize28),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                headerTitle,
-                style: TextStyle(
-                  fontSize: Constants.kSize20,
-                  color: AppColors.primaryWhite,
-                  fontWeight: FontWeight.w600,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  headerTitle,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.displayLarge?.copyWith(
+                        color: context.getColor(AppColor.primary_white),
+                      ),
                 ),
-              ),
-              const SizedBox(
-                height: Constants.kSize8,
-              ),
-              Padding(
-                padding: EdgeInsets.only(top: Constants.kSize3),
-                child: Text(
-                  headerSubTitle,
-                  style: TextStyle(
-                    fontSize: Constants.kSize16,
-                    color: AppColors.primaryWhite,
-                    fontWeight: FontWeight.w300,
+                const SizedBox(
+                  height: Constants.kSize8,
+                ),
+                Padding(
+                  padding: EdgeInsets.only(top: Constants.kSize3),
+                  child: Text(
+                    headerSubTitle,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: context.getColor(AppColor.primary_white),
+                        ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
           Column(
             children: [
@@ -63,29 +65,24 @@ class LinkedLoanHeaderWidget extends StatelessWidget {
                 child: Column(
                   children: <Widget>[
                     Icon(
-                      FOSIcons.phone_icon,
+                      Icons.call_outlined,
                       color: AppColors.primaryWhite,
                       size: Constants.kSize24,
                     ),
                     const SizedBox(
-                      height: Constants.kSize8,
+                      height: Constants.kSize4,
                     ),
-                    Padding(
-                      padding: const EdgeInsets.all(Constants.kSize3),
-                      child: Text(
-                        kCall,
-                        style: TextStyle(
-                          fontSize: Constants.kSize16,
-                          color: AppColors.primaryWhite,
-                          fontWeight: FontWeight.w300,
-                        ),
-                      ),
+                    Text(
+                      kCall,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: context.getColor(AppColor.primary_white)),
                     ), // <-- Text
                   ],
                 ),
               )
             ],
           ),
+          SizedBox(width: Constants.kSize20),
           Column(
             children: [
               InkWell(
@@ -94,24 +91,18 @@ class LinkedLoanHeaderWidget extends StatelessWidget {
                 child: Column(
                   children: <Widget>[
                     Icon(
-                      FOSIcons.ep_location,
+                      Icons.location_on_outlined,
                       color: AppColors.primaryWhite,
                       size: Constants.kSize24,
                     ),
                     const SizedBox(
-                      height: Constants.kSize8,
+                      height: Constants.kSize4,
                     ),
-                    Padding(
-                      padding: const EdgeInsets.all(Constants.kSize3),
-                      child: Text(
-                        kLocation,
-                        style: TextStyle(
-                          fontSize: Constants.kSize16,
-                          color: AppColors.primaryWhite,
-                          fontWeight: FontWeight.w300,
-                        ),
-                      ),
-                    ), // <-- Text
+                    Text(
+                      kLocation,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: context.getColor(AppColor.primary_white)),
+                    ),
                   ],
                 ),
               )
@@ -122,12 +113,14 @@ class LinkedLoanHeaderWidget extends StatelessWidget {
     );
   }
 
-  BoxDecoration _getHeaderDecoration() {
-    return  BoxDecoration(
-        gradient:
-        LinearGradient(
+  BoxDecoration _getHeaderDecoration(BuildContext context) {
+    return BoxDecoration(
+        gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [kLinkedLoanHeaderGradientColor1,kLinkedLoanHeaderGradientColor2]));
+            colors: [
+          context.getColor(AppColor.primary_shadow_black),
+          context.getColor(AppColor.primary_dark_grey),
+        ]));
   }
 }

@@ -12,26 +12,34 @@ import "../../../../../core/components/filter_chip/filter_chip_widget.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/components/filter/domain/category_entity.dart";
+import "../../../account_details/domain/entities/account_details_entity.dart";
+import "../../../account_details/domain/entities/linked_loan_entity.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "components/linked_loan_card_widget.dart";
 import "../bloc/linked_loan_bloc.dart";
 import "components/linked_loan_header_widget.dart";
 
 class LinkedLoanScreen extends StatelessWidget {
-  const LinkedLoanScreen({super.key});
+  final AccountDetailsEntity accountDetailsEntity;
+  const LinkedLoanScreen({super.key, required this.accountDetailsEntity});
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (context) => LinkedLoanBloc()..add(LinkedLoanInitialEvent())),
+        BlocProvider(
+            create: (context) => LinkedLoanBloc()
+              ..add(LinkedLoanInitialEvent(accountDetailsEntity))),
       ],
-      child: LinkedLoanView(),
+      child: LinkedLoanView(
+        accountDetailsEntity: accountDetailsEntity,
+      ),
     );
   }
 }
 
 class LinkedLoanView extends StatefulWidget {
-  const LinkedLoanView({super.key});
+  final AccountDetailsEntity accountDetailsEntity;
+  const LinkedLoanView({super.key, required this.accountDetailsEntity});
 
   @override
   State<LinkedLoanView> createState() => _LinkedLoanViewState();
@@ -106,13 +114,18 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
             : Column(
                 children: [
                   LinkedLoanHeaderWidget(
-                    headerTitle: "Loream ipsum Dollar",
-                    headerSubTitle: "Total # of Accounts: 15",
+                    headerTitle: widget
+                            .accountDetailsEntity.customerDetailsEntity
+                            ?.name() ??
+                        "",
+                    headerSubTitle:
+                        "Total # of Accounts: ${state.linkedLoanDataEntity?.totalNoOfAccounts ?? 0}",
                     onCallClick: () {},
                     onLocationClick: () {},
                   ),
                   Visibility(
-                    visible: true,//TODO: Based Search Icon click handle this visibility
+                    visible:
+                        true, //TODO: Based Search Icon click handle this visibility
                     child: Padding(
                       padding: EdgeInsets.only(
                           top: Constants.kPadding20,
@@ -134,9 +147,18 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
                   ),
                   Expanded(
                     child: ListView.builder(
-                      itemCount: 1,
+                      itemCount:
+                          state.linkedLoanDataEntity?.linkedLoans?.length ?? 0,
                       itemBuilder: (BuildContext context, int index) {
-                        return LinkedLoanCardWidget();
+                        if (state.linkedLoanDataEntity?.linkedLoans
+                                ?.isNotEmpty ??
+                            false) {
+                          return LinkedLoanCardWidget(
+                              linkedLoanItem: state
+                                  .linkedLoanDataEntity!.linkedLoans![index]);
+                        } else {
+                          return IgnorePointer();
+                        }
                       },
                     ),
                   )

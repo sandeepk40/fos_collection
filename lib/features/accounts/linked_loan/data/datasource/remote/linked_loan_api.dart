@@ -8,8 +8,9 @@ part "linked_loan_api.g.dart";
 abstract class LinkedLoanApi {
   factory LinkedLoanApi(Dio dio) = _LinkedLoanApi;
 
-  @GET("account/linkedloans")
-  Future<LinkedLoanResponseModel> fetchLinkedLoans({
-    @Query("hpaNo") String? hpaNumber,
-  });
+  @GET("account/get-linked-loan-details")
+  Future<LinkedLoanResponseModel> fetchLinkedLoans(
+    @Query("clusterId") String clusterId,
+    @Query("hpaNo") String hpaNumber,
+  );
 }

@@ -852,4 +852,7 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get contactNumber => 'Contact number';
+
+  @override
+  String get update => 'Update';
 }

@@ -2,6 +2,7 @@ import "package:network/endpoints/common/error_response.dart";
 import "package:network/utils/connectivity_info.dart";
 
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/utils/network_helper.dart";
 import "../../../../../network/network_service.dart";
 import "../../domain/entities/linked_loan_entity.dart";
 import "package:network/repository/models/result.dart";
@@ -18,18 +19,22 @@ class LinkedLoanRepositoryImpl extends LinkedLoanRepository {
     required this.networkInfo,
     LinkedLoanApi? linkedLoanApi,
   }) {
-    _linkedLoanApi =
-        linkedLoanApi ?? LinkedLoanApi(CollectionNetworkClient().dio);
+    _linkedLoanApi = linkedLoanApi ??
+        LinkedLoanApi(
+          DioHelper.getDioClientMockoon(),
+          // CollectionNetworkClient().dio,
+        );
   }
 
   @override
-  Future<Result<LinkedLoanDataEntity>> fetchLinkedLoans() async {
+  Future<Result<LinkedLoanDataEntity>> fetchLinkedLoans(
+      String clusterId, String hpaNo) async {
     if (await networkInfo.isConnected() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
       LinkedLoanResponseModel responseModel =
-          await _linkedLoanApi.fetchLinkedLoans();
+          await _linkedLoanApi.fetchLinkedLoans(clusterId, hpaNo);
       final linkedLoanEntity = _mapLinkedLoans(responseModel.data);
       switch (checkResponseStatus(responseModel.status.toLowerCase())) {
         case APIStatus.success:
@@ -48,7 +53,7 @@ class LinkedLoanRepositoryImpl extends LinkedLoanRepository {
       customerName: dataModel?.customerName,
       linkedLoans: dataModel?.linkedLoans
           .map(
-            (e) => LinkedLoanEntity(
+            (e) => LinkedLoanItemEntity(
               allocationUser: e.allocationUser,
               contractStatus: e.contractStatus,
               dispositionAlert: e.dispositionAlert,

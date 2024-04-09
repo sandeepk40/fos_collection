@@ -281,5 +281,6 @@
   "mandateSetUpOnTheSameAccount": "Do you want to proceed with mandate set up on the same account?",
   "businessLine": "Business line: ",
   "executive": "Executive",
-  "contactNumber": "Contact number"
+  "contactNumber": "Contact number",
+  "update": "Update"
 }

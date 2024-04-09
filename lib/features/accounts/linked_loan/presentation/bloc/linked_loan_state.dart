@@ -16,6 +16,7 @@ class LinkedLoanState extends Equatable {
   final int selectedFilterCount;
   final SearchFilterEntity? searchFilterModel;
   final String errorMessage;
+  final LinkedLoanDataEntity? linkedLoanDataEntity;
 
   LinkedLoanState(
       {this.status = LinkedLoanStatus.none,
@@ -23,6 +24,7 @@ class LinkedLoanState extends Equatable {
       this.filterListWithSelectedItems = const [],
       this.selectedFilterCount = 0,
       this.searchFilterModel,
+      this.linkedLoanDataEntity,
       this.errorMessage = ""});
 
   LinkedLoanState copyWith({
@@ -32,15 +34,18 @@ class LinkedLoanState extends Equatable {
     int? selectedFilterCount,
     SearchFilterEntity? searchFilterModel,
     String? errorMessage,
+    LinkedLoanDataEntity? linkedLoanDataEntity,
   }) {
     return LinkedLoanState(
-        status: status ?? this.status,
-        filterListWithSelectedItems:
-            filterListWithSelectedItems ?? this.filterListWithSelectedItems,
-        collectionStatusList: collectionStatusList ?? this.collectionStatusList,
-        selectedFilterCount: selectedFilterCount ?? this.selectedFilterCount,
-        searchFilterModel: searchFilterModel ?? this.searchFilterModel,
-        errorMessage: errorMessage ?? this.errorMessage);
+      status: status ?? this.status,
+      filterListWithSelectedItems:
+          filterListWithSelectedItems ?? this.filterListWithSelectedItems,
+      collectionStatusList: collectionStatusList ?? this.collectionStatusList,
+      selectedFilterCount: selectedFilterCount ?? this.selectedFilterCount,
+      searchFilterModel: searchFilterModel ?? this.searchFilterModel,
+      errorMessage: errorMessage ?? this.errorMessage,
+      linkedLoanDataEntity: linkedLoanDataEntity ?? this.linkedLoanDataEntity,
+    );
   }
 
   @override
@@ -50,6 +55,7 @@ class LinkedLoanState extends Equatable {
         collectionStatusList,
         selectedFilterCount,
         searchFilterModel,
-        errorMessage
+        errorMessage,
+        linkedLoanDataEntity,
       ];
 }

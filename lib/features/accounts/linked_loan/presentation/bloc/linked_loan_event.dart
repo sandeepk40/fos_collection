@@ -8,7 +8,11 @@ abstract class LinkedLoanEvent extends Equatable {
 }
 
 class LinkedLoanInitialEvent extends LinkedLoanEvent {
-  const LinkedLoanInitialEvent();
+  final AccountDetailsEntity accountDetailsEntity;
+  const LinkedLoanInitialEvent(this.accountDetailsEntity);
+
+  @override
+  List<Object> get props => [accountDetailsEntity];
 }
 
 class UpdateSelectedChipEvent extends LinkedLoanEvent {
@@ -18,6 +22,7 @@ class UpdateSelectedChipEvent extends LinkedLoanEvent {
   @override
   List<Object> get props => [selectedChip];
 }
+
 class UpdateDataOnApplyFilterListEvent extends LinkedLoanEvent {
   final List<CategoryEntity> filterData;
   const UpdateDataOnApplyFilterListEvent(this.filterData);
@@ -25,4 +30,5 @@ class UpdateDataOnApplyFilterListEvent extends LinkedLoanEvent {
   @override
   List<Object> get props => [filterData];
 }
+
 class FilterRefreshEvent extends LinkedLoanEvent {}

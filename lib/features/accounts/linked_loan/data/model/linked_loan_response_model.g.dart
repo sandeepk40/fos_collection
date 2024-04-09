@@ -33,7 +33,8 @@ LinkedLoanDataModel _$LinkedLoanDataModelFromJson(Map<String, dynamic> json) =>
       customerName: json['customerName'] as String? ?? '',
       totalNoOfAccounts: json['totalNoOfAccounts'] as int? ?? 0,
     )..linkedLoans = (json['linkedLoanDetails'] as List<dynamic>?)
-            ?.map((e) => LinkedLoanModel.fromJson(e as Map<String, dynamic>))
+            ?.map(
+                (e) => LinkedLoanItemModel.fromJson(e as Map<String, dynamic>))
             .toList() ??
         [];
 
@@ -45,8 +46,8 @@ Map<String, dynamic> _$LinkedLoanDataModelToJson(
       'linkedLoanDetails': instance.linkedLoans,
     };
 
-LinkedLoanModel _$LinkedLoanModelFromJson(Map<String, dynamic> json) =>
-    LinkedLoanModel(
+LinkedLoanItemModel _$LinkedLoanItemModelFromJson(Map<String, dynamic> json) =>
+    LinkedLoanItemModel(
       contractStatus: json['contractStatus'] as String? ?? '',
       updatesCount: json['updatesCount'] as int? ?? 0,
       lineOfBusiness: json['lineOfBusiness'] as String? ?? '',
@@ -59,7 +60,8 @@ LinkedLoanModel _$LinkedLoanModelFromJson(Map<String, dynamic> json) =>
       dispositionAlertDate: json['dispositionAlertDate'] as String? ?? '',
     );
 
-Map<String, dynamic> _$LinkedLoanModelToJson(LinkedLoanModel instance) =>
+Map<String, dynamic> _$LinkedLoanItemModelToJson(
+        LinkedLoanItemModel instance) =>
     <String, dynamic>{
       'contractStatus': instance.contractStatus,
       'updatesCount': instance.updatesCount,

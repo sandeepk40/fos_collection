@@ -3,7 +3,7 @@ import "package:equatable/equatable.dart";
 class LinkedLoanDataEntity extends Equatable {
   int? totalNoOfAccounts;
   String? customerName;
-  List<LinkedLoanEntity>? linkedLoans;
+  List<LinkedLoanItemEntity>? linkedLoans;
 
   LinkedLoanDataEntity({
     this.totalNoOfAccounts,
@@ -14,7 +14,7 @@ class LinkedLoanDataEntity extends Equatable {
   LinkedLoanDataEntity copyWith({
     int? totalNoOfAccounts,
     String? customerName,
-    List<LinkedLoanEntity>? linkedLoans,
+    List<LinkedLoanItemEntity>? linkedLoans,
   }) {
     return LinkedLoanDataEntity(
       totalNoOfAccounts: totalNoOfAccounts ?? this.totalNoOfAccounts,
@@ -31,7 +31,7 @@ class LinkedLoanDataEntity extends Equatable {
       ];
 }
 
-class LinkedLoanEntity extends Equatable {
+class LinkedLoanItemEntity extends Equatable {
   String? contractStatus;
   int? updatesCount;
   String? lineOfBusiness;
@@ -43,7 +43,7 @@ class LinkedLoanEntity extends Equatable {
   String? dispositionAlert;
   String? dispositionAlertDate;
 
-  LinkedLoanEntity({
+  LinkedLoanItemEntity({
     this.contractStatus,
     this.updatesCount,
     this.lineOfBusiness,
@@ -56,7 +56,7 @@ class LinkedLoanEntity extends Equatable {
     this.dispositionAlertDate,
   });
 
-  LinkedLoanEntity copyWith({
+  LinkedLoanItemEntity copyWith({
     String? contractStatus,
     int? updatesCount,
     String? lineOfBusiness,
@@ -68,7 +68,7 @@ class LinkedLoanEntity extends Equatable {
     String? dispositionAlert,
     String? dispositionAlertDate,
   }) {
-    return LinkedLoanEntity(
+    return LinkedLoanItemEntity(
       contractStatus: contractStatus ?? this.contractStatus,
       updatesCount: updatesCount ?? this.updatesCount,
       lineOfBusiness: lineOfBusiness ?? this.lineOfBusiness,
@@ -96,4 +96,8 @@ class LinkedLoanEntity extends Equatable {
         dispositionAlert,
         dispositionAlertDate,
       ];
+
+  String name() {
+    return "$executiveFirstName $executiveLastName";
+  }
 }

@@ -1788,6 +1788,12 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'Contact number'**
   String get contactNumber;
+
+  /// No description provided for @update.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get update;
 }
 
 class _AllocatedAccountLocalizationsDelegate extends LocalizationsDelegate<AllocatedAccountLocalizations> {

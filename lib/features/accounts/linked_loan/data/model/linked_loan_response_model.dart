@@ -38,7 +38,7 @@ class LinkedLoanDataModel {
   late int? totalNoOfAccounts;
 
   @JsonKey(name: "linkedLoanDetails", defaultValue: [])
-  late List<LinkedLoanModel> linkedLoans;
+  late List<LinkedLoanItemModel> linkedLoans;
 
   LinkedLoanDataModel({
     this.customerName,
@@ -52,7 +52,7 @@ class LinkedLoanDataModel {
 }
 
 @JsonSerializable()
-class LinkedLoanModel {
+class LinkedLoanItemModel {
   @JsonKey(name: "contractStatus", defaultValue: "")
   late String? contractStatus;
 
@@ -83,7 +83,7 @@ class LinkedLoanModel {
   @JsonKey(name: "dispositionAlertDate", defaultValue: "")
   late String? dispositionAlertDate;
 
-  LinkedLoanModel({
+  LinkedLoanItemModel({
     this.contractStatus,
     this.updatesCount,
     this.lineOfBusiness,
@@ -96,8 +96,8 @@ class LinkedLoanModel {
     this.dispositionAlertDate,
   });
 
-  factory LinkedLoanModel.fromJson(Map<String, dynamic> json) =>
-      _$LinkedLoanModelFromJson(json);
+  factory LinkedLoanItemModel.fromJson(Map<String, dynamic> json) =>
+      _$LinkedLoanItemModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$LinkedLoanModelToJson(this);
+  Map<String, dynamic> toJson() => _$LinkedLoanItemModelToJson(this);
 }

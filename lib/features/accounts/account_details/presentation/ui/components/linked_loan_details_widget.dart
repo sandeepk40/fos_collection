@@ -35,7 +35,10 @@ class LinkedLoanDetailsWidget extends StatelessWidget {
                         children: <TextSpan>[
                           TextSpan(
                               recognizer: TapGestureRecognizer()
-                                ..onTap = () => {_openOtherLoanDetails()},
+                                ..onTap = () => {
+                                      _openOtherLoanDetails(
+                                          accountDetailsEntity)
+                                    },
                               text:
                                   "${accountDetailsEntity.customerDetailsEntity?.clusterId} (${accountDetailsEntity.linkedLoanEntity?.length})",
                               style: TextStyle(
@@ -56,11 +59,13 @@ class LinkedLoanDetailsWidget extends StatelessWidget {
         : const NoDataFoundWidget();
   }
 
-  Future<void> _openOtherLoanDetails() async {
+  Future<void> _openOtherLoanDetails(
+      AccountDetailsEntity accountDetailsEntity) async {
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
-      //TODO: Replace with Linked Loan Detail Screen
-      return LinkedLoanScreen();
+      return LinkedLoanScreen(
+        accountDetailsEntity: accountDetailsEntity,
+      );
     }));
   }
 }

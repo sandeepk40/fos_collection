@@ -19,8 +19,7 @@ class _LinkedLoanFilterApi implements LinkedLoanFilterApi {
   String? baseUrl;
 
   @override
-  Future<LinkedLoanFiltersResponseModel>
-      fetchLinkedLoansFilterData() async {
+  Future<LinkedLoanFiltersResponseModel> fetchLinkedLoansFilterData() async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};

@@ -10,10 +10,13 @@ import "../../../../../core/components/filter/domain/search_filter_entity.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/utils/network_helper.dart";
 import "../../../../../network/network_service.dart";
+import "../../../account_details/domain/entities/account_details_entity.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../data/datasource/remote/linked_loan_filter_api.dart";
+import "../../data/model/linked_loan_response_model.dart";
 import "../../data/repository_imp/linked_loan_filter_repository_impl.dart";
 import "../../data/repository_imp/linked_loan_repository_impl.dart";
+import "../../domain/entities/linked_loan_entity.dart";
 import "../../domain/repositories/linked_loan_filter_repository.dart";
 import "../../domain/repositories/linked_loan_repository.dart";
 import "../../linked_loan_constants.dart";
@@ -43,7 +46,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
           ),
         );
 
-    on<LinkedLoanInitialEvent>(_onFetchLinkedLoanAccountsWithFilter);
+    on<LinkedLoanInitialEvent>(_onFetchLinkedLoanAccountsOnInitial);
     on<UpdateSelectedChipEvent>(_onCollectionChipTapped);
     on<UpdateDataOnApplyFilterListEvent>(_onApplyFilterDataUpdateEvent);
     on<FilterRefreshEvent>(_onFilterRefreshEvent);
@@ -61,9 +64,28 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
     _updateFilterAndAllocatedAccountsData(emit, LinkedLoanStatus.success);
   }
 
-  FutureOr<void> _onFetchLinkedLoanAccountsWithFilter(
+  FutureOr<void> _onFetchLinkedLoanAccountsOnInitial(
       LinkedLoanInitialEvent event, Emitter<LinkedLoanState> emit) async {
     emit(state.copyWith(status: LinkedLoanStatus.loading));
+    final accountDetail = event.accountDetailsEntity;
+    if (accountDetail.customerDetailsEntity?.clusterId != null &&
+        accountDetail.hpaNumber != null) {
+      final Result<LinkedLoanDataEntity> linkedLoanResult =
+          await linkedLoanRepository.fetchLinkedLoans(
+        accountDetail.customerDetailsEntity!.clusterId!,
+        accountDetail.hpaNumber!,
+      );
+
+      if (linkedLoanResult is Success<LinkedLoanDataEntity>) {
+        emit(state.copyWith(
+            linkedLoanDataEntity: linkedLoanResult.data,
+            status: LinkedLoanStatus.success));
+      } else if (linkedLoanResult is Fail) {
+        _handleFailure(
+            emit, linkedLoanResult as Fail, LinkedLoanStatus.failure);
+      }
+    }
+
     final Result<List<CategoryEntity>> result =
         await linkedLoanFilterRepository.fetchLinkedLoansFilterData();
     if (result is Success<List<CategoryEntity>>) {

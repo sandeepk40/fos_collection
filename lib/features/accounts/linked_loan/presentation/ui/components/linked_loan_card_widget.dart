@@ -11,10 +11,12 @@ import "../../../../../../core/extensions/collection_localization_extension.dart
 import "../../../../../common/cloud_telephony/widget/call_widget.dart";
 import "../../../../../widgets/key_value_widget.dart";
 import "../../../../allocated_accounts/presentation/ui/components/risk_type_widget.dart";
+import "../../../domain/entities/linked_loan_entity.dart";
 import "alert_label_with_icon_widget.dart";
 
 class LinkedLoanCardWidget extends StatelessWidget {
-  const LinkedLoanCardWidget({super.key});
+  final LinkedLoanItemEntity linkedLoanItem;
+  const LinkedLoanCardWidget({super.key, required this.linkedLoanItem});
 
   @override
   Widget build(BuildContext context) {
@@ -40,19 +42,23 @@ class LinkedLoanCardWidget extends StatelessWidget {
                   riskTypeEnum: RiskType.veryHighRisk,
                   title: "NPA",
                 ),
-                OfferTagWidget(
-                  text: "Update (5)",
-                  isLeftClip: true,
+                Visibility(
+                  visible: (linkedLoanItem.updatesCount ?? 0) > 0,
+                  child: OfferTagWidget(
+                    text:
+                        "${context.allocatedAccountLocalization.update} (${linkedLoanItem.updatesCount})",
+                    isLeftClip: true,
+                  ),
                 )
               ],
             ),
             const SizedBox(height: Constants.kPadding10),
             KeyValueWidget(
                 "${context.allocatedAccountLocalization.businessLine}: ",
-                "POCL"),
+                linkedLoanItem.lineOfBusiness ?? ""),
             const SizedBox(height: Constants.kPadding4),
             KeyValueWidget("${context.collectionCommonLocalization.hpaText}: ",
-                "LOREM327872"),
+                linkedLoanItem.hpaNo ?? ""),
             const SizedBox(height: Constants.kPadding20),
             Padding(
               padding: EdgeInsets.only(right: 20),
@@ -68,7 +74,7 @@ class LinkedLoanCardWidget extends StatelessWidget {
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
                       Text(
-                        "Sharad Dusane",
+                        linkedLoanItem.name(),
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
                     ],
@@ -81,7 +87,7 @@ class LinkedLoanCardWidget extends StatelessWidget {
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
                       Text(
-                        "1234556666",
+                        linkedLoanItem.executiveContactNumber ?? "",
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
                     ],

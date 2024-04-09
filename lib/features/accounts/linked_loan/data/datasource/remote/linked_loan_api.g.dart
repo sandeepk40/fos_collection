@@ -19,10 +19,15 @@ class _LinkedLoanApi implements LinkedLoanApi {
   String? baseUrl;
 
   @override
-  Future<LinkedLoanResponseModel> fetchLinkedLoans({String? hpaNumber}) async {
+  Future<LinkedLoanResponseModel> fetchLinkedLoans(
+    String clusterId,
+    String hpaNumber,
+  ) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'hpaNo': hpaNumber};
-    queryParameters.removeWhere((k, v) => v == null);
+    final queryParameters = <String, dynamic>{
+      r'clusterId': clusterId,
+      r'hpaNo': hpaNumber,
+    };
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
@@ -33,7 +38,7 @@ class _LinkedLoanApi implements LinkedLoanApi {
     )
             .compose(
               _dio.options,
-              'account/linkedloans',
+              'account/get-linked-loan-details',
               queryParameters: queryParameters,
               data: _data,
             )

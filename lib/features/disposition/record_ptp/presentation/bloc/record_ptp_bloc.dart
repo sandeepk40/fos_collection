@@ -341,7 +341,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     }
   }
 
-  Future<void> _getConsumedLimit(Emitter<RecordPtpDataState> emit) async {
+  /*Future<void> _getConsumedLimit(Emitter<RecordPtpDataState> emit) async {
     final Result<ConsumedLimitEntity> result =
         await recordPtpMomRepository.getConsumedLimit(
             clusterId:
@@ -357,7 +357,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));
     }
-  }
+  }*/
 
   Future<void> _getUnDepositedPayments(Emitter<RecordPtpDataState> emit) async {
     //Calling UnDepositedPayments Api

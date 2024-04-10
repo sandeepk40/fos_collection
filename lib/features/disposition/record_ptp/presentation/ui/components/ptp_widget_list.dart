@@ -83,6 +83,8 @@ class PTPWidgetList extends StatelessWidget {
         case PTPMoMFields.chooseAddress:
           widgetList.add(ContactAddressWidget(
             key: RecordPTPWidgetKeys.addressWidgetKey,
+            hpaNumber: state
+                .recordPtpEntity?.allocatedAccountEntity?.loanAccountNumber,
             addressEntity:
                 state.recordPtpEntity?.allocatedAccountEntity?.addressEntity,
             contactAddressText: state.recordPtpEntity?.contactAddressText,

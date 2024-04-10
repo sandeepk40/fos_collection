@@ -16,6 +16,7 @@ import "package:fos_collection/features/nach/presentation/bloc/select_bank_accou
 import "package:fos_collection/features/nach/presentation/bloc/select_bank_account_event.dart";
 import "package:fos_collection/features/nach/presentation/bloc/select_bank_account_state.dart";
 import "package:fos_collection/features/nach/presentation/ui/components/add_contact_bottom_sheet.dart";
+import "package:fos_collection/features/nach/presentation/ui/components/bank_account_widget.dart";
 import "package:fos_collection/features/nach/presentation/ui/components/nach_status_dialog_widget.dart";
 import "package:fos_collection/features/nach/presentation/ui/select_bank_account_screen.dart";
 import "package:mocktail/mocktail.dart";
@@ -278,6 +279,63 @@ void main() {
     final button = find.byType(Radio<String>).last;
     expect(button, findsOneWidget);
     await tester.tap(button);
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets("Select bank account Screen and on tapped edit button  ",
+      (WidgetTester tester) async {
+    MockGetBankAccountsSuccessApi mockGetBankAccountsSuccessApi =
+        MockGetBankAccountsSuccessApi();
+
+    MockAddBankAccountSuccessApi mockAddBankAccountSuccessApi =
+        MockAddBankAccountSuccessApi();
+
+    MockParticipatingBankListSuccessApi mockParticipatingBankListSuccessApi =
+        MockParticipatingBankListSuccessApi();
+
+    bankDetailsRepositoryImpl = BankDetailsRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      getBankAccountsApi: mockGetBankAccountsSuccessApi,
+    );
+    addBankAccountRepositoryImpl = AddBankAccountRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        masterDatabaseConnector: mockAMasterDatabaseConnector,
+        addBankAccountApi: mockAddBankAccountSuccessApi);
+
+    participatingBankListRepositoryImpl = ParticipatingBankListRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        participatingBankListApi: mockParticipatingBankListSuccessApi);
+    final SelectBankAccountBloc selectBankAccountBloc = SelectBankAccountBloc(
+        bankAccountsRepository: bankDetailsRepositoryImpl,
+        addBankAccountRepository: addBankAccountRepositoryImpl,
+        pennyDropRepository: MockPennyDropRepository(),
+        participatingBankListRepository: participatingBankListRepositoryImpl);
+
+    mockNavigatorObserver = MockNavigatorObserver();
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
+      childWidget: BlocProvider<SelectBankAccountBloc>(
+        create: (_) => selectBankAccountBloc
+          ..add(SelectBankAccountInitialEvent(
+              hpaNumber: "1222222",
+              isIndividual: true,
+              borrowerCoBorrowersMap: getBorrowerAndCoBorrowerMap())),
+        child: SelectBankAccountView(
+          borrowerCoBorrowersMap: getBorrowerAndCoBorrowerMap(),
+        ),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byType(BankAccountWidget).last, findsOneWidget);
+    await tester.pumpAndSettle();
+
+    final editIcon = find.byIcon(FOSIcons.edit_icon);
+    expect(editIcon, findsOneWidget);
+    await tester.tap(editIcon);
     await tester.pumpAndSettle();
   });
 

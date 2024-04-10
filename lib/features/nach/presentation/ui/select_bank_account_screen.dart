@@ -208,6 +208,17 @@ class SelectBankAccountView extends StatelessWidget {
                                                                 index));
                                                   }
                                                 },
+                                                editBankAccountTapped: () {
+                                                  context
+                                                      .read<
+                                                          SelectBankAccountBloc>()
+                                                      .add(
+                                                        EditBankAccountEvent(
+                                                            entity),
+                                                      );
+                                                  showAddBankAccountBottomSheet(
+                                                      context, entity);
+                                                },
                                               );
                                             },
                                             itemCount: state
@@ -308,7 +319,7 @@ class SelectBankAccountView extends StatelessWidget {
                                           width: Constants.kSize128,
                                           onButtonPress: () {
                                             showAddBankAccountBottomSheet(
-                                                context);
+                                                context, null);
                                           },
                                         ),
                                       ),
@@ -398,7 +409,8 @@ class SelectBankAccountView extends StatelessWidget {
     );
   }
 
-  void showAddBankAccountBottomSheet(BuildContext buildContext) {
+  void showAddBankAccountBottomSheet(
+      BuildContext buildContext, SelectBankAccountEntity? entity) {
     showModalBottomSheet(
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
@@ -420,6 +432,7 @@ class SelectBankAccountView extends StatelessWidget {
             child: Scaffold(
               key: bottomSheetScaffoldKey,
               body: AddContactBottomSheet(
+                entity: entity,
                 borrowerCoBorrowersMap: borrowerCoBorrowersMap,
                 onSelectCustomerType: (customerType) {
                   buildContext.read<SelectBankAccountBloc>().add(

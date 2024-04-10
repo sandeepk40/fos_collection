@@ -10,7 +10,7 @@ class NACHConstants {
   static const String kAccountNumberKey = "accountNumber";
   static const String kIfscKey = "ifsc";
   static const String kAccountHolderNameKey = "accountHolderName";
-  static const String kAccountTypeKey = "nameMatchType";
+  static const String kAccountTypeKey = "accountType";
   static const String kHpaNoKey = "loanAccountNumber";
   static const String kCustomerTypeKey = "customerType";
   static const String kIfscCodeKey = "ifscCode";

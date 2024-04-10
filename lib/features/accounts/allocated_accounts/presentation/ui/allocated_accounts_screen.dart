@@ -40,6 +40,7 @@ class AllocatedAccountsPage extends StatelessWidget {
       this.hpaNumbers = "",
       this.selectedFilter,
       this.isNavigatedFromHome = false});
+
   final AllocatedAccountsActions? allocatedAccountsActions;
   final String hpaNumbers;
   final FilterType? selectedFilter;
@@ -70,10 +71,12 @@ class AllocatedAccountsView extends StatefulWidget {
       this.hpaNumbers = "",
       this.selectedFilter,
       this.isNavigatedFromHome = false});
+
   final AllocatedAccountsActions? allocatedAccountsActions;
   final String hpaNumbers;
   final FilterType? selectedFilter;
   final bool isNavigatedFromHome;
+
   @override
   State<AllocatedAccountsView> createState() => _AllocatedAccountsViewState();
 }
@@ -168,6 +171,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
     debugPrint("timerService Allocated Account $timerService");
     timerService?.cancelTimer();
   }
+
   // Note:- Call functionality End
 
   @override
@@ -243,7 +247,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                             AllocatedAccountsConstants.kMaxLength15,
                         searchFieldHintText: context
                             .collectionCommonLocalization
-                            .searchFieldHintTextText,
+                            .localSearchFieldHintText,
                         searchRegXText:
                             AllocatedAccountsConstants.kSearchRegXText,
                         initialList: state.listAccounts,

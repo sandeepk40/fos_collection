@@ -98,17 +98,20 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
       );
       await _fetchLinkedLoanAccounts(emit);
     }
-    if (filterMasterList.isEmpty) {
+    bool isInitialValue = false;
+    if (filterMasterList.isEmpty && event.isInitialAPICall) {
       final Result<List<CategoryEntity>> result =
           await linkedLoanFilterRepository.fetchLinkedLoansFilterData();
       if (result is Success<List<CategoryEntity>>) {
+        filterMasterList.clear();
         filterMasterList = result.data;
-        _updateFilterAndAllocatedAccountsData(emit, LinkedLoanStatus.success,
-            isInitialLoad: true);
+        isInitialValue = true;
       } else if (result is Fail) {
         _handleFailure(emit, result as Fail, LinkedLoanStatus.failure);
       }
     }
+    _updateFilterAndAllocatedAccountsData(emit, LinkedLoanStatus.success,
+        isInitialLoad: isInitialValue);
   }
 
   void _resetLinkedLoanEntity() {

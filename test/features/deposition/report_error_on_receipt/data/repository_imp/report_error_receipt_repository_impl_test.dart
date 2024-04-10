@@ -42,7 +42,7 @@ void main() {
   group("Report Error on receipt", () {
     test("Report Error on receipt when Network is not connected", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(false));
       when(() => mockReportErrReceiptApi.reportErrReceiptService(
               reportErrRequestModel: reportErrRequestModel))
@@ -57,7 +57,7 @@ void main() {
 
     test("Report Error on receipt when API failure", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockReportErrReceiptApi.reportErrReceiptService(
               reportErrRequestModel: reportErrRequestModel))

@@ -256,7 +256,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   }
 
   Future<void> _getNetworkStatus(Emitter<RecordPtpDataState> emit) async {
-    await NetworkConnectivityInfo().isConnected().then((value) {
+    await NetworkConnectivityInfo().isInternetAvailable().then((value) {
       recordPtpMomEntity.isOffline = !value;
     });
   }

@@ -106,18 +106,18 @@ void main() {
 
     test("Network Status when connected", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
-      final result = await mockNetworkConnectivityInfo.isConnected();
+      final result = await mockNetworkConnectivityInfo.isInternetAvailable();
       //assert
       expect(result, equals(true));
     });
 
     test("Network Status when not connected", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(false));
-      final result = await mockNetworkConnectivityInfo.isConnected();
+      final result = await mockNetworkConnectivityInfo.isInternetAvailable();
       //Assert
       expect(result, equals(false));
     });
@@ -229,7 +229,7 @@ void main() {
           status: "success",
           accountData: AccountData(accountDetails: dataList));
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() =>
               mockAccountDetailsApi.fetchAccountDetails(hpaNumber: "5740871"))
@@ -246,7 +246,7 @@ void main() {
       var expectedResponse = AccountDetailsResponseModel(
           status: "failure", accountData: AccountData(accountDetails: []));
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockAccountDetailsApi.fetchAccountDetails())
           .thenAnswer((_) => Future.value(expectedResponse));
@@ -274,7 +274,7 @@ void main() {
       ]);
       UserInfoEntity userInfoEntity = UserInfoEntity(branchCode: "");
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockUserInfoRepository.getUserInfo())
           .thenAnswer((_) => Future.value(userInfoEntity));
@@ -291,7 +291,7 @@ void main() {
       var expectedResponse =
           PaymentHistoryResponseModel(status: kFail, paymentHistoryData: []);
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockPaymentHistoryApi.fetchPaymentHistory())
           .thenAnswer((_) => Future.value(expectedResponse));
@@ -301,7 +301,7 @@ void main() {
 
     test("Payment History Offline", () async {
       Map<String, String?>? query = {};
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(false));
       when(() => mockAllocatedAccountsDbDataSource
           .fetchAccountListing(0, AllocatedAccountsConstants.kPageSize, query,

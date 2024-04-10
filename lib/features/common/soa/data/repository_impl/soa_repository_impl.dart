@@ -18,7 +18,7 @@ class SOARepositoryImpl extends SOARepository {
   @override
   Future<Result<SOAEntity>> fetchSOADetails(
       String? contractNo, String? userId, String? soaDate) async {
-    if (await networkInfo.isConnected() == false) {
+    if (await networkInfo.isInternetAvailable() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {

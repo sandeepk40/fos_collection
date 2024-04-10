@@ -10,7 +10,6 @@ import "../../../../common/master_config.dart";
 import "../../../../data_sync/outbound/data/models/record_ptp_request_mapper.dart";
 import "../../../../data_sync/outbound/domain/repository/isolate_outbound_sync_manager.dart";
 import "../../domain/entities/consumed_limit_entity.dart";
-import "../../domain/entities/consumed_limit_entity.dart";
 import "../../domain/entities/customer_traceable_entity.dart";
 import "../../domain/entities/record_ptp_entity.dart";
 import "package:network/endpoints/common/error_response.dart";
@@ -115,7 +114,7 @@ class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
   @override
   Future<Result<CustomerTraceableEntity>> getCustomerTraceableDetails(
       {String? hpaNumber, String? dispositionType, String? contactMode}) async {
-    if (await networkInfo.isConnected() == false) {
+    if (await networkInfo.isInternetAvailable() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
@@ -146,7 +145,7 @@ class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
   @override
   Future<Result<SuperVisorVisitEntity>> getSuperVisorVisitDetails(
       {String? hpaNumber}) async {
-    if (await networkInfo.isConnected() == false) {
+    if (await networkInfo.isInternetAvailable() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
@@ -190,7 +189,7 @@ class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
 
   @override
   Future<Result<void>> offlineRestriction() async {
-    if (await networkInfo.isConnected() == false) {
+    if (await networkInfo.isInternetAvailable() == false) {
       var collectPayments = _dataSource.unSyncCollectPayments();
       if (collectPayments.length >=
           MasterConfig.dataConfig.kFEsOfflineNoOfRecipeCollectionLimit) {
@@ -217,7 +216,7 @@ class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
 
   @override
   Future<bool> checkOnline() async {
-    return networkInfo.isConnected();
+    return networkInfo.isInternetAvailable();
   }
 
   @override
@@ -225,7 +224,7 @@ class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
       {required String clusterId,
       required String receiptDate,
       String? amount}) async {
-    if (await networkInfo.isConnected() == false) {
+    if (await networkInfo.isInternetAvailable() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {

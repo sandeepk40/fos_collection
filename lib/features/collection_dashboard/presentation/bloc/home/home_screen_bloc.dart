@@ -191,7 +191,7 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
   }
 
   Future<bool> _getNetworkStatus() async {
-    return networkConnectivityInfo.isConnected();
+    return networkConnectivityInfo.isInternetAvailable();
   }
 
   FutureOr<void> _launchXOXOUrl(XOXOUrlLaunchTapEvent event,

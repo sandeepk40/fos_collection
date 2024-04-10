@@ -39,7 +39,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
   @override
   Future<Result<AccountDetailsEntity>> fetchAccountDetails(
       {AccountDetailsRequestModel? accountDetailsRequestModel}) async {
-    if (await networkInfo.isConnected() == false) {
+    if (await networkInfo.isInternetAvailable() == false) {
       return Result.success(getAccountDetailsOffline(
           accountDetailsRequestModel: accountDetailsRequestModel));
     }

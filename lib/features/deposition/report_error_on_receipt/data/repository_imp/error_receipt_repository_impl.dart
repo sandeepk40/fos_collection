@@ -22,7 +22,7 @@ class ErrorReceiptRepositoryImpl extends ErrorReceiptRepository {
 
   @override
   Future<Result<ReceiptDataEntity>> fetchErrorReceiptDetails() async {
-    if (await networkInfo.isConnected() == false) {
+    if (await networkInfo.isInternetAvailable() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {

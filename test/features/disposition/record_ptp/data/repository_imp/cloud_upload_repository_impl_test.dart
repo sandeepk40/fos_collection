@@ -68,7 +68,7 @@ void main() {
       recordPtpEntity.selectedVehicleImages = [
         XFile("test/resources/test_image.png")
       ];
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
               requestValues: uploadRequest))
@@ -96,7 +96,7 @@ void main() {
         XFile("test/resources/test_image.png")
       ];
 
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
               requestValues: uploadRequest))
@@ -125,7 +125,7 @@ void main() {
       recordPtpEntity.selectedInsuranceClaimFormImages = [
         XFile("test/resources/test_image.png")
       ];
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
               requestValues: uploadRequest))
@@ -155,7 +155,7 @@ void main() {
         XFile("test/resources/test_image.png")
       ];
 
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
               requestValues: uploadRequest))
@@ -184,7 +184,7 @@ void main() {
         XFile("test/resources/test_image.png")
       ];
 
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
               requestValues: uploadRequest))
@@ -212,7 +212,7 @@ void main() {
       recordPtpEntity.selectedDeathCertificateImages = [
         XFile("test/resources/test_image.png")
       ];
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
               requestValues: uploadRequest))
@@ -242,7 +242,7 @@ void main() {
         XFile("test/resources/test_image.png")
       ];
 
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
               requestValues: uploadRequest))
@@ -271,7 +271,7 @@ void main() {
       recordPtpEntity.selectedFIRImages = [
         XFile("test/resources/test_image.png")
       ];
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
               requestValues: uploadRequest))
@@ -303,7 +303,7 @@ void main() {
       recordPtpEntity.selectedVehicleImages = [
         XFile("test/resources/test_image.png")
       ];
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
               requestValues: uploadRequest))
@@ -334,7 +334,7 @@ void main() {
       recordPtpEntity.selectedVehicleImages = [
         XFile("test/resources/test_image.png")
       ];
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
               requestValues: uploadRequest))
@@ -366,7 +366,7 @@ void main() {
       recordPtpEntity.selectedVehicleImages = [
         XFile("test/resources/test_image.png")
       ];
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
               requestValues: uploadRequest))
@@ -398,7 +398,7 @@ void main() {
       recordPtpEntity.selectedVehicleImages = [
         XFile("test/resources/test_image.png")
       ];
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
               requestValues: uploadRequest))
@@ -430,7 +430,7 @@ void main() {
       recordPtpEntity.selectedVehicleImages = [
         XFile("test/resources/test_image.png")
       ];
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
               requestValues: uploadRequest))
@@ -461,7 +461,7 @@ void main() {
       recordPtpEntity.selectedVehicleImages = [
         XFile("test/resources/test_image.png")
       ];
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
               requestValues: uploadRequest))
@@ -493,7 +493,7 @@ void main() {
       recordPtpEntity.selectedVehicleImages = [
         XFile("test/resources/test_image.png")
       ];
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
               requestValues: uploadRequest))
@@ -525,7 +525,7 @@ void main() {
       recordPtpEntity.selectedVehicleImages = [
         XFile("test/resources/test_image.png")
       ];
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
               requestValues: uploadRequest))
@@ -556,7 +556,7 @@ void main() {
       recordPtpEntity.selectedVehicleImages = [
         XFile("test/resources/test_image.png")
       ];
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
               requestValues: uploadRequest))
@@ -584,7 +584,7 @@ void main() {
       recordPtpEntity.selectedDeathCertificateImages = [
         XFile("test/resources/test_image.png")
       ];
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
               requestValues: uploadRequest))
@@ -605,7 +605,7 @@ void main() {
       recordPtpEntity.selectedConsentLetterImages = [
         XFile("test/resources/test_image.png")
       ];
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
               requestValues: uploadRequest))
@@ -632,7 +632,7 @@ void main() {
       recordPtpEntity.selectedVehicleImages = [
         XFile("test/resources/test_image.png")
       ];
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
               requestValues: uploadRequest))
@@ -660,7 +660,7 @@ void main() {
         XFile("test/resources/test_image.png")
       ];
 
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
               requestValues: uploadRequest))
@@ -689,7 +689,7 @@ void main() {
         XFile("test/resources/test_image.png")
       ];
 
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
               requestValues: uploadRequest))
@@ -719,7 +719,7 @@ void main() {
       recordPtpEntity.selectedProofOfImages = [
         XFile("test/resources/test_image.png")
       ];
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
               requestValues: uploadRequest))
@@ -748,7 +748,7 @@ void main() {
       recordPtpEntity.selectedVehicleImages = [
         XFile("test/resources/test_image.png")
       ];
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
               requestValues: uploadRequest))
@@ -777,7 +777,7 @@ void main() {
       recordPtpEntity.selectedVehicleImages = [
         XFile("test/resources/test_image.png")
       ];
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
               requestValues: uploadRequest))
@@ -804,7 +804,7 @@ void main() {
       recordPtpEntity.selectedVehicleImages = [
         XFile("test/resources/test_image.png")
       ];
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
               requestValues: uploadRequest))
@@ -833,7 +833,7 @@ void main() {
       recordPtpEntity.selectedVehicleImages = [
         XFile("test/resources/test_image.png")
       ];
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockRecordPtpMomApi.uploadMediaFilesToS3(
               requestValues: uploadRequest))

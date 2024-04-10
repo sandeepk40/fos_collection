@@ -45,7 +45,7 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
         notificationList: notificationList,
         isNotificationItemClicked: false,
         key: ValueKey(count),
-        networkStatus: await networkConnectivityInfo.isConnected()));
+        networkStatus: await networkConnectivityInfo.isInternetAvailable()));
   }
 
   Future<void> _updateReadStatus(
@@ -61,7 +61,7 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
         selectedNotification: notificationList.firstWhere(
             (element) => element.notificationId == event.notificationId),
         key: ValueKey(count),
-        networkStatus: await networkConnectivityInfo.isConnected()));
+        networkStatus: await networkConnectivityInfo.isInternetAvailable()));
   }
 
   Future<void> _fetchUserNotification() async {

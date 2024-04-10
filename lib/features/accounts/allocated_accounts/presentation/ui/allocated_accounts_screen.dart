@@ -13,14 +13,12 @@ import "../../../../../core/components/contact_list_bottom_sheet.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../core/constants/allocated_accounts_widget_keys.dart";
-import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/utils/timer_service.dart";
 import "../../../../collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
 import "../../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
-import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../../widgets/offline_widget.dart";
 import "../../../account_filter/domain/entities/category_entity.dart";
 import "../../allocated_accounts_constants.dart";
@@ -436,7 +434,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
   }
 
   Future<bool> getNetworkStatus() async {
-    return NetworkConnectivityInfo().isConnected();
+    return NetworkConnectivityInfo().isInternetAvailable();
   }
 
   @override

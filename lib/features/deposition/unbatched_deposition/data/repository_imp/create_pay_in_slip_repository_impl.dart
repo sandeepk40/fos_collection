@@ -22,7 +22,7 @@ class CreatePayInSlipRepositoryImpl extends CreatePayInSlipRepository {
   @override
   Future<Result<CreatePayInSlipEntity>> createPayInSlip(
       CreatePayInSlipRequestModel createPayInSlipRequestModel) async {
-    if (await networkInfo.isConnected() == false) {
+    if (await networkInfo.isInternetAvailable() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {

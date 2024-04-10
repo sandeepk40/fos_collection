@@ -22,7 +22,7 @@ class OnlineCallRepositoryImpl extends OnlineCallRepository {
   @override
   Future<Result<CallStatusEntity>> requestOnlineCall(
       {String? customerNumber, String? agentNumber}) async {
-    if (await networkInfo.isConnected() == false) {
+    if (await networkInfo.isInternetAvailable() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {

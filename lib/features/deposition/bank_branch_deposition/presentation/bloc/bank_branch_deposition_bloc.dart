@@ -358,8 +358,10 @@ class BankBranchDepositionBloc
     emit(state.copyWith(
         depositionState: BankBranchDepositionStateStatus.loading));
 
-    Result<List<MappedBankDetailEntity>> result =
-        await userBankListRepository.getBankListMappedToUser();
+    final UserInfoEntity userInfoEntity =
+        await userInfoRepository.getUserInfo();
+    Result<List<MappedBankDetailEntity>> result = await userBankListRepository
+        .getBankListMappedToUser(branchCode: userInfoEntity.branchCode ?? "",);
 
     if (result is Success<List<MappedBankDetailEntity>>) {
       bankBranchDepositionEntity.listBankDetails = result.data;

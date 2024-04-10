@@ -10,6 +10,7 @@ abstract class UserBankListApi {
   factory UserBankListApi(Dio dio) = _UserBankListApi;
 
   @GET("users/userBankDetails")
-  Future<UserMappedBankResponseModel> getBankListMappedToUser();
-
+  Future<UserMappedBankResponseModel> getBankListMappedToUser({
+    @Query("branchCode") required String branchCode,
+  });
 }

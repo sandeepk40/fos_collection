@@ -134,6 +134,17 @@
          "type":"String"
         }
       }
+    }
+  "consumedLimitErrorText": "Cluster level cash limit exceeded for this customer. Please collect payment using Cheque/DD or digital mode",
+  "consumedLimitCollectPaymentCashErrorText":"Based on cluster cash limit, max. of Rs.{allowedAmount} cash payment is only allowed currently.",
+    "@consumedLimitCollectPaymentCashErrorText": {
+        "placeholders": {
+          "allowedAmount": {
+           "type":"String"
+          }
+        }
+      }
+}
     },
   "ptpMomHistory":"PTP/MOM history",
   "viewPtpMomHistory":"View PTP/MOM History",

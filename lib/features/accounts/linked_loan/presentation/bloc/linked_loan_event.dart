@@ -15,6 +15,8 @@ class LinkedLoanInitialEvent extends LinkedLoanEvent {
   List<Object> get props => [accountDetailsEntity];
 }
 
+class LoadMoreLinkedLoansEvent extends LinkedLoanEvent {}
+
 class UpdateSelectedChipEvent extends LinkedLoanEvent {
   final SubCategoryEntity selectedChip;
   const UpdateSelectedChipEvent(this.selectedChip);
@@ -32,3 +34,8 @@ class UpdateDataOnApplyFilterListEvent extends LinkedLoanEvent {
 }
 
 class FilterRefreshEvent extends LinkedLoanEvent {}
+
+class OnSearchWidgetTapEvent extends LinkedLoanEvent {
+  final bool? isSearchWidgetEnabled;
+  const OnSearchWidgetTapEvent({this.isSearchWidgetEnabled});
+}

@@ -107,31 +107,67 @@ class LinkedLoanCardWidget extends StatelessWidget {
                   thickness: Constants.kSize1,
                   color: context.getColor(AppColor.primary_light_grey1)),
             ),
-            const SizedBox(height: Constants.kPadding20),
-            Row(
-              children: [
-                Icon(
-                  Icons.info_outlined,
-                  color: context.getColor(AppColor.secondary_dark_blue),
-                  size: Constants.kSize20,
-                ),
-                SizedBox(width: Constants.kPadding4),
-                Text(
-                  "Customer not traceable and vehicle traceable",
-                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                      color: context.getColor(AppColor.secondary_dark_blue)),
-                ),
-              ],
+            Visibility(
+              visible: linkedLoanItem.dispositionAlert != null,
+              child: Column(
+                children: [
+                  const SizedBox(height: Constants.kPadding20),
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.info_outlined,
+                        color: context.getColor(AppColor.secondary_dark_blue),
+                        size: Constants.kSize20,
+                      ),
+                      SizedBox(width: Constants.kPadding4),
+                      Text(
+                        "Customer not traceable and vehicle traceable",
+                        style: Theme.of(context)
+                            .textTheme
+                            .labelMedium
+                            ?.copyWith(
+                                color: context
+                                    .getColor(AppColor.secondary_dark_blue)),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
             const SizedBox(height: Constants.kPadding10),
-            ListView.builder(
-              physics: NeverScrollableScrollPhysics(),
-              shrinkWrap: true,
-              itemCount: 3,
-              itemBuilder: (BuildContext context, int index) {
-                return AlertLabelWithIconWidget();
-              },
-            )
+            Visibility(
+              visible: linkedLoanItem.nonDispositionAlert != null,
+              child: Column(
+                children: [
+                  if (linkedLoanItem.nonDispositionAlert?.paymentAmount != null)
+                    AlertLabelWithIconWidget(
+                      alertText: context.allocatedAccountLocalization
+                          .alertTextAmountReceived(
+                              linkedLoanItem.nonDispositionAlert?.paymentAmount
+                                      ?.toInt() ??
+                                  0,
+                              linkedLoanItem.nonDispositionAlert?.paymentDate ??
+                                  ""),
+                    ),
+                  if (linkedLoanItem.nonDispositionAlert?.repossessionDate !=
+                      null)
+                    AlertLabelWithIconWidget(
+                      alertText: context.allocatedAccountLocalization
+                          .alertTextRepossessionDone(linkedLoanItem
+                                  .nonDispositionAlert?.repossessionDate ??
+                              ""),
+                    ),
+                  if (linkedLoanItem.nonDispositionAlert?.legalInitiated ??
+                      false)
+                    AlertLabelWithIconWidget(
+                      alertText: context.allocatedAccountLocalization
+                          .alertTextLegalInitiated(linkedLoanItem
+                                  .nonDispositionAlert?.legalInitiatedDate ??
+                              ""),
+                    ),
+                ],
+              ),
+            ),
           ],
         ),
       ),

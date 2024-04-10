@@ -132,7 +132,8 @@ class AccountDetailsBloc
           accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
           networkInfo: NetworkConnectivityInfo(),
           accountDetailsApi: AccountDetailsApi(
-            CollectionNetworkClient().dio,
+            DioHelper.getDioClientMockoon(),
+            // CollectionNetworkClient().dio,
           ),
         );
     paymentHistoryRepository = paymentHistoryRepo ??
@@ -430,16 +431,18 @@ class AccountDetailsBloc
     }
 
     final RecordPrintRequestModel recordPrintRequestModel =
-    RecordPrintRequestModel(
-        hpaNo: event.historyEntity.hpaNo ?? "",
-        receiptNo: event.itemEntity.receiptNo ?? "",
-        amount: event.itemEntity.amount.toString(),
-        mode: event.itemEntity.paymentMode ?? "",
-        mobileNumber: event.historyEntity.contactNo ?? "");
+        RecordPrintRequestModel(
+            hpaNo: event.historyEntity.hpaNo ?? "",
+            receiptNo: event.itemEntity.receiptNo ?? "",
+            amount: event.itemEntity.amount.toString(),
+            mode: event.itemEntity.paymentMode ?? "",
+            mobileNumber: event.historyEntity.contactNo ?? "");
     _onPrintReceiptClick(recordPrintRequestModel, emit);
   }
 
-  FutureOr<void> _onPrintReceiptClick(RecordPrintRequestModel recordPrintRequestModel, Emitter<AccountDetailsDataState> emit) async {
+  FutureOr<void> _onPrintReceiptClick(
+      RecordPrintRequestModel recordPrintRequestModel,
+      Emitter<AccountDetailsDataState> emit) async {
     final Result<dynamic>? result =
         await recordPaymentPrintRepository?.paymentRecordReceipt(
             recordPrintRequestModel: recordPrintRequestModel);

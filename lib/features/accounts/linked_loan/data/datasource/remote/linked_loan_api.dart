@@ -11,6 +11,12 @@ abstract class LinkedLoanApi {
   @GET("account/get-linked-loan-details")
   Future<LinkedLoanResponseModel> fetchLinkedLoans(
     @Query("clusterId") String clusterId,
-    @Query("hpaNo") String hpaNumber,
-  );
+    @Query("hpaNo") String hpaNumber, {
+    @Query("pageNumber") int? pageNumber,
+    @Query("pageSize") int? pageSize,
+    @Query("searchText") String? searchText,
+    @Query("contactStatus") String? contactStatus,
+    @Query("businessLine") String? businessLine,
+    @Query("executiveSapCode") String? executiveSapCode,
+  });
 }

@@ -9,11 +9,11 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/filter_chip/filter_chip_widget.dart";
+import "../../../../../core/components/search_widget.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/components/filter/domain/category_entity.dart";
 import "../../../account_details/domain/entities/account_details_entity.dart";
-import "../../../account_details/domain/entities/linked_loan_entity.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "components/linked_loan_card_widget.dart";
 import "../bloc/linked_loan_bloc.dart";
@@ -46,10 +46,20 @@ class LinkedLoanView extends StatefulWidget {
 }
 
 class _LinkedLoanViewState extends State<LinkedLoanView> {
+  final ScrollController _scrollController = ScrollController();
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
+    _scrollController.addListener(_loadMoreData);
+  }
+
+  void _loadMoreData() {
+    if (_scrollController.position.pixels ==
+        _scrollController.position.maxScrollExtent) {
+      context.read<LinkedLoanBloc>().add(LoadMoreLinkedLoansEvent());
+    }
   }
 
   @override
@@ -67,22 +77,32 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
       return Scaffold(
         backgroundColor: context.getColor(AppColor.primary_background_white),
         appBar: AppBarFullScreenWidget(
-          titleWidget: Text(
-            context.allocatedAccountLocalization.linkedLoanDetailsLabelText,
-            style: AppFonts.georamaMedium16,
-          ),
+          titleWidget: state.isSearched
+              ? _showSearchWidget(context)
+              : Text(
+                  context
+                      .allocatedAccountLocalization.linkedLoanDetailsLabelText,
+                  style: AppFonts.georamaMedium16,
+                ),
           centerTitle: false,
           automaticallyImplyLeading: false,
           trailingIcons: <Widget>[
-            IconButton(
-              icon: Icon(
-                FOSIcons.search_icon,
-                size: Constants.kSize16,
-                color: context.getColor(AppColor.primary_dark_grey),
-                semanticLabel: AllocatedAccountsConstants.kSearchIconLabel,
-              ),
-              onPressed: () {},
-            ),
+            state.isSearched
+                ? IgnorePointer()
+                : IconButton(
+                    icon: Icon(
+                      FOSIcons.search_icon,
+                      size: Constants.kSize16,
+                      color: context.getColor(AppColor.primary_dark_grey),
+                      semanticLabel:
+                          AllocatedAccountsConstants.kSearchIconLabel,
+                    ),
+                    onPressed: () {
+                      context.read<LinkedLoanBloc>().add(
+                          const OnSearchWidgetTapEvent(
+                              isSearchWidgetEnabled: true));
+                    },
+                  ),
             kebabMenuButton(
                 key: GlobalKey(),
                 popList: [
@@ -105,7 +125,13 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
               semanticLabel: AllocatedAccountsConstants.kBackButtonLabel,
             ),
             onPressed: () {
-              Navigator.of(context).pop();
+              if (state.isSearched) {
+                context
+                    .read<LinkedLoanBloc>()
+                    .add(LinkedLoanInitialEvent(widget.accountDetailsEntity));
+              } else {
+                Navigator.of(context).pop();
+              }
             },
           ),
         ),
@@ -124,8 +150,7 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
                     onLocationClick: () {},
                   ),
                   Visibility(
-                    visible:
-                        true, //TODO: Based Search Icon click handle this visibility
+                    visible: !state.isSearched,
                     child: Padding(
                       padding: EdgeInsets.only(
                           top: Constants.kPadding20,
@@ -146,26 +171,57 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
                     ),
                   ),
                   Expanded(
-                    child: ListView.builder(
-                      itemCount:
-                          state.linkedLoanDataEntity?.linkedLoans?.length ?? 0,
-                      itemBuilder: (BuildContext context, int index) {
-                        if (state.linkedLoanDataEntity?.linkedLoans
-                                ?.isNotEmpty ??
-                            false) {
-                          return LinkedLoanCardWidget(
-                              linkedLoanItem: state
-                                  .linkedLoanDataEntity!.linkedLoans![index]);
-                        } else {
-                          return IgnorePointer();
-                        }
-                      },
+                    child: Column(
+                      children: [
+                        Expanded(
+                          child: ListView.builder(
+                            shrinkWrap: true,
+                            controller: _scrollController,
+                            itemCount: state.linkedLoanDataEntity?.linkedLoans
+                                    ?.length ??
+                                0,
+                            itemBuilder: (BuildContext context, int index) {
+                              if (state.linkedLoanDataEntity?.linkedLoans
+                                      ?.isNotEmpty ??
+                                  false) {
+                                return LinkedLoanCardWidget(
+                                    linkedLoanItem: state.linkedLoanDataEntity!
+                                        .linkedLoans![index]);
+                              } else {
+                                return IgnorePointer();
+                              }
+                            },
+                          ),
+                        ),
+                        Visibility(
+                          visible: state.loadMore,
+                          child: Container(
+                            height: 48,
+                            padding: EdgeInsets.only(bottom: 8),
+                            child: CustomLoadingIndicator(),
+                          ),
+                        ),
+                      ],
                     ),
                   )
                 ],
               ),
       );
     });
+  }
+
+  Widget _showSearchWidget(BuildContext context) {
+    return SearchWidget(
+      searchTextMaxLength: AllocatedAccountsConstants.kMaxLength15,
+      searchFieldHintText:
+          context.collectionCommonLocalization.searchFieldHintTextText,
+      searchRegXText: AllocatedAccountsConstants.kSearchRegXText,
+      onClickSearchIcon: (searchText) {
+        // context
+        //     .read<HomeScreenBloc>()
+        //     .add(SearchScreenSearchIconTapEvent(searchText: searchText));
+      },
+    );
   }
 
   void getSelectedFilterClosure(

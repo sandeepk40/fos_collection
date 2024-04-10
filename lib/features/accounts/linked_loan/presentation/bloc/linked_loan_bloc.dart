@@ -9,11 +9,9 @@ import "../../../../../core/components/filter/domain/filter_category_entity.dart
 import "../../../../../core/components/filter/domain/search_filter_entity.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/utils/network_helper.dart";
-import "../../../../../network/network_service.dart";
 import "../../../account_details/domain/entities/account_details_entity.dart";
-import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../data/datasource/remote/linked_loan_filter_api.dart";
-import "../../data/model/linked_loan_response_model.dart";
+import '../../domain/entities/linked_loan_request_entity.dart';
 import "../../data/repository_imp/linked_loan_filter_repository_impl.dart";
 import "../../data/repository_imp/linked_loan_repository_impl.dart";
 import "../../domain/entities/linked_loan_entity.dart";
@@ -29,6 +27,10 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
   late LinkedLoanFilterRepository linkedLoanFilterRepository;
   List<CategoryEntity> filterMasterList = [];
   List<SubCategoryEntity> selectedCollectionStatusList = [];
+  late LinkedLoanRequestEntity linkedLoanRequestEntity;
+  LinkedLoanDataEntity? linkedLoanDataEntity = LinkedLoanDataEntity();
+  // bool isSearchEnabled = false;
+
   LinkedLoanBloc(
       {LinkedLoanRepository? linkedLoanRepository,
       LinkedLoanFilterRepository? linkedLoanFilterRepository})
@@ -46,10 +48,12 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
           ),
         );
 
-    on<LinkedLoanInitialEvent>(_onFetchLinkedLoanAccountsOnInitial);
+    on<LinkedLoanInitialEvent>(_onInitialEvent);
     on<UpdateSelectedChipEvent>(_onCollectionChipTapped);
     on<UpdateDataOnApplyFilterListEvent>(_onApplyFilterDataUpdateEvent);
     on<FilterRefreshEvent>(_onFilterRefreshEvent);
+    on<OnSearchWidgetTapEvent>(_onTapSearchIcon);
+    on<LoadMoreLinkedLoansEvent>(_onFetchLoadMoreLinkedLoans);
   }
 
   void _handleFailure(
@@ -64,28 +68,36 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
     _updateFilterAndAllocatedAccountsData(emit, LinkedLoanStatus.success);
   }
 
-  FutureOr<void> _onFetchLinkedLoanAccountsOnInitial(
+  //Search Started
+  FutureOr<void> _onTapSearchIcon(
+      OnSearchWidgetTapEvent event, Emitter<LinkedLoanState> emit) async {
+    // isSearchEnabled = event.isSearchWidgetEnabled!;
+    linkedLoanDataEntity?.linkedLoans?.clear();
+    _resetFilterMasterDataOnSearch();
+    emit(state.copyWith(
+      isSearched: !state.isSearched,
+      status: LinkedLoanStatus.searchStarted,
+      linkedLoanDataEntity: linkedLoanDataEntity,
+    ));
+  }
+
+  FutureOr<void> _onInitialEvent(
       LinkedLoanInitialEvent event, Emitter<LinkedLoanState> emit) async {
     emit(state.copyWith(status: LinkedLoanStatus.loading));
+
     final accountDetail = event.accountDetailsEntity;
     if (accountDetail.customerDetailsEntity?.clusterId != null &&
         accountDetail.hpaNumber != null) {
-      final Result<LinkedLoanDataEntity> linkedLoanResult =
-          await linkedLoanRepository.fetchLinkedLoans(
-        accountDetail.customerDetailsEntity!.clusterId!,
-        accountDetail.hpaNumber!,
+      _resetLinkedLoanEntity();
+
+      linkedLoanRequestEntity = LinkedLoanRequestEntity(
+        clusterId: accountDetail.customerDetailsEntity!.clusterId!,
+        hpaNo: accountDetail.hpaNumber!,
+        pageNumber: 1,
+        pageSize: LinkedLoanConstants.kPageSize,
       );
-
-      if (linkedLoanResult is Success<LinkedLoanDataEntity>) {
-        emit(state.copyWith(
-            linkedLoanDataEntity: linkedLoanResult.data,
-            status: LinkedLoanStatus.success));
-      } else if (linkedLoanResult is Fail) {
-        _handleFailure(
-            emit, linkedLoanResult as Fail, LinkedLoanStatus.failure);
-      }
+      await _fetchLinkedLoanAccounts(emit);
     }
-
     final Result<List<CategoryEntity>> result =
         await linkedLoanFilterRepository.fetchLinkedLoansFilterData();
     if (result is Success<List<CategoryEntity>>) {
@@ -95,6 +107,81 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
     } else if (result is Fail) {
       _handleFailure(emit, result as Fail, LinkedLoanStatus.failure);
     }
+  }
+
+  void _resetLinkedLoanEntity() {
+    linkedLoanDataEntity?.customerName = null;
+    linkedLoanDataEntity?.totalNoOfAccounts = null;
+    linkedLoanDataEntity?.linkedLoans = [];
+  }
+
+  Future<void> _fetchLinkedLoanAccounts(Emitter<LinkedLoanState> emit,
+      {bool isSearch = false}) async {
+    final Result<LinkedLoanDataEntity> linkedLoanResult =
+        await linkedLoanRepository.fetchLinkedLoans(
+      linkedLoanRequestEntity,
+    );
+
+    if (linkedLoanResult is Success<LinkedLoanDataEntity>) {
+      final linkedLoanData = linkedLoanResult.data;
+      if (linkedLoanRequestEntity.pageNumber == 1) {
+        linkedLoanDataEntity?.totalNoOfAccounts =
+            linkedLoanData.totalNoOfAccounts;
+        linkedLoanDataEntity?.linkedLoans = linkedLoanData.linkedLoans;
+        linkedLoanDataEntity?.customerName = linkedLoanData.customerName;
+      } else {
+        linkedLoanDataEntity?.linkedLoans
+            ?.addAll(linkedLoanData.linkedLoans ?? []);
+      }
+
+      emit(state.copyWith(
+          linkedLoanDataEntity: linkedLoanDataEntity,
+          isSearched: isSearch,
+          loadMore: false,
+          status: LinkedLoanStatus.success));
+    } else if (linkedLoanResult is Fail) {
+      _handleFailure(emit, linkedLoanResult as Fail, LinkedLoanStatus.failure);
+    }
+  }
+
+  //Load More records
+  FutureOr<void> _onFetchLoadMoreLinkedLoans(
+      LinkedLoanEvent event, Emitter<LinkedLoanState> emit) async {
+    if (linkedLoanDataEntity?.totalNoOfAccounts !=
+        linkedLoanDataEntity?.linkedLoans?.length) {
+      emit(state.copyWith(
+        loadMore: !state.loadMore,
+      ));
+      linkedLoanRequestEntity.pageNumber =
+          (linkedLoanRequestEntity.pageNumber ?? 0) + 1;
+      await _fetchLinkedLoanAccounts(emit);
+    }
+  }
+
+  // On Search reset the filter
+  void _resetFilterMasterDataOnSearch() {
+    //Reset Filter Data
+    if (filterMasterList.isNotEmpty) {
+      for (var filterCat in filterMasterList) {
+        filterCat.filterSelectedCount = 0;
+        filterCat.subCategories =
+            _getResetSubFilterData(filterCat.subCategories!);
+      }
+    }
+    //Reset Selected Collection List
+    selectedCollectionStatusList.clear();
+    // isSearchEnabled = false;
+  }
+
+  List<SubCategoryEntity> _getResetSubFilterData(
+      List<SubCategoryEntity> sourceSubList) {
+    List<SubCategoryEntity> subFilterList = [];
+    if (sourceSubList.isNotEmpty) {
+      for (var element in sourceSubList) {
+        subFilterList.add(SubCategoryEntity(name: element.name));
+      }
+    }
+    return subFilterList;
   }
 
   // on apply filters
@@ -216,10 +303,12 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
   }
 
   List<SubCategoryEntity> _getNewSubFilterCatData(
-      List<SubCategoryEntity> sourceSubList, CategoryEntity categoryEntity,{required bool isInitialLoad}) {
+      List<SubCategoryEntity> sourceSubList, CategoryEntity categoryEntity,
+      {required bool isInitialLoad}) {
     List<SubCategoryEntity> subFilterList = [];
     if (sourceSubList.isNotEmpty) {
-      if (categoryEntity.type == LinkedLoanConstants.kExecutive && isInitialLoad) {
+      if (categoryEntity.type == LinkedLoanConstants.kExecutive &&
+          isInitialLoad) {
         subFilterList.add(SubCategoryEntity(name: kSelectAll));
         subFilterList.add(SubCategoryEntity(name: kMyContracts));
       }
@@ -239,8 +328,9 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
     List<CategoryEntity>? deepCopyFilterData = [];
     if (sourceFilterList.isNotEmpty) {
       for (var filterCat in sourceFilterList) {
-        List<SubCategoryEntity> newSubCatData =
-            _getNewSubFilterCatData(filterCat.subCategories!, filterCat,isInitialLoad: isInitialLoad ?? false);
+        List<SubCategoryEntity> newSubCatData = _getNewSubFilterCatData(
+            filterCat.subCategories!, filterCat,
+            isInitialLoad: isInitialLoad ?? false);
 
         CategoryEntity newCategoryData = CategoryEntity(
           name: filterCat.name,

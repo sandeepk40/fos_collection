@@ -7,6 +7,7 @@ import "../../../../../network/network_service.dart";
 import "../../domain/entities/linked_loan_entity.dart";
 import "package:network/repository/models/result.dart";
 
+import "../../domain/entities/linked_loan_request_entity.dart";
 import "../../domain/repositories/linked_loan_repository.dart";
 import "../datasource/remote/linked_loan_api.dart";
 import "../model/linked_loan_response_model.dart";
@@ -28,13 +29,22 @@ class LinkedLoanRepositoryImpl extends LinkedLoanRepository {
 
   @override
   Future<Result<LinkedLoanDataEntity>> fetchLinkedLoans(
-      String clusterId, String hpaNo) async {
+      LinkedLoanRequestEntity linkedLoanRequestEntity) async {
     if (await networkInfo.isConnected() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
       LinkedLoanResponseModel responseModel =
-          await _linkedLoanApi.fetchLinkedLoans(clusterId, hpaNo);
+          await _linkedLoanApi.fetchLinkedLoans(
+        linkedLoanRequestEntity.clusterId,
+        linkedLoanRequestEntity.hpaNo,
+        pageSize: linkedLoanRequestEntity.pageSize,
+        pageNumber: linkedLoanRequestEntity.pageNumber,
+        searchText: linkedLoanRequestEntity.searchText,
+        businessLine: linkedLoanRequestEntity.businessLine,
+        contactStatus: linkedLoanRequestEntity.contactStatus,
+        executiveSapCode: linkedLoanRequestEntity.executiveSapCode,
+      );
       final linkedLoanEntity = _mapLinkedLoans(responseModel.data);
       switch (checkResponseStatus(responseModel.status.toLowerCase())) {
         case APIStatus.success:
@@ -56,8 +66,20 @@ class LinkedLoanRepositoryImpl extends LinkedLoanRepository {
             (e) => LinkedLoanItemEntity(
               allocationUser: e.allocationUser,
               contractStatus: e.contractStatus,
-              dispositionAlert: e.dispositionAlert,
-              dispositionAlertDate: e.dispositionAlertDate,
+              dispositionAlert: DispositionAlertEntity(
+                dispositionAlertDate: e.dispositionAlert?.dispositionAlertDate,
+                actionCode: e.dispositionAlert?.actionCode,
+                disposition: e.dispositionAlert?.disposition,
+                subDisposition: e.dispositionAlert?.subDisposition,
+              ),
+              nonDispositionAlert: NonDispositionAlertEntity(
+                legalInitiated: e.nonDispositionAlert?.legalInitiated,
+                legalInitiatedDate: e.nonDispositionAlert?.legalInitiatedDate,
+                paymentAmount: e.nonDispositionAlert?.paymentAmount,
+                paymentDate: e.nonDispositionAlert?.paymentDate,
+                repossessionDate: e.nonDispositionAlert?.repossessionDate,
+                repossessionStatus: e.nonDispositionAlert?.repossessionStatus,
+              ),
               executiveContactNumber: e.executiveContactNumber,
               executiveFirstName: e.executiveFirstName,
               executiveLastName: e.executiveLastName,

@@ -108,6 +108,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
     }
     selectedCollectionStatusList.clear();
     _updateSelectedCollectionStatusListFromMasterFilterList();
+    _getSelectedFilterData(filterMasterList);
     //TODO Filter Data With API CALL
     _updateFilterAndAllocatedAccountsData(emit, LinkedLoanStatus.success);
   }
@@ -154,6 +155,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
       selectedCollectionStatusList.add(collectionChip);
     }
     _updateMasterFilterListFromCollectionChips(selectedCollectionStatusList);
+    _getSelectedFilterData(filterMasterList);
     //TODO Filter Data With API CALL
     _updateFilterAndAllocatedAccountsData(
       emit,
@@ -188,6 +190,30 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
         }
       }
     }
+  }
+
+  Map<String, String?> _getSelectedFilterData(
+      List<CategoryEntity> selectedFilters) {
+    var selectedFilterData = <String, String?>{};
+    if (selectedFilters.isNotEmpty) {
+      for (var category in selectedFilters) {
+        category.subCategories?.forEach((element) {
+          element.isApplied = element.isOptionSelected;
+        });
+        final List<String>? subCategory = category.subCategories
+            ?.where((element) => element.isOptionSelected)
+            .toList()
+            .map((e) => e.name)
+            .toList();
+        if (subCategory?.isNotEmpty ?? false) {
+          selectedFilterData[category.type.toLowerCase()] =
+              subCategory?.join(", ");
+        } else {
+          selectedFilterData[category.type.toLowerCase()] = null;
+        }
+      }
+    }
+    return selectedFilterData;
   }
 
   List<SubCategoryEntity> _getCollectionStatusFromMasterFilterList(

@@ -1071,18 +1071,6 @@ abstract class DispositionAndDepositionLocalizations {
   /// **'Cash Offline'**
   String get cashOffline;
 
-  /// No description provided for @consumedLimitErrorText.
-  ///
-  /// In en, this message translates to:
-  /// **'Cluster level cash limit exceeded for this customer. Please collect payment using Cheque/DD or digital mode'**
-  String get consumedLimitErrorText;
-
-  /// No description provided for @consumedLimitCollectPaymentCashErrorText.
-  ///
-  /// In en, this message translates to:
-  /// **'Based on cluster cash limit, max. of Rs.{allowedAmount} cash payment is only allowed currently.'**
-  String consumedLimitCollectPaymentCashErrorText(String allowedAmount);
-
   /// No description provided for @noSearchRecordFoundText.
   ///
   /// In en, this message translates to:

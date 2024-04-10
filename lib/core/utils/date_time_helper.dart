@@ -119,10 +119,6 @@ class DateTimeHelper {
     return date;
   }
 
-  static String changeDateFormatCalendarDate(DateTime datetime) {
-    return DateFormat(DateFormater.yyyyMMdd).format(datetime);
-  }
-
   static List<DateTime> getNextCalenderDays(
       {required int numberOfDays, required DateTime dateTime}) {
     List<DateTime> daysList = [];

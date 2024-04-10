@@ -438,4 +438,49 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get distance => 'Kms travelled';
+
+  @override
+  String get captureYourLocation => 'Capture your location';
+
+  @override
+  String get locateOnMap => 'Locate on map';
+
+  @override
+  String get addressLine1 => 'Address Line 1';
+
+  @override
+  String get addressLine2 => 'Address Line 2';
+
+  @override
+  String get addressLine3 => 'Address Line 3';
+
+  @override
+  String get pinCode => 'Pincode';
+
+  @override
+  String get cityVillageLocation => 'City / Village / Location';
+
+  @override
+  String get taluka => 'Taluka';
+
+  @override
+  String get district => 'District';
+
+  @override
+  String get state => 'State';
+
+  @override
+  String get locateAddress => 'Locate Address';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get currentAddress => 'Current Address';
+
+  @override
+  String get pleaseEnterValidPinCode => 'Please enter a valid pin code';
 }

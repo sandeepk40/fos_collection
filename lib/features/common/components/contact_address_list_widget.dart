@@ -5,17 +5,23 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 import "../../../core/constants/app_colors.dart";
+import "../../../core/constants/app_constants.dart";
 import "../../../core/extensions/collection_localization_extension.dart";
 import "../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../account/domain/entities/contact_address_entity.dart";
 import "../../disposition/record_ptp/presentation/ui/components/fc_address_details_widget.dart";
+import "../add_address/presentation/ui/add_address_screen.dart";
 
 class ContactAddressListWidget extends StatelessWidget {
   final List<AddressEntity>? listAddressEntity;
   final Function(int selectedIndex)? onTapAddressItem;
+  final String? hpaNumber;
 
   const ContactAddressListWidget(
-      {super.key, required this.listAddressEntity, this.onTapAddressItem});
+      {super.key,
+      required this.listAddressEntity,
+      this.onTapAddressItem,
+      this.hpaNumber});
 
   @override
   Widget build(BuildContext context) {
@@ -37,12 +43,14 @@ class ContactAddressListWidget extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          context.collectionCommonLocalization.chooseAddressText,
+                          context
+                              .collectionCommonLocalization.chooseAddressText,
                           style: AppFonts.georamaSemiBold16,
                         ),
                         SizedBox(height: Constants.kSize5),
                         Text(
-                          context.collectionCommonLocalization.showingAllAddressDetailsText,
+                          context.collectionCommonLocalization
+                              .showingAllAddressDetailsText,
                           style: AppFonts.georamaRegular12,
                         ),
                       ],
@@ -69,25 +77,34 @@ class ContactAddressListWidget extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(
                     top: Constants.kSize10, bottom: Constants.kSize10),
-                child: Row(
-                  children: [
-                    IconButton(
-                      icon: Icon(
-                        FOSIcons.plus_icon,
-                        size: Constants.kSize16,
-                        color: context.getColor(AppColor.primary_disabled_grey),
-                        semanticLabel:
-                            AllocatedAccountsConstants.kMenuIconLabel,
+                child: InkWell(
+                  onTap: () {
+                    collectionGlobalNavigatorKey.currentState?.push(
+                      MaterialPageRoute(
+                        builder: (context) =>
+                            AddAddressScreen(hpaNumber: hpaNumber ?? ""),
                       ),
-                      onPressed: () {},
-                    ),
-                    Text(
-                      context.collectionCommonLocalization.addNewAddressText,
-                      style: AppFonts.georamaMedium14.copyWith(
-                          color:
-                              context.getColor(AppColor.primary_disabled_grey)),
-                    ),
-                  ],
+                    );
+                  },
+                  child: Row(
+                    children: [
+                      IconButton(
+                        icon: Icon(
+                          FOSIcons.plus_icon,
+                          size: Constants.kSize16,
+                          color: context.getColor(AppColor.secondary_blue),
+                          semanticLabel:
+                              AllocatedAccountsConstants.kMenuIconLabel,
+                        ),
+                        onPressed: () {},
+                      ),
+                      Text(
+                        context.collectionCommonLocalization.addNewAddressText,
+                        style: AppFonts.georamaMedium14.copyWith(
+                            color: context.getColor(AppColor.secondary_blue)),
+                      ),
+                    ],
+                  ),
                 ),
               ),
               ListView.separated(

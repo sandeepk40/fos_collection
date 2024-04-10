@@ -9,10 +9,13 @@ class ContactAddressWidget extends StatelessWidget {
   ContactAddressWidget(
       {super.key,
       this.addressEntity,
+      this.hpaNumber,
       this.contactAddressText,
       required this.onSelectedContactAddress});
+
   final List<AddressEntity>? addressEntity;
   final String? contactAddressText;
+  final String? hpaNumber;
   final Function(int selectedIndex) onSelectedContactAddress;
 
   @override
@@ -43,6 +46,7 @@ class ContactAddressWidget extends StatelessWidget {
       context: buildContext,
       builder: (context) {
         return ContactAddressListWidget(
+          hpaNumber: hpaNumber,
           listAddressEntity: listAdressEntity,
           onTapAddressItem: (selectedIndex) {
             onSelectedContactAddress(selectedIndex);

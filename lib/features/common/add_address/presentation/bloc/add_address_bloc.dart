@@ -1,0 +1,134 @@
+import 'dart:async';
+
+import 'package:bloc/bloc.dart';
+import "package:equatable/equatable.dart";
+import "package:flutter/material.dart";
+import 'package:meta/meta.dart';
+import "package:network/utils/connectivity_info.dart";
+
+import "../../data/repository_impl/add_address_repository_impl.dart";
+import "../../domain/entities/add_address_entity.dart";
+import "../../domain/entities/add_address_enums.dart";
+import "../../domain/entities/pin_code_address_entity.dart";
+import "../../domain/repositories/add_address_repository.dart";
+
+part 'add_address_event.dart';
+
+part 'add_address_state.dart';
+
+class AddAddressBloc extends Bloc<AddAddressEvent, AddAddressDataState> {
+  late AddAddressRepository? addAddressRepository;
+
+  AddAddressEntity addAddressEntity = AddAddressEntity();
+  int counter = 0;
+
+  AddAddressBloc({AddAddressRepository? addAddressRepository})
+      : super(AddAddressDataState()) {
+    on<IntialDataEvent>(_fetchIntialData);
+    on<UpdateFieldDataEvent>(_updateFieldData);
+    on<UpdatePinCodeEvent>(_updatePincode);
+    this.addAddressRepository = addAddressRepository ??
+        AddAddressRepositoryImpl(
+          networkInfo: NetworkConnectivityInfo(),
+        );
+  }
+
+  int uniqueStateCounter() {
+    counter = counter + 1;
+    return counter;
+  }
+
+  void updateAddressEntity(PinCodeAddressEnity? pinCodeAddressEnity) {
+    addAddressEntity.cityVillage =
+        pinCodeAddressEnity != null ? pinCodeAddressEnity.cityVillage : "";
+    addAddressEntity.cityVillageCode =
+        pinCodeAddressEnity != null ? pinCodeAddressEnity.cityVillageCode : "";
+    addAddressEntity.state =
+        pinCodeAddressEnity != null ? pinCodeAddressEnity.state : "";
+    addAddressEntity.stateCode =
+        pinCodeAddressEnity != null ? pinCodeAddressEnity.stateCode : "";
+    addAddressEntity.district =
+        pinCodeAddressEnity != null ? pinCodeAddressEnity.district : "";
+    addAddressEntity.districtCode =
+        pinCodeAddressEnity != null ? pinCodeAddressEnity.districtCode : "";
+    addAddressEntity.taluka =
+        pinCodeAddressEnity != null ? pinCodeAddressEnity.taluka : "";
+    addAddressEntity.talukaCode =
+        pinCodeAddressEnity != null ? pinCodeAddressEnity.talukaCode : "";
+  }
+
+  FutureOr<void> _updatePincode(
+      UpdatePinCodeEvent event, Emitter<AddAddressDataState> emit) async {
+    if (!event.pinCodeError) {
+      addAddressEntity.pincode = event.pinCode;
+      addAddressEntity.isPinCodeValid = false;
+      if (event.pinCode.length < 3) {
+        addAddressEntity.isPinCodeValid = null;
+        updateAddressEntity(null);
+        validateFields(emit);
+      }
+      if (event.isPinCodeSelected) {
+        addAddressEntity.isPinCodeValid = true;
+        PinCodeAddressEnity? pinCodeAddressEnity =
+            addAddressRepository?.getAddressFromZipCode(event.pinCode);
+        updateAddressEntity(pinCodeAddressEnity);
+        validateFields(emit);
+      }
+    } else {
+      updateAddressEntity(null);
+      addAddressEntity.isPinCodeValid = false;
+      validateFields(emit);
+    }
+  }
+
+  FutureOr<void> _fetchIntialData(
+      IntialDataEvent event, Emitter<AddAddressDataState> emit) async {}
+
+  FutureOr<void> _updateFieldData(
+      UpdateFieldDataEvent event, Emitter<AddAddressDataState> emit) async {
+    switch (event.addAddressFields) {
+      case AddAddressFields.addressLine1:
+        addAddressEntity.addressLine1 = event.value;
+        break;
+      case AddAddressFields.addressLine2:
+        addAddressEntity.addressLine2 = event.value;
+        break;
+      case AddAddressFields.addressLine3:
+        addAddressEntity.addressLine3 = event.value;
+        break;
+      case AddAddressFields.cityVillage:
+        addAddressEntity.cityVillage = event.value;
+        break;
+      case AddAddressFields.taluka:
+        addAddressEntity.taluka = event.value;
+        break;
+      case AddAddressFields.district:
+        addAddressEntity.district = event.value;
+        break;
+      case AddAddressFields.state:
+        addAddressEntity.state = event.value;
+        break;
+    }
+    validateFields(emit);
+  }
+
+  void validateFields(Emitter<AddAddressDataState> emit) {
+    if ((addAddressEntity.addressLine1 ?? "").isEmpty) {
+      addAddressEntity.isSubmitEnabled = false;
+    } else if ((addAddressEntity.addressLine2 ?? "").isEmpty) {
+      addAddressEntity.isSubmitEnabled = false;
+    } else if ((!(addAddressEntity.isPinCodeValid ?? false))) {
+      addAddressEntity.isSubmitEnabled = false;
+    } else {
+      addAddressEntity.isSubmitEnabled = true;
+    }
+    emit(state.copyWith(
+        addAddressEntity: addAddressEntity,
+        stateCounter: uniqueStateCounter()));
+  }
+
+  Future<List<String>?> searchZipCode({required String searchString}) async {
+    List<String>? zipCodes = addAddressRepository?.searchZipcode(searchString);
+    return zipCodes;
+  }
+}

@@ -13,6 +13,7 @@ int kAddCommentsMinLength = 5;
 int kAddMentionTextMinLength = 1;
 int kMaxLines1 = 1;
 int kMaxLength15 = 15;
+int kMaxLength6 = 6;
 int kMaxLength16 = 16;
 int kMaxLength255 = 255;
 int kIfscCodeLength11 = 11;

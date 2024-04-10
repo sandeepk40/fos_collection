@@ -143,5 +143,20 @@
  "customersCannotPay": "No. of customers that cannot pay",
  "customersWillNotPay": "No. of customers that will not pay",
  "customersNonContactable": "No. of customers non-contactable",
- "distance": "Kms travelled"
+  "distance": "Kms travelled",
+ "captureYourLocation": "Capture your location",
+ "locateOnMap": "Locate on map",
+ "addressLine1": "Address Line 1",
+ "addressLine2": "Address Line 2",
+ "addressLine3": "Address Line 3",
+ "pinCode": "Pincode",
+ "cityVillageLocation": "City / Village / Location",
+ "taluka": "Taluka",
+ "district": "District",
+ "state": "State",
+ "locateAddress": "Locate Address",
+ "confirm": "Confirm",
+ "edit": "Edit",
+ "currentAddress": "Current Address",
+ "pleaseEnterValidPinCode": "Please enter a valid pin code"
  }

@@ -11,6 +11,7 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../common/add_address/presentation/ui/add_address_screen.dart";
 import "../../../disposition_widget_keys.dart";
 import "../../utils/disposition_utils.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
@@ -168,6 +169,18 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                           }));
                           break;
                         }
+                      case 2:
+                        collectionGlobalNavigatorKey.currentState
+                            ?.push(MaterialPageRoute(builder: (buildContext) {
+                          return AddAddressScreen(
+                              hpaNumber: context
+                                      .read<RecordPtpBloc>()
+                                      .recordPtpMomEntity
+                                      .allocatedAccountEntity
+                                      ?.loanAccountNumber ??
+                                  "");
+                        }));
+                        break;
                       case 3:
                         {
                           collectionGlobalNavigatorKey.currentState

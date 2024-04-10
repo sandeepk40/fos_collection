@@ -56,8 +56,14 @@ LinkedLoanItemModel _$LinkedLoanItemModelFromJson(Map<String, dynamic> json) =>
       executiveLastName: json['executiveLastName'] as String? ?? '',
       allocationUser: json['allocationUser'] as String? ?? '',
       executiveContactNumber: json['executiveContactNumber'] as String? ?? '',
-      dispositionAlert: json['dispositionAlert'] as String? ?? '',
-      dispositionAlertDate: json['dispositionAlertDate'] as String? ?? '',
+      dispositionAlert: json['dispositionAlerts'] == null
+          ? null
+          : DispositionAlertModel.fromJson(
+              json['dispositionAlerts'] as Map<String, dynamic>),
+      nonDispositionAlert: json['nonDispositionAlerts'] == null
+          ? null
+          : NonDispositionAlertModel.fromJson(
+              json['nonDispositionAlerts'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$LinkedLoanItemModelToJson(
@@ -71,6 +77,46 @@ Map<String, dynamic> _$LinkedLoanItemModelToJson(
       'executiveLastName': instance.executiveLastName,
       'allocationUser': instance.allocationUser,
       'executiveContactNumber': instance.executiveContactNumber,
-      'dispositionAlert': instance.dispositionAlert,
+      'dispositionAlerts': instance.dispositionAlert,
+      'nonDispositionAlerts': instance.nonDispositionAlert,
+    };
+
+DispositionAlertModel _$DispositionAlertModelFromJson(
+        Map<String, dynamic> json) =>
+    DispositionAlertModel(
+      disposition: json['disposition'] as String? ?? '',
+      subDisposition: json['subDisposition'] as String? ?? '',
+      actionCode: json['actionCode'] as String? ?? '',
+      dispositionAlertDate: json['dispositionAlertDate'] as String? ?? '',
+    );
+
+Map<String, dynamic> _$DispositionAlertModelToJson(
+        DispositionAlertModel instance) =>
+    <String, dynamic>{
+      'disposition': instance.disposition,
+      'subDisposition': instance.subDisposition,
+      'actionCode': instance.actionCode,
       'dispositionAlertDate': instance.dispositionAlertDate,
+    };
+
+NonDispositionAlertModel _$NonDispositionAlertModelFromJson(
+        Map<String, dynamic> json) =>
+    NonDispositionAlertModel(
+      legalInitiated: json['legalInitiated'] as bool? ?? false,
+      legalInitiatedDate: json['legalInitiatedDate'] as String? ?? '',
+      paymentAmount: (json['paymentAmount'] as num?)?.toDouble() ?? 0.0,
+      paymentDate: json['paymentDate'] as String? ?? '',
+      repossessionDate: json['repossessionDate'] as String? ?? '',
+      repossessionStatus: json['repossessionStatus'] as String? ?? '',
+    );
+
+Map<String, dynamic> _$NonDispositionAlertModelToJson(
+        NonDispositionAlertModel instance) =>
+    <String, dynamic>{
+      'legalInitiated': instance.legalInitiated,
+      'legalInitiatedDate': instance.legalInitiatedDate,
+      'paymentAmount': instance.paymentAmount,
+      'paymentDate': instance.paymentDate,
+      'repossessionDate': instance.repossessionDate,
+      'repossessionStatus': instance.repossessionStatus,
     };

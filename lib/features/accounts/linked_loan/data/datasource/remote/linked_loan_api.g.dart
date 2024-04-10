@@ -21,13 +21,26 @@ class _LinkedLoanApi implements LinkedLoanApi {
   @override
   Future<LinkedLoanResponseModel> fetchLinkedLoans(
     String clusterId,
-    String hpaNumber,
-  ) async {
+    String hpaNumber, {
+    int? pageNumber,
+    int? pageSize,
+    String? searchText,
+    String? contactStatus,
+    String? businessLine,
+    String? executiveSapCode,
+  }) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'clusterId': clusterId,
       r'hpaNo': hpaNumber,
+      r'pageNumber': pageNumber,
+      r'pageSize': pageSize,
+      r'searchText': searchText,
+      r'contactStatus': contactStatus,
+      r'businessLine': businessLine,
+      r'executiveSapCode': executiveSapCode,
     };
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(

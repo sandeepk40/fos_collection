@@ -855,4 +855,19 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get update => 'Update';
+
+  @override
+  String alertTextAmountReceived(int amount, String date) {
+    return '₹. $amount received on $date';
+  }
+
+  @override
+  String alertTextRepossessionDone(String date) {
+    return 'Repossession done on $date';
+  }
+
+  @override
+  String alertTextLegalInitiated(String date) {
+    return 'Legal initiated on $date';
+  }
 }

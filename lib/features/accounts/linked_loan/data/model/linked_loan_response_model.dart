@@ -77,11 +77,11 @@ class LinkedLoanItemModel {
   @JsonKey(name: "executiveContactNumber", defaultValue: "")
   late String? executiveContactNumber;
 
-  @JsonKey(name: "dispositionAlert", defaultValue: "")
-  late String? dispositionAlert;
+  @JsonKey(name: "dispositionAlerts")
+  late DispositionAlertModel? dispositionAlert;
 
-  @JsonKey(name: "dispositionAlertDate", defaultValue: "")
-  late String? dispositionAlertDate;
+  @JsonKey(name: "nonDispositionAlerts")
+  late NonDispositionAlertModel? nonDispositionAlert;
 
   LinkedLoanItemModel({
     this.contractStatus,
@@ -93,11 +93,73 @@ class LinkedLoanItemModel {
     this.allocationUser,
     this.executiveContactNumber,
     this.dispositionAlert,
-    this.dispositionAlertDate,
+    this.nonDispositionAlert,
   });
 
   factory LinkedLoanItemModel.fromJson(Map<String, dynamic> json) =>
       _$LinkedLoanItemModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$LinkedLoanItemModelToJson(this);
+}
+
+@JsonSerializable()
+class DispositionAlertModel {
+  @JsonKey(name: "disposition", defaultValue: "")
+  late String? disposition;
+
+  @JsonKey(name: "subDisposition", defaultValue: "")
+  late String? subDisposition;
+
+  @JsonKey(name: "actionCode", defaultValue: "")
+  late String? actionCode;
+
+  @JsonKey(name: "dispositionAlertDate", defaultValue: "")
+  late String? dispositionAlertDate;
+
+  DispositionAlertModel({
+    this.disposition,
+    this.subDisposition,
+    this.actionCode,
+    this.dispositionAlertDate,
+  });
+
+  factory DispositionAlertModel.fromJson(Map<String, dynamic> json) =>
+      _$DispositionAlertModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$DispositionAlertModelToJson(this);
+}
+
+@JsonSerializable()
+class NonDispositionAlertModel {
+  @JsonKey(name: "legalInitiated", defaultValue: false)
+  late bool? legalInitiated;
+
+  @JsonKey(name: "legalInitiatedDate", defaultValue: "")
+  late String? legalInitiatedDate;
+
+  @JsonKey(name: "paymentAmount", defaultValue: 0.0)
+  late double? paymentAmount;
+
+  @JsonKey(name: "paymentDate", defaultValue: "")
+  late String? paymentDate;
+
+  @JsonKey(name: "repossessionDate", defaultValue: "")
+  late String? repossessionDate;
+
+  @JsonKey(name: "repossessionStatus", defaultValue: "")
+  late String? repossessionStatus;
+
+  NonDispositionAlertModel({
+    this.legalInitiated,
+    this.legalInitiatedDate,
+    this.paymentAmount,
+    this.paymentDate,
+    this.repossessionDate,
+    this.repossessionStatus,
+  });
+
+  factory NonDispositionAlertModel.fromJson(Map<String, dynamic> json) =>
+      _$NonDispositionAlertModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$NonDispositionAlertModelToJson(this);
 }

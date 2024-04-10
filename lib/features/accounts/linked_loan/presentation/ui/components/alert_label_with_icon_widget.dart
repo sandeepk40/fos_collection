@@ -4,7 +4,8 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 
 class AlertLabelWithIconWidget extends StatelessWidget {
-  const AlertLabelWithIconWidget({super.key});
+  final String alertText;
+  const AlertLabelWithIconWidget({super.key, required this.alertText});
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +20,7 @@ class AlertLabelWithIconWidget extends StatelessWidget {
             ),
             SizedBox(width: Constants.kPadding4),
             Text(
-              "₹. 1000 received on 15 Feb 2024",
+              alertText,
               style: Theme.of(context)
                   .textTheme
                   .labelMedium

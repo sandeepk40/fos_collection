@@ -98,14 +98,16 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
       );
       await _fetchLinkedLoanAccounts(emit);
     }
-    final Result<List<CategoryEntity>> result =
-        await linkedLoanFilterRepository.fetchLinkedLoansFilterData();
-    if (result is Success<List<CategoryEntity>>) {
-      filterMasterList = result.data;
-      _updateFilterAndAllocatedAccountsData(emit, LinkedLoanStatus.success,
-          isInitialLoad: true);
-    } else if (result is Fail) {
-      _handleFailure(emit, result as Fail, LinkedLoanStatus.failure);
+    if (filterMasterList.isEmpty) {
+      final Result<List<CategoryEntity>> result =
+          await linkedLoanFilterRepository.fetchLinkedLoansFilterData();
+      if (result is Success<List<CategoryEntity>>) {
+        filterMasterList = result.data;
+        _updateFilterAndAllocatedAccountsData(emit, LinkedLoanStatus.success,
+            isInitialLoad: true);
+      } else if (result is Fail) {
+        _handleFailure(emit, result as Fail, LinkedLoanStatus.failure);
+      }
     }
   }
 
@@ -188,15 +190,25 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
   FutureOr<void> _onApplyFilterDataUpdateEvent(
       UpdateDataOnApplyFilterListEvent event,
       Emitter<LinkedLoanState> emit) async {
-    emit(state.copyWith(status: LinkedLoanStatus.filterDataLoading));
+    linkedLoanRequestEntity.pageNumber = 1;
+    _resetLinkedLoanEntity();
+
+    emit(state.copyWith(status: LinkedLoanStatus.loading));
     List<CategoryEntity> filterList = event.filterData;
     if (filterList.isNotEmpty) {
       filterMasterList = filterList;
     }
     selectedCollectionStatusList.clear();
     _updateSelectedCollectionStatusListFromMasterFilterList();
-    _getSelectedFilterData(filterMasterList);
-    //TODO Filter Data With API CALL
+    final selectedFilterData = _getSelectedFilterData(filterMasterList);
+    linkedLoanRequestEntity.contactStatus =
+        selectedFilterData[LinkedLoanConstants.kContractStatus];
+    linkedLoanRequestEntity.businessLine =
+        selectedFilterData[LinkedLoanConstants.kBusinessLine];
+    // TODO: Once executive data receive remove the below comment
+    // linkedLoanRequestEntity.executiveSapCode = selectedFilterData[LinkedLoanConstants.kExecutive];
+
+    await _fetchLinkedLoanAccounts(emit);
     _updateFilterAndAllocatedAccountsData(emit, LinkedLoanStatus.success);
   }
 
@@ -221,7 +233,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
 
   FutureOr<void> _onCollectionChipTapped(
       UpdateSelectedChipEvent event, Emitter<LinkedLoanState> emit) async {
-    emit(state.copyWith(status: LinkedLoanStatus.filterDataLoading));
+    emit(state.copyWith(status: LinkedLoanStatus.loading));
     int selectedIndex = -1;
     SubCategoryEntity collectionChip = event.selectedChip;
     if (selectedCollectionStatusList.isNotEmpty) {
@@ -242,8 +254,17 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
       selectedCollectionStatusList.add(collectionChip);
     }
     _updateMasterFilterListFromCollectionChips(selectedCollectionStatusList);
-    _getSelectedFilterData(filterMasterList);
-    //TODO Filter Data With API CALL
+
+    final selectedFilterData = _getSelectedFilterData(filterMasterList);
+    linkedLoanRequestEntity.contactStatus =
+        selectedFilterData[LinkedLoanConstants.kContractStatus];
+    linkedLoanRequestEntity.businessLine =
+        selectedFilterData[LinkedLoanConstants.kBusinessLine];
+    // TODO: Once executive data receive remove the below comment
+    // linkedLoanRequestEntity.executiveSapCode = selectedFilterData[LinkedLoanConstants.kExecutive];
+
+    await _fetchLinkedLoanAccounts(emit);
+
     _updateFilterAndAllocatedAccountsData(
       emit,
       LinkedLoanStatus.success,

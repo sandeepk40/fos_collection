@@ -5,7 +5,6 @@ enum LinkedLoanStatus {
   success,
   loading,
   failure,
-  filterDataLoading,
   searchStarted,
   none,
 }

@@ -135,7 +135,7 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
             },
           ),
         ),
-        body: state.status == LinkedLoanStatus.loading
+        body: (state.status == LinkedLoanStatus.loading)
             ? Center(child: CustomLoadingIndicator())
             : Column(
                 children: [
@@ -193,6 +193,7 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
                             },
                           ),
                         ),
+                        // Pagination Loader
                         Visibility(
                           visible: state.loadMore,
                           child: Container(

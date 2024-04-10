@@ -11,6 +11,7 @@ enum SelectBankAccountStatus {
   failure,
   participateBankListSuccess,
   showAddAccountBottomSheet,
+  editBankAccount,
   addBankAccountSuccess,
   addBankAccountFailure,
   pennyDropNameMatchSuccess,
@@ -26,6 +27,7 @@ class SelectBankAccountState extends Equatable {
   final String selectedAccount;
   final String accountName;
   final String customerType;
+  final String accountType;
   final SelectBankAccountListEntity? selectBankAccountListEntity;
   final int selectAccountIndex;
   final String accountNumberErrMessage;
@@ -61,6 +63,7 @@ class SelectBankAccountState extends Equatable {
     this.nameMatchResponseEntity,
     this.selectBankAccountListEntity,
     this.tryAgainButtonCount = 0,
+    this.accountType = "",
   });
 
   SelectBankAccountState copyWith({
@@ -83,33 +86,36 @@ class SelectBankAccountState extends Equatable {
     VerifyBankAccountStatusResponseEntity? nameMatchResponseEntity,
     SelectBankAccountListEntity? selectBankAccountListEntity,
     int? tryAgainButtonCount,
+    String? accountType,
   }) {
     return SelectBankAccountState(
-        errorMessage: errorMessage ?? this.errorMessage,
-        accountNumberErrMessage:
-            accountNumberErrMessage ?? this.accountNumberErrMessage,
-        confirmAccountNumberErrMessage: confirmAccountNumberErrMessage ??
-            this.confirmAccountNumberErrMessage,
-        ifscCodeErrMessage: ifscCodeErrMessage ?? this.ifscCodeErrMessage,
-        showIFSCConfirmButton:
-            showIFSCConfirmButton ?? this.showIFSCConfirmButton,
-        isSubmittable: isSubmittable ?? this.isSubmittable,
-        showLoader: showLoader ?? this.showLoader,
-        bankName: bankName ?? this.bankName,
-        hpaNumber: hpaNumber ?? this.hpaNumber,
-        borrowerCoBorrowersMap:
-            borrowerCoBorrowersMap ?? this.borrowerCoBorrowersMap,
-        status: status ?? this.status,
-        selectedAccount: selectedAccount ?? this.selectedAccount,
-        accountName: accountName ?? this.accountName,
-        customerType: customerType ?? this.customerType,
-        isIndividual: isIndividual ?? this.isIndividual,
-        selectAccountIndex: selectAccountIndex ?? this.selectAccountIndex,
-        nameMatchResponseEntity:
-            nameMatchResponseEntity ?? this.nameMatchResponseEntity,
-        selectBankAccountListEntity:
-            selectBankAccountListEntity ?? this.selectBankAccountListEntity,
-        tryAgainButtonCount: tryAgainButtonCount ?? this.tryAgainButtonCount);
+      errorMessage: errorMessage ?? this.errorMessage,
+      accountNumberErrMessage:
+          accountNumberErrMessage ?? this.accountNumberErrMessage,
+      confirmAccountNumberErrMessage:
+          confirmAccountNumberErrMessage ?? this.confirmAccountNumberErrMessage,
+      ifscCodeErrMessage: ifscCodeErrMessage ?? this.ifscCodeErrMessage,
+      showIFSCConfirmButton:
+          showIFSCConfirmButton ?? this.showIFSCConfirmButton,
+      isSubmittable: isSubmittable ?? this.isSubmittable,
+      showLoader: showLoader ?? this.showLoader,
+      bankName: bankName ?? this.bankName,
+      hpaNumber: hpaNumber ?? this.hpaNumber,
+      borrowerCoBorrowersMap:
+          borrowerCoBorrowersMap ?? this.borrowerCoBorrowersMap,
+      status: status ?? this.status,
+      selectedAccount: selectedAccount ?? this.selectedAccount,
+      accountName: accountName ?? this.accountName,
+      customerType: customerType ?? this.customerType,
+      isIndividual: isIndividual ?? this.isIndividual,
+      selectAccountIndex: selectAccountIndex ?? this.selectAccountIndex,
+      nameMatchResponseEntity:
+          nameMatchResponseEntity ?? this.nameMatchResponseEntity,
+      selectBankAccountListEntity:
+          selectBankAccountListEntity ?? this.selectBankAccountListEntity,
+      tryAgainButtonCount: tryAgainButtonCount ?? this.tryAgainButtonCount,
+      accountType: accountType ?? this.accountType,
+    );
   }
 
   @override
@@ -133,6 +139,7 @@ class SelectBankAccountState extends Equatable {
         isIndividual,
         selectAccountIndex,
         nameMatchResponseEntity,
-        tryAgainButtonCount
+        tryAgainButtonCount,
+        accountType,
       ];
 }

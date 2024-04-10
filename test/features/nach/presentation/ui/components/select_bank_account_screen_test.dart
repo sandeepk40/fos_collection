@@ -284,8 +284,8 @@ void main() {
 
   testWidgets("Select bank account Screen and on tapped edit button  ",
       (WidgetTester tester) async {
-    MockGetBankAccountsSuccessApi mockGetBankAccountsSuccessApi =
-        MockGetBankAccountsSuccessApi();
+    MockGetBankAccountsSuccessEditApi mockGetBankAccountsSuccessApi =
+        MockGetBankAccountsSuccessEditApi();
 
     MockAddBankAccountSuccessApi mockAddBankAccountSuccessApi =
         MockAddBankAccountSuccessApi();
@@ -333,9 +333,33 @@ void main() {
     expect(find.byType(BankAccountWidget).last, findsOneWidget);
     await tester.pumpAndSettle();
 
-    final editIcon = find.byIcon(FOSIcons.edit_icon);
+    final editIcon = find.byIcon(FOSIcons.edit_icon).first;
     expect(editIcon, findsOneWidget);
     await tester.tap(editIcon);
+    await tester.pumpAndSettle();
+
+    final typeOfCustomerDropDown =
+        find.byKey(NachWidgetKeys.typeOfCustomerDropDownVKey);
+    expect(typeOfCustomerDropDown, findsOneWidget);
+    await tester.tap(typeOfCustomerDropDown);
+    await tester.pumpAndSettle();
+
+    final typeOfCustomerDropDownItem = find.text("Borrower").last;
+    await tester.tap(typeOfCustomerDropDownItem);
+    await tester.pumpAndSettle();
+
+    final dropDown = find.byKey(NachWidgetKeys.accountTypeDropDownVKey);
+    expect(dropDown, findsOneWidget);
+    await tester.tap(dropDown);
+    await tester.pumpAndSettle();
+
+    final dropdownItem = find.text("Savings").last;
+    await tester.tap(dropdownItem);
+    await tester.pumpAndSettle();
+
+    final clearIcon = find.byIcon(FOSIcons.close);
+    expect(clearIcon, findsOneWidget);
+    await tester.tap(clearIcon);
     await tester.pumpAndSettle();
   });
 

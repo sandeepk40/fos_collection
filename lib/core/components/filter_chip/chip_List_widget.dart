@@ -12,15 +12,16 @@ import "chip_list_keys.dart";
 import "filter_chip_widget.dart";
 
 class ChipListWidget extends StatelessWidget {
-  const ChipListWidget(
-      this.filterListWithSelectedItems,
-      this.chipsList,
-      this.selectedFilterCount,
-      this.searchFilterModel,
-      this.onTapSelectChip,
-      this.updateSelectedFiltersClosure,
-      this.onCloseFilter,
-      {super.key});
+  ChipListWidget({
+    super.key,
+    required this.filterListWithSelectedItems,
+    required this.selectedFilterCount,
+    required this.updateSelectedFiltersClosure,
+    required this.onCloseFilter,
+    this.chipsList,
+    this.searchFilterModel,
+    this.onTapSelectChip,
+  });
 
   final List<CategoryEntity> filterListWithSelectedItems;
   final List<SubCategoryEntity>? chipsList;
@@ -49,7 +50,9 @@ class ChipListWidget extends StatelessWidget {
                 onTap: () async {
                   // Display bottom sheet for filters
                   _tapOnFilterOrSortChip(
-                      true, context, filterListWithSelectedItems);
+                      isFilterChipTapped: true,
+                      context: context,
+                      filterList: filterListWithSelectedItems);
                 },
                 child: FilterChipWidget(
                     filterCategory: searchFilterModel?.filterItem,
@@ -62,23 +65,26 @@ class ChipListWidget extends StatelessWidget {
                       key: ChipListKeys.sortChipKey,
                       onTap: () {
                         _tapOnFilterOrSortChip(
-                            false, context, filterListWithSelectedItems);
+                            isFilterChipTapped: false,
+                            context: context,
+                            filterList: filterListWithSelectedItems);
                       },
                       child: FilterChipWidget(
                           filterCategory: searchFilterModel?.sortItem)),
                   SizedBox(width: spaceBetweenItems),
                 ],
               ),
-            _ChipsWidget(
-                chipsList, onTapSelectChip)
+            _ChipsWidget(chipsList: chipsList, onTapSelectChip: onTapSelectChip)
           ],
         ),
       ),
     );
   }
 
-  void _tapOnFilterOrSortChip(bool isFilterChipTapped, BuildContext context,
-      List<CategoryEntity> filterList) {
+  void _tapOnFilterOrSortChip(
+      {required bool isFilterChipTapped,
+      required BuildContext context,
+      required List<CategoryEntity> filterList}) {
     showModalBottomSheet<List<CategoryEntity>>(
         context: context,
         isScrollControlled: true,
@@ -102,15 +108,16 @@ class ChipListWidget extends StatelessWidget {
                           isSortOptionSelected: !isFilterChipTapped));
                     return filterBloc;
                   },
-                  child: FilterWidget(filterListWithSelectedItems,
-                      updateSelectedFiltersClosure, onCloseFilter)));
+                  child: FilterWidget(
+                      filterData: filterListWithSelectedItems,
+                      updateSelectedFilters: updateSelectedFiltersClosure,
+                      onCloseFilter: onCloseFilter)));
         });
   }
 }
 
 class _ChipsWidget extends StatelessWidget {
-  const _ChipsWidget(
-      this.chipsList, this.onTapSelectChip);
+  const _ChipsWidget({this.chipsList, this.onTapSelectChip});
 
   final List<SubCategoryEntity>? chipsList;
   final Function(SubCategoryEntity)? onTapSelectChip;

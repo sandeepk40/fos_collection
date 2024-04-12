@@ -195,18 +195,23 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
                                 left: Constants.kPadding10,
                                 bottom: Constants.kPadding10),
                             child: ChipListWidget(
-                                state.filterListWithSelectedItems,
-                                state.collectionStatusList,
-                                state.selectedFilterCount,
-                                state.searchFilterModel,
-                                (selectedFilterClosure) {
-                              getSelectedFilterClosure(
-                                  context, selectedFilterClosure);
-                            }, (selectedFilterList) {
-                              applyFiltersClosure(context, selectedFilterList);
-                            }, () {
-                              onCloseFilter(context);
-                            }),
+                                filterListWithSelectedItems:
+                                    state.filterListWithSelectedItems,
+                                chipsList: state.chipsList,
+                                selectedFilterCount: state.selectedFilterCount,
+                                searchFilterModel: state.searchFilterModel,
+                                onTapSelectChip: (selectedFilterClosure) {
+                                  getSelectedFilterClosure(
+                                      context, selectedFilterClosure);
+                                },
+                                updateSelectedFiltersClosure:
+                                    (selectedFilterList) {
+                                  applyFiltersClosure(
+                                      context, selectedFilterList);
+                                },
+                                onCloseFilter: () {
+                                  onCloseFilter(context);
+                                }),
                           ),
                         ),
                         Expanded(

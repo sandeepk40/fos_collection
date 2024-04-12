@@ -20,8 +20,11 @@ enum SubFilterTypeEnum {
 }
 
 class FilterWidget extends StatelessWidget {
-  FilterWidget(this.filterData, this.updateSelectedFilters, this.onCloseFilter,
-      {Key? key})
+  FilterWidget(
+      {required this.filterData,
+      required this.updateSelectedFilters,
+      required this.onCloseFilter,
+      Key? key})
       : super(key: key);
 
   final List<CategoryEntity> filterData;
@@ -63,7 +66,6 @@ class FilterWidget extends StatelessWidget {
                           child: Center(
                               child: Text(
                         key: Key("filter_and_sort_key"),
-                        //key: Key(kFilterAndSort),
                         FilterConstants.kFilterAndSortText,
                         style: AppFonts.georamaSemiBold16,
                       ))),
@@ -133,16 +135,17 @@ class FilterWidget extends StatelessWidget {
                                           .viewType ==
                                       FilterConstants.kSortOptionViewTypeIndex
                                   ? RadioButtonView(
-                                      state
+                                      subFilterCategory: state
                                           .filterList[
                                               state.currentSelectedFilterIndex]
-                                          .subCategories, (values) {
-                                      context
-                                          .read<FilterBloc>()
-                                          .add(UpdateSelectedSubCategoryEvent(
-                                            selectedFilter: values,
-                                          ));
-                                    })
+                                          .subCategories,
+                                      onSubCategorySelected: (values) {
+                                        context
+                                            .read<FilterBloc>()
+                                            .add(UpdateSelectedSubCategoryEvent(
+                                              selectedFilter: values,
+                                            ));
+                                      })
                                   : CheckBoxItem(
                                       subFilterCategory: state
                                           .filterList[

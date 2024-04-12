@@ -8,8 +8,8 @@ class RadioButtonView extends StatelessWidget {
   final List<SubCategoryEntity>? subFilterCategory;
   final Function(SubCategoryEntity selectedCategory)? onSubCategorySelected;
 
-  RadioButtonView(this.subFilterCategory, this.onSubCategorySelected,
-      {Key? key})
+  RadioButtonView(
+      {Key? key, this.subFilterCategory, this.onSubCategorySelected})
       : super(key: key);
 
   @override

@@ -142,112 +142,122 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
                   },
                 ),
               ),
-              body: state.linkedLoanDataEntity != null &&
-                      (state.linkedLoanDataEntity?.linkedLoans?.isEmpty ?? true)
-                  ? NoDataFoundWidget(
-                      isHpaSearched: true,
-                      searchText: state.searchText,
-                    )
-                  : Column(
-                      children: [
-                        Visibility(
-                            visible: state.isSearched &&
-                                (state.linkedLoanDataEntity?.linkedLoans
-                                        ?.isNotEmpty ??
-                                    false),
-                            child: Padding(
-                              padding: EdgeInsets.only(
-                                  top: Constants.kPadding20,
-                                  bottom: Constants.kPadding10),
-                              child: Text.rich(
-                                TextSpan(
-                                  text:
-                                      "${state.linkedLoanDataEntity?.linkedLoans?.length ?? 0} ${context.collectionCommonLocalization.allocatedAccountSearchResultText1Text} ",
-                                  style: Theme.of(context).textTheme.bodyLarge,
-                                  children: <InlineSpan>[
-                                    TextSpan(
-                                      text:
-                                          "${context.collectionCommonLocalization.allocatedAccountSearchResultText2Text} ${state.searchText}",
-                                      style:
-                                          Theme.of(context).textTheme.bodyLarge,
-                                    ),
-                                  ],
-                                ),
-                                style: Theme.of(context).textTheme.bodySmall,
-                                textAlign: TextAlign.left,
-                              ),
-                            )),
-                        LinkedLoanHeaderWidget(
-                          headerTitle: widget
-                                  .accountDetailsEntity.customerDetailsEntity
-                                  ?.name() ??
-                              "",
-                          headerSubTitle:
-                              "${context.allocatedAccountLocalization.linkedLoanHeaderText} ${state.linkedLoanDataEntity?.totalNoOfAccounts ?? 0}",
-                          onCallClick: () {},
-                          onLocationClick: () {},
-                        ),
-                        Visibility(
-                          visible: !state.isSearched,
-                          child: Padding(
-                            padding: EdgeInsets.only(
-                                top: Constants.kPadding20,
-                                left: Constants.kPadding10,
-                                bottom: Constants.kPadding10),
-                            child: FilterChipWidget(
-                                state.filterListWithSelectedItems,
-                                state.collectionStatusList,
-                                state.selectedFilterCount,
-                                state.searchFilterModel,
-                                (selectedFilterClosure) {
-                              getSelectedFilterClosure(
-                                  context, selectedFilterClosure);
-                            }, (selectedFilterList) {
-                              applyFiltersClosure(context, selectedFilterList);
-                            }, () {
-                              onCloseFilter(context);
-                            }),
-                          ),
-                        ),
-                        Expanded(
-                          child: Column(
-                            children: [
-                              Expanded(
-                                child: ListView.builder(
-                                  shrinkWrap: true,
-                                  controller: _scrollController,
-                                  itemCount: state.linkedLoanDataEntity
-                                          ?.linkedLoans?.length ??
-                                      0,
-                                  itemBuilder:
-                                      (BuildContext context, int index) {
-                                    if (state.linkedLoanDataEntity?.linkedLoans
-                                            ?.isNotEmpty ??
-                                        false) {
-                                      return LinkedLoanCardWidget(
-                                          linkedLoanItem: state
-                                              .linkedLoanDataEntity!
-                                              .linkedLoans![index]);
-                                    } else {
-                                      return IgnorePointer();
-                                    }
-                                  },
-                                ),
-                              ),
-                              // Pagination Loader
-                              Visibility(
-                                visible: state.loadMore,
-                                child: Container(
-                                  height: 48,
-                                  padding: EdgeInsets.only(bottom: 8),
-                                  child: CustomLoadingIndicator(),
-                                ),
+              body: Column(
+                children: [
+                  Visibility(
+                      visible: state.isSearched &&
+                          (state.linkedLoanDataEntity?.linkedLoans
+                                  ?.isNotEmpty ??
+                              false),
+                      child: Padding(
+                        padding: EdgeInsets.only(
+                            top: Constants.kPadding20,
+                            bottom: Constants.kPadding10),
+                        child: Text.rich(
+                          TextSpan(
+                            text:
+                                "${state.linkedLoanDataEntity?.linkedLoans?.length ?? 0} ${context.collectionCommonLocalization.allocatedAccountSearchResultText1Text} ",
+                            style: Theme.of(context).textTheme.bodyLarge,
+                            children: <InlineSpan>[
+                              TextSpan(
+                                text:
+                                    "${context.collectionCommonLocalization.allocatedAccountSearchResultText2Text} ${state.searchText}",
+                                style: Theme.of(context).textTheme.bodyLarge,
                               ),
                             ],
                           ),
-                        )
+                          style: Theme.of(context).textTheme.bodySmall,
+                          textAlign: TextAlign.left,
+                        ),
+                      )),
+                  Visibility(
+                    visible:
+                        state.linkedLoanDataEntity?.linkedLoans?.isNotEmpty ??
+                            false,
+                    child: LinkedLoanHeaderWidget(
+                      headerTitle: widget
+                              .accountDetailsEntity.customerDetailsEntity
+                              ?.name() ??
+                          "",
+                      headerSubTitle:
+                          "${context.allocatedAccountLocalization.linkedLoanHeaderText} ${state.linkedLoanDataEntity?.totalNoOfAccounts ?? 0}",
+                      onCallClick: () {},
+                      onLocationClick: () {},
+                    ),
+                  ),
+                  Visibility(
+                    visible: !state.isSearched,
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                          top: Constants.kPadding20,
+                          left: Constants.kPadding10,
+                          bottom: Constants.kPadding10),
+                      child: FilterChipWidget(
+                          state.filterListWithSelectedItems,
+                          state.collectionStatusList,
+                          state.selectedFilterCount,
+                          state.searchFilterModel, (selectedFilterClosure) {
+                        getSelectedFilterClosure(
+                            context, selectedFilterClosure);
+                      }, (selectedFilterList) {
+                        applyFiltersClosure(context, selectedFilterList);
+                      }, () {
+                        onCloseFilter(context);
+                      }),
+                    ),
+                  ),
+                  Expanded(
+                    child: Column(
+                      children: [
+                        LinkedLoanStatus.filterAndSearchLoading == state.status
+                            ? Expanded(child: CustomLoadingIndicator())
+                            : LinkedLoanStatus.searchStarted != state.status &&
+                                    (state.linkedLoanDataEntity != null ||
+                                        (state.linkedLoanDataEntity?.linkedLoans
+                                                ?.isEmpty ??
+                                            true))
+                                ? Expanded(
+                                    child: NoDataFoundWidget(
+                                      isHpaSearched: true,
+                                      searchText: state.searchText,
+                                    ),
+                                  )
+                                : Expanded(
+                                    child: ListView.builder(
+                                      shrinkWrap: true,
+                                      controller: _scrollController,
+                                      itemCount: state.linkedLoanDataEntity
+                                              ?.linkedLoans?.length ??
+                                          0,
+                                      itemBuilder:
+                                          (BuildContext context, int index) {
+                                        if (state.linkedLoanDataEntity
+                                                ?.linkedLoans?.isNotEmpty ??
+                                            false) {
+                                          return LinkedLoanCardWidget(
+                                              linkedLoanItem: state
+                                                  .linkedLoanDataEntity!
+                                                  .linkedLoans![index]);
+                                        } else {
+                                          return IgnorePointer();
+                                        }
+                                      },
+                                    ),
+                                  ),
+                        // Pagination Loader
+                        Visibility(
+                          visible: state.loadMore,
+                          child: Container(
+                            height: 48,
+                            padding: EdgeInsets.only(bottom: 8),
+                            child: CustomLoadingIndicator(),
+                          ),
+                        ),
                       ],
                     ),
+                  )
+                ],
+              ),
             );
     });
   }

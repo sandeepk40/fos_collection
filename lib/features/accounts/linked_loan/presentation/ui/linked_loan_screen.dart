@@ -182,7 +182,7 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
                               ?.name() ??
                           "",
                       headerSubTitle:
-                          "${context.allocatedAccountLocalization.linkedLoanHeaderText} ${state.linkedLoanDataEntity?.totalNoOfAccounts ?? 0}",
+                          "${context.allocatedAccountLocalization.linkedLoanHeaderText} ${state.linkedLoanDataEntity?.totalNoOfAccountsToDisplay ?? 0}",
                       onCallClick: () {},
                       onLocationClick: () {},
                     ),

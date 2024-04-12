@@ -45,13 +45,18 @@ class LinkedLoanCardWidget extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      RiskTypeWidget(
-                        color: linkedLoanItem.contractStatusType ==
-                                LinkedLoanContractStatus.probableNPA
-                            ? context.getColor(AppColor.secondary_orange_medium)
-                            : context.getColor(AppColor.primary_red),
-                        riskTypeEnum: RiskType.veryHighRisk,
-                        title: linkedLoanItem.contractStatus ?? "",
+                      Visibility(
+                        visible: linkedLoanItem.contractStatusType !=
+                            LinkedLoanContractStatus.standard,
+                        child: RiskTypeWidget(
+                          color: linkedLoanItem.contractStatusType ==
+                                  LinkedLoanContractStatus.probableNPA
+                              ? context
+                                  .getColor(AppColor.secondary_orange_medium)
+                              : context.getColor(AppColor.primary_red),
+                          riskTypeEnum: RiskType.veryHighRisk,
+                          title: linkedLoanItem.contractStatus ?? "",
+                        ),
                       ),
                       Visibility(
                         visible: (linkedLoanItem.updatesCount ?? 0) > 0,

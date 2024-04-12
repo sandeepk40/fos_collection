@@ -403,32 +403,32 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
   List<AlertEntity> processAlerts(AccountDetailsData accountDetailsData) {
     List<AlertEntity> accountAlerts = [];
 
-    if(accountDetailsData.loanDetails?.isPresettlementApproved == true) {
+    //if(accountDetailsData.loanDetails?.isPresettlementApproved == true) {
       accountAlerts.add(AlertEntity(
           alertTitle: "pre_settlement_offer",
           status: accountDetailsData.loanDetails?.isPresettlementApproved  ?? false,
           date: null,
           alertType: AlertType.preApprovedSettlement
       ));
-    }
+   // }
 
-    if(accountDetailsData.loanDetails?.isSettlementApproved == true) {
+   // if(accountDetailsData.loanDetails?.isSettlementApproved == true) {
       accountAlerts.add(AlertEntity(
           alertTitle: "settlement_offer",
           status: accountDetailsData.loanDetails?.isSettlementApproved ?? false,
           date: null,
           alertType: AlertType.settlement
       ));
-    }
+  //  }
 
-    if(accountDetailsData.loanDetails?.legalInitiated == true){
+   // if(accountDetailsData.loanDetails?.legalInitiated == true){
       accountAlerts.add(AlertEntity(
           alertTitle: "legal_initiated",
           status: accountDetailsData.loanDetails?.legalInitiated ?? false,
           date: null,
           alertType: AlertType.info
       ));
-    }
+    //}
 
     if(accountDetailsData.loanDetails?.repoStatus == "R"){
       accountAlerts.add(AlertEntity(
@@ -439,14 +439,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
       ));
     }
 
-    if(accountDetailsData.loanDetails?.repoStatus == "R"){
-      accountAlerts.add(AlertEntity(
-          alertTitle: "repossession_status",
-          status: accountDetailsData.loanDetails?.repoStatus == "R",
-          date: null,
-          alertType: AlertType.info
-      ));
-    }
+
 
     if(accountDetailsData.loanDetails?.aic != null && (accountDetailsData.loanDetails?.aic ?? 0) > 0) {
       accountAlerts.add(AlertEntity(

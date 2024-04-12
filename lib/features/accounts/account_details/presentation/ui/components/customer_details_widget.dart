@@ -33,7 +33,7 @@ class CustomerDetailsWidget extends StatelessWidget {
       this.onActionTap,
       this.onRegisterNACHTap,
       this.onAlertTap,
-      this.isExpanded = false,
+      this.isExpanded = true,
       })
       : super(key: key);
 
@@ -143,7 +143,7 @@ class CustomerDetailsWidget extends StatelessWidget {
                     alertEntity: accountDetailsEntity.alerts![index],
                     showInfoWindow: accountDetailsEntity.alerts![index].alertType == AlertType.info,
                     title: accountDetailsEntity.alerts![index].alertTitle,
-                    prefixIcon: accountDetailsEntity.alerts![index].alertType == AlertType.info ? FOSIcons.info_blue : FOSIcons.whatsapp_icon,
+                    prefixIcon: accountDetailsEntity.alerts![index].alertType == AlertType.info ? FOSIcons.info_blue : FOSIcons.info_blue,
                     suffixIcon: accountDetailsEntity.alerts![index].alertType != AlertType.info ? FOSIcons.arrow_left : null,
                     onClickAlert: onAlertTap!(accountDetailsEntity.alerts![index].alertType ??  AlertType.none),
                   );

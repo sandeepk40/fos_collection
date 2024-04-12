@@ -25,7 +25,7 @@ class GetErrorReceiptsRepositoryImpl extends GetErrorReceiptsRepository {
 
   @override
   Future<Result<ErrorReceiptsEntity>> getErrorReceipts() async {
-    if (await _networkInfo.isConnected() == false) {
+    if (await _networkInfo.isInternetAvailable() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {

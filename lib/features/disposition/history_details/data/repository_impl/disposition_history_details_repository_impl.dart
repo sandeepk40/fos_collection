@@ -31,7 +31,7 @@ class DispositionHistoryDetailsRepositoryImpl
   Future<Result<DispositionHistoryDetailsEntity>>
       fetchDispositionHistoryDetails(
           String hpaNumber, String referenceNumber) async {
-    if (await networkInfo.isConnected() == false) {
+    if (await networkInfo.isInternetAvailable() == false) {
       return Result.failure(
           ErrorResponse(noInternetConnection, [noInternetConnection]));
     }

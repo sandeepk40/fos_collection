@@ -248,6 +248,10 @@ class MockNetworkConnectivityInfoConnected extends Mock
   Future<bool> isConnected() async {
     return true;
   }
+  @override
+  Future<bool> isInternetAvailable() async {
+    return true;
+  }
 }
 
 class MockRealm extends Mock implements Realm {}

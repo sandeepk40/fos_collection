@@ -861,6 +861,18 @@ abstract class DispositionAndDepositionLocalizations {
   /// **'Installment amount exceeds daily cash collection limit of ₹. {kDailyCashCollectionLimit}. Please use any other payment mode other than cash.'**
   String dailyCashLimitErrorMessage(String kDailyCashCollectionLimit);
 
+  /// No description provided for @consumedLimitErrorText.
+  ///
+  /// In en, this message translates to:
+  /// **'Cluster level cash limit exceeded for this customer. Please collect payment using Cheque/DD or digital mode'**
+  String get consumedLimitErrorText;
+
+  /// No description provided for @consumedLimitCollectPaymentCashErrorText.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on cluster cash limit, max. of Rs.{allowedAmount} cash payment is only allowed currently.'**
+  String consumedLimitCollectPaymentCashErrorText(String allowedAmount);
+
   /// No description provided for @ptpMomHistory.
   ///
   /// In en, this message translates to:
@@ -1058,18 +1070,6 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'Cash Offline'**
   String get cashOffline;
-
-  /// No description provided for @consumedLimitErrorText.
-  ///
-  /// In en, this message translates to:
-  /// **'Cluster level cash limit exceeded for this customer. Please collect payment using Cheque/DD or digital mode'**
-  String get consumedLimitErrorText;
-
-  /// No description provided for @consumedLimitCollectPaymentCashErrorText.
-  ///
-  /// In en, this message translates to:
-  /// **'Based on cluster cash limit, max. of Rs.{allowedAmount} cash payment is only allowed currently.'**
-  String consumedLimitCollectPaymentCashErrorText(String allowedAmount);
 
   /// No description provided for @noSearchRecordFoundText.
   ///

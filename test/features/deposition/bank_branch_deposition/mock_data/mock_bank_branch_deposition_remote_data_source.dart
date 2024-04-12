@@ -93,7 +93,7 @@ class MockMmfslBranchListSuccessApi extends Mock implements MmfslBranchListApi {
 
 class MockUserBankListSuccessApi extends Mock implements UserBankListApi {
   @override
-  Future<UserMappedBankResponseModel> getBankListMappedToUser() {
+  Future<UserMappedBankResponseModel> getBankListMappedToUser({required String branchCode}) {
     return Future.value(userMappedBankResponseModel);
   }
 }
@@ -116,7 +116,7 @@ class MockMmfslBranchListFailureApi extends Mock implements MmfslBranchListApi {
 
 class MockUserBankListFailureApi extends Mock implements UserBankListApi {
   @override
-  Future<UserMappedBankResponseModel> getBankListMappedToUser() {
+  Future<UserMappedBankResponseModel> getBankListMappedToUser({required String branchCode}) {
     return Future.value(userMappedBankFailureResponseModel);
   }
 }

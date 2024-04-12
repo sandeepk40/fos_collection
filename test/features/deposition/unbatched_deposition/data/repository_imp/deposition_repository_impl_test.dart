@@ -81,7 +81,7 @@ void main() {
 
     test("Fetch Deposition list when Network is connected", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockUnBatchedDepositionApi.fetchUnBatchedPaymentsList())
           .thenAnswer((_) => Future.value(getDepositionListRespModel()));
@@ -96,7 +96,7 @@ void main() {
       DepositionResponseModel depositionListResponseModel =
           DepositionResponseModel(status: "failure", depositionListData: null);
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(false));
       when(() => mockUnBatchedDepositionApi.fetchUnBatchedPaymentsList())
           .thenAnswer((_) => Future.value(depositionListResponseModel));
@@ -111,7 +111,7 @@ void main() {
       DepositionResponseModel depositionListResponseModel =
           DepositionResponseModel(status: "failure", depositionListData: null);
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockUnBatchedDepositionApi.fetchUnBatchedPaymentsList())
           .thenAnswer((_) => Future.value(depositionListResponseModel));
@@ -124,7 +124,7 @@ void main() {
 
     test("Fetch Deposition when API failure, failure => Api Error", () async {
       // Arrange
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockUnBatchedDepositionApi.fetchUnBatchedPaymentsList())
           .thenAnswer((_) => throw Exception("Api Error"));

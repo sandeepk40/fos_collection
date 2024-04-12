@@ -211,7 +211,7 @@ class _HomeScreenViewState extends State<HomeScreenView> {
               key: const ValueKey("k_home_screen_data_view"),
               children: [
                 FutureBuilder<bool>(
-                  future: NetworkConnectivityInfo().isConnected(),
+                  future: NetworkConnectivityInfo().isInternetAvailable(),
                   builder: (context, snapshot) {
                     if (snapshot.connectionState == ConnectionState.waiting) {
                       return const SizedBox();

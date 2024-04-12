@@ -64,7 +64,7 @@ void main() {
 
     test("Fetch Pay In Slip when Network is connected", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockPISDetailsApi.getPISDetails(
               payInSlipNo:
@@ -84,7 +84,7 @@ void main() {
       PISDetailsResponseModel pisDetailsResponseModel =
           PISDetailsResponseModel(status: "failure", pisDetailsData: null);
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(false));
       when(() =>
               mockPISDetailsApi.getPISDetails(payInSlipNo: "75628889423176129"))
@@ -102,7 +102,7 @@ void main() {
       PISDetailsResponseModel pisDetailsResponseModel =
           PISDetailsResponseModel(status: "failure", pisDetailsData: null);
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() =>
               mockPISDetailsApi.getPISDetails(payInSlipNo: "75628889423176129"))
@@ -119,7 +119,7 @@ void main() {
     test("Fetch Pay In Slip Details when API failure, failure => Api Error",
         () async {
       // Arrange
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() =>
               mockPISDetailsApi.getPISDetails(payInSlipNo: "75628889423176129"))

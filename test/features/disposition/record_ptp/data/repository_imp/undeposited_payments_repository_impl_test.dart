@@ -75,7 +75,7 @@ void main() {
 
     test("Fetch UnDeposited payment list when Network is connected", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockUnDepositedPaymentsApi.getUnDepositedPayments())
           .thenAnswer(
@@ -91,7 +91,7 @@ void main() {
 
     test("Fetch UnDeposited payment list when list is null", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockUnDepositedPaymentsApi.getUnDepositedPayments())
           .thenAnswer((_) => Future.value(UnDepositedPaymentsResponseModel(
@@ -111,7 +111,7 @@ void main() {
       UnDepositedPaymentsResponseModel unDepositedPaymentsResponseModel =
           UnDepositedPaymentsResponseModel(status: "failure");
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(false));
       when(() => mockUnDepositedPaymentsApi.getUnDepositedPayments())
           .thenAnswer((_) => Future.value(unDepositedPaymentsResponseModel));
@@ -126,7 +126,7 @@ void main() {
       UnDepositedPaymentsResponseModel unDepositedPaymentsResponseModel =
           UnDepositedPaymentsResponseModel(status: "failure");
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockUnDepositedPaymentsApi.getUnDepositedPayments())
           .thenAnswer((_) => Future.value(unDepositedPaymentsResponseModel));
@@ -140,7 +140,7 @@ void main() {
     test("Fetch UnDeposited payments when API failure, failure => Api Error",
         () async {
       // Arrange
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockUnDepositedPaymentsApi.getUnDepositedPayments())
           .thenAnswer((_) => throw Exception("Api Error"));

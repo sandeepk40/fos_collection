@@ -47,6 +47,10 @@ class MockNetworkConnectivityInfo extends Mock
   Future<bool> isConnected() async {
     return true;
   }
+  @override
+  Future<bool> isInternetAvailable() async {
+    return true;
+  }
 }
 class MockOnlineCallApi extends Mock implements OnlineCallApi {
   @override

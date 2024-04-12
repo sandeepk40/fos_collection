@@ -100,7 +100,8 @@ void main() async {
           onlineCallApi: MockOnlineCallApi()),
       callStatusRepository: CallStatusRepositoryImpl(
           networkInfo: MockNetworkConnectivityInfo(),
-          callStatusInfoApi: MockCallStatusCompletedApi()));
+          callStatusInfoApi: MockCallStatusCompletedApi()),
+      allocatedAccountsRepository: MockAllocatedAccountsRepository());
   late MockLatLongRepository mockLatLongRepository;
   late MockLegalHistoryRepository mockLegalHistoryRepository;
 

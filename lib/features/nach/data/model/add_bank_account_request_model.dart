@@ -18,6 +18,10 @@ class AddBankAccountRequestModel {
         addBankAccountEntity.accountHolderName;
     requestData[NACHConstants.kAccountTypeKey] =
         addBankAccountEntity.accountType;
+    if (addBankAccountEntity.bankAccountDetailsId != -1) {
+      requestData[NACHConstants.kBankAccountDetailsIdKey] =
+          addBankAccountEntity.bankAccountDetailsId;
+    }
     return requestData;
   }
 }

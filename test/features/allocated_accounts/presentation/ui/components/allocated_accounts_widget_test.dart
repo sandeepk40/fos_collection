@@ -1,3 +1,4 @@
+import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:flutter/material.dart";
@@ -16,26 +17,51 @@ import "package:fos_collection/features/accounts/allocated_accounts/presentation
 import "package:fos_collection/features/accounts/allocated_accounts/presentation/ui/components/allocated_account_list_widget.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/presentation/ui/components/chip_filter_widget.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/presentation/ui/components/customer_search_drop_down_widget.dart";
+import "package:fos_collection/features/common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
 import "package:fos_collection/features/common/account/domain/entities/filter_category_entity.dart";
 import "package:fos_collection/features/common/account/domain/entities/search_filter_entity.dart";
+import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/account_search/bloc/accounts_search_bloc.dart";
 import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "package:fos_collection/features/common/cloud_telephony/widget/call_widget.dart";
 import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:mocktail/mocktail.dart";
-import '../../../../common/account/data/datasource/local/allocated_accounts_db_datasource_test.dart';
+import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource_test.dart";
 import "../../../../common/testable_widget_wrapper.dart";
-import '../../../../common/account/mock_data/mock_allocated_accounts_remote_data_source.dart';
+import "../../../../common/account/mock_data/mock_allocated_accounts_remote_data_source.dart";
 
 class MockNavigatorObserver extends Mock implements NavigatorObserver {}
 
 class MockBuildContext extends Mock implements BuildContext {}
 
 class MockUserInfoRepository extends Mock implements UserInfoRepository {}
+
+class MockAllocatedAccountsRepository extends Mock
+    implements AllocatedAccountsRepository {}
+
+class MockAllocatedAccountsWithContactListDbSource extends Mock
+    implements AllocatedAccountsDbDataSource {
+  @override
+  List<AllocatedAccountDB> fetchAccountListing(
+      int currentPage, int itemsPerPage, Map? filterSortSearch,
+      {String? searchText, String? calendarDate, bool? is3BrokenPTP}) {
+    return [
+      AllocatedAccountDB("1234567", DateTime.now(),
+          accountStatus: "SBC",
+          contactNumberDBList: [
+            ContactNumberListDB(4215,
+                primaryBorrowerContactNumberType: "PRIMARYMOBILENO",
+                contactNumber: "9619803979",
+                invalidContactNumber: false,
+                isMobileNo: false)
+          ])
+    ];
+  }
+}
 
 void main() async {
   late AllocatedAccountsFiltersRemoteDataSource filterApi;
@@ -51,7 +77,8 @@ void main() async {
           onlineCallApi: MockOnlineCallApi()),
       callStatusRepository: CallStatusRepositoryImpl(
           networkInfo: MockNetworkConnectivityInfo(),
-          callStatusInfoApi: MockCallStatusCompletedApi()));
+          callStatusInfoApi: MockCallStatusCompletedApi()),
+      allocatedAccountsRepository: MockAllocatedAccountsRepository());
 
   final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
       AllocatedAccountsRepositoryImpl(
@@ -79,6 +106,7 @@ void main() async {
     filterRepositoryImpl = AllocatedAccountsFiltersRepositoryImpl(
         filterApi, mockFiltersDbDataSource);
     mockUserInfoRepository = MockUserInfoRepository();
+
     when(() => mockUserInfoRepository.getUserInfo()).thenAnswer(
       (_) => Future.value(UserInfoEntity(
           name: userInfoEntity.name,
@@ -903,7 +931,8 @@ void main() async {
             allocatedAccountApi:
                 mockAllocatedAccountSuccessApiWithMultipleContacts,
             dbSource: mockAllocatedAccountSyncDBSource,
-            accountListingDbDataSource: mockAllocatedAccountsDbSource);
+            accountListingDbDataSource:
+                MockAllocatedAccountsWithContactListDbSource());
     final OnlineCallRepositoryImpl callRepositoryImpl =
         OnlineCallRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
@@ -923,7 +952,8 @@ void main() async {
     final CloudTelephonyBloc cloudTelephonyBloc1 = CloudTelephonyBloc(
         connectivityInfo: MockNetworkConnectivityInfo(),
         onlineCallRepo: callRepositoryImpl,
-        callStatusRepository: callStatusRepositoryImpl);
+        callStatusRepository: callStatusRepositoryImpl,
+        allocatedAccountsRepository: accountsRepositoryImpl);
 
     mockNavigatorObserver = MockNavigatorObserver();
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -1001,7 +1031,8 @@ void main() async {
 
     final CloudTelephonyBloc cloudTelephonyBloc1 = CloudTelephonyBloc(
         onlineCallRepo: callRepositoryImpl,
-        callStatusRepository: callStatusRepositoryImpl);
+        callStatusRepository: callStatusRepositoryImpl,
+        allocatedAccountsRepository: MockAllocatedAccountsRepository());
 
     mockNavigatorObserver = MockNavigatorObserver();
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -1057,7 +1088,8 @@ void main() async {
             allocatedAccountApi:
                 mockAllocatedAccountSuccessApiWithMultipleContacts,
             dbSource: mockAllocatedAccountSyncDBSource,
-            accountListingDbDataSource: mockAllocatedAccountsDbSource);
+            accountListingDbDataSource:
+                MockAllocatedAccountsWithContactListDbSource());
     final OnlineCallRepositoryImpl callRepositoryImpl =
         OnlineCallRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
@@ -1077,7 +1109,8 @@ void main() async {
     final CloudTelephonyBloc cloudTelephonyBloc1 = CloudTelephonyBloc(
         connectivityInfo: MockNetworkConnectivityInfo(),
         onlineCallRepo: callRepositoryImpl,
-        callStatusRepository: callStatusRepositoryImpl);
+        callStatusRepository: callStatusRepositoryImpl,
+        allocatedAccountsRepository: accountsRepositoryImpl);
 
     mockNavigatorObserver = MockNavigatorObserver();
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -1159,7 +1192,8 @@ void main() async {
             allocatedAccountApi:
                 mockAllocatedAccountSuccessApiWithMultipleContacts,
             dbSource: mockAllocatedAccountSyncDBSource,
-            accountListingDbDataSource: mockAllocatedAccountsDbSource);
+            accountListingDbDataSource:
+                MockAllocatedAccountsWithContactListDbSource());
     final OnlineCallRepositoryImpl callRepositoryImpl =
         OnlineCallRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
@@ -1179,7 +1213,8 @@ void main() async {
     final CloudTelephonyBloc cloudTelephonyBloc1 = CloudTelephonyBloc(
         connectivityInfo: MockNetworkConnectivityInfo(),
         onlineCallRepo: callRepositoryImpl,
-        callStatusRepository: callStatusRepositoryImpl);
+        callStatusRepository: callStatusRepositoryImpl,
+        allocatedAccountsRepository: accountsRepositoryImpl);
 
     mockNavigatorObserver = MockNavigatorObserver();
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -1261,7 +1296,8 @@ void main() async {
             allocatedAccountApi:
                 mockAllocatedAccountSuccessApiWithMultipleContacts,
             dbSource: mockAllocatedAccountSyncDBSource,
-            accountListingDbDataSource: mockAllocatedAccountsDbSource);
+            accountListingDbDataSource:
+                MockAllocatedAccountsWithContactListDbSource());
     final OnlineCallRepositoryImpl callRepositoryImpl =
         OnlineCallRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
@@ -1281,7 +1317,8 @@ void main() async {
     final CloudTelephonyBloc cloudTelephonyBloc1 = CloudTelephonyBloc(
         connectivityInfo: MockNetworkConnectivityInfo(),
         onlineCallRepo: callRepositoryImpl,
-        callStatusRepository: callStatusRepositoryImpl);
+        callStatusRepository: callStatusRepositoryImpl,
+        allocatedAccountsRepository: accountsRepositoryImpl);
 
     mockNavigatorObserver = MockNavigatorObserver();
     final TestableWidgetWrapper widget = TestableWidgetWrapper(

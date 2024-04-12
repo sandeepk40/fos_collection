@@ -18,7 +18,8 @@ void main() {
           accountHolderName: "Test Account",
           accountNumber: "1234567890123456",
           isNameMatched: true,
-          isRegistered: true);
+          isRegistered: true,
+          bankAccountDetailsId: 0);
 
   SelectBankAccountEntity selectBankAccountEntityInActive =
       SelectBankAccountEntity(
@@ -30,7 +31,8 @@ void main() {
           accountHolderName: "Test Account",
           accountNumber: "1234567890123456",
           isNameMatched: true,
-          isRegistered: false);
+          isRegistered: false,
+          bankAccountDetailsId: 0);
   setUp(
     () {
       builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 1);

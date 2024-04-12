@@ -8,6 +8,7 @@ import "package:fos_collection/features/accounts/allocated_accounts/allocated_ac
 import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
 import "package:fos_collection/features/common/account/domain/entities/call_status_entity.dart";
+import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
@@ -22,6 +23,9 @@ class MockCallStatusRepository extends Mock
 
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}
+
+class MockAllocatedAccountsRepository extends Mock
+    implements AllocatedAccountsRepository {}
 
 void main() {
   List<ContactNumberEntity> singleContactNumberEntity = [
@@ -71,16 +75,19 @@ void main() {
     late MockOnlineCallRepository mockOnlineCallRepository;
     late MockCallStatusRepository mockCallStatusRepository;
     late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
+    late MockAllocatedAccountsRepository mockAllocatedAccountsRepository;
 
     setUp(() {
       mockOnlineCallRepository = MockOnlineCallRepository();
       mockCallStatusRepository = MockCallStatusRepository();
       mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
+      mockAllocatedAccountsRepository = MockAllocatedAccountsRepository();
       launchUri();
       cloudTelephonyBloc = CloudTelephonyBloc(
         onlineCallRepo: mockOnlineCallRepository,
         callStatusRepository: mockCallStatusRepository,
         connectivityInfo: mockNetworkConnectivityInfo,
+        allocatedAccountsRepository: mockAllocatedAccountsRepository,
       );
     });
 
@@ -103,6 +110,8 @@ void main() {
           equals(mockCallStatusRepository));
       expect(cloudTelephonyBloc.connectivityInfo,
           equals(mockNetworkConnectivityInfo));
+      expect(cloudTelephonyBloc.allocatedAccountsRepository,
+          equals(mockAllocatedAccountsRepository));
     });
     //DecideOnlineCallEvent test case
     test(
@@ -138,14 +147,13 @@ void main() {
           message: "Call successfully placed",
           callId: callerId);
       var callInProgressState = cloudTelephonyBloc.state.copyWith(
-          key: ValueKey(1),
-          callId: callerId,
-          status: CloudTelephonyStateStatus.callInProgress,
-          message: "STARTED");
+        key: ValueKey(0),
+        status: CloudTelephonyStateStatus.noDataFound,
+      );
 
       final expectedStates = [
-        callStartedState,
         callInProgressState,
+        callStartedState,
       ];
 
       expectLater(cloudTelephonyBloc.stream, emitsInOrder(expectedStates));
@@ -160,7 +168,7 @@ void main() {
       // Act
       cloudTelephonyBloc.add(DecideOnlineCallEvent(
           contactNumberEntity: singleContactInvalidNumberEntity,
-          hpaNumber: ""));
+          hpaNumber: "8172928"));
       var contactListBottomSheetState = cloudTelephonyBloc.state.copyWith(
           key: ValueKey(0),
           contactNumberListEntity: singleContactInvalidNumberEntity,
@@ -208,7 +216,8 @@ void main() {
         () async {
       // Act
       cloudTelephonyBloc.add(DecideOnlineCallEvent(
-          contactNumberEntity: multipleContactNumberEntity, hpaNumber: ""));
+          contactNumberEntity: multipleContactNumberEntity,
+          hpaNumber: "8172928"));
       var contactListBottomSheetState = cloudTelephonyBloc.state.copyWith(
           key: ValueKey(0),
           hasMultipleContactNumbers: true,

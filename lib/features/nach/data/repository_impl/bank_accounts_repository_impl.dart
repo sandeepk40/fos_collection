@@ -63,7 +63,7 @@ class BankDetailsRepositoryImpl extends BankAccountsRepository {
                 isRegistered: accounts.isRegistered ?? false,
                 accountStatus: accounts.status ?? "",
                 isNameMatched: accounts.isNameMatched ?? false,
-                bankAccountDetailsId: accounts.bankAccountDetailsId ?? -1))
+                bankAccountDetailsId: accounts.bankAccountDetailsId ?? 0))
             .toList() ??
         [];
   }

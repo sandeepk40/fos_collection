@@ -2,10 +2,8 @@ import "dart:async";
 
 import "package:bloc/bloc.dart";
 import "package:meta/meta.dart";
-
-import "../../../constants/app_strings.dart";
 import "../domain/category_entity.dart";
-import "../../../../features/accounts/allocated_accounts/allocated_accounts_constants.dart";
+import "../filter_constants.dart";
 
 part "filter_event.dart";
 part "filter_state.dart";
@@ -70,7 +68,7 @@ class FilterBloc extends Bloc<FilterEvent, FilterDataState> {
         if (idx == currentSelectedFilterIndex) {
           //Sub cat
           CategoryEntity catFilter = filterDataList![idx];
-          if (selectedSubCategory?.name == kSelectAll) {
+          if (selectedSubCategory?.name == FilterConstants.kSelectAll) {
             selectedSubCategory?.isOptionSelected =
                 !selectedSubCategory.isOptionSelected;
             selectedSubCategory?.isApplied = !selectedSubCategory.isApplied;
@@ -94,7 +92,7 @@ class FilterBloc extends Bloc<FilterEvent, FilterDataState> {
                     : selectedCount;
               } else {
                 if (catFilter.viewType ==
-                    AllocatedAccountsConstants.kSortOptionViewTypeIndex) {
+                    FilterConstants.kSortOptionViewTypeIndex) {
                   element.isOptionSelected = false;
                   element.isApplied = false;
                 } else {

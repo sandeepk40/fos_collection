@@ -20,7 +20,7 @@ class FilterDataState {
 
   FilterDataState copyWith(
       {List<CategoryEntity>? filterList,
-        FilterDataStatus? status,
+      FilterDataStatus? status,
       int? currentSelectedFilterIndex}) {
     return FilterDataState(
         filterList: filterList ?? this.filterList,
@@ -28,7 +28,4 @@ class FilterDataState {
         currentSelectedFilterIndex:
             currentSelectedFilterIndex ?? this.currentSelectedFilterIndex);
   }
-
-// @override
-// List<Object?> get props => <Object?>[filterList, status,currentSelectedFilterIndex,selectedSubFilterValue];
 }

@@ -66,10 +66,6 @@ void main() {
 
     expect(find.byType(LinkedLoanView), findsWidgets);
 
-    linkedLoanBloc.emit(LinkedLoanState());
-    await tester.pumpWidget(widget);
-    await tester.binding.setSurfaceSize(Size(1064, 768));
-
     expect(find.byType(FilterChipWidget), findsWidgets);
     await tester.pumpAndSettle();
   });
@@ -108,24 +104,21 @@ void main() {
 
     expect(find.byType(LinkedLoanView), findsWidgets);
 
-    linkedLoanBloc.emit(LinkedLoanState());
-    await tester.pumpWidget(widget);
-    await tester.binding.setSurfaceSize(Size(1064, 768));
-
     expect(find.byType(FilterChipWidget), findsWidgets);
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text("Disposal Loss"));
+    await tester.tap(find.text("Bad Debt"));
     await tester.pumpAndSettle();
+    expect(find.byType(FilterChipWidget), findsWidgets);
     //Check Count
     expect(find.text("1"), findsOneWidget);
     //Tap on Broken PTP
-    await tester.tap(find.text("Bad Debt"));
+    await tester.tap(find.text("NPA"));
     await tester.pumpAndSettle();
     //Check count should be increased
     expect(find.text("2"), findsOneWidget);
     //Tap on Broken PTP Again
-    await tester.tap(find.text("Bad Debt"));
+    await tester.tap(find.text("NPA"));
     await tester.pumpAndSettle();
     //Check count should be increased
     expect(find.text("1"), findsOneWidget);

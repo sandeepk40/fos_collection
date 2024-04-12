@@ -12,10 +12,12 @@ import "../../../../../core/components/filter_chip/filter_chip_widget.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../core/components/search_widget.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../core/info_window_widget.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/components/filter/domain/category_entity.dart";
 import "../../../account_details/domain/entities/account_details_entity.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
+import "../../domain/entities/linked_loan_entity.dart";
 import "components/linked_loan_card_widget.dart";
 import "../bloc/linked_loan_bloc.dart";
 import "components/linked_loan_header_widget.dart";
@@ -234,9 +236,15 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
                                                 ?.linkedLoans?.isNotEmpty ??
                                             false) {
                                           return LinkedLoanCardWidget(
-                                              linkedLoanItem: state
-                                                  .linkedLoanDataEntity!
-                                                  .linkedLoans![index]);
+                                            linkedLoanItem: state
+                                                .linkedLoanDataEntity!
+                                                .linkedLoans![index],
+                                            onInfoIconTap:
+                                                (offset, linkedLoanItem) {
+                                              _showInfoToolTip(context, offset,
+                                                  linkedLoanItem);
+                                            },
+                                          );
                                         } else {
                                           return IgnorePointer();
                                         }
@@ -290,5 +298,57 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
 
   void onCloseFilter(BuildContext context) {
     context.read<LinkedLoanBloc>().add(FilterRefreshEvent());
+  }
+
+  void _showInfoToolTip(BuildContext context, Offset offset,
+      LinkedLoanItemEntity linkedLoanItem) {
+    showDialog(
+        context: context,
+        barrierColor: Colors.transparent,
+        builder: (context) {
+          return Stack(children: [
+            Positioned(
+              /*Global position not include safe area and we are showing
+               tool tip on top of info icon so removing height of tool tip
+               and set the y position*/
+              top: offset.dy - Constants.kSize120,
+              left: offset.dx -
+                  Constants.kSize10, // As arrow position start after 10
+              child: InfoWindowWidget(
+                titleWidget: Material(
+                  child: Container(
+                    padding:
+                        const EdgeInsets.symmetric(vertical: Constants.kSize6),
+                    color: context.getColor(AppColor.primary_white),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          style: Theme.of(context).textTheme.bodySmall,
+                          "${context.allocatedAccountLocalization.postedDate} ${linkedLoanItem.dispositionAlert?.dispositionAlertDate ?? ""}",
+                        ),
+                        SizedBox(
+                          width: Constants.kSize10,
+                        ),
+                        GestureDetector(
+                          onTap: () {
+                            Navigator.of(context).pop();
+                          },
+                          child: Icon(
+                            Icons.close,
+                            color: context.getColor(AppColor.primary_dark_grey),
+                            size: Constants.kSize24,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                arrowPosition: Constants.kSize10,
+              ),
+            )
+          ]);
+        });
   }
 }

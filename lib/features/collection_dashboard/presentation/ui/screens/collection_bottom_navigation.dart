@@ -441,11 +441,10 @@ class _CollectionBottomNavigationViewState
                         break;
                       case 5:
                         {
-                          Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => QuickLinksScreen(),
-                              ));
+                          collectionGlobalNavigatorKey.currentState
+                              ?.push(MaterialPageRoute(builder: (context) {
+                            return QuickLinksScreen();
+                          }));
                         }
                     }
                   },

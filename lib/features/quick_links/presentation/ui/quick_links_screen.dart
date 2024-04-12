@@ -41,7 +41,7 @@ class _QuickLinksScreenViewState extends State<QuickLinksScreenView> {
     return Scaffold(
       appBar: AppBarFullScreenWidget(
         titleWidget: Text(
-          "Quick links",
+          context.collectionCommonLocalization.quickLink,
           style: Theme.of(context).textTheme.titleMedium,
         ),
         centerTitle: false,
@@ -84,13 +84,13 @@ class _QuickLinksScreenViewState extends State<QuickLinksScreenView> {
           physics: NeverScrollableScrollPhysics(),
           children: [
             QuickLinksItemWidget(
-              itemName: "SSO",
+              itemName: context.collectionCommonLocalization.sso,
               onIconPressed: () {
                 context.read<QuickLinksBloc>().add(NavigateToSSO());
               },
             ),
             QuickLinksItemWidget(
-              itemName: "YMS",
+              itemName: context.collectionCommonLocalization.yms,
               onIconPressed: () {
                 context.read<QuickLinksBloc>().add(NavigateToYMS());
               },

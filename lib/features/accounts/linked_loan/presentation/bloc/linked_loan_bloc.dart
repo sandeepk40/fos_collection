@@ -50,8 +50,8 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
         LinkedLoanFilterRepositoryImpl(
           networkInfo: NetworkConnectivityInfo(),
           linkedLoanFilterApi: LinkedLoanFilterApi(
-            // CollectionNetworkClient().dio,
-            DioHelper.getDioClientMockoon(),
+            CollectionNetworkClient().dio,
+            // DioHelper.getDioClientMockoon(),
           ),
         );
 

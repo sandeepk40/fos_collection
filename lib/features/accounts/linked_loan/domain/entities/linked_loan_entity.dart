@@ -1,3 +1,4 @@
+import "package:collection/collection.dart";
 import "package:equatable/equatable.dart";
 
 class LinkedLoanDataEntity extends Equatable {
@@ -31,7 +32,24 @@ class LinkedLoanDataEntity extends Equatable {
       ];
 }
 
+enum LinkedLoanContractStatus {
+  disposalLoss("Disposal Loss"),
+  badDebt("Bad Debt"),
+  npa("NPA"),
+  probableNPA("Probable NPA");
+
+  final String value;
+
+  const LinkedLoanContractStatus(this.value);
+
+  static LinkedLoanContractStatus? type(String value) {
+    return LinkedLoanContractStatus.values
+        .firstWhereOrNull((element) => element.value == value);
+  }
+}
+
 class LinkedLoanItemEntity extends Equatable {
+  LinkedLoanContractStatus? contractStatusType;
   String? contractStatus;
   int? updatesCount;
   String? lineOfBusiness;
@@ -44,6 +62,7 @@ class LinkedLoanItemEntity extends Equatable {
   NonDispositionAlertEntity? nonDispositionAlert;
 
   LinkedLoanItemEntity({
+    this.contractStatusType,
     this.contractStatus,
     this.updatesCount,
     this.lineOfBusiness,
@@ -57,6 +76,7 @@ class LinkedLoanItemEntity extends Equatable {
   });
 
   LinkedLoanItemEntity copyWith({
+    LinkedLoanContractStatus? contractStatusType,
     String? contractStatus,
     int? updatesCount,
     String? lineOfBusiness,
@@ -69,6 +89,7 @@ class LinkedLoanItemEntity extends Equatable {
     NonDispositionAlertEntity? nonDispositionAlert,
   }) {
     return LinkedLoanItemEntity(
+      contractStatusType: contractStatusType ?? this.contractStatusType,
       contractStatus: contractStatus ?? this.contractStatus,
       updatesCount: updatesCount ?? this.updatesCount,
       lineOfBusiness: lineOfBusiness ?? this.lineOfBusiness,
@@ -85,6 +106,7 @@ class LinkedLoanItemEntity extends Equatable {
 
   @override
   List<Object?> get props => [
+        contractStatusType,
         contractStatus,
         updatesCount,
         lineOfBusiness,

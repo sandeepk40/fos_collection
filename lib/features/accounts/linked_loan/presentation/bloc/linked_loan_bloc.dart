@@ -4,12 +4,15 @@ import "package:equatable/equatable.dart";
 import "package:meta/meta.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
+import "package:url_launcher/url_launcher.dart";
 import "../../../../../core/components/filter/domain/category_entity.dart";
 import "../../../../../core/components/filter/domain/filter_category_entity.dart";
 import "../../../../../core/components/filter/domain/search_filter_entity.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/utils/network_helper.dart";
+import "../../../../../network/network_service.dart";
 import "../../../account_details/domain/entities/account_details_entity.dart";
+import "../../data/datasource/remote/linked_loan_api.dart";
 import "../../data/datasource/remote/linked_loan_filter_api.dart";
 import '../../domain/entities/linked_loan_request_entity.dart';
 import "../../data/repository_imp/linked_loan_filter_repository_impl.dart";
@@ -38,12 +41,16 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
     this.linkedLoanRepository = linkedLoanRepository ??
         LinkedLoanRepositoryImpl(
           networkInfo: NetworkConnectivityInfo(),
+          linkedLoanApi: LinkedLoanApi(
+            CollectionNetworkClient().dio,
+            // DioHelper.getDioClientMockoon(),
+          ),
         );
     this.linkedLoanFilterRepository = linkedLoanFilterRepository ??
         LinkedLoanFilterRepositoryImpl(
           networkInfo: NetworkConnectivityInfo(),
           linkedLoanFilterApi: LinkedLoanFilterApi(
-            //CollectionNetworkClient().dio
+            // CollectionNetworkClient().dio,
             DioHelper.getDioClientMockoon(),
           ),
         );
@@ -54,6 +61,8 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
     on<FilterRefreshEvent>(_onFilterRefreshEvent);
     on<OnSearchWidgetTapEvent>(_onTapSearchIcon);
     on<LoadMoreLinkedLoansEvent>(_onFetchLoadMoreLinkedLoans);
+    on<OnExecutiveCallTapEvent>(_onExecutiveCallTapEvent);
+    on<SearchBarSearchIconTapEvent>(_onSearchBarSearchIconTapEvent);
   }
 
   void _handleFailure(
@@ -65,7 +74,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
   //Filter Refresh
   FutureOr<void> _onFilterRefreshEvent(
       FilterRefreshEvent event, Emitter<LinkedLoanState> emit) async {
-    _updateFilterAndAllocatedAccountsData(emit, LinkedLoanStatus.success);
+    _updateFilterAndLinkedLoansData(emit, LinkedLoanStatus.success);
   }
 
   //Search Started
@@ -103,7 +112,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
           await linkedLoanFilterRepository.fetchLinkedLoansFilterData();
       if (result is Success<List<CategoryEntity>>) {
         filterMasterList = result.data;
-        _updateFilterAndAllocatedAccountsData(emit, LinkedLoanStatus.success,
+        _updateFilterAndLinkedLoansData(emit, LinkedLoanStatus.success,
             isInitialLoad: true);
       } else if (result is Fail) {
         _handleFailure(emit, result as Fail, LinkedLoanStatus.failure);
@@ -191,6 +200,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
       UpdateDataOnApplyFilterListEvent event,
       Emitter<LinkedLoanState> emit) async {
     linkedLoanRequestEntity.pageNumber = 1;
+    linkedLoanRequestEntity.searchText = null;
     _resetLinkedLoanEntity();
 
     emit(state.copyWith(status: LinkedLoanStatus.loading));
@@ -209,7 +219,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
     // linkedLoanRequestEntity.executiveSapCode = selectedFilterData[LinkedLoanConstants.kExecutive];
 
     await _fetchLinkedLoanAccounts(emit);
-    _updateFilterAndAllocatedAccountsData(emit, LinkedLoanStatus.success);
+    _updateFilterAndLinkedLoansData(emit, LinkedLoanStatus.success);
   }
 
   void _updateSelectedCollectionStatusListFromMasterFilterList() {
@@ -265,7 +275,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
 
     await _fetchLinkedLoanAccounts(emit);
 
-    _updateFilterAndAllocatedAccountsData(
+    _updateFilterAndLinkedLoansData(
       emit,
       LinkedLoanStatus.success,
     );
@@ -406,7 +416,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
     return count;
   }
 
-  FutureOr<void> _updateFilterAndAllocatedAccountsData(
+  FutureOr<void> _updateFilterAndLinkedLoansData(
       Emitter<LinkedLoanState> emit, LinkedLoanStatus status,
       {bool isInitialLoad = false}) async {
     FilterCategoryEntity listItemFilter = FilterCategoryEntity(
@@ -427,6 +437,31 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
         collectionStatusList: collectionStatusDataList,
         selectedFilterCount: selectedFilterCount,
         searchFilterModel: filterModel,
+        searchText: linkedLoanRequestEntity.searchText,
         status: status));
+  }
+
+  FutureOr<void> _onExecutiveCallTapEvent(
+      OnExecutiveCallTapEvent event, Emitter<LinkedLoanState> emit) async {
+    var parsedUrl = Uri.parse(kPhoneCallAction + event.contactNumber);
+    if (await canLaunchUrl(parsedUrl)) {
+      await launchUrl(parsedUrl);
+    }
+  }
+
+  FutureOr<void> _onSearchBarSearchIconTapEvent(
+      SearchBarSearchIconTapEvent event, Emitter<LinkedLoanState> emit) async {
+    linkedLoanRequestEntity.pageNumber = 1;
+    linkedLoanRequestEntity.searchText = event.searchText?.toUpperCase();
+    linkedLoanRequestEntity.executiveSapCode = null;
+    linkedLoanRequestEntity.contactStatus = null;
+    linkedLoanRequestEntity.businessLine = null;
+
+    _resetLinkedLoanEntity();
+
+    emit(state.copyWith(status: LinkedLoanStatus.loading));
+
+    await _fetchLinkedLoanAccounts(emit, isSearch: true);
+    _updateFilterAndLinkedLoansData(emit, LinkedLoanStatus.success);
   }
 }

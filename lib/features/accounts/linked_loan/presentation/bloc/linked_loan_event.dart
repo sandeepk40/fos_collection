@@ -39,3 +39,15 @@ class OnSearchWidgetTapEvent extends LinkedLoanEvent {
   final bool? isSearchWidgetEnabled;
   const OnSearchWidgetTapEvent({this.isSearchWidgetEnabled});
 }
+
+class OnExecutiveCallTapEvent extends LinkedLoanEvent {
+  final String contactNumber;
+
+  OnExecutiveCallTapEvent(this.contactNumber);
+}
+
+class SearchBarSearchIconTapEvent extends LinkedLoanEvent {
+  final String? searchText;
+
+  SearchBarSearchIconTapEvent(this.searchText);
+}

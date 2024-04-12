@@ -1,7 +1,9 @@
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/utils/connectivity_info.dart";
 
+import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../../core/utils/network_helper.dart";
 import "../../../../../network/network_service.dart";
 import "../../domain/entities/linked_loan_entity.dart";
@@ -22,8 +24,7 @@ class LinkedLoanRepositoryImpl extends LinkedLoanRepository {
   }) {
     _linkedLoanApi = linkedLoanApi ??
         LinkedLoanApi(
-          DioHelper.getDioClientMockoon(),
-          // CollectionNetworkClient().dio,
+          CollectionNetworkClient().dio,
         );
   }
 
@@ -65,19 +66,26 @@ class LinkedLoanRepositoryImpl extends LinkedLoanRepository {
           .map(
             (e) => LinkedLoanItemEntity(
               allocationUser: e.allocationUser,
+              contractStatusType:
+                  LinkedLoanContractStatus.type(e.contractStatus ?? ""),
               contractStatus: e.contractStatus,
               dispositionAlert: DispositionAlertEntity(
-                dispositionAlertDate: e.dispositionAlert?.dispositionAlertDate,
+                dispositionAlertDate: DateTimeHelper.changeDateFormat(
+                    e.dispositionAlert?.dispositionAlertDate),
                 actionCode: e.dispositionAlert?.actionCode,
                 disposition: e.dispositionAlert?.disposition,
                 subDisposition: e.dispositionAlert?.subDisposition,
               ),
               nonDispositionAlert: NonDispositionAlertEntity(
                 legalInitiated: e.nonDispositionAlert?.legalInitiated,
-                legalInitiatedDate: e.nonDispositionAlert?.legalInitiatedDate,
+                legalInitiatedDate: DateTimeHelper.changeDateFormat(
+                    e.nonDispositionAlert?.legalInitiatedDate),
                 paymentAmount: e.nonDispositionAlert?.paymentAmount,
-                paymentDate: e.nonDispositionAlert?.paymentDate,
-                repossessionDate: e.nonDispositionAlert?.repossessionDate,
+                paymentDate: DateTimeHelper.changeDateFormat(
+                    e.nonDispositionAlert?.paymentDate,
+                    dateFormat: DateFormater.yyyyMMddTHHmmss),
+                repossessionDate: DateTimeHelper.changeDateFormat(
+                    e.nonDispositionAlert?.repossessionDate),
                 repossessionStatus: e.nonDispositionAlert?.repossessionStatus,
               ),
               executiveContactNumber: e.executiveContactNumber,

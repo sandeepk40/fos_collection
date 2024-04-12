@@ -139,13 +139,39 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
             ? Center(child: CustomLoadingIndicator())
             : Column(
                 children: [
+                  Visibility(
+                      visible: state.isSearched &&
+                          (state.linkedLoanDataEntity?.linkedLoans
+                                  ?.isNotEmpty ??
+                              false),
+                      child: Padding(
+                        padding: EdgeInsets.only(
+                            top: Constants.kPadding20,
+                            bottom: Constants.kPadding10),
+                        child: Text.rich(
+                          TextSpan(
+                            text:
+                                "${state.linkedLoanDataEntity?.linkedLoans?.length ?? 0} ${context.collectionCommonLocalization.allocatedAccountSearchResultText1Text} ",
+                            style: Theme.of(context).textTheme.bodyLarge,
+                            children: <InlineSpan>[
+                              TextSpan(
+                                text:
+                                    "${context.collectionCommonLocalization.allocatedAccountSearchResultText2Text} ${state.searchText}",
+                                style: Theme.of(context).textTheme.bodyLarge,
+                              ),
+                            ],
+                          ),
+                          style: Theme.of(context).textTheme.bodySmall,
+                          textAlign: TextAlign.left,
+                        ),
+                      )),
                   LinkedLoanHeaderWidget(
                     headerTitle: widget
                             .accountDetailsEntity.customerDetailsEntity
                             ?.name() ??
                         "",
                     headerSubTitle:
-                        "Total # of Accounts: ${state.linkedLoanDataEntity?.totalNoOfAccounts ?? 0}",
+                        "${context.allocatedAccountLocalization.linkedLoanHeaderText} ${state.linkedLoanDataEntity?.totalNoOfAccounts ?? 0}",
                     onCallClick: () {},
                     onLocationClick: () {},
                   ),
@@ -218,9 +244,9 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
           context.collectionCommonLocalization.searchFieldHintTextText,
       searchRegXText: AllocatedAccountsConstants.kSearchRegXText,
       onClickSearchIcon: (searchText) {
-        // context
-        //     .read<HomeScreenBloc>()
-        //     .add(SearchScreenSearchIconTapEvent(searchText: searchText));
+        context
+            .read<LinkedLoanBloc>()
+            .add(SearchBarSearchIconTapEvent(searchText));
       },
     );
   }

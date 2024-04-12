@@ -1812,6 +1812,12 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'Legal initiated on {date}'**
   String alertTextLegalInitiated(String date);
+
+  /// No description provided for @linkedLoanHeaderText.
+  ///
+  /// In en, this message translates to:
+  /// **'Total # of Accounts:'**
+  String get linkedLoanHeaderText;
 }
 
 class _AllocatedAccountLocalizationsDelegate extends LocalizationsDelegate<AllocatedAccountLocalizations> {

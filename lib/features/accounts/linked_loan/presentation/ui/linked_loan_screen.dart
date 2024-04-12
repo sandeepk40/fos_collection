@@ -212,10 +212,9 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
                         LinkedLoanStatus.filterAndSearchLoading == state.status
                             ? Expanded(child: CustomLoadingIndicator())
                             : LinkedLoanStatus.searchStarted != state.status &&
-                                    (state.linkedLoanDataEntity != null ||
-                                        (state.linkedLoanDataEntity?.linkedLoans
-                                                ?.isEmpty ??
-                                            true))
+                                    (state.linkedLoanDataEntity?.linkedLoans
+                                            ?.isEmpty ??
+                                        true)
                                 ? Expanded(
                                     child: NoDataFoundWidget(
                                       isHpaSearched: true,

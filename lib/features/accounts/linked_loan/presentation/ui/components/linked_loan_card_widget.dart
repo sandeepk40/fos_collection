@@ -2,14 +2,15 @@ import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
+import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/tags/offer_tag_widget.dart";
-import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/constants/app_colors.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../../core/info_window_widget.dart";
 import "../../../../../widgets/key_value_widget.dart";
 import "../../../../allocated_accounts/presentation/ui/components/risk_type_widget.dart";
 import "../../../domain/entities/linked_loan_entity.dart";
@@ -18,7 +19,10 @@ import "alert_label_with_icon_widget.dart";
 
 class LinkedLoanCardWidget extends StatelessWidget {
   final LinkedLoanItemEntity linkedLoanItem;
-  const LinkedLoanCardWidget({super.key, required this.linkedLoanItem});
+  LinkedLoanCardWidget(
+      {super.key, required this.linkedLoanItem, this.overlayEntry});
+  OverlayEntry? overlayEntry;
+  GlobalKey infoKey = GlobalKey();
 
   @override
   Widget build(BuildContext context) {
@@ -78,7 +82,6 @@ class LinkedLoanCardWidget extends StatelessWidget {
                           children: [
                             Text(
                               "${context.allocatedAccountLocalization.executive}",
-                              // textAlign: TextAlign.left,
                               style: Theme.of(context).textTheme.bodySmall,
                             ),
                             Text(
@@ -142,11 +145,18 @@ class LinkedLoanCardWidget extends StatelessWidget {
                         const SizedBox(height: Constants.kPadding20),
                         Row(
                           children: [
-                            Icon(
-                              Icons.info_outlined,
-                              color: context
-                                  .getColor(AppColor.secondary_dark_blue),
-                              size: Constants.kSize20,
+                            GestureDetector(
+                              onTap: () {
+                                _insertOverlay(
+                                    context, getOffset(context, infoKey));
+                              },
+                              child: Icon(
+                                key: infoKey,
+                                Icons.info_outlined,
+                                color: context
+                                    .getColor(AppColor.secondary_dark_blue),
+                                size: Constants.kSize20,
+                              ),
                             ),
                             SizedBox(width: Constants.kPadding4),
                             Text(
@@ -213,6 +223,47 @@ class LinkedLoanCardWidget extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  Offset getOffset(BuildContext context, GlobalKey infoIcon) {
+    final RenderBox targetRenderBox =
+        infoIcon.currentContext!.findRenderObject() as RenderBox;
+    return targetRenderBox.localToGlobal(Offset.zero);
+  }
+
+  void _insertOverlay(BuildContext context, Offset offset) {
+    overlayEntry = OverlayEntry(builder: (context) {
+      return Positioned(
+        top: offset.dy - Constants.kSize60,
+        left: offset.dx - Constants.kSize10,
+        child: InfoWindowWidget(
+          titleWidget: Material(
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  style: Theme.of(context).textTheme.bodySmall,
+                  "${context.allocatedAccountLocalization.postedDate} ${linkedLoanItem.dispositionAlert?.dispositionAlertDate ?? ""}",
+                ),
+                GestureDetector(
+                  onTap: () {
+                    overlayEntry?.remove();
+                  },
+                  child: Icon(
+                    Icons.close,
+                    color: context.getColor(AppColor.primary_dark_grey),
+                    size: Constants.kSize24,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          onClickClose: () {},
+        ),
+      );
+    });
+    return Overlay.of(context).insert(overlayEntry!);
   }
 
   ShapeDecoration _getShadowDecoration(BuildContext context) {

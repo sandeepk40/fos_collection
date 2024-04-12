@@ -310,5 +310,6 @@
       }
     }
   },
-  "linkedLoanHeaderText": "Total # of Accounts:"
+  "linkedLoanHeaderText": "Total # of Accounts:",
+  "postedDate": "Posted date:"
 }

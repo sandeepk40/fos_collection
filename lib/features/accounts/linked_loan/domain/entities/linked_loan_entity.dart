@@ -1,34 +1,36 @@
 import "package:equatable/equatable.dart";
 
+import "../../../../../core/entity/contact_number_entity.dart";
+
 class LinkedLoanDataEntity extends Equatable {
   int? totalNoOfAccounts;
   String? customerName;
   List<LinkedLoanItemEntity>? linkedLoans;
+  List<ContactNumberEntity>? contactNumerList;
 
   LinkedLoanDataEntity({
     this.totalNoOfAccounts,
     this.customerName,
     this.linkedLoans,
+    this.contactNumerList,
   });
 
-  LinkedLoanDataEntity copyWith({
-    int? totalNoOfAccounts,
-    String? customerName,
-    List<LinkedLoanItemEntity>? linkedLoans,
-  }) {
+  LinkedLoanDataEntity copyWith(
+      {int? totalNoOfAccounts,
+      String? customerName,
+      List<LinkedLoanItemEntity>? linkedLoans,
+      List<ContactNumberEntity>? contactNumerList}) {
     return LinkedLoanDataEntity(
       totalNoOfAccounts: totalNoOfAccounts ?? this.totalNoOfAccounts,
       customerName: customerName ?? this.customerName,
       linkedLoans: linkedLoans ?? this.linkedLoans,
+      contactNumerList: contactNumerList ?? this.contactNumerList,
     );
   }
 
   @override
-  List<Object?> get props => [
-        totalNoOfAccounts,
-        customerName,
-        linkedLoans,
-      ];
+  List<Object?> get props =>
+      [totalNoOfAccounts, customerName, linkedLoans, contactNumerList];
 }
 
 class LinkedLoanItemEntity extends Equatable {

@@ -115,6 +115,7 @@ class _GetContactListWidget extends StatelessWidget {
                       ],
                     ),
                     Spacer(),
+                    if(!(entity.isMainContact??true))
                     Icon(
                       FOSIcons.link,
                       color: context.getColor(AppColor.primary_shadow_black),

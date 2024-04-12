@@ -11,7 +11,6 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/filter_chip/filter_chip_widget.dart";
-import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
@@ -20,7 +19,6 @@ import "../../../../../core/components/filter/domain/category_entity.dart";
 import "../../../../../core/utils/timer_service.dart";
 import "../../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "../../../account_details/domain/entities/account_details_entity.dart";
-import "../../../account_details/domain/entities/linked_loan_entity.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "components/linked_loan_card_widget.dart";
 import "../bloc/linked_loan_bloc.dart";
@@ -127,7 +125,7 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
           Navigator.pop(context);
           if (state.hasMultipleContactNumbers ?? false) {
             showContactListBottomSheet(context, state.contactNumberListEntity);
-          } else {}
+          }
         }
       },
       child: BlocConsumer<LinkedLoanBloc, LinkedLoanState>(
@@ -199,11 +197,7 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
                       onCallClick: () {
                         context.read<CloudTelephonyBloc>().add(
                             DecideOnlineCallEvent(
-                                contactNumberEntity: [ ContactNumberEntity(
-                                    id: 1,
-                                    phoneNumber: "9898989898",
-                                    type: "PRIMARYMOBILENO",
-                                    isInvalidContactNumber: false)],
+                                contactNumberEntity: state.linkedLoanDataEntity?.contactNumerList??[],
                                 hpaNumber:
                                     widget.accountDetailsEntity.hpaNumber ??
                                         ""));

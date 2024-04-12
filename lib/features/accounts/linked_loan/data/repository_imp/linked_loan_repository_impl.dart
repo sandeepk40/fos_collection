@@ -2,8 +2,8 @@ import "package:network/endpoints/common/error_response.dart";
 import "package:network/utils/connectivity_info.dart";
 
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/utils/network_helper.dart";
-import "../../../../../network/network_service.dart";
 import "../../domain/entities/linked_loan_entity.dart";
 import "package:network/repository/models/result.dart";
 
@@ -49,25 +49,33 @@ class LinkedLoanRepositoryImpl extends LinkedLoanRepository {
 
   LinkedLoanDataEntity _mapLinkedLoans(LinkedLoanDataModel? dataModel) {
     LinkedLoanDataEntity linkedLoanEntity = LinkedLoanDataEntity(
-      totalNoOfAccounts: dataModel?.totalNoOfAccounts,
-      customerName: dataModel?.customerName,
-      linkedLoans: dataModel?.linkedLoans
-          .map(
-            (e) => LinkedLoanItemEntity(
-              allocationUser: e.allocationUser,
-              contractStatus: e.contractStatus,
-              dispositionAlert: e.dispositionAlert,
-              dispositionAlertDate: e.dispositionAlertDate,
-              executiveContactNumber: e.executiveContactNumber,
-              executiveFirstName: e.executiveFirstName,
-              executiveLastName: e.executiveLastName,
-              hpaNo: e.hpaNo,
-              lineOfBusiness: e.lineOfBusiness,
-              updatesCount: e.updatesCount,
-            ),
-          )
-          .toList(),
-    );
+        totalNoOfAccounts: dataModel?.totalNoOfAccounts,
+        customerName: dataModel?.customerName,
+        linkedLoans: dataModel?.linkedLoans
+            .map(
+              (e) => LinkedLoanItemEntity(
+                allocationUser: e.allocationUser,
+                contractStatus: e.contractStatus,
+                dispositionAlert: e.dispositionAlert,
+                dispositionAlertDate: e.dispositionAlertDate,
+                executiveContactNumber: e.executiveContactNumber,
+                executiveFirstName: e.executiveFirstName,
+                executiveLastName: e.executiveLastName,
+                hpaNo: e.hpaNo,
+                lineOfBusiness: e.lineOfBusiness,
+                updatesCount: e.updatesCount,
+              ),
+            )
+            .toList(),
+        contactNumerList: dataModel?.contactNumberList
+            ?.map((e) => ContactNumberEntity(
+                id: e.primaryBorrowerContactNumberId,
+                type: e.primaryBorrowerContactNumberType,
+                phoneNumber: e.contactNumber,
+                isInvalidContactNumber: e.isInvalidContactNumber,
+                isMobileNo: e.isMobileNo,
+                isMainContact: e.isMainContact))
+            .toList());
     return linkedLoanEntity;
   }
 }

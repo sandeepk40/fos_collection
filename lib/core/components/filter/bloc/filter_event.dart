@@ -5,8 +5,6 @@ abstract class FilterEvent {
   const FilterEvent();
 }
 
-class FetchAccountsFilterDataEvent extends FilterEvent {}
-
 class UpdateFilterDataEvent extends FilterEvent {
   const UpdateFilterDataEvent(
       {this.filterList = const [], this.isSortOptionSelected = false});

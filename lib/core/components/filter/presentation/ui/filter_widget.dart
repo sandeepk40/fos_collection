@@ -1,16 +1,13 @@
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:dls/assets/constants.dart";
-
-import "../../../../../core/constants/allocated_accounts_widget_keys.dart";
-import "../../../../../core/extensions/collection_localization_extension.dart";
-import "../../../../../core/extensions/context_extensions.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:dls/fonts/app_fonts.dart";
-
-import '../../domain/category_entity.dart';
-import "../../../../../features/accounts/allocated_accounts/allocated_accounts_constants.dart";
+import "../../../../extensions/context_extensions.dart";
+import "../../domain/category_entity.dart";
 import "../../bloc/filter_bloc.dart";
+import "../../filter_constants.dart";
+import "../../filter_keys.dart";
 import "../widgets/check_box_widget.dart";
 import "../widgets/filter_bottom_view.dart";
 import "../widgets/filter_main_tile_item.dart";
@@ -62,16 +59,16 @@ class FilterWidget extends StatelessWidget {
                   height: Constants.kPadding48,
                   child: Row(
                     children: [
-                       Expanded(
+                      Expanded(
                           child: Center(
                               child: Text(
                         key: Key("filter_and_sort_key"),
                         //key: Key(kFilterAndSort),
-                        context.allocatedAccountLocalization.filterAndSortText,
+                        FilterConstants.kFilterAndSortText,
                         style: AppFonts.georamaSemiBold16,
                       ))),
                       IconButton(
-                          key: AllocatedAccountsWidgetKeys.closeFilterKey,
+                          key: FilterKeys.closeFilterKey,
                           onPressed: () {
                             dismissFilterDialog(context);
                           },
@@ -98,85 +95,78 @@ class FilterWidget extends StatelessWidget {
                             )))
                     : Expanded(
                         child: Row(
-                          children: [
-                            Container(
-                              //left main filter container
-                              color: AppColors.primaryBackgroundGrey,
-                              width: Constants.kSize152,
-                              child: ListView.builder(
-                                itemCount: state.filterList.length,
-                                itemBuilder: (context, index) {
-                                  return FilterMainTileItem(
-                                    filterItem: state.filterList[index],
-                                    isSelected:
-                                        state.currentSelectedFilterIndex ==
-                                            index,
-                                    onSelect: () {
+                        children: [
+                          Container(
+                            //left main filter container
+                            color: AppColors.primaryBackgroundGrey,
+                            width: Constants.kSize152,
+                            child: ListView.builder(
+                              itemCount: state.filterList.length,
+                              itemBuilder: (context, index) {
+                                return FilterMainTileItem(
+                                  filterItem: state.filterList[index],
+                                  isSelected:
+                                      state.currentSelectedFilterIndex == index,
+                                  onSelect: () {
+                                    context.read<FilterBloc>().add(
+                                        UpdateSelectedCategoryEvent(
+                                            selectedFilter:
+                                                state.filterList[index],
+                                            selectedIndex: index));
+                                  },
+                                );
+                              },
+                            ),
+                          ),
+                          const SizedBox(
+                            width: Constants.kSize1_2,
+                            height: double.infinity,
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(color: Colors.grey),
+                            ),
+                          ),
+                          Expanded(
+                              // Right sublist container
+                              child: state
+                                          .filterList[
+                                              state.currentSelectedFilterIndex]
+                                          .viewType ==
+                                      FilterConstants.kSortOptionViewTypeIndex
+                                  ? RadioButtonView(
+                                      state
+                                          .filterList[
+                                              state.currentSelectedFilterIndex]
+                                          .subCategories, (values) {
                                       context
                                           .read<FilterBloc>()
-                                          .add(UpdateSelectedCategoryEvent(
-                                              selectedFilter:
-                                                  state.filterList[index],
-                                              selectedIndex: index));
-                                    },
-                                  );
-                                },
-                              ),
-                            ),
-                            const SizedBox(
-                              width: Constants.kSize1_2,
-                              height: double.infinity,
-                              child: DecoratedBox(
-                                decoration: BoxDecoration(color: Colors.grey),
-                              ),
-                            ),
-                            Expanded(
-                                // Right sublist container
-                                child: state
-                                            .filterList[state
-                                                .currentSelectedFilterIndex]
-                                            .viewType ==
-                                        AllocatedAccountsConstants
-                                            .kSortOptionViewTypeIndex
-                                    ? RadioButtonView(
-                                        state
-                                            .filterList[state
-                                                .currentSelectedFilterIndex]
-                                            .subCategories, (values) {
+                                          .add(UpdateSelectedSubCategoryEvent(
+                                            selectedFilter: values,
+                                          ));
+                                    })
+                                  : CheckBoxItem(
+                                      subFilterCategory: state
+                                          .filterList[
+                                              state.currentSelectedFilterIndex]
+                                          .subCategories,
+                                      onSubCategorySelected: (values) {
                                         context
                                             .read<FilterBloc>()
                                             .add(UpdateSelectedSubCategoryEvent(
                                               selectedFilter: values,
                                             ));
-                                      })
-                                    : CheckBoxItem(
-                                        subFilterCategory: state
-                                            .filterList[state
-                                                .currentSelectedFilterIndex]
-                                            .subCategories,
-                                        onSubCategorySelected: (values) {
-                                          context
-                                              .read<
-                                              FilterBloc>()
-                                              .add(
-                                                  UpdateSelectedSubCategoryEvent(
-                                                selectedFilter: values,
-                                              ));
-                                        })),
-                          ],
-                        )),
+                                      })),
+                        ],
+                      )),
                 FilterBottomView(
                   applyFilters: () {
                     _applyFilter(context, state.filterList);
                   },
                   clearAll: () {
-                    context
-                        .read<FilterBloc>()
-                        .add(ResetFilterDataEvent());
+                    context.read<FilterBloc>().add(ResetFilterDataEvent());
                   },
                   disabled: checkClearAllEnabled(state),
-                  strApply: context.allocatedAccountLocalization.applyText,
-                  strClearAll: context.allocatedAccountLocalization.clearAllText,
+                  strApply: FilterConstants.kApplyText,
+                  strClearAll: FilterConstants.kClearAllText,
                 ),
               ],
             ),
@@ -188,7 +178,8 @@ class FilterWidget extends StatelessWidget {
   }
 
   bool checkClearAllEnabled(FilterDataState filterDataState) {
-    bool anySubCategorySelected = filterDataState.filterList.any((category) => category.filterSelectedCount > 0);
+    bool anySubCategorySelected = filterDataState.filterList
+        .any((category) => category.filterSelectedCount > 0);
     return !anySubCategorySelected;
   }
 

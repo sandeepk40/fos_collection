@@ -2,9 +2,8 @@ import "package:dls/assets/constants.dart";
 import "package:flutter/material.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/colors/app_colors.dart";
-
-import "../../../../../../core/constants/allocated_accounts_widget_keys.dart";
-import '../../domain/category_entity.dart';
+import "../../domain/category_entity.dart";
+import "../../filter_keys.dart";
 
 class FilterMainTileItem extends StatelessWidget {
   final CategoryEntity? filterItem;
@@ -34,7 +33,7 @@ class FilterMainTileItem extends StatelessWidget {
             ),
           ),
           child: ListTile(
-            key: AllocatedAccountsWidgetKeys.mainFilterKey,
+            key: FilterKeys.mainFilterKey,
             title: Text(filterItem?.name ?? "",
                 style: isSelected
                     ? AppFonts.georamaSemiBold14

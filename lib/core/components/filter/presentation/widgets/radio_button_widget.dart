@@ -1,8 +1,8 @@
 import "package:flutter/material.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/colors/app_colors.dart";
-import "../../../../../../core/constants/allocated_accounts_widget_keys.dart";
-import '../../domain/category_entity.dart';
+import "../../domain/category_entity.dart";
+import "../../filter_keys.dart";
 
 class RadioButtonView extends StatelessWidget {
   final List<SubCategoryEntity>? subFilterCategory;
@@ -25,7 +25,7 @@ class RadioButtonView extends StatelessWidget {
               style: AppFonts.georamaRegular14,
             ),
             trailing: Radio<int>(
-              key: AllocatedAccountsWidgetKeys.subFilterRadioBoxKey,
+              key: FilterKeys.subFilterRadioBoxKey,
               value: index,
               activeColor: AppColors.secondaryBlue,
               groupValue: subFilterCategory

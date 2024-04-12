@@ -41,25 +41,25 @@ void main() {
   group("Legal History", () {
     test("Network Status when connected", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
-      final result = await mockNetworkConnectivityInfo.isConnected();
+      final result = await mockNetworkConnectivityInfo.isInternetAvailable();
       //assert
       expect(result, equals(true));
     });
 
     test("Network Status when not connected", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(false));
-      final result = await mockNetworkConnectivityInfo.isConnected();
+      final result = await mockNetworkConnectivityInfo.isInternetAvailable();
       //Assert
       expect(result, equals(false));
     });
 
     test("Legal History Success Status", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockLegalHistoryApi.getLegalHistory(
               hpaNumber: hpaNo,
@@ -81,7 +81,7 @@ void main() {
 
     test("Legal History Failure Status", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockLegalHistoryApi.getLegalHistory(
               hpaNumber: hpaNo,
@@ -100,7 +100,7 @@ void main() {
 
     test("Legal History Failure when network false", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(false));
       final result = await legalHistoryRepositoryImpl.getLegalHistory(
           legalHistoryRequestModel: LegalHistoryRequestModel(

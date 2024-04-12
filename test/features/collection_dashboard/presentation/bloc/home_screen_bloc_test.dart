@@ -109,7 +109,7 @@ void main() {
     test("emits HomeScreenLoadedState when HomeSearchIconTapEvent is added",
         () async {
       // Act
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockNotificationRepository.getUnReadNotificationCount())
           .thenAnswer((_) => Future.value(2));
@@ -125,7 +125,7 @@ void main() {
         "emits AllocatedAccountsLoadedState when GetLandingCollectionsEvent is added",
         () async {
       // Arrange
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockNotificationRepository.getUnReadNotificationCount())
           .thenAnswer((_) => Future.value(2));
@@ -174,7 +174,7 @@ void main() {
   test("emits FetchUserData when GetLandingCollectionsEvent is added",
       () async {
     // Arrange
-    when(() => mockNetworkConnectivityInfo.isConnected())
+    when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(true));
     when(() => mockNotificationRepository.getUnReadNotificationCount())
         .thenAnswer((_) => Future.value(2));
@@ -235,7 +235,7 @@ void main() {
   });
 
   test("Emit Error States User Data", () async {
-    when(() => mockNetworkConnectivityInfo.isConnected())
+    when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(true));
 
     when(() => mockNotificationRepository.getUnReadNotificationCount())
@@ -304,7 +304,7 @@ void main() {
       "emits HomeScreenLoadedState when SearchScreenSearchIconTapEvent is added",
       () async {
     // Arrang
-    when(() => mockNetworkConnectivityInfo.isConnected())
+    when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(true));
     when(() => mockNotificationRepository.getUnReadNotificationCount())
         .thenAnswer((_) => Future.value(2));
@@ -328,7 +328,7 @@ void main() {
       "emits AllocatedAccountsLoadedState with Allocated Accounts List Empty when GetAllocatedAccountsEvent is added",
       () async {
     // Arrange
-    when(() => mockNetworkConnectivityInfo.isConnected())
+    when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(true));
     when(() => mockNotificationRepository.getUnReadNotificationCount())
         .thenAnswer((_) => Future.value(2));
@@ -353,7 +353,7 @@ void main() {
   });
 
   test("Emit Error States Verify when OnSearchIconTapEvent is added", () async {
-    when(() => mockNetworkConnectivityInfo.isConnected())
+    when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(true));
 
     when(() => mockNotificationRepository.getUnReadNotificationCount())

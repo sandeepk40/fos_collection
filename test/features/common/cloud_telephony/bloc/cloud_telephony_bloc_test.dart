@@ -120,7 +120,7 @@ void main() {
         () async {
       // Arrange
 
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
 
       when(() => mockAllocatedAccountsRepository
@@ -200,7 +200,7 @@ void main() {
         "Bloc States Verify when DecideOnlineCallEvent is added with single contact with no Agent",
         () async {
       // Arrange
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockAllocatedAccountsRepository
           .fetchAccountForSelectedHPA("8172928")).thenAnswer(
@@ -271,7 +271,7 @@ void main() {
         () async {
       // Arrange
 
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
 
       when(() => mockOnlineCallRepository.requestOnlineCall(
@@ -317,7 +317,7 @@ void main() {
         () async {
       // Arrange
 
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
 
       when(() => mockOnlineCallRepository.requestOnlineCall(
@@ -363,7 +363,7 @@ void main() {
         () async {
       // Arrange
 
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
 
       when(() => mockOnlineCallRepository.requestOnlineCall(
@@ -392,7 +392,7 @@ void main() {
         "Bloc States Verify when OnlineOfflineContactsCallEvent with invalid agent number",
         () async {
       // Arrange
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       loggedInUserMobileNumber = "";
 
@@ -414,7 +414,7 @@ void main() {
         () async {
       // Arrange
 
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
 
       when(() => mockCallStatusRepository.getCallStatus(callerId: callerId))
@@ -443,7 +443,7 @@ void main() {
         () async {
       // Arrange
 
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
 
       when(() => mockCallStatusRepository.getCallStatus(callerId: callerId))
@@ -472,7 +472,7 @@ void main() {
         () async {
       // Arrange
 
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
 
       when(() => mockCallStatusRepository.getCallStatus(callerId: callerId))

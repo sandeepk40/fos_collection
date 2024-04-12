@@ -196,6 +196,6 @@ class AccountsSearchBloc
   }
 
   Future<bool> getNetworkStatus() async {
-    return connectivityInfo.isConnected();
+    return connectivityInfo.isInternetAvailable();
   }
 }

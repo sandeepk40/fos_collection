@@ -28,7 +28,7 @@ class LinkedLoanScreen extends StatelessWidget {
       providers: [
         BlocProvider(
             create: (context) => LinkedLoanBloc()
-              ..add(LinkedLoanInitialEvent(accountDetailsEntity))),
+              ..add(LinkedLoanInitialEvent(accountDetailsEntity,isInitialAPICall: true))),
       ],
       child: LinkedLoanView(
         accountDetailsEntity: accountDetailsEntity,

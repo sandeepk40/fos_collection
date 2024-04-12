@@ -9,7 +9,8 @@ abstract class LinkedLoanEvent extends Equatable {
 
 class LinkedLoanInitialEvent extends LinkedLoanEvent {
   final AccountDetailsEntity accountDetailsEntity;
-  const LinkedLoanInitialEvent(this.accountDetailsEntity);
+  final bool isInitialAPICall;
+  const LinkedLoanInitialEvent(this.accountDetailsEntity, {this.isInitialAPICall = false});
 
   @override
   List<Object> get props => [accountDetailsEntity];

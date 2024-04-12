@@ -122,25 +122,25 @@ void main() {
 
     test("Network Status when connected", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
-      final result = await mockNetworkConnectivityInfo.isConnected();
+      final result = await mockNetworkConnectivityInfo.isInternetAvailable();
       //assert
       expect(result, equals(true));
     });
 
     test("Network Status when not connected", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(false));
-      final result = await mockNetworkConnectivityInfo.isConnected();
+      final result = await mockNetworkConnectivityInfo.isInternetAvailable();
       //Assert
       expect(result, equals(false));
     });
 
     test("Allocated Account Success Response with DL Case", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockAllocatedAccountApi.fetchAllocatedAccounts(
               pageNumber: 1,
@@ -165,7 +165,7 @@ void main() {
 
     test("Allocated Account Success Response with BD Case", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockAllocatedAccountApi.fetchAllocatedAccounts(
               pageNumber: 1,
@@ -190,7 +190,7 @@ void main() {
 
     test("Allocated Account Success Response", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockAllocatedAccountApi.fetchAllocatedAccounts(
               pageNumber: 1,
@@ -239,7 +239,7 @@ void main() {
           data: AllocatedAccountDataResp(
               allocatedAccounts: [resModel1], totalCount: 1));
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockAllocatedAccountApi.fetchAllocatedAccounts(
           searchText: "LOREM123456354",
@@ -265,7 +265,7 @@ void main() {
           status: "failure",
           data: AllocatedAccountDataResp(allocatedAccounts: [], totalCount: 0));
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockAllocatedAccountApi.fetchAllocatedAccounts())
           .thenAnswer((_) => Future.value(expectedResponse));
@@ -283,7 +283,7 @@ void main() {
       AllocatedAccountsReqEntity allocatedAccountsReqEntity =
           AllocatedAccountsReqEntity();
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(false));
       when(() => mockAllocatedAccountsDbDataSource.fetchAccountListing(
           0, 10, null)).thenReturn(list);
@@ -297,7 +297,7 @@ void main() {
 
     test("Allocated Account Success Response with filters", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockAllocatedAccountApi.fetchAllocatedAccounts(
               pageNumber: 1,
@@ -325,7 +325,7 @@ void main() {
           status: "failure",
           data: AllocatedAccountDataResp(allocatedAccounts: [], totalCount: 0));
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockAllocatedAccountApi.fetchAllocatedAccounts(
           pageNumber: 1,

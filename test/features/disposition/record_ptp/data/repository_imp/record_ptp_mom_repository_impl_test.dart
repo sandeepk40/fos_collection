@@ -77,16 +77,16 @@ void main() {
 
   group("Record PTP MOM", () {
     test("Network Status when connected", () async {
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
-      final result = await mockNetworkConnectivityInfo.isConnected();
+      final result = await mockNetworkConnectivityInfo.isInternetAvailable();
       expect(result, equals(true));
     });
 
     test("Network Status when not connected", () async {
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(false));
-      final result = await mockNetworkConnectivityInfo.isConnected();
+      final result = await mockNetworkConnectivityInfo.isInternetAvailable();
       expect(result, equals(false));
     });
 
@@ -178,7 +178,7 @@ void main() {
     // });
 
     test("RecordPtpMom offlineRestriction Success Response ", () async {
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       Result<dynamic> result =
           await recordPtpMomRepositoryImpl.offlineRestriction();
@@ -188,7 +188,7 @@ void main() {
     test(
         "RecordPtpMom offlineRestriction Failure Response "
         "with error code ER001", () async {
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(false));
       when(() => mockOutboundSyncEventDBSource.unSyncCollectPayments())
           .thenAnswer((_) => [
@@ -210,7 +210,7 @@ void main() {
     test(
         "RecordPtpMom offlineRestriction Failure Response "
         "with error code ER002", () async {
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(false));
       when(() => mockOutboundSyncEventDBSource.unSyncCollectPayments())
           .thenAnswer((_) => [
@@ -225,7 +225,7 @@ void main() {
   test("RecordPtpMom customerTraceable Success Response ", () async {
     CustomerTraceableResponseModel responseModel =
         CustomerTraceableResponseModel(status: "success", data: "");
-    when(() => mockNetworkConnectivityInfo.isConnected())
+    when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(true));
 
     when(() => mockRecordPtpMomApi.getCustomerTraceableDetails(
@@ -242,7 +242,7 @@ void main() {
   test("RecordPtpMom customerTraceable failure response ", () async {
     CustomerTraceableResponseModel responseModel =
         CustomerTraceableResponseModel(status: "failure", data: "");
-    when(() => mockNetworkConnectivityInfo.isConnected())
+    when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(true));
 
     when(() => mockRecordPtpMomApi.getCustomerTraceableDetails(
@@ -259,7 +259,7 @@ void main() {
   test("RecordPtpMom customerTraceable Network failure response ", () async {
     CustomerTraceableResponseModel responseModel =
         CustomerTraceableResponseModel(status: "failure", data: "");
-    when(() => mockNetworkConnectivityInfo.isConnected())
+    when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(false));
 
     when(() => mockRecordPtpMomApi.getCustomerTraceableDetails(
@@ -276,7 +276,7 @@ void main() {
   test("RecordPtpMom SupervisorDetail Success Response ", () async {
     SuperVisorVisitResponseModel responseModel =
         SuperVisorVisitResponseModel(status: "success", data: "");
-    when(() => mockNetworkConnectivityInfo.isConnected())
+    when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(true));
 
     when(() =>
@@ -291,7 +291,7 @@ void main() {
   test("RecordPtpMom SupervisorDetail Success failure ", () async {
     SuperVisorVisitResponseModel responseModel =
         SuperVisorVisitResponseModel(status: "failure", data: "");
-    when(() => mockNetworkConnectivityInfo.isConnected())
+    when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(true));
 
     when(() =>
@@ -306,7 +306,7 @@ void main() {
   test("RecordPtpMom SupervisorDetail Network failure response ", () async {
     SuperVisorVisitResponseModel responseModel =
         SuperVisorVisitResponseModel(status: "failure", data: "");
-    when(() => mockNetworkConnectivityInfo.isConnected())
+    when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(false));
 
     when(() =>
@@ -322,7 +322,7 @@ void main() {
     ConsumedLimitResponseModel responseModel = ConsumedLimitResponseModel(
         status: "success",
         data: ConsumedLimitResponseData(totalConsumedLimit: ""));
-    when(() => mockNetworkConnectivityInfo.isConnected())
+    when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(true));
 
     when(() => mockRecordPtpMomApi.getConsumedLimit(
@@ -340,7 +340,7 @@ void main() {
     ConsumedLimitResponseModel responseModel = ConsumedLimitResponseModel(
         status: "failure",
         data: ConsumedLimitResponseData(totalConsumedLimit: ""));
-    when(() => mockNetworkConnectivityInfo.isConnected())
+    when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(true));
 
     when(() => mockRecordPtpMomApi.getConsumedLimit(
@@ -358,7 +358,7 @@ void main() {
     ConsumedLimitResponseModel responseModel = ConsumedLimitResponseModel(
         status: "failure",
         data: ConsumedLimitResponseData(totalConsumedLimit: ""));
-    when(() => mockNetworkConnectivityInfo.isConnected())
+    when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(false));
 
     when(() => mockRecordPtpMomApi.getConsumedLimit(

@@ -870,4 +870,10 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String alertTextLegalInitiated(String date) {
     return 'Legal initiated on $date';
   }
+
+  @override
+  String get linkedLoanHeaderText => 'Total # of Accounts:';
+
+  @override
+  String get postedDate => 'Posted date:';
 }

@@ -13,15 +13,16 @@ class BankAccountWidget extends StatelessWidget {
   final SelectBankAccountEntity? selectBankAccountEntity;
   final String? selectedAccount;
   final Function(String value)? selectBankAccount;
+  final Function? editBankAccountTapped;
   final bool hideCheckBoxSelection;
 
-  const BankAccountWidget({
-    super.key,
-    this.selectBankAccountEntity,
-    this.selectedAccount,
-    this.selectBankAccount,
-    this.hideCheckBoxSelection = false,
-  });
+  const BankAccountWidget(
+      {super.key,
+      this.selectBankAccountEntity,
+      this.selectedAccount,
+      this.selectBankAccount,
+      this.hideCheckBoxSelection = false,
+      this.editBankAccountTapped});
 
   @override
   Widget build(BuildContext context) {
@@ -133,7 +134,9 @@ class BankAccountWidget extends StatelessWidget {
                                           .getColor(AppColor.secondary_blue),
                                       size: Constants.kSize20,
                                     ),
-                                    onTap: () {},
+                                    onTap: () {
+                                      editBankAccountTapped?.call();
+                                    },
                                   ),
                               ],
                             ),

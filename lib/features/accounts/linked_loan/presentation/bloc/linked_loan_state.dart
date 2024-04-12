@@ -4,6 +4,7 @@ enum LinkedLoanStatus {
   initial,
   success,
   loading,
+  filterAndSearchLoading,
   failure,
   searchStarted,
   none,
@@ -19,6 +20,7 @@ class LinkedLoanState extends Equatable {
   final LinkedLoanDataEntity? linkedLoanDataEntity;
   final bool isSearched;
   final bool loadMore;
+  final String searchText;
 
   LinkedLoanState({
     this.status = LinkedLoanStatus.none,
@@ -30,6 +32,7 @@ class LinkedLoanState extends Equatable {
     this.errorMessage = "",
     this.isSearched = false,
     this.loadMore = false,
+    this.searchText = "",
   });
 
   LinkedLoanState copyWith({
@@ -42,6 +45,7 @@ class LinkedLoanState extends Equatable {
     LinkedLoanDataEntity? linkedLoanDataEntity,
     bool? isSearched,
     bool? loadMore,
+    String? searchText,
   }) {
     return LinkedLoanState(
       status: status ?? this.status,
@@ -54,6 +58,7 @@ class LinkedLoanState extends Equatable {
       linkedLoanDataEntity: linkedLoanDataEntity ?? this.linkedLoanDataEntity,
       isSearched: isSearched ?? this.isSearched,
       loadMore: loadMore ?? this.loadMore,
+      searchText: searchText ?? this.searchText,
     );
   }
 
@@ -68,5 +73,6 @@ class LinkedLoanState extends Equatable {
         linkedLoanDataEntity,
         isSearched,
         loadMore,
+        searchText,
       ];
 }

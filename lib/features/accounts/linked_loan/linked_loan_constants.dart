@@ -3,5 +3,5 @@ class LinkedLoanConstants {
   static const String kBusinessLine = "businessLine";
   static const String kFilter = "Filter";
   static const String kExecutive = "Executive";
-  static const int kPageSize = 1;
+  static const int kPageSize = 10;
 }

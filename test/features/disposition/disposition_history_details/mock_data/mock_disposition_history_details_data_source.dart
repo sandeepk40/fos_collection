@@ -130,12 +130,22 @@ class MockNetworkConnectivityInfoNotConnected extends Mock
   Future<bool> isConnected() async {
     return false;
   }
+
+  @override
+  Future<bool> isInternetAvailable() async {
+    return false;
+  }
 }
 
 class MockNetworkConnectivityInfoConnected extends Mock
     implements NetworkConnectivityInfo {
   @override
   Future<bool> isConnected() async {
+    return true;
+  }
+
+  @override
+  Future<bool> isInternetAvailable() async {
     return true;
   }
 }

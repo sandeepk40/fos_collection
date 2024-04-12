@@ -14,7 +14,7 @@ import "../../../../../network/network_service.dart";
 import "../../../account_details/domain/entities/account_details_entity.dart";
 import "../../data/datasource/remote/linked_loan_api.dart";
 import "../../data/datasource/remote/linked_loan_filter_api.dart";
-import '../../domain/entities/linked_loan_request_entity.dart';
+import "../../domain/entities/linked_loan_request_entity.dart";
 import "../../data/repository_imp/linked_loan_filter_repository_impl.dart";
 import "../../data/repository_imp/linked_loan_repository_impl.dart";
 import "../../domain/entities/linked_loan_entity.dart";
@@ -143,6 +143,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
             linkedLoanData.totalNoOfAccounts;
         linkedLoanDataEntity?.linkedLoans = linkedLoanData.linkedLoans;
         linkedLoanDataEntity?.customerName = linkedLoanData.customerName;
+        linkedLoanDataEntity?.contactNumberList = linkedLoanData.contactNumberList;
       } else {
         linkedLoanDataEntity?.linkedLoans
             ?.addAll(linkedLoanData.linkedLoans ?? []);

@@ -5,7 +5,7 @@ import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
-import "../../../../../core/utils/network_helper.dart";
+import "../../../../../network/network_service.dart";
 import "../../domain/entities/linked_loan_entity.dart";
 import "package:network/repository/models/result.dart";
 
@@ -96,7 +96,7 @@ class LinkedLoanRepositoryImpl extends LinkedLoanRepository {
               ),
             )
             .toList(),
-        contactNumerList: dataModel?.contactNumberList
+        contactNumberList: dataModel?.contactNumberList
             ?.map((e) => ContactNumberEntity(
                 id: e.primaryBorrowerContactNumberId,
                 type: e.primaryBorrowerContactNumberType,

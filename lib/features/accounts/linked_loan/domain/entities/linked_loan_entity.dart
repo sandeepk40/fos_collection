@@ -7,31 +7,31 @@ class LinkedLoanDataEntity extends Equatable {
   int? totalNoOfAccounts;
   String? customerName;
   List<LinkedLoanItemEntity>? linkedLoans;
-  List<ContactNumberEntity>? contactNumerList;
+  List<ContactNumberEntity>? contactNumberList;
 
   LinkedLoanDataEntity({
     this.totalNoOfAccounts,
     this.customerName,
     this.linkedLoans,
-    this.contactNumerList,
+    this.contactNumberList,
   });
 
   LinkedLoanDataEntity copyWith(
       {int? totalNoOfAccounts,
       String? customerName,
       List<LinkedLoanItemEntity>? linkedLoans,
-      List<ContactNumberEntity>? contactNumerList}) {
+      List<ContactNumberEntity>? contactNumberList}) {
     return LinkedLoanDataEntity(
       totalNoOfAccounts: totalNoOfAccounts ?? this.totalNoOfAccounts,
       customerName: customerName ?? this.customerName,
       linkedLoans: linkedLoans ?? this.linkedLoans,
-      contactNumerList: contactNumerList ?? this.contactNumerList,
+      contactNumberList: contactNumberList ?? this.contactNumberList,
     );
   }
 
   @override
   List<Object?> get props =>
-      [totalNoOfAccounts, customerName, linkedLoans, contactNumerList];
+      [totalNoOfAccounts, customerName, linkedLoans, contactNumberList];
 }
 
 enum LinkedLoanContractStatus {

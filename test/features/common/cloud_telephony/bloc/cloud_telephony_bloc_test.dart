@@ -7,6 +7,7 @@ import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
+import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
 import "package:fos_collection/features/common/account/domain/entities/call_status_entity.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
@@ -122,6 +123,15 @@ void main() {
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
 
+      when(() => mockAllocatedAccountsRepository
+          .fetchAccountForSelectedHPA("8172928")).thenAnswer(
+        (_) => AllocatedAccountEntity(
+          clusterId: "",
+          customerEmail: "",
+          contactNumberList: singleContactNumberEntity,
+        ),
+      );
+
       when(() => mockOnlineCallRepository.requestOnlineCall(
           customerNumber: customerNumber, agentNumber: agentNumber)).thenAnswer(
         (_) => Future.value(
@@ -147,13 +157,14 @@ void main() {
           message: "Call successfully placed",
           callId: callerId);
       var callInProgressState = cloudTelephonyBloc.state.copyWith(
-        key: ValueKey(0),
-        status: CloudTelephonyStateStatus.noDataFound,
-      );
+          key: ValueKey(1),
+          callId: callerId,
+          status: CloudTelephonyStateStatus.callInProgress,
+          message: "STARTED");
 
       final expectedStates = [
-        callInProgressState,
         callStartedState,
+        callInProgressState,
       ];
 
       expectLater(cloudTelephonyBloc.stream, emitsInOrder(expectedStates));
@@ -164,13 +175,21 @@ void main() {
         () async {
       // Arrange
       loggedInUserMobileNumber = "8367771983";
-
+      when(() => mockAllocatedAccountsRepository
+          .fetchAccountForSelectedHPA("8172928")).thenAnswer(
+        (_) => AllocatedAccountEntity(
+          clusterId: "",
+          customerEmail: "",
+          contactNumberList: singleContactInvalidNumberEntity,
+        ),
+      );
       // Act
       cloudTelephonyBloc.add(DecideOnlineCallEvent(
           contactNumberEntity: singleContactInvalidNumberEntity,
           hpaNumber: "8172928"));
       var contactListBottomSheetState = cloudTelephonyBloc.state.copyWith(
           key: ValueKey(0),
+          hpaNumber: "8172928",
           contactNumberListEntity: singleContactInvalidNumberEntity,
           status: CloudTelephonyStateStatus.contactListBottomSheet);
       final expectedStates = [contactListBottomSheetState];
@@ -183,6 +202,14 @@ void main() {
       // Arrange
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
+      when(() => mockAllocatedAccountsRepository
+          .fetchAccountForSelectedHPA("8172928")).thenAnswer(
+        (_) => AllocatedAccountEntity(
+          clusterId: "",
+          customerEmail: "",
+          contactNumberList: singleContactNumberEntity,
+        ),
+      );
       loggedInUserMobileNumber = "";
 
       // Act
@@ -215,11 +242,21 @@ void main() {
         "Bloc States Verify when DecideOnlineCallEvent is added with multiple contacts",
         () async {
       // Act
+      when(() => mockAllocatedAccountsRepository
+          .fetchAccountForSelectedHPA("8172928")).thenAnswer(
+        (_) => AllocatedAccountEntity(
+          loanAccountNumber: "8172928",
+          clusterId: "",
+          customerEmail: "",
+          contactNumberList: multipleContactNumberEntity,
+        ),
+      );
       cloudTelephonyBloc.add(DecideOnlineCallEvent(
           contactNumberEntity: multipleContactNumberEntity,
           hpaNumber: "8172928"));
       var contactListBottomSheetState = cloudTelephonyBloc.state.copyWith(
           key: ValueKey(0),
+          hpaNumber: "8172928",
           hasMultipleContactNumbers: true,
           contactNumberListEntity: multipleContactNumberEntity,
           status: CloudTelephonyStateStatus.contactListBottomSheet);

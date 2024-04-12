@@ -57,6 +57,11 @@ class MockAllocatedAccountsWithContactListDbSource extends Mock
                 primaryBorrowerContactNumberType: "PRIMARYMOBILENO",
                 contactNumber: "9619803979",
                 invalidContactNumber: false,
+                isMobileNo: false),
+            ContactNumberListDB(4216,
+                primaryBorrowerContactNumberType: "PRIMARYMOBILENO",
+                contactNumber: "9619803979",
+                invalidContactNumber: false,
                 isMobileNo: false)
           ])
     ];

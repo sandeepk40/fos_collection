@@ -140,6 +140,10 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
     if (linkedLoanResult is Success<LinkedLoanDataEntity>) {
       final linkedLoanData = linkedLoanResult.data;
       if (linkedLoanRequestEntity.pageNumber == 1) {
+        if (!isSearch) {
+          linkedLoanDataEntity?.totalNoOfAccountsToDisplay =
+              linkedLoanData.totalNoOfAccountsToDisplay;
+        }
         linkedLoanDataEntity?.totalNoOfAccounts =
             linkedLoanData.totalNoOfAccounts;
         linkedLoanDataEntity?.linkedLoans = linkedLoanData.linkedLoans;

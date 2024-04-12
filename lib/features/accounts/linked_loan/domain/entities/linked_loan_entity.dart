@@ -2,22 +2,27 @@ import "package:collection/collection.dart";
 import "package:equatable/equatable.dart";
 
 class LinkedLoanDataEntity extends Equatable {
+  int? totalNoOfAccountsToDisplay;
   int? totalNoOfAccounts;
   String? customerName;
   List<LinkedLoanItemEntity>? linkedLoans;
 
   LinkedLoanDataEntity({
+    this.totalNoOfAccountsToDisplay,
     this.totalNoOfAccounts,
     this.customerName,
     this.linkedLoans,
   });
 
   LinkedLoanDataEntity copyWith({
+    totalNoOfAccountsToDisplay,
     int? totalNoOfAccounts,
     String? customerName,
     List<LinkedLoanItemEntity>? linkedLoans,
   }) {
     return LinkedLoanDataEntity(
+      totalNoOfAccountsToDisplay:
+          totalNoOfAccountsToDisplay ?? this.totalNoOfAccountsToDisplay,
       totalNoOfAccounts: totalNoOfAccounts ?? this.totalNoOfAccounts,
       customerName: customerName ?? this.customerName,
       linkedLoans: linkedLoans ?? this.linkedLoans,
@@ -26,6 +31,7 @@ class LinkedLoanDataEntity extends Equatable {
 
   @override
   List<Object?> get props => [
+        totalNoOfAccountsToDisplay,
         totalNoOfAccounts,
         customerName,
         linkedLoans,
@@ -36,7 +42,8 @@ enum LinkedLoanContractStatus {
   disposalLoss("Disposal Loss"),
   badDebt("Bad Debt"),
   npa("NPA"),
-  probableNPA("Probable NPA");
+  probableNPA("Probable NPA"),
+  standard("Standard");
 
   final String value;
 

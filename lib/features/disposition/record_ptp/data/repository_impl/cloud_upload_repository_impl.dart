@@ -99,7 +99,7 @@ class CloudUploadRepositoryImpl implements CloudUploadRepository {
       return Result.failure(ErrorResponse("", [kPtpFailure]));
     }
     var requestBody = mediaUploadRequestEntity.toJson();
-    if (await _networkInfo.isConnected() == false) {
+    if (await _networkInfo.isInternetAvailable() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {

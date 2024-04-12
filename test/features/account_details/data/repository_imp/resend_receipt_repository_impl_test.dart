@@ -46,25 +46,25 @@ void main() {
   group("Resend Receipt", () {
     test("Network Status when connected", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
-      final result = await mockNetworkConnectivityInfo.isConnected();
+      final result = await mockNetworkConnectivityInfo.isInternetAvailable();
       //assert
       expect(result, equals(true));
     });
 
     test("Network Status when not connected", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(false));
-      final result = await mockNetworkConnectivityInfo.isConnected();
+      final result = await mockNetworkConnectivityInfo.isInternetAvailable();
       //Assert
       expect(result, equals(false));
     });
 
     test("Resend Receipt Success Status", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockResendReceiptApi.resendReceipt(
           requestValues: ResendReceiptRequestMapper.toJson(
@@ -85,7 +85,7 @@ void main() {
 
     test("Resend Receipt Failure Status", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockResendReceiptApi.resendReceipt(
           requestValues: ResendReceiptRequestMapper.toJson(
@@ -102,7 +102,7 @@ void main() {
 
     test("Resend Receipt Failure when network false", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(false));
       final result = await resendReceiptRepositoryImpl.resendReceipt(
           hpaNumber: hpaNo,

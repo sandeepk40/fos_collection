@@ -28,7 +28,7 @@ class UnDepositedPaymentsRepositoryImpl extends UnDepositedPaymentsRepository {
   @override
   Future<Result<List<UnDepositedPaymentsEntity>>>
       fetchUnDepositedPayments() async {
-    if (await networkInfo.isConnected() == false) {
+    if (await networkInfo.isInternetAvailable() == false) {
       try {
         List<UnDepositedPaymentsDB> unDepositedPaymentsDb =
             _dbDataSource.fetchUnDepositedPayments();

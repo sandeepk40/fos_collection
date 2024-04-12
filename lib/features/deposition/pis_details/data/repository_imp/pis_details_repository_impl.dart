@@ -24,7 +24,7 @@ class PISDetailsRepositoryImpl extends PISDetailsRepository {
   @override
   Future<Result<PISDetailsEntity>> fetchPISDetails(
       {required PISDetailsRequestModel pisDetailsRequestModel}) async {
-    if (await networkInfo.isConnected() == false) {
+    if (await networkInfo.isInternetAvailable() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {

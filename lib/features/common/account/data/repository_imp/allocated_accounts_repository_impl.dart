@@ -68,7 +68,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
   @override
   Future<Result<AllocatedAccountDataEntity>> fetchAllocatedAccounts(
       AllocatedAccountsReqEntity? accountListingReqModel) async {
-    if (await networkInfo.isConnected() == false ||
+    if (await networkInfo.isInternetAvailable() == false ||
         ((accountListingReqModel?.searchText?.isNotEmpty ?? false) &&
             (accountListingReqModel?.searchText?.isAlphabeticalText() ??
                 false))) {

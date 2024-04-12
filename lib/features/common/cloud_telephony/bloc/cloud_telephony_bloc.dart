@@ -156,6 +156,6 @@ class CloudTelephonyBloc
   }
 
   Future<bool> _getNetworkStatus() async {
-    return connectivityInfo.isConnected();
+    return connectivityInfo.isInternetAvailable();
   }
 }

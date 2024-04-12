@@ -21,7 +21,7 @@ class ReportErrReceiptRepositoryImpl extends ReportErrReceiptRepository {
 
   @override
   Future<Result<ReceiptDataEntity>> reportErrorReceipt(String receiptNo) async {
-    if (await networkInfo.isConnected() == false) {
+    if (await networkInfo.isInternetAvailable() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {

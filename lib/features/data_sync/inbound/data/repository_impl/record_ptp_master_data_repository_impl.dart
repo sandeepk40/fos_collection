@@ -196,7 +196,7 @@ class PTPMOMMasterDataRepositoryImpl implements PTPMOMMasterDataRepository {
       }
     }
 
-    if (await _networkInfo.isConnected() == false) {
+    if (await _networkInfo.isInternetAvailable() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {

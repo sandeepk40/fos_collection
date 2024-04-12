@@ -68,6 +68,11 @@ class GetParticipatingBankListEvent extends SelectBankAccountEvent {
   const GetParticipatingBankListEvent();
 }
 
+class EditBankAccountEvent extends SelectBankAccountEvent {
+  final SelectBankAccountEntity? selectBankAccountEntity;
+  const EditBankAccountEvent(this.selectBankAccountEntity);
+}
+
 class ProceedButtonEvent extends SelectBankAccountEvent {
   final SelectBankAccountEntity selectBankAccountEntity;
   final int? count;

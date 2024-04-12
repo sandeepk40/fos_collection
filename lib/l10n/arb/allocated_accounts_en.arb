@@ -282,5 +282,33 @@
   "businessLine": "Business line: ",
   "executive": "Executive",
   "contactNumber": "Contact number",
-  "update": "Update"
+  "update": "Update",
+  "alertTextAmountReceived":"₹. {amount} received on {date}",
+  "@alertTextAmountReceived": {
+    "placeholders": {
+      "amount": {
+        "type":"int"
+      },
+      "date": {
+        "type":"String"
+      }
+    }
+  },
+  "alertTextRepossessionDone":"Repossession done on {date}",
+  "@alertTextRepossessionDone": {
+    "placeholders": {
+      "date": {
+        "type":"String"
+      }
+    }
+  },
+  "alertTextLegalInitiated":"Legal initiated on {date}",
+  "@alertTextLegalInitiated": {
+    "placeholders": {
+      "date": {
+        "type":"String"
+      }
+    }
+  },
+  "linkedLoanHeaderText": "Total # of Accounts:"
 }

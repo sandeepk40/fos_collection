@@ -35,25 +35,25 @@ void main() {
   group("Fetch LatLong", () {
     test("Network Status when connected", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
-      final result = await mockNetworkConnectivityInfo.isConnected();
+      final result = await mockNetworkConnectivityInfo.isInternetAvailable();
       //assert
       expect(result, equals(true));
     });
 
     test("Network Status when not connected", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(false));
-      final result = await mockNetworkConnectivityInfo.isConnected();
+      final result = await mockNetworkConnectivityInfo.isInternetAvailable();
       //Assert
       expect(result, equals(false));
     });
 
     test("Fetch LatLong Success Status", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockLatLongApi.fetchLatLong(address: ""))
           .thenAnswer((_) => Future.value(LatLongResponseModel(
@@ -69,7 +69,7 @@ void main() {
 
     test("Fetch LatLong Failure Status", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockLatLongApi.fetchLatLong(address: "")).thenAnswer((_) =>
           Future.value(LatLongResponseModel(
@@ -82,7 +82,7 @@ void main() {
 
     test("Fetch LatLong Failure when network false", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(false));
       final result = await latLongRepositoryImpl.fetchLatLong(address: "");
       expect(result.status, Status.Failure);

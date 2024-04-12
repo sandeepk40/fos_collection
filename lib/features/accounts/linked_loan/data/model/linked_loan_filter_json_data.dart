@@ -1,8 +1,6 @@
-
 import "dart:convert";
 
-final getLinkedLoanFilterAPIResponse =
-json.decode('''{
+final getLinkedLoanFilterAPIResponse = json.decode('''{
   "status": "success",
   "data": [
     {
@@ -21,10 +19,7 @@ json.decode('''{
     {
       "type": "Executive",
       "values": [
-        "Bala",
-        "Gopi",
-        "Sanjay",
-        "Dinesh"
+        
       ],
       "displayName": "Executive",
       "displayOrder": 2,

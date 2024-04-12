@@ -18,24 +18,19 @@ final getPerformanceDetailsAPINoDataResponse =
 final failureResponse = json.decode(
     '''{"status":"failure","data":null,"errorCode":"400","errorResponse":{"code":"400","messages":["Technical error occurred"]}}''');
 
-Reportee reportee = Reportee(
-  sapCode: "100005595",
-  userName: "Dinesh"
-);
+Reportee reportee = Reportee(sapCode: "100005595", userName: "Dinesh");
 
 UserInfoEntity userInfoEntity = UserInfoEntity(
-  empCode: "24004088",
-  name: "Amit",
-  designationCode: "L4DH",
-  branchCode: "HO",
-  emailId: "AGARWALLA.ROHIT@MAHINDRA.COM",
-  mobileNo: "9678006780",
-  userRole: UserRole.businessAndCollections,
-  userType: UserType.blm,
-  userAccessType: UserAccessType.fieldExecutive,
-  reporteesList: [reportee]
-
-);
+    empCode: "24004088",
+    name: "Amit",
+    designationCode: "L4DH",
+    branchCode: "HO",
+    emailId: "AGARWALLA.ROHIT@MAHINDRA.COM",
+    mobileNo: "9678006780",
+    userRole: UserRole.businessAndCollections,
+    userType: UserType.blm,
+    userAccessType: UserAccessType.fieldExecutive,
+    reporteesList: [reportee]);
 
 class MockPerformanceDetailsSuccessApi extends Mock
     implements PerformanceDetailsApi {
@@ -69,7 +64,7 @@ class MockPerformanceDetailsFailureApi extends Mock
   }
 }
 
-class MockUserInfo extends Mock implements UserInfoRepository{
+class MockUserInfo extends Mock implements UserInfoRepository {
   @override
   Future<UserInfoEntity> getUserInfo() async {
     final value = userInfoEntity;
@@ -81,6 +76,11 @@ class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {
   @override
   Future<bool> isConnected() async {
+    return true;
+  }
+
+  @override
+  Future<bool> isInternetAvailable() async {
     return true;
   }
 }

@@ -63,7 +63,7 @@ void main() {
 
     test("Fetch View Pay In Slips when Network is connected", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockViewPayInSlipApi.fetchViewPayInSlips())
           .thenAnswer((_) => Future.value(getViewPayInSlipRespModel()));
@@ -78,7 +78,7 @@ void main() {
       ViewPayInSlipRespModel viewPayInSlipRespModel = ViewPayInSlipRespModel(
           status: "failure", data: ViewPayInSlipDataResp(viewPayInSlips: []));
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(false));
       when(() => mockViewPayInSlipApi.fetchViewPayInSlips())
           .thenAnswer((_) => Future.value(viewPayInSlipRespModel));
@@ -93,7 +93,7 @@ void main() {
       ViewPayInSlipRespModel viewPayInSlipRespModel = ViewPayInSlipRespModel(
           status: "failure", data: ViewPayInSlipDataResp(viewPayInSlips: []));
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockViewPayInSlipApi.fetchViewPayInSlips())
           .thenAnswer((_) => Future.value(viewPayInSlipRespModel));
@@ -107,7 +107,7 @@ void main() {
     test("Fetch View Pay In Slips when API failure, failure => Api Error",
         () async {
       // Arrange
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockViewPayInSlipApi.fetchViewPayInSlips())
           .thenAnswer((_) => throw Exception("Api Error"));

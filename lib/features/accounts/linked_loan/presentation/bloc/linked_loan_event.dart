@@ -9,11 +9,14 @@ abstract class LinkedLoanEvent extends Equatable {
 
 class LinkedLoanInitialEvent extends LinkedLoanEvent {
   final AccountDetailsEntity accountDetailsEntity;
-  const LinkedLoanInitialEvent(this.accountDetailsEntity);
+  final bool isInitialAPICall;
+  const LinkedLoanInitialEvent(this.accountDetailsEntity, {this.isInitialAPICall = false});
 
   @override
   List<Object> get props => [accountDetailsEntity];
 }
+
+class LoadMoreLinkedLoansEvent extends LinkedLoanEvent {}
 
 class UpdateSelectedChipEvent extends LinkedLoanEvent {
   final SubCategoryEntity selectedChip;
@@ -32,3 +35,20 @@ class UpdateDataOnApplyFilterListEvent extends LinkedLoanEvent {
 }
 
 class FilterRefreshEvent extends LinkedLoanEvent {}
+
+class OnSearchWidgetTapEvent extends LinkedLoanEvent {
+  final bool? isSearchWidgetEnabled;
+  const OnSearchWidgetTapEvent({this.isSearchWidgetEnabled});
+}
+
+class OnExecutiveCallTapEvent extends LinkedLoanEvent {
+  final String contactNumber;
+
+  OnExecutiveCallTapEvent(this.contactNumber);
+}
+
+class SearchBarSearchIconTapEvent extends LinkedLoanEvent {
+  final String? searchText;
+
+  SearchBarSearchIconTapEvent(this.searchText);
+}

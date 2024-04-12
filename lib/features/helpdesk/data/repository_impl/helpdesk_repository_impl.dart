@@ -23,7 +23,7 @@ class HelpdeskRepositoryImpl extends HelpdeskRepository {
   @override
   Future<Result<HelpdeskCreateTicketResponseModel>> createTicket(
       HelpdeskCreateTicketRequestModel helpdeskCreateTicketRequestModel) async {
-    if (await networkInfo.isConnected() == false) {
+    if (await networkInfo.isInternetAvailable() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {

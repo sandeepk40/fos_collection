@@ -1,3 +1,4 @@
+import "package:collection/collection.dart";
 import "package:equatable/equatable.dart";
 
 import "../../../../../core/entity/contact_number_entity.dart";
@@ -33,7 +34,24 @@ class LinkedLoanDataEntity extends Equatable {
       [totalNoOfAccounts, customerName, linkedLoans, contactNumerList];
 }
 
+enum LinkedLoanContractStatus {
+  disposalLoss("Disposal Loss"),
+  badDebt("Bad Debt"),
+  npa("NPA"),
+  probableNPA("Probable NPA");
+
+  final String value;
+
+  const LinkedLoanContractStatus(this.value);
+
+  static LinkedLoanContractStatus? type(String value) {
+    return LinkedLoanContractStatus.values
+        .firstWhereOrNull((element) => element.value == value);
+  }
+}
+
 class LinkedLoanItemEntity extends Equatable {
+  LinkedLoanContractStatus? contractStatusType;
   String? contractStatus;
   int? updatesCount;
   String? lineOfBusiness;
@@ -42,10 +60,11 @@ class LinkedLoanItemEntity extends Equatable {
   String? executiveLastName;
   String? allocationUser;
   String? executiveContactNumber;
-  String? dispositionAlert;
-  String? dispositionAlertDate;
+  DispositionAlertEntity? dispositionAlert;
+  NonDispositionAlertEntity? nonDispositionAlert;
 
   LinkedLoanItemEntity({
+    this.contractStatusType,
     this.contractStatus,
     this.updatesCount,
     this.lineOfBusiness,
@@ -55,10 +74,11 @@ class LinkedLoanItemEntity extends Equatable {
     this.allocationUser,
     this.executiveContactNumber,
     this.dispositionAlert,
-    this.dispositionAlertDate,
+    this.nonDispositionAlert,
   });
 
   LinkedLoanItemEntity copyWith({
+    LinkedLoanContractStatus? contractStatusType,
     String? contractStatus,
     int? updatesCount,
     String? lineOfBusiness,
@@ -67,10 +87,11 @@ class LinkedLoanItemEntity extends Equatable {
     String? executiveLastName,
     String? allocationUser,
     String? executiveContactNumber,
-    String? dispositionAlert,
-    String? dispositionAlertDate,
+    DispositionAlertEntity? dispositionAlert,
+    NonDispositionAlertEntity? nonDispositionAlert,
   }) {
     return LinkedLoanItemEntity(
+      contractStatusType: contractStatusType ?? this.contractStatusType,
       contractStatus: contractStatus ?? this.contractStatus,
       updatesCount: updatesCount ?? this.updatesCount,
       lineOfBusiness: lineOfBusiness ?? this.lineOfBusiness,
@@ -81,12 +102,13 @@ class LinkedLoanItemEntity extends Equatable {
       executiveContactNumber:
           executiveContactNumber ?? this.executiveContactNumber,
       dispositionAlert: dispositionAlert ?? this.dispositionAlert,
-      dispositionAlertDate: dispositionAlertDate ?? this.dispositionAlertDate,
+      nonDispositionAlert: nonDispositionAlert ?? this.nonDispositionAlert,
     );
   }
 
   @override
   List<Object?> get props => [
+        contractStatusType,
         contractStatus,
         updatesCount,
         lineOfBusiness,
@@ -96,10 +118,92 @@ class LinkedLoanItemEntity extends Equatable {
         allocationUser,
         executiveContactNumber,
         dispositionAlert,
-        dispositionAlertDate,
+        nonDispositionAlert,
       ];
 
   String name() {
     return "$executiveFirstName $executiveLastName";
   }
+}
+
+class DispositionAlertEntity extends Equatable {
+  String? disposition;
+  String? subDisposition;
+  String? actionCode;
+  String? dispositionAlertDate;
+
+  DispositionAlertEntity({
+    this.disposition,
+    this.subDisposition,
+    this.actionCode,
+    this.dispositionAlertDate,
+  });
+
+  DispositionAlertEntity copyWith({
+    String? disposition,
+    String? subDisposition,
+    String? actionCode,
+    String? dispositionAlertDate,
+  }) {
+    return DispositionAlertEntity(
+      disposition: disposition ?? this.disposition,
+      subDisposition: subDisposition ?? this.subDisposition,
+      actionCode: actionCode ?? this.actionCode,
+      dispositionAlertDate: dispositionAlertDate ?? this.dispositionAlertDate,
+    );
+  }
+
+  @override
+  List<Object?> get props => [
+        disposition,
+        subDisposition,
+        actionCode,
+        dispositionAlertDate,
+      ];
+}
+
+class NonDispositionAlertEntity extends Equatable {
+  bool? legalInitiated;
+  String? legalInitiatedDate;
+  double? paymentAmount;
+  String? paymentDate;
+  String? repossessionDate;
+  String? repossessionStatus;
+
+  NonDispositionAlertEntity({
+    this.legalInitiated,
+    this.legalInitiatedDate,
+    this.paymentAmount,
+    this.paymentDate,
+    this.repossessionDate,
+    this.repossessionStatus,
+  });
+
+  NonDispositionAlertEntity copyWith({
+    bool? legalInitiated,
+    String? legalInitiatedDate,
+    double? paymentAmount,
+    String? paymentDate,
+    String? repossessionDate,
+    String? repossessionStatus,
+  }) {
+    return NonDispositionAlertEntity(
+      legalInitiated: legalInitiated ?? this.legalInitiated,
+      legalInitiatedDate: legalInitiatedDate ?? this.legalInitiatedDate,
+      paymentAmount: paymentAmount ?? this.paymentAmount,
+      paymentDate: paymentDate ?? this.paymentDate,
+      repossessionDate: repossessionDate ?? this.repossessionDate,
+      repossessionStatus: repossessionStatus ?? this.repossessionStatus,
+    );
+  }
+
+  @override
+  List<Object?> get props => [
+        legalInitiated,
+        legalInitiatedDate,
+        paymentAmount,
+        paymentDate,
+        repossessionDate,
+        repossessionStatus,
+      ];
 }

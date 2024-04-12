@@ -1,6 +1,6 @@
 import "package:equatable/equatable.dart";
 
-import '../../../../../core/components/filter/domain/filter_category_entity.dart';
+import "../../../../../core/components/filter/domain/filter_category_entity.dart";
 
 class SearchFilterEntity extends Equatable {
   FilterCategoryEntity filterItem;
@@ -8,15 +8,11 @@ class SearchFilterEntity extends Equatable {
   FilterCategoryEntity? filterByFeItem;
 
   SearchFilterEntity(
-      {required this.filterItem,
-        this.sortItem,
-        this.filterByFeItem});
+      {required this.filterItem, this.sortItem, this.filterByFeItem});
   @override
   List<Object?> get props => [
-    filterItem,
-    sortItem,
-    filterByFeItem,
-  ];
+        filterItem,
+        sortItem,
+        filterByFeItem,
+      ];
 }
-
-

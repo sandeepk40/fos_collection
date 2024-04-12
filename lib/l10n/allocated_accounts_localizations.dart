@@ -1794,6 +1794,30 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'Update'**
   String get update;
+
+  /// No description provided for @alertTextAmountReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'₹. {amount} received on {date}'**
+  String alertTextAmountReceived(int amount, String date);
+
+  /// No description provided for @alertTextRepossessionDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Repossession done on {date}'**
+  String alertTextRepossessionDone(String date);
+
+  /// No description provided for @alertTextLegalInitiated.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal initiated on {date}'**
+  String alertTextLegalInitiated(String date);
+
+  /// No description provided for @linkedLoanHeaderText.
+  ///
+  /// In en, this message translates to:
+  /// **'Total # of Accounts:'**
+  String get linkedLoanHeaderText;
 }
 
 class _AllocatedAccountLocalizationsDelegate extends LocalizationsDelegate<AllocatedAccountLocalizations> {

@@ -32,12 +32,6 @@ LinkedLoanDataModel _$LinkedLoanDataModelFromJson(Map<String, dynamic> json) =>
     LinkedLoanDataModel(
       customerName: json['customerName'] as String? ?? '',
       totalNoOfAccounts: json['totalNoOfAccounts'] as int? ?? 0,
-      contactNumberList:
-          (json['primaryBorrowerContactNumberList'] as List<dynamic>?)
-                  ?.map((e) => PrimaryBorrowerContactNumberList.fromJson(
-                      e as Map<String, dynamic>))
-                  .toList() ??
-              [],
     )..linkedLoans = (json['linkedLoanDetails'] as List<dynamic>?)
             ?.map(
                 (e) => LinkedLoanItemModel.fromJson(e as Map<String, dynamic>))
@@ -50,7 +44,6 @@ Map<String, dynamic> _$LinkedLoanDataModelToJson(
       'customerName': instance.customerName,
       'totalNoOfAccounts': instance.totalNoOfAccounts,
       'linkedLoanDetails': instance.linkedLoans,
-      'primaryBorrowerContactNumberList': instance.contactNumberList,
     };
 
 LinkedLoanItemModel _$LinkedLoanItemModelFromJson(Map<String, dynamic> json) =>
@@ -63,8 +56,14 @@ LinkedLoanItemModel _$LinkedLoanItemModelFromJson(Map<String, dynamic> json) =>
       executiveLastName: json['executiveLastName'] as String? ?? '',
       allocationUser: json['allocationUser'] as String? ?? '',
       executiveContactNumber: json['executiveContactNumber'] as String? ?? '',
-      dispositionAlert: json['dispositionAlert'] as String? ?? '',
-      dispositionAlertDate: json['dispositionAlertDate'] as String? ?? '',
+      dispositionAlert: json['dispositionAlerts'] == null
+          ? null
+          : DispositionAlertModel.fromJson(
+              json['dispositionAlerts'] as Map<String, dynamic>),
+      nonDispositionAlert: json['nonDispositionAlerts'] == null
+          ? null
+          : NonDispositionAlertModel.fromJson(
+              json['nonDispositionAlerts'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$LinkedLoanItemModelToJson(
@@ -78,31 +77,46 @@ Map<String, dynamic> _$LinkedLoanItemModelToJson(
       'executiveLastName': instance.executiveLastName,
       'allocationUser': instance.allocationUser,
       'executiveContactNumber': instance.executiveContactNumber,
-      'dispositionAlert': instance.dispositionAlert,
+      'dispositionAlerts': instance.dispositionAlert,
+      'nonDispositionAlerts': instance.nonDispositionAlert,
+    };
+
+DispositionAlertModel _$DispositionAlertModelFromJson(
+        Map<String, dynamic> json) =>
+    DispositionAlertModel(
+      disposition: json['disposition'] as String? ?? '',
+      subDisposition: json['subDisposition'] as String? ?? '',
+      actionCode: json['actionCode'] as String? ?? '',
+      dispositionAlertDate: json['dispositionAlertDate'] as String? ?? '',
+    );
+
+Map<String, dynamic> _$DispositionAlertModelToJson(
+        DispositionAlertModel instance) =>
+    <String, dynamic>{
+      'disposition': instance.disposition,
+      'subDisposition': instance.subDisposition,
+      'actionCode': instance.actionCode,
       'dispositionAlertDate': instance.dispositionAlertDate,
     };
 
-PrimaryBorrowerContactNumberList _$PrimaryBorrowerContactNumberListFromJson(
+NonDispositionAlertModel _$NonDispositionAlertModelFromJson(
         Map<String, dynamic> json) =>
-    PrimaryBorrowerContactNumberList(
-      primaryBorrowerContactNumberId:
-          json['primaryBorrowerContactNumberId'] as int? ?? 0,
-      primaryBorrowerContactNumberType:
-          json['primaryBorrowerContactNumberType'] as String? ?? '',
-      contactNumber: json['contactNumber'] as String? ?? '',
-      isMobileNo: json['isMobileNo'] as bool? ?? false,
-      isMainContact: json['isMainContact'] as bool? ?? false,
-      isInvalidContactNumber: json['invalidContactNumber'] as bool? ?? false,
+    NonDispositionAlertModel(
+      legalInitiated: json['legalInitiated'] as bool? ?? false,
+      legalInitiatedDate: json['legalInitiatedDate'] as String? ?? '',
+      paymentAmount: (json['paymentAmount'] as num?)?.toDouble() ?? 0.0,
+      paymentDate: json['paymentDate'] as String? ?? '',
+      repossessionDate: json['repossessionDate'] as String? ?? '',
+      repossessionStatus: json['repossessionStatus'] as String? ?? '',
     );
 
-Map<String, dynamic> _$PrimaryBorrowerContactNumberListToJson(
-        PrimaryBorrowerContactNumberList instance) =>
+Map<String, dynamic> _$NonDispositionAlertModelToJson(
+        NonDispositionAlertModel instance) =>
     <String, dynamic>{
-      'primaryBorrowerContactNumberId': instance.primaryBorrowerContactNumberId,
-      'primaryBorrowerContactNumberType':
-          instance.primaryBorrowerContactNumberType,
-      'contactNumber': instance.contactNumber,
-      'isMobileNo': instance.isMobileNo,
-      'isMainContact': instance.isMainContact,
-      'invalidContactNumber': instance.isInvalidContactNumber,
+      'legalInitiated': instance.legalInitiated,
+      'legalInitiatedDate': instance.legalInitiatedDate,
+      'paymentAmount': instance.paymentAmount,
+      'paymentDate': instance.paymentDate,
+      'repossessionDate': instance.repossessionDate,
+      'repossessionStatus': instance.repossessionStatus,
     };

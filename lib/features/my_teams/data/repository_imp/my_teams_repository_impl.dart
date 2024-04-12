@@ -3,7 +3,6 @@ import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
 import "../../../../../core/constants/app_strings.dart";
-import "../../../../core/utils/network_helper.dart";
 import "../../../../network/network_service.dart";
 import "../../../collection_dashboard/domain/entities/collection_summary/collection_summary_activity_type.dart";
 import "../../../collection_dashboard/domain/entities/collection_summary/collection_summary_metrics_type.dart";
@@ -38,7 +37,7 @@ class MyTeamsRepositoryImpl extends MyTeamsRepository {
       UserType userType,
       UserRole userRole,
       UserAccessType userAccessType) async {
-    if (await networkInfo.isConnected() == false) {
+    if (await networkInfo.isInternetAvailable() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {

@@ -1,12 +1,15 @@
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/utils/connectivity_info.dart";
 
+import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/utils/network_helper.dart";
 import "../../domain/entities/linked_loan_entity.dart";
 import "package:network/repository/models/result.dart";
 
+import "../../domain/entities/linked_loan_request_entity.dart";
 import "../../domain/repositories/linked_loan_repository.dart";
 import "../datasource/remote/linked_loan_api.dart";
 import "../model/linked_loan_response_model.dart";
@@ -21,20 +24,28 @@ class LinkedLoanRepositoryImpl extends LinkedLoanRepository {
   }) {
     _linkedLoanApi = linkedLoanApi ??
         LinkedLoanApi(
-          DioHelper.getDioClientMockoon(),
-          // CollectionNetworkClient().dio,
+          CollectionNetworkClient().dio,
         );
   }
 
   @override
   Future<Result<LinkedLoanDataEntity>> fetchLinkedLoans(
-      String clusterId, String hpaNo) async {
+      LinkedLoanRequestEntity linkedLoanRequestEntity) async {
     if (await networkInfo.isConnected() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
       LinkedLoanResponseModel responseModel =
-          await _linkedLoanApi.fetchLinkedLoans(clusterId, hpaNo);
+          await _linkedLoanApi.fetchLinkedLoans(
+        linkedLoanRequestEntity.clusterId,
+        linkedLoanRequestEntity.hpaNo,
+        pageSize: linkedLoanRequestEntity.pageSize,
+        pageNumber: linkedLoanRequestEntity.pageNumber,
+        searchText: linkedLoanRequestEntity.searchText,
+        businessLine: linkedLoanRequestEntity.businessLine,
+        contactStatus: linkedLoanRequestEntity.contactStatus,
+        executiveSapCode: linkedLoanRequestEntity.executiveSapCode,
+      );
       final linkedLoanEntity = _mapLinkedLoans(responseModel.data);
       switch (checkResponseStatus(responseModel.status.toLowerCase())) {
         case APIStatus.success:
@@ -55,9 +66,27 @@ class LinkedLoanRepositoryImpl extends LinkedLoanRepository {
             .map(
               (e) => LinkedLoanItemEntity(
                 allocationUser: e.allocationUser,
-                contractStatus: e.contractStatus,
-                dispositionAlert: e.dispositionAlert,
-                dispositionAlertDate: e.dispositionAlertDate,
+                contractStatusType:
+                  LinkedLoanContractStatus.type(e.contractStatus ?? ""),contractStatus: e.contractStatus,
+                dispositionAlert: DispositionAlertEntity(
+                dispositionAlertDate: DateTimeHelper.changeDateFormat(
+                    e.dispositionAlert?.dispositionAlertDate),
+                actionCode: e.dispositionAlert?.actionCode,
+                disposition: e.dispositionAlert?.disposition,
+                subDisposition: e.dispositionAlert?.subDisposition,
+              ),
+              nonDispositionAlert: NonDispositionAlertEntity(
+                legalInitiated: e.nonDispositionAlert?.legalInitiated,
+                legalInitiatedDate: DateTimeHelper.changeDateFormat(
+                    e.nonDispositionAlert?.legalInitiatedDate),
+                paymentAmount: e.nonDispositionAlert?.paymentAmount,
+                paymentDate: DateTimeHelper.changeDateFormat(
+                    e.nonDispositionAlert?.paymentDate,
+                    dateFormat: DateFormater.yyyyMMddTHHmmss),
+                repossessionDate: DateTimeHelper.changeDateFormat(
+                    e.nonDispositionAlert?.repossessionDate),
+                repossessionStatus: e.nonDispositionAlert?.repossessionStatus,
+              ),
                 executiveContactNumber: e.executiveContactNumber,
                 executiveFirstName: e.executiveFirstName,
                 executiveLastName: e.executiveLastName,

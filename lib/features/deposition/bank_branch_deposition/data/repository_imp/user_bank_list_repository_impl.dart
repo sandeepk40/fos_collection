@@ -23,7 +23,7 @@ class UserBankListRepositoryImpl extends UserBankListRepository {
   @override
   Future<Result<List<MappedBankDetailEntity>>> getBankListMappedToUser(
       {required String branchCode}) async {
-    if (await networkInfo.isConnected() == false) {
+    if (await networkInfo.isInternetAvailable() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {

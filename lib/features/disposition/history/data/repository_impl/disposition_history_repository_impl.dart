@@ -22,7 +22,7 @@ class DispositionHistoryRepositoryImpl extends DispositionHistoryRepository {
   @override
   Future<Result<List<DispositionHistoryEntity>>> fetchDispositionHistory(
       String hpaNumber) async {
-    if (await networkInfo.isConnected() == false) {
+    if (await networkInfo.isInternetAvailable() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {

@@ -38,7 +38,7 @@ class RecordPaymentPrintRepositoryImpl extends RecordPaymentPrintRepository {
   @override
   Future<Result<bool>> paymentRecordReceipt(
       {required RecordPrintRequestModel recordPrintRequestModel}) async {
-    if (await networkInfo.isConnected() == false) {
+    if (await networkInfo.isInternetAvailable() == false) {
       bool isReceiptPrintableFlag =
           await _allocatedAccountSyncDBSource.updateReceiptsPrintableFlag(
               receiptNoFlag: true,

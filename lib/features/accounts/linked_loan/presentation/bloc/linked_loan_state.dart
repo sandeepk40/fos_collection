@@ -5,7 +5,7 @@ enum LinkedLoanStatus {
   success,
   loading,
   failure,
-  filterDataLoading,
+  searchStarted,
   none,
 }
 
@@ -17,15 +17,22 @@ class LinkedLoanState extends Equatable {
   final SearchFilterEntity? searchFilterModel;
   final String errorMessage;
   final LinkedLoanDataEntity? linkedLoanDataEntity;
+  final bool isSearched;
+  final bool loadMore;
+  final String searchText;
 
-  LinkedLoanState(
-      {this.status = LinkedLoanStatus.none,
-      this.collectionStatusList = const [],
-      this.filterListWithSelectedItems = const [],
-      this.selectedFilterCount = 0,
-      this.searchFilterModel,
-      this.linkedLoanDataEntity,
-      this.errorMessage = ""});
+  LinkedLoanState({
+    this.status = LinkedLoanStatus.none,
+    this.collectionStatusList = const [],
+    this.filterListWithSelectedItems = const [],
+    this.selectedFilterCount = 0,
+    this.searchFilterModel,
+    this.linkedLoanDataEntity,
+    this.errorMessage = "",
+    this.isSearched = false,
+    this.loadMore = false,
+    this.searchText = "",
+  });
 
   LinkedLoanState copyWith({
     LinkedLoanStatus? status,
@@ -35,6 +42,9 @@ class LinkedLoanState extends Equatable {
     SearchFilterEntity? searchFilterModel,
     String? errorMessage,
     LinkedLoanDataEntity? linkedLoanDataEntity,
+    bool? isSearched,
+    bool? loadMore,
+    String? searchText,
   }) {
     return LinkedLoanState(
       status: status ?? this.status,
@@ -45,6 +55,9 @@ class LinkedLoanState extends Equatable {
       searchFilterModel: searchFilterModel ?? this.searchFilterModel,
       errorMessage: errorMessage ?? this.errorMessage,
       linkedLoanDataEntity: linkedLoanDataEntity ?? this.linkedLoanDataEntity,
+      isSearched: isSearched ?? this.isSearched,
+      loadMore: loadMore ?? this.loadMore,
+      searchText: searchText ?? this.searchText,
     );
   }
 
@@ -57,5 +70,8 @@ class LinkedLoanState extends Equatable {
         searchFilterModel,
         errorMessage,
         linkedLoanDataEntity,
+        isSearched,
+        loadMore,
+        searchText,
       ];
 }

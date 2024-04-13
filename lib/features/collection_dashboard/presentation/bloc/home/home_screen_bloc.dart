@@ -36,7 +36,7 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
   HomeScreenEntity? homeScreenEntity = HomeScreenEntity();
   late NetworkConnectivityInfo networkConnectivityInfo;
   List<AllocatedAccountEntity> listAccounts = [];
-  int stateCounter =0;
+  int stateCounter = 0;
 
   HomeScreenBloc(
       {UserInfoRepository? userInfoRepository,
@@ -136,10 +136,15 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
       String searchText = "",
       UserInfoEntity? userInfoEntity}) async {
     bool isNetworkStatus = await _getNetworkStatus();
-    //TODO - moved to Singleton class
+    //Check if user info entity is null then call local db
+    if (userInfoEntity == null) {
+      userInfoEntity = await userInfoRepository.getUserInfo();
+    }
+    //TODO - Remove loggedInUserMobileNumber, loggedInUserEmail variable and directly use from realm table user info
     loggedInUserMobileNumber = userInfoEntity?.mobileNo;
     loggedInUserEmail = userInfoEntity?.emailId;
-    int? unReadNotificationCount = await notificationsRepository.getUnReadNotificationCount();
+    int? unReadNotificationCount =
+        await notificationsRepository.getUnReadNotificationCount();
     emit(state.copyWith(
         listAccounts: listAccounts,
         isSearched: isSearchEnabled,
@@ -148,11 +153,11 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
         isNetworkStatus: isNetworkStatus,
         userInfoEntity: userInfoEntity,
         searchText: searchText,
-        stateCounter: uniqueStateCounter()
-    ));
+        stateCounter: uniqueStateCounter()));
   }
 
-  FutureOr<void> _updateNotificationCount(UpdateNotificationCountEvent event, Emitter<HomeScreenCompletedState> emit) async {
+  FutureOr<void> _updateNotificationCount(UpdateNotificationCountEvent event,
+      Emitter<HomeScreenCompletedState> emit) async {
     await notificationsRepository.fetchStoredUserNotification();
     await _updateHomeScreenData(emit, HomeScreenStatus.updateNotificationCount);
   }

@@ -196,7 +196,8 @@ SelectBankAccountListEntity getBankAccountsList() {
         accountHolderName: "Test Account",
         accountNumber: "1234567890123456",
         isNameMatched: true,
-        isRegistered: true),
+        isRegistered: true,
+        bankAccountDetailsId: 0),
     SelectBankAccountEntity(
         accountStatus: "Active",
         bankName: "HDFC",
@@ -206,7 +207,8 @@ SelectBankAccountListEntity getBankAccountsList() {
         accountHolderName: "Test Account",
         accountNumber: "1234567890123455",
         isNameMatched: true,
-        isRegistered: true)
+        isRegistered: true,
+        bankAccountDetailsId: 0)
   ]);
   return entity;
 }

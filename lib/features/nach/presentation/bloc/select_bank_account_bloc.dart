@@ -335,6 +335,8 @@ class SelectBankAccountBloc
         event.selectBankAccountEntity?.accountHolderName;
     addBankAccountEntity?.accountType =
         event.selectBankAccountEntity?.accountType;
+    addBankAccountEntity?.bankAccountDetailsId =
+        event.selectBankAccountEntity?.bankAccountDetailsId;
 
     emit(state.copyWith(
         accountName: event.selectBankAccountEntity?.accountHolderName,

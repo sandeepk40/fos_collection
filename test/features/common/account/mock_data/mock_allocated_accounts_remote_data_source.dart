@@ -24,7 +24,6 @@ import "package:realm/realm.dart";
 
 import "../../testable_widget_wrapper.dart";
 
-
 final allocatedAccountsResponse1 = json.decode(
     '''{"status":"success","data":{"totalCount":24,"allocatedAccounts":[{"loanAccountNumber":"96457","overdueDemand":40004000,"currentDemand":8590,"riskRating":"medium","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"15 Jul 2023","isCCReferred":false,"accountStatus":"PD","allocatedUser":true,"firstName":"ANWAR   ALAM","middleName":""},{"loanAccountNumber":"96457001","overdueDemand":40004000,"currentDemand":8590,"riskRating":"medium","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"15 Jul 2023","isCCReferred":false,"accountStatus":"BD","allocatedUser":true,"firstName":"ANWAR ALAM","middleName":"","lastName":""},{"loanAccountNumber":"896457","overdueDemand":40004000,"currentDemand":8590,"riskRating":"high","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"05 Mar 2023","isCCReferred":true,"accountStatus":"NPC","allocatedUser":true,"firstName":"RAJENDRA KUMAR SHARMA","lastName":""},{"loanAccountNumber":"896457","overdueDemand":40004000,"currentDemand":8590,"riskRating":"high","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"05 Mar 2023","isCCReferred":false,"accountStatus":"HBC","allocatedUser":true,"firstName":"DINESH KUMAR","lastName":"SHARMA"}]}}''');
 final allocatedAccountsResponse = json.decode(
@@ -110,11 +109,11 @@ class MockCallStatusApi extends Mock implements CallStatusApi {
 class MockCallStatusApiNotConnected extends Mock implements CallStatusApi {
   @override
   Future<CallStatusResponseModel> getCallStatus({String? callerId}) async {
-    final value = CallStatusResponseModel.fromJson(callStatusResponseNotConnected);
+    final value =
+        CallStatusResponseModel.fromJson(callStatusResponseNotConnected);
     return Future.value(value);
   }
 }
-
 
 class MockCallStatusFailureApi extends Mock implements CallStatusApi {
   @override
@@ -505,7 +504,7 @@ class MockAllocatedAccountsActions extends Mock
   }
 
   @override
-  Future<void> navigateToRecordPTP(String hpaNumber) async{
+  Future<void> navigateToRecordPTP(String hpaNumber) async {
     collectionGlobalNavigatorKey.currentState?.push(recordPtpScreen);
   }
 }

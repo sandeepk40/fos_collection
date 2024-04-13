@@ -1818,6 +1818,12 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'Total # of Accounts:'**
   String get linkedLoanHeaderText;
+
+  /// No description provided for @postedDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Posted date:'**
+  String get postedDate;
 }
 
 class _AllocatedAccountLocalizationsDelegate extends LocalizationsDelegate<AllocatedAccountLocalizations> {

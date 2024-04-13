@@ -32,7 +32,6 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
   List<SubCategoryEntity> selectedCollectionStatusList = [];
   late LinkedLoanRequestEntity linkedLoanRequestEntity;
   LinkedLoanDataEntity? linkedLoanDataEntity = LinkedLoanDataEntity();
-  // bool isSearchEnabled = false;
 
   LinkedLoanBloc(
       {LinkedLoanRepository? linkedLoanRepository,
@@ -50,8 +49,8 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
         LinkedLoanFilterRepositoryImpl(
           networkInfo: NetworkConnectivityInfo(),
           linkedLoanFilterApi: LinkedLoanFilterApi(
-            // CollectionNetworkClient().dio,
-            DioHelper.getDioClientMockoon(),
+            CollectionNetworkClient().dio,
+            // DioHelper.getDioClientMockoon(),
           ),
         );
 
@@ -66,9 +65,12 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
   }
 
   void _handleFailure(
-      Emitter<LinkedLoanState> emit, Fail failure, LinkedLoanStatus status) {
+      Emitter<LinkedLoanState> emit, Fail failure, LinkedLoanStatus status,
+      {bool? isSearch = false}) {
     emit(state.copyWith(
-        errorMessage: failure.errorMessage ?? "", status: status));
+        isSearched: isSearch,
+        errorMessage: failure.errorMessage ?? "",
+        status: status));
   }
 
   //Filter Refresh
@@ -80,7 +82,6 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
   //Search Started
   FutureOr<void> _onTapSearchIcon(
       OnSearchWidgetTapEvent event, Emitter<LinkedLoanState> emit) async {
-    // isSearchEnabled = event.isSearchWidgetEnabled!;
     linkedLoanDataEntity?.linkedLoans?.clear();
     _resetFilterMasterDataOnSearch();
     emit(state.copyWith(
@@ -139,6 +140,10 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
     if (linkedLoanResult is Success<LinkedLoanDataEntity>) {
       final linkedLoanData = linkedLoanResult.data;
       if (linkedLoanRequestEntity.pageNumber == 1) {
+        if (!isSearch) {
+          linkedLoanDataEntity?.totalNoOfAccountsToDisplay =
+              linkedLoanData.totalNoOfAccountsToDisplay;
+        }
         linkedLoanDataEntity?.totalNoOfAccounts =
             linkedLoanData.totalNoOfAccounts;
         linkedLoanDataEntity?.linkedLoans = linkedLoanData.linkedLoans;
@@ -154,7 +159,8 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
           loadMore: false,
           status: LinkedLoanStatus.success));
     } else if (linkedLoanResult is Fail) {
-      _handleFailure(emit, linkedLoanResult as Fail, LinkedLoanStatus.failure);
+      _handleFailure(emit, linkedLoanResult as Fail, LinkedLoanStatus.failure,
+          isSearch: isSearch);
     }
   }
 
@@ -184,7 +190,6 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
     }
     //Reset Selected Collection List
     selectedCollectionStatusList.clear();
-    // isSearchEnabled = false;
   }
 
   List<SubCategoryEntity> _getResetSubFilterData(
@@ -206,7 +211,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
     linkedLoanRequestEntity.searchText = null;
     _resetLinkedLoanEntity();
 
-    emit(state.copyWith(status: LinkedLoanStatus.loading));
+    emit(state.copyWith(status: LinkedLoanStatus.filterAndSearchLoading));
     List<CategoryEntity> filterList = event.filterData;
     if (filterList.isNotEmpty) {
       filterMasterList = filterList;
@@ -246,7 +251,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
 
   FutureOr<void> _onCollectionChipTapped(
       UpdateSelectedChipEvent event, Emitter<LinkedLoanState> emit) async {
-    emit(state.copyWith(status: LinkedLoanStatus.loading));
+    emit(state.copyWith(status: LinkedLoanStatus.filterAndSearchLoading));
     int selectedIndex = -1;
     SubCategoryEntity collectionChip = event.selectedChip;
     if (selectedCollectionStatusList.isNotEmpty) {
@@ -460,7 +465,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
 
     _resetLinkedLoanEntity();
 
-    emit(state.copyWith(status: LinkedLoanStatus.loading));
+    emit(state.copyWith(status: LinkedLoanStatus.filterAndSearchLoading));
 
     await _fetchLinkedLoanAccounts(emit, isSearch: true);
     _updateFilterAndLinkedLoansData(emit, LinkedLoanStatus.success);

@@ -873,4 +873,7 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get linkedLoanHeaderText => 'Total # of Accounts:';
+
+  @override
+  String get postedDate => 'Posted date:';
 }

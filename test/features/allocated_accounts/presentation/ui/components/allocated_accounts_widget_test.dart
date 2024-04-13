@@ -23,8 +23,6 @@ import "package:fos_collection/features/common/account/data/datasource/local/all
 import "package:fos_collection/features/common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
-import "package:fos_collection/features/common/account/domain/entities/filter_category_entity.dart";
-import "package:fos_collection/features/common/account/domain/entities/search_filter_entity.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/account_search/bloc/accounts_search_bloc.dart";
 import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";

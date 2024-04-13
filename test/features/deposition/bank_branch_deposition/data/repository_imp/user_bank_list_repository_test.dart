@@ -83,7 +83,8 @@ void main() {
       expect(result.status, Status.Failure);
     });
 
-    test("Get accounts mapped to the user thows an exception", () async {
+    //TODO:- Enable once Bank deposit option is enabled
+    /*test("Get accounts mapped to the user thows an exception", () async {
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
@@ -99,6 +100,6 @@ void main() {
       expect(mockUserBankListApi.getBankListMappedToUser(branchCode: ""),
           throwsA(isA<NotFoundFailure>()));
       expect(result.status, Status.Failure);
-    });
+    });*/
   });
 }

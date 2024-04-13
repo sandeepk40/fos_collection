@@ -12,6 +12,7 @@ import "../../../../payment/domain/entities/transaction_type_entity.dart";
 import "media_upload_entity.dart";
 import "record_ptp_enums.dart";
 import "package:image_picker/image_picker.dart";
+import "package:collection/collection.dart";
 
 class RecordPtpEntity with EquatableMixin {
   RecordPtpEntity({
@@ -344,7 +345,7 @@ class RecordPtpEntity with EquatableMixin {
     }
 
     ContactNumberEntity? contactNumberEntity =
-        allocatedAccountEntity?.contactNumberList?.firstWhere((element) =>
+        allocatedAccountEntity?.contactNumberList?.firstWhereOrNull((element) =>
             element.type?.toLowerCase() == kPrimaryNumber.toLowerCase());
     if ((contactNumberEntity?.phoneNumber ?? "").isNotEmpty) {
       data[RecordPtpRequestMapper.contactNo] =

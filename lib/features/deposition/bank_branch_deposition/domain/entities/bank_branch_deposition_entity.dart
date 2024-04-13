@@ -127,11 +127,13 @@ class BankBranchDepositionEntity with EquatableMixin {
   }
 
   List<String> getPlaceOfDepositList() {
-    if (paymentMode == kCheque.toUpperCase() || paymentMode == kDD) {
-      return [kMMFSLBranch];
-    } else {
-      return [kBank, kMMFSLBranch];
-    }
+    return [kMMFSLBranch];
+    //TODO:- Enable below code in future. For now as per Disha we need enable on MMFSLBranch is deposit of place
+    // if (paymentMode == kCheque.toUpperCase() || paymentMode == kDD) {
+    //   return [kMMFSLBranch];
+    // } else {
+    //   return [kBank, kMMFSLBranch];
+    // }
   }
 
   String getSelectedPlaceOfDeposit() {

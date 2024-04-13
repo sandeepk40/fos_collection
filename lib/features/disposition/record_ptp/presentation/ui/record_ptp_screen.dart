@@ -345,18 +345,6 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                               "";
                           RecordPtpEntity? recordPtpEntity =
                               context.read<RecordPtpBloc>().recordPtpMomEntity;
-                          String? contactNo;
-                          if (state.recordPtpEntity?.allocatedAccountEntity
-                                  ?.contactNumberList?.isNotEmpty ??
-                              false) {
-                            ContactNumberEntity? contactNumberEntity = state
-                                .recordPtpEntity
-                                ?.allocatedAccountEntity
-                                ?.contactNumberList
-                                ?.firstWhere((element) =>
-                                    element.type == kPrimaryNumber);
-                            contactNo = contactNumberEntity?.phoneNumber;
-                          }
                           return FilledButtonWidget(
                             onButtonPress: isShowSubmit == true
                                 ? () async {

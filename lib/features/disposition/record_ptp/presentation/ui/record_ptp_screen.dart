@@ -11,6 +11,7 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../add_contact/add_number/presentation/ui/screens/add_contact_screen.dart";
 import "../../../disposition_widget_keys.dart";
 import "../../utils/disposition_utils.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
@@ -124,23 +125,23 @@ class _RecordPtpViewState extends State<RecordPtpView> {
           },
         ),
         trailingIcons: <Widget>[
-          FutureBuilder<bool>(
-            future: CommonUtils.getNetworkStatus(),
-            builder: (BuildContext context, AsyncSnapshot<bool> snapshot) {
+          BlocConsumer<RecordPtpBloc, RecordPtpDataState>(
+            listener: (context, state) {},
+            builder: (context, state) {
               return kebabMenuButton(
                   key: GlobalKey(),
                   menuOptions: [
                     MenuOptionModel(
                         menuType: MenuOptions.viewPtpMomHistory,
-                        isEnabled: snapshot.data ?? false,
+                        isEnabled: state.isOffline ?? false ? false : true,
                         index: 0),
                     MenuOptionModel(
                         menuType: MenuOptions.addContactNumber,
-                        isEnabled: snapshot.data ?? false,
+                        isEnabled: state.isAddNumber ?? false ? true : false,
                         index: 1),
                     MenuOptionModel(
                         menuType: MenuOptions.addAddress,
-                        isEnabled: snapshot.data ?? false,
+                        isEnabled: state.isOffline ?? false ? false : true,
                         index: 2),
                     MenuOptionModel(
                         menuType: MenuOptions.helpDesk,
@@ -168,6 +169,25 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                           }));
                           break;
                         }
+                      case 1:
+                        {
+                          collectionGlobalNavigatorKey.currentState
+                              ?.push(MaterialPageRoute(builder: (context) {
+                            return AddContactScreen(
+                                isSearched: true,
+                                hpaNumber: state
+                                        .recordPtpEntity
+                                        ?.allocatedAccountEntity
+                                        ?.loanAccountNumber ??
+                                    "",
+                                contactNumberList: state
+                                        .recordPtpEntity
+                                        ?.allocatedAccountEntity
+                                        ?.contactNumberList ??
+                                    []);
+                          }));
+                        }
+                        break;
                       case 3:
                         {
                           collectionGlobalNavigatorKey.currentState
@@ -346,6 +366,25 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                                   RecordPtpMomFieldWidget(
                                     key: ValueKey("k_RecordPtpMomFields"),
                                     state: state,
+                                    onAddNumber: () {
+                                      collectionGlobalNavigatorKey.currentState
+                                          ?.push(MaterialPageRoute(
+                                              builder: (context) {
+                                        return AddContactScreen(
+                                          isSearched: true,
+                                          hpaNumber: state
+                                                  .recordPtpEntity
+                                                  ?.allocatedAccountEntity
+                                                  ?.loanAccountNumber ??
+                                              "",
+                                          contactNumberList: state
+                                                  .recordPtpEntity
+                                                  ?.allocatedAccountEntity
+                                                  ?.contactNumberList ??
+                                              [],
+                                        );
+                                      }));
+                                    },
                                   ),
                                 ],
                               ]),

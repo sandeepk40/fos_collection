@@ -229,6 +229,7 @@ LoanDetails _$LoanDetailsFromJson(Map<String, dynamic> json) => LoanDetails(
       dueDay: json['dueDay'] as String? ?? '',
       frequency: json['frequency'] as String? ?? '',
       futureSOH: (json['futureSOH'] as num?)?.toDouble() ?? 0.0,
+      aum: (json['aum'] as num?)?.toDouble() ?? 0.0,
       instalmentType: json['instalmentType'] as String? ?? '',
       legalCharges: (json['legalCharges'] as num?)?.toDouble() ?? 0.0,
       lineOfBusiness: json['lineOfBusiness'] as String? ?? '',
@@ -260,7 +261,7 @@ LoanDetails _$LoanDetailsFromJson(Map<String, dynamic> json) => LoanDetails(
       isPresettlementApproved:
           json['isPresettlementApproved'] as bool? ?? false,
       isSettlementApproved: json['isSettlementApproved'] as bool? ?? false,
-    )..aum = (json['aum'] as num?)?.toDouble() ?? 0.0;
+    );
 
 Map<String, dynamic> _$LoanDetailsToJson(LoanDetails instance) =>
     <String, dynamic>{

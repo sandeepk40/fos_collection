@@ -17,7 +17,11 @@ import "sub_disposition_widget.dart";
 
 class RecordPtpMomFieldWidget extends StatelessWidget {
   final RecordPtpDataState state;
-  RecordPtpMomFieldWidget({Key? key, required this.state}) : super(key: key);
+  final Function() onAddNumber;
+
+  RecordPtpMomFieldWidget(
+      {Key? key, required this.state, required this.onAddNumber})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -112,6 +116,9 @@ class RecordPtpMomFieldWidget extends StatelessWidget {
                       state.recordPtpEntity?.selectModeOfContact ?? kCall),
                   state),
           state: state,
+          onAddNewNumber: () {
+            onAddNumber.call();
+          },
         ),
       ],
     );

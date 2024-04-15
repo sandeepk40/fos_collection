@@ -13,9 +13,9 @@ class RecordPtpDataState extends Equatable {
       this.restriction,
       this.isUnDepositedPayments = false,
       this.unDepositedPaymentsErrMsg,
-        this.key
-
-      });
+      this.isAddNumber,
+      this.isOffline,
+      this.key});
 
   final RecordPtpStateStatus ptpMomState;
   final RecordPtpEntity? recordPtpEntity;
@@ -28,8 +28,9 @@ class RecordPtpDataState extends Equatable {
   final String? unDepositedPaymentsErrMsg;
   final int? stateCounter;
   final List<RestrictionType>? restriction;
+  final bool? isAddNumber;
+  final bool? isOffline;
   Key? key;
-
 
   RecordPtpDataState copyWith(
       {Key? key,
@@ -43,6 +44,8 @@ class RecordPtpDataState extends Equatable {
       List<RestrictionType>? restriction,
       bool? isUnDepositedPayments,
       String? unDepositedPaymentsErrMsg,
+      bool? isAddNumber,
+      bool? isOffline,
       int? stateCounter}) {
     return RecordPtpDataState(
         key: key ?? this.key,
@@ -57,8 +60,9 @@ class RecordPtpDataState extends Equatable {
         unDepositedPaymentsErrMsg:
             unDepositedPaymentsErrMsg ?? this.unDepositedPaymentsErrMsg,
         stateCounter: stateCounter ?? this.stateCounter,
-        restriction: restriction ?? null
-    );
+        isAddNumber: isAddNumber ?? this.isAddNumber,
+        isOffline: isOffline ?? this.isOffline,
+        restriction: restriction ?? null);
   }
 
   @override
@@ -73,8 +77,8 @@ class RecordPtpDataState extends Equatable {
         unDepositedPaymentsErrMsg,
         stateCounter,
         restriction,
+        isAddNumber,
+        isOffline,
         key,
-
-  ];
+      ];
 }
-

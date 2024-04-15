@@ -99,9 +99,10 @@ class AllocatedAccountOfflineEntityMapper {
                   .toList() ??
               [],
           contactNumberDBList: e.contactNumberList
-                  ?.map((e) => ContactNumberListDB(
+                  ?.map((e) => ContactNumberListDB(ObjectId(),
                       isMobileNo: e.isMobileNo,
-                      e.primaryBorrowerContactNumberId,
+                      primaryBorrowerContactNumberId:
+                          e.primaryBorrowerContactNumberId,
                       primaryBorrowerContactNumberType:
                           e.primaryBorrowerContactNumberType,
                       contactNumber: e.contactNumber,

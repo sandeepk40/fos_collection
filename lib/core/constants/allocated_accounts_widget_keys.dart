@@ -63,3 +63,8 @@ class AccountDetailWidgetKeys {
 class PerformanceDetailsWidgetKeys {
   static final performanceBackKey = Key("performance_back_key");
 }
+class AddContactWidgetKeys {
+  static final scaffold = Key("k_add_contact_scaffold");
+  static final verifyButton = Key("k_verify");
+  static final numberTextField = Key("k_number_TextField");
+}

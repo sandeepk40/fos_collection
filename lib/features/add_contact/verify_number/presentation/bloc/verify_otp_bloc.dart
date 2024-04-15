@@ -1,0 +1,211 @@
+import "dart:async";
+import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
+import "package:database/collection/data_sync/tables/allocated_account_db.dart";
+import "package:equatable/equatable.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
+import "package:network/repository/models/result.dart";
+import "package:network/utils/connectivity_info.dart";
+import "package:realm/realm.dart";
+import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/utils/common_utils.dart";
+import "../../../../../core/utils/ticker.dart";
+import "../../../../../network/network_service.dart";
+import "../../data/datasource/remote/add_contact_api.dart";
+import "../../data/datasource/remote/re_generate_otp_api.dart";
+import "../../data/datasource/remote/verify_otp_api.dart";
+import "../../data/repository_imp/add_contact_repository_impl.dart";
+import "../../data/repository_imp/re_generate_otp_repository_impl.dart";
+import "../../data/repository_imp/verify_otp_repository_impl.dart";
+import "../../domain/entities/re_generate_otp_entity.dart";
+import "../../domain/entities/verify_otp_entity.dart";
+import "../../domain/repositories/add_contact_repository.dart";
+import "../../domain/repositories/re_generate_otp_repository.dart";
+import "../../domain/repositories/verify_otp_repository.dart";
+part "verify_otp_event.dart";
+part "verify_otp_state.dart";
+
+class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
+  int count = 0;
+  late NetworkConnectivityInfo connectivityInfo;
+  int _otpExpiryDuration = kOTPExpiryDuration; // in seconds, configurable
+  int _resendOptionTime = kOTPResendOptionTime; // in seconds, configurable
+  int _maxAttempts = kOTPResendMaxLimit; // configurable
+  int _attempts = 0;
+  StreamSubscription<int>? _tickerSubscription;
+  late Ticker _ticker;
+  late VerifyOtpRepository verifyOtpRepository;
+  late ReGenerateOtpRepository reGenerateOtpRepository;
+  late AddContactRepository addContactRepository;
+  late AllocatedAccountSyncDBSource allocatedAccountSyncDBSource;
+
+  VerifyOtpBloc(
+      {NetworkConnectivityInfo? connectivityInfo,
+      VerifyOtpRepository? verifyOtpRepository,
+      ReGenerateOtpRepository? reGenerateOtpRepository,
+      AddContactRepository? addContactRepository,
+      AllocatedAccountSyncDBSource? allocatedAccountSyncDBSource,
+      Ticker? ticker})
+      : super(VerifyOtpDataState()) {
+    this.connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo();
+    this.verifyOtpRepository = verifyOtpRepository ??
+        VerifyOtpRepositoryImpl(
+            networkInfo: NetworkConnectivityInfo(),
+            verifyOtpApi: VerifyOtpApi(CollectionNetworkClient().dio));
+    this.reGenerateOtpRepository = reGenerateOtpRepository ??
+        ReGenerateOtpRepositoryImpl(
+            networkInfo: NetworkConnectivityInfo(),
+            reGenerateOtpApi: ReGenerateOtpApi(CollectionNetworkClient().dio));
+    this.addContactRepository = addContactRepository ??
+        AddContactRepositoryImpl(
+            networkInfo: NetworkConnectivityInfo(),
+            addContactApi: AddContactApi(CollectionNetworkClient().dio));
+    this.allocatedAccountSyncDBSource = allocatedAccountSyncDBSource ??
+        AllocatedAccountSyncDBSourceImpl(buildNumber: databaseSchemaVersion);
+    _ticker = ticker ?? Ticker();
+    on<OnOtpStartTimer>(_otpStartTimer);
+    on<OnResendOtp>(_reGenerateOp);
+    on<TimerTicked>(_onTicked);
+    on<OnVerifyOtpForPrimaryNo>(_verifyOtp);
+  }
+
+  Future<void> _otpStartTimer(
+      OnOtpStartTimer event, Emitter<VerifyOtpDataState> emit) async {
+    await _startTimer(emit);
+  }
+
+  Future<void> _verifyOtp(
+      OnVerifyOtpForPrimaryNo event, Emitter<VerifyOtpDataState> emit) async {
+    _resetTimer(emit);
+    emit(state.copyWith(key: generateCounter(), isShowLoader: true));
+    final result = await verifyOtpRepository.requestVerifyOtp(
+        customerNumber: event.mobileNumber,
+        ipAddress: await CommonUtils.getIpAddress());
+    if (result is Success<VerifyOtpEntity>) {
+      if (state.isPrimaryOtpVerified ?? false) {
+/*        emit(state.copyWith(
+            key: generateCounter(),
+            isShowLoader: false,
+            alert: VerifyOtpAlert.success));*/
+        //  _addContact(event.mobileNumber,emit);
+        await _insertNewNumberInDb(emit);
+      } else {
+        emit(state.copyWith(
+            key: generateCounter(),
+            isPrimaryOtpVerified: true,
+            isShowLoader: false,
+            alert: VerifyOtpAlert.OTPPrimaryVerified));
+      }
+    } else if (result is Fail) {
+      emit(state.copyWith(
+          key: generateCounter(),
+          isShowLoader: false,
+          toastMessage: VerifyOtpToastMessage.failure));
+    }
+  }
+
+  FutureOr<void> _startTimer(Emitter<VerifyOtpDataState> emit) async {
+    _tickerSubscription?.cancel();
+    _tickerSubscription = _ticker
+        .tick(ticks: _otpExpiryDuration)
+        .listen((duration) => add(TimerTicked()));
+  }
+
+  void _onTicked(TimerTicked event, Emitter<VerifyOtpDataState> emit) {
+    updateCountDownTimer(emit);
+  }
+
+  Future<void> updateCountDownTimer(Emitter<VerifyOtpDataState> emit) async {
+    _otpExpiryDuration--;
+    emit(state.copyWith(
+      key: generateCounter(),
+      otpExpiryDurationMinute: _otpExpiryDuration ~/ 60, // convert into min
+      otpExpiryDurationSecond: _otpExpiryDuration % 60, // convert into sec
+    ));
+
+    if (_otpExpiryDuration == 0) {
+      _tickerSubscription?.cancel();
+    } else if (_otpExpiryDuration == _resendOptionTime) {
+      emit(state.copyWith(key: generateCounter(), isOtpResend: true));
+    }
+  }
+
+  Future<void> _reGenerateOp(
+      OnResendOtp event, Emitter<VerifyOtpDataState> emit) async {
+    _attempts++;
+    if (_attempts >= _maxAttempts) {
+      _tickerSubscription?.cancel();
+      emit(state.copyWith(
+          key: generateCounter(), alert: VerifyOtpAlert.maxOTPattempt));
+    } else {
+      _resetTimer(emit);
+      _generateOtp(event.mobileNumber, emit);
+    }
+  }
+
+  FutureOr<void> _generateOtp(
+      String? customerNumber, Emitter<VerifyOtpDataState> emit) async {
+    emit(state.copyWith(key: generateCounter(), isShowLoader: true));
+    final result = await reGenerateOtpRepository.requestReGenerateOtp(
+        customerNumber: customerNumber,
+        ipAddress: await CommonUtils.getIpAddress());
+    if (result is Success<ReGenerateOtpEntity>) {
+    } else if (result is Fail) {
+      emit(state.copyWith(
+          key: generateCounter(),
+          isShowLoader: false,
+          toastMessage: VerifyOtpToastMessage.failure));
+    }
+  }
+
+  FutureOr<void> _addContact(
+      String? customerNumber, Emitter<VerifyOtpDataState> emit) async {
+    final result = await addContactRepository.requestAddContact(
+        customerNumber: customerNumber);
+    if (result is Success<ReGenerateOtpEntity>) {
+      await _insertNewNumberInDb(emit);
+    } else if (result is Fail) {
+      emit(state.copyWith(
+          key: generateCounter(),
+          isShowLoader: false,
+          toastMessage: VerifyOtpToastMessage.failure));
+    }
+  }
+
+  void _resetTimer(Emitter<VerifyOtpDataState> emit) {
+    _tickerSubscription?.cancel();
+    _otpExpiryDuration = kOTPExpiryDuration; // Reset timer duration
+    _startTimer(emit);
+  }
+
+  Future<void> _insertNewNumberInDb(Emitter<VerifyOtpDataState> emit) async {
+    // db insert logic
+    AllocatedAccountDB? allocatedAccountDB =
+        allocatedAccountSyncDBSource.findAllocatedAccount("8938648");
+    if (allocatedAccountDB != null) {
+      ContactNumberListDB contactNumberListDB = ContactNumberListDB(ObjectId(),
+          contactNumber: "8368771986",
+          primaryBorrowerContactNumberType: "ALTERNATEMOBILENO",
+          invalidContactNumber: false,
+          isMobileNo: true);
+      if (await allocatedAccountSyncDBSource.addContactNumber(
+          allocatedAccount: allocatedAccountDB,
+          contactNumberListDB: contactNumberListDB)) {
+        emit(state.copyWith(
+            key: generateCounter(),
+            isShowLoader: false,
+            alert: VerifyOtpAlert.success));
+      }
+    }
+  }
+
+  int generateCounter() {
+    count++;
+    return count;
+  }
+
+  @override
+  Future<void> close() {
+    _tickerSubscription?.cancel();
+    return super.close();
+  }
+}

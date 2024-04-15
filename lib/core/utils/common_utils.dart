@@ -4,6 +4,7 @@ import "dart:io";
 import "dart:typed_data";
 import "package:flutter/material.dart";
 import "package:geolocator/geolocator.dart";
+import "package:get_ip_address/get_ip_address.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../features/accounts/account_details/domain/entities/loan_details_entity.dart";
 import "../../features/common/master_config.dart";
@@ -408,5 +409,14 @@ class CommonUtils {
 
     // Use RegExp.hasMatch() to check if the entire string matches the pattern
     return pattern.hasMatch(inputString);
+  }
+  static Future<String> getIpAddress() async {
+    try {
+      var ipAddress = IpAddress();
+      dynamic ipaddress = await ipAddress.getIpAddress();
+      return ipaddress;
+    } on IpAddressException catch (exception) {
+      return "0.0.0.0";
+    }
   }
 }

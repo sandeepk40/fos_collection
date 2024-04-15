@@ -11,6 +11,7 @@ import "../../../../core/components/search_widget_component.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/utils/common_utils.dart";
+import "../../../add_contact/add_number/presentation/ui/screens/add_contact_screen.dart";
 import "../../../disposition/history/presentation/bloc/disposition_history_bloc.dart";
 import "../../../disposition/history/presentation/ui/disposition_history_screen.dart";
 import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
@@ -48,30 +49,30 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
         centerTitle: false,
         automaticallyImplyLeading: false,
         trailingIcons: <Widget>[
-          FutureBuilder<bool>(
-            future: CommonUtils.getNetworkStatus(),
-            builder: (BuildContext context, AsyncSnapshot<bool> snapshot) {
+          BlocConsumer<HpaSearchBloc, HpaSearchDataState>(
+            listener: (context, state) {},
+            builder: (context, state) {
               return kebabMenuButton(
                   key: GlobalKey(),
                   menuOptions:
                       widget.navigationFrom == NavigationFrom.ptpMomBottomTab
                           ? [
-                              MenuOptionModel(
-                                  menuType: MenuOptions.viewPtpMomHistory,
-                                  isEnabled: snapshot.data ?? false,
-                                  index: 0),
-                              MenuOptionModel(
-                                  menuType: MenuOptions.addContactNumber,
-                                  isEnabled: snapshot.data ?? false,
-                                  index: 1),
-                              MenuOptionModel(
-                                  menuType: MenuOptions.addAddress,
-                                  isEnabled: snapshot.data ?? false,
-                                  index: 2),
-                              MenuOptionModel(
-                                  menuType: MenuOptions.helpDesk,
-                                  isEnabled: true,
-                                  index: 3),
+                        MenuOptionModel(
+                            menuType: MenuOptions.viewPtpMomHistory,
+                            isEnabled: state.isOffline ?? false ? false : true,
+                            index: 0),
+                        MenuOptionModel(
+                            menuType: MenuOptions.addContactNumber,
+                            isEnabled: state.isOffline ?? false ? false : true,
+                            index: 1),
+                        MenuOptionModel(
+                            menuType: MenuOptions.addAddress,
+                            isEnabled: state.isOffline ?? false ? false : true,
+                            index: 2),
+                        MenuOptionModel(
+                            menuType: MenuOptions.helpDesk,
+                            isEnabled: true,
+                            index: 3),
                             ]
                           : [
                               MenuOptionModel(
@@ -99,6 +100,18 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
                                   ?.push(MaterialPageRoute(builder: (context) {
                                   return RaiseATicketScreen();
                                 }));
+                        }
+                        break;
+                      case 1:
+                        {
+                          collectionGlobalNavigatorKey
+                              .currentState
+                              ?.push(MaterialPageRoute(
+                              builder: (context) {
+                                return AddContactScreen(
+                                    isSearched: false);
+                              }));
+
                         }
                         break;
                       case 3:

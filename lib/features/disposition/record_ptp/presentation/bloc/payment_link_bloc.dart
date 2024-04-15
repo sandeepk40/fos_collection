@@ -90,6 +90,7 @@ class PaymentLinkBloc extends Bloc<PaymentLinkEvent, PaymentLinkDataState> {
     ptpEntity = event.recordPtpEntity;
     emit(state.copyWith(
         key: UniqueKey(),
+        isAddNumber:  await _isAddContactNumber(),
         isSubmitEnable: validateContact(),
         ptpEntity: ptpEntity));
   }
@@ -174,5 +175,22 @@ class PaymentLinkBloc extends Bloc<PaymentLinkEvent, PaymentLinkDataState> {
 
   bool validateContact() {
     return ptpEntity?.selectedPhoneIndex == -1 ? false : true;
+  }
+  Future<bool> _isAddContactNumber() async {
+    await _getNetworkStatus();
+    final contactNumberList =
+        ptpEntity?.allocatedAccountEntity?.contactNumberList;
+    var isOffline = ptpEntity?.isOffline ?? false;
+    if (contactNumberList?.isNotEmpty == true &&
+        contactNumberList!.length < 6 &&
+        isOffline == false) {
+      return true;
+    }
+    return false;
+  }
+  FutureOr<void> _getNetworkStatus() async {
+    await NetworkConnectivityInfo().isConnected().then((value) {
+      ptpEntity?.isOffline = !value;
+    });
   }
 }

@@ -20,8 +20,8 @@ class _LinkedLoanApi implements LinkedLoanApi {
 
   @override
   Future<LinkedLoanResponseModel> fetchLinkedLoans(
-    String clusterId,
-    String hpaNumber, {
+    String clusterId, {
+    String? hpaNumber,
     int? pageNumber,
     int? pageSize,
     String? searchText,

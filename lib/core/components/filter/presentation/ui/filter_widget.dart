@@ -162,7 +162,8 @@ class FilterWidget extends StatelessWidget {
                       )),
                 FilterBottomView(
                   applyFilters: () {
-                    _applyFilter(context, state.filterList);
+                    _applyFilter(
+                        context: context, selectedList: state.filterList);
                   },
                   clearAll: () {
                     context.read<FilterBloc>().add(ResetFilterDataEvent());
@@ -193,7 +194,9 @@ class FilterWidget extends StatelessWidget {
     onCloseFilter();
   }
 
-  void _applyFilter(BuildContext context, List<CategoryEntity> selectedList) {
+  void _applyFilter(
+      {required BuildContext context,
+      required List<CategoryEntity> selectedList}) {
     updateSelectedFilters(selectedList);
     Future.delayed(Duration.zero, () {
       Navigator.pop(context);

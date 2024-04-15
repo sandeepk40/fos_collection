@@ -2,19 +2,13 @@ import "dart:async";
 
 import "package:bloc/bloc.dart";
 import "package:meta/meta.dart";
-
-import "../../../constants/app_strings.dart";
 import "../domain/category_entity.dart";
-import "../../../../features/accounts/allocated_accounts/allocated_accounts_constants.dart";
+import "../filter_constants.dart";
 
 part "filter_event.dart";
 part "filter_state.dart";
 
 class FilterBloc extends Bloc<FilterEvent, FilterDataState> {
-  List<CategoryEntity>? filterDataList = [];
-  int currentSelectedFilterIndex = 0;
-  List<CategoryEntity>? selectedFilterCategories = [];
-
   FilterBloc() : super(FilterDataState(status: FilterDataStatus.initial)) {
     on<UpdateFilterDataEvent>(_onUpdateFilterDataEvent);
     on<UpdateSelectedCategoryEvent>(_onUpdateSelectedFilterCategoryDataEvent);
@@ -27,7 +21,7 @@ class FilterBloc extends Bloc<FilterEvent, FilterDataState> {
       ResetFilterDataEvent event, Emitter<FilterDataState> emit) async {
     List<CategoryEntity>? filterCategories = _resetFilterData();
 
-    emit(FilterDataState(
+    emit(state.copyWith(
         filterList: filterCategories, status: FilterDataStatus.valueUpdated));
   }
 
@@ -38,18 +32,18 @@ class FilterBloc extends Bloc<FilterEvent, FilterDataState> {
     List<CategoryEntity>? filterCategories =
         _getUpdatedSubFilterData(selectedSubCategory);
 
-    emit(FilterDataState(
-        filterList: filterCategories,
-        status: FilterDataStatus.valueUpdated,
-        currentSelectedFilterIndex: currentSelectedFilterIndex));
+    emit(state.copyWith(
+      filterList: filterCategories,
+      status: FilterDataStatus.valueUpdated,
+    ));
   }
 
   List<CategoryEntity> _resetFilterData() {
     List<CategoryEntity>? filterCategories = [];
-    if (filterDataList!.isNotEmpty) {
-      for (int idx = 0; idx < filterDataList!.length; idx++) {
+    if (state.filterList.isNotEmpty) {
+      for (int idx = 0; idx < state.filterList.length; idx++) {
         //Sub cat
-        CategoryEntity catFilter = filterDataList![idx];
+        CategoryEntity catFilter = state.filterList[idx];
         catFilter.filterSelectedCount = 0;
         for (var element in catFilter.subCategories!) {
           element.isOptionSelected = false;
@@ -65,12 +59,12 @@ class FilterBloc extends Bloc<FilterEvent, FilterDataState> {
       SubCategoryEntity? selectedSubCategory) {
     List<CategoryEntity>? filterCategories = [];
     int selectedCount = 0;
-    if (filterDataList!.isNotEmpty) {
-      for (int idx = 0; idx < filterDataList!.length; idx++) {
-        if (idx == currentSelectedFilterIndex) {
+    if (state.filterList.isNotEmpty) {
+      for (int idx = 0; idx < state.filterList.length; idx++) {
+        if (idx == state.currentSelectedFilterIndex) {
           //Sub cat
-          CategoryEntity catFilter = filterDataList![idx];
-          if (selectedSubCategory?.name == kSelectAll) {
+          CategoryEntity catFilter = state.filterList[idx];
+          if (selectedSubCategory?.name == FilterConstants.kSelectAll) {
             selectedSubCategory?.isOptionSelected =
                 !selectedSubCategory.isOptionSelected;
             selectedSubCategory?.isApplied = !selectedSubCategory.isApplied;
@@ -94,7 +88,7 @@ class FilterBloc extends Bloc<FilterEvent, FilterDataState> {
                     : selectedCount;
               } else {
                 if (catFilter.viewType ==
-                    AllocatedAccountsConstants.kSortOptionViewTypeIndex) {
+                    FilterConstants.kSortOptionViewTypeIndex) {
                   element.isOptionSelected = false;
                   element.isApplied = false;
                 } else {
@@ -108,7 +102,7 @@ class FilterBloc extends Bloc<FilterEvent, FilterDataState> {
           catFilter.filterSelectedCount = selectedCount;
           filterCategories.add(catFilter);
         } else {
-          filterCategories.add(filterDataList![idx]);
+          filterCategories.add(state.filterList[idx]);
         }
       }
     }
@@ -117,8 +111,8 @@ class FilterBloc extends Bloc<FilterEvent, FilterDataState> {
 
   List<CategoryEntity> _getUpdatedFilterData(CategoryEntity? selectedCategory) {
     List<CategoryEntity>? filterCategories = [];
-    if (filterDataList!.isNotEmpty) {
-      for (var element in filterDataList!) {
+    if (state.filterList.isNotEmpty) {
+      for (var element in state.filterList) {
         element.isSelected =
             (element.name == selectedCategory?.name) ? true : false;
         filterCategories.add(element);
@@ -130,35 +124,33 @@ class FilterBloc extends Bloc<FilterEvent, FilterDataState> {
   FutureOr<void> _onUpdateSelectedFilterCategoryDataEvent(
       UpdateSelectedCategoryEvent event, Emitter<FilterDataState> emit) async {
     CategoryEntity? selectedCategory = event.selectedFilter;
-    currentSelectedFilterIndex = event.selectedIndex!;
 
     List<CategoryEntity>? filterCategories =
         _getUpdatedFilterData(selectedCategory);
 
-    emit(FilterDataState(
+    emit(state.copyWith(
         filterList: filterCategories,
         status: FilterDataStatus.valueUpdated,
-        currentSelectedFilterIndex: currentSelectedFilterIndex));
+        currentSelectedFilterIndex: event.selectedIndex));
   }
 
   FutureOr<void> _onUpdateFilterDataEvent(
       UpdateFilterDataEvent event, Emitter<FilterDataState> emit) async {
     List<CategoryEntity>? filterCategories = event.filterList;
-    filterDataList = event.filterList;
     bool isSortOptionSelected = event.isSortOptionSelected;
     int sortByFilterIndex = 0;
-    if (filterDataList!.isNotEmpty) {
-      for (int idx = 0; idx < filterDataList!.length; idx++) {
-        if (filterDataList![idx].viewType == 2) {
+    if (filterCategories.isNotEmpty) {
+      for (int idx = 0; idx < filterCategories.length; idx++) {
+        if (filterCategories[idx].viewType == 2) {
           sortByFilterIndex = idx;
           break;
         }
       }
     }
-    int currentSelectedIndex =
-        isSortOptionSelected ? sortByFilterIndex : currentSelectedFilterIndex;
-    currentSelectedFilterIndex = currentSelectedIndex;
-    emit(FilterDataState(
+    int currentSelectedIndex = isSortOptionSelected
+        ? sortByFilterIndex
+        : state.currentSelectedFilterIndex;
+    emit(state.copyWith(
         filterList: filterCategories,
         status: FilterDataStatus.loaded,
         currentSelectedFilterIndex: currentSelectedIndex));

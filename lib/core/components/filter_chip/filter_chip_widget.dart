@@ -1,171 +1,115 @@
 import "package:dls/assets/constants.dart";
+import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
+import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
-import "package:flutter_bloc/flutter_bloc.dart";
 
-import "../../../../../../core/components/filter/bloc/filter_bloc.dart";
-import "../../../../../../core/components/filter/domain/category_entity.dart";
-import "../../../../../../core/components/filter/domain/search_filter_entity.dart";
-import "../../../../../../core/components/filter/presentation/ui/filter_widget.dart";
-import "../../../../../../core/constants/allocated_accounts_widget_keys.dart";
-import "item_search_filter_widget.dart";
+import "../filter/domain/filter_category_entity.dart";
+
 
 class FilterChipWidget extends StatelessWidget {
-  const FilterChipWidget(
-      this.filterListWithSelectedItems,
-      this.collectionStatusList,
-      this.selectedFilterCount,
-      this.searchFilterModel,
-      this.selectedFilterClosure,
-      this.updateSelectedFiltersClosure,
-      this.onCloseFilter,
-      {super.key});
-
-  final List<CategoryEntity> filterListWithSelectedItems;
-  final List<SubCategoryEntity>? collectionStatusList;
+  final FilterCategoryEntity? filterCategory;
   final int selectedFilterCount;
-  final SearchFilterEntity? searchFilterModel;
-  final Function(SubCategoryEntity selectedCategory)? selectedFilterClosure;
-  final Function(List<CategoryEntity> selectedCategory)
-      updateSelectedFiltersClosure;
-  final Function() onCloseFilter;
+  final double borderWidth;
 
-  final borderWidth = Constants.kSize1_2;
-  final spaceBetweenItems = Constants.kSize10;
+  const FilterChipWidget({
+    super.key,
+    required this.filterCategory,
+    this.selectedFilterCount = 0,
+    this.borderWidth = Constants.kSize1_2,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      height: Constants.kSize40,
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
+    bool isFilterSelected = selectedFilterCount > 0;
+    return Container(
+      decoration: ShapeDecoration(
+          color: !isFilterSelected
+              ? context.getColor(AppColor.primary_white)
+              : context.getColor(AppColor.secondary_blue),
+          shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(Constants.kBorderRadius4),
+              side: BorderSide(
+                  width: borderWidth,
+                  color: isFilterSelected
+                      ? context.getColor(AppColor.secondary_blue)
+                      : context.getColor(AppColor.secondary_blue)))),
+      child: Padding(
+        padding: const EdgeInsets.only(
+            left: Constants.kPadding8, right: Constants.kPadding8),
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            GestureDetector(
-                key: AllocatedAccountsWidgetKeys.filterChipKey,
-                onTap: () async {
-                  // Display bottom sheet for filters
-                  _tapOnFilterOrSortChip(
-                      true, context, filterListWithSelectedItems);
-                },
-                child: SearchFilterItem(
-                    filterCategory: searchFilterModel?.filterItem,
-                    selectedFilterCount: selectedFilterCount)),
-            SizedBox(width: spaceBetweenItems),
-            if (searchFilterModel?.sortItem != null)
-              Row(
-                children: [
-                  GestureDetector(
-                      key: AllocatedAccountsWidgetKeys.sortChipKey,
-                      onTap: () {
-                        _tapOnFilterOrSortChip(
-                            false, context, filterListWithSelectedItems);
-                      },
-                      child: SearchFilterItem(
-                          filterCategory: searchFilterModel?.sortItem)),
-                  SizedBox(width: spaceBetweenItems),
-                ],
-              ),
-            _CollectionFilterChipsWidget(
-                collectionStatusList, selectedFilterClosure)
+            filterCategory?.filterCategoryType == FilterCategoryType.filter
+                ? Padding(
+                    padding: const EdgeInsets.only(right: Constants.kPadding8),
+                    child: Icon(
+                      FOSIcons.filter_icon,
+                      color: isFilterSelected
+                          ? context.getColor(AppColor.primary_white)
+                          : context.getColor(AppColor.secondary_blue),
+                      size: Constants.kSize12,
+                    ),
+                  )
+                : const SizedBox(),
+            Center(
+              child: Text(filterCategory?.categoryName ?? "",
+                  style: AppFonts.georamaMedium14.copyWith(
+                      color: isFilterSelected
+                          ? context.getColor(AppColor.primary_white)
+                          : context.getColor(AppColor.secondary_blue))),
+            ),
+            selectedFilterCount > 0
+                ? Padding(
+                    padding: const EdgeInsets.only(left: Constants.kPadding8),
+                    child: filterCategory?.filterCategoryType ==
+                            FilterCategoryType.none
+                        ? Center(
+                            child: Text(
+                              "($selectedFilterCount)",
+                              style: AppFonts.georamaMedium14.copyWith(
+                                color:
+                                    context.getColor(AppColor.secondary_blue),
+                              ),
+                            ),
+                          )
+                        : Container(
+                            width: Constants.kSize18,
+                            height: Constants.kSize18,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: context.getColor(AppColor
+                                  .primary_white), // White circular background
+                            ),
+                            child: Center(
+                              child: Text(
+                                selectedFilterCount.toString(),
+                                style: AppFonts.georamaMedium14.copyWith(
+                                  color: isFilterSelected
+                                      ? context
+                                          .getColor(AppColor.secondary_blue)
+                                      : context
+                                          .getColor(AppColor.primary_white),
+                                ),
+                              ),
+                            ),
+                          ),
+                  )
+                : const SizedBox(),
+            filterCategory?.filterCategoryType == FilterCategoryType.sort
+                ? Padding(
+                    padding: const EdgeInsets.only(left: Constants.kPadding8),
+                    child: Icon(
+                      FOSIcons.drop_down_down_arrow,
+                      color: context.getColor(AppColor.primary_dark_grey),
+                      size: Constants.kSize20,
+                    ),
+                  )
+                : const SizedBox(),
           ],
         ),
-      ),
-    );
-  }
-
-  void _tapOnFilterOrSortChip(bool isFilterChipTapped, BuildContext context,
-      List<CategoryEntity> filterList) {
-    showModalBottomSheet<List<CategoryEntity>>(
-        context: context,
-        isScrollControlled: true,
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(
-            top: Radius.circular(Constants.kSize12),
-          ),
-        ),
-        backgroundColor: Colors.white,
-        clipBehavior: Clip.antiAliasWithSaveLayer,
-        builder: (BuildContext context) {
-          return SizedBox(
-              height: MediaQuery.of(context).size.height * 0.75,
-              child: BlocProvider(
-                  create: (BuildContext context) {
-                    FilterBloc filterBloc = FilterBloc();
-                    // filterBloc.selectedFilterList = widget.selectedFilterList;
-                    filterBloc
-                      ..add(UpdateFilterDataEvent(
-                          filterList: filterListWithSelectedItems,
-                          isSortOptionSelected: !isFilterChipTapped));
-                    return filterBloc;
-                  },
-                  child: FilterWidget(filterListWithSelectedItems,
-                      updateSelectedFiltersClosure, onCloseFilter)));
-        });
-  }
-
-  void updateSelectedFilters(int count, List<CategoryEntity> selectedFilters) {
-    //TODO Get details from Filter screen
-  }
-}
-
-class _CollectionFilterChipsWidget extends StatelessWidget {
-  const _CollectionFilterChipsWidget(
-      this.collectionStatusList, this.collectionChipTapped);
-
-  final List<SubCategoryEntity>? collectionStatusList;
-  final Function(SubCategoryEntity)? collectionChipTapped;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      color: Colors.white,
-      child: ListView.builder(
-        itemCount: collectionStatusList?.length,
-        scrollDirection: Axis.horizontal,
-        shrinkWrap: true,
-        itemBuilder: (context, index) {
-          var item = collectionStatusList?[index];
-          return SingleChildScrollView(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(8.0, 0, 0, 0),
-              child: GestureDetector(
-                onTap: () {
-                  var selectedChip = item;
-                  collectionChipTapped!(selectedChip);
-                },
-                child: Container(
-                  height: 40,
-                  decoration: ShapeDecoration(
-                      color: item!.isApplied == true
-                          ? context.getColor(AppColor.secondary_blue)
-                          : context.getColor(AppColor.primary_white),
-                      shape: RoundedRectangleBorder(
-                          borderRadius:
-                              BorderRadius.circular(Constants.kBorderRadius4),
-                          side: BorderSide(
-                              width: 1.2,
-                              color:
-                                  context.getColor(AppColor.secondary_blue)))),
-                  child: Center(
-                      child: Padding(
-                    padding: const EdgeInsets.fromLTRB(8.0, 0, 8, 0),
-                    child: Text(
-                      item.name,
-                      style: TextStyle(
-                          color: item.isApplied == true
-                              ? context.getColor(AppColor.primary_white)
-                              : context.getColor(AppColor.secondary_blue)),
-                    ),
-                  )),
-                ),
-              ),
-            ),
-          );
-        },
       ),
     );
   }

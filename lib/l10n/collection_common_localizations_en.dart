@@ -444,4 +444,10 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get distance => 'Kms travelled';
+
+  @override
+  String get sso => 'SSO';
+
+  @override
+  String get yms => 'YMS';
 }

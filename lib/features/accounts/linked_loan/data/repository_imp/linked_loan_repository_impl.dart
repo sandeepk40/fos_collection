@@ -38,7 +38,7 @@ class LinkedLoanRepositoryImpl extends LinkedLoanRepository {
       LinkedLoanResponseModel responseModel =
           await _linkedLoanApi.fetchLinkedLoans(
         linkedLoanRequestEntity.clusterId,
-        linkedLoanRequestEntity.hpaNo,
+        hpaNumber: linkedLoanRequestEntity.hpaNo,
         pageSize: linkedLoanRequestEntity.pageSize,
         pageNumber: linkedLoanRequestEntity.pageNumber,
         searchText: linkedLoanRequestEntity.searchText,
@@ -60,7 +60,7 @@ class LinkedLoanRepositoryImpl extends LinkedLoanRepository {
 
   LinkedLoanDataEntity _mapLinkedLoans(LinkedLoanDataModel? dataModel) {
     LinkedLoanDataEntity linkedLoanEntity = LinkedLoanDataEntity(
-        totalNoOfAccounts: dataModel?.totalNoOfAccounts,
+        totalNoOfAccountsToDisplay: dataModel?.totalNoOfAccounts,totalNoOfAccounts: dataModel?.totalNoOfAccounts,
         customerName: dataModel?.customerName,
         linkedLoans: dataModel?.linkedLoans
             .map(

@@ -27,6 +27,7 @@ class MandateRectificationBloc
         isRegistered: true,
         accountStatus: "Rejected",
         isNameMatched: true,
+        bankAccountDetailsId: 0,
       )
     ])));
   }

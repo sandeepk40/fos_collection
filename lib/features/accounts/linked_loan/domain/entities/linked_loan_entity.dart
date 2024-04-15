@@ -4,24 +4,30 @@ import "package:equatable/equatable.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 
 class LinkedLoanDataEntity extends Equatable {
+  int? totalNoOfAccountsToDisplay;
   int? totalNoOfAccounts;
   String? customerName;
   List<LinkedLoanItemEntity>? linkedLoans;
   List<ContactNumberEntity>? contactNumberList;
 
   LinkedLoanDataEntity({
+    this.totalNoOfAccountsToDisplay,
     this.totalNoOfAccounts,
     this.customerName,
     this.linkedLoans,
     this.contactNumberList,
   });
 
-  LinkedLoanDataEntity copyWith(
-      {int? totalNoOfAccounts,
-      String? customerName,
-      List<LinkedLoanItemEntity>? linkedLoans,
-      List<ContactNumberEntity>? contactNumberList}) {
+  LinkedLoanDataEntity copyWith({
+    totalNoOfAccountsToDisplay,
+    int? totalNoOfAccounts,
+    String? customerName,
+    List<LinkedLoanItemEntity>? linkedLoans,
+    List<ContactNumberEntity>? contactNumberList
+  }) {
     return LinkedLoanDataEntity(
+      totalNoOfAccountsToDisplay:
+          totalNoOfAccountsToDisplay ?? this.totalNoOfAccountsToDisplay,
       totalNoOfAccounts: totalNoOfAccounts ?? this.totalNoOfAccounts,
       customerName: customerName ?? this.customerName,
       linkedLoans: linkedLoans ?? this.linkedLoans,
@@ -30,15 +36,21 @@ class LinkedLoanDataEntity extends Equatable {
   }
 
   @override
-  List<Object?> get props =>
-      [totalNoOfAccounts, customerName, linkedLoans, contactNumberList];
+  List<Object?> get props => [
+        totalNoOfAccountsToDisplay,
+        totalNoOfAccounts,
+        customerName,
+        linkedLoans,
+        contactNumberList
+      ];
 }
 
 enum LinkedLoanContractStatus {
   disposalLoss("Disposal Loss"),
   badDebt("Bad Debt"),
   npa("NPA"),
-  probableNPA("Probable NPA");
+  probableNPA("Probable NPA"),
+  standard("Standard");
 
   final String value;
 

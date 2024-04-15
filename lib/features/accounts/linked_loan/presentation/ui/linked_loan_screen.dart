@@ -10,13 +10,14 @@ import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
-import "../../../../../core/components/filter_chip/filter_chip_widget.dart";
+import "../../../../../core/components/filter_chip/chip_List_widget.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../core/components/search_widget.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
+import "../../../../../core/info_window_widget.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/components/filter/domain/category_entity.dart";
 import "../../../../../core/utils/timer_service.dart";
@@ -24,6 +25,7 @@ import "../../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../account_details/domain/entities/account_details_entity.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
+import "../../domain/entities/linked_loan_entity.dart";
 import "components/linked_loan_card_widget.dart";
 import "../bloc/linked_loan_bloc.dart";
 import "components/linked_loan_contact_bottom_sheet.dart";
@@ -290,18 +292,19 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
                                   top: Constants.kPadding20,
                                   left: Constants.kPadding10,
                                   bottom: Constants.kPadding10),
-                              child: FilterChipWidget(
+                              child: ChipListWidget(
+                                filterListWithSelectedItems:
                                   state.filterListWithSelectedItems,
-                                  state.collectionStatusList,
-                                  state.selectedFilterCount,
-                                  state.searchFilterModel,
-                                  (selectedFilterClosure) {
+                                  chipsList: state.chipsList,
+                                  selectedFilterCount:state.selectedFilterCount,
+                                  searchFilterModel:state.searchFilterModel,
+                                  onTapSelectChip:(selectedFilterClosure) {
                                 getSelectedFilterClosure(
-                                    context, selectedFilterClosure);
-                              }, (selectedFilterList) {
+                                    context: context, selectedCategory: selectedFilterClosure);
+                              },updateSelectedFiltersClosure: (selectedFilterList) {
                                 applyFiltersClosure(
-                                    context, selectedFilterList);
-                              }, () {
+                                    context: context, selectedFilterList: selectedFilterList);
+                              },onCloseFilter: () {
                                 onCloseFilter(context);
                               }),
                             ),
@@ -365,13 +368,13 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
   }
 
   void getSelectedFilterClosure(
-      BuildContext context, SubCategoryEntity selectedCategory) {
+      {required BuildContext context, required SubCategoryEntity selectedCategory}) {
     SubCategoryEntity selectedChip = selectedCategory;
     context.read<LinkedLoanBloc>().add(UpdateSelectedChipEvent(selectedChip));
   }
 
   void applyFiltersClosure(
-      BuildContext context, List<CategoryEntity> selectedFilterList) {
+      {required BuildContext context, required List<CategoryEntity> selectedFilterList}) {
     context
         .read<LinkedLoanBloc>()
         .add(UpdateDataOnApplyFilterListEvent(selectedFilterList));
@@ -379,6 +382,58 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
 
   void onCloseFilter(BuildContext context) {
     context.read<LinkedLoanBloc>().add(FilterRefreshEvent());
+  }
+
+  void _showInfoToolTip(BuildContext context, Offset offset,
+      LinkedLoanItemEntity linkedLoanItem) {
+    showDialog(
+        context: context,
+        barrierColor: Colors.transparent,
+        builder: (context) {
+          return Stack(children: [
+            Positioned(
+              /*Global position not include safe area and we are showing
+               tool tip on top of info icon so removing height of tool tip
+               and set the y position*/
+              top: offset.dy - Constants.kSize120,
+              left: offset.dx -
+                  Constants.kSize10, // As arrow position start after 10
+              child: InfoWindowWidget(
+                titleWidget: Material(
+                  child: Container(
+                    padding:
+                        const EdgeInsets.symmetric(vertical: Constants.kSize6),
+                    color: context.getColor(AppColor.primary_white),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          style: Theme.of(context).textTheme.bodySmall,
+                          "${context.allocatedAccountLocalization.postedDate} ${linkedLoanItem.dispositionAlert?.dispositionAlertDate ?? ""}",
+                        ),
+                        SizedBox(
+                          width: Constants.kSize10,
+                        ),
+                        GestureDetector(
+                          onTap: () {
+                            Navigator.of(context).pop();
+                          },
+                          child: Icon(
+                            Icons.close,
+                            color: context.getColor(AppColor.primary_dark_grey),
+                            size: Constants.kSize24,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                arrowPosition: Constants.kSize10,
+              ),
+            )
+          ]);
+        });
   }
 
   void showContactListBottomSheet(BuildContext buildContext,

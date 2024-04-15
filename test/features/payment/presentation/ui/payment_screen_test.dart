@@ -8,6 +8,7 @@ import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
+import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "package:fos_collection/features/payment/presentation/ui/payment_screen.dart";
 import "package:mocktail/mocktail.dart";
@@ -16,6 +17,9 @@ import "../../../payments/mock_data/mock_payment_remote_data.dart";
 import "../../mock_data/mock_collect_payment_remote_data_source.dart";
 
 class MockNavigatorObserver extends Mock implements NavigatorObserver {}
+
+class MockAllocatedAccountsRepository extends Mock
+    implements AllocatedAccountsRepository {}
 
 void main() {
   late MockNavigatorObserver mockNavigatorObserver;
@@ -57,7 +61,8 @@ void main() {
       mockNavigatorObserver = MockNavigatorObserver();
       final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
           onlineCallRepo: onlineCallRepositoryImpl,
-          callStatusRepository: callStatusRepositoryImpl);
+          callStatusRepository: callStatusRepositoryImpl,
+          allocatedAccountsRepository: MockAllocatedAccountsRepository());
 
       final TestableWidgetWrapper widget = TestableWidgetWrapper(
         mockObserver: mockNavigatorObserver,
@@ -80,7 +85,8 @@ void main() {
       mockNavigatorObserver = MockNavigatorObserver();
       final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
           onlineCallRepo: onlineCallRepositoryImpl,
-          callStatusRepository: callStatusRepositoryImpl);
+          callStatusRepository: callStatusRepositoryImpl,
+          allocatedAccountsRepository: MockAllocatedAccountsRepository());
       final TestableWidgetWrapper widget = TestableWidgetWrapper(
           mockObserver: mockNavigatorObserver,
           childWidget: BlocProvider<CloudTelephonyBloc>(
@@ -107,7 +113,8 @@ void main() {
 
       final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
           onlineCallRepo: onlineCallRepositoryImpl,
-          callStatusRepository: callStatusRepositoryImpl);
+          callStatusRepository: callStatusRepositoryImpl,
+          allocatedAccountsRepository: MockAllocatedAccountsRepository());
       final TestableWidgetWrapper widget = TestableWidgetWrapper(
           mockObserver: mockNavigatorObserver,
           childWidget: BlocProvider<CloudTelephonyBloc>(
@@ -136,7 +143,8 @@ void main() {
       // Arrange
       final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
           onlineCallRepo: onlineCallRepositoryFailImpl,
-          callStatusRepository: callStatusRepositoryFailImpl);
+          callStatusRepository: callStatusRepositoryFailImpl,
+          allocatedAccountsRepository: MockAllocatedAccountsRepository());
 
       // Act
       final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -165,7 +173,8 @@ void main() {
       // Arrange
       final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
           onlineCallRepo: onlineCallRepositoryFailImpl,
-          callStatusRepository: callStatusRepositoryFailImpl);
+          callStatusRepository: callStatusRepositoryFailImpl,
+          allocatedAccountsRepository: MockAllocatedAccountsRepository());
       loggedInUserMobileNumber = "";
       // Act
       final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -200,7 +209,8 @@ void main() {
       // Arrange
       final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
           onlineCallRepo: onlineCallRepositoryFailImpl,
-          callStatusRepository: callStatusRepositoryFailImpl);
+          callStatusRepository: callStatusRepositoryFailImpl,
+          allocatedAccountsRepository: MockAllocatedAccountsRepository());
       // Act
       final TestableWidgetWrapper widget = TestableWidgetWrapper(
           mockObserver: mockNavigatorObserver,

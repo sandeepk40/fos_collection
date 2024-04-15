@@ -526,4 +526,7 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
 
   @override
   String get medicalReportText => 'Medical report';
+
+  @override
+  String get remove_err_receipt_error_msg => 'Receipt marked as error. Please remove the error marked against the receipt to print';
 }

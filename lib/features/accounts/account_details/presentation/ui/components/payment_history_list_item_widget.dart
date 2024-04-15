@@ -6,7 +6,9 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:permission_handler/permission_handler.dart"
     as permission_package;
 import "../../../../../../core/constants/app_constants.dart";
+import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../../core/extensions/context_extensions.dart";
 import "../../../../../../core/utils/common_utils.dart";
 import "../../../../../../core/utils/date_time_helper.dart";
 import "../../../domain/entities/payment_history_entity.dart";
@@ -127,14 +129,25 @@ class _PaymentHistoryListItemWidgetState
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Visibility(
-                  visible: (widget.showPrintReceipt &&
-                      Theme.of(context).platform == TargetPlatform.android),
+                  // visible: (widget.showPrintReceipt &&
+                  //     Theme.of(context).platform == TargetPlatform.android),
+                  visible: true,
                   child: Expanded(
                     child: InkWell(
-                      onTap: widget.itemEntity.isReceiptPrintable == false
+                      //onTap: widget.itemEntity.isReceiptPrintable == false
+                      onTap: true
                           ? () {
-                              if (isEnablePrintReceipt == true) {
-                                askPermission(context);
+                              // if (isEnablePrintReceipt == true) {
+                              if (true) {
+                                if (widget.itemEntity.status?.toLowerCase() ==
+                                    kError) {
+                                  //TODO: needs to show with toast
+                                  context.showSnackBarView(context
+                                      .dispositionAndDepositionLocalization
+                                      .remove_err_receipt_error_msg);
+                                } else {
+                                  askPermission(context);
+                                }
                               }
                             }
                           : null,
@@ -155,7 +168,7 @@ class _PaymentHistoryListItemWidgetState
                   ),
                 ),
                 Visibility(
-                  visible: widget.showPrintReceipt,
+                  visible: true, //widget.showPrintReceipt,
                   child: SizedBox(
                     height: Constants.kPadding10,
                   ),

@@ -108,6 +108,7 @@ PaymentsData _$PaymentsDataFromJson(Map<String, dynamic> json) => PaymentsData(
               .toList() ??
           [],
       isReceiptPrintable: json['isReceiptPrintable'] as bool? ?? false,
+      status: json['status'] as String? ?? '',
     );
 
 Map<String, dynamic> _$PaymentsDataToJson(PaymentsData instance) =>
@@ -124,4 +125,5 @@ Map<String, dynamic> _$PaymentsDataToJson(PaymentsData instance) =>
       'ifscCode': instance.ifscCode,
       'isReceiptPrintable': instance.isReceiptPrintable,
       'transactionDetails': instance.transactionDetails,
+      'status': instance.status,
     };

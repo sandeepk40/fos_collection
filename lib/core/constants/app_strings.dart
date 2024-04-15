@@ -174,7 +174,8 @@ const String kWillNotPayVehicleTheftStolen = "Vehicle theft/Stolen";
 const String kVehicleSeizedByGovt = "Vehicle seized by government authority";
 const String kVehicleSeizedAgency = "Vehicle seized by government agency";
 const String kCustomerCriticallyIll = "Customer critically ill";
-const String kCustomerHasSubleasedTheVehicle = "Customer has sub leased the vehicle";
+const String kCustomerHasSubleasedTheVehicle =
+    "Customer has sub leased the vehicle";
 const String kCustomerInJail = "Customer in jail";
 const String kHaveYouSeenFIR = "Have you seen the FIR?";
 const String kCustomerExpired = "Customer expired";
@@ -383,6 +384,7 @@ const String kCreated = "Created";
 const String kRejected = "Rejected";
 const String kPending = "Pending";
 const String kCompleted = "Completed";
+const String kError = "error";
 const String kBank = "Bank";
 const String kSuccess = "success";
 const String kPaymentReciptGeneratedTitle =

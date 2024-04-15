@@ -186,5 +186,6 @@
   "removeReportedErrButtonPrefix":"Remove reported error on",
   "notaryAgreementText":"Notary agreement",
   "govtLetterForVehicleSeizeText":"Govt letter for vehicle seize",
-  "medicalReportText":"Medical report"
+  "medicalReportText":"Medical report",
+  "remove_err_receipt_error_msg":"Receipt marked as error. Please remove the error marked against the receipt to print"
   }

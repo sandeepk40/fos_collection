@@ -81,7 +81,8 @@ void main() {
     CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
         onlineCallRepo: MockOnlineCallRepository(),
         callStatusRepository: MockCallStatusRepository(),
-        connectivityInfo: MockNetworkConnectivityInfoConnected());
+        connectivityInfo: MockNetworkConnectivityInfoConnected(),
+        allocatedAccountsRepository: accountsRepositoryImpl);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
         childWidget: MultiBlocProvider(
@@ -133,9 +134,11 @@ void main() {
         accountListingRepo: accountsRepositoryImpl);
 
     CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
-        onlineCallRepo: MockOnlineCallRepository(),
-        callStatusRepository: MockCallStatusRepository(),
-        connectivityInfo: MockNetworkConnectivityInfoConnected());
+      onlineCallRepo: MockOnlineCallRepository(),
+      callStatusRepository: MockCallStatusRepository(),
+      connectivityInfo: MockNetworkConnectivityInfoConnected(),
+      allocatedAccountsRepository: accountsRepositoryImpl,
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
         childWidget: MultiBlocProvider(
@@ -188,9 +191,11 @@ void main() {
         accountListingRepo: accountsRepositoryImpl);
 
     CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
-        onlineCallRepo: MockOnlineCallRepository(),
-        callStatusRepository: MockCallStatusRepository(),
-        connectivityInfo: MockNetworkConnectivityInfoConnected());
+      onlineCallRepo: MockOnlineCallRepository(),
+      callStatusRepository: MockCallStatusRepository(),
+      connectivityInfo: MockNetworkConnectivityInfoConnected(),
+      allocatedAccountsRepository: accountsRepositoryImpl,
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
         childWidget: MultiBlocProvider(
@@ -221,127 +226,129 @@ void main() {
 
   testWidgets(
       "My Calendar Screen Intial Setup With Reportees and show bottomsheet Reportees",
-          (WidgetTester tester) async {
-        final MockAllocatedAccountApi mockAllocatedAccountSuccessApi =
+      (WidgetTester tester) async {
+    final MockAllocatedAccountApi mockAllocatedAccountSuccessApi =
         MockAllocatedAccountApi();
-        final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
+    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
         MockAllocatedAccountsDbSource();
-        final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
         MockAllocatedAccountSyncDBSource();
-        final AllocatedAccountsRepository accountsRepositoryImpl =
+    final AllocatedAccountsRepository accountsRepositoryImpl =
         AllocatedAccountsRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfoConnected(),
             allocatedAccountApi: mockAllocatedAccountSuccessApi,
             dbSource: mockAllocatedAccountSyncDBSource,
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
-        final WeekViewCalendarRepository weekViewCalendarRepository =
+    final WeekViewCalendarRepository weekViewCalendarRepository =
         WeekViewCalendarRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfoConnected(),
             weekViewCalendarApi: MockWeekViewCalendarApi());
 
-        final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
-            connectivityInfo: MockNetworkConnectivityInfoConnected(),
-            weekViewCalendarRepository: weekViewCalendarRepository,
-            userInfoRepository: MockUserInfoRepository(),
-            accountListingRepo: accountsRepositoryImpl);
+    final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
+        connectivityInfo: MockNetworkConnectivityInfoConnected(),
+        weekViewCalendarRepository: weekViewCalendarRepository,
+        userInfoRepository: MockUserInfoRepository(),
+        accountListingRepo: accountsRepositoryImpl);
 
-        CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
-            onlineCallRepo: MockOnlineCallRepository(),
-            callStatusRepository: MockCallStatusRepository(),
-            connectivityInfo: MockNetworkConnectivityInfoConnected());
+    CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
+      onlineCallRepo: MockOnlineCallRepository(),
+      callStatusRepository: MockCallStatusRepository(),
+      connectivityInfo: MockNetworkConnectivityInfoConnected(),
+      allocatedAccountsRepository: accountsRepositoryImpl,
+    );
 
-        final TestableWidgetWrapper widget = TestableWidgetWrapper(
-            childWidget: MultiBlocProvider(
-              providers: [
-                BlocProvider(
-                    create: (context) =>
-                    myCalendarBloc..add(IntialHeatIntensityApiEvent())),
-                BlocProvider(create: (context) => cloudTelephonyBloc),
-              ],
-              child: CalendarView(
-                calendarScreenActions: MockMyCalendarActions(),
-              ),
-            ));
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+        childWidget: MultiBlocProvider(
+      providers: [
+        BlocProvider(
+            create: (context) =>
+                myCalendarBloc..add(IntialHeatIntensityApiEvent())),
+        BlocProvider(create: (context) => cloudTelephonyBloc),
+      ],
+      child: CalendarView(
+        calendarScreenActions: MockMyCalendarActions(),
+      ),
+    ));
 
-        await tester.pumpWidget(widget);
-        await tester.binding.setSurfaceSize(Size(1064, 768));
-        await tester.pumpAndSettle(const Duration(milliseconds: 400));
-        expect(find.byKey(MyCalendarWidgetKeys.reporteesView), findsOneWidget);
-        expect(find.byKey(MyCalendarWidgetKeys.scaffold), findsOneWidget);
-        expect(find.byKey(MyCalendarWidgetKeys.calendarView), findsOneWidget);
-        expect(
-            find.byKey(MyCalendarWidgetKeys.calendarListingView), findsOneWidget);
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    expect(find.byKey(MyCalendarWidgetKeys.reporteesView), findsOneWidget);
+    expect(find.byKey(MyCalendarWidgetKeys.scaffold), findsOneWidget);
+    expect(find.byKey(MyCalendarWidgetKeys.calendarView), findsOneWidget);
+    expect(
+        find.byKey(MyCalendarWidgetKeys.calendarListingView), findsOneWidget);
 
-        final dropDownReportee = find.byKey(MyCalendarWidgetKeys.dropDownReportee);
-        await tester.tap(dropDownReportee, warnIfMissed: false);
-        await tester.pumpAndSettle();
-        expect(find.byKey(MyCalendarWidgetKeys.bottomSheetReportee), findsOneWidget);
-      });
+    final dropDownReportee = find.byKey(MyCalendarWidgetKeys.dropDownReportee);
+    await tester.tap(dropDownReportee, warnIfMissed: false);
+    await tester.pumpAndSettle();
+    expect(
+        find.byKey(MyCalendarWidgetKeys.bottomSheetReportee), findsOneWidget);
+  });
 
-  testWidgets(
-      "Show bottomsheet Reportees and Click Reportee to show Data",
-          (WidgetTester tester) async {
-        final MockAllocatedAccountApi mockAllocatedAccountSuccessApi =
+  testWidgets("Show bottomsheet Reportees and Click Reportee to show Data",
+      (WidgetTester tester) async {
+    final MockAllocatedAccountApi mockAllocatedAccountSuccessApi =
         MockAllocatedAccountApi();
-        final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
+    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
         MockAllocatedAccountsDbSource();
-        final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
         MockAllocatedAccountSyncDBSource();
-        final AllocatedAccountsRepository accountsRepositoryImpl =
+    final AllocatedAccountsRepository accountsRepositoryImpl =
         AllocatedAccountsRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfoConnected(),
             allocatedAccountApi: mockAllocatedAccountSuccessApi,
             dbSource: mockAllocatedAccountSyncDBSource,
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
-        final WeekViewCalendarRepository weekViewCalendarRepository =
+    final WeekViewCalendarRepository weekViewCalendarRepository =
         WeekViewCalendarRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfoConnected(),
             weekViewCalendarApi: MockWeekViewCalendarApi());
 
-        final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
-            connectivityInfo: MockNetworkConnectivityInfoConnected(),
-            weekViewCalendarRepository: weekViewCalendarRepository,
-            userInfoRepository: MockUserInfoRepository(),
-            accountListingRepo: accountsRepositoryImpl);
+    final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
+        connectivityInfo: MockNetworkConnectivityInfoConnected(),
+        weekViewCalendarRepository: weekViewCalendarRepository,
+        userInfoRepository: MockUserInfoRepository(),
+        accountListingRepo: accountsRepositoryImpl);
 
-        CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
-            onlineCallRepo: MockOnlineCallRepository(),
-            callStatusRepository: MockCallStatusRepository(),
-            connectivityInfo: MockNetworkConnectivityInfoConnected());
+    CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
+      onlineCallRepo: MockOnlineCallRepository(),
+      callStatusRepository: MockCallStatusRepository(),
+      connectivityInfo: MockNetworkConnectivityInfoConnected(),
+      allocatedAccountsRepository: accountsRepositoryImpl,
+    );
 
-        final TestableWidgetWrapper widget = TestableWidgetWrapper(
-            childWidget: MultiBlocProvider(
-              providers: [
-                BlocProvider(
-                    create: (context) =>
-                    myCalendarBloc..add(IntialHeatIntensityApiEvent())),
-                BlocProvider(create: (context) => cloudTelephonyBloc),
-              ],
-              child: CalendarView(
-                calendarScreenActions: MockMyCalendarActions(),
-              ),
-            ));
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+        childWidget: MultiBlocProvider(
+      providers: [
+        BlocProvider(
+            create: (context) =>
+                myCalendarBloc..add(IntialHeatIntensityApiEvent())),
+        BlocProvider(create: (context) => cloudTelephonyBloc),
+      ],
+      child: CalendarView(
+        calendarScreenActions: MockMyCalendarActions(),
+      ),
+    ));
 
-        await tester.pumpWidget(widget);
-        await tester.binding.setSurfaceSize(Size(1064, 768));
-        await tester.pumpAndSettle(const Duration(milliseconds: 400));
-        expect(find.byKey(MyCalendarWidgetKeys.reporteesView), findsOneWidget);
-        expect(find.byKey(MyCalendarWidgetKeys.scaffold), findsOneWidget);
-        expect(find.byKey(MyCalendarWidgetKeys.calendarView), findsOneWidget);
-        expect(
-            find.byKey(MyCalendarWidgetKeys.calendarListingView), findsOneWidget);
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    expect(find.byKey(MyCalendarWidgetKeys.reporteesView), findsOneWidget);
+    expect(find.byKey(MyCalendarWidgetKeys.scaffold), findsOneWidget);
+    expect(find.byKey(MyCalendarWidgetKeys.calendarView), findsOneWidget);
+    expect(
+        find.byKey(MyCalendarWidgetKeys.calendarListingView), findsOneWidget);
 
-        final dropDownReportee = find.byKey(MyCalendarWidgetKeys.dropDownReportee);
-        await tester.tap(dropDownReportee, warnIfMissed: false);
-        await tester.pumpAndSettle();
+    final dropDownReportee = find.byKey(MyCalendarWidgetKeys.dropDownReportee);
+    await tester.tap(dropDownReportee, warnIfMissed: false);
+    await tester.pumpAndSettle();
 
-        expect(find.byKey(MyCalendarWidgetKeys.bottomSheetReportee), findsOneWidget);
-
-
-
-      });
+    expect(
+        find.byKey(MyCalendarWidgetKeys.bottomSheetReportee), findsOneWidget);
+  });
 
   testWidgets("My Calendar Screen Current Date With Day View",
       (WidgetTester tester) async {
@@ -375,9 +382,11 @@ void main() {
         accountListingRepo: accountsRepositoryImpl);
 
     CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
-        onlineCallRepo: MockOnlineCallRepository(),
-        callStatusRepository: MockCallStatusRepository(),
-        connectivityInfo: MockNetworkConnectivityInfoConnected());
+      onlineCallRepo: MockOnlineCallRepository(),
+      callStatusRepository: MockCallStatusRepository(),
+      connectivityInfo: MockNetworkConnectivityInfoConnected(),
+      allocatedAccountsRepository: accountsRepositoryImpl,
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
         childWidget: MultiBlocProvider(
@@ -431,9 +440,11 @@ void main() {
         accountListingRepo: accountsRepositoryImpl);
 
     CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
-        onlineCallRepo: MockOnlineCallRepository(),
-        callStatusRepository: MockCallStatusRepository(),
-        connectivityInfo: MockNetworkConnectivityInfoConnected());
+      onlineCallRepo: MockOnlineCallRepository(),
+      callStatusRepository: MockCallStatusRepository(),
+      connectivityInfo: MockNetworkConnectivityInfoConnected(),
+      allocatedAccountsRepository: accountsRepositoryImpl,
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
         childWidget: MultiBlocProvider(
@@ -500,9 +511,11 @@ void main() {
         accountListingRepo: accountsRepositoryImpl);
 
     CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
-        onlineCallRepo: MockOnlineCallRepository(),
-        callStatusRepository: MockCallStatusRepository(),
-        connectivityInfo: MockNetworkConnectivityInfoConnected());
+      onlineCallRepo: MockOnlineCallRepository(),
+      callStatusRepository: MockCallStatusRepository(),
+      connectivityInfo: MockNetworkConnectivityInfoConnected(),
+      allocatedAccountsRepository: accountsRepositoryImpl,
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
         childWidget: MultiBlocProvider(
@@ -568,9 +581,11 @@ void main() {
         accountListingRepo: accountsRepositoryImpl);
 
     CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
-        onlineCallRepo: MockOnlineCallRepository(),
-        callStatusRepository: MockCallStatusRepository(),
-        connectivityInfo: MockNetworkConnectivityInfoConnected());
+      onlineCallRepo: MockOnlineCallRepository(),
+      callStatusRepository: MockCallStatusRepository(),
+      connectivityInfo: MockNetworkConnectivityInfoConnected(),
+      allocatedAccountsRepository: accountsRepositoryImpl,
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
         childWidget: MultiBlocProvider(
@@ -636,9 +651,11 @@ void main() {
         accountListingRepo: accountsRepositoryImpl);
 
     CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
-        onlineCallRepo: MockOnlineCallRepository(),
-        callStatusRepository: MockCallStatusRepository(),
-        connectivityInfo: MockNetworkConnectivityInfoConnected());
+      onlineCallRepo: MockOnlineCallRepository(),
+      callStatusRepository: MockCallStatusRepository(),
+      connectivityInfo: MockNetworkConnectivityInfoConnected(),
+      allocatedAccountsRepository: accountsRepositoryImpl,
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
         childWidget: MultiBlocProvider(
@@ -706,9 +723,11 @@ void main() {
         accountListingRepo: accountsRepositoryImpl);
 
     CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
-        onlineCallRepo: MockOnlineCallRepository(),
-        callStatusRepository: MockCallStatusRepository(),
-        connectivityInfo: MockNetworkConnectivityInfoConnected());
+      onlineCallRepo: MockOnlineCallRepository(),
+      callStatusRepository: MockCallStatusRepository(),
+      connectivityInfo: MockNetworkConnectivityInfoConnected(),
+      allocatedAccountsRepository: accountsRepositoryImpl,
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
         childWidget: MultiBlocProvider(
@@ -778,9 +797,11 @@ void main() {
         accountListingRepo: accountsRepositoryImpl);
 
     CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
-        onlineCallRepo: MockOnlineCallRepository(),
-        callStatusRepository: MockCallStatusRepository(),
-        connectivityInfo: MockNetworkConnectivityInfoConnected());
+      onlineCallRepo: MockOnlineCallRepository(),
+      callStatusRepository: MockCallStatusRepository(),
+      connectivityInfo: MockNetworkConnectivityInfoConnected(),
+      allocatedAccountsRepository: accountsRepositoryImpl,
+    );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
         childWidget: MultiBlocProvider(

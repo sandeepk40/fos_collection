@@ -1842,6 +1842,48 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'Settlement valid till'**
   String get settlementValidTill;
+
+  /// No description provided for @legalInitiated.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal initiated'**
+  String get legalInitiated;
+
+  /// No description provided for @repossessionDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Repossession done'**
+  String get repossessionDone;
+
+  /// No description provided for @on.
+  ///
+  /// In en, this message translates to:
+  /// **'on'**
+  String get on;
+
+  /// No description provided for @aicChargesPending.
+  ///
+  /// In en, this message translates to:
+  /// **'AIC charges Pending'**
+  String get aicChargesPending;
+
+  /// No description provided for @totalAicOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Total AIC of'**
+  String get totalAicOf;
+
+  /// No description provided for @pendingFoCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'pending for this customer'**
+  String get pendingFoCustomer;
+
+  /// No description provided for @viewLinkedLoanUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'View linked loan updates'**
+  String get viewLinkedLoanUpdates;
 }
 
 class _AllocatedAccountLocalizationsDelegate extends LocalizationsDelegate<AllocatedAccountLocalizations> {

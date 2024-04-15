@@ -183,15 +183,16 @@ class CustomerDetailsWidget extends StatelessWidget {
     switch (alertType) {
       case AlertType.preApprovedSettlement:
       case AlertType.settlement:
-      case AlertType.repossessStatus:
       case AlertType.aicPendingStatus:
         return FOSIcons.info_blue;
 
       case AlertType.nachStatus:
       case AlertType.legalInitiated:
+      case AlertType.repossessStatus:
         return FOSIcons.error_icon;
 
       case AlertType.linkedLoans:
+      case AlertType.repossessStatus:
       case AlertType.none:
         return null;
     }

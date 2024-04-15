@@ -8,6 +8,7 @@ import "package:flutter/material.dart";
 import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/components/info_window_widget.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../../core/utils/common_utils.dart";
 import "../../../domain/entities/AlertEntity.dart";
 
 class AlertWidget extends StatelessWidget {
@@ -70,14 +71,14 @@ class AlertWidget extends StatelessWidget {
                       child: RichText(
                         text: TextSpan(children: [
                           TextSpan(
-                              text: _getTitle(context, alertEntity) ,
+                              text: _getBubbleMessage(context, alertEntity) ,
                               style: AppFonts.georamaRegular12),
                           TextSpan(
-                              text: alertEntity?.date,
+                              text: alertEntity?.amount != null ? "${CommonUtils.formatAmountWithCommas(alertEntity?.amount ?? 0)}" : alertEntity?.date,
                               style: AppFonts.georamaSemiBold12),
                           TextSpan(
-                              text: _getTitle(context, alertEntity) ,
-                              style: AppFonts.georamaRegular12),
+                              text: alertEntity?.alertType == AlertType.aicPendingStatus ? " ${context.allocatedAccountLocalization.pendingFoCustomer} " : null,
+                              style: AppFonts.georamaRegular12)
                         ]),
                       ),
                     ),
@@ -109,13 +110,13 @@ class AlertWidget extends StatelessWidget {
 
               case AlertType.settlement:
               case AlertType.preApprovedSettlement:
-              case AlertType.legalInitiated:
               case AlertType.aicPendingStatus:
-              case AlertType.repossessStatus:
                 valueNotifierInfoWindow.value = !valueNotifierInfoWindow.value;
                     break;
 
               case AlertType.none:
+              case AlertType.legalInitiated:
+              case AlertType.repossessStatus:
                 onClickAlert?.call(alertEntity?.alertType ?? AlertType.none);
                     break;
             }
@@ -150,7 +151,7 @@ class AlertWidget extends StatelessWidget {
                     child: Padding(
                       padding: const EdgeInsets.only(left: Constants.kPadding8),
                       child: Text(
-                        title,
+                        _getAlertTitle(context,alertEntity) ?? "",
                         style: fontStyle ?? AppFonts.georamaMedium14,
                       ),
                     ),
@@ -169,13 +170,44 @@ class AlertWidget extends StatelessWidget {
     );
   }
 
-  String? _getTitle(BuildContext context,AlertEntity? alertEntity) {
+  String? _getAlertTitle(BuildContext context,AlertEntity? alertEntity) {
+    switch(alertEntity?.alertType ?? AlertType.none){
+      case AlertType.preApprovedSettlement:
+        return "${context.allocatedAccountLocalization.preApprovedSettlementOfferAvailable}";
+      case AlertType.settlement:
+        return "${context.allocatedAccountLocalization.settlementOfferAvailable}";
+      case AlertType.legalInitiated:
+        String legalInitated = "${context.allocatedAccountLocalization.legalInitiated}";
+        if(alertEntity?.date != null && alertEntity?.date?.trim().isNotEmpty == true){
+          return "$legalInitated ${context.allocatedAccountLocalization.on} ";
+        }
+        return legalInitated;
+      case AlertType.nachStatus:
+        break;
+      case AlertType.linkedLoans:
+        return "${context.allocatedAccountLocalization.viewLinkedLoanUpdates}";
+        break;
+      case AlertType.none:
+        break;
+      case AlertType.repossessStatus:
+        String repossesed = "${context.allocatedAccountLocalization.repossessionDone}";
+        if(alertEntity?.date != null && alertEntity?.date?.trim().isNotEmpty == true){
+          return "$repossesed ${context.allocatedAccountLocalization.on} ";
+        }
+        return repossesed;
+      case AlertType.aicPendingStatus:
+        return "${context.allocatedAccountLocalization.aicChargesPending}";
+    }
+  }
+
+
+  String? _getBubbleMessage(BuildContext context,AlertEntity? alertEntity) {
     switch(alertEntity?.alertType ?? AlertType.none){
       case AlertType.preApprovedSettlement:
       case AlertType.settlement:
-        return "${context.allocatedAccountLocalization.settlementValidTill}: ";
+        return "${context.allocatedAccountLocalization.settlementValidTill} : ";
       case AlertType.legalInitiated:
-        return "${context.allocatedAccountLocalization.legalInitiatedText}: ";
+        break;
       case AlertType.nachStatus:
         break;
       case AlertType.linkedLoans:
@@ -183,11 +215,10 @@ class AlertWidget extends StatelessWidget {
       case AlertType.none:
         break;
       case AlertType.repossessStatus:
-        return "${context.allocatedAccountLocalization.legalInitiatedText}: ";
+        break;
       case AlertType.aicPendingStatus:
-        return "${context.allocatedAccountLocalization.legalInitiatedText}: ";
+        return "${context.allocatedAccountLocalization.totalAicOf} ";
     }
   }
-
 
 }

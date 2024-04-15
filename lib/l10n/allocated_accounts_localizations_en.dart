@@ -885,4 +885,25 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get settlementValidTill => 'Settlement valid till';
+
+  @override
+  String get legalInitiated => 'Legal initiated';
+
+  @override
+  String get repossessionDone => 'Repossession done';
+
+  @override
+  String get on => 'on';
+
+  @override
+  String get aicChargesPending => 'AIC charges Pending';
+
+  @override
+  String get totalAicOf => 'Total AIC of';
+
+  @override
+  String get pendingFoCustomer => 'pending for this customer';
+
+  @override
+  String get viewLinkedLoanUpdates => 'View linked loan updates';
 }

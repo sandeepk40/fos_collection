@@ -179,7 +179,7 @@ class RemoveErrorReceiptsBloc
       for (final item in state.selectedReceipts) {
         _accountSyncDb.updatePaymentReceiptStatus(
             hpaNumber: item.hpaNo ?? "",
-            status: item.status ?? "",
+            hasError: item.hasError ?? false,
             receiptNo: item.receiptNo ?? "");
       }
     } else if (result is Fail) {

@@ -392,7 +392,6 @@ const String kCreated = "Created";
 const String kRejected = "Rejected";
 const String kPending = "Pending";
 const String kCompleted = "Completed";
-const String kError = "error";
 const String kBank = "Bank";
 const String kSuccess = "success";
 const String kPaymentReciptGeneratedTitle =

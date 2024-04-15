@@ -6,7 +6,6 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:permission_handler/permission_handler.dart"
     as permission_package;
 import "../../../../../../core/constants/app_constants.dart";
-import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../../core/extensions/context_extensions.dart";
 import "../../../../../../core/utils/common_utils.dart";
@@ -129,19 +128,14 @@ class _PaymentHistoryListItemWidgetState
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Visibility(
-                  // visible: (widget.showPrintReceipt &&
-                  //     Theme.of(context).platform == TargetPlatform.android),
-                  visible: true,
+                  visible: (widget.showPrintReceipt &&
+                      Theme.of(context).platform == TargetPlatform.android),
                   child: Expanded(
                     child: InkWell(
-                      //onTap: widget.itemEntity.isReceiptPrintable == false
-                      onTap: true
+                      onTap: widget.itemEntity.isReceiptPrintable == false
                           ? () {
-                              // if (isEnablePrintReceipt == true) {
-                              if (true) {
-                                if (widget.itemEntity.status?.toLowerCase() ==
-                                    kError) {
-                                  //TODO: needs to show with toast
+                              if (isEnablePrintReceipt == true) {
+                                if (widget.itemEntity.hasError ?? false) {
                                   context.showSnackBarView(context
                                       .dispositionAndDepositionLocalization
                                       .remove_err_receipt_error_msg);
@@ -168,7 +162,7 @@ class _PaymentHistoryListItemWidgetState
                   ),
                 ),
                 Visibility(
-                  visible: true, //widget.showPrintReceipt,
+                  visible: widget.showPrintReceipt,
                   child: SizedBox(
                     height: Constants.kPadding10,
                   ),

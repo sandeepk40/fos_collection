@@ -136,6 +136,7 @@ class PaymentHistoryItemEntity extends Equatable {
   late bool? isReceiptPrintable;
   late List<TransactionType>? transactionDetails;
   late String? status;
+  late bool? hasError;
 
   PaymentHistoryItemEntity(
       {this.paymentId,
@@ -150,7 +151,8 @@ class PaymentHistoryItemEntity extends Equatable {
       this.ifscCode,
       this.isReceiptPrintable,
       this.transactionDetails,
-      this.status});
+      this.status,
+      this.hasError});
 
   PaymentHistoryItemEntity copyWith() {
     return PaymentHistoryItemEntity(
@@ -166,7 +168,8 @@ class PaymentHistoryItemEntity extends Equatable {
         ifscCode: ifscCode,
         transactionDetails: transactionDetails,
         isReceiptPrintable: isReceiptPrintable,
-        status: status);
+        status: status,
+        hasError: hasError);
   }
 
   @override
@@ -183,7 +186,8 @@ class PaymentHistoryItemEntity extends Equatable {
         instrumentDate,
         ifscCode,
         transactionDetails,
-        status
+        status,
+        hasError
       ];
 }
 

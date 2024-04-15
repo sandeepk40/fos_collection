@@ -20,6 +20,7 @@ class CustomerDetailsWidget extends StatelessWidget {
   final Function()? onRegisterNACHTap;
   final Function(AlertType alertType)? onAlertTap;
   final bool isExpanded;
+  final Function() onAlertListToggle;
 
   const CustomerDetailsWidget({
     Key? key,
@@ -31,6 +32,7 @@ class CustomerDetailsWidget extends StatelessWidget {
     this.onRegisterNACHTap,
     this.onAlertTap,
     this.isExpanded = true,
+    required this.onAlertListToggle
   }) : super(key: key);
 
   @override
@@ -156,7 +158,7 @@ class CustomerDetailsWidget extends StatelessWidget {
             children: [
               InkWell(
                 onTap: () {
-
+                  onAlertListToggle();
                 },
                 child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),

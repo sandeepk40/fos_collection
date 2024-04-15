@@ -106,6 +106,13 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   TimerService? timerService;
   List<BluetoothDevice> deviceList = [];
   String printerName = "";
+  bool _isAlertListExpanded = false;
+
+  void _toggleViewMoreLessAlerts(){
+    setState(() {
+      _isAlertListExpanded = !_isAlertListExpanded;
+    });
+  }
 
   Future<void> startScanning() async {
     await FlutterBluePlus.bondedDevices.then((value) {
@@ -742,7 +749,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                       break;
                                   }
                                 },
-                                isExpanded: false,
+                                isExpanded: _isAlertListExpanded,
+                                onAlertListToggle: _toggleViewMoreLessAlerts,
                               ),
                               const SizedBox(
                                 height: Constants.kPadding24,

@@ -44,7 +44,7 @@ class LinkedLoanCardWidget extends StatelessWidget {
                       RiskTypeWidget(
                         color: linkedLoanItem.contractStatusType ==
                                 LinkedLoanContractStatus.probableNPA
-                            ? context.getColor(AppColor.secondary_orange_medium)
+                            ? context.getColor(AppColor.secondary_orange)
                             : context.getColor(AppColor.primary_red),
                         riskTypeEnum: RiskType.veryHighRisk,
                         title: linkedLoanItem.contractStatus ?? "",

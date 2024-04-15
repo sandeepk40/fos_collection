@@ -8,11 +8,11 @@ import "../../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 
 class LinkedLoanContactBottomSheet extends StatelessWidget {
-  LinkedLoanContactBottomSheet(
-      {super.key,
-      this.contactNumberListEntity,
-      this.onCallButtonTap,
-     });
+  LinkedLoanContactBottomSheet({
+    super.key,
+    this.contactNumberListEntity,
+    this.onCallButtonTap,
+  });
 
   final List<ContactNumberEntity>? contactNumberListEntity;
   final Function(String? selectContact)? onCallButtonTap;
@@ -103,8 +103,8 @@ class _GetContactListWidget extends StatelessWidget {
                       children: [
                         Text(
                           entity.type == kPrimaryNumber
-                              ? "${context.allocatedAccountLocalization.primaryContactText}"
-                              : "${context.allocatedAccountLocalization.alternateContactText} $index",
+                              ? "${context.allocatedAccountLocalization.primaryContactText} ${entity.contactIndex != 0 ? entity.contactIndex : ""}"
+                              : "${context.allocatedAccountLocalization.alternateContactText} ${entity.contactIndex}",
                           style: Theme.of(context).textTheme.bodySmall,
                         ),
                         const SizedBox(height: Constants.kSize10),
@@ -115,16 +115,16 @@ class _GetContactListWidget extends StatelessWidget {
                       ],
                     ),
                     Spacer(),
-                    if(!(entity.isMainContact??true))
-                    Icon(
-                      FOSIcons.link,
-                      color: context.getColor(AppColor.primary_shadow_black),
-                      size: Constants.kSize24,
-                    ),
+                    if (!(entity.isMainContact ?? true))
+                      Icon(
+                        FOSIcons.link,
+                        color: context.getColor(AppColor.primary_shadow_black),
+                        size: Constants.kSize24,
+                      ),
                   ],
                 ),
                 Visibility(
-                  visible: entity.isInvalidContactNumber == true,
+                  visible: entity.isInvalidContactNumber ?? false,
                   child: Padding(
                     padding: const EdgeInsets.only(
                         top: Constants.kPadding4, left: Constants.kPadding32),

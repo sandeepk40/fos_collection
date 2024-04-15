@@ -9,6 +9,7 @@ class ContactNumberEntity extends Equatable {
   bool? isInvalidContactNumber;
   bool? isMobileNo;
   bool? isMainContact;
+  int? contactIndex;
 
   ContactNumberEntity(
       {this.id,
@@ -16,7 +17,7 @@ class ContactNumberEntity extends Equatable {
       this.type,
       this.isInvalidContactNumber,
       this.isMobileNo,
-      this.isMainContact});
+      this.isMainContact,this.contactIndex});
 
   ContactNumberEntity copyWith() {
     return ContactNumberEntity(
@@ -24,7 +25,7 @@ class ContactNumberEntity extends Equatable {
         type: type,
         isInvalidContactNumber: isInvalidContactNumber,
         isMobileNo: isMobileNo,
-        isMainContact: isMainContact);
+        isMainContact: isMainContact,contactIndex: contactIndex);
   }
 
   String contactTypeName() {

@@ -13,6 +13,7 @@ import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/filter_chip/filter_chip_widget.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../core/components/search_widget.dart";
+import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
@@ -20,6 +21,7 @@ import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/components/filter/domain/category_entity.dart";
 import "../../../../../core/utils/timer_service.dart";
 import "../../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
+import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../account_details/domain/entities/account_details_entity.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "components/linked_loan_card_widget.dart";
@@ -127,7 +129,6 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
               () =>
                   _timerCallBack(buildContext: context, callerId: state.callId),
               AllocatedAccountsConstants.kFrequencyForPeriodicCall);
-        } else if (state.status == CloudTelephonyStateStatus.callInProgress) {
         } else if (state.status == CloudTelephonyStateStatus.callNotConnected) {
           _stopTimer();
           Navigator.pop(context);
@@ -135,12 +136,15 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
         } else if (state.status == CloudTelephonyStateStatus.callCompleted) {
           _stopTimer();
           Navigator.pop(context);
+          _navigateToRecordPTP(state.hpaNumber ?? "");
         } else if (state.status ==
             CloudTelephonyStateStatus.callStatusFailure) {
           _stopTimer();
           Navigator.pop(context);
           if (state.hasMultipleContactNumbers ?? false) {
             showContactListBottomSheet(context, state.contactNumberListEntity);
+          } else {
+            _navigateToRecordPTP(state.hpaNumber ?? "");
           }
         }
       },
@@ -397,5 +401,12 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
         );
       },
     );
+  }
+
+  void _navigateToRecordPTP(String hpaNumber) {
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (context) {
+      return RecordPtpPage(hpaNumber: hpaNumber);
+    }));
   }
 }

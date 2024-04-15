@@ -2,7 +2,6 @@ import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
-import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/tags/offer_tag_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -10,7 +9,6 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/constants/app_colors.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
-import "../../../../../../core/info_window_widget.dart";
 import "../../../../../widgets/key_value_widget.dart";
 import "../../../../allocated_accounts/presentation/ui/components/risk_type_widget.dart";
 import "../../../domain/entities/linked_loan_entity.dart";
@@ -19,9 +17,11 @@ import "alert_label_with_icon_widget.dart";
 
 class LinkedLoanCardWidget extends StatelessWidget {
   final LinkedLoanItemEntity linkedLoanItem;
+  final Function(Offset, LinkedLoanItemEntity)? onInfoIconTap;
+
   LinkedLoanCardWidget(
-      {super.key, required this.linkedLoanItem, this.overlayEntry});
-  OverlayEntry? overlayEntry;
+      {super.key, required this.linkedLoanItem, this.onInfoIconTap});
+
   GlobalKey infoKey = GlobalKey();
 
   @override
@@ -45,13 +45,18 @@ class LinkedLoanCardWidget extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      RiskTypeWidget(
-                        color: linkedLoanItem.contractStatusType ==
-                                LinkedLoanContractStatus.probableNPA
-                            ? context.getColor(AppColor.secondary_orange_medium)
-                            : context.getColor(AppColor.primary_red),
-                        riskTypeEnum: RiskType.veryHighRisk,
-                        title: linkedLoanItem.contractStatus ?? "",
+                      Visibility(
+                        visible: linkedLoanItem.contractStatusType !=
+                            LinkedLoanContractStatus.standard,
+                        child: RiskTypeWidget(
+                          color: linkedLoanItem.contractStatusType ==
+                                  LinkedLoanContractStatus.probableNPA
+                              ? context
+                                  .getColor(AppColor.secondary_orange_medium)
+                              : context.getColor(AppColor.primary_red),
+                          riskTypeEnum: RiskType.veryHighRisk,
+                          title: linkedLoanItem.contractStatus ?? "",
+                        ),
                       ),
                       Visibility(
                         visible: (linkedLoanItem.updatesCount ?? 0) > 0,
@@ -120,9 +125,10 @@ class LinkedLoanCardWidget extends StatelessWidget {
                                     .executiveContactNumber?.isNotEmpty ??
                                 false) {
                               context.read<LinkedLoanBloc>().add(
-                                  OnExecutiveCallTapEvent(
-                                      linkedLoanItem.executiveContactNumber ??
-                                          ""));
+                                    OnExecutiveCallTapEvent(
+                                        linkedLoanItem.executiveContactNumber ??
+                                            ""),
+                                  );
                             }
                           },
                         ),
@@ -147,8 +153,10 @@ class LinkedLoanCardWidget extends StatelessWidget {
                           children: [
                             GestureDetector(
                               onTap: () {
-                                _insertOverlay(
-                                    context, getOffset(context, infoKey));
+                                onInfoIconTap?.call(getOffset(context, infoKey),
+                                    linkedLoanItem);
+                                // _insertInfoToolTip(
+                                //     context, getOffset(context, infoKey));
                               },
                               child: Icon(
                                 key: infoKey,
@@ -229,41 +237,6 @@ class LinkedLoanCardWidget extends StatelessWidget {
     final RenderBox targetRenderBox =
         infoIcon.currentContext!.findRenderObject() as RenderBox;
     return targetRenderBox.localToGlobal(Offset.zero);
-  }
-
-  void _insertOverlay(BuildContext context, Offset offset) {
-    overlayEntry = OverlayEntry(builder: (context) {
-      return Positioned(
-        top: offset.dy - Constants.kSize60,
-        left: offset.dx - Constants.kSize10,
-        child: InfoWindowWidget(
-          titleWidget: Material(
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  style: Theme.of(context).textTheme.bodySmall,
-                  "${context.allocatedAccountLocalization.postedDate} ${linkedLoanItem.dispositionAlert?.dispositionAlertDate ?? ""}",
-                ),
-                GestureDetector(
-                  onTap: () {
-                    overlayEntry?.remove();
-                  },
-                  child: Icon(
-                    Icons.close,
-                    color: context.getColor(AppColor.primary_dark_grey),
-                    size: Constants.kSize24,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          onClickClose: () {},
-        ),
-      );
-    });
-    return Overlay.of(context).insert(overlayEntry!);
   }
 
   ShapeDecoration _getShadowDecoration(BuildContext context) {

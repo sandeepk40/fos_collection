@@ -1,26 +1,27 @@
 import "package:dls/assets/constants.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 
 class InfoWindowWidget extends StatelessWidget {
   Widget titleWidget;
-  Function onClickClose;
-  InfoWindowWidget({required this.titleWidget, required this.onClickClose});
+  final double arrowPosition;
+  InfoWindowWidget({required this.titleWidget, required this.arrowPosition});
   @override
   Widget build(BuildContext context) {
     return Stack(
       alignment: Alignment.bottomCenter,
       children: [
         Container(
-          // width: MediaQuery.of(context).size.width,
           padding: EdgeInsets.symmetric(
               horizontal: Constants.kSize10, vertical: Constants.kSize10),
           margin: EdgeInsets.only(bottom: Constants.kSize20),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.getColor(AppColor.primary_white),
             borderRadius: BorderRadius.circular(Constants.kSize4),
             boxShadow: [
               BoxShadow(
-                color: Colors.grey.withOpacity(0.5),
+                color: Colors.grey.withOpacity(0.8),
                 spreadRadius: Constants.kSize2,
                 blurRadius: Constants.kSize8,
                 offset: Offset(0, 3),
@@ -30,7 +31,7 @@ class InfoWindowWidget extends StatelessWidget {
           child: titleWidget,
         ),
         Positioned(
-          left: Constants.kSize10,
+          left: arrowPosition,
           bottom: 0,
           child: CustomPaint(
             size: Size(Constants.kSize30, Constants.kSize28),

@@ -13,7 +13,7 @@ enum LinkedLoanStatus {
 class LinkedLoanState extends Equatable {
   final LinkedLoanStatus status;
   final List<CategoryEntity> filterListWithSelectedItems;
-  final List<SubCategoryEntity> collectionStatusList;
+  final List<SubCategoryEntity> chipsList;
   final int selectedFilterCount;
   final SearchFilterEntity? searchFilterModel;
   final String errorMessage;
@@ -24,7 +24,7 @@ class LinkedLoanState extends Equatable {
 
   LinkedLoanState({
     this.status = LinkedLoanStatus.none,
-    this.collectionStatusList = const [],
+    this.chipsList = const [],
     this.filterListWithSelectedItems = const [],
     this.selectedFilterCount = 0,
     this.searchFilterModel,
@@ -38,7 +38,7 @@ class LinkedLoanState extends Equatable {
   LinkedLoanState copyWith({
     LinkedLoanStatus? status,
     List<CategoryEntity>? filterListWithSelectedItems,
-    List<SubCategoryEntity>? collectionStatusList,
+    List<SubCategoryEntity>? chipsList,
     int? selectedFilterCount,
     SearchFilterEntity? searchFilterModel,
     String? errorMessage,
@@ -51,7 +51,7 @@ class LinkedLoanState extends Equatable {
       status: status ?? this.status,
       filterListWithSelectedItems:
           filterListWithSelectedItems ?? this.filterListWithSelectedItems,
-      collectionStatusList: collectionStatusList ?? this.collectionStatusList,
+      chipsList: chipsList ?? this.chipsList,
       selectedFilterCount: selectedFilterCount ?? this.selectedFilterCount,
       searchFilterModel: searchFilterModel ?? this.searchFilterModel,
       errorMessage: errorMessage ?? this.errorMessage,
@@ -66,7 +66,7 @@ class LinkedLoanState extends Equatable {
   List<Object?> get props => [
         status,
         filterListWithSelectedItems,
-        collectionStatusList,
+        chipsList,
         selectedFilterCount,
         searchFilterModel,
         errorMessage,

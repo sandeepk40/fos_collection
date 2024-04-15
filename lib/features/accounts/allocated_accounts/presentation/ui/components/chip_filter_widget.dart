@@ -5,11 +5,11 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../../core/components/filter/domain/category_entity.dart";
 import "../../../../../../core/components/filter/domain/search_filter_entity.dart";
+import "../../../../../../core/components/filter_chip/filter_chip_widget.dart";
 import "../../../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../../../core/constants/app_strings.dart";
 import "../../../../account_filter/presentation/bloc/allocated_accounts_filter_bloc.dart";
 import "../../../../account_filter/presentation/ui/filter_screen.dart";
-import "../../../../../../core/components/filter_chip/item_search_filter_widget.dart";
 
 class ChipFilterWidget extends StatelessWidget {
   const ChipFilterWidget(
@@ -51,7 +51,7 @@ class ChipFilterWidget extends StatelessWidget {
                   _tapOnFilterOrSortChip(
                       0, context, filterListWithSelectedItems);
                 },
-                child: SearchFilterItem(
+                child: FilterChipWidget(
                     filterCategory: searchFilterModel?.filterItem,
                     selectedFilterCount: selectedFilterCount)),
             SizedBox(width: spaceBetweenItems),
@@ -61,7 +61,7 @@ class ChipFilterWidget extends StatelessWidget {
                   _tapOnFilterOrSortChip(
                       1, context, filterListWithSelectedItems);
                 },
-                child: SearchFilterItem(
+                child: FilterChipWidget(
                     filterCategory: searchFilterModel?.sortItem)),
             SizedBox(width: spaceBetweenItems),
             GestureDetector(
@@ -72,7 +72,7 @@ class ChipFilterWidget extends StatelessWidget {
                 },
                 child: searchFilterModel?.filterByFeItem != null ? Row(
                   children: [
-                    SearchFilterItem(
+                    FilterChipWidget(
                         filterCategory: searchFilterModel?.filterByFeItem!,
                         selectedFilterCount: filterListWithSelectedItems.firstWhere((element) =>
                         element.name == kMapKeyFilterByFE).filterSelectedCount,

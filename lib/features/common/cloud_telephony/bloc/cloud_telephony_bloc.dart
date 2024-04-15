@@ -11,11 +11,16 @@ import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../network/network_service.dart";
+import "../../account/data/datasource/local/allocated_accounts_db_datasource.dart";
+import "../../account/data/datasource/remote/allocated_account_api.dart";
 import "../../account/data/datasource/remote/call_status_api.dart";
 import "../../account/data/datasource/remote/online_call_api.dart";
+import "../../account/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "../../account/data/repository_imp/call_status_repository_impl.dart";
 import "../../account/data/repository_imp/online_call_repository_impl.dart";
+import "../../account/domain/entities/allocated_account_entity.dart";
 import "../../account/domain/entities/call_status_entity.dart";
+import "../../account/domain/repositories/allocated_accounts_repository.dart";
 import "../../account/domain/repositories/call_status_repository.dart";
 import "../../account/domain/repositories/online_call_repository.dart";
 
@@ -28,13 +33,16 @@ class CloudTelephonyBloc
   late OnlineCallRepository onlineCallRepository;
   late NetworkConnectivityInfo connectivityInfo;
   late CallStatusRepository callStatusRepository;
+  late AllocatedAccountsRepository allocatedAccountsRepository;
   int counter = 0;
+  late List<ContactNumberEntity> contactNumberListEntity = [];
 
-  CloudTelephonyBloc(
-      {OnlineCallRepository? onlineCallRepo,
-      CallStatusRepository? callStatusRepository,
-      NetworkConnectivityInfo? connectivityInfo})
-      : super(CloudTelephonyDataState(
+  CloudTelephonyBloc({
+    OnlineCallRepository? onlineCallRepo,
+    CallStatusRepository? callStatusRepository,
+    NetworkConnectivityInfo? connectivityInfo,
+    AllocatedAccountsRepository? allocatedAccountsRepository,
+  }) : super(CloudTelephonyDataState(
             status: CloudTelephonyStateStatus.initial)) {
     this.connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo();
     onlineCallRepository = onlineCallRepo ??
@@ -45,6 +53,13 @@ class CloudTelephonyBloc
         CallStatusRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
             callStatusInfoApi: CallStatusApi(CollectionNetworkClient().dio));
+
+    this.allocatedAccountsRepository = allocatedAccountsRepository ??
+        AllocatedAccountsRepositoryImpl(
+            networkInfo: NetworkConnectivityInfo(),
+            accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
+            allocatedAccountApi:
+                AllocatedAccountApi(CollectionNetworkClient().dio));
 
     on<DecideOnlineCallEvent>(_selectContactsForCall);
     on<OnlineOfflineContactsCallEvent>(_selectOnlineOfflineCall);
@@ -58,8 +73,11 @@ class CloudTelephonyBloc
 
   FutureOr<void> _selectContactsForCall(DecideOnlineCallEvent event,
       Emitter<CloudTelephonyDataState> emit) async {
+    AllocatedAccountEntity? allocatedAccountEntity =
+        allocatedAccountsRepository.fetchAccountForSelectedHPA(event.hpaNumber);
     List<ContactNumberEntity> validPhoneNumberList = [];
-    validPhoneNumberList = event.contactNumberEntity
+    contactNumberListEntity = allocatedAccountEntity?.contactNumberList ?? [];
+    validPhoneNumberList = contactNumberListEntity
         .where((element) => element.phoneNumber?.isNotEmpty == true)
         .toList();
     bool hasMultipleContactNumbers = validPhoneNumberList.length > 1;

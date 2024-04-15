@@ -1,8 +1,8 @@
 import "package:dls/colors/app_colors.dart";
 import "package:flutter/material.dart";
 import "package:dls/fonts/app_fonts.dart";
-import "../../../../../../core/constants/allocated_accounts_widget_keys.dart";
-import '../../domain/category_entity.dart';
+import "../../domain/category_entity.dart";
+import "../../filter_keys.dart";
 
 class CheckBoxItem extends StatelessWidget {
   final List<SubCategoryEntity>? subFilterCategory;
@@ -22,7 +22,7 @@ class CheckBoxItem extends StatelessWidget {
               style: AppFonts.georamaRegular14,
             ),
             trailing: Checkbox(
-              key: AllocatedAccountsWidgetKeys.subFilterCheckBoxKey,
+              key: FilterKeys.subFilterCheckBoxKey,
               value: subFilterCategory?[index].isOptionSelected,
               activeColor: AppColors.secondaryBlue,
               onChanged: (value) {

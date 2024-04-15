@@ -8,14 +8,16 @@ import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
-import "../../../../../core/components/filter_chip/filter_chip_widget.dart";
+import "../../../../../core/components/filter_chip/chip_List_widget.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../core/components/search_widget.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../core/info_window_widget.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/components/filter/domain/category_entity.dart";
 import "../../../account_details/domain/entities/account_details_entity.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
+import "../../domain/entities/linked_loan_entity.dart";
 import "components/linked_loan_card_widget.dart";
 import "../bloc/linked_loan_bloc.dart";
 import "components/linked_loan_header_widget.dart";
@@ -142,121 +144,117 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
                   },
                 ),
               ),
-              body: Column(
-                children: [
-                  Visibility(
-                      visible: state.isSearched &&
-                          (state.linkedLoanDataEntity?.linkedLoans
-                                  ?.isNotEmpty ??
-                              false),
-                      child: Padding(
-                        padding: EdgeInsets.only(
-                            top: Constants.kPadding20,
-                            bottom: Constants.kPadding10),
-                        child: Text.rich(
-                          TextSpan(
-                            text:
-                                "${state.linkedLoanDataEntity?.linkedLoans?.length ?? 0} ${context.collectionCommonLocalization.allocatedAccountSearchResultText1Text} ",
-                            style: Theme.of(context).textTheme.bodyLarge,
-                            children: <InlineSpan>[
-                              TextSpan(
-                                text:
-                                    "${context.collectionCommonLocalization.allocatedAccountSearchResultText2Text} ${state.searchText}",
-                                style: Theme.of(context).textTheme.bodyLarge,
+              body: state.linkedLoanDataEntity != null &&
+                      (state.linkedLoanDataEntity?.linkedLoans?.isEmpty ?? true)
+                  ? NoDataFoundWidget(
+                      isHpaSearched: true,
+                      searchText: state.searchText,
+                    )
+                  : Column(
+                      children: [
+                        Visibility(
+                            visible: state.isSearched &&
+                                (state.linkedLoanDataEntity?.linkedLoans
+                                        ?.isNotEmpty ??
+                                    false),
+                            child: Padding(
+                              padding: EdgeInsets.only(
+                                  top: Constants.kPadding20,
+                                  bottom: Constants.kPadding10),
+                              child: Text.rich(
+                                TextSpan(
+                                  text:
+                                      "${state.linkedLoanDataEntity?.linkedLoans?.length ?? 0} ${context.collectionCommonLocalization.allocatedAccountSearchResultText1Text} ",
+                                  style: Theme.of(context).textTheme.bodyLarge,
+                                  children: <InlineSpan>[
+                                    TextSpan(
+                                      text:
+                                          "${context.collectionCommonLocalization.allocatedAccountSearchResultText2Text} ${state.searchText}",
+                                      style:
+                                          Theme.of(context).textTheme.bodyLarge,
+                                    ),
+                                  ],
+                                ),
+                                style: Theme.of(context).textTheme.bodySmall,
+                                textAlign: TextAlign.left,
+                              ),
+                            )),
+                        LinkedLoanHeaderWidget(
+                          headerTitle: widget
+                                  .accountDetailsEntity.customerDetailsEntity
+                                  ?.name() ??
+                              "",
+                          headerSubTitle:
+                              "${context.allocatedAccountLocalization.linkedLoanHeaderText} ${state.linkedLoanDataEntity?.totalNoOfAccounts ?? 0}",
+                          onCallClick: () {},
+                          onLocationClick: () {},
+                        ),
+                        Visibility(
+                          visible: !state.isSearched,
+                          child: Padding(
+                            padding: EdgeInsets.only(
+                                top: Constants.kPadding20,
+                                left: Constants.kPadding10,
+                                bottom: Constants.kPadding10),
+                            child: ChipListWidget(
+                                filterListWithSelectedItems:
+                                    state.filterListWithSelectedItems,
+                                chipsList: state.chipsList,
+                                selectedFilterCount: state.selectedFilterCount,
+                                searchFilterModel: state.searchFilterModel,
+                                onTapSelectChip: (selectedFilterClosure) {
+                                  getSelectedFilterClosure(
+                                      context, selectedFilterClosure);
+                                },
+                                updateSelectedFiltersClosure:
+                                    (selectedFilterList) {
+                                  applyFiltersClosure(
+                                      context, selectedFilterList);
+                                },
+                                onCloseFilter: () {
+                                  onCloseFilter(context);
+                                }),
+                          ),
+                        ),
+                        Expanded(
+                          child: Column(
+                            children: [
+                              Expanded(
+                                child: ListView.builder(
+                                  shrinkWrap: true,
+                                  controller: _scrollController,
+                                  itemCount: state.linkedLoanDataEntity
+                                          ?.linkedLoans?.length ??
+                                      0,
+                                  itemBuilder:
+                                      (BuildContext context, int index) {
+                                    if (state.linkedLoanDataEntity?.linkedLoans
+                                            ?.isNotEmpty ??
+                                        false) {
+                                      return LinkedLoanCardWidget(
+                                          linkedLoanItem: state
+                                              .linkedLoanDataEntity!
+                                              .linkedLoans![index]);
+                                    } else {
+                                      return IgnorePointer();
+                                    }
+                                  },
+                                ),
+                              ),
+                              // Pagination Loader
+                              Visibility(
+                                visible: state.loadMore,
+                                child: Container(
+                                  height: 48,
+                                  padding: EdgeInsets.only(bottom: 8),
+                                  child: CustomLoadingIndicator(),
+                                ),
                               ),
                             ],
                           ),
-                          style: Theme.of(context).textTheme.bodySmall,
-                          textAlign: TextAlign.left,
-                        ),
-                      )),
-                  Visibility(
-                    visible:
-                        state.linkedLoanDataEntity?.linkedLoans?.isNotEmpty ??
-                            false,
-                    child: LinkedLoanHeaderWidget(
-                      headerTitle: widget
-                              .accountDetailsEntity.customerDetailsEntity
-                              ?.name() ??
-                          "",
-                      headerSubTitle:
-                          "${context.allocatedAccountLocalization.linkedLoanHeaderText} ${state.linkedLoanDataEntity?.totalNoOfAccounts ?? 0}",
-                      onCallClick: () {},
-                      onLocationClick: () {},
-                    ),
-                  ),
-                  Visibility(
-                    visible: !state.isSearched,
-                    child: Padding(
-                      padding: EdgeInsets.only(
-                          top: Constants.kPadding20,
-                          left: Constants.kPadding10,
-                          bottom: Constants.kPadding10),
-                      child: FilterChipWidget(
-                          state.filterListWithSelectedItems,
-                          state.collectionStatusList,
-                          state.selectedFilterCount,
-                          state.searchFilterModel, (selectedFilterClosure) {
-                        getSelectedFilterClosure(
-                            context, selectedFilterClosure);
-                      }, (selectedFilterList) {
-                        applyFiltersClosure(context, selectedFilterList);
-                      }, () {
-                        onCloseFilter(context);
-                      }),
-                    ),
-                  ),
-                  Expanded(
-                    child: Column(
-                      children: [
-                        LinkedLoanStatus.filterAndSearchLoading == state.status
-                            ? Expanded(child: CustomLoadingIndicator())
-                            : LinkedLoanStatus.searchStarted != state.status &&
-                                    (state.linkedLoanDataEntity?.linkedLoans
-                                            ?.isEmpty ??
-                                        true)
-                                ? Expanded(
-                                    child: NoDataFoundWidget(
-                                      isHpaSearched: true,
-                                      searchText: state.searchText,
-                                    ),
-                                  )
-                                : Expanded(
-                                    child: ListView.builder(
-                                      shrinkWrap: true,
-                                      controller: _scrollController,
-                                      itemCount: state.linkedLoanDataEntity
-                                              ?.linkedLoans?.length ??
-                                          0,
-                                      itemBuilder:
-                                          (BuildContext context, int index) {
-                                        if (state.linkedLoanDataEntity
-                                                ?.linkedLoans?.isNotEmpty ??
-                                            false) {
-                                          return LinkedLoanCardWidget(
-                                              linkedLoanItem: state
-                                                  .linkedLoanDataEntity!
-                                                  .linkedLoans![index]);
-                                        } else {
-                                          return IgnorePointer();
-                                        }
-                                      },
-                                    ),
-                                  ),
-                        // Pagination Loader
-                        Visibility(
-                          visible: state.loadMore,
-                          child: Container(
-                            height: 48,
-                            padding: EdgeInsets.only(bottom: 8),
-                            child: CustomLoadingIndicator(),
-                          ),
-                        ),
+                        )
                       ],
                     ),
-                  )
-                ],
-              ),
             );
     });
   }
@@ -290,5 +288,57 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
 
   void onCloseFilter(BuildContext context) {
     context.read<LinkedLoanBloc>().add(FilterRefreshEvent());
+  }
+
+  void _showInfoToolTip(BuildContext context, Offset offset,
+      LinkedLoanItemEntity linkedLoanItem) {
+    showDialog(
+        context: context,
+        barrierColor: Colors.transparent,
+        builder: (context) {
+          return Stack(children: [
+            Positioned(
+              /*Global position not include safe area and we are showing
+               tool tip on top of info icon so removing height of tool tip
+               and set the y position*/
+              top: offset.dy - Constants.kSize120,
+              left: offset.dx -
+                  Constants.kSize10, // As arrow position start after 10
+              child: InfoWindowWidget(
+                titleWidget: Material(
+                  child: Container(
+                    padding:
+                        const EdgeInsets.symmetric(vertical: Constants.kSize6),
+                    color: context.getColor(AppColor.primary_white),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          style: Theme.of(context).textTheme.bodySmall,
+                          "${context.allocatedAccountLocalization.postedDate} ${linkedLoanItem.dispositionAlert?.dispositionAlertDate ?? ""}",
+                        ),
+                        SizedBox(
+                          width: Constants.kSize10,
+                        ),
+                        GestureDetector(
+                          onTap: () {
+                            Navigator.of(context).pop();
+                          },
+                          child: Icon(
+                            Icons.close,
+                            color: context.getColor(AppColor.primary_dark_grey),
+                            size: Constants.kSize24,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                arrowPosition: Constants.kSize10,
+              ),
+            )
+          ]);
+        });
   }
 }

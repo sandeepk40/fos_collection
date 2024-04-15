@@ -139,6 +139,10 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
     if (linkedLoanResult is Success<LinkedLoanDataEntity>) {
       final linkedLoanData = linkedLoanResult.data;
       if (linkedLoanRequestEntity.pageNumber == 1) {
+        if (!isSearch) {
+          linkedLoanDataEntity?.totalNoOfAccountsToDisplay =
+              linkedLoanData.totalNoOfAccountsToDisplay;
+        }
         linkedLoanDataEntity?.totalNoOfAccounts =
             linkedLoanData.totalNoOfAccounts;
         linkedLoanDataEntity?.linkedLoans = linkedLoanData.linkedLoans;
@@ -336,7 +340,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
     return selectedFilterData;
   }
 
-  List<SubCategoryEntity> _getCollectionStatusFromMasterFilterList(
+  List<SubCategoryEntity> _getChipsListList(
       List<CategoryEntity> filterMasterData) {
     List<SubCategoryEntity> collectionStatusMasterData = [];
     try {
@@ -428,15 +432,14 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
     SearchFilterEntity filterModel =
         SearchFilterEntity(filterItem: listItemFilter);
 
-    List<CategoryEntity>? deepCopyData =
+    List<CategoryEntity>? totalFilterList =
         _getFilterDataDeepCopy(filterMasterList, isInitialLoad: isInitialLoad);
-    List<SubCategoryEntity> collectionStatusDataList =
-        _getCollectionStatusFromMasterFilterList(filterMasterList);
+    List<SubCategoryEntity> chipsList = _getChipsListList(filterMasterList);
     int selectedFilterCount = _getFilterCounts(filterMasterList);
 
     emit(state.copyWith(
-        filterListWithSelectedItems: deepCopyData,
-        collectionStatusList: collectionStatusDataList,
+        filterListWithSelectedItems: totalFilterList,
+        chipsList: chipsList,
         selectedFilterCount: selectedFilterCount,
         searchFilterModel: filterModel,
         searchText: linkedLoanRequestEntity.searchText,

@@ -80,36 +80,6 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
     }
   }
 
-  void _timerCallBack({required BuildContext buildContext, String? callerId}) {
-    buildContext
-        .read<CloudTelephonyBloc>()
-        .add(OnlineCallStatusEvent(callerId: callerId ?? ""));
-  }
-
-  void _showCallInProgress(String message, BuildContext context) {
-    showDialog(
-      useRootNavigator: false,
-      context: context,
-      builder: (BuildContext context) {
-        return DialogBoxWidget(
-          image: AppAsset.circular_loader,
-          title: message,
-          subTitle: RichText(
-              textAlign: TextAlign.center,
-              text: TextSpan(
-                children: [],
-              )),
-        );
-      },
-      barrierDismissible: false,
-    );
-  }
-
-  void _stopTimer() {
-    debugPrint("timerService Allocated Account $timerService");
-    timerService?.cancelTimer();
-  }
-
   @override
   Widget build(BuildContext context) {
     return BlocListener<CloudTelephonyBloc, CloudTelephonyDataState>(
@@ -382,6 +352,36 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
 
   void onCloseFilter(BuildContext context) {
     context.read<LinkedLoanBloc>().add(FilterRefreshEvent());
+  }
+
+  void _timerCallBack({required BuildContext buildContext, String? callerId}) {
+    buildContext
+        .read<CloudTelephonyBloc>()
+        .add(OnlineCallStatusEvent(callerId: callerId ?? ""));
+  }
+
+  void _showCallInProgress(String message, BuildContext context) {
+    showDialog(
+      useRootNavigator: false,
+      context: context,
+      builder: (BuildContext context) {
+        return DialogBoxWidget(
+          image: AppAsset.circular_loader,
+          title: message,
+          subTitle: RichText(
+              textAlign: TextAlign.center,
+              text: TextSpan(
+                children: [],
+              )),
+        );
+      },
+      barrierDismissible: false,
+    );
+  }
+
+  void _stopTimer() {
+    debugPrint("timerService Allocated Account $timerService");
+    timerService?.cancelTimer();
   }
 
   void _showInfoToolTip(BuildContext context, Offset offset,

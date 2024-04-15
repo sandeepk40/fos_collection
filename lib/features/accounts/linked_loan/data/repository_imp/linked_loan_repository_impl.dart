@@ -1,7 +1,5 @@
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/utils/connectivity_info.dart";
-
-import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
@@ -81,8 +79,8 @@ class LinkedLoanRepositoryImpl extends LinkedLoanRepository {
                     e.nonDispositionAlert?.legalInitiatedDate),
                 paymentAmount: e.nonDispositionAlert?.paymentAmount,
                 paymentDate: DateTimeHelper.changeDateFormat(
-                    e.nonDispositionAlert?.paymentDate,
-                    dateFormat: DateFormater.yyyyMMddTHHmmss),
+                    e.nonDispositionAlert?.paymentDate
+                ),
                 repossessionDate: DateTimeHelper.changeDateFormat(
                     e.nonDispositionAlert?.repossessionDate),
                 repossessionStatus: e.nonDispositionAlert?.repossessionStatus,

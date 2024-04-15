@@ -143,9 +143,9 @@ class CustomerDetailsWidget extends StatelessWidget {
                     alertEntity: accountDetailsEntity.alerts![index],
                     showInfoWindow: accountDetailsEntity.alerts![index].alertType == AlertType.info,
                     title: accountDetailsEntity.alerts![index].alertTitle,
-                    prefixIcon: accountDetailsEntity.alerts![index].alertType == AlertType.info ? FOSIcons.info_blue : FOSIcons.info_blue,
-                    suffixIcon: accountDetailsEntity.alerts![index].alertType != AlertType.info ? FOSIcons.arrow_left : null,
-                    onClickAlert: onAlertTap!(accountDetailsEntity.alerts![index].alertType ??  AlertType.none),
+                    prefixIcon: accountDetailsEntity.alerts![index].alertType == AlertType.info ? FOSIcons.info_blue : FOSIcons.error_icon,
+                    suffixIcon: accountDetailsEntity.alerts![index].alertType != AlertType.info ? FOSIcons.arrow_icon : null,
+                    onClickAlert: onAlertTap
                   );
                 },
                 separatorBuilder: (BuildContext context, int index) {

@@ -5,24 +5,20 @@ import "../../../../../core/collection_enums.dart";
 
 class AlertEntity extends Equatable {
   String alertTitle;
-  IconData? prefixIcon;
-  IconData? suffixIcon;
   bool? status;
   String? date;
   double? amount;
-  AlertType? alertType;
+  AlertType alertType;
   NachStatus? nachCurrentStatusTypes;
   String? clusterId;
   String? hpaNumber;
 
   AlertEntity({
     required this.alertTitle,
-    IconData? prefixIcon,
-    IconData? suffixIcon,
     bool? status,
     String? date,
     double? amount,
-    AlertType? alertType,
+    required this.alertType,
     NachStatus? nachCurrentStatusTypes,
     String? clusterId,
     String? hpaNumber,
@@ -30,8 +26,6 @@ class AlertEntity extends Equatable {
 
   AlertEntity copyWith({
     String? title,
-    IconData? prefixIcon,
-    IconData? suffixIcon,
     bool? status,
     String? date,
     double? amount,
@@ -42,22 +36,18 @@ class AlertEntity extends Equatable {
   }) {
     return AlertEntity(
         alertTitle: title ?? alertTitle,
-        prefixIcon: this.prefixIcon,
-        suffixIcon: this.suffixIcon,
-        status: this.status,
-        date: this.date,
-        amount: this.amount,
-        alertType: this.alertType,
-        nachCurrentStatusTypes: this.nachCurrentStatusTypes,
-        clusterId: this.clusterId,
-        hpaNumber: this.hpaNumber);
+        status: status ?? this.status,
+        date: date ?? this.date,
+        amount: amount ?? this.amount,
+        alertType: alertType ?? this.alertType,
+        nachCurrentStatusTypes: nachCurrentStatusTypes ?? this.nachCurrentStatusTypes,
+        clusterId: clusterId ??this.clusterId,
+        hpaNumber: hpaNumber ?? this.hpaNumber);
   }
 
   @override
   List<Object?> get props => [
         alertTitle,
-        prefixIcon,
-        suffixIcon,
         status,
         date,
         amount,

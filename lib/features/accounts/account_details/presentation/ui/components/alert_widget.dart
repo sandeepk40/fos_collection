@@ -80,7 +80,7 @@ class AlertWidget extends StatelessWidget {
                         valueNotifierInfoWindow.value =
                             !valueNotifierInfoWindow.value;
                       },
-                      child: Icon(
+                      child:  Icon(
                           key: key,
                           FOSIcons.close,
                           size: Constants.kSize20,
@@ -94,18 +94,18 @@ class AlertWidget extends StatelessWidget {
         ),
         InkWell(
           onTap: () {
-            switch(alertEntity?.alertType ?? "none"){
-              case "preApprovedSettlement":
-              case "settlement":
-              case "nachStatus":
+            switch(alertEntity?.alertType ?? AlertType.none){
+              case AlertType.preApprovedSettlement:
+              case AlertType.settlement:
+              case AlertType.nachStatus:
+              case AlertType.linkedLoans:
                   onClickAlert?.call(alertEntity?.alertType ?? AlertType.none);
                   break;
-              case "linkedLoans":
-                  break;
-              case "info":
-                  valueNotifierInfoWindow.value = !valueNotifierInfoWindow.value;
+              case AlertType.info:
+                    valueNotifierInfoWindow.value = !valueNotifierInfoWindow.value;
                     break;
-              case "none":
+              case AlertType.none:
+                onClickAlert?.call(alertEntity?.alertType ?? AlertType.none);
                     break;
             }
 

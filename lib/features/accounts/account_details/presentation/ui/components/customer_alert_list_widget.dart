@@ -61,8 +61,6 @@ class CustomerAlertListWidget extends StatelessWidget {
                               children: alerts?.getRange(1, alerts?.length ?? 0).map((e) =>
                               AlertWidget(
                               title: e.alertTitle ?? "",
-                              prefixIcon: e.prefixIcon,
-                              suffixIcon: e.suffixIcon,
                               width: MediaQuery.of(context).size.width
                             ),
                         ).toList() ??[],

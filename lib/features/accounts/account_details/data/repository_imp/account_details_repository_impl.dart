@@ -408,7 +408,8 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
           alertTitle: "pre_settlement_offer",
           status: accountDetailsData.loanDetails?.isPresettlementApproved  ?? false,
           date: null,
-          alertType: AlertType.preApprovedSettlement
+          //alertType: AlertType.preApprovedSettlement
+          alertType: AlertType.info
       ));
    // }
 

@@ -83,12 +83,6 @@ class AccountDetailsData {
   @JsonKey(name: "allocatedToCurrentUser", defaultValue: false)
   bool? allocatedToCurrentUser;
 
-  @JsonKey(name: "legalInitiatedDate", defaultValue: "")
-  String? legalInitiatedDate;
-
-  @JsonKey(name: "repossessionDate", defaultValue: "")
-  String? repossessionDate;
-
   AccountDetailsData(
       {this.loanAccountNumber,
       this.accountType,
@@ -102,9 +96,7 @@ class AccountDetailsData {
       this.loanAccountBranchCode,
       this.allocatedUser,
       this.vehicleDetails,
-      this.allocatedToCurrentUser,
-      this.legalInitiatedDate,
-      this.repossessionDate
+      this.allocatedToCurrentUser
       });
 
   factory AccountDetailsData.fromJson(Map<String, dynamic> json) =>
@@ -410,9 +402,14 @@ class LoanDetails {
   @JsonKey(name: "legalInitiated", defaultValue: false)
   final bool? legalInitiated;
 
-
   @JsonKey(name: "nachStatus", defaultValue: "")
   String? nachStatus;
+
+  @JsonKey(name: "legalInitiatedDate", defaultValue: "")
+  String? legalInitiatedDate;
+
+  @JsonKey(name: "repossessionDate", defaultValue: "")
+  String? repossessionDate;
 
   LoanDetails(
       {this.loanAccountNumber,
@@ -456,7 +453,9 @@ class LoanDetails {
       this.repoStatus,
       this.isPresettlementApproved,
       this.isSettlementApproved,
-      this.legalInitiated
+      this.legalInitiated,
+      this.legalInitiatedDate,
+      this.repossessionDate
       });
   factory LoanDetails.fromJson(Map<String, dynamic> json) =>
       _$LoanDetailsFromJson(json);

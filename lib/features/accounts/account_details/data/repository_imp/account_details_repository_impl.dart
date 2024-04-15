@@ -412,11 +412,11 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
   //  }
 
    // if(accountDetailsData.loanDetails?.legalInitiated == true){
-      accountAlerts.add(AlertEntity(true, accountDetailsData.legalInitiatedDate, null, null, null, null, alertTitle: "legal_initiated", alertType: AlertType.legalInitiated));
+      accountAlerts.add(AlertEntity(true, accountDetailsData.loanDetails?.legalInitiatedDate, null, null, null, null, alertTitle: "legal_initiated", alertType: AlertType.legalInitiated));
     //}
 
    // if(accountDetailsData.loanDetails?.repoStatus == "R"){
-    accountAlerts.add(AlertEntity(true, accountDetailsData.repossessionDate, null, null, null, null, alertTitle: "repossession_status", alertType: AlertType.repossessStatus));
+    accountAlerts.add(AlertEntity(true, accountDetailsData.loanDetails?.repossessionDate, null, null, null, null, alertTitle: "repossession_status", alertType: AlertType.repossessStatus));
    // }
 
    // if(accountDetailsData.loanDetails?.aic != null && (accountDetailsData.loanDetails?.aic ?? 0) > 0) {

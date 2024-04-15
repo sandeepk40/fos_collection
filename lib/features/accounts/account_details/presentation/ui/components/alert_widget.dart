@@ -179,7 +179,7 @@ class AlertWidget extends StatelessWidget {
       case AlertType.legalInitiated:
         String legalInitated = "${context.allocatedAccountLocalization.legalInitiated}";
         if(alertEntity?.date != null && alertEntity?.date?.trim().isNotEmpty == true){
-          return "$legalInitated ${context.allocatedAccountLocalization.on} ";
+          return "$legalInitated ${context.allocatedAccountLocalization.on} ${alertEntity!.date}";
         }
         return legalInitated;
       case AlertType.nachStatus:
@@ -192,7 +192,7 @@ class AlertWidget extends StatelessWidget {
       case AlertType.repossessStatus:
         String repossesed = "${context.allocatedAccountLocalization.repossessionDone}";
         if(alertEntity?.date != null && alertEntity?.date?.trim().isNotEmpty == true){
-          return "$repossesed ${context.allocatedAccountLocalization.on} ";
+          return "$repossesed ${context.allocatedAccountLocalization.on} ${alertEntity!.date}";
         }
         return repossesed;
       case AlertType.aicPendingStatus:

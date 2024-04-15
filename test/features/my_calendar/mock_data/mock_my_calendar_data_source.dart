@@ -101,6 +101,7 @@ class MockAllocatedAccountApiNoData extends Mock
     String? actions,
     String? frequencyOfPayments,
     String? riskRating,
+    String? filterByFE,
     String? sortBy,
     String? sortOrder,
     String? calendarDate,
@@ -132,6 +133,7 @@ class MockAllocatedAccountApi extends Mock implements AllocatedAccountApi {
     String? actions,
     String? frequencyOfPayments,
     String? riskRating,
+    String? filterByFE,
     String? sortBy,
     String? sortOrder,
     String? calendarDate,
@@ -203,6 +205,7 @@ class MockAllocatedAccountFailure extends Mock implements AllocatedAccountApi {
     String? actions,
     String? frequencyOfPayments,
     String? riskRating,
+    String? filterByFE,
     String? sortBy,
     String? sortOrder,
     String? calendarDate,
@@ -243,6 +246,10 @@ class MockNetworkConnectivityInfoConnected extends Mock
     implements NetworkConnectivityInfo {
   @override
   Future<bool> isConnected() async {
+    return true;
+  }
+  @override
+  Future<bool> isInternetAvailable() async {
     return true;
   }
 }

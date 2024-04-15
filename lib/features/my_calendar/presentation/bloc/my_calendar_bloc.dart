@@ -68,7 +68,7 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
 
   FutureOr<void> _intialHeatIntensityApiEvent(IntialHeatIntensityApiEvent event,
       Emitter<MyCalendarDataState> emit) async {
-    bool isConnected = await connectivityInfo.isConnected();
+    bool isConnected = await connectivityInfo.isInternetAvailable();
     UserInfoEntity userInfoEntity = await userInfoRepository.getUserInfo();
     List<ReporteeEntity> reportees = userInfoEntity.reporteesList
             ?.map((obj) =>

@@ -23,7 +23,7 @@ class LegalHistoryRepositoryImpl extends LegalHistoryRepository {
   @override
   Future<Result<response.LegalHistoryResult>> getLegalHistory(
       {LegalHistoryRequestModel? legalHistoryRequestModel}) async {
-    if (!await networkInfo.isConnected()) {
+    if (!await networkInfo.isInternetAvailable()) {
       return Result.failure(ErrorResponse(kFail, []));
     }
     try {

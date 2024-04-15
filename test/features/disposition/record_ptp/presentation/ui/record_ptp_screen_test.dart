@@ -31,6 +31,7 @@ import "package:fos_collection/features/disposition/record_ptp/domain/entities/r
 import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_enums.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/repositories/cloud_upload_repository.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
+import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/consent_letter_image_widget.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/fir_image_copy_widget.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/govt_letter_image_widget.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/have_you_seen_vehicle_widget.dart";
@@ -1907,7 +1908,7 @@ void main() {
         recordPtpEntity: RecordPtpEntity(isSubmitEnable: true)));
     await tester.pumpWidget(widget);
 
-    expect(find.byKey(RecordPTPWidgetKeys.popUpWidgetKey) , findsOneWidget);
+    expect(find.byKey(RecordPTPWidgetKeys.popUpWidgetKey), findsOneWidget);
   });
 
   testWidgets(
@@ -2319,7 +2320,8 @@ void main() {
         recordPtpEntity: RecordPtpEntity(isSubmitEnable: true)));
     await tester.pumpWidget(widget);
 
-    expect(find.byKey(RecordPTPWidgetKeys.popUpWidgetKey).first, findsOneWidget);
+    expect(
+        find.byKey(RecordPTPWidgetKeys.popUpWidgetKey).first, findsOneWidget);
   });
   testWidgets(
       "MockNoInternetNetworkConnectivityInfo Record PTP - Mode of contact is VISIT , disposition is CanNot Pay and  customer criticallhy ill",
@@ -2461,5 +2463,270 @@ void main() {
     await tester.pumpAndSettle();
 
     // expect(find.byKey(RecordPTPWidgetKeys.popUpWidgetKey), findsOneWidget);
+  });
+
+  testWidgets(
+      "MockNoInternetNetworkConnectivityInfo Record PTP - Mode of contact is Call , disposition is Customer Ready to Settle",
+      (WidgetTester tester) async {
+    mockAccountDetailsApi = MockAccountDetailsApi();
+    final MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi =
+        MockAllocatedAccountSuccessApi();
+    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
+        MockAllocatedAccountsDbSource();
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
+    final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
+        AllocatedAccountsRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            dbSource: mockAllocatedAccountSyncDBSource,
+            accountListingDbDataSource: mockAllocatedAccountsDbSource);
+    final PTPMOMMasterDataRepositoryImpl ptpmomMasterDataRepositoryImpl =
+        PTPMOMMasterDataRepositoryImpl(
+            dataSource: mockPTPMOMMasterDataDBSource,
+            ptpMomMasterDataApi: MockPTPMOMMasterDataApi(),
+            networkInfo: MockNoInternetNetworkConnectivityInfo());
+    final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
+        RecordPtpRepositoryManagerImpl(
+            uploadRepository: MockCloudUploadRepository(),
+            dataSource: MockOutboundSyncEventDBSource(),
+            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+            networkInfo: MockNoInternetNetworkConnectivityInfo(),
+            recordPtpMomApi: MockRecordPtpApi());
+    allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
+        dbSource: mockAllocatedAccountSyncDBSource);
+    var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
+        accountListingDbDataSource: allocatedAccountsDbDataSource,
+        networkInfo: MockNetworkConnectivityInfo(),
+        accountDetailsApi: mockAccountDetailsApi);
+
+    var unDepositedPaymentsRepositoryImpl = UnDepositedPaymentsRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        unDepositedPaymentsApi: MockUnDepositedPaymentsApi(),
+        dataSource: MockUnDepositedPaymentsDbDataSource());
+
+    mockStorage = MockStorage();
+    mockConfigMasterDataRepository = MockConfigMasterDataRepository();
+    mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
+
+    RecordPtpBloc recordPtpMomBloc = RecordPtpBloc(
+        recordPtpMomRepository: recordPtpRepositoryManagerImpl,
+        masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
+        accountDetailsRepository: accountDetailsRepositoryImpl,
+        allocatedAccountsRepository: accountsRepositoryImpl,
+        unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+        systemStatusManager: MockRecordPtpSystemStatusManagerData(),
+        storage: mockStorage,
+        configMasterDataRepository: mockConfigMasterDataRepository);
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<RecordPtpBloc>(
+        create: (_) => recordPtpMomBloc,
+        child: RecordPtpView(
+          hpaNumber: "1234567",
+        ),
+      ),
+    );
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byKey(ValueKey(kpaymentHpa)), findsOneWidget);
+    expect(
+        find.byKey(RecordPTPWidgetKeys.modeOfContactWidgetKey), findsOneWidget);
+    await tester.tap(
+      find.descendant(
+          of: find.byType(RadioButtonWidget),
+          matching: find.byType(Radio<String>).last),
+      warnIfMissed: false,
+    );
+    await tester.pumpAndSettle();
+
+    final dispositionDropDown =
+        find.byKey(RecordPTPWidgetKeys.dispositionWidgetKey);
+    expect(dispositionDropDown, findsOneWidget);
+    await tester.tap(dispositionDropDown);
+    await tester.pumpAndSettle();
+
+    final dispositionDropDownItem = find.text(kCustomerReadyToSettle).last;
+    await tester.tap(dispositionDropDownItem);
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(RecordPTPWidgetKeys.commentsWidgetKey), findsOneWidget);
+    await tester.pumpWidget(widget);
+
+    final medicalReport = find.byType(ConsentLetterImageWidget);
+    expect(medicalReport, findsOneWidget);
+    await tester.pumpAndSettle();
+
+    final addButton = find.byKey(ValueKey("onEmptyImageCapture"));
+    expect(addButton, findsOneWidget);
+
+    await tester.pumpAndSettle();
+    recordPtpMomBloc.state.recordPtpEntity?.selectedConsentLetterImages = [
+      XFile("test/resources/test_image.png")
+    ];
+
+    await tester.pumpAndSettle();
+
+    final submitButton =
+        find.byType(FilledButtonWidget, skipOffstage: false).first;
+    expect(submitButton, findsOneWidget);
+    recordPtpMomBloc.emit(RecordPtpDataState(
+        recordPtpMomAlert: successRecordPtpMomAlert,
+        recordPtpEntity: RecordPtpEntity(isSubmitEnable: true)));
+    await tester.pumpWidget(widget);
+
+    // Tap on Submit button
+    await tester.tap(submitButton, warnIfMissed: false);
+    await tester.pumpAndSettle();
+    expect(find.byKey(RecordPTPWidgetKeys.popUpWidgetKey), findsOneWidget);
+
+    final okButton = find.text("Ok");
+    expect(okButton, findsOneWidget);
+    await tester.tap(okButton);
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets(
+      "MockNoInternetNetworkConnectivityInfo Record PTP - Mode of contact is VISIT , disposition is Customer Ready to Settle",
+      (WidgetTester tester) async {
+    mockAccountDetailsApi = MockAccountDetailsApi();
+    final MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi =
+        MockAllocatedAccountSuccessApi();
+    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
+        MockAllocatedAccountsDbSource();
+    final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
+        MockAllocatedAccountSyncDBSource();
+    final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
+        AllocatedAccountsRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            allocatedAccountApi: mockAllocatedAccountSuccessApi,
+            dbSource: mockAllocatedAccountSyncDBSource,
+            accountListingDbDataSource: mockAllocatedAccountsDbSource);
+    final PTPMOMMasterDataRepositoryImpl ptpmomMasterDataRepositoryImpl =
+        PTPMOMMasterDataRepositoryImpl(
+            dataSource: mockPTPMOMMasterDataDBSource,
+            ptpMomMasterDataApi: MockPTPMOMMasterDataApi(),
+            networkInfo: MockNoInternetNetworkConnectivityInfo());
+    final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
+        RecordPtpRepositoryManagerImpl(
+            uploadRepository: MockCloudUploadRepository(),
+            dataSource: MockOutboundSyncEventDBSource(),
+            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+            networkInfo: MockNoInternetNetworkConnectivityInfo(),
+            recordPtpMomApi: MockRecordPtpApi());
+    allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
+        dbSource: mockAllocatedAccountSyncDBSource);
+    var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
+        accountListingDbDataSource: allocatedAccountsDbDataSource,
+        networkInfo: MockNetworkConnectivityInfo(),
+        accountDetailsApi: mockAccountDetailsApi);
+
+    var unDepositedPaymentsRepositoryImpl = UnDepositedPaymentsRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        unDepositedPaymentsApi: MockUnDepositedPaymentsApi(),
+        dataSource: MockUnDepositedPaymentsDbDataSource());
+
+    mockStorage = MockStorage();
+    mockConfigMasterDataRepository = MockConfigMasterDataRepository();
+    mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
+
+    RecordPtpBloc recordPtpMomBloc = RecordPtpBloc(
+        recordPtpMomRepository: recordPtpRepositoryManagerImpl,
+        masterDataRepositoryObj: ptpmomMasterDataRepositoryImpl,
+        accountDetailsRepository: accountDetailsRepositoryImpl,
+        allocatedAccountsRepository: accountsRepositoryImpl,
+        unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+        systemStatusManager: MockRecordPtpSystemStatusManagerData(),
+        storage: mockStorage,
+        configMasterDataRepository: mockConfigMasterDataRepository);
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<RecordPtpBloc>(
+        create: (_) => recordPtpMomBloc,
+        child: RecordPtpView(
+          hpaNumber: "1234567",
+        ),
+      ),
+    );
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byKey(ValueKey(kpaymentHpa)), findsOneWidget);
+    expect(
+        find.byKey(RecordPTPWidgetKeys.modeOfContactWidgetKey), findsOneWidget);
+    await tester.tap(
+      find.descendant(
+          of: find.byType(RadioButtonWidget),
+          matching: find.byType(Radio<String>).last),
+      warnIfMissed: false,
+    );
+    await tester.pumpAndSettle();
+
+    recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
+      selectField: RecordPtpFieldSelect.personContacted,
+      selectPersonContactedEntity: ConfigurationsDataCommonEntity("Customer"),
+    ));
+
+    final dispositionDropDown =
+        find.byKey(RecordPTPWidgetKeys.dispositionWidgetKey);
+    expect(dispositionDropDown, findsOneWidget);
+    await tester.tap(dispositionDropDown);
+    await tester.pumpAndSettle();
+
+    final dispositionDropDownItem = find.text(kCustomerReadyToSettle).last;
+    await tester.tap(dispositionDropDownItem);
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(RecordPTPWidgetKeys.commentsWidgetKey), findsOneWidget);
+    await tester.pumpWidget(widget);
+
+    final medicalReport = find.byType(ConsentLetterImageWidget);
+    expect(medicalReport, findsOneWidget);
+    await tester.pumpAndSettle();
+
+    final addButton = find.byKey(ValueKey("onEmptyImageCapture"));
+    expect(addButton, findsOneWidget);
+
+    await tester.pumpAndSettle();
+    recordPtpMomBloc.state.recordPtpEntity?.selectedConsentLetterImages = [
+      XFile("test/resources/test_image.png")
+    ];
+
+    expect(find.byType(HaveYouSeenVehicleWidget, skipOffstage: false),
+        findsOneWidget);
+    final haveYouSeenVehicleWidgetKey = find.byType(ModeOfContactWidget).last;
+    expect(haveYouSeenVehicleWidgetKey, findsOneWidget);
+    await tester.tap(
+      find.descendant(
+          of: find.byType(RadioButtonWidget),
+          matching: find.byType(Radio<String>).last),
+      warnIfMissed: false,
+    );
+    await tester.pumpAndSettle();
+
+    final submitButton =
+        find.byType(FilledButtonWidget, skipOffstage: false).first;
+    expect(submitButton, findsOneWidget);
+    recordPtpMomBloc.emit(RecordPtpDataState(
+        recordPtpMomAlert: successRecordPtpMomAlert,
+        recordPtpEntity: RecordPtpEntity(isSubmitEnable: true)));
+    await tester.pumpWidget(widget);
+
+    // Tap on Submit button
+    await tester.tap(submitButton, warnIfMissed: false);
+    await tester.pumpAndSettle();
+    expect(find.byKey(RecordPTPWidgetKeys.popUpWidgetKey), findsOneWidget);
+
+    final okButton = find.text("Ok");
+    expect(okButton, findsOneWidget);
+    await tester.tap(okButton);
+    await tester.pumpAndSettle();
   });
 }

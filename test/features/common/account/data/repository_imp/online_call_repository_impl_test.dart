@@ -49,24 +49,24 @@ void main() {
         status: "success");
 
     test("Network Status when connected", () async {
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
-      final result = await mockNetworkConnectivityInfo.isConnected();
+      final result = await mockNetworkConnectivityInfo.isInternetAvailable();
       //assert
       expect(result, equals(true));
     });
 
     test("Network Status when not connected", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(false));
-      final result = await mockNetworkConnectivityInfo.isConnected();
+      final result = await mockNetworkConnectivityInfo.isInternetAvailable();
       expect(result, equals(false));
     });
 
     test("Online call Success Response", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockOnlineCallApi.requestOnlineCall(
               onlineCallRequestModel: requestModel))
@@ -83,7 +83,7 @@ void main() {
       var expectedResponse = OnlineCallResponseModel(
           status: "failure", data: Data());
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockOnlineCallApi.requestOnlineCall(
               onlineCallRequestModel: requestModel))

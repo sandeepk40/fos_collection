@@ -64,6 +64,7 @@ class SelectBankAccountBloc
     on<SaveBankAccountEvent>(_saveBankAccount);
     on<GetParticipatingBankListEvent>(_getParticipatingBankList);
     on<ProceedButtonEvent>(_proceedButtonAction);
+    on<EditBankAccountEvent>(_editBankAccount);
   }
 
   void handleFailure(Emitter<SelectBankAccountState> emit, Fail failure,
@@ -206,6 +207,7 @@ class SelectBankAccountBloc
         accountName: "",
         bankName: "",
         customerType: "",
+        accountType: "",
         ifscCodeErrMessage: "",
         accountNumberErrMessage: "",
         confirmAccountNumberErrMessage: "",
@@ -319,6 +321,31 @@ class SelectBankAccountBloc
     emit(state.copyWith(
         isSubmittable: addBankAccountEntity?.isAllInputValid(),
         status: SelectBankAccountStatus.showAddAccountBottomSheet));
+  }
+
+  Future<void> _editBankAccount(
+      EditBankAccountEvent event, Emitter<SelectBankAccountState> emit) async {
+    addBankAccountEntity?.customerType =
+        event.selectBankAccountEntity?.customerType;
+    addBankAccountEntity?.ifscCode = event.selectBankAccountEntity?.ifscCode;
+    addBankAccountEntity?.bankName = event.selectBankAccountEntity?.bankName;
+    addBankAccountEntity?.accountNumber =
+        event.selectBankAccountEntity?.accountNumber;
+    addBankAccountEntity?.accountHolderName =
+        event.selectBankAccountEntity?.accountHolderName;
+    addBankAccountEntity?.accountType =
+        event.selectBankAccountEntity?.accountType;
+    addBankAccountEntity?.bankAccountDetailsId =
+        event.selectBankAccountEntity?.bankAccountDetailsId;
+
+    emit(state.copyWith(
+        accountName: event.selectBankAccountEntity?.accountHolderName,
+        bankName: event.selectBankAccountEntity?.bankName,
+        customerType: event.selectBankAccountEntity?.customerType,
+        accountType: event.selectBankAccountEntity?.accountType,
+        showIFSCConfirmButton: true,
+        isSubmittable: addBankAccountEntity?.isAllInputValid(),
+        status: SelectBankAccountStatus.editBankAccount));
   }
 
   Future<void> _saveBankAccount(

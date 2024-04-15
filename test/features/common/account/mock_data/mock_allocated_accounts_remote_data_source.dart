@@ -7,7 +7,7 @@ import "package:database/collection/data_sync/allocated_accounts_filters_db_data
 import "package:fos_collection/features/accounts/account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
 import "package:database/collection/data_sync/tables/allocated_accounts_filters_db.dart";
 import "package:fos_collection/features/accounts/account_filter/data/model/allocated_accounts_filters_response_model.dart";
-import "package:fos_collection/features/accounts/account_filter/domain/entities/category_entity.dart";
+import 'package:fos_collection/core/components/filter/domain/category_entity.dart';
 import "package:fos_collection/features/accounts/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
 import "package:fos_collection/features/common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "package:fos_collection/features/common/account/data/datasource/remote/allocated_account_api.dart";
@@ -23,7 +23,6 @@ import "package:network/utils/connectivity_info.dart";
 import "package:realm/realm.dart";
 
 import "../../testable_widget_wrapper.dart";
-
 
 final allocatedAccountsResponse1 = json.decode(
     '''{"status":"success","data":{"totalCount":24,"allocatedAccounts":[{"loanAccountNumber":"96457","overdueDemand":40004000,"currentDemand":8590,"riskRating":"medium","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"15 Jul 2023","isCCReferred":false,"accountStatus":"PD","allocatedUser":true,"firstName":"ANWAR   ALAM","middleName":""},{"loanAccountNumber":"96457001","overdueDemand":40004000,"currentDemand":8590,"riskRating":"medium","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"15 Jul 2023","isCCReferred":false,"accountStatus":"BD","allocatedUser":true,"firstName":"ANWAR ALAM","middleName":"","lastName":""},{"loanAccountNumber":"896457","overdueDemand":40004000,"currentDemand":8590,"riskRating":"high","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"05 Mar 2023","isCCReferred":true,"accountStatus":"NPC","allocatedUser":true,"firstName":"RAJENDRA KUMAR SHARMA","lastName":""},{"loanAccountNumber":"896457","overdueDemand":40004000,"currentDemand":8590,"riskRating":"high","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"05 Mar 2023","isCCReferred":false,"accountStatus":"HBC","allocatedUser":true,"firstName":"DINESH KUMAR","lastName":"SHARMA"}]}}''');
@@ -110,11 +109,11 @@ class MockCallStatusApi extends Mock implements CallStatusApi {
 class MockCallStatusApiNotConnected extends Mock implements CallStatusApi {
   @override
   Future<CallStatusResponseModel> getCallStatus({String? callerId}) async {
-    final value = CallStatusResponseModel.fromJson(callStatusResponseNotConnected);
+    final value =
+        CallStatusResponseModel.fromJson(callStatusResponseNotConnected);
     return Future.value(value);
   }
 }
-
 
 class MockCallStatusFailureApi extends Mock implements CallStatusApi {
   @override
@@ -138,6 +137,7 @@ class MockAllocatedAccountSuccessApiWithSingleContact extends Mock
     String? actions,
     String? frequencyOfPayments,
     String? riskRating,
+    String? filterByFE,
     String? sortBy,
     String? sortOrder,
     String? searchText,
@@ -169,6 +169,7 @@ class MockAllocatedAccountSuccessApiWithMultipleContacts extends Mock
     int? pageSize,
     String? collectionStatus,
     String? ageing,
+    String? filterByFE,
     String? rollRate,
     String? actions,
     String? frequencyOfPayments,
@@ -205,6 +206,7 @@ class MockAllocatedAccountSuccessApi extends Mock
     String? collectionStatus,
     String? ageing,
     String? rollRate,
+    String? filterByFE,
     String? actions,
     String? frequencyOfPayments,
     String? riskRating,
@@ -239,6 +241,7 @@ class MockAllocatedAccountNoSearchResponseApi extends Mock
     String? collectionStatus,
     String? ageing,
     String? rollRate,
+    String? filterByFE,
     String? actions,
     String? frequencyOfPayments,
     String? riskRating,
@@ -274,6 +277,7 @@ class MockAllocatedAccountSearchResponseApi extends Mock
     String? collectionStatus,
     String? ageing,
     String? rollRate,
+    String? filterByFE,
     String? actions,
     String? frequencyOfPayments,
     String? riskRating,
@@ -335,6 +339,10 @@ class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {
   @override
   Future<bool> isConnected() async {
+    return true;
+  }
+  @override
+  Future<bool> isInternetAvailable() async {
     return true;
   }
 }
@@ -452,6 +460,7 @@ class MockAllocatedAccountNoResponseApi extends Mock
     String? collectionStatus,
     String? ageing,
     String? rollRate,
+    String? filterByFE,
     String? actions,
     String? frequencyOfPayments,
     String? riskRating,
@@ -495,7 +504,7 @@ class MockAllocatedAccountsActions extends Mock
   }
 
   @override
-  Future<void> navigateToRecordPTP(String hpaNumber) async{
+  Future<void> navigateToRecordPTP(String hpaNumber) async {
     collectionGlobalNavigatorKey.currentState?.push(recordPtpScreen);
   }
 }

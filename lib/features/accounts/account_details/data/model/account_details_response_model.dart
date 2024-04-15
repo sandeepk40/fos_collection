@@ -308,6 +308,9 @@ class LoanDetails {
   @JsonKey(name: "futureSOH", defaultValue: 0.00)
   late double? futureSOH;
 
+  @JsonKey(name: "aum", defaultValue: 0.00)
+  late double? aum;
+
   @JsonKey(name: "contractStatus", defaultValue: "")
   late String? contractStatus;
 
@@ -386,6 +389,12 @@ class LoanDetails {
   @JsonKey(name: "repoStatus", defaultValue: "")
   late String? repoStatus;
 
+  @JsonKey(name: "isPresettlementApproved", defaultValue: false)
+  final bool? isPresettlementApproved;
+
+  @JsonKey(name: "isSettlementApproved", defaultValue: false)
+  final bool? isSettlementApproved;
+
   @JsonKey(name: "repaymentSchedule", defaultValue: [])
   late List<RepaymentSchedule>? repaymentSchedule;
 
@@ -406,6 +415,7 @@ class LoanDetails {
       this.dueDay,
       this.frequency,
       this.futureSOH,
+      this.aum,
       this.instalmentType,
       this.legalCharges,
       this.lineOfBusiness,
@@ -427,7 +437,9 @@ class LoanDetails {
       this.currentAgeing,
       this.openingAgeing,
       this.vehicleReleaseCharges,
-      this.repoStatus});
+      this.repoStatus,
+      this.isPresettlementApproved,
+      this.isSettlementApproved});
   factory LoanDetails.fromJson(Map<String, dynamic> json) =>
       _$LoanDetailsFromJson(json);
 

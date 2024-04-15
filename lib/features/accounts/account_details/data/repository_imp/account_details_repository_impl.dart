@@ -39,7 +39,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
   @override
   Future<Result<AccountDetailsEntity>> fetchAccountDetails(
       {AccountDetailsRequestModel? accountDetailsRequestModel}) async {
-    if (await networkInfo.isConnected() == false) {
+    if (await networkInfo.isInternetAvailable() == false) {
       return Result.success(getAccountDetailsOffline(
           accountDetailsRequestModel: accountDetailsRequestModel));
     }
@@ -286,6 +286,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
               dueDay: accountDetailsData.loanDetails?.dueDay,
               frequency: accountDetailsData.loanDetails?.frequency,
               futureSOH: accountDetailsData.loanDetails?.futureSOH,
+              aum: accountDetailsData.loanDetails?.aum,
               instalmentType: accountDetailsData.loanDetails?.instalmentType,
               legalCharges: accountDetailsData.loanDetails?.legalCharges,
               lineOfBusiness: accountDetailsData.loanDetails?.lineOfBusiness,
@@ -315,6 +316,10 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
               installmentAmount:
                   accountDetailsData.loanDetails?.nextInstallmentAmount,
               repoStatus: accountDetailsData.loanDetails?.repoStatus,
+              preApprovedSettlementOffer:
+                  accountDetailsData.loanDetails?.isPresettlementApproved,
+              approvedSettlement:
+                  accountDetailsData.loanDetails?.isSettlementApproved,
             )
           : null,
       linkedLoanEntity: accountDetailsData.linkedLoanDetails

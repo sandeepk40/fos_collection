@@ -278,5 +278,38 @@
   "eMandatePending": "E-Mandate Pending",
   "eMandateDeclined": "E-Mandate Declined",
   "beneficiaryAccountNo": "Beneficiary Account No: ",
-  "mandateSetUpOnTheSameAccount": "Do you want to proceed with mandate set up on the same account?"
+  "mandateSetUpOnTheSameAccount": "Do you want to proceed with mandate set up on the same account?",
+  "businessLine": "Business line: ",
+  "executive": "Executive",
+  "contactNumber": "Contact number",
+  "update": "Update",
+  "alertTextAmountReceived":"₹. {amount} received on {date}",
+  "@alertTextAmountReceived": {
+    "placeholders": {
+      "amount": {
+        "type":"int"
+      },
+      "date": {
+        "type":"String"
+      }
+    }
+  },
+  "alertTextRepossessionDone":"Repossession done on {date}",
+  "@alertTextRepossessionDone": {
+    "placeholders": {
+      "date": {
+        "type":"String"
+      }
+    }
+  },
+  "alertTextLegalInitiated":"Legal initiated on {date}",
+  "@alertTextLegalInitiated": {
+    "placeholders": {
+      "date": {
+        "type":"String"
+      }
+    }
+  },
+  "linkedLoanHeaderText": "Total # of Accounts:",
+  "postedDate": "Posted date:"
 }

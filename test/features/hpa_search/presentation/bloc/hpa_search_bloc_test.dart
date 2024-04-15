@@ -19,6 +19,10 @@ class MockNetworkConnectivityInfo extends Mock
   Future<bool> isConnected() {
     return Future.value(true);
   }
+  @override
+  Future<bool> isInternetAvailable() {
+    return Future.value(true);
+  }
 }
 
 class MockAllocatedAccountsRepository extends Mock

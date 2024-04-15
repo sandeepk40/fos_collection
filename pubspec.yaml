@@ -77,7 +77,7 @@ dependencies:
   encrypt: any #not listing
   basic_utils: any #not listing
   pointycastle: any #not listing
-
+  external_app_launcher: ^4.0.0
 dev_dependencies:
   golden_toolkit: 0.15.0
   flutter_test:

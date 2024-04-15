@@ -22,7 +22,7 @@ class UpdateReceiptsStatusRepositoryImpl extends UpdateReceiptStatusRepository {
   @override
   Future<Result<UpdateReceiptsStatusEntity>> updateReceiptsStatus(
       UpdateReceiptStatusRequestModel updateReceiptStatusRequestModel) async {
-    if (await _networkInfo.isConnected() == false) {
+    if (await _networkInfo.isInternetAvailable() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {

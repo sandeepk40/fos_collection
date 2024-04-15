@@ -34,7 +34,7 @@ class PaymentHistoryRepositoryImpl extends PaymentHistoryRepository {
   @override
   Future<Result<PaymentHistoryEntity>> fetchPaymentHistory(
       {String? hpaNumber, String? branchCode}) async {
-    if (await networkInfo.isConnected() == false) {
+    if (await networkInfo.isInternetAvailable() == false) {
       return Result.success(_fetchOfflinePaymentHistory(hpaNumber ?? ""));
     }
     try {

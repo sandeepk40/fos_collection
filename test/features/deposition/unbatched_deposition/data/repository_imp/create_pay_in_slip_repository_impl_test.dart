@@ -108,7 +108,7 @@ void main() {
             paymentMode: kCash, paymentCollections: paymentCollectionsList);
     test("Create Pay-In Slip when Network is connected", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockCreatePayInSlipApi.createPayInSlipService(
               createPayInSlipRequestModel: createPayInSlipRequestModel))
@@ -124,7 +124,7 @@ void main() {
       CreatePayInSlipResponseModel createPayInSlipResponseModel =
           CreatePayInSlipResponseModel(status: "failure", data: Data());
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(false));
       when(() => mockCreatePayInSlipApi.createPayInSlipService(
               createPayInSlipRequestModel: createPayInSlipRequestModel))
@@ -140,7 +140,7 @@ void main() {
       CreatePayInSlipResponseModel createPayInSlipResponseModel =
           CreatePayInSlipResponseModel(status: "failure", data: Data());
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockCreatePayInSlipApi.createPayInSlipService(
               createPayInSlipRequestModel: createPayInSlipRequestModel))
@@ -154,7 +154,7 @@ void main() {
 
     test("Create Pay-In Slip when API failure, failure => Api Error", () async {
       // Arrange
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockCreatePayInSlipApi.createPayInSlipService(
               createPayInSlipRequestModel: createPayInSlipRequestModel))

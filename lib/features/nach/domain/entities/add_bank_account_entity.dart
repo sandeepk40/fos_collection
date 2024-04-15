@@ -8,7 +8,8 @@ class AddBankAccountEntity with EquatableMixin {
       this.bankName,
       this.accountNumber,
       this.accountHolderName,
-      this.accountType});
+      this.accountType,
+      this.bankAccountDetailsId});
 
   String? hpaNo;
   String? customerType;
@@ -17,6 +18,7 @@ class AddBankAccountEntity with EquatableMixin {
   String? accountNumber;
   String? accountHolderName;
   String? accountType;
+  int? bankAccountDetailsId;
 
   @override
   List<Object?> get props => [
@@ -26,7 +28,8 @@ class AddBankAccountEntity with EquatableMixin {
         bankName,
         accountNumber,
         accountHolderName,
-        accountType
+        accountType,
+        bankAccountDetailsId,
       ];
 
   bool isAllInputValid() {

@@ -1,6 +1,6 @@
 import "package:flutter/cupertino.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/accounts/account_filter/domain/entities/category_entity.dart";
+import 'package:fos_collection/core/components/filter/domain/category_entity.dart';
 import "package:fos_collection/features/accounts/account_filter/presentation/ui/widgets/filter_main_tile_item.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 import "package:dls/theme/app_theme.dart";

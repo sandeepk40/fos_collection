@@ -4,7 +4,7 @@ import "package:dls/fonts/app_fonts.dart";
 import "package:dls/colors/app_colors.dart";
 
 import "../../../../../../core/constants/allocated_accounts_widget_keys.dart";
-import "../../../domain/entities/category_entity.dart";
+import "../../../../../../core/components/filter/domain/category_entity.dart";
 
 class FilterMainTileItem extends StatelessWidget {
   final CategoryEntity? filterItem;

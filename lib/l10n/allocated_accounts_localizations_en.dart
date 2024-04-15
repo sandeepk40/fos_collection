@@ -845,6 +845,39 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get mandateSetUpOnTheSameAccount => 'Do you want to proceed with mandate set up on the same account?';
 
   @override
+  String get businessLine => 'Business line: ';
+
+  @override
+  String get executive => 'Executive';
+
+  @override
+  String get contactNumber => 'Contact number';
+
+  @override
+  String get update => 'Update';
+
+  @override
+  String alertTextAmountReceived(int amount, String date) {
+    return '₹. $amount received on $date';
+  }
+
+  @override
+  String alertTextRepossessionDone(String date) {
+    return 'Repossession done on $date';
+  }
+
+  @override
+  String alertTextLegalInitiated(String date) {
+    return 'Legal initiated on $date';
+  }
+
+  @override
+  String get linkedLoanHeaderText => 'Total # of Accounts:';
+
+  @override
+  String get postedDate => 'Posted date:';
+
+  @override
   String get settlementOfferAvailable => 'Settlement offer available';
 
   @override

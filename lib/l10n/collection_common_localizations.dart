@@ -972,6 +972,18 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'Kms travelled'**
   String get distance;
+
+  /// No description provided for @sso.
+  ///
+  /// In en, this message translates to:
+  /// **'SSO'**
+  String get sso;
+
+  /// No description provided for @yms.
+  ///
+  /// In en, this message translates to:
+  /// **'YMS'**
+  String get yms;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

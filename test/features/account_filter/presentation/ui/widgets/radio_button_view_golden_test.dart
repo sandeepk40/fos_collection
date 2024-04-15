@@ -1,6 +1,6 @@
 import "package:flutter/cupertino.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/accounts/account_filter/domain/entities/category_entity.dart";
+import 'package:fos_collection/core/components/filter/domain/category_entity.dart';
 import "package:fos_collection/features/accounts/account_filter/presentation/ui/filter_screen.dart";
 import "package:fos_collection/features/accounts/account_filter/presentation/ui/widgets/radio_button_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";

@@ -19,6 +19,7 @@ import "../../../../deposition/unbatched_deposition/presentation/ui/unbatched_de
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../hpa_search/presentation/bloc/hpa_search_bloc.dart";
 import "../../../../hpa_search/presentation/ui/hpa_search_screen.dart";
+import "../../../../quick_links/presentation/ui/quick_links_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../bloc/collection_dashboard_bloc.dart";
 import "../../../../../core/extensions/context_extensions.dart";
@@ -438,6 +439,13 @@ class _CollectionBottomNavigationViewState
                               .add(UploadDebugEvent());
                         }
                         break;
+                      case 5:
+                        {
+                          collectionGlobalNavigatorKey.currentState
+                              ?.push(MaterialPageRoute(builder: (context) {
+                            return QuickLinksScreen();
+                          }));
+                        }
                     }
                   },
                 ),
@@ -460,13 +468,13 @@ class _CollectionBottomNavigationViewState
           },
           child: CustomDialogBoxWidget(
             image: AppAsset.withdraw_prompt,
-            title:context.collectionCommonLocalization.accessDisabled,
+            title: context.collectionCommonLocalization.accessDisabled,
             subTitle: RichText(
                 textAlign: TextAlign.center,
                 text: TextSpan(children: [
                   TextSpan(
-                      text:
-                          context.collectionCommonLocalization.youUsedApplicationInOfflineModeBeyondLimit,
+                      text: context.collectionCommonLocalization
+                          .youUsedApplicationInOfflineModeBeyondLimit,
                       style: AppFonts.georamaRegular14)
                 ])),
             primaryButtonTitle:

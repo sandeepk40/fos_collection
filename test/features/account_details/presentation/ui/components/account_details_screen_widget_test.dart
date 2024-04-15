@@ -30,7 +30,7 @@ import "package:fos_collection/features/common/user/domain/repository/user_info_
 import "package:fos_collection/features/common/user_location/data/local/user_location_db_data_source.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
-import '../../../../common/account/mock_data/mock_allocated_accounts_remote_data_source.dart';
+import "../../../../common/account/mock_data/mock_allocated_accounts_remote_data_source.dart";
 import "../../../../collection_dashboard/presentation/bloc/home_screen_bloc_test.dart";
 import "../../../../common/testable_widget_wrapper.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -41,6 +41,10 @@ class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {
   @override
   Future<bool> isConnected() async {
+    return true;
+  }
+  @override
+  Future<bool> isInternetAvailable() async {
     return true;
   }
 }
@@ -101,7 +105,8 @@ void main() async {
           onlineCallApi: MockOnlineCallApi()),
       callStatusRepository: CallStatusRepositoryImpl(
           networkInfo: MockNetworkConnectivityInfo(),
-          callStatusInfoApi: MockCallStatusCompletedApi()));
+          callStatusInfoApi: MockCallStatusCompletedApi()),
+      allocatedAccountsRepository: MockAllocatedAccountsRepository());
   late MockLatLongRepository mockLatLongRepository;
   late MockLegalHistoryRepository mockLegalHistoryRepository;
 

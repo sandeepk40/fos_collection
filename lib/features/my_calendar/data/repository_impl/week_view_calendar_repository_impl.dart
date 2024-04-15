@@ -26,7 +26,7 @@ class WeekViewCalendarRepositoryImpl extends WeekViewCalendarRepository {
   @override
   Future<Result<List<WeekViewCalendarEntity>>> fetchCalendarWeekView(
       String startDate, String endDate, String sapCode) async {
-    if (await networkInfo.isConnected() == false) {
+    if (await networkInfo.isInternetAvailable() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {

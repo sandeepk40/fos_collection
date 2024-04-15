@@ -17,7 +17,7 @@ class LatLongRepositoryImpl extends LatLongRepository {
 
   @override
   Future<Result> fetchLatLong({required String address}) async {
-    if (await networkInfo.isConnected() == false) {
+    if (await networkInfo.isInternetAvailable() == false) {
       return Result.failure(
           ErrorResponse("Offline", ["Please check network!!"]));
     }

@@ -3,57 +3,45 @@ import "package:flutter/cupertino.dart";
 
 import "../../../../../core/collection_enums.dart";
 
-class AlertEntity extends Equatable {
-  String alertTitle;
-  bool? status;
-  String? date;
-  double? amount;
-  AlertType alertType;
-  NachStatus? nachCurrentStatusTypes;
-  String? clusterId;
-  String? hpaNumber;
+class AlertEntity with EquatableMixin {
 
-  AlertEntity({
-    required this.alertTitle,
-    bool? status,
-    String? date,
-    double? amount,
-    required this.alertType,
-    NachStatus? nachCurrentStatusTypes,
-    String? clusterId,
-    String? hpaNumber,
-  });
+  AlertEntity(this.status, this.date, this.amount, this.nachCurrentStatusTypes, this.clusterId, this.hpaNumber, {
+  required this.alertTitle,
+  required this.alertType});
+
+  final String alertTitle;
+  final bool? status;
+  final String? date;
+  final double? amount;
+  final AlertType alertType;
+  final NachStatus? nachCurrentStatusTypes;
+  final String? clusterId;
+  final String? hpaNumber;
+
+
 
   AlertEntity copyWith({
-    String? title,
     bool? status,
     String? date,
     double? amount,
-    AlertType? alertType,
     NachStatus? nachCurrentStatusTypes,
     String? clusterId,
     String? hpaNumber,
+    String? title,
+    AlertType? alertType,
   }) {
-    return AlertEntity(
-        alertTitle: title ?? alertTitle,
-        status: status ?? this.status,
-        date: date ?? this.date,
-        amount: amount ?? this.amount,
-        alertType: alertType ?? this.alertType,
-        nachCurrentStatusTypes: nachCurrentStatusTypes ?? this.nachCurrentStatusTypes,
-        clusterId: clusterId ??this.clusterId,
-        hpaNumber: hpaNumber ?? this.hpaNumber);
+   return AlertEntity(status ?? this.status, date ?? this.date, amount ?? this.amount,  nachCurrentStatusTypes ?? this.nachCurrentStatusTypes, clusterId ?? this.clusterId, hpaNumber ?? this.hpaNumber, alertTitle:  title ?? alertTitle, alertType: alertType ?? this.alertType);
   }
 
   @override
   List<Object?> get props => [
-        alertTitle,
         status,
         date,
         amount,
-        alertType,
         nachCurrentStatusTypes,
         clusterId,
-        hpaNumber
+        hpaNumber,
+        alertTitle,
+        alertType
       ];
 }

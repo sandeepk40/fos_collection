@@ -145,5 +145,7 @@
  "customersCannotPay": "No. of customers that cannot pay",
  "customersWillNotPay": "No. of customers that will not pay",
  "customersNonContactable": "No. of customers non-contactable",
- "distance": "Kms travelled"
+ "distance": "Kms travelled",
+ "sso":"SSO",
+ "yms":"YMS"
  }

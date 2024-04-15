@@ -43,7 +43,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
   @override
   Future<Result<AccountDetailsEntity>> fetchAccountDetails(
       {AccountDetailsRequestModel? accountDetailsRequestModel}) async {
-    if (await networkInfo.isConnected() == false) {
+    if (await networkInfo.isInternetAvailable() == false) {
       return Result.success(getAccountDetailsOffline(
           accountDetailsRequestModel: accountDetailsRequestModel));
     }
@@ -404,73 +404,33 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
     List<AlertEntity> accountAlerts = [];
 
     //if(accountDetailsData.loanDetails?.isPresettlementApproved == true) {
-      accountAlerts.add(AlertEntity(
-          alertTitle: "pre_settlement_offer",
-          status: accountDetailsData.loanDetails?.isPresettlementApproved  ?? false,
-          date: null,
-          //alertType: AlertType.preApprovedSettlement
-          alertType: AlertType.info
-      ));
+    accountAlerts.add(AlertEntity(true, null, null, null, null, null, alertTitle: "pre_settlement_offer", alertType: AlertType.info));
    // }
 
    // if(accountDetailsData.loanDetails?.isSettlementApproved == true) {
-      accountAlerts.add(AlertEntity(
-          alertTitle: "settlement_offer",
-          status: accountDetailsData.loanDetails?.isSettlementApproved ?? false,
-          date: null,
-          alertType: AlertType.settlement
-      ));
+    accountAlerts.add(AlertEntity(true, null, null, null, null, null, alertTitle: "settlement_offer", alertType: AlertType.info));
   //  }
 
    // if(accountDetailsData.loanDetails?.legalInitiated == true){
-      accountAlerts.add(AlertEntity(
-          alertTitle: "legal_initiated",
-          status: accountDetailsData.loanDetails?.legalInitiated ?? false,
-          date: null,
-          alertType: AlertType.info
-      ));
+      accountAlerts.add(AlertEntity(true, null, null, null, null, null, alertTitle: "legal_initiated", alertType: AlertType.info));
     //}
 
-    if(accountDetailsData.loanDetails?.repoStatus == "R"){
-      accountAlerts.add(AlertEntity(
-          alertTitle: "repossession_status",
-          status: accountDetailsData.loanDetails?.repoStatus == "R",
-          date: null,
-          alertType: AlertType.info
-      ));
-    }
+   // if(accountDetailsData.loanDetails?.repoStatus == "R"){
+    accountAlerts.add(AlertEntity(true, null, null, null, null, null, alertTitle: "repossession_status", alertType: AlertType.info));
+   // }
 
+   // if(accountDetailsData.loanDetails?.aic != null && (accountDetailsData.loanDetails?.aic ?? 0) > 0) {
+      accountAlerts.add(AlertEntity(true, null, accountDetailsData.loanDetails?.aic, null, null, null, alertTitle: "aic_pending", alertType: AlertType.info));
+  //  }
 
-
-    if(accountDetailsData.loanDetails?.aic != null && (accountDetailsData.loanDetails?.aic ?? 0) > 0) {
-      accountAlerts.add(AlertEntity(
-        alertTitle: "aic_pending",
-        status: accountDetailsData.loanDetails?.aic != null && (accountDetailsData.loanDetails?.aic ?? 0) > 0,
-        amount: accountDetailsData.loanDetails?.aic,
-        alertType: AlertType.info
-      ));
-    }
-
-
-    if(accountDetailsData.linkedLoanDetails != null && (accountDetailsData.linkedLoanDetails?.length ?? 0) > 0) {
-      accountAlerts.add(AlertEntity(
-          alertTitle: "linked_loans",
-          status: accountDetailsData.linkedLoanDetails != null && (accountDetailsData.linkedLoanDetails?.length ?? 0)> 0,
-          alertType: AlertType.linkedLoans
-      ));
-    }
+    //if(accountDetailsData.linkedLoanDetails != null && (accountDetailsData.linkedLoanDetails?.length ?? 0) > 0) {
+      accountAlerts.add(AlertEntity(true, null, null, null, accountDetailsData.primaryBorrower?.clusterId, accountDetailsData.loanDetails?.loanAccountNumber, alertTitle: "linked_loans", alertType: AlertType.linkedLoans));
+   // }
 
     String nachCurrentStatus = accountDetailsData.loanDetails?.nachStatus ?? NachStatus.none.stringValue;
-    if( nachCurrentStatus.toLowerCase() != NachStatus.active.stringValue.toLowerCase() && nachCurrentStatus.toLowerCase() != NachStatus.none.stringValue.toLowerCase())
-    {
-      accountAlerts.add(AlertEntity(
-          alertTitle: "nach_status",
-          status: true,
-          alertType: AlertType.nachStatus,
-          nachCurrentStatusTypes: _getNachStatus(nachCurrentStatus)
-      ));
-
-    }
+   // if( nachCurrentStatus.toLowerCase() != NachStatus.active.stringValue.toLowerCase() && nachCurrentStatus.toLowerCase() != NachStatus.none.stringValue.toLowerCase()) {
+      accountAlerts.add(AlertEntity(true, null, null, _getNachStatus(nachCurrentStatus), accountDetailsData.primaryBorrower?.clusterId, accountDetailsData.loanDetails?.loanAccountNumber, alertTitle: "nach_status", alertType: AlertType.nachStatus));
+   // }
 
     return accountAlerts;
   }

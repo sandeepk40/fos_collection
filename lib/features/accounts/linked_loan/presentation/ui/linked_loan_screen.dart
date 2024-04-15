@@ -263,20 +263,27 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
                                   left: Constants.kPadding10,
                                   bottom: Constants.kPadding10),
                               child: ChipListWidget(
-                                filterListWithSelectedItems:
-                                  state.filterListWithSelectedItems,
+                                  filterListWithSelectedItems:
+                                      state.filterListWithSelectedItems,
                                   chipsList: state.chipsList,
-                                  selectedFilterCount:state.selectedFilterCount,
-                                  searchFilterModel:state.searchFilterModel,
-                                  onTapSelectChip:(selectedFilterClosure) {
-                                getSelectedFilterClosure(
-                                    context: context, selectedCategory: selectedFilterClosure);
-                              },updateSelectedFiltersClosure: (selectedFilterList) {
-                                applyFiltersClosure(
-                                    context: context, selectedFilterList: selectedFilterList);
-                              },onCloseFilter: () {
-                                onCloseFilter(context);
-                              }),
+                                  selectedFilterCount:
+                                      state.selectedFilterCount,
+                                  searchFilterModel: state.searchFilterModel,
+                                  onTapSelectChip: (selectedFilterClosure) {
+                                    getSelectedFilterClosure(
+                                        context: context,
+                                        selectedCategory:
+                                            selectedFilterClosure);
+                                  },
+                                  updateSelectedFiltersClosure:
+                                      (selectedFilterList) {
+                                    applyFiltersClosure(
+                                        context: context,
+                                        selectedFilterList: selectedFilterList);
+                                  },
+                                  onCloseFilter: () {
+                                    onCloseFilter(context);
+                                  }),
                             ),
                           ),
                           Expanded(
@@ -295,9 +302,17 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
                                               ?.linkedLoans?.isNotEmpty ??
                                           false) {
                                         return LinkedLoanCardWidget(
-                                            linkedLoanItem: state
-                                                .linkedLoanDataEntity!
-                                                .linkedLoans![index]);
+                                          linkedLoanItem: state
+                                              .linkedLoanDataEntity!
+                                              .linkedLoans![index],
+                                          onInfoIconTap: (Offset offset,
+                                              LinkedLoanItemEntity entity) {
+                                            _showInfoToolTip(
+                                                context: context,
+                                                offset: offset,
+                                                linkedLoanItem: entity);
+                                          },
+                                        );
                                       } else {
                                         return IgnorePointer();
                                       }
@@ -338,13 +353,15 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
   }
 
   void getSelectedFilterClosure(
-      {required BuildContext context, required SubCategoryEntity selectedCategory}) {
+      {required BuildContext context,
+      required SubCategoryEntity selectedCategory}) {
     SubCategoryEntity selectedChip = selectedCategory;
     context.read<LinkedLoanBloc>().add(UpdateSelectedChipEvent(selectedChip));
   }
 
   void applyFiltersClosure(
-      {required BuildContext context, required List<CategoryEntity> selectedFilterList}) {
+      {required BuildContext context,
+      required List<CategoryEntity> selectedFilterList}) {
     context
         .read<LinkedLoanBloc>()
         .add(UpdateDataOnApplyFilterListEvent(selectedFilterList));
@@ -384,8 +401,10 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
     timerService?.cancelTimer();
   }
 
-  void _showInfoToolTip(BuildContext context, Offset offset,
-      LinkedLoanItemEntity linkedLoanItem) {
+  void _showInfoToolTip(
+      {required BuildContext context,
+      required Offset offset,
+      required LinkedLoanItemEntity linkedLoanItem}) {
     showDialog(
         context: context,
         barrierColor: Colors.transparent,

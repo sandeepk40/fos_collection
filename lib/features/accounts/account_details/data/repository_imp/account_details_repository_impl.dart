@@ -412,11 +412,11 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
   //  }
 
    // if(accountDetailsData.loanDetails?.legalInitiated == true){
-      accountAlerts.add(AlertEntity(true, null, null, null, null, null, alertTitle: "legal_initiated", alertType: AlertType.legalInitiated));
+      accountAlerts.add(AlertEntity(true, accountDetailsData.legalInitiatedDate, null, null, null, null, alertTitle: "legal_initiated", alertType: AlertType.legalInitiated));
     //}
 
    // if(accountDetailsData.loanDetails?.repoStatus == "R"){
-    accountAlerts.add(AlertEntity(true, null, null, null, null, null, alertTitle: "repossession_status", alertType: AlertType.repossessStatus));
+    accountAlerts.add(AlertEntity(true, accountDetailsData.repossessionDate, null, null, null, null, alertTitle: "repossession_status", alertType: AlertType.repossessStatus));
    // }
 
    // if(accountDetailsData.loanDetails?.aic != null && (accountDetailsData.loanDetails?.aic ?? 0) > 0) {
@@ -429,7 +429,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
 
     String nachCurrentStatus = accountDetailsData.loanDetails?.nachStatus ?? NachStatus.none.stringValue;
    // if( nachCurrentStatus.toLowerCase() != NachStatus.active.stringValue.toLowerCase() && nachCurrentStatus.toLowerCase() != NachStatus.none.stringValue.toLowerCase()) {
-      accountAlerts.add(AlertEntity(true, null, null, _getNachStatus(nachCurrentStatus), accountDetailsData.primaryBorrower?.clusterId, accountDetailsData.loanDetails?.loanAccountNumber, alertTitle: "nach_status", alertType: AlertType.nachStatus));
+   //   accountAlerts.add(AlertEntity(true, null, null, _getNachStatus(nachCurrentStatus), accountDetailsData.primaryBorrower?.clusterId, accountDetailsData.loanDetails?.loanAccountNumber, alertTitle: "nach_status", alertType: AlertType.nachStatus));
    // }
 
     return accountAlerts;

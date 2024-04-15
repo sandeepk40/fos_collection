@@ -83,6 +83,12 @@ class AccountDetailsData {
   @JsonKey(name: "allocatedToCurrentUser", defaultValue: false)
   bool? allocatedToCurrentUser;
 
+  @JsonKey(name: "legalInitiatedDate", defaultValue: "")
+  String? legalInitiatedDate;
+
+  @JsonKey(name: "repossessionDate", defaultValue: "")
+  String? repossessionDate;
+
   AccountDetailsData(
       {this.loanAccountNumber,
       this.accountType,
@@ -96,7 +102,10 @@ class AccountDetailsData {
       this.loanAccountBranchCode,
       this.allocatedUser,
       this.vehicleDetails,
-      this.allocatedToCurrentUser});
+      this.allocatedToCurrentUser,
+      this.legalInitiatedDate,
+      this.repossessionDate
+      });
 
   factory AccountDetailsData.fromJson(Map<String, dynamic> json) =>
       _$AccountDetailsDataFromJson(json);

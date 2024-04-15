@@ -15,7 +15,6 @@ import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
-import "../../../../../core/utils/network_helper.dart";
 import "../../../../../core/utils/printer_utils.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../network/network_service.dart";
@@ -62,12 +61,9 @@ import "../../domain/repositories/legal_history_repository.dart";
 import "../../domain/repositories/payment_history_repository.dart";
 import "../../domain/repositories/record_payment_print_repository.dart";
 import "../../domain/repositories/resend_receipt_repository.dart";
-import "../../../../../core/utils/PrinterUtils.dart";
 import "package:collection/collection.dart";
-part "account_details_event.dart";
 import "../account_details_constants.dart";
 import "../ui/components/doc_sub_type_enum_extensions.dart";
-
 part "account_details_data_state.dart";
 part "account_details_event.dart";
 

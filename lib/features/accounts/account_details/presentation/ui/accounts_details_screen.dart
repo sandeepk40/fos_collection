@@ -742,6 +742,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                       break;
                                   }
                                 },
+                                isExpanded: false,
                               ),
                               const SizedBox(
                                 height: Constants.kPadding24,

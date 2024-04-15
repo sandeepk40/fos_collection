@@ -34,7 +34,6 @@ import "../../../../common/account/mock_data/mock_allocated_accounts_remote_data
 import "../../../../collection_dashboard/presentation/bloc/home_screen_bloc_test.dart";
 import "../../../../common/testable_widget_wrapper.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "../../../../payment/presentation/ui/components/collect_payment_screen_widget_test.dart";
 import "../../../mock_data/mock_account_details_remote_data_source.dart";
 
 class MockNetworkConnectivityInfo extends Mock

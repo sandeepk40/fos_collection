@@ -9,25 +9,25 @@ void main() {
   late GoldenBuilder builder;
 
   setUp(
-        () => {builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 1)},
+    () => {builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 1)},
   );
 
-  Widget mainFilterCard(
-      {
-        required SubFilterTypeEnum viewType
-      }) {
-
-    return FilterBottomView(clearAll: () {  },applyFilters: (){},strClearAll: "Clear All", strApply: "Apply", disabled: false,);
+  Widget mainFilterCard({required SubFilterTypeEnum viewType}) {
+    return FilterBottomView(
+      clearAll: () {},
+      applyFilters: () {},
+      strClearAll: "Clear All",
+      strApply: "Apply",
+      disabled: false,
+    );
   }
 
   testGoldens(
     "Filter Bottom bar Card",
-        (tester) async {
-      builder
-          .addScenario(
+    (tester) async {
+      builder.addScenario(
         "Filter Main Listing Card selected",
-        mainFilterCard(viewType:  SubFilterTypeEnum.radioSingleSelectView
-        ),
+        mainFilterCard(viewType: SubFilterTypeEnum.radioSingleSelectView),
       );
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: materialAppWrapper(
@@ -37,5 +37,4 @@ void main() {
       await screenMatchesGolden(tester, "filter_bottom_bar_golden_test_npc");
     },
   );
-
 }

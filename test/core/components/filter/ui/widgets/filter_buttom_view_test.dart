@@ -6,20 +6,23 @@ import "package:fos_collection/core/components/filter/presentation/widgets/filte
 
 void main() {
   testWidgets("Add and remove a todo", (tester) async {
-
-     Widget testWidget = MediaQuery(
-         data: MediaQueryData(),
-         child: MaterialApp(home: Scaffold(body:
-         FilterBottomView(clearAll: () {  },
-             applyFilters: (){}, strApply: "", strClearAll: "", disabled: false,
-         )))
-     );
+    Widget testWidget = MediaQuery(
+        data: MediaQueryData(),
+        child: MaterialApp(
+            home: Scaffold(
+                body: FilterBottomView(
+          clearAll: () {},
+          applyFilters: () {},
+          strApply: "",
+          strClearAll: "",
+          disabled: false,
+        ))));
 
     // Build the widget.
-    await tester.pumpWidget( testWidget);
+    await tester.pumpWidget(testWidget);
 
-     await tester.tap(find.byType(OutlinedButtonWidget).last);
-     await tester.tap(find.byType(FilledButtonWidget).last);
+    await tester.tap(find.byType(OutlinedButtonWidget).last);
+    await tester.tap(find.byType(FilledButtonWidget).last);
 
     // Rebuild the widget with the new item.
     await tester.pump();

@@ -21,7 +21,10 @@ void main() {
     ];
 
     return Container(
-        width: 300, height: 343, child: RadioButtonView(items, (value) {}));
+        width: 300,
+        height: 343,
+        child: RadioButtonView(
+            subFilterCategory: items, onSubCategorySelected: (value) {}));
   }
 
   testGoldens(

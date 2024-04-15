@@ -150,17 +150,24 @@ class CustomerDetailsWidget extends StatelessWidget {
                   return SizedBox(height: Constants.kSize14);
                 }),
           ),
-          InkWell(
-            onTap: () {
+          Visibility(
+            visible: (accountDetailsEntity.alerts?.length ?? 0 )> 1,
+            child: Column(
+            children: [
+              InkWell(
+                onTap: () {
 
-            },
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-              child: Text(
-                isExpanded ? "View less" : "View more",
-                style: TextStyle(color: Colors.blue),
+                },
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                  child: Text(
+                    isExpanded ? "View less" : "View more",
+                    style: TextStyle(color: Colors.blue),
+                  ),
+                ),
               ),
-            ),
+            ],
+          ),
           ),
           const SizedBox(
             height: Constants.kSize16,

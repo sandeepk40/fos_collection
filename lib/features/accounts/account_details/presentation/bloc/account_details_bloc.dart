@@ -62,6 +62,9 @@ import "../../domain/repositories/legal_history_repository.dart";
 import "../../domain/repositories/payment_history_repository.dart";
 import "../../domain/repositories/record_payment_print_repository.dart";
 import "../../domain/repositories/resend_receipt_repository.dart";
+import "../../../../../core/utils/PrinterUtils.dart";
+import "package:collection/collection.dart";
+part "account_details_event.dart";
 import "../account_details_constants.dart";
 import "../ui/components/doc_sub_type_enum_extensions.dart";
 
@@ -280,7 +283,7 @@ class AccountDetailsBloc
         0) {
       contactNumberEntity = accountDetailsEntity
           .borrowerDetailsEntity?.contactNumbers
-          ?.firstWhere((element) => element.type == kPrimaryNumber);
+          ?.firstWhereOrNull((element) => element.type == kPrimaryNumber);
       contactNo = contactNumberEntity?.phoneNumber ?? "";
     }
 

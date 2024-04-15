@@ -141,9 +141,11 @@ enum DocSubTypes {
 enum AlertType{
   preApprovedSettlement,
   settlement,
-  nachStatus,
+  legalInitiated,
+  repossessStatus,
+  aicPendingStatus,
   linkedLoans,
-  info,
+  nachStatus,
   none,
 }
 

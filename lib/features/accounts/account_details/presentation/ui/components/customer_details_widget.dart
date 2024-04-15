@@ -24,18 +24,17 @@ class CustomerDetailsWidget extends StatelessWidget {
   final Function(AlertType alertType)? onAlertTap;
   final bool isExpanded;
 
-  const CustomerDetailsWidget(
-      {Key? key,
-      required this.accountDetailsEntity,
-      this.hpaNumber = "",
-      this.userName = "",
-      required this.listContactNumber,
-      this.onActionTap,
-      this.onRegisterNACHTap,
-      this.onAlertTap,
-      this.isExpanded = true,
-      })
-      : super(key: key);
+  const CustomerDetailsWidget({
+    Key? key,
+    required this.accountDetailsEntity,
+    this.hpaNumber = "",
+    this.userName = "",
+    required this.listContactNumber,
+    this.onActionTap,
+    this.onRegisterNACHTap,
+    this.onAlertTap,
+    this.isExpanded = true,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -137,25 +136,25 @@ class CustomerDetailsWidget extends StatelessWidget {
             ),
             child: ListView.separated(
                 shrinkWrap: true,
-                itemCount: isExpanded ?accountDetailsEntity.alerts!.length : 1,
+                itemCount: isExpanded ? accountDetailsEntity.alerts!.length : 1,
                 itemBuilder: (BuildContext context, int index) {
                   return AlertWidget(
-                    alertEntity: accountDetailsEntity.alerts![index],
-                    showInfoWindow: accountDetailsEntity.alerts![index].alertType == AlertType.info,
-                    title: accountDetailsEntity.alerts![index].alertTitle,
-                    prefixIcon: accountDetailsEntity.alerts![index].alertType == AlertType.info ? FOSIcons.info_blue : FOSIcons.error_icon,
-                    suffixIcon: accountDetailsEntity.alerts![index].alertType != AlertType.info ? FOSIcons.arrow_icon : null,
-                    onClickAlert: onAlertTap
-                  );
+                      alertEntity: accountDetailsEntity.alerts![index],
+                      showInfoWindow: _showInfo(
+                          accountDetailsEntity.alerts![index].alertType),
+                      title: accountDetailsEntity.alerts![index].alertTitle,
+                      prefixIcon: _prefixIcon(
+                          accountDetailsEntity.alerts![index].alertType),
+                      suffixIcon: _suffixIcon(
+                          accountDetailsEntity.alerts![index].alertType),
+                      onClickAlert: onAlertTap);
                 },
                 separatorBuilder: (BuildContext context, int index) {
                   return SizedBox(height: Constants.kSize14);
                 }),
           ),
           InkWell(
-            onTap: () {
-
-            },
+            onTap: () {},
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
               child: Text(
@@ -164,12 +163,53 @@ class CustomerDetailsWidget extends StatelessWidget {
               ),
             ),
           ),
-           const SizedBox(
-             height: Constants.kSize16,
-           ),
+          const SizedBox(
+            height: Constants.kSize16,
+          ),
         ],
       ),
     );
   }
 
+  bool _showInfo(AlertType alertType) {
+    return (alertType == AlertType.aicPendingStatus) ||
+        (alertType == AlertType.repossessStatus) ||
+        (alertType == AlertType.legalInitiated) ||
+        (alertType == AlertType.settlement) ||
+        (alertType == AlertType.preApprovedSettlement);
+  }
+
+  IconData? _prefixIcon(AlertType alertType) {
+    switch (alertType) {
+      case AlertType.preApprovedSettlement:
+      case AlertType.settlement:
+      case AlertType.repossessStatus:
+      case AlertType.aicPendingStatus:
+        return FOSIcons.info_blue;
+
+      case AlertType.nachStatus:
+      case AlertType.legalInitiated:
+        return FOSIcons.error_icon;
+
+      case AlertType.linkedLoans:
+      case AlertType.none:
+        return null;
+    }
+  }
+
+  IconData? _suffixIcon(AlertType alertType) {
+    switch (alertType) {
+      case AlertType.nachStatus:
+      case AlertType.linkedLoans:
+        return FOSIcons.arrow_icon;
+
+      case AlertType.preApprovedSettlement:
+      case AlertType.settlement:
+      case AlertType.repossessStatus:
+      case AlertType.aicPendingStatus:
+      case AlertType.legalInitiated:
+      case AlertType.none:
+        return null;
+    }
+  }
 }

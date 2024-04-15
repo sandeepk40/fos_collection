@@ -404,23 +404,23 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
     List<AlertEntity> accountAlerts = [];
 
     //if(accountDetailsData.loanDetails?.isPresettlementApproved == true) {
-    accountAlerts.add(AlertEntity(true, null, null, null, null, null, alertTitle: "pre_settlement_offer", alertType: AlertType.info));
+    accountAlerts.add(AlertEntity(true, null, null, null, null, null, alertTitle: "pre_settlement_offer", alertType: AlertType.preApprovedSettlement));
    // }
 
    // if(accountDetailsData.loanDetails?.isSettlementApproved == true) {
-    accountAlerts.add(AlertEntity(true, null, null, null, null, null, alertTitle: "settlement_offer", alertType: AlertType.info));
+    accountAlerts.add(AlertEntity(true, null, null, null, null, null, alertTitle: "settlement_offer", alertType: AlertType.settlement));
   //  }
 
    // if(accountDetailsData.loanDetails?.legalInitiated == true){
-      accountAlerts.add(AlertEntity(true, null, null, null, null, null, alertTitle: "legal_initiated", alertType: AlertType.info));
+      accountAlerts.add(AlertEntity(true, null, null, null, null, null, alertTitle: "legal_initiated", alertType: AlertType.legalInitiated));
     //}
 
    // if(accountDetailsData.loanDetails?.repoStatus == "R"){
-    accountAlerts.add(AlertEntity(true, null, null, null, null, null, alertTitle: "repossession_status", alertType: AlertType.info));
+    accountAlerts.add(AlertEntity(true, null, null, null, null, null, alertTitle: "repossession_status", alertType: AlertType.repossessStatus));
    // }
 
    // if(accountDetailsData.loanDetails?.aic != null && (accountDetailsData.loanDetails?.aic ?? 0) > 0) {
-      accountAlerts.add(AlertEntity(true, null, accountDetailsData.loanDetails?.aic, null, null, null, alertTitle: "aic_pending", alertType: AlertType.info));
+      accountAlerts.add(AlertEntity(true, null, accountDetailsData.loanDetails?.aic, null, null, null, alertTitle: "aic_pending", alertType: AlertType.aicPendingStatus));
   //  }
 
     //if(accountDetailsData.linkedLoanDetails != null && (accountDetailsData.linkedLoanDetails?.length ?? 0) > 0) {

@@ -27,6 +27,8 @@ class AlertWidget extends StatelessWidget {
   final IconData? suffixIcon;
   String? infoWindowTitleKey;
   String? infoWindowTitleValue;
+  final String? userMessageTitle;
+  final String? userMessageInfo;
 
   AlertWidget({
     required this.title,
@@ -43,6 +45,8 @@ class AlertWidget extends StatelessWidget {
     this.showInfoWindow = false,
     this.onClickAlert,
     this.alertEntity,
+    this.userMessageTitle,
+    this.userMessageInfo
   });
 
   @override
@@ -66,11 +70,14 @@ class AlertWidget extends StatelessWidget {
                       child: RichText(
                         text: TextSpan(children: [
                           TextSpan(
-                              text: "${context.allocatedAccountLocalization.settlementValidTill}: ",
+                              text: _getTitle(context, alertEntity) ,
                               style: AppFonts.georamaRegular12),
                           TextSpan(
-                              text: "27-May-2024",
-                              style: AppFonts.georamaSemiBold12)
+                              text: alertEntity?.date,
+                              style: AppFonts.georamaSemiBold12),
+                          TextSpan(
+                              text: _getTitle(context, alertEntity) ,
+                              style: AppFonts.georamaRegular12),
                         ]),
                       ),
                     ),
@@ -95,27 +102,23 @@ class AlertWidget extends StatelessWidget {
         InkWell(
           onTap: () {
             switch(alertEntity?.alertType ?? AlertType.none){
-              case AlertType.preApprovedSettlement:
-              case AlertType.settlement:
               case AlertType.nachStatus:
               case AlertType.linkedLoans:
                   onClickAlert?.call(alertEntity?.alertType ?? AlertType.none);
                   break;
-              case AlertType.info:
-                    valueNotifierInfoWindow.value = !valueNotifierInfoWindow.value;
+
+              case AlertType.settlement:
+              case AlertType.preApprovedSettlement:
+              case AlertType.legalInitiated:
+              case AlertType.aicPendingStatus:
+              case AlertType.repossessStatus:
+                valueNotifierInfoWindow.value = !valueNotifierInfoWindow.value;
                     break;
+
               case AlertType.none:
                 onClickAlert?.call(alertEntity?.alertType ?? AlertType.none);
                     break;
             }
-
-            /*if (alertEntity?.alertType == AlertType.nachStatus && alertEntity?.nachCurrentStatusTypes == NachStatus.inActive.stringValue) {
-              onClickAlert?.call(alertEntity?.alertType ?? AlertType.none);
-            } else {
-              if (showInfoWindow) {
-                valueNotifierInfoWindow.value = !valueNotifierInfoWindow.value;
-              }
-            }*/
           },
           child: Container(
             width: width,
@@ -165,4 +168,26 @@ class AlertWidget extends StatelessWidget {
       ],
     );
   }
+
+  String? _getTitle(BuildContext context,AlertEntity? alertEntity) {
+    switch(alertEntity?.alertType ?? AlertType.none){
+      case AlertType.preApprovedSettlement:
+      case AlertType.settlement:
+        return "${context.allocatedAccountLocalization.settlementValidTill}: ";
+      case AlertType.legalInitiated:
+        return "${context.allocatedAccountLocalization.legalInitiatedText}: ";
+      case AlertType.nachStatus:
+        break;
+      case AlertType.linkedLoans:
+        break;
+      case AlertType.none:
+        break;
+      case AlertType.repossessStatus:
+        return "${context.allocatedAccountLocalization.legalInitiatedText}: ";
+      case AlertType.aicPendingStatus:
+        return "${context.allocatedAccountLocalization.legalInitiatedText}: ";
+    }
+  }
+
+
 }

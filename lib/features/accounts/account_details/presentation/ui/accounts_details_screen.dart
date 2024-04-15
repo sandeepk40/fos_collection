@@ -34,7 +34,9 @@ import "../../../../nach/nach_constants.dart";
 import "../../../../nach/presentation/ui/select_bank_account_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
+import "../../../linked_loan/presentation/ui/linked_loan_screen.dart";
 import "../../data/model/account_details_request_model.dart";
+import "../../domain/entities/account_details_entity.dart";
 import "../../domain/entities/contact_address_entity.dart";
 import "../bloc/account_details_bloc.dart";
 import "components/device_list_widget.dart";
@@ -663,8 +665,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                     case AlertType.linkedLoans:
                                       collectionGlobalNavigatorKey.currentState
                                           ?.push(MaterialPageRoute(builder: (context) {
-                                        //TODO: Replace with Linked Loan Detail Screen
-                                        return RaiseATicketScreen();
+                                        return LinkedLoanScreen(
+                                          accountDetailsEntity: state.accountDetailsEntity ?? AccountDetailsEntity(),
+                                        );
                                       }));
                                       break;
 
@@ -729,10 +732,13 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
 
                                     case AlertType.settlement:
                                     case AlertType.preApprovedSettlement:
-                                    case AlertType.info:
-                                      break;
-
                                     case AlertType.none:
+                                      break;
+                                    case AlertType.legalInitiated:
+                                      break;
+                                    case AlertType.repossessStatus:
+                                      break;
+                                    case AlertType.aicPendingStatus:
                                       break;
                                   }
                                 },

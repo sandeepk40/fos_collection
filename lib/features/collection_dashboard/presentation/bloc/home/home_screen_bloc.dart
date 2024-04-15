@@ -172,8 +172,8 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
       userInfoEntity = await userInfoRepository.getUserInfo();
     }
     //TODO - Remove loggedInUserMobileNumber, loggedInUserEmail variable and directly use from realm table user info
-    loggedInUserMobileNumber = userInfoEntity?.mobileNo;
-    loggedInUserEmail = userInfoEntity?.emailId;
+    loggedInUserMobileNumber = userInfoEntity.mobileNo;
+    loggedInUserEmail = userInfoEntity.emailId;
     int? unReadNotificationCount =
         await notificationsRepository.getUnReadNotificationCount();
     emit(state.copyWith(

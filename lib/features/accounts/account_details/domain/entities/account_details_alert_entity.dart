@@ -3,13 +3,11 @@ import "package:flutter/cupertino.dart";
 
 import "../../../../../core/collection_enums.dart";
 
-class AlertEntity with EquatableMixin {
+class AccountDetailsAlertEntity with EquatableMixin {
+  AccountDetailsAlertEntity(this.status, this.date, this.amount,
+      this.nachCurrentStatusTypes, this.clusterId, this.hpaNumber,
+      {required this.alertType});
 
-  AlertEntity(this.status, this.date, this.amount, this.nachCurrentStatusTypes, this.clusterId, this.hpaNumber, {
-  required this.alertTitle,
-  required this.alertType});
-
-  final String alertTitle;
   final bool? status;
   final String? date;
   final double? amount;
@@ -18,19 +16,23 @@ class AlertEntity with EquatableMixin {
   final String? clusterId;
   final String? hpaNumber;
 
-
-
-  AlertEntity copyWith({
+  AccountDetailsAlertEntity copyWith({
     bool? status,
     String? date,
     double? amount,
     NachCurrentStatusTypes? nachCurrentStatusTypes,
     String? clusterId,
     String? hpaNumber,
-    String? title,
     AlertType? alertType,
   }) {
-   return AlertEntity(status ?? this.status, date ?? this.date, amount ?? this.amount,  nachCurrentStatusTypes ?? this.nachCurrentStatusTypes, clusterId ?? this.clusterId, hpaNumber ?? this.hpaNumber, alertTitle:  title ?? alertTitle, alertType: alertType ?? this.alertType);
+    return AccountDetailsAlertEntity(
+        status ?? this.status,
+        date ?? this.date,
+        amount ?? this.amount,
+        nachCurrentStatusTypes ?? this.nachCurrentStatusTypes,
+        clusterId ?? this.clusterId,
+        hpaNumber ?? this.hpaNumber,
+        alertType: alertType ?? this.alertType);
   }
 
   @override
@@ -41,7 +43,6 @@ class AlertEntity with EquatableMixin {
         nachCurrentStatusTypes,
         clusterId,
         hpaNumber,
-        alertTitle,
         alertType
       ];
 }

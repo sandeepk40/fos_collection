@@ -110,7 +110,7 @@ class AccountDetailsDataState extends Equatable {
   final FileType? docType;
   final String? statCardData;
   final String? fileName;
-  final List<AlertEntity>? alerts;
+  final List<AccountDetailsAlertEntity>? alerts;
 
   AccountDetailsDataState copyWith({
     String? callerId,
@@ -137,7 +137,7 @@ class AccountDetailsDataState extends Equatable {
     FileType? docType,
     String? statCardData,
     String? fileName,
-    List<AlertEntity>? alerts
+    List<AccountDetailsAlertEntity>? alerts
   }) {
     return AccountDetailsDataState(
       callerId: callerId ?? this.callerId,

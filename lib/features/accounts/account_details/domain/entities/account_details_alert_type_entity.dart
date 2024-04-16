@@ -2,10 +2,10 @@ import "package:equatable/equatable.dart";
 
 import "../../../../../core/collection_enums.dart";
 
-class AlertTypeEntity extends Equatable {
+class AccountDetailsAlertTypeEntity extends Equatable {
   AlertType alertType;
 
-  AlertTypeEntity(this.alertType);
+  AccountDetailsAlertTypeEntity(this.alertType);
 
   @override
   List<Object?> get props => [];

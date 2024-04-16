@@ -6,8 +6,7 @@ import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
-import "../../domain/entities/AlertEntity.dart";
-import "../../domain/entities/alert_type_entity.dart";
+import "../../domain/entities/account_details_alert_entity.dart";
 import "../../domain/entities/contact_address_entity.dart";
 import "../../domain/entities/collateral_details_entity.dart";
 import "../../domain/entities/location_history_entity.dart";
@@ -172,7 +171,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
 
   AccountDetailsEntity mapAccountDetailsEntity(
       AccountDetailsData accountDetailsData) {
-    List<AlertEntity> alerts = processAlerts(accountDetailsData);
+    List<AccountDetailsAlertEntity> alerts = processAlerts(accountDetailsData);
 
     return AccountDetailsEntity(
       alerts: alerts,
@@ -400,61 +399,70 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
     );
   }
 
-  List<AlertEntity> processAlerts(AccountDetailsData accountDetailsData) {
-    List<AlertEntity> accountAlerts = [];
+  List<AccountDetailsAlertEntity> processAlerts(
+      AccountDetailsData accountDetailsData) {
+    List<AccountDetailsAlertEntity> accountAlerts = [];
 
     if (accountDetailsData.loanDetails?.isPresettlementApproved == true) {
-      accountAlerts.add(AlertEntity(true, accountDetailsData.loanDetails?.settlementValidTill, null, null, null, null,
-          alertTitle: "pre_settlement_offer",
+      accountAlerts.add(AccountDetailsAlertEntity(
+          true,
+          accountDetailsData.loanDetails?.settlementValidTill,
+          null,
+          null,
+          null,
+          null,
           alertType: AlertType.preApprovedSettlement));
     }
 
     if (accountDetailsData.loanDetails?.isSettlementApproved == true) {
-      accountAlerts.add(AlertEntity(true, accountDetailsData.loanDetails?.settlementValidTill, null, null, null, null,
-          alertTitle: "settlement_offer", alertType: AlertType.settlement));
+      accountAlerts.add(AccountDetailsAlertEntity(
+          true,
+          accountDetailsData.loanDetails?.settlementValidTill,
+          null,
+          null,
+          null,
+          null,
+          alertType: AlertType.settlement));
     }
 
     if (accountDetailsData.loanDetails?.legalInitiated == true) {
-      accountAlerts.add(AlertEntity(
+      accountAlerts.add(AccountDetailsAlertEntity(
           true,
           accountDetailsData.loanDetails?.legalInitiatedDate,
           null,
           null,
           null,
           null,
-          alertTitle: "legal_initiated",
           alertType: AlertType.legalInitiated));
     }
 
     if (accountDetailsData.loanDetails?.repoStatus == "R") {
-      accountAlerts.add(AlertEntity(
+      accountAlerts.add(AccountDetailsAlertEntity(
           true,
           accountDetailsData.loanDetails?.repossessionDate,
           null,
           null,
           null,
           null,
-          alertTitle: "repossession_status",
           alertType: AlertType.repossessStatus));
     }
 
     if (accountDetailsData.loanDetails?.aic != null &&
         (accountDetailsData.loanDetails?.aic ?? 0) > 0) {
-      accountAlerts.add(AlertEntity(
+      accountAlerts.add(AccountDetailsAlertEntity(
           true, null, accountDetailsData.loanDetails?.aic, null, null, null,
-          alertTitle: "aic_pending", alertType: AlertType.aicPendingStatus));
+          alertType: AlertType.aicPendingStatus));
     }
 
     if (accountDetailsData.linkedLoanDetails != null &&
         (accountDetailsData.linkedLoanDetails?.length ?? 0) > 0) {
-      accountAlerts.add(AlertEntity(
+      accountAlerts.add(AccountDetailsAlertEntity(
           true,
           null,
           null,
           null,
           accountDetailsData.primaryBorrower?.clusterId,
           accountDetailsData.loanDetails?.loanAccountNumber,
-          alertTitle: "linked_loans",
           alertType: AlertType.linkedLoans));
     }
 
@@ -472,7 +480,6 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
           _getNachStatus(nachCurrentStatus),
           accountDetailsData.primaryBorrower?.clusterId,
           accountDetailsData.loanDetails?.loanAccountNumber,
-          alertTitle: "nach_status",
           alertType: AlertType.nachStatus));
     }*/
 

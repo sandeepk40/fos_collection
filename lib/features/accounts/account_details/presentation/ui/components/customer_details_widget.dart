@@ -3,13 +3,13 @@ import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
-import "package:fos_collection/features/accounts/account_details/presentation/ui/components/alert_widget.dart";
 import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/constants/app_colors.dart";
 import "../../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../domain/entities/account_details_entity.dart";
 import "contact_action_item_widget.dart";
+import "customer_card_alert_list_item_alert_widget.dart";
 
 class CustomerDetailsWidget extends StatelessWidget {
   final AccountDetailsEntity accountDetailsEntity;
@@ -137,11 +137,10 @@ class CustomerDetailsWidget extends StatelessWidget {
                 shrinkWrap: true,
                 itemCount: isExpanded ? accountDetailsEntity.alerts!.length : 1,
                 itemBuilder: (BuildContext context, int index) {
-                  return AlertWidget(
+                  return CustomerCardAlertListItemWidget(
                       alertEntity: accountDetailsEntity.alerts![index],
                       showInfoWindow: _showInfo(
                           accountDetailsEntity.alerts![index].alertType),
-                      title: accountDetailsEntity.alerts![index].alertTitle,
                       prefixIcon: _prefixIcon(
                           accountDetailsEntity.alerts![index].alertType),
                       suffixIcon: _suffixIcon(

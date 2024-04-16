@@ -9,10 +9,9 @@ import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/components/info_window_widget.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../../core/utils/common_utils.dart";
-import "../../../domain/entities/AlertEntity.dart";
+import "../../../domain/entities/account_details_alert_entity.dart";
 
-class AlertWidget extends StatelessWidget {
-  final String title;
+class CustomerCardAlertListItemWidget extends StatelessWidget {
   final TextStyle? fontStyle;
   final double? textRightPadding;
   final double? textLeftPadding;
@@ -21,7 +20,7 @@ class AlertWidget extends StatelessWidget {
   final double? width;
   final bool showInfoWindow;
   Function(AlertType)? onClickAlert;
-  AlertEntity? alertEntity;
+  AccountDetailsAlertEntity? alertEntity;
   final Color? prefixIconColor;
   final Color? sufixIconColor;
   final IconData? prefixIcon;
@@ -31,8 +30,7 @@ class AlertWidget extends StatelessWidget {
   final String? userMessageTitle;
   final String? userMessageInfo;
 
-  AlertWidget({
-    required this.title,
+  CustomerCardAlertListItemWidget({
     this.prefixIcon,
     this.suffixIcon,
     this.prefixIconColor,
@@ -171,7 +169,7 @@ class AlertWidget extends StatelessWidget {
     );
   }
 
-  String? _getAlertTitle(BuildContext context,AlertEntity? alertEntity) {
+  String? _getAlertTitle(BuildContext context,AccountDetailsAlertEntity? alertEntity) {
     switch(alertEntity?.alertType ?? AlertType.none){
       case AlertType.preApprovedSettlement:
         return "${context.allocatedAccountLocalization.preApprovedSettlementOfferAvailable}";
@@ -202,7 +200,7 @@ class AlertWidget extends StatelessWidget {
   }
 
 
-  String? _getBubbleMessage(BuildContext context,AlertEntity? alertEntity) {
+  String? _getBubbleMessage(BuildContext context,AccountDetailsAlertEntity? alertEntity) {
     switch(alertEntity?.alertType ?? AlertType.none){
       case AlertType.preApprovedSettlement:
       case AlertType.settlement:
@@ -223,7 +221,7 @@ class AlertWidget extends StatelessWidget {
     return null;
   }
 
-  AppColor _getIconColor(AlertEntity? alertEntity) {
+  AppColor _getIconColor(AccountDetailsAlertEntity? alertEntity) {
     switch(alertEntity?.alertType ?? AlertType.none) {
 
       case AlertType.legalInitiated:

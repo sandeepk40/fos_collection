@@ -8,6 +8,7 @@ import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/constants/deposition_widget_keys.dart";
+import "../../../remove_receipt_error/presentation/ui/components/select_receipts_with_checkbox_widget.dart";
 import "report_error_on_receipt_actions.dart";
 
 import "../../../../../core/components/custom_loading_indicator.dart";
@@ -91,25 +92,67 @@ class ReportErrorOnReceiptScreen extends StatelessWidget {
                   : Column(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
-                        state.reportErrorOnReceiptState ==
-                                    ReportErrorOnReceiptStatus.success &&
-                                (state.receiptDataEntity?.receiptNo
-                                        ?.isNotEmpty ??
-                                    false)
-                            ? Container(
-                                margin: const EdgeInsets.all(
-                                  Constants.kPadding16,
-                                ),
-                                child: DepositionCardWidget(
-                                  receiptDataEntity: state.receiptDataEntity,
-                                  isTag: true,
-                                  tagType: TagType.paymentMode,
+                        _showView(state) && _isReceiptsNotEmpty(state)
+                            ? Expanded(
+                                child: Padding(
+                                  padding: const EdgeInsets.only(
+                                      left: Constants.kPadding8,
+                                      top: Constants.kPadding8,
+                                      right: Constants.kPadding20),
+                                  child: ListView(
+                                    children: [
+                                      if (state.receiptDataEntity?.receiptNo
+                                              ?.isNotEmpty ??
+                                          false)
+                                        SelectReceiptsWithCheckBoxWidget(
+                                          key: ReportErrOnReceiptWidgetKeys
+                                              .recentReceiptView,
+                                          onTapSelected:
+                                              (selectedValue, index) {
+                                            context
+                                                .read<
+                                                    ReportErrorOnReceiptBloc>()
+                                                .add(
+                                                  SelectManuallyReceiptsEvent(
+                                                      selectedValue:
+                                                          selectedValue,
+                                                      index: index,
+                                                      isRecentReceipt: true),
+                                                );
+                                          },
+                                          label:
+                                              "${context.dispositionAndDepositionLocalization.mostRecentReceipt}",
+                                          receiptsData: [
+                                            state.receiptDataEntity!
+                                          ],
+                                          isTag: true,
+                                          tagType: TagType.paymentMode,
+                                        ),
+                                      SelectReceiptsWithCheckBoxWidget(
+                                        key: RemoveErrReceiptsWidgetKeys
+                                            .chequeListview,
+                                        onTapSelected: (selectedValue, index) {
+                                          context
+                                              .read<ReportErrorOnReceiptBloc>()
+                                              .add(
+                                                SelectManuallyReceiptsEvent(
+                                                  selectedValue: selectedValue,
+                                                  index: index,
+                                                ),
+                                              );
+                                        },
+                                        label:
+                                            "${context.dispositionAndDepositionLocalization.rejectedCashReceipts}",
+                                        receiptsData:
+                                            state.rejectedReceipts ?? [],
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               )
-                            : Center(
+                            : Expanded(
                                 child: NoDataFoundWidget(),
                               ),
-                        Spacer(),
                         Padding(
                           padding: const EdgeInsets.all(Constants.kSize16),
                           child: Row(
@@ -158,10 +201,10 @@ class ReportErrorOnReceiptScreen extends StatelessWidget {
                           child: Padding(
                             padding: const EdgeInsets.all(Constants.kSize16),
                             child: FilledButtonWidget(
-                              onButtonPress: state.receiptDataEntity != null &&
-                                      (state.receiptDataEntity?.receiptNo
-                                              ?.isNotEmpty ??
-                                          false)
+                              onButtonPress: (state.reportErrorOnReceiptState ==
+                                          ReportErrorOnReceiptStatus.success &&
+                                      (state.enableReportErrReceiptButton ??
+                                          false))
                                   ? () {
                                       BlocProvider.of<ReportErrorOnReceiptBloc>(
                                               context)
@@ -185,5 +228,18 @@ class ReportErrorOnReceiptScreen extends StatelessWidget {
         },
       ),
     );
+  }
+
+  bool _isReceiptsNotEmpty(ReportErrorOnReceiptState state) {
+    return (state.receiptDataEntity?.receiptNo?.isNotEmpty ?? false) ||
+        (state.rejectedReceipts?.isNotEmpty ?? false);
+  }
+
+  bool _showView(ReportErrorOnReceiptState state) {
+    return state.reportErrorOnReceiptState ==
+            ReportErrorOnReceiptStatus.success ||
+        state.reportErrorOnReceiptState == ReportErrorOnReceiptStatus.failure ||
+        state.reportErrorOnReceiptState ==
+            ReportErrorOnReceiptStatus.reportErrSuccess;
   }
 }

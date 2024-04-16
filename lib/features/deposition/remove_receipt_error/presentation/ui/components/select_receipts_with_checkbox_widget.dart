@@ -9,11 +9,19 @@ class SelectReceiptsWithCheckBoxWidget extends StatelessWidget {
   final String? label;
   final List<ReceiptDataEntity> receiptsData;
   final Function(bool, int) onTapSelected;
+  final bool isTag;
+  final Color? tagColor;
+  final TextStyle? tagTextStyle;
+  final TagType? tagType;
   SelectReceiptsWithCheckBoxWidget(
       {Key? key,
       this.label,
       this.receiptsData = const [],
-      required this.onTapSelected})
+      required this.onTapSelected,
+      this.isTag = false,
+      this.tagColor,
+      this.tagTextStyle,
+      this.tagType})
       : super(key: key);
 
   @override
@@ -52,6 +60,10 @@ class SelectReceiptsWithCheckBoxWidget extends StatelessWidget {
                               bottom: Constants.kPadding16),
                           child: DepositionCardWidget(
                             receiptDataEntity: receiptsData[index],
+                            tagType: tagType,
+                            tagColor: tagColor,
+                            tagTextStyle: tagTextStyle,
+                            isTag: isTag,
                           ),
                         ),
                       ),

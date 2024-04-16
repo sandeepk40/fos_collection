@@ -264,6 +264,7 @@ LoanDetails _$LoanDetailsFromJson(Map<String, dynamic> json) => LoanDetails(
       legalInitiated: json['legalInitiated'] as bool? ?? false,
       legalInitiatedDate: json['legalInitiatedDate'] as String? ?? '',
       repossessionDate: json['repossessionDate'] as String? ?? '',
+      settlementValidTill: json['settlementValidTill'] as String? ?? '',
     )..nachStatus = json['nachStatus'] as String? ?? '';
 
 Map<String, dynamic> _$LoanDetailsToJson(LoanDetails instance) =>
@@ -313,6 +314,7 @@ Map<String, dynamic> _$LoanDetailsToJson(LoanDetails instance) =>
       'nachStatus': instance.nachStatus,
       'legalInitiatedDate': instance.legalInitiatedDate,
       'repossessionDate': instance.repossessionDate,
+      'settlementValidTill': instance.settlementValidTill,
     };
 
 RepaymentSchedule _$RepaymentScheduleFromJson(Map<String, dynamic> json) =>

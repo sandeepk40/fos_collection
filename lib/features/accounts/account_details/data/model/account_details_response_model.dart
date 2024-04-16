@@ -411,6 +411,9 @@ class LoanDetails {
   @JsonKey(name: "repossessionDate", defaultValue: "")
   String? repossessionDate;
 
+  @JsonKey(name: "settlementValidTill", defaultValue: "")
+  String? settlementValidTill;
+
   LoanDetails(
       {this.loanAccountNumber,
       this.aic,
@@ -455,7 +458,8 @@ class LoanDetails {
       this.isSettlementApproved,
       this.legalInitiated,
       this.legalInitiatedDate,
-      this.repossessionDate
+      this.repossessionDate,
+      this.settlementValidTill
       });
   factory LoanDetails.fromJson(Map<String, dynamic> json) =>
       _$LoanDetailsFromJson(json);

@@ -404,13 +404,13 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
     List<AlertEntity> accountAlerts = [];
 
     if (accountDetailsData.loanDetails?.isPresettlementApproved == true) {
-      accountAlerts.add(AlertEntity(true, null, null, null, null, null,
+      accountAlerts.add(AlertEntity(true, accountDetailsData.loanDetails?.settlementValidTill, null, null, null, null,
           alertTitle: "pre_settlement_offer",
           alertType: AlertType.preApprovedSettlement));
     }
 
     if (accountDetailsData.loanDetails?.isSettlementApproved == true) {
-      accountAlerts.add(AlertEntity(true, null, null, null, null, null,
+      accountAlerts.add(AlertEntity(true, accountDetailsData.loanDetails?.settlementValidTill, null, null, null, null,
           alertTitle: "settlement_offer", alertType: AlertType.settlement));
     }
 

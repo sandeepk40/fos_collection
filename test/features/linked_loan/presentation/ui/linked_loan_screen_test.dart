@@ -173,169 +173,210 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  testWidgets("Linked Loan Screen with Chip filter Tap => Select Filters and Apply Filter",
-          (WidgetTester tester) async {
-        final MockLinkedLoanFilterSuccessApi mockLinkedLoanFilterSuccessApi =
+  testWidgets(
+      "Linked Loan Screen with Chip filter Tap => Select Filters and Apply Filter",
+      (WidgetTester tester) async {
+    final MockLinkedLoanFilterSuccessApi mockLinkedLoanFilterSuccessApi =
         MockLinkedLoanFilterSuccessApi();
-        final MockLinkedLoanSuccessApi mockLinkedLoanSuccessApi =
+    final MockLinkedLoanSuccessApi mockLinkedLoanSuccessApi =
         MockLinkedLoanSuccessApi();
-        linkedLoanFilterRepositoryImpl = LinkedLoanFilterRepositoryImpl(
-          networkInfo: MockNetworkConnectivityInfo(),
-          linkedLoanFilterApi: mockLinkedLoanFilterSuccessApi,
-        );
-        linkedLoanRepositoryImpl = LinkedLoanRepositoryImpl(
-            networkInfo: MockNetworkConnectivityInfo(),
-            linkedLoanApi: mockLinkedLoanSuccessApi);
-        final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
-            linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
-            linkedLoanRepository: linkedLoanRepositoryImpl);
+    linkedLoanFilterRepositoryImpl = LinkedLoanFilterRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      linkedLoanFilterApi: mockLinkedLoanFilterSuccessApi,
+    );
+    linkedLoanRepositoryImpl = LinkedLoanRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        linkedLoanApi: mockLinkedLoanSuccessApi);
+    final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
+        linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
+        linkedLoanRepository: linkedLoanRepositoryImpl);
 
-        mockNavigatorObserver = MockNavigatorObserver();
+    mockNavigatorObserver = MockNavigatorObserver();
 
-        final TestableWidgetWrapper widget = TestableWidgetWrapper(
-          mockObserver: mockNavigatorObserver,
-          childWidget: BlocProvider<LinkedLoanBloc>(
-            create: (_) => linkedLoanBloc
-              ..add(LinkedLoanInitialEvent(getAccountDetailsEntity(),
-                  isInitialAPICall: true)),
-            child: LinkedLoanView(
-              accountDetailsEntity: getAccountDetailsEntity(),
-            ),
-          ),
-        );
-        await tester.pumpWidget(widget);
-        await tester.binding.setSurfaceSize(Size(1064, 768));
-        await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
+      childWidget: BlocProvider<LinkedLoanBloc>(
+        create: (_) => linkedLoanBloc
+          ..add(LinkedLoanInitialEvent(getAccountDetailsEntity(),
+              isInitialAPICall: true)),
+        child: LinkedLoanView(
+          accountDetailsEntity: getAccountDetailsEntity(),
+        ),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
 
-        expect(find.byType(LinkedLoanView), findsWidgets);
+    expect(find.byType(LinkedLoanView), findsWidgets);
 
-        expect(find.byType(FilterChipWidget), findsWidgets);
-        await tester.pumpAndSettle();
+    expect(find.byType(FilterChipWidget), findsWidgets);
+    await tester.pumpAndSettle();
 
-        final filterChip = find.byKey(FilterKeys.filterChipKey);
-        expect(filterChip, findsOneWidget);
-        await tester.tap(filterChip);
-        await tester.pumpAndSettle();
+    final filterChip = find.byKey(FilterKeys.filterChipKey);
+    expect(filterChip, findsOneWidget);
+    await tester.tap(filterChip);
+    await tester.pumpAndSettle();
 
-        expect(find.byType(FilterWidget), findsWidgets);
-        final mainFilter =
-        find.byKey(FilterKeys.mainFilterKey).at(0);
-        //Tap on Left Category
-        await tester.tap(mainFilter);
-        await tester.pumpAndSettle();
-        final checkbox =
-        find.byKey(FilterKeys.subFilterCheckBoxKey).at(0);
-        //Tap on Checkbox
-        await tester.tap(checkbox);
-        await tester.pumpAndSettle();
-        //Tap on Second Checkbox
-        final checkbox1 =
-        find.byKey(FilterKeys.subFilterCheckBoxKey).at(1);
-        await tester.tap(checkbox1);
-        await tester.pumpAndSettle();
-        //Check selected count
-        expect(find.text("2"), findsOneWidget);
-        //Find second category
-        final mainFilter1 =
-        find.byKey(FilterKeys.mainFilterKey).at(1);
-        //Tap on Second category
-        await tester.tap(mainFilter1);
-        await tester.pumpAndSettle();
-        //Tap on Checkbox
-        final checkbox2 =
-        find.byKey(FilterKeys.subFilterCheckBoxKey).at(0);
-        await tester.tap(checkbox2);
-        await tester.pumpAndSettle();
-        expect(find.text("1"), findsWidgets);
-        final applyFilter = find.byKey(FilterKeys.applyFilterKey);
-        //Tap on Apply Filter
-        await tester.tap(applyFilter);
-        await tester.pumpAndSettle();
-      });
+    expect(find.byType(FilterWidget), findsWidgets);
+    final mainFilter = find.byKey(FilterKeys.mainFilterKey).at(0);
+    //Tap on Left Category
+    await tester.tap(mainFilter);
+    await tester.pumpAndSettle();
+    final checkbox = find.byKey(FilterKeys.subFilterCheckBoxKey).at(0);
+    //Tap on Checkbox
+    await tester.tap(checkbox);
+    await tester.pumpAndSettle();
+    //Tap on Second Checkbox
+    final checkbox1 = find.byKey(FilterKeys.subFilterCheckBoxKey).at(1);
+    await tester.tap(checkbox1);
+    await tester.pumpAndSettle();
+    //Check selected count
+    expect(find.text("2"), findsOneWidget);
+    //Find second category
+    final mainFilter1 = find.byKey(FilterKeys.mainFilterKey).at(1);
+    //Tap on Second category
+    await tester.tap(mainFilter1);
+    await tester.pumpAndSettle();
+    //Tap on Checkbox
+    final checkbox2 = find.byKey(FilterKeys.subFilterCheckBoxKey).at(0);
+    await tester.tap(checkbox2);
+    await tester.pumpAndSettle();
+    expect(find.text("1"), findsWidgets);
+    final applyFilter = find.byKey(FilterKeys.applyFilterKey);
+    //Tap on Apply Filter
+    await tester.tap(applyFilter);
+    await tester.pumpAndSettle();
+  });
 
-  testWidgets("Linked Loan Screen with Chip filter Tap => Select Filters and Clear All",
-          (WidgetTester tester) async {
-        final MockLinkedLoanFilterSuccessApi mockLinkedLoanFilterSuccessApi =
+  testWidgets(
+      "Linked Loan Screen with Chip filter Tap => Select Filters and Clear All",
+      (WidgetTester tester) async {
+    final MockLinkedLoanFilterSuccessApi mockLinkedLoanFilterSuccessApi =
         MockLinkedLoanFilterSuccessApi();
-        final MockLinkedLoanSuccessApi mockLinkedLoanSuccessApi =
+    final MockLinkedLoanSuccessApi mockLinkedLoanSuccessApi =
         MockLinkedLoanSuccessApi();
-        linkedLoanFilterRepositoryImpl = LinkedLoanFilterRepositoryImpl(
-          networkInfo: MockNetworkConnectivityInfo(),
-          linkedLoanFilterApi: mockLinkedLoanFilterSuccessApi,
-        );
-        linkedLoanRepositoryImpl = LinkedLoanRepositoryImpl(
-            networkInfo: MockNetworkConnectivityInfo(),
-            linkedLoanApi: mockLinkedLoanSuccessApi);
-        final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
-            linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
-            linkedLoanRepository: linkedLoanRepositoryImpl);
+    linkedLoanFilterRepositoryImpl = LinkedLoanFilterRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      linkedLoanFilterApi: mockLinkedLoanFilterSuccessApi,
+    );
+    linkedLoanRepositoryImpl = LinkedLoanRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        linkedLoanApi: mockLinkedLoanSuccessApi);
+    final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
+        linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
+        linkedLoanRepository: linkedLoanRepositoryImpl);
 
-        mockNavigatorObserver = MockNavigatorObserver();
+    mockNavigatorObserver = MockNavigatorObserver();
 
-        final TestableWidgetWrapper widget = TestableWidgetWrapper(
-          mockObserver: mockNavigatorObserver,
-          childWidget: BlocProvider<LinkedLoanBloc>(
-            create: (_) => linkedLoanBloc
-              ..add(LinkedLoanInitialEvent(getAccountDetailsEntity(),
-                  isInitialAPICall: true)),
-            child: LinkedLoanView(
-              accountDetailsEntity: getAccountDetailsEntity(),
-            ),
-          ),
-        );
-        await tester.pumpWidget(widget);
-        await tester.binding.setSurfaceSize(Size(1064, 768));
-        await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
+      childWidget: BlocProvider<LinkedLoanBloc>(
+        create: (_) => linkedLoanBloc
+          ..add(LinkedLoanInitialEvent(getAccountDetailsEntity(),
+              isInitialAPICall: true)),
+        child: LinkedLoanView(
+          accountDetailsEntity: getAccountDetailsEntity(),
+        ),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
 
-        expect(find.byType(LinkedLoanView), findsWidgets);
+    expect(find.byType(LinkedLoanView), findsWidgets);
 
-        expect(find.byType(FilterChipWidget), findsWidgets);
-        await tester.pumpAndSettle();
+    expect(find.byType(FilterChipWidget), findsWidgets);
+    await tester.pumpAndSettle();
 
-        final filterChip = find.byKey(FilterKeys.filterChipKey);
-        expect(filterChip, findsOneWidget);
-        await tester.tap(filterChip);
-        await tester.pumpAndSettle();
+    final filterChip = find.byKey(FilterKeys.filterChipKey);
+    expect(filterChip, findsOneWidget);
+    await tester.tap(filterChip);
+    await tester.pumpAndSettle();
 
-        expect(find.byType(FilterWidget), findsWidgets);
-        final mainFilter =
-        find.byKey(FilterKeys.mainFilterKey).at(0);
-        //Tap on Left Category
-        await tester.tap(mainFilter);
-        await tester.pumpAndSettle();
-        final checkbox =
-        find.byKey(FilterKeys.subFilterCheckBoxKey).at(0);
-        //Tap on Checkbox
-        await tester.tap(checkbox);
-        await tester.pumpAndSettle();
-        //Tap on Second Checkbox
-        final checkbox1 =
-        find.byKey(FilterKeys.subFilterCheckBoxKey).at(1);
-        await tester.tap(checkbox1);
-        await tester.pumpAndSettle();
-        //Check selected count
-        expect(find.text("2"), findsOneWidget);
-        //Find second category
-        final mainFilter1 =
-        find.byKey(FilterKeys.mainFilterKey).at(1);
-        //Tap on Second category
-        await tester.tap(mainFilter1);
-        await tester.pumpAndSettle();
-        //Tap on Checkbox
-        final checkbox2 =
-        find.byKey(FilterKeys.subFilterCheckBoxKey).at(0);
-        await tester.tap(checkbox2);
-        await tester.pumpAndSettle();
-        expect(find.text("1"), findsWidgets);
-        final clearAllFilter =
-        find.byKey(FilterKeys.clearAllFilterKey);
-        //Tap on Clear Filter
-        await tester.tap(clearAllFilter);
-        await tester.pumpAndSettle();
-        expect(find.text("2"), findsNothing);
-        final applyFilter = find.byKey(FilterKeys.applyFilterKey);
-        //Tap on Apply Filter
-        await tester.tap(applyFilter);
-        await tester.pumpAndSettle();
-      });
+    expect(find.byType(FilterWidget), findsWidgets);
+    final mainFilter = find.byKey(FilterKeys.mainFilterKey).at(0);
+    //Tap on Left Category
+    await tester.tap(mainFilter);
+    await tester.pumpAndSettle();
+    final checkbox = find.byKey(FilterKeys.subFilterCheckBoxKey).at(0);
+    //Tap on Checkbox
+    await tester.tap(checkbox);
+    await tester.pumpAndSettle();
+    //Tap on Second Checkbox
+    final checkbox1 = find.byKey(FilterKeys.subFilterCheckBoxKey).at(1);
+    await tester.tap(checkbox1);
+    await tester.pumpAndSettle();
+    //Check selected count
+    expect(find.text("2"), findsOneWidget);
+    //Find second category
+    final mainFilter1 = find.byKey(FilterKeys.mainFilterKey).at(1);
+    //Tap on Second category
+    await tester.tap(mainFilter1);
+    await tester.pumpAndSettle();
+    //Tap on Checkbox
+    final checkbox2 = find.byKey(FilterKeys.subFilterCheckBoxKey).at(0);
+    await tester.tap(checkbox2);
+    await tester.pumpAndSettle();
+    expect(find.text("1"), findsWidgets);
+    final clearAllFilter = find.byKey(FilterKeys.clearAllFilterKey);
+    //Tap on Clear Filter
+    await tester.tap(clearAllFilter);
+    await tester.pumpAndSettle();
+    expect(find.text("2"), findsNothing);
+    final applyFilter = find.byKey(FilterKeys.applyFilterKey);
+    //Tap on Apply Filter
+    await tester.tap(applyFilter);
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets("Linked Loan Screen with Filter Bottom sheet X Icon",
+      (WidgetTester tester) async {
+    final MockLinkedLoanFilterSuccessApi mockLinkedLoanFilterSuccessApi =
+        MockLinkedLoanFilterSuccessApi();
+    final MockLinkedLoanSuccessApi mockLinkedLoanSuccessApi =
+        MockLinkedLoanSuccessApi();
+    linkedLoanFilterRepositoryImpl = LinkedLoanFilterRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      linkedLoanFilterApi: mockLinkedLoanFilterSuccessApi,
+    );
+    linkedLoanRepositoryImpl = LinkedLoanRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        linkedLoanApi: mockLinkedLoanSuccessApi);
+    final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
+        linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
+        linkedLoanRepository: linkedLoanRepositoryImpl);
+
+    mockNavigatorObserver = MockNavigatorObserver();
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
+      childWidget: BlocProvider<LinkedLoanBloc>(
+        create: (_) => linkedLoanBloc
+          ..add(LinkedLoanInitialEvent(getAccountDetailsEntity(),
+              isInitialAPICall: true)),
+        child: LinkedLoanView(
+          accountDetailsEntity: getAccountDetailsEntity(),
+        ),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byType(LinkedLoanView), findsWidgets);
+
+    expect(find.byType(FilterChipWidget), findsWidgets);
+    await tester.pumpAndSettle();
+
+    final filterChip = find.byKey(FilterKeys.filterChipKey);
+    expect(filterChip, findsOneWidget);
+    await tester.tap(filterChip);
+    await tester.pumpAndSettle();
+
+    final closeFilter = find.byKey(FilterKeys.closeFilterKey);
+    //Tap on Close ICON
+    await tester.tap(closeFilter);
+    await tester.pumpAndSettle();
+  });
 }

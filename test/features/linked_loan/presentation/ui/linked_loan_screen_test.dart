@@ -113,12 +113,12 @@ void main() {
     expect(find.byType(FilterChipWidget), findsWidgets);
     //Check Count
     expect(find.text("1"), findsOneWidget);
-    //Tap on Broken PTP
+    //Tap on NPA
     await tester.tap(find.text("NPA"));
     await tester.pumpAndSettle();
     //Check count should be increased
     expect(find.text("2"), findsOneWidget);
-    //Tap on Broken PTP Again
+    //Tap on NPA Again
     await tester.tap(find.text("NPA"));
     await tester.pumpAndSettle();
     //Check count should be increased

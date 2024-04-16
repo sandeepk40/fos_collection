@@ -40,7 +40,7 @@ void main() {
 
     test("Submit PIS Deposition when network is not available", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(false));
       // act
       Result<BankBranchDepositionResponseModel> result =
@@ -54,7 +54,7 @@ void main() {
         "Submit PIS Deposition with success response when network is available",
         () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
 
       when(
@@ -75,7 +75,7 @@ void main() {
         "Submit PIS Deposition with failure response when network is available",
         () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockBankBranchDepositionApi.submitBankBranchDeposition(
               requestValues: requestValues))
@@ -92,7 +92,7 @@ void main() {
 
     test("Submit PIS Deposition with throw an exception", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockBankBranchDepositionApi.submitBankBranchDeposition(
           requestValues: requestValues)).thenThrow(NotFoundFailure());

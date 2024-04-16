@@ -9,40 +9,28 @@ import "../../../../core/entity/contact_number_entity.dart";
 import "../bloc/cloud_telephony_bloc.dart";
 
 class CallWidget extends StatelessWidget {
-  const CallWidget(
-      {super.key,
-      required this.contactNumberEntity,
-      required this.hpaNumber,
-      this.isCircleCallButton = true});
+  const CallWidget({
+    super.key,
+    required this.contactNumberEntity,
+    required this.hpaNumber,
+    this.isCircleCallButton = true,
+    this.isPositionRequired = true,
+  });
   final List<ContactNumberEntity> contactNumberEntity;
   final String hpaNumber;
   final bool isCircleCallButton;
+  final bool isPositionRequired;
 
   @override
   Widget build(BuildContext context) {
     return isCircleCallButton
-        ? Positioned(
-            right: Constants.kPadding30,
-            top: Constants.kPadding16,
-            child: RawMaterialButton(
-              shape: const CircleBorder(),
-              fillColor: context.getColor(AppColor.primary_white),
-              constraints: const BoxConstraints.tightFor(
-                width: Constants.kSize36,
-                height: Constants.kSize36,
-              ),
-              child: Icon(
-                FOSIcons.phone_icon,
-                color: context.getColor(AppColor.secondary_blue),
-                size: Constants.kSize18,
-              ),
-              onPressed: () {
-                context.read<CloudTelephonyBloc>().add(DecideOnlineCallEvent(
-                    contactNumberEntity: contactNumberEntity,
-                    hpaNumber: hpaNumber));
-              },
-            ),
-          )
+        ? isPositionRequired
+            ? Positioned(
+                right: Constants.kPadding30,
+                top: Constants.kPadding16,
+                child: _getCircularCallButtonWidget(context),
+              )
+            : _getCircularCallButtonWidget(context)
         : InkWell(
             key: ValueKey("CustomerDetails_Call_Action"),
             onTap: () {
@@ -72,5 +60,25 @@ class CallWidget extends StatelessWidget {
               ],
             ),
           );
+  }
+
+  Widget _getCircularCallButtonWidget(BuildContext context) {
+    return RawMaterialButton(
+      shape: const CircleBorder(),
+      fillColor: context.getColor(AppColor.primary_white),
+      constraints: const BoxConstraints.tightFor(
+        width: Constants.kSize36,
+        height: Constants.kSize36,
+      ),
+      child: Icon(
+        FOSIcons.phone_icon,
+        color: context.getColor(AppColor.secondary_blue),
+        size: Constants.kSize18,
+      ),
+      onPressed: () {
+        context.read<CloudTelephonyBloc>().add(DecideOnlineCallEvent(
+            contactNumberEntity: contactNumberEntity, hpaNumber: hpaNumber));
+      },
+    );
   }
 }

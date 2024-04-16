@@ -58,7 +58,7 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
 
   @override
   Future<Result<List<NotificationEntity>>> fetchStoredUserNotification() async {
-    bool isNetworkConnected = await networkConnectivityInfo.isConnected();
+    bool isNetworkConnected = await networkConnectivityInfo.isInternetAvailable();
     int notificationDays = kNotificationThresholdPeriod;
     if (!isNetworkConnected) {
       notificationDays = kNotificationThresholdPeriodOffline;
@@ -89,7 +89,7 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
 
   @override
   Future<int?> getUnReadNotificationCount() async {
-    bool isNetworkConnected = await networkConnectivityInfo.isConnected();
+    bool isNetworkConnected = await networkConnectivityInfo.isInternetAvailable();
     int notificationDays = kNotificationThresholdPeriod;
     if (!isNetworkConnected) {
       notificationDays = kNotificationThresholdPeriodOffline;

@@ -66,7 +66,7 @@ void main() {
         syncDate: DateTimeHelper.dayOfToday(),
       );
 
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(false));
 
       when(() => mockConfigMasterDataDBSource.fetchConfigData())
@@ -87,7 +87,7 @@ void main() {
         syncDate: DateTime(2024, 11, 8),
       );
 
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
 
       when(() => mockConfigMasterDataDBSource.fetchConfigData())
@@ -118,7 +118,7 @@ void main() {
       );
       var failureResponse = ConfigResponseModel(status: "failure", data: []);
 
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
 
       when(() => mockConfigMasterDataDBSource.fetchConfigData())

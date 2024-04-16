@@ -1,17 +1,11 @@
 import "dart:async";
 
 import "package:bloc/bloc.dart";
-import "package:database/user/user_account_database_connectorImpl.dart";
-import "package:dls/assets/string_constants.dart";
 import "package:equatable/equatable.dart";
 import "package:meta/meta.dart";
-import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
-import "../../../../common/user/data/models/user_info_response_model.dart";
-import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
-import "../../../../common/user/domain/repository/user_info_repository.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
-import "../../domain/entities/category_entity.dart";
+import "../../../../../core/components/filter/domain/category_entity.dart";
 
 part "allocated_accounts_filter_event.dart";
 

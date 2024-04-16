@@ -12,6 +12,7 @@ import "../../../../payment/domain/entities/transaction_type_entity.dart";
 import "media_upload_entity.dart";
 import "record_ptp_enums.dart";
 import "package:image_picker/image_picker.dart";
+import "package:collection/collection.dart";
 
 class RecordPtpEntity with EquatableMixin {
   RecordPtpEntity(
@@ -348,7 +349,7 @@ class RecordPtpEntity with EquatableMixin {
           allocatedAccountEntity?.customerName?.trim();
     } else if (allocatedAccountEntity?.accountName != null) {
       data[RecordPtpRequestMapper.customerName] =
-          allocatedAccountEntity?.accountName.trim();
+          allocatedAccountEntity?.accountName?.trim();
     }
 
     data[RecordPtpRequestMapper.allocatedUser] = userId;
@@ -383,7 +384,7 @@ class RecordPtpEntity with EquatableMixin {
     }
 
     ContactNumberEntity? contactNumberEntity =
-        allocatedAccountEntity?.contactNumberList?.firstWhere((element) =>
+        allocatedAccountEntity?.contactNumberList?.firstWhereOrNull((element) =>
             element.type?.toLowerCase() == kPrimaryNumber.toLowerCase());
     if ((contactNumberEntity?.phoneNumber ?? "").isNotEmpty) {
       data[RecordPtpRequestMapper.contactNo] =
@@ -414,7 +415,7 @@ class RecordPtpEntity with EquatableMixin {
       case RecordPtpWhichForm.followupCall:
         if (allocatedAccountEntity?.lineOfBusiness == kBFE) {
           data[RecordPtpRequestMapper.followUpDate] =
-              calenderDate?.replaceAll("/", "-");
+              calenderDate?.replaceAll('/', '-');
         } else {
           data[RecordPtpRequestMapper.followUpDate] =
               DateTimeHelper.changeDateFormatRecordPtp(date);
@@ -465,7 +466,7 @@ class RecordPtpEntity with EquatableMixin {
         data[RecordPtpRequestMapper.address] = contactFullAddress;
         if (allocatedAccountEntity?.lineOfBusiness == kBFE) {
           data[RecordPtpRequestMapper.followUpDate] =
-              calenderDate?.replaceAll("/", "-");
+              calenderDate?.replaceAll('/', '-');
         } else {
           data[RecordPtpRequestMapper.followUpDate] =
               DateTimeHelper.changeDateFormatRecordPtp(date);
@@ -753,30 +754,6 @@ class RecordPtpEntity with EquatableMixin {
         if (listTransactionDetails.isNotEmpty) {
           data[RecordPtpRequestMapper.transactionDetails] =
               listTransactionDetails;
-        }
-        break;
-      case RecordPtpWhichForm.customerReadySettleCall:
-        if (selectedConsentLetterImages.isNotEmpty) {
-          data[RecordPtpRequestMapper.consentLetterImageData] =
-              uploadedConsentLetterImages?.map((e) => e.toMap()).toList() ?? [];
-        }
-        break;
-      case RecordPtpWhichForm.customerReadySettleVisit:
-        data[RecordPtpRequestMapper.personContacted] =
-            selectPersonContactedEntity?.name ?? "";
-        data[RecordPtpRequestMapper.isVehicleSeen] =
-            selectedVehicleSeenOption == kYes ? true : false;
-        if (selectedVehicleSeenOption == kYes) {
-          data[RecordPtpRequestMapper.vehicleIsWith] =
-              selectVehicleWithEntity?.name ?? "";
-          if (selectedVehicleImages.isNotEmpty) {
-            data[RecordPtpRequestMapper.vehicleImageData] =
-                uploadedVehicleImages?.map((e) => e.toMap()).toList() ?? [];
-          }
-        }
-        if (selectedConsentLetterImages.isNotEmpty) {
-          data[RecordPtpRequestMapper.consentLetterImageData] =
-              uploadedConsentLetterImages?.map((e) => e.toMap()).toList() ?? [];
         }
         break;
       default:

@@ -95,6 +95,12 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get searchFieldHintTextText => 'Search using HPA & Vehicle no.';
 
   @override
+  String get localSearchFieldHintText => 'Enter HPA/Vehicle no./Cust. Name.';
+
+  @override
+  String get globalSearchFieldHintText => 'Enter HPA/ Vehicle no.';
+
+  @override
   String get allocatedAccountSearchResultText1Text => 'results';
 
   @override
@@ -489,4 +495,10 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get youHaveUnSavedInfo => 'You have unsaved information. Are you sure you want to go back?';
+
+  @override
+  String get sso => 'SSO';
+
+  @override
+  String get yms => 'YMS';
 }

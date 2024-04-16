@@ -50,18 +50,18 @@ void main() {
 
     test("Network Status when connected", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
-      final result = await mockNetworkConnectivityInfo.isConnected();
+      final result = await mockNetworkConnectivityInfo.isInternetAvailable();
       //assert
       expect(result, equals(true));
     });
 
     test("Network Status when not connected", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(false));
-      final result = await mockNetworkConnectivityInfo.isConnected();
+      final result = await mockNetworkConnectivityInfo.isInternetAvailable();
       //Assert
       expect(result, equals(false));
     });
@@ -73,7 +73,7 @@ void main() {
           applicationName: "FOS APP",
           subCategory1: "Collections issues",
           subCategory2: "QR code not generated");
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockHelpdeskCreateTicketApi.createTicket(requestModel))
           .thenAnswer((_) => Future.value(getSuccessResponseOnCreateTicket()));
@@ -84,7 +84,7 @@ void main() {
     });
 
     test("Helpdesk  Create Ticket On No Internet", () async {
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(false));
       when(() => mockHelpdeskCreateTicketApi.createTicket(
           HelpdeskCreateTicketRequestModel(

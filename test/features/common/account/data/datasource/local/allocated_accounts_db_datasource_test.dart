@@ -7,7 +7,16 @@ import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:mocktail/mocktail.dart";
 
 class MockAllocatedAccountSyncDBSource extends Mock
-    implements AllocatedAccountSyncDBSource {}
+    implements AllocatedAccountSyncDBSource {
+  @override
+  Future<bool> updateAllocatedAccounts(
+      {required String hpaNumber,
+      int? contactNumberId,
+      bool? invalidContactNumberStatus,
+      String? superVisorVisitStatus}) {
+    return Future.value(true);
+  }
+}
 
 class MockAllocatedAccountsDbDataSource extends Mock
     implements AllocatedAccountsDbDataSource {}

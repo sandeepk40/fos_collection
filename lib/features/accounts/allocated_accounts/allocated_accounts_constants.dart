@@ -44,5 +44,4 @@ class AllocatedAccountsConstants {
     "Ageing": "desc",
     "TotalOverdueAmt": "desc"
   };
-
 }

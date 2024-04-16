@@ -271,6 +271,18 @@ abstract class CollectionCommonLocalizations {
   /// **'Search using HPA & Vehicle no.'**
   String get searchFieldHintTextText;
 
+  /// No description provided for @localSearchFieldHintText.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter HPA/Vehicle no./Cust. Name.'**
+  String get localSearchFieldHintText;
+
+  /// No description provided for @globalSearchFieldHintText.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter HPA/ Vehicle no.'**
+  String get globalSearchFieldHintText;
+
   /// No description provided for @allocatedAccountSearchResultText1Text.
   ///
   /// In en, this message translates to:
@@ -1062,6 +1074,18 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'You have unsaved information. Are you sure you want to go back?'**
   String get youHaveUnSavedInfo;
+
+  /// No description provided for @sso.
+  ///
+  /// In en, this message translates to:
+  /// **'SSO'**
+  String get sso;
+
+  /// No description provided for @yms.
+  ///
+  /// In en, this message translates to:
+  /// **'YMS'**
+  String get yms;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

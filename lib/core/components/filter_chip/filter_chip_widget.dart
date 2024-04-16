@@ -5,15 +5,15 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 
-import "../../../../../common/account/domain/entities/filter_category_entity.dart";
+import "../filter/domain/filter_category_entity.dart";
 
 
-class SearchFilterItem extends StatelessWidget {
-  final FilterCategoryEntity filterCategory;
+class FilterChipWidget extends StatelessWidget {
+  final FilterCategoryEntity? filterCategory;
   final int selectedFilterCount;
   final double borderWidth;
 
-  const SearchFilterItem({
+  const FilterChipWidget({
     super.key,
     required this.filterCategory,
     this.selectedFilterCount = 0,
@@ -42,7 +42,7 @@ class SearchFilterItem extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            filterCategory.filterCategoryType == FilterCategoryType.filter
+            filterCategory?.filterCategoryType == FilterCategoryType.filter
                 ? Padding(
                     padding: const EdgeInsets.only(right: Constants.kPadding8),
                     child: Icon(
@@ -55,7 +55,7 @@ class SearchFilterItem extends StatelessWidget {
                   )
                 : const SizedBox(),
             Center(
-              child: Text(filterCategory.categoryName,
+              child: Text(filterCategory?.categoryName ?? "",
                   style: AppFonts.georamaMedium14.copyWith(
                       color: isFilterSelected
                           ? context.getColor(AppColor.primary_white)
@@ -64,7 +64,7 @@ class SearchFilterItem extends StatelessWidget {
             selectedFilterCount > 0
                 ? Padding(
                     padding: const EdgeInsets.only(left: Constants.kPadding8),
-                    child: filterCategory.filterCategoryType ==
+                    child: filterCategory?.filterCategoryType ==
                             FilterCategoryType.none
                         ? Center(
                             child: Text(
@@ -98,7 +98,7 @@ class SearchFilterItem extends StatelessWidget {
                           ),
                   )
                 : const SizedBox(),
-            filterCategory.filterCategoryType == FilterCategoryType.sort
+            filterCategory?.filterCategoryType == FilterCategoryType.sort
                 ? Padding(
                     padding: const EdgeInsets.only(left: Constants.kPadding8),
                     child: Icon(

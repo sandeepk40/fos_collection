@@ -25,7 +25,7 @@ class BankBranchDepositionRepositoryImpl
   @override
   Future<Result<BankBranchDepositionResponseModel>> submitBankBranchDeposition(
       BankBranchDepositionEntity bankBranchDepositionEntity) async {
-    if (await networkInfo.isConnected() == false) {
+    if (await networkInfo.isInternetAvailable() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {

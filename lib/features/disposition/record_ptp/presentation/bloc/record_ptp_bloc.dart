@@ -53,9 +53,8 @@ import "../../domain/entities/undeposited_payments_entity.dart";
 import "../../domain/repositories/record_ptp_repository_manager.dart";
 import "../../domain/repositories/undeposited_payments_repository.dart";
 import "../../utils/disposition_utils.dart";
-
+import "package:collection/collection.dart";
 part "record_ptp_event.dart";
-
 part "record_ptp_state.dart";
 
 class RecordPtpAlert extends Equatable {
@@ -212,7 +211,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         DispositionDataOfflineModelEntity? selectedValue;
         try {
           selectedValue = recordPtpMomEntity.dispositionEntities
-              .firstWhere((element) => element.name == kCollectPayment);
+              .firstWhereOrNull((element) => element.name == kCollectPayment);
         } catch (_) {}
         recordPtpMomEntity.selectDispositionEntity = selectedValue;
       }
@@ -256,7 +255,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   }
 
   Future<void> _getNetworkStatus(Emitter<RecordPtpDataState> emit) async {
-    await NetworkConnectivityInfo().isConnected().then((value) {
+    await NetworkConnectivityInfo().isInternetAvailable().then((value) {
       recordPtpMomEntity.isOffline = !value;
     });
   }
@@ -448,7 +447,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           DispositionDataOfflineModelEntity? selectedValue;
           try {
             selectedValue = state.recordPtpEntity?.dispositionEntities
-                .firstWhere((element) => element.name == kSendPaymentLink);
+                .firstWhereOrNull(
+                    (element) => element.name == kSendPaymentLink);
           } catch (_) {}
           recordPtpMomEntity.selectDispositionEntity = selectedValue;
 
@@ -456,7 +456,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           try {
             selectedSubDispositionValue = state
                 .recordPtpEntity?.subDispositionEntities
-                .firstWhere((element) => element.name == kQuickPay);
+                .firstWhereOrNull((element) => element.name == kQuickPay);
           } catch (_) {}
           recordPtpMomEntity.selectSubDispositionEntity =
               selectedSubDispositionValue;
@@ -475,7 +475,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           DispositionDataOfflineModelEntity? selectedValue;
           try {
             selectedValue = state.recordPtpEntity?.dispositionEntities
-                .firstWhere(
+                .firstWhereOrNull(
                     (element) => element.name == kCustomerNonContactble);
           } catch (_) {}
           recordPtpMomEntity.selectDispositionEntity = selectedValue;
@@ -490,7 +490,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           try {
             selectedSubDispositionValue = state
                 .recordPtpEntity?.subDispositionEntities
-                .firstWhere((element) => element.name == kQuickPay);
+                .firstWhereOrNull((element) => element.name == kQuickPay);
           } catch (_) {}
           recordPtpMomEntity.selectSubDispositionEntity =
               selectedSubDispositionValue;

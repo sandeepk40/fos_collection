@@ -29,6 +29,8 @@
  "uploadDebugText": "Upload Debug",
  "logoutText": "Logout",
  "searchFieldHintTextText": "Search using HPA & Vehicle no.",
+ "localSearchFieldHintText" : "Enter HPA/Vehicle no./Cust. Name.",
+ "globalSearchFieldHintText" : "Enter HPA/ Vehicle no.",
  "allocatedAccountSearchResultText1Text": "results",
  "allocatedAccountSearchResultText2Text": "found for",
  "mobileNo": "Mobile no.",
@@ -161,4 +163,7 @@
  "pleaseEnterValidPinCode": "Please enter a valid pin code",
  "newAddressAdded": "New Address Added",
  "youHaveUnSavedInfo": "You have unsaved information. Are you sure you want to go back?"
+ "distance": "Kms travelled",
+ "sso":"SSO",
+ "yms":"YMS"
  }

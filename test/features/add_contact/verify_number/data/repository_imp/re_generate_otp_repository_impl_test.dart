@@ -1,13 +1,14 @@
 import "package:fos_collection/features/add_contact/verify_number/data/datasource/remote/re_generate_otp_api.dart";
 import "package:fos_collection/features/add_contact/verify_number/data/model/re_generate_otp_request_model.dart";
+import "package:fos_collection/features/add_contact/verify_number/data/model/re_generate_otp_response_model.dart"  as result_Data;
 import "package:fos_collection/features/add_contact/verify_number/data/model/re_generate_otp_response_model.dart";
 import "package:fos_collection/features/add_contact/verify_number/data/repository_imp/re_generate_otp_repository_impl.dart";
 import "package:fos_collection/features/add_contact/verify_number/domain/entities/re_generate_otp_entity.dart";
-import "package:fos_collection/features/add_contact/verify_number/domain/repositories/re_generate_otp_repository.dart";
 import "package:network/endpoints/common/error_response.dart";
-import "package:network/repository/models/result.dart" as result_common;
+import "package:network/repository/models/result.dart" as result_global;
 import "package:flutter_test/flutter_test.dart";
 import "package:mocktail/mocktail.dart";
+import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
 class MockNetworkConnectivityInfo extends Mock
@@ -46,10 +47,9 @@ void main() {
 
     test("when network is connected and API call is successful", () async {
       // Arrange
-      when(() => mockNetworkInfo.isConnected())
-          .thenAnswer((_) => Future.value(true));
+
       final requestModel = ReGenerateOtpRequestModel(
-          ipaddress: "192.168.1.1", email:"",mobile: "1234567890");
+          ipaddress: "192.168.1.1", email: "", mobile: "1234567890");
 
       final mockResponseModel = ReGenerateOtpResponseModel(
         status: "success",
@@ -57,21 +57,24 @@ void main() {
             success: "false",
             message: "OTP generated successfully",
             statusCode: "s101",
-            result: Result(statusMessage: "success")),
+            result: result_Data.Result(statusMessage: "success1")),
       );
+      when(() => mockNetworkInfo.isConnected())
+          .thenAnswer((_) => Future.value(true));
+
       when(() => mockReGenerateOtpApi.requestReGenerateOtpCall(
-          reGenerateOtpRequestModel: requestModel))
+              reGenerateOtpRequestModel: requestModel))
           .thenAnswer((_) => Future.value(mockResponseModel));
 
       // Act
-      result_common.Result<ReGenerateOtpEntity> result =
-      await repository.requestReGenerateOtp(
+      result_global.Result<ReGenerateOtpEntity> result =
+          await repository.requestReGenerateOtp(
         customerNumber: "1234567890",
         ipAddress: "192.168.1.1",
       );
 
       // Assert
-      expect(result.status, result_common.Status.Success);
+      expect(result.status, result_global.Status.Success);
     });
     test("when API call fails", () async {
       // Arrange
@@ -85,18 +88,18 @@ void main() {
           ipaddress: "192.168.1.1", mobile: "1234567890");
 
       when(() => mockReGenerateOtpApi.requestReGenerateOtpCall(
-          reGenerateOtpRequestModel: requestModel))
+              reGenerateOtpRequestModel: requestModel))
           .thenAnswer((_) => Future.value(mockFailureResponse));
 
       // Act
-      result_common.Result<ReGenerateOtpEntity> result =
-      await repository.requestReGenerateOtp(
+      result_global. Result<ReGenerateOtpEntity> result =
+          await repository.requestReGenerateOtp(
         customerNumber: "1234567890",
         ipAddress: "192.168.1.1",
       );
 
       // Assert
-      expect(result.status, result_common.Status.Failure);
+      expect(result.status, Status.Failure);
     });
   });
 }

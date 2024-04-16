@@ -1,8 +1,9 @@
+import "package:equatable/equatable.dart";
 import "package:json_annotation/json_annotation.dart";
 part "re_generate_otp_request_model.g.dart";
 
 @JsonSerializable()
-class ReGenerateOtpRequestModel  {
+class ReGenerateOtpRequestModel  with EquatableMixin  {
   @JsonKey(name: "ipaddress")
   String ipaddress;
   @JsonKey(name: "email")

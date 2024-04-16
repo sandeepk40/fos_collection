@@ -1,8 +1,9 @@
+import "package:equatable/equatable.dart";
 import "package:json_annotation/json_annotation.dart";
 part "verify_otp_request_model.g.dart";
 
 @JsonSerializable()
-class VerifyOtpRequestModel  {
+class VerifyOtpRequestModel with EquatableMixin {
   @JsonKey(name: "ipaddress")
   String ipaddress;
   @JsonKey(name: "otp")
@@ -23,4 +24,6 @@ class VerifyOtpRequestModel  {
 
   @override
   List<Object?> get props => [ipaddress, otp, mobile];
+
+
 }

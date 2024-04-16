@@ -44,7 +44,7 @@ Map<String, dynamic> _$DataToJson(Data instance) => <String, dynamic>{
     };
 
 Result _$ResultFromJson(Map<String, dynamic> json) => Result(
-      statusMessage: json['statusMessage'] as String,
+      statusMessage: json['statusMessage'] as String?,
     );
 
 Map<String, dynamic> _$ResultToJson(Result instance) => <String, dynamic>{

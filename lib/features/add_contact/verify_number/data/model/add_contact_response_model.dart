@@ -2,23 +2,20 @@ import "package:json_annotation/json_annotation.dart";
 import "package:network/endpoints/common/error_response.dart";
 part "add_contact_response_model.g.dart";
 
-
-
 @JsonSerializable()
 class AddContactResponseModel {
   @JsonKey(name: "status")
   String status;
   @JsonKey(name: "data")
-  Data data;
+  Data? data;
   @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
 
-  AddContactResponseModel({
-    required this.status,
-    required this.data,
-  });
+  AddContactResponseModel(
+      {required this.status, this.data, this.errorResponse});
 
-  factory AddContactResponseModel.fromJson(Map<String, dynamic> json) => _$AddContactResponseModelFromJson(json);
+  factory AddContactResponseModel.fromJson(Map<String, dynamic> json) =>
+      _$AddContactResponseModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$AddContactResponseModelToJson(this);
 }
@@ -26,19 +23,19 @@ class AddContactResponseModel {
 @JsonSerializable()
 class Data {
   @JsonKey(name: "success")
-  String success;
+  String? success;
   @JsonKey(name: "statusCode")
-  String statusCode;
+  String? statusCode;
   @JsonKey(name: "message")
-  String message;
+  String? message;
   @JsonKey(name: "result")
-  Result result;
+  Result? result;
 
   Data({
-    required this.success,
-    required this.statusCode,
-    required this.message,
-    required this.result,
+    this.success,
+    this.statusCode,
+    this.message,
+    this.result,
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => _$DataFromJson(json);
@@ -49,10 +46,10 @@ class Data {
 @JsonSerializable()
 class Result {
   @JsonKey(name: "statusMessage")
-  String statusMessage;
+  String? statusMessage;
 
   Result({
-    required this.statusMessage,
+    this.statusMessage,
   });
 
   factory Result.fromJson(Map<String, dynamic> json) => _$ResultFromJson(json);

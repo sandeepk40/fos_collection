@@ -1,32 +1,32 @@
+import "package:fos_collection/features/add_contact/verify_number/data/datasource/remote/verify_otp_api.dart";
+import "package:fos_collection/features/add_contact/verify_number/data/model/verify_otp_request_model.dart";
+import "package:fos_collection/features/add_contact/verify_number/data/model/verify_otp_response_model.dart";
+import "package:fos_collection/features/add_contact/verify_number/data/repository_imp/verify_otp_repository_impl.dart";
+import "package:fos_collection/features/add_contact/verify_number/domain/entities/verify_otp_entity.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart" as result_common;
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/add_contact/add_number/data/datasource/remote/generate_otp_api.dart";
-import "package:fos_collection/features/add_contact/add_number/data/model/generate_otp_request_model.dart";
-import "package:fos_collection/features/add_contact/add_number/data/model/generate_otp_response_model.dart";
-import "package:fos_collection/features/add_contact/add_number/data/repository_imp/generate_otp_repository_impl.dart";
-import "package:fos_collection/features/add_contact/add_number/domain/entities/generate_otp_entity.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
 
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}
 
-class MockGenerateOtpApi extends Mock implements GenerateOtpApi {}
+class MockVerifyOtpApi extends Mock implements VerifyOtpApi {}
 
 void main() {
-  late GenerateOtpRepositoryImpl repository;
+  late VerifyOtpRepositoryImpl repository;
   late MockNetworkConnectivityInfo mockNetworkInfo;
-  late MockGenerateOtpApi mockGenerateOtpApi;
+  late MockVerifyOtpApi mockVerifyOtpApi;
 
   setUp(() {
     mockNetworkInfo = MockNetworkConnectivityInfo();
-    mockGenerateOtpApi = MockGenerateOtpApi();
-    repository = GenerateOtpRepositoryImpl(
-        networkInfo: mockNetworkInfo, generateOtpApi: mockGenerateOtpApi);
+    mockVerifyOtpApi = MockVerifyOtpApi();
+    repository = VerifyOtpRepositoryImpl(
+        networkInfo: mockNetworkInfo, verifyOtpApi: mockVerifyOtpApi);
   });
 
-  group("requestGenerateOtp", () {
+  group("VerifyOtp", () {
     test("Network Status when connected", () async {
       when(() => mockNetworkInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
@@ -47,10 +47,10 @@ void main() {
       // Arrange
       when(() => mockNetworkInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
-      final requestModel = GenerateOtpRequestModel(
-          ipaddress: "192.168.1.1", email: "", mobile: "1234567890");
+      final requestModel = VerifyOtpRequestModel(
+          ipaddress: "192.168.1.1", otp: "123678", mobile: "1234567890");
 
-      final mockResponseModel = GenerateOtpResponseModel(
+      final mockResponseModel = VerifyOtpResponseModel(
         status: "success",
         data: Data(
             success: "false",
@@ -58,42 +58,41 @@ void main() {
             statusCode: "s101",
             result: Result(statusMessage: "success")),
       );
-      when(() => mockGenerateOtpApi.requestGenerateOtpCall(
-          generateOtpRequestModel: requestModel))
+      when(() => mockVerifyOtpApi.requestVerifyOtpCall(
+              verifyOtpRequestModel: requestModel))
           .thenAnswer((_) => Future.value(mockResponseModel));
 
       // Act
-      result_common.Result<GenerateOtpEntity> result =
-      await repository.requestGenerateOtp(
-        customerNumber: "1234567890",
-        ipAddress: "192.168.1.1",
-      );
+      result_common.Result<VerifyOtpEntity> result =
+          await repository.requestVerifyOtp(
+              customerNumber: "1234567890",
+              ipAddress: "192.168.1.1",
+              otp: "123678");
 
       // Assert
       expect(result.status, result_common.Status.Success);
     });
     test("when API call fails", () async {
       // Arrange
-      final mockFailureResponse = GenerateOtpResponseModel(
+      final mockFailureResponse = VerifyOtpResponseModel(
         status: "failure",
         errorResponse: ErrorResponse("500", ["Internal Server Error"]),
       );
       when(() => mockNetworkInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
-      final requestModel = GenerateOtpRequestModel(
-          ipaddress: "192.168.1.1", mobile: "1234567890");
+      final requestModel = VerifyOtpRequestModel(
+          ipaddress: "192.168.1.1", otp: "123678", mobile: "1234567890");
 
-      when(() => mockGenerateOtpApi.requestGenerateOtpCall(
-          generateOtpRequestModel: requestModel))
+      when(() => mockVerifyOtpApi.requestVerifyOtpCall(
+              verifyOtpRequestModel: requestModel))
           .thenAnswer((_) => Future.value(mockFailureResponse));
 
       // Act
-      result_common.Result<GenerateOtpEntity> result =
-      await repository.requestGenerateOtp(
-        customerNumber: "1234567890",
-        ipAddress: "192.168.1.1",
-      );
-
+      result_common.Result<VerifyOtpEntity> result =
+          await repository.requestVerifyOtp(
+              customerNumber: "1234567890",
+              ipAddress: "192.168.1.1",
+              otp: "123678");
       // Assert
       expect(result.status, result_common.Status.Failure);
     });

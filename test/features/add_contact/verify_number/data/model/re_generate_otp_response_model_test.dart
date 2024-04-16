@@ -16,7 +16,6 @@ void main() {
       );
       final json = responseModel.toJson();
       expect(json["status"], "success");
-
     });
     test("Test JSON Deserialization", () {
       final json = {

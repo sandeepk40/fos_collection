@@ -29,11 +29,11 @@ void main() {
       };
       final responseModel = VerifyOtpResponseModel.fromJson(json);
       expect(responseModel.status, "success");
-      expect(responseModel.data.success, "true");
-      expect(responseModel.data.statusCode, "200");
-      expect(responseModel.data.message, "Success");
+      expect(responseModel.data?.success, "true");
+      expect(responseModel.data?.statusCode, "200");
+      expect(responseModel.data?.message, "Success");
       expect(
-          responseModel.data.result.statusMessage, "OTP verified successfully");
+          responseModel.data?.result?.statusMessage, "OTP verified successfully");
     });
     test("Test Constructor Initialization", () {
       final data = Data(
@@ -47,11 +47,11 @@ void main() {
         data: data,
       );
       expect(responseModel.status, "success");
-      expect(responseModel.data.success, "true");
-      expect(responseModel.data.statusCode, "200");
-      expect(responseModel.data.message, "Success");
+      expect(responseModel.data?.success, "true");
+      expect(responseModel.data?.statusCode, "200");
+      expect(responseModel.data?.message, "Success");
       expect(
-          responseModel.data.result.statusMessage, "OTP verified successfully");
+          responseModel.data?.result?.statusMessage, "OTP verified successfully");
     });
     // Add more test cases for error response handling, equality, edge cases, etc.
   });

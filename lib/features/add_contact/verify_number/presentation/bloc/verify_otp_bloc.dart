@@ -61,7 +61,7 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
             addContactApi: AddContactApi(CollectionNetworkClient().dio));
     this.allocatedAccountSyncDBSource = allocatedAccountSyncDBSource ??
         AllocatedAccountSyncDBSourceImpl(buildNumber: databaseSchemaVersion);
-    _ticker = ticker ?? Ticker();
+    _ticker = ticker ?? Ticker(TickerImpl());
     on<OnOtpStartTimer>(_otpStartTimer);
     on<OnResendOtp>(_reGenerateOp);
     on<TimerTicked>(_onTicked);
@@ -159,6 +159,21 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
 
   FutureOr<void> _addContact(
       String? customerNumber, Emitter<VerifyOtpDataState> emit) async {
+    AllocatedAccountDB? allocatedAccountDB =
+        allocatedAccountSyncDBSource.findAllocatedAccount("8938648");
+    if (allocatedAccountDB != null) {
+      var contactAddressDBList =
+          allocatedAccountDB.contactAddressDBList.toList();
+      if (contactAddressDBList.isNotEmpty) {
+        String? state = contactAddressDBList.first.state;
+        String? city = contactAddressDBList.first.city;
+        String? addressLine1 = contactAddressDBList.first.addressLine1;
+        String? addressLine2 = contactAddressDBList.first.addressLine2;
+        String? addressLine3 = contactAddressDBList.first.addressLine3;
+        String? primaryBorrowerAddressType = contactAddressDBList.first.primaryBorrowerAddressType;
+      }
+    }
+
     final result = await addContactRepository.requestAddContact(
         customerNumber: customerNumber);
     if (result is Success<ReGenerateOtpEntity>) {

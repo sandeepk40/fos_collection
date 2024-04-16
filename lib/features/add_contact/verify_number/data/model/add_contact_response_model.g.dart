@@ -10,10 +10,14 @@ AddContactResponseModel _$AddContactResponseModelFromJson(
         Map<String, dynamic> json) =>
     AddContactResponseModel(
       status: json['status'] as String,
-      data: Data.fromJson(json['data'] as Map<String, dynamic>),
-    )..errorResponse = json['errorResponse'] == null
-        ? null
-        : ErrorResponse.fromJson(json['errorResponse'] as Map<String, dynamic>);
+      data: json['data'] == null
+          ? null
+          : Data.fromJson(json['data'] as Map<String, dynamic>),
+      errorResponse: json['errorResponse'] == null
+          ? null
+          : ErrorResponse.fromJson(
+              json['errorResponse'] as Map<String, dynamic>),
+    );
 
 Map<String, dynamic> _$AddContactResponseModelToJson(
         AddContactResponseModel instance) =>
@@ -24,10 +28,12 @@ Map<String, dynamic> _$AddContactResponseModelToJson(
     };
 
 Data _$DataFromJson(Map<String, dynamic> json) => Data(
-      success: json['success'] as String,
-      statusCode: json['statusCode'] as String,
-      message: json['message'] as String,
-      result: Result.fromJson(json['result'] as Map<String, dynamic>),
+      success: json['success'] as String?,
+      statusCode: json['statusCode'] as String?,
+      message: json['message'] as String?,
+      result: json['result'] == null
+          ? null
+          : Result.fromJson(json['result'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$DataToJson(Data instance) => <String, dynamic>{
@@ -38,7 +44,7 @@ Map<String, dynamic> _$DataToJson(Data instance) => <String, dynamic>{
     };
 
 Result _$ResultFromJson(Map<String, dynamic> json) => Result(
-      statusMessage: json['statusMessage'] as String,
+      statusMessage: json['statusMessage'] as String?,
     );
 
 Map<String, dynamic> _$ResultToJson(Result instance) => <String, dynamic>{

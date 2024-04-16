@@ -32,7 +32,7 @@ class VerifyOtpRepositoryImpl extends VerifyOtpRepository {
       switch (checkResponseStatus(response.status ?? "")) {
         case APIStatus.success:
           VerifyOtpEntity verifyOtpEntity = VerifyOtpEntity();
-          verifyOtpEntity.message = response.data.message;
+          verifyOtpEntity.message = response.data?.message??"";
           return Result.success(verifyOtpEntity);
         case APIStatus.failure:
           return Result.failure(ErrorResponse(

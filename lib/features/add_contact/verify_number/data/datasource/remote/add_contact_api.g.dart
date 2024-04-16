@@ -35,7 +35,7 @@ class _AddContactApi implements AddContactApi {
     )
             .compose(
               _dio.options,
-              'contact/regenerateotp',
+              'saveaddressandphone',
               queryParameters: queryParameters,
               data: _data,
             )

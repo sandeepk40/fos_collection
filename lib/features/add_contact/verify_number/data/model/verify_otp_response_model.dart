@@ -10,13 +10,14 @@ class VerifyOtpResponseModel {
   @JsonKey(name: "status")
   String status;
   @JsonKey(name: "data")
-  Data data;
+  Data? data;
   @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
 
   VerifyOtpResponseModel({
     required this.status,
-    required this.data,
+     this.data,
+    this.errorResponse
   });
 
   factory VerifyOtpResponseModel.fromJson(Map<String, dynamic> json) => _$VerifyOtpResponseModelFromJson(json);
@@ -27,19 +28,19 @@ class VerifyOtpResponseModel {
 @JsonSerializable()
 class Data {
   @JsonKey(name: "success")
-  String success;
+  String? success;
   @JsonKey(name: "statusCode")
-  String statusCode;
+  String? statusCode;
   @JsonKey(name: "message")
-  String message;
+  String? message;
   @JsonKey(name: "result")
-  Result result;
+  Result? result;
 
   Data({
-    required this.success,
-    required this.statusCode,
-    required this.message,
-    required this.result,
+     this.success,
+     this.statusCode,
+     this.message,
+     this.result,
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => _$DataFromJson(json);
@@ -50,10 +51,10 @@ class Data {
 @JsonSerializable()
 class Result {
   @JsonKey(name: "statusMessage")
-  String statusMessage;
+  String? statusMessage;
 
   Result({
-    required this.statusMessage,
+     this.statusMessage,
   });
 
   factory Result.fromJson(Map<String, dynamic> json) => _$ResultFromJson(json);

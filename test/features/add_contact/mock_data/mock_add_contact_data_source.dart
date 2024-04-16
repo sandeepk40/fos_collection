@@ -5,6 +5,9 @@ import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:fos_collection/features/add_contact/add_number/data/datasource/remote/generate_otp_api.dart";
 import "package:fos_collection/features/add_contact/add_number/data/model/generate_otp_request_model.dart";
 import "package:fos_collection/features/add_contact/add_number/data/model/generate_otp_response_model.dart";
+import "package:fos_collection/features/add_contact/verify_number/data/datasource/remote/verify_otp_api.dart";
+import "package:fos_collection/features/add_contact/verify_number/data/model/verify_otp_request_model.dart";
+import "package:fos_collection/features/add_contact/verify_number/data/model/verify_otp_response_model.dart" as verify_model;
 import "package:fos_collection/features/common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "package:fos_collection/features/common/account/data/datasource/remote/allocated_account_api.dart";
 import "package:fos_collection/features/common/account/data/model/allocated_account_resp_model.dart";
@@ -61,7 +64,22 @@ class MockSuccessGenerateOtpApi extends Mock implements GenerateOtpApi {
     return Future.value(response);
   }
 }
+class MockSuccessVerifyOtpApi extends Mock implements VerifyOtpApi {
+  @override
+  Future<verify_model.VerifyOtpResponseModel> requestVerifyOtpCall(
+      {VerifyOtpRequestModel? verifyOtpRequestModel}) async {
+    final verify_model.VerifyOtpResponseModel response = verify_model.VerifyOtpResponseModel(
+        status: "success",
+        data: verify_model.Data(
+          success: "true",
+          statusCode: "200",
+          message: "Success",
+          result: verify_model.Result(statusMessage: "Message"),
+        ));
 
+    return Future.value(response);
+  }
+}
 class MockAllocatedAccountSuccessApi extends Mock
     implements AllocatedAccountApi {
   @override

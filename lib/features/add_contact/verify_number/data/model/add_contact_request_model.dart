@@ -3,75 +3,50 @@ part "add_contact_request_model.g.dart";
 
 @JsonSerializable()
 class AddContactRequestModel {
-  @JsonKey(name: "isAddContact")
-  bool isAddContact;
   @JsonKey(name: "isPrimaryNumber")
-  bool isPrimaryNumber;
-  @JsonKey(name: "phoneType")
-  String phoneType;
-  @JsonKey(name: "contactType")
-  String contactType;
-  @JsonKey(name: "phoneNumber")
-  String phoneNumber;
-  @JsonKey(name: "alternateCount")
-  int alternateCount;
-  @JsonKey(name: "isPrimaryAddress")
-  bool isPrimaryAddress;
-  @JsonKey(name: "cifNumber")
-  String cifNumber;
-  @JsonKey(name: "accountDetailId")
-  int accountDetailId;
-  @JsonKey(name: "cityId")
-  int cityId;
+  bool? isPrimaryNumber;
+  @JsonKey(name: "primaryAddress")
+  bool? primaryAddress;
+  @JsonKey(name: "isAddContact")
+  bool? isAddContact;
   @JsonKey(name: "city")
-  String city;
-  @JsonKey(name: "countryId")
-  int countryId;
-  @JsonKey(name: "country")
-  String country;
-  @JsonKey(name: "source")
-  String source;
-  @JsonKey(name: "stateId")
-  int stateId;
+  String? city;
   @JsonKey(name: "state")
-  String state;
+  String? state;
   @JsonKey(name: "zipCode")
-  String zipCode;
+  String? zipCode;
   @JsonKey(name: "addressLine1")
-  String addressLine1;
+  String? addressLine1;
   @JsonKey(name: "addressLine2")
-  String addressLine2;
+  String? addressLine2;
   @JsonKey(name: "addressLine3")
-  String addressLine3;
+  String? addressLine3;
+  @JsonKey(name: "phoneNumber")
+  String? phoneNumber;
   @JsonKey(name: "addressType")
-  String addressType;
+  String? addressType;
+  @JsonKey(name: "cityCode")
+  String? cityCode;
+  @JsonKey(name: "hpaNo")
+  String? hpaNo;
 
   AddContactRequestModel({
-    required this.isAddContact,
-    required this.isPrimaryNumber,
-    required this.phoneType,
-    required this.contactType,
-    required this.phoneNumber,
-    required this.alternateCount,
-    required this.isPrimaryAddress,
-    required this.cifNumber,
-    required this.accountDetailId,
-    required this.cityId,
-    required this.city,
-    required this.countryId,
-    required this.country,
-    required this.source,
-    required this.stateId,
-    required this.state,
-    required this.zipCode,
-    required this.addressLine1,
-    required this.addressLine2,
-    required this.addressLine3,
-    required this.addressType,
+    this.isPrimaryNumber,
+    this.primaryAddress,
+    this.isAddContact,
+    this.city,
+    this.state,
+    this.zipCode,
+    this.addressLine1,
+    this.addressLine2,
+    this.addressLine3,
+    this.phoneNumber,
+    this.addressType,
+    this.cityCode,
+    this.hpaNo,
   });
 
-  factory AddContactRequestModel.fromJson(Map<String, dynamic> json) =>
-      _$AddContactRequestModelFromJson(json);
+  factory AddContactRequestModel.fromJson(Map<String, dynamic> json) => _$AddContactRequestModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$AddContactRequestModelToJson(this);
 }

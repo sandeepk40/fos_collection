@@ -3,8 +3,6 @@ import "package:network/endpoints/common/error_response.dart";
 
 part "re_generate_otp_response_model.g.dart";
 
-
-
 @JsonSerializable()
 class ReGenerateOtpResponseModel {
   @JsonKey(name: "status")
@@ -14,13 +12,10 @@ class ReGenerateOtpResponseModel {
   @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
 
-  ReGenerateOtpResponseModel({
-     this.status,
-     this.data,
-    this.errorResponse
-  });
+  ReGenerateOtpResponseModel({this.status, this.data, this.errorResponse});
 
-  factory ReGenerateOtpResponseModel.fromJson(Map<String, dynamic> json) => _$ReGenerateOtpResponseModelFromJson(json);
+  factory ReGenerateOtpResponseModel.fromJson(Map<String, dynamic> json) =>
+      _$ReGenerateOtpResponseModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$ReGenerateOtpResponseModelToJson(this);
 }
@@ -37,10 +32,10 @@ class Data {
   Result? result;
 
   Data({
-     this.success,
-     this.statusCode,
-     this.message,
-     this.result,
+    this.success,
+    this.statusCode,
+    this.message,
+    this.result,
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => _$DataFromJson(json);
@@ -54,7 +49,7 @@ class Result {
   String? statusMessage;
 
   Result({
-     this.statusMessage,
+    this.statusMessage,
   });
 
   factory Result.fromJson(Map<String, dynamic> json) => _$ResultFromJson(json);

@@ -28,34 +28,26 @@ class AddContactRepositoryImpl extends AddContactRepository {
     try {
       final AddContactRequestModel addContactRequestModel =
           AddContactRequestModel(
-              isAddContact: false,
-              isPrimaryNumber: false,
-              phoneType: "",
-              contactType: "",
-              phoneNumber: "",
-              alternateCount: 1,
-              isPrimaryAddress: false,
-              cifNumber: "",
-              accountDetailId: 1,
-              cityId: 1,
+              isPrimaryNumber: true,
+              primaryAddress: true,
+              isAddContact: true,
               city: "",
-              countryId: 1,
-              country: "",
-              source: "",
-              stateId: 1,
               state: "",
               zipCode: "",
               addressLine1: "",
               addressLine2: "",
               addressLine3: "",
-              addressType: "");
+              phoneNumber: "",
+              addressType: "",
+              cityCode: "",
+              hpaNo: "");
       AddContactResponseModel response =
           await addContactApi.requestAddContactCall(
               addContactRequestModel: addContactRequestModel);
       switch (checkResponseStatus(response.status ?? "")) {
         case APIStatus.success:
           AddContactApiEntity addContactApiEntity = AddContactApiEntity();
-          addContactApiEntity.message = response.data.message;
+          addContactApiEntity.message = response.data?.message ?? "";
           return Result.success(addContactApiEntity);
         case APIStatus.failure:
           return Result.failure(ErrorResponse(

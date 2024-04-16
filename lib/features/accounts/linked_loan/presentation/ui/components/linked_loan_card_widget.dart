@@ -81,73 +81,101 @@ class LinkedLoanCardWidget extends StatelessWidget {
                   KeyValueWidget(
                       "${context.collectionCommonLocalization.hpaText}: ",
                       linkedLoanItem.hpaNo ?? ""),
-                  const SizedBox(height: Constants.kPadding20),
-                  Padding(
-                    padding: EdgeInsets.only(right: 20),
-                    child: Visibility(
-                      visible: accountDetailsEntity.allocatedUser !=
-                          linkedLoanItem.allocationUser,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                  Visibility(
+                    visible: accountDetailsEntity.allocatedUser !=
+                        linkedLoanItem.allocationUser,
+                    child: Column(
+                      children: [
+                        const SizedBox(height: Constants.kPadding20),
+                        Padding(
+                          padding: EdgeInsets.only(right: 20),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text(
-                                "${context.allocatedAccountLocalization.executive}",
-                                style: Theme.of(context).textTheme.bodySmall,
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    "${context.allocatedAccountLocalization.executive}",
+                                    style:
+                                        Theme.of(context).textTheme.bodySmall,
+                                  ),
+                                  Text(
+                                    linkedLoanItem.executiveName ?? "",
+                                    style:
+                                        Theme.of(context).textTheme.titleMedium,
+                                  ),
+                                ],
                               ),
-                              Text(
-                                linkedLoanItem.executiveName ?? "",
-                                style: Theme.of(context).textTheme.titleMedium,
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    "${context.allocatedAccountLocalization.contactNumber}",
+                                    style:
+                                        Theme.of(context).textTheme.bodySmall,
+                                  ),
+                                  Text(
+                                    linkedLoanItem.contactNumber ?? "",
+                                    style:
+                                        Theme.of(context).textTheme.titleMedium,
+                                  ),
+                                ],
+                              ),
+                              RawMaterialButton(
+                                shape: const CircleBorder(),
+                                fillColor:
+                                    context.getColor(AppColor.primary_white),
+                                constraints: const BoxConstraints.tightFor(
+                                  width: Constants.kSize36,
+                                  height: Constants.kSize36,
+                                ),
+                                child: Icon(
+                                  FOSIcons.phone_icon,
+                                  color:
+                                      context.getColor(AppColor.secondary_blue),
+                                  size: Constants.kSize18,
+                                ),
+                                onPressed: () {
+                                  if (linkedLoanItem
+                                          .contactNumber?.isNotEmpty ??
+                                      false) {
+                                    context.read<LinkedLoanBloc>().add(
+                                          OnExecutiveCallTapEvent(
+                                              linkedLoanItem.contactNumber ??
+                                                  ""),
+                                        );
+                                  }
+                                },
                               ),
                             ],
                           ),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                "${context.allocatedAccountLocalization.contactNumber}",
-                                style: Theme.of(context).textTheme.bodySmall,
-                              ),
-                              Text(
-                                linkedLoanItem.contactNumber ?? "",
-                                style: Theme.of(context).textTheme.titleMedium,
-                              ),
-                            ],
-                          ),
-                          RawMaterialButton(
-                            shape: const CircleBorder(),
-                            fillColor: context.getColor(AppColor.primary_white),
-                            constraints: const BoxConstraints.tightFor(
-                              width: Constants.kSize36,
-                              height: Constants.kSize36,
-                            ),
-                            child: Icon(
-                              FOSIcons.phone_icon,
-                              color: context.getColor(AppColor.secondary_blue),
-                              size: Constants.kSize18,
-                            ),
-                            onPressed: () {
-                              if (linkedLoanItem.contactNumber?.isNotEmpty ??
-                                  false) {
-                                context.read<LinkedLoanBloc>().add(
-                                      OnExecutiveCallTapEvent(
-                                          linkedLoanItem.contactNumber ?? ""),
-                                    );
-                              }
-                            },
-                          ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
                   const SizedBox(height: Constants.kPadding8),
-                  Padding(
-                    padding: EdgeInsets.only(right: 20),
-                    child: Divider(
-                        thickness: Constants.kSize1,
-                        color: context.getColor(AppColor.primary_light_grey1)),
+                  Visibility(
+                    visible:
+                        ((linkedLoanItem.dispositionAlert?.disposition
+                                    ?.isNotEmpty ??
+                                false) ||
+                            (linkedLoanItem.nonDispositionAlert?.paymentDate
+                                    ?.isNotEmpty ??
+                                false) ||
+                            (linkedLoanItem.nonDispositionAlert
+                                    ?.repossessionDate?.isNotEmpty ??
+                                false) ||
+                            (linkedLoanItem
+                                    .nonDispositionAlert?.legalInitiated ??
+                                false)),
+                    child: Padding(
+                      padding: EdgeInsets.only(right: 20),
+                      child: Divider(
+                          thickness: Constants.kSize1,
+                          color:
+                              context.getColor(AppColor.primary_light_grey1)),
+                    ),
                   ),
                   Visibility(
                     visible: linkedLoanItem
@@ -162,8 +190,6 @@ class LinkedLoanCardWidget extends StatelessWidget {
                               onTap: () {
                                 onInfoIconTap?.call(getOffset(context, infoKey),
                                     linkedLoanItem);
-                                // _insertInfoToolTip(
-                                //     context, getOffset(context, infoKey));
                               },
                               child: Icon(
                                 key: infoKey,

@@ -479,18 +479,18 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
     return accountAlerts;
   }
 
-  NachStatus _getNachStatus(String nachCurrentStatus) {
+  NachCurrentStatusTypes _getNachStatus(String nachCurrentStatus) {
     switch (nachCurrentStatus.toLowerCase()) {
       case "inactive":
-        return NachStatus.inActive;
+        return NachCurrentStatusTypes.inActive;
       case "pending":
-        return NachStatus.pending;
+        return NachCurrentStatusTypes.pending;
       case "declined":
-        return NachStatus.declined;
+        return NachCurrentStatusTypes.declined;
       case "intiated":
-        return NachStatus.initiated;
+        return NachCurrentStatusTypes.initiated;
       default:
-        return NachStatus.none;
+        return NachCurrentStatusTypes.none;
     }
   }
 }

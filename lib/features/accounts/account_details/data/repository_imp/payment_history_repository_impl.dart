@@ -90,20 +90,20 @@ class PaymentHistoryRepositoryImpl extends PaymentHistoryRepository {
     );
   }
 
-  NachStatus getNachType(String currentNACHMandateStatus) {
+  NachCurrentStatusTypes getNachType(String currentNACHMandateStatus) {
     switch (currentNACHMandateStatus) {
       case kActive:
-        return NachStatus.active;
+        return NachCurrentStatusTypes.active;
       case kInActive:
-        return NachStatus.inActive;
+        return NachCurrentStatusTypes.inActive;
       case kDeclined:
-        return NachStatus.declined;
+        return NachCurrentStatusTypes.declined;
       case kPending:
-        return NachStatus.pending;
+        return NachCurrentStatusTypes.pending;
       case kRejected:
-        return NachStatus.rejected;
+        return NachCurrentStatusTypes.rejected;
       default:
-        return NachStatus.none;
+        return NachCurrentStatusTypes.none;
     }
   }
 

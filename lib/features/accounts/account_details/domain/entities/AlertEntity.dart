@@ -14,7 +14,7 @@ class AlertEntity with EquatableMixin {
   final String? date;
   final double? amount;
   final AlertType alertType;
-  final NachStatus? nachCurrentStatusTypes;
+  final NachCurrentStatusTypes? nachCurrentStatusTypes;
   final String? clusterId;
   final String? hpaNumber;
 
@@ -24,7 +24,7 @@ class AlertEntity with EquatableMixin {
     bool? status,
     String? date,
     double? amount,
-    NachStatus? nachCurrentStatusTypes,
+    NachCurrentStatusTypes? nachCurrentStatusTypes,
     String? clusterId,
     String? hpaNumber,
     String? title,

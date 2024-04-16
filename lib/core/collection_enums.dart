@@ -149,7 +149,7 @@ enum AlertType{
   none,
 }
 
-enum NachStatus {
+enum NachCurrentStatusTypes {
   active,
   inActive,
   pending,
@@ -159,7 +159,7 @@ enum NachStatus {
   none;
 }
 
-extension NachCurrentStatus on NachStatus {
+extension NachCurrentStatus on NachCurrentStatusTypes {
   String get stringValue {
     return toString();
   }

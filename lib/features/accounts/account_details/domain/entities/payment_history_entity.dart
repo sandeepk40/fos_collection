@@ -12,7 +12,7 @@ class PaymentHistoryEntity extends Equatable {
   List<PaymentHistoryItemEntity>? payments;
   String? lastReceiptIssuedMobileNo;
   String? currentNACHMandateStatus;
-  NachStatus? nachCurrentStatusTypes;
+  NachCurrentStatusTypes? nachCurrentStatusTypes;
   bool? isLoading;
   String? status;
   String? state;
@@ -54,7 +54,7 @@ class PaymentHistoryEntity extends Equatable {
       String? mahindraFinanceBranchAddress,
       String? branch,
       String? userId,
-      NachStatus? nachCurrentStatusTypes,
+      NachCurrentStatusTypes? nachCurrentStatusTypes,
       String? gstinnumber}) {
     return PaymentHistoryEntity(
         currentNACHMandateStatus:
@@ -98,14 +98,14 @@ class PaymentHistoryEntity extends Equatable {
 
   String getNachHyperLinkButtonTitle() {
     switch (nachCurrentStatusTypes) {
-      case NachStatus.active:
+      case NachCurrentStatusTypes.active:
         return kSwap;
-      case NachStatus.inActive:
+      case NachCurrentStatusTypes.inActive:
         return kRegister;
-      case NachStatus.rejected:
+      case NachCurrentStatusTypes.rejected:
         return kRectify;
-      case NachStatus.declined:
-      case NachStatus.pending:
+      case NachCurrentStatusTypes.declined:
+      case NachCurrentStatusTypes.pending:
         return kContinue;
       default:
         return kRegister;

@@ -58,33 +58,34 @@ class LinkedLoanRepositoryImpl extends LinkedLoanRepository {
 
   LinkedLoanDataEntity _mapLinkedLoans(LinkedLoanDataModel? dataModel) {
     LinkedLoanDataEntity linkedLoanEntity = LinkedLoanDataEntity(
-        totalNoOfAccountsToDisplay: dataModel?.totalNoOfAccounts,totalNoOfAccounts: dataModel?.totalNoOfAccounts,
+        totalNoOfAccountsToDisplay: dataModel?.totalNoOfAccounts,
+        totalNoOfAccounts: dataModel?.totalNoOfAccounts,
         customerName: dataModel?.customerName,
         linkedLoans: dataModel?.linkedLoans
             .map(
               (e) => LinkedLoanItemEntity(
                 allocationUser: e.allocationUser,
                 contractStatusType:
-                  LinkedLoanContractStatus.type(e.contractStatus ?? ""),contractStatus: e.contractStatus,
+                    LinkedLoanContractStatus.type(e.contractStatus ?? ""),
+                contractStatus: e.contractStatus,
                 dispositionAlert: DispositionAlertEntity(
-                dispositionAlertDate: DateTimeHelper.changeDateFormat(
-                    e.dispositionAlert?.dispositionAlertDate),
-                actionCode: e.dispositionAlert?.actionCode,
-                disposition: e.dispositionAlert?.disposition,
-                subDisposition: e.dispositionAlert?.subDisposition,
-              ),
-              nonDispositionAlert: NonDispositionAlertEntity(
-                legalInitiated: e.nonDispositionAlert?.legalInitiated,
-                legalInitiatedDate: DateTimeHelper.changeDateFormat(
-                    e.nonDispositionAlert?.legalInitiatedDate),
-                paymentAmount: e.nonDispositionAlert?.paymentAmount,
-                paymentDate: DateTimeHelper.changeDateFormat(
-                    e.nonDispositionAlert?.paymentDate
+                  dispositionAlertDate: DateTimeHelper.changeDateFormat(
+                      e.dispositionAlert?.dispositionAlertDate),
+                  actionCode: e.dispositionAlert?.actionCode,
+                  disposition: e.dispositionAlert?.disposition,
+                  subDisposition: e.dispositionAlert?.subDisposition,
                 ),
-                repossessionDate: DateTimeHelper.changeDateFormat(
-                    e.nonDispositionAlert?.repossessionDate),
-                repossessionStatus: e.nonDispositionAlert?.repossessionStatus,
-              ),
+                nonDispositionAlert: NonDispositionAlertEntity(
+                  legalInitiated: e.nonDispositionAlert?.legalInitiated,
+                  legalInitiatedDate: DateTimeHelper.changeDateFormat(
+                      e.nonDispositionAlert?.legalInitiatedDate),
+                  paymentAmount: e.nonDispositionAlert?.paymentAmount,
+                  paymentDate: DateTimeHelper.changeDateFormat(
+                      e.nonDispositionAlert?.paymentDate),
+                  repossessionDate: DateTimeHelper.changeDateFormat(
+                      e.nonDispositionAlert?.repossessionDate),
+                  repossessionStatus: e.nonDispositionAlert?.repossessionStatus,
+                ),
                 contactNumber: e.contactNumber,
                 executiveName: e.executiveName,
                 hpaNo: e.hpaNo,

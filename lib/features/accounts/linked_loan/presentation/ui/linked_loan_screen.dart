@@ -46,7 +46,6 @@ class LinkedLoanScreen extends StatelessWidget {
                 ..add(LinkedLoanInitialEvent(accountDetailsEntity,
                     isInitialAPICall: true))),
           BlocProvider(create: (context) => CloudTelephonyBloc()),
-
         ],
         child: LinkedLoanView(
           accountDetailsEntity: accountDetailsEntity,
@@ -200,9 +199,10 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
                   ),
                 ),
                 body: state.status != LinkedLoanStatus.filterAndSearchLoading &&
-                    state.status != LinkedLoanStatus.searchStarted &&
-                    state.linkedLoanDataEntity != null &&
-                    (state.linkedLoanDataEntity?.linkedLoans?.isEmpty ?? true)
+                        state.status != LinkedLoanStatus.searchStarted &&
+                        state.linkedLoanDataEntity != null &&
+                        (state.linkedLoanDataEntity?.linkedLoans?.isEmpty ??
+                            true)
                     ? NoDataFoundWidget(
                         isHpaSearched: true,
                         searchText: state.searchText,
@@ -238,25 +238,29 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
                                   textAlign: TextAlign.left,
                                 ),
                               )),
-                          LinkedLoanHeaderWidget(
-                            headerTitle: widget
-                                    .accountDetailsEntity.customerDetailsEntity
-                                    ?.name() ??
-                                "",
-                            headerSubTitle:
-                                "${context.allocatedAccountLocalization.linkedLoanHeaderText} ${state.linkedLoanDataEntity?.totalNoOfAccounts ?? 0}",
-                            onCallClick: () {
-                              context.read<CloudTelephonyBloc>().add(
-                                  DecideOnlineCallEvent(
-                                      contactNumberEntity: state
-                                              .linkedLoanDataEntity
-                                              ?.contactNumberList ??
-                                          [],
-                                      hpaNumber: widget
-                                              .accountDetailsEntity.hpaNumber ??
-                                          ""));
-                            },
-                            onLocationClick: () {},
+                          Visibility(
+                            visible:
+                                state.status != LinkedLoanStatus.searchStarted,
+                            child: LinkedLoanHeaderWidget(
+                              headerTitle: widget.accountDetailsEntity
+                                      .customerDetailsEntity
+                                      ?.name() ??
+                                  "",
+                              headerSubTitle:
+                                  "${context.allocatedAccountLocalization.linkedLoanHeaderText} ${state.linkedLoanDataEntity?.totalNoOfAccounts ?? 0}",
+                              onCallClick: () {
+                                context.read<CloudTelephonyBloc>().add(
+                                    DecideOnlineCallEvent(
+                                        contactNumberEntity: state
+                                                .linkedLoanDataEntity
+                                                ?.contactNumberList ??
+                                            [],
+                                        hpaNumber: widget.accountDetailsEntity
+                                                .hpaNumber ??
+                                            ""));
+                              },
+                              onLocationClick: () {},
+                            ),
                           ),
                           Visibility(
                             visible: !state.isSearched,
@@ -291,53 +295,54 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
                           ),
                           Expanded(
                             child: state.status ==
-                                LinkedLoanStatus.filterAndSearchLoading
+                                    LinkedLoanStatus.filterAndSearchLoading
                                 ? CustomLoadingIndicator()
                                 : Column(
-                              children: [
-                                Expanded(
-                                  child: ListView.builder(
-                                    shrinkWrap: true,
-                                    controller: _scrollController,
-                                    itemCount: state.linkedLoanDataEntity
-                                            ?.linkedLoans?.length ??
-                                        0,
-                                    itemBuilder:
-                                        (BuildContext context, int index) {
-                                      if (state.linkedLoanDataEntity
-                                              ?.linkedLoans?.isNotEmpty ??
-                                          false) {
-                                        return LinkedLoanCardWidget(
-                                          linkedLoanItem: state
-                                              .linkedLoanDataEntity!
-                                              .linkedLoans![index],
-                                          accountDetailsEntity:
-                                          widget.accountDetailsEntity,
-                                          onInfoIconTap: (Offset offset,
-                                              LinkedLoanItemEntity entity) {
-                                            _showInfoToolTip(
-                                                context: context,
-                                                offset: offset,
-                                                linkedLoanItem: entity);
+                                    children: [
+                                      Expanded(
+                                        child: ListView.builder(
+                                          shrinkWrap: true,
+                                          controller: _scrollController,
+                                          itemCount: state.linkedLoanDataEntity
+                                                  ?.linkedLoans?.length ??
+                                              0,
+                                          itemBuilder: (BuildContext context,
+                                              int index) {
+                                            if (state.linkedLoanDataEntity
+                                                    ?.linkedLoans?.isNotEmpty ??
+                                                false) {
+                                              return LinkedLoanCardWidget(
+                                                linkedLoanItem: state
+                                                    .linkedLoanDataEntity!
+                                                    .linkedLoans![index],
+                                                accountDetailsEntity:
+                                                    widget.accountDetailsEntity,
+                                                onInfoIconTap: (Offset offset,
+                                                    LinkedLoanItemEntity
+                                                        entity) {
+                                                  _showInfoToolTip(
+                                                      context: context,
+                                                      offset: offset,
+                                                      linkedLoanItem: entity);
+                                                },
+                                              );
+                                            } else {
+                                              return IgnorePointer();
+                                            }
                                           },
-                                        );
-                                      } else {
-                                        return IgnorePointer();
-                                      }
-                                    },
+                                        ),
+                                      ),
+                                      // Pagination Loader
+                                      Visibility(
+                                        visible: state.loadMore,
+                                        child: Container(
+                                          height: 48,
+                                          padding: EdgeInsets.only(bottom: 8),
+                                          child: CustomLoadingIndicator(),
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                ),
-                                // Pagination Loader
-                                Visibility(
-                                  visible: state.loadMore,
-                                  child: Container(
-                                    height: 48,
-                                    padding: EdgeInsets.only(bottom: 8),
-                                    child: CustomLoadingIndicator(),
-                                  ),
-                                ),
-                              ],
-                            ),
                           )
                         ],
                       ),

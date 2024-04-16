@@ -99,7 +99,8 @@ void main() {
   });
   mockUserInfoDataDBSource = MockUserInfoDataDBSource();
 
-  testWidgets("Bank Branch Deposition Screen - Select Place of Deposit Bank",
+  //TODO:- Enable once Bank deposit option is enabled
+  /*testWidgets("Bank Branch Deposition Screen - Select Place of Deposit Bank",
       (WidgetTester tester) async {
     mockUserInfoRepositoryImpl = UserInfoRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
@@ -181,7 +182,7 @@ void main() {
 
     await tester.tap(addAckSlipButton, warnIfMissed: false);
     await tester.pumpAndSettle();*/
-  });
+  });*/
 
   testWidgets(
       "Bank Branch Deposition Screen - Select Place of Deposit MMFSL Branch",

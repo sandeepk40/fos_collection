@@ -38,7 +38,7 @@ class LinkedLoanRepositoryImpl extends LinkedLoanRepository {
       LinkedLoanResponseModel responseModel =
           await _linkedLoanApi.fetchLinkedLoans(
         linkedLoanRequestEntity.clusterId,
-        linkedLoanRequestEntity.hpaNo,
+        hpaNumber: linkedLoanRequestEntity.hpaNo,
         pageSize: linkedLoanRequestEntity.pageSize,
         pageNumber: linkedLoanRequestEntity.pageNumber,
         searchText: linkedLoanRequestEntity.searchText,

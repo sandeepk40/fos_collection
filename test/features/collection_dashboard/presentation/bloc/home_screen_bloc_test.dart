@@ -316,6 +316,17 @@ void main() {
       ),
     );
 
+    when(() => mockUserInfoRepository.getUserInfo()).thenAnswer(
+      (_) => Future.value(UserInfoEntity(
+          name: userInfoEntity.name,
+          branchCode: userInfoEntity.branchCode,
+          designationCode: userInfoEntity.designationCode,
+          emailId: userInfoEntity.emailId,
+          mobileNo: userInfoEntity.mobileNo,
+          empCode: userInfoEntity.empCode,
+          userRole: userInfoEntity.userRole)),
+    );
+
     // Act
     homeScreenBloc.add(SearchScreenSearchIconTapEvent(searchText: "12345623"));
     await untilCalled(
@@ -343,6 +354,17 @@ void main() {
         )),
       ),
     );
+
+    when(() => mockUserInfoRepository.getUserInfo()).thenAnswer(
+      (_) => Future.value(UserInfoEntity(
+          name: userInfoEntity.name,
+          branchCode: userInfoEntity.branchCode,
+          designationCode: userInfoEntity.designationCode,
+          emailId: userInfoEntity.emailId,
+          mobileNo: userInfoEntity.mobileNo,
+          empCode: userInfoEntity.empCode,
+          userRole: userInfoEntity.userRole)),
+    );
     // Act
     homeScreenBloc
         .add(SearchScreenSearchIconTapEvent(searchText: "LOREM123456354"));
@@ -363,6 +385,16 @@ void main() {
         .thenAnswer((_) => Future.value(
               Fail(ErrorResponse("", [""])),
             ));
+    when(() => mockUserInfoRepository.getUserInfo()).thenAnswer(
+      (_) => Future.value(UserInfoEntity(
+          name: userInfoEntity.name,
+          branchCode: userInfoEntity.branchCode,
+          designationCode: userInfoEntity.designationCode,
+          emailId: userInfoEntity.emailId,
+          mobileNo: userInfoEntity.mobileNo,
+          empCode: userInfoEntity.empCode,
+          userRole: userInfoEntity.userRole)),
+    );
     // Act
     homeScreenBloc
         .add(SearchScreenSearchIconTapEvent(searchText: "LOREM123456354"));

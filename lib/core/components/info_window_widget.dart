@@ -32,7 +32,7 @@ class InfoWindowWidget extends StatelessWidget {
           child: titleWidget,
         ),
         Positioned(
-          left: Constants.kSize32,
+          left: Constants.kSize10,
           bottom: 0,
           child: CustomPaint(
             size: Size(Constants.kSize30, Constants.kSize28),

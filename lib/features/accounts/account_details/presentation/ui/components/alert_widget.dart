@@ -55,6 +55,7 @@ class AlertWidget extends StatelessWidget {
     ValueNotifier<bool> valueNotifierInfoWindow = ValueNotifier(false);
 
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ValueListenableBuilder(
           valueListenable: valueNotifierInfoWindow,

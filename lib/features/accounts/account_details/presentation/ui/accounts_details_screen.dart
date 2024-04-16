@@ -536,7 +536,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                                 contactList:
                                                     widget.listContactNumber,
                                                 contactActionItemType:
-                                                    actionType));
+                                                    actionType,
+                                                hpaNumber: widget.hpaNumber));
                                       }
                                       break;
                                     case ContactActionItemType.sms:
@@ -546,7 +547,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                                 contactList:
                                                     widget.listContactNumber,
                                                 contactActionItemType:
-                                                    actionType));
+                                                    actionType,
+                                                hpaNumber: widget.hpaNumber));
                                       }
 
                                       break;

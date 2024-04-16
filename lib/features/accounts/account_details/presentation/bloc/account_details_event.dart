@@ -33,6 +33,8 @@ class GetAccountDetailsEvent extends AccountDetailsEvent {
       this.legalInitiated});
 }
 
+class GetBatteryLevelAccDetailsEvent extends AccountDetailsEvent {}
+
 class noContactDetailsPresent extends AccountDetailsEvent {
   const noContactDetailsPresent();
 }

@@ -11,6 +11,8 @@ import "../../../../core/components/search_widget_component.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/utils/common_utils.dart";
+import "../../../common/services/domain/repository/battery_manager.dart";
+import "../../../common/utils/battery_status_dialog_helper.dart";
 import "../../../disposition/history/presentation/bloc/disposition_history_bloc.dart";
 import "../../../disposition/history/presentation/ui/disposition_history_screen.dart";
 import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
@@ -138,7 +140,11 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
                       isSupervisor:
                           state.userInfoEntity?.isSupervisor() ?? false,
                     );
-                  }));
+                  })).then((value) {
+                    context
+                        .read<HpaSearchBloc>()
+                        .add(GetBatteryLevelHpaSearchEvent());
+                  });
                 } else if (widget.navigationFrom ==
                     NavigationFrom.ptpMomBottomTab) {
                   collectionGlobalNavigatorKey.currentState
@@ -149,10 +155,25 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
                       isAllocatedUser:
                           state.allocatedAccountEntity?.allocatedUser ?? true,
                     );
-                  }));
+                  })).then((value) {
+                    context
+                        .read<HpaSearchBloc>()
+                        .add(GetBatteryLevelHpaSearchEvent());
+                  });
                 }
               } else if (state.showMessage != null) {
                 CommonUtils.showSnackBar(state.showMessage.toString(), context);
+              }
+              if (state.hpaSearchListener ==
+                  HpaSearchListener.lowBatteryLevelWarning) {
+                BatteryStatusDialogHelper.showLowBatteryDialog(
+                    buildContext: context,
+                    batteryLevelStatus: BatteryLevelStatus.warning);
+              } else if (state.hpaSearchListener ==
+                  HpaSearchListener.lowBatteryLevelDanger) {
+                BatteryStatusDialogHelper.showLowBatteryDialog(
+                    buildContext: context,
+                    batteryLevelStatus: BatteryLevelStatus.danger);
               }
             },
             builder: (context, state) {

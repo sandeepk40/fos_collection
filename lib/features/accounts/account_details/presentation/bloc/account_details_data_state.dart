@@ -28,6 +28,11 @@ enum AccountDetailStatus {
   getStatCardFailure,
 }
 
+enum AccountDetailsListener {
+  lowBatteryLevelWarning,
+  lowBatteryLevelDanger,
+}
+
 class AccountDetailsAlert extends Equatable {
   final AppAsset? image;
   final String title;
@@ -79,6 +84,7 @@ class AccountDetailsDataState extends Equatable {
     this.docType,
     this.fileName,
     this.statCardData,
+    this.accountDetailsListener,
   });
 
   final String? callerId;
@@ -110,6 +116,8 @@ class AccountDetailsDataState extends Equatable {
   final String? statCardData;
   final String? fileName;
 
+  final AccountDetailsListener? accountDetailsListener;
+
   AccountDetailsDataState copyWith({
     String? callerId,
     AccountDetailStatus? status,
@@ -135,6 +143,7 @@ class AccountDetailsDataState extends Equatable {
     FileType? docType,
     String? statCardData,
     String? fileName,
+    AccountDetailsListener? accountDetailsListener,
   }) {
     return AccountDetailsDataState(
       callerId: callerId ?? this.callerId,
@@ -162,6 +171,7 @@ class AccountDetailsDataState extends Equatable {
       docType: docType ?? this.docType,
       statCardData: statCardData ?? this.statCardData,
       fileName: fileName ?? this.fileName,
+      accountDetailsListener: accountDetailsListener ?? null,
     );
   }
 
@@ -185,6 +195,7 @@ class AccountDetailsDataState extends Equatable {
         isPrinterConnected,
         legalHistoryDocs,
         legalHistoryPDFDocs,
-        docSubType
+        docSubType,
+        accountDetailsListener,
       ];
 }

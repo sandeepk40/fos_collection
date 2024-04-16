@@ -2,6 +2,7 @@ import "package:collection/collection.dart";
 import "package:equatable/equatable.dart";
 
 import "../../../../../core/entity/contact_number_entity.dart";
+import "../../../account_details/domain/entities/contact_address_entity.dart";
 
 class LinkedLoanDataEntity extends Equatable {
   int? totalNoOfAccountsToDisplay;
@@ -9,6 +10,7 @@ class LinkedLoanDataEntity extends Equatable {
   String? customerName;
   List<LinkedLoanItemEntity>? linkedLoans;
   List<ContactNumberEntity>? contactNumberList;
+  List<ContactAddressEntity>? contactAddressList;
 
   LinkedLoanDataEntity({
     this.totalNoOfAccountsToDisplay,
@@ -16,15 +18,16 @@ class LinkedLoanDataEntity extends Equatable {
     this.customerName,
     this.linkedLoans,
     this.contactNumberList,
+    this.contactAddressList,
   });
 
-  LinkedLoanDataEntity copyWith({
-    totalNoOfAccountsToDisplay,
-    int? totalNoOfAccounts,
-    String? customerName,
-    List<LinkedLoanItemEntity>? linkedLoans,
-    List<ContactNumberEntity>? contactNumberList
-  }) {
+  LinkedLoanDataEntity copyWith(
+      {totalNoOfAccountsToDisplay,
+      int? totalNoOfAccounts,
+      String? customerName,
+      List<LinkedLoanItemEntity>? linkedLoans,
+      List<ContactNumberEntity>? contactNumberList,
+      List<ContactAddressEntity>? contactAddressList}) {
     return LinkedLoanDataEntity(
       totalNoOfAccountsToDisplay:
           totalNoOfAccountsToDisplay ?? this.totalNoOfAccountsToDisplay,
@@ -32,6 +35,7 @@ class LinkedLoanDataEntity extends Equatable {
       customerName: customerName ?? this.customerName,
       linkedLoans: linkedLoans ?? this.linkedLoans,
       contactNumberList: contactNumberList ?? this.contactNumberList,
+      contactAddressList: contactAddressList ?? this.contactAddressList,
     );
   }
 
@@ -41,7 +45,8 @@ class LinkedLoanDataEntity extends Equatable {
         totalNoOfAccounts,
         customerName,
         linkedLoans,
-        contactNumberList
+        contactNumberList,
+        contactAddressList
       ];
 }
 

@@ -151,6 +151,8 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
         linkedLoanDataEntity?.contactNumberList =
             linkedLoanData.contactNumberList;
         setContactIndex();
+        linkedLoanDataEntity?.contactAddressList =
+            linkedLoanData.contactAddressList;
       } else {
         linkedLoanDataEntity?.linkedLoans
             ?.addAll(linkedLoanData.linkedLoans ?? []);
@@ -488,12 +490,13 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
         .toList();
     linkedLoanDataEntity?.contactNumberList?.forEach((element) {
       if (element.type?.toLowerCase() == kPrimaryNumber.toLowerCase()) {
-        element.contactIndex = (primaryContactList?.indexOf(element) ?? 0)+1;
+        element.contactIndex = (primaryContactList?.indexOf(element) ?? 0) + 1;
         if ((primaryContactList?.length ?? 0) == 1) {
           element.contactIndex = 0;
         }
       } else {
-        element.contactIndex = (alternateContactList?.indexOf(element) ?? 0)+1;
+        element.contactIndex =
+            (alternateContactList?.indexOf(element) ?? 0) + 1;
         if ((alternateContactList?.length ?? 0) == 1) {
           element.contactIndex = 0;
         }

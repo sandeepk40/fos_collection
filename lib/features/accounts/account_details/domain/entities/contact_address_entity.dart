@@ -1,4 +1,3 @@
-
 import "../../../../../core/constants/app_strings.dart";
 
 class ContactAddressEntity {
@@ -8,6 +7,7 @@ class ContactAddressEntity {
   String? state;
   String? type;
   bool? isAddressValid;
+  bool? isMainContact;
 
   ContactAddressEntity({
     this.addressLine1,
@@ -16,6 +16,7 @@ class ContactAddressEntity {
     this.state,
     this.type,
     this.isAddressValid,
+    this.isMainContact,
   });
 
   ContactAddressEntity copyWith() {
@@ -26,6 +27,7 @@ class ContactAddressEntity {
       state: state,
       type: type,
       isAddressValid: isAddressValid,
+      isMainContact: isMainContact,
     );
   }
 
@@ -42,7 +44,8 @@ class ContactAddressEntity {
   }
 
   String address() {
-    return "${addressString(addressLine1)} ${addressString(addressLine2)} ${addressString(city)} ${addressString(state, delimiter: "")}".trim();
+    return "${addressString(addressLine1)} ${addressString(addressLine2)} ${addressString(city)} ${addressString(state, delimiter: "")}"
+        .trim();
   }
 
   String addressString(String? text, {String delimiter = ","}) {

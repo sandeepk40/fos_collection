@@ -24,6 +24,9 @@ import "../../../../../core/utils/timer_service.dart";
 import "../../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../account_details/domain/entities/account_details_entity.dart";
+import "../../../account_details/domain/entities/contact_address_entity.dart";
+import "../../../account_details/presentation/bloc/account_details_bloc.dart";
+import "../../../account_details/presentation/ui/components/address_list_bottom_sheet.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../domain/entities/linked_loan_entity.dart";
 import "components/linked_loan_card_widget.dart";
@@ -44,7 +47,6 @@ class LinkedLoanScreen extends StatelessWidget {
                 ..add(LinkedLoanInitialEvent(accountDetailsEntity,
                     isInitialAPICall: true))),
           BlocProvider(create: (context) => CloudTelephonyBloc()),
-
         ],
         child: LinkedLoanView(
           accountDetailsEntity: accountDetailsEntity,
@@ -253,7 +255,14 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
                                               .accountDetailsEntity.hpaNumber ??
                                           ""));
                             },
-                            onLocationClick: () {},
+                            onLocationClick: () {
+                              _showAddressListBottomSheet(
+                                  context,
+                                  state.linkedLoanDataEntity
+                                          ?.contactAddressList ??
+                                      [],
+                                  false);
+                            },
                           ),
                           Visibility(
                             visible: !state.isSearched,
@@ -471,6 +480,34 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
             buildContext.read<CloudTelephonyBloc>().add(
                 OnlineOfflineContactsCallEvent(
                     selectedContactNumber: selectContact.toString()));
+          },
+        );
+      },
+    );
+  }
+
+  void _showAddressListBottomSheet(BuildContext buildContext,
+      List<ContactAddressEntity>? contactAddressListEntity, bool? isOffline) {
+    List<ContactAddressEntity> addressList = [];
+
+    addressList = contactAddressListEntity ?? [];
+
+    showModalBottomSheet(
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(15), topRight: Radius.circular(15)),
+      ),
+      context: buildContext,
+      builder: (context) {
+        return AddressListBottomSheet(
+          // isEnable: !(isOffline ?? false),
+          contactAddressListEntity: addressList,
+          onNavigateButtonTap: (selectedAddress) {
+            if (selectedAddress?.isNotEmpty ?? false) {
+              buildContext
+                  .read<AccountDetailsBloc>()
+                  .add(GetLatLongEvent(address: selectedAddress ?? ""));
+            }
           },
         );
       },

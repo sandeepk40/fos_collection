@@ -85,7 +85,7 @@ class LinkedLoanHeaderWidget extends StatelessWidget {
             children: [
               InkWell(
                 key: ValueKey("LinkedDetails_Location_Action"),
-                onTap: () {},
+                onTap: onLocationClick,
                 child: Column(
                   children: <Widget>[
                     Icon(

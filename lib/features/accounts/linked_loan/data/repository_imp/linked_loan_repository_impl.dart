@@ -4,9 +4,9 @@ import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../network/network_service.dart";
+import "../../../account_details/domain/entities/contact_address_entity.dart";
 import "../../domain/entities/linked_loan_entity.dart";
 import "package:network/repository/models/result.dart";
-
 import "../../domain/entities/linked_loan_request_entity.dart";
 import "../../domain/repositories/linked_loan_repository.dart";
 import "../datasource/remote/linked_loan_api.dart";
@@ -58,33 +58,34 @@ class LinkedLoanRepositoryImpl extends LinkedLoanRepository {
 
   LinkedLoanDataEntity _mapLinkedLoans(LinkedLoanDataModel? dataModel) {
     LinkedLoanDataEntity linkedLoanEntity = LinkedLoanDataEntity(
-        totalNoOfAccountsToDisplay: dataModel?.totalNoOfAccounts,totalNoOfAccounts: dataModel?.totalNoOfAccounts,
+        totalNoOfAccountsToDisplay: dataModel?.totalNoOfAccounts,
+        totalNoOfAccounts: dataModel?.totalNoOfAccounts,
         customerName: dataModel?.customerName,
         linkedLoans: dataModel?.linkedLoans
             .map(
               (e) => LinkedLoanItemEntity(
                 allocationUser: e.allocationUser,
                 contractStatusType:
-                  LinkedLoanContractStatus.type(e.contractStatus ?? ""),contractStatus: e.contractStatus,
+                    LinkedLoanContractStatus.type(e.contractStatus ?? ""),
+                contractStatus: e.contractStatus,
                 dispositionAlert: DispositionAlertEntity(
-                dispositionAlertDate: DateTimeHelper.changeDateFormat(
-                    e.dispositionAlert?.dispositionAlertDate),
-                actionCode: e.dispositionAlert?.actionCode,
-                disposition: e.dispositionAlert?.disposition,
-                subDisposition: e.dispositionAlert?.subDisposition,
-              ),
-              nonDispositionAlert: NonDispositionAlertEntity(
-                legalInitiated: e.nonDispositionAlert?.legalInitiated,
-                legalInitiatedDate: DateTimeHelper.changeDateFormat(
-                    e.nonDispositionAlert?.legalInitiatedDate),
-                paymentAmount: e.nonDispositionAlert?.paymentAmount,
-                paymentDate: DateTimeHelper.changeDateFormat(
-                    e.nonDispositionAlert?.paymentDate
+                  dispositionAlertDate: DateTimeHelper.changeDateFormat(
+                      e.dispositionAlert?.dispositionAlertDate),
+                  actionCode: e.dispositionAlert?.actionCode,
+                  disposition: e.dispositionAlert?.disposition,
+                  subDisposition: e.dispositionAlert?.subDisposition,
                 ),
-                repossessionDate: DateTimeHelper.changeDateFormat(
-                    e.nonDispositionAlert?.repossessionDate),
-                repossessionStatus: e.nonDispositionAlert?.repossessionStatus,
-              ),
+                nonDispositionAlert: NonDispositionAlertEntity(
+                  legalInitiated: e.nonDispositionAlert?.legalInitiated,
+                  legalInitiatedDate: DateTimeHelper.changeDateFormat(
+                      e.nonDispositionAlert?.legalInitiatedDate),
+                  paymentAmount: e.nonDispositionAlert?.paymentAmount,
+                  paymentDate: DateTimeHelper.changeDateFormat(
+                      e.nonDispositionAlert?.paymentDate),
+                  repossessionDate: DateTimeHelper.changeDateFormat(
+                      e.nonDispositionAlert?.repossessionDate),
+                  repossessionStatus: e.nonDispositionAlert?.repossessionStatus,
+                ),
                 executiveContactNumber: e.executiveContactNumber,
                 executiveFirstName: e.executiveFirstName,
                 executiveLastName: e.executiveLastName,
@@ -102,6 +103,15 @@ class LinkedLoanRepositoryImpl extends LinkedLoanRepository {
                 isInvalidContactNumber: e.isInvalidContactNumber,
                 isMobileNo: e.isMobileNo,
                 isMainContact: e.isMainContact))
+            .toList(),
+        contactAddressList: dataModel?.contactAddressList
+            ?.map((e) => ContactAddressEntity(
+                city: e.city,
+                addressLine1: e.addressLine1,
+                addressLine2: e.addressLine2,
+                state: e.state,
+                isMainContact: e.mainContact,
+                isAddressValid: e.invalidAddress))
             .toList());
     return linkedLoanEntity;
   }

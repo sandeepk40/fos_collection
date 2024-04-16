@@ -213,7 +213,7 @@ class OtpForAddContactScreenView extends StatelessWidget {
                                         TextSpan(
                                             text: "Resend OTP",
                                             style:
-                                                AppFonts.georamaBlueRegular16),
+                                            AppFonts.georamaRegular14.copyWith(color: AppColors.secondaryBlue)),
                                       ],
                                     ),
                                   ),
@@ -229,7 +229,8 @@ class OtpForAddContactScreenView extends StatelessWidget {
                               alignment: Alignment.centerRight,
                               child: Text(
                                 "OTP Expires in ${state.otpExpiryDurationMinute ?? 0}:${state.otpExpiryDurationSecond ?? 0}",
-                                style: AppFonts.georamaRedRegular14,
+                                style: AppFonts.georamaRegular14.copyWith(color: AppColors.primaryRed),
+                               // style: AppFonts.georamaRedRegular14,
                               ),
                             ),
                           ),

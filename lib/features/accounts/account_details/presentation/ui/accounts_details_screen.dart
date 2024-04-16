@@ -109,9 +109,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   bool _isAlertListExpanded = false;
 
   void _toggleViewMoreLessAlerts(){
-    setState(() {
-      _isAlertListExpanded = !_isAlertListExpanded;
-    });
+    BlocProvider.of<AccountDetailsBloc>(context).add(ViewMoreOrLessEvent(isAlertListExpanded: _isAlertListExpanded));
   }
 
   Future<void> startScanning() async {
@@ -425,6 +423,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                           state.errorMessage ??
                               context.collectionCommonLocalization.failureText,
                         );
+                      } else if (state.status == AccountDetailStatus.alertExpansionCollapse){
+                        _isAlertListExpanded = state.isAlertListExpanded ?? false;
+                        state.isAlertListExpanded = _isAlertListExpanded;
                       }
                       if (msg != "") {
                         var snackBar = SnackBar(content: Text(msg));

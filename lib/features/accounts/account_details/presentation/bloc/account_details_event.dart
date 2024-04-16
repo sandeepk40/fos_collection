@@ -106,3 +106,8 @@ class GetLegalHistoryEvent extends AccountDetailsEvent {
   final DocSubTypes docSubTypes;
   const GetLegalHistoryEvent({required this.docSubTypes});
 }
+
+class ViewMoreOrLessEvent extends AccountDetailsEvent {
+  final bool isAlertListExpanded;
+  const ViewMoreOrLessEvent({required this.isAlertListExpanded});
+}

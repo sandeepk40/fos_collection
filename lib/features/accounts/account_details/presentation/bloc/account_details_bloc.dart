@@ -168,6 +168,7 @@ class AccountDetailsBloc
     on<ContactApplicationClickEvent>(_selectApplicationForContact);
     on<GetStatCardClickEvent>(_getStatCard);
     on<GetLegalHistoryEvent>(_getLegalHistory);
+    on<ViewMoreOrLessEvent>(_toggleViewMoreLessAlerts);
   }
 
   int uniqueStateCounter() {
@@ -703,5 +704,14 @@ class AccountDetailsBloc
           title: errorTitle,
           description: kDocumentNotAvailableMsg),
     ));
+  }
+
+  Future<void> _toggleViewMoreLessAlerts(ViewMoreOrLessEvent event, Emitter<AccountDetailsDataState> emit) async{
+    emit(
+      state.copyWith(
+        status: AccountDetailStatus.alertExpansionCollapse,
+        isAlertListExpanded: !event.isAlertListExpanded
+      )
+    );
   }
 }

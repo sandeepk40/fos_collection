@@ -204,12 +204,14 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
                                 searchFilterModel: state.searchFilterModel,
                                 onTapSelectChip: (selectedFilterClosure) {
                                   getSelectedFilterClosure(
-                                      context: context, selectedCategory: selectedFilterClosure);
+                                      context: context,
+                                      selectedCategory: selectedFilterClosure);
                                 },
                                 updateSelectedFiltersClosure:
                                     (selectedFilterList) {
                                   applyFiltersClosure(
-                                      context: context, selectedFilterList: selectedFilterList);
+                                      context: context,
+                                      selectedFilterList: selectedFilterList);
                                 },
                                 onCloseFilter: () {
                                   onCloseFilter(context);
@@ -232,9 +234,12 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
                                             ?.isNotEmpty ??
                                         false) {
                                       return LinkedLoanCardWidget(
-                                          linkedLoanItem: state
-                                              .linkedLoanDataEntity!
-                                              .linkedLoans![index]);
+                                        linkedLoanItem: state
+                                            .linkedLoanDataEntity!
+                                            .linkedLoans![index],
+                                        accountDetailsEntity:
+                                            widget.accountDetailsEntity,
+                                      );
                                     } else {
                                       return IgnorePointer();
                                     }
@@ -274,13 +279,15 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
   }
 
   void getSelectedFilterClosure(
-      {required BuildContext context, required SubCategoryEntity selectedCategory}) {
+      {required BuildContext context,
+      required SubCategoryEntity selectedCategory}) {
     SubCategoryEntity selectedChip = selectedCategory;
     context.read<LinkedLoanBloc>().add(UpdateSelectedChipEvent(selectedChip));
   }
 
   void applyFiltersClosure(
-      {required BuildContext context, required List<CategoryEntity> selectedFilterList}) {
+      {required BuildContext context,
+      required List<CategoryEntity> selectedFilterList}) {
     context
         .read<LinkedLoanBloc>()
         .add(UpdateDataOnApplyFilterListEvent(selectedFilterList));

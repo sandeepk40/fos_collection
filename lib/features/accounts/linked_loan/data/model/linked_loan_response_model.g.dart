@@ -52,10 +52,7 @@ LinkedLoanItemModel _$LinkedLoanItemModelFromJson(Map<String, dynamic> json) =>
       updatesCount: json['updatesCount'] as int? ?? 0,
       lineOfBusiness: json['lineOfBusiness'] as String? ?? '',
       hpaNo: json['hpaNo'] as String? ?? '',
-      executiveFirstName: json['executiveFirstName'] as String? ?? '',
-      executiveLastName: json['executiveLastName'] as String? ?? '',
       allocationUser: json['allocationUser'] as String? ?? '',
-      executiveContactNumber: json['executiveContactNumber'] as String? ?? '',
       dispositionAlert: json['dispositionAlerts'] == null
           ? null
           : DispositionAlertModel.fromJson(
@@ -64,7 +61,9 @@ LinkedLoanItemModel _$LinkedLoanItemModelFromJson(Map<String, dynamic> json) =>
           ? null
           : NonDispositionAlertModel.fromJson(
               json['nonDispositionAlerts'] as Map<String, dynamic>),
-    );
+    )
+      ..executiveName = json['executiveName'] as String? ?? ''
+      ..contactNumber = json['contactNumber'] as String? ?? '';
 
 Map<String, dynamic> _$LinkedLoanItemModelToJson(
         LinkedLoanItemModel instance) =>
@@ -73,10 +72,9 @@ Map<String, dynamic> _$LinkedLoanItemModelToJson(
       'updatesCount': instance.updatesCount,
       'lineOfBusiness': instance.lineOfBusiness,
       'hpaNo': instance.hpaNo,
-      'executiveFirstName': instance.executiveFirstName,
-      'executiveLastName': instance.executiveLastName,
+      'executiveName': instance.executiveName,
       'allocationUser': instance.allocationUser,
-      'executiveContactNumber': instance.executiveContactNumber,
+      'contactNumber': instance.contactNumber,
       'dispositionAlerts': instance.dispositionAlert,
       'nonDispositionAlerts': instance.nonDispositionAlert,
     };

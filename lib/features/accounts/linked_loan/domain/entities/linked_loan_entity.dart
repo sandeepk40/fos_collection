@@ -61,10 +61,9 @@ class LinkedLoanItemEntity extends Equatable {
   int? updatesCount;
   String? lineOfBusiness;
   String? hpaNo;
-  String? executiveFirstName;
-  String? executiveLastName;
+  String? executiveName;
   String? allocationUser;
-  String? executiveContactNumber;
+  String? contactNumber;
   DispositionAlertEntity? dispositionAlert;
   NonDispositionAlertEntity? nonDispositionAlert;
 
@@ -74,10 +73,9 @@ class LinkedLoanItemEntity extends Equatable {
     this.updatesCount,
     this.lineOfBusiness,
     this.hpaNo,
-    this.executiveFirstName,
-    this.executiveLastName,
+    this.executiveName,
     this.allocationUser,
-    this.executiveContactNumber,
+    this.contactNumber,
     this.dispositionAlert,
     this.nonDispositionAlert,
   });
@@ -88,10 +86,9 @@ class LinkedLoanItemEntity extends Equatable {
     int? updatesCount,
     String? lineOfBusiness,
     String? hpaNo,
-    String? executiveFirstName,
-    String? executiveLastName,
+    String? executiveName,
     String? allocationUser,
-    String? executiveContactNumber,
+    String? contactNumber,
     DispositionAlertEntity? dispositionAlert,
     NonDispositionAlertEntity? nonDispositionAlert,
   }) {
@@ -101,11 +98,9 @@ class LinkedLoanItemEntity extends Equatable {
       updatesCount: updatesCount ?? this.updatesCount,
       lineOfBusiness: lineOfBusiness ?? this.lineOfBusiness,
       hpaNo: hpaNo ?? this.hpaNo,
-      executiveFirstName: executiveFirstName ?? this.executiveFirstName,
-      executiveLastName: executiveLastName ?? this.executiveLastName,
+      executiveName: executiveName ?? this.executiveName,
       allocationUser: allocationUser ?? this.allocationUser,
-      executiveContactNumber:
-          executiveContactNumber ?? this.executiveContactNumber,
+      contactNumber: contactNumber ?? this.contactNumber,
       dispositionAlert: dispositionAlert ?? this.dispositionAlert,
       nonDispositionAlert: nonDispositionAlert ?? this.nonDispositionAlert,
     );
@@ -118,17 +113,12 @@ class LinkedLoanItemEntity extends Equatable {
         updatesCount,
         lineOfBusiness,
         hpaNo,
-        executiveFirstName,
-        executiveLastName,
+        executiveName,
         allocationUser,
-        executiveContactNumber,
+        contactNumber,
         dispositionAlert,
         nonDispositionAlert,
       ];
-
-  String name() {
-    return "$executiveFirstName $executiveLastName";
-  }
 }
 
 class DispositionAlertEntity extends Equatable {

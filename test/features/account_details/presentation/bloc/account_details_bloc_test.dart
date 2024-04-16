@@ -603,7 +603,8 @@ void main() {
       accountDetailsBloc.contactNumberListEntity = [];
       accountDetailsBloc.add(ContactApplicationClickEvent(
           contactList: accountDetailsBloc.contactNumberListEntity,
-          contactActionItemType: ContactActionItemType.sms));
+          contactActionItemType: ContactActionItemType.sms,
+          hpaNumber: ""));
       final expectedStates = [
         // accountDetailsBloc.state.copyWith(
         //     status: AccountDetailStatus.noMobileNumberFound,
@@ -628,9 +629,23 @@ void main() {
             isInvalidContactNumber: false,
             isMobileNo: true)
       ];
+      when(() =>
+              mockAllocatedAccountsRepository.fetchAccountForSelectedHPA(hpaNo))
+          .thenAnswer((_) => AllocatedAccountEntity(
+                  clusterId: "",
+                  customerEmail: "",
+                  contactNumberList: [
+                    ContactNumberEntity(
+                        type: "primaryNumber",
+                        phoneNumber: "12334667890",
+                        id: 1,
+                        isInvalidContactNumber: false,
+                        isMobileNo: true)
+                  ]));
       accountDetailsBloc.add(ContactApplicationClickEvent(
           contactList: accountDetailsBloc.contactNumberListEntity,
-          contactActionItemType: ContactActionItemType.sms));
+          contactActionItemType: ContactActionItemType.sms,
+          hpaNumber: hpaNo));
       final expectedStates = [
         accountDetailsBloc.state.copyWith(
             status: AccountDetailStatus.launchApplicationForContact,
@@ -664,9 +679,30 @@ void main() {
             isInvalidContactNumber: true,
             isMobileNo: true)
       ];
+      when(() =>
+              mockAllocatedAccountsRepository.fetchAccountForSelectedHPA(hpaNo))
+          .thenAnswer((_) => AllocatedAccountEntity(
+                clusterId: "",
+                customerEmail: "",
+                contactNumberList: [
+                  ContactNumberEntity(
+                      type: "primaryNumber",
+                      phoneNumber: "12334667890",
+                      id: 1,
+                      isInvalidContactNumber: true,
+                      isMobileNo: true),
+                  ContactNumberEntity(
+                      type: "alternateNumber",
+                      phoneNumber: "12334667890",
+                      id: 2,
+                      isInvalidContactNumber: true,
+                      isMobileNo: true)
+                ],
+              ));
       accountDetailsBloc.add(ContactApplicationClickEvent(
           contactList: accountDetailsBloc.contactNumberListEntity,
-          contactActionItemType: ContactActionItemType.sms));
+          contactActionItemType: ContactActionItemType.sms,
+          hpaNumber: hpaNo));
       final expectedStates = [
         accountDetailsBloc.state.copyWith(
             status: AccountDetailStatus.showBottomSheet,

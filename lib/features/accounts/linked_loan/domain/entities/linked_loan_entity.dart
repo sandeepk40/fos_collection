@@ -1,17 +1,21 @@
 import "package:collection/collection.dart";
 import "package:equatable/equatable.dart";
 
+import "../../../../../core/entity/contact_number_entity.dart";
+
 class LinkedLoanDataEntity extends Equatable {
   int? totalNoOfAccountsToDisplay;
   int? totalNoOfAccounts;
   String? customerName;
   List<LinkedLoanItemEntity>? linkedLoans;
+  List<ContactNumberEntity>? contactNumberList;
 
   LinkedLoanDataEntity({
     this.totalNoOfAccountsToDisplay,
     this.totalNoOfAccounts,
     this.customerName,
     this.linkedLoans,
+    this.contactNumberList,
   });
 
   LinkedLoanDataEntity copyWith({
@@ -19,6 +23,7 @@ class LinkedLoanDataEntity extends Equatable {
     int? totalNoOfAccounts,
     String? customerName,
     List<LinkedLoanItemEntity>? linkedLoans,
+    List<ContactNumberEntity>? contactNumberList
   }) {
     return LinkedLoanDataEntity(
       totalNoOfAccountsToDisplay:
@@ -26,6 +31,7 @@ class LinkedLoanDataEntity extends Equatable {
       totalNoOfAccounts: totalNoOfAccounts ?? this.totalNoOfAccounts,
       customerName: customerName ?? this.customerName,
       linkedLoans: linkedLoans ?? this.linkedLoans,
+      contactNumberList: contactNumberList ?? this.contactNumberList,
     );
   }
 
@@ -35,6 +41,7 @@ class LinkedLoanDataEntity extends Equatable {
         totalNoOfAccounts,
         customerName,
         linkedLoans,
+        contactNumberList
       ];
 }
 

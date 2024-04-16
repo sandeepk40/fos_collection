@@ -32,6 +32,12 @@ LinkedLoanDataModel _$LinkedLoanDataModelFromJson(Map<String, dynamic> json) =>
     LinkedLoanDataModel(
       customerName: json['customerName'] as String? ?? '',
       totalNoOfAccounts: json['totalNoOfAccounts'] as int? ?? 0,
+      contactNumberList:
+          (json['primaryBorrowerContactNumberList'] as List<dynamic>?)
+                  ?.map((e) => PrimaryBorrowerContactNumberList.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList() ??
+              [],
     )..linkedLoans = (json['linkedLoanDetails'] as List<dynamic>?)
             ?.map(
                 (e) => LinkedLoanItemModel.fromJson(e as Map<String, dynamic>))
@@ -44,6 +50,7 @@ Map<String, dynamic> _$LinkedLoanDataModelToJson(
       'customerName': instance.customerName,
       'totalNoOfAccounts': instance.totalNoOfAccounts,
       'linkedLoanDetails': instance.linkedLoans,
+      'primaryBorrowerContactNumberList': instance.contactNumberList,
     };
 
 LinkedLoanItemModel _$LinkedLoanItemModelFromJson(Map<String, dynamic> json) =>
@@ -117,4 +124,29 @@ Map<String, dynamic> _$NonDispositionAlertModelToJson(
       'paymentDate': instance.paymentDate,
       'repossessionDate': instance.repossessionDate,
       'repossessionStatus': instance.repossessionStatus,
+    };
+
+PrimaryBorrowerContactNumberList _$PrimaryBorrowerContactNumberListFromJson(
+        Map<String, dynamic> json) =>
+    PrimaryBorrowerContactNumberList(
+      primaryBorrowerContactNumberId:
+          json['primaryBorrowerContactNumberId'] as int? ?? 0,
+      primaryBorrowerContactNumberType:
+          json['primaryBorrowerContactNumberType'] as String? ?? '',
+      contactNumber: json['contactNumber'] as String? ?? '',
+      isMobileNo: json['isMobileNo'] as bool? ?? false,
+      isMainContact: json['isMainContact'] as bool? ?? false,
+      isInvalidContactNumber: json['invalidContactNumber'] as bool? ?? false,
+    );
+
+Map<String, dynamic> _$PrimaryBorrowerContactNumberListToJson(
+        PrimaryBorrowerContactNumberList instance) =>
+    <String, dynamic>{
+      'primaryBorrowerContactNumberId': instance.primaryBorrowerContactNumberId,
+      'primaryBorrowerContactNumberType':
+          instance.primaryBorrowerContactNumberType,
+      'contactNumber': instance.contactNumber,
+      'isMobileNo': instance.isMobileNo,
+      'isMainContact': instance.isMainContact,
+      'invalidContactNumber': instance.isInvalidContactNumber,
     };

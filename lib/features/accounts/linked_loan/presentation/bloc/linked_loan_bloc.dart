@@ -9,7 +9,6 @@ import "../../../../../core/components/filter/domain/category_entity.dart";
 import "../../../../../core/components/filter/domain/filter_category_entity.dart";
 import "../../../../../core/components/filter/domain/search_filter_entity.dart";
 import "../../../../../core/constants/app_strings.dart";
-import "../../../../../core/utils/network_helper.dart";
 import "../../../../../network/network_service.dart";
 import "../../../account_details/domain/entities/account_details_entity.dart";
 import "../../data/datasource/remote/linked_loan_api.dart";
@@ -134,7 +133,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
       {bool isSearch = false}) async {
     final Result<LinkedLoanDataEntity> linkedLoanResult =
         await linkedLoanRepository.fetchLinkedLoans(
-      linkedLoanRequestEntity,
+      linkedLoanRequestEntity
     );
 
     if (linkedLoanResult is Success<LinkedLoanDataEntity>) {
@@ -148,6 +147,9 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
             linkedLoanData.totalNoOfAccounts;
         linkedLoanDataEntity?.linkedLoans = linkedLoanData.linkedLoans;
         linkedLoanDataEntity?.customerName = linkedLoanData.customerName;
+        linkedLoanDataEntity?.contactNumberList =
+            linkedLoanData.contactNumberList;
+        setContactIndex();
       } else {
         linkedLoanDataEntity?.linkedLoans
             ?.addAll(linkedLoanData.linkedLoans ?? []);
@@ -469,5 +471,32 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
 
     await _fetchLinkedLoanAccounts(emit, isSearch: true);
     _updateFilterAndLinkedLoansData(emit, LinkedLoanStatus.success);
+  }
+
+  void setContactIndex() {
+    List<ContactNumberEntity>? primaryContactList = linkedLoanDataEntity
+        ?.contactNumberList
+        ?.where((element) =>
+            element.type?.toLowerCase() == kPrimaryNumber.toLowerCase())
+        .toList();
+
+    List<ContactNumberEntity>? alternateContactList = linkedLoanDataEntity
+        ?.contactNumberList
+        ?.where((element) =>
+            element.type?.toLowerCase() == kAlternateNumber.toLowerCase())
+        .toList();
+    linkedLoanDataEntity?.contactNumberList?.forEach((element) {
+      if (element.type?.toLowerCase() == kPrimaryNumber.toLowerCase()) {
+        element.contactIndex = (primaryContactList?.indexOf(element) ?? 0)+1;
+        if ((primaryContactList?.length ?? 0) == 1) {
+          element.contactIndex = 0;
+        }
+      } else {
+        element.contactIndex = (alternateContactList?.indexOf(element) ?? 0)+1;
+        if ((alternateContactList?.length ?? 0) == 1) {
+          element.contactIndex = 0;
+        }
+      }
+    });
   }
 }

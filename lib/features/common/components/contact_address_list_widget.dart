@@ -4,12 +4,14 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../core/constants/app_colors.dart";
 import "../../../core/constants/app_constants.dart";
 import "../../../core/entity/contact_number_entity.dart";
 import "../../../core/extensions/collection_localization_extension.dart";
 import "../../../core/utils/common_utils.dart";
 import "../../accounts/allocated_accounts/allocated_accounts_constants.dart";
+import "../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../account/domain/entities/contact_address_entity.dart";
 import "../../disposition/record_ptp/presentation/ui/components/fc_address_details_widget.dart";
 import "../add_address/presentation/ui/add_address_screen.dart";
@@ -17,15 +19,14 @@ import "../add_address/presentation/ui/add_address_screen.dart";
 class ContactAddressListWidget extends StatelessWidget {
   final List<AddressEntity>? listAddressEntity;
   final Function(int selectedIndex)? onTapAddressItem;
-  final String? hpaNumber;
-  final List<ContactNumberEntity>? contactNumbers;
+  final Function? onTapAddAddress;
 
-  const ContactAddressListWidget(
-      {super.key,
-      required this.listAddressEntity,
-      this.contactNumbers,
-      this.onTapAddressItem,
-      this.hpaNumber});
+  const ContactAddressListWidget({
+    super.key,
+    required this.listAddressEntity,
+    this.onTapAddressItem,
+    this.onTapAddAddress,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -89,15 +90,8 @@ class ContactAddressListWidget extends StatelessWidget {
                           onTap: () {
                             if ((snapshot.data ?? false) &&
                                 listAddressEntity!.length < kMaxLength6) {
-                              collectionGlobalNavigatorKey.currentState?.push(
-                                MaterialPageRoute(
-                                  builder: (context) => AddAddressScreen(
-                                      phoneNumber:
-                                          CommonUtils.getPrimaryContactNumber(
-                                              contactNumbers ?? []),
-                                      hpaNumber: hpaNumber ?? ""),
-                                ),
-                              );
+                              Navigator.of(context).pop();
+                              onTapAddAddress?.call();
                             }
                           },
                           child: Row(

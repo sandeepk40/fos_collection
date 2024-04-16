@@ -1,6 +1,9 @@
 import "package:dls/colors/app_color.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../../../core/constants/app_constants.dart";
+import "../../../../../../core/utils/common_utils.dart";
+import "../../../../../common/add_address/presentation/ui/add_address_screen.dart";
 import "consent_letter_image_widget.dart";
 import "fir_image_copy_widget.dart";
 import "govt_letter_image_widget.dart";
@@ -83,8 +86,6 @@ class PTPWidgetList extends StatelessWidget {
         case PTPMoMFields.chooseAddress:
           widgetList.add(ContactAddressWidget(
             key: RecordPTPWidgetKeys.addressWidgetKey,
-            hpaNumber: state
-                .recordPtpEntity?.allocatedAccountEntity?.loanAccountNumber,
             addressEntity:
                 state.recordPtpEntity?.allocatedAccountEntity?.addressEntity,
             contactAddressText: state.recordPtpEntity?.contactAddressText,
@@ -95,6 +96,22 @@ class PTPWidgetList extends StatelessWidget {
                   selectedAddressIndex: selectedIndex,
                 ),
               );
+            },
+            onTapAddAddress: () {
+              collectionGlobalNavigatorKey.currentState
+                  ?.push(MaterialPageRoute(builder: (context) {
+                return AddAddressScreen(
+                    phoneNumber: CommonUtils.getPrimaryContactNumber(state
+                            .recordPtpEntity
+                            ?.allocatedAccountEntity
+                            ?.contactNumberList ??
+                        []),
+                    hpaNumber: state.recordPtpEntity?.allocatedAccountEntity
+                            ?.loanAccountNumber ??
+                        "");
+              })).then((value) {
+                  //This will handle later in next PR
+              });
             },
           ));
           break;

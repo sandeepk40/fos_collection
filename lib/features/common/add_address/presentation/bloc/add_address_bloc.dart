@@ -48,7 +48,6 @@ class AddAddressBloc extends Bloc<AddAddressEvent, AddAddressDataState> {
     emit(state.copyWith(
         addAddressStatus: AddAddressStatus.showloader,
         stateCounter: uniqueStateCounter()));
-    await Future.delayed(Duration(seconds: 4));
     Result<AddAddressResponseModel>? result =
         await addAddressRepository?.addAddressForHpa(
             event.hpaNumber, event.phoneNumber, addAddressEntity);

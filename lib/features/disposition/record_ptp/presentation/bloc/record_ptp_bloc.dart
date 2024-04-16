@@ -54,7 +54,9 @@ import "../../domain/repositories/record_ptp_repository_manager.dart";
 import "../../domain/repositories/undeposited_payments_repository.dart";
 import "../../utils/disposition_utils.dart";
 import "package:collection/collection.dart";
+
 part "record_ptp_event.dart";
+
 part "record_ptp_state.dart";
 
 class RecordPtpAlert extends Equatable {

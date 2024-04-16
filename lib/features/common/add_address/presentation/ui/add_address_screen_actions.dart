@@ -72,12 +72,12 @@ class AddAddressScreenActions {
               context.dispositionAndDepositionLocalization.okText,
           onPrimaryButtonClick: () {
             Navigator.of(context).pop();
-            onBackButtonTap();
+            collectionGlobalNavigatorKey.currentState?.pop(true);
           },
           isCloseButtonVisible: true,
           onCloseButtonClick: () {
             Navigator.of(context).pop();
-            onBackButtonTap();
+            collectionGlobalNavigatorKey.currentState?.pop(true);
           },
         );
       },

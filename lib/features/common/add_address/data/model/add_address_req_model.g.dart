@@ -14,13 +14,14 @@ AddAddressRequestModel _$AddAddressRequestModelFromJson(
       isAddContact: json['isAddContact'] as bool?,
       city: json['city'] as String?,
       state: json['state'] as String?,
+      zipCode: json['zipCode'] as String?,
       addressLine1: json['addressLine1'] as String?,
       addressLine2: json['addressLine2'] as String?,
       addressLine3: json['addressLine3'] as String?,
       phoneNumber: json['phoneNumber'] as String?,
       cityCode: json['cityCode'] as String?,
       hpaNo: json['hpaNo'] as String?,
-    )..zipCode = json['zipCode'] as String?;
+    );
 
 Map<String, dynamic> _$AddAddressRequestModelToJson(
         AddAddressRequestModel instance) =>

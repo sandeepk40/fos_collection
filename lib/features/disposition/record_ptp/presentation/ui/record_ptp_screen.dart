@@ -144,13 +144,19 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                         MenuOptionModel(
                             menuType: MenuOptions.addAddress,
                             isEnabled: ((snapshot.data ?? false) &&
-                                context
-                                        .read<RecordPtpBloc>()
-                                        .recordPtpMomEntity
-                                        .allocatedAccountEntity!
-                                        .addressEntity!
-                                        .length <
-                                    kMaxLength6),
+                                (context
+                                            .read<RecordPtpBloc>()
+                                            .recordPtpMomEntity
+                                            .allocatedAccountEntity!
+                                            .addressEntity !=
+                                        null &&
+                                    context
+                                            .read<RecordPtpBloc>()
+                                            .recordPtpMomEntity
+                                            .allocatedAccountEntity!
+                                            .addressEntity!
+                                            .length <
+                                        kMaxLength6)),
                             index: 2),
                         MenuOptionModel(
                             menuType: MenuOptions.helpDesk,

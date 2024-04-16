@@ -40,6 +40,7 @@ import "../../data/datasource/remote/undeposited_payments_api.dart";
 import "../../data/repository_impl/undeposited_payments_repository_impl.dart";
 import "../../domain/entities/consumed_limit_entity.dart";
 import "../../domain/entities/customer_traceable_entity.dart";
+import "../../domain/entities/linked_loan_account_details_entity.dart";
 import "../../domain/entities/record_ptp_enums.dart";
 import "package:image_picker/image_picker.dart";
 import "package:network/repository/models/result.dart";
@@ -181,7 +182,14 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     if (deniedRestrictions.isNotEmpty) {
       emit(state.copyWith(restriction: deniedRestrictions, key: UniqueKey()));
     } else {
-      await _submitButtonClicked(event, emit);
+      if ((recordPtpMomEntity.selectedSupervisorVisitStatus ?? false) ||
+          recordPtpMomEntity.selectedVehicleSeenOption == kYes) {
+        emit(state.copyWith(
+            ptpMomState: RecordPtpStateStatus.showBottomSheet,
+            key: UniqueKey()));
+      } else {
+        await _submitButtonClicked(event, emit);
+      }
     }
   }
 
@@ -280,6 +288,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     await Future.wait([
       _getMasterData(emit),
       _getConsumedLimit(emit),
+      _checkLinkedLoan(),
       _getSuperVisorVisitDetails(event.hpaNumber ?? "", emit),
       _getCustomerTraceableDetails(event.hpaNumber ?? "", emit),
       _getUnDepositedPayments(emit),
@@ -288,6 +297,17 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     ]).then((value) {
       _updateUIBasedOnFields(emit);
     });
+  }
+
+  Future<void> _checkLinkedLoan() async {
+    final Result<LinkedLoanAccountDetailsEntity> result =
+        await recordPtpMomRepository.checkLinkedLoan(
+            clusterId: "", userIds: "");
+    if (result is Success<LinkedLoanAccountDetailsEntity>) {
+      // TODO: Receive linked loan response data
+    } else if (result is Fail) {
+      emit(state.copyWith(showLoader: false));
+    }
   }
 
   Future<void> _getSuperVisorVisitDetails(

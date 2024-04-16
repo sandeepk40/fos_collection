@@ -124,7 +124,6 @@
   "rectifyNow": "Rectify Now",
   "reportErrorOnReceipt":"Report error on receipt",
   "infoMsgForErrorOnReceipt":"Please note that for any receipts marked as error today, you have time until tomorrow to remove the error mark against that receipt and include it for deposition.",
-  "pleaseComeOnlineMsg":"Please come online to perform deposition.",
   "paymentReceiptGeneratedAndMOMRecordedSuccessfully":"Payment receipt generated and MOM recorded successfully",
   "pleaseComeOnlineMsg":"Please come online to perform deposition.",
   "dailyCashLimitErrorMessage":"Installment amount exceeds daily cash collection limit of ₹. {kDailyCashCollectionLimit}. Please use any other payment mode other than cash.",
@@ -134,17 +133,6 @@
          "type":"String"
         }
       }
-    }
-  "consumedLimitErrorText": "Cluster level cash limit exceeded for this customer. Please collect payment using Cheque/DD or digital mode",
-  "consumedLimitCollectPaymentCashErrorText":"Based on cluster cash limit, max. of Rs.{allowedAmount} cash payment is only allowed currently.",
-    "@consumedLimitCollectPaymentCashErrorText": {
-        "placeholders": {
-          "allowedAmount": {
-           "type":"String"
-          }
-        }
-      }
-}
     },
   "ptpMomHistory":"PTP/MOM history",
   "viewPtpMomHistory":"View PTP/MOM History",
@@ -194,10 +182,19 @@
   "viewCalendar":"View Calendar",
   "calendar":"Calendar",
   "removeReportedError":"Remove Reported Error",
-  "removeReportedErrButtonPrefix":"Remove reported error on",
-  "contentLetter": "Consent letter for settlement"
+  "contentLetter": "Consent letter for settlement",
   "removeReportedErrButtonPrefix":"Remove reported error on",
   "notaryAgreementText":"Notary agreement",
   "govtLetterForVehicleSeizeText":"Govt letter for vehicle seize",
-  "medicalReportText":"Medical report"
-  }
+  "medicalReportText":"Medical report",
+  "recordMOMAllLinkedLoanAccountTitleFE": "Do you want to record MOM details for\nall the linked loans allocated to you ?",
+  "recordMOMAllLinkedLoanAccountSubTitleFE": "Total Number of HPA allocated to you : {totalAccountCount}",
+  "@recordMOMAllLinkedLoanAccountSubTitleFE": {
+    "placeholders": {
+      "totalAccountCount": {
+        "type":"int"
+      }
+    }
+  },
+  "skipText": "Skip"
+}

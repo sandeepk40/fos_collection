@@ -83,6 +83,40 @@ class _RecordPtpApi implements RecordPtpApi {
   }
 
   @override
+  Future<LinkedLoanAccountDetailsResponseModel> checkLinkedLoan({
+    String? clusterId,
+    String? userIds,
+  }) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'clusterId': clusterId,
+      r'userIds': userIds,
+    };
+    queryParameters.removeWhere((k, v) => v == null);
+    final _headers = <String, dynamic>{};
+    final Map<String, dynamic>? _data = null;
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<LinkedLoanAccountDetailsResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'account/checkLinkedLoan',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
+    final value = LinkedLoanAccountDetailsResponseModel.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
   Future<SuperVisorVisitResponseModel> getSuperVisorVisitDetails(
       {String? hpaNumber}) async {
     const _extra = <String, dynamic>{};

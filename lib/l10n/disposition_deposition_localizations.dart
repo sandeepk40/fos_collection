@@ -59,18 +59,15 @@ import 'disposition_deposition_localizations_en.dart';
 /// be consistent with the languages listed in the DispositionAndDepositionLocalizations.supportedLocales
 /// property.
 abstract class DispositionAndDepositionLocalizations {
-  DispositionAndDepositionLocalizations(String locale)
-      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  DispositionAndDepositionLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
   static DispositionAndDepositionLocalizations of(BuildContext context) {
-    return Localizations.of<DispositionAndDepositionLocalizations>(
-        context, DispositionAndDepositionLocalizations)!;
+    return Localizations.of<DispositionAndDepositionLocalizations>(context, DispositionAndDepositionLocalizations)!;
   }
 
-  static const LocalizationsDelegate<DispositionAndDepositionLocalizations>
-      delegate = _DispositionAndDepositionLocalizationsDelegate();
+  static const LocalizationsDelegate<DispositionAndDepositionLocalizations> delegate = _DispositionAndDepositionLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -82,8 +79,7 @@ abstract class DispositionAndDepositionLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
     delegate,
     GlobalMaterialLocalizations.delegate,
     GlobalCupertinoLocalizations.delegate,
@@ -91,7 +87,9 @@ abstract class DispositionAndDepositionLocalizations {
   ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en')
+  ];
 
   /// No description provided for @ptpRecordedSuccessfullyMessage.
   ///
@@ -843,35 +841,23 @@ abstract class DispositionAndDepositionLocalizations {
   /// **'Please note that for any receipts marked as error today, you have time until tomorrow to remove the error mark against that receipt and include it for deposition.'**
   String get infoMsgForErrorOnReceipt;
 
-  /// No description provided for @pleaseComeOnlineMsg.
-  ///
-  /// In en, this message translates to:
-  /// **'Please come online to perform deposition.'**
-  String get pleaseComeOnlineMsg;
-
   /// No description provided for @paymentReceiptGeneratedAndMOMRecordedSuccessfully.
   ///
   /// In en, this message translates to:
   /// **'Payment receipt generated and MOM recorded successfully'**
   String get paymentReceiptGeneratedAndMOMRecordedSuccessfully;
 
+  /// No description provided for @pleaseComeOnlineMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Please come online to perform deposition.'**
+  String get pleaseComeOnlineMsg;
+
   /// No description provided for @dailyCashLimitErrorMessage.
   ///
   /// In en, this message translates to:
   /// **'Installment amount exceeds daily cash collection limit of ₹. {kDailyCashCollectionLimit}. Please use any other payment mode other than cash.'**
   String dailyCashLimitErrorMessage(String kDailyCashCollectionLimit);
-
-  /// No description provided for @consumedLimitErrorText.
-  ///
-  /// In en, this message translates to:
-  /// **'Cluster level cash limit exceeded for this customer. Please collect payment using Cheque/DD or digital mode'**
-  String get consumedLimitErrorText;
-
-  /// No description provided for @consumedLimitCollectPaymentCashErrorText.
-  ///
-  /// In en, this message translates to:
-  /// **'Based on cluster cash limit, max. of Rs.{allowedAmount} cash payment is only allowed currently.'**
-  String consumedLimitCollectPaymentCashErrorText(String allowedAmount);
 
   /// No description provided for @ptpMomHistory.
   ///
@@ -1071,6 +1057,18 @@ abstract class DispositionAndDepositionLocalizations {
   /// **'Cash Offline'**
   String get cashOffline;
 
+  /// No description provided for @consumedLimitErrorText.
+  ///
+  /// In en, this message translates to:
+  /// **'Cluster level cash limit exceeded for this customer. Please collect payment using Cheque/DD or digital mode'**
+  String get consumedLimitErrorText;
+
+  /// No description provided for @consumedLimitCollectPaymentCashErrorText.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on cluster cash limit, max. of Rs.{allowedAmount} cash payment is only allowed currently.'**
+  String consumedLimitCollectPaymentCashErrorText(String allowedAmount);
+
   /// No description provided for @noSearchRecordFoundText.
   ///
   /// In en, this message translates to:
@@ -1107,17 +1105,17 @@ abstract class DispositionAndDepositionLocalizations {
   /// **'Remove Reported Error'**
   String get removeReportedError;
 
-  /// No description provided for @removeReportedErrButtonPrefix.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove reported error on'**
-  String get removeReportedErrButtonPrefix;
-
   /// No description provided for @contentLetter.
   ///
   /// In en, this message translates to:
   /// **'Consent letter for settlement'**
   String get contentLetter;
+
+  /// No description provided for @removeReportedErrButtonPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove reported error on'**
+  String get removeReportedErrButtonPrefix;
 
   /// No description provided for @notaryAgreementText.
   ///
@@ -1136,38 +1134,53 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'Medical report'**
   String get medicalReportText;
+
+  /// No description provided for @recordMOMAllLinkedLoanAccountTitleFE.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you want to record MOM details for\nall the linked loans allocated to you ?'**
+  String get recordMOMAllLinkedLoanAccountTitleFE;
+
+  /// No description provided for @recordMOMAllLinkedLoanAccountSubTitleFE.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Number of HPA allocated to you : {totalAccountCount}'**
+  String recordMOMAllLinkedLoanAccountSubTitleFE(int totalAccountCount);
+
+  /// No description provided for @skipText.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skipText;
 }
 
-class _DispositionAndDepositionLocalizationsDelegate
-    extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {
+class _DispositionAndDepositionLocalizationsDelegate extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {
   const _DispositionAndDepositionLocalizationsDelegate();
 
   @override
   Future<DispositionAndDepositionLocalizations> load(Locale locale) {
-    return SynchronousFuture<DispositionAndDepositionLocalizations>(
-        lookupDispositionAndDepositionLocalizations(locale));
+    return SynchronousFuture<DispositionAndDepositionLocalizations>(lookupDispositionAndDepositionLocalizations(locale));
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en'].contains(locale.languageCode);
 
   @override
-  bool shouldReload(_DispositionAndDepositionLocalizationsDelegate old) =>
-      false;
+  bool shouldReload(_DispositionAndDepositionLocalizationsDelegate old) => false;
 }
 
-DispositionAndDepositionLocalizations
-    lookupDispositionAndDepositionLocalizations(Locale locale) {
+DispositionAndDepositionLocalizations lookupDispositionAndDepositionLocalizations(Locale locale) {
+
+
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en':
-      return DispositionAndDepositionLocalizationsEn();
+    case 'en': return DispositionAndDepositionLocalizationsEn();
   }
 
   throw FlutterError(
-      'DispositionAndDepositionLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-      'an issue with the localizations generation tool. Please file an issue '
-      'on GitHub with a reproducible sample app and the gen-l10n configuration '
-      'that was used.');
+    'DispositionAndDepositionLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.'
+  );
 }

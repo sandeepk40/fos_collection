@@ -11,6 +11,7 @@ import "../../../../data_sync/outbound/data/models/record_ptp_request_mapper.dar
 import "../../../../data_sync/outbound/domain/repository/isolate_outbound_sync_manager.dart";
 import "../../domain/entities/consumed_limit_entity.dart";
 import "../../domain/entities/customer_traceable_entity.dart";
+import "../../domain/entities/linked_loan_account_details_entity.dart";
 import "../../domain/entities/record_ptp_entity.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
@@ -22,6 +23,7 @@ import "../../utils/disposition_utils.dart";
 import "../datasource/remote/record_ptp_api.dart";
 import "../model/consumed_limit_response_model.dart";
 import "../model/cutsomer_traceable_response_model.dart";
+import "../model/linked_loan_account_details_response_model.dart";
 import "../model/record_ptp_idempotent_res_model.dart";
 import "../model/record_ptp_response_model.dart";
 import "../model/supervisor_visit_response_model.dart";
@@ -246,5 +248,43 @@ class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
     } catch (e) {
       return Result.apiFailure(e);
     }
+  }
+
+  @override
+  Future<Result<LinkedLoanAccountDetailsEntity>> checkLinkedLoan(
+      {String? clusterId, String? userIds}) async {
+    if (await networkInfo.isInternetAvailable() == false) {
+      return Result.failure(ErrorResponse("", [noInternetConnection]));
+    }
+    try {
+      final linkedLoanAccountDetailsResponse = await _recordPtpMomApi
+          .checkLinkedLoan(clusterId: clusterId, userIds: userIds);
+      switch (checkResponseStatus(
+          linkedLoanAccountDetailsResponse.status?.toLowerCase() ?? "")) {
+        case APIStatus.success:
+          final linkedLoanAccountDetails = _mapLinkedLoanDetailsResponse(
+              linkedLoanAccountDetailsResponse.data);
+          return Result.success(linkedLoanAccountDetails);
+        case APIStatus.failure:
+          return Result.failure(ErrorResponse(
+              linkedLoanAccountDetailsResponse.errorResponse?.code ?? "",
+              linkedLoanAccountDetailsResponse.errorResponse?.messages ?? []));
+      }
+    } catch (e) {
+      return Result.apiFailure(e);
+    }
+  }
+
+  LinkedLoanAccountDetailsEntity _mapLinkedLoanDetailsResponse(
+      LinkedLoanAccountDetailsDataResponseModel? responseModel) {
+    return LinkedLoanAccountDetailsEntity(
+      linkedLoanCount: responseModel?.linkedLoanCount,
+      linkedLoanAccounts: responseModel?.linkedLoanAccounts?.map((e) {
+        return LinkedLoanAccountsEntity(
+          loanAccountNumber: e.loanAccountNumber,
+          userId: e.loanAccountNumber,
+        );
+      }).toList(),
+    );
   }
 }

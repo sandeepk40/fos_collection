@@ -1,17 +1,14 @@
 import 'disposition_deposition_localizations.dart';
 
 /// The translations for English (`en`).
-class DispositionAndDepositionLocalizationsEn
-    extends DispositionAndDepositionLocalizations {
-  DispositionAndDepositionLocalizationsEn([String locale = 'en'])
-      : super(locale);
+class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLocalizations {
+  DispositionAndDepositionLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
   String get ptpRecordedSuccessfullyMessage => 'PTP recorded successfully.';
 
   @override
-  String get configCollectionsDataStorageFailureMessage =>
-      'Config CollectionsData Storage Failure';
+  String get configCollectionsDataStorageFailureMessage => 'Config CollectionsData Storage Failure';
 
   @override
   String get dispositionStorageFailureMessage => 'Disposition Storage Failure';
@@ -50,15 +47,13 @@ class DispositionAndDepositionLocalizationsEn
   String get subtitleText => 'Subtitle Text';
 
   @override
-  String get captureAdditionalVehicleImagesText =>
-      'Capture Additional Vehicle images';
+  String get captureAdditionalVehicleImagesText => 'Capture Additional Vehicle images';
 
   @override
   String get youCanUploadMax4ImagesText => 'You can upload max 4 images.';
 
   @override
-  String get vehicleTooltipText =>
-      'Capture vehicle for all 4 sides \n(Front, back and both sides)';
+  String get vehicleTooltipText => 'Capture vehicle for all 4 sides \n(Front, back and both sides)';
 
   @override
   String get addText => 'Add';
@@ -97,20 +92,16 @@ class DispositionAndDepositionLocalizationsEn
   String get acknowledgementSlipText => 'Acknowledgment slip';
 
   @override
-  String get acknowledgmentImageTooltipText =>
-      'Acceptable file formats: .pdf, .jpeg, .png, .tiff. Maximum size per image: 2 MB';
+  String get acknowledgmentImageTooltipText => 'Acceptable file formats: .pdf, .jpeg, .png, .tiff. Maximum size per image: 2 MB';
 
   @override
-  String get ensurePISAmountCorrectText =>
-      'Ensure the pay-in slip amount and acknowledgement slip is Correct';
+  String get ensurePISAmountCorrectText => 'Ensure the pay-in slip amount and acknowledgement slip is Correct';
 
   @override
-  String get pleaseVisitBranchForSubmissionText =>
-      'Please visit branch for submission of bank acknowledgement copy';
+  String get pleaseVisitBranchForSubmissionText => 'Please visit branch for submission of bank acknowledgement copy';
 
   @override
-  String get detailsUpdatedSuccessfullyForCashierAckText =>
-      'Details updated successfully for cashier acknowledgement';
+  String get detailsUpdatedSuccessfullyForCashierAckText => 'Details updated successfully for cashier acknowledgement';
 
   @override
   String get receiptNumberText => 'Receipt Number';
@@ -221,16 +212,13 @@ class DispositionAndDepositionLocalizationsEn
   String get captureDeathCertificatesText => 'Capture death certificate';
 
   @override
-  String get youHaveUnsavedInformationText =>
-      'You have unsaved information. Are you sure you want to go back?';
+  String get youHaveUnsavedInformationText => 'You have unsaved information. Are you sure you want to go back?';
 
   @override
-  String get pleaseCompleteDepositionToProceedText =>
-      'Please complete\ndeposition to proceed';
+  String get pleaseCompleteDepositionToProceedText => 'Please complete\ndeposition to proceed';
 
   @override
-  String get acceptableTooltipText =>
-      'Acceptable file formats: .pdf, .jpeg, .png. Maximum size per image: 2 MB';
+  String get acceptableTooltipText => 'Acceptable file formats: .pdf, .jpeg, .png. Maximum size per image: 2 MB';
 
   @override
   String get cameraText => 'Camera';
@@ -263,8 +251,7 @@ class DispositionAndDepositionLocalizationsEn
   String get haveYouSeenTheVehicleText => 'Have you seen the vehicle?';
 
   @override
-  String get haveYouSeenTheInsuranceClaimFormText =>
-      'Have you seen insurance claim form?';
+  String get haveYouSeenTheInsuranceClaimFormText => 'Have you seen insurance claim form?';
 
   @override
   String get haveYouSeenTheFIRText => 'Have you seen the FIR?';
@@ -297,12 +284,10 @@ class DispositionAndDepositionLocalizationsEn
   String get addAttachmentText => 'Add Attachment';
 
   @override
-  String get doYouWantToDeleteThisRecordText =>
-      'Do you want to delete this record?';
+  String get doYouWantToDeleteThisRecordText => 'Do you want to delete this record?';
 
   @override
-  String get doYouWantToDeleteThisItemText =>
-      'Do you want to delete this item?';
+  String get doYouWantToDeleteThisItemText => 'Do you want to delete this item?';
 
   @override
   String get ticketIdText => 'Ticket ID';
@@ -311,12 +296,10 @@ class DispositionAndDepositionLocalizationsEn
   String get sendPaymentLinkText => 'Send payment link';
 
   @override
-  String get yourTicketHasBeenRaisedSuccessfullyText =>
-      'Your ticket has been raised successfully';
+  String get yourTicketHasBeenRaisedSuccessfullyText => 'Your ticket has been raised successfully';
 
   @override
-  String get totalReceivedAmountLessErrorText =>
-      'Total received amount cannot be lesser than total transaction amount';
+  String get totalReceivedAmountLessErrorText => 'Total received amount cannot be lesser than total transaction amount';
 
   @override
   String get momRecordedSuccessfullyText => 'MOM recorded successfully.';
@@ -382,12 +365,10 @@ class DispositionAndDepositionLocalizationsEn
   String get reportedOnText => 'Reported on';
 
   @override
-  String get rejectedPISErrorTitle =>
-      'Please resolve rejected receipts to proceed';
+  String get rejectedPISErrorTitle => 'Please resolve rejected receipts to proceed';
 
   @override
-  String get rejectedPISErrorMessage =>
-      'Fresh deposition is not allowed until you rectify the rejected Pay-in slips.';
+  String get rejectedPISErrorMessage => 'Fresh deposition is not allowed until you rectify the rejected Pay-in slips.';
 
   @override
   String get rectifyNow => 'Rectify Now';
@@ -396,28 +377,17 @@ class DispositionAndDepositionLocalizationsEn
   String get reportErrorOnReceipt => 'Report error on receipt';
 
   @override
-  String get infoMsgForErrorOnReceipt =>
-      'Please note that for any receipts marked as error today, you have time until tomorrow to remove the error mark against that receipt and include it for deposition.';
+  String get infoMsgForErrorOnReceipt => 'Please note that for any receipts marked as error today, you have time until tomorrow to remove the error mark against that receipt and include it for deposition.';
+
+  @override
+  String get paymentReceiptGeneratedAndMOMRecordedSuccessfully => 'Payment receipt generated and MOM recorded successfully';
 
   @override
   String get pleaseComeOnlineMsg => 'Please come online to perform deposition.';
 
   @override
-  String get paymentReceiptGeneratedAndMOMRecordedSuccessfully =>
-      'Payment receipt generated and MOM recorded successfully';
-
-  @override
   String dailyCashLimitErrorMessage(String kDailyCashCollectionLimit) {
     return 'Installment amount exceeds daily cash collection limit of ₹. $kDailyCashCollectionLimit. Please use any other payment mode other than cash.';
-  }
-
-  @override
-  String get consumedLimitErrorText =>
-      'Cluster level cash limit exceeded for this customer. Please collect payment using Cheque/DD or digital mode';
-
-  @override
-  String consumedLimitCollectPaymentCashErrorText(String allowedAmount) {
-    return 'Based on cluster cash limit, max. of Rs.$allowedAmount cash payment is only allowed currently.';
   }
 
   @override
@@ -490,8 +460,7 @@ class DispositionAndDepositionLocalizationsEn
   String get ref => 'REF#';
 
   @override
-  String get twoPayInSlipsGeneratedSuccessfullyText =>
-      '2 pay-in slips generated successfully';
+  String get twoPayInSlipsGeneratedSuccessfullyText => '2 pay-in slips generated successfully';
 
   @override
   String get cancelPayInSlipsText => 'Cancel Pay-In Slips';
@@ -506,8 +475,7 @@ class DispositionAndDepositionLocalizationsEn
   String get yesCancel => 'Yes, Cancel';
 
   @override
-  String get cancelPisConfirmationText =>
-      'Are you sure you want to cancel pay-in slip(s)?';
+  String get cancelPisConfirmationText => 'Are you sure you want to cancel pay-in slip(s)?';
 
   @override
   String get addContactNumber => 'Add Contact Number';
@@ -522,14 +490,21 @@ class DispositionAndDepositionLocalizationsEn
   String get cashOffline => 'Cash Offline';
 
   @override
+  String get consumedLimitErrorText => 'Cluster level cash limit exceeded for this customer. Please collect payment using Cheque/DD or digital mode';
+
+  @override
+  String consumedLimitCollectPaymentCashErrorText(String allowedAmount) {
+    return 'Based on cluster cash limit, max. of Rs.$allowedAmount cash payment is only allowed currently.';
+  }
+
+  @override
   String get noSearchRecordFoundText => 'No Results Found for';
 
   @override
   String get noSearchFoundText => 'No matching items.';
 
   @override
-  String get selectOneToViewTheirCalendar =>
-      'Select one to view their calendar';
+  String get selectOneToViewTheirCalendar => 'Select one to view their calendar';
 
   @override
   String get viewCalendar => 'View Calendar';
@@ -541,10 +516,10 @@ class DispositionAndDepositionLocalizationsEn
   String get removeReportedError => 'Remove Reported Error';
 
   @override
-  String get removeReportedErrButtonPrefix => 'Remove reported error on';
+  String get contentLetter => 'Consent letter for settlement';
 
   @override
-  String get contentLetter => 'Consent letter for settlement';
+  String get removeReportedErrButtonPrefix => 'Remove reported error on';
 
   @override
   String get notaryAgreementText => 'Notary agreement';
@@ -554,4 +529,15 @@ class DispositionAndDepositionLocalizationsEn
 
   @override
   String get medicalReportText => 'Medical report';
+
+  @override
+  String get recordMOMAllLinkedLoanAccountTitleFE => 'Do you want to record MOM details for\nall the linked loans allocated to you ?';
+
+  @override
+  String recordMOMAllLinkedLoanAccountSubTitleFE(int totalAccountCount) {
+    return 'Total Number of HPA allocated to you : $totalAccountCount';
+  }
+
+  @override
+  String get skipText => 'Skip';
 }

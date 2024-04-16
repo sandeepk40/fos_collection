@@ -2,6 +2,7 @@ import "package:dio/dio.dart";
 import "package:retrofit/retrofit.dart";
 import "../../model/consumed_limit_response_model.dart";
 import "../../model/cutsomer_traceable_response_model.dart";
+import "../../model/linked_loan_account_details_response_model.dart";
 import "../../model/media_upload_response_model.dart";
 import "../../model/record_ptp_idempotent_res_model.dart";
 import "../../model/record_ptp_response_model.dart";
@@ -23,6 +24,12 @@ abstract class RecordPtpApi {
   Future<HttpResponse<RecordPtpIdempotentIdResponseModel>>
       createRecordPtpUniqueIdempotentId({
     @Query("requestType") required String? requestType,
+  });
+
+  @GET("account/checkLinkedLoan")
+  Future<LinkedLoanAccountDetailsResponseModel> checkLinkedLoan({
+    @Query("clusterId") required String? clusterId,
+    @Query("userIds") required String? userIds,
   });
 
   @GET("disposition/supervisorvisit")

@@ -31,7 +31,7 @@ class LinkedLoanRepositoryImpl extends LinkedLoanRepository {
   @override
   Future<Result<LinkedLoanDataEntity>> fetchLinkedLoans(
       LinkedLoanRequestEntity linkedLoanRequestEntity) async {
-    if (await networkInfo.isConnected() == false) {
+    if (await networkInfo.isInternetAvailable() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {

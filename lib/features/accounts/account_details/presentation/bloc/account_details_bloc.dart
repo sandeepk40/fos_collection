@@ -182,6 +182,7 @@ class AccountDetailsBloc
     AllocatedAccountEntity? allocatedAccountEntity = allocatedAccountsRepository
         .fetchAccountForSelectedHPA(event.accountDetailsRequestModel.hpaNumber);
     legalInitiated = allocatedAccountEntity?.legalInitiated ?? false;
+    contactNumberListEntity = allocatedAccountEntity?.contactNumberList ?? [];
     emit(state.copyWith(
       status: AccountDetailStatus.loading,
     ));
@@ -491,7 +492,10 @@ class AccountDetailsBloc
   FutureOr<void> _selectApplicationForContact(
       ContactApplicationClickEvent event,
       Emitter<AccountDetailsDataState> emit) async {
-    refineMobileNumberFromContactNumberEntityModel(event.contactList);
+    AllocatedAccountEntity? allocatedAccountEntity =
+        allocatedAccountsRepository.fetchAccountForSelectedHPA(event.hpaNumber);
+    refineMobileNumberFromContactNumberEntityModel(
+        allocatedAccountEntity?.contactNumberList ?? []);
     int numberOfContactNumber = _checkNumberOfMobileContacts();
 
     if (numberOfContactNumber == 0) {

@@ -1,3 +1,4 @@
+import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
@@ -5,21 +6,29 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
+import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/filter_chip/chip_List_widget.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../core/components/search_widget.dart";
+import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/info_window_widget.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/components/filter/domain/category_entity.dart";
+import "../../../../../core/utils/timer_service.dart";
+import "../../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
+import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../account_details/domain/entities/account_details_entity.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../domain/entities/linked_loan_entity.dart";
 import "components/linked_loan_card_widget.dart";
 import "../bloc/linked_loan_bloc.dart";
+import "components/linked_loan_contact_bottom_sheet.dart";
 import "components/linked_loan_header_widget.dart";
 
 class LinkedLoanScreen extends StatelessWidget {
@@ -34,6 +43,8 @@ class LinkedLoanScreen extends StatelessWidget {
               create: (context) => LinkedLoanBloc()
                 ..add(LinkedLoanInitialEvent(accountDetailsEntity,
                     isInitialAPICall: true))),
+          BlocProvider(create: (context) => CloudTelephonyBloc()),
+
         ],
         child: LinkedLoanView(
           accountDetailsEntity: accountDetailsEntity,
@@ -52,11 +63,12 @@ class LinkedLoanView extends StatefulWidget {
 }
 
 class _LinkedLoanViewState extends State<LinkedLoanView> {
+  TimerService? timerService;
+
   final ScrollController _scrollController = ScrollController();
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     _scrollController.addListener(_loadMoreData);
   }
@@ -70,193 +82,260 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<LinkedLoanBloc, LinkedLoanState>(
-        listener: (context, state) {
-      switch (state.status) {
-        case LinkedLoanStatus.failure:
-          CommonUtils.showSnackBar(state.errorMessage, context);
-          break;
-        default:
-          break;
-      }
-    }, builder: (context, state) {
-      return (state.status == LinkedLoanStatus.loading)
-          ? const CustomLoadingIndicator()
-          : Scaffold(
-              backgroundColor:
-                  context.getColor(AppColor.primary_background_white),
-              appBar: AppBarFullScreenWidget(
-                titleWidget: state.isSearched
-                    ? _showSearchWidget(context)
-                    : Text(
-                        context.allocatedAccountLocalization
-                            .linkedLoanDetailsLabelText,
-                        style: AppFonts.georamaMedium16,
-                      ),
-                centerTitle: false,
-                automaticallyImplyLeading: false,
-                trailingIcons: <Widget>[
-                  state.isSearched
-                      ? IgnorePointer()
-                      : IconButton(
-                          icon: Icon(
-                            FOSIcons.search_icon,
-                            size: Constants.kSize16,
-                            color: context.getColor(AppColor.primary_dark_grey),
-                            semanticLabel:
-                                AllocatedAccountsConstants.kSearchIconLabel,
-                          ),
-                          onPressed: () {
-                            context.read<LinkedLoanBloc>().add(
-                                const OnSearchWidgetTapEvent(
-                                    isSearchWidgetEnabled: true));
-                          },
+    return BlocListener<CloudTelephonyBloc, CloudTelephonyDataState>(
+      listener: (context, state) {
+        if (state.status == CloudTelephonyStateStatus.contactListBottomSheet) {
+          showContactListBottomSheet(context, state.contactNumberListEntity);
+        } else if (state.status == CloudTelephonyStateStatus.noDataFound) {
+          context.showSnackBarView((state.message?.isNotEmpty ?? false)
+              ? state.message.toString()
+              : context
+                  .collectionCommonLocalization.noContactDetailFoundMessage);
+        } else if (state.status == CloudTelephonyStateStatus.callStarted) {
+          if (timerService == null) {
+            timerService = TimerService();
+          }
+          _showCallInProgress(
+              context.allocatedAccountLocalization.callInProgressText, context);
+          timerService?.startTimer(
+              () =>
+                  _timerCallBack(buildContext: context, callerId: state.callId),
+              AllocatedAccountsConstants.kFrequencyForPeriodicCall);
+        } else if (state.status == CloudTelephonyStateStatus.callNotConnected) {
+          _stopTimer();
+          Navigator.pop(context);
+          context.showSnackBarView(state.message.toString());
+        } else if (state.status == CloudTelephonyStateStatus.callCompleted) {
+          _stopTimer();
+          Navigator.pop(context);
+          _navigateToRecordPTP(state.hpaNumber ?? "");
+        } else if (state.status ==
+            CloudTelephonyStateStatus.callStatusFailure) {
+          _stopTimer();
+          Navigator.pop(context);
+          if (state.hasMultipleContactNumbers ?? false) {
+            showContactListBottomSheet(context, state.contactNumberListEntity);
+          } else {
+            _navigateToRecordPTP(state.hpaNumber ?? "");
+          }
+        }
+      },
+      child: BlocConsumer<LinkedLoanBloc, LinkedLoanState>(
+          listener: (context, state) {
+        switch (state.status) {
+          case LinkedLoanStatus.failure:
+            CommonUtils.showSnackBar(state.errorMessage, context);
+            break;
+          default:
+            break;
+        }
+      }, builder: (context, state) {
+        return (state.status == LinkedLoanStatus.loading)
+            ? const CustomLoadingIndicator()
+            : Scaffold(
+                backgroundColor:
+                    context.getColor(AppColor.primary_background_white),
+                appBar: AppBarFullScreenWidget(
+                  titleWidget: state.isSearched
+                      ? _showSearchWidget(context)
+                      : Text(
+                          context.allocatedAccountLocalization
+                              .linkedLoanDetailsLabelText,
+                          style: AppFonts.georamaMedium16,
                         ),
-                  kebabMenuButton(
-                      key: GlobalKey(),
-                      popList: [
-                        context.collectionCommonLocalization.raiseATicketText,
-                        context
-                            .allocatedAccountLocalization.addContactNumberText,
-                        context.allocatedAccountLocalization.addAddressText
-                      ],
-                      onItemSelected: (onItemSelected) {
-                        switch (onItemSelected) {
-                          case 0:
-                            break;
-                        }
-                      }),
-                ],
-                leadingIcon: IconButton(
-                  icon: Icon(
-                    FOSIcons.back_icon,
-                    size: Constants.kSize16,
-                    color: context.getColor(AppColor.primary_dark_grey),
-                    semanticLabel: AllocatedAccountsConstants.kBackButtonLabel,
+                  centerTitle: false,
+                  automaticallyImplyLeading: false,
+                  trailingIcons: <Widget>[
+                    state.isSearched
+                        ? IgnorePointer()
+                        : IconButton(
+                            icon: Icon(
+                              FOSIcons.search_icon,
+                              size: Constants.kSize16,
+                              color:
+                                  context.getColor(AppColor.primary_dark_grey),
+                              semanticLabel:
+                                  AllocatedAccountsConstants.kSearchIconLabel,
+                            ),
+                            onPressed: () {
+                              context.read<LinkedLoanBloc>().add(
+                                  const OnSearchWidgetTapEvent(
+                                      isSearchWidgetEnabled: true));
+                            },
+                          ),
+                    kebabMenuButton(
+                        key: GlobalKey(),
+                        popList: [
+                          context.collectionCommonLocalization.raiseATicketText,
+                          context.allocatedAccountLocalization
+                              .addContactNumberText,
+                          context.allocatedAccountLocalization.addAddressText
+                        ],
+                        onItemSelected: (onItemSelected) {
+                          switch (onItemSelected) {
+                            case 0:
+                              break;
+                          }
+                        }),
+                  ],
+                  leadingIcon: IconButton(
+                    icon: Icon(
+                      FOSIcons.back_icon,
+                      size: Constants.kSize16,
+                      color: context.getColor(AppColor.primary_dark_grey),
+                      semanticLabel:
+                          AllocatedAccountsConstants.kBackButtonLabel,
+                    ),
+                    onPressed: () {
+                      if (state.isSearched) {
+                        context.read<LinkedLoanBloc>().add(
+                            LinkedLoanInitialEvent(
+                                widget.accountDetailsEntity));
+                      } else {
+                        Navigator.of(context).pop();
+                      }
+                    },
                   ),
-                  onPressed: () {
-                    if (state.isSearched) {
-                      context.read<LinkedLoanBloc>().add(
-                          LinkedLoanInitialEvent(widget.accountDetailsEntity));
-                    } else {
-                      Navigator.of(context).pop();
-                    }
-                  },
                 ),
-              ),
-              body: state.linkedLoanDataEntity != null &&
-                      (state.linkedLoanDataEntity?.linkedLoans?.isEmpty ?? true)
-                  ? NoDataFoundWidget(
-                      isHpaSearched: true,
-                      searchText: state.searchText,
-                    )
-                  : Column(
-                      children: [
-                        Visibility(
-                            visible: state.isSearched &&
-                                (state.linkedLoanDataEntity?.linkedLoans
-                                        ?.isNotEmpty ??
-                                    false),
+                body: state.linkedLoanDataEntity != null &&
+                        (state.linkedLoanDataEntity?.linkedLoans?.isEmpty ??
+                            true)
+                    ? NoDataFoundWidget(
+                        isHpaSearched: true,
+                        searchText: state.searchText,
+                      )
+                    : Column(
+                        children: [
+                          Visibility(
+                              visible: state.isSearched &&
+                                  (state.linkedLoanDataEntity?.linkedLoans
+                                          ?.isNotEmpty ??
+                                      false),
+                              child: Padding(
+                                padding: EdgeInsets.only(
+                                    top: Constants.kPadding20,
+                                    bottom: Constants.kPadding10),
+                                child: Text.rich(
+                                  TextSpan(
+                                    text:
+                                        "${state.linkedLoanDataEntity?.linkedLoans?.length ?? 0} ${context.collectionCommonLocalization.allocatedAccountSearchResultText1Text} ",
+                                    style:
+                                        Theme.of(context).textTheme.bodyLarge,
+                                    children: <InlineSpan>[
+                                      TextSpan(
+                                        text:
+                                            "${context.collectionCommonLocalization.allocatedAccountSearchResultText2Text} ${state.searchText}",
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodyLarge,
+                                      ),
+                                    ],
+                                  ),
+                                  style: Theme.of(context).textTheme.bodySmall,
+                                  textAlign: TextAlign.left,
+                                ),
+                              )),
+                          LinkedLoanHeaderWidget(
+                            headerTitle: widget
+                                    .accountDetailsEntity.customerDetailsEntity
+                                    ?.name() ??
+                                "",
+                            headerSubTitle:
+                                "${context.allocatedAccountLocalization.linkedLoanHeaderText} ${state.linkedLoanDataEntity?.totalNoOfAccounts ?? 0}",
+                            onCallClick: () {
+                              context.read<CloudTelephonyBloc>().add(
+                                  DecideOnlineCallEvent(
+                                      contactNumberEntity: state
+                                              .linkedLoanDataEntity
+                                              ?.contactNumberList ??
+                                          [],
+                                      hpaNumber: widget
+                                              .accountDetailsEntity.hpaNumber ??
+                                          ""));
+                            },
+                            onLocationClick: () {},
+                          ),
+                          Visibility(
+                            visible: !state.isSearched,
                             child: Padding(
                               padding: EdgeInsets.only(
                                   top: Constants.kPadding20,
+                                  left: Constants.kPadding10,
                                   bottom: Constants.kPadding10),
-                              child: Text.rich(
-                                TextSpan(
-                                  text:
-                                      "${state.linkedLoanDataEntity?.linkedLoans?.length ?? 0} ${context.collectionCommonLocalization.allocatedAccountSearchResultText1Text} ",
-                                  style: Theme.of(context).textTheme.bodyLarge,
-                                  children: <InlineSpan>[
-                                    TextSpan(
-                                      text:
-                                          "${context.collectionCommonLocalization.allocatedAccountSearchResultText2Text} ${state.searchText}",
-                                      style:
-                                          Theme.of(context).textTheme.bodyLarge,
-                                    ),
-                                  ],
-                                ),
-                                style: Theme.of(context).textTheme.bodySmall,
-                                textAlign: TextAlign.left,
-                              ),
-                            )),
-                        LinkedLoanHeaderWidget(
-                          headerTitle: widget
-                                  .accountDetailsEntity.customerDetailsEntity
-                                  ?.name() ??
-                              "",
-                          headerSubTitle:
-                              "${context.allocatedAccountLocalization.linkedLoanHeaderText} ${state.linkedLoanDataEntity?.totalNoOfAccounts ?? 0}",
-                          onCallClick: () {},
-                          onLocationClick: () {},
-                        ),
-                        Visibility(
-                          visible: !state.isSearched,
-                          child: Padding(
-                            padding: EdgeInsets.only(
-                                top: Constants.kPadding20,
-                                left: Constants.kPadding10,
-                                bottom: Constants.kPadding10),
-                            child: ChipListWidget(
-                                filterListWithSelectedItems:
-                                    state.filterListWithSelectedItems,
-                                chipsList: state.chipsList,
-                                selectedFilterCount: state.selectedFilterCount,
-                                searchFilterModel: state.searchFilterModel,
-                                onTapSelectChip: (selectedFilterClosure) {
-                                  getSelectedFilterClosure(
-                                      context: context, selectedCategory: selectedFilterClosure);
-                                },
-                                updateSelectedFiltersClosure:
-                                    (selectedFilterList) {
-                                  applyFiltersClosure(
-                                      context: context, selectedFilterList: selectedFilterList);
-                                },
-                                onCloseFilter: () {
-                                  onCloseFilter(context);
-                                }),
+                              child: ChipListWidget(
+                                  filterListWithSelectedItems:
+                                      state.filterListWithSelectedItems,
+                                  chipsList: state.chipsList,
+                                  selectedFilterCount:
+                                      state.selectedFilterCount,
+                                  searchFilterModel: state.searchFilterModel,
+                                  onTapSelectChip: (selectedFilterClosure) {
+                                    getSelectedFilterClosure(
+                                        context: context,
+                                        selectedCategory:
+                                            selectedFilterClosure);
+                                  },
+                                  updateSelectedFiltersClosure:
+                                      (selectedFilterList) {
+                                    applyFiltersClosure(
+                                        context: context,
+                                        selectedFilterList: selectedFilterList);
+                                  },
+                                  onCloseFilter: () {
+                                    onCloseFilter(context);
+                                  }),
+                            ),
                           ),
-                        ),
-                        Expanded(
-                          child: Column(
-                            children: [
-                              Expanded(
-                                child: ListView.builder(
-                                  shrinkWrap: true,
-                                  controller: _scrollController,
-                                  itemCount: state.linkedLoanDataEntity
-                                          ?.linkedLoans?.length ??
-                                      0,
-                                  itemBuilder:
-                                      (BuildContext context, int index) {
-                                    if (state.linkedLoanDataEntity?.linkedLoans
-                                            ?.isNotEmpty ??
-                                        false) {
-                                      return LinkedLoanCardWidget(
+                          Expanded(
+                            child: Column(
+                              children: [
+                                Expanded(
+                                  child: ListView.builder(
+                                    shrinkWrap: true,
+                                    controller: _scrollController,
+                                    itemCount: state.linkedLoanDataEntity
+                                            ?.linkedLoans?.length ??
+                                        0,
+                                    itemBuilder:
+                                        (BuildContext context, int index) {
+                                      if (state.linkedLoanDataEntity
+                                              ?.linkedLoans?.isNotEmpty ??
+                                          false) {
+                                        return LinkedLoanCardWidget(
                                           linkedLoanItem: state
                                               .linkedLoanDataEntity!
-                                              .linkedLoans![index]);
-                                    } else {
-                                      return IgnorePointer();
-                                    }
-                                  },
+                                              .linkedLoans![index],
+                                          onInfoIconTap: (Offset offset,
+                                              LinkedLoanItemEntity entity) {
+                                            _showInfoToolTip(
+                                                context: context,
+                                                offset: offset,
+                                                linkedLoanItem: entity);
+                                          },
+                                        );
+                                      } else {
+                                        return IgnorePointer();
+                                      }
+                                    },
+                                  ),
                                 ),
-                              ),
-                              // Pagination Loader
-                              Visibility(
-                                visible: state.loadMore,
-                                child: Container(
-                                  height: 48,
-                                  padding: EdgeInsets.only(bottom: 8),
-                                  child: CustomLoadingIndicator(),
+                                // Pagination Loader
+                                Visibility(
+                                  visible: state.loadMore,
+                                  child: Container(
+                                    height: 48,
+                                    padding: EdgeInsets.only(bottom: 8),
+                                    child: CustomLoadingIndicator(),
+                                  ),
                                 ),
-                              ),
-                            ],
-                          ),
-                        )
-                      ],
-                    ),
-            );
-    });
+                              ],
+                            ),
+                          )
+                        ],
+                      ),
+              );
+      }),
+    );
   }
 
   Widget _showSearchWidget(BuildContext context) {
@@ -274,13 +353,15 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
   }
 
   void getSelectedFilterClosure(
-      {required BuildContext context, required SubCategoryEntity selectedCategory}) {
+      {required BuildContext context,
+      required SubCategoryEntity selectedCategory}) {
     SubCategoryEntity selectedChip = selectedCategory;
     context.read<LinkedLoanBloc>().add(UpdateSelectedChipEvent(selectedChip));
   }
 
   void applyFiltersClosure(
-      {required BuildContext context, required List<CategoryEntity> selectedFilterList}) {
+      {required BuildContext context,
+      required List<CategoryEntity> selectedFilterList}) {
     context
         .read<LinkedLoanBloc>()
         .add(UpdateDataOnApplyFilterListEvent(selectedFilterList));
@@ -290,8 +371,40 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
     context.read<LinkedLoanBloc>().add(FilterRefreshEvent());
   }
 
-  void _showInfoToolTip(BuildContext context, Offset offset,
-      LinkedLoanItemEntity linkedLoanItem) {
+  void _timerCallBack({required BuildContext buildContext, String? callerId}) {
+    buildContext
+        .read<CloudTelephonyBloc>()
+        .add(OnlineCallStatusEvent(callerId: callerId ?? ""));
+  }
+
+  void _showCallInProgress(String message, BuildContext context) {
+    showDialog(
+      useRootNavigator: false,
+      context: context,
+      builder: (BuildContext context) {
+        return DialogBoxWidget(
+          image: AppAsset.circular_loader,
+          title: message,
+          subTitle: RichText(
+              textAlign: TextAlign.center,
+              text: TextSpan(
+                children: [],
+              )),
+        );
+      },
+      barrierDismissible: false,
+    );
+  }
+
+  void _stopTimer() {
+    debugPrint("timerService Allocated Account $timerService");
+    timerService?.cancelTimer();
+  }
+
+  void _showInfoToolTip(
+      {required BuildContext context,
+      required Offset offset,
+      required LinkedLoanItemEntity linkedLoanItem}) {
     showDialog(
         context: context,
         barrierColor: Colors.transparent,
@@ -340,5 +453,34 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
             )
           ]);
         });
+  }
+
+  void showContactListBottomSheet(BuildContext buildContext,
+      List<ContactNumberEntity> contactNumberListEntity) {
+    showModalBottomSheet(
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(Constants.kPadding16),
+            topRight: Radius.circular(Constants.kPadding16)),
+      ),
+      context: buildContext,
+      builder: (context) {
+        return LinkedLoanContactBottomSheet(
+          contactNumberListEntity: contactNumberListEntity,
+          onCallButtonTap: (selectContact) {
+            buildContext.read<CloudTelephonyBloc>().add(
+                OnlineOfflineContactsCallEvent(
+                    selectedContactNumber: selectContact.toString()));
+          },
+        );
+      },
+    );
+  }
+
+  void _navigateToRecordPTP(String hpaNumber) {
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (context) {
+      return RecordPtpPage(hpaNumber: hpaNumber);
+    }));
   }
 }

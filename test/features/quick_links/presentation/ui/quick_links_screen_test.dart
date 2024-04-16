@@ -1,5 +1,4 @@
 import "package:dls/assets/f_o_s_icons_icons.dart";
-import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
@@ -17,18 +16,24 @@ class MockNavigatorObserver extends Mock implements NavigatorObserver {}
 
 class MockSSORepository extends Mock implements SSOAuthRepository {}
 
+class MockUrlLanucher extends Mock implements URLLauncherHelper {}
+
 void main() {
   late MockNavigatorObserver mockNavigatorObserver;
+  late MockSSORepository mockSSORepository;
+  late MockUrlLanucher mockUrlLanucher;
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
+    mockUrlLanucher = MockUrlLanucher();
+    mockSSORepository = MockSSORepository();
     registerFallbackValue(FakeRoute());
     WidgetsFlutterBinding.ensureInitialized();
   });
 
   testWidgets("on tap of quick link item widget", (WidgetTester tester) async {
     final QuickLinksBloc quickLinksBloc = QuickLinksBloc(
-        ssoAuthRepository: SSOAuthRepositoryImpl(),
-        urlLauncherHelper: URLLauncherHelper());
+        ssoAuthRepository: mockSSORepository,
+        urlLauncherHelper: mockUrlLanucher);
     mockNavigatorObserver = MockNavigatorObserver();
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(

@@ -33,7 +33,7 @@ class CollectionsStickyTableDataCellWidget extends StatelessWidget {
       case DashboardItemFormat.checkBox:
         return (!isFooter && (row.value?.value as num) > 0.0)
             ? Icon(
-                FOSIcons.check_circle,
+                FOSIcons.verified_icon,
                 color: context.getColor(AppColor.secondary_green),
                 size: Constants.kSize18,
               )

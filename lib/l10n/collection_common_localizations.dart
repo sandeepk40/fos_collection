@@ -972,6 +972,42 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'Kms travelled'**
   String get distance;
+
+  /// No description provided for @syncInProcess.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing in Progress'**
+  String get syncInProcess;
+
+  /// No description provided for @syncFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing Failed'**
+  String get syncFailed;
+
+  /// No description provided for @syncSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Synced on'**
+  String get syncSuccess;
+
+  /// No description provided for @noDataExists.
+  ///
+  /// In en, this message translates to:
+  /// **'No data exists currently'**
+  String get noDataExists;
+
+  /// No description provided for @tabActivityDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity Details'**
+  String get tabActivityDetails;
+
+  /// No description provided for @tabCollectionSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection summary'**
+  String get tabCollectionSummary;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

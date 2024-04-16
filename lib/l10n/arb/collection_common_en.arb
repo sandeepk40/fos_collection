@@ -145,5 +145,11 @@
  "customersCannotPay": "No. of customers that cannot pay",
  "customersWillNotPay": "No. of customers that will not pay",
  "customersNonContactable": "No. of customers non-contactable",
- "distance": "Kms travelled"
+ "distance": "Kms travelled",
+ "syncInProcess": "Syncing in Progress",
+ "syncFailed":"Syncing Failed",
+ "syncSuccess": "Last Synced on",
+ "noDataExists": "No data exists currently",
+ "tabActivityDetails": "Activity Details",
+ "tabCollectionSummary": "Collection summary"
  }

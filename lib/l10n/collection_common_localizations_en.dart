@@ -444,4 +444,22 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get distance => 'Kms travelled';
+
+  @override
+  String get syncInProcess => 'Syncing in Progress';
+
+  @override
+  String get syncFailed => 'Syncing Failed';
+
+  @override
+  String get syncSuccess => 'Last Synced on';
+
+  @override
+  String get noDataExists => 'No data exists currently';
+
+  @override
+  String get tabActivityDetails => 'Activity Details';
+
+  @override
+  String get tabCollectionSummary => 'Collection summary';
 }

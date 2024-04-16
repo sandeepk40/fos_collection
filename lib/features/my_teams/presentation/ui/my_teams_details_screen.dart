@@ -6,19 +6,24 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/sticky_table/header_row.dart";
 import "package:dls/widgets/sticky_table/sticky_column.dart";
 import "package:dls/widgets/sticky_table/sticky_row.dart";
+import "package:dls/widgets/tabs/tab_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "sync_status_widget.dart";
 
 import "../../../../core/components/custom_loading_indicator.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/extensions/enum_extensions.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../collection_dashboard/domain/entities/collection_summary/collection_summary_activity_type.dart";
+import "../../../collection_dashboard/domain/entities/collection_summary/collection_summary_metrics_type.dart";
+import "../../../collection_dashboard/presentation/ui/widgets/collection_summary/collection_toggle_button_widget.dart";
 import "../../../widgets/collections_sticky_table/collections_sticky_table_widget.dart";
 import "../../../widgets/collections_sticky_table/format_type_extensions.dart";
 import "../bloc/my_teams_bloc.dart";
 import "../bloc/my_teams_details_state.dart";
 import "../bloc/my_teams_event.dart";
+import "empty_results_widget.dart";
 
 class MyTeamsDetailsScreen extends StatelessWidget {
   MyTeamsDetailsScreen({super.key});
@@ -66,51 +71,159 @@ class MyTeamsDetailsScreenView extends StatelessWidget {
                 Navigator.pop(context);
               },
             ),
+            trailingIcons: [
+              Padding(
+                padding: const EdgeInsets.only(right: 16),
+                child: CollectionToggleButtonWidget(
+                  switchColor: AppColor.secondary_blue,
+                  onToggleSelectionCallback: (selected) {
+                    context
+                        .read<MyTeamsScreenBloc>()
+                        .add(MyTeamsTypeChange(selectedType: selected));
+                  },
+                  initial: state.selected,
+                  items: state.data.myTeamsData.map((e) => e.type).toList(),
+                ),
+              ),
+            ],
           ),
           body: state.status == MyTeamsStatus.loading
-              ? Center(child: CustomLoadingIndicator())
+              ? Center(
+                  child: CustomLoadingIndicator(),
+                )
               : Center(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                        Constants.kPadding16, Constants.kPadding24, 0, 0),
-                    //TODO - This data selection is temporary will be changed based on tab selected as per VB
-                    child: CollectionsStickyTableWidget(
-                      totalContract: state.data.myTeamsData.isNotEmpty
-                          ? state.data.myTeamsData.first.activities.totalCount
-                          : 0,
-                      headers: state.data.myTeamsData.isNotEmpty
-                          ? state.data.myTeamsData.first.activities.headerRows
-                              .map((e) {
-                              return HeaderRow(
-                                  order: state.data.myTeamsData.first.activities
-                                      .headerRows
-                                      .indexOf(e),
-                                  title: mapToSubTitle(
-                                      context,
-                                      enumFromString(
-                                          CollectionSummaryActivityType.values,
-                                          e.key ?? "",
-                                          CollectionSummaryActivityType
-                                              .undefined)),
-                                  formatType:
-                                      e.format.mapToTableHeaderFormatType());
-                            }).toList()
-                          : [],
-                      bodyData: state.data.myTeamsData.isNotEmpty
-                          ? state.data.myTeamsData.first.activities.dataEntries
-                              .map((key, value) {
-                              return MapEntry(
-                                  StickyColumn(
-                                      title:
-                                          "${key.name}\n(${key.contractCount?.toInt()})" ??
-                                              "-"),
-                                  value.map((element) {
-                                    return StickyRow(
-                                        order: element.order, value: element);
-                                  }).toList());
-                            })
-                          : {},
-                    ),
+                  child: Column(
+                    children: [
+                      SyncStatusWidget(
+                        syncStatus: state.data.syncStatus,
+                        date: state.data.lastSynced,
+                        refreshCallBack: () {
+                          context
+                              .read<MyTeamsScreenBloc>()
+                              .add(MyTeamsRefreshData());
+                        },
+                      ),
+                      Expanded(
+                        child: state.data.lastSynced != null
+                            ? state.data.myTeamsData.isEmpty
+                                ? EmptyResultsWidget(
+                                    syncStatus: state.data.syncStatus,
+                                  )
+                                : TabWidget(
+                                    contentPadding: EdgeInsets.zero,
+                                    color: AppColor.primary_white,
+                                    tabTitles: [
+                                      context.collectionCommonLocalization
+                                          .tabCollectionSummary,
+                                      context.collectionCommonLocalization
+                                          .tabActivityDetails,
+                                    ],
+                                    tabContent: [
+                                      CollectionsStickyTableWidget(
+                                        totalContract:
+                                            state.data.myTeamsData.isNotEmpty
+                                                ? state.selectedDataItem
+                                                    .collections.totalCount
+                                                : 0,
+                                        headers: state
+                                                .data.myTeamsData.isNotEmpty
+                                            ? state.selectedDataItem.collections
+                                                .headerRows
+                                                .map((e) {
+                                                return HeaderRow(
+                                                    order: state
+                                                        .data.myTeamsData
+                                                        .firstWhere((element) =>
+                                                            element.type ==
+                                                            state.selected)
+                                                        .collections
+                                                        .headerRows
+                                                        .indexOf(e),
+                                                    title: mapToCollectionsSummarySubTitle(
+                                                        context,
+                                                        enumFromString(
+                                                            CollectionSummaryMetricsType
+                                                                .values,
+                                                            e.key ?? "",
+                                                            CollectionSummaryMetricsType
+                                                                .undefined)),
+                                                    formatType: e.format
+                                                        .mapToTableHeaderFormatType());
+                                              }).toList()
+                                            : [],
+                                        bodyData: state
+                                                .data.myTeamsData.isNotEmpty
+                                            ? state.selectedDataItem.collections
+                                                .dataEntries
+                                                .map((key, value) {
+                                                return MapEntry(
+                                                    StickyColumn(
+                                                        title:
+                                                            "${key.name}\n(${key.contractCount?.toInt()})" ??
+                                                                "-"),
+                                                    value.map((element) {
+                                                      return StickyRow(
+                                                          order: element.order,
+                                                          value: element);
+                                                    }).toList());
+                                              })
+                                            : {},
+                                      ),
+                                      CollectionsStickyTableWidget(
+                                        totalContract:
+                                            state.data.myTeamsData.isNotEmpty
+                                                ? state.selectedDataItem
+                                                    .activities.totalCount
+                                                : 0,
+                                        headers: state
+                                                .data.myTeamsData.isNotEmpty
+                                            ? state.selectedDataItem.activities
+                                                .headerRows
+                                                .map((e) {
+                                                return HeaderRow(
+                                                    order: state
+                                                        .data.myTeamsData
+                                                        .firstWhere((element) =>
+                                                            element.type ==
+                                                            state.selected)
+                                                        .activities
+                                                        .headerRows
+                                                        .indexOf(e),
+                                                    title: mapToActivityDetailsSubTitle(
+                                                        context,
+                                                        enumFromString(
+                                                            CollectionSummaryActivityType
+                                                                .values,
+                                                            e.key ?? "",
+                                                            CollectionSummaryActivityType
+                                                                .undefined)),
+                                                    formatType: e.format
+                                                        .mapToTableHeaderFormatType());
+                                              }).toList()
+                                            : [],
+                                        bodyData: state
+                                                .data.myTeamsData.isNotEmpty
+                                            ? state.selectedDataItem.activities
+                                                .dataEntries
+                                                .map((key, value) {
+                                                return MapEntry(
+                                                    StickyColumn(
+                                                        title:
+                                                            "${key.name}\n(${key.contractCount?.toInt()})" ??
+                                                                "-"),
+                                                    value.map((element) {
+                                                      return StickyRow(
+                                                          order: element.order,
+                                                          value: element);
+                                                    }).toList());
+                                              })
+                                            : {},
+                                      )
+                                    ],
+                                  )
+                            : SizedBox(),
+                      ),
+                    ],
                   ),
                 ),
         );
@@ -118,7 +231,7 @@ class MyTeamsDetailsScreenView extends StatelessWidget {
     );
   }
 
-  String mapToSubTitle(
+  String mapToActivityDetailsSubTitle(
       BuildContext context, CollectionSummaryActivityType type) {
     switch (type) {
       case CollectionSummaryActivityType.customerContacted:
@@ -144,6 +257,22 @@ class MyTeamsDetailsScreenView extends StatelessWidget {
       case CollectionSummaryActivityType.distance:
         return context.collectionCommonLocalization.distance;
       case CollectionSummaryActivityType.undefined:
+        return context.collectionCommonLocalization.undefined;
+    }
+  }
+
+  String mapToCollectionsSummarySubTitle(
+      BuildContext context, CollectionSummaryMetricsType type) {
+    switch (type) {
+      case CollectionSummaryMetricsType.totalCollection:
+        return context.collectionCommonLocalization.totalCollections;
+      case CollectionSummaryMetricsType.cashDdChkCollection:
+        return context.collectionCommonLocalization.cashDDCheque;
+      case CollectionSummaryMetricsType.digitalCollection:
+        return context.collectionCommonLocalization.digitalPayments;
+      case CollectionSummaryMetricsType.cashInHand:
+        return context.collectionCommonLocalization.cashInHand;
+      case CollectionSummaryMetricsType.undefined:
         return context.collectionCommonLocalization.undefined;
     }
   }

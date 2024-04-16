@@ -146,7 +146,7 @@ class AlertWidget extends StatelessWidget {
                       key: key,
                       prefixIcon,
                       size: Constants.kSize20,
-                      color: context.getColor(AppColor.secondary_blue)),
+                      color: context.getColor(_getIconColor(alertEntity))),
                   Expanded(
                     child: Padding(
                       padding: const EdgeInsets.only(left: Constants.kPadding8),
@@ -218,6 +218,25 @@ class AlertWidget extends StatelessWidget {
         break;
       case AlertType.aicPendingStatus:
         return "${context.allocatedAccountLocalization.totalAicOf} ";
+    }
+    return null;
+  }
+
+  AppColor _getIconColor(AlertEntity? alertEntity) {
+    switch(alertEntity?.alertType ?? AlertType.none) {
+
+      case AlertType.legalInitiated:
+      case AlertType.nachStatus:
+      case AlertType.repossessStatus:
+        return AppColor.dark_error_red;
+
+
+      case AlertType.preApprovedSettlement:
+      case AlertType.settlement:
+      case AlertType.linkedLoans:
+      case AlertType.aicPendingStatus:
+      case AlertType.none:
+      return AppColor.secondary_blue;
     }
   }
 

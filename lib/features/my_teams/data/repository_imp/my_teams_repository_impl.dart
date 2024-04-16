@@ -40,7 +40,7 @@ class MyTeamsRepositoryImpl extends MyTeamsRepository {
       UserType userType,
       UserRole userRole,
       UserAccessType userAccessType) async {
-    if (await networkInfo.isConnected() == false) {
+    if (await networkInfo.isInternetAvailable() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {

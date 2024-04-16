@@ -49,7 +49,7 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
           responseData?.syncDate?.toLocal() == DateTimeHelper.dayOfToday()) {
         return true;
       }
-      if (!await _connectivityInfo.isConnected()) {
+      if (!await _connectivityInfo.isInternetAvailable()) {
         return false;
       }
       ConfigResponseModel response = await _configApi.fetchConfigData();

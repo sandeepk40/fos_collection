@@ -38,12 +38,13 @@ class LinkedLoanDataModel {
   late int? totalNoOfAccounts;
 
   @JsonKey(name: "linkedLoanDetails", defaultValue: [])
-  late List<LinkedLoanModel> linkedLoans;
+  late List<LinkedLoanItemModel> linkedLoans;
 
-  LinkedLoanDataModel({
-    this.customerName,
-    this.totalNoOfAccounts,
-  });
+  @JsonKey(name: "primaryBorrowerContactNumberList", defaultValue: [])
+  late List<PrimaryBorrowerContactNumberList>? contactNumberList;
+
+  LinkedLoanDataModel(
+      {this.customerName, this.totalNoOfAccounts, this.contactNumberList});
 
   factory LinkedLoanDataModel.fromJson(Map<String, dynamic> json) =>
       _$LinkedLoanDataModelFromJson(json);
@@ -52,7 +53,7 @@ class LinkedLoanDataModel {
 }
 
 @JsonSerializable()
-class LinkedLoanModel {
+class LinkedLoanItemModel {
   @JsonKey(name: "contractStatus", defaultValue: "")
   late String? contractStatus;
 
@@ -77,13 +78,13 @@ class LinkedLoanModel {
   @JsonKey(name: "executiveContactNumber", defaultValue: "")
   late String? executiveContactNumber;
 
-  @JsonKey(name: "dispositionAlert", defaultValue: "")
-  late String? dispositionAlert;
+  @JsonKey(name: "dispositionAlerts")
+  late DispositionAlertModel? dispositionAlert;
 
-  @JsonKey(name: "dispositionAlertDate", defaultValue: "")
-  late String? dispositionAlertDate;
+  @JsonKey(name: "nonDispositionAlerts")
+  late NonDispositionAlertModel? nonDispositionAlert;
 
-  LinkedLoanModel({
+  LinkedLoanItemModel({
     this.contractStatus,
     this.updatesCount,
     this.lineOfBusiness,
@@ -93,11 +94,104 @@ class LinkedLoanModel {
     this.allocationUser,
     this.executiveContactNumber,
     this.dispositionAlert,
+    this.nonDispositionAlert,
+  });
+
+  factory LinkedLoanItemModel.fromJson(Map<String, dynamic> json) =>
+      _$LinkedLoanItemModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$LinkedLoanItemModelToJson(this);
+}
+
+@JsonSerializable()
+class DispositionAlertModel {
+  @JsonKey(name: "disposition", defaultValue: "")
+  late String? disposition;
+
+  @JsonKey(name: "subDisposition", defaultValue: "")
+  late String? subDisposition;
+
+  @JsonKey(name: "actionCode", defaultValue: "")
+  late String? actionCode;
+
+  @JsonKey(name: "dispositionAlertDate", defaultValue: "")
+  late String? dispositionAlertDate;
+
+  DispositionAlertModel({
+    this.disposition,
+    this.subDisposition,
+    this.actionCode,
     this.dispositionAlertDate,
   });
 
-  factory LinkedLoanModel.fromJson(Map<String, dynamic> json) =>
-      _$LinkedLoanModelFromJson(json);
+  factory DispositionAlertModel.fromJson(Map<String, dynamic> json) =>
+      _$DispositionAlertModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$LinkedLoanModelToJson(this);
+  Map<String, dynamic> toJson() => _$DispositionAlertModelToJson(this);
+}
+
+@JsonSerializable()
+class NonDispositionAlertModel {
+  @JsonKey(name: "legalInitiated", defaultValue: false)
+  late bool? legalInitiated;
+
+  @JsonKey(name: "legalInitiatedDate", defaultValue: "")
+  late String? legalInitiatedDate;
+
+  @JsonKey(name: "paymentAmount", defaultValue: 0.0)
+  late double? paymentAmount;
+
+  @JsonKey(name: "paymentDate", defaultValue: "")
+  late String? paymentDate;
+
+  @JsonKey(name: "repossessionDate", defaultValue: "")
+  late String? repossessionDate;
+
+  @JsonKey(name: "repossessionStatus", defaultValue: "")
+  late String? repossessionStatus;
+
+  NonDispositionAlertModel({
+    this.legalInitiated,
+    this.legalInitiatedDate,
+    this.paymentAmount,
+    this.paymentDate,
+    this.repossessionDate,
+    this.repossessionStatus,
+  });
+
+  factory NonDispositionAlertModel.fromJson(Map<String, dynamic> json) =>
+      _$NonDispositionAlertModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$NonDispositionAlertModelToJson(this);
+}
+
+@JsonSerializable()
+class PrimaryBorrowerContactNumberList {
+  @JsonKey(name: "primaryBorrowerContactNumberId", defaultValue: 0)
+  int? primaryBorrowerContactNumberId;
+  @JsonKey(name: "primaryBorrowerContactNumberType", defaultValue: "")
+  String? primaryBorrowerContactNumberType;
+  @JsonKey(name: "contactNumber", defaultValue: "")
+  String? contactNumber;
+  @JsonKey(name: "isMobileNo", defaultValue: false)
+  bool? isMobileNo;
+  @JsonKey(name: "isMainContact", defaultValue: false)
+  bool? isMainContact;
+  @JsonKey(name: "invalidContactNumber", defaultValue: false)
+  bool? isInvalidContactNumber;
+
+  PrimaryBorrowerContactNumberList(
+      {this.primaryBorrowerContactNumberId,
+      this.primaryBorrowerContactNumberType,
+      this.contactNumber,
+      this.isMobileNo,
+      this.isMainContact,
+      this.isInvalidContactNumber});
+
+  factory PrimaryBorrowerContactNumberList.fromJson(
+          Map<String, dynamic> json) =>
+      _$PrimaryBorrowerContactNumberListFromJson(json);
+
+  Map<String, dynamic> toJson() =>
+      _$PrimaryBorrowerContactNumberListToJson(this);
 }

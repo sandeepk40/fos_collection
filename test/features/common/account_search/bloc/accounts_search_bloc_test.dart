@@ -1,11 +1,11 @@
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
+import "package:fos_collection/core/components/filter/domain/search_filter_entity.dart";
 import "package:fos_collection/core/extensions/enum_extensions.dart";
-import "package:fos_collection/features/accounts/account_filter/domain/entities/category_entity.dart";
+import "package:fos_collection/core/components/filter/domain/category_entity.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
-import "package:fos_collection/features/common/account/domain/entities/filter_category_entity.dart";
-import "package:fos_collection/features/common/account/domain/entities/search_filter_entity.dart";
+import "package:fos_collection/core/components/filter/domain/filter_category_entity.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/account/utils/allocated_accounts_utils.dart";
 import "package:fos_collection/features/common/account_search/bloc/accounts_search_bloc.dart";

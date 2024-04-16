@@ -146,6 +146,8 @@
  "customersWillNotPay": "No. of customers that will not pay",
  "customersNonContactable": "No. of customers non-contactable",
  "distance": "Kms travelled",
+ "sso":"SSO",
+ "yms":"YMS",
  "syncInProcess": "Syncing in Progress",
  "syncFailed":"Syncing Failed",
  "syncSuccess": "Last Synced on",

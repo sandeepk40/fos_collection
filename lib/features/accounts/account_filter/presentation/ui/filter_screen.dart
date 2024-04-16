@@ -9,7 +9,7 @@ import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "widgets/check_box_widget.dart";
 import "package:dls/colors/app_colors.dart";
 import "package:dls/fonts/app_fonts.dart";
-import "../../domain/entities/category_entity.dart";
+import "../../../../../core/components/filter/domain/category_entity.dart";
 import "../bloc/allocated_accounts_filter_bloc.dart";
 import "widgets/filter_bottom_view.dart";
 import "widgets/filter_main_tile_item.dart";

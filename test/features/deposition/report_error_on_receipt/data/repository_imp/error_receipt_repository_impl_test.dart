@@ -54,7 +54,7 @@ void main() {
 
     test("Fetch Error Receipt details when Network is connected", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockErrorReceiptApi.getErrorReceiptDetails())
           .thenAnswer((_) => Future.value(errorReceiptResponseModel));
@@ -67,7 +67,7 @@ void main() {
 
     test("Fetch Error Receipt details when Network is not connected", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(false));
       when(() => mockErrorReceiptApi.getErrorReceiptDetails())
           .thenAnswer((_) => Future.value(errorReceiptFailureResponseModel));
@@ -80,7 +80,7 @@ void main() {
 
     test("Fetch Error Receipt details when API failure", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockErrorReceiptApi.getErrorReceiptDetails())
           .thenAnswer((_) => Future.value(errorReceiptFailureResponseModel));
@@ -94,7 +94,7 @@ void main() {
     test("Fetch Error Receipt details when API failure, failure => Api Error",
         () async {
       // Arrange
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockErrorReceiptApi.getErrorReceiptDetails())
           .thenAnswer((_) => throw Exception("Api Error"));

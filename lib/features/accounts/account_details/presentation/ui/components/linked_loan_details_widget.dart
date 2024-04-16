@@ -5,7 +5,7 @@ import "package:flutter/gestures.dart";
 import "package:flutter/material.dart";
 import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
-import "../../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "../../../../linked_loan/presentation/ui/linked_loan_screen.dart";
 import "no_data_found_widget.dart";
 
 import "../../../domain/entities/account_details_entity.dart";
@@ -35,7 +35,10 @@ class LinkedLoanDetailsWidget extends StatelessWidget {
                         children: <TextSpan>[
                           TextSpan(
                               recognizer: TapGestureRecognizer()
-                                ..onTap = () => {_openOtherLoanDetails()},
+                                ..onTap = () => {
+                                      _openOtherLoanDetails(
+                                          accountDetailsEntity)
+                                    },
                               text:
                                   "${accountDetailsEntity.customerDetailsEntity?.clusterId} (${accountDetailsEntity.linkedLoanEntity?.length})",
                               style: TextStyle(
@@ -56,11 +59,13 @@ class LinkedLoanDetailsWidget extends StatelessWidget {
         : const NoDataFoundWidget();
   }
 
-  Future<void> _openOtherLoanDetails() async {
+  Future<void> _openOtherLoanDetails(
+      AccountDetailsEntity accountDetailsEntity) async {
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
-      //TODO: Replace with Linked Loan Detail Screen
-      return RaiseATicketScreen();
+      return LinkedLoanScreen(
+        accountDetailsEntity: accountDetailsEntity,
+      );
     }));
   }
 }

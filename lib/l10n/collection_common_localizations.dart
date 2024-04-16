@@ -973,6 +973,18 @@ abstract class CollectionCommonLocalizations {
   /// **'Kms travelled'**
   String get distance;
 
+  /// No description provided for @sso.
+  ///
+  /// In en, this message translates to:
+  /// **'SSO'**
+  String get sso;
+
+  /// No description provided for @yms.
+  ///
+  /// In en, this message translates to:
+  /// **'YMS'**
+  String get yms;
+
   /// No description provided for @syncInProcess.
   ///
   /// In en, this message translates to:

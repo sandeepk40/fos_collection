@@ -1,4 +1,54 @@
 part of 'linked_loan_bloc.dart';
 
 @immutable
-abstract class LinkedLoanEvent {}
+abstract class LinkedLoanEvent extends Equatable {
+  const LinkedLoanEvent();
+  @override
+  List<Object> get props => [];
+}
+
+class LinkedLoanInitialEvent extends LinkedLoanEvent {
+  final AccountDetailsEntity accountDetailsEntity;
+  final bool isInitialAPICall;
+  const LinkedLoanInitialEvent(this.accountDetailsEntity, {this.isInitialAPICall = false});
+
+  @override
+  List<Object> get props => [accountDetailsEntity];
+}
+
+class LoadMoreLinkedLoansEvent extends LinkedLoanEvent {}
+
+class UpdateSelectedChipEvent extends LinkedLoanEvent {
+  final SubCategoryEntity selectedChip;
+  const UpdateSelectedChipEvent(this.selectedChip);
+
+  @override
+  List<Object> get props => [selectedChip];
+}
+
+class UpdateDataOnApplyFilterListEvent extends LinkedLoanEvent {
+  final List<CategoryEntity> filterData;
+  const UpdateDataOnApplyFilterListEvent(this.filterData);
+
+  @override
+  List<Object> get props => [filterData];
+}
+
+class FilterRefreshEvent extends LinkedLoanEvent {}
+
+class OnSearchWidgetTapEvent extends LinkedLoanEvent {
+  final bool? isSearchWidgetEnabled;
+  const OnSearchWidgetTapEvent({this.isSearchWidgetEnabled});
+}
+
+class OnExecutiveCallTapEvent extends LinkedLoanEvent {
+  final String contactNumber;
+
+  OnExecutiveCallTapEvent(this.contactNumber);
+}
+
+class SearchBarSearchIconTapEvent extends LinkedLoanEvent {
+  final String? searchText;
+
+  SearchBarSearchIconTapEvent(this.searchText);
+}

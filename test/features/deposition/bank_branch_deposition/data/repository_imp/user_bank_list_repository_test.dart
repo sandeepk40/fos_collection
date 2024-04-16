@@ -1,6 +1,5 @@
 import "package:dio/dio.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/core/error/collection_exception.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/data/datasource/remote/user_bank_list_api.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/data/repository_imp/user_bank_list_repository_impl.dart";
 import "package:fos_collection/features/deposition/bank_branch_deposition/domain/entities/mapped_bank_detail_entity.dart";
@@ -37,7 +36,7 @@ void main() {
         "Get accounts mapped to the user with success response when network is available",
         () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockUserBankListApi.getBankListMappedToUser(branchCode: "ABH"))
           .thenAnswer((_) => Future.value(userMappedBankResponseModel));
@@ -55,7 +54,7 @@ void main() {
     test("Get accounts mapped to the user when network is not available",
         () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(false));
       // act
       Result<List<MappedBankDetailEntity>> result =
@@ -69,7 +68,7 @@ void main() {
         "Get accounts mapped to the user when network is available but failure in response",
         () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockUserBankListApi.getBankListMappedToUser(branchCode: "ABH"))
           .thenAnswer((_) => Future.value(userMappedBankFailureResponseModel));
@@ -86,7 +85,7 @@ void main() {
     //TODO:- Sanjay or Ashvinee need to fix
     // test("Get accounts mapped to the user thows an exception", () async {
     //   // Stub the `sound` method.
-    //   when(() => mockNetworkConnectivityInfo.isConnected())
+    //   when(() => mockNetworkConnectivityInfo.isInternetAvailable())
     //       .thenAnswer((_) => Future.value(true));
     //   when(() => mockUserBankListApi.getBankListMappedToUser(branchCode: "ABH"))
     //       .thenThrow(NotFoundFailure());

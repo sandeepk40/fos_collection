@@ -15,7 +15,6 @@ import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
-import "../../../../../core/utils/network_helper.dart";
 import "../../../../../core/utils/printer_utils.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../network/network_service.dart";
@@ -62,9 +61,9 @@ import "../../domain/repositories/legal_history_repository.dart";
 import "../../domain/repositories/payment_history_repository.dart";
 import "../../domain/repositories/record_payment_print_repository.dart";
 import "../../domain/repositories/resend_receipt_repository.dart";
+import "package:collection/collection.dart";
 import "../account_details_constants.dart";
 import "../ui/components/doc_sub_type_enum_extensions.dart";
-
 part "account_details_data_state.dart";
 part "account_details_event.dart";
 
@@ -132,6 +131,7 @@ class AccountDetailsBloc
           accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
           networkInfo: NetworkConnectivityInfo(),
           accountDetailsApi: AccountDetailsApi(
+            // DioHelper.getDioClientMockoon(),
             CollectionNetworkClient().dio,
           ),
         );
@@ -181,6 +181,7 @@ class AccountDetailsBloc
     AllocatedAccountEntity? allocatedAccountEntity = allocatedAccountsRepository
         .fetchAccountForSelectedHPA(event.accountDetailsRequestModel.hpaNumber);
     legalInitiated = allocatedAccountEntity?.legalInitiated ?? false;
+    contactNumberListEntity = allocatedAccountEntity?.contactNumberList ?? [];
     emit(state.copyWith(
       status: AccountDetailStatus.loading,
     ));
@@ -279,7 +280,7 @@ class AccountDetailsBloc
         0) {
       contactNumberEntity = accountDetailsEntity
           .borrowerDetailsEntity?.contactNumbers
-          ?.firstWhere((element) => element.type == kPrimaryNumber);
+          ?.firstWhereOrNull((element) => element.type == kPrimaryNumber);
       contactNo = contactNumberEntity?.phoneNumber ?? "";
     }
 
@@ -430,16 +431,18 @@ class AccountDetailsBloc
     }
 
     final RecordPrintRequestModel recordPrintRequestModel =
-    RecordPrintRequestModel(
-        hpaNo: event.historyEntity.hpaNo ?? "",
-        receiptNo: event.itemEntity.receiptNo ?? "",
-        amount: event.itemEntity.amount.toString(),
-        mode: event.itemEntity.paymentMode ?? "",
-        mobileNumber: event.historyEntity.contactNo ?? "");
+        RecordPrintRequestModel(
+            hpaNo: event.historyEntity.hpaNo ?? "",
+            receiptNo: event.itemEntity.receiptNo ?? "",
+            amount: event.itemEntity.amount.toString(),
+            mode: event.itemEntity.paymentMode ?? "",
+            mobileNumber: event.historyEntity.contactNo ?? "");
     _onPrintReceiptClick(recordPrintRequestModel, emit);
   }
 
-  FutureOr<void> _onPrintReceiptClick(RecordPrintRequestModel recordPrintRequestModel, Emitter<AccountDetailsDataState> emit) async {
+  FutureOr<void> _onPrintReceiptClick(
+      RecordPrintRequestModel recordPrintRequestModel,
+      Emitter<AccountDetailsDataState> emit) async {
     final Result<dynamic>? result =
         await recordPaymentPrintRepository?.paymentRecordReceipt(
             recordPrintRequestModel: recordPrintRequestModel);
@@ -488,7 +491,10 @@ class AccountDetailsBloc
   FutureOr<void> _selectApplicationForContact(
       ContactApplicationClickEvent event,
       Emitter<AccountDetailsDataState> emit) async {
-    refineMobileNumberFromContactNumberEntityModel(event.contactList);
+    AllocatedAccountEntity? allocatedAccountEntity =
+        allocatedAccountsRepository.fetchAccountForSelectedHPA(event.hpaNumber);
+    refineMobileNumberFromContactNumberEntityModel(
+        allocatedAccountEntity?.contactNumberList ?? []);
     int numberOfContactNumber = _checkNumberOfMobileContacts();
 
     if (numberOfContactNumber == 0) {

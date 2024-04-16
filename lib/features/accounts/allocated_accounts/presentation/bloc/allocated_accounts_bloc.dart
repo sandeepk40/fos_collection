@@ -4,6 +4,9 @@ import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:equatable/equatable.dart";
 import "package:bloc/bloc.dart";
 import "package:flutter/cupertino.dart";
+import "../../../../../core/components/filter/domain/category_entity.dart";
+import "../../../../../core/components/filter/domain/filter_category_entity.dart";
+import "../../../../../core/components/filter/domain/search_filter_entity.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
@@ -13,8 +16,6 @@ import "../../../../common/account/data/datasource/remote/allocated_account_api.
 import "../../../../common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "../../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../../common/account/domain/entities/allocated_account_request_entity.dart";
-import "../../../../common/account/domain/entities/filter_category_entity.dart";
-import "../../../../common/account/domain/entities/search_filter_entity.dart";
 import "../../../../common/account/domain/repositories/allocated_accounts_repository.dart";
 import "../../../../common/account/domain/repositories/call_status_repository.dart";
 import "../../../../common/account/domain/repositories/online_call_repository.dart";
@@ -24,7 +25,6 @@ import "../../../../common/user/data/repository_impl/user_info_repository_impl.d
 import "../../../../common/user/domain/repository/user_info_repository.dart";
 import "../../../account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
 import "../../../account_filter/data/repository_imp/allocated_accounts_filters_repository_impl.dart";
-import "../../../account_filter/domain/entities/category_entity.dart";
 import "../../../account_filter/domain/repositories/allocated_accounts_filters_repository.dart";
 import "../../allocated_accounts_constants.dart";
 import "package:network/repository/models/result.dart";
@@ -121,9 +121,9 @@ class AllocatedAccountsBloc
             for (var subItem in fItem.subCategories ?? []) {
               if (event.selectedFilter?.filterEnum?.name ==
                   FilterEnum.unpaidCCcases.name) {
-                if (subItem.name == kForwardFlow ||
+                if (subItem.name == kPartiallyPaid ||
                     subItem.name.toString().toLowerCase() ==
-                        kStabilized.toLowerCase() ||
+                        kUnPaidForThisMonth.toLowerCase() ||
                     subItem.name.toString().toLowerCase() ==
                         kCcReferred.toLowerCase()) {
                   subItem.isApplied = true;
@@ -597,6 +597,6 @@ class AllocatedAccountsBloc
   }
 
   Future<bool> getNetworkStatus() async {
-    return connectivityInfo.isConnected();
+    return connectivityInfo.isInternetAvailable();
   }
 }

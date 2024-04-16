@@ -260,7 +260,7 @@ class CommonUtils {
   }
 
   static Future<bool> getNetworkStatus() async {
-    return NetworkConnectivityInfo().isConnected();
+    return NetworkConnectivityInfo().isInternetAvailable();
   }
 
   static double convertAmount(String amount) {

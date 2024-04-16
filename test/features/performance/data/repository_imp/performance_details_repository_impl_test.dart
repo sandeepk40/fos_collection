@@ -89,7 +89,7 @@ void main() {
 
     test("Performance Details list when Network is connected", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockPerformanceDetailsApi.getReporteesPerformanceDetails())
           .thenAnswer((_) => Future.value(performanceDetailsResponseModel));
@@ -103,7 +103,7 @@ void main() {
 
     test("Performance Details Success Response", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockPerformanceDetailsApi.getReporteesPerformanceDetails())
           .thenAnswer((_) => Future.value(performanceDetailsResponseModel));
@@ -116,7 +116,7 @@ void main() {
       var expectedResponse = PerformanceDetailsResponseModel(
           status: "failure", data: PerformanceData(reporteesPerformanceList: []));
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockPerformanceDetailsApi.getReporteesPerformanceDetails())
           .thenAnswer((_) => Future.value(expectedResponse));
@@ -127,7 +127,7 @@ void main() {
 
     test("RollRate API failure, failure => Api Error", () async {
       // Arrange
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockPerformanceDetailsApi.getReporteesPerformanceDetails())
           .thenAnswer((_) => throw Exception("Api Error"));

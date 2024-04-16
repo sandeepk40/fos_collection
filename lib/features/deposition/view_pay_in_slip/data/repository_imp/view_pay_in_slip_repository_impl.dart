@@ -26,7 +26,7 @@ class ViewPayInSlipRepositoryImpl extends ViewPayInSlipRepository {
 
   @override
   Future<Result<ViewPayInSlipDataEntity>> fetchViewPayInSlips() async {
-    if (await _networkInfo.isConnected() == false) {
+    if (await _networkInfo.isInternetAvailable() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {

@@ -483,4 +483,10 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get pleaseEnterValidPinCode => 'Please enter a valid pin code';
+
+  @override
+  String get newAddressAdded => 'New Address Added';
+
+  @override
+  String get youHaveUnSavedInfo => 'You have unsaved information. Are you sure you want to go back?';
 }

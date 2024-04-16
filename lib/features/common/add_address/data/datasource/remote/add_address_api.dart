@@ -1,6 +1,7 @@
 import "package:retrofit/http.dart";
 import "package:dio/dio.dart";
 
+import "../../model/add_address_req_model.dart";
 import "../../model/add_address_response_model.dart";
 
 part "add_address_api.g.dart";
@@ -9,8 +10,7 @@ part "add_address_api.g.dart";
 abstract class AddAddressApi {
   factory AddAddressApi(Dio dio) = _AddAddressApi;
 
-  @GET("disposition/dispositionhistory")
+  @POST("saveaddressandphone")
   Future<AddAddressResponseModel> addAddressForHpa(
-    @Query("hpaNo") String? hpaNumber,
-  );
+      {@Body() required AddAddressRequestModel addAddressRequestModel});
 }

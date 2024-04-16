@@ -158,5 +158,7 @@
  "confirm": "Confirm",
  "edit": "Edit",
  "currentAddress": "Current Address",
- "pleaseEnterValidPinCode": "Please enter a valid pin code"
+ "pleaseEnterValidPinCode": "Please enter a valid pin code",
+ "newAddressAdded": "New Address Added",
+ "youHaveUnSavedInfo": "You have unsaved information. Are you sure you want to go back?"
  }

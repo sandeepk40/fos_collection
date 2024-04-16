@@ -7,6 +7,13 @@ class IntialDataEvent extends AddAddressEvent {
   IntialDataEvent();
 }
 
+class SubmitButtonEvent extends AddAddressEvent {
+  final String hpaNumber;
+  final String phoneNumber;
+
+  SubmitButtonEvent({required this.hpaNumber, required this.phoneNumber});
+}
+
 class LocateFromMapEvent extends AddAddressEvent {
   String city;
   String? taluka;

@@ -128,69 +128,89 @@ class _RecordPtpViewState extends State<RecordPtpView> {
           FutureBuilder<bool>(
             future: CommonUtils.getNetworkStatus(),
             builder: (BuildContext context, AsyncSnapshot<bool> snapshot) {
-              return kebabMenuButton(
-                  key: GlobalKey(),
-                  menuOptions: [
-                    MenuOptionModel(
-                        menuType: MenuOptions.viewPtpMomHistory,
-                        isEnabled: snapshot.data ?? false,
-                        index: 0),
-                    MenuOptionModel(
-                        menuType: MenuOptions.addContactNumber,
-                        isEnabled: snapshot.data ?? false,
-                        index: 1),
-                    MenuOptionModel(
-                        menuType: MenuOptions.addAddress,
-                        isEnabled: snapshot.data ?? false,
-                        index: 2),
-                    MenuOptionModel(
-                        menuType: MenuOptions.helpDesk,
-                        isEnabled: true,
-                        index: 3),
-                  ],
-                  popList: [],
-                  onItemSelected: (onItemSelected) {
-                    switch (onItemSelected) {
-                      case 0:
-                        {
-                          collectionGlobalNavigatorKey.currentState
-                              ?.push(MaterialPageRoute(builder: (buildContext) {
-                            return BlocProvider(
-                              create: (buildContext) => DispositionHistoryBloc()
-                                ..add(IntialDataEvent(
-                                    hpaNumber: context
-                                            .read<RecordPtpBloc>()
-                                            .recordPtpMomEntity
-                                            .allocatedAccountEntity
-                                            ?.loanAccountNumber ??
-                                        "")),
-                              child: DispositionHistoryScreen(),
-                            );
-                          }));
-                          break;
+              return BlocBuilder<RecordPtpBloc, RecordPtpDataState>(
+                builder: (context, state) {
+                  return kebabMenuButton(
+                      key: GlobalKey(),
+                      menuOptions: [
+                        MenuOptionModel(
+                            menuType: MenuOptions.viewPtpMomHistory,
+                            isEnabled: snapshot.data ?? false,
+                            index: 0),
+                        MenuOptionModel(
+                            menuType: MenuOptions.addContactNumber,
+                            isEnabled: snapshot.data ?? false,
+                            index: 1),
+                        MenuOptionModel(
+                            menuType: MenuOptions.addAddress,
+                            isEnabled: ((snapshot.data ?? false) &&
+                                context
+                                        .read<RecordPtpBloc>()
+                                        .recordPtpMomEntity
+                                        .allocatedAccountEntity!
+                                        .addressEntity!
+                                        .length <
+                                    kMaxLength6),
+                            index: 2),
+                        MenuOptionModel(
+                            menuType: MenuOptions.helpDesk,
+                            isEnabled: true,
+                            index: 3),
+                      ],
+                      popList: [],
+                      onItemSelected: (onItemSelected) {
+                        switch (onItemSelected) {
+                          case 0:
+                            {
+                              collectionGlobalNavigatorKey.currentState?.push(
+                                  MaterialPageRoute(builder: (buildContext) {
+                                return BlocProvider(
+                                  create: (buildContext) =>
+                                      DispositionHistoryBloc()
+                                        ..add(IntialDataEvent(
+                                            hpaNumber: context
+                                                    .read<RecordPtpBloc>()
+                                                    .recordPtpMomEntity
+                                                    .allocatedAccountEntity
+                                                    ?.loanAccountNumber ??
+                                                "")),
+                                  child: DispositionHistoryScreen(),
+                                );
+                              }));
+                              break;
+                            }
+                          case 2:
+                            collectionGlobalNavigatorKey.currentState?.push(
+                                MaterialPageRoute(builder: (buildContext) {
+                              return AddAddressScreen(
+                                  phoneNumber:
+                                      CommonUtils.getPrimaryContactNumber(
+                                          context
+                                                  .read<RecordPtpBloc>()
+                                                  .recordPtpMomEntity
+                                                  .allocatedAccountEntity
+                                                  ?.contactNumberList ??
+                                              []),
+                                  hpaNumber: context
+                                          .read<RecordPtpBloc>()
+                                          .recordPtpMomEntity
+                                          .allocatedAccountEntity
+                                          ?.loanAccountNumber ??
+                                      "");
+                            }));
+                            break;
+                          case 3:
+                            {
+                              collectionGlobalNavigatorKey.currentState
+                                  ?.push(MaterialPageRoute(builder: (context) {
+                                return RaiseATicketScreen();
+                              }));
+                            }
+                            break;
                         }
-                      case 2:
-                        collectionGlobalNavigatorKey.currentState
-                            ?.push(MaterialPageRoute(builder: (buildContext) {
-                          return AddAddressScreen(
-                              hpaNumber: context
-                                      .read<RecordPtpBloc>()
-                                      .recordPtpMomEntity
-                                      .allocatedAccountEntity
-                                      ?.loanAccountNumber ??
-                                  "");
-                        }));
-                        break;
-                      case 3:
-                        {
-                          collectionGlobalNavigatorKey.currentState
-                              ?.push(MaterialPageRoute(builder: (context) {
-                            return RaiseATicketScreen();
-                          }));
-                        }
-                        break;
-                    }
-                  });
+                      });
+                },
+              );
             },
           ),
         ],

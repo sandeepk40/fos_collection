@@ -1,8 +1,13 @@
+import "package:dls/assets/constants.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../domain/entities/add_address_enums.dart";
 import "../bloc/add_address_bloc.dart";
 
@@ -20,8 +25,11 @@ class AddAddressScreenActions {
     }));
   }
 
-  Future<void> updatePinCodeEvent({required String pinCode, required BuildContext context,
-      required bool isPinCodeSelect, required bool isPincodeError}) async {
+  Future<void> updatePinCodeEvent(
+      {required String pinCode,
+      required BuildContext context,
+      required bool isPinCodeSelect,
+      required bool isPincodeError}) async {
     BlocProvider.of<AddAddressBloc>(context).add(
       UpdatePinCodeEvent(
           pinCode: pinCode,
@@ -34,6 +42,76 @@ class AddAddressScreenActions {
       AddAddressFields addAddressFields) async {
     BlocProvider.of<AddAddressBloc>(context).add(
       UpdateFieldDataEvent(addAddressFields: addAddressFields, value: value),
+    );
+  }
+
+  Future<void> submitButtonClick(
+      {required BuildContext context,
+      required String hpaNumber,
+      required String phoneNumber}) async {
+    BlocProvider.of<AddAddressBloc>(context).add(
+      SubmitButtonEvent(hpaNumber: hpaNumber, phoneNumber: phoneNumber),
+    );
+  }
+
+  Future<void> showPopUpAddressSaved(BuildContext context) async {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return CustomDialogBoxWidget(
+          title: context.dispositionAndDepositionLocalization.alertText,
+          subTitle: RichText(
+            textAlign: TextAlign.center,
+            text: TextSpan(
+                text: context.collectionCommonLocalization.newAddressAdded,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontSize: Constants.kSize14,
+                    color: context.getColor(AppColor.primary_black))),
+          ),
+          primaryButtonTitle:
+              context.dispositionAndDepositionLocalization.okText,
+          onPrimaryButtonClick: () {
+            Navigator.of(context).pop();
+            onBackButtonTap();
+          },
+          isCloseButtonVisible: true,
+          onCloseButtonClick: () {
+            Navigator.of(context).pop();
+            onBackButtonTap();
+          },
+        );
+      },
+      barrierDismissible: false,
+    );
+  }
+
+  Future<void> showPopUpOnBackPress(BuildContext context) async {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return CustomDialogBoxWidget(
+          title: context.dispositionAndDepositionLocalization.alertText,
+          subTitle: RichText(
+            textAlign: TextAlign.center,
+            text: TextSpan(
+                text: context.collectionCommonLocalization.youHaveUnSavedInfo,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontSize: Constants.kSize14,
+                    color: context.getColor(AppColor.primary_black))),
+          ),
+          primaryButtonTitle:
+              context.dispositionAndDepositionLocalization.okText,
+          onPrimaryButtonClick: () {
+            Navigator.of(context).pop();
+            onBackButtonTap();
+          },
+          isCloseButtonVisible: true,
+          onCloseButtonClick: () {
+            Navigator.of(context).pop();
+          },
+        );
+      },
+      barrierDismissible: false,
     );
   }
 }

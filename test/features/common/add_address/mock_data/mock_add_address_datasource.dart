@@ -1,0 +1,86 @@
+import "package:database/master/master_database_connector.dart";
+import "package:flutter/material.dart";
+import "package:fos_collection/features/common/add_address/data/datasource/remote/add_address_api.dart";
+import "package:fos_collection/features/common/add_address/data/model/add_address_req_model.dart";
+import "package:fos_collection/features/common/add_address/data/model/add_address_response_model.dart";
+import "package:fos_collection/features/common/add_address/domain/entities/add_address_entity.dart";
+import "package:fos_collection/features/common/add_address/domain/entities/add_address_enums.dart";
+import "package:fos_collection/features/common/add_address/domain/entities/pin_code_address_entity.dart";
+import "package:fos_collection/features/common/add_address/domain/repositories/add_address_repository.dart";
+import "package:fos_collection/features/common/add_address/presentation/ui/add_address_screen_actions.dart";
+import "package:mocktail/mocktail.dart";
+import "package:network/repository/models/result.dart";
+import "package:network/utils/connectivity_info.dart";
+import "package:realm/realm.dart";
+
+class MockRealm extends Mock implements Realm {}
+
+class MockRealmResults<T> extends Mock implements RealmResults<T> {}
+
+class MockAddAddressRepository extends Mock implements AddAddressRepository {
+  @override
+  List<String> searchZipcode(String searchString) {
+    return ["135001", "135002"];
+  }
+
+  @override
+  PinCodeAddressEnity? getAddressFromZipCode(String pinCode) {
+    return PinCodeAddressEnity(
+        cityVillage: "test",
+        cityVillageCode: "123",
+        taluka: "test",
+        talukaCode: "123",
+        district: "test",
+        districtCode: "123",
+        state: "test",
+        stateCode: "123");
+  }
+
+  @override
+  Future<Result<AddAddressResponseModel>> addAddressForHpa(String hpaNumber, String phoneNumber, AddAddressEntity addAddressEntity) {
+    // TODO: implement addAddressForHpa
+    throw UnimplementedError();
+  }
+}
+
+class MockAddAddressApi extends Mock implements AddAddressApi {
+  @override
+  Future<AddAddressResponseModel> addAddressForHpa({required AddAddressRequestModel addAddressRequestModel}) {
+    // TODO: implement addAddressForHpa
+    throw UnimplementedError();
+  }
+}
+
+class MockMasterDatabaseConnector extends Mock implements MasterDatabaseConnector {}
+
+class MockNetWorkConnectivity extends Mock implements NetworkConnectivityInfo {
+  @override
+  Future<bool> isConnected() async {
+    return true;
+  }
+}
+
+class MockAddAddressScreenActions extends Mock implements AddAddressScreenActions {
+  @override
+  Future<void> onBackButtonTap() async {}
+
+  @override
+  Future<void> openRaiseTicketScreen() async {}
+
+  @override
+  Future<void> updateFieldValueEvent(String value, BuildContext context,
+      AddAddressFields addAddressFields) async {}
+
+  @override
+  Future<void> updatePinCodeEvent(
+      {required String pinCode,
+      required BuildContext context,
+      required bool isPinCodeSelect,
+      required bool isPincodeError}) async {}
+
+
+  @override
+  Future<void> submitButtonClick({required BuildContext context, required String hpaNumber, required String phoneNumber}) async {
+
+  }
+}

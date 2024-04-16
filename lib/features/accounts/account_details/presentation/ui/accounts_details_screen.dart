@@ -23,8 +23,10 @@ import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
+import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/timer_service.dart";
 import "../../../../common/account/domain/entities/contact_address_entity.dart";
+import "../../../../common/add_address/presentation/ui/add_address_screen.dart";
 import "../../../../common/attachments_viewer/attachment_view_screen.dart";
 import "../../../../common/components/contact_number_list_widget.dart";
 import "../../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
@@ -229,6 +231,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     debugPrint("timerService Allocated Account $timerService");
     timerService?.cancelTimer();
   }
+
   // Note:- Call functionality End
 
   @override
@@ -259,24 +262,72 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         centerTitle: false,
         automaticallyImplyLeading: false,
         trailingIcons: <Widget>[
-          kebabMenuButton(
-              key: GlobalKey(),
-              popList: [
-                context.collectionCommonLocalization.raiseATicketText,
-                context.allocatedAccountLocalization.addContactNumberText,
-                context.allocatedAccountLocalization.addAddressText
-              ],
-              onItemSelected: (onItemSelected) {
-                switch (onItemSelected) {
-                  case 0:
-                    {
-                      collectionGlobalNavigatorKey.currentState
-                          ?.push(MaterialPageRoute(builder: (context) {
-                        return RaiseATicketScreen();
-                      }));
-                    }
-                }
-              }),
+          FutureBuilder<bool>(
+            future: CommonUtils.getNetworkStatus(),
+            builder: (BuildContext context, AsyncSnapshot<bool> snapshot) {
+              return BlocBuilder<AccountDetailsBloc, AccountDetailsDataState>(
+                builder: (context, state) {
+                  return kebabMenuButton(
+                      key: GlobalKey(),
+                      menuOptions: [
+                        MenuOptionModel(
+                            menuType: MenuOptions.raiseATicket,
+                            isEnabled: true,
+                            index: 0),
+                        MenuOptionModel(
+                            menuType: MenuOptions.addContactNumber,
+                            isEnabled: snapshot.data ?? false,
+                            index: 0),
+                        MenuOptionModel(
+                            menuType: MenuOptions.addAddress,
+                            isEnabled:
+                                ((snapshot.data ?? false) &&
+                                    (state.accountDetailsEntity != null &&
+                                        state.accountDetailsEntity!
+                                                .borrowerDetailsEntity !=
+                                            null &&
+                                        state
+                                                .accountDetailsEntity!
+                                                .borrowerDetailsEntity!
+                                                .contactAddress !=
+                                            null &&
+                                        state
+                                                .accountDetailsEntity!
+                                                .borrowerDetailsEntity!
+                                                .contactAddress!
+                                                .length <
+                                            kMaxLength6)),
+                            index: 0),
+                      ],
+                      popList: [],
+                      onItemSelected: (onItemSelected) {
+                        switch (onItemSelected) {
+                          case 0:
+                            {
+                              collectionGlobalNavigatorKey.currentState
+                                  ?.push(MaterialPageRoute(builder: (context) {
+                                return RaiseATicketScreen();
+                              }));
+                            }
+                            break;
+                          case 2:
+                            {
+                              collectionGlobalNavigatorKey.currentState?.push(
+                                  MaterialPageRoute(builder: (buildContext) {
+                                return AddAddressScreen(
+                                    phoneNumber:
+                                        CommonUtils.getPrimaryContactNumber(
+                                            widget.listContactNumber),
+                                    hpaNumber: widget.hpaNumber);
+                              }));
+                              break;
+                            }
+                        }
+                      });
+                },
+              );
+            },
+          ),
         ],
         leadingIcon: IconButton(
           icon: Icon(

@@ -19,21 +19,22 @@ class _AddAddressApi implements AddAddressApi {
   String? baseUrl;
 
   @override
-  Future<AddAddressResponseModel> addAddressForHpa(String? hpaNumber) async {
+  Future<AddAddressResponseModel> addAddressForHpa(
+      {required AddAddressRequestModel addAddressRequestModel}) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'hpaNo': hpaNumber};
-    queryParameters.removeWhere((k, v) => v == null);
+    final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
-    final Map<String, dynamic>? _data = null;
+    final _data = <String, dynamic>{};
+    _data.addAll(addAddressRequestModel.toJson());
     final _result = await _dio.fetch<Map<String, dynamic>>(
         _setStreamType<AddAddressResponseModel>(Options(
-      method: 'GET',
+      method: 'POST',
       headers: _headers,
       extra: _extra,
     )
             .compose(
               _dio.options,
-              'disposition/dispositionhistory',
+              'saveaddressandphone',
               queryParameters: queryParameters,
               data: _data,
             )

@@ -8,9 +8,12 @@ import "package:network/utils/connectivity_info.dart";
 
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../network/network_service.dart";
+import "../../domain/entities/add_address_entity.dart";
 import "../../domain/entities/pin_code_address_entity.dart";
 import "../../domain/repositories/add_address_repository.dart";
 import "../datasource/remote/add_address_api.dart";
+import "../model/add_address_req_model.dart";
 import "../model/add_address_response_model.dart";
 
 class AddAddressRepositoryImpl extends AddAddressRepository {
@@ -24,6 +27,8 @@ class AddAddressRepositoryImpl extends AddAddressRepository {
       MasterDatabaseConnector? masterDatabaseConnector}) {
     _masterDatabaseConnector = masterDatabaseConnector ??
         MasterDatabaseConnectorImpl(buildNumber: databaseSchemaVersion);
+    _addAddressApi =
+        addAddressApi ?? AddAddressApi(CollectionNetworkClient().dio);
   }
 
   @override
@@ -69,14 +74,27 @@ class AddAddressRepositoryImpl extends AddAddressRepository {
   }
 
   @override
-  Future<Result<AddAddressResponseModel>> addAddressForHpa(
-      String hpaNumber) async {
+  Future<Result<AddAddressResponseModel>> addAddressForHpa(String hpaNumber,
+      String phoneNumber, AddAddressEntity addAddressEntity) async {
     if (await networkInfo.isConnected() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
-      AddAddressResponseModel responseModel =
-          await _addAddressApi.addAddressForHpa(hpaNumber);
+      AddAddressRequestModel addAddressRequestModel = AddAddressRequestModel(
+          isPrimaryNumber: true,
+          isPrimaryAddress: false,
+          isAddContact: false,
+          city: addAddressEntity.cityVillage,
+          state: addAddressEntity.state,
+          zipCode: addAddressEntity.pincode,
+          addressLine1: addAddressEntity.addressLine1,
+          addressLine2: addAddressEntity.addressLine2,
+          addressLine3: addAddressEntity.addressLine3,
+          phoneNumber: phoneNumber,
+          cityCode: addAddressEntity.cityVillageCode,
+          hpaNo: hpaNumber);
+      AddAddressResponseModel responseModel = await _addAddressApi
+          .addAddressForHpa(addAddressRequestModel: addAddressRequestModel);
       switch (checkResponseStatus(responseModel.status.toLowerCase())) {
         case APIStatus.success:
           return Result.success(responseModel);

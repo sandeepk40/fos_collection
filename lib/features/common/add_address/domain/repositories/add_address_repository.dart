@@ -1,6 +1,7 @@
 import "package:network/repository/models/result.dart";
 
 import "../../data/model/add_address_response_model.dart";
+import "../entities/add_address_entity.dart";
 import "../entities/pin_code_address_entity.dart";
 
 abstract class AddAddressRepository {
@@ -8,5 +9,6 @@ abstract class AddAddressRepository {
 
   PinCodeAddressEnity? getAddressFromZipCode(String pinCode);
 
-  Future<Result<AddAddressResponseModel>> addAddressForHpa(String pinCode);
+  Future<Result<AddAddressResponseModel>> addAddressForHpa(
+      String hpaNumber, String phoneNumber, AddAddressEntity addAddressEntity);
 }

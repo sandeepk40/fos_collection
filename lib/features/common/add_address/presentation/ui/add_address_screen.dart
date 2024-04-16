@@ -18,6 +18,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/components/search_widget_component.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../add_address_widget_keys.dart";
 import "../../domain/entities/add_address_enums.dart";
@@ -26,10 +27,14 @@ import "add_address_screen_actions.dart";
 import "components/current_address_widget.dart";
 
 class AddAddressScreen extends StatelessWidget {
-  final String hpaNumber;
-
   AddAddressScreen(
-      {Key? key, this.addAddressScreenActions, required this.hpaNumber});
+      {Key? key,
+      this.addAddressScreenActions,
+      required this.hpaNumber,
+      required this.phoneNumber});
+
+  final String hpaNumber;
+  final String phoneNumber;
 
   final AddAddressScreenActions? addAddressScreenActions;
 
@@ -40,6 +45,7 @@ class AddAddressScreen extends StatelessWidget {
         create: (context) => AddAddressBloc(),
         child: AddAdressView(
             hpaNumber: hpaNumber,
+            phoneNumber: phoneNumber,
             addAddressScreenActions:
                 addAddressScreenActions ?? AddAddressScreenActions()),
       ),
@@ -49,10 +55,14 @@ class AddAddressScreen extends StatelessWidget {
 
 class AddAdressView extends StatefulWidget {
   AddAdressView(
-      {Key? key, this.addAddressScreenActions, required this.hpaNumber});
+      {Key? key,
+      this.addAddressScreenActions,
+      required this.hpaNumber,
+      required this.phoneNumber});
 
   final AddAddressScreenActions? addAddressScreenActions;
   final String hpaNumber;
+  final String phoneNumber;
 
   @override
   State<AddAdressView> createState() => _AddAdressViewState();
@@ -144,7 +154,7 @@ class _AddAdressViewState extends State<AddAdressView> {
 
   Future<dynamic> apiCallback(NetworkCall apiCall,
       {String searchString = ""}) async {
-    if (searchString.length > 2) {
+    if (searchString.length > kSearchTextLength2) {
       List<String>? zipCodes = await BlocProvider.of<AddAddressBloc>(context)
           .searchZipCode(searchString: searchString);
       return zipCodes;
@@ -172,10 +182,14 @@ class _AddAdressViewState extends State<AddAdressView> {
             FOSIcons.back_icon,
             size: Constants.kSize16,
             color: Colors.black,
-            semanticLabel: "backButton",
           ),
           onPressed: () {
-            widget.addAddressScreenActions?.onBackButtonTap();
+            var state = context.read<AddAddressBloc>().state;
+            if (state.addAddressEntity != null) {
+              widget.addAddressScreenActions?.showPopUpOnBackPress(context);
+            } else {
+              widget.addAddressScreenActions?.onBackButtonTap();
+            }
           },
         ),
         trailingIcons: <Widget>[
@@ -206,7 +220,17 @@ class _AddAdressViewState extends State<AddAdressView> {
         ],
       ),
       body: BlocConsumer<AddAddressBloc, AddAddressDataState>(
-        listener: (context, state) {},
+        listener: (context, state) {
+          if (state.addAddressStatus == AddAddressStatus.addAddressFailure) {
+            context.showSnackBarView(
+                key: AddAddressWidgetKeys.failureSnakbar,
+                state.errorMessage ??
+                    context.collectionCommonLocalization.failureText);
+          } else if (state.addAddressStatus ==
+              AddAddressStatus.addAdressSuccess) {
+            widget.addAddressScreenActions?.showPopUpAddressSaved(context);
+          }
+        },
         builder: (context, state) {
           textEditingControllerCity?.text =
               state.addAddressEntity?.cityVillage ?? "";
@@ -218,6 +242,7 @@ class _AddAdressViewState extends State<AddAdressView> {
               state.addAddressEntity?.district ?? "";
 
           return Container(
+            key: AddAddressWidgetKeys.addAddressFieldContainer,
             color: context.getColor(AppColor.primary_background_white),
             child: Stack(
               children: [
@@ -258,8 +283,7 @@ class _AddAdressViewState extends State<AddAdressView> {
                               CurrentAddressWidget(
                                 isLocationSelected:
                                     state.isLocateAddressFromMap ?? false,
-                                address:
-                                    "#664,Sulochana Street,Virudhunagarthaluk,Virudhunagar District, Virudhunagar626001",
+                                address: "",
                                 locateOnMap: () {},
                               ),
                               OutlinedTextFieldWidgetV2(
@@ -336,7 +360,7 @@ class _AddAdressViewState extends State<AddAdressView> {
                                   if (error.isNotEmpty) {
                                     if (state
                                             .addAddressEntity!.pincode!.length >
-                                        2) {
+                                        kSearchTextLength2) {
                                       widget.addAddressScreenActions
                                           ?.updatePinCodeEvent(
                                               pinCode: "",
@@ -405,7 +429,13 @@ class _AddAdressViewState extends State<AddAdressView> {
                       child: FilledButtonWidget(
                         onButtonPress:
                             state.addAddressEntity?.isSubmitEnabled == true
-                                ? () async {}
+                                ? () async {
+                                    widget.addAddressScreenActions
+                                        ?.submitButtonClick(
+                                            context: context,
+                                            hpaNumber: widget.hpaNumber,
+                                            phoneNumber: widget.phoneNumber);
+                                  }
                                 : null,
                         title: context.collectionCommonLocalization.submitText,
                       ),
@@ -414,7 +444,7 @@ class _AddAdressViewState extends State<AddAdressView> {
                 ),
                 if (state.addAddressStatus == AddAddressStatus.showloader) ...[
                   Container(
-                    key: ValueKey("k_showLoader_ImageViewWidget"),
+                    key: AddAddressWidgetKeys.loader,
                     color: Colors.transparent,
                     child: Center(
                       child: ImageViewWidget(

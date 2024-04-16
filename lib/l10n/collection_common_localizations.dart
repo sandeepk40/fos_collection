@@ -1050,6 +1050,18 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'Please enter a valid pin code'**
   String get pleaseEnterValidPinCode;
+
+  /// No description provided for @newAddressAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'New Address Added'**
+  String get newAddressAdded;
+
+  /// No description provided for @youHaveUnSavedInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'You have unsaved information. Are you sure you want to go back?'**
+  String get youHaveUnSavedInfo;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

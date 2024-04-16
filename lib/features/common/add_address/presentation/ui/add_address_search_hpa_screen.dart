@@ -103,7 +103,6 @@ class _AddAddressSearchHpaViewState extends State<AddAddressSearchHpaView> {
       body: Column(
         children: [
           SearchWidgetComponent(
-            key: ValueKey("k_HpaNumberWidget"),
             hint: context.dispositionAndDepositionLocalization.selectHPAText,
             label: context.collectionCommonLocalization.hpaText,
             isOutLinedSearchBox: true,
@@ -120,6 +119,8 @@ class _AddAddressSearchHpaViewState extends State<AddAddressSearchHpaView> {
                 collectionGlobalNavigatorKey.currentState
                     ?.push(MaterialPageRoute(builder: (context) {
                   return AddAddressScreen(
+                    phoneNumber: CommonUtils.getPrimaryContactNumber(
+                        state.allocatedAccountEntity!.contactNumberList ?? []),
                     hpaNumber: state.searchedHpaNumber ?? "",
                   );
                 }));
@@ -130,9 +131,8 @@ class _AddAddressSearchHpaViewState extends State<AddAddressSearchHpaView> {
             builder: (context, state) {
               if (state.noRecordFound == true) {
                 return Center(
-                  key: ValueKey("k_NoRecordFound"),
+                  key: AddAddressWidgetKeys.noDataFound,
                   child: NoDataFoundWidget(
-                    noDataWidgetKey: const ValueKey("k_NoRecordFound"),
                     searchText: state.searchedHpaNumber,
                   ),
                 );

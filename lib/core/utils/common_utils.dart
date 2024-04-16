@@ -8,6 +8,7 @@ import "package:network/utils/connectivity_info.dart";
 import "../../features/accounts/account_details/domain/entities/loan_details_entity.dart";
 import "../../features/common/master_config.dart";
 import "../../features/payment/domain/entities/transaction_type_entity.dart";
+import "../entity/contact_number_entity.dart";
 import "date_time_helper.dart";
 import "package:storage/storage_manager.dart";
 import "../../features/disposition/record_ptp/domain/entities/record_ptp_entity.dart";
@@ -402,9 +403,18 @@ class CommonUtils {
     return amount > 0 ? amount : 0;
   }
 
+  static String getPrimaryContactNumber(
+      List<ContactNumberEntity> contactNumbers) {
+    ContactNumberEntity contactNumberEntity = contactNumbers.firstWhere(
+        (element) =>
+            (element.type ?? "").toLowerCase() == kPrimaryNumber.toLowerCase());
+    return contactNumberEntity.phoneNumber.toString();
+  }
+
   static bool containsOnlyChars(String inputString) {
     // Regular expression pattern to match only characters (no numbers)
-    RegExp pattern = RegExp(r"^[a-zA-Z\s]+$"); // This pattern allows only letters (upper and lower case) and spaces
+    RegExp pattern = RegExp(
+        r"^[a-zA-Z\s]+$"); // This pattern allows only letters (upper and lower case) and spaces
 
     // Use RegExp.hasMatch() to check if the entire string matches the pattern
     return pattern.hasMatch(inputString);

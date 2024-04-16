@@ -6,7 +6,9 @@ import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 import "../../../core/constants/app_colors.dart";
 import "../../../core/constants/app_constants.dart";
+import "../../../core/entity/contact_number_entity.dart";
 import "../../../core/extensions/collection_localization_extension.dart";
+import "../../../core/utils/common_utils.dart";
 import "../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../account/domain/entities/contact_address_entity.dart";
 import "../../disposition/record_ptp/presentation/ui/components/fc_address_details_widget.dart";
@@ -16,10 +18,12 @@ class ContactAddressListWidget extends StatelessWidget {
   final List<AddressEntity>? listAddressEntity;
   final Function(int selectedIndex)? onTapAddressItem;
   final String? hpaNumber;
+  final List<ContactNumberEntity>? contactNumbers;
 
   const ContactAddressListWidget(
       {super.key,
       required this.listAddressEntity,
+      this.contactNumbers,
       this.onTapAddressItem,
       this.hpaNumber});
 
@@ -75,38 +79,64 @@ class ContactAddressListWidget extends StatelessWidget {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.only(
-                    top: Constants.kSize10, bottom: Constants.kSize10),
-                child: InkWell(
-                  onTap: () {
-                    collectionGlobalNavigatorKey.currentState?.push(
-                      MaterialPageRoute(
-                        builder: (context) =>
-                            AddAddressScreen(hpaNumber: hpaNumber ?? ""),
-                      ),
-                    );
-                  },
-                  child: Row(
-                    children: [
-                      IconButton(
-                        icon: Icon(
-                          FOSIcons.plus_icon,
-                          size: Constants.kSize16,
-                          color: context.getColor(AppColor.secondary_blue),
-                          semanticLabel:
-                              AllocatedAccountsConstants.kMenuIconLabel,
-                        ),
-                        onPressed: () {},
-                      ),
-                      Text(
-                        context.collectionCommonLocalization.addNewAddressText,
-                        style: AppFonts.georamaMedium14.copyWith(
-                            color: context.getColor(AppColor.secondary_blue)),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+                  padding: const EdgeInsets.only(
+                      top: Constants.kSize10, bottom: Constants.kSize10),
+                  child: FutureBuilder<bool>(
+                      future: CommonUtils.getNetworkStatus(),
+                      builder:
+                          (BuildContext context, AsyncSnapshot<bool> snapshot) {
+                        return InkWell(
+                          onTap: () {
+                            if ((snapshot.data ?? false) &&
+                                listAddressEntity!.length < kMaxLength6) {
+                              collectionGlobalNavigatorKey.currentState?.push(
+                                MaterialPageRoute(
+                                  builder: (context) => AddAddressScreen(
+                                      phoneNumber:
+                                          CommonUtils.getPrimaryContactNumber(
+                                              contactNumbers ?? []),
+                                      hpaNumber: hpaNumber ?? ""),
+                                ),
+                              );
+                            }
+                          },
+                          child: Row(
+                            children: [
+                              IconButton(
+                                icon: Icon(
+                                  FOSIcons.plus_icon,
+                                  size: Constants.kSize16,
+                                  color: snapshot.data ?? false
+                                      ? listAddressEntity!.length < 6
+                                          ? context
+                                              .getColor(AppColor.secondary_blue)
+                                          : context.getColor(
+                                              AppColor.primary_disabled_grey)
+                                      : context.getColor(
+                                          AppColor.primary_disabled_grey),
+                                  semanticLabel:
+                                      AllocatedAccountsConstants.kMenuIconLabel,
+                                ),
+                                onPressed: () {},
+                              ),
+                              Text(
+                                context.collectionCommonLocalization
+                                    .addNewAddressText,
+                                style: AppFonts.georamaMedium14.copyWith(
+                                  color: snapshot.data ?? false
+                                      ? listAddressEntity!.length < 6
+                                          ? context
+                                              .getColor(AppColor.secondary_blue)
+                                          : context.getColor(
+                                              AppColor.primary_disabled_grey)
+                                      : context.getColor(
+                                          AppColor.primary_disabled_grey),
+                                ),
+                              ),
+                            ],
+                          ),
+                        );
+                      })),
               ListView.separated(
                 separatorBuilder: (BuildContext context, int index) {
                   return Padding(

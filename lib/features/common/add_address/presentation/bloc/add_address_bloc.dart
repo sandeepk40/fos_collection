@@ -4,8 +4,12 @@ import 'package:bloc/bloc.dart';
 import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
 import 'package:meta/meta.dart';
+import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
+import "../../../../../network/network_service.dart";
+import "../../data/datasource/remote/add_address_api.dart";
+import "../../data/model/add_address_response_model.dart";
 import "../../data/repository_impl/add_address_repository_impl.dart";
 import "../../domain/entities/add_address_entity.dart";
 import "../../domain/entities/add_address_enums.dart";
@@ -27,15 +31,36 @@ class AddAddressBloc extends Bloc<AddAddressEvent, AddAddressDataState> {
     on<IntialDataEvent>(_fetchIntialData);
     on<UpdateFieldDataEvent>(_updateFieldData);
     on<UpdatePinCodeEvent>(_updatePincode);
+    on<SubmitButtonEvent>(_submitButton);
     this.addAddressRepository = addAddressRepository ??
         AddAddressRepositoryImpl(
-          networkInfo: NetworkConnectivityInfo(),
-        );
+            networkInfo: NetworkConnectivityInfo(),
+            addAddressApi: AddAddressApi(CollectionNetworkClient().dio));
   }
 
   int uniqueStateCounter() {
     counter = counter + 1;
     return counter;
+  }
+
+  FutureOr<void> _submitButton(
+      SubmitButtonEvent event, Emitter<AddAddressDataState> emit) async {
+    emit(state.copyWith(
+        addAddressStatus: AddAddressStatus.showloader,
+        stateCounter: uniqueStateCounter()));
+    await Future.delayed(Duration(seconds: 4));
+    Result<AddAddressResponseModel>? result =
+        await addAddressRepository?.addAddressForHpa(
+            event.hpaNumber, event.phoneNumber, addAddressEntity);
+    if (result is Success<AddAddressResponseModel>) {
+      emit(state.copyWith(
+        addAddressStatus: AddAddressStatus.addAdressSuccess,
+      ));
+    } else if (result is Fail) {
+      emit(state.copyWith(
+          addAddressStatus: AddAddressStatus.addAddressFailure,
+          errorMessage: (result as Fail).errorMessage ?? ""));
+    }
   }
 
   void updateAddressEntity(PinCodeAddressEnity? pinCodeAddressEnity) {

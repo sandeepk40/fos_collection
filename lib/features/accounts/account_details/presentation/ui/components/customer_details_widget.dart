@@ -7,6 +7,7 @@ import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/constants/app_colors.dart";
 import "../../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../domain/entities/account_details_alert_entity.dart";
 import "../../../domain/entities/account_details_entity.dart";
 import "contact_action_item_widget.dart";
 import "customer_card_alert_list_item_alert_widget.dart";
@@ -135,7 +136,8 @@ class CustomerDetailsWidget extends StatelessWidget {
             ),
             child: ListView.separated(
                 shrinkWrap: true,
-                itemCount: isExpanded ? accountDetailsEntity.alerts!.length : 1,
+                itemCount: _getAlertListLength(
+                    accountDetailsEntity.alerts, isExpanded),
                 itemBuilder: (BuildContext context, int index) {
                   return CustomerCardAlertListItemWidget(
                       alertEntity: accountDetailsEntity.alerts![index],
@@ -220,5 +222,23 @@ class CustomerDetailsWidget extends StatelessWidget {
       case AlertType.none:
         return null;
     }
+  }
+
+  int _getAlertListLength(List<AccountDetailsAlertEntity>? alerts, bool isExpanded) {
+    int MIN_LENGTH = 0;
+    int COLLAPSED_LIST_LENGTH = 1;
+
+    if (alerts == null) {
+      return MIN_LENGTH;
+    } else {
+      if (alerts.isNotEmpty) {
+        if (isExpanded) {
+          return alerts.length;
+        } else {
+          return COLLAPSED_LIST_LENGTH;
+        }
+      }
+    }
+    return MIN_LENGTH;
   }
 }

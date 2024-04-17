@@ -4,9 +4,9 @@ import "package:flutter/cupertino.dart";
 import "../../../../../core/collection_enums.dart";
 
 class AccountDetailsAlertEntity with EquatableMixin {
-  AccountDetailsAlertEntity(this.status, this.date, this.amount,
+  AccountDetailsAlertEntity({this.status, this.date, this.amount,
       this.nachCurrentStatusTypes, this.clusterId, this.hpaNumber,
-      {required this.alertType});
+      required this.alertType});
 
   final bool? status;
   final String? date;
@@ -26,12 +26,12 @@ class AccountDetailsAlertEntity with EquatableMixin {
     AlertType? alertType,
   }) {
     return AccountDetailsAlertEntity(
-        status ?? this.status,
-        date ?? this.date,
-        amount ?? this.amount,
-        nachCurrentStatusTypes ?? this.nachCurrentStatusTypes,
-        clusterId ?? this.clusterId,
-        hpaNumber ?? this.hpaNumber,
+        status:status ?? this.status,
+        date: date ?? this.date,
+        amount:amount ?? this.amount,
+        nachCurrentStatusTypes: nachCurrentStatusTypes ?? this.nachCurrentStatusTypes,
+        clusterId: clusterId ?? this.clusterId,
+        hpaNumber:hpaNumber ?? this.hpaNumber,
         alertType: alertType ?? this.alertType);
   }
 

@@ -9,22 +9,31 @@ enum DepositionStatus {
   none,
 }
 
+enum DepositionListener {
+  lowBatteryLevelWarning,
+  lowBatteryLevelDanger,
+}
+
 class DepositionDataState extends Equatable {
-  DepositionDataState copyWith(
-      {Key? key,
-      final DepositionStatus? depositionState,
-      final String? errorMessage,
-      final UnBatchedPaymentEntity? unBatchedPaymentEntity,
-      final CreatePayInSlipEntity? createPayInSlipEntity,
-      List<RestrictionType>? restriction}) {
+  DepositionDataState copyWith({
+    Key? key,
+    final DepositionStatus? depositionState,
+    final String? errorMessage,
+    final UnBatchedPaymentEntity? unBatchedPaymentEntity,
+    final CreatePayInSlipEntity? createPayInSlipEntity,
+    List<RestrictionType>? restriction,
+    DepositionListener? depositionListener,
+  }) {
     return DepositionDataState(
-        key: key ?? this.key,
-        depositionState: depositionState ?? this.depositionState,
-        unBatchedPaymentEntity:
-            unBatchedPaymentEntity?.copyWith() ?? this.unBatchedPaymentEntity,
-        createPayInSlipEntity:
-            createPayInSlipEntity?.copyWith() ?? this.createPayInSlipEntity,
-        restriction: restriction ?? null);
+      key: key ?? this.key,
+      depositionState: depositionState ?? this.depositionState,
+      unBatchedPaymentEntity:
+          unBatchedPaymentEntity?.copyWith() ?? this.unBatchedPaymentEntity,
+      createPayInSlipEntity:
+          createPayInSlipEntity?.copyWith() ?? this.createPayInSlipEntity,
+      restriction: restriction ?? null,
+      depositionListener: depositionListener ?? null,
+    );
   }
 
   final DepositionStatus depositionState;
@@ -33,6 +42,8 @@ class DepositionDataState extends Equatable {
   final UnBatchedPaymentEntity? unBatchedPaymentEntity;
   final CreatePayInSlipEntity? createPayInSlipEntity;
   final List<RestrictionType>? restriction;
+  final DepositionListener? depositionListener;
+
   const DepositionDataState({
     this.depositionState = DepositionStatus.initial,
     this.key,
@@ -40,6 +51,7 @@ class DepositionDataState extends Equatable {
     this.unBatchedPaymentEntity,
     this.createPayInSlipEntity,
     this.restriction,
+    this.depositionListener,
   });
 
   @override

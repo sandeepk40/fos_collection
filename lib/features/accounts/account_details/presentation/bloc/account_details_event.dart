@@ -33,6 +33,8 @@ class GetAccountDetailsEvent extends AccountDetailsEvent {
       this.legalInitiated});
 }
 
+class GetBatteryLevelAccDetailsEvent extends AccountDetailsEvent {}
+
 class noContactDetailsPresent extends AccountDetailsEvent {
   const noContactDetailsPresent();
 }
@@ -105,4 +107,9 @@ class PrintReceiptEvent extends AccountDetailsEvent {
 class GetLegalHistoryEvent extends AccountDetailsEvent {
   final DocSubTypes docSubTypes;
   const GetLegalHistoryEvent({required this.docSubTypes});
+}
+
+class ViewMoreOrLessEvent extends AccountDetailsEvent {
+  final bool? isAlertListExpanded;
+  const ViewMoreOrLessEvent({this.isAlertListExpanded});
 }

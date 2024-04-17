@@ -73,8 +73,7 @@ class LinkedLoanItemEntity extends Equatable {
   int? updatesCount;
   String? lineOfBusiness;
   String? hpaNo;
-  String? executiveFirstName;
-  String? executiveLastName;
+  String? executiveName;
   String? allocationUser;
   String? executiveContactNumber;
   DispositionAlertEntity? dispositionAlert;
@@ -86,8 +85,7 @@ class LinkedLoanItemEntity extends Equatable {
     this.updatesCount,
     this.lineOfBusiness,
     this.hpaNo,
-    this.executiveFirstName,
-    this.executiveLastName,
+    this.executiveName,
     this.allocationUser,
     this.executiveContactNumber,
     this.dispositionAlert,
@@ -100,8 +98,7 @@ class LinkedLoanItemEntity extends Equatable {
     int? updatesCount,
     String? lineOfBusiness,
     String? hpaNo,
-    String? executiveFirstName,
-    String? executiveLastName,
+    String? executiveName,
     String? allocationUser,
     String? executiveContactNumber,
     DispositionAlertEntity? dispositionAlert,
@@ -113,8 +110,7 @@ class LinkedLoanItemEntity extends Equatable {
       updatesCount: updatesCount ?? this.updatesCount,
       lineOfBusiness: lineOfBusiness ?? this.lineOfBusiness,
       hpaNo: hpaNo ?? this.hpaNo,
-      executiveFirstName: executiveFirstName ?? this.executiveFirstName,
-      executiveLastName: executiveLastName ?? this.executiveLastName,
+      executiveName: executiveName ?? this.executiveName,
       allocationUser: allocationUser ?? this.allocationUser,
       executiveContactNumber:
           executiveContactNumber ?? this.executiveContactNumber,
@@ -130,17 +126,12 @@ class LinkedLoanItemEntity extends Equatable {
         updatesCount,
         lineOfBusiness,
         hpaNo,
-        executiveFirstName,
-        executiveLastName,
+        executiveName,
         allocationUser,
         executiveContactNumber,
         dispositionAlert,
         nonDispositionAlert,
       ];
-
-  String name() {
-    return "$executiveFirstName $executiveLastName";
-  }
 }
 
 class DispositionAlertEntity extends Equatable {

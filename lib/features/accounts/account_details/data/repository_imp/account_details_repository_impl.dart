@@ -1,10 +1,12 @@
 import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 
+import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
+import "../../domain/entities/account_details_alert_entity.dart";
 import "../../domain/entities/contact_address_entity.dart";
 import "../../domain/entities/collateral_details_entity.dart";
 import "../../domain/entities/location_history_entity.dart";
@@ -13,6 +15,7 @@ import "../../domain/entities/bureau_history_entity.dart";
 import "../../domain/entities/guarantor_entity.dart";
 import "../../domain/entities/linked_loan_entity.dart";
 import "../../domain/entities/loan_details_entity.dart";
+import "../../presentation/account_details_constants.dart";
 import "../datasource/remote/account_details_api.dart";
 import "../model/account_details_request_model.dart";
 import "../model/account_details_response_model.dart";
@@ -28,6 +31,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
   final NetworkConnectivityInfo networkInfo;
   late final AccountDetailsApi _accountDetailsApi;
   final AllocatedAccountsDbDataSource accountListingDbDataSource;
+
   AccountDetailsRepositoryImpl(
       {required this.networkInfo,
       required AccountDetailsApi? accountDetailsApi,
@@ -168,7 +172,10 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
 
   AccountDetailsEntity mapAccountDetailsEntity(
       AccountDetailsData accountDetailsData) {
+    List<AccountDetailsAlertEntity> alerts = processAlerts(accountDetailsData);
+
     return AccountDetailsEntity(
+      alerts: alerts,
       hpaNumber: accountDetailsData.loanAccountNumber,
       loanAccountBranchCode: accountDetailsData.loanAccountBranchCode,
       allocatedUser: accountDetailsData.allocatedUser,
@@ -317,10 +324,8 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                   accountDetailsData.loanDetails?.nextInstallmentAmount,
               repoStatus: accountDetailsData.loanDetails?.repoStatus,
               preApprovedSettlementOffer:
-                  accountDetailsData.loanDetails?.isPresettlementApproved,
-              approvedSettlement:
-                  accountDetailsData.loanDetails?.isSettlementApproved,
-            )
+                  accountDetailsData.isPresettlementApproved,
+              approvedSettlement: accountDetailsData.isSettlementApproved)
           : null,
       linkedLoanEntity: accountDetailsData.linkedLoanDetails
           ?.map((e) => LinkedLoanEntity(
@@ -391,5 +396,90 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
             )
           : null,
     );
+  }
+
+  List<AccountDetailsAlertEntity> processAlerts(
+      AccountDetailsData accountDetailsData) {
+    List<AccountDetailsAlertEntity> accountAlerts = [];
+
+    if (accountDetailsData.isPresettlementApproved == true) {
+      accountAlerts.add(AccountDetailsAlertEntity(
+          status: true,
+          date: accountDetailsData.settlementValidTill,
+          alertType: AlertType.preApprovedSettlement));
+    }
+
+    if (accountDetailsData.isSettlementApproved == true) {
+      accountAlerts.add(AccountDetailsAlertEntity(
+          status: true,
+          date: accountDetailsData.settlementValidTill,
+          alertType: AlertType.settlement));
+    }
+
+    if (accountDetailsData.loanDetails?.legalInitiated == true) {
+      accountAlerts.add(AccountDetailsAlertEntity(
+          status: true,
+          date: accountDetailsData.loanDetails?.legalInitiatedDate,
+          alertType: AlertType.legalInitiated));
+    }
+
+    if (accountDetailsData.loanDetails?.repoStatus ==
+        AccountDetailsConstant.kRepoRateR) {
+      accountAlerts.add(AccountDetailsAlertEntity(
+          status: true,
+          date: accountDetailsData.loanDetails?.repossessionDate,
+          alertType: AlertType.repossessStatus));
+    }
+
+    if (accountDetailsData.loanDetails?.aic != null &&
+        (accountDetailsData.loanDetails?.aic ?? 0) > 0) {
+      accountAlerts.add(AccountDetailsAlertEntity(
+          status: true,
+          amount: accountDetailsData.loanDetails?.aic,
+          alertType: AlertType.aicPendingStatus));
+    }
+
+    if (accountDetailsData.linkedLoanDetails != null &&
+        (accountDetailsData.linkedLoanDetails?.length ?? 0) > 0) {
+      accountAlerts.add(AccountDetailsAlertEntity(
+          status: true,
+          clusterId: accountDetailsData.primaryBorrower?.clusterId,
+          hpaNumber: accountDetailsData.loanDetails?.loanAccountNumber,
+          alertType: AlertType.linkedLoans));
+    }
+
+    //TODO: For NACH
+    /*String nachCurrentStatus = accountDetailsData.loanDetails?.nachStatus ??
+        NachStatus.none.stringValue;
+    if (nachCurrentStatus.toLowerCase() !=
+            NachStatus.active.stringValue.toLowerCase() &&
+        nachCurrentStatus.toLowerCase() !=
+            NachStatus.none.stringValue.toLowerCase()) {
+      accountAlerts.add(AlertEntity(
+          true,
+          null,
+          null,
+          _getNachStatus(nachCurrentStatus),
+          accountDetailsData.primaryBorrower?.clusterId,
+          accountDetailsData.loanDetails?.loanAccountNumber,
+          alertType: AlertType.nachStatus));
+    }*/
+
+    return accountAlerts;
+  }
+
+  NachCurrentStatusTypes _getNachStatus(String nachCurrentStatus) {
+    switch (nachCurrentStatus.toLowerCase()) {
+      case "inactive":
+        return NachCurrentStatusTypes.inActive;
+      case "pending":
+        return NachCurrentStatusTypes.pending;
+      case "declined":
+        return NachCurrentStatusTypes.declined;
+      case "intiated":
+        return NachCurrentStatusTypes.initiated;
+      default:
+        return NachCurrentStatusTypes.none;
+    }
   }
 }

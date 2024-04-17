@@ -422,10 +422,10 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get collectionTableTotal => 'Total';
 
   @override
-  String get collectionTableFieldsName => 'Executive \n (Total no. of contract)';
+  String get collectionTableFieldsName => 'Executive \n (Total no. of contracts)';
 
   @override
-  String get collectionTableNoData => 'No Data';
+  String get collectionTableNoData => '-';
 
   @override
   String get collectionTableYes => 'YES';
@@ -462,4 +462,22 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get lowBatteryDangerSubTitle => 'Please charge your device to continue using the application.';
+
+  @override
+  String get syncInProcess => 'Syncing in Progress';
+
+  @override
+  String get syncFailed => 'Syncing Failed';
+
+  @override
+  String get syncSuccess => 'Last Synced on';
+
+  @override
+  String get noDataExists => 'No data exists currently';
+
+  @override
+  String get tabActivityDetails => 'Activity Details';
+
+  @override
+  String get tabCollectionSummary => 'Collection summary';
 }

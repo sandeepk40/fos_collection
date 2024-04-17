@@ -145,9 +145,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
   Future<void> _fetchLinkedLoanAccounts(Emitter<LinkedLoanState> emit,
       {bool isSearch = false}) async {
     final Result<LinkedLoanDataEntity> linkedLoanResult =
-        await linkedLoanRepository.fetchLinkedLoans(
-      linkedLoanRequestEntity
-    );
+        await linkedLoanRepository.fetchLinkedLoans(linkedLoanRequestEntity);
 
     if (linkedLoanResult is Success<LinkedLoanDataEntity>) {
       final linkedLoanData = linkedLoanResult.data;
@@ -269,6 +267,10 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
 
   FutureOr<void> _onCollectionChipTapped(
       UpdateSelectedChipEvent event, Emitter<LinkedLoanState> emit) async {
+    linkedLoanRequestEntity.pageNumber = 1;
+    linkedLoanRequestEntity.searchText = null;
+    _resetLinkedLoanEntity();
+
     emit(state.copyWith(status: LinkedLoanStatus.filterAndSearchLoading));
     int selectedIndex = -1;
     SubCategoryEntity collectionChip = event.selectedChip;

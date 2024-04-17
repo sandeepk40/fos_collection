@@ -36,7 +36,9 @@ import "../../../../nach/nach_constants.dart";
 import "../../../../nach/presentation/ui/select_bank_account_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
+import "../../../linked_loan/presentation/ui/linked_loan_screen.dart";
 import "../../data/model/account_details_request_model.dart";
+import "../../domain/entities/account_details_entity.dart";
 import "../../domain/entities/contact_address_entity.dart";
 import "../bloc/account_details_bloc.dart";
 import "components/device_list_widget.dart";
@@ -106,6 +108,12 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   TimerService? timerService;
   List<BluetoothDevice> deviceList = [];
   String printerName = "";
+  bool _isAlertListExpanded = false;
+
+  void _toggleViewMoreLessAlerts() {
+    BlocProvider.of<AccountDetailsBloc>(context)
+        .add(ViewMoreOrLessEvent(isAlertListExpanded: _isAlertListExpanded));
+  }
 
   Future<void> startScanning() async {
     await FlutterBluePlus.bondedDevices.then((value) {
@@ -418,6 +426,10 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                           state.errorMessage ??
                               context.collectionCommonLocalization.failureText,
                         );
+                      } else if (state.status ==
+                          AccountDetailStatus.alertExpansionCollapse) {
+                        _isAlertListExpanded =
+                            state.isAlertListExpanded ?? false;
                       }
                       if (msg != "") {
                         var snackBar = SnackBar(content: Text(msg));
@@ -494,7 +506,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                               currentState.status ==
                                   AccountDetailStatus.initial ||
                               currentState.status ==
-                                  AccountDetailStatus.accountDetailsFailure));
+                                  AccountDetailStatus.accountDetailsFailure ||
+                              currentState.status ==
+                                  AccountDetailStatus.alertExpansionCollapse));
                     },
                     builder: (BuildContext context, state) {
                       if (state.status == AccountDetailStatus.loading ||
@@ -527,7 +541,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                           ),
                         );
                       } else if (state.status ==
-                          AccountDetailStatus.accountDetailsSuccess) {
+                              AccountDetailStatus.accountDetailsSuccess ||
+                          state.status ==
+                              AccountDetailStatus.alertExpansionCollapse) {
                         return Container(
                           padding: const EdgeInsets.all(Constants.kSize24),
                           child: Column(
@@ -673,6 +689,29 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                     );
                                   }));
                                 },
+                                onAlertTap: (alertType) {
+                                  switch (alertType) {
+                                    case AlertType.linkedLoans:
+                                      _openLinkedLoansPage(
+                                          state.accountDetailsEntity);
+                                      break;
+
+                                    case AlertType.nachStatus:
+                                      _actionsOnNACHAlert(
+                                          state.accountDetailsEntity);
+                                      break;
+
+                                    case AlertType.settlement:
+                                    case AlertType.preApprovedSettlement:
+                                    case AlertType.none:
+                                    case AlertType.legalInitiated:
+                                    case AlertType.repossessStatus:
+                                    case AlertType.aicPendingStatus:
+                                      break;
+                                  }
+                                },
+                                isExpanded: state.isAlertListExpanded ?? false,
+                                onAlertListToggle: _toggleViewMoreLessAlerts,
                               ),
                               const SizedBox(
                                 height: Constants.kPadding24,
@@ -1028,5 +1067,46 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     _scrollController.dispose();
     FlutterBluePlus.stopScan();
     super.dispose();
+  }
+
+  void _openLinkedLoansPage(AccountDetailsEntity? accountDetailsEntity) {
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (context) {
+      return LinkedLoanScreen(
+          accountDetailsEntity: accountDetailsEntity ?? AccountDetailsEntity());
+    }));
+  }
+
+  void _actionsOnNACHAlert(AccountDetailsEntity? accountDetailsEntity) {
+    if (accountDetailsEntity?.isOffline ?? false) {
+      return;
+    }
+    int count = 0;
+    Map<String, String> borrowerCoBorrowersMap = {};
+    bool isIndividual =
+        accountDetailsEntity?.borrowerDetailsEntity?.isIndividual ?? false;
+    if (isIndividual) {
+      borrowerCoBorrowersMap.putIfAbsent(NACHConstants.kBorrower,
+          () => accountDetailsEntity?.borrowerDetailsEntity?.name() ?? "");
+    } else {
+      borrowerCoBorrowersMap.putIfAbsent(NACHConstants.kBorrower,
+          () => accountDetailsEntity?.borrowerDetailsEntity?.entityName ?? "");
+    }
+    accountDetailsEntity?.coBorrowerEntity?.forEach((element) {
+      count++;
+      borrowerCoBorrowersMap.putIfAbsent(
+          "${NACHConstants.kCoBorrower} $count", () => element.name());
+    });
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (context) {
+      return SelectBankAccountScreen(
+        installmentAmount:
+            accountDetailsEntity?.loanDetailsEntity?.installmentAmount ?? 0.0,
+        listContactNumber: widget.listContactNumber,
+        hpaNumber: accountDetailsEntity?.hpaNumber ?? "",
+        borrowerCoBorrowersMap: borrowerCoBorrowersMap,
+        isIndividual: isIndividual,
+      );
+    }));
   }
 }

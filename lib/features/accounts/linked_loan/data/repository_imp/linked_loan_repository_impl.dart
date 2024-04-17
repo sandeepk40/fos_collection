@@ -40,9 +40,9 @@ class LinkedLoanRepositoryImpl extends LinkedLoanRepository {
         pageSize: linkedLoanRequestEntity.pageSize,
         pageNumber: linkedLoanRequestEntity.pageNumber,
         searchText: linkedLoanRequestEntity.searchText,
-        businessLine: linkedLoanRequestEntity.businessLine,
-        contactStatus: linkedLoanRequestEntity.contactStatus,
-        executiveSapCode: linkedLoanRequestEntity.executiveSapCode,
+        businessLines: linkedLoanRequestEntity.businessLine,
+        contractStatus: linkedLoanRequestEntity.contactStatus,
+        executiveSapCodes: linkedLoanRequestEntity.executiveSapCode,
       );
       final linkedLoanEntity = _mapLinkedLoans(responseModel.data);
       switch (checkResponseStatus(responseModel.status.toLowerCase())) {
@@ -87,8 +87,7 @@ class LinkedLoanRepositoryImpl extends LinkedLoanRepository {
                   repossessionStatus: e.nonDispositionAlert?.repossessionStatus,
                 ),
                 executiveContactNumber: e.executiveContactNumber,
-                executiveFirstName: e.executiveFirstName,
-                executiveLastName: e.executiveLastName,
+                executiveName: e.executiveName,
                 hpaNo: e.hpaNo,
                 lineOfBusiness: e.lineOfBusiness,
                 updatesCount: e.updatesCount,

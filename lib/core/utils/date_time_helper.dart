@@ -225,4 +225,12 @@ class DateTimeHelper {
     final formattedDate = format.format(parsedDate);
     return formattedDate;
   }
+
+  static String getCollectionsLastSyncedDate(DateTime? dateTime) {
+    String formattedDate = "";
+    if (dateTime != null) {
+      formattedDate = DateFormat(DateFormater.ddMMMyyyyhhmma).format(dateTime);
+    }
+    return formattedDate;
+  }
 }

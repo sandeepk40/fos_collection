@@ -25,9 +25,9 @@ class _LinkedLoanApi implements LinkedLoanApi {
     int? pageNumber,
     int? pageSize,
     String? searchText,
-    String? contactStatus,
-    String? businessLine,
-    String? executiveSapCode,
+    String? contractStatus,
+    String? businessLines,
+    String? executiveSapCodes,
   }) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
@@ -36,9 +36,9 @@ class _LinkedLoanApi implements LinkedLoanApi {
       r'pageNumber': pageNumber,
       r'pageSize': pageSize,
       r'searchText': searchText,
-      r'contactStatus': contactStatus,
-      r'businessLine': businessLine,
-      r'executiveSapCode': executiveSapCode,
+      r'contractStatus': contractStatus,
+      r'businessLines': businessLines,
+      r'executiveSapCodes': executiveSapCodes,
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};

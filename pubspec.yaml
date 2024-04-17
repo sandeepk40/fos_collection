@@ -80,6 +80,8 @@ dependencies:
   basic_utils: any #not listing
   pointycastle: any #not listing
   external_app_launcher: ^4.0.0
+  fluttertoast: ^8.2.5
+
 dev_dependencies:
   golden_toolkit: 0.15.0
   flutter_test:

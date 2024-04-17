@@ -1,4 +1,7 @@
 import "package:dls/assets/constants.dart";
+import "package:dls/assets/f_o_s_icons_icons.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 
 //TODO - WHY do we need it as stateful widget
@@ -11,6 +14,8 @@ class CustomRadioButton extends StatefulWidget {
   final Color? textColor;
   final VoidCallback? onPressed;
   final bool? isSubtitleVisible;
+  final bool showMainContract;
+  final bool? isMainContact;
   final Widget? subTitleWidget;
   final String? captionText;
 
@@ -24,6 +29,8 @@ class CustomRadioButton extends StatefulWidget {
     this.radioColor,
     this.textColor,
     this.isSubtitleVisible = false,
+    this.showMainContract = false,
+    this.isMainContact,
     this.subTitleWidget,
     this.captionText
   }) : super(key: key);
@@ -36,44 +43,55 @@ class CustomRadioButtonState extends State<CustomRadioButton> {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
+      title: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            widget.label!,
+            style: TextStyle(
+                color: widget.textColor,
+                fontWeight: FontWeight.w600,
+                fontSize: widget.fontSize!),
+          ),
+          if (widget.captionText != null) ...[
+            SizedBox(
+              height: Constants.kSize10,
+            ),
             Text(
-              widget.label!,
+              widget.captionText!,
               style: TextStyle(
                   color: widget.textColor,
-                  fontWeight: FontWeight.w600,
-                  fontSize: widget.fontSize!),
+                  fontWeight: FontWeight.w400,
+                  fontSize: Constants.kSize12),
             ),
-            if(widget.captionText!=null)...[
-              SizedBox(
-                height: Constants.kSize10,
-              ),
-              Text(
-                widget.captionText!,
-                style: TextStyle(
-                    color: widget.textColor,
-                    fontWeight: FontWeight.w400,
-                    fontSize: Constants.kSize12),
-              ),
-            ]
-          ],
-        ),
-        subtitle: Visibility(
-          visible: widget.isSubtitleVisible ?? false,
-          child: widget.subTitleWidget ?? SizedBox(),
-        ),
-        leading: Radio<String>(
-          fillColor:
-              MaterialStateColor.resolveWith((states) => widget.radioColor!),
-          value: widget.actualValue!,
-          groupValue: widget.group!,
-          onChanged: (value) {
-            if (widget.onPressed != null) {
-              widget.onPressed!();
-            }
-          },
-        ));
+          ]
+        ],
+      ),
+      subtitle: Visibility(
+        visible: widget.isSubtitleVisible ?? false,
+        child: widget.subTitleWidget ?? IgnorePointer(),
+      ),
+      leading: Radio<String>(
+        fillColor:
+            MaterialStateColor.resolveWith((states) => widget.radioColor!),
+        value: widget.actualValue!,
+        groupValue: widget.group!,
+        onChanged: (value) {
+          if (widget.onPressed != null) {
+            widget.onPressed!();
+          }
+        },
+      ),
+      trailing: Visibility(
+        visible: widget.showMainContract,
+        child: (widget.isMainContact ?? false)
+            ? Icon(
+                FOSIcons.link,
+                color: context.getColor(AppColor.primary_shadow_black),
+                size: Constants.kSize24,
+              )
+            : IgnorePointer(),
+      ),
+    );
   }
 }

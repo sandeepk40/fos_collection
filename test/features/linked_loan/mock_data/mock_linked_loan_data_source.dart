@@ -8,10 +8,136 @@ import "package:fos_collection/features/common/account/data/model/call_status_re
 import "package:fos_collection/features/common/account/data/model/online_call_model/online_call_request_model.dart";
 import "package:fos_collection/features/common/account/data/model/online_call_model/online_call_response_model.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
+import "package:fos_collection/features/common/latlong/data/datasource/remote/lat_long_api.dart";
+import "package:fos_collection/features/common/latlong/data/model/lat_long_response_model.dart";
 import "package:mocktail/mocktail.dart";
 
-final linkedLoanAPIResponse = json.decode(
-    '''{"status":"success","data":{"totalNoOfAccounts":3,"linkedLoanDetails":[{"lineOfBusiness":"BAU","hpaNo":"5573540","contractStatus":"Disposal Loss","allocationUser":"100005737","executiveFirstName":null,"executiveLastName":null,"executiveContactNumber":null,"updatesCount":1,"dispositionAlerts":{"disposition":"Will not pay","subDisposition":"Customer in Jail","actionCode":"CP_JAILED","dispositionAlertDate":"2024-04-04T00:00:00"},"nonDispositionAlerts":{"legalInitiated":true,"legalInitiatedDate":"2023-07-04","paymentAmount":800000.0,"paymentDate":"2023-10-13T00:00:00","repossessionDate":"2023-07-04","repossessionStatus":"214675432345"}},{"lineOfBusiness":"BAU","hpaNo":"327364","contractStatus":"NPA","allocationUser":"100006167","executiveFirstName":null,"executiveLastName":null,"executiveContactNumber":null,"updatesCount":1,"dispositionAlerts":{"disposition":null,"subDisposition":null,"actionCode":null,"dispositionAlertDate":null},"nonDispositionAlerts":{"legalInitiated":null,"legalInitiatedDate":null,"paymentAmount":800000.0,"paymentDate":"2023-10-13T00:00:00","repossessionDate":null,"repossessionStatus":null}},{"lineOfBusiness":"BAU","hpaNo":"327365","contractStatus":"NPA","allocationUser":"100005519","executiveFirstName":null,"executiveLastName":null,"executiveContactNumber":null,"updatesCount":1,"dispositionAlerts":{"disposition":null,"subDisposition":null,"actionCode":null,"dispositionAlertDate":null},"nonDispositionAlerts":{"legalInitiated":null,"legalInitiatedDate":null,"paymentAmount":800000.0,"paymentDate":"2023-10-13T00:00:00","repossessionDate":null,"repossessionStatus":null}}]}}''');
+final linkedLoanAPIResponse = json.decode('''
+    {"status":"success","data":{"totalNoOfAccounts":3,
+    "linkedLoanDetails":[
+    {"lineOfBusiness":"BAU","hpaNo":"5573540",
+    "contractStatus":"Disposal Loss","allocationUser":"100005737","executiveFirstName":null,
+    "executiveLastName":null,"executiveContactNumber":null,"updatesCount":1,
+    "dispositionAlerts":{"disposition":"Will not pay","subDisposition":"Customer in Jail",
+    "actionCode":"CP_JAILED","dispositionAlertDate":"2024-04-04T00:00:00"},
+    "nonDispositionAlerts":{"legalInitiated":true,"legalInitiatedDate":"2023-07-04",
+    "paymentAmount":800000.0,"paymentDate":"2023-10-13T00:00:00",
+    "repossessionDate":"2023-07-04","repossessionStatus":"214675432345"}},
+    
+    {"lineOfBusiness":"BAU","hpaNo":"327364","contractStatus":"NPA",
+    "allocationUser":"100006167","executiveFirstName":null,"executiveLastName":null,
+    "executiveContactNumber":null,"updatesCount":1,
+    "dispositionAlerts":{"disposition":null,"subDisposition":null,"actionCode":null,
+    "dispositionAlertDate":null},
+    "nonDispositionAlerts":{"legalInitiated":null,"legalInitiatedDate":null,
+    "paymentAmount":800000.0,"paymentDate":"2023-10-13T00:00:00","repossessionDate":null,
+    "repossessionStatus":null}},
+    
+    {"lineOfBusiness":"BAU","hpaNo":"327365","contractStatus":"NPA",
+    "allocationUser":"100005519","executiveFirstName":null,"executiveLastName":null,
+    "executiveContactNumber":null,"updatesCount":1,
+    "dispositionAlerts":{"disposition":null,"subDisposition":null,"actionCode":null,"dispositionAlertDate":null},
+    "nonDispositionAlerts":{"legalInitiated":null,"legalInitiatedDate":null,"paymentAmount":800000.0,"paymentDate":"2023-10-13T00:00:00",
+    "repossessionDate":null,"repossessionStatus":null}}],
+    "primaryBorrowerContactNumberList": [
+      {
+        "primaryBorrowerContactNumberId": 1,
+        "primaryBorrowerContactNumberType": "PRIMARYMOBILENO",
+        "contactNumber": "898989898",
+        "isMobileNo": true,
+        "isMainContact": true
+      },
+      {
+        "primaryBorrowerContactNumberId": 4,
+        "primaryBorrowerContactNumberType": "PRIMARYMOBILENO",
+        "contactNumber": "8899889988",
+        "isMobileNo": true,
+        "isMainContact": false
+      },
+      {
+        "primaryBorrowerContactNumberId": 2,
+        "primaryBorrowerContactNumberType": "ALTERNATEMOBILENO",
+        "contactNumber": "6666222288",
+        "isMobileNo": true,
+        "isMainContact": true
+      },
+      {
+        "primaryBorrowerContactNumberId": 3,
+        "primaryBorrowerContactNumberType": "ALTERNATEMOBILENO",
+        "contactNumber": "7233733373",
+        "isMobileNo": true,
+        "isMainContact": true
+      }
+    ],
+    "contactAddress": [
+      {
+        "primaryBorrowerAddressId": 1,
+        "primaryBorrowerAddressType": "Permanent",
+        "addressLine1": "JAMEELASKADIRUR BRANCH POST OFFICENEAR AROGYA KENDRA USSANMOTTAKADIRUR KANNURERUVATTI  CT THALASSERY TLKKERALA670642,",
+        "addressLine2": "",
+        "addressLine3": "",
+        "city": "",
+        "state": "",
+        "createdDt": "2024-04-11T18:30:00.000+00:00",
+        "updatedDt": "2024-04-11T18:30:00.000+00:00",
+        "mainContact": false,
+        "invalidAddress": false
+      },
+      {
+        "primaryBorrowerAddressId": 2,
+        "primaryBorrowerAddressType": "OFFICE",
+        "addressLine1": "hsr",
+        "addressLine2": "bomanahalli",
+        "addressLine3": "secter-6",
+        "city": "Bang",
+        "state": "KA",
+        "createdDt": "2024-04-11T18:30:00.000+00:00",
+        "updatedDt": "2024-04-11T18:30:00.000+00:00",
+        "mainContact": false,
+        "invalidAddress": false
+      },
+      {
+        "primaryBorrowerAddressId": 3,
+        "primaryBorrowerAddressType": "CURRENT",
+        "addressLine1": "hsr1",
+        "addressLine2": "bomanahalli1",
+        "addressLine3": "secter-6",
+        "city": "Bang",
+        "state": "KA",
+        "createdDt": "2024-04-11T18:30:00.000+00:00",
+        "updatedDt": "2024-04-11T18:30:00.000+00:00",
+        "mainContact": true,
+        "invalidAddress": true
+      },
+      {
+        "primaryBorrowerAddressId": 4,
+        "primaryBorrowerAddressType": "OFFICE",
+        "addressLine1": "hsr",
+        "addressLine2": "bomanahalli",
+        "addressLine3": "secter-6",
+        "city": "Bang",
+        "state": "KA",
+        "createdDt": "2024-04-11T18:30:00.000+00:00",
+        "updatedDt": "2024-04-11T18:30:00.000+00:00",
+        "mainContact": false,
+        "invalidAddress": false
+      },
+      {
+        "primaryBorrowerAddressId": 6,
+        "primaryBorrowerAddressType": "CURRENT",
+        "addressLine1": "hsr1",
+        "addressLine2": "bomanahalli1",
+        "addressLine3": "secter-6",
+        "city": "Bang",
+        "state": "KA",
+        "createdDt": "2024-04-11T18:30:00.000+00:00",
+        "updatedDt": "2024-04-11T18:30:00.000+00:00",
+        "mainContact": true,
+        "invalidAddress": true
+      }
+    ]
+    }}
+    ''');
 final linkedLoanAPINoDataResponse =
     json.decode('''{"status": "success", "data": null}}''');
 
@@ -99,6 +225,21 @@ class MockLinkedLoanFailureApi extends Mock implements LinkedLoanApi {
       String? businessLines,
       String? executiveSapCodes}) async {
     final value = LinkedLoanResponseModel.fromJson(failureResponse);
+    return Future.value(value);
+  }
+}
+class MockLatLongApi extends Mock implements LatLongApi {
+  @override
+  Future<LatLongResponseModel> fetchLatLong({
+    String? address,
+  }) {
+    final value = LatLongResponseModel(
+        status: "success",
+        resultData: ResultData(results: [
+          GeometryData(
+            geometry: Geometry(location: LocationData()),
+          )
+        ]));
     return Future.value(value);
   }
 }

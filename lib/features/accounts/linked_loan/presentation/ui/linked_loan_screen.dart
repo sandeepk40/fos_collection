@@ -1,3 +1,5 @@
+import "dart:io";
+
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
@@ -9,13 +11,14 @@ import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:url_launcher/url_launcher.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/filter_chip/chip_List_widget.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../core/components/search_widget.dart";
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
-import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/info_window_widget.dart";
@@ -26,6 +29,8 @@ import "../../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../account_details/domain/entities/account_details_entity.dart";
+import "../../../account_details/domain/entities/contact_address_entity.dart";
+import "../../../account_details/presentation/ui/components/address_list_bottom_sheet.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../domain/entities/linked_loan_entity.dart";
 import "components/linked_loan_card_widget.dart";
@@ -43,8 +48,7 @@ class LinkedLoanScreen extends StatelessWidget {
         providers: [
           BlocProvider(
               create: (context) => LinkedLoanBloc()
-                ..add(LinkedLoanInitialEvent(accountDetailsEntity,
-                    isInitialAPICall: true))),
+                ..add(LinkedLoanInitialEvent(accountDetailsEntity))),
           BlocProvider(create: (context) => CloudTelephonyBloc()),
         ],
         child: LinkedLoanView(
@@ -127,6 +131,20 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
           case LinkedLoanStatus.failure:
             CommonUtils.showSnackBar(state.errorMessage, context);
             break;
+          case LinkedLoanStatus.latLongLoading:
+            _showCallInProgress(
+                context.allocatedAccountLocalization.loadingText, context);
+            break;
+          case LinkedLoanStatus.latLongSuccess:
+            Navigator.pop(context);
+            openMap(context, state.latitude ?? 0.0, state.longitude ?? 0.0);
+            break;
+          case LinkedLoanStatus.latLongFailure:
+            Navigator.pop(context);
+            Navigator.pop(context);
+            context.showSnackBarView(state.errorMessage.toString());
+            break;
+
           default:
             break;
         }
@@ -237,7 +255,7 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
                             "${context.allocatedAccountLocalization.linkedLoanHeaderText} ${state.linkedLoanDataEntity?.totalNoOfAccounts ?? 0}",
                         onCallClick: () {
                           context.read<CloudTelephonyBloc>().add(
-                              DecideOnlineCallEvent(
+                              DecideOnlineCallForLinkedLoanEvent(
                                   contactNumberEntity: state
                                           .linkedLoanDataEntity
                                           ?.contactNumberList ??
@@ -246,8 +264,13 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
                                       widget.accountDetailsEntity.hpaNumber ??
                                           ""));
                         },
-                        onLocationClick: () {},
-                      ),
+                        onLocationClick: () {
+                          _showAddressListBottomSheet(
+                              buildContext: context,
+                              contactAddressList: state.linkedLoanDataEntity
+                                  ?.contactAddressList ??
+                                  []);
+                        },                      ),
                     ),
                     Visibility(
                       visible: !state.isSearched,
@@ -484,10 +507,61 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
     );
   }
 
+  void _showAddressListBottomSheet(
+      {required BuildContext buildContext,
+      List<ContactAddressEntity>? contactAddressList}) {
+    List<ContactAddressEntity> addressList = [];
+    addressList = contactAddressList ?? [];
+    showModalBottomSheet(
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(15), topRight: Radius.circular(15)),
+      ),
+      context: buildContext,
+      builder: (context) {
+        return AddressListBottomSheet(
+          isEnable: true,
+          contactAddressListEntity: addressList,
+          isShowLinkedLoan: true,
+          onNavigateButtonTap: (selectedAddress) {
+            if (selectedAddress?.isNotEmpty ?? false) {
+              buildContext
+                  .read<LinkedLoanBloc>()
+                  .add(GetLatLongEvent(address: selectedAddress ?? ""));
+            }
+          },
+        );
+      },
+    );
+  }
+
   void _navigateToRecordPTP(String hpaNumber) {
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
       return RecordPtpPage(hpaNumber: hpaNumber);
     }));
+  }
+
+  Future<void> openMap(BuildContext context, double lat, double lng) async {
+    String url = "";
+    String urlAppleMaps = "";
+    if (Platform.isAndroid) {
+      url = "$kAndroidGoogleMapsUrl$lat,$lng";
+      if (await canLaunchUrl(Uri.parse(url))) {
+        await launchUrl(Uri.parse(url));
+      } else {
+        await launchUrl(Uri.parse(kGoogleMapsPlayStoreUrl));
+      }
+    } else {
+      urlAppleMaps = "$kAppleMapsUrl$lat,$lng";
+      url = "$kAppleGooleMapsUrl$lat,$lng";
+      if (await canLaunchUrl(Uri.parse(url))) {
+        await launchUrl(Uri.parse(url));
+      } else if (await canLaunchUrl(Uri.parse(urlAppleMaps))) {
+        await launchUrl(Uri.parse(urlAppleMaps));
+      } else {
+        await launchUrl(Uri.parse(kAppleGoolgeMapsAppStoreUrl));
+      }
+    }
   }
 }

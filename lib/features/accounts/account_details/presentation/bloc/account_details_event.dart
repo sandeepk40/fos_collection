@@ -110,6 +110,6 @@ class GetLegalHistoryEvent extends AccountDetailsEvent {
 }
 
 class ViewMoreOrLessEvent extends AccountDetailsEvent {
-  final bool isAlertListExpanded;
-  const ViewMoreOrLessEvent({required this.isAlertListExpanded});
+  final bool? isAlertListExpanded;
+  const ViewMoreOrLessEvent({this.isAlertListExpanded});
 }

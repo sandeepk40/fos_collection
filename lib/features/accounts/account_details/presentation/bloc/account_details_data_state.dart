@@ -120,7 +120,6 @@ class AccountDetailsDataState extends Equatable {
   final String? fileName;
   final List<AccountDetailsAlertEntity>? alerts;
   final bool? isAlertListExpanded;
-
   final AccountDetailsListener? accountDetailsListener;
 
   AccountDetailsDataState copyWith({
@@ -206,7 +205,7 @@ class AccountDetailsDataState extends Equatable {
         legalHistoryPDFDocs,
         docSubType,
         alerts,
-        isAlertListExpanded
-        accountDetailsListener,
+        isAlertListExpanded,
+        accountDetailsListener
       ];
 }

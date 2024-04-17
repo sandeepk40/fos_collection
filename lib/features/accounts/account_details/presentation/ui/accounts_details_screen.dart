@@ -110,8 +110,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   String printerName = "";
   bool _isAlertListExpanded = false;
 
-  void _toggleViewMoreLessAlerts(){
-    BlocProvider.of<AccountDetailsBloc>(context).add(ViewMoreOrLessEvent(isAlertListExpanded: _isAlertListExpanded));
+  void _toggleViewMoreLessAlerts() {
+    BlocProvider.of<AccountDetailsBloc>(context)
+        .add(ViewMoreOrLessEvent(isAlertListExpanded: _isAlertListExpanded));
   }
 
   Future<void> startScanning() async {
@@ -425,9 +426,10 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                           state.errorMessage ??
                               context.collectionCommonLocalization.failureText,
                         );
-                      } else if (state.status == AccountDetailStatus.alertExpansionCollapse){
-                        _isAlertListExpanded = state.isAlertListExpanded ?? false;
-                        state.isAlertListExpanded = _isAlertListExpanded;
+                      } else if (state.status ==
+                          AccountDetailStatus.alertExpansionCollapse) {
+                        _isAlertListExpanded =
+                            state.isAlertListExpanded ?? false;
                       }
                       if (msg != "") {
                         var snackBar = SnackBar(content: Text(msg));
@@ -504,7 +506,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                               currentState.status ==
                                   AccountDetailStatus.initial ||
                               currentState.status ==
-                                  AccountDetailStatus.accountDetailsFailure));
+                                  AccountDetailStatus.accountDetailsFailure ||
+                              currentState.status ==
+                                  AccountDetailStatus.alertExpansionCollapse));
                     },
                     builder: (BuildContext context, state) {
                       if (state.status == AccountDetailStatus.loading ||
@@ -537,7 +541,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                           ),
                         );
                       } else if (state.status ==
-                          AccountDetailStatus.accountDetailsSuccess) {
+                              AccountDetailStatus.accountDetailsSuccess ||
+                          state.status ==
+                              AccountDetailStatus.alertExpansionCollapse) {
                         return Container(
                           padding: const EdgeInsets.all(Constants.kSize24),
                           child: Column(
@@ -704,7 +710,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                       break;
                                   }
                                 },
-                                isExpanded: _isAlertListExpanded,
+                                isExpanded: state.isAlertListExpanded ?? false,
                                 onAlertListToggle: _toggleViewMoreLessAlerts,
                               ),
                               const SizedBox(

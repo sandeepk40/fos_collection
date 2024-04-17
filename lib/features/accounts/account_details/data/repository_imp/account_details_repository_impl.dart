@@ -325,9 +325,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
               repoStatus: accountDetailsData.loanDetails?.repoStatus,
               preApprovedSettlementOffer:
                   accountDetailsData.isPresettlementApproved,
-              approvedSettlement:
-                  accountDetailsData.isSettlementApproved
-            )
+              approvedSettlement: accountDetailsData.isSettlementApproved)
           : null,
       linkedLoanEntity: accountDetailsData.linkedLoanDetails
           ?.map((e) => LinkedLoanEntity(
@@ -406,36 +404,37 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
 
     if (accountDetailsData.isPresettlementApproved == true) {
       accountAlerts.add(AccountDetailsAlertEntity(
-          status:true,
-          date:accountDetailsData.settlementValidTill,
+          status: true,
+          date: accountDetailsData.settlementValidTill,
           alertType: AlertType.preApprovedSettlement));
     }
 
     if (accountDetailsData.isSettlementApproved == true) {
       accountAlerts.add(AccountDetailsAlertEntity(
           status: true,
-          date:accountDetailsData.settlementValidTill,
+          date: accountDetailsData.settlementValidTill,
           alertType: AlertType.settlement));
     }
 
     if (accountDetailsData.loanDetails?.legalInitiated == true) {
       accountAlerts.add(AccountDetailsAlertEntity(
-          status:true,
-          date:accountDetailsData.loanDetails?.legalInitiatedDate,
+          status: true,
+          date: accountDetailsData.loanDetails?.legalInitiatedDate,
           alertType: AlertType.legalInitiated));
     }
 
-    if (accountDetailsData.loanDetails?.repoStatus ==  AccountDetailsConstant.kRepoRateR) {
+    if (accountDetailsData.loanDetails?.repoStatus ==
+        AccountDetailsConstant.kRepoRateR) {
       accountAlerts.add(AccountDetailsAlertEntity(
-          status:true,
-          date:accountDetailsData.loanDetails?.repossessionDate,
+          status: true,
+          date: accountDetailsData.loanDetails?.repossessionDate,
           alertType: AlertType.repossessStatus));
     }
 
     if (accountDetailsData.loanDetails?.aic != null &&
         (accountDetailsData.loanDetails?.aic ?? 0) > 0) {
       accountAlerts.add(AccountDetailsAlertEntity(
-          status:true,
+          status: true,
           amount: accountDetailsData.loanDetails?.aic,
           alertType: AlertType.aicPendingStatus));
     }
@@ -445,7 +444,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
       accountAlerts.add(AccountDetailsAlertEntity(
           status: true,
           clusterId: accountDetailsData.primaryBorrower?.clusterId,
-          hpaNumber:accountDetailsData.loanDetails?.loanAccountNumber,
+          hpaNumber: accountDetailsData.loanDetails?.loanAccountNumber,
           alertType: AlertType.linkedLoans));
     }
 

@@ -22,18 +22,18 @@ class CustomerDetailsWidget extends StatelessWidget {
   final bool isExpanded;
   final Function() onAlertListToggle;
 
-  const CustomerDetailsWidget({
-    Key? key,
-    required this.accountDetailsEntity,
-    this.hpaNumber = "",
-    this.userName = "",
-    required this.listContactNumber,
-    this.onActionTap,
-    this.onRegisterNACHTap,
-    this.onAlertTap,
-    this.isExpanded = true,
-    required this.onAlertListToggle
-  }) : super(key: key);
+  const CustomerDetailsWidget(
+      {Key? key,
+      required this.accountDetailsEntity,
+      this.hpaNumber = "",
+      this.userName = "",
+      required this.listContactNumber,
+      this.onActionTap,
+      this.onRegisterNACHTap,
+      this.onAlertTap,
+      this.isExpanded = true,
+      required this.onAlertListToggle})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -152,23 +152,24 @@ class CustomerDetailsWidget extends StatelessWidget {
                 }),
           ),
           Visibility(
-            visible: (accountDetailsEntity.alerts?.length ?? 0 )> 1,
+            visible: (accountDetailsEntity.alerts?.length ?? 0) > 1,
             child: Column(
-            children: [
-              InkWell(
-                onTap: () {
-                  onAlertListToggle();
-                },
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-                  child: Text(
-                    isExpanded ? "View less" : "View more",
-                    style: TextStyle(color: Colors.blue),
+              children: [
+                InkWell(
+                  onTap: () {
+                    onAlertListToggle();
+                  },
+                  child: Padding(
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                    child: Text(
+                      isExpanded ? "View less" : "View more",
+                      style: TextStyle(color: Colors.blue),
+                    ),
                   ),
                 ),
-              ),
-            ],
-          ),
+              ],
+            ),
           ),
           const SizedBox(
             height: Constants.kSize16,

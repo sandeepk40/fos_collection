@@ -138,7 +138,7 @@ enum DocSubTypes {
   final String typeName;
 }
 
-enum AlertType{
+enum AlertType {
   preApprovedSettlement,
   settlement,
   legalInitiated,

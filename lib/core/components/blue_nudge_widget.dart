@@ -45,9 +45,10 @@ class BlueNudgeWidget extends StatelessWidget {
               Constants.kBorderRadius10,
             ),
           ),
-          color: backgroundColor ?? context.getColor(
-            AppColor.secondary_light_blue1,
-          ),
+          color: backgroundColor ??
+              context.getColor(
+                AppColor.secondary_light_blue1,
+              ),
         ),
         child: Padding(
           padding: EdgeInsets.fromLTRB(
@@ -62,7 +63,8 @@ class BlueNudgeWidget extends StatelessWidget {
                   key: key,
                   prefixIcon,
                   size: prefixIconSize ?? Constants.kSize16,
-                  color: prefixIconColor ?? context.getColor(AppColor.primary_red)),
+                  color: prefixIconColor ??
+                      context.getColor(AppColor.primary_red)),
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.only(left: Constants.kPadding8),

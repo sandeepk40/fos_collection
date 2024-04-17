@@ -108,8 +108,7 @@ class AccountDetailsData {
       this.allocatedToCurrentUser,
       this.isPresettlementApproved,
       this.isSettlementApproved,
-      this.settlementValidTill
-      });
+      this.settlementValidTill});
 
   factory AccountDetailsData.fromJson(Map<String, dynamic> json) =>
       _$AccountDetailsDataFromJson(json);
@@ -417,7 +416,6 @@ class LoanDetails {
   @JsonKey(name: "repossessionDate", defaultValue: "")
   String? repossessionDate;
 
-
   LoanDetails(
       {this.loanAccountNumber,
       this.aic,
@@ -460,8 +458,7 @@ class LoanDetails {
       this.repoStatus,
       this.legalInitiated,
       this.legalInitiatedDate,
-      this.repossessionDate
-      });
+      this.repossessionDate});
   factory LoanDetails.fromJson(Map<String, dynamic> json) =>
       _$LoanDetailsFromJson(json);
 

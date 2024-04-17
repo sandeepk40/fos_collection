@@ -108,7 +108,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   String printerName = "";
   bool _isAlertListExpanded = false;
 
-  void _toggleViewMoreLessAlerts(){
+  void _toggleViewMoreLessAlerts() {
     setState(() {
       _isAlertListExpanded = !_isAlertListExpanded;
     });
@@ -669,74 +669,79 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                     );
                                   }));
                                 },
-                                onAlertTap: (alertType){
-                                  switch(alertType){
+                                onAlertTap: (alertType) {
+                                  switch (alertType) {
                                     case AlertType.linkedLoans:
                                       collectionGlobalNavigatorKey.currentState
-                                          ?.push(MaterialPageRoute(builder: (context) {
+                                          ?.push(MaterialPageRoute(
+                                              builder: (context) {
                                         return LinkedLoanScreen(
-                                          accountDetailsEntity: state.accountDetailsEntity ?? AccountDetailsEntity(),
+                                          accountDetailsEntity:
+                                              state.accountDetailsEntity ??
+                                                  AccountDetailsEntity(),
                                         );
                                       }));
                                       break;
 
-                                    case  AlertType.nachStatus:
-                                      if (state.accountDetailsEntity?.isOffline ??
+                                    case AlertType.nachStatus:
+                                      if (state.accountDetailsEntity
+                                              ?.isOffline ??
                                           false) {
                                         return;
                                       }
                                       int count = 0;
-                                      Map<String, String> borrowerCoBorrowersMap =
-                                      {};
+                                      Map<String, String>
+                                          borrowerCoBorrowersMap = {};
                                       bool isIndividual = state
-                                          .accountDetailsEntity
-                                          ?.borrowerDetailsEntity
-                                          ?.isIndividual ??
+                                              .accountDetailsEntity
+                                              ?.borrowerDetailsEntity
+                                              ?.isIndividual ??
                                           false;
                                       if (isIndividual) {
                                         borrowerCoBorrowersMap.putIfAbsent(
                                             NACHConstants.kBorrower,
-                                                () =>
-                                            state.accountDetailsEntity
-                                                ?.borrowerDetailsEntity
-                                                ?.name() ??
+                                            () =>
+                                                state.accountDetailsEntity
+                                                    ?.borrowerDetailsEntity
+                                                    ?.name() ??
                                                 "");
                                       } else {
                                         borrowerCoBorrowersMap.putIfAbsent(
                                             NACHConstants.kBorrower,
-                                                () =>
-                                            state
-                                                .accountDetailsEntity
-                                                ?.borrowerDetailsEntity
-                                                ?.entityName ??
+                                            () =>
+                                                state
+                                                    .accountDetailsEntity
+                                                    ?.borrowerDetailsEntity
+                                                    ?.entityName ??
                                                 "");
                                       }
-                                      state.accountDetailsEntity?.coBorrowerEntity
+                                      state.accountDetailsEntity
+                                          ?.coBorrowerEntity
                                           ?.forEach((element) {
                                         count++;
                                         borrowerCoBorrowersMap.putIfAbsent(
                                             "${NACHConstants.kCoBorrower} $count",
-                                                () => element.name());
+                                            () => element.name());
                                       });
                                       collectionGlobalNavigatorKey.currentState
-                                          ?.push(
-                                          MaterialPageRoute(builder: (context) {
-                                            return SelectBankAccountScreen(
-                                              installmentAmount: state
+                                          ?.push(MaterialPageRoute(
+                                              builder: (context) {
+                                        return SelectBankAccountScreen(
+                                          installmentAmount: state
                                                   .accountDetailsEntity
                                                   ?.loanDetailsEntity
                                                   ?.installmentAmount ??
-                                                  0.0,
-                                              listContactNumber:
+                                              0.0,
+                                          listContactNumber:
                                               widget.listContactNumber,
-                                              hpaNumber: state.accountDetailsEntity
+                                          hpaNumber: state.accountDetailsEntity
                                                   ?.hpaNumber ??
-                                                  "",
-                                              borrowerCoBorrowersMap:
+                                              "",
+                                          borrowerCoBorrowersMap:
                                               borrowerCoBorrowersMap,
-                                              isIndividual: isIndividual,
-                                            );
-                                          }));
+                                          isIndividual: isIndividual,
+                                        );
+                                      }));
                                       break;
 
                                     case AlertType.settlement:

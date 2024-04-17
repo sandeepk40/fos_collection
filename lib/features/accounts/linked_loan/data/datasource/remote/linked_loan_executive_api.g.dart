@@ -19,13 +19,13 @@ class _LinkedLoanExecutiveApi implements LinkedLoanExecutiveApi {
   String? baseUrl;
 
   @override
-  Future<LinkedLoanResponseModel> fetchLinkedLoans(String clusterId) async {
+  Future<LinkedLoanExecutiveResponseModel> fetchLinkedLoans(String clusterId) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{r'clusterId': clusterId};
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<LinkedLoanResponseModel>(Options(
+        _setStreamType<LinkedLoanExecutiveResponseModel>(Options(
       method: 'GET',
       headers: _headers,
       extra: _extra,
@@ -41,7 +41,7 @@ class _LinkedLoanExecutiveApi implements LinkedLoanExecutiveApi {
               _dio.options.baseUrl,
               baseUrl,
             ))));
-    final value = LinkedLoanResponseModel.fromJson(_result.data!);
+    final value = LinkedLoanExecutiveResponseModel.fromJson(_result.data!);
     return value;
   }
 

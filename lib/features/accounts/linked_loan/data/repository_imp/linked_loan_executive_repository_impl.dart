@@ -35,7 +35,8 @@ class LinkedLoanExecutiveRepositoryImpl extends LinkedLoanExecutiveRepository {
           await _linkedLoanExecutiveApi.fetchLinkedLoans(clusterId);
       switch (checkResponseStatus(responseModel.status.toLowerCase())) {
         case APIStatus.success:
-          final linkedLoanExecutiveEntity = _mapLinkedLoanExecutives(responseModel);
+          final linkedLoanExecutiveEntity =
+              _mapLinkedLoanExecutives(responseModel);
           return Result.success(linkedLoanExecutiveEntity);
         case APIStatus.failure:
           return Result.failure(responseModel.errorResponse);

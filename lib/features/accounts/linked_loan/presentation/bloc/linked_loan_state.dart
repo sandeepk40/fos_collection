@@ -48,18 +48,17 @@ class LinkedLoanState extends Equatable {
     String? searchText,
   }) {
     return LinkedLoanState(
-      status: status ?? this.status,
-      filterListWithSelectedItems:
-          filterListWithSelectedItems ?? this.filterListWithSelectedItems,
-      chipsList: chipsList ?? this.chipsList,
-      selectedFilterCount: selectedFilterCount ?? this.selectedFilterCount,
-      searchFilterModel: searchFilterModel ?? this.searchFilterModel,
-      errorMessage: errorMessage ?? this.errorMessage,
-      linkedLoanDataEntity: linkedLoanDataEntity ?? this.linkedLoanDataEntity,
-      isSearched: isSearched ?? this.isSearched,
-      loadMore: loadMore ?? this.loadMore,
-      searchText: searchText ?? this.searchText,
-    );
+        status: status ?? this.status,
+        filterListWithSelectedItems:
+            filterListWithSelectedItems ?? this.filterListWithSelectedItems,
+        chipsList: chipsList ?? this.chipsList,
+        selectedFilterCount: selectedFilterCount ?? this.selectedFilterCount,
+        searchFilterModel: searchFilterModel ?? this.searchFilterModel,
+        errorMessage: errorMessage ?? this.errorMessage,
+        linkedLoanDataEntity: linkedLoanDataEntity ?? this.linkedLoanDataEntity,
+        isSearched: isSearched ?? this.isSearched,
+        loadMore: loadMore ?? this.loadMore,
+        searchText: searchText ?? this.searchText);
   }
 
   @override

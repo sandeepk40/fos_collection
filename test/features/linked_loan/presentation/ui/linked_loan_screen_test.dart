@@ -54,8 +54,7 @@ void main() {
       mockObserver: mockNavigatorObserver,
       childWidget: BlocProvider<LinkedLoanBloc>(
         create: (_) => linkedLoanBloc
-          ..add(LinkedLoanInitialEvent(getAccountDetailsEntity(),
-              isInitialAPICall: true)),
+          ..add(LinkedLoanInitialEvent(getAccountDetailsEntity())),
         child: LinkedLoanView(
           accountDetailsEntity: getAccountDetailsEntity(),
         ),
@@ -92,8 +91,7 @@ void main() {
       mockObserver: mockNavigatorObserver,
       childWidget: BlocProvider<LinkedLoanBloc>(
         create: (_) => linkedLoanBloc
-          ..add(LinkedLoanInitialEvent(getAccountDetailsEntity(),
-              isInitialAPICall: true)),
+          ..add(LinkedLoanInitialEvent(getAccountDetailsEntity())),
         child: LinkedLoanView(
           accountDetailsEntity: getAccountDetailsEntity(),
         ),
@@ -148,8 +146,7 @@ void main() {
       mockObserver: mockNavigatorObserver,
       childWidget: BlocProvider<LinkedLoanBloc>(
         create: (_) => linkedLoanBloc
-          ..add(LinkedLoanInitialEvent(getAccountDetailsEntity(),
-              isInitialAPICall: true)),
+          ..add(LinkedLoanInitialEvent(getAccountDetailsEntity())),
         child: LinkedLoanView(
           accountDetailsEntity: getAccountDetailsEntity(),
         ),
@@ -197,8 +194,7 @@ void main() {
       mockObserver: mockNavigatorObserver,
       childWidget: BlocProvider<LinkedLoanBloc>(
         create: (_) => linkedLoanBloc
-          ..add(LinkedLoanInitialEvent(getAccountDetailsEntity(),
-              isInitialAPICall: true)),
+          ..add(LinkedLoanInitialEvent(getAccountDetailsEntity())),
         child: LinkedLoanView(
           accountDetailsEntity: getAccountDetailsEntity(),
         ),
@@ -273,8 +269,7 @@ void main() {
       mockObserver: mockNavigatorObserver,
       childWidget: BlocProvider<LinkedLoanBloc>(
         create: (_) => linkedLoanBloc
-          ..add(LinkedLoanInitialEvent(getAccountDetailsEntity(),
-              isInitialAPICall: true)),
+          ..add(LinkedLoanInitialEvent(getAccountDetailsEntity())),
         child: LinkedLoanView(
           accountDetailsEntity: getAccountDetailsEntity(),
         ),
@@ -353,8 +348,7 @@ void main() {
       mockObserver: mockNavigatorObserver,
       childWidget: BlocProvider<LinkedLoanBloc>(
         create: (_) => linkedLoanBloc
-          ..add(LinkedLoanInitialEvent(getAccountDetailsEntity(),
-              isInitialAPICall: true)),
+          ..add(LinkedLoanInitialEvent(getAccountDetailsEntity())),
         child: LinkedLoanView(
           accountDetailsEntity: getAccountDetailsEntity(),
         ),

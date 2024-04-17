@@ -15,8 +15,8 @@ abstract class LinkedLoanApi {
     @Query("pageNumber") int? pageNumber,
     @Query("pageSize") int? pageSize,
     @Query("searchText") String? searchText,
-    @Query("contactStatus") String? contactStatus,
-    @Query("businessLine") String? businessLine,
-    @Query("executiveSapCode") String? executiveSapCode,
+    @Query("contractStatus") String? contractStatus,
+    @Query("businessLines") String? businessLines,
+    @Query("executiveSapCodes") String? executiveSapCodes,
   });
 }

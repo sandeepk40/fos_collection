@@ -40,9 +40,9 @@ class LinkedLoanRepositoryImpl extends LinkedLoanRepository {
         pageSize: linkedLoanRequestEntity.pageSize,
         pageNumber: linkedLoanRequestEntity.pageNumber,
         searchText: linkedLoanRequestEntity.searchText,
-        businessLine: linkedLoanRequestEntity.businessLine,
-        contactStatus: linkedLoanRequestEntity.contactStatus,
-        executiveSapCode: linkedLoanRequestEntity.executiveSapCode,
+        businessLines: linkedLoanRequestEntity.businessLine,
+        contractStatus: linkedLoanRequestEntity.contactStatus,
+        executiveSapCodes: linkedLoanRequestEntity.executiveSapCode,
       );
       final linkedLoanEntity = _mapLinkedLoans(responseModel.data);
       switch (checkResponseStatus(responseModel.status.toLowerCase())) {

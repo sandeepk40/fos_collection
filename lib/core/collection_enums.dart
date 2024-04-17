@@ -138,7 +138,7 @@ enum DocSubTypes {
   final String typeName;
 }
 
-enum AlertType{
+enum AlertType {
   preApprovedSettlement,
   settlement,
   legalInitiated,
@@ -157,10 +157,4 @@ enum NachCurrentStatusTypes {
   rejected,
   initiated,
   none;
-}
-
-extension NachCurrentStatus on NachCurrentStatusTypes {
-  String get stringValue {
-    return toString();
-  }
 }

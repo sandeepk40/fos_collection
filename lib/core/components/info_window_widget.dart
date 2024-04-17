@@ -2,8 +2,8 @@ import "package:dls/assets/constants.dart";
 import "package:flutter/material.dart";
 
 class InfoWindowWidget extends StatelessWidget {
-  Widget titleWidget;
-  Function onClickClose;
+  final Widget titleWidget;
+  final Function onClickClose;
 
   InfoWindowWidget({required this.titleWidget, required this.onClickClose});
 

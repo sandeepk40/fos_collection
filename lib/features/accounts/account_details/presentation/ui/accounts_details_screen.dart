@@ -28,6 +28,8 @@ import "../../../../common/account/domain/entities/contact_address_entity.dart";
 import "../../../../common/attachments_viewer/attachment_view_screen.dart";
 import "../../../../common/components/contact_number_list_widget.dart";
 import "../../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
+import "../../../../common/services/domain/repository/battery_manager.dart";
+import "../../../../common/utils/battery_status_dialog_helper.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../nach/nach_constants.dart";
@@ -431,6 +433,17 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                         var snackBar = SnackBar(content: Text(msg));
                         ScaffoldMessenger.of(context).showSnackBar(snackBar);
                       }
+                      if (state.accountDetailsListener ==
+                          AccountDetailsListener.lowBatteryLevelWarning) {
+                        BatteryStatusDialogHelper.showLowBatteryDialog(
+                            buildContext: context,
+                            batteryLevelStatus: BatteryLevelStatus.warning);
+                      } else if (state.accountDetailsListener ==
+                          AccountDetailsListener.lowBatteryLevelDanger) {
+                        BatteryStatusDialogHelper.showLowBatteryDialog(
+                            buildContext: context,
+                            batteryLevelStatus: BatteryLevelStatus.danger);
+                      }
                     }),
                     BlocListener<CloudTelephonyBloc, CloudTelephonyDataState>(
                       listener: (context, state) {
@@ -670,84 +683,23 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                     );
                                   }));
                                 },
-                                onAlertTap: (alertType){
-                                  switch(alertType){
+                                onAlertTap: (alertType) {
+                                  switch (alertType) {
                                     case AlertType.linkedLoans:
-                                      collectionGlobalNavigatorKey.currentState
-                                          ?.push(MaterialPageRoute(builder: (context) {
-                                        return LinkedLoanScreen(
-                                          accountDetailsEntity: state.accountDetailsEntity ?? AccountDetailsEntity(),
-                                        );
-                                      }));
+                                      _openLinkedLoansPage(
+                                          state.accountDetailsEntity);
                                       break;
 
-                                    case  AlertType.nachStatus:
-                                      if (state.accountDetailsEntity?.isOffline ??
-                                          false) {
-                                        return;
-                                      }
-                                      int count = 0;
-                                      Map<String, String> borrowerCoBorrowersMap =
-                                      {};
-                                      bool isIndividual = state
-                                          .accountDetailsEntity
-                                          ?.borrowerDetailsEntity
-                                          ?.isIndividual ??
-                                          false;
-                                      if (isIndividual) {
-                                        borrowerCoBorrowersMap.putIfAbsent(
-                                            NACHConstants.kBorrower,
-                                                () =>
-                                            state.accountDetailsEntity
-                                                ?.borrowerDetailsEntity
-                                                ?.name() ??
-                                                "");
-                                      } else {
-                                        borrowerCoBorrowersMap.putIfAbsent(
-                                            NACHConstants.kBorrower,
-                                                () =>
-                                            state
-                                                .accountDetailsEntity
-                                                ?.borrowerDetailsEntity
-                                                ?.entityName ??
-                                                "");
-                                      }
-                                      state.accountDetailsEntity?.coBorrowerEntity
-                                          ?.forEach((element) {
-                                        count++;
-                                        borrowerCoBorrowersMap.putIfAbsent(
-                                            "${NACHConstants.kCoBorrower} $count",
-                                                () => element.name());
-                                      });
-                                      collectionGlobalNavigatorKey.currentState
-                                          ?.push(
-                                          MaterialPageRoute(builder: (context) {
-                                            return SelectBankAccountScreen(
-                                              installmentAmount: state
-                                                  .accountDetailsEntity
-                                                  ?.loanDetailsEntity
-                                                  ?.installmentAmount ??
-                                                  0.0,
-                                              listContactNumber:
-                                              widget.listContactNumber,
-                                              hpaNumber: state.accountDetailsEntity
-                                                  ?.hpaNumber ??
-                                                  "",
-                                              borrowerCoBorrowersMap:
-                                              borrowerCoBorrowersMap,
-                                              isIndividual: isIndividual,
-                                            );
-                                          }));
+                                    case AlertType.nachStatus:
+                                      _actionsOnNACHAlert(
+                                          state.accountDetailsEntity);
                                       break;
 
                                     case AlertType.settlement:
                                     case AlertType.preApprovedSettlement:
                                     case AlertType.none:
-                                      break;
                                     case AlertType.legalInitiated:
-                                      break;
                                     case AlertType.repossessStatus:
-                                      break;
                                     case AlertType.aicPendingStatus:
                                       break;
                                   }
@@ -1079,7 +1031,11 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
             isAllocatedUser: allocatedToCurrentUser ?? true,
             isCollectPaymentStatus: true,
           );
-        }));
+        })).then((value) {
+          context
+              .read<AccountDetailsBloc>()
+              .add(GetBatteryLevelAccDetailsEvent());
+        });
       case ContactActionItemType.paymentLink:
         return collectionGlobalNavigatorKey.currentState
             ?.push(MaterialPageRoute(builder: (context) {
@@ -1088,7 +1044,11 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
             isAllocatedUser: allocatedToCurrentUser ?? true,
             isSendPaymentLinkStatus: true,
           );
-        }));
+        })).then((value) {
+          context
+              .read<AccountDetailsBloc>()
+              .add(GetBatteryLevelAccDetailsEvent());
+        });
       default:
         return null;
     }
@@ -1101,5 +1061,46 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     _scrollController.dispose();
     FlutterBluePlus.stopScan();
     super.dispose();
+  }
+
+  void _openLinkedLoansPage(AccountDetailsEntity? accountDetailsEntity) {
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (context) {
+      return LinkedLoanScreen(
+          accountDetailsEntity: accountDetailsEntity ?? AccountDetailsEntity());
+    }));
+  }
+
+  void _actionsOnNACHAlert(AccountDetailsEntity? accountDetailsEntity) {
+    if (accountDetailsEntity?.isOffline ?? false) {
+      return;
+    }
+    int count = 0;
+    Map<String, String> borrowerCoBorrowersMap = {};
+    bool isIndividual =
+        accountDetailsEntity?.borrowerDetailsEntity?.isIndividual ?? false;
+    if (isIndividual) {
+      borrowerCoBorrowersMap.putIfAbsent(NACHConstants.kBorrower,
+          () => accountDetailsEntity?.borrowerDetailsEntity?.name() ?? "");
+    } else {
+      borrowerCoBorrowersMap.putIfAbsent(NACHConstants.kBorrower,
+          () => accountDetailsEntity?.borrowerDetailsEntity?.entityName ?? "");
+    }
+    accountDetailsEntity?.coBorrowerEntity?.forEach((element) {
+      count++;
+      borrowerCoBorrowersMap.putIfAbsent(
+          "${NACHConstants.kCoBorrower} $count", () => element.name());
+    });
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (context) {
+      return SelectBankAccountScreen(
+        installmentAmount:
+            accountDetailsEntity?.loanDetailsEntity?.installmentAmount ?? 0.0,
+        listContactNumber: widget.listContactNumber,
+        hpaNumber: accountDetailsEntity?.hpaNumber ?? "",
+        borrowerCoBorrowersMap: borrowerCoBorrowersMap,
+        isIndividual: isIndividual,
+      );
+    }));
   }
 }

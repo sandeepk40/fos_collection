@@ -80,6 +80,10 @@ AccountDetailsData _$AccountDetailsDataFromJson(Map<String, dynamic> json) =>
           : VehicleDetails.fromJson(
               json['vehicleDetails'] as Map<String, dynamic>),
       allocatedToCurrentUser: json['allocatedToCurrentUser'] as bool? ?? false,
+      isPresettlementApproved:
+          json['isPresettlementApproved'] as bool? ?? false,
+      isSettlementApproved: json['isSettlementApproved'] as bool? ?? false,
+      settlementValidTill: json['settlementvalidtill'] as String? ?? '',
     );
 
 Map<String, dynamic> _$AccountDetailsDataToJson(AccountDetailsData instance) =>
@@ -97,6 +101,9 @@ Map<String, dynamic> _$AccountDetailsDataToJson(AccountDetailsData instance) =>
       'branchCode': instance.loanAccountBranchCode,
       'allocatedUser': instance.allocatedUser,
       'allocatedToCurrentUser': instance.allocatedToCurrentUser,
+      'isPresettlementApproved': instance.isPresettlementApproved,
+      'isSettlementApproved': instance.isSettlementApproved,
+      'settlementvalidtill': instance.settlementValidTill,
     };
 
 PrimaryBorrower _$PrimaryBorrowerFromJson(Map<String, dynamic> json) =>
@@ -258,13 +265,9 @@ LoanDetails _$LoanDetailsFromJson(Map<String, dynamic> json) => LoanDetails(
       vehicleReleaseCharges:
           (json['vehicleReleaseCharges'] as num?)?.toDouble() ?? 0.0,
       repoStatus: json['repoStatus'] as String? ?? '',
-      isPresettlementApproved:
-          json['isPresettlementApproved'] as bool? ?? false,
-      isSettlementApproved: json['isSettlementApproved'] as bool? ?? false,
       legalInitiated: json['legalInitiated'] as bool? ?? false,
       legalInitiatedDate: json['legalInitiatedDate'] as String? ?? '',
       repossessionDate: json['repossessionDate'] as String? ?? '',
-      settlementValidTill: json['settlementValidTill'] as String? ?? '',
     )..nachStatus = json['nachStatus'] as String? ?? '';
 
 Map<String, dynamic> _$LoanDetailsToJson(LoanDetails instance) =>
@@ -307,14 +310,11 @@ Map<String, dynamic> _$LoanDetailsToJson(LoanDetails instance) =>
       'loanTenure': instance.loanTenure,
       'loanRate': instance.loanRate,
       'repoStatus': instance.repoStatus,
-      'isPresettlementApproved': instance.isPresettlementApproved,
-      'isSettlementApproved': instance.isSettlementApproved,
       'repaymentSchedule': instance.repaymentSchedule,
       'legalInitiated': instance.legalInitiated,
       'nachStatus': instance.nachStatus,
       'legalInitiatedDate': instance.legalInitiatedDate,
       'repossessionDate': instance.repossessionDate,
-      'settlementValidTill': instance.settlementValidTill,
     };
 
 RepaymentSchedule _$RepaymentScheduleFromJson(Map<String, dynamic> json) =>

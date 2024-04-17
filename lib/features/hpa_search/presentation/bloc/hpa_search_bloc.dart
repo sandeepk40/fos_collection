@@ -13,6 +13,8 @@ import "../../../common/account/data/repository_imp/allocated_accounts_repositor
 import "../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../common/account/domain/entities/allocated_account_request_entity.dart";
 import "../../../common/account/domain/repositories/allocated_accounts_repository.dart";
+import "../../../common/services/data/respository_impl/battery_manager_impl.dart";
+import "../../../common/services/domain/repository/battery_manager.dart";
 import "../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../common/user/domain/repository/user_info_repository.dart";
@@ -22,11 +24,15 @@ part "hpa_search_state.dart";
 class HpaSearchBloc extends Bloc<HpaSearchEvent, HpaSearchDataState> {
   late AllocatedAccountsRepository allocatedAccountsRepository;
   late UserInfoRepository userInfoRepository;
+  final BatteryManager _batteryManager;
+  int stateCounter = 0;
 
   HpaSearchBloc({
     AllocatedAccountsRepository? allocatedAccountsRepository,
     UserInfoRepository? userInfoRepository,
-  }) : super(HpaSearchDataState(hpaSearchStatus: HpaSearchStatus.initial)) {
+    BatteryManager? batteryManager,
+  })  : _batteryManager = batteryManager ?? BatteryManagerImpl(),
+        super(HpaSearchDataState(hpaSearchStatus: HpaSearchStatus.initial)) {
     this.allocatedAccountsRepository = allocatedAccountsRepository ??
         AllocatedAccountsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
@@ -38,6 +44,32 @@ class HpaSearchBloc extends Bloc<HpaSearchEvent, HpaSearchDataState> {
             userAccountDatabaseConnector: UserAccountDatabaseConnectorImpl(
                 buildNumber: databaseSchemaVersion));
     on<HpaNumberSearchEvent>(_onSearchHpaNumber);
+    on<GetBatteryLevelHpaSearchEvent>(_getGetBatteryLevel);
+  }
+
+  int uniqueStateCounter() {
+    stateCounter = stateCounter + 1;
+    return stateCounter;
+  }
+
+  Future<HpaSearchListener?> get _getBatteryStatusAlert async {
+    BatteryLevelStatus batteryLevelStatus =
+        await _batteryManager.getBatteryStatus;
+    if (batteryLevelStatus == BatteryLevelStatus.warning) {
+      return HpaSearchListener.lowBatteryLevelWarning;
+    } else if (batteryLevelStatus == BatteryLevelStatus.danger) {
+      return HpaSearchListener.lowBatteryLevelDanger;
+    }
+    return null;
+  }
+
+  FutureOr<void> _getGetBatteryLevel(GetBatteryLevelHpaSearchEvent event,
+      Emitter<HpaSearchDataState> emit) async {
+    HpaSearchListener? hpaSearchListener = await _getBatteryStatusAlert;
+    emit(state.copyWith(
+      stateCounter: uniqueStateCounter(),
+      hpaSearchListener: hpaSearchListener,
+    ));
   }
 
   FutureOr<void> _onSearchHpaNumber(

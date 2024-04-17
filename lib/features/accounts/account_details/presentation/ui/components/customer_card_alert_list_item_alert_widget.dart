@@ -30,23 +30,22 @@ class CustomerCardAlertListItemWidget extends StatelessWidget {
   final String? userMessageTitle;
   final String? userMessageInfo;
 
-  CustomerCardAlertListItemWidget({
-    this.prefixIcon,
-    this.suffixIcon,
-    this.prefixIconColor,
-    this.sufixIconColor,
-    this.fontStyle,
-    this.textRightPadding,
-    this.textLeftPadding,
-    this.textTopPadding,
-    this.textBottomPadding,
-    this.width,
-    this.showInfoWindow = false,
-    this.onClickAlert,
-    this.alertEntity,
-    this.userMessageTitle,
-    this.userMessageInfo
-  });
+  CustomerCardAlertListItemWidget(
+      {this.prefixIcon,
+      this.suffixIcon,
+      this.prefixIconColor,
+      this.sufixIconColor,
+      this.fontStyle,
+      this.textRightPadding,
+      this.textLeftPadding,
+      this.textTopPadding,
+      this.textBottomPadding,
+      this.width,
+      this.showInfoWindow = false,
+      this.onClickAlert,
+      this.alertEntity,
+      this.userMessageTitle,
+      this.userMessageInfo});
 
   @override
   Widget build(BuildContext context) {
@@ -70,13 +69,18 @@ class CustomerCardAlertListItemWidget extends StatelessWidget {
                       child: RichText(
                         text: TextSpan(children: [
                           TextSpan(
-                              text: _getBubbleMessage(context, alertEntity) ,
+                              text: _getBubbleMessage(context, alertEntity),
                               style: AppFonts.georamaRegular12),
                           TextSpan(
-                              text: alertEntity?.amount != null ? "${CommonUtils.formatAmountWithCommas(alertEntity?.amount ?? 0)}" : alertEntity?.date,
+                              text: alertEntity?.amount != null
+                                  ? "${CommonUtils.formatAmountWithCommas(alertEntity?.amount ?? 0)}"
+                                  : alertEntity?.date,
                               style: AppFonts.georamaSemiBold12),
                           TextSpan(
-                              text: alertEntity?.alertType == AlertType.aicPendingStatus ? " ${context.allocatedAccountLocalization.pendingFoCustomer} " : null,
+                              text: alertEntity?.alertType ==
+                                      AlertType.aicPendingStatus
+                                  ? " ${context.allocatedAccountLocalization.pendingFoCustomer} "
+                                  : null,
                               style: AppFonts.georamaRegular12)
                         ]),
                       ),
@@ -87,7 +91,7 @@ class CustomerCardAlertListItemWidget extends StatelessWidget {
                         valueNotifierInfoWindow.value =
                             !valueNotifierInfoWindow.value;
                       },
-                      child:  Icon(
+                      child: Icon(
                           key: key,
                           FOSIcons.close,
                           size: Constants.kSize20,
@@ -101,23 +105,23 @@ class CustomerCardAlertListItemWidget extends StatelessWidget {
         ),
         InkWell(
           onTap: () {
-            switch(alertEntity?.alertType ?? AlertType.none){
+            switch (alertEntity?.alertType ?? AlertType.none) {
               case AlertType.nachStatus:
               case AlertType.linkedLoans:
-                  onClickAlert?.call(alertEntity?.alertType ?? AlertType.none);
-                  break;
+                onClickAlert?.call(alertEntity?.alertType ?? AlertType.none);
+                break;
 
               case AlertType.settlement:
               case AlertType.preApprovedSettlement:
               case AlertType.aicPendingStatus:
                 valueNotifierInfoWindow.value = !valueNotifierInfoWindow.value;
-                    break;
+                break;
 
               case AlertType.none:
               case AlertType.legalInitiated:
               case AlertType.repossessStatus:
                 onClickAlert?.call(alertEntity?.alertType ?? AlertType.none);
-                    break;
+                break;
             }
           },
           child: Container(
@@ -150,7 +154,7 @@ class CustomerCardAlertListItemWidget extends StatelessWidget {
                     child: Padding(
                       padding: const EdgeInsets.only(left: Constants.kPadding8),
                       child: Text(
-                        _getAlertTitle(context,alertEntity) ?? "",
+                        _getAlertTitle(context, alertEntity) ?? "",
                         style: fontStyle ?? AppFonts.georamaMedium14,
                       ),
                     ),
@@ -169,15 +173,18 @@ class CustomerCardAlertListItemWidget extends StatelessWidget {
     );
   }
 
-  String? _getAlertTitle(BuildContext context,AccountDetailsAlertEntity? alertEntity) {
-    switch(alertEntity?.alertType ?? AlertType.none){
+  String? _getAlertTitle(
+      BuildContext context, AccountDetailsAlertEntity? alertEntity) {
+    switch (alertEntity?.alertType ?? AlertType.none) {
       case AlertType.preApprovedSettlement:
         return "${context.allocatedAccountLocalization.preApprovedSettlementOfferAvailable}";
       case AlertType.settlement:
         return "${context.allocatedAccountLocalization.settlementOfferAvailable}";
       case AlertType.legalInitiated:
-        String legalInitated = "${context.allocatedAccountLocalization.legalInitiated}";
-        if(alertEntity?.date != null && alertEntity?.date?.trim().isNotEmpty == true){
+        String legalInitated =
+            "${context.allocatedAccountLocalization.legalInitiated}";
+        if (alertEntity?.date != null &&
+            alertEntity?.date?.trim().isNotEmpty == true) {
           return "$legalInitated ${context.allocatedAccountLocalization.on} ${alertEntity!.date}";
         }
         return legalInitated;
@@ -189,8 +196,10 @@ class CustomerCardAlertListItemWidget extends StatelessWidget {
       case AlertType.none:
         break;
       case AlertType.repossessStatus:
-        String repossesed = "${context.allocatedAccountLocalization.repossessionDone}";
-        if(alertEntity?.date != null && alertEntity?.date?.trim().isNotEmpty == true){
+        String repossesed =
+            "${context.allocatedAccountLocalization.repossessionDone}";
+        if (alertEntity?.date != null &&
+            alertEntity?.date?.trim().isNotEmpty == true) {
           return "$repossesed ${context.allocatedAccountLocalization.on} ${alertEntity!.date}";
         }
         return repossesed;
@@ -199,9 +208,9 @@ class CustomerCardAlertListItemWidget extends StatelessWidget {
     }
   }
 
-
-  String? _getBubbleMessage(BuildContext context,AccountDetailsAlertEntity? alertEntity) {
-    switch(alertEntity?.alertType ?? AlertType.none){
+  String? _getBubbleMessage(
+      BuildContext context, AccountDetailsAlertEntity? alertEntity) {
+    switch (alertEntity?.alertType ?? AlertType.none) {
       case AlertType.preApprovedSettlement:
       case AlertType.settlement:
         return "${context.allocatedAccountLocalization.settlementValidTill} : ";
@@ -222,21 +231,18 @@ class CustomerCardAlertListItemWidget extends StatelessWidget {
   }
 
   AppColor _getIconColor(AccountDetailsAlertEntity? alertEntity) {
-    switch(alertEntity?.alertType ?? AlertType.none) {
-
+    switch (alertEntity?.alertType ?? AlertType.none) {
       case AlertType.legalInitiated:
       case AlertType.nachStatus:
       case AlertType.repossessStatus:
         return AppColor.dark_error_red;
-
 
       case AlertType.preApprovedSettlement:
       case AlertType.settlement:
       case AlertType.linkedLoans:
       case AlertType.aicPendingStatus:
       case AlertType.none:
-      return AppColor.secondary_blue;
+        return AppColor.secondary_blue;
     }
   }
-
 }

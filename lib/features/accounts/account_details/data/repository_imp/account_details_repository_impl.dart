@@ -15,6 +15,7 @@ import "../../domain/entities/bureau_history_entity.dart";
 import "../../domain/entities/guarantor_entity.dart";
 import "../../domain/entities/linked_loan_entity.dart";
 import "../../domain/entities/loan_details_entity.dart";
+import "../../presentation/account_details_constants.dart";
 import "../datasource/remote/account_details_api.dart";
 import "../model/account_details_request_model.dart";
 import "../model/account_details_response_model.dart";
@@ -323,10 +324,8 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                   accountDetailsData.loanDetails?.nextInstallmentAmount,
               repoStatus: accountDetailsData.loanDetails?.repoStatus,
               preApprovedSettlementOffer:
-                  accountDetailsData.loanDetails?.isPresettlementApproved,
-              approvedSettlement:
-                  accountDetailsData.loanDetails?.isSettlementApproved,
-            )
+                  accountDetailsData.isPresettlementApproved,
+              approvedSettlement: accountDetailsData.isSettlementApproved)
           : null,
       linkedLoanEntity: accountDetailsData.linkedLoanDetails
           ?.map((e) => LinkedLoanEntity(
@@ -403,66 +402,49 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
       AccountDetailsData accountDetailsData) {
     List<AccountDetailsAlertEntity> accountAlerts = [];
 
-    if (accountDetailsData.loanDetails?.isPresettlementApproved == true) {
+    if (accountDetailsData.isPresettlementApproved == true) {
       accountAlerts.add(AccountDetailsAlertEntity(
-          true,
-          accountDetailsData.loanDetails?.settlementValidTill,
-          null,
-          null,
-          null,
-          null,
+          status: true,
+          date: accountDetailsData.settlementValidTill,
           alertType: AlertType.preApprovedSettlement));
     }
 
-    if (accountDetailsData.loanDetails?.isSettlementApproved == true) {
+    if (accountDetailsData.isSettlementApproved == true) {
       accountAlerts.add(AccountDetailsAlertEntity(
-          true,
-          accountDetailsData.loanDetails?.settlementValidTill,
-          null,
-          null,
-          null,
-          null,
+          status: true,
+          date: accountDetailsData.settlementValidTill,
           alertType: AlertType.settlement));
     }
 
     if (accountDetailsData.loanDetails?.legalInitiated == true) {
       accountAlerts.add(AccountDetailsAlertEntity(
-          true,
-          accountDetailsData.loanDetails?.legalInitiatedDate,
-          null,
-          null,
-          null,
-          null,
+          status: true,
+          date: accountDetailsData.loanDetails?.legalInitiatedDate,
           alertType: AlertType.legalInitiated));
     }
 
-    if (accountDetailsData.loanDetails?.repoStatus == "R") {
+    if (accountDetailsData.loanDetails?.repoStatus ==
+        AccountDetailsConstant.kRepoRateR) {
       accountAlerts.add(AccountDetailsAlertEntity(
-          true,
-          accountDetailsData.loanDetails?.repossessionDate,
-          null,
-          null,
-          null,
-          null,
+          status: true,
+          date: accountDetailsData.loanDetails?.repossessionDate,
           alertType: AlertType.repossessStatus));
     }
 
     if (accountDetailsData.loanDetails?.aic != null &&
         (accountDetailsData.loanDetails?.aic ?? 0) > 0) {
       accountAlerts.add(AccountDetailsAlertEntity(
-          true, null, accountDetailsData.loanDetails?.aic, null, null, null,
+          status: true,
+          amount: accountDetailsData.loanDetails?.aic,
           alertType: AlertType.aicPendingStatus));
     }
 
     if (accountDetailsData.linkedLoanDetails != null &&
         (accountDetailsData.linkedLoanDetails?.length ?? 0) > 0) {
       accountAlerts.add(AccountDetailsAlertEntity(
-          true,
-          null,
-          null,
-          null,
-          accountDetailsData.primaryBorrower?.clusterId,
-          accountDetailsData.loanDetails?.loanAccountNumber,
+          status: true,
+          clusterId: accountDetailsData.primaryBorrower?.clusterId,
+          hpaNumber: accountDetailsData.loanDetails?.loanAccountNumber,
           alertType: AlertType.linkedLoans));
     }
 

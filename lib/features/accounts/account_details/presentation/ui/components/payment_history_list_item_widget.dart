@@ -7,9 +7,9 @@ import "package:permission_handler/permission_handler.dart"
     as permission_package;
 import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
-import "../../../../../../core/extensions/context_extensions.dart";
 import "../../../../../../core/utils/common_utils.dart";
 import "../../../../../../core/utils/date_time_helper.dart";
+import "../../../../../../core/utils/toast_helper.dart";
 import "../../../domain/entities/payment_history_entity.dart";
 import "../../bloc/account_details_bloc.dart";
 import "column_data_widget.dart";
@@ -136,9 +136,10 @@ class _PaymentHistoryListItemWidgetState
                           ? () {
                               if (isEnablePrintReceipt == true) {
                                 if (widget.itemEntity.hasError ?? false) {
-                                  context.showSnackBarView(context
-                                      .dispositionAndDepositionLocalization
-                                      .remove_err_receipt_error_msg);
+                                  ToastHelper.showToastMessage(
+                                      message: context
+                                          .dispositionAndDepositionLocalization
+                                          .remove_err_receipt_error_msg);
                                 } else {
                                   askPermission(context);
                                 }

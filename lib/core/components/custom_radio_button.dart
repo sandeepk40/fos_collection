@@ -69,7 +69,7 @@ class CustomRadioButtonState extends State<CustomRadioButton> {
       ),
       subtitle: Visibility(
         visible: widget.isSubtitleVisible ?? false,
-        child: widget.subTitleWidget ?? SizedBox(),
+        child: widget.subTitleWidget ?? IgnorePointer(),
       ),
       leading: Radio<String>(
         fillColor:
@@ -90,7 +90,7 @@ class CustomRadioButtonState extends State<CustomRadioButton> {
                 color: context.getColor(AppColor.primary_shadow_black),
                 size: Constants.kSize24,
               )
-            : SizedBox.shrink(),
+            : IgnorePointer(),
       ),
     );
   }

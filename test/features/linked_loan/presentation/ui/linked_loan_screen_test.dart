@@ -129,8 +129,7 @@ void main() {
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
         linkedLoanRepository: linkedLoanRepositoryImpl,
-        latLongRepo: latLongRepositoryImpl);
-        linkedLoanRepository: linkedLoanRepositoryImpl,
+        latLongRepo: latLongRepositoryImpl,
         linkedLoanExecutiveRepository: linkedLoanExecutiveRepositoryImpl);
 
     mockNavigatorObserver = MockNavigatorObserver();
@@ -197,8 +196,7 @@ void main() {
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
         linkedLoanRepository: linkedLoanRepositoryImpl,
-        latLongRepo: latLongRepositoryImpl);
-        linkedLoanRepository: linkedLoanRepositoryImpl,
+        latLongRepo: latLongRepositoryImpl,
         linkedLoanExecutiveRepository: linkedLoanExecutiveRepositoryImpl);
 
     mockNavigatorObserver = MockNavigatorObserver();
@@ -256,8 +254,7 @@ void main() {
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
         linkedLoanRepository: linkedLoanRepositoryImpl,
-        latLongRepo: latLongRepositoryImpl);
-        linkedLoanRepository: linkedLoanRepositoryImpl,
+        latLongRepo: latLongRepositoryImpl,
         linkedLoanExecutiveRepository: linkedLoanExecutiveRepositoryImpl);
 
     mockNavigatorObserver = MockNavigatorObserver();
@@ -342,8 +339,7 @@ void main() {
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
         linkedLoanRepository: linkedLoanRepositoryImpl,
-        latLongRepo: latLongRepositoryImpl);
-        linkedLoanRepository: linkedLoanRepositoryImpl,
+        latLongRepo: latLongRepositoryImpl,
         linkedLoanExecutiveRepository: linkedLoanExecutiveRepositoryImpl);
 
     mockNavigatorObserver = MockNavigatorObserver();
@@ -429,8 +425,7 @@ void main() {
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
         linkedLoanRepository: linkedLoanRepositoryImpl,
-        latLongRepo: latLongRepositoryImpl);
-        linkedLoanRepository: linkedLoanRepositoryImpl,
+        latLongRepo: latLongRepositoryImpl,
         linkedLoanExecutiveRepository: linkedLoanExecutiveRepositoryImpl);
 
     mockNavigatorObserver = MockNavigatorObserver();
@@ -486,7 +481,8 @@ void main() {
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
         linkedLoanRepository: linkedLoanRepositoryImpl,
-        latLongRepo: latLongRepositoryImpl);
+        latLongRepo: latLongRepositoryImpl,
+        linkedLoanExecutiveRepository: linkedLoanExecutiveRepositoryImpl);
 
     mockNavigatorObserver = MockNavigatorObserver();
 
@@ -496,8 +492,7 @@ void main() {
         providers: [
           BlocProvider<LinkedLoanBloc>(
             create: (_) => linkedLoanBloc
-              ..add(LinkedLoanInitialEvent(getAccountDetailsEntity(),
-                  isInitialAPICall: true)),
+              ..add(LinkedLoanInitialEvent(getAccountDetailsEntity())),
           ),
           BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
         ],

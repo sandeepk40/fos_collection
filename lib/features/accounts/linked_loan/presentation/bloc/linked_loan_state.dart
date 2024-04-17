@@ -26,6 +26,7 @@ class LinkedLoanState extends Equatable {
   final String searchText;
   final double? latitude;
   final double? longitude;
+  final List<LinkedLoanExecutiveEntity>? linkedLoanExecutiveList;
   LinkedLoanState({
     this.status = LinkedLoanStatus.none,
     this.chipsList = const [],

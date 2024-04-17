@@ -227,11 +227,10 @@ class DateTimeHelper {
   }
 
   static String getCollectionsLastSyncedDate(DateTime? dateTime) {
-    if (dateTime == null) {
-      return "";
+    String formattedDate = "";
+    if (dateTime != null) {
+      formattedDate = DateFormat(DateFormater.ddMMMyyyyhhmma).format(dateTime);
     }
-    final outputFormat = DateFormat(DateFormater.lastSyncedFormat);
-    final formattedDate = outputFormat.format(dateTime);
     return formattedDate;
   }
 }

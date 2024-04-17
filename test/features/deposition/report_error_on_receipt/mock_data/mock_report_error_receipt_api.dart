@@ -1,8 +1,10 @@
 import "dart:convert";
 import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/features/deposition/report_error_on_receipt/data/datasource/remote/error_receipt_api.dart";
+import "package:fos_collection/features/deposition/report_error_on_receipt/data/datasource/remote/get_rejected_receipts_api.dart";
 import "package:fos_collection/features/deposition/report_error_on_receipt/data/datasource/remote/report_error_receipt_api.dart";
 import "package:fos_collection/features/deposition/report_error_on_receipt/data/model/error_receipt_response_model.dart";
+import "package:fos_collection/features/deposition/report_error_on_receipt/data/model/rejected_receipts_response_model.dart";
 import "package:fos_collection/features/deposition/report_error_on_receipt/data/model/report_error_receipt_response_model.dart";
 import "package:fos_collection/features/deposition/report_error_on_receipt/data/model/report_error_request_model.dart";
 import "package:fos_collection/features/deposition/report_error_on_receipt/presentation/ui/report_error_on_receipt_actions.dart";
@@ -34,6 +36,48 @@ final errReceiptEmptyResponse = json.decode('''{
 final errReceiptFailureResponse = json.decode(
     '''{"status":"failure","data":null,"errorCode":"400","errorResponse":{"code":"400","messages":["Technical error occurred"]}}''');
 
+final rejectedReceiptsSuccessResponse = json.decode('''{
+  "status": "success",
+  "data": [
+    {
+      "loanAccountNumber": "7552900",
+      "customerName": "MEYYAKUMARA",
+      "paymentMode": "CASH",
+      "receiptNo": "70000063503",
+      "allocationUser": "100005728",
+      "clusterId": "60015161162",
+      "payInSlipNo": "2",
+      "branch": "JNP",
+      "accountType": "FINNONE",
+      "handOverStatus": "REJECTED",
+      "receiptAmount": 700,
+      "receiptDate": "2024-02-14T00:00:00"
+    },
+    {
+      "loanAccountNumber": "7552900",
+      "customerName": "Ashvinee",
+      "paymentMode": "CASH",
+      "receiptNo": "70000063503",
+      "allocationUser": "100005728",
+      "clusterId": "60044161167",
+      "payInSlipNo": "2",
+      "branch": "JNP",
+      "accountType": "FINNONE",
+      "handOverStatus": "REJECTED",
+      "receiptAmount": 700,
+      "receiptDate": "2024-02-14T00:00:00"
+    }
+  ]
+}''');
+
+final rejectedReceiptsEmptyResponse = json.decode('''{
+  "status": "SUCCESS",
+  "data": null
+}''');
+
+final rejectedReceiptsFailureResponse = json.decode(
+    '''{"status":"failure","data":null,"errorCode":"400","errorResponse":{"code":"400","messages":["Technical error occurred"]}}''');
+
 class MockErrorReceiptSuccessApi extends Mock implements ErrorReceiptApi {
   @override
   Future<ErrorReceiptResponseModel> getErrorReceiptDetails() async {
@@ -54,6 +98,36 @@ class MockErrorReceiptFailureApi extends Mock implements ErrorReceiptApi {
   @override
   Future<ErrorReceiptResponseModel> getErrorReceiptDetails() async {
     final value = ErrorReceiptResponseModel.fromJson(errReceiptFailureResponse);
+    return Future.value(value);
+  }
+}
+
+class MockRejectedReceiptsSuccessApi extends Mock
+    implements RejectedReceiptsApi {
+  @override
+  Future<RejectedReceiptsResponseModel> getRejectedReceipts() async {
+    final value =
+        RejectedReceiptsResponseModel.fromJson(rejectedReceiptsSuccessResponse);
+    return Future.value(value);
+  }
+}
+
+class MockRejectedReceiptsEmptyResponseApi extends Mock
+    implements RejectedReceiptsApi {
+  @override
+  Future<RejectedReceiptsResponseModel> getRejectedReceipts() async {
+    final value =
+        RejectedReceiptsResponseModel.fromJson(rejectedReceiptsEmptyResponse);
+    return Future.value(value);
+  }
+}
+
+class MockRejectedReceiptsFailureApi extends Mock
+    implements RejectedReceiptsApi {
+  @override
+  Future<RejectedReceiptsResponseModel> getRejectedReceipts() async {
+    final value =
+        RejectedReceiptsResponseModel.fromJson(rejectedReceiptsFailureResponse);
     return Future.value(value);
   }
 }

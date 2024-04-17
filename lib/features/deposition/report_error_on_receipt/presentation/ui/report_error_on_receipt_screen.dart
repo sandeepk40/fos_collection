@@ -142,7 +142,7 @@ class ReportErrorOnReceiptScreen extends StatelessWidget {
                                               );
                                         },
                                         label:
-                                            "${context.dispositionAndDepositionLocalization.rejectedCashReceipts}",
+                                            "${context.dispositionAndDepositionLocalization.rejectedCashReceipts}(${state.rejectedReceipts?.length})",
                                         receiptsData:
                                             state.rejectedReceipts ?? [],
                                       ),

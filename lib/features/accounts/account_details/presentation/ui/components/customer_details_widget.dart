@@ -224,21 +224,15 @@ class CustomerDetailsWidget extends StatelessWidget {
     }
   }
 
-  int _getAlertListLength(List<AccountDetailsAlertEntity>? alerts, bool isExpanded) {
-    int MIN_LENGTH = 0;
-    int COLLAPSED_LIST_LENGTH = 1;
+  int _getAlertListLength(
+      List<AccountDetailsAlertEntity>? alerts, bool isExpanded) {
+    int minLength = 0;
+    int collapsedListLength = 1;
 
-    if (alerts == null) {
-      return MIN_LENGTH;
+    if (alerts == null || alerts?.isEmpty == true) {
+      return minLength;
     } else {
-      if (alerts.isNotEmpty) {
-        if (isExpanded) {
-          return alerts.length;
-        } else {
-          return COLLAPSED_LIST_LENGTH;
-        }
-      }
+      return isExpanded ? alerts!.length : collapsedListLength;
     }
-    return MIN_LENGTH;
   }
 }

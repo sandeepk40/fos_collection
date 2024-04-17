@@ -1,18 +1,23 @@
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/core/components/custom_button.dart";
+import "package:fos_collection/core/components/custom_radio_button.dart";
 import "package:fos_collection/core/components/filter/filter_keys.dart";
 import "package:fos_collection/core/components/filter/presentation/ui/filter_widget.dart";
 import "package:fos_collection/core/components/filter_chip/filter_chip_widget.dart";
+import "package:fos_collection/features/accounts/account_details/presentation/ui/components/address_list_bottom_sheet.dart";
 import "package:fos_collection/features/accounts/linked_loan/data/datasource/remote/linked_loan_api.dart";
 import "package:fos_collection/features/accounts/linked_loan/data/datasource/remote/linked_loan_filter_api.dart";
 import "package:fos_collection/features/accounts/linked_loan/data/repository_imp/linked_loan_filter_repository_impl.dart";
 import "package:fos_collection/features/accounts/linked_loan/data/repository_imp/linked_loan_repository_impl.dart";
 import "package:fos_collection/features/accounts/linked_loan/presentation/bloc/linked_loan_bloc.dart";
+import "package:fos_collection/features/accounts/linked_loan/presentation/ui/components/linked_loan_header_widget.dart";
 import "package:fos_collection/features/accounts/linked_loan/presentation/ui/linked_loan_screen.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
 import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
+import "package:fos_collection/features/common/latlong/data/repository_imp/lat_long_repository_impl.dart";
 import "package:mocktail/mocktail.dart";
 
 import "../../../common/testable_widget_wrapper.dart";
@@ -26,6 +31,7 @@ class MockLinkedLinkedLoanApi extends Mock implements LinkedLoanApi {}
 void main() {
   late LinkedLoanFilterRepositoryImpl linkedLoanFilterRepositoryImpl;
   late LinkedLoanRepositoryImpl linkedLoanRepositoryImpl;
+  late LatLongRepositoryImpl latLongRepositoryImpl;
   late MockNavigatorObserver mockNavigatorObserver;
   final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
       onlineCallRepo: OnlineCallRepositoryImpl(
@@ -40,6 +46,9 @@ void main() {
     TestWidgetsFlutterBinding.ensureInitialized();
     registerFallbackValue(FakeRoute());
     WidgetsFlutterBinding.ensureInitialized();
+    latLongRepositoryImpl = LatLongRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        latLongApi: MockLatLongApi());
   });
 
   testWidgets("Linked Loan Screen with Chip filter Data",
@@ -55,9 +64,11 @@ void main() {
     linkedLoanRepositoryImpl = LinkedLoanRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
         linkedLoanApi: mockLinkedLoanSuccessApi);
+
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
-        linkedLoanRepository: linkedLoanRepositoryImpl);
+        linkedLoanRepository: linkedLoanRepositoryImpl,
+        latLongRepo: latLongRepositoryImpl);
 
     mockNavigatorObserver = MockNavigatorObserver();
 
@@ -100,7 +111,8 @@ void main() {
         linkedLoanApi: MockLinkedLinkedLoanApi());
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
-        linkedLoanRepository: linkedLoanRepositoryImpl);
+        linkedLoanRepository: linkedLoanRepositoryImpl,
+        latLongRepo: latLongRepositoryImpl);
 
     mockNavigatorObserver = MockNavigatorObserver();
 
@@ -161,7 +173,8 @@ void main() {
         linkedLoanApi: mockLinkedLoanSuccessApi);
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
-        linkedLoanRepository: linkedLoanRepositoryImpl);
+        linkedLoanRepository: linkedLoanRepositoryImpl,
+        latLongRepo: latLongRepositoryImpl);
 
     mockNavigatorObserver = MockNavigatorObserver();
 
@@ -215,7 +228,8 @@ void main() {
         linkedLoanApi: mockLinkedLoanSuccessApi);
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
-        linkedLoanRepository: linkedLoanRepositoryImpl);
+        linkedLoanRepository: linkedLoanRepositoryImpl,
+        latLongRepo: latLongRepositoryImpl);
 
     mockNavigatorObserver = MockNavigatorObserver();
 
@@ -296,7 +310,8 @@ void main() {
         linkedLoanApi: mockLinkedLoanSuccessApi);
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
-        linkedLoanRepository: linkedLoanRepositoryImpl);
+        linkedLoanRepository: linkedLoanRepositoryImpl,
+        latLongRepo: latLongRepositoryImpl);
 
     mockNavigatorObserver = MockNavigatorObserver();
 
@@ -381,7 +396,8 @@ void main() {
         linkedLoanApi: mockLinkedLoanSuccessApi);
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
-        linkedLoanRepository: linkedLoanRepositoryImpl);
+        linkedLoanRepository: linkedLoanRepositoryImpl,
+        latLongRepo: latLongRepositoryImpl);
 
     mockNavigatorObserver = MockNavigatorObserver();
 
@@ -418,6 +434,79 @@ void main() {
     final closeFilter = find.byKey(FilterKeys.closeFilterKey);
     //Tap on Close ICON
     await tester.tap(closeFilter);
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets("Linked loan Details Screen - Tap on Navigation Success",
+      (WidgetTester tester) async {
+    final MockLinkedLoanFilterSuccessApi mockLinkedLoanFilterSuccessApi =
+        MockLinkedLoanFilterSuccessApi();
+    final MockLinkedLoanSuccessApi mockLinkedLoanSuccessApi =
+        MockLinkedLoanSuccessApi();
+    linkedLoanFilterRepositoryImpl = LinkedLoanFilterRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      linkedLoanFilterApi: mockLinkedLoanFilterSuccessApi,
+    );
+    linkedLoanRepositoryImpl = LinkedLoanRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        linkedLoanApi: mockLinkedLoanSuccessApi);
+    final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
+        linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
+        linkedLoanRepository: linkedLoanRepositoryImpl,
+        latLongRepo: latLongRepositoryImpl);
+
+    mockNavigatorObserver = MockNavigatorObserver();
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
+      childWidget: MultiBlocProvider(
+        providers: [
+          BlocProvider<LinkedLoanBloc>(
+            create: (_) => linkedLoanBloc
+              ..add(LinkedLoanInitialEvent(getAccountDetailsEntity(),
+                  isInitialAPICall: true)),
+          ),
+          BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        ],
+        child: LinkedLoanView(
+          accountDetailsEntity: getAccountDetailsEntity(),
+        ),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle();
+    expect(find.byType(LinkedLoanHeaderWidget), findsOneWidget);
+
+    // Tap on SMS button from Customer Details view
+    await tester.tap(find.byKey(ValueKey("LinkedDetails_Location_Action")),
+        warnIfMissed: false);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(AddressListBottomSheet), findsOneWidget);
+
+    expect(find.byType(AddressListWidget), findsOneWidget);
+    await tester.pumpAndSettle();
+
+    final customRadioButton = find.byType(CustomRadioButton).first;
+    expect(customRadioButton, findsOneWidget);
+    await tester.tap(customRadioButton);
+    await tester.pumpAndSettle();
+
+    final button = find.byType(Radio<String>).last;
+    expect(button, findsOneWidget);
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(NavigateButtonWidget), findsOneWidget);
+    await tester.pumpAndSettle();
+
+    final navigateButton = find.byType(CustomButton).first;
+    expect(navigateButton, findsOneWidget);
+    await tester.tap(navigateButton);
     await tester.pumpAndSettle();
   });
 }

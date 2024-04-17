@@ -5,6 +5,7 @@ import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "../../../../../../core/constants/app_strings.dart";
+import "../../../../../../core/extensions/collection_localization_extension.dart";
 
 class LinkedLoanHeaderWidget extends StatelessWidget {
   final String headerTitle;
@@ -59,7 +60,7 @@ class LinkedLoanHeaderWidget extends StatelessWidget {
             children: [
               InkWell(
                 key: ValueKey("LinkedDetails_Call_Action"),
-                onTap:onCallClick,
+                onTap: onCallClick,
                 child: Column(
                   children: <Widget>[
                     Icon(
@@ -71,7 +72,7 @@ class LinkedLoanHeaderWidget extends StatelessWidget {
                       height: Constants.kSize4,
                     ),
                     Text(
-                      kCall,
+                      context.allocatedAccountLocalization.callText,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: context.getColor(AppColor.primary_white)),
                     ), // <-- Text
@@ -97,7 +98,7 @@ class LinkedLoanHeaderWidget extends StatelessWidget {
                       height: Constants.kSize4,
                     ),
                     Text(
-                      kLocation,
+                      context.allocatedAccountLocalization.locationText,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: context.getColor(AppColor.primary_white)),
                     ),

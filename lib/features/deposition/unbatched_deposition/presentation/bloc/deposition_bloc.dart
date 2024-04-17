@@ -9,6 +9,8 @@ import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../network/network_service.dart";
+import "../../../../common/services/data/respository_impl/battery_manager_impl.dart";
+import "../../../../common/services/domain/repository/battery_manager.dart";
 import "../../../../common/user_location/data/local/user_location_db_data_source.dart";
 import "../../data/datasource/remote/create_pay_in_slip_api.dart";
 import "../../data/datasource/remote/unbatched_deposition_api.dart";
@@ -21,6 +23,7 @@ import "../../domain/repositories/create_pay_in_slip_repository.dart";
 import "../../domain/repositories/deposition_list_repository.dart";
 
 part "deposition_event.dart";
+
 part "deposition_state.dart";
 
 class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
@@ -31,13 +34,16 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
   late CreatePayInSlipRepository createPayInSlipRepository;
   late SystemStatusManager systemStatusManager;
   late UserLocationDbDataSourceImpl userLocationDbDataSourceImpl;
+  final BatteryManager _batteryManager;
 
-  DepositionBloc(
-      [DepositionUnBatchedPaymentRepository? depositionUnBatchedPaymentRepo,
-      CreatePayInSlipRepository? createPayInSlipRepo,
-      UserLocationDbDataSourceImpl? userLocationDbDataSourceImpl,
-      SystemStatusManager? systemStatusManagerImp])
-      : super(DepositionDataState(key: UniqueKey())) {
+  DepositionBloc({
+    DepositionUnBatchedPaymentRepository? depositionUnBatchedPaymentRepo,
+    CreatePayInSlipRepository? createPayInSlipRepo,
+    UserLocationDbDataSourceImpl? userLocationDbDataSourceImpl,
+    SystemStatusManager? systemStatusManagerImp,
+    BatteryManager? batteryManager,
+  })  : _batteryManager = batteryManager ?? BatteryManagerImpl(),
+        super(DepositionDataState(key: UniqueKey())) {
     depositionUnBatchedPaymentRepository = depositionUnBatchedPaymentRepo ??
         DepositionRepositoryImpl(
           networkInfo: NetworkConnectivityInfo(),
@@ -68,6 +74,7 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
 
     on<GetDepositionUnBatchedPaymentsEvent>(
         _getDepositionUnBatchedPaymentsEvent);
+    on<GetBatteryLevelDepositionEvent>(_getGetBatteryLevel);
     on<OnTapDepositionChipFilterTypeEvent>(_onTapDepositionChipFilterTypeEvent);
     on<ConfirmDepositionUnBatchedPaymentsEvent>(_onCheckAllDeniedRestriction);
   }
@@ -86,6 +93,26 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
     } else {
       await _confirmDepositionUnBatchedPaymentsEvent(event, emit);
     }
+  }
+
+  Future<DepositionListener?> get _getBatteryStatusAlert async {
+    BatteryLevelStatus batteryLevelStatus =
+        await _batteryManager.getBatteryStatus;
+    if (batteryLevelStatus == BatteryLevelStatus.warning) {
+      return DepositionListener.lowBatteryLevelWarning;
+    } else if (batteryLevelStatus == BatteryLevelStatus.danger) {
+      return DepositionListener.lowBatteryLevelDanger;
+    }
+    return null;
+  }
+
+  FutureOr<void> _getGetBatteryLevel(GetBatteryLevelDepositionEvent event,
+      Emitter<DepositionDataState> emit) async {
+    DepositionListener? depositionListener = await _getBatteryStatusAlert;
+    emit(state.copyWith(
+      key: UniqueKey(),
+      depositionListener: depositionListener,
+    ));
   }
 
   Future<FutureOr<void>> _getDepositionUnBatchedPaymentsEvent(

@@ -98,8 +98,9 @@ class AddAddressRepositoryImpl extends AddAddressRepository {
           phoneNumber: phoneNumber,
           cityCode: addAddressEntity.cityVillageCode,
           hpaNo: hpaNumber);
-      AddAddressResponseModel responseModel = await _addAddressApi
-          .addAddressForHpa(addAddressRequestModel: addAddressRequestModel);
+      // AddAddressResponseModel responseModel = await _addAddressApi
+      //     .addAddressForHpa(addAddressRequestModel: addAddressRequestModel);
+      AddAddressResponseModel responseModel = AddAddressResponseModel(status: "success");
       switch (checkResponseStatus(responseModel.status.toLowerCase())) {
         case APIStatus.success:
           AllocatedAccountDB? allocatedAccountDB =

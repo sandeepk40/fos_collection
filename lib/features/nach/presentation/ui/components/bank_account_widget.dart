@@ -125,8 +125,12 @@ class BankAccountWidget extends StatelessWidget {
                                     ],
                                   ),
                                 ),
-                                if (selectBankAccountEntity?.isRegistered ==
-                                    false)
+                                if (selectBankAccountEntity?.isRegistered == false ||
+                                    selectBankAccountEntity?.accountStatus ==
+                                        null ||
+                                    selectBankAccountEntity?.accountStatus
+                                            .toLowerCase() ==
+                                        NACHConstants.kInActive.toLowerCase())
                                   InkWell(
                                     child: Icon(
                                       FOSIcons.edit_icon,

@@ -4,12 +4,12 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "../../../../../../core/collection_enums.dart";
-import "../../../../../../core/components/blue_nudge_widget.dart";
 import "../../../../../../core/constants/app_colors.dart";
 import "../../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../domain/entities/account_details_entity.dart";
 import "contact_action_item_widget.dart";
+import "customer_card_alert_list_item_alert_widget.dart";
 
 class CustomerDetailsWidget extends StatelessWidget {
   final AccountDetailsEntity accountDetailsEntity;
@@ -18,6 +18,9 @@ class CustomerDetailsWidget extends StatelessWidget {
   final List<ContactNumberEntity> listContactNumber;
   final Function(ContactActionItemType actionType)? onActionTap;
   final Function()? onRegisterNACHTap;
+  final Function(AlertType alertType)? onAlertTap;
+  final bool isExpanded;
+  final Function() onAlertListToggle;
 
   const CustomerDetailsWidget(
       {Key? key,
@@ -26,7 +29,10 @@ class CustomerDetailsWidget extends StatelessWidget {
       this.userName = "",
       required this.listContactNumber,
       this.onActionTap,
-      this.onRegisterNACHTap})
+      this.onRegisterNACHTap,
+      this.onAlertTap,
+      this.isExpanded = true,
+      required this.onAlertListToggle})
       : super(key: key);
 
   @override
@@ -124,19 +130,45 @@ class CustomerDetailsWidget extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.only(
-                left: Constants.kPadding16,
-                right: Constants.kPadding16,
-                top: Constants.kPadding12),
-            child: InkWell(
-              onTap: () {
-                onRegisterNACHTap!();
-              },
-              child: BlueNudgeWidget(
-                title: context.allocatedAccountLocalization.registerNach,
-                prefixIcon: FOSIcons.error_icon,
-                suffixIcon: FOSIcons.arrow_icon,
-                width: MediaQuery.of(context).size.width,
-              ),
+              left: Constants.kPadding16,
+              right: Constants.kPadding16,
+            ),
+            child: ListView.separated(
+                shrinkWrap: true,
+                itemCount: isExpanded ? accountDetailsEntity.alerts!.length : 1,
+                itemBuilder: (BuildContext context, int index) {
+                  return CustomerCardAlertListItemWidget(
+                      alertEntity: accountDetailsEntity.alerts![index],
+                      showInfoWindow: _showInfo(
+                          accountDetailsEntity.alerts![index].alertType),
+                      prefixIcon: _prefixIcon(
+                          accountDetailsEntity.alerts![index].alertType),
+                      suffixIcon: _suffixIcon(
+                          accountDetailsEntity.alerts![index].alertType),
+                      onClickAlert: onAlertTap);
+                },
+                separatorBuilder: (BuildContext context, int index) {
+                  return SizedBox(height: Constants.kSize14);
+                }),
+          ),
+          Visibility(
+            visible: (accountDetailsEntity.alerts?.length ?? 0) > 1,
+            child: Column(
+              children: [
+                InkWell(
+                  onTap: () {
+                    onAlertListToggle();
+                  },
+                  child: Padding(
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                    child: Text(
+                      isExpanded ? "View less" : "View more",
+                      style: TextStyle(color: Colors.blue),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
           const SizedBox(
@@ -145,5 +177,48 @@ class CustomerDetailsWidget extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  bool _showInfo(AlertType alertType) {
+    return (alertType == AlertType.aicPendingStatus) ||
+        (alertType == AlertType.repossessStatus) ||
+        (alertType == AlertType.legalInitiated) ||
+        (alertType == AlertType.settlement) ||
+        (alertType == AlertType.preApprovedSettlement);
+  }
+
+  IconData? _prefixIcon(AlertType alertType) {
+    switch (alertType) {
+      case AlertType.preApprovedSettlement:
+      case AlertType.settlement:
+      case AlertType.aicPendingStatus:
+        return FOSIcons.info_blue;
+
+      case AlertType.nachStatus:
+      case AlertType.legalInitiated:
+      case AlertType.repossessStatus:
+        return FOSIcons.error_icon;
+
+      case AlertType.linkedLoans:
+      case AlertType.repossessStatus:
+      case AlertType.none:
+        return null;
+    }
+  }
+
+  IconData? _suffixIcon(AlertType alertType) {
+    switch (alertType) {
+      case AlertType.nachStatus:
+      case AlertType.linkedLoans:
+        return FOSIcons.arrow_icon;
+
+      case AlertType.preApprovedSettlement:
+      case AlertType.settlement:
+      case AlertType.repossessStatus:
+      case AlertType.aicPendingStatus:
+      case AlertType.legalInitiated:
+      case AlertType.none:
+        return null;
+    }
   }
 }

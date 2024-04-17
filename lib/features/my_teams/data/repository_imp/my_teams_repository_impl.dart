@@ -3,10 +3,13 @@ import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../core/extensions/enum_extensions.dart";
+import "../../../../core/utils/network_helper.dart";
 import "../../../../network/network_service.dart";
 import "../../../collection_dashboard/domain/entities/collection_summary/collection_summary_activity_type.dart";
 import "../../../collection_dashboard/domain/entities/collection_summary/collection_summary_metrics_type.dart";
 import "../../../collection_dashboard/domain/entities/collection_summary/collection_summary_type.dart";
+import "../../../common/collection_summary/domain/sync_status.dart";
 import "../../../common/master_config.dart";
 import "../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../my_calendar/domain/entities/reportee_entity.dart";
@@ -46,12 +49,18 @@ class MyTeamsRepositoryImpl extends MyTeamsRepository {
 
       switch (checkResponseStatus(responseModel.status.toLowerCase())) {
         case APIStatus.success:
-          final myTeamsActivities = Map<CollectionSummaryType,
-              CollectionMetricItemResponse?>.fromEntries([
-            MapEntry(CollectionSummaryType.ftd, responseModel.data?.ftd),
-            MapEntry(CollectionSummaryType.mtd, responseModel.data?.mtd)
-          ]);
-
+          SyncStatus syncStatus = enumFromString(SyncStatus.values,
+              responseModel.data?.dataStatus ?? "", SyncStatus.failed);
+          DateTime? lastSynced = responseModel.data?.lastSynced;
+          final myTeamsActivities =
+              <CollectionSummaryType, CollectionMetricItemResponse?>{};
+          if ((responseModel.data?.ftd != null ||
+              responseModel.data?.mtd != null)) {
+            myTeamsActivities.addEntries(
+                [MapEntry(CollectionSummaryType.ftd, responseModel.data?.ftd)]);
+            myTeamsActivities.addEntries(
+                [MapEntry(CollectionSummaryType.mtd, responseModel.data?.mtd)]);
+          }
           final myTeamsData = myTeamsActivities.map((key, value) {
             return MapEntry(
                 key,
@@ -115,6 +124,8 @@ class MyTeamsRepositoryImpl extends MyTeamsRepository {
 
           return Result.success(
             MyTeamsData(
+              lastSynced: lastSynced,
+              syncStatus: syncStatus,
               myTeamsData: myTeamsData.entries.map((e) => e.value).toList(),
             ),
           );

@@ -19,30 +19,11 @@ class MockNavigatorObserver extends Mock implements NavigatorObserver {}
 
 class MockBuildContext extends Mock implements BuildContext {}
 
-void checkNetwork() {
-  MethodChannel("dev.fluttercommunity.plus/connectivity")
-      .setMockMethodCallHandler((MethodCall methodCall) async {
-    if (methodCall.method == "isConnected") {
-      return true; // set initial values here if desired
-    }
-    return "isConnected";
-  });
-
-  MethodChannel("dev.fluttercommunity.plus/NetworkConnectivityInfo")
-      .setMockMethodCallHandler((MethodCall methodCall) async {
-    if (methodCall.method == "isConnected") {
-      return true; // set initial values here if desired
-    }
-    return "isConnected";
-  });
-}
-
 void main() {
   setUp(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     WidgetsFlutterBinding.ensureInitialized();
     registerFallbackValue(FakeRoute());
-    checkNetwork();
   });
 
   testWidgets("Add Address Search Screen Initial Launch",
@@ -106,7 +87,7 @@ void main() {
         userInfoApi: MockUserInfoApi(MockDio()));
 
     final AddAddressSearchHpaBloc addAddressBloc = AddAddressSearchHpaBloc(
-        allocatedAccountsRepository: accountsRepositoryImpl,
+        allocatedAccountsRepository: MockAllocatedAccountsRepository(),
         userInfoRepository: userInfoRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -151,7 +132,7 @@ void main() {
         userInfoApi: MockUserInfoApi(MockDio()));
 
     final AddAddressSearchHpaBloc addAddressBloc = AddAddressSearchHpaBloc(
-        allocatedAccountsRepository: accountsRepositoryImpl,
+        allocatedAccountsRepository: MockAllocatedAccountsRepository(),
         userInfoRepository: userInfoRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -196,7 +177,7 @@ void main() {
         userInfoApi: MockUserInfoApi(MockDio()));
 
     final AddAddressSearchHpaBloc addAddressBloc = AddAddressSearchHpaBloc(
-        allocatedAccountsRepository: accountsRepositoryImpl,
+        allocatedAccountsRepository: MockAllocatedAccountsRepository(),
         userInfoRepository: userInfoRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(

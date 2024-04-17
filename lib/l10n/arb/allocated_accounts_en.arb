@@ -311,5 +311,16 @@
     }
   },
   "linkedLoanHeaderText": "Total # of Accounts:",
-  "postedDate": "Posted date:"
+  "postedDate": "Posted date:",
+  "mandateSetUpOnTheSameAccount": "Do you want to proceed with mandate set up on the same account?",
+  "settlementOfferAvailable": "Settlement offer available",
+  "preApprovedSettlementOfferAvailable": "Pre-approved settlement offer available",
+  "settlementValidTill": "Settlement valid till",
+  "legalInitiated": "Legal initiated",
+  "repossessionDone": "Repossession done",
+  "on": "on",
+  "aicChargesPending": "AIC charges Pending",
+  "totalAicOf" : "Total AIC of",
+  "pendingFoCustomer": "pending for this customer",
+  "viewLinkedLoanUpdates":"View linked loan updates"
 }

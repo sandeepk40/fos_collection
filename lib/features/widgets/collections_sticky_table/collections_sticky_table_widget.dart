@@ -147,7 +147,7 @@ class CollectionsStickyTableWidget extends StatelessWidget {
             .map((element) {
               return _parseFraction(element.value?.value);
             })
-            .reduce((acc, fraction) => acc + fraction)
+            .fold(Fraction(0, 0), (acc, fraction) => acc + fraction)
             .toString();
         break;
       default:

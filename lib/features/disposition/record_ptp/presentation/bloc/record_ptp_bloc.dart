@@ -185,7 +185,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       recordPtpMomEntity.allocatedAccountEntity = allocatedAccountEntity;
       _updateUIBasedOnFields(emit);
     } else {
-      callAccountDetailsApi(emit);
+      await callAccountDetailsApi(emit);
     }
   }
 

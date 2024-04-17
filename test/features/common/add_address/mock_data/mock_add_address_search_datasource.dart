@@ -7,9 +7,13 @@ import "package:dio/dio.dart";
 import "package:fos_collection/features/common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "package:fos_collection/features/common/account/data/datasource/remote/allocated_account_api.dart";
 import "package:fos_collection/features/common/account/data/model/allocated_account_resp_model.dart";
+import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
+import "package:fos_collection/features/common/account/domain/entities/allocated_account_request_entity.dart";
+import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/add_address/presentation/ui/add_address_screen_actions.dart";
 import "package:fos_collection/features/common/user/data/datasource/remote/user_info_api.dart";
 import "package:mocktail/mocktail.dart";
+import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:realm/realm.dart";
 
@@ -35,7 +39,7 @@ AllocatedAccountRespModel allocatedAccountSuccessNoData =
     AllocatedAccountRespModel.fromJson(allocatedAccountsNoData);
 
 AllocatedAccountRespModel allocatedAccountFailureRes =
-AllocatedAccountRespModel.fromJson(allocatedAccountfailureResponse);
+    AllocatedAccountRespModel.fromJson(allocatedAccountfailureResponse);
 
 class MockAllocatedAccountApi extends Mock implements AllocatedAccountApi {
   @override
@@ -156,6 +160,15 @@ class MockAllocatedAccountsDbSource extends Mock
   }
 }
 
+class MockAllocatedAccountsRepository extends Mock
+    implements AllocatedAccountsRepository {
+  @override
+  Future<Result<AllocatedAccountDataEntity>> fetchAllocatedAccounts(
+      AllocatedAccountsReqEntity? accountListingReqModel) {
+    return Future.value(Result.success(AllocatedAccountDataEntity([], 100)));
+  }
+}
+
 class MockAllocatedAccountSyncDBSource extends Mock
     implements AllocatedAccountSyncDBSource {
   @override
@@ -187,7 +200,8 @@ class MockAllocatedAccountSyncDBSource extends Mock
   }
 }
 
-class MockNetworkConnectivityAddressSearch extends Mock implements NetworkConnectivityInfo {
+class MockNetworkConnectivityAddressSearch extends Mock
+    implements NetworkConnectivityInfo {
   @override
   Future<bool> isConnected() async {
     return true;

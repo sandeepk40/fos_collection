@@ -19,6 +19,8 @@ import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/user_restrictions_dialog_helper.dart";
+import "../../../../common/services/domain/repository/battery_manager.dart";
+import "../../../../common/utils/battery_status_dialog_helper.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
 import "../../../bank_branch_deposition/presentation/ui/bank_branch_deposition_screen.dart";
@@ -111,6 +113,17 @@ class UnBatchedDepositionScreen extends StatelessWidget {
             List<RestrictionType> restriction = state.restriction!;
             UserRestrictionsDialogHelper.showPopUp(
                 buildContext: context, restrictionType: restriction.first);
+          }
+          if (state.depositionListener ==
+              DepositionListener.lowBatteryLevelWarning) {
+            BatteryStatusDialogHelper.showLowBatteryDialog(
+                buildContext: context,
+                batteryLevelStatus: BatteryLevelStatus.warning);
+          } else if (state.depositionListener ==
+              DepositionListener.lowBatteryLevelDanger) {
+            BatteryStatusDialogHelper.showLowBatteryDialog(
+                buildContext: context,
+                batteryLevelStatus: BatteryLevelStatus.danger);
           }
         },
         builder: (context, state) {
@@ -364,7 +377,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
             context
                 .read<DepositionBloc>()
                 .add(GetDepositionUnBatchedPaymentsEvent());
-            _navigateToBankBranchDeposition(state);
+            _navigateToBankBranchDeposition(state: state, context: context);
           },
           onPrimaryButtonClick: () {
             Navigator.pop(dialogContext);
@@ -387,7 +400,8 @@ class UnBatchedDepositionScreen extends StatelessWidget {
     );
   }
 
-  void _navigateToBankBranchDeposition(DepositionDataState state) {
+  void _navigateToBankBranchDeposition(
+      {required DepositionDataState state, required BuildContext context}) {
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (pageRouteContext) {
       final selectedFilterType =
@@ -414,7 +428,9 @@ class UnBatchedDepositionScreen extends StatelessWidget {
       return BankBranchDepositionScreen(
         bankBranchDepositionEntity: bankBranchDepositionEntity,
       );
-    }));
+    })).then((value) {
+      context.read<DepositionBloc>().add(GetBatteryLevelDepositionEvent());
+    });
   }
 
   bool _isUnBatchedPaymentListValid(List<ReceiptDataEntity>? receiptsList) {

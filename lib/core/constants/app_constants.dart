@@ -38,6 +38,8 @@ int kSearchTextLength1 = 1;
 int kSearchTextLength2 = 2;
 int kSearchTextLength3 = 3;
 const int kOutboundSynPeriodInSecond = 300;
+int kWarningLowBatteryLevel = 20;
+int kDangerLowBatteryLevel = 10;
 
 List<String> kShowPrintReceiptModes = ["cash", "dd", "cheque"];
 String kRequiredFieldMsg = "This field is required.";
@@ -105,4 +107,5 @@ class DateFormater {
   static const String mmmyyyy = "MMM yyyy";
   static const String yyyyMMddTHHmmss = "yyyy-MM-dd'T'HH:mm:ss";
   static const String yyyyMMddHHmmss = "yyyy-MM-dd HH:mm:ss";
+  static const String ddMMMyyyyhhmma = "dd MMM yyyy | hh:mm a";
 }

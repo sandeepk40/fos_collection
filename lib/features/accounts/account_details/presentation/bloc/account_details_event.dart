@@ -55,8 +55,11 @@ class GetSOAPdfEvent extends AccountDetailsEvent {
 class ContactApplicationClickEvent extends AccountDetailsEvent {
   final ContactActionItemType? contactActionItemType;
   final List<ContactNumberEntity> contactList;
+  final String hpaNumber;
   ContactApplicationClickEvent(
-      {required this.contactActionItemType, required this.contactList});
+      {required this.contactActionItemType,
+      required this.contactList,
+      required this.hpaNumber});
 }
 
 class GetStatCardClickEvent extends AccountDetailsEvent {

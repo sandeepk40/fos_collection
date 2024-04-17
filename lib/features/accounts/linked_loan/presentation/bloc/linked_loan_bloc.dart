@@ -9,7 +9,6 @@ import "../../../../../core/components/filter/domain/category_entity.dart";
 import "../../../../../core/components/filter/domain/filter_category_entity.dart";
 import "../../../../../core/components/filter/domain/search_filter_entity.dart";
 import "../../../../../core/constants/app_strings.dart";
-import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/latlong/data/datasource/remote/lat_long_api.dart";
 import "../../../../common/latlong/data/model/lat_long_response_model.dart";
@@ -146,7 +145,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
       {bool isSearch = false}) async {
     final Result<LinkedLoanDataEntity> linkedLoanResult =
         await linkedLoanRepository.fetchLinkedLoans(
-      linkedLoanRequestEntity,
+      linkedLoanRequestEntity
     );
 
     if (linkedLoanResult is Success<LinkedLoanDataEntity>) {

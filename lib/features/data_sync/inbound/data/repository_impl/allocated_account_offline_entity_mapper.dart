@@ -195,6 +195,7 @@ class AllocatedAccountOfflineEntityMapper {
                       instrumentNo: e.instrumentNo,
                       instrumentDate: e.instrumentDate,
                       ifscCode: e.ifscCode,
+                      hasError: e.hasError,
                       denominationList: e.denominationList
                               ?.map((e) => PaymentDenominationDB(
                                     ObjectId(),

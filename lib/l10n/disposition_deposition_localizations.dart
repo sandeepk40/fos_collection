@@ -1136,6 +1136,12 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'Medical report'**
   String get medicalReportText;
+
+  /// No description provided for @remove_err_receipt_error_msg.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt marked as error. Please remove the error marked against the receipt to print'**
+  String get remove_err_receipt_error_msg;
 }
 
 class _DispositionAndDepositionLocalizationsDelegate

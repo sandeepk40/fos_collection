@@ -7,6 +7,9 @@ enum LinkedLoanStatus {
   filterAndSearchLoading,
   failure,
   searchStarted,
+  latLongLoading,
+  latLongSuccess,
+  latLongFailure,
   none,
 }
 
@@ -21,7 +24,8 @@ class LinkedLoanState extends Equatable {
   final bool isSearched;
   final bool loadMore;
   final String searchText;
-
+  final double? latitude;
+  final double? longitude;
   LinkedLoanState({
     this.status = LinkedLoanStatus.none,
     this.chipsList = const [],
@@ -33,6 +37,8 @@ class LinkedLoanState extends Equatable {
     this.isSearched = false,
     this.loadMore = false,
     this.searchText = "",
+    this.latitude,
+    this.longitude,
   });
 
   LinkedLoanState copyWith({
@@ -46,6 +52,8 @@ class LinkedLoanState extends Equatable {
     bool? isSearched,
     bool? loadMore,
     String? searchText,
+    double? latitude,
+    double? longitude,
   }) {
     return LinkedLoanState(
       status: status ?? this.status,
@@ -59,6 +67,8 @@ class LinkedLoanState extends Equatable {
       isSearched: isSearched ?? this.isSearched,
       loadMore: loadMore ?? this.loadMore,
       searchText: searchText ?? this.searchText,
+      latitude: latitude ?? this.latitude,
+      longitude: longitude ?? this.longitude,
     );
   }
 
@@ -74,5 +84,7 @@ class LinkedLoanState extends Equatable {
         isSearched,
         loadMore,
         searchText,
+        latitude,
+        longitude,
       ];
 }

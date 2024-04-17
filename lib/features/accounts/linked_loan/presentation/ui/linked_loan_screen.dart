@@ -1,3 +1,5 @@
+import "dart:io";
+
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
@@ -9,11 +11,13 @@ import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:url_launcher/url_launcher.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/filter_chip/chip_List_widget.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../core/components/search_widget.dart";
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
@@ -25,7 +29,6 @@ import "../../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../account_details/domain/entities/account_details_entity.dart";
 import "../../../account_details/domain/entities/contact_address_entity.dart";
-import "../../../account_details/presentation/bloc/account_details_bloc.dart";
 import "../../../account_details/presentation/ui/components/address_list_bottom_sheet.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../domain/entities/linked_loan_entity.dart";
@@ -128,6 +131,20 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
           case LinkedLoanStatus.failure:
             CommonUtils.showSnackBar(state.errorMessage, context);
             break;
+          case LinkedLoanStatus.latLongLoading:
+            _showCallInProgress(
+                context.allocatedAccountLocalization.loadingText, context);
+            break;
+          case LinkedLoanStatus.latLongSuccess:
+            Navigator.pop(context);
+            openMap(context, state.latitude ?? 0.0, state.longitude ?? 0.0);
+            break;
+          case LinkedLoanStatus.latLongFailure:
+            Navigator.pop(context);
+            Navigator.pop(context);
+            context.showSnackBarView(state.errorMessage.toString());
+            break;
+
           default:
             break;
         }
@@ -257,11 +274,10 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
                             },
                             onLocationClick: () {
                               _showAddressListBottomSheet(
-                                  context,
-                                  state.linkedLoanDataEntity
+                                  buildContext: context,
+                                  contactAddressList: state.linkedLoanDataEntity
                                           ?.contactAddressList ??
-                                      [],
-                                  false);
+                                      []);
                             },
                           ),
                           Visibility(
@@ -486,12 +502,11 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
     );
   }
 
-  void _showAddressListBottomSheet(BuildContext buildContext,
-      List<ContactAddressEntity>? contactAddressListEntity, bool? isOffline) {
+  void _showAddressListBottomSheet(
+      {required BuildContext buildContext,
+      List<ContactAddressEntity>? contactAddressList}) {
     List<ContactAddressEntity> addressList = [];
-
-    addressList = contactAddressListEntity ?? [];
-
+    addressList = contactAddressList ?? [];
     showModalBottomSheet(
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
@@ -500,12 +515,13 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
       context: buildContext,
       builder: (context) {
         return AddressListBottomSheet(
-          // isEnable: !(isOffline ?? false),
+          isEnable: true,
           contactAddressListEntity: addressList,
+          isShowLinkedLoan: true,
           onNavigateButtonTap: (selectedAddress) {
             if (selectedAddress?.isNotEmpty ?? false) {
               buildContext
-                  .read<AccountDetailsBloc>()
+                  .read<LinkedLoanBloc>()
                   .add(GetLatLongEvent(address: selectedAddress ?? ""));
             }
           },
@@ -519,5 +535,28 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
         ?.push(MaterialPageRoute(builder: (context) {
       return RecordPtpPage(hpaNumber: hpaNumber);
     }));
+  }
+
+  Future<void> openMap(BuildContext context, double lat, double lng) async {
+    String url = "";
+    String urlAppleMaps = "";
+    if (Platform.isAndroid) {
+      url = "$kAndroidGoogleMapsUrl$lat,$lng";
+      if (await canLaunchUrl(Uri.parse(url))) {
+        await launchUrl(Uri.parse(url));
+      } else {
+        await launchUrl(Uri.parse(kGoogleMapsPlayStoreUrl));
+      }
+    } else {
+      urlAppleMaps = "$kAppleMapsUrl$lat,$lng";
+      url = "$kAppleGooleMapsUrl$lat,$lng";
+      if (await canLaunchUrl(Uri.parse(url))) {
+        await launchUrl(Uri.parse(url));
+      } else if (await canLaunchUrl(Uri.parse(urlAppleMaps))) {
+        await launchUrl(Uri.parse(urlAppleMaps));
+      } else {
+        await launchUrl(Uri.parse(kAppleGoolgeMapsAppStoreUrl));
+      }
+    }
   }
 }

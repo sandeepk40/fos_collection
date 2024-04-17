@@ -110,8 +110,9 @@ class LinkedLoanRepositoryImpl extends LinkedLoanRepository {
                 addressLine1: e.addressLine1,
                 addressLine2: e.addressLine2,
                 state: e.state,
+                type: e.primaryBorrowerAddressType,
                 isMainContact: e.mainContact,
-                isAddressValid: e.invalidAddress))
+                isAddressValid: !(e.invalidAddress??false)))
             .toList());
     return linkedLoanEntity;
   }

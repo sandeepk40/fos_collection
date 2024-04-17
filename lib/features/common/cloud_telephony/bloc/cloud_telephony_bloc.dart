@@ -62,6 +62,7 @@ class CloudTelephonyBloc
                 AllocatedAccountApi(CollectionNetworkClient().dio));
 
     on<DecideOnlineCallEvent>(_selectContactsForCall);
+    on<DecideOnlineCallForLinkedLoanEvent>(_selectContactsForLinkedLoanCall);
     on<OnlineOfflineContactsCallEvent>(_selectOnlineOfflineCall);
     on<OnlineCallStatusEvent>(_onCallStatusMethod);
   }
@@ -72,6 +73,38 @@ class CloudTelephonyBloc
   }
 
   FutureOr<void> _selectContactsForCall(DecideOnlineCallEvent event,
+      Emitter<CloudTelephonyDataState> emit) async {
+    AllocatedAccountEntity? allocatedAccountEntity =
+        allocatedAccountsRepository.fetchAccountForSelectedHPA(event.hpaNumber);
+    List<ContactNumberEntity> validPhoneNumberList = [];
+    contactNumberListEntity = allocatedAccountEntity?.contactNumberList ?? [];
+    validPhoneNumberList = contactNumberListEntity
+        .where((element) => element.phoneNumber?.isNotEmpty == true)
+        .toList();
+    bool hasMultipleContactNumbers = validPhoneNumberList.length > 1;
+    if (validPhoneNumberList.isEmpty) {
+      emit(state.copyWith(
+          key: ValueKey(counter++),
+          hpaNumber: event.hpaNumber,
+          contactNumberListEntity: validPhoneNumberList,
+          status: CloudTelephonyStateStatus.noDataFound));
+    } else if ((validPhoneNumberList.length == 1) &&
+        !(validPhoneNumberList
+            .any((element) => element.isInvalidContactNumber ?? false))) {
+      await _selectOnlineOfflineCallType(
+          validPhoneNumberList[0].phoneNumber!, emit);
+    } else {
+      emit(state.copyWith(
+          key: ValueKey(counter++),
+          hpaNumber: event.hpaNumber,
+          hasMultipleContactNumbers: hasMultipleContactNumbers,
+          contactNumberListEntity: validPhoneNumberList,
+          status: CloudTelephonyStateStatus.contactListBottomSheet));
+    }
+  }
+
+  FutureOr<void> _selectContactsForLinkedLoanCall(
+      DecideOnlineCallForLinkedLoanEvent event,
       Emitter<CloudTelephonyDataState> emit) async {
     AllocatedAccountEntity? allocatedAccountEntity =
         allocatedAccountsRepository.fetchAccountForSelectedHPA(event.hpaNumber);

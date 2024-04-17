@@ -144,15 +144,11 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                         MenuOptionModel(
                             menuType: MenuOptions.addAddress,
                             isEnabled: ((snapshot.data ?? false) &&
-                                (context
-                                            .read<RecordPtpBloc>()
-                                            .recordPtpMomEntity
-                                            .allocatedAccountEntity!
-                                            .addressEntity !=
+                                (state.recordPtpEntity?.allocatedAccountEntity
+                                            ?.addressEntity !=
                                         null &&
-                                    context
-                                            .read<RecordPtpBloc>()
-                                            .recordPtpMomEntity
+                                    state
+                                            .recordPtpEntity!
                                             .allocatedAccountEntity!
                                             .addressEntity!
                                             .length <
@@ -203,7 +199,14 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                                           .allocatedAccountEntity
                                           ?.loanAccountNumber ??
                                       "");
-                            }));
+                            })).then((addAdressEntity) {
+                              if (addAdressEntity != null) {
+                                context.read<RecordPtpBloc>().add(
+                                    UpdateAddAddressEvent(
+                                        isAllocatedUser:
+                                            widget.isAllocatedUser));
+                              }
+                            });
                             break;
                           case 3:
                             {
@@ -383,9 +386,9 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                                             "")
                                         .isNotEmpty) ...[
                                   RecordPtpMomFieldWidget(
-                                    key: ValueKey("k_RecordPtpMomFields"),
-                                    state: state,
-                                  ),
+                                      key: ValueKey("k_RecordPtpMomFields"),
+                                      state: state,
+                                      isAllocatedUser: widget.isAllocatedUser),
                                 ],
                               ]),
                             ],

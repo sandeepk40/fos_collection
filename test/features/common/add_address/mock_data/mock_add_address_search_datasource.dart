@@ -187,8 +187,7 @@ class MockAllocatedAccountSyncDBSource extends Mock
   }
 }
 
-class MockNetworkConnectivityInfoConnected extends Mock
-    implements NetworkConnectivityInfo {
+class MockNetworkConnectivityAddressSearch extends Mock implements NetworkConnectivityInfo {
   @override
   Future<bool> isConnected() async {
     return true;

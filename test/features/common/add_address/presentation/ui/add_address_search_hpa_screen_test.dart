@@ -6,8 +6,6 @@ import "package:fos_collection/features/common/account/data/repository_imp/alloc
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_request_entity.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/add_address/add_address_widget_keys.dart";
-import "package:fos_collection/features/common/add_address/data/repository_impl/add_address_repository_impl.dart";
-import "package:fos_collection/features/common/add_address/domain/repositories/add_address_repository.dart";
 import "package:fos_collection/features/common/add_address/presentation/bloc/add_address_search_hpa_bloc.dart";
 import "package:fos_collection/features/common/add_address/presentation/ui/add_address_search_hpa_screen.dart";
 import "package:fos_collection/features/common/user/data/repository_impl/user_info_repository_impl.dart";
@@ -58,14 +56,14 @@ void main() {
 
     final AllocatedAccountsRepository accountsRepositoryImpl =
         AllocatedAccountsRepositoryImpl(
-            networkInfo: MockNetworkConnectivityInfoConnected(),
+            networkInfo: MockNetworkConnectivityAddressSearch(),
             allocatedAccountApi: mockAllocatedAccountSuccessApi,
             dbSource: mockAllocatedAccountSyncDBSource,
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
     final UserInfoRepository userInfoRepository = UserInfoRepositoryImpl(
         userAccountDatabaseConnector: MockUserInfoDataDBSource(),
-        networkInfo: MockNetworkConnectivityInfoConnected(),
+        networkInfo: MockNetworkConnectivityAddressSearch(),
         userInfoApi: MockUserInfoApi(MockDio()));
 
     final AddAddressSearchHpaBloc addAddressBloc = AddAddressSearchHpaBloc(
@@ -97,14 +95,14 @@ void main() {
 
     final AllocatedAccountsRepository accountsRepositoryImpl =
         AllocatedAccountsRepositoryImpl(
-            networkInfo: MockNetworkConnectivityInfoConnected(),
+            networkInfo: MockNetworkConnectivityAddressSearch(),
             allocatedAccountApi: mockAllocatedAccountSuccessApi,
             dbSource: mockAllocatedAccountSyncDBSource,
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
     final UserInfoRepository userInfoRepository = UserInfoRepositoryImpl(
         userAccountDatabaseConnector: MockUserInfoDataDBSource(),
-        networkInfo: MockNetworkConnectivityInfoConnected(),
+        networkInfo: MockNetworkConnectivityAddressSearch(),
         userInfoApi: MockUserInfoApi(MockDio()));
 
     final AddAddressSearchHpaBloc addAddressBloc = AddAddressSearchHpaBloc(
@@ -142,14 +140,14 @@ void main() {
 
     final AllocatedAccountsRepository accountsRepositoryImpl =
         AllocatedAccountsRepositoryImpl(
-            networkInfo: MockNetworkConnectivityInfoConnected(),
+            networkInfo: MockNetworkConnectivityAddressSearch(),
             allocatedAccountApi: mockAllocatedAccountApiNoDataFound,
             dbSource: mockAllocatedAccountSyncDBSource,
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
     final UserInfoRepository userInfoRepository = UserInfoRepositoryImpl(
         userAccountDatabaseConnector: MockUserInfoDataDBSource(),
-        networkInfo: MockNetworkConnectivityInfoConnected(),
+        networkInfo: MockNetworkConnectivityAddressSearch(),
         userInfoApi: MockUserInfoApi(MockDio()));
 
     final AddAddressSearchHpaBloc addAddressBloc = AddAddressSearchHpaBloc(
@@ -187,14 +185,14 @@ void main() {
 
     final AllocatedAccountsRepository accountsRepositoryImpl =
         AllocatedAccountsRepositoryImpl(
-            networkInfo: MockNetworkConnectivityInfoConnected(),
+            networkInfo: MockNetworkConnectivityAddressSearch(),
             allocatedAccountApi: mockAllocatedAccountApiFailure,
             dbSource: mockAllocatedAccountSyncDBSource,
             accountListingDbDataSource: mockAllocatedAccountsDbSource);
 
     final UserInfoRepository userInfoRepository = UserInfoRepositoryImpl(
         userAccountDatabaseConnector: MockUserInfoDataDBSource(),
-        networkInfo: MockNetworkConnectivityInfoConnected(),
+        networkInfo: MockNetworkConnectivityAddressSearch(),
         userInfoApi: MockUserInfoApi(MockDio()));
 
     final AddAddressSearchHpaBloc addAddressBloc = AddAddressSearchHpaBloc(

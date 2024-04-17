@@ -1,3 +1,4 @@
+import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:database/master/master_database_connector.dart";
 import "package:flutter/material.dart";
 import "package:fos_collection/features/common/add_address/data/datasource/remote/add_address_api.dart";
@@ -16,6 +17,11 @@ import "package:realm/realm.dart";
 class MockRealm extends Mock implements Realm {}
 
 class MockRealmResults<T> extends Mock implements RealmResults<T> {}
+
+class MockAllocatedAccountSyncDBSourceImpl extends Mock
+    implements AllocatedAccountSyncDBSourceImpl {
+
+}
 
 class MockAddAddressRepository extends Mock implements AddAddressRepository {
   @override

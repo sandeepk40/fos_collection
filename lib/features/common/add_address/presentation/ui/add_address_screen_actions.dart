@@ -8,6 +8,7 @@ import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
+import "../../../account/domain/entities/contact_address_entity.dart";
 import "../../domain/entities/add_address_enums.dart";
 import "../bloc/add_address_bloc.dart";
 
@@ -54,7 +55,8 @@ class AddAddressScreenActions {
     );
   }
 
-  Future<void> showPopUpAddressSaved(BuildContext context) async {
+  Future<void> showPopUpAddressSaved(
+      BuildContext context, {required bool isAddressUpdated}) async {
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -72,12 +74,12 @@ class AddAddressScreenActions {
               context.dispositionAndDepositionLocalization.okText,
           onPrimaryButtonClick: () {
             Navigator.of(context).pop();
-            collectionGlobalNavigatorKey.currentState?.pop(true);
+            collectionGlobalNavigatorKey.currentState?.pop(isAddressUpdated);
           },
           isCloseButtonVisible: true,
           onCloseButtonClick: () {
             Navigator.of(context).pop();
-            collectionGlobalNavigatorKey.currentState?.pop(true);
+            collectionGlobalNavigatorKey.currentState?.pop(isAddressUpdated);
           },
         );
       },

@@ -17,6 +17,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/components/search_widget_component.dart";
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
@@ -228,7 +229,8 @@ class _AddAdressViewState extends State<AddAdressView> {
                     context.collectionCommonLocalization.failureText);
           } else if (state.addAddressStatus ==
               AddAddressStatus.addAdressSuccess) {
-            widget.addAddressScreenActions?.showPopUpAddressSaved(context);
+            widget.addAddressScreenActions
+                ?.showPopUpAddressSaved(context, isAddressUpdated: true);
           }
         },
         builder: (context, state) {

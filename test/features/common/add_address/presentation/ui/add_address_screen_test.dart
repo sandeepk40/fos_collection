@@ -49,6 +49,7 @@ void main() {
     final AddAddressRepository addAddressRepository = AddAddressRepositoryImpl(
         networkInfo: MockNetWorkConnectivity(),
         addAddressApi: mockAddAddressApi,
+        allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
         masterDatabaseConnector: MockMasterDatabaseConnector());
 
     final AddAddressBloc addAddressBloc = AddAddressBloc(
@@ -81,6 +82,7 @@ void main() {
     final AddAddressRepository addAddressRepository = AddAddressRepositoryImpl(
         networkInfo: MockNetWorkConnectivity(),
         addAddressApi: mockAddAddressApi,
+        allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
         masterDatabaseConnector: MockMasterDatabaseConnector());
 
     final AddAddressBloc addAddressBloc = AddAddressBloc(
@@ -156,10 +158,11 @@ void main() {
     final AddAddressRepository addAddressRepository = AddAddressRepositoryImpl(
         networkInfo: MockNetWorkConnectivity(),
         addAddressApi: mockAddAddressApi,
-        masterDatabaseConnector: MockMasterDatabaseConnector());
+        masterDatabaseConnector: MockMasterDatabaseConnector(),
+        allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl());
 
     final AddAddressBloc addAddressBloc = AddAddressBloc(
-      addAddressRepository: MockAddAddressRepository(),
+      addAddressRepository: addAddressRepository,
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -192,6 +195,7 @@ void main() {
     final AddAddressRepository addAddressRepository = AddAddressRepositoryImpl(
         networkInfo: MockNetWorkConnectivity(),
         addAddressApi: mockAddAddressApi,
+        allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
         masterDatabaseConnector: MockMasterDatabaseConnector());
 
     final AddAddressBloc addAddressBloc = AddAddressBloc(
@@ -226,6 +230,7 @@ void main() {
     final AddAddressRepository addAddressRepository = AddAddressRepositoryImpl(
         networkInfo: MockNetWorkConnectivity(),
         addAddressApi: mockAddAddressApi,
+        allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
         masterDatabaseConnector: MockMasterDatabaseConnector());
 
     final AddAddressBloc addAddressBloc = AddAddressBloc(
@@ -261,6 +266,7 @@ void main() {
     final AddAddressRepository addAddressRepository = AddAddressRepositoryImpl(
         networkInfo: MockNetWorkConnectivity(),
         addAddressApi: mockAddAddressApi,
+        allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
         masterDatabaseConnector: MockMasterDatabaseConnector());
 
     final AddAddressBloc addAddressBloc = AddAddressBloc(

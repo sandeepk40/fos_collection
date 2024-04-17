@@ -319,7 +319,19 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                         CommonUtils.getPrimaryContactNumber(
                                             widget.listContactNumber),
                                     hpaNumber: widget.hpaNumber);
-                              }));
+                              })).then((value) {
+                                if (value != null) {
+                                  context.read<AccountDetailsBloc>().add(
+                                      GetAccountDetailsEvent(
+                                          listContactNumbers:
+                                              widget.listContactNumber,
+                                          customerEmail: widget.customerEmail,
+                                          accountDetailsRequestModel:
+                                              AccountDetailsRequestModel(
+                                                  hpaNumber:
+                                                      widget.hpaNumber ?? "")));
+                                }
+                              });
                               break;
                             }
                         }

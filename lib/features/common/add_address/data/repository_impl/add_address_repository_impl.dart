@@ -1,3 +1,5 @@
+import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
+import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:database/master/master_database_connector.dart";
 import "package:database/master/master_database_connector_impl.dart";
 import "package:database/master/tables/city_district_state_master.dart";
@@ -5,7 +7,6 @@ import "package:database/master/tables/zipcode_taluk_master.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
-
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../network/network_service.dart";
@@ -20,15 +21,19 @@ class AddAddressRepositoryImpl extends AddAddressRepository {
   final NetworkConnectivityInfo networkInfo;
   late AddAddressApi _addAddressApi;
   late MasterDatabaseConnector _masterDatabaseConnector;
+  late AllocatedAccountSyncDBSource _allocatedAccountSyncDBSource;
 
   AddAddressRepositoryImpl(
       {required this.networkInfo,
       AddAddressApi? addAddressApi,
-      MasterDatabaseConnector? masterDatabaseConnector}) {
+      MasterDatabaseConnector? masterDatabaseConnector,
+      AllocatedAccountSyncDBSource? allocatedAccountSyncDBSource}) {
     _masterDatabaseConnector = masterDatabaseConnector ??
         MasterDatabaseConnectorImpl(buildNumber: databaseSchemaVersion);
     _addAddressApi =
         addAddressApi ?? AddAddressApi(CollectionNetworkClient().dio);
+    _allocatedAccountSyncDBSource = allocatedAccountSyncDBSource ??
+        AllocatedAccountSyncDBSourceImpl(buildNumber: databaseSchemaVersion);
   }
 
   @override
@@ -97,6 +102,22 @@ class AddAddressRepositoryImpl extends AddAddressRepository {
           .addAddressForHpa(addAddressRequestModel: addAddressRequestModel);
       switch (checkResponseStatus(responseModel.status.toLowerCase())) {
         case APIStatus.success:
+          AllocatedAccountDB? allocatedAccountDB =
+              _allocatedAccountSyncDBSource.findAllocatedAccount(hpaNumber);
+          if (allocatedAccountDB != null) {
+            //TODO: We need to work on that after getting primaryBorrowerAddressId and primaryBorrowerAddressType paramters from the api
+            ContactAddressListDB contactNumberListDB = ContactAddressListDB(
+                DateTime.now().millisecond,
+                primaryBorrowerAddressType: kCurrentAddressType,
+                city: addAddressEntity.cityVillage,
+                state: addAddressEntity.state,
+                addressLine1: addAddressEntity.addressLine1,
+                addressLine2: addAddressEntity.addressLine2,
+                addressLine3: addAddressEntity.addressLine3);
+            await _allocatedAccountSyncDBSource.addAddressAllocatedAccount(
+                allocatedAccountDB: allocatedAccountDB,
+                contactAddressListDB: contactNumberListDB);
+          }
           return Result.success(responseModel);
         case APIStatus.failure:
           return Result.failure(responseModel.errorResponse);

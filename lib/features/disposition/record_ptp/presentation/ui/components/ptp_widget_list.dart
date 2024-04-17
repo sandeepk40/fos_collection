@@ -34,20 +34,24 @@ import "time_dropdown_widget.dart";
 import "visit_proof_widget.dart";
 
 class PTPWidgetList extends StatelessWidget {
-  PTPWidgetList({required this.listOfControls, required this.state});
+  PTPWidgetList(
+      {required this.listOfControls,
+      required this.state,
+      this.isAllocatedUser = false});
 
   final List<String> listOfControls;
   final RecordPtpDataState state;
+  final bool? isAllocatedUser;
 
   @override
   Widget build(BuildContext context) {
     return Column(
-      children: _getListOfWidgets(listOfControls, context),
+      children: _getListOfWidgets(listOfControls, context, isAllocatedUser),
     );
   }
 
-  List<Widget> _getListOfWidgets(
-      List<String> listOfControls, BuildContext context) {
+  List<Widget> _getListOfWidgets(List<String> listOfControls,
+      BuildContext context, bool? isAllocatedUser) {
     List<Widget> widgetList = [];
 
     for (String control in listOfControls) {
@@ -109,8 +113,11 @@ class PTPWidgetList extends StatelessWidget {
                     hpaNumber: state.recordPtpEntity?.allocatedAccountEntity
                             ?.loanAccountNumber ??
                         "");
-              })).then((value) {
-                  //This will handle later in next PR
+              })).then((addAdressEntity) {
+                if (addAdressEntity != null) {
+                  context.read<RecordPtpBloc>().add(UpdateAddAddressEvent(
+                      isAllocatedUser: isAllocatedUser ?? false));
+                }
               });
             },
           ));

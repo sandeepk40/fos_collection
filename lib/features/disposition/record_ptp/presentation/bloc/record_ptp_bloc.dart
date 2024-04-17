@@ -172,7 +172,40 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     on<RecordPtpFieldChangeEvent>(_getFieldChange);
     on<RecordPtpFieldSubmitEvent>(_onCheckAllDeniedRestriction);
     on<GetAllocatedAccountEvent>(_getAllocatedAccounts);
+    on<UpdateAddAddressEvent>(_updateAddAddress);
     on<RecordPtpCollectPaymentProceedEvent>(_collectPaymentProceed);
+  }
+
+  FutureOr<void> _updateAddAddress(
+      UpdateAddAddressEvent event, Emitter<RecordPtpDataState> emit) async {
+    if (event.isAllocatedUser) {
+      AllocatedAccountEntity? allocatedAccountEntity =
+          allocatedAccountsRepository.fetchAccountForSelectedHPA(
+              recordPtpMomEntity.allocatedAccountEntity?.loanAccountNumber);
+      recordPtpMomEntity.allocatedAccountEntity = allocatedAccountEntity;
+      _updateUIBasedOnFields(emit);
+    } else {
+      callAccountDetailsApi(emit);
+    }
+  }
+
+  Future<FutureOr<void>> callAccountDetailsApi(
+      Emitter<RecordPtpDataState> emit) async {
+    emit(state.copyWith(showLoader: true));
+    final Result<AccountDetailsEntity> result =
+        await accountDetailsRepository.fetchAccountDetails(
+            accountDetailsRequestModel: AccountDetailsRequestModel(
+                hpaNumber: recordPtpMomEntity
+                        .allocatedAccountEntity?.loanAccountNumber ??
+                    ""));
+    if (result is Success<AccountDetailsEntity>) {
+      recordPtpMomEntity.userId = result.data.allocatedUser;
+      recordPtpMomEntity.allocatedAccountEntity =
+          _mapToAllocatedAccountEntity(result.data);
+      _updateUIBasedOnFields(emit);
+    } else if (result is Fail) {
+      emit(state.copyWith(showLoader: false));
+    }
   }
 
   FutureOr<void> _onCheckAllDeniedRestriction(

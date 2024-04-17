@@ -155,6 +155,12 @@ class MockAllocatedAccountSyncDBSource implements AllocatedAccountSyncDBSource {
     // TODO: implement updateReceiptsPrintableFlag
     throw UnimplementedError();
   }
+
+  @override
+  Future<bool> addAddressAllocatedAccount({required AllocatedAccountDB allocatedAccountDB, required ContactAddressListDB contactAddressListDB}) {
+    // TODO: implement addAddressAllocatedAccount
+    throw UnimplementedError();
+  }
 }
 
 class MockUserLocationDbDataSourceImpl extends Mock

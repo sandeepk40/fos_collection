@@ -39,6 +39,7 @@ class LinkedLoanState extends Equatable {
     this.searchText = "",
     this.latitude,
     this.longitude,
+    this.linkedLoanExecutiveList = const []
   });
 
   LinkedLoanState copyWith({
@@ -54,6 +55,7 @@ class LinkedLoanState extends Equatable {
     String? searchText,
     double? latitude,
     double? longitude,
+    List<LinkedLoanExecutiveEntity>? linkedLoanExecutiveList
   }) {
     return LinkedLoanState(
       status: status ?? this.status,
@@ -69,7 +71,9 @@ class LinkedLoanState extends Equatable {
       searchText: searchText ?? this.searchText,
       latitude: latitude ?? this.latitude,
       longitude: longitude ?? this.longitude,
-    );
+        linkedLoanExecutiveList:
+        linkedLoanExecutiveList ?? this.linkedLoanExecutiveList);
+
   }
 
   @override
@@ -86,5 +90,6 @@ class LinkedLoanState extends Equatable {
         searchText,
         latitude,
         longitude,
+        linkedLoanExecutiveList
       ];
 }

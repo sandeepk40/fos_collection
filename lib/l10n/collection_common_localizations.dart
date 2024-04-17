@@ -928,13 +928,13 @@ abstract class CollectionCommonLocalizations {
   /// No description provided for @collectionTableFieldsName.
   ///
   /// In en, this message translates to:
-  /// **'Executive \n (Total no. of contract)'**
+  /// **'Executive \n (Total no. of contracts)'**
   String get collectionTableFieldsName;
 
   /// No description provided for @collectionTableNoData.
   ///
   /// In en, this message translates to:
-  /// **'No Data'**
+  /// **'-'**
   String get collectionTableNoData;
 
   /// No description provided for @collectionTableYes.

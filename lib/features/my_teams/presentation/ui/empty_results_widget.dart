@@ -15,40 +15,37 @@ class EmptyResultsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Visibility(
-      visible: syncStatus != SyncStatus.inProgress,
-      child: Container(
-        child: Padding(
-          padding: const EdgeInsets.only(
-            left: Constants.kPadding8,
-            right: Constants.kPadding8,
-            bottom: Constants.kPadding16,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(
-                child: Align(
-                  alignment: Alignment.bottomCenter,
-                  child: Padding(
-                    padding: const EdgeInsets.only(
-                      left: Constants.kPadding54,
-                    ),
-                    child: Image.asset(
-                      context.getAsset(AppAsset.no_data_found_img),
-                      package: "dls",
-                      fit: BoxFit.fitWidth,
-                    ),
+    return Container(
+      child: Padding(
+        padding: const EdgeInsets.only(
+          left: Constants.kPadding8,
+          right: Constants.kPadding8,
+          bottom: Constants.kPadding16,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: Align(
+                alignment: Alignment.bottomCenter,
+                child: Padding(
+                  padding: const EdgeInsets.only(
+                    left: Constants.kPadding54,
+                  ),
+                  child: Image.asset(
+                    context.getAsset(AppAsset.no_data_found_img),
+                    package: "dls",
+                    fit: BoxFit.fitWidth,
                   ),
                 ),
               ),
-              Expanded(
-                  child: Text(
-                _getSyncStatusLabel(context, syncStatus),
-                textAlign: TextAlign.center,
-              )),
-            ],
-          ),
+            ),
+            Expanded(
+                child: Text(
+              _getSyncStatusLabel(context, syncStatus),
+              textAlign: TextAlign.center,
+            )),
+          ],
         ),
       ),
     );
@@ -57,7 +54,7 @@ class EmptyResultsWidget extends StatelessWidget {
   String _getSyncStatusLabel(BuildContext context, SyncStatus syncStatus) {
     switch (syncStatus) {
       case SyncStatus.inProgress:
-        return context.collectionCommonLocalization.syncInProcess;
+        return context.collectionCommonLocalization.noDataExists;
       case SyncStatus.failed:
       case SyncStatus.success:
         return context.collectionCommonLocalization.noDataExists;

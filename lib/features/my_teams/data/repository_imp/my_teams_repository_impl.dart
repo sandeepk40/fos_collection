@@ -54,11 +54,10 @@ class MyTeamsRepositoryImpl extends MyTeamsRepository {
           DateTime? lastSynced = responseModel.data?.lastSynced;
           final myTeamsActivities =
               <CollectionSummaryType, CollectionMetricItemResponse?>{};
-          if (responseModel.data?.ftd != null) {
+          if ((responseModel.data?.ftd != null ||
+              responseModel.data?.mtd != null)) {
             myTeamsActivities.addEntries(
                 [MapEntry(CollectionSummaryType.ftd, responseModel.data?.ftd)]);
-          }
-          if (responseModel.data?.mtd != null) {
             myTeamsActivities.addEntries(
                 [MapEntry(CollectionSummaryType.mtd, responseModel.data?.mtd)]);
           }

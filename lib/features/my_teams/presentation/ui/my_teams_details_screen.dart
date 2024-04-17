@@ -109,119 +109,176 @@ class MyTeamsDetailsScreenView extends StatelessWidget {
                                 ? EmptyResultsWidget(
                                     syncStatus: state.data.syncStatus,
                                   )
-                                : TabWidget(
-                                    contentPadding: EdgeInsets.zero,
-                                    color: AppColor.primary_white,
-                                    tabTitles: [
-                                      context.collectionCommonLocalization
-                                          .tabCollectionSummary,
-                                      context.collectionCommonLocalization
-                                          .tabActivityDetails,
-                                    ],
-                                    tabContent: [
-                                      CollectionsStickyTableWidget(
-                                        totalContract:
-                                            state.data.myTeamsData.isNotEmpty
-                                                ? state.selectedDataItem
-                                                    .collections.totalCount
-                                                : 0,
-                                        headers: state
-                                                .data.myTeamsData.isNotEmpty
-                                            ? state.selectedDataItem.collections
-                                                .headerRows
-                                                .map((e) {
-                                                return HeaderRow(
-                                                    order: state
-                                                        .data.myTeamsData
-                                                        .firstWhere((element) =>
-                                                            element.type ==
-                                                            state.selected)
-                                                        .collections
-                                                        .headerRows
-                                                        .indexOf(e),
-                                                    title: mapToCollectionsSummarySubTitle(
-                                                        context,
-                                                        enumFromString(
-                                                            CollectionSummaryMetricsType
-                                                                .values,
-                                                            e.key ?? "",
-                                                            CollectionSummaryMetricsType
-                                                                .undefined)),
-                                                    formatType: e.format
-                                                        .mapToTableHeaderFormatType());
-                                              }).toList()
-                                            : [],
-                                        bodyData: state
-                                                .data.myTeamsData.isNotEmpty
-                                            ? state.selectedDataItem.collections
-                                                .dataEntries
-                                                .map((key, value) {
-                                                return MapEntry(
-                                                    StickyColumn(
-                                                        title:
-                                                            "${key.name}\n(${key.contractCount?.toInt()})" ??
-                                                                "-"),
-                                                    value.map((element) {
-                                                      return StickyRow(
-                                                          order: element.order,
-                                                          value: element);
-                                                    }).toList());
-                                              })
-                                            : {},
-                                      ),
-                                      CollectionsStickyTableWidget(
-                                        totalContract:
-                                            state.data.myTeamsData.isNotEmpty
-                                                ? state.selectedDataItem
-                                                    .activities.totalCount
-                                                : 0,
-                                        headers: state
-                                                .data.myTeamsData.isNotEmpty
-                                            ? state.selectedDataItem.activities
-                                                .headerRows
-                                                .map((e) {
-                                                return HeaderRow(
-                                                    order: state
-                                                        .data.myTeamsData
-                                                        .firstWhere((element) =>
-                                                            element.type ==
-                                                            state.selected)
-                                                        .activities
-                                                        .headerRows
-                                                        .indexOf(e),
-                                                    title: mapToActivityDetailsSubTitle(
-                                                        context,
-                                                        enumFromString(
-                                                            CollectionSummaryActivityType
-                                                                .values,
-                                                            e.key ?? "",
-                                                            CollectionSummaryActivityType
-                                                                .undefined)),
-                                                    formatType: e.format
-                                                        .mapToTableHeaderFormatType());
-                                              }).toList()
-                                            : [],
-                                        bodyData: state
-                                                .data.myTeamsData.isNotEmpty
-                                            ? state.selectedDataItem.activities
-                                                .dataEntries
-                                                .map((key, value) {
-                                                return MapEntry(
-                                                    StickyColumn(
-                                                        title:
-                                                            "${key.name}\n(${key.contractCount?.toInt()})" ??
-                                                                "-"),
-                                                    value.map((element) {
-                                                      return StickyRow(
-                                                          order: element.order,
-                                                          value: element);
-                                                    }).toList());
-                                              })
-                                            : {},
+                                : (state.selectedDataItem.activities
+                                                .totalCount !=
+                                            0 ||
+                                        state.selectedDataItem.collections
+                                                .totalCount !=
+                                            0)
+                                    ? TabWidget(
+                                        contentPadding: EdgeInsets.zero,
+                                        color: AppColor.primary_white,
+                                        tabTitles: [
+                                          context.collectionCommonLocalization
+                                              .tabCollectionSummary,
+                                          context.collectionCommonLocalization
+                                              .tabActivityDetails,
+                                        ],
+                                        tabContent: [
+                                          (state.selectedDataItem.collections
+                                                      .totalCount !=
+                                                  0)
+                                              ? CollectionsStickyTableWidget(
+                                                  totalContract: state
+                                                          .data
+                                                          .myTeamsData
+                                                          .isNotEmpty
+                                                      ? state
+                                                          .selectedDataItem
+                                                          .collections
+                                                          .totalCount
+                                                      : 0,
+                                                  headers: state
+                                                          .data
+                                                          .myTeamsData
+                                                          .isNotEmpty
+                                                      ? state
+                                                          .selectedDataItem
+                                                          .collections
+                                                          .headerRows
+                                                          .map((e) {
+                                                          return HeaderRow(
+                                                              order: state.data
+                                                                  .myTeamsData
+                                                                  .firstWhere((element) =>
+                                                                      element.type ==
+                                                                      state
+                                                                          .selected)
+                                                                  .collections
+                                                                  .headerRows
+                                                                  .indexOf(e),
+                                                              title: mapToCollectionsSummarySubTitle(
+                                                                  context,
+                                                                  enumFromString(
+                                                                      CollectionSummaryMetricsType
+                                                                          .values,
+                                                                      e.key ??
+                                                                          "",
+                                                                      CollectionSummaryMetricsType
+                                                                          .undefined)),
+                                                              formatType: e
+                                                                  .format
+                                                                  .mapToTableHeaderFormatType());
+                                                        }).toList()
+                                                      : [],
+                                                  bodyData: state
+                                                          .data
+                                                          .myTeamsData
+                                                          .isNotEmpty
+                                                      ? state
+                                                          .selectedDataItem
+                                                          .collections
+                                                          .dataEntries
+                                                          .map((key, value) {
+                                                          return MapEntry(
+                                                              StickyColumn(
+                                                                  title:
+                                                                      "${key.name}\n(${key.contractCount?.toInt()})" ??
+                                                                          "-"),
+                                                              value.map(
+                                                                  (element) {
+                                                                return StickyRow(
+                                                                    order: element
+                                                                        .order,
+                                                                    value:
+                                                                        element);
+                                                              }).toList());
+                                                        })
+                                                      : {},
+                                                )
+                                              : EmptyResultsWidget(
+                                                  syncStatus:
+                                                      state.data.syncStatus,
+                                                ),
+                                          (state.selectedDataItem.activities
+                                                      .totalCount !=
+                                                  0)
+                                              ? CollectionsStickyTableWidget(
+                                                  totalContract: state
+                                                          .data
+                                                          .myTeamsData
+                                                          .isNotEmpty
+                                                      ? state.selectedDataItem
+                                                          .activities.totalCount
+                                                      : 0,
+                                                  headers: state
+                                                          .data
+                                                          .myTeamsData
+                                                          .isNotEmpty
+                                                      ? state.selectedDataItem
+                                                          .activities.headerRows
+                                                          .map((e) {
+                                                          return HeaderRow(
+                                                              order: state.data
+                                                                  .myTeamsData
+                                                                  .firstWhere((element) =>
+                                                                      element.type ==
+                                                                      state
+                                                                          .selected)
+                                                                  .activities
+                                                                  .headerRows
+                                                                  .indexOf(e),
+                                                              title: mapToActivityDetailsSubTitle(
+                                                                  context,
+                                                                  enumFromString(
+                                                                      CollectionSummaryActivityType
+                                                                          .values,
+                                                                      e.key ??
+                                                                          "",
+                                                                      CollectionSummaryActivityType
+                                                                          .undefined)),
+                                                              formatType: e
+                                                                  .format
+                                                                  .mapToTableHeaderFormatType());
+                                                        }).toList()
+                                                      : [],
+                                                  bodyData: state
+                                                          .data
+                                                          .myTeamsData
+                                                          .isNotEmpty
+                                                      ? state
+                                                          .selectedDataItem
+                                                          .activities
+                                                          .dataEntries
+                                                          .map((key, value) {
+                                                          return MapEntry(
+                                                              StickyColumn(
+                                                                  title:
+                                                                      "${key.name}\n(${key.contractCount?.toInt()})" ??
+                                                                          "-"),
+                                                              value.map(
+                                                                  (element) {
+                                                                return StickyRow(
+                                                                    order: element
+                                                                        .order,
+                                                                    value:
+                                                                        element);
+                                                              }).toList());
+                                                        })
+                                                      : {},
+                                                )
+                                              : EmptyResultsWidget(
+                                                  syncStatus:
+                                                      state.data.syncStatus,
+                                                )
+                                        ],
                                       )
-                                    ],
-                                  )
-                            : SizedBox(),
+                                    : EmptyResultsWidget(
+                                        syncStatus: state.data.syncStatus,
+                                      )
+                            : EmptyResultsWidget(
+                          syncStatus: state.data.syncStatus,
+                        ),
                       ),
                     ],
                   ),

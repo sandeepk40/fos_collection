@@ -422,10 +422,10 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get collectionTableTotal => 'Total';
 
   @override
-  String get collectionTableFieldsName => 'Executive \n (Total no. of contract)';
+  String get collectionTableFieldsName => 'Executive \n (Total no. of contracts)';
 
   @override
-  String get collectionTableNoData => 'No Data';
+  String get collectionTableNoData => '-';
 
   @override
   String get collectionTableYes => 'YES';

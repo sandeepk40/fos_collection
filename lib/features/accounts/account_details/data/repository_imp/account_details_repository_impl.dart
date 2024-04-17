@@ -324,9 +324,9 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                   accountDetailsData.loanDetails?.nextInstallmentAmount,
               repoStatus: accountDetailsData.loanDetails?.repoStatus,
               preApprovedSettlementOffer:
-                  accountDetailsData.loanDetails?.isPresettlementApproved,
+                  accountDetailsData.isPresettlementApproved,
               approvedSettlement:
-                  accountDetailsData.loanDetails?.isSettlementApproved,
+                  accountDetailsData.isSettlementApproved
             )
           : null,
       linkedLoanEntity: accountDetailsData.linkedLoanDetails
@@ -404,17 +404,17 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
       AccountDetailsData accountDetailsData) {
     List<AccountDetailsAlertEntity> accountAlerts = [];
 
-    if (accountDetailsData.loanDetails?.isPresettlementApproved == true) {
+    if (accountDetailsData.isPresettlementApproved == true) {
       accountAlerts.add(AccountDetailsAlertEntity(
           status:true,
-          date:accountDetailsData.loanDetails?.settlementValidTill,
+          date:accountDetailsData.settlementValidTill,
           alertType: AlertType.preApprovedSettlement));
     }
 
-    if (accountDetailsData.loanDetails?.isSettlementApproved == true) {
+    if (accountDetailsData.isSettlementApproved == true) {
       accountAlerts.add(AccountDetailsAlertEntity(
           status: true,
-          date:accountDetailsData.loanDetails?.settlementValidTill,
+          date:accountDetailsData.settlementValidTill,
           alertType: AlertType.settlement));
     }
 

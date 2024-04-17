@@ -59,6 +59,7 @@ LinkedLoanItemModel _$LinkedLoanItemModelFromJson(Map<String, dynamic> json) =>
       updatesCount: json['updatesCount'] as int? ?? 0,
       lineOfBusiness: json['lineOfBusiness'] as String? ?? '',
       hpaNo: json['hpaNo'] as String? ?? '',
+      executiveName: json['executiveName'] as String? ?? '',
       allocationUser: json['allocationUser'] as String? ?? '',
       dispositionAlert: json['dispositionAlerts'] == null
           ? null
@@ -68,9 +69,7 @@ LinkedLoanItemModel _$LinkedLoanItemModelFromJson(Map<String, dynamic> json) =>
           ? null
           : NonDispositionAlertModel.fromJson(
               json['nonDispositionAlerts'] as Map<String, dynamic>),
-    )
-      ..executiveName = json['executiveName'] as String? ?? ''
-      ..contactNumber = json['contactNumber'] as String? ?? '';
+    )..executiveContactNumber = json['executiveContactNumber'] as String? ?? '';
 
 Map<String, dynamic> _$LinkedLoanItemModelToJson(
         LinkedLoanItemModel instance) =>
@@ -81,7 +80,7 @@ Map<String, dynamic> _$LinkedLoanItemModelToJson(
       'hpaNo': instance.hpaNo,
       'executiveName': instance.executiveName,
       'allocationUser': instance.allocationUser,
-      'contactNumber': instance.contactNumber,
+      'executiveContactNumber': instance.executiveContactNumber,
       'dispositionAlerts': instance.dispositionAlert,
       'nonDispositionAlerts': instance.nonDispositionAlert,
     };

@@ -18,13 +18,12 @@ class LinkedLoanDataEntity extends Equatable {
     this.contactNumberList,
   });
 
-  LinkedLoanDataEntity copyWith({
-    totalNoOfAccountsToDisplay,
-    int? totalNoOfAccounts,
-    String? customerName,
-    List<LinkedLoanItemEntity>? linkedLoans,
-    List<ContactNumberEntity>? contactNumberList
-  }) {
+  LinkedLoanDataEntity copyWith(
+      {totalNoOfAccountsToDisplay,
+      int? totalNoOfAccounts,
+      String? customerName,
+      List<LinkedLoanItemEntity>? linkedLoans,
+      List<ContactNumberEntity>? contactNumberList}) {
     return LinkedLoanDataEntity(
       totalNoOfAccountsToDisplay:
           totalNoOfAccountsToDisplay ?? this.totalNoOfAccountsToDisplay,
@@ -70,7 +69,7 @@ class LinkedLoanItemEntity extends Equatable {
   String? hpaNo;
   String? executiveName;
   String? allocationUser;
-  String? contactNumber;
+  String? executiveContactNumber;
   DispositionAlertEntity? dispositionAlert;
   NonDispositionAlertEntity? nonDispositionAlert;
 
@@ -82,7 +81,7 @@ class LinkedLoanItemEntity extends Equatable {
     this.hpaNo,
     this.executiveName,
     this.allocationUser,
-    this.contactNumber,
+    this.executiveContactNumber,
     this.dispositionAlert,
     this.nonDispositionAlert,
   });
@@ -95,7 +94,7 @@ class LinkedLoanItemEntity extends Equatable {
     String? hpaNo,
     String? executiveName,
     String? allocationUser,
-    String? contactNumber,
+    String? executiveContactNumber,
     DispositionAlertEntity? dispositionAlert,
     NonDispositionAlertEntity? nonDispositionAlert,
   }) {
@@ -107,7 +106,8 @@ class LinkedLoanItemEntity extends Equatable {
       hpaNo: hpaNo ?? this.hpaNo,
       executiveName: executiveName ?? this.executiveName,
       allocationUser: allocationUser ?? this.allocationUser,
-      contactNumber: contactNumber ?? this.contactNumber,
+      executiveContactNumber:
+          executiveContactNumber ?? this.executiveContactNumber,
       dispositionAlert: dispositionAlert ?? this.dispositionAlert,
       nonDispositionAlert: nonDispositionAlert ?? this.nonDispositionAlert,
     );
@@ -122,7 +122,7 @@ class LinkedLoanItemEntity extends Equatable {
         hpaNo,
         executiveName,
         allocationUser,
-        contactNumber,
+        executiveContactNumber,
         dispositionAlert,
         nonDispositionAlert,
       ];

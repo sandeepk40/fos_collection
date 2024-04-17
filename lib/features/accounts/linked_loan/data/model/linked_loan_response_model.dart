@@ -72,8 +72,8 @@ class LinkedLoanItemModel {
   @JsonKey(name: "allocationUser", defaultValue: "")
   late String? allocationUser;
 
-  @JsonKey(name: "contactNumber", defaultValue: "")
-  late String? contactNumber;
+  @JsonKey(name: "executiveContactNumber", defaultValue: "")
+  late String? executiveContactNumber;
 
   @JsonKey(name: "dispositionAlerts")
   late DispositionAlertModel? dispositionAlert;
@@ -88,7 +88,7 @@ class LinkedLoanItemModel {
     this.hpaNo,
     this.executiveName,
     this.allocationUser,
-    this.contactNumber,
+    this.executiveContactNumber,
     this.dispositionAlert,
     this.nonDispositionAlert,
   });

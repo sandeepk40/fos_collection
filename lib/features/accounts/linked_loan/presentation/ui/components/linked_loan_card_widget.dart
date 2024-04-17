@@ -34,8 +34,7 @@ class LinkedLoanCardWidget extends StatelessWidget {
     return InkWell(
       onTap: () {},
       child: Container(
-        padding: const EdgeInsets.only(
-            top: Constants.kPadding16, bottom: Constants.kPadding16),
+        padding: const EdgeInsets.only(top: Constants.kPadding16),
         margin: const EdgeInsets.symmetric(
             horizontal: Constants.kPadding20, vertical: Constants.kPadding10),
         decoration: _getShadowDecoration(context),
@@ -116,7 +115,7 @@ class LinkedLoanCardWidget extends StatelessWidget {
                                         Theme.of(context).textTheme.bodySmall,
                                   ),
                                   Text(
-                                    linkedLoanItem.contactNumber ?? "",
+                                    linkedLoanItem.executiveContactNumber ?? "",
                                     style:
                                         Theme.of(context).textTheme.titleMedium,
                                   ),
@@ -138,12 +137,12 @@ class LinkedLoanCardWidget extends StatelessWidget {
                                 ),
                                 onPressed: () {
                                   if (linkedLoanItem
-                                          .contactNumber?.isNotEmpty ??
+                                          .executiveContactNumber?.isNotEmpty ??
                                       false) {
                                     context.read<LinkedLoanBloc>().add(
-                                          OnExecutiveCallTapEvent(
-                                              linkedLoanItem.contactNumber ??
-                                                  ""),
+                                          OnExecutiveCallTapEvent(linkedLoanItem
+                                                  .executiveContactNumber ??
+                                              ""),
                                         );
                                   }
                                 },
@@ -254,6 +253,16 @@ class LinkedLoanCardWidget extends StatelessWidget {
                                         ?.legalInitiatedDate ??
                                     ""),
                           ),
+                        if ((linkedLoanItem.nonDispositionAlert?.paymentDate
+                                    ?.isNotEmpty ??
+                                false) ||
+                            (linkedLoanItem.nonDispositionAlert
+                                    ?.repossessionDate?.isNotEmpty ??
+                                false) ||
+                            (linkedLoanItem
+                                    .nonDispositionAlert?.legalInitiated ??
+                                false))
+                          const SizedBox(height: Constants.kPadding10),
                       ],
                     ),
                   ),

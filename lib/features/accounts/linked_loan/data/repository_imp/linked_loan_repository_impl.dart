@@ -86,7 +86,7 @@ class LinkedLoanRepositoryImpl extends LinkedLoanRepository {
                       e.nonDispositionAlert?.repossessionDate),
                   repossessionStatus: e.nonDispositionAlert?.repossessionStatus,
                 ),
-                contactNumber: e.contactNumber,
+                executiveContactNumber: e.executiveContactNumber,
                 executiveName: e.executiveName,
                 hpaNo: e.hpaNo,
                 lineOfBusiness: e.lineOfBusiness,

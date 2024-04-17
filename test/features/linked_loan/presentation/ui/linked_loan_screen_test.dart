@@ -10,6 +10,9 @@ import "package:fos_collection/features/accounts/linked_loan/data/repository_imp
 import "package:fos_collection/features/accounts/linked_loan/data/repository_imp/linked_loan_repository_impl.dart";
 import "package:fos_collection/features/accounts/linked_loan/presentation/bloc/linked_loan_bloc.dart";
 import "package:fos_collection/features/accounts/linked_loan/presentation/ui/linked_loan_screen.dart";
+import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
+import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
+import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "package:mocktail/mocktail.dart";
 
 import "../../../common/testable_widget_wrapper.dart";
@@ -24,6 +27,14 @@ void main() {
   late LinkedLoanFilterRepositoryImpl linkedLoanFilterRepositoryImpl;
   late LinkedLoanRepositoryImpl linkedLoanRepositoryImpl;
   late MockNavigatorObserver mockNavigatorObserver;
+  final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
+      onlineCallRepo: OnlineCallRepositoryImpl(
+          networkInfo: MockNetworkConnectivityInfo(),
+          onlineCallApi: MockOnlineCallApi()),
+      callStatusRepository: CallStatusRepositoryImpl(
+          networkInfo: MockNetworkConnectivityInfo(),
+          callStatusInfoApi: MockCallStatusCompletedApi()),
+      allocatedAccountsRepository: MockAllocatedAccountsRepository());
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -52,9 +63,15 @@ void main() {
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       mockObserver: mockNavigatorObserver,
-      childWidget: BlocProvider<LinkedLoanBloc>(
-        create: (_) => linkedLoanBloc
-          ..add(LinkedLoanInitialEvent(getAccountDetailsEntity())),
+      childWidget: MultiBlocProvider(
+        providers: [
+          BlocProvider<LinkedLoanBloc>(
+            create: (_) => linkedLoanBloc
+              ..add(LinkedLoanInitialEvent(getAccountDetailsEntity(),
+                  isInitialAPICall: true)),
+          ),
+          BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        ],
         child: LinkedLoanView(
           accountDetailsEntity: getAccountDetailsEntity(),
         ),
@@ -89,9 +106,15 @@ void main() {
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       mockObserver: mockNavigatorObserver,
-      childWidget: BlocProvider<LinkedLoanBloc>(
-        create: (_) => linkedLoanBloc
-          ..add(LinkedLoanInitialEvent(getAccountDetailsEntity())),
+      childWidget: MultiBlocProvider(
+        providers: [
+          BlocProvider<LinkedLoanBloc>(
+            create: (_) => linkedLoanBloc
+              ..add(LinkedLoanInitialEvent(getAccountDetailsEntity(),
+                  isInitialAPICall: true)),
+          ),
+          BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        ],
         child: LinkedLoanView(
           accountDetailsEntity: getAccountDetailsEntity(),
         ),
@@ -144,9 +167,15 @@ void main() {
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       mockObserver: mockNavigatorObserver,
-      childWidget: BlocProvider<LinkedLoanBloc>(
-        create: (_) => linkedLoanBloc
-          ..add(LinkedLoanInitialEvent(getAccountDetailsEntity())),
+      childWidget: MultiBlocProvider(
+        providers: [
+          BlocProvider<LinkedLoanBloc>(
+            create: (_) => linkedLoanBloc
+              ..add(LinkedLoanInitialEvent(getAccountDetailsEntity(),
+                  isInitialAPICall: true)),
+          ),
+          BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        ],
         child: LinkedLoanView(
           accountDetailsEntity: getAccountDetailsEntity(),
         ),
@@ -192,9 +221,15 @@ void main() {
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       mockObserver: mockNavigatorObserver,
-      childWidget: BlocProvider<LinkedLoanBloc>(
-        create: (_) => linkedLoanBloc
-          ..add(LinkedLoanInitialEvent(getAccountDetailsEntity())),
+      childWidget: MultiBlocProvider(
+        providers: [
+          BlocProvider<LinkedLoanBloc>(
+            create: (_) => linkedLoanBloc
+              ..add(LinkedLoanInitialEvent(getAccountDetailsEntity(),
+                  isInitialAPICall: true)),
+          ),
+          BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        ],
         child: LinkedLoanView(
           accountDetailsEntity: getAccountDetailsEntity(),
         ),
@@ -267,9 +302,15 @@ void main() {
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       mockObserver: mockNavigatorObserver,
-      childWidget: BlocProvider<LinkedLoanBloc>(
-        create: (_) => linkedLoanBloc
-          ..add(LinkedLoanInitialEvent(getAccountDetailsEntity())),
+      childWidget: MultiBlocProvider(
+        providers: [
+          BlocProvider<LinkedLoanBloc>(
+            create: (_) => linkedLoanBloc
+              ..add(LinkedLoanInitialEvent(getAccountDetailsEntity(),
+                  isInitialAPICall: true)),
+          ),
+          BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        ],
         child: LinkedLoanView(
           accountDetailsEntity: getAccountDetailsEntity(),
         ),
@@ -346,9 +387,15 @@ void main() {
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       mockObserver: mockNavigatorObserver,
-      childWidget: BlocProvider<LinkedLoanBloc>(
-        create: (_) => linkedLoanBloc
-          ..add(LinkedLoanInitialEvent(getAccountDetailsEntity())),
+      childWidget: MultiBlocProvider(
+        providers: [
+          BlocProvider<LinkedLoanBloc>(
+            create: (_) => linkedLoanBloc
+              ..add(LinkedLoanInitialEvent(getAccountDetailsEntity(),
+                  isInitialAPICall: true)),
+          ),
+          BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        ],
         child: LinkedLoanView(
           accountDetailsEntity: getAccountDetailsEntity(),
         ),

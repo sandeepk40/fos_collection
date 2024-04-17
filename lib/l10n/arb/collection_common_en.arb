@@ -147,5 +147,9 @@
  "customersNonContactable": "No. of customers non-contactable",
  "distance": "Kms travelled",
  "sso":"SSO",
- "yms":"YMS"
+ "yms":"YMS",
+ "lowBatteryWarningTitle": "Low battery (<= 20%)!",
+ "lowBatteryWarningSubTitle": "If the battery charge goes below 10%, application access will be blocked.",
+ "lowBatteryDangerTitle": "Low battery (<=10%)! battery remaining - Access blocked.",
+ "lowBatteryDangerSubTitle": "Please charge your device to continue using the application."
  }

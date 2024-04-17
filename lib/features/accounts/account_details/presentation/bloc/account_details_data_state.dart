@@ -28,6 +28,11 @@ enum AccountDetailStatus {
   getStatCardFailure,
 }
 
+enum AccountDetailsListener {
+  lowBatteryLevelWarning,
+  lowBatteryLevelDanger,
+}
+
 class AccountDetailsAlert extends Equatable {
   final AppAsset? image;
   final String title;
@@ -55,31 +60,33 @@ class AccountDetailsAlert extends Equatable {
 }
 
 class AccountDetailsDataState extends Equatable {
-  AccountDetailsDataState(
-      {this.callerId,
-      this.status = AccountDetailStatus.none,
-      this.hpaNumber,
-      this.key,
-      this.hasMultipleContactNumbers = false,
-      this.contactNumberListEntity = const [],
-      this.accountDetailsEntity,
-      this.accountDetailsAlert,
-      this.receiptEntity,
-      this.customerNumber,
-      this.actionType,
-      this.errorMessage,
-      this.callStatusEntity,
-      this.stateCounter = 0,
-      this.latitude,
-      this.longitude,
-      this.isPrinterConnected = false,
-      this.legalHistoryDocs = const [],
-      this.legalHistoryPDFDocs = const [],
-      this.docSubType,
-      this.docType,
-      this.fileName,
-      this.statCardData,
-      this.alerts});
+  AccountDetailsDataState({
+    this.callerId,
+    this.status = AccountDetailStatus.none,
+    this.hpaNumber,
+    this.key,
+    this.hasMultipleContactNumbers = false,
+    this.contactNumberListEntity = const [],
+    this.accountDetailsEntity,
+    this.accountDetailsAlert,
+    this.receiptEntity,
+    this.customerNumber,
+    this.actionType,
+    this.errorMessage,
+    this.callStatusEntity,
+    this.stateCounter = 0,
+    this.latitude,
+    this.longitude,
+    this.isPrinterConnected = false,
+    this.legalHistoryDocs = const [],
+    this.legalHistoryPDFDocs = const [],
+    this.docSubType,
+    this.docType,
+    this.fileName,
+    this.statCardData,
+    this.alerts,
+    this.accountDetailsListener,
+  });
 
   final String? callerId;
   final AccountDetailStatus? status;
@@ -111,59 +118,65 @@ class AccountDetailsDataState extends Equatable {
   final String? fileName;
   final List<AccountDetailsAlertEntity>? alerts;
 
-  AccountDetailsDataState copyWith(
-      {String? callerId,
-      AccountDetailStatus? status,
-      String? hpaNumber,
-      Key? key,
-      bool? hasMultipleContactNumbers,
-      List<ContactNumberEntity>? contactNumberListEntity,
-      AccountDetailsEntity? accountDetailsEntity,
-      AccountDetailsAlert? accountDetailsAlert,
-      PaymentReceiptEntity? receiptEntity,
-      String? customerNumber,
-      ContactActionItemType? actionType,
-      List<ContactNumberEntity>? listContactNumberEntity,
-      String? errorMessage,
-      CallStatusEntity? callStatusEntity,
-      int? stateCounter,
-      double? latitude,
-      double? longitude,
-      bool isPrinterConnected = false,
-      List<Uint8List>? legalHistoryDocs,
-      List<Uint8List>? legalHistoryPDFDocs,
-      String? docSubType,
-      FileType? docType,
-      String? statCardData,
-      String? fileName,
-      List<AccountDetailsAlertEntity>? alerts}) {
+  final AccountDetailsListener? accountDetailsListener;
+
+  AccountDetailsDataState copyWith({
+    String? callerId,
+    AccountDetailStatus? status,
+    String? hpaNumber,
+    Key? key,
+    bool? hasMultipleContactNumbers,
+    List<ContactNumberEntity>? contactNumberListEntity,
+    AccountDetailsEntity? accountDetailsEntity,
+    AccountDetailsAlert? accountDetailsAlert,
+    PaymentReceiptEntity? receiptEntity,
+    String? customerNumber,
+    ContactActionItemType? actionType,
+    List<ContactNumberEntity>? listContactNumberEntity,
+    String? errorMessage,
+    CallStatusEntity? callStatusEntity,
+    int? stateCounter,
+    double? latitude,
+    double? longitude,
+    bool isPrinterConnected = false,
+    List<Uint8List>? legalHistoryDocs,
+    List<Uint8List>? legalHistoryPDFDocs,
+    String? docSubType,
+    FileType? docType,
+    String? statCardData,
+    String? fileName,
+    List<AccountDetailsAlertEntity>? alerts,
+    AccountDetailsListener? accountDetailsListener,
+  }) {
     return AccountDetailsDataState(
-        callerId: callerId ?? this.callerId,
-        status: status ?? this.status,
-        hpaNumber: hpaNumber ?? this.hpaNumber,
-        key: key ?? this.key,
-        hasMultipleContactNumbers:
-            hasMultipleContactNumbers ?? this.hasMultipleContactNumbers,
-        contactNumberListEntity:
-            contactNumberListEntity ?? this.contactNumberListEntity,
-        accountDetailsEntity: accountDetailsEntity ?? this.accountDetailsEntity,
-        accountDetailsAlert: accountDetailsAlert ?? this.accountDetailsAlert,
-        receiptEntity: receiptEntity ?? this.receiptEntity,
-        customerNumber: customerNumber ?? this.customerNumber,
-        actionType: actionType ?? this.actionType,
-        errorMessage: errorMessage ?? this.errorMessage,
-        callStatusEntity: callStatusEntity ?? this.callStatusEntity,
-        stateCounter: stateCounter ?? this.stateCounter,
-        latitude: latitude ?? this.latitude,
-        longitude: longitude ?? this.longitude,
-        isPrinterConnected: isPrinterConnected,
-        legalHistoryDocs: legalHistoryDocs ?? this.legalHistoryDocs,
-        legalHistoryPDFDocs: legalHistoryPDFDocs ?? this.legalHistoryPDFDocs,
-        docSubType: docSubType ?? this.docSubType,
-        docType: docType ?? this.docType,
-        statCardData: statCardData ?? this.statCardData,
-        fileName: fileName ?? this.fileName,
-        alerts: alerts ?? this.alerts);
+      callerId: callerId ?? this.callerId,
+      status: status ?? this.status,
+      hpaNumber: hpaNumber ?? this.hpaNumber,
+      key: key ?? this.key,
+      hasMultipleContactNumbers:
+          hasMultipleContactNumbers ?? this.hasMultipleContactNumbers,
+      contactNumberListEntity:
+          contactNumberListEntity ?? this.contactNumberListEntity,
+      accountDetailsEntity: accountDetailsEntity ?? this.accountDetailsEntity,
+      accountDetailsAlert: accountDetailsAlert ?? this.accountDetailsAlert,
+      receiptEntity: receiptEntity ?? this.receiptEntity,
+      customerNumber: customerNumber ?? this.customerNumber,
+      actionType: actionType ?? this.actionType,
+      errorMessage: errorMessage ?? this.errorMessage,
+      callStatusEntity: callStatusEntity ?? this.callStatusEntity,
+      stateCounter: stateCounter ?? this.stateCounter,
+      latitude: latitude ?? this.latitude,
+      longitude: longitude ?? this.longitude,
+      isPrinterConnected: isPrinterConnected,
+      legalHistoryDocs: legalHistoryDocs ?? this.legalHistoryDocs,
+      legalHistoryPDFDocs: legalHistoryPDFDocs ?? this.legalHistoryPDFDocs,
+      docSubType: docSubType ?? this.docSubType,
+      docType: docType ?? this.docType,
+      statCardData: statCardData ?? this.statCardData,
+      fileName: fileName ?? this.fileName,
+      alerts: alerts ?? this.alerts,
+      accountDetailsListener: accountDetailsListener ?? null,
+    );
   }
 
   @override
@@ -187,6 +200,7 @@ class AccountDetailsDataState extends Equatable {
         legalHistoryDocs,
         legalHistoryPDFDocs,
         docSubType,
-        alerts
+        alerts,
+        accountDetailsListener,
       ];
 }

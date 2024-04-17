@@ -28,6 +28,8 @@ import "../../../../common/account/domain/entities/contact_address_entity.dart";
 import "../../../../common/attachments_viewer/attachment_view_screen.dart";
 import "../../../../common/components/contact_number_list_widget.dart";
 import "../../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
+import "../../../../common/services/domain/repository/battery_manager.dart";
+import "../../../../common/utils/battery_status_dialog_helper.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../nach/nach_constants.dart";
@@ -429,6 +431,17 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       if (msg != "") {
                         var snackBar = SnackBar(content: Text(msg));
                         ScaffoldMessenger.of(context).showSnackBar(snackBar);
+                      }
+                      if (state.accountDetailsListener ==
+                          AccountDetailsListener.lowBatteryLevelWarning) {
+                        BatteryStatusDialogHelper.showLowBatteryDialog(
+                            buildContext: context,
+                            batteryLevelStatus: BatteryLevelStatus.warning);
+                      } else if (state.accountDetailsListener ==
+                          AccountDetailsListener.lowBatteryLevelDanger) {
+                        BatteryStatusDialogHelper.showLowBatteryDialog(
+                            buildContext: context,
+                            batteryLevelStatus: BatteryLevelStatus.danger);
                       }
                     }),
                     BlocListener<CloudTelephonyBloc, CloudTelephonyDataState>(
@@ -1017,7 +1030,11 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
             isAllocatedUser: allocatedToCurrentUser ?? true,
             isCollectPaymentStatus: true,
           );
-        }));
+        })).then((value) {
+          context
+              .read<AccountDetailsBloc>()
+              .add(GetBatteryLevelAccDetailsEvent());
+        });
       case ContactActionItemType.paymentLink:
         return collectionGlobalNavigatorKey.currentState
             ?.push(MaterialPageRoute(builder: (context) {
@@ -1026,7 +1043,11 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
             isAllocatedUser: allocatedToCurrentUser ?? true,
             isSendPaymentLinkStatus: true,
           );
-        }));
+        })).then((value) {
+          context
+              .read<AccountDetailsBloc>()
+              .add(GetBatteryLevelAccDetailsEvent());
+        });
       default:
         return null;
     }

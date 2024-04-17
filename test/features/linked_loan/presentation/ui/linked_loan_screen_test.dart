@@ -67,8 +67,7 @@ void main() {
         providers: [
           BlocProvider<LinkedLoanBloc>(
             create: (_) => linkedLoanBloc
-              ..add(LinkedLoanInitialEvent(getAccountDetailsEntity(),
-                  isInitialAPICall: true)),
+              ..add(LinkedLoanInitialEvent(getAccountDetailsEntity())),
           ),
           BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
         ],
@@ -110,8 +109,7 @@ void main() {
         providers: [
           BlocProvider<LinkedLoanBloc>(
             create: (_) => linkedLoanBloc
-              ..add(LinkedLoanInitialEvent(getAccountDetailsEntity(),
-                  isInitialAPICall: true)),
+              ..add(LinkedLoanInitialEvent(getAccountDetailsEntity())),
           ),
           BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
         ],
@@ -171,8 +169,7 @@ void main() {
         providers: [
           BlocProvider<LinkedLoanBloc>(
             create: (_) => linkedLoanBloc
-              ..add(LinkedLoanInitialEvent(getAccountDetailsEntity(),
-                  isInitialAPICall: true)),
+              ..add(LinkedLoanInitialEvent(getAccountDetailsEntity())),
           ),
           BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
         ],
@@ -225,8 +222,7 @@ void main() {
         providers: [
           BlocProvider<LinkedLoanBloc>(
             create: (_) => linkedLoanBloc
-              ..add(LinkedLoanInitialEvent(getAccountDetailsEntity(),
-                  isInitialAPICall: true)),
+              ..add(LinkedLoanInitialEvent(getAccountDetailsEntity())),
           ),
           BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
         ],
@@ -306,8 +302,7 @@ void main() {
         providers: [
           BlocProvider<LinkedLoanBloc>(
             create: (_) => linkedLoanBloc
-              ..add(LinkedLoanInitialEvent(getAccountDetailsEntity(),
-                  isInitialAPICall: true)),
+              ..add(LinkedLoanInitialEvent(getAccountDetailsEntity())),
           ),
           BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
         ],
@@ -391,8 +386,7 @@ void main() {
         providers: [
           BlocProvider<LinkedLoanBloc>(
             create: (_) => linkedLoanBloc
-              ..add(LinkedLoanInitialEvent(getAccountDetailsEntity(),
-                  isInitialAPICall: true)),
+              ..add(LinkedLoanInitialEvent(getAccountDetailsEntity())),
           ),
           BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
         ],

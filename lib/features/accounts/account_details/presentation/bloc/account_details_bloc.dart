@@ -15,7 +15,6 @@ import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
-import "../../../../../core/utils/network_helper.dart";
 import "../../../../../core/utils/printer_utils.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../network/network_service.dart";
@@ -29,6 +28,8 @@ import "../../../../common/latlong/data/datasource/remote/lat_long_api.dart";
 import "../../../../common/latlong/data/model/lat_long_response_model.dart";
 import "../../../../common/latlong/data/repository_imp/lat_long_repository_impl.dart";
 import "../../../../common/latlong/domain/repositories/lat_long_repository.dart";
+import "../../../../common/services/data/respository_impl/battery_manager_impl.dart";
+import "../../../../common/services/domain/repository/battery_manager.dart";
 import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../common/user/domain/repository/user_info_repository.dart";
@@ -51,6 +52,7 @@ import "../../data/repository_imp/payment_history_repository_impl.dart";
 import "../../data/repository_imp/record_payment_print_repository_impl.dart";
 import "../../data/repository_imp/resend_receipt_repository_impl.dart";
 import "../../domain/entities/accordion_entity.dart";
+import "../../domain/entities/account_details_alert_entity.dart";
 import "../../domain/entities/account_details_entity.dart";
 import "../../domain/entities/customer_details_entity.dart";
 import "../../domain/entities/get_statcard_entity.dart";
@@ -62,9 +64,9 @@ import "../../domain/repositories/legal_history_repository.dart";
 import "../../domain/repositories/payment_history_repository.dart";
 import "../../domain/repositories/record_payment_print_repository.dart";
 import "../../domain/repositories/resend_receipt_repository.dart";
+import "package:collection/collection.dart";
 import "../account_details_constants.dart";
 import "../ui/components/doc_sub_type_enum_extensions.dart";
-
 part "account_details_data_state.dart";
 part "account_details_event.dart";
 
@@ -92,6 +94,7 @@ class AccountDetailsBloc
   late GetStatCardRepository getStatCardRepository;
   late RecordPaymentPrintRepository? recordPaymentPrintRepository;
   late UserLocationDbDataSourceImpl userLocationDbDataSourceImpl;
+  final BatteryManager _batteryManager;
 
   AccountDetailsBloc({
     AccountDetailsRepository? accountDetailsRepo,
@@ -104,7 +107,9 @@ class AccountDetailsBloc
     LatLongRepository? latLongRepo,
     LegalHistoryRepository? legalHistoryRepo,
     GetStatCardRepository? getStatCardRepository,
-  }) : super(AccountDetailsDataState(
+    BatteryManager? batteryManager,
+  })  : _batteryManager = batteryManager ?? BatteryManagerImpl(),
+        super(AccountDetailsDataState(
             status: AccountDetailStatus.initial,
             accountDetailsEntity: AccountDetailsEntity())) {
     if (Platform.isAndroid) {
@@ -160,6 +165,7 @@ class AccountDetailsBloc
         userLocationDbDataSourceImpl ?? UserLocationDbDataSourceImpl();
 
     on<GetAccountDetailsEvent>(_getAccountDetails);
+    on<GetBatteryLevelAccDetailsEvent>(_getGetBatteryLevel);
     on<AccountAccordionExpandEvent>(_onExpansionChanged);
     on<ResendReceiptEvent>(_resendReceipt);
     on<PrintDataEvent>(_onPrintReceipt);
@@ -168,6 +174,7 @@ class AccountDetailsBloc
     on<ContactApplicationClickEvent>(_selectApplicationForContact);
     on<GetStatCardClickEvent>(_getStatCard);
     on<GetLegalHistoryEvent>(_getLegalHistory);
+    on<ViewMoreOrLessEvent>(_toggleViewMoreLessAlerts);
   }
 
   int uniqueStateCounter() {
@@ -182,6 +189,7 @@ class AccountDetailsBloc
     AllocatedAccountEntity? allocatedAccountEntity = allocatedAccountsRepository
         .fetchAccountForSelectedHPA(event.accountDetailsRequestModel.hpaNumber);
     legalInitiated = allocatedAccountEntity?.legalInitiated ?? false;
+    contactNumberListEntity = allocatedAccountEntity?.contactNumberList ?? [];
     emit(state.copyWith(
       status: AccountDetailStatus.loading,
     ));
@@ -197,11 +205,43 @@ class AccountDetailsBloc
     final Result<AccountDetailsEntity> result =
         await accountDetailsRepository.fetchAccountDetails(
             accountDetailsRequestModel: event.accountDetailsRequestModel);
+
+    AccountDetailsListener? accountDetailsListener =
+        await _getBatteryStatusAlert;
     if (result is Success<AccountDetailsEntity>) {
-      _handleAccountDetailsSuccess(emit, result.data);
+      _handleAccountDetailsSuccess(
+        emit: emit,
+        accEntity: result.data,
+        accountDetailsListener: accountDetailsListener,
+      );
     } else if (result is Fail) {
-      _handleAccountDetailsFailure(emit, result as Fail);
+      _handleAccountDetailsFailure(
+        emit: emit,
+        failure: result as Fail,
+        accountDetailsListener: accountDetailsListener,
+      );
     }
+  }
+
+  Future<AccountDetailsListener?> get _getBatteryStatusAlert async {
+    BatteryLevelStatus batteryLevelStatus =
+        await _batteryManager.getBatteryStatus;
+    if (batteryLevelStatus == BatteryLevelStatus.warning) {
+      return AccountDetailsListener.lowBatteryLevelWarning;
+    } else if (batteryLevelStatus == BatteryLevelStatus.danger) {
+      return AccountDetailsListener.lowBatteryLevelDanger;
+    }
+    return null;
+  }
+
+  FutureOr<void> _getGetBatteryLevel(GetBatteryLevelAccDetailsEvent event,
+      Emitter<AccountDetailsDataState> emit) async {
+    AccountDetailsListener? accountDetailsListener =
+        await _getBatteryStatusAlert;
+    emit(state.copyWith(
+      stateCounter: uniqueStateCounter(),
+      accountDetailsListener: accountDetailsListener,
+    ));
   }
 
   FutureOr<void> _onExpansionChanged(AccountAccordionExpandEvent event,
@@ -227,15 +267,23 @@ class AccountDetailsBloc
     }
   }
 
-  void _handleAccountDetailsFailure(
-      Emitter<AccountDetailsDataState> emit, Fail failure) {
+  void _handleAccountDetailsFailure({
+    required Emitter<AccountDetailsDataState> emit,
+    required Fail failure,
+    AccountDetailsListener? accountDetailsListener,
+  }) {
     emit(state.copyWith(
-        errorMessage: failure.errorMessage ?? "",
-        status: AccountDetailStatus.accountDetailsFailure));
+      errorMessage: failure.errorMessage ?? "",
+      status: AccountDetailStatus.accountDetailsFailure,
+      accountDetailsListener: accountDetailsListener,
+    ));
   }
 
-  void _handleAccountDetailsSuccess(
-      Emitter<AccountDetailsDataState> emit, AccountDetailsEntity accEntity) {
+  void _handleAccountDetailsSuccess({
+    required Emitter<AccountDetailsDataState> emit,
+    required AccountDetailsEntity accEntity,
+    AccountDetailsListener? accountDetailsListener,
+  }) {
     AccountDetailsEntity accountDetailsEntity = accEntity;
     contactNumberListEntity =
         accEntity.borrowerDetailsEntity?.contactNumbers ?? [];
@@ -255,8 +303,10 @@ class AccountDetailsBloc
         borrowerCoBorrowerTabs:
             accountDetailsEntity.getBorrowerCoBorrowerTabs());
     emit(state.copyWith(
-        status: AccountDetailStatus.accountDetailsSuccess,
-        accountDetailsEntity: accountDetailsEntity));
+      status: AccountDetailStatus.accountDetailsSuccess,
+      accountDetailsEntity: accountDetailsEntity,
+      accountDetailsListener: accountDetailsListener,
+    ));
   }
 
   Future<void> _getPaymentHistory(Emitter<AccountDetailsDataState> emit,
@@ -280,7 +330,7 @@ class AccountDetailsBloc
         0) {
       contactNumberEntity = accountDetailsEntity
           .borrowerDetailsEntity?.contactNumbers
-          ?.firstWhere((element) => element.type == kPrimaryNumber);
+          ?.firstWhereOrNull((element) => element.type == kPrimaryNumber);
       contactNo = contactNumberEntity?.phoneNumber ?? "";
     }
 
@@ -491,7 +541,10 @@ class AccountDetailsBloc
   FutureOr<void> _selectApplicationForContact(
       ContactApplicationClickEvent event,
       Emitter<AccountDetailsDataState> emit) async {
-    refineMobileNumberFromContactNumberEntityModel(event.contactList);
+    AllocatedAccountEntity? allocatedAccountEntity =
+        allocatedAccountsRepository.fetchAccountForSelectedHPA(event.hpaNumber);
+    refineMobileNumberFromContactNumberEntityModel(
+        allocatedAccountEntity?.contactNumberList ?? []);
     int numberOfContactNumber = _checkNumberOfMobileContacts();
 
     if (numberOfContactNumber == 0) {
@@ -699,5 +752,12 @@ class AccountDetailsBloc
           title: errorTitle,
           description: kDocumentNotAvailableMsg),
     ));
+  }
+
+  Future<void> _toggleViewMoreLessAlerts(
+      ViewMoreOrLessEvent event, Emitter<AccountDetailsDataState> emit) async {
+    emit(state.copyWith(
+        status: AccountDetailStatus.alertExpansionCollapse,
+        isAlertListExpanded: !(event.isAlertListExpanded ?? false)));
   }
 }

@@ -26,6 +26,12 @@ enum AccountDetailStatus {
   getStatCardLoading,
   getStatCardSuccess,
   getStatCardFailure,
+  alertExpansionCollapse
+}
+
+enum AccountDetailsListener {
+  lowBatteryLevelWarning,
+  lowBatteryLevelDanger,
 }
 
 class AccountDetailsAlert extends Equatable {
@@ -79,6 +85,9 @@ class AccountDetailsDataState extends Equatable {
     this.docType,
     this.fileName,
     this.statCardData,
+    this.alerts,
+    this.isAlertListExpanded,
+    this.accountDetailsListener,
   });
 
   final String? callerId;
@@ -109,6 +118,9 @@ class AccountDetailsDataState extends Equatable {
   final FileType? docType;
   final String? statCardData;
   final String? fileName;
+  final List<AccountDetailsAlertEntity>? alerts;
+  final bool? isAlertListExpanded;
+  final AccountDetailsListener? accountDetailsListener;
 
   AccountDetailsDataState copyWith({
     String? callerId,
@@ -135,6 +147,9 @@ class AccountDetailsDataState extends Equatable {
     FileType? docType,
     String? statCardData,
     String? fileName,
+    List<AccountDetailsAlertEntity>? alerts,
+    bool? isAlertListExpanded,
+    AccountDetailsListener? accountDetailsListener,
   }) {
     return AccountDetailsDataState(
       callerId: callerId ?? this.callerId,
@@ -162,6 +177,9 @@ class AccountDetailsDataState extends Equatable {
       docType: docType ?? this.docType,
       statCardData: statCardData ?? this.statCardData,
       fileName: fileName ?? this.fileName,
+      alerts: alerts ?? this.alerts,
+      isAlertListExpanded: isAlertListExpanded ?? this.isAlertListExpanded,
+      accountDetailsListener: accountDetailsListener ?? null,
     );
   }
 
@@ -185,6 +203,9 @@ class AccountDetailsDataState extends Equatable {
         isPrinterConnected,
         legalHistoryDocs,
         legalHistoryPDFDocs,
-        docSubType
+        docSubType,
+        alerts,
+        isAlertListExpanded,
+        accountDetailsListener
       ];
 }

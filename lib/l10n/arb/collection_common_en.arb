@@ -138,8 +138,8 @@
  "youUsedApplicationInOfflineModeBeyondLimit": "You used the application in offline mode beyond allowed duration.\nPlease contact helpdesk",
  "myTeamsActivityTitle":"My Team's Activity",
  "collectionTableTotal":"Total",
- "collectionTableFieldsName":"Executive \n (Total no. of contract)",
- "collectionTableNoData": "No Data",
+ "collectionTableFieldsName":"Executive \n (Total no. of contracts)",
+ "collectionTableNoData": "-",
  "collectionTableYes": "YES",
  "collectionTableNo": "-",
  "customersCannotPay": "No. of customers that cannot pay",
@@ -147,5 +147,15 @@
  "customersNonContactable": "No. of customers non-contactable",
  "distance": "Kms travelled",
  "sso":"SSO",
- "yms":"YMS"
+ "yms":"YMS",
+ "lowBatteryWarningTitle": "Low battery (<= 20%)!",
+ "lowBatteryWarningSubTitle": "If the battery charge goes below 10%, application access will be blocked.",
+ "lowBatteryDangerTitle": "Low battery (<=10%)! battery remaining - Access blocked.",
+ "lowBatteryDangerSubTitle": "Please charge your device to continue using the application.",
+ "syncInProcess": "Syncing in Progress",
+ "syncFailed":"Syncing Failed",
+ "syncSuccess": "Last Synced on",
+ "noDataExists": "No data exists currently",
+ "tabActivityDetails": "Activity Details",
+ "tabCollectionSummary": "Collection summary"
  }

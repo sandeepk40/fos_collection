@@ -167,9 +167,13 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
       UserInfoEntity? userInfoEntity,
       HomeScreenEntity? homeScreenEntity}) async {
     bool isNetworkStatus = await _getNetworkStatus();
-    //TODO - moved to Singleton class
-    loggedInUserMobileNumber = userInfoEntity?.mobileNo;
-    loggedInUserEmail = userInfoEntity?.emailId;
+    //Check if user info entity is null then call local db
+    if (userInfoEntity == null) {
+      userInfoEntity = await userInfoRepository.getUserInfo();
+    }
+    //TODO - Remove loggedInUserMobileNumber, loggedInUserEmail variable and directly use from realm table user info
+    loggedInUserMobileNumber = userInfoEntity.mobileNo;
+    loggedInUserEmail = userInfoEntity.emailId;
     int? unReadNotificationCount =
         await notificationsRepository.getUnReadNotificationCount();
     emit(state.copyWith(

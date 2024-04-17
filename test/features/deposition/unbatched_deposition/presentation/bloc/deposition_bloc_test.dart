@@ -92,10 +92,10 @@ void main() {
           mockCreatePayInSlipApi,
         ),
         depositionBloc = DepositionBloc(
-            mockDepositionRepositoryImpl,
-            mockCreatePayInSlipRepositoryImpl,
-            mockUserLocationDbDataSourceImpl,
-            mockSystemStatusManager)
+            depositionUnBatchedPaymentRepo: mockDepositionRepositoryImpl,
+            createPayInSlipRepo: mockCreatePayInSlipRepositoryImpl,
+            userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+            systemStatusManagerImp: mockSystemStatusManager)
       });
 
   UnBatchedPaymentEntity unBatchedPaymentEntity = UnBatchedPaymentEntity(

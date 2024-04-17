@@ -270,8 +270,8 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
         selectedFilterData[LinkedLoanConstants.kContractStatus];
     linkedLoanRequestEntity.businessLine =
         selectedFilterData[LinkedLoanConstants.kBusinessLine];
-    // TODO: Once executive data receive remove the below comment
-    // linkedLoanRequestEntity.executiveSapCode = selectedFilterData[LinkedLoanConstants.kExecutive];
+    linkedLoanRequestEntity.executiveSapCode =
+        selectedFilterData[LinkedLoanConstants.kExecutive];
 
     await _fetchLinkedLoanAccounts(emit);
     _updateFilterAndLinkedLoansData(emit, LinkedLoanStatus.success);
@@ -285,6 +285,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
           for (var subFilter in catFilter.subCategories!) {
             if (subFilter.isOptionSelected) {
               selectedCollectionStatusList.add(SubCategoryEntity(
+                  value: subFilter.value,
                   name: subFilter.name,
                   isOptionSelected: subFilter.isOptionSelected,
                   isApplied: subFilter.isApplied));
@@ -325,8 +326,8 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
         selectedFilterData[LinkedLoanConstants.kContractStatus];
     linkedLoanRequestEntity.businessLine =
         selectedFilterData[LinkedLoanConstants.kBusinessLine];
-    // TODO: Once executive data receive remove the below comment
-    // linkedLoanRequestEntity.executiveSapCode = selectedFilterData[LinkedLoanConstants.kExecutive];
+    linkedLoanRequestEntity.executiveSapCode =
+        selectedFilterData[LinkedLoanConstants.kExecutive];
 
     await _fetchLinkedLoanAccounts(emit);
 
@@ -388,7 +389,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
                 .map((e) => e.value)
                 .toList();
             executivesSelectedCodesList?.remove("");
-            selectedFilterData[category.type.toLowerCase()] =
+            selectedFilterData[category.type] =
                 executivesSelectedCodesList?.join(", ");
           } else {
             selectedFilterData[category.type] = subCategory?.join(", ");
@@ -418,6 +419,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
     if (collectionStatusMasterData.isNotEmpty) {
       for (var element in collectionStatusMasterData) {
         collectionStatusData.add(SubCategoryEntity(
+            value: element.value,
             name: element.name,
             isOptionSelected: element.isOptionSelected,
             isApplied: element.isApplied));
@@ -432,6 +434,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
     if (sourceSubList.isNotEmpty) {
       for (var element in sourceSubList) {
         subFilterList.add(SubCategoryEntity(
+            value: element.value,
             name: element.name,
             isOptionSelected: element.isOptionSelected,
             isApplied: element.isApplied));
@@ -539,12 +542,13 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
         .toList();
     linkedLoanDataEntity?.contactNumberList?.forEach((element) {
       if (element.type?.toLowerCase() == kPrimaryNumber.toLowerCase()) {
-        element.contactIndex = (primaryContactList?.indexOf(element) ?? 0)+1;
+        element.contactIndex = (primaryContactList?.indexOf(element) ?? 0) + 1;
         if ((primaryContactList?.length ?? 0) == 1) {
           element.contactIndex = 0;
         }
       } else {
-        element.contactIndex = (alternateContactList?.indexOf(element) ?? 0)+1;
+        element.contactIndex =
+            (alternateContactList?.indexOf(element) ?? 0) + 1;
         if ((alternateContactList?.length ?? 0) == 1) {
           element.contactIndex = 0;
         }

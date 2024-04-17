@@ -191,7 +191,7 @@ class AddressListWidget extends StatelessWidget {
                                   selectContactFromList!(entity.address()),
                                   id = entity.type ?? ""
                                 },
-                            isMainContact: entity.isMainContact,
+                            isMainContact: !(entity.isMainContact ?? true),
                             showMainContract: isShowLinkedLoan),
                         const Padding(
                           padding: const EdgeInsets.all(Constants.kSize10),

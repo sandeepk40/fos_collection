@@ -19,7 +19,6 @@ import "../../../../../core/components/search_widget.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
-import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/info_window_widget.dart";
@@ -257,7 +256,7 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
                             "${context.allocatedAccountLocalization.linkedLoanHeaderText} ${state.linkedLoanDataEntity?.totalNoOfAccounts ?? 0}",
                         onCallClick: () {
                           context.read<CloudTelephonyBloc>().add(
-                              DecideOnlineCallEvent(
+                              DecideOnlineCallForLinkedLoanEvent(
                                   contactNumberEntity: state
                                           .linkedLoanDataEntity
                                           ?.contactNumberList ??

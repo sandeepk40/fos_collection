@@ -106,10 +106,8 @@ class CloudTelephonyBloc
   FutureOr<void> _selectContactsForLinkedLoanCall(
       DecideOnlineCallForLinkedLoanEvent event,
       Emitter<CloudTelephonyDataState> emit) async {
-    AllocatedAccountEntity? allocatedAccountEntity =
-        allocatedAccountsRepository.fetchAccountForSelectedHPA(event.hpaNumber);
     List<ContactNumberEntity> validPhoneNumberList = [];
-    contactNumberListEntity = allocatedAccountEntity?.contactNumberList ?? [];
+    contactNumberListEntity = event.contactNumberEntity;
     validPhoneNumberList = contactNumberListEntity
         .where((element) => element.phoneNumber?.isNotEmpty == true)
         .toList();

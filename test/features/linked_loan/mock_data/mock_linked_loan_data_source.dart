@@ -32,9 +32,9 @@ class MockLinkedLoanSuccessApi extends Mock implements LinkedLoanApi {
       int? pageNumber,
       int? pageSize,
       String? searchText,
-      String? contactStatus,
-      String? businessLine,
-      String? executiveSapCode}) async {
+      String? contractStatus,
+      String? businessLines,
+      String? executiveSapCodes}) async {
     final value = LinkedLoanResponseModel.fromJson(linkedLoanAPIResponse);
     return Future.value(value);
   }
@@ -47,13 +47,14 @@ class MockLinkedLoanNoResponseApi extends Mock implements LinkedLoanApi {
       int? pageNumber,
       int? pageSize,
       String? searchText,
-      String? contactStatus,
-      String? businessLine,
-      String? executiveSapCode}) async {
+      String? contractStatus,
+      String? businessLines,
+      String? executiveSapCodes}) async {
     final value = LinkedLoanResponseModel.fromJson(linkedLoanAPINoDataResponse);
     return Future.value(value);
   }
 }
+
 class MockCallStatusCompletedApi extends Mock implements CallStatusApi {
   @override
   Future<CallStatusResponseModel> getCallStatus({String? callerId}) async {
@@ -94,9 +95,9 @@ class MockLinkedLoanFailureApi extends Mock implements LinkedLoanApi {
       int? pageNumber,
       int? pageSize,
       String? searchText,
-      String? contactStatus,
-      String? businessLine,
-      String? executiveSapCode}) async {
+      String? contractStatus,
+      String? businessLines,
+      String? executiveSapCodes}) async {
     final value = LinkedLoanResponseModel.fromJson(failureResponse);
     return Future.value(value);
   }

@@ -129,6 +129,15 @@ class MockAllocatedAccountSyncDBSource implements AllocatedAccountSyncDBSource {
     // TODO: implement addAddressAllocatedAccount
     throw UnimplementedError();
   }
+
+  @override
+  Future<bool> updatePaymentReceiptStatus(
+      {required String hpaNumber,
+      required bool hasError,
+      required String receiptNo}) {
+    // TODO: implement updatePaymentReceiptStatus
+    throw UnimplementedError();
+  }
 }
 
 void main() {

@@ -15,7 +15,6 @@ import "../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../core/components/search_widget.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
-import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/info_window_widget.dart";
@@ -43,8 +42,7 @@ class LinkedLoanScreen extends StatelessWidget {
         providers: [
           BlocProvider(
               create: (context) => LinkedLoanBloc()
-                ..add(LinkedLoanInitialEvent(accountDetailsEntity,
-                    isInitialAPICall: true))),
+                ..add(LinkedLoanInitialEvent(accountDetailsEntity))),
           BlocProvider(create: (context) => CloudTelephonyBloc()),
         ],
         child: LinkedLoanView(

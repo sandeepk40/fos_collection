@@ -9,6 +9,7 @@ import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../../core/utils/common_utils.dart";
 import "../../../../../../core/utils/date_time_helper.dart";
+import "../../../../../../core/utils/toast_helper.dart";
 import "../../../domain/entities/payment_history_entity.dart";
 import "../../bloc/account_details_bloc.dart";
 import "column_data_widget.dart";
@@ -134,7 +135,14 @@ class _PaymentHistoryListItemWidgetState
                       onTap: widget.itemEntity.isReceiptPrintable == false
                           ? () {
                               if (isEnablePrintReceipt == true) {
-                                askPermission(context);
+                                if (widget.itemEntity.hasError ?? false) {
+                                  ToastHelper.showToastMessage(
+                                      message: context
+                                          .dispositionAndDepositionLocalization
+                                          .remove_err_receipt_error_msg);
+                                } else {
+                                  askPermission(context);
+                                }
                               }
                             }
                           : null,

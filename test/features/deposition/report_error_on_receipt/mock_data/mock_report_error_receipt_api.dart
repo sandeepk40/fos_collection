@@ -1,4 +1,6 @@
 import "dart:convert";
+import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
+import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/features/deposition/report_error_on_receipt/data/datasource/remote/error_receipt_api.dart";
 import "package:fos_collection/features/deposition/report_error_on_receipt/data/datasource/remote/report_error_receipt_api.dart";
@@ -62,6 +64,7 @@ class MockReportErrReceiptSuccessApi extends Mock
     implements ReportErrReceiptApi {
   ReportErrRequestModel reportErrRequestModel =
       ReportErrRequestModel(receiptNo: "5550000000123");
+
   @override
   Future<ReportErrReceiptResponseModel> reportErrReceiptService(
       {required ReportErrRequestModel reportErrRequestModel}) async {
@@ -85,6 +88,7 @@ class MockReportErrReceiptFailureApi extends Mock
     implements ReportErrReceiptApi {
   ReportErrRequestModel reportErrRequestModel =
       ReportErrRequestModel(receiptNo: "5550000000123");
+
   @override
   Future<ReportErrReceiptResponseModel> reportErrReceiptService(
       {required ReportErrRequestModel reportErrRequestModel}) async {
@@ -106,5 +110,98 @@ class MockReportErrReceiptActions extends Mock
   @override
   void onBackButtonTap() {
     collectionGlobalNavigatorKey.currentState?.pop();
+  }
+}
+
+class MockAllocatedAccountSyncDBSource implements AllocatedAccountSyncDBSource {
+  @override
+  Future<bool> addPaymentHistory(
+      {required AllocatedAccountDB allocatedAccount,
+      required PaymentHistoryDB paymentHistoryDB}) {
+    // TODO: implement addPaymentHistory
+    return Future.value(true);
+  }
+
+  @override
+  Future<bool> clearAllocatedAccountsOldThan(DateTime date) {
+    // TODO: implement clearAllocatedAccountsOldThan
+    throw UnimplementedError();
+  }
+
+  @override
+  void close() {
+    // TODO: implement close
+  }
+
+  @override
+  AllocatedAccountDB? findAllocatedAccount(String hpaNumber) {
+    // TODO: implement findAllocatedAccount
+    return AllocatedAccountDB("1234567", DateTime.now());
+  }
+
+  @override
+  List<AllocatedAccountDB> getAllocatedAccounts(String query,
+      [List<Object?> args = const []]) {
+    // TODO: implement getAllocatedAccounts
+    throw UnimplementedError();
+  }
+
+  @override
+  List<AllocatedAccountDB> getAllocatedAccountsForCalenderDate(
+      DateTime calendarDate) {
+    // TODO: implement getAllocatedAccountsForCalenderDate
+    throw UnimplementedError();
+  }
+
+  @override
+  List<String> getHPANumbersWithNoPaymentHistory() {
+    // TODO: implement getHPANumbersWithNoPaymentHistory
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<bool> storeAllocatedAccounts(List<AllocatedAccountDB> accounts) {
+    // TODO: implement storeAllocatedAccounts
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<bool> updateAllocatedAccounts(
+      {required String hpaNumber,
+      int? contactNumberId,
+      bool? invalidContactNumberStatus,
+      String? superVisorVisitStatus}) {
+    // TODO: implement updateAllocatedAccounts
+    return Future.value(true);
+  }
+
+  @override
+  Future<bool> updatePaymentHistory(PaymentHistoryDataDB paymentHistoryData) {
+    // TODO: implement updatePaymentHistory
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<bool> updateReceiptsPrintableFlag(
+      {required bool receiptNoFlag, required String receiptNo}) {
+    // TODO: implement updateReceiptsPrintableFlag
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<bool> updatePaymentReceiptStatus(
+      {required String hpaNumber,
+      required bool hasError,
+      required String receiptNo}) {
+    // TODO: implement updatePaymentReceiptStatus
+    return Future.value(true);
+  }
+
+  @override
+  Future<bool> addAddressAllocatedAccount(
+      {required AllocatedAccountDB allocatedAccountDB,
+      required ContactAddressListDB contactAddressListDB}) {
+    // TODO: implement addAddressAllocatedAccount
+    throw UnimplementedError();
   }
 }

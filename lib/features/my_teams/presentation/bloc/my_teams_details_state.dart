@@ -1,5 +1,4 @@
 import "package:equatable/equatable.dart";
-import "package:flutter/cupertino.dart";
 
 import "../../../collection_dashboard/domain/entities/collection_summary/collection_summary_type.dart";
 import "../../../widgets/collections_sticky_table/collection_metric_entity.dart";

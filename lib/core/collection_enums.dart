@@ -158,9 +158,3 @@ enum NachCurrentStatusTypes {
   initiated,
   none;
 }
-
-extension NachCurrentStatus on NachCurrentStatusTypes {
-  String get stringValue {
-    return toString();
-  }
-}

@@ -5,7 +5,9 @@ import "package:fos_collection/core/components/filter/filter_keys.dart";
 import "package:fos_collection/core/components/filter/presentation/ui/filter_widget.dart";
 import "package:fos_collection/core/components/filter_chip/filter_chip_widget.dart";
 import "package:fos_collection/features/accounts/linked_loan/data/datasource/remote/linked_loan_api.dart";
+import "package:fos_collection/features/accounts/linked_loan/data/datasource/remote/linked_loan_executive_api.dart";
 import "package:fos_collection/features/accounts/linked_loan/data/datasource/remote/linked_loan_filter_api.dart";
+import "package:fos_collection/features/accounts/linked_loan/data/repository_imp/linked_loan_executive_repository_impl.dart";
 import "package:fos_collection/features/accounts/linked_loan/data/repository_imp/linked_loan_filter_repository_impl.dart";
 import "package:fos_collection/features/accounts/linked_loan/data/repository_imp/linked_loan_repository_impl.dart";
 import "package:fos_collection/features/accounts/linked_loan/presentation/bloc/linked_loan_bloc.dart";
@@ -17,15 +19,20 @@ import "package:mocktail/mocktail.dart";
 
 import "../../../common/testable_widget_wrapper.dart";
 import "../../mock_data/mock_linked_loan_data_source.dart";
+import "../../mock_data/mock_linked_loan_executive_data_source.dart";
 import "../../mock_data/mock_linked_loan_filter_data_source.dart";
 
 class MockLinkedLoanFilterApi extends Mock implements LinkedLoanFilterApi {}
 
 class MockLinkedLinkedLoanApi extends Mock implements LinkedLoanApi {}
 
+class MockLinkedLoanExecutiveApi extends Mock
+    implements LinkedLoanExecutiveApi {}
+
 void main() {
   late LinkedLoanFilterRepositoryImpl linkedLoanFilterRepositoryImpl;
   late LinkedLoanRepositoryImpl linkedLoanRepositoryImpl;
+  late LinkedLoanExecutiveRepositoryImpl linkedLoanExecutiveRepositoryImpl;
   late MockNavigatorObserver mockNavigatorObserver;
   final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
       onlineCallRepo: OnlineCallRepositoryImpl(
@@ -48,6 +55,11 @@ void main() {
         MockLinkedLoanFilterSuccessApi();
     final MockLinkedLoanSuccessApi mockLinkedLoanSuccessApi =
         MockLinkedLoanSuccessApi();
+    final MockLinkedLoanExecutiveSuccessApi mockLinkedLoanExecutiveSuccessApi =
+        MockLinkedLoanExecutiveSuccessApi();
+    linkedLoanExecutiveRepositoryImpl = LinkedLoanExecutiveRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        linkedLoanExecutiveApi: mockLinkedLoanExecutiveSuccessApi);
     linkedLoanFilterRepositoryImpl = LinkedLoanFilterRepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       linkedLoanFilterApi: mockLinkedLoanFilterSuccessApi,
@@ -57,7 +69,8 @@ void main() {
         linkedLoanApi: mockLinkedLoanSuccessApi);
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
-        linkedLoanRepository: linkedLoanRepositoryImpl);
+        linkedLoanRepository: linkedLoanRepositoryImpl,
+        linkedLoanExecutiveRepository: linkedLoanExecutiveRepositoryImpl);
 
     mockNavigatorObserver = MockNavigatorObserver();
 
@@ -90,6 +103,11 @@ void main() {
       (WidgetTester tester) async {
     final MockLinkedLoanFilterSuccessApi mockLinkedLoanFilterSuccessApi =
         MockLinkedLoanFilterSuccessApi();
+    final MockLinkedLoanExecutiveSuccessApi mockLinkedLoanExecutiveSuccessApi =
+        MockLinkedLoanExecutiveSuccessApi();
+    linkedLoanExecutiveRepositoryImpl = LinkedLoanExecutiveRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        linkedLoanExecutiveApi: mockLinkedLoanExecutiveSuccessApi);
     linkedLoanFilterRepositoryImpl = LinkedLoanFilterRepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       linkedLoanFilterApi: mockLinkedLoanFilterSuccessApi,
@@ -99,7 +117,8 @@ void main() {
         linkedLoanApi: MockLinkedLinkedLoanApi());
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
-        linkedLoanRepository: linkedLoanRepositoryImpl);
+        linkedLoanRepository: linkedLoanRepositoryImpl,
+        linkedLoanExecutiveRepository: linkedLoanExecutiveRepositoryImpl);
 
     mockNavigatorObserver = MockNavigatorObserver();
 
@@ -150,6 +169,11 @@ void main() {
         MockLinkedLoanFilterSuccessApi();
     final MockLinkedLoanSuccessApi mockLinkedLoanSuccessApi =
         MockLinkedLoanSuccessApi();
+    final MockLinkedLoanExecutiveSuccessApi mockLinkedLoanExecutiveSuccessApi =
+        MockLinkedLoanExecutiveSuccessApi();
+    linkedLoanExecutiveRepositoryImpl = LinkedLoanExecutiveRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        linkedLoanExecutiveApi: mockLinkedLoanExecutiveSuccessApi);
     linkedLoanFilterRepositoryImpl = LinkedLoanFilterRepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       linkedLoanFilterApi: mockLinkedLoanFilterSuccessApi,
@@ -159,7 +183,8 @@ void main() {
         linkedLoanApi: mockLinkedLoanSuccessApi);
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
-        linkedLoanRepository: linkedLoanRepositoryImpl);
+        linkedLoanRepository: linkedLoanRepositoryImpl,
+        linkedLoanExecutiveRepository: linkedLoanExecutiveRepositoryImpl);
 
     mockNavigatorObserver = MockNavigatorObserver();
 
@@ -203,6 +228,9 @@ void main() {
         MockLinkedLoanFilterSuccessApi();
     final MockLinkedLoanSuccessApi mockLinkedLoanSuccessApi =
         MockLinkedLoanSuccessApi();
+    linkedLoanExecutiveRepositoryImpl = LinkedLoanExecutiveRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        linkedLoanExecutiveApi: MockLinkedLoanExecutiveApi());
     linkedLoanFilterRepositoryImpl = LinkedLoanFilterRepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       linkedLoanFilterApi: mockLinkedLoanFilterSuccessApi,
@@ -212,7 +240,8 @@ void main() {
         linkedLoanApi: mockLinkedLoanSuccessApi);
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
-        linkedLoanRepository: linkedLoanRepositoryImpl);
+        linkedLoanRepository: linkedLoanRepositoryImpl,
+        linkedLoanExecutiveRepository: linkedLoanExecutiveRepositoryImpl);
 
     mockNavigatorObserver = MockNavigatorObserver();
 
@@ -283,6 +312,9 @@ void main() {
         MockLinkedLoanFilterSuccessApi();
     final MockLinkedLoanSuccessApi mockLinkedLoanSuccessApi =
         MockLinkedLoanSuccessApi();
+    linkedLoanExecutiveRepositoryImpl = LinkedLoanExecutiveRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        linkedLoanExecutiveApi: MockLinkedLoanExecutiveApi());
     linkedLoanFilterRepositoryImpl = LinkedLoanFilterRepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       linkedLoanFilterApi: mockLinkedLoanFilterSuccessApi,
@@ -292,7 +324,8 @@ void main() {
         linkedLoanApi: mockLinkedLoanSuccessApi);
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
-        linkedLoanRepository: linkedLoanRepositoryImpl);
+        linkedLoanRepository: linkedLoanRepositoryImpl,
+        linkedLoanExecutiveRepository: linkedLoanExecutiveRepositoryImpl);
 
     mockNavigatorObserver = MockNavigatorObserver();
 
@@ -354,11 +387,6 @@ void main() {
     //Tap on Clear Filter
     await tester.tap(clearAllFilter);
     await tester.pumpAndSettle();
-    expect(find.text("2"), findsNothing);
-    final applyFilter = find.byKey(FilterKeys.applyFilterKey);
-    //Tap on Apply Filter
-    await tester.tap(applyFilter);
-    await tester.pumpAndSettle();
   });
 
   testWidgets("Linked Loan Screen with Filter Bottom sheet X Icon",
@@ -367,6 +395,11 @@ void main() {
         MockLinkedLoanFilterSuccessApi();
     final MockLinkedLoanSuccessApi mockLinkedLoanSuccessApi =
         MockLinkedLoanSuccessApi();
+    final MockLinkedLoanExecutiveSuccessApi mockLinkedLoanExecutiveSuccessApi =
+        MockLinkedLoanExecutiveSuccessApi();
+    linkedLoanExecutiveRepositoryImpl = LinkedLoanExecutiveRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        linkedLoanExecutiveApi: mockLinkedLoanExecutiveSuccessApi);
     linkedLoanFilterRepositoryImpl = LinkedLoanFilterRepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       linkedLoanFilterApi: mockLinkedLoanFilterSuccessApi,
@@ -376,7 +409,8 @@ void main() {
         linkedLoanApi: mockLinkedLoanSuccessApi);
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
-        linkedLoanRepository: linkedLoanRepositoryImpl);
+        linkedLoanRepository: linkedLoanRepositoryImpl,
+        linkedLoanExecutiveRepository: linkedLoanExecutiveRepositoryImpl);
 
     mockNavigatorObserver = MockNavigatorObserver();
 

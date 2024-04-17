@@ -9,7 +9,6 @@ import "../../../../../core/components/filter/domain/category_entity.dart";
 import "../../../../../core/components/filter/domain/filter_category_entity.dart";
 import "../../../../../core/components/filter/domain/search_filter_entity.dart";
 import "../../../../../core/constants/app_strings.dart";
-import "../../../../../core/utils/network_helper.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../network/network_service.dart";
 import "../../../account_details/domain/entities/account_details_entity.dart";
@@ -136,24 +135,28 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
           clusterId: accountDetail.customerDetailsEntity?.clusterId ?? "",
           emit: emit);
     }
-    _updateFilterAndLinkedLoansData(emit, LinkedLoanStatus.success,
-        clusterId: accountDetail.customerDetailsEntity?.clusterId ?? "");
+    _updateFilterAndLinkedLoansData(emit, LinkedLoanStatus.success);
   }
 
   Future<void> _getExecutivesList(
       {required String clusterId,
       required Emitter<LinkedLoanState> emit}) async {
+    emit(state.copyWith(status: LinkedLoanStatus.loading));
     final Result<LinkedLoanExecutiveListEntity> result =
         await linkedLoanExecutiveRepository.fetchLinkedExecutives(
             clusterId: clusterId);
     if (result is Success<LinkedLoanExecutiveListEntity>) {
+      final List<LinkedLoanExecutiveEntity> linkedLoanExecutiveList =
+          result.data.linkedLoanExecutiveList;
       List<SubCategoryEntity> subFilterList = [];
       subFilterList.add(SubCategoryEntity(name: kSelectAll));
       subFilterList
           .add(SubCategoryEntity(name: kMyContracts, value: clusterId));
-      final executivesList = result.data.linkedLoanExecutiveList.map((e) =>
-          SubCategoryEntity(
-              name: e.executiveName ?? "-", value: e.executiveSapCode ?? "-"));
+      final executivesList = linkedLoanExecutiveList
+          .map((e) => SubCategoryEntity(
+              name: e.executiveName ?? "-", value: e.executiveSapCode ?? "-"))
+          .toList()
+        ..sort((a, b) => a.name.compareTo(b.name));
       subFilterList.addAll(executivesList);
       filterMasterList.add(CategoryEntity(
         name: LinkedLoanConstants.kExecutive,
@@ -163,6 +166,10 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
         order: LinkedLoanConstants.kExecutiveOrder,
       ));
       filterMasterList.sort((a, b) => a.order.compareTo(b.order));
+
+      emit(state.copyWith(
+          linkedLoanExecutiveList: linkedLoanExecutiveList,
+          status: LinkedLoanStatus.success));
     } else if (result is Fail) {
       _handleFailure(emit, result as Fail, LinkedLoanStatus.failure);
     }
@@ -481,10 +488,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
   }
 
   FutureOr<void> _updateFilterAndLinkedLoansData(
-    Emitter<LinkedLoanState> emit,
-    LinkedLoanStatus status, {
-    String? clusterId,
-  }) async {
+      Emitter<LinkedLoanState> emit, LinkedLoanStatus status) async {
     FilterCategoryEntity listItemFilter = FilterCategoryEntity(
       categoryName: LinkedLoanConstants.kFilter,
       filterCategoryType: FilterCategoryType.filter,

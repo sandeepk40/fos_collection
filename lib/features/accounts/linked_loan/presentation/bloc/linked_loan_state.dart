@@ -21,32 +21,33 @@ class LinkedLoanState extends Equatable {
   final bool isSearched;
   final bool loadMore;
   final String searchText;
+  final List<LinkedLoanExecutiveEntity> linkedLoanExecutiveList;
 
-  LinkedLoanState({
-    this.status = LinkedLoanStatus.none,
-    this.chipsList = const [],
-    this.filterListWithSelectedItems = const [],
-    this.selectedFilterCount = 0,
-    this.searchFilterModel,
-    this.linkedLoanDataEntity,
-    this.errorMessage = "",
-    this.isSearched = false,
-    this.loadMore = false,
-    this.searchText = "",
-  });
+  LinkedLoanState(
+      {this.status = LinkedLoanStatus.none,
+      this.chipsList = const [],
+      this.filterListWithSelectedItems = const [],
+      this.selectedFilterCount = 0,
+      this.searchFilterModel,
+      this.linkedLoanDataEntity,
+      this.errorMessage = "",
+      this.isSearched = false,
+      this.loadMore = false,
+      this.searchText = "",
+      this.linkedLoanExecutiveList = const []});
 
-  LinkedLoanState copyWith({
-    LinkedLoanStatus? status,
-    List<CategoryEntity>? filterListWithSelectedItems,
-    List<SubCategoryEntity>? chipsList,
-    int? selectedFilterCount,
-    SearchFilterEntity? searchFilterModel,
-    String? errorMessage,
-    LinkedLoanDataEntity? linkedLoanDataEntity,
-    bool? isSearched,
-    bool? loadMore,
-    String? searchText,
-  }) {
+  LinkedLoanState copyWith(
+      {LinkedLoanStatus? status,
+      List<CategoryEntity>? filterListWithSelectedItems,
+      List<SubCategoryEntity>? chipsList,
+      int? selectedFilterCount,
+      SearchFilterEntity? searchFilterModel,
+      String? errorMessage,
+      LinkedLoanDataEntity? linkedLoanDataEntity,
+      bool? isSearched,
+      bool? loadMore,
+      String? searchText,
+      List<LinkedLoanExecutiveEntity>? linkedLoanExecutiveList}) {
     return LinkedLoanState(
         status: status ?? this.status,
         filterListWithSelectedItems:
@@ -58,7 +59,9 @@ class LinkedLoanState extends Equatable {
         linkedLoanDataEntity: linkedLoanDataEntity ?? this.linkedLoanDataEntity,
         isSearched: isSearched ?? this.isSearched,
         loadMore: loadMore ?? this.loadMore,
-        searchText: searchText ?? this.searchText);
+        searchText: searchText ?? this.searchText,
+        linkedLoanExecutiveList:
+            linkedLoanExecutiveList ?? this.linkedLoanExecutiveList);
   }
 
   @override
@@ -73,5 +76,6 @@ class LinkedLoanState extends Equatable {
         isSearched,
         loadMore,
         searchText,
+        linkedLoanExecutiveList
       ];
 }

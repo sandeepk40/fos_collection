@@ -1,5 +1,6 @@
 import "package:battery_plus/battery_plus.dart";
 
+import "../../../../../core/constants/app_constants.dart";
 import '../../domain/repository/battery_manager.dart';
 
 class BatteryManagerImpl implements BatteryManager {
@@ -10,9 +11,9 @@ class BatteryManagerImpl implements BatteryManager {
   @override
   Future<BatteryLevelStatus> get getBatteryStatus async {
     int level = await _battery.batteryLevel;
-    if (level <= 10) {
+    if (level <= kDangerLowBatteryLevel) {
       return BatteryLevelStatus.danger;
-    } else if (level <= 20) {
+    } else if (level <= kWarningLowBatteryLevel) {
       return BatteryLevelStatus.warning;
     }
     return BatteryLevelStatus.healthy;

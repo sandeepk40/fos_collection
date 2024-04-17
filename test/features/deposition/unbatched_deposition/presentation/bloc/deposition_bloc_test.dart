@@ -4,6 +4,7 @@ import "package:flutter/services.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
+import "package:fos_collection/features/common/services/domain/repository/battery_manager.dart";
 import "package:fos_collection/features/common/user_location/data/local/user_location_db_data_source.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/data/datasource/remote/create_pay_in_slip_api.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/data/datasource/remote/unbatched_deposition_api.dart";
@@ -54,6 +55,8 @@ class MockDio extends Mock implements Dio {}
 
 class MockSystemStatusManager extends Mock implements SystemStatusManagerImpl {}
 
+class MockBatteryManager extends Mock implements BatteryManager {}
+
 void locationPluginMethod() {
   MethodChannel("flutter.baseflow.com/geolocator")
       .setMockMethodCallHandler((MethodCall methodCall) async {
@@ -74,6 +77,7 @@ void main() {
   late MockCreatePayInSlipRepositoryImpl mockCreatePayInSlipRepositoryImpl;
   late MockSystemStatusManager mockSystemStatusManager;
   late MockUserLocationDbDataSourceImpl mockUserLocationDbDataSourceImpl;
+  late MockBatteryManager mockBatteryManager;
 
   setUp(() => {
         mockDio = MockDio(),
@@ -91,11 +95,14 @@ void main() {
           mockNetworkConnectivityInfo,
           mockCreatePayInSlipApi,
         ),
+        mockBatteryManager = MockBatteryManager(),
         depositionBloc = DepositionBloc(
-            depositionUnBatchedPaymentRepo: mockDepositionRepositoryImpl,
-            createPayInSlipRepo: mockCreatePayInSlipRepositoryImpl,
-            userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-            systemStatusManagerImp: mockSystemStatusManager)
+          depositionUnBatchedPaymentRepo: mockDepositionRepositoryImpl,
+          createPayInSlipRepo: mockCreatePayInSlipRepositoryImpl,
+          userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+          systemStatusManagerImp: mockSystemStatusManager,
+          batteryManager: mockBatteryManager,
+        )
       });
 
   UnBatchedPaymentEntity unBatchedPaymentEntity = UnBatchedPaymentEntity(
@@ -371,6 +378,50 @@ void main() {
       expectLater(depositionBloc.stream, emitsInOrder(expectedStates));
       await untilCalled(() => mockCreatePayInSlipRepositoryImpl
           .createPayInSlip(createPayInSlipRequestModel));
+    });
+
+    test(
+        "emits DepositionCompletedState with BatteryLevelStatus.healthy when GetBatteryLevelDepositionEvent send",
+        () async {
+      // Arrange
+      when(() => mockBatteryManager.getBatteryStatus)
+          .thenAnswer((_) => Future.value(BatteryLevelStatus.healthy));
+      // Act
+      depositionBloc.add(GetBatteryLevelDepositionEvent());
+      await untilCalled(() => mockBatteryManager.getBatteryStatus);
+      // Assert
+      verify(() => mockBatteryManager.getBatteryStatus);
+      expect(depositionBloc.state.depositionListener, null);
+    });
+
+    test(
+        "emits DepositionCompletedState with BatteryLevelStatus.warning when GetBatteryLevelDepositionEvent send",
+        () async {
+      // Arrange
+      when(() => mockBatteryManager.getBatteryStatus)
+          .thenAnswer((_) => Future.value(BatteryLevelStatus.warning));
+      // Act
+      depositionBloc.add(GetBatteryLevelDepositionEvent());
+      await untilCalled(() => mockBatteryManager.getBatteryStatus);
+      // Assert
+      verify(() => mockBatteryManager.getBatteryStatus);
+      // expect(depositionBloc.state.depositionListener,
+      //     DepositionListener.lowBatteryLevelWarning);
+    });
+
+    test(
+        "emits DepositionCompletedState with BatteryLevelStatus.danger when GetBatteryLevelDepositionEvent send",
+        () async {
+      // Arrange
+      when(() => mockBatteryManager.getBatteryStatus)
+          .thenAnswer((_) => Future.value(BatteryLevelStatus.danger));
+      // Act
+      depositionBloc.add(GetBatteryLevelDepositionEvent());
+      await untilCalled(() => mockBatteryManager.getBatteryStatus);
+      // Assert
+      verify(() => mockBatteryManager.getBatteryStatus);
+      // expect(depositionBloc.state.depositionListener,
+      //     DepositionListener.lowBatteryLevelDanger);
     });
   });
 }

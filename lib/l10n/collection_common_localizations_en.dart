@@ -452,6 +452,18 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get yms => 'YMS';
 
   @override
+  String get lowBatteryWarningTitle => 'Low battery (<= 20%)!';
+
+  @override
+  String get lowBatteryWarningSubTitle => 'If the battery charge goes below 10%, application access will be blocked.';
+
+  @override
+  String get lowBatteryDangerTitle => 'Low battery (<=10%)! battery remaining - Access blocked.';
+
+  @override
+  String get lowBatteryDangerSubTitle => 'Please charge your device to continue using the application.';
+
+  @override
   String get syncInProcess => 'Syncing in Progress';
 
   @override

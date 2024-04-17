@@ -985,6 +985,30 @@ abstract class CollectionCommonLocalizations {
   /// **'YMS'**
   String get yms;
 
+  /// No description provided for @lowBatteryWarningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Low battery (<= 20%)!'**
+  String get lowBatteryWarningTitle;
+
+  /// No description provided for @lowBatteryWarningSubTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'If the battery charge goes below 10%, application access will be blocked.'**
+  String get lowBatteryWarningSubTitle;
+
+  /// No description provided for @lowBatteryDangerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Low battery (<=10%)! battery remaining - Access blocked.'**
+  String get lowBatteryDangerTitle;
+
+  /// No description provided for @lowBatteryDangerSubTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Please charge your device to continue using the application.'**
+  String get lowBatteryDangerSubTitle;
+
   /// No description provided for @syncInProcess.
   ///
   /// In en, this message translates to:

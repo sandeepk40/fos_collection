@@ -226,13 +226,9 @@ class CustomerDetailsWidget extends StatelessWidget {
 
   int _getAlertListLength(
       List<AccountDetailsAlertEntity>? alerts, bool isExpanded) {
-    int minLength = 0;
-    int collapsedListLength = 1;
-
-    if (alerts == null || alerts?.isEmpty == true) {
-      return minLength;
-    } else {
-      return isExpanded ? alerts!.length : collapsedListLength;
+    if (alerts != null || alerts?.isNotEmpty == true) {
+      return isExpanded ? (alerts?.length ?? 0) : 1;
     }
+    return 0;
   }
 }

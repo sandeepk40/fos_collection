@@ -620,7 +620,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
           element.addressIndex = 0;
         }
       }
-      if (element.type?.toLowerCase() == kCurrentAddressType.toLowerCase()) {
+     else if (element.type?.toLowerCase() == kCurrentAddressType.toLowerCase()) {
         element.addressIndex = (currentAddressList?.indexOf(element) ?? 0) + 1;
         if ((currentAddressList?.length ?? 0) == 1) {
           element.addressIndex = 0;

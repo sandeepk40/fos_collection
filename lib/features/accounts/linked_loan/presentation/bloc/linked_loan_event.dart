@@ -1,4 +1,4 @@
-part of 'linked_loan_bloc.dart';
+part of "linked_loan_bloc.dart";
 
 @immutable
 abstract class LinkedLoanEvent extends Equatable {
@@ -9,8 +9,7 @@ abstract class LinkedLoanEvent extends Equatable {
 
 class LinkedLoanInitialEvent extends LinkedLoanEvent {
   final AccountDetailsEntity accountDetailsEntity;
-  final bool isInitialAPICall;
-  const LinkedLoanInitialEvent(this.accountDetailsEntity, {this.isInitialAPICall = false});
+  const LinkedLoanInitialEvent(this.accountDetailsEntity);
 
   @override
   List<Object> get props => [accountDetailsEntity];
@@ -51,4 +50,9 @@ class SearchBarSearchIconTapEvent extends LinkedLoanEvent {
   final String? searchText;
 
   SearchBarSearchIconTapEvent(this.searchText);
+}
+
+class GetLatLongEvent extends LinkedLoanEvent {
+  final String address;
+  const GetLatLongEvent({required this.address});
 }

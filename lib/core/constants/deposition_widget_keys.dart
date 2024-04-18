@@ -21,6 +21,8 @@ class CancelPayInSlipWidgetKeys {
 class ReportErrOnReceiptWidgetKeys {
   static final backButton = Key("back_button");
   static final showLoader = Key("k_showLoader_ImageViewWidget");
+  static final recentReceiptView = Key("recent_receipt_view");
+  static final rejectedReceiptsView = Key("rejected_receipts_view");
 }
 
 class BankBranchDepositionWidgetKeys {

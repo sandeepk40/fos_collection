@@ -80,7 +80,9 @@ class PaymentHistoryRepositoryImpl extends PaymentHistoryRepository {
                 ifscCode: e.ifscCode,
                 instrumentDate: e.instrumentDate,
                 instrumentNo: e.instrumentNo,
-                transactionDetails: e.transactionDetails))
+                transactionDetails: e.transactionDetails,
+                status: e.status,
+                hasError: e.hasError))
             .toList(),
         branch: paymentHistoryData.branch,
         principalPlaceForBusiness: paymentHistoryData.principalPlaceForBusiness,
@@ -135,6 +137,8 @@ class PaymentHistoryRepositoryImpl extends PaymentHistoryRepository {
                   instrumentDate: e.instrumentNo,
                   instrumentNo: e.instrumentNo,
                   isReceiptPrintable: e.isReceiptPrintable,
+                  status: e.status,
+                  hasError: e.hasError,
                   denominationList: e.denominationList
                       .map((e) => DenominationEntity(
                             e.denominationValue ?? "",

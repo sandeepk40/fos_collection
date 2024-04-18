@@ -33,6 +33,8 @@ class GetAccountDetailsEvent extends AccountDetailsEvent {
       this.legalInitiated});
 }
 
+class GetBatteryLevelAccDetailsEvent extends AccountDetailsEvent {}
+
 class noContactDetailsPresent extends AccountDetailsEvent {
   const noContactDetailsPresent();
 }
@@ -115,4 +117,9 @@ class PennyDropEvent extends AccountDetailsEvent {
       {required this.paymentHistoryEntity,
       this.count,
       this.isTryAgain = false});
+}
+
+class ViewMoreOrLessEvent extends AccountDetailsEvent {
+  final bool? isAlertListExpanded;
+  const ViewMoreOrLessEvent({this.isAlertListExpanded});
 }

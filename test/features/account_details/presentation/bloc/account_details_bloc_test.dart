@@ -31,6 +31,7 @@ import "package:fos_collection/features/accounts/account_details/domain/reposito
 import "package:fos_collection/features/accounts/account_details/domain/repositories/resend_receipt_repository.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/bloc/account_details_bloc.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
+import "package:fos_collection/features/common/services/domain/repository/battery_manager.dart";
 import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
@@ -77,6 +78,8 @@ class MockGetStatCardRepository extends Mock
 
 class MockPennyDropRepository extends Mock implements PennyDropRepository {}
 
+class MockBatteryManager extends Mock implements BatteryManager {}
+
 void main() {
   late MockAccountDetailsRepository mockAccountDetailsRepository;
   late MockPaymentHistoryRepository mockPaymentHistoryRepository;
@@ -90,6 +93,7 @@ void main() {
   late MockLegalHistoryRepository mockLegalHistoryRepository;
   late MockUserLocationDbDataSourceImpl mockUserLocationDbDataSourceImpl;
   late MockGetStatCardRepository mockGetStatCardRepositoryImpl;
+  late MockBatteryManager mockBatteryManager;
 
   AccountDetailsRequestModel accountDetailsRequestModel =
       AccountDetailsRequestModel(hpaNumber: "12345");
@@ -329,6 +333,7 @@ void main() {
     mockLegalHistoryRepository = MockLegalHistoryRepository();
     mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
     mockGetStatCardRepositoryImpl = MockGetStatCardRepository();
+    mockBatteryManager = MockBatteryManager();
 
     locationPluginMethod();
     setupPermissions(<int, int>{
@@ -349,6 +354,7 @@ void main() {
         legalHistoryRepo: mockLegalHistoryRepository,
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         getStatCardRepository: mockGetStatCardRepositoryImpl,
+        batteryManager: mockBatteryManager,
         pennyDropRepository: MockPennyDropRepository());
     accountDetailsEntity = getAccountDetails();
     accountDetailsEntity = accountDetailsEntity.copyWith(
@@ -366,6 +372,10 @@ void main() {
           .thenAnswer((_) => Future.value(
                 Success(accountDetailsEntity),
               ));
+      when(() => mockBatteryManager.getBatteryStatus)
+          .thenAnswer((_) => Future.value(
+                BatteryLevelStatus.healthy,
+              ));
       accountDetailsBloc.add(GetAccountDetailsEvent(
           accountDetailsRequestModel: accountDetailsRequestModel));
       await untilCalled(() => mockAccountDetailsRepository.fetchAccountDetails(
@@ -380,6 +390,10 @@ void main() {
               accountDetailsRequestModel: accountDetailsRequestModel))
           .thenAnswer((_) => Future.value(
                 Success(accountDetailsEntity),
+              ));
+      when(() => mockBatteryManager.getBatteryStatus)
+          .thenAnswer((_) => Future.value(
+                BatteryLevelStatus.healthy,
               ));
       accountDetailsBloc.add(GetAccountDetailsEvent(
           accountDetailsRequestModel: accountDetailsRequestModel));
@@ -401,7 +415,10 @@ void main() {
           .thenAnswer((_) => Future.value(
                 Fail(ErrorResponse("failure", [""])),
               ));
-
+      when(() => mockBatteryManager.getBatteryStatus)
+          .thenAnswer((_) => Future.value(
+                BatteryLevelStatus.healthy,
+              ));
       accountDetailsBloc.add(GetAccountDetailsEvent(
           accountDetailsRequestModel: accountDetailsRequestModel));
       final expectedStates = [
@@ -897,6 +914,16 @@ void main() {
         ),
       ];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test("Verify when GetBatteryLevelAccDetailsEvent is added", () async {
+      when(() => mockBatteryManager.getBatteryStatus)
+          .thenAnswer((_) => Future.value(
+                BatteryLevelStatus.healthy,
+              ));
+      accountDetailsBloc.add(GetBatteryLevelAccDetailsEvent());
+      await untilCalled(() => mockBatteryManager.getBatteryStatus);
+      verify(() => mockBatteryManager.getBatteryStatus);
     });
   });
 }

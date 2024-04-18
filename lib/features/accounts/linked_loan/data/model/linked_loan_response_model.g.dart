@@ -38,11 +38,17 @@ LinkedLoanDataModel _$LinkedLoanDataModelFromJson(Map<String, dynamic> json) =>
                       e as Map<String, dynamic>))
                   .toList() ??
               [],
-    )..linkedLoans = (json['linkedLoanDetails'] as List<dynamic>?)
-            ?.map(
-                (e) => LinkedLoanItemModel.fromJson(e as Map<String, dynamic>))
-            .toList() ??
-        [];
+    )
+      ..linkedLoans = (json['linkedLoanDetails'] as List<dynamic>?)
+              ?.map((e) =>
+                  LinkedLoanItemModel.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          []
+      ..contactAddressList = (json['contactAddress'] as List<dynamic>?)
+              ?.map((e) =>
+                  ContactAddressModel.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          [];
 
 Map<String, dynamic> _$LinkedLoanDataModelToJson(
         LinkedLoanDataModel instance) =>
@@ -51,6 +57,7 @@ Map<String, dynamic> _$LinkedLoanDataModelToJson(
       'totalNoOfAccounts': instance.totalNoOfAccounts,
       'linkedLoanDetails': instance.linkedLoans,
       'primaryBorrowerContactNumberList': instance.contactNumberList,
+      'contactAddress': instance.contactAddressList,
     };
 
 LinkedLoanItemModel _$LinkedLoanItemModelFromJson(Map<String, dynamic> json) =>
@@ -59,8 +66,7 @@ LinkedLoanItemModel _$LinkedLoanItemModelFromJson(Map<String, dynamic> json) =>
       updatesCount: json['updatesCount'] as int? ?? 0,
       lineOfBusiness: json['lineOfBusiness'] as String? ?? '',
       hpaNo: json['hpaNo'] as String? ?? '',
-      executiveFirstName: json['executiveFirstName'] as String? ?? '',
-      executiveLastName: json['executiveLastName'] as String? ?? '',
+      executiveName: json['executiveName'] as String? ?? '',
       allocationUser: json['allocationUser'] as String? ?? '',
       executiveContactNumber: json['executiveContactNumber'] as String? ?? '',
       dispositionAlert: json['dispositionAlerts'] == null
@@ -80,8 +86,7 @@ Map<String, dynamic> _$LinkedLoanItemModelToJson(
       'updatesCount': instance.updatesCount,
       'lineOfBusiness': instance.lineOfBusiness,
       'hpaNo': instance.hpaNo,
-      'executiveFirstName': instance.executiveFirstName,
-      'executiveLastName': instance.executiveLastName,
+      'executiveName': instance.executiveName,
       'allocationUser': instance.allocationUser,
       'executiveContactNumber': instance.executiveContactNumber,
       'dispositionAlerts': instance.dispositionAlert,
@@ -151,4 +156,36 @@ Map<String, dynamic> _$PrimaryBorrowerContactNumberListToJson(
       'isMobileNo': instance.isMobileNo,
       'isMainContact': instance.isMainContact,
       'invalidContactNumber': instance.isInvalidContactNumber,
+    };
+
+ContactAddressModel _$ContactAddressModelFromJson(Map<String, dynamic> json) =>
+    ContactAddressModel(
+      primaryBorrowerAddressId: json['primaryBorrowerAddressId'] as int? ?? 0,
+      primaryBorrowerAddressType:
+          json['primaryBorrowerAddressType'] as String? ?? '',
+      addressLine1: json['addressLine1'] as String? ?? '',
+      addressLine2: json['addressLine2'] as String? ?? '',
+      addressLine3: json['addressLine3'] as String? ?? '',
+      city: json['city'] as String? ?? '',
+      state: json['state'] as String? ?? '',
+      createdDt: json['createdDt'] as String? ?? '',
+      updatedDt: json['updatedDt'] as String? ?? '',
+      mainContact: json['mainContact'] as bool? ?? false,
+      invalidAddress: json['invalidAddress'] as bool? ?? false,
+    );
+
+Map<String, dynamic> _$ContactAddressModelToJson(
+        ContactAddressModel instance) =>
+    <String, dynamic>{
+      'primaryBorrowerAddressId': instance.primaryBorrowerAddressId,
+      'primaryBorrowerAddressType': instance.primaryBorrowerAddressType,
+      'addressLine1': instance.addressLine1,
+      'addressLine2': instance.addressLine2,
+      'addressLine3': instance.addressLine3,
+      'city': instance.city,
+      'state': instance.state,
+      'createdDt': instance.createdDt,
+      'updatedDt': instance.updatedDt,
+      'mainContact': instance.mainContact,
+      'invalidAddress': instance.invalidAddress,
     };

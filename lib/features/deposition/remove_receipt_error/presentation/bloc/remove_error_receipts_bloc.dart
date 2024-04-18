@@ -1,10 +1,12 @@
 import "dart:async";
 
 import "package:bloc/bloc.dart";
+import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
 import "package:network/repository/models/result.dart";
 
+import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../network/network_service.dart";
 import "../../../unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
@@ -25,13 +27,15 @@ class RemoveErrorReceiptsBloc
     extends Bloc<RemoveErrorReceiptsEvent, RemoveErrorReceiptsState> {
   late GetErrorReceiptsRepository getErrorReceiptsRepository;
   late UpdateReceiptStatusRepository updateReceiptStatusRepository;
+  late AllocatedAccountSyncDBSource _accountSyncDb;
 
   int stateCounter = 0;
 
-  RemoveErrorReceiptsBloc(
-      {GetErrorReceiptsRepository? getErrorReceiptsRepo,
-      UpdateReceiptStatusRepository? updateReceiptStatusRepo})
-      : super(RemoveErrorReceiptsState()) {
+  RemoveErrorReceiptsBloc({
+    GetErrorReceiptsRepository? getErrorReceiptsRepo,
+    UpdateReceiptStatusRepository? updateReceiptStatusRepo,
+    AllocatedAccountSyncDBSource? accountSyncDb,
+  }) : super(RemoveErrorReceiptsState()) {
     getErrorReceiptsRepository = getErrorReceiptsRepo ??
         GetErrorReceiptsRepositoryImpl(
           getErrorReceiptsApi:
@@ -42,6 +46,8 @@ class RemoveErrorReceiptsBloc
           updateReceiptStatusApi:
               UpdateReceiptStatusApi(CollectionNetworkClient().dio),
         );
+    _accountSyncDb = accountSyncDb ??
+        AllocatedAccountSyncDBSourceImpl(buildNumber: databaseSchemaVersion);
     on<GetErrorReceiptsEvent>(_getErrorReceipts);
     on<SelectAllErrReceiptsEvent>(_selectAllErrReceipts);
     on<SelectManuallyErrReceiptsEvent>(_selectManuallyErrReceipts);
@@ -168,6 +174,14 @@ class RemoveErrorReceiptsBloc
           removeErrorReceiptsStatus:
               RemoveErrorReceiptsStatus.updateReceiptStatusSuccess,
           updateReceiptsStatusEntity: result.data));
+
+      //update payment history receipt status in local db
+      for (final item in state.selectedReceipts) {
+        _accountSyncDb.updatePaymentReceiptStatus(
+            hpaNumber: item.hpaNo ?? "",
+            hasError: item.hasError ?? false,
+            receiptNo: item.receiptNo ?? "");
+      }
     } else if (result is Fail) {
       emit(state.copyWith(
           key: ValueKey(_uniqueStateCounter()),

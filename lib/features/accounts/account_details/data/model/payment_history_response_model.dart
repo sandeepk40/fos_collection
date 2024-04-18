@@ -159,6 +159,12 @@ class PaymentsData {
   @JsonKey(name: "transactionDetails", defaultValue: [])
   late List<TransactionType>? transactionDetails;
 
+  @JsonKey(name: "status", defaultValue: "")
+  late String? status;
+
+  @JsonKey(name: "hasError", defaultValue: false)
+  late bool? hasError;
+
   PaymentsData(
       {this.paymentId,
       this.receiptNo,
@@ -171,7 +177,9 @@ class PaymentsData {
       this.instrumentDate,
       this.ifscCode,
       this.transactionDetails,
-      this.isReceiptPrintable});
+      this.isReceiptPrintable,
+      this.status,
+      this.hasError});
 
   factory PaymentsData.fromJson(Map<String, dynamic> json) =>
       _$PaymentsDataFromJson(json);

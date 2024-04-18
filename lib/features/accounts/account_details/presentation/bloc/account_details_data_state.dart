@@ -28,7 +28,13 @@ enum AccountDetailStatus {
   getStatCardFailure,
   pennyDropDialogLoading,
   pennyDropNameMatchSuccess,
-  pennyDropFailure
+  pennyDropFailure,
+  alertExpansionCollapse
+}
+
+enum AccountDetailsListener {
+  lowBatteryLevelWarning,
+  lowBatteryLevelDanger,
 }
 
 class AccountDetailsAlert extends Equatable {
@@ -84,6 +90,9 @@ class AccountDetailsDataState extends Equatable {
     this.statCardData,
     this.tryAgainButtonCount = 0,
     this.nameMatchResponseEntity,
+    this.alerts,
+    this.isAlertListExpanded,
+    this.accountDetailsListener,
   });
 
   final String? callerId;
@@ -116,6 +125,9 @@ class AccountDetailsDataState extends Equatable {
   final String? fileName;
   int tryAgainButtonCount;
   final VerifyBankAccountStatusResponseEntity? nameMatchResponseEntity;
+  final List<AccountDetailsAlertEntity>? alerts;
+  final bool? isAlertListExpanded;
+  final AccountDetailsListener? accountDetailsListener;
 
   AccountDetailsDataState copyWith({
     String? callerId,
@@ -144,6 +156,9 @@ class AccountDetailsDataState extends Equatable {
     String? fileName,
     int? tryAgainButtonCount,
     VerifyBankAccountStatusResponseEntity? nameMatchResponseEntity,
+    List<AccountDetailsAlertEntity>? alerts,
+    bool? isAlertListExpanded,
+    AccountDetailsListener? accountDetailsListener,
   }) {
     return AccountDetailsDataState(
       callerId: callerId ?? this.callerId,
@@ -174,6 +189,9 @@ class AccountDetailsDataState extends Equatable {
       tryAgainButtonCount: tryAgainButtonCount ?? this.tryAgainButtonCount,
       nameMatchResponseEntity:
           nameMatchResponseEntity ?? this.nameMatchResponseEntity,
+      alerts: alerts ?? this.alerts,
+      isAlertListExpanded: isAlertListExpanded ?? this.isAlertListExpanded,
+      accountDetailsListener: accountDetailsListener ?? null,
     );
   }
 
@@ -199,6 +217,10 @@ class AccountDetailsDataState extends Equatable {
         legalHistoryPDFDocs,
         docSubType,
         tryAgainButtonCount,
-        nameMatchResponseEntity
+        nameMatchResponseEntity,
+        docSubType,
+        alerts,
+        isAlertListExpanded,
+        accountDetailsListener
       ];
 }

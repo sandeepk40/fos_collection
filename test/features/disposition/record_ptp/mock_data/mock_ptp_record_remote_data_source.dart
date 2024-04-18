@@ -1,5 +1,6 @@
 import "dart:convert";
 
+import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:database/collection/undeposited_payments/tables/undeposited_payments_db.dart";
 import "package:database/collection/undeposited_payments/undeposited_payments_db_source_impl.dart";
 import "package:flutter/src/widgets/framework.dart";
@@ -162,6 +163,11 @@ class MockRecordPtpFailureApi extends Mock implements RecordPtpApi {
       {required Map<String, dynamic> requestValues}) {
     return Future.value(mediaUploadResponseFailure);
   }
+}
+
+class MockAllocatedAccountSyncDBSourceImpl extends Mock
+    implements AllocatedAccountSyncDBSourceImpl {
+
 }
 
 class MockPTPMOMMasterDataApi extends Mock implements PTPMOMMasterDataApi {

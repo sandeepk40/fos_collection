@@ -18,7 +18,7 @@ import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:storage/storage_manager.dart";
 import "../../../../../core/utils/user_restrictions_dialog_helper.dart";
 import "../../../../common/components/contact_numbers_widget.dart";
-import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/offline_widget.dart";
 import "components/mode_of_contact_widget.dart";
 import "package:localization/localization.dart";

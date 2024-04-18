@@ -106,3 +106,13 @@ class GetLegalHistoryEvent extends AccountDetailsEvent {
   final DocSubTypes docSubTypes;
   const GetLegalHistoryEvent({required this.docSubTypes});
 }
+
+class PennyDropEvent extends AccountDetailsEvent {
+  final PaymentHistoryEntity? paymentHistoryEntity;
+  final int? count;
+  final bool isTryAgain;
+  const PennyDropEvent(
+      {required this.paymentHistoryEntity,
+      this.count,
+      this.isTryAgain = false});
+}

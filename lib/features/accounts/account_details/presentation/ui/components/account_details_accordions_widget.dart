@@ -24,8 +24,11 @@ class AccountDetailsAccordionsWidget extends StatelessWidget {
       {super.key,
       required this.entity,
       required this.printData,
-      this.listContactNumber});
+      this.listContactNumber,
+      required this.onPennyDropYesButtonTapped});
   Function(PaymentHistoryItemEntity, PaymentHistoryEntity) printData;
+  final Function(PaymentHistoryEntity? paymentHistoryEntity)
+      onPennyDropYesButtonTapped;
 
   @override
   Widget build(BuildContext context) {
@@ -119,6 +122,8 @@ class AccountDetailsAccordionsWidget extends StatelessWidget {
           printData: printData,
           borrowerDetailsEntity: entity.borrowerDetailsEntity,
           coBorrowerEntity: entity.coBorrowerEntity,
+          onPennyDropYesButtonTapped:
+              onPennyDropYesButtonTapped.call(entity.paymentHistoryEntity),
         );
       case AccAccordionType.locationHistory:
         return LocationHistoryWidget(

@@ -32,7 +32,8 @@ class PaymentHistoryWidget extends StatelessWidget {
       this.installmentAmount,
       this.borrowerDetailsEntity,
       this.coBorrowerEntity,
-      this.listContactNumber});
+      this.listContactNumber,
+      this.onPennyDropYesButtonTapped});
   final PaymentHistoryEntity? paymentHistoryEntity;
   Function(PaymentHistoryItemEntity, PaymentHistoryEntity) printData;
   final bool isOffline;
@@ -40,6 +41,8 @@ class PaymentHistoryWidget extends StatelessWidget {
   final List<CoBorrowerEntity>? coBorrowerEntity;
   final List<ContactNumberEntity>? listContactNumber;
   final double? installmentAmount;
+  final Function? onPennyDropYesButtonTapped;
+
   @override
   Widget build(BuildContext context) {
     return paymentHistoryEntity != null
@@ -211,6 +214,7 @@ class PaymentHistoryWidget extends StatelessWidget {
           secondaryButtonTitle: context.allocatedAccountLocalization.yesText,
           onSecondaryButtonClick: () {
             Navigator.of(context).pop();
+            onPennyDropYesButtonTapped?.call();
           },
           primaryButtonTitle: context.allocatedAccountLocalization.noText,
           onPrimaryButtonClick: () {

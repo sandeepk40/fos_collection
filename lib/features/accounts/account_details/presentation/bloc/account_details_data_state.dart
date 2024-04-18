@@ -26,6 +26,9 @@ enum AccountDetailStatus {
   getStatCardLoading,
   getStatCardSuccess,
   getStatCardFailure,
+  pennyDropDialogLoading,
+  pennyDropNameMatchSuccess,
+  pennyDropFailure
 }
 
 class AccountDetailsAlert extends Equatable {
@@ -79,6 +82,8 @@ class AccountDetailsDataState extends Equatable {
     this.docType,
     this.fileName,
     this.statCardData,
+    this.tryAgainButtonCount = 0,
+    this.nameMatchResponseEntity,
   });
 
   final String? callerId;
@@ -109,6 +114,8 @@ class AccountDetailsDataState extends Equatable {
   final FileType? docType;
   final String? statCardData;
   final String? fileName;
+  int tryAgainButtonCount;
+  final VerifyBankAccountStatusResponseEntity? nameMatchResponseEntity;
 
   AccountDetailsDataState copyWith({
     String? callerId,
@@ -135,6 +142,8 @@ class AccountDetailsDataState extends Equatable {
     FileType? docType,
     String? statCardData,
     String? fileName,
+    int? tryAgainButtonCount,
+    VerifyBankAccountStatusResponseEntity? nameMatchResponseEntity,
   }) {
     return AccountDetailsDataState(
       callerId: callerId ?? this.callerId,
@@ -162,6 +171,9 @@ class AccountDetailsDataState extends Equatable {
       docType: docType ?? this.docType,
       statCardData: statCardData ?? this.statCardData,
       fileName: fileName ?? this.fileName,
+      tryAgainButtonCount: tryAgainButtonCount ?? this.tryAgainButtonCount,
+      nameMatchResponseEntity:
+          nameMatchResponseEntity ?? this.nameMatchResponseEntity,
     );
   }
 
@@ -185,6 +197,8 @@ class AccountDetailsDataState extends Equatable {
         isPrinterConnected,
         legalHistoryDocs,
         legalHistoryPDFDocs,
-        docSubType
+        docSubType,
+        tryAgainButtonCount,
+        nameMatchResponseEntity
       ];
 }

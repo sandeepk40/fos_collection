@@ -32,6 +32,13 @@ import "../../../../common/user/data/repository_impl/user_info_repository_impl.d
 import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../common/user/domain/repository/user_info_repository.dart";
 import "../../../../common/user_location/data/local/user_location_db_data_source.dart";
+import "../../../../nach/data/data_source/penny_drop_api.dart";
+import "../../../../nach/data/repository_impl/penny_drop_repository_impl.dart";
+import "../../../../nach/domain/entities/select_bank_account_entity.dart";
+import "../../../../nach/domain/entities/verify_account_status_request_entity.dart";
+import "../../../../nach/domain/entities/verify_account_status_response_entity.dart";
+import "../../../../nach/domain/repository/penny_drop_repository.dart";
+import "../../../../nach/nach_constants.dart";
 import "../../data/datasource/remote/account_details_api.dart";
 import "../../data/datasource/remote/legal_history_api.dart";
 import "../../data/datasource/remote/payment_history_api.dart";
@@ -91,6 +98,7 @@ class AccountDetailsBloc
   late GetStatCardRepository getStatCardRepository;
   late RecordPaymentPrintRepository? recordPaymentPrintRepository;
   late UserLocationDbDataSourceImpl userLocationDbDataSourceImpl;
+  late PennyDropRepository pennyDropRepository;
 
   AccountDetailsBloc({
     AccountDetailsRepository? accountDetailsRepo,
@@ -103,6 +111,7 @@ class AccountDetailsBloc
     LatLongRepository? latLongRepo,
     LegalHistoryRepository? legalHistoryRepo,
     GetStatCardRepository? getStatCardRepository,
+    PennyDropRepository? pennyDropRepository,
   }) : super(AccountDetailsDataState(
             status: AccountDetailStatus.initial,
             accountDetailsEntity: AccountDetailsEntity())) {
@@ -157,6 +166,11 @@ class AccountDetailsBloc
         getStatCardRepository ?? GetStatCardRepositoryImpl();
     this.userLocationDbDataSourceImpl =
         userLocationDbDataSourceImpl ?? UserLocationDbDataSourceImpl();
+
+    this.pennyDropRepository = pennyDropRepository ??
+        PennyDropRepositoryImpl(
+            networkInfo: NetworkConnectivityInfo(),
+            pennyDropApi: PennyDropApi(CollectionNetworkClient().dio));
 
     on<GetAccountDetailsEvent>(_getAccountDetails);
     on<AccountAccordionExpandEvent>(_onExpansionChanged);
@@ -638,6 +652,39 @@ class AccountDetailsBloc
       }
     }
     return super.close();
+  }
+
+  Future<void> _proceedButtonAction(
+      PennyDropEvent event, Emitter<AccountDetailsDataState> emit) async {
+    emit(state.copyWith(status: AccountDetailStatus.pennyDropDialogLoading));
+
+    VerifyAccountStatusRequestEntity requestEntity =
+        VerifyAccountStatusRequestEntity(
+      accountNumber: "",
+      accountHolderName: "",
+      ifscCode: "",
+      type: state.accountDetailsEntity?.borrowerDetailsEntity?.isIndividual ??
+              false
+          ? NACHConstants.kIndividualValue
+          : NACHConstants.kNonIndividualValue,
+    );
+
+    final Result<VerifyBankAccountStatusResponseEntity> result =
+        await pennyDropRepository.verifyBankAccountStatus(
+            requestEntity: requestEntity);
+    if (result is Success<VerifyBankAccountStatusResponseEntity>) {
+      emit(state.copyWith(
+          nameMatchResponseEntity: result.data,
+          status: AccountDetailStatus.pennyDropNameMatchSuccess));
+    } else if (result is Fail) {
+      int count = state.tryAgainButtonCount;
+      if (event.isTryAgain) {
+        count += 1;
+      }
+      emit(state.copyWith(
+          status: AccountDetailStatus.pennyDropFailure,
+          tryAgainButtonCount: count));
+    }
   }
 
   void legalSuccessHistory(

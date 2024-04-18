@@ -30,7 +30,12 @@ import "../../../../common/components/contact_number_list_widget.dart";
 import "../../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "../../../../nach/domain/entities/nach_enums.dart";
+import "../../../../nach/domain/entities/verify_account_status_response_entity.dart";
 import "../../../../nach/nach_constants.dart";
+import "../../../../nach/nach_widget_keys.dart";
+import "../../../../nach/presentation/ui/ach_mandate_screen.dart";
+import "../../../../nach/presentation/ui/components/nach_status_dialog_widget.dart";
 import "../../../../nach/presentation/ui/select_bank_account_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
@@ -416,7 +421,22 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                           state.errorMessage ??
                               context.collectionCommonLocalization.failureText,
                         );
+                      } else if (state.status ==
+                          AccountDetailStatus.pennyDropNameMatchSuccess) {
+                        Navigator.of(context).pop();
+                        _pennyDropPopup(context,
+                            nameMatchResponseEntity:
+                                state.nameMatchResponseEntity,
+                            accountState: state);
+                      } else if (state.status ==
+                          AccountDetailStatus.pennyDropFailure) {
+                        Navigator.of(context).pop();
+                        _pennyDropPopup(context,
+                            errorMessage: context
+                                .allocatedAccountLocalization.technicalError,
+                            accountState: state);
                       }
+
                       if (msg != "") {
                         var snackBar = SnackBar(content: Text(msg));
                         ScaffoldMessenger.of(context).showSnackBar(snackBar);
@@ -722,6 +742,16 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                         .showSnackBar(snackBar);
                                   }
                                 },
+                                onPennyDropYesButtonTapped:
+                                    (paymentHistoryEntity) {
+                                  _showPleaseWaitDialog(
+                                      message: NACHConstants.kPleaseWait,
+                                      buildContext: context);
+                                  context.read<AccountDetailsBloc>().add(
+                                      PennyDropEvent(
+                                          paymentHistoryEntity:
+                                              paymentHistoryEntity));
+                                },
                               ),
                               const SizedBox(
                                 height: Constants.kSize48,
@@ -999,6 +1029,182 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         return null;
     }
     return null;
+  }
+
+  void _pennyDropPopup(BuildContext buildContext,
+      {required AccountDetailsDataState accountState,
+      VerifyBankAccountStatusResponseEntity? nameMatchResponseEntity,
+      String? errorMessage}) {
+    PennyDropNameMatchingType? nameMatchingType =
+        nameMatchResponseEntity?.getPennyDropNameMatchCase();
+    showDialog(
+      context: buildContext,
+      builder: (BuildContext context) {
+        return NACHStatusDialogWidget(
+          key: NachWidgetKeys.pennyDropDialogKey,
+          image: (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
+                          "") ==
+                      NACHConstants.kValid &&
+                  nameMatchingType == PennyDropNameMatchingType.above80
+              ? AppAsset.document_success
+              : AppAsset.document_failed,
+          title: (errorMessage?.isNotEmpty ?? false)
+              ? errorMessage ?? ""
+              : (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
+                          "") ==
+                      NACHConstants.kValid
+                  ? getPennyDropTitle(
+                      nameMatchingType, errorMessage ?? "", context)
+                  : context.allocatedAccountLocalization.inactiveAccount,
+          beneficiaryName:
+              (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
+                          "") ==
+                      NACHConstants.kValid
+                  ? getPennyDropBeneficiaryName(
+                      nameMatchingType, context, nameMatchResponseEntity)
+                  : "",
+          accountStatus:
+              (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
+                              "") ==
+                          NACHConstants.kValid &&
+                      nameMatchingType != PennyDropNameMatchingType.below60
+                  ? context.allocatedAccountLocalization.active
+                  : "",
+          additionalText:
+              accountState.tryAgainButtonCount == NACHConstants.kTryAgainCount
+                  ? context.allocatedAccountLocalization.pleaseTryAfterSomeTime
+                  : getAdditionalText(nameMatchingType, context),
+          declarationText:
+              (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
+                          "") ==
+                      NACHConstants.kValid
+                  ? getDeclarationText(nameMatchingType, context)
+                  : "",
+          secondaryButtonTitle: accountState.tryAgainButtonCount ==
+                  NACHConstants.kTryAgainCount
+              ? ""
+              : (errorMessage?.isNotEmpty ?? false)
+                  ? context.allocatedAccountLocalization.tryAgain
+                  : (nameMatchResponseEntity?.statusAsPerSource
+                                      ?.toLowerCase() ??
+                                  "") ==
+                              NACHConstants.kInValid ||
+                          nameMatchingType == PennyDropNameMatchingType.below60
+                      ? context.allocatedAccountLocalization.changeAccount
+                      : context.allocatedAccountLocalization.proceed,
+          onSecondaryButtonClick: () {
+            if (errorMessage?.isNotEmpty ?? false) {
+              _showPleaseWaitDialog(
+                  message: NACHConstants.kPleaseWait,
+                  buildContext: buildContext);
+              buildContext.read<AccountDetailsBloc>().add(PennyDropEvent(
+                  paymentHistoryEntity:
+                      accountState.accountDetailsEntity?.paymentHistoryEntity,
+                  isTryAgain: true));
+              Navigator.of(context).pop();
+            } else if ((nameMatchResponseEntity?.statusAsPerSource
+                            ?.toLowerCase() ??
+                        "") ==
+                    NACHConstants.kInValid ||
+                nameMatchingType == PennyDropNameMatchingType.below60) {
+              Navigator.of(context).pop();
+            } else {
+              Navigator.of(context).pop();
+              collectionGlobalNavigatorKey.currentState
+                  ?.push(MaterialPageRoute(builder: (context) {
+                return ACHMandateScreen(
+                  loanAccountNumber: widget.hpaNumber,
+                  listContactNumber: accountState.accountDetailsEntity
+                          ?.borrowerDetailsEntity?.contactNumbers ??
+                      [],
+                  installmentAmount: accountState.accountDetailsEntity
+                          ?.loanDetailsEntity?.installmentAmount ??
+                      0.0,
+                );
+              }));
+            }
+          },
+          primaryButtonTitle: (errorMessage?.isNotEmpty ?? false) ||
+                  nameMatchingType == PennyDropNameMatchingType.above80 ||
+                  nameMatchingType == PennyDropNameMatchingType.below60 ||
+                  (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
+                          "") ==
+                      NACHConstants.kInValid
+              ? ""
+              : context.allocatedAccountLocalization.changeAccount,
+          onPrimaryButtonClick: () {
+            Navigator.of(context).pop();
+          },
+          isCloseButtonVisible: true,
+          onCloseButtonClick: () {
+            Navigator.of(context).pop();
+            accountState.tryAgainButtonCount = 0;
+          },
+        );
+      },
+      barrierDismissible: false,
+    );
+  }
+
+  void _showPleaseWaitDialog(
+      {required String message, required BuildContext buildContext}) {
+    showDialog(
+      useRootNavigator: false,
+      context: buildContext,
+      builder: (BuildContext context) {
+        return DialogBoxWidget(
+          image: AppAsset.circular_loader,
+          title: message,
+        );
+      },
+      barrierDismissible: false,
+    );
+  }
+
+  String getPennyDropTitle(PennyDropNameMatchingType? nameMatchingType,
+      String errorMessage, BuildContext context) {
+    switch (nameMatchingType) {
+      case PennyDropNameMatchingType.above80:
+        return context.allocatedAccountLocalization.pennyDropSuccess;
+      case PennyDropNameMatchingType.between60To80:
+      case PennyDropNameMatchingType.below60:
+        return context.allocatedAccountLocalization.nameMismatchFound;
+      default:
+        return errorMessage;
+    }
+  }
+
+  String getPennyDropBeneficiaryName(
+      PennyDropNameMatchingType? nameMatchingType,
+      BuildContext context,
+      VerifyBankAccountStatusResponseEntity? nameMatchResponseEntity) {
+    switch (nameMatchingType) {
+      case PennyDropNameMatchingType.above80:
+      case PennyDropNameMatchingType.between60To80:
+        return nameMatchResponseEntity?.accountName ?? "";
+      default:
+        return "";
+    }
+  }
+
+  String getAdditionalText(
+      PennyDropNameMatchingType? nameMatchingType, BuildContext context) {
+    switch (nameMatchingType) {
+      case PennyDropNameMatchingType.below60:
+        return context.allocatedAccountLocalization.provideOtherBank;
+      default:
+        return context.allocatedAccountLocalization.provideOtherBank;
+    }
+  }
+
+  String getDeclarationText(
+      PennyDropNameMatchingType? nameMatchingType, BuildContext context) {
+    switch (nameMatchingType) {
+      case PennyDropNameMatchingType.between60To80:
+        return context.allocatedAccountLocalization.pennyDropCheckBoxText;
+      default:
+        return "";
+    }
   }
 
   @override

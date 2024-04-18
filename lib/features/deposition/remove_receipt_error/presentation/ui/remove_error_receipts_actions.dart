@@ -1,7 +1,7 @@
 import "package:flutter/material.dart";
 
 import "../../../../../core/constants/app_constants.dart";
-import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 
 class RemoveErrorReceiptsActions {
   RemoveErrorReceiptsActions();

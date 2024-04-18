@@ -64,6 +64,7 @@ class MockReportErrReceiptSuccessApi extends Mock
     implements ReportErrReceiptApi {
   ReportErrRequestModel reportErrRequestModel =
       ReportErrRequestModel(receiptNo: "5550000000123");
+
   @override
   Future<ReportErrReceiptResponseModel> reportErrReceiptService(
       {required ReportErrRequestModel reportErrRequestModel}) async {
@@ -87,6 +88,7 @@ class MockReportErrReceiptFailureApi extends Mock
     implements ReportErrReceiptApi {
   ReportErrRequestModel reportErrRequestModel =
       ReportErrRequestModel(receiptNo: "5550000000123");
+
   @override
   Future<ReportErrReceiptResponseModel> reportErrReceiptService(
       {required ReportErrRequestModel reportErrRequestModel}) async {
@@ -193,5 +195,11 @@ class MockAllocatedAccountSyncDBSource implements AllocatedAccountSyncDBSource {
       required String receiptNo}) {
     // TODO: implement updatePaymentReceiptStatus
     return Future.value(true);
+  }
+
+  @override
+  Future<bool> addAddressAllocatedAccount({required String hpaNumber, required List<ContactAddressListDB> contactAddressListDB}) {
+    // TODO: implement addAddressAllocatedAccount
+    throw UnimplementedError();
   }
 }

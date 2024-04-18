@@ -1,7 +1,7 @@
 import "package:flutter/material.dart";
 import "package:dio/dio.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/helpdesk/raise_ticket/data/datasource/helpdesk_create_ticket_api.dart";
+import "package:fos_collection/features/helpdesk/raise_ticket/data/datasource/raise_helpdesk_ticket_api.dart";
 import "package:fos_collection/features/helpdesk/raise_ticket/data/repository_impl/raise_ticket_helpdesk_repository_impl.dart";
 import "package:fos_collection/features/helpdesk/raise_ticket/presentation/bloc/helpdesk_create_ticket_bloc.dart";
 import "package:fos_collection/features/helpdesk/raise_ticket/presentation/ui/component/media_widget.dart";
@@ -16,37 +16,27 @@ class MockBuildContext extends Mock implements BuildContext {}
 
 class MockDio extends Mock implements Dio {}
 
-class MockNetworkConnectivityInfo extends Mock implements NetworkConnectivityInfo {}
+class MockNetworkConnectivityInfo extends Mock
+    implements NetworkConnectivityInfo {}
 
 void main() {
-
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     WidgetsFlutterBinding.ensureInitialized();
   });
 
   testWidgets("Media Widget Actions Test", (WidgetTester tester) async {
-
     final RaiseTicketHelpdeskRepositoryImpl helpdeskRepositoryImpl =
-    RaiseTicketHelpdeskRepositoryImpl(
-        networkInfo: MockNetworkConnectivityInfo(),
-        helpdeskCreateTicketApi: RaiseTicketHelpdeskCreateTicketApi(MockDio()));
+        RaiseTicketHelpdeskRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            helpdeskCreateTicketApi: RaiseHelpdeskTicketApi(MockDio()));
 
-    RaiseTicketHelpDeskBloc(
-        helpdeskRepository:helpdeskRepositoryImpl
-    );
-    final List<XFile> files = [
-      XFile("test/resources/test_image.png")
-    ];
+    RaiseTicketHelpDeskBloc(helpdeskRepository: helpdeskRepositoryImpl);
+    final List<XFile> files = [XFile("test/resources/test_image.png")];
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: MediaWidget(files,onDeleted: (value, files) {
-      }) ,
+      childWidget: MediaWidget(files, onDeleted: (value, files) {}),
     );
-
-
-
-
 
     await tester.pumpWidget(widget);
     for (final element in find.byType(ListView).evaluate()) {

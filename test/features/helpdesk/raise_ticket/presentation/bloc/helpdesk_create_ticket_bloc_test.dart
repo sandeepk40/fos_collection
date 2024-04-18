@@ -3,7 +3,7 @@ import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/common/master_config.dart";
-import "package:fos_collection/features/helpdesk/raise_ticket/data/datasource/helpdesk_create_ticket_api.dart";
+import "package:fos_collection/features/helpdesk/raise_ticket/data/datasource/raise_helpdesk_ticket_api.dart";
 import "package:fos_collection/features/helpdesk/raise_ticket/data/model/helpdesk_issue_data_model.dart";
 import "package:fos_collection/features/helpdesk/raise_ticket/data/model/raise_a_ticket_data.dart";
 import "package:fos_collection/features/helpdesk/raise_ticket/data/repository_impl/raise_ticket_helpdesk_repository_impl.dart";
@@ -16,7 +16,7 @@ class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}
 
 class MockHelpdeskCreateTicketApi extends Mock
-    implements RaiseTicketHelpdeskCreateTicketApi {
+    implements RaiseHelpdeskTicketApi {
   MockHelpdeskCreateTicketApi(MockDio mockDio);
 }
 

@@ -2,7 +2,7 @@ import "package:flutter/material.dart";
 import "package:dio/dio.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:fos_collection/features/helpdesk/raise_ticket/data/datasource/helpdesk_create_ticket_api.dart";
+import "package:fos_collection/features/helpdesk/raise_ticket/data/datasource/raise_helpdesk_ticket_api.dart";
 import "package:fos_collection/features/helpdesk/raise_ticket/data/repository_impl/raise_ticket_helpdesk_repository_impl.dart";
 import "package:fos_collection/features/helpdesk/raise_ticket/presentation/bloc/helpdesk_create_ticket_bloc.dart";
 import "package:fos_collection/features/helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
@@ -30,7 +30,7 @@ void main() {
     final RaiseTicketHelpdeskRepositoryImpl helpdeskRepositoryImpl =
         RaiseTicketHelpdeskRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
-            helpdeskCreateTicketApi: RaiseTicketHelpdeskCreateTicketApi(MockDio()));
+            helpdeskCreateTicketApi: RaiseHelpdeskTicketApi(MockDio()));
 
     final RaiseTicketHelpDeskBloc helpdeskCreateTicketBloc =
         RaiseTicketHelpDeskBloc(helpdeskRepository: helpdeskRepositoryImpl);

@@ -1,5 +1,5 @@
 import "package:dio/dio.dart";
-import "package:fos_collection/features/helpdesk/raise_ticket/data/datasource/helpdesk_create_ticket_api.dart";
+import "package:fos_collection/features/helpdesk/raise_ticket/data/datasource/raise_helpdesk_ticket_api.dart";
 import "package:fos_collection/features/helpdesk/raise_ticket/data/model/helpdesk_create_ticket_request_model.dart";
 import "package:fos_collection/features/helpdesk/raise_ticket/data/model/helpdesk_create_ticket_response_model.dart";
 import "package:fos_collection/features/helpdesk/raise_ticket/data/repository_impl/raise_ticket_helpdesk_repository_impl.dart";
@@ -10,7 +10,7 @@ import "package:network/utils/connectivity_info.dart";
 import "package:network/endpoints/common/error_response.dart";
 
 class MockHelpdeskCreateTicketApi extends Mock
-    implements RaiseTicketHelpdeskCreateTicketApi {
+    implements RaiseHelpdeskTicketApi {
   MockHelpdeskCreateTicketApi(MockDio mockDio);
 }
 

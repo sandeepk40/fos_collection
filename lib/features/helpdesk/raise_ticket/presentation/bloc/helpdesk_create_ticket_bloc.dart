@@ -11,13 +11,13 @@ import "../../../../../core/constants/app_strings.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/master_config.dart";
 import "../../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
+import "../../data/datasource/raise_helpdesk_ticket_api.dart";
 import "../../data/model/helpdesk_issue_data_model.dart";
 import "../../data/model/helpdesk_create_ticket_response_model.dart";
 import "../../data/model/helpdesk_create_ticket_request_model.dart";
 import "../../data/model/raise_a_ticket_data.dart";
 import "../../domain/repositories/raise_ticket_helpdesk_repository.dart";
 import "../../data/repository_impl/raise_ticket_helpdesk_repository_impl.dart";
-import "../../data/datasource/helpdesk_create_ticket_api.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "package:network/endpoints/common/error_response.dart";
@@ -36,7 +36,7 @@ class RaiseTicketHelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
     repository = helpdeskRepository ??
         RaiseTicketHelpdeskRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
-            helpdeskCreateTicketApi: RaiseTicketHelpdeskCreateTicketApi(
+            helpdeskCreateTicketApi: RaiseHelpdeskTicketApi(
                 CollectionNetworkClient().dio));
     on<GetInitialValues>(_getInitialValues);
     on<OnSelectedIssue>(_setSelectedIssue);

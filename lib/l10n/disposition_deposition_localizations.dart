@@ -841,23 +841,35 @@ abstract class DispositionAndDepositionLocalizations {
   /// **'Please note that for any receipts marked as error today, you have time until tomorrow to remove the error mark against that receipt and include it for deposition.'**
   String get infoMsgForErrorOnReceipt;
 
-  /// No description provided for @paymentReceiptGeneratedAndMOMRecordedSuccessfully.
-  ///
-  /// In en, this message translates to:
-  /// **'Payment receipt generated and MOM recorded successfully'**
-  String get paymentReceiptGeneratedAndMOMRecordedSuccessfully;
-
   /// No description provided for @pleaseComeOnlineMsg.
   ///
   /// In en, this message translates to:
   /// **'Please come online to perform deposition.'**
   String get pleaseComeOnlineMsg;
 
+  /// No description provided for @paymentReceiptGeneratedAndMOMRecordedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment receipt generated and MOM recorded successfully'**
+  String get paymentReceiptGeneratedAndMOMRecordedSuccessfully;
+
   /// No description provided for @dailyCashLimitErrorMessage.
   ///
   /// In en, this message translates to:
   /// **'Installment amount exceeds daily cash collection limit of ₹. {kDailyCashCollectionLimit}. Please use any other payment mode other than cash.'**
   String dailyCashLimitErrorMessage(String kDailyCashCollectionLimit);
+
+  /// No description provided for @consumedLimitErrorText.
+  ///
+  /// In en, this message translates to:
+  /// **'Cluster level cash limit exceeded for this customer. Please collect payment using Cheque/DD or digital mode'**
+  String get consumedLimitErrorText;
+
+  /// No description provided for @consumedLimitCollectPaymentCashErrorText.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on cluster cash limit, max. of Rs.{allowedAmount} cash payment is only allowed currently.'**
+  String consumedLimitCollectPaymentCashErrorText(String allowedAmount);
 
   /// No description provided for @ptpMomHistory.
   ///
@@ -1057,18 +1069,6 @@ abstract class DispositionAndDepositionLocalizations {
   /// **'Cash Offline'**
   String get cashOffline;
 
-  /// No description provided for @consumedLimitErrorText.
-  ///
-  /// In en, this message translates to:
-  /// **'Cluster level cash limit exceeded for this customer. Please collect payment using Cheque/DD or digital mode'**
-  String get consumedLimitErrorText;
-
-  /// No description provided for @consumedLimitCollectPaymentCashErrorText.
-  ///
-  /// In en, this message translates to:
-  /// **'Based on cluster cash limit, max. of Rs.{allowedAmount} cash payment is only allowed currently.'**
-  String consumedLimitCollectPaymentCashErrorText(String allowedAmount);
-
   /// No description provided for @noSearchRecordFoundText.
   ///
   /// In en, this message translates to:
@@ -1105,17 +1105,17 @@ abstract class DispositionAndDepositionLocalizations {
   /// **'Remove Reported Error'**
   String get removeReportedError;
 
-  /// No description provided for @contentLetter.
-  ///
-  /// In en, this message translates to:
-  /// **'Consent letter for settlement'**
-  String get contentLetter;
-
   /// No description provided for @removeReportedErrButtonPrefix.
   ///
   /// In en, this message translates to:
   /// **'Remove reported error on'**
   String get removeReportedErrButtonPrefix;
+
+  /// No description provided for @contentLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Consent letter for settlement'**
+  String get contentLetter;
 
   /// No description provided for @notaryAgreementText.
   ///
@@ -1135,23 +1135,23 @@ abstract class DispositionAndDepositionLocalizations {
   /// **'Medical report'**
   String get medicalReportText;
 
-  /// No description provided for @recordMOMAllLinkedLoanAccountTitleFE.
+  /// No description provided for @remove_err_receipt_error_msg.
   ///
   /// In en, this message translates to:
-  /// **'Do you want to record MOM details for\nall the linked loans allocated to you ?'**
-  String get recordMOMAllLinkedLoanAccountTitleFE;
+  /// **'Receipt marked as error. Please remove the error marked against the receipt to print'**
+  String get remove_err_receipt_error_msg;
 
-  /// No description provided for @recordMOMAllLinkedLoanAccountSubTitleFE.
+  /// No description provided for @mostRecentReceipt.
   ///
   /// In en, this message translates to:
-  /// **'Total Number of HPA allocated to you : {totalAccountCount}'**
-  String recordMOMAllLinkedLoanAccountSubTitleFE(int totalAccountCount);
+  /// **'Most recent receipt'**
+  String get mostRecentReceipt;
 
-  /// No description provided for @skipText.
+  /// No description provided for @rejectedCashReceipts.
   ///
   /// In en, this message translates to:
-  /// **'Skip'**
-  String get skipText;
+  /// **'Rejected cash receipts'**
+  String get rejectedCashReceipts;
 }
 
 class _DispositionAndDepositionLocalizationsDelegate extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {

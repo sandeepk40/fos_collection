@@ -19,6 +19,7 @@ class GetAllocatedAccountEvent extends RecordPtpEvent {
   final bool? isCollectPaymentStatus;
   final String? hpaNumber;
   final bool isAllocatedUser;
+
   const GetAllocatedAccountEvent({
     this.allocatedAccountDataEntity,
     this.hpaNumber,
@@ -26,6 +27,7 @@ class GetAllocatedAccountEvent extends RecordPtpEvent {
     this.isCollectPaymentStatus,
     this.isAllocatedUser = true,
   });
+
   @override
   List<Object?> get props => [
         allocatedAccountDataEntity,
@@ -132,6 +134,15 @@ class RecordPtpFieldChangeEvent extends RecordPtpEvent {
         selectedMedicalReportImages,
         selectedNotaryAgreementImages
       ];
+}
+
+class UpdateAddAddressEvent extends RecordPtpEvent {
+  bool isAllocatedUser;
+
+  UpdateAddAddressEvent({required this.isAllocatedUser});
+
+  @override
+  List<Object?> get props => [];
 }
 
 class RecordPtpFieldSubmitEvent extends RecordPtpEvent {

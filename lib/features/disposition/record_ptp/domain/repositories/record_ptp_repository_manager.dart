@@ -1,4 +1,5 @@
 import "package:network/repository/models/result.dart";
+import "../../../../common/account/domain/entities/contact_address_entity.dart";
 import "../entities/consumed_limit_entity.dart";
 import "../entities/customer_traceable_entity.dart";
 import "../entities/linked_loan_account_details_entity.dart";
@@ -19,6 +20,9 @@ abstract class RecordPtpRepositoryManager {
   Future<Result<void>> offlineRestriction();
 
   Future<bool> checkOnline();
+
+  Future<bool> addAddressAllocatedAccountDb(
+      String hpaNumber, List<AddressEntity>? addressEntity);
 
   Future<Result<ConsumedLimitEntity>> getConsumedLimit(
       {required String clusterId, required String receiptDate, String? amount});

@@ -40,10 +40,14 @@ class LinkedLoanDataModel {
   @JsonKey(name: "linkedLoanDetails", defaultValue: [])
   late List<LinkedLoanItemModel> linkedLoans;
 
-  LinkedLoanDataModel({
-    this.customerName,
-    this.totalNoOfAccounts,
-  });
+  @JsonKey(name: "primaryBorrowerContactNumberList", defaultValue: [])
+  late List<PrimaryBorrowerContactNumberList>? contactNumberList;
+
+  @JsonKey(name: "contactAddress", defaultValue: [])
+  late List<ContactAddressModel>? contactAddressList;
+
+  LinkedLoanDataModel(
+      {this.customerName, this.totalNoOfAccounts, this.contactNumberList});
 
   factory LinkedLoanDataModel.fromJson(Map<String, dynamic> json) =>
       _$LinkedLoanDataModelFromJson(json);
@@ -65,11 +69,8 @@ class LinkedLoanItemModel {
   @JsonKey(name: "hpaNo", defaultValue: "")
   late String? hpaNo;
 
-  @JsonKey(name: "executiveFirstName", defaultValue: "")
-  late String? executiveFirstName;
-
-  @JsonKey(name: "executiveLastName", defaultValue: "")
-  late String? executiveLastName;
+  @JsonKey(name: "executiveName", defaultValue: "")
+  late String? executiveName;
 
   @JsonKey(name: "allocationUser", defaultValue: "")
   late String? allocationUser;
@@ -88,8 +89,7 @@ class LinkedLoanItemModel {
     this.updatesCount,
     this.lineOfBusiness,
     this.hpaNo,
-    this.executiveFirstName,
-    this.executiveLastName,
+    this.executiveName,
     this.allocationUser,
     this.executiveContactNumber,
     this.dispositionAlert,
@@ -162,4 +162,80 @@ class NonDispositionAlertModel {
       _$NonDispositionAlertModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$NonDispositionAlertModelToJson(this);
+}
+
+@JsonSerializable()
+class PrimaryBorrowerContactNumberList {
+  @JsonKey(name: "primaryBorrowerContactNumberId", defaultValue: 0)
+  int? primaryBorrowerContactNumberId;
+  @JsonKey(name: "primaryBorrowerContactNumberType", defaultValue: "")
+  String? primaryBorrowerContactNumberType;
+  @JsonKey(name: "contactNumber", defaultValue: "")
+  String? contactNumber;
+  @JsonKey(name: "isMobileNo", defaultValue: false)
+  bool? isMobileNo;
+  @JsonKey(name: "isMainContact", defaultValue: false)
+  bool? isMainContact;
+  @JsonKey(name: "invalidContactNumber", defaultValue: false)
+  bool? isInvalidContactNumber;
+
+  PrimaryBorrowerContactNumberList(
+      {this.primaryBorrowerContactNumberId,
+      this.primaryBorrowerContactNumberType,
+      this.contactNumber,
+      this.isMobileNo,
+      this.isMainContact,
+      this.isInvalidContactNumber});
+
+  factory PrimaryBorrowerContactNumberList.fromJson(
+          Map<String, dynamic> json) =>
+      _$PrimaryBorrowerContactNumberListFromJson(json);
+
+  Map<String, dynamic> toJson() =>
+      _$PrimaryBorrowerContactNumberListToJson(this);
+}
+
+@JsonSerializable()
+class ContactAddressModel {
+  @JsonKey(name: "primaryBorrowerAddressId", defaultValue: 0)
+  int? primaryBorrowerAddressId;
+  @JsonKey(name: "primaryBorrowerAddressType", defaultValue: "")
+  String? primaryBorrowerAddressType;
+  @JsonKey(name: "addressLine1", defaultValue: "")
+  String? addressLine1;
+  @JsonKey(name: "addressLine2", defaultValue: "")
+  String? addressLine2;
+  @JsonKey(name: "addressLine3", defaultValue: "")
+  String? addressLine3;
+  @JsonKey(name: "city", defaultValue: "")
+  String? city;
+  @JsonKey(name: "state", defaultValue: "")
+  String? state;
+  @JsonKey(name: "createdDt", defaultValue: "")
+  String? createdDt;
+  @JsonKey(name: "updatedDt", defaultValue: "")
+  String? updatedDt;
+  @JsonKey(name: "mainContact", defaultValue: false)
+  bool? mainContact;
+  @JsonKey(name: "invalidAddress", defaultValue: false)
+  bool? invalidAddress;
+
+  ContactAddressModel({
+    this.primaryBorrowerAddressId,
+    this.primaryBorrowerAddressType,
+    this.addressLine1,
+    this.addressLine2,
+    this.addressLine3,
+    this.city,
+    this.state,
+    this.createdDt,
+    this.updatedDt,
+    this.mainContact,
+    this.invalidAddress,
+  });
+
+  factory ContactAddressModel.fromJson(Map<String, dynamic> json) =>
+      _$ContactAddressModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ContactAddressModelToJson(this);
 }

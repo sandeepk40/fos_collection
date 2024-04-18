@@ -16,12 +16,14 @@ class AddressListBottomSheet extends StatelessWidget {
       this.contactAddressListEntity,
       this.onNavigateButtonTap,
       this.selectedContactAddress = "",
-      this.isEnable});
+      this.isEnable,
+      this.isShowLinkedLoan = false});
 
   final List<ContactAddressEntity>? contactAddressListEntity;
   final Function(String? selectedAddress)? onNavigateButtonTap;
   String? selectedContactAddress;
   final bool? isEnable;
+  final bool isShowLinkedLoan;
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +36,8 @@ class AddressListBottomSheet extends StatelessWidget {
               contactAddressListEntity: contactAddressListEntity,
               selectContactFromList: (selectedContact) {
                 selectedContactAddress = selectedContact;
-              }),
+              },
+              isShowLinkedLoan: isShowLinkedLoan),
           NavigateButtonWidget(
             onNavigateButtonTap: () {
               if (selectedContactAddress?.isNotEmpty ?? false) {
@@ -56,7 +59,8 @@ class AddressListBottomSheet extends StatelessWidget {
                   contactAddressListEntity: contactAddressListEntity,
                   selectContactFromList: (selectedContact) {
                     selectedContactAddress = selectedContact;
-                  })),
+                  },
+                  isShowLinkedLoan: isShowLinkedLoan)),
           NavigateButtonWidget(
             onNavigateButtonTap: () {
               if (selectedContactAddress?.isNotEmpty ?? false) {
@@ -121,13 +125,15 @@ class AddressListWidget extends StatelessWidget {
       this.selectContactFromList,
       this.selectedcontactAddressNotifier,
       this.id = "",
-      this.isEnable});
+      this.isEnable,
+      this.isShowLinkedLoan = false});
 
   final List<ContactAddressEntity>? contactAddressListEntity;
   final Function(String? selectOneContact)? selectContactFromList;
   late ValueNotifier<String>? selectedcontactAddressNotifier;
   String? id;
   final bool? isEnable;
+  final bool isShowLinkedLoan;
 
   @override
   Widget build(BuildContext context) {
@@ -147,44 +153,46 @@ class AddressListWidget extends StatelessWidget {
                     child: Wrap(
                       children: [
                         CustomRadioButton(
-                          isSubtitleVisible: entity.isAddressValid == false,
-                          subTitleWidget: Padding(
-                            padding: const EdgeInsets.only(
-                                top: Constants.kPadding12),
-                            child: Row(
-                              children: [
-                                Icon(
-                                  Icons.warning,
-                                  color: AppColors.darkErrorRed,
-                                ),
-                                Text(
-                                  context.allocatedAccountLocalization
-                                      .wrongContactAddress,
-                                  style: TextStyle(
-                                      color: AppColors.darkErrorRed,
-                                      fontWeight: FontWeight.bold),
-                                )
-                              ],
+                            isSubtitleVisible: entity.isAddressValid == false,
+                            subTitleWidget: Padding(
+                              padding: const EdgeInsets.only(
+                                  top: Constants.kPadding12),
+                              child: Row(
+                                children: [
+                                  Icon(
+                                    Icons.warning,
+                                    color: AppColors.darkErrorRed,
+                                  ),
+                                  Text(
+                                    context.allocatedAccountLocalization
+                                        .wrongContactAddress,
+                                    style: TextStyle(
+                                        color: AppColors.darkErrorRed,
+                                        fontWeight: FontWeight.bold),
+                                  )
+                                ],
+                              ),
                             ),
-                          ),
-                          actualValue: entity.type ?? "",
-                          label: "${addressTypeLabel(context, entity.type)}",
-                          captionText: "${entity.address()}",
-                          fontSize: Constants.kSize18,
-                          group: id ?? "",
-                          radioColor: context.getColor((isEnable ?? true)
-                              ? AppColor.primary_black
-                              : AppColor.primary_disabled_grey),
-                          textColor: context.getColor((isEnable ?? true)
-                              ? AppColor.primary_black
-                              : AppColor.primary_disabled_grey),
-                          onPressed: () => {
-                            selectedcontactAddressNotifier?.value =
-                                entity.type ?? "",
-                            selectContactFromList!(entity.address()),
-                            id = entity.type ?? ""
-                          },
-                        ),
+                            actualValue: entity.type ?? "",
+                            label:
+                                "${addressTypeLabel(context, entity.type)} ${(entity.addressIndex != null && entity.addressIndex != 0) ? entity.addressIndex : ""}",
+                            captionText: "${entity.address()}",
+                            fontSize: Constants.kSize18,
+                            group: id ?? "",
+                            radioColor: context.getColor((isEnable ?? true)
+                                ? AppColor.primary_black
+                                : AppColor.primary_disabled_grey),
+                            textColor: context.getColor((isEnable ?? true)
+                                ? AppColor.primary_black
+                                : AppColor.primary_disabled_grey),
+                            onPressed: () => {
+                                  selectedcontactAddressNotifier?.value =
+                                      entity.type ?? "",
+                                  selectContactFromList!(entity.address()),
+                                  id = entity.type ?? ""
+                                },
+                            isMainContact: !(entity.isMainContact ?? true),
+                            showMainContract: isShowLinkedLoan),
                         const Padding(
                           padding: const EdgeInsets.all(Constants.kSize10),
                           child: Divider(

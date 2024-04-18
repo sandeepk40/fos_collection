@@ -1,6 +1,8 @@
 import "package:json_annotation/json_annotation.dart";
 import "package:network/endpoints/common/error_response.dart";
 
+import "../../../common/collection_summary/domain/model/json_date_time_converter.dart";
+
 part "my_teams_details_response_model.g.dart";
 
 @JsonSerializable()
@@ -31,15 +33,16 @@ class MyTeamsDetailsResponseModel {
 }
 
 @JsonSerializable()
+@DateTimeConverter()
 class MyTeamsActivityData {
   @JsonKey(name: "dataStatus")
   late String dataStatus;
   @JsonKey(name: "lastSynced")
-  late int lastSynced;
+  late DateTime? lastSynced;
   @JsonKey(name: "FTD")
-  CollectionMetricItemResponse ftd;
+  CollectionMetricItemResponse? ftd;
   @JsonKey(name: "MTD")
-  CollectionMetricItemResponse mtd;
+  CollectionMetricItemResponse? mtd;
 
   MyTeamsActivityData({
     required this.dataStatus,

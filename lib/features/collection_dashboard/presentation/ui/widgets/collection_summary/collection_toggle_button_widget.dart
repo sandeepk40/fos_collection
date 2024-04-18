@@ -7,8 +7,9 @@ import "../../../../../../core/extensions/collection_localization_extension.dart
 import "../../../../domain/entities/collection_summary/collection_summary_type.dart";
 
 class CollectionToggleButtonWidget extends StatelessWidget {
-  CollectionSummaryType selected;
+  final CollectionSummaryType selected;
   final List<CollectionSummaryType> items;
+  final AppColor switchColor;
 
   final Function(CollectionSummaryType type)? onToggleSelectionCallback;
 
@@ -16,8 +17,10 @@ class CollectionToggleButtonWidget extends StatelessWidget {
       {super.key,
       required this.items,
       CollectionSummaryType? initial,
+      AppColor? switchColor,
       this.onToggleSelectionCallback})
-      : selected = initial ?? CollectionSummaryType.ftd;
+      : selected = initial ?? CollectionSummaryType.undefined,
+        switchColor = switchColor ?? AppColor.primary_grey;
 
   @override
   Widget build(BuildContext context) {
@@ -28,9 +31,9 @@ class CollectionToggleButtonWidget extends StatelessWidget {
             minHeight: Constants.kSize28,
             maxWidth: Constants.kSize48,
             minWidth: Constants.kSize48),
-        borderColor: context.getColor(AppColor.primary_grey),
+        borderColor: context.getColor(switchColor),
         fillColor: context.getColor(AppColor.secondary_blue),
-        color: context.getColor(AppColor.primary_grey),
+        color: context.getColor(switchColor),
         borderWidth: 0,
         selectedBorderColor: context.getColor(AppColor.secondary_blue),
         selectedColor: context.getColor(AppColor.primary_white),
@@ -38,16 +41,13 @@ class CollectionToggleButtonWidget extends StatelessWidget {
         onPressed: (int index) {
           switch (index) {
             case 0:
-              selected = CollectionSummaryType.ftd;
               onToggleSelectionCallback!(CollectionSummaryType.ftd);
               break;
             case 1:
-              selected = CollectionSummaryType.mtd;
               onToggleSelectionCallback!(CollectionSummaryType.mtd);
               break;
             default:
-              selected = CollectionSummaryType.ftd;
-              onToggleSelectionCallback!(CollectionSummaryType.ftd);
+              onToggleSelectionCallback!(CollectionSummaryType.undefined);
               break;
           }
         },

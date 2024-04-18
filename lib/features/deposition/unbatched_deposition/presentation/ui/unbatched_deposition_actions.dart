@@ -3,7 +3,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_route.dart";
-import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../cancel_pay_in_slip/presentation/bloc/cancel_pis_bloc.dart";
 import "../../../cancel_pay_in_slip/presentation/ui/cancel_pay_in_slip_screen.dart";
 import "../../../remove_receipt_error/presentation/bloc/remove_error_receipts_bloc.dart";

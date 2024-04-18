@@ -8,7 +8,7 @@ class ReportErrReceiptResponseModel {
   late String status;
 
   @JsonKey(name: "data")
-  late ReceiptData? receiptData;
+  late List<ReceiptData>? receiptData;
 
   @JsonKey(name: "errorCode", defaultValue: "")
   late String? errorCode;

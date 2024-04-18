@@ -43,7 +43,7 @@ void main() {
           accountType: "Savings",
           accountHolderName: "Test Account",
           accountNumber: "1234567890123456",
-          isNameMatched: true,
+          nameMatchedPercent: "",
           isRegistered: true)
     ];
     GetBankAccountsResponseModel getBankAccountsResponseModel =

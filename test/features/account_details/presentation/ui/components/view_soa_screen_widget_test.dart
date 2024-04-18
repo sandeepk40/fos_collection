@@ -33,6 +33,7 @@ void main() {
   testWidgets("View Soa Screen Intial State", (WidgetTester tester) async {
     final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
     RecordPtpRepositoryManagerImpl(
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceViewSoa(),
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpMomApi: MockRecordPtpApi(),
       dataSource: mockDBSource,

@@ -55,7 +55,6 @@ class LinkedLoanFilterRepositoryImpl extends LinkedLoanFilterRepository {
                 }
               }
             });
-            mainFilterList.sort((a, b) => a.order.compareTo(b.order));
             return Result.success(mainFilterList);
           } else {
             return Result.apiFailure("No Data");

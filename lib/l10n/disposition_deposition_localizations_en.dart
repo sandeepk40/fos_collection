@@ -380,14 +380,22 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   String get infoMsgForErrorOnReceipt => 'Please note that for any receipts marked as error today, you have time until tomorrow to remove the error mark against that receipt and include it for deposition.';
 
   @override
-  String get paymentReceiptGeneratedAndMOMRecordedSuccessfully => 'Payment receipt generated and MOM recorded successfully';
+  String get pleaseComeOnlineMsg => 'Please come online to perform deposition.';
 
   @override
-  String get pleaseComeOnlineMsg => 'Please come online to perform deposition.';
+  String get paymentReceiptGeneratedAndMOMRecordedSuccessfully => 'Payment receipt generated and MOM recorded successfully';
 
   @override
   String dailyCashLimitErrorMessage(String kDailyCashCollectionLimit) {
     return 'Installment amount exceeds daily cash collection limit of ₹. $kDailyCashCollectionLimit. Please use any other payment mode other than cash.';
+  }
+
+  @override
+  String get consumedLimitErrorText => 'Cluster level cash limit exceeded for this customer. Please collect payment using Cheque/DD or digital mode';
+
+  @override
+  String consumedLimitCollectPaymentCashErrorText(String allowedAmount) {
+    return 'Based on cluster cash limit, max. of Rs.$allowedAmount cash payment is only allowed currently.';
   }
 
   @override
@@ -490,14 +498,6 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   String get cashOffline => 'Cash Offline';
 
   @override
-  String get consumedLimitErrorText => 'Cluster level cash limit exceeded for this customer. Please collect payment using Cheque/DD or digital mode';
-
-  @override
-  String consumedLimitCollectPaymentCashErrorText(String allowedAmount) {
-    return 'Based on cluster cash limit, max. of Rs.$allowedAmount cash payment is only allowed currently.';
-  }
-
-  @override
   String get noSearchRecordFoundText => 'No Results Found for';
 
   @override
@@ -516,10 +516,10 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   String get removeReportedError => 'Remove Reported Error';
 
   @override
-  String get contentLetter => 'Consent letter for settlement';
+  String get removeReportedErrButtonPrefix => 'Remove reported error on';
 
   @override
-  String get removeReportedErrButtonPrefix => 'Remove reported error on';
+  String get contentLetter => 'Consent letter for settlement';
 
   @override
   String get notaryAgreementText => 'Notary agreement';
@@ -531,13 +531,11 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   String get medicalReportText => 'Medical report';
 
   @override
-  String get recordMOMAllLinkedLoanAccountTitleFE => 'Do you want to record MOM details for\nall the linked loans allocated to you ?';
+  String get remove_err_receipt_error_msg => 'Receipt marked as error. Please remove the error marked against the receipt to print';
 
   @override
-  String recordMOMAllLinkedLoanAccountSubTitleFE(int totalAccountCount) {
-    return 'Total Number of HPA allocated to you : $totalAccountCount';
-  }
+  String get mostRecentReceipt => 'Most recent receipt';
 
   @override
-  String get skipText => 'Skip';
+  String get rejectedCashReceipts => 'Rejected cash receipts';
 }

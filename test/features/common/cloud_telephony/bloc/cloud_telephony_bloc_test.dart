@@ -495,5 +495,156 @@ void main() {
 
       expectLater(cloudTelephonyBloc.stream, emitsInOrder(expectedStates));
     });
+
+    test(
+        "Bloc States Verify when DecideOnlineCallForLinkedLoanEvent is added with single contact",
+        () async {
+      // Arrange
+
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
+          .thenAnswer((_) => Future.value(true));
+
+      when(() => mockAllocatedAccountsRepository
+          .fetchAccountForSelectedHPA("8172928")).thenAnswer(
+        (_) => AllocatedAccountEntity(
+          clusterId: "",
+          customerEmail: "",
+          contactNumberList: singleContactNumberEntity,
+        ),
+      );
+
+      when(() => mockOnlineCallRepository.requestOnlineCall(
+          customerNumber: customerNumber, agentNumber: agentNumber)).thenAnswer(
+        (_) => Future.value(
+          Success(CallStatusEntity(status: "success", callId: callerId)),
+        ),
+      );
+
+      when(() => mockCallStatusRepository.getCallStatus(callerId: callerId))
+          .thenAnswer((_) => Future.value(Success(CallStatusEntity(
+              status: AllocatedAccountsConstants.kCallStarted,
+              message: "STARTED"))));
+
+      loggedInUserMobileNumber = "8367771983";
+
+      // Act
+      cloudTelephonyBloc.add(DecideOnlineCallForLinkedLoanEvent(
+          contactNumberEntity: singleContactNumberEntity,
+          hpaNumber: "8172928"));
+
+      var callStartedState = cloudTelephonyBloc.state.copyWith(
+          status: CloudTelephonyStateStatus.callStarted,
+          key: ValueKey(0),
+          message: "Call successfully placed",
+          callId: callerId);
+      var callInProgressState = cloudTelephonyBloc.state.copyWith(
+          key: ValueKey(1),
+          callId: callerId,
+          status: CloudTelephonyStateStatus.callInProgress,
+          message: "STARTED");
+
+      final expectedStates = [
+        callStartedState,
+        callInProgressState,
+      ];
+
+      expectLater(cloudTelephonyBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "Bloc States Verify when DecideOnlineCallEvent is added with single contact invalid",
+        () async {
+      // Arrange
+      loggedInUserMobileNumber = "8367771983";
+      when(() => mockAllocatedAccountsRepository
+          .fetchAccountForSelectedHPA("8172928")).thenAnswer(
+        (_) => AllocatedAccountEntity(
+          clusterId: "",
+          customerEmail: "",
+          contactNumberList: singleContactInvalidNumberEntity,
+        ),
+      );
+      // Act
+      cloudTelephonyBloc.add(DecideOnlineCallForLinkedLoanEvent(
+          contactNumberEntity: singleContactInvalidNumberEntity,
+          hpaNumber: "8172928"));
+      var contactListBottomSheetState = cloudTelephonyBloc.state.copyWith(
+          key: ValueKey(0),
+          hpaNumber: "8172928",
+          contactNumberListEntity: singleContactInvalidNumberEntity,
+          status: CloudTelephonyStateStatus.contactListBottomSheet);
+      final expectedStates = [contactListBottomSheetState];
+      expectLater(cloudTelephonyBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "Bloc States Verify when DecideOnlineCallEvent is added with single contact with no Agent",
+        () async {
+      // Arrange
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockAllocatedAccountsRepository
+          .fetchAccountForSelectedHPA("8172928")).thenAnswer(
+        (_) => AllocatedAccountEntity(
+          clusterId: "",
+          customerEmail: "",
+          contactNumberList: singleContactNumberEntity,
+        ),
+      );
+      loggedInUserMobileNumber = "";
+
+      // Act
+      cloudTelephonyBloc.add(DecideOnlineCallForLinkedLoanEvent(
+          contactNumberEntity: singleContactNumberEntity,
+          hpaNumber: "8172928"));
+      final expectedStates = [
+        CloudTelephonyDataState(
+            key: ValueKey(0),
+            message: noAgentDetailFound,
+            status: CloudTelephonyStateStatus.noDataFound),
+      ];
+      expectLater(cloudTelephonyBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "Bloc States Verify when DecideOnlineCallEvent is added with empty contact",
+        () async {
+      // Act
+      cloudTelephonyBloc.add(DecideOnlineCallForLinkedLoanEvent(
+          contactNumberEntity: [], hpaNumber: ""));
+      final expectedStates = [
+        CloudTelephonyDataState(
+            key: ValueKey(0), status: CloudTelephonyStateStatus.noDataFound),
+      ];
+      expectLater(cloudTelephonyBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test(
+        "Bloc States Verify when DecideOnlineCallEvent is added with multiple contacts",
+        () async {
+      // Act
+      when(() => mockAllocatedAccountsRepository
+          .fetchAccountForSelectedHPA("8172928")).thenAnswer(
+        (_) => AllocatedAccountEntity(
+          loanAccountNumber: "8172928",
+          clusterId: "",
+          customerEmail: "",
+          contactNumberList: multipleContactNumberEntity,
+        ),
+      );
+      cloudTelephonyBloc.add(DecideOnlineCallForLinkedLoanEvent(
+          contactNumberEntity: multipleContactNumberEntity,
+          hpaNumber: "8172928"));
+      var contactListBottomSheetState = cloudTelephonyBloc.state.copyWith(
+          key: ValueKey(0),
+          hpaNumber: "8172928",
+          hasMultipleContactNumbers: true,
+          contactNumberListEntity: multipleContactNumberEntity,
+          status: CloudTelephonyStateStatus.contactListBottomSheet);
+      final expectedStates = [
+        contactListBottomSheetState,
+      ];
+      expectLater(cloudTelephonyBloc.stream, emitsInOrder(expectedStates));
+    });
   });
 }

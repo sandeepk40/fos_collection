@@ -2,6 +2,7 @@ import "dart:async";
 import "package:bloc/bloc.dart";
 import "package:connectivity_plus/connectivity_plus.dart";
 import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
+import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:database/collection/undeposited_payments/undeposited_payments_db_source_impl.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
@@ -55,7 +56,9 @@ import "../../domain/repositories/record_ptp_repository_manager.dart";
 import "../../domain/repositories/undeposited_payments_repository.dart";
 import "../../utils/disposition_utils.dart";
 import "package:collection/collection.dart";
+
 part "record_ptp_event.dart";
+
 part "record_ptp_state.dart";
 
 class RecordPtpAlert extends Equatable {
@@ -171,6 +174,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     on<RecordPtpFieldChangeEvent>(_getFieldChange);
     on<RecordPtpFieldSubmitEvent>(_onCheckAllDeniedRestriction);
     on<GetAllocatedAccountEvent>(_getAllocatedAccounts);
+    on<UpdateAddAddressEvent>(_updateAddAddress);
     on<RecordPtpCollectPaymentProceedEvent>(_collectPaymentProceed);
     on<RecordPtpFieldConfirmEvent>(_onRecordPtpFieldConfirmEvent);
     on<RecordPtpFieldSkipEvent>(_onRecordPtpFieldSkipEvent);
@@ -184,6 +188,36 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   FutureOr<void> _onRecordPtpFieldSkipEvent(
       RecordPtpFieldSkipEvent event, Emitter<RecordPtpDataState> emit) async {
     await _submitButtonClicked(emit);
+  }
+
+  FutureOr<void> _updateAddAddress(
+      UpdateAddAddressEvent event, Emitter<RecordPtpDataState> emit) async {
+    await callAccountDetailsApi(emit, isAllocatedUser: event.isAllocatedUser);
+  }
+
+  Future<FutureOr<void>> callAccountDetailsApi(Emitter<RecordPtpDataState> emit,
+      {required bool isAllocatedUser}) async {
+    emit(state.copyWith(showLoader: true));
+    final Result<AccountDetailsEntity> result =
+        await accountDetailsRepository.fetchAccountDetails(
+            accountDetailsRequestModel: AccountDetailsRequestModel(
+                hpaNumber: recordPtpMomEntity
+                        .allocatedAccountEntity?.loanAccountNumber ??
+                    ""));
+    if (result is Success<AccountDetailsEntity>) {
+      recordPtpMomEntity.userId = result.data.allocatedUser;
+      recordPtpMomEntity.allocatedAccountEntity =
+          _mapToAllocatedAccountEntity(result.data);
+      if (recordPtpMomEntity.allocatedAccountEntity?.addressEntity != null &&
+          isAllocatedUser) {
+        recordPtpMomRepository.addAddressAllocatedAccountDb(
+            recordPtpMomEntity.allocatedAccountEntity?.loanAccountNumber ?? "",
+            recordPtpMomEntity.allocatedAccountEntity?.addressEntity);
+      }
+      _updateUIBasedOnFields(emit);
+    } else if (result is Fail) {
+      emit(state.copyWith(showLoader: false));
+    }
   }
 
   FutureOr<void> _onCheckAllDeniedRestriction(

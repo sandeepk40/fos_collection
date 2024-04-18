@@ -6,4 +6,5 @@ class AccountDetailsConstant {
   static String kWhatAppAndroidUrl = "https://api.whatsapp.com/send?phone=91";
   static String kWhatAppIosUrl = "https://wa.me/91";
   static String kSmsConstant = "sms:";
+  static String kRepoRateR = "R";
 }

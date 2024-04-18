@@ -164,6 +164,7 @@ void main() {
       isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
     );
     recordPtpRepositoryImpl = RecordPtpRepositoryManagerImpl(
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSource(),
       networkInfo: MockNetworkConnectivityInfo(),
       fileHandler: mockFileHandler,
       recordPtpMomApi: mockRecordPtpApi,

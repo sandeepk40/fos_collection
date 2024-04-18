@@ -13,6 +13,8 @@ int kAddCommentsMinLength = 5;
 int kAddMentionTextMinLength = 1;
 int kMaxLines1 = 1;
 int kMaxLength15 = 15;
+int kPincodeLength = 6;
+int kAddressCount = 6;
 int kMaxLength16 = 16;
 int kMaxLength255 = 255;
 int kIfscCodeLength11 = 11;
@@ -37,6 +39,8 @@ int kSearchTextLength1 = 1;
 int kSearchTextLength2 = 2;
 int kSearchTextLength3 = 3;
 const int kOutboundSynPeriodInSecond = 300;
+int kWarningLowBatteryLevel = 20;
+int kDangerLowBatteryLevel = 10;
 
 List<String> kShowPrintReceiptModes = ["cash", "dd", "cheque"];
 String kRequiredFieldMsg = "This field is required.";
@@ -104,4 +108,9 @@ class DateFormater {
   static const String mmmyyyy = "MMM yyyy";
   static const String yyyyMMddTHHmmss = "yyyy-MM-dd'T'HH:mm:ss";
   static const String yyyyMMddHHmmss = "yyyy-MM-dd HH:mm:ss";
+  static const String ddMMMyyyyhhmma = "dd MMM yyyy | hh:mm a";
+}
+
+class GoogleMapInfo {
+  static const String mapKey = "AIzaSyBCzSH4W6a6aznkI7npaje2cgNmJaWj7bQ";
 }

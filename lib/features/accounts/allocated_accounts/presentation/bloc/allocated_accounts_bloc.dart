@@ -121,9 +121,9 @@ class AllocatedAccountsBloc
             for (var subItem in fItem.subCategories ?? []) {
               if (event.selectedFilter?.filterEnum?.name ==
                   FilterEnum.unpaidCCcases.name) {
-                if (subItem.name == kForwardFlow ||
+                if (subItem.name == kPartiallyPaid ||
                     subItem.name.toString().toLowerCase() ==
-                        kStabilized.toLowerCase() ||
+                        kUnPaidForThisMonth.toLowerCase() ||
                     subItem.name.toString().toLowerCase() ==
                         kCcReferred.toLowerCase()) {
                   subItem.isApplied = true;

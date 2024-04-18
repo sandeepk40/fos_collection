@@ -17,7 +17,7 @@ void main() {
           accountType: "Savings",
           accountHolderName: "Test Account",
           accountNumber: "1234567890123456",
-          isNameMatched: true,
+          nameMatchedPercent: "",
           isRegistered: true,
           bankAccountDetailsId: 0);
 
@@ -30,7 +30,7 @@ void main() {
           accountType: "Savings",
           accountHolderName: "Test Account",
           accountNumber: "1234567890123456",
-          isNameMatched: true,
+          nameMatchedPercent: "",
           isRegistered: false,
           bankAccountDetailsId: 0);
   setUp(

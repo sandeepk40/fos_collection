@@ -79,7 +79,9 @@ class FilterBloc extends Bloc<FilterEvent, FilterDataState> {
             }
           } else {
             for (var element in catFilter.subCategories ?? []) {
-              if (element.name == selectedSubCategory?.name) {
+              if (element.value != null && element.value.toString().isNotEmpty
+                  ? element.value == selectedSubCategory?.value
+                  : element.name == selectedSubCategory?.name) {
                 element.isOptionSelected =
                     !selectedSubCategory!.isOptionSelected;
                 element.isApplied = !selectedSubCategory.isApplied;

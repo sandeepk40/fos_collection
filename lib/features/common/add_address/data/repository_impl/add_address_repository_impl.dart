@@ -106,17 +106,6 @@ class AddAddressRepositoryImpl extends AddAddressRepository {
           .addAddressForHpa(addAddressRequestModel: addAddressRequestModel);
       switch (checkResponseStatus(responseModel.status.toLowerCase())) {
         case APIStatus.success:
-          //TODO: We need to work on that after getting primaryBorrowerAddressId and primaryBorrowerAddressType paramters from the api
-          // ContactAddressListDB contactNumberListDB = ContactAddressListDB(
-          //     DateTime.now().millisecond,
-          //     primaryBorrowerAddressType: kCurrentAddressType,
-          //     city: addAddressEntity.cityVillage,
-          //     state: addAddressEntity.state,
-          //     addressLine1: addAddressEntity.addressLine1,
-          //     addressLine2: addAddressEntity.addressLine2,
-          //     addressLine3: addAddressEntity.addressLine3);
-          // await _allocatedAccountSyncDBSource.addAddressAllocatedAccount(
-          //     hpaNumber: hpaNumber, contactAddressListDB: contactNumberListDB);
           return Result.success(responseModel);
         case APIStatus.failure:
           return Result.failure(responseModel.errorResponse);

@@ -18,7 +18,7 @@ class SelectBankAccountEntity with EquatableMixin {
   final String accountType;
   final bool isRegistered;
   final String accountStatus;
-  final bool isNameMatched;
+  final String nameMatchedPercent;
   final int bankAccountDetailsId;
 
   SelectBankAccountEntity(
@@ -30,7 +30,7 @@ class SelectBankAccountEntity with EquatableMixin {
       required this.accountType,
       required this.isRegistered,
       required this.accountStatus,
-      required this.isNameMatched,
+      required this.nameMatchedPercent,
       required this.bankAccountDetailsId});
 
   @override
@@ -43,7 +43,7 @@ class SelectBankAccountEntity with EquatableMixin {
         accountType,
         isRegistered,
         accountStatus,
-        isNameMatched,
+        nameMatchedPercent,
         bankAccountDetailsId
       ];
 }

@@ -42,6 +42,7 @@ void main() {
   late MockRejectedReceiptsFailureApi mockRejectedReceiptsFailureApi;
   late MockNavigatorObserver mockNavigatorObserver;
   late MockReportErrReceiptActions mockActions;
+  late MockAllocatedAccountSyncDBSource mockDbSource;
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -52,6 +53,7 @@ void main() {
     mockErrorReceiptFailureApi = MockErrorReceiptFailureApi();
     mockReportErrReceiptSuccessApi = MockReportErrReceiptSuccessApi();
     mockReportErrReceiptFailureApi = MockReportErrReceiptFailureApi();
+    mockDbSource = MockAllocatedAccountSyncDBSource();
     mockRejectedReceiptsSuccessApi = MockRejectedReceiptsSuccessApi();
     mockRejectedReceiptsFailureApi = MockRejectedReceiptsFailureApi();
   });
@@ -72,7 +74,7 @@ void main() {
 
     ReportErrorOnReceiptBloc reportErrorOnReceiptBloc =
         ReportErrorOnReceiptBloc(errorReceiptRepositoryImpl,
-            reportErrReceiptRepositoryImpl, rejectedReceiptsRepositoryImpl);
+            reportErrReceiptRepositoryImpl, mockDbSource,rejectedReceiptsRepositoryImpl);
     mockNavigatorObserver = MockNavigatorObserver();
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -111,7 +113,7 @@ void main() {
         rejectedReceiptsApi: mockRejectedReceiptsSuccessApi);
     ReportErrorOnReceiptBloc reportErrorOnReceiptBloc =
         ReportErrorOnReceiptBloc(errorReceiptRepositoryImpl,
-            reportErrReceiptRepositoryImpl, rejectedReceiptsRepositoryImpl);
+            reportErrReceiptRepositoryImpl, mockDbSource,rejectedReceiptsRepositoryImpl);
     mockNavigatorObserver = MockNavigatorObserver();
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -148,8 +150,7 @@ void main() {
         rejectedReceiptsApi: mockRejectedReceiptsFailureApi);
     ReportErrorOnReceiptBloc reportErrorOnReceiptBloc =
         ReportErrorOnReceiptBloc(errorReceiptRepositoryImpl,
-            reportErrReceiptRepositoryImpl, rejectedReceiptsRepositoryImpl);
-
+            reportErrReceiptRepositoryImpl, mockDbSource,rejectedReceiptsRepositoryImpl);
     mockNavigatorObserver = MockNavigatorObserver();
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -184,7 +185,7 @@ void main() {
         rejectedReceiptsApi: mockRejectedReceiptsSuccessApi);
     ReportErrorOnReceiptBloc reportErrorOnReceiptBloc =
         ReportErrorOnReceiptBloc(errorReceiptRepositoryImpl,
-            reportErrReceiptRepositoryImpl, rejectedReceiptsRepositoryImpl);
+            reportErrReceiptRepositoryImpl, mockDbSource,rejectedReceiptsRepositoryImpl);
     mockNavigatorObserver = MockNavigatorObserver();
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(

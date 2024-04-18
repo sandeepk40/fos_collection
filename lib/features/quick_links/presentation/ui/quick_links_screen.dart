@@ -12,6 +12,7 @@ import "../../../../core/constants/app_constants.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../data/repository_impl/sso_repository_manager_impl.dart";
+import "../../quick_links_widget_keys.dart";
 import "../bloc/quick_links_bloc.dart";
 import "../widget/quick_links_item_widget.dart";
 
@@ -39,6 +40,7 @@ class _QuickLinksScreenViewState extends State<QuickLinksScreenView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      key: QuickLinksWidgetKeys.scaffold,
       appBar: AppBarFullScreenWidget(
         titleWidget: Text(
           context.collectionCommonLocalization.quickLink,
@@ -65,7 +67,7 @@ class _QuickLinksScreenViewState extends State<QuickLinksScreenView> {
               }),
         ],
         leadingIcon: IconButton(
-          key: const Key("back_button"),
+          key: QuickLinksWidgetKeys.backButton,
           icon: Icon(
             FOSIcons.back_icon,
             size: Constants.kSize16,
@@ -73,7 +75,9 @@ class _QuickLinksScreenViewState extends State<QuickLinksScreenView> {
             semanticLabel: "backButton",
           ),
           onPressed: () {
-            Navigator.pop(context);
+            if (collectionGlobalNavigatorKey.currentState!.canPop()) {
+              collectionGlobalNavigatorKey.currentState?.pop();
+            }
           },
         ),
       ),

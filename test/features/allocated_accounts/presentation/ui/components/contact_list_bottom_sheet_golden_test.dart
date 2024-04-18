@@ -10,7 +10,7 @@ void main() {
   late GoldenBuilder builder;
 
   setUp(
-    () => {builder = GoldenBuilder.grid(columns: 3, widthToHeightRatio: 0.5)},
+    () => {builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 0.7)},
   );
 
   String primaryContact = "1233456790";

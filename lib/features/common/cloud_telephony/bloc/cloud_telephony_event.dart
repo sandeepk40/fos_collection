@@ -7,7 +7,6 @@ abstract class CloudTelephonyEvent extends Equatable {
   List<Object> get props => [];
 }
 
-
 class DecideOnlineCallEvent extends CloudTelephonyEvent {
   final List<ContactNumberEntity> contactNumberEntity;
   final String hpaNumber;
@@ -30,4 +29,14 @@ class OnlineCallStatusEvent extends CloudTelephonyEvent {
   const OnlineCallStatusEvent({required this.callerId});
   @override
   List<Object> get props => [callerId];
+}
+
+class DecideOnlineCallForLinkedLoanEvent extends CloudTelephonyEvent {
+  final List<ContactNumberEntity> contactNumberEntity;
+  final String hpaNumber;
+  const DecideOnlineCallForLinkedLoanEvent(
+      {required this.contactNumberEntity, required this.hpaNumber});
+
+  @override
+  List<Object> get props => [contactNumberEntity, hpaNumber];
 }

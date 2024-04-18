@@ -32,11 +32,23 @@ LinkedLoanDataModel _$LinkedLoanDataModelFromJson(Map<String, dynamic> json) =>
     LinkedLoanDataModel(
       customerName: json['customerName'] as String? ?? '',
       totalNoOfAccounts: json['totalNoOfAccounts'] as int? ?? 0,
-    )..linkedLoans = (json['linkedLoanDetails'] as List<dynamic>?)
-            ?.map(
-                (e) => LinkedLoanItemModel.fromJson(e as Map<String, dynamic>))
-            .toList() ??
-        [];
+      contactNumberList:
+          (json['primaryBorrowerContactNumberList'] as List<dynamic>?)
+                  ?.map((e) => PrimaryBorrowerContactNumberList.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList() ??
+              [],
+    )
+      ..linkedLoans = (json['linkedLoanDetails'] as List<dynamic>?)
+              ?.map((e) =>
+                  LinkedLoanItemModel.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          []
+      ..contactAddressList = (json['contactAddress'] as List<dynamic>?)
+              ?.map((e) =>
+                  ContactAddressModel.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          [];
 
 Map<String, dynamic> _$LinkedLoanDataModelToJson(
         LinkedLoanDataModel instance) =>
@@ -44,6 +56,8 @@ Map<String, dynamic> _$LinkedLoanDataModelToJson(
       'customerName': instance.customerName,
       'totalNoOfAccounts': instance.totalNoOfAccounts,
       'linkedLoanDetails': instance.linkedLoans,
+      'primaryBorrowerContactNumberList': instance.contactNumberList,
+      'contactAddress': instance.contactAddressList,
     };
 
 LinkedLoanItemModel _$LinkedLoanItemModelFromJson(Map<String, dynamic> json) =>
@@ -52,8 +66,7 @@ LinkedLoanItemModel _$LinkedLoanItemModelFromJson(Map<String, dynamic> json) =>
       updatesCount: json['updatesCount'] as int? ?? 0,
       lineOfBusiness: json['lineOfBusiness'] as String? ?? '',
       hpaNo: json['hpaNo'] as String? ?? '',
-      executiveFirstName: json['executiveFirstName'] as String? ?? '',
-      executiveLastName: json['executiveLastName'] as String? ?? '',
+      executiveName: json['executiveName'] as String? ?? '',
       allocationUser: json['allocationUser'] as String? ?? '',
       executiveContactNumber: json['executiveContactNumber'] as String? ?? '',
       dispositionAlert: json['dispositionAlerts'] == null
@@ -73,8 +86,7 @@ Map<String, dynamic> _$LinkedLoanItemModelToJson(
       'updatesCount': instance.updatesCount,
       'lineOfBusiness': instance.lineOfBusiness,
       'hpaNo': instance.hpaNo,
-      'executiveFirstName': instance.executiveFirstName,
-      'executiveLastName': instance.executiveLastName,
+      'executiveName': instance.executiveName,
       'allocationUser': instance.allocationUser,
       'executiveContactNumber': instance.executiveContactNumber,
       'dispositionAlerts': instance.dispositionAlert,
@@ -119,4 +131,61 @@ Map<String, dynamic> _$NonDispositionAlertModelToJson(
       'paymentDate': instance.paymentDate,
       'repossessionDate': instance.repossessionDate,
       'repossessionStatus': instance.repossessionStatus,
+    };
+
+PrimaryBorrowerContactNumberList _$PrimaryBorrowerContactNumberListFromJson(
+        Map<String, dynamic> json) =>
+    PrimaryBorrowerContactNumberList(
+      primaryBorrowerContactNumberId:
+          json['primaryBorrowerContactNumberId'] as int? ?? 0,
+      primaryBorrowerContactNumberType:
+          json['primaryBorrowerContactNumberType'] as String? ?? '',
+      contactNumber: json['contactNumber'] as String? ?? '',
+      isMobileNo: json['isMobileNo'] as bool? ?? false,
+      isMainContact: json['isMainContact'] as bool? ?? false,
+      isInvalidContactNumber: json['invalidContactNumber'] as bool? ?? false,
+    );
+
+Map<String, dynamic> _$PrimaryBorrowerContactNumberListToJson(
+        PrimaryBorrowerContactNumberList instance) =>
+    <String, dynamic>{
+      'primaryBorrowerContactNumberId': instance.primaryBorrowerContactNumberId,
+      'primaryBorrowerContactNumberType':
+          instance.primaryBorrowerContactNumberType,
+      'contactNumber': instance.contactNumber,
+      'isMobileNo': instance.isMobileNo,
+      'isMainContact': instance.isMainContact,
+      'invalidContactNumber': instance.isInvalidContactNumber,
+    };
+
+ContactAddressModel _$ContactAddressModelFromJson(Map<String, dynamic> json) =>
+    ContactAddressModel(
+      primaryBorrowerAddressId: json['primaryBorrowerAddressId'] as int? ?? 0,
+      primaryBorrowerAddressType:
+          json['primaryBorrowerAddressType'] as String? ?? '',
+      addressLine1: json['addressLine1'] as String? ?? '',
+      addressLine2: json['addressLine2'] as String? ?? '',
+      addressLine3: json['addressLine3'] as String? ?? '',
+      city: json['city'] as String? ?? '',
+      state: json['state'] as String? ?? '',
+      createdDt: json['createdDt'] as String? ?? '',
+      updatedDt: json['updatedDt'] as String? ?? '',
+      mainContact: json['mainContact'] as bool? ?? false,
+      invalidAddress: json['invalidAddress'] as bool? ?? false,
+    );
+
+Map<String, dynamic> _$ContactAddressModelToJson(
+        ContactAddressModel instance) =>
+    <String, dynamic>{
+      'primaryBorrowerAddressId': instance.primaryBorrowerAddressId,
+      'primaryBorrowerAddressType': instance.primaryBorrowerAddressType,
+      'addressLine1': instance.addressLine1,
+      'addressLine2': instance.addressLine2,
+      'addressLine3': instance.addressLine3,
+      'city': instance.city,
+      'state': instance.state,
+      'createdDt': instance.createdDt,
+      'updatedDt': instance.updatedDt,
+      'mainContact': instance.mainContact,
+      'invalidAddress': instance.invalidAddress,
     };

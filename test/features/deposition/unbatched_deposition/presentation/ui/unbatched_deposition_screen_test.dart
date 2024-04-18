@@ -33,6 +33,7 @@ class MockNetworkConnectivityInfo extends Mock
   Future<bool> isConnected() async {
     return true;
   }
+
   @override
   Future<bool> isInternetAvailable() async {
     return true;
@@ -82,9 +83,9 @@ void main() {
       createPayInSlipApi: mockCreatePayInSlipApi,
     );
     final DepositionBloc depositionBloc = DepositionBloc(
-      depositionRepositoryImpl,
-      createPayInSlipRepositoryImpl,
-      mockUserLocationDbDataSourceImpl,
+      depositionUnBatchedPaymentRepo: depositionRepositoryImpl,
+      createPayInSlipRepo: createPayInSlipRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
     );
 
     mockNavigatorObserver = MockNavigatorObserver();
@@ -128,9 +129,9 @@ void main() {
       createPayInSlipApi: mockCreatePayInSlipApi,
     );
     final DepositionBloc depositionBloc = DepositionBloc(
-      depositionRepositoryImpl,
-      createPayInSlipRepositoryImpl,
-      mockUserLocationDbDataSourceImpl,
+      depositionUnBatchedPaymentRepo: depositionRepositoryImpl,
+      createPayInSlipRepo: createPayInSlipRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
     );
 
     mockNavigatorObserver = MockNavigatorObserver();
@@ -170,9 +171,9 @@ void main() {
       createPayInSlipApi: mockCreatePayInSlipApi,
     );
     final DepositionBloc depositionBloc = DepositionBloc(
-      depositionRepositoryImpl,
-      createPayInSlipRepositoryImpl,
-      mockUserLocationDbDataSourceImpl,
+      depositionUnBatchedPaymentRepo: depositionRepositoryImpl,
+      createPayInSlipRepo: createPayInSlipRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
     );
 
     mockNavigatorObserver = MockNavigatorObserver();
@@ -205,9 +206,9 @@ void main() {
       createPayInSlipApi: mockCreatePayInSlipApi,
     );
     final DepositionBloc depositionBloc = DepositionBloc(
-      depositionRepositoryImpl,
-      createPayInSlipRepositoryImpl,
-      mockUserLocationDbDataSourceImpl,
+      depositionUnBatchedPaymentRepo: depositionRepositoryImpl,
+      createPayInSlipRepo: createPayInSlipRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
     );
 
     mockNavigatorObserver = MockNavigatorObserver();
@@ -243,10 +244,10 @@ void main() {
     );
 
     final DepositionBloc depositionBloc = DepositionBloc(
-        depositionRepositoryImpl,
-        createPayInSlipRepositoryImpl,
-        mockUserLocationDbDataSourceImpl,
-        MockSystemStatusManager());
+        depositionUnBatchedPaymentRepo: depositionRepositoryImpl,
+        createPayInSlipRepo: createPayInSlipRepositoryImpl,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+        systemStatusManagerImp: MockSystemStatusManager());
 
     mockNavigatorObserver = MockNavigatorObserver();
 
@@ -291,10 +292,10 @@ void main() {
     );
 
     final DepositionBloc depositionBloc = DepositionBloc(
-        depositionRepositoryImpl,
-        createPayInSlipRepositoryImpl,
-        mockUserLocationDbDataSourceImpl,
-        MockSystemStatusErrorManager());
+        depositionUnBatchedPaymentRepo: depositionRepositoryImpl,
+        createPayInSlipRepo: createPayInSlipRepositoryImpl,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+        systemStatusManagerImp: MockSystemStatusErrorManager());
 
     mockNavigatorObserver = MockNavigatorObserver();
 
@@ -337,10 +338,10 @@ void main() {
     );
 
     final DepositionBloc depositionBloc = DepositionBloc(
-        depositionRepositoryImpl,
-        createPayInSlipRepositoryImpl,
-        mockUserLocationDbDataSourceImpl,
-        MockSystemStatusManager());
+        depositionUnBatchedPaymentRepo: depositionRepositoryImpl,
+        createPayInSlipRepo: createPayInSlipRepositoryImpl,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+        systemStatusManagerImp: MockSystemStatusManager());
 
     mockNavigatorObserver = MockNavigatorObserver();
 

@@ -26,7 +26,7 @@ class MandateRectificationBloc
         accountType: "Current",
         isRegistered: true,
         accountStatus: "Rejected",
-        isNameMatched: true,
+        nameMatchedPercent: "",
         bankAccountDetailsId: 0,
       )
     ])));

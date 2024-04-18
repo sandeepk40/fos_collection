@@ -31,7 +31,7 @@ import "../../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "../../../../common/services/domain/repository/battery_manager.dart";
 import "../../../../common/utils/battery_status_dialog_helper.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
-import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../nach/nach_constants.dart";
 import "../../../../nach/presentation/ui/select_bank_account_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";

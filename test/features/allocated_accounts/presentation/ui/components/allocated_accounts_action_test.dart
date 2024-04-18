@@ -17,7 +17,7 @@ import "package:fos_collection/features/common/account_search/bloc/accounts_sear
 import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
-import "package:fos_collection/features/helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "package:fos_collection/features/helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "package:mocktail/mocktail.dart";
 import '../../../../common/account/data/datasource/local/allocated_accounts_db_datasource_test.dart';
 import "../../../../common/testable_widget_wrapper.dart";

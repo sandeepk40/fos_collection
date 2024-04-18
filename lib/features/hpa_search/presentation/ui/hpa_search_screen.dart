@@ -15,9 +15,9 @@ import "../../../common/services/domain/repository/battery_manager.dart";
 import "../../../common/utils/battery_status_dialog_helper.dart";
 import "../../../disposition/history/presentation/bloc/disposition_history_bloc.dart";
 import "../../../disposition/history/presentation/ui/disposition_history_screen.dart";
-import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../common/account/domain/entities/allocated_account_request_entity.dart";
 import "../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
+import "../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../payment/presentation/ui/payment_screen.dart";
 
 import "../bloc/hpa_search_bloc.dart";

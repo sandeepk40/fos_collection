@@ -19,7 +19,8 @@ class _LinkedLoanExecutiveApi implements LinkedLoanExecutiveApi {
   String? baseUrl;
 
   @override
-  Future<LinkedLoanExecutiveResponseModel> fetchLinkedLoans(String clusterId) async {
+  Future<LinkedLoanExecutiveResponseModel> fetchLinkedLoans(
+      String clusterId) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{r'clusterId': clusterId};
     final _headers = <String, dynamic>{};

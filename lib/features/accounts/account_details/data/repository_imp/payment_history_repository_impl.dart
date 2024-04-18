@@ -97,8 +97,7 @@ class PaymentHistoryRepositoryImpl extends PaymentHistoryRepository {
   }
 
   NachCurrentStatusTypes getNachType(String currentNACHMandateStatus) {
-    debugPrint(currentNACHMandateStatus.capitalizeWithLowercase());
-    switch (kDeclined) {
+    switch (currentNACHMandateStatus.capitalizeWithLowercase()) {
       case kActive:
         return NachCurrentStatusTypes.active;
       case kInActive:

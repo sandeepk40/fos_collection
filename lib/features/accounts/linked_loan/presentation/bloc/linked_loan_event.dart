@@ -1,4 +1,4 @@
-part of 'linked_loan_bloc.dart';
+part of "linked_loan_bloc.dart";
 
 @immutable
 abstract class LinkedLoanEvent extends Equatable {
@@ -50,4 +50,9 @@ class SearchBarSearchIconTapEvent extends LinkedLoanEvent {
   final String? searchText;
 
   SearchBarSearchIconTapEvent(this.searchText);
+}
+
+class GetLatLongEvent extends LinkedLoanEvent {
+  final String address;
+  const GetLatLongEvent({required this.address});
 }

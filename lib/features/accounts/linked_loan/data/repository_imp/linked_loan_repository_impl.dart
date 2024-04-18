@@ -4,9 +4,9 @@ import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../network/network_service.dart";
+import "../../../account_details/domain/entities/contact_address_entity.dart";
 import "../../domain/entities/linked_loan_entity.dart";
 import "package:network/repository/models/result.dart";
-
 import "../../domain/entities/linked_loan_request_entity.dart";
 import "../../domain/repositories/linked_loan_repository.dart";
 import "../datasource/remote/linked_loan_api.dart";
@@ -102,6 +102,16 @@ class LinkedLoanRepositoryImpl extends LinkedLoanRepository {
                 isInvalidContactNumber: e.isInvalidContactNumber,
                 isMobileNo: e.isMobileNo,
                 isMainContact: e.isMainContact))
+            .toList(),
+        contactAddressList: dataModel?.contactAddressList
+            ?.map((e) => ContactAddressEntity(
+                city: e.city,
+                addressLine1: e.addressLine1,
+                addressLine2: e.addressLine2,
+                state: e.state,
+                type: e.primaryBorrowerAddressType,
+                isMainContact: e.mainContact,
+                isAddressValid: !(e.invalidAddress??false)))
             .toList());
     return linkedLoanEntity;
   }

@@ -135,6 +135,20 @@ class RecordPtpFieldChangeEvent extends RecordPtpEvent {
 }
 
 class RecordPtpFieldSubmitEvent extends RecordPtpEvent {
+  final String? hpaNumber;
+  const RecordPtpFieldSubmitEvent({
+    this.hpaNumber,
+  });
+  @override
+  List<Object?> get props => [hpaNumber];
+}
+
+class RecordPtpFieldSkipEvent extends RecordPtpEvent {
+  @override
+  List<Object?> get props => [];
+}
+
+class RecordPtpFieldConfirmEvent extends RecordPtpEvent {
   @override
   List<Object?> get props => [];
 }

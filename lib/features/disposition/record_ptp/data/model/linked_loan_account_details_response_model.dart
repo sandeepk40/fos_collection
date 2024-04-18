@@ -36,12 +36,8 @@ class LinkedLoanAccountDetailsDataResponseModel {
   @JsonKey(name: "linkedLoanCount", defaultValue: 0)
   late int? linkedLoanCount;
 
-  @JsonKey(name: "linkedLoanAccounts", defaultValue: [])
-  late List<LinkedLoanAccountResponseModel>? linkedLoanAccounts;
-
   LinkedLoanAccountDetailsDataResponseModel({
     required this.linkedLoanCount,
-    required this.linkedLoanAccounts,
   });
 
   factory LinkedLoanAccountDetailsDataResponseModel.fromJson(
@@ -50,23 +46,4 @@ class LinkedLoanAccountDetailsDataResponseModel {
 
   Map<String, dynamic> toJson() =>
       _$LinkedLoanAccountDetailsDataResponseModelToJson(this);
-}
-
-@JsonSerializable()
-class LinkedLoanAccountResponseModel {
-  @JsonKey(name: "loanAccountNumber", defaultValue: "")
-  late String? loanAccountNumber;
-
-  @JsonKey(name: "userId", defaultValue: "")
-  late String? userId;
-
-  LinkedLoanAccountResponseModel({
-    this.loanAccountNumber,
-    this.userId,
-  });
-
-  factory LinkedLoanAccountResponseModel.fromJson(Map<String, dynamic> json) =>
-      _$LinkedLoanAccountResponseModelFromJson(json);
-
-  Map<String, dynamic> toJson() => _$LinkedLoanAccountResponseModelToJson(this);
 }

@@ -172,6 +172,18 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     on<RecordPtpFieldSubmitEvent>(_onCheckAllDeniedRestriction);
     on<GetAllocatedAccountEvent>(_getAllocatedAccounts);
     on<RecordPtpCollectPaymentProceedEvent>(_collectPaymentProceed);
+    on<RecordPtpFieldConfirmEvent>(_onRecordPtpFieldConfirmEvent);
+    on<RecordPtpFieldSkipEvent>(_onRecordPtpFieldSkipEvent);
+  }
+
+  FutureOr<void> _onRecordPtpFieldConfirmEvent(RecordPtpFieldConfirmEvent event,
+      Emitter<RecordPtpDataState> emit) async {
+    await _submitButtonClicked(emit, allowLinkedLoanDisposition: true);
+  }
+
+  FutureOr<void> _onRecordPtpFieldSkipEvent(
+      RecordPtpFieldSkipEvent event, Emitter<RecordPtpDataState> emit) async {
+    await _submitButtonClicked(emit);
   }
 
   FutureOr<void> _onCheckAllDeniedRestriction(
@@ -182,13 +194,27 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     if (deniedRestrictions.isNotEmpty) {
       emit(state.copyWith(restriction: deniedRestrictions, key: UniqueKey()));
     } else {
-      if ((recordPtpMomEntity.selectedSupervisorVisitStatus ?? false) ||
-          recordPtpMomEntity.selectedVehicleSeenOption == kYes) {
-        emit(state.copyWith(
-            ptpMomState: RecordPtpStateStatus.showBottomSheet,
-            key: UniqueKey()));
-      } else {
-        await _submitButtonClicked(event, emit);
+      if (recordPtpMomEntity.allocatedAccountEntity?.clusterId != null &&
+          (event.hpaNumber?.isNotEmpty ?? false)) {
+        final linkedLoanCount = recordPtpMomRepository.getLinkedLoanCountFromDB(
+            hpaNumber: event.hpaNumber,
+            clusterId: recordPtpMomEntity.allocatedAccountEntity?.clusterId);
+        if (linkedLoanCount > 0) {
+          if ((recordPtpMomEntity.modeOfContact == kCall &&
+                  !(recordPtpMomEntity.selectedSupervisorVisitStatus ??
+                      true)) ||
+              (recordPtpMomEntity.modeOfContact == kVisit &&
+                  !(recordPtpMomEntity.selectedSupervisorVisitStatus ?? true) &&
+                  recordPtpMomEntity.selectedVehicleSeenOption == kNo)) {
+            emit(state.copyWith(
+                ptpMomState: RecordPtpStateStatus.showBottomSheet,
+                key: UniqueKey()));
+          } else {
+            await _submitButtonClicked(emit);
+          }
+        } else {
+          await _submitButtonClicked(emit);
+        }
       }
     }
   }
@@ -701,8 +727,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     ));
   }
 
-  FutureOr<void> _submitButtonClicked(
-      RecordPtpFieldSubmitEvent event, Emitter<RecordPtpDataState> emit) async {
+  FutureOr<void> _submitButtonClicked(Emitter<RecordPtpDataState> emit,
+      {bool allowLinkedLoanDisposition = false}) async {
     emit(state.copyWith(showLoader: true));
     userLocationDbDataSourceImpl.storeUserLocationData(
         latitude: recordPtpMomEntity.latitude ?? 0,

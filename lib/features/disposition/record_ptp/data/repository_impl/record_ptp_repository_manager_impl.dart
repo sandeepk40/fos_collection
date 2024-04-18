@@ -1,5 +1,7 @@
 import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
 import "package:database/collection/data_sync/tables/collect_payment_db.dart";
+import "package:database/master/master_database_connector.dart";
+import "package:database/master/master_database_connector_impl.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/error/network_error_helper.dart";
@@ -36,6 +38,7 @@ class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
   late FileHandler _fileHandler;
   late CloudUploadRepository _uploadRepository;
   final IsolateOutboundSyncManager _isolateOutboundSyncManager;
+  late MasterDatabaseConnector _masterDatabaseConnector;
 
   RecordPtpRepositoryManagerImpl({
     required this.networkInfo,
@@ -44,6 +47,7 @@ class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
     FileHandler? fileHandler,
     CloudUploadRepository? uploadRepository,
     IsolateOutboundSyncManager? isolateOutboundSyncManager,
+    MasterDatabaseConnector? masterDatabaseConnector,
   }) : _isolateOutboundSyncManager =
             isolateOutboundSyncManager ?? IsolateOutboundSyncManager.shared {
     _recordPtpMomApi =
@@ -52,6 +56,8 @@ class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
         OutboundSyncEventDBSourceImpl(buildNumber: databaseSchemaVersion);
     _fileHandler = fileHandler ?? FileHandler(fileSystem: FileSystem());
     _uploadRepository = uploadRepository ?? CloudUploadRepositoryImpl();
+    _masterDatabaseConnector = masterDatabaseConnector ??
+        MasterDatabaseConnectorImpl(buildNumber: databaseSchemaVersion);
   }
 
   @override
@@ -279,12 +285,12 @@ class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
       LinkedLoanAccountDetailsDataResponseModel? responseModel) {
     return LinkedLoanAccountDetailsEntity(
       linkedLoanCount: responseModel?.linkedLoanCount,
-      linkedLoanAccounts: responseModel?.linkedLoanAccounts?.map((e) {
-        return LinkedLoanAccountsEntity(
-          loanAccountNumber: e.loanAccountNumber,
-          userId: e.loanAccountNumber,
-        );
-      }).toList(),
     );
+  }
+
+  @override
+  int getLinkedLoanCountFromDB({String? hpaNumber, String? clusterId}) {
+    return _masterDatabaseConnector.getLinkedLoanCountFromAllocatedAccountDB(
+        hpaNumber ?? "", clusterId ?? "");
   }
 }

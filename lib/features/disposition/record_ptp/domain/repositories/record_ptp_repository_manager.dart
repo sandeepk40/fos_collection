@@ -25,4 +25,6 @@ abstract class RecordPtpRepositoryManager {
 
   Future<Result<LinkedLoanAccountDetailsEntity>> checkLinkedLoan(
       {String? clusterId, String? userIds});
+
+  int getLinkedLoanCountFromDB({String? hpaNumber, String? clusterId});
 }

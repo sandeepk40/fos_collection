@@ -270,8 +270,16 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                 context: context,
                 builder: (context) {
                   return RecordMomAllLinkedLoanBottomSheet(
-                    onConfirmButtonTap: () {},
-                    onSkipButtonTap: () {},
+                    onConfirmButtonTap: () {
+                      context
+                          .read<RecordPtpBloc>()
+                          .add(RecordPtpFieldConfirmEvent());
+                    },
+                    onSkipButtonTap: () {
+                      context
+                          .read<RecordPtpBloc>()
+                          .add(RecordPtpFieldSkipEvent());
+                    },
                   );
                 });
           }
@@ -417,9 +425,9 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                                         }
                                         break;
                                       default:
-                                        context
-                                            .read<RecordPtpBloc>()
-                                            .add(RecordPtpFieldSubmitEvent());
+                                        context.read<RecordPtpBloc>().add(
+                                            RecordPtpFieldSubmitEvent(
+                                                hpaNumber: hpaNo ?? ""));
                                         break;
                                     }
                                   }

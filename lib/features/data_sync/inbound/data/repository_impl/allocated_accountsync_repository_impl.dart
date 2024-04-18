@@ -31,8 +31,8 @@ class AllocatedAccountSyncRepositoryImpl
 
   @override
   Future<Result<AllocatedAccountOfflineDataEntity>>
-      fetchAllocatedAccountsForOffline(
-          DateTime? lastSyncDate, int pageNumber, int pageSize) async {
+      fetchAllocatedAccountsForOffline(DateTime? lastSyncDate, int pageNumber,
+          int pageSize, String userIds) async {
     try {
       String? dateString = lastSyncDate != null
           ? DateFormat("dd/MM/yyyy").format(lastSyncDate)

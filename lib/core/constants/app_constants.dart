@@ -110,3 +110,7 @@ class DateFormater {
   static const String yyyyMMddHHmmss = "yyyy-MM-dd HH:mm:ss";
   static const String ddMMMyyyyhhmma = "dd MMM yyyy | hh:mm a";
 }
+
+class GoogleMapInfo {
+  static const String mapKey = "AIzaSyBCzSH4W6a6aznkI7npaje2cgNmJaWj7bQ";
+}

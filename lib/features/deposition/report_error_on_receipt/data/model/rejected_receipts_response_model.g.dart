@@ -39,9 +39,7 @@ RejectedReceiptData _$RejectedReceiptDataFromJson(Map<String, dynamic> json) =>
       branch: json['branch'] as String? ?? '',
       paymentMode: json['paymentMode'] as String? ?? '',
       loanAccountNumber: json['loanAccountNumber'] as String? ?? '',
-      payInSlipNo: json['payInSlipNo'] as String? ?? '',
       handOverStatus: json['handOverStatus'] as String? ?? '',
-      clusterId: json['clusterId'] as String? ?? '',
       allocationUser: json['allocationUser'] as String? ?? '',
     );
 
@@ -54,8 +52,6 @@ Map<String, dynamic> _$RejectedReceiptDataToJson(
       'receiptNo': instance.receiptNo,
       'receiptAmount': instance.receiptAmount,
       'allocationUser': instance.allocationUser,
-      'clusterId': instance.clusterId,
-      'payInSlipNo': instance.payInSlipNo,
       'handOverStatus': instance.handOverStatus,
       'receiptDate': instance.receiptDate,
       'accountType': instance.accountType,

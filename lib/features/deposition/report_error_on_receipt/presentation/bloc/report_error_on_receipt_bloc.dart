@@ -7,7 +7,6 @@ import "package:flutter/material.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/constants/app_constants.dart";
-import "../../../../../core/utils/network_helper.dart";
 import "../../../../../network/network_service.dart";
 import "../../../unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
 import "../../data/datasource/remote/error_receipt_api.dart";
@@ -31,17 +30,16 @@ class ReportErrorOnReceiptBloc
   late RejectedReceiptsRepository rejectedReceiptsRepository;
   int stateCounter = 0;
 
-  ReportErrorOnReceiptBloc([
-    ErrorReceiptRepository? errorReceiptRepo,
-    ReportErrReceiptRepository? reportErrReceiptRepo,
-    AllocatedAccountSyncDBSource? accountSyncDb,
-    RejectedReceiptsRepository? rejectedReceiptsRepo
-  ]) : super(ReportErrorOnReceiptState(key: UniqueKey())) {
+  ReportErrorOnReceiptBloc(
+      [ErrorReceiptRepository? errorReceiptRepo,
+      ReportErrReceiptRepository? reportErrReceiptRepo,
+      AllocatedAccountSyncDBSource? accountSyncDb,
+      RejectedReceiptsRepository? rejectedReceiptsRepo])
+      : super(ReportErrorOnReceiptState(key: UniqueKey())) {
     errorReceiptRepository = errorReceiptRepo ??
         ErrorReceiptRepositoryImpl(
           networkInfo: NetworkConnectivityInfo(),
           errorReceiptApi: ErrorReceiptApi(CollectionNetworkClient().dio),
-          //errorReceiptApi: ErrorReceiptApi(DioHelper.getDioClientMockoon()),
         );
 
     rejectedReceiptsRepository = rejectedReceiptsRepo ??
@@ -49,8 +47,6 @@ class ReportErrorOnReceiptBloc
           networkInfo: NetworkConnectivityInfo(),
           rejectedReceiptsApi:
               RejectedReceiptsApi(CollectionNetworkClient().dio),
-          //rejectedReceiptsApi:
-          //  RejectedReceiptsApi(DioHelper.getDioClientMockoon()),
         );
 
     reportErrReceiptRepository = reportErrReceiptRepo ??
@@ -114,18 +110,20 @@ class ReportErrorOnReceiptBloc
       Emitter<ReportErrorOnReceiptState> emit) async {
     emit(state.copyWith(
         reportErrorOnReceiptState: ReportErrorOnReceiptStatus.initial));
-    final Result<ReceiptDataEntity> result =
-        await reportErrReceiptRepository.reportErrorReceipt(event.receiptNo);
-    if (result is Success<ReceiptDataEntity>) {
+    final Result<List<ReceiptDataEntity>> result =
+        await reportErrReceiptRepository.reportErrorReceipt(event.receiptNos);
+    if (result is Success<List<ReceiptDataEntity>>) {
       emit(state.copyWith(
-          key: UniqueKey(),
+          key: ValueKey(_uniqueStateCounter()),
           reportErrorOnReceiptState:
               ReportErrorOnReceiptStatus.reportErrSuccess));
       //update payment history receipt status in local db
-      _accountSyncDb.updatePaymentReceiptStatus(
-          hpaNumber: result.data.hpaNo ?? "",
-          hasError: true, //reporting this receipt as error receipt
-          receiptNo: event.receiptNo);
+      for (final item in state.selectedReceipts) {
+        _accountSyncDb.updatePaymentReceiptStatus(
+            hpaNumber: item.hpaNo ?? "",
+            hasError: item.hasError ?? true,
+            receiptNo: item.receiptNo ?? "");
+      }
     } else if (result is Fail) {
       _handleFailure(emit, result as Fail);
     }

@@ -36,14 +36,14 @@ class ReportErrorOnReceiptState extends Equatable {
       this.receiptDataEntity,
       this.errorMessage,
       this.rejectedReceipts,
-      this.selectedReceipts,
+      this.selectedReceipts = const [],
       this.enableReportErrReceiptButton = false});
   final Key? key;
   final ReportErrorOnReceiptStatus? reportErrorOnReceiptState;
   final ReceiptDataEntity? receiptDataEntity;
   final String? errorMessage;
   final List<ReceiptDataEntity>? rejectedReceipts;
-  final List<ReceiptDataEntity>? selectedReceipts;
+  final List<ReceiptDataEntity> selectedReceipts;
   final bool? enableReportErrReceiptButton;
   @override
   List<Object?> get props => [

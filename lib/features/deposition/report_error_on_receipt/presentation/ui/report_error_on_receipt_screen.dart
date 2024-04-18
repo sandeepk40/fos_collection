@@ -129,8 +129,8 @@ class ReportErrorOnReceiptScreen extends StatelessWidget {
                                           tagType: TagType.paymentMode,
                                         ),
                                       SelectReceiptsWithCheckBoxWidget(
-                                        key: RemoveErrReceiptsWidgetKeys
-                                            .chequeListview,
+                                        key: ReportErrOnReceiptWidgetKeys
+                                            .rejectedReceiptsView,
                                         onTapSelected: (selectedValue, index) {
                                           context
                                               .read<ReportErrorOnReceiptBloc>()
@@ -206,12 +206,17 @@ class ReportErrorOnReceiptScreen extends StatelessWidget {
                                       (state.enableReportErrReceiptButton ??
                                           false))
                                   ? () {
+                                      List<String> receiptsIds = [];
+                                      for (var element
+                                          in state.selectedReceipts) {
+                                        receiptsIds
+                                            .add(element.receiptNo ?? "");
+                                      }
                                       BlocProvider.of<ReportErrorOnReceiptBloc>(
                                               context)
                                           .add(
                                         ReportErrorReceiptEvent(
-                                            receiptNo: state
-                                                .receiptDataEntity!.receiptNo!),
+                                            receiptNos: receiptsIds),
                                       );
                                     }
                                   : null,

@@ -13,8 +13,8 @@ class GetReportErrorOnReceiptsEvent extends ReportErrorOnReceiptEvent {
 }
 
 class ReportErrorReceiptEvent extends ReportErrorOnReceiptEvent {
-  final String receiptNo;
-  const ReportErrorReceiptEvent({required this.receiptNo});
+  final List<String> receiptNos;
+  const ReportErrorReceiptEvent({required this.receiptNos});
 }
 
 class SelectManuallyReceiptsEvent extends ReportErrorOnReceiptEvent {

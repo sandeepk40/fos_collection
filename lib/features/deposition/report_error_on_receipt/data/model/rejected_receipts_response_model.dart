@@ -50,12 +50,6 @@ class RejectedReceiptData {
   @JsonKey(name: "allocationUser", defaultValue: "")
   late String? allocationUser;
 
-  @JsonKey(name: "clusterId", defaultValue: "")
-  late String? clusterId;
-
-  @JsonKey(name: "payInSlipNo", defaultValue: "")
-  late String? payInSlipNo;
-
   @JsonKey(name: "handOverStatus", defaultValue: "")
   late String? handOverStatus;
 
@@ -77,9 +71,7 @@ class RejectedReceiptData {
       this.branch,
       this.paymentMode,
       this.loanAccountNumber,
-      this.payInSlipNo,
       this.handOverStatus,
-      this.clusterId,
       this.allocationUser});
 
   factory RejectedReceiptData.fromJson(Map<String, dynamic> json) =>

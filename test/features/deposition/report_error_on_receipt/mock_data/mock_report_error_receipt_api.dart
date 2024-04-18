@@ -137,30 +137,35 @@ class MockRejectedReceiptsFailureApi extends Mock
 class MockReportErrReceiptSuccessApi extends Mock
     implements ReportErrReceiptApi {
   ReportErrRequestModel reportErrRequestModel =
-      ReportErrRequestModel(receiptNo: "5550000000123");
+      ReportErrRequestModel(receiptNo: ["5550000000123"]);
   @override
   Future<ReportErrReceiptResponseModel> reportErrReceiptService(
       {required ReportErrRequestModel reportErrRequestModel}) async {
-    return Future.value(ReportErrReceiptResponseModel(
+    return Future.value(
+      ReportErrReceiptResponseModel(
         status: "success",
-        receiptData: ReceiptData(
-            receiptNo: "5550000000123",
-            receiptDate: "2020-02-02T00:00:00",
-            paymentMode: "Cash",
-            accountType: "FINNONE",
-            customerName: "Jetha lal",
-            branch: "JNP",
-            hpaNo: "LANAPPL00000183",
-            receiptAmount: 9087.0,
-            errorReportedDate: "24 Jan 2024",
-            hasError: true)));
+        receiptData: [
+          ReceiptData(
+              receiptNo: "5550000000123",
+              receiptDate: "2020-02-02T00:00:00",
+              paymentMode: "Cash",
+              accountType: "FINNONE",
+              customerName: "Jetha lal",
+              branch: "JNP",
+              hpaNo: "LANAPPL00000183",
+              receiptAmount: 9087.0,
+              errorReportedDate: "24 Jan 2024",
+              hasError: true)
+        ],
+      ),
+    );
   }
 }
 
 class MockReportErrReceiptFailureApi extends Mock
     implements ReportErrReceiptApi {
   ReportErrRequestModel reportErrRequestModel =
-      ReportErrRequestModel(receiptNo: "5550000000123");
+      ReportErrRequestModel(receiptNo: ["5550000000123"]);
   @override
   Future<ReportErrReceiptResponseModel> reportErrReceiptService(
       {required ReportErrRequestModel reportErrRequestModel}) async {

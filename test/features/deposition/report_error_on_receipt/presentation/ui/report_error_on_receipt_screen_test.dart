@@ -1,3 +1,5 @@
+import "package:dls/assets/f_o_s_icons_icons.dart";
+import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
@@ -73,8 +75,11 @@ void main() {
         rejectedReceiptsApi: mockRejectedReceiptsSuccessApi);
 
     ReportErrorOnReceiptBloc reportErrorOnReceiptBloc =
-        ReportErrorOnReceiptBloc(errorReceiptRepositoryImpl,
-            reportErrReceiptRepositoryImpl, mockDbSource,rejectedReceiptsRepositoryImpl);
+        ReportErrorOnReceiptBloc(
+            errorReceiptRepositoryImpl,
+            reportErrReceiptRepositoryImpl,
+            mockDbSource,
+            rejectedReceiptsRepositoryImpl);
     mockNavigatorObserver = MockNavigatorObserver();
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -112,8 +117,11 @@ void main() {
         networkInfo: MockNetworkConnectivityInfo(),
         rejectedReceiptsApi: mockRejectedReceiptsSuccessApi);
     ReportErrorOnReceiptBloc reportErrorOnReceiptBloc =
-        ReportErrorOnReceiptBloc(errorReceiptRepositoryImpl,
-            reportErrReceiptRepositoryImpl, mockDbSource,rejectedReceiptsRepositoryImpl);
+        ReportErrorOnReceiptBloc(
+            errorReceiptRepositoryImpl,
+            reportErrReceiptRepositoryImpl,
+            mockDbSource,
+            rejectedReceiptsRepositoryImpl);
     mockNavigatorObserver = MockNavigatorObserver();
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -149,8 +157,11 @@ void main() {
         networkInfo: MockNetworkConnectivityInfo(),
         rejectedReceiptsApi: mockRejectedReceiptsFailureApi);
     ReportErrorOnReceiptBloc reportErrorOnReceiptBloc =
-        ReportErrorOnReceiptBloc(errorReceiptRepositoryImpl,
-            reportErrReceiptRepositoryImpl, mockDbSource,rejectedReceiptsRepositoryImpl);
+        ReportErrorOnReceiptBloc(
+            errorReceiptRepositoryImpl,
+            reportErrReceiptRepositoryImpl,
+            mockDbSource,
+            rejectedReceiptsRepositoryImpl);
     mockNavigatorObserver = MockNavigatorObserver();
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -184,8 +195,11 @@ void main() {
         networkInfo: MockNetworkConnectivityInfo(),
         rejectedReceiptsApi: mockRejectedReceiptsSuccessApi);
     ReportErrorOnReceiptBloc reportErrorOnReceiptBloc =
-        ReportErrorOnReceiptBloc(errorReceiptRepositoryImpl,
-            reportErrReceiptRepositoryImpl, mockDbSource,rejectedReceiptsRepositoryImpl);
+        ReportErrorOnReceiptBloc(
+            errorReceiptRepositoryImpl,
+            reportErrReceiptRepositoryImpl,
+            mockDbSource,
+            rejectedReceiptsRepositoryImpl);
     mockNavigatorObserver = MockNavigatorObserver();
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -206,5 +220,144 @@ void main() {
     // Tap on reportErrButton button
     await tester.tap(reportErrButton, warnIfMissed: false);
     await tester.pumpAndSettle();
+  });
+
+  testWidgets(
+      "Report error On receipt Screen - Report Error Receipt Button Click Failure",
+      (WidgetTester tester) async {
+    errorReceiptRepositoryImpl = ErrorReceiptRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      errorReceiptApi: mockErrorReceiptSuccessApi,
+    );
+    reportErrReceiptRepositoryImpl = ReportErrReceiptRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        reportErrReceiptApi: mockReportErrReceiptFailureApi);
+    rejectedReceiptsRepositoryImpl = RejectedReceiptsRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        rejectedReceiptsApi: mockRejectedReceiptsSuccessApi);
+    ReportErrorOnReceiptBloc reportErrorOnReceiptBloc =
+        ReportErrorOnReceiptBloc(
+            errorReceiptRepositoryImpl,
+            reportErrReceiptRepositoryImpl,
+            mockDbSource,
+            rejectedReceiptsRepositoryImpl);
+    mockNavigatorObserver = MockNavigatorObserver();
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
+      childWidget: BlocProvider<ReportErrorOnReceiptBloc>(
+        create: (_) =>
+            reportErrorOnReceiptBloc..add(GetReportErrorOnReceiptsEvent()),
+        child: ReportErrorOnReceiptScreen(actions: mockActions),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle();
+
+    final reportErrButton =
+        find.byType(FilledButtonWidget, skipOffstage: false);
+    expect(reportErrButton, findsOneWidget);
+    // Tap on reportErrButton button
+    await tester.tap(reportErrButton, warnIfMissed: false);
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets(
+      "Report error On receipt Screen - Initial Setup with Help Desk Tap",
+      (WidgetTester tester) async {
+    errorReceiptRepositoryImpl = ErrorReceiptRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      errorReceiptApi: mockErrorReceiptSuccessApi,
+    );
+    reportErrReceiptRepositoryImpl = ReportErrReceiptRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        reportErrReceiptApi: mockReportErrReceiptSuccessApi);
+
+    rejectedReceiptsRepositoryImpl = RejectedReceiptsRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        rejectedReceiptsApi: mockRejectedReceiptsSuccessApi);
+
+    ReportErrorOnReceiptBloc reportErrorOnReceiptBloc =
+        ReportErrorOnReceiptBloc(
+            errorReceiptRepositoryImpl,
+            reportErrReceiptRepositoryImpl,
+            mockDbSource,
+            rejectedReceiptsRepositoryImpl);
+    mockNavigatorObserver = MockNavigatorObserver();
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
+      childWidget: BlocProvider<ReportErrorOnReceiptBloc>(
+        create: (_) =>
+            reportErrorOnReceiptBloc..add(GetReportErrorOnReceiptsEvent()),
+        child: ReportErrorOnReceiptScreen(actions: mockActions),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pump();
+
+    // Click on kebabMenu
+    await tester.tap(find.byIcon(FOSIcons.kebab_menu));
+    await tester.pumpAndSettle();
+
+    // Click on Helpdesk
+    final helpDeskMenu = find.text("Helpdesk").first;
+    await tester.tap(helpDeskMenu);
+    await tester.pumpAndSettle();
+    verify(() => mockNavigatorObserver.didPush(raiseATicketScreen, any()));
+    expect(find.byType(Container), findsOneWidget);
+  });
+
+  testWidgets("Report error On receipt Screen  - Select receipts manually",
+      (WidgetTester tester) async {
+    errorReceiptRepositoryImpl = ErrorReceiptRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      errorReceiptApi: mockErrorReceiptSuccessApi,
+    );
+    reportErrReceiptRepositoryImpl = ReportErrReceiptRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        reportErrReceiptApi: mockReportErrReceiptSuccessApi);
+
+    rejectedReceiptsRepositoryImpl = RejectedReceiptsRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        rejectedReceiptsApi: mockRejectedReceiptsSuccessApi);
+
+    ReportErrorOnReceiptBloc reportErrorOnReceiptBloc =
+        ReportErrorOnReceiptBloc(
+            errorReceiptRepositoryImpl,
+            reportErrReceiptRepositoryImpl,
+            mockDbSource,
+            rejectedReceiptsRepositoryImpl);
+    mockNavigatorObserver = MockNavigatorObserver();
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
+      childWidget: BlocProvider<ReportErrorOnReceiptBloc>(
+        create: (_) =>
+            reportErrorOnReceiptBloc..add(GetReportErrorOnReceiptsEvent()),
+        child: ReportErrorOnReceiptScreen(actions: mockActions),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle();
+    expect(find.byType(AppBarFullScreenWidget), findsWidgets);
+
+    expect(find.byKey(ReportErrOnReceiptWidgetKeys.rejectedReceiptsView),
+        findsWidgets);
+
+    final checkbox = find.byType(Checkbox, skipOffstage: false);
+    expect(checkbox, findsWidgets);
+
+    await tester.tap(checkbox.at(1));
+    await tester.pumpAndSettle();
+
+    final reportErrButton = find.byType(FilledButtonWidget);
+    await tester.tap(reportErrButton, warnIfMissed: false);
+    await tester.pumpAndSettle();
+
+    verify(() => mockNavigatorObserver.didPop(any(), any()));
   });
 }

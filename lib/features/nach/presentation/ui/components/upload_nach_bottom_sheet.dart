@@ -12,7 +12,6 @@ import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../disposition/record_ptp/presentation/ui/components/image_capture_component.dart";
-import "../../../../helpdesk/presentation/bloc/helpdesk_create_ticket_bloc.dart";
 
 
 class UploadNachBottomSheet extends StatelessWidget {

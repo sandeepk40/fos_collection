@@ -27,7 +27,7 @@ import "../../../../../core/components/filter/domain/category_entity.dart";
 import "../../../../../core/utils/timer_service.dart";
 import "../../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
-import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../account_details/domain/entities/account_details_entity.dart";
 import "../../../account_details/domain/entities/contact_address_entity.dart";
 import "../../../account_details/presentation/ui/components/address_list_bottom_sheet.dart";

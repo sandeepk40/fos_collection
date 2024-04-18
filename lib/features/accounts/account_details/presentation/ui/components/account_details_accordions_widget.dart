@@ -27,7 +27,7 @@ class AccountDetailsAccordionsWidget extends StatelessWidget {
       this.listContactNumber,
       required this.onPennyDropYesButtonTapped});
   Function(PaymentHistoryItemEntity, PaymentHistoryEntity) printData;
-  final Function(PaymentHistoryEntity? paymentHistoryEntity)
+  Function(PaymentHistoryEntity? paymentHistoryEntity)
       onPennyDropYesButtonTapped;
 
   @override
@@ -115,16 +115,16 @@ class AccountDetailsAccordionsWidget extends StatelessWidget {
         );
       case AccAccordionType.paymentHistory:
         return PaymentHistoryWidget(
-          installmentAmount: entity.loanDetailsEntity?.installmentAmount,
-          listContactNumber: listContactNumber ?? [],
-          paymentHistoryEntity: entity.paymentHistoryEntity,
-          isOffline: entity.isOffline ?? false,
-          printData: printData,
-          borrowerDetailsEntity: entity.borrowerDetailsEntity,
-          coBorrowerEntity: entity.coBorrowerEntity,
-          onPennyDropYesButtonTapped:
-              onPennyDropYesButtonTapped.call(entity.paymentHistoryEntity),
-        );
+            installmentAmount: entity.loanDetailsEntity?.installmentAmount,
+            listContactNumber: listContactNumber ?? [],
+            paymentHistoryEntity: entity.paymentHistoryEntity,
+            isOffline: entity.isOffline ?? false,
+            printData: printData,
+            borrowerDetailsEntity: entity.borrowerDetailsEntity,
+            coBorrowerEntity: entity.coBorrowerEntity,
+            onPennyDropYesButtonTapped: () {
+              onPennyDropYesButtonTapped.call(entity.paymentHistoryEntity);
+            });
       case AccAccordionType.locationHistory:
         return LocationHistoryWidget(
             locationHistoryEntity: entity.locationHistoryEntity);

@@ -59,37 +59,39 @@ class PaymentHistoryRepositoryImpl extends PaymentHistoryRepository {
   PaymentHistoryEntity _mapPaymentHistoryEntity(
       PaymentHistoryData paymentHistoryData) {
     return PaymentHistoryEntity(
-      lastReceiptIssuedMobileNo:
-          paymentHistoryData.paymentHistory?.isNotEmpty ?? false
-              ? paymentHistoryData.paymentHistory?.first.mobileNo
-              : "",
-      currentNACHMandateStatus:
-          paymentHistoryData.currentNACHMandateStatus ?? "",
-      nachCurrentStatusTypes:
-          getNachType(paymentHistoryData.currentNACHMandateStatus ?? ""),
-      payments: paymentHistoryData.paymentHistory
-          ?.map((e) => PaymentHistoryItemEntity(
-              paymentId: e.paymentId,
-              receiptNo: e.receiptNo,
-              paymentDate: e.paymentDate,
-              paymentMode: e.paymentMode,
-              isReceiptPrintable: e.isReceiptPrintable,
-              amount: e.amount,
-              mobileNo: e.mobileNo,
-              denominationList: e.denominationList,
-              ifscCode: e.ifscCode,
-              instrumentDate: e.instrumentDate,
-              instrumentNo: e.instrumentNo,
-              transactionDetails: e.transactionDetails))
-          .toList(),
-      branch: paymentHistoryData.branch,
-      principalPlaceForBusiness: paymentHistoryData.principalPlaceForBusiness,
-      mahindraFinanceBranchAddress:
-          paymentHistoryData.mahindraFinanceBranchAddress,
-      gstinnumber: paymentHistoryData.gstinnumber,
-      state: paymentHistoryData.state,
-      hpaNo: paymentHistoryData.hpaNo,
-    );
+        lastReceiptIssuedMobileNo:
+            paymentHistoryData.paymentHistory?.isNotEmpty ?? false
+                ? paymentHistoryData.paymentHistory?.first.mobileNo
+                : "",
+        currentNACHMandateStatus:
+            paymentHistoryData.currentNACHMandateStatus ?? "",
+        nachCurrentStatusTypes:
+            getNachType(paymentHistoryData.currentNACHMandateStatus ?? ""),
+        payments: paymentHistoryData.paymentHistory
+            ?.map((e) => PaymentHistoryItemEntity(
+                paymentId: e.paymentId,
+                receiptNo: e.receiptNo,
+                paymentDate: e.paymentDate,
+                paymentMode: e.paymentMode,
+                isReceiptPrintable: e.isReceiptPrintable,
+                amount: e.amount,
+                mobileNo: e.mobileNo,
+                denominationList: e.denominationList,
+                ifscCode: e.ifscCode,
+                instrumentDate: e.instrumentDate,
+                instrumentNo: e.instrumentNo,
+                transactionDetails: e.transactionDetails))
+            .toList(),
+        branch: paymentHistoryData.branch,
+        principalPlaceForBusiness: paymentHistoryData.principalPlaceForBusiness,
+        mahindraFinanceBranchAddress:
+            paymentHistoryData.mahindraFinanceBranchAddress,
+        gstinnumber: paymentHistoryData.gstinnumber,
+        state: paymentHistoryData.state,
+        hpaNo: paymentHistoryData.hpaNo,
+        accountNumber: paymentHistoryData.accountNumber,
+        accountHolderName: paymentHistoryData.accountHolderName,
+        ifscCode: paymentHistoryData.ifscCode);
   }
 
   NachCurrentStatusTypes getNachType(String currentNACHMandateStatus) {

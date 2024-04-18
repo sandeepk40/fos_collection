@@ -4,6 +4,7 @@ import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/accounts/account_details/domain/entities/account_details_entity.dart";
 import "package:fos_collection/features/accounts/account_details/domain/entities/borrower_details_entity.dart";
 import "package:fos_collection/features/accounts/account_details/domain/entities/contact_address_entity.dart";
+import "package:fos_collection/features/accounts/account_details/domain/entities/payment_history_entity.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/account_details_accordions_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
@@ -70,6 +71,8 @@ void main() {
                 child: AccountDetailsAccordionsWidget(
               entity: getAccountDetails(),
               printData: (paymentHistoryItemEntity, paymentHistoryEntity) {},
+              onPennyDropYesButtonTapped:
+                  (PaymentHistoryEntity? paymentHistoryEntity) {},
             )))
         ..addScenario(
             "Borrower/CoBorrower/Guarantor",
@@ -77,6 +80,8 @@ void main() {
               child: AccountDetailsAccordionsWidget(
                 entity: getAccountDetails(isExpanded: true),
                 printData: (paymentHistoryItemEntity, paymentHistoryEntity) {},
+                onPennyDropYesButtonTapped:
+                    (PaymentHistoryEntity? paymentHistoryEntity) {},
               ),
             ));
       await tester.pumpWidgetBuilder(builder.build(),

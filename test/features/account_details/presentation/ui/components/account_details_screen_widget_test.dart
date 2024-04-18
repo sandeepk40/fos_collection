@@ -28,6 +28,7 @@ import "package:fos_collection/features/common/account/data/repository_imp/onlin
 import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/common/user_location/data/local/user_location_db_data_source.dart";
+import "package:fos_collection/features/nach/domain/repository/penny_drop_repository.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../common/account/mock_data/mock_allocated_accounts_remote_data_source.dart";
@@ -42,6 +43,7 @@ class MockNetworkConnectivityInfo extends Mock
   Future<bool> isConnected() async {
     return true;
   }
+
   @override
   Future<bool> isInternetAvailable() async {
     return true;
@@ -80,6 +82,8 @@ class MockRecordPaymentPrintRepository extends Mock
     implements RecordPaymentPrintRepository {}
 
 class MockGetStatCardRepository extends Mock implements GetStatCardRepository {}
+
+class MockPennyDropRepository extends Mock implements PennyDropRepository {}
 
 void main() async {
   late AccountDetailsRepositoryImpl accountDetailsRepositoryImpl;
@@ -151,7 +155,8 @@ void main() async {
         latLongRepo: mockLatLongRepository,
         recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
         getStatCardRepository: mockGetStatCardRepository,
-        allocatedAccountsRepository: mockAllocatedAccountsRepository);
+        allocatedAccountsRepository: mockAllocatedAccountsRepository,
+        pennyDropRepository: MockPennyDropRepository());
   }
 
   TestableWidgetWrapper getTestableWidgetWrapper(AccountDetailsBloc bloc) {
@@ -196,7 +201,8 @@ void main() async {
         allocatedAccountsRepository: mockAllocatedAccountsRepository,
         recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
         getStatCardRepository: mockGetStatCardRepository,
-        latLongRepo: mockLatLongRepository);
+        latLongRepo: mockLatLongRepository,
+        pennyDropRepository: MockPennyDropRepository());
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: MultiBlocProvider(
@@ -241,7 +247,8 @@ void main() async {
         latLongRepo: mockLatLongRepository,
         recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
         getStatCardRepository: mockGetStatCardRepository,
-        allocatedAccountsRepository: mockAllocatedAccountsRepository);
+        allocatedAccountsRepository: mockAllocatedAccountsRepository,
+        pennyDropRepository: MockPennyDropRepository());
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: MultiBlocProvider(
@@ -334,7 +341,8 @@ void main() async {
         latLongRepo: mockLatLongRepository,
         recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
         getStatCardRepository: mockGetStatCardRepository,
-        allocatedAccountsRepository: mockAllocatedAccountsRepository);
+        allocatedAccountsRepository: mockAllocatedAccountsRepository,
+        pennyDropRepository: MockPennyDropRepository());
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
         childWidget: MultiBlocProvider(
@@ -380,7 +388,8 @@ void main() async {
         latLongRepo: mockLatLongRepository,
         recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
         getStatCardRepository: mockGetStatCardRepository,
-        allocatedAccountsRepository: mockAllocatedAccountsRepository);
+        allocatedAccountsRepository: mockAllocatedAccountsRepository,
+        pennyDropRepository: MockPennyDropRepository());
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
         childWidget: MultiBlocProvider(

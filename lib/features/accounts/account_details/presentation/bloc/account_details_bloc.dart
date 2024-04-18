@@ -181,6 +181,7 @@ class AccountDetailsBloc
     on<ContactApplicationClickEvent>(_selectApplicationForContact);
     on<GetStatCardClickEvent>(_getStatCard);
     on<GetLegalHistoryEvent>(_getLegalHistory);
+    on<PennyDropEvent>(_pennyDrop);
   }
 
   int uniqueStateCounter() {
@@ -654,15 +655,15 @@ class AccountDetailsBloc
     return super.close();
   }
 
-  Future<void> _proceedButtonAction(
+  Future<void> _pennyDrop(
       PennyDropEvent event, Emitter<AccountDetailsDataState> emit) async {
     emit(state.copyWith(status: AccountDetailStatus.pennyDropDialogLoading));
 
     VerifyAccountStatusRequestEntity requestEntity =
         VerifyAccountStatusRequestEntity(
-      accountNumber: "",
-      accountHolderName: "",
-      ifscCode: "",
+      accountNumber: event.paymentHistoryEntity?.accountNumber,
+      accountHolderName: event.paymentHistoryEntity?.accountHolderName,
+      ifscCode: event.paymentHistoryEntity?.ifscCode,
       type: state.accountDetailsEntity?.borrowerDetailsEntity?.isIndividual ??
               false
           ? NACHConstants.kIndividualValue

@@ -35,6 +35,7 @@ import "package:fos_collection/features/common/user/domain/entities/user_info_en
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/user_location/data/local/user_location_db_data_source.dart";
+import "package:fos_collection/features/nach/domain/repository/penny_drop_repository.dart";
 
 import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
@@ -73,6 +74,8 @@ class MockUserLocationDbDataSourceImpl extends Mock
 
 class MockGetStatCardRepository extends Mock
     implements GetStatCardRepositoryImpl {}
+
+class MockPennyDropRepository extends Mock implements PennyDropRepository {}
 
 void main() {
   late MockAccountDetailsRepository mockAccountDetailsRepository;
@@ -336,17 +339,17 @@ void main() {
     launchUri();
 
     accountDetailsBloc = AccountDetailsBloc(
-      accountDetailsRepo: mockAccountDetailsRepository,
-      paymentHistoryRepo: mockPaymentHistoryRepository,
-      resendReceiptRepo: mockResendReceiptRepository,
-      userInfoRepo: mockUserInfoRepository,
-      recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
-      allocatedAccountsRepository: mockAllocatedAccountsRepository,
-      latLongRepo: mockLatLongRepository,
-      legalHistoryRepo: mockLegalHistoryRepository,
-      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-      getStatCardRepository: mockGetStatCardRepositoryImpl,
-    );
+        accountDetailsRepo: mockAccountDetailsRepository,
+        paymentHistoryRepo: mockPaymentHistoryRepository,
+        resendReceiptRepo: mockResendReceiptRepository,
+        userInfoRepo: mockUserInfoRepository,
+        recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
+        allocatedAccountsRepository: mockAllocatedAccountsRepository,
+        latLongRepo: mockLatLongRepository,
+        legalHistoryRepo: mockLegalHistoryRepository,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+        getStatCardRepository: mockGetStatCardRepositoryImpl,
+        pennyDropRepository: MockPennyDropRepository());
     accountDetailsEntity = getAccountDetails();
     accountDetailsEntity = accountDetailsEntity.copyWith(
         accordionsEntity: accountDetailsEntity.getAccordions());

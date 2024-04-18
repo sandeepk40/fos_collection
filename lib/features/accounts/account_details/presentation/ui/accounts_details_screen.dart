@@ -41,6 +41,7 @@ import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../data/model/account_details_request_model.dart";
 import "../../domain/entities/contact_address_entity.dart";
+import "../../domain/entities/payment_history_entity.dart";
 import "../bloc/account_details_bloc.dart";
 import "components/device_list_widget.dart";
 import "components/account_details_accordions_widget.dart";
@@ -743,12 +744,13 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                   }
                                 },
                                 onPennyDropYesButtonTapped:
-                                    (paymentHistoryEntity) {
+                                    (PaymentHistoryEntity?
+                                        paymentHistoryEntity) {
                                   _showPleaseWaitDialog(
                                       message: NACHConstants.kPleaseWait,
                                       buildContext: context);
-                                  context.read<AccountDetailsBloc>().add(
-                                      PennyDropEvent(
+                                  BlocProvider.of<AccountDetailsBloc>(context)
+                                      .add(PennyDropEvent(
                                           paymentHistoryEntity:
                                               paymentHistoryEntity));
                                 },

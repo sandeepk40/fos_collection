@@ -179,15 +179,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   FutureOr<void> _updateAddAddress(
       UpdateAddAddressEvent event, Emitter<RecordPtpDataState> emit) async {
-    // if (event.isAllocatedUser) {
-    //   AllocatedAccountEntity? allocatedAccountEntity =
-    //       allocatedAccountsRepository.fetchAccountForSelectedHPA(
-    //           recordPtpMomEntity.allocatedAccountEntity?.loanAccountNumber);
-    //   recordPtpMomEntity.allocatedAccountEntity = allocatedAccountEntity;
-    //   _updateUIBasedOnFields(emit);
-    // } else {
-    //   await callAccountDetailsApi(emit, isAllocatedUser: event.isAllocatedUser);
-    // }
     await callAccountDetailsApi(emit, isAllocatedUser: event.isAllocatedUser);
   }
 

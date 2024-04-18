@@ -3,7 +3,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_route.dart";
-import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../view_pay_in_slip/presentation/bloc/view_pay_in_slip_bloc.dart";
 import "../../../view_pay_in_slip/presentation/ui/view_pay_in_slip_screen.dart";
 

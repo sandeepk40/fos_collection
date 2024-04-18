@@ -12,7 +12,7 @@ import "../../../../core/constants/app_constants.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/extensions/enum_extensions.dart";
 import "../../../../core/utils/common_utils.dart";
-import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../bloc/roll_rate_bloc.dart";
 import "../bloc/roll_rate_event.dart";
 import "../bloc/roll_rate_state.dart";

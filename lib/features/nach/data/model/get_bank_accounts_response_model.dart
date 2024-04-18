@@ -61,8 +61,8 @@ class GetBankAccountsData {
   String? accountType;
   @JsonKey(name: "isRegistered", defaultValue: false)
   bool? isRegistered;
-  @JsonKey(name: "status", defaultValue: "")
-  String? status;
+  @JsonKey(name: "nachStatus", defaultValue: "")
+  String? nachStatus;
   @JsonKey(name: "nameMatchedPercent", defaultValue: "")
   String? nameMatchedPercent;
   @JsonKey(name: "bankAccountDetailsId", defaultValue: 0)
@@ -76,7 +76,7 @@ class GetBankAccountsData {
       this.accountHolderName,
       this.accountType,
       this.isRegistered,
-      this.status,
+      this.nachStatus,
       this.nameMatchedPercent,
       this.bankAccountDetailsId});
 

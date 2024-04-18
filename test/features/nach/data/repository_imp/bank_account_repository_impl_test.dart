@@ -36,7 +36,7 @@ void main() {
     String hpaNumber = "123345";
     List<GetBankAccountsData> bankAccountsData = [
       GetBankAccountsData(
-          status: "Active",
+          nachStatus: "Active",
           bankName: "HDFC",
           ifscCode: "HDFC000789",
           customerType: "Borrower",

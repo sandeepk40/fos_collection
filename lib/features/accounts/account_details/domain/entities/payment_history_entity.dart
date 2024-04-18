@@ -2,6 +2,7 @@ import "dart:collection";
 import "package:equatable/equatable.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/extensions/enum_extensions.dart";
 import "../../data/model/payment_history_response_model.dart";
 import "../../presentation/ui/components/table_widget.dart";
 import "package:intl/intl.dart";
@@ -90,7 +91,10 @@ class PaymentHistoryEntity extends Equatable {
       TableCell(cellText: "")
     ];
     paymentHistoryTableData[kCurrentNACHMandateStatus] = [
-      TableCell(cellText: currentNACHMandateStatus ?? ""),
+      TableCell(
+          cellText: currentNACHMandateStatus != null
+              ? (currentNACHMandateStatus ?? "").capitalizeWithLowercase()
+              : ""),
       TableCell(cellText: getNachHyperLinkButtonTitle(), isHyperLink: true)
     ];
     return paymentHistoryTableData;
@@ -99,7 +103,7 @@ class PaymentHistoryEntity extends Equatable {
   String getNachHyperLinkButtonTitle() {
     switch (nachCurrentStatusTypes) {
       case NachCurrentStatusTypes.active:
-        return kSwap;
+        return "";
       case NachCurrentStatusTypes.inActive:
         return kRegister;
       case NachCurrentStatusTypes.rejected:

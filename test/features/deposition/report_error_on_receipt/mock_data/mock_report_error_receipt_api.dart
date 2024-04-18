@@ -273,4 +273,10 @@ class MockAllocatedAccountSyncDBSource implements AllocatedAccountSyncDBSource {
     // TODO: implement updatePaymentReceiptStatus
     return Future.value(true);
   }
+
+  @override
+  Future<bool> addAddressAllocatedAccount({required String hpaNumber, required List<ContactAddressListDB> contactAddressListDB}) {
+    // TODO: implement addAddressAllocatedAccount
+    throw UnimplementedError();
+  }
 }

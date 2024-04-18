@@ -1,4 +1,6 @@
+import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
+import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:database/collection/data_sync/tables/collect_payment_db.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
@@ -6,6 +8,7 @@ import "../../../../../core/error/network_error_helper.dart";
 import "../../../../../core/utils/file_handler/file_handler.dart";
 import "../../../../../core/utils/file_handler/file_system.dart";
 import "../../../../../network/network_service.dart";
+import "../../../../common/account/domain/entities/contact_address_entity.dart";
 import "../../../../common/master_config.dart";
 import "../../../../data_sync/outbound/data/models/record_ptp_request_mapper.dart";
 import "../../../../data_sync/outbound/domain/repository/isolate_outbound_sync_manager.dart";
@@ -34,15 +37,17 @@ class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
   late FileHandler _fileHandler;
   late CloudUploadRepository _uploadRepository;
   final IsolateOutboundSyncManager _isolateOutboundSyncManager;
+  late AllocatedAccountSyncDBSource _allocatedAccountSyncDBSource;
 
-  RecordPtpRepositoryManagerImpl({
-    required this.networkInfo,
-    RecordPtpApi? recordPtpMomApi,
-    OutboundSyncEventDBSource? dataSource,
-    FileHandler? fileHandler,
-    CloudUploadRepository? uploadRepository,
-    IsolateOutboundSyncManager? isolateOutboundSyncManager,
-  }) : _isolateOutboundSyncManager =
+  RecordPtpRepositoryManagerImpl(
+      {required this.networkInfo,
+      RecordPtpApi? recordPtpMomApi,
+      OutboundSyncEventDBSource? dataSource,
+      FileHandler? fileHandler,
+      CloudUploadRepository? uploadRepository,
+      IsolateOutboundSyncManager? isolateOutboundSyncManager,
+      AllocatedAccountSyncDBSource? allocatedAccountSyncDBSource})
+      : _isolateOutboundSyncManager =
             isolateOutboundSyncManager ?? IsolateOutboundSyncManager.shared {
     _recordPtpMomApi =
         recordPtpMomApi ?? RecordPtpApi(CollectionNetworkClient().dio);
@@ -50,6 +55,8 @@ class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
         OutboundSyncEventDBSourceImpl(buildNumber: databaseSchemaVersion);
     _fileHandler = fileHandler ?? FileHandler(fileSystem: FileSystem());
     _uploadRepository = uploadRepository ?? CloudUploadRepositoryImpl();
+    _allocatedAccountSyncDBSource = allocatedAccountSyncDBSource ??
+        AllocatedAccountSyncDBSourceImpl(buildNumber: databaseSchemaVersion);
   }
 
   @override
@@ -246,5 +253,22 @@ class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
     } catch (e) {
       return Result.apiFailure(e);
     }
+  }
+
+  @override
+  Future<bool> addAddressAllocatedAccountDb(
+      String hpaNumber, List<AddressEntity>? addressEntity) {
+    List<ContactAddressListDB> contactAddressListDB = addressEntity
+            ?.map((e) => ContactAddressListDB(e.primaryBorrowerAddressId,
+                primaryBorrowerAddressType: e.primaryBorrowerAddressType,
+                addressLine1: e.addressLine1,
+                addressLine2: e.addressLine2,
+                addressLine3: e.addressLine3,
+                state: e.state,
+                city: e.city))
+            .toList() ??
+        [];
+    return _allocatedAccountSyncDBSource.addAddressAllocatedAccount(
+        hpaNumber: hpaNumber, contactAddressListDB: contactAddressListDB);
   }
 }

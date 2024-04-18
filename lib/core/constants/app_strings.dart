@@ -256,6 +256,11 @@ const String kPaymentFailedMessage =
 const String kOfficeAddressType = "OFFICE";
 const String kPermanentAddressType = "PERMANENT";
 const String kCurrentAddressType = "CURRENT";
+const String kCorrespondenceAddress = "Correspondence Address";
+const String kAlternateAddress1 = "Alternate address 1";
+const String kAlternateAddress2 = "Alternate address 2";
+const String kAlternateAddress3 = "Alternate address 3";
+const String kAlternateAddress4 = "Alternate address 4";
 
 const String kSortByKey = "sortby";
 const String kCalendarDate = "calendarDate";

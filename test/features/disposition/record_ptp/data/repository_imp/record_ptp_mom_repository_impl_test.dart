@@ -1,3 +1,4 @@
+import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
 import "package:database/collection/data_sync/tables/collect_payment_db.dart";
 import "package:database/collection/data_sync/tables/record_ptp_db.dart";
@@ -39,6 +40,11 @@ class MockFileHandler extends Mock implements FileHandler {}
 
 class MockCloudUploadRepository extends Mock implements CloudUploadRepository {}
 
+class MockAllocatedAccountSyncDBSource extends Mock
+    implements AllocatedAccountSyncDBSourceImpl {
+
+}
+
 class FakeRecordPtpDB extends Fake implements RecordPtpDB {}
 
 class MockIsolateOutboundSyncManager extends Mock
@@ -66,6 +72,7 @@ void main() {
     mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
     mockCloudUploadRepository = MockCloudUploadRepository();
     recordPtpMomRepositoryImpl = RecordPtpRepositoryManagerImpl(
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSource(),
       networkInfo: mockNetworkConnectivityInfo,
       dataSource: mockOutboundSyncEventDBSource,
       fileHandler: mockFileHandler,

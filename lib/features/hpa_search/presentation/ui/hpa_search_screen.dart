@@ -13,6 +13,8 @@ import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../common/services/domain/repository/battery_manager.dart";
 import "../../../common/utils/battery_status_dialog_helper.dart";
+import "../../../common/add_address/presentation/ui/add_address_screen.dart";
+import "../../../common/add_address/presentation/ui/add_address_search_hpa_screen.dart";
 import "../../../disposition/history/presentation/bloc/disposition_history_bloc.dart";
 import "../../../disposition/history/presentation/ui/disposition_history_screen.dart";
 import "../../../common/account/domain/entities/allocated_account_request_entity.dart";
@@ -103,6 +105,14 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
                                 }));
                         }
                         break;
+                      case 2:
+                        {
+                          collectionGlobalNavigatorKey.currentState
+                              ?.push(MaterialPageRoute(builder: (context) {
+                            return AddAddressSearchHpaScreen();
+                          }));
+                          break;
+                        }
                       case 3:
                         collectionGlobalNavigatorKey.currentState
                             ?.push(MaterialPageRoute(builder: (context) {

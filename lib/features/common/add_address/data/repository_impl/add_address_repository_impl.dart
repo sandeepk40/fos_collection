@@ -102,9 +102,8 @@ class AddAddressRepositoryImpl extends AddAddressRepository {
           phoneNumber: phoneNumber,
           cityCode: addAddressEntity.cityVillageCode,
           hpaNo: hpaNumber);
-      // AddAddressResponseModel responseModel = await _addAddressApi
-      //     .addAddressForHpa(addAddressRequestModel: addAddressRequestModel);
-      AddAddressResponseModel responseModel = AddAddressResponseModel(status: "success");
+      AddAddressResponseModel responseModel = await _addAddressApi
+          .addAddressForHpa(addAddressRequestModel: addAddressRequestModel);
       switch (checkResponseStatus(responseModel.status.toLowerCase())) {
         case APIStatus.success:
           //TODO: We need to work on that after getting primaryBorrowerAddressId and primaryBorrowerAddressType paramters from the api

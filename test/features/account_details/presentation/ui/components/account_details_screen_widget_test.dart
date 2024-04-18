@@ -483,6 +483,7 @@ void main() async {
       getStatCardRepository: mockGetStatCardRepository,
       allocatedAccountsRepository: mockAllocatedAccountsRepository,
       batteryManager: MockWarningBatteryManager(),
+      pennyDropRepository: MockPennyDropRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -540,6 +541,7 @@ void main() async {
       getStatCardRepository: mockGetStatCardRepository,
       allocatedAccountsRepository: mockAllocatedAccountsRepository,
       batteryManager: MockDangerBatteryManager(),
+      pennyDropRepository: MockPennyDropRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(

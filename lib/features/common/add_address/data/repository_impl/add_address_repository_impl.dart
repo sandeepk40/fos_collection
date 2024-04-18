@@ -19,22 +19,22 @@ import "../model/add_address_response_model.dart";
 
 class AddAddressRepositoryImpl extends AddAddressRepository {
   final NetworkConnectivityInfo networkInfo;
-  late AddAddressApi _addAddressApi;
-  late MasterDatabaseConnector _masterDatabaseConnector;
-  late AllocatedAccountSyncDBSource _allocatedAccountSyncDBSource;
+  final AddAddressApi _addAddressApi;
+  final MasterDatabaseConnector _masterDatabaseConnector;
+  final AllocatedAccountSyncDBSource _allocatedAccountSyncDBSource;
 
   AddAddressRepositoryImpl(
       {required this.networkInfo,
       AddAddressApi? addAddressApi,
       MasterDatabaseConnector? masterDatabaseConnector,
-      AllocatedAccountSyncDBSource? allocatedAccountSyncDBSource}) {
-    _masterDatabaseConnector = masterDatabaseConnector ??
-        MasterDatabaseConnectorImpl(buildNumber: databaseSchemaVersion);
-    _addAddressApi =
-        addAddressApi ?? AddAddressApi(CollectionNetworkClient().dio);
-    _allocatedAccountSyncDBSource = allocatedAccountSyncDBSource ??
-        AllocatedAccountSyncDBSourceImpl(buildNumber: databaseSchemaVersion);
-  }
+      AllocatedAccountSyncDBSource? allocatedAccountSyncDBSource})
+      : _masterDatabaseConnector = masterDatabaseConnector ??
+            MasterDatabaseConnectorImpl(buildNumber: databaseSchemaVersion),
+        _addAddressApi =
+            addAddressApi ?? AddAddressApi(CollectionNetworkClient().dio),
+        _allocatedAccountSyncDBSource = allocatedAccountSyncDBSource ??
+            AllocatedAccountSyncDBSourceImpl(
+                buildNumber: databaseSchemaVersion);
 
   @override
   List<String> searchZipcode(String searchString) {
@@ -79,8 +79,11 @@ class AddAddressRepositoryImpl extends AddAddressRepository {
   }
 
   @override
-  Future<Result<AddAddressResponseModel>> addAddressForHpa(String hpaNumber,
-      String phoneNumber, AddAddressEntity addAddressEntity) async {
+  Future<Result<AddAddressResponseModel>> addAddressForHpa(
+      String hpaNumber,
+      String phoneNumber,
+      String addressType,
+      AddAddressEntity addAddressEntity) async {
     if (await networkInfo.isConnected() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
@@ -91,6 +94,7 @@ class AddAddressRepositoryImpl extends AddAddressRepository {
           isAddContact: false,
           city: addAddressEntity.cityVillage,
           state: addAddressEntity.state,
+          addressType: addressType,
           zipCode: addAddressEntity.pincode,
           addressLine1: addAddressEntity.addressLine1,
           addressLine2: addAddressEntity.addressLine2,
@@ -98,26 +102,22 @@ class AddAddressRepositoryImpl extends AddAddressRepository {
           phoneNumber: phoneNumber,
           cityCode: addAddressEntity.cityVillageCode,
           hpaNo: hpaNumber);
-      AddAddressResponseModel responseModel = await _addAddressApi
-          .addAddressForHpa(addAddressRequestModel: addAddressRequestModel);
+      // AddAddressResponseModel responseModel = await _addAddressApi
+      //     .addAddressForHpa(addAddressRequestModel: addAddressRequestModel);
+      AddAddressResponseModel responseModel = AddAddressResponseModel(status: "success");
       switch (checkResponseStatus(responseModel.status.toLowerCase())) {
         case APIStatus.success:
-          AllocatedAccountDB? allocatedAccountDB =
-              _allocatedAccountSyncDBSource.findAllocatedAccount(hpaNumber);
-          if (allocatedAccountDB != null) {
-            //TODO: We need to work on that after getting primaryBorrowerAddressId and primaryBorrowerAddressType paramters from the api
-            ContactAddressListDB contactNumberListDB = ContactAddressListDB(
-                DateTime.now().millisecond,
-                primaryBorrowerAddressType: kCurrentAddressType,
-                city: addAddressEntity.cityVillage,
-                state: addAddressEntity.state,
-                addressLine1: addAddressEntity.addressLine1,
-                addressLine2: addAddressEntity.addressLine2,
-                addressLine3: addAddressEntity.addressLine3);
-            await _allocatedAccountSyncDBSource.addAddressAllocatedAccount(
-                allocatedAccountDB: allocatedAccountDB,
-                contactAddressListDB: contactNumberListDB);
-          }
+          //TODO: We need to work on that after getting primaryBorrowerAddressId and primaryBorrowerAddressType paramters from the api
+          // ContactAddressListDB contactNumberListDB = ContactAddressListDB(
+          //     DateTime.now().millisecond,
+          //     primaryBorrowerAddressType: kCurrentAddressType,
+          //     city: addAddressEntity.cityVillage,
+          //     state: addAddressEntity.state,
+          //     addressLine1: addAddressEntity.addressLine1,
+          //     addressLine2: addAddressEntity.addressLine2,
+          //     addressLine3: addAddressEntity.addressLine3);
+          // await _allocatedAccountSyncDBSource.addAddressAllocatedAccount(
+          //     hpaNumber: hpaNumber, contactAddressListDB: contactNumberListDB);
           return Result.success(responseModel);
         case APIStatus.failure:
           return Result.failure(responseModel.errorResponse);

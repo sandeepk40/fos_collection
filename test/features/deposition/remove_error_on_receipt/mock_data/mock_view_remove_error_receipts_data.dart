@@ -222,7 +222,7 @@ class MockAllocatedAccountSyncDBSource implements AllocatedAccountSyncDBSource {
   }
 
   @override
-  Future<bool> addAddressAllocatedAccount({required AllocatedAccountDB allocatedAccountDB, required ContactAddressListDB contactAddressListDB}) {
+  Future<bool> addAddressAllocatedAccount({required String hpaNumber, required List<ContactAddressListDB> contactAddressListDB}) {
     // TODO: implement addAddressAllocatedAccount
     throw UnimplementedError();
   }

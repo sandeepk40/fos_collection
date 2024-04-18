@@ -60,6 +60,7 @@ void main() {
       childWidget: BlocProvider<AddAddressBloc>(
         create: (_) => addAddressBloc,
         child: AddAdressView(
+          addressType: "Correspondence Address",
           hpaNumber: "12345678",
           addAddressScreenActions: MockAddAddressScreenActions(),
           phoneNumber: "13333444",
@@ -93,6 +94,7 @@ void main() {
       childWidget: BlocProvider<AddAddressBloc>(
         create: (_) => addAddressBloc,
         child: AddAdressView(
+          addressType: "Correspondence Address",
           phoneNumber: "11222222",
           hpaNumber: "12345678",
           addAddressScreenActions: MockAddAddressScreenActions(),
@@ -169,6 +171,7 @@ void main() {
       childWidget: BlocProvider<AddAddressBloc>(
         create: (_) => addAddressBloc,
         child: AddAdressView(
+          addressType: "Correspondence Address",
           phoneNumber: "12345678",
           hpaNumber: "12345678",
           addAddressScreenActions: MockAddAddressScreenActions(),
@@ -206,6 +209,7 @@ void main() {
       childWidget: BlocProvider<AddAddressBloc>(
         create: (_) => addAddressBloc,
         child: AddAdressView(
+          addressType: "Correspondence Address",
           phoneNumber: "12345678",
           hpaNumber: "12345678",
           addAddressScreenActions: MockAddAddressScreenActions(),
@@ -241,6 +245,7 @@ void main() {
       childWidget: BlocProvider<AddAddressBloc>(
         create: (_) => addAddressBloc,
         child: AddAdressView(
+          addressType: "Correspondence Address",
           phoneNumber: "123456789",
           hpaNumber: "12345678",
           addAddressScreenActions: MockAddAddressScreenActions(),
@@ -277,6 +282,7 @@ void main() {
       childWidget: BlocProvider<AddAddressBloc>(
         create: (_) => addAddressBloc,
         child: AddAdressView(
+          addressType: "Correspondence Address",
           phoneNumber: "12345666",
           hpaNumber: "12345678",
           addAddressScreenActions: MockAddAddressScreenActions(),

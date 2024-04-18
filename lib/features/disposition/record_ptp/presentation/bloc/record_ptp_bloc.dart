@@ -2,6 +2,7 @@ import "dart:async";
 import "package:bloc/bloc.dart";
 import "package:connectivity_plus/connectivity_plus.dart";
 import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
+import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:database/collection/undeposited_payments/undeposited_payments_db_source_impl.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
@@ -178,19 +179,20 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   FutureOr<void> _updateAddAddress(
       UpdateAddAddressEvent event, Emitter<RecordPtpDataState> emit) async {
-    if (event.isAllocatedUser) {
-      AllocatedAccountEntity? allocatedAccountEntity =
-          allocatedAccountsRepository.fetchAccountForSelectedHPA(
-              recordPtpMomEntity.allocatedAccountEntity?.loanAccountNumber);
-      recordPtpMomEntity.allocatedAccountEntity = allocatedAccountEntity;
-      _updateUIBasedOnFields(emit);
-    } else {
-      await callAccountDetailsApi(emit);
-    }
+    // if (event.isAllocatedUser) {
+    //   AllocatedAccountEntity? allocatedAccountEntity =
+    //       allocatedAccountsRepository.fetchAccountForSelectedHPA(
+    //           recordPtpMomEntity.allocatedAccountEntity?.loanAccountNumber);
+    //   recordPtpMomEntity.allocatedAccountEntity = allocatedAccountEntity;
+    //   _updateUIBasedOnFields(emit);
+    // } else {
+    //   await callAccountDetailsApi(emit, isAllocatedUser: event.isAllocatedUser);
+    // }
+    await callAccountDetailsApi(emit, isAllocatedUser: event.isAllocatedUser);
   }
 
-  Future<FutureOr<void>> callAccountDetailsApi(
-      Emitter<RecordPtpDataState> emit) async {
+  Future<FutureOr<void>> callAccountDetailsApi(Emitter<RecordPtpDataState> emit,
+      {required bool isAllocatedUser}) async {
     emit(state.copyWith(showLoader: true));
     final Result<AccountDetailsEntity> result =
         await accountDetailsRepository.fetchAccountDetails(
@@ -202,6 +204,12 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       recordPtpMomEntity.userId = result.data.allocatedUser;
       recordPtpMomEntity.allocatedAccountEntity =
           _mapToAllocatedAccountEntity(result.data);
+      if (recordPtpMomEntity.allocatedAccountEntity?.addressEntity != null &&
+          isAllocatedUser) {
+        recordPtpMomRepository.addAddressAllocatedAccountDb(
+            recordPtpMomEntity.allocatedAccountEntity?.loanAccountNumber ?? "",
+            recordPtpMomEntity.allocatedAccountEntity?.addressEntity);
+      }
       _updateUIBasedOnFields(emit);
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));

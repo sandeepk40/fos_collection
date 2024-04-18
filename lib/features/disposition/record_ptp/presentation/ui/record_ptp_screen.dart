@@ -152,7 +152,7 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                                             .allocatedAccountEntity!
                                             .addressEntity!
                                             .length <
-                                        kMaxLength6)),
+                                        kAddressCount)),
                             index: 2),
                         MenuOptionModel(
                             menuType: MenuOptions.helpDesk,
@@ -185,14 +185,18 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                             collectionGlobalNavigatorKey.currentState?.push(
                                 MaterialPageRoute(builder: (buildContext) {
                               return AddAddressScreen(
+                                  addressType:
+                                      CommonUtils.getAddressTypeNotAdded(state
+                                              .recordPtpEntity
+                                              ?.allocatedAccountEntity
+                                              ?.addressEntity ??
+                                          []),
                                   phoneNumber:
-                                      CommonUtils.getPrimaryContactNumber(
-                                          context
-                                                  .read<RecordPtpBloc>()
-                                                  .recordPtpMomEntity
-                                                  .allocatedAccountEntity
-                                                  ?.contactNumberList ??
-                                              []),
+                                      CommonUtils.getPrimaryContactNumber(state
+                                              .recordPtpEntity
+                                              ?.allocatedAccountEntity
+                                              ?.contactNumberList ??
+                                          []),
                                   hpaNumber: context
                                           .read<RecordPtpBloc>()
                                           .recordPtpMomEntity

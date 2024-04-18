@@ -8,7 +8,6 @@ import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
-import "../../../account/domain/entities/contact_address_entity.dart";
 import "../../domain/entities/add_address_enums.dart";
 import "../bloc/add_address_bloc.dart";
 
@@ -49,14 +48,18 @@ class AddAddressScreenActions {
   Future<void> submitButtonClick(
       {required BuildContext context,
       required String hpaNumber,
+      required String addressType,
       required String phoneNumber}) async {
     BlocProvider.of<AddAddressBloc>(context).add(
-      SubmitButtonEvent(hpaNumber: hpaNumber, phoneNumber: phoneNumber),
+      SubmitButtonEvent(
+          hpaNumber: hpaNumber,
+          phoneNumber: phoneNumber,
+          addressType: addressType),
     );
   }
 
-  Future<void> showPopUpAddressSaved(
-      BuildContext context, {required bool isAddressUpdated}) async {
+  Future<void> showPopUpAddressSaved(BuildContext context,
+      {required bool isAddressUpdated}) async {
     showDialog(
       context: context,
       builder: (BuildContext context) {

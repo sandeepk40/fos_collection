@@ -306,7 +306,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                                 .borrowerDetailsEntity!
                                                 .contactAddress!
                                                 .length <
-                                            kMaxLength6)),
+                                            kAddressCount)),
                             index: 0),
                       ],
                       popList: [],
@@ -325,6 +325,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                               collectionGlobalNavigatorKey.currentState?.push(
                                   MaterialPageRoute(builder: (buildContext) {
                                 return AddAddressScreen(
+                                    addressType:
+                                        CommonUtils.getAddressTypeNotAdded(
+                                            widget.contactAddresses),
                                     phoneNumber:
                                         CommonUtils.getPrimaryContactNumber(
                                             widget.listContactNumber),

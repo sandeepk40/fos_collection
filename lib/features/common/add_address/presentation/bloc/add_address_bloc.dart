@@ -21,21 +21,21 @@ part 'add_address_event.dart';
 part 'add_address_state.dart';
 
 class AddAddressBloc extends Bloc<AddAddressEvent, AddAddressDataState> {
-  late AddAddressRepository? addAddressRepository;
+  final AddAddressRepository? addAddressRepository;
 
   AddAddressEntity addAddressEntity = AddAddressEntity();
   int counter = 0;
 
   AddAddressBloc({AddAddressRepository? addAddressRepository})
-      : super(AddAddressDataState()) {
+      : addAddressRepository = addAddressRepository ??
+            AddAddressRepositoryImpl(
+                networkInfo: NetworkConnectivityInfo(),
+                addAddressApi: AddAddressApi(CollectionNetworkClient().dio)),
+        super(AddAddressDataState()) {
     on<IntialDataEvent>(_fetchIntialData);
     on<UpdateFieldDataEvent>(_updateFieldData);
     on<UpdatePinCodeEvent>(_updatePincode);
     on<SubmitButtonEvent>(_submitButton);
-    this.addAddressRepository = addAddressRepository ??
-        AddAddressRepositoryImpl(
-            networkInfo: NetworkConnectivityInfo(),
-            addAddressApi: AddAddressApi(CollectionNetworkClient().dio));
   }
 
   int uniqueStateCounter() {
@@ -49,8 +49,8 @@ class AddAddressBloc extends Bloc<AddAddressEvent, AddAddressDataState> {
         addAddressStatus: AddAddressStatus.showloader,
         stateCounter: uniqueStateCounter()));
     Result<AddAddressResponseModel>? result =
-        await addAddressRepository?.addAddressForHpa(
-            event.hpaNumber, event.phoneNumber, addAddressEntity);
+        await addAddressRepository?.addAddressForHpa(event.hpaNumber,
+            event.phoneNumber, event.addressType, addAddressEntity);
     if (result is Success<AddAddressResponseModel>) {
       emit(state.copyWith(
         addAddressStatus: AddAddressStatus.addAdressSuccess,

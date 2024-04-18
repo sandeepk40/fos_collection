@@ -105,6 +105,11 @@ class PTPWidgetList extends StatelessWidget {
               collectionGlobalNavigatorKey.currentState
                   ?.push(MaterialPageRoute(builder: (context) {
                 return AddAddressScreen(
+                    addressType: CommonUtils.getAddressTypeNotAdded(state
+                            .recordPtpEntity
+                            ?.allocatedAccountEntity
+                            ?.addressEntity ??
+                        []),
                     phoneNumber: CommonUtils.getPrimaryContactNumber(state
                             .recordPtpEntity
                             ?.allocatedAccountEntity

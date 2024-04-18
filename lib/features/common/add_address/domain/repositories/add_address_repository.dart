@@ -10,5 +10,8 @@ abstract class AddAddressRepository {
   PinCodeAddressEnity? getAddressFromZipCode(String pinCode);
 
   Future<Result<AddAddressResponseModel>> addAddressForHpa(
-      String hpaNumber, String phoneNumber, AddAddressEntity addAddressEntity);
+      String hpaNumber,
+      String phoneNumber,
+      String addressType,
+      AddAddressEntity addAddressEntity);
 }

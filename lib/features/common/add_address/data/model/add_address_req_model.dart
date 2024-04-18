@@ -40,6 +40,9 @@ class AddAddressRequestModel {
   @JsonKey(name: "hpaNo")
   String? hpaNo;
 
+  @JsonKey(name: "addressType")
+  String? addressType;
+
   AddAddressRequestModel(
       {this.isPrimaryNumber,
       this.isPrimaryAddress,
@@ -47,6 +50,7 @@ class AddAddressRequestModel {
       this.city,
       this.state,
       this.zipCode,
+      this.addressType,
       this.addressLine1,
       this.addressLine2,
       this.addressLine3,

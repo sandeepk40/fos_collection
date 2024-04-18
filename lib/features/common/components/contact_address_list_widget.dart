@@ -89,7 +89,7 @@ class ContactAddressListWidget extends StatelessWidget {
                         return InkWell(
                           onTap: () {
                             if ((snapshot.data ?? false) &&
-                                listAddressEntity!.length < kMaxLength6) {
+                                listAddressEntity!.length < kAddressCount) {
                               Navigator.of(context).pop();
                               onTapAddAddress?.call();
                             }

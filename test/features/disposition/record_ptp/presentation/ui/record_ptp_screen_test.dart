@@ -208,6 +208,7 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
+            allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
             uploadRepository: MockCloudUploadRepository(),
             dataSource: MockOutboundSyncEventDBSource(),
             isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
@@ -276,6 +277,7 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
+            allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
             uploadRepository: MockCloudUploadRepository(),
             dataSource: MockOutboundSyncEventDBSource(),
             isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
@@ -368,6 +370,7 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
+            allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
             uploadRepository: MockCloudUploadRepository(),
             dataSource: MockOutboundSyncEventDBSource(),
             isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
@@ -459,6 +462,7 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
+            allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
             uploadRepository: MockCloudUploadRepository(),
             dataSource: MockOutboundSyncEventDBSource(),
             isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
@@ -529,6 +533,7 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
+            allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
             uploadRepository: MockCloudUploadRepository(),
             dataSource: MockOutboundSyncEventDBSource(),
             isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
@@ -655,6 +660,7 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
+            allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
             uploadRepository: MockCloudUploadRepository(),
             dataSource: MockOutboundSyncEventDBSource(),
             isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
@@ -775,6 +781,7 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
+            allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSource(),
             uploadRepository: MockCloudUploadRepository(),
             dataSource: MockOutboundSyncEventDBSource(),
             isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
@@ -903,6 +910,7 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
+            allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
             uploadRepository: MockCloudUploadRepository(),
             dataSource: MockOutboundSyncEventDBSource(),
             isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
@@ -1031,6 +1039,7 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
+            allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
             uploadRepository: MockCloudUploadRepository(),
             dataSource: MockOutboundSyncEventDBSource(),
             isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
@@ -1192,6 +1201,7 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
+            allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
             uploadRepository: MockCloudUploadRepository(),
             dataSource: MockOutboundSyncEventDBSource(),
             isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
@@ -1314,6 +1324,7 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
+            allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
             uploadRepository: MockCloudUploadRepository(),
             dataSource: MockOutboundSyncEventDBSource(),
             isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
@@ -1433,6 +1444,7 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
+            allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
             uploadRepository: MockCloudUploadRepository(),
             dataSource: MockOutboundSyncEventDBSource(),
             isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
@@ -1554,6 +1566,7 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
+            allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
             uploadRepository: MockCloudUploadRepository(),
             dataSource: MockOutboundSyncEventDBSource(),
             isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
@@ -1686,6 +1699,7 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
+            allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
             uploadRepository: MockCloudUploadRepository(),
             dataSource: MockOutboundSyncEventDBSource(),
             isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
@@ -1797,6 +1811,7 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
+            allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
             uploadRepository: MockCloudUploadRepository(),
             dataSource: MockOutboundSyncEventDBSource(),
             isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
@@ -1934,6 +1949,7 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
+            allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
             uploadRepository: MockCloudUploadRepository(),
             dataSource: MockOutboundSyncEventDBSource(),
             isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
@@ -2071,6 +2087,7 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
+            allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
             uploadRepository: MockCloudUploadRepository(),
             dataSource: MockOutboundSyncEventDBSource(),
             isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
@@ -2209,6 +2226,7 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
+            allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
             uploadRepository: MockCloudUploadRepository(),
             dataSource: MockOutboundSyncEventDBSource(),
             isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
@@ -2346,6 +2364,7 @@ void main() {
             networkInfo: MockNoInternetNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
+            allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
             uploadRepository: MockCloudUploadRepository(),
             dataSource: MockOutboundSyncEventDBSource(),
             isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
@@ -2488,6 +2507,7 @@ void main() {
             networkInfo: MockNoInternetNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
+            allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
             uploadRepository: MockCloudUploadRepository(),
             dataSource: MockOutboundSyncEventDBSource(),
             isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
@@ -2613,6 +2633,7 @@ void main() {
             networkInfo: MockNoInternetNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
+            allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
             uploadRepository: MockCloudUploadRepository(),
             dataSource: MockOutboundSyncEventDBSource(),
             isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),

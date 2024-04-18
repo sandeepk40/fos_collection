@@ -1,3 +1,4 @@
+import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:flutter/material.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/account_details_repository.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
@@ -25,6 +26,11 @@ class MockUserLocationDbDataSourceImpl extends Mock
   }
 }
 
+class MockAllocatedAccountSyncDBSource extends Mock
+    implements AllocatedAccountSyncDBSourceImpl {
+
+}
+
 class MockUnDepositedPaymentsRepository extends Mock
     implements UnDepositedPaymentsRepository {}
 
@@ -41,6 +47,11 @@ class MockAllocatedAccountsRepository extends Mock
       String? superVisorVisitStatus}) async {
     return Future.value(true);
   }
+}
+
+class MockAllocatedAccountSyncDBSourceImpl extends Mock
+    implements AllocatedAccountSyncDBSourceImpl {
+
 }
 
 class MockConfigMasterDataRepository extends Mock

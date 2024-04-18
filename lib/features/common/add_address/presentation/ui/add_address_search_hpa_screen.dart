@@ -119,6 +119,8 @@ class _AddAddressSearchHpaViewState extends State<AddAddressSearchHpaView> {
                 collectionGlobalNavigatorKey.currentState
                     ?.push(MaterialPageRoute(builder: (context) {
                   return AddAddressScreen(
+                    addressType: CommonUtils.getAddressTypeNotAdded(
+                        state.allocatedAccountEntity!.addressEntity ?? []),
                     phoneNumber: CommonUtils.getPrimaryContactNumber(
                         state.allocatedAccountEntity!.contactNumberList ?? []),
                     hpaNumber: state.searchedHpaNumber ?? "",

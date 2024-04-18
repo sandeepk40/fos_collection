@@ -19,9 +19,7 @@ class MockRealm extends Mock implements Realm {}
 class MockRealmResults<T> extends Mock implements RealmResults<T> {}
 
 class MockAllocatedAccountSyncDBSourceImpl extends Mock
-    implements AllocatedAccountSyncDBSourceImpl {
-
-}
+    implements AllocatedAccountSyncDBSourceImpl {}
 
 class MockAddAddressRepository extends Mock implements AddAddressRepository {
   @override
@@ -43,7 +41,11 @@ class MockAddAddressRepository extends Mock implements AddAddressRepository {
   }
 
   @override
-  Future<Result<AddAddressResponseModel>> addAddressForHpa(String hpaNumber, String phoneNumber, AddAddressEntity addAddressEntity) {
+  Future<Result<AddAddressResponseModel>> addAddressForHpa(
+      String hpaNumber,
+      String phoneNumber,
+      String addressType,
+      AddAddressEntity addAddressEntity) {
     // TODO: implement addAddressForHpa
     throw UnimplementedError();
   }
@@ -51,13 +53,15 @@ class MockAddAddressRepository extends Mock implements AddAddressRepository {
 
 class MockAddAddressApi extends Mock implements AddAddressApi {
   @override
-  Future<AddAddressResponseModel> addAddressForHpa({required AddAddressRequestModel addAddressRequestModel}) {
+  Future<AddAddressResponseModel> addAddressForHpa(
+      {required AddAddressRequestModel addAddressRequestModel}) {
     // TODO: implement addAddressForHpa
     throw UnimplementedError();
   }
 }
 
-class MockMasterDatabaseConnector extends Mock implements MasterDatabaseConnector {}
+class MockMasterDatabaseConnector extends Mock
+    implements MasterDatabaseConnector {}
 
 class MockNetWorkConnectivity extends Mock implements NetworkConnectivityInfo {
   @override
@@ -66,7 +70,8 @@ class MockNetWorkConnectivity extends Mock implements NetworkConnectivityInfo {
   }
 }
 
-class MockAddAddressScreenActions extends Mock implements AddAddressScreenActions {
+class MockAddAddressScreenActions extends Mock
+    implements AddAddressScreenActions {
   @override
   Future<void> onBackButtonTap() async {}
 
@@ -84,9 +89,10 @@ class MockAddAddressScreenActions extends Mock implements AddAddressScreenAction
       required bool isPinCodeSelect,
       required bool isPincodeError}) async {}
 
-
   @override
-  Future<void> submitButtonClick({required BuildContext context, required String hpaNumber, required String phoneNumber}) async {
-
-  }
+  Future<void> submitButtonClick(
+      {required BuildContext context,
+      required String hpaNumber,
+      required String addressType,
+      required String phoneNumber}) async {}
 }

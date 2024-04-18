@@ -32,10 +32,12 @@ class AddAddressScreen extends StatelessWidget {
       {Key? key,
       this.addAddressScreenActions,
       required this.hpaNumber,
+      required this.addressType,
       required this.phoneNumber});
 
   final String hpaNumber;
   final String phoneNumber;
+  final String addressType;
 
   final AddAddressScreenActions? addAddressScreenActions;
 
@@ -47,6 +49,7 @@ class AddAddressScreen extends StatelessWidget {
         child: AddAdressView(
             hpaNumber: hpaNumber,
             phoneNumber: phoneNumber,
+            addressType: addressType,
             addAddressScreenActions:
                 addAddressScreenActions ?? AddAddressScreenActions()),
       ),
@@ -59,11 +62,13 @@ class AddAdressView extends StatefulWidget {
       {Key? key,
       this.addAddressScreenActions,
       required this.hpaNumber,
+      required this.addressType,
       required this.phoneNumber});
 
   final AddAddressScreenActions? addAddressScreenActions;
   final String hpaNumber;
   final String phoneNumber;
+  final String addressType;
 
   @override
   State<AddAdressView> createState() => _AddAdressViewState();
@@ -326,7 +331,7 @@ class _AddAdressViewState extends State<AddAdressView> {
                                         ? ""
                                         : context.collectionCommonLocalization
                                             .pleaseEnterValidPinCode,
-                                fieldLength: kMaxLength6,
+                                fieldLength: kPincodeLength,
                                 apiCallback: apiCallback,
                                 jsonKey: JsonKey.pincode.name,
                                 isMandatory: true,
@@ -435,6 +440,7 @@ class _AddAdressViewState extends State<AddAdressView> {
                                     widget.addAddressScreenActions
                                         ?.submitButtonClick(
                                             context: context,
+                                            addressType: widget.addressType,
                                             hpaNumber: widget.hpaNumber,
                                             phoneNumber: widget.phoneNumber);
                                   }

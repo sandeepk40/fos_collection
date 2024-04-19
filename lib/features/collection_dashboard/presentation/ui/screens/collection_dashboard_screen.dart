@@ -1,5 +1,6 @@
 import "dart:core";
 
+import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/components/section_container.dart";
@@ -13,7 +14,8 @@ class CollectionDashboard extends StatelessWidget {
   final Function(int)? onCollectionToggleCallback;
   final Function onLogout;
 
-  const CollectionDashboard(
+
+   CollectionDashboard(
       {Key? key,
       this.appBuildNumber,
       this.userName = "",
@@ -24,6 +26,8 @@ class CollectionDashboard extends StatelessWidget {
   void updateAppInfo() {
     databaseSchemaVersion = appBuildNumber!;
     loggedInUserName = userName;
+
+
   }
 
   @override

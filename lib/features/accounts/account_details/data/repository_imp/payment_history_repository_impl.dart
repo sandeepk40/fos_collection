@@ -97,23 +97,27 @@ class PaymentHistoryRepositoryImpl extends PaymentHistoryRepository {
   }
 
   NachCurrentStatusTypes getNachType(String currentNACHMandateStatus) {
+    NachCurrentStatusTypes nachCurrentStatusTypes = NachCurrentStatusTypes.none;
     if (currentNACHMandateStatus.isNotEmpty) {
       switch (currentNACHMandateStatus.capitalizeWithLowercase()) {
         case kActive:
-          return NachCurrentStatusTypes.active;
+          nachCurrentStatusTypes = NachCurrentStatusTypes.active;
+          break;
         case kInActive:
-          return NachCurrentStatusTypes.inActive;
+          nachCurrentStatusTypes = NachCurrentStatusTypes.inActive;
+          break;
         case kDeclined:
-          return NachCurrentStatusTypes.declined;
+          nachCurrentStatusTypes = NachCurrentStatusTypes.declined;
+          break;
         case kPending:
-          return NachCurrentStatusTypes.pending;
+          nachCurrentStatusTypes = NachCurrentStatusTypes.pending;
+          break;
         case kRejected:
-          return NachCurrentStatusTypes.rejected;
-        default:
-          return NachCurrentStatusTypes.none;
+          nachCurrentStatusTypes = NachCurrentStatusTypes.rejected;
+          break;
       }
     }
-    return NachCurrentStatusTypes.none;
+    return nachCurrentStatusTypes;
   }
 
   PaymentHistoryEntity _fetchOfflinePaymentHistory(String hpaNumber) {

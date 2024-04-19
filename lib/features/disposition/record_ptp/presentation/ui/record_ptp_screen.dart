@@ -306,7 +306,8 @@ class _RecordPtpViewState extends State<RecordPtpView> {
               },
             );
           }
-          if (state.ptpMomState == RecordPtpStateStatus.showBottomSheet) {
+          if (state.ptpMomState ==
+              RecordPtpStateStatus.showBottomSheet) {
             showModalBottomSheet(
                 shape: const RoundedRectangleBorder(
                   borderRadius: BorderRadius.only(
@@ -326,6 +327,7 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                           .read<RecordPtpBloc>()
                           .add(RecordPtpFieldSkipEvent());
                     },
+                    linkedLoanCount: state.linkedLoanCount,
                   );
                 });
           }

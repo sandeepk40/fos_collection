@@ -184,10 +184,11 @@
   "removeReportedError":"Remove Reported Error",
  "notaryAgreementText":"Notary agreement",
   "govtLetterForVehicleSeizeText":"Govt letter for vehicle seize",
-  "remove_err_receipt_error_msg":"Receipt marked as error. Please remove the error marked against the receipt to print"
+  "remove_err_receipt_error_msg":"Receipt marked as error. Please remove the error marked against the receipt to print",
   "mostRecentReceipt":"Most recent receipt",
-  "rejectedCashReceipts":"Rejected cash receipts"
+  "rejectedCashReceipts":"Rejected cash receipts",
   "medicalReportText":"Medical report",
+  "removeReportedErrButtonPrefix":"Remove reported error on",
   "recordMOMAllLinkedLoanAccountTitleFE": "Do you want to record MOM details for\nall the linked loans allocated to you ?",
   "recordMOMAllLinkedLoanAccountSubTitleFE": "Total Number of HPA allocated to you : {totalAccountCount}",
   "@recordMOMAllLinkedLoanAccountSubTitleFE": {
@@ -197,5 +198,6 @@
       }
     }
   },
-  "skipText": "Skip"
+  "skipText": "Skip",
+  "contentLetter":"Content letter"
 }

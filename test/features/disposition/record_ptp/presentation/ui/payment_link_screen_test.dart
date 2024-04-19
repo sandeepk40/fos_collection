@@ -1,5 +1,6 @@
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:database/collection/data_sync/tables/allocated_account_db.dart";
+import "package:database/master/master_database_connector.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
@@ -124,8 +125,10 @@ class MockAllocatedAccountSyncDBSource implements AllocatedAccountSyncDBSource {
     throw UnimplementedError();
   }
 
- @override
-  Future<bool> addAddressAllocatedAccount({required String hpaNumber, required List<ContactAddressListDB> contactAddressListDB}) {
+  @override
+  Future<bool> addAddressAllocatedAccount(
+      {required String hpaNumber,
+      required List<ContactAddressListDB> contactAddressListDB}) {
     // TODO: implement addAddressAllocatedAccount
     throw UnimplementedError();
   }
@@ -140,11 +143,15 @@ class MockAllocatedAccountSyncDBSource implements AllocatedAccountSyncDBSource {
   }
 }
 
+class MockAMasterDatabaseConnector extends Mock
+    implements MasterDatabaseConnector {}
+
 void main() {
   late FileHandler fileHandler;
   late MockOutboundSyncEventDBSourceImpl mockDBSource;
   late MockCloudUploadRepository mockCloudUploadRepository;
   late MockIsolateOutboundSyncManager mockIsolateOutboundSyncManager;
+  late MasterDatabaseConnector masterDatabaseConnector;
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -153,20 +160,22 @@ void main() {
     fileHandler = MockFileHandler(fileSystem: FileSystem());
     mockCloudUploadRepository = MockCloudUploadRepository();
     mockIsolateOutboundSyncManager = MockIsolateOutboundSyncManager();
+    masterDatabaseConnector = MockAMasterDatabaseConnector();
   });
 
   testWidgets("Collect Payment Screen Intial State",
       (WidgetTester tester) async {
     final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
         RecordPtpRepositoryManagerImpl(
-          allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
-      networkInfo: MockNetworkConnectivityInfo(),
-      recordPtpMomApi: MockRecordPtpApi(),
-      dataSource: mockDBSource,
-      fileHandler: fileHandler,
-      uploadRepository: mockCloudUploadRepository,
-      isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
-    );
+            allocatedAccountSyncDBSource:
+                MockAllocatedAccountSyncDBSourceImpl(),
+            networkInfo: MockNetworkConnectivityInfo(),
+            recordPtpMomApi: MockRecordPtpApi(),
+            dataSource: mockDBSource,
+            fileHandler: fileHandler,
+            uploadRepository: mockCloudUploadRepository,
+            isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
+            masterDatabaseConnector: masterDatabaseConnector);
 
     PaymentLinkBloc paymentLinkBloc = PaymentLinkBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -190,14 +199,15 @@ void main() {
   testWidgets("Collect Payment on info tap State", (WidgetTester tester) async {
     final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
         RecordPtpRepositoryManagerImpl(
-          allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
-      networkInfo: MockNetworkConnectivityInfo(),
-      recordPtpMomApi: MockRecordPtpApi(),
-      dataSource: mockDBSource,
-      fileHandler: fileHandler,
-      uploadRepository: mockCloudUploadRepository,
-      isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
-    );
+            allocatedAccountSyncDBSource:
+                MockAllocatedAccountSyncDBSourceImpl(),
+            networkInfo: MockNetworkConnectivityInfo(),
+            recordPtpMomApi: MockRecordPtpApi(),
+            dataSource: mockDBSource,
+            fileHandler: fileHandler,
+            uploadRepository: mockCloudUploadRepository,
+            isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
+            masterDatabaseConnector: masterDatabaseConnector);
 
     PaymentLinkBloc paymentLinkBloc = PaymentLinkBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -230,14 +240,15 @@ void main() {
       (WidgetTester tester) async {
     final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
         RecordPtpRepositoryManagerImpl(
-          allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
-      networkInfo: MockNetworkConnectivityInfo(),
-      recordPtpMomApi: MockRecordPtpApi(),
-      dataSource: mockDBSource,
-      fileHandler: fileHandler,
-      uploadRepository: mockCloudUploadRepository,
-      isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
-    );
+            allocatedAccountSyncDBSource:
+                MockAllocatedAccountSyncDBSourceImpl(),
+            networkInfo: MockNetworkConnectivityInfo(),
+            recordPtpMomApi: MockRecordPtpApi(),
+            dataSource: mockDBSource,
+            fileHandler: fileHandler,
+            uploadRepository: mockCloudUploadRepository,
+            isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
+            masterDatabaseConnector: masterDatabaseConnector);
 
     PaymentLinkBloc paymentLinkBloc = PaymentLinkBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -267,14 +278,15 @@ void main() {
       (WidgetTester tester) async {
     final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
         RecordPtpRepositoryManagerImpl(
-          allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
-      networkInfo: MockNetworkConnectivityInfo(),
-      recordPtpMomApi: MockRecordPtpApi(),
-      dataSource: mockDBSource,
-      fileHandler: fileHandler,
-      uploadRepository: mockCloudUploadRepository,
-      isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
-    );
+            allocatedAccountSyncDBSource:
+                MockAllocatedAccountSyncDBSourceImpl(),
+            networkInfo: MockNetworkConnectivityInfo(),
+            recordPtpMomApi: MockRecordPtpApi(),
+            dataSource: mockDBSource,
+            fileHandler: fileHandler,
+            uploadRepository: mockCloudUploadRepository,
+            isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
+            masterDatabaseConnector: masterDatabaseConnector);
 
     PaymentLinkBloc paymentLinkBloc = PaymentLinkBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -311,14 +323,15 @@ void main() {
       (WidgetTester tester) async {
     final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
         RecordPtpRepositoryManagerImpl(
-          allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
-      networkInfo: MockNetworkConnectivityInfo(),
-      recordPtpMomApi: MockRecordPtpApiFailure(),
-      dataSource: mockDBSource,
-      fileHandler: fileHandler,
-      uploadRepository: mockCloudUploadRepository,
-      isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
-    );
+            allocatedAccountSyncDBSource:
+                MockAllocatedAccountSyncDBSourceImpl(),
+            networkInfo: MockNetworkConnectivityInfo(),
+            recordPtpMomApi: MockRecordPtpApiFailure(),
+            dataSource: mockDBSource,
+            fileHandler: fileHandler,
+            uploadRepository: mockCloudUploadRepository,
+            isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
+            masterDatabaseConnector: masterDatabaseConnector);
 
     PaymentLinkBloc paymentLinkBloc = PaymentLinkBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,

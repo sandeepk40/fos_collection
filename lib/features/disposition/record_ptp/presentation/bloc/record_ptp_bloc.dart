@@ -2,8 +2,8 @@ import "dart:async";
 import "package:bloc/bloc.dart";
 import "package:connectivity_plus/connectivity_plus.dart";
 import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
-import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:database/collection/undeposited_payments/undeposited_payments_db_source_impl.dart";
+import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
@@ -30,6 +30,9 @@ import "../../../../common/account/domain/entities/allocated_account_entity.dart
 import "../../../../common/account/domain/entities/contact_address_entity.dart";
 import "../../../../common/account/domain/repositories/allocated_accounts_repository.dart";
 import "../../../../common/master_config.dart";
+import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
+import "../../../../common/user/domain/entities/user_info_entity.dart";
+import "../../../../common/user/domain/repository/user_info_repository.dart";
 import "../../../../common/user_location/data/local/user_location_db_data_source.dart";
 import "../../../../data_sync/inbound/data/repository_impl/config_master_data_repository_impl.dart";
 import "../../../../data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
@@ -94,7 +97,9 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   late AccountDetailsRepository accountDetailsRepository;
   late UnDepositedPaymentsRepository unDepositedPaymentsRepository;
   late Storage storage;
+  late UserInfoRepository userInfoRepository;
   RecordPtpEntity recordPtpMomEntity = RecordPtpEntity();
+  late UserInfoEntity userInfoEntity;
   List<UnDepositedPaymentsEntity> unDepositedPaymentsListEntity = [];
   PtpMomFieldError? fieldError;
   int counter = 0;
@@ -102,17 +107,18 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   late ConfigMasterDataRepository configMasterDataRepository;
   late UserLocationDbDataSourceImpl userLocationDbDataSourceImpl;
 
-  RecordPtpBloc(
-      {RecordPtpRepositoryManager? recordPtpMomRepository,
-      PTPMOMMasterDataRepository? masterDataRepositoryObj,
-      AllocatedAccountsRepository? allocatedAccountsRepository,
-      AccountDetailsRepository? accountDetailsRepository,
-      UnDepositedPaymentsRepository? unDepositedPaymentsRepository,
-      SystemStatusManager? systemStatusManager,
-      Storage? storage,
-      UserLocationDbDataSourceImpl? userLocationDbDataSourceImpl,
-      ConfigMasterDataRepository? configMasterDataRepository})
-      : super(RecordPtpDataState()) {
+  RecordPtpBloc({
+    RecordPtpRepositoryManager? recordPtpMomRepository,
+    PTPMOMMasterDataRepository? masterDataRepositoryObj,
+    AllocatedAccountsRepository? allocatedAccountsRepository,
+    AccountDetailsRepository? accountDetailsRepository,
+    UnDepositedPaymentsRepository? unDepositedPaymentsRepository,
+    SystemStatusManager? systemStatusManager,
+    Storage? storage,
+    UserLocationDbDataSourceImpl? userLocationDbDataSourceImpl,
+    ConfigMasterDataRepository? configMasterDataRepository,
+    UserInfoRepository? userInfoRepository,
+  }) : super(RecordPtpDataState()) {
     this.allocatedAccountsRepository = allocatedAccountsRepository ??
         AllocatedAccountsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
@@ -170,7 +176,10 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
                     datetimeSettingWrapper: DatetimeSettingWrapper())));
     this.configMasterDataRepository =
         configMasterDataRepository ?? ConfigMasterDataRepositoryImpl();
-
+    this.userInfoRepository = userInfoRepository ??
+        UserInfoRepositoryImpl(
+            userAccountDatabaseConnector: UserAccountDatabaseConnectorImpl(
+                buildNumber: databaseSchemaVersion));
     on<RecordPtpFieldChangeEvent>(_getFieldChange);
     on<RecordPtpFieldSubmitEvent>(_onCheckAllDeniedRestriction);
     on<GetAllocatedAccountEvent>(_getAllocatedAccounts);
@@ -230,10 +239,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     } else {
       if (recordPtpMomEntity.allocatedAccountEntity?.clusterId != null &&
           (event.hpaNumber?.isNotEmpty ?? false)) {
-        final linkedLoanCount = recordPtpMomRepository.getLinkedLoanCountFromDB(
-            hpaNumber: event.hpaNumber,
-            clusterId: recordPtpMomEntity.allocatedAccountEntity?.clusterId);
-        if (linkedLoanCount > 0) {
+        if ((state.linkedLoanCount ?? 0) > 0) {
           if ((recordPtpMomEntity.modeOfContact == kCall &&
                   !(recordPtpMomEntity.selectedSupervisorVisitStatus ??
                       true)) ||
@@ -336,6 +342,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     recordPtpMomEntity.isSendPaymentLinkStatus = event.isSendPaymentLinkStatus;
     recordPtpMomEntity.isCollectPaymentStatus = event.isCollectPaymentStatus;
     recordPtpMomEntity.isAllocatedUser = event.isAllocatedUser;
+    userInfoEntity = await userInfoRepository.getUserInfo();
     if (event.isAllocatedUser) {
       AllocatedAccountEntity? allocatedAccountEntity =
           allocatedAccountsRepository
@@ -348,7 +355,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     await Future.wait([
       _getMasterData(emit),
       _getConsumedLimit(emit),
-      _checkLinkedLoan(),
+      _checkLinkedLoan(event, emit),
       _getSuperVisorVisitDetails(event.hpaNumber ?? "", emit),
       _getCustomerTraceableDetails(event.hpaNumber ?? "", emit),
       _getUnDepositedPayments(emit),
@@ -359,14 +366,34 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     });
   }
 
-  Future<void> _checkLinkedLoan() async {
-    final Result<LinkedLoanAccountDetailsEntity> result =
-        await recordPtpMomRepository.checkLinkedLoan(
-            clusterId: "", userIds: "");
-    if (result is Success<LinkedLoanAccountDetailsEntity>) {
-      // TODO: Receive linked loan response data
-    } else if (result is Fail) {
-      emit(state.copyWith(showLoader: false));
+  Future<void> _checkLinkedLoan(
+      GetAllocatedAccountEvent event, Emitter<RecordPtpDataState> emit) async {
+    // add condition if abm acm user and not isAllocatedUser=false
+    int linkedLoanCount = 0;
+    if (userInfoEntity.isSupervisor() &&
+        !(recordPtpMomEntity.allocatedAccountEntity?.allocatedUser ?? false)) {
+      String userIds = userInfoEntity.empCode ?? "";
+      if (userInfoEntity.reporteesList?.isNotEmpty ?? false) {
+        userIds += ",";
+        userIds +=
+            userInfoEntity.reporteesList?.map((e) => e.sapCode).join(",") ?? "";
+      }
+      final Result<LinkedLoanAccountDetailsEntity> result =
+          await recordPtpMomRepository.checkLinkedLoan(
+              clusterId: recordPtpMomEntity.allocatedAccountEntity?.clusterId,
+              userIds: userIds);
+      if (result is Success<LinkedLoanAccountDetailsEntity>) {
+        // Receive linked loan response data
+        linkedLoanCount = result.data.linkedLoanCount ?? 0;
+        state.copyWith(linkedLoanCount: linkedLoanCount);
+      } else if (result is Fail) {
+        emit(state.copyWith(showLoader: false));
+      }
+    } else {
+      linkedLoanCount = recordPtpMomRepository.getLinkedLoanCountFromDB(
+          hpaNumber: event.hpaNumber,
+          clusterId: recordPtpMomEntity.allocatedAccountEntity?.clusterId);
+      state.copyWith(linkedLoanCount: linkedLoanCount);
     }
   }
 
@@ -764,6 +791,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   FutureOr<void> _submitButtonClicked(Emitter<RecordPtpDataState> emit,
       {bool allowLinkedLoanDisposition = false}) async {
     emit(state.copyWith(showLoader: true));
+    recordPtpMomEntity.isSupervisor =  userInfoEntity.isSupervisor();
+    recordPtpMomEntity.allowLinkedLoanDisposition = allowLinkedLoanDisposition;
     userLocationDbDataSourceImpl.storeUserLocationData(
         latitude: recordPtpMomEntity.latitude ?? 0,
         longitude: recordPtpMomEntity.longitude ?? 0,

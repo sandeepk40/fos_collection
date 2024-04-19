@@ -10,9 +10,13 @@ import "../../../../../../core/extensions/collection_localization_extension.dart
 
 class RecordMomAllLinkedLoanBottomSheet extends StatelessWidget {
   const RecordMomAllLinkedLoanBottomSheet(
-      {super.key, this.onSkipButtonTap, this.onConfirmButtonTap});
+      {super.key,
+      this.onSkipButtonTap,
+      this.onConfirmButtonTap,
+      this.linkedLoanCount});
   final Function? onSkipButtonTap;
   final Function? onConfirmButtonTap;
+  final int? linkedLoanCount;
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +54,8 @@ class RecordMomAllLinkedLoanBottomSheet extends StatelessWidget {
                   SizedBox(height: Constants.kSize18),
                   Text(
                       context.dispositionAndDepositionLocalization
-                          .recordMOMAllLinkedLoanAccountSubTitleFE(5),
+                          .recordMOMAllLinkedLoanAccountSubTitleFE(
+                              linkedLoanCount ?? 0),
                       style: Theme.of(context).textTheme.bodyMedium),
                   SizedBox(height: Constants.kSize20),
                   Divider(

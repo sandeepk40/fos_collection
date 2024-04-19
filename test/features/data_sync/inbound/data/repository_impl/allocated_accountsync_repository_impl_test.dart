@@ -63,7 +63,7 @@ void main() {
 
     // Act
     Result<AllocatedAccountOfflineDataEntity> result =
-        await repositoryImpl.fetchAllocatedAccountsForOffline(null, 0, 50);
+        await repositoryImpl.fetchAllocatedAccountsForOffline(null, 0, 50,"userId");
     // Expect
     verify(() => mockDBSource.storeAllocatedAccounts(any()));
     expect(result.status, Status.Success);
@@ -94,7 +94,7 @@ void main() {
 
     // Act
     Result<AllocatedAccountOfflineDataEntity> result =
-        await repositoryImpl.fetchAllocatedAccountsForOffline(null, 0, 50);
+        await repositoryImpl.fetchAllocatedAccountsForOffline(null, 0, 50,"userId");
     // Expect
     verify(() => mockDBSource.storeAllocatedAccounts(any()));
     expect(result.status, Status.Failure);
@@ -114,7 +114,7 @@ void main() {
 
     // Act
     Result<AllocatedAccountOfflineDataEntity> result =
-        await repositoryImpl.fetchAllocatedAccountsForOffline(null, 0, 50);
+        await repositoryImpl.fetchAllocatedAccountsForOffline(null, 0, 50,"userId");
     // Expect
     verifyNever(() => mockDBSource.storeAllocatedAccounts(any()));
     expect(result.status, Status.Failure);
@@ -132,7 +132,7 @@ void main() {
 
     // Act
     Result<AllocatedAccountOfflineDataEntity> result =
-        await repositoryImpl.fetchAllocatedAccountsForOffline(null, 0, 50);
+        await repositoryImpl.fetchAllocatedAccountsForOffline(null, 0, 50,"userId");
     // Expect
     verifyNever(() => mockDBSource.storeAllocatedAccounts(any()));
     expect((result as Fail<AllocatedAccountOfflineDataEntity>).errorMessage,
@@ -149,7 +149,7 @@ void main() {
 
     // Act
     Result<AllocatedAccountOfflineDataEntity> result =
-        await repositoryImpl.fetchAllocatedAccountsForOffline(null, 0, 50);
+        await repositoryImpl.fetchAllocatedAccountsForOffline(null, 0, 50,"userId");
     // Expect
     verifyNever(() => mockDBSource.storeAllocatedAccounts(any()));
     expect((result as Fail<AllocatedAccountOfflineDataEntity>).errorMessage,

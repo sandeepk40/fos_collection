@@ -1,3 +1,4 @@
+import "package:database/master/master_database_connector.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -8,14 +9,21 @@ import "package:fos_collection/features/common/soa/component/bloc/soa_bloc.dart"
 import "package:fos_collection/features/common/soa/component/bloc/soa_event.dart";
 import "package:fos_collection/features/common/soa/component/widget/soa_widget.dart";
 import "package:fos_collection/features/common/soa/data/repository_impl/soa_repository_impl.dart";
+import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/record_ptp_repository_manager_impl.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/view_soa_screen.dart";
+import "package:mocktail/mocktail.dart";
 import "package:webview_flutter/webview_flutter.dart";
 import "../../mock_data/mock_view_soa_data.dart";
 import "../../../../common/testable_widget_wrapper.dart";
 import "../../../../payment/mock_data/mock_collect_payment_remote_data_source.dart";
 import "package:path_provider_platform_interface/path_provider_platform_interface.dart";
+
+class MockAMasterDatabaseConnector extends Mock
+    implements MasterDatabaseConnector {}
+
+class MockUserInfoRepository extends Mock implements UserInfoRepository {}
 
 void main() {
   late FileHandler fileHandler;
@@ -38,14 +46,15 @@ void main() {
   testWidgets("View Soa Screen Intial State", (WidgetTester tester) async {
     final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
         RecordPtpRepositoryManagerImpl(
-      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceViewSoa(),
-      networkInfo: MockNetworkConnectivityInfo(),
-      recordPtpMomApi: MockRecordPtpApi(),
-      dataSource: mockDBSource,
-      fileHandler: fileHandler,
-      uploadRepository: mockCloudUploadRepository,
-      isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
-    );
+            allocatedAccountSyncDBSource:
+                MockAllocatedAccountSyncDBSourceViewSoa(),
+            networkInfo: MockNetworkConnectivityInfo(),
+            recordPtpMomApi: MockRecordPtpApi(),
+            dataSource: mockDBSource,
+            fileHandler: fileHandler,
+            uploadRepository: mockCloudUploadRepository,
+            isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
+            masterDatabaseConnector: MockAMasterDatabaseConnector());
 
     RecordPtpBloc recordPtpBloc = RecordPtpBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -56,7 +65,8 @@ void main() {
         storage: MockStorage(),
         systemStatusManager: MockSystemStatusManager(),
         configMasterDataRepository: MockConfigMasterDataRepository(),
-        userLocationDbDataSourceImpl: MockUserLocationDbDataSourceImpl());
+        userLocationDbDataSourceImpl: MockUserLocationDbDataSourceImpl(),
+        userInfoRepository: MockUserInfoRepository());
     SOABloc soaBloc = SOABloc(
         soaRepository: SOARepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),
@@ -84,14 +94,15 @@ void main() {
   testWidgets("View Soa Screen Api Success State", (WidgetTester tester) async {
     final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
         RecordPtpRepositoryManagerImpl(
-      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceViewSoa(),
-      networkInfo: MockNetworkConnectivityInfo(),
-      recordPtpMomApi: MockRecordPtpApi(),
-      dataSource: mockDBSource,
-      fileHandler: fileHandler,
-      uploadRepository: mockCloudUploadRepository,
-      isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
-    );
+            allocatedAccountSyncDBSource:
+                MockAllocatedAccountSyncDBSourceViewSoa(),
+            networkInfo: MockNetworkConnectivityInfo(),
+            recordPtpMomApi: MockRecordPtpApi(),
+            dataSource: mockDBSource,
+            fileHandler: fileHandler,
+            uploadRepository: mockCloudUploadRepository,
+            isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
+            masterDatabaseConnector: MockAMasterDatabaseConnector());
 
     RecordPtpBloc recordPtpBloc = RecordPtpBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -102,7 +113,8 @@ void main() {
         storage: MockStorage(),
         systemStatusManager: MockSystemStatusManager(),
         configMasterDataRepository: MockConfigMasterDataRepository(),
-        userLocationDbDataSourceImpl: MockUserLocationDbDataSourceImpl());
+        userLocationDbDataSourceImpl: MockUserLocationDbDataSourceImpl(),
+        userInfoRepository: MockUserInfoRepository());
     SOABloc soaBloc = SOABloc(
         soaRepository: SOARepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),
@@ -137,14 +149,15 @@ void main() {
   testWidgets("View Soa Screen Api Failure State", (WidgetTester tester) async {
     final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
         RecordPtpRepositoryManagerImpl(
-      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceViewSoa(),
-      networkInfo: MockNetworkConnectivityInfo(),
-      recordPtpMomApi: MockRecordPtpApi(),
-      dataSource: mockDBSource,
-      fileHandler: fileHandler,
-      uploadRepository: mockCloudUploadRepository,
-      isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
-    );
+            allocatedAccountSyncDBSource:
+                MockAllocatedAccountSyncDBSourceViewSoa(),
+            networkInfo: MockNetworkConnectivityInfo(),
+            recordPtpMomApi: MockRecordPtpApi(),
+            dataSource: mockDBSource,
+            fileHandler: fileHandler,
+            uploadRepository: mockCloudUploadRepository,
+            isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
+            masterDatabaseConnector: MockAMasterDatabaseConnector());
 
     RecordPtpBloc recordPtpBloc = RecordPtpBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -155,7 +168,8 @@ void main() {
         storage: MockStorage(),
         systemStatusManager: MockSystemStatusManager(),
         configMasterDataRepository: MockConfigMasterDataRepository(),
-        userLocationDbDataSourceImpl: MockUserLocationDbDataSourceImpl());
+        userLocationDbDataSourceImpl: MockUserLocationDbDataSourceImpl(),
+        userInfoRepository: MockUserInfoRepository());
     SOABloc soaBloc = SOABloc(
         soaRepository: SOARepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),
@@ -191,14 +205,15 @@ void main() {
       (WidgetTester tester) async {
     final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
         RecordPtpRepositoryManagerImpl(
-      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceViewSoa(),
-      networkInfo: MockNetworkConnectivityInfo(),
-      recordPtpMomApi: MockRecordPtpApi(),
-      dataSource: mockDBSource,
-      fileHandler: fileHandler,
-      uploadRepository: mockCloudUploadRepository,
-      isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
-    );
+            allocatedAccountSyncDBSource:
+                MockAllocatedAccountSyncDBSourceViewSoa(),
+            networkInfo: MockNetworkConnectivityInfo(),
+            recordPtpMomApi: MockRecordPtpApi(),
+            dataSource: mockDBSource,
+            fileHandler: fileHandler,
+            uploadRepository: mockCloudUploadRepository,
+            isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
+            masterDatabaseConnector: MockAMasterDatabaseConnector());
 
     RecordPtpBloc recordPtpBloc = RecordPtpBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -209,7 +224,8 @@ void main() {
         storage: MockStorage(),
         systemStatusManager: MockSystemStatusManager(),
         configMasterDataRepository: MockConfigMasterDataRepository(),
-        userLocationDbDataSourceImpl: MockUserLocationDbDataSourceImpl());
+        userLocationDbDataSourceImpl: MockUserLocationDbDataSourceImpl(),
+        userInfoRepository: MockUserInfoRepository());
     SOABloc soaBloc = SOABloc(
         soaRepository: SOARepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),
@@ -243,14 +259,15 @@ void main() {
       (WidgetTester tester) async {
     final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
         RecordPtpRepositoryManagerImpl(
-      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceViewSoa(),
-      networkInfo: MockNetworkConnectivityInfo(),
-      recordPtpMomApi: MockRecordPtpApi(),
-      dataSource: mockDBSource,
-      fileHandler: fileHandler,
-      uploadRepository: mockCloudUploadRepository,
-      isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
-    );
+            allocatedAccountSyncDBSource:
+                MockAllocatedAccountSyncDBSourceViewSoa(),
+            networkInfo: MockNetworkConnectivityInfo(),
+            recordPtpMomApi: MockRecordPtpApi(),
+            dataSource: mockDBSource,
+            fileHandler: fileHandler,
+            uploadRepository: mockCloudUploadRepository,
+            isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
+            masterDatabaseConnector: MockAMasterDatabaseConnector());
 
     RecordPtpBloc recordPtpBloc = RecordPtpBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -261,7 +278,8 @@ void main() {
         storage: MockStorage(),
         systemStatusManager: MockSystemStatusManager(),
         configMasterDataRepository: MockConfigMasterDataRepository(),
-        userLocationDbDataSourceImpl: MockUserLocationDbDataSourceImpl());
+        userLocationDbDataSourceImpl: MockUserLocationDbDataSourceImpl(),
+        userInfoRepository: MockUserInfoRepository());
     SOABloc soaBloc = SOABloc(
         soaRepository: SOARepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),

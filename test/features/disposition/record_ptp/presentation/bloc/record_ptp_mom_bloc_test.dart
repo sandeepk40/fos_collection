@@ -1,4 +1,5 @@
 import "package:database/collection/user_location/tables/user_location_data.dart";
+import "package:database/master/master_database_connector.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:flutter/foundation.dart";
 import "package:flutter/services.dart";
@@ -12,14 +13,14 @@ import "package:fos_collection/features/accounts/account_details/domain/reposito
 import "package:fos_collection/features/common/account/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/master_config.dart";
+import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
+import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/common/user_location/data/local/user_location_db_data_source.dart";
 import "package:fos_collection/features/data_sync/inbound/data/repository_impl/config_master_data_repository_impl.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_config_collections_data_entity.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_response_model.dart";
-import "package:fos_collection/features/disposition/record_ptp/domain/entities/consumed_limit_entity.dart";
-import "package:fos_collection/features/disposition/record_ptp/domain/entities/customer_traceable_entity.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_entity.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/entities/record_ptp_enums.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/repositories/record_ptp_repository_manager.dart";
@@ -84,7 +85,9 @@ class MockUserLocationDbDataSourceImpl extends Mock
     return Future.value(true);
   }
 }
-
+class MockUserInfoRepository extends Mock implements UserInfoRepository {}
+class MockAMasterDatabaseConnector extends Mock
+    implements MasterDatabaseConnector {}
 void main() {
   late MockRecordPtpMomRepository mockRecordPtpMomRepository;
   late RecordPtpBloc recordPtpMomBloc;
@@ -96,6 +99,7 @@ void main() {
   late MockStorage mockStorage;
   late MockConfigMasterDataRepository mockConfigMasterDataRepository;
   late MockUserLocationDbDataSourceImpl mockUserLocationDbDataSourceImpl;
+  late MockUserInfoRepository mockUserInfoRepository;
 
   List<DispositionDataOfflineModelEntity> dispositionDataEntity = [];
   List<ConfigurationsDataCommonEntity> personContactedDataEntity = [];
@@ -196,6 +200,7 @@ void main() {
     mockStorage = MockStorage();
     mockConfigMasterDataRepository = MockConfigMasterDataRepository();
     mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
+      mockUserInfoRepository=MockUserInfoRepository();
     recordPtpMomBloc = RecordPtpBloc(
         recordPtpMomRepository: mockRecordPtpMomRepository,
         masterDataRepositoryObj: mockPTPMOMMasterDataRepository,
@@ -205,7 +210,8 @@ void main() {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: mockSystemStatusManager,
         storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository);
+        configMasterDataRepository: mockConfigMasterDataRepository,
+        userInfoRepository:mockUserInfoRepository);
     recordPtpMomBloc.recordPtpMomEntity = RecordPtpEntity();
     recordPtpMomBloc.recordPtpMomEntity.addressEntities = addressEntities;
     recordPtpMomBloc.recordPtpMomEntity.contactEntities = contactEntities;
@@ -313,7 +319,7 @@ void main() {
   }
 
   group("RecordPtpMomBloc", () {
-    test(
+   test(
         "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
         "with selectField as modeOfContact", () async {
       recordPtpMomBloc.add(RecordPtpFieldChangeEvent(
@@ -396,6 +402,7 @@ void main() {
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
+
 
     test(
         "emit RecordPtpDataState when RecordPtpFieldChangeEvent is added "
@@ -711,6 +718,7 @@ void main() {
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
 
+
     test(
         "emit RecordPtpDataState when RecordPtpFieldSubmitEvent is added "
         "with RecordPtpWhichForm as promiseToPayCall and success result",
@@ -880,6 +888,8 @@ void main() {
       when(() => mockAllocatedAccountsRepository.updateAllocatedAccounts(
               hpaNumber: "", superVisorVisitStatus: kSuperVisorStatusHide))
           .thenAnswer((_) => Future.value());
+      when(() => mockUserInfoRepository.getUserInfo()).thenAnswer(
+              (_) => Future.value(UserInfoEntity(branchCode: "Code",empCode: "userId")));
       when(() => mockRecordPtpMomRepository.recordPtpMom(
               recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity))
           .thenAnswer((_) => Future.value(

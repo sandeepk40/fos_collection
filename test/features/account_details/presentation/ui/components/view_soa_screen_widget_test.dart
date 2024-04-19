@@ -7,12 +7,15 @@ import "package:fos_collection/features/accounts/account_details/presentation/ui
 import "package:fos_collection/features/common/soa/component/bloc/soa_bloc.dart";
 import "package:fos_collection/features/common/soa/component/widget/soa_widget.dart";
 import "package:fos_collection/features/common/soa/data/repository_impl/soa_repository_impl.dart";
+import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/record_ptp_repository_manager_impl.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
+import "package:mocktail/mocktail.dart";
 import "package:webview_flutter/webview_flutter.dart";
 import "../../../../common/testable_widget_wrapper.dart";
 import "../../../../disposition/record_ptp/mock_data/mock_view_soa_data.dart";
 import "../../../../payment/mock_data/mock_collect_payment_remote_data_source.dart";
+class MockUserInfoRepository extends Mock implements UserInfoRepository {}
 
 void main() {
   late FileHandler fileHandler;
@@ -40,6 +43,7 @@ void main() {
       fileHandler: fileHandler,
       uploadRepository: mockCloudUploadRepository,
       isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
+      masterDatabaseConnector: MockMasterDatabaseConnector()
     );
 
     RecordPtpBloc recordPtpBloc = RecordPtpBloc(
@@ -51,7 +55,7 @@ void main() {
         storage: MockStorage(),
         systemStatusManager: MockSystemStatusManager(),
         configMasterDataRepository: MockConfigMasterDataRepository(),
-        userLocationDbDataSourceImpl: MockUserLocationDbDataSourceImpl());
+        userLocationDbDataSourceImpl: MockUserLocationDbDataSourceImpl(),userInfoRepository: MockUserInfoRepository());
     SOABloc soaBloc = SOABloc(
         soaRepository: SOARepositoryImpl(
           networkInfo: MockNetworkConnectivityInfo(),

@@ -380,10 +380,10 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   String get infoMsgForErrorOnReceipt => 'Please note that for any receipts marked as error today, you have time until tomorrow to remove the error mark against that receipt and include it for deposition.';
 
   @override
-  String get pleaseComeOnlineMsg => 'Please come online to perform deposition.';
+  String get paymentReceiptGeneratedAndMOMRecordedSuccessfully => 'Payment receipt generated and MOM recorded successfully';
 
   @override
-  String get paymentReceiptGeneratedAndMOMRecordedSuccessfully => 'Payment receipt generated and MOM recorded successfully';
+  String get pleaseComeOnlineMsg => 'Please come online to perform deposition.';
 
   @override
   String dailyCashLimitErrorMessage(String kDailyCashCollectionLimit) {
@@ -516,19 +516,10 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   String get removeReportedError => 'Remove Reported Error';
 
   @override
-  String get removeReportedErrButtonPrefix => 'Remove reported error on';
-
-  @override
-  String get contentLetter => 'Consent letter for settlement';
-
-  @override
   String get notaryAgreementText => 'Notary agreement';
 
   @override
   String get govtLetterForVehicleSeizeText => 'Govt letter for vehicle seize';
-
-  @override
-  String get medicalReportText => 'Medical report';
 
   @override
   String get remove_err_receipt_error_msg => 'Receipt marked as error. Please remove the error marked against the receipt to print';
@@ -538,4 +529,24 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
 
   @override
   String get rejectedCashReceipts => 'Rejected cash receipts';
+
+  @override
+  String get medicalReportText => 'Medical report';
+
+  @override
+  String get removeReportedErrButtonPrefix => 'Remove reported error on';
+
+  @override
+  String get recordMOMAllLinkedLoanAccountTitleFE => 'Do you want to record MOM details for\nall the linked loans allocated to you ?';
+
+  @override
+  String recordMOMAllLinkedLoanAccountSubTitleFE(int totalAccountCount) {
+    return 'Total Number of HPA allocated to you : $totalAccountCount';
+  }
+
+  @override
+  String get skipText => 'Skip';
+
+  @override
+  String get contentLetter => 'Content letter';
 }

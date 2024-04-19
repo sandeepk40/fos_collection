@@ -44,17 +44,16 @@ class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
   late AllocatedAccountSyncDBSource _allocatedAccountSyncDBSource;
   late MasterDatabaseConnector _masterDatabaseConnector;
 
-  RecordPtpRepositoryManagerImpl(
-      {required this.networkInfo,
-      RecordPtpApi? recordPtpMomApi,
-      OutboundSyncEventDBSource? dataSource,
-      FileHandler? fileHandler,
-      CloudUploadRepository? uploadRepository,
-      IsolateOutboundSyncManager? isolateOutboundSyncManager,
-      AllocatedAccountSyncDBSource? allocatedAccountSyncDBSource,
-        MasterDatabaseConnector? masterDatabaseConnector,
-      })
-      : _isolateOutboundSyncManager =
+  RecordPtpRepositoryManagerImpl({
+    required this.networkInfo,
+    RecordPtpApi? recordPtpMomApi,
+    OutboundSyncEventDBSource? dataSource,
+    FileHandler? fileHandler,
+    CloudUploadRepository? uploadRepository,
+    IsolateOutboundSyncManager? isolateOutboundSyncManager,
+    AllocatedAccountSyncDBSource? allocatedAccountSyncDBSource,
+    MasterDatabaseConnector? masterDatabaseConnector,
+  }) : _isolateOutboundSyncManager =
             isolateOutboundSyncManager ?? IsolateOutboundSyncManager.shared {
     _recordPtpMomApi =
         recordPtpMomApi ?? RecordPtpApi(CollectionNetworkClient().dio);
@@ -277,8 +276,9 @@ class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
                 city: e.city))
             .toList() ??
         [];
-    return _allocatedAccountSyncDBSource.addAddressAllocatedAccount(
-        hpaNumber: hpaNumber, contactAddressListDB: contactAddressListDB);
+    return /*_allocatedAccountSyncDBSource.addAddressAllocatedAccount(
+        hpaNumber: hpaNumber, contactAddressListDB: contactAddressListDB)*/
+        Future.value(true);
   }
 
   @override

@@ -2,6 +2,7 @@ import "package:database/collection/data_sync/allocated_accountsync_db_source_im
 import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
 import "package:database/collection/data_sync/tables/collect_payment_db.dart";
 import "package:database/collection/data_sync/tables/record_ptp_db.dart";
+import "package:database/master/master_database_connector.dart";
 import "package:dio/dio.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/utils/file_handler/file_handler.dart";
@@ -52,7 +53,8 @@ class MockIsolateOutboundSyncManager extends Mock
   @override
   void startOutboundSyncScheduler() {}
 }
-
+class MockAMasterDatabaseConnector extends Mock
+    implements MasterDatabaseConnector {}
 void main() {
   late MockRecordPtpMomApi mockRecordPtpMomApi;
   late RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl;
@@ -79,6 +81,7 @@ void main() {
       recordPtpMomApi: mockRecordPtpMomApi,
       uploadRepository: mockCloudUploadRepository,
       isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      masterDatabaseConnector: MockAMasterDatabaseConnector()
     );
   });
 

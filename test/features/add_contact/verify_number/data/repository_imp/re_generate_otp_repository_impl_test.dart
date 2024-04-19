@@ -1,6 +1,7 @@
 import "package:fos_collection/features/add_contact/verify_number/data/datasource/remote/re_generate_otp_api.dart";
 import "package:fos_collection/features/add_contact/verify_number/data/model/re_generate_otp_request_model.dart";
-import "package:fos_collection/features/add_contact/verify_number/data/model/re_generate_otp_response_model.dart"  as result_Data;
+import "package:fos_collection/features/add_contact/verify_number/data/model/re_generate_otp_response_model.dart"
+    as result_Data;
 import "package:fos_collection/features/add_contact/verify_number/data/model/re_generate_otp_response_model.dart";
 import "package:fos_collection/features/add_contact/verify_number/data/repository_imp/re_generate_otp_repository_impl.dart";
 import "package:fos_collection/features/add_contact/verify_number/domain/entities/re_generate_otp_entity.dart";
@@ -28,7 +29,7 @@ void main() {
         networkInfo: mockNetworkInfo, reGenerateOtpApi: mockReGenerateOtpApi);
   });
 
-  group("requestGenerateOtp", () {
+  group("requestReGenerateOtp", () {
     test("Network Status when connected", () async {
       when(() => mockNetworkInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
@@ -92,7 +93,7 @@ void main() {
           .thenAnswer((_) => Future.value(mockFailureResponse));
 
       // Act
-      result_global. Result<ReGenerateOtpEntity> result =
+      result_global.Result<ReGenerateOtpEntity> result =
           await repository.requestReGenerateOtp(
         customerNumber: "1234567890",
         ipAddress: "192.168.1.1",

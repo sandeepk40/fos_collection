@@ -28,10 +28,10 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
   int count = 0;
   late NetworkConnectivityInfo connectivityInfo;
   int _otpExpiryDuration = kOTPExpiryDuration; // in seconds, configurable
-  int _resendOptionTime = kOTPResendOptionTime; // in seconds, configurable
+  int resendOptionTime = kOTPResendOptionTime; // in seconds, configurable
   int _maxAttempts = kOTPResendMaxLimit; // configurable
   int _attempts = 0;
-  StreamSubscription<int>? _tickerSubscription;
+  StreamSubscription<int>? tickerSubscription;
   late Ticker _ticker;
   late VerifyOtpRepository verifyOtpRepository;
   late ReGenerateOtpRepository reGenerateOtpRepository;
@@ -61,7 +61,7 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
             addContactApi: AddContactApi(CollectionNetworkClient().dio));
     this.allocatedAccountSyncDBSource = allocatedAccountSyncDBSource ??
         AllocatedAccountSyncDBSourceImpl(buildNumber: databaseSchemaVersion);
-    _ticker = ticker ?? Ticker(TickerImpl());
+    _ticker = ticker ?? Ticker();
     on<OnOtpStartTimer>(_otpStartTimer);
     on<OnResendOtp>(_reGenerateOp);
     on<TimerTicked>(_onTicked);
@@ -104,8 +104,8 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
   }
 
   FutureOr<void> _startTimer(Emitter<VerifyOtpDataState> emit) async {
-    _tickerSubscription?.cancel();
-    _tickerSubscription = _ticker
+    tickerSubscription?.cancel();
+    tickerSubscription = _ticker
         .tick(ticks: _otpExpiryDuration)
         .listen((duration) => add(TimerTicked()));
   }
@@ -123,8 +123,9 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
     ));
 
     if (_otpExpiryDuration == 0) {
-      _tickerSubscription?.cancel();
-    } else if (_otpExpiryDuration == _resendOptionTime) {
+      tickerSubscription?.cancel();
+    } else if (_otpExpiryDuration == resendOptionTime) {
+
       emit(state.copyWith(key: generateCounter(), isOtpResend: true));
     }
   }
@@ -133,7 +134,7 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
       OnResendOtp event, Emitter<VerifyOtpDataState> emit) async {
     _attempts++;
     if (_attempts >= _maxAttempts) {
-      _tickerSubscription?.cancel();
+      tickerSubscription?.cancel();
       emit(state.copyWith(
           key: generateCounter(), alert: VerifyOtpAlert.maxOTPattempt));
     } else {
@@ -187,7 +188,7 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
   }
 
   void _resetTimer(Emitter<VerifyOtpDataState> emit) {
-    _tickerSubscription?.cancel();
+    tickerSubscription?.cancel();
     _otpExpiryDuration = kOTPExpiryDuration; // Reset timer duration
     _startTimer(emit);
   }
@@ -220,7 +221,7 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
 
   @override
   Future<void> close() {
-    _tickerSubscription?.cancel();
+    tickerSubscription?.cancel();
     return super.close();
   }
 }

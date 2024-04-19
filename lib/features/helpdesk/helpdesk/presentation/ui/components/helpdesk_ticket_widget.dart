@@ -4,6 +4,7 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 import "../../../../../../core/constants/app_colors.dart";
+import "../../../helpdesk_constants.dart";
 
 class TicketCard extends StatelessWidget {
   const TicketCard({
@@ -56,7 +57,7 @@ class TicketCard extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(right: Constants.kPadding48),
                   child: Text(
-                    "Ticket ID: $ticketID", //Ticket ID
+                    "${HelpdeskConstants.kTicketId}: $ticketID",
                     style: AppFonts.georamaSemiBold14.copyWith(
                         color: context.getColor(AppColor.primary_dark_grey)),
                   ),
@@ -116,12 +117,12 @@ class _KeyValueRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Issue Type: $issueType",
+          "${HelpdeskConstants.kIssueType} : $issueType",
           style: AppFonts.georamaRegular12,
         ),
         const SizedBox(height: Constants.kSize5),
         Text(
-          "Issue Sub Type: $issueSubType",
+          "${HelpdeskConstants.kIssueSubType} : $issueSubType",
           style: AppFonts.georamaRegular12,
           overflow: TextOverflow.ellipsis,
         ),
@@ -146,7 +147,8 @@ class _BottomDueDateSection extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         _KeyValueRow(issueType: issueType, issueSubType: issueType),
-        _KeyValueColumn(fieldKey: "Created On", fieldValue: createdOn),
+        _KeyValueColumn(
+            fieldKey: "${HelpdeskConstants.kCreatedOn}", fieldValue: createdOn),
       ],
     );
   }

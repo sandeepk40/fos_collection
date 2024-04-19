@@ -88,11 +88,11 @@ class _HelpDeskViewState extends State<HelpDeskView> {
         body: Column(
           children: [
             Container(
-              height: 140,
+              height: Constants.kPadding142,
               width: double.infinity,
               color: context.getColor(AppColor.secondary_light_blue2),
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 18),
+                padding: EdgeInsets.symmetric(horizontal: Constants.kPadding18),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -141,7 +141,7 @@ class _HelpDeskViewState extends State<HelpDeskView> {
                         children: [
                           Material(
                             child: Container(
-                              height: 53,
+                              height: Constants.kPadding54,
                               color: context.getColor(AppColor.primary_white),
                               child: TabBar(
                                 physics: const ClampingScrollPhysics(),
@@ -163,7 +163,7 @@ class _HelpDeskViewState extends State<HelpDeskView> {
                                 tabs: [
                                   Tab(
                                     child: Container(
-                                      height: 50,
+                                      height: Constants.kPadding54,
                                       child: Align(
                                         child: Text(
                                           context.helpDeskLocalizationsEn.open,
@@ -182,7 +182,7 @@ class _HelpDeskViewState extends State<HelpDeskView> {
                                   ),
                                   Tab(
                                     child: Container(
-                                      height: 50,
+                                      height: Constants.kPadding54,
                                       child: Align(
                                         child: Text(
                                           context
@@ -207,15 +207,16 @@ class _HelpDeskViewState extends State<HelpDeskView> {
                                 (state.listHelpdeskTicketOpen?.isNotEmpty ??
                                         false
                                     ? ListView.separated(
-                                        padding:
-                                            EdgeInsets.only(top: 8, bottom: 8),
+                                        padding: EdgeInsets.only(
+                                            top: Constants.kPadding8,
+                                            bottom: Constants.kPadding8),
                                         itemCount: state.listHelpdeskTicketOpen
                                                 ?.length ??
                                             0,
                                         separatorBuilder:
                                             (BuildContext context, int index) =>
                                                 const SizedBox(
-                                          height: 3,
+                                          height: Constants.kPadding3,
                                         ),
                                         itemBuilder: (context, index) {
                                           return TicketCard(
@@ -254,8 +255,9 @@ class _HelpDeskViewState extends State<HelpDeskView> {
                                 (state.listHelpdeskTicketResolved?.isNotEmpty ??
                                         false
                                     ? ListView.separated(
-                                        padding:
-                                            EdgeInsets.only(top: 8, bottom: 8),
+                                        padding: EdgeInsets.only(
+                                            top: Constants.kPadding8,
+                                            bottom: Constants.kPadding8),
                                         itemCount: state
                                                 .listHelpdeskTicketResolved
                                                 ?.length ??
@@ -263,7 +265,7 @@ class _HelpDeskViewState extends State<HelpDeskView> {
                                         separatorBuilder:
                                             (BuildContext context, int index) =>
                                                 const SizedBox(
-                                          height: 3,
+                                          height: Constants.kPadding3,
                                         ),
                                         itemBuilder: (context, index) {
                                           return TicketCard(

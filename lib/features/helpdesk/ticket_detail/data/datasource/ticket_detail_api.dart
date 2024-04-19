@@ -12,11 +12,13 @@ abstract class TicketDetailApi {
 
   @GET("helpdesk/ticket")
   Future<TicketDetailResponseModel> getTicketDetail(
-    @Query("id") String? ticketId,
-  );
+      {@Query("id") required String? ticketId});
 
   @PUT("helpdesk/ticket")
   Future<TicketDetailUpdateResponseModel> updateTicketDetail(
-      @Query("id") String? ticketId,
-      @Body() TicketDetailUpdateRequestModel ticketDetailUpdateRequestModel);
+      {@Query("id")
+          required String? ticketId,
+      @Body()
+          required TicketDetailUpdateRequestModel
+              ticketDetailUpdateRequestModel});
 }

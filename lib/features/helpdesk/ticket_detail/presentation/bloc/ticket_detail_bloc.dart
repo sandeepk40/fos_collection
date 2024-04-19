@@ -15,16 +15,15 @@ part "ticket_detail_event.dart";
 part "ticket_detail_state.dart";
 
 class TicketDetailBloc extends Bloc<TicketDetailEvent, GetUserTicketDataState> {
-  late TicketDetailRepository ticketDetailRepository;
+  final TicketDetailRepository _ticketDetailRepository;
 
-  TicketDetailBloc({
-    TicketDetailRepository? ticketDetailRepository,
-  }) : super(GetUserTicketDataState(status: TicketDetailStateStatus.initial)) {
-    this.ticketDetailRepository = ticketDetailRepository ??
-        TicketDetailRepositoryImpl(
-            networkInfo: NetworkConnectivityInfo(),
-            helpdeskTicketApi: TicketDetailApi(CollectionNetworkClient().dio));
-
+  TicketDetailBloc({TicketDetailRepository? ticketDetailRepository})
+      : _ticketDetailRepository = ticketDetailRepository ??
+            TicketDetailRepositoryImpl(
+                networkInfo: NetworkConnectivityInfo(),
+                ticketDetailApi:
+                    TicketDetailApi(CollectionNetworkClient().dio)),
+        super(GetUserTicketDataState(status: TicketDetailStateStatus.initial)) {
     on<GetUserTicketDetailEvent>(_onFetchUserTicketDetail);
     on<UpdateTicketEvent>(_onUpdateUserTicketDetail);
   }
@@ -36,7 +35,8 @@ class TicketDetailBloc extends Bloc<TicketDetailEvent, GetUserTicketDataState> {
     ));
 
     final Result<TicketDetailResponseModel> result =
-        await ticketDetailRepository.fetchTicketDetail(event.ticketId);
+        await _ticketDetailRepository.fetchTicketDetail(
+            ticketId: event.ticketId);
 
     if (result is Success<TicketDetailResponseModel>) {
       emit(state.copyWith(
@@ -56,9 +56,9 @@ class TicketDetailBloc extends Bloc<TicketDetailEvent, GetUserTicketDataState> {
     ));
 
     final Result<TicketDetailUpdateResponseModel> result =
-        await ticketDetailRepository.updateTicketDetailData(
-            event.ticket ?? "",
-            TicketDetailUpdateRequestModel(
+        await _ticketDetailRepository.updateTicketDetailData(
+            ticketId: event.ticket ?? "",
+            ticketDetailUpdateRequestModel: TicketDetailUpdateRequestModel(
               description: event.description,
               attachments: event.attachments,
             ));

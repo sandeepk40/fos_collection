@@ -10,22 +10,20 @@ import "../model/ticket_detail_update_response.dart";
 
 class TicketDetailRepositoryImpl extends TicketDetailRepository {
   final NetworkConnectivityInfo networkInfo;
-  late TicketDetailApi _helpdeskTicketApi;
+  final TicketDetailApi _ticketDetailApi;
 
   TicketDetailRepositoryImpl({
     required this.networkInfo,
-    TicketDetailApi? helpdeskTicketApi,
-  }) {
-    _helpdeskTicketApi =
-        helpdeskTicketApi ?? TicketDetailApi(CollectionNetworkClient().dio);
-  }
+    TicketDetailApi? ticketDetailApi,
+  }) : _ticketDetailApi =
+            ticketDetailApi ?? TicketDetailApi(CollectionNetworkClient().dio) {}
 
   @override
   Future<Result<TicketDetailResponseModel>> fetchTicketDetail(
-      String ticketId) async {
+      {required String ticketId}) async {
     try {
       TicketDetailResponseModel response =
-          await _helpdeskTicketApi.getTicketDetail(ticketId);
+          await _ticketDetailApi.getTicketDetail(ticketId: ticketId);
       switch (checkResponseStatus(response.status?.toLowerCase() ?? "")) {
         case APIStatus.success:
           return Result.success(response);
@@ -41,11 +39,14 @@ class TicketDetailRepositoryImpl extends TicketDetailRepository {
 
   @override
   Future<Result<TicketDetailUpdateResponseModel>> updateTicketDetailData(
-      String? ticketId,
-      TicketDetailUpdateRequestModel ticketDetailUpdateRequestModel) async {
+      {required String? ticketId,
+      required TicketDetailUpdateRequestModel
+          ticketDetailUpdateRequestModel}) async {
     try {
-      TicketDetailUpdateResponseModel response = await _helpdeskTicketApi
-          .updateTicketDetail(ticketId, ticketDetailUpdateRequestModel);
+      TicketDetailUpdateResponseModel response =
+          await _ticketDetailApi.updateTicketDetail(
+              ticketId: ticketId,
+              ticketDetailUpdateRequestModel: ticketDetailUpdateRequestModel);
       switch (checkResponseStatus(response.status?.toLowerCase() ?? "")) {
         case APIStatus.success:
           return Result.success(response);

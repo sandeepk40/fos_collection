@@ -19,7 +19,7 @@ class _TicketDetailApi implements TicketDetailApi {
   String? baseUrl;
 
   @override
-  Future<TicketDetailResponseModel> getTicketDetail(String? ticketId) async {
+  Future<TicketDetailResponseModel> getTicketDetail({String? ticketId}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{r'id': ticketId};
     queryParameters.removeWhere((k, v) => v == null);
@@ -47,10 +47,10 @@ class _TicketDetailApi implements TicketDetailApi {
   }
 
   @override
-  Future<TicketDetailResponseModel> updateTicketDetail(
+  Future<TicketDetailUpdateResponseModel> updateTicketDetail({
     String? ticketId,
-    TicketDetailUpdateRequestModel ticketDetailUpdateRequestModel,
-  ) async {
+    required TicketDetailUpdateRequestModel ticketDetailUpdateRequestModel,
+  }) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{r'id': ticketId};
     queryParameters.removeWhere((k, v) => v == null);
@@ -58,7 +58,7 @@ class _TicketDetailApi implements TicketDetailApi {
     final _data = <String, dynamic>{};
     _data.addAll(ticketDetailUpdateRequestModel.toJson());
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<TicketDetailResponseModel>(Options(
+        _setStreamType<TicketDetailUpdateResponseModel>(Options(
       method: 'PUT',
       headers: _headers,
       extra: _extra,
@@ -74,7 +74,7 @@ class _TicketDetailApi implements TicketDetailApi {
               _dio.options.baseUrl,
               baseUrl,
             ))));
-    final value = TicketDetailResponseModel.fromJson(_result.data!);
+    final value = TicketDetailUpdateResponseModel.fromJson(_result.data!);
     return value;
   }
 

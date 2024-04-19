@@ -1,4 +1,3 @@
-
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -39,6 +38,7 @@ void main() {
   testWidgets("View Soa Screen Intial State", (WidgetTester tester) async {
     final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
         RecordPtpRepositoryManagerImpl(
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceViewSoa(),
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpMomApi: MockRecordPtpApi(),
       dataSource: mockDBSource,
@@ -84,6 +84,7 @@ void main() {
   testWidgets("View Soa Screen Api Success State", (WidgetTester tester) async {
     final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
         RecordPtpRepositoryManagerImpl(
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceViewSoa(),
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpMomApi: MockRecordPtpApi(),
       dataSource: mockDBSource,
@@ -136,6 +137,7 @@ void main() {
   testWidgets("View Soa Screen Api Failure State", (WidgetTester tester) async {
     final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
         RecordPtpRepositoryManagerImpl(
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceViewSoa(),
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpMomApi: MockRecordPtpApi(),
       dataSource: mockDBSource,
@@ -189,6 +191,7 @@ void main() {
       (WidgetTester tester) async {
     final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
         RecordPtpRepositoryManagerImpl(
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceViewSoa(),
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpMomApi: MockRecordPtpApi(),
       dataSource: mockDBSource,
@@ -236,10 +239,11 @@ void main() {
     expect(find.byType(SOAWebViewWidget), findsOneWidget);
   });
 
-
-  testWidgets("View Soa Screen Submit button State", (WidgetTester tester) async {
+  testWidgets("View Soa Screen Submit button State",
+      (WidgetTester tester) async {
     final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
-    RecordPtpRepositoryManagerImpl(
+        RecordPtpRepositoryManagerImpl(
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceViewSoa(),
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpMomApi: MockRecordPtpApi(),
       dataSource: mockDBSource,
@@ -260,9 +264,9 @@ void main() {
         userLocationDbDataSourceImpl: MockUserLocationDbDataSourceImpl());
     SOABloc soaBloc = SOABloc(
         soaRepository: SOARepositoryImpl(
-          networkInfo: MockNetworkConnectivityInfo(),
-          soaDataApi: MockSOADataApi(),
-        ));
+      networkInfo: MockNetworkConnectivityInfo(),
+      soaDataApi: MockSOADataApi(),
+    ));
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: MultiBlocProvider(
@@ -287,5 +291,4 @@ void main() {
     await tester.tap(submitButton, warnIfMissed: false);
     await tester.pumpAndSettle();
   });
-
 }

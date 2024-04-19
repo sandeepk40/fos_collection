@@ -37,7 +37,7 @@ void main() {
       ReportErrReceiptResponseModel(status: "failure", receiptData: null);
 
   ReportErrRequestModel reportErrRequestModel =
-      ReportErrRequestModel(receiptNo: "12242425");
+      ReportErrRequestModel(receiptNo: ["12242425"]);
 
   group("Report Error on receipt", () {
     test("Report Error on receipt when Network is not connected", () async {
@@ -49,8 +49,8 @@ void main() {
           .thenAnswer(
               (_) => Future.value(reportErrReceiptFailureResponseModel));
       // act
-      Result<ReceiptDataEntity> result =
-          await reportErrReceiptRepositoryImpl.reportErrorReceipt("12242425");
+      Result<List<ReceiptDataEntity>> result =
+          await reportErrReceiptRepositoryImpl.reportErrorReceipt(["12242425"]);
       //Assert
       expect(result.status, Status.Failure);
     });
@@ -64,8 +64,8 @@ void main() {
           .thenAnswer(
               (_) => Future.value(reportErrReceiptFailureResponseModel));
       // act
-      Result<ReceiptDataEntity> result =
-          await reportErrReceiptRepositoryImpl.reportErrorReceipt("12242425");
+      Result<List<ReceiptDataEntity>> result =
+          await reportErrReceiptRepositoryImpl.reportErrorReceipt(["12242425"]);
       //Assert
       expect(result.status, Status.Failure);
     });

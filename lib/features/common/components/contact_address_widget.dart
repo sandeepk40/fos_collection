@@ -1,6 +1,7 @@
 import "package:dls/assets/constants.dart";
 import "package:flutter/material.dart";
 import "../../../core/components/bottom_sheet_dropdown_widget.dart";
+import "../../../core/entity/contact_number_entity.dart";
 import "../../../core/extensions/collection_localization_extension.dart";
 import "../account/domain/entities/contact_address_entity.dart";
 import "contact_address_list_widget.dart";
@@ -10,10 +11,13 @@ class ContactAddressWidget extends StatelessWidget {
       {super.key,
       this.addressEntity,
       this.contactAddressText,
+      this.onTapAddAddress,
       required this.onSelectedContactAddress});
+
   final List<AddressEntity>? addressEntity;
   final String? contactAddressText;
   final Function(int selectedIndex) onSelectedContactAddress;
+  final Function? onTapAddAddress;
 
   @override
   Widget build(BuildContext context) {
@@ -47,6 +51,7 @@ class ContactAddressWidget extends StatelessWidget {
           onTapAddressItem: (selectedIndex) {
             onSelectedContactAddress(selectedIndex);
           },
+          onTapAddAddress: onTapAddAddress,
         );
       },
     );

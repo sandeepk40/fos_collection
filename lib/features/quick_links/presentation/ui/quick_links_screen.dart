@@ -10,7 +10,7 @@ import "package:fos_mobile_common/fos_mobile_common.dart";
 
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
-import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../data/repository_impl/sso_repository_manager_impl.dart";
 import "../../quick_links_widget_keys.dart";
 import "../bloc/quick_links_bloc.dart";

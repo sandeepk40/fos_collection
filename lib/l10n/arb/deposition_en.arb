@@ -134,7 +134,7 @@
          "type":"String"
         }
       }
-    }
+    },
   "consumedLimitErrorText": "Cluster level cash limit exceeded for this customer. Please collect payment using Cheque/DD or digital mode",
   "consumedLimitCollectPaymentCashErrorText":"Based on cluster cash limit, max. of Rs.{allowedAmount} cash payment is only allowed currently.",
     "@consumedLimitCollectPaymentCashErrorText": {
@@ -143,9 +143,7 @@
            "type":"String"
           }
         }
-      }
-}
-    },
+     },
   "ptpMomHistory":"PTP/MOM history",
   "viewPtpMomHistory":"View PTP/MOM History",
   "ptpHistory":"PTP history",
@@ -179,15 +177,6 @@
   "addAddress": "Add Address",
   "cashOnline": "Cash Online",
   "cashOffline": "Cash Offline",
-  "consumedLimitErrorText": "Cluster level cash limit exceeded for this customer. Please collect payment using Cheque/DD or digital mode",
-  "consumedLimitCollectPaymentCashErrorText":"Based on cluster cash limit, max. of Rs.{allowedAmount} cash payment is only allowed currently.",
-    "@consumedLimitCollectPaymentCashErrorText": {
-        "placeholders": {
-          "allowedAmount": {
-           "type":"String"
-          }
-        }
-      },
   "noSearchRecordFoundText":"No Results Found for",
   "noSearchFoundText":"No matching items.",
   "selectOneToViewTheirCalendar":"Select one to view their calendar",
@@ -195,10 +184,11 @@
   "calendar":"Calendar",
   "removeReportedError":"Remove Reported Error",
   "removeReportedErrButtonPrefix":"Remove reported error on",
-  "contentLetter": "Consent letter for settlement"
-  "removeReportedErrButtonPrefix":"Remove reported error on",
+  "contentLetter": "Consent letter for settlement",
   "notaryAgreementText":"Notary agreement",
   "govtLetterForVehicleSeizeText":"Govt letter for vehicle seize",
   "medicalReportText":"Medical report",
   "remove_err_receipt_error_msg":"Receipt marked as error. Please remove the error marked against the receipt to print"
+  "mostRecentReceipt":"Most recent receipt",
+  "rejectedCashReceipts":"Rejected cash receipts"
   }

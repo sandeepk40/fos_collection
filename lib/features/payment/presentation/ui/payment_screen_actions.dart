@@ -5,7 +5,7 @@ import "../../../../core/constants/app_route.dart";
 import "../../../accounts/account_details/presentation/ui/accounts_details_screen.dart";
 import "../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
-import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 
 class PaymentScreenActions {
   PaymentScreenActions();

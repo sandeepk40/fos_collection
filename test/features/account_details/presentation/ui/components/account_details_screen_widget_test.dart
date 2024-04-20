@@ -30,12 +30,15 @@ import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_teleph
 import "package:fos_collection/features/common/services/domain/repository/battery_manager.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/common/user_location/data/local/user_location_db_data_source.dart";
+import "package:fos_collection/features/nach/domain/repository/penny_drop_repository.dart";
+import "package:fos_collection/features/nach/presentation/ui/components/nach_status_dialog_widget.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../common/account/mock_data/mock_allocated_accounts_remote_data_source.dart";
 import "../../../../collection_dashboard/presentation/bloc/home_screen_bloc_test.dart";
 import "../../../../common/testable_widget_wrapper.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../nach/mock_data/mock_bank_account_remote_data_source.dart";
 import "../../../mock_data/mock_account_details_remote_data_source.dart";
 
 class MockNetworkConnectivityInfo extends Mock
@@ -83,6 +86,8 @@ class MockRecordPaymentPrintRepository extends Mock
     implements RecordPaymentPrintRepository {}
 
 class MockGetStatCardRepository extends Mock implements GetStatCardRepository {}
+
+class MockPennyDropRepository extends Mock implements PennyDropRepository {}
 
 class MockBatteryManager extends Mock implements BatteryManager {
   @override
@@ -168,18 +173,18 @@ void main() async {
 
   AccountDetailsBloc getAccountDetailsBloc() {
     return AccountDetailsBloc(
-      legalHistoryRepo: mockLegalHistoryRepository,
-      resendReceiptRepo: mockResendReceiptRepository,
-      userInfoRepo: mockUserInfoRepository,
-      accountDetailsRepo: accountDetailsRepositoryImpl,
-      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-      paymentHistoryRepo: paymentHistoryRepositoryImpl,
-      latLongRepo: mockLatLongRepository,
-      recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
-      getStatCardRepository: mockGetStatCardRepository,
-      allocatedAccountsRepository: mockAllocatedAccountsRepository,
-      batteryManager: mockBatteryManager,
-    );
+        legalHistoryRepo: mockLegalHistoryRepository,
+        resendReceiptRepo: mockResendReceiptRepository,
+        userInfoRepo: mockUserInfoRepository,
+        accountDetailsRepo: accountDetailsRepositoryImpl,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+        paymentHistoryRepo: paymentHistoryRepositoryImpl,
+        latLongRepo: mockLatLongRepository,
+        recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
+        getStatCardRepository: mockGetStatCardRepository,
+        allocatedAccountsRepository: mockAllocatedAccountsRepository,
+        batteryManager: mockBatteryManager,
+        pennyDropRepository: MockPennyDropRepository());
   }
 
   TestableWidgetWrapper getTestableWidgetWrapper(AccountDetailsBloc bloc) {
@@ -215,18 +220,18 @@ void main() async {
         networkInfo: MockNetworkConnectivityInfo(),
         accountDetailsApi: mockAccountDetailsFailureApi);
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
-      legalHistoryRepo: mockLegalHistoryRepository,
-      resendReceiptRepo: mockResendReceiptRepository,
-      userInfoRepo: mockUserInfoRepository,
-      accountDetailsRepo: accountDetailsRepositoryImpl,
-      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-      paymentHistoryRepo: paymentHistoryRepositoryImpl,
-      allocatedAccountsRepository: mockAllocatedAccountsRepository,
-      recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
-      getStatCardRepository: mockGetStatCardRepository,
-      latLongRepo: mockLatLongRepository,
-      batteryManager: mockBatteryManager,
-    );
+        legalHistoryRepo: mockLegalHistoryRepository,
+        resendReceiptRepo: mockResendReceiptRepository,
+        userInfoRepo: mockUserInfoRepository,
+        accountDetailsRepo: accountDetailsRepositoryImpl,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+        paymentHistoryRepo: paymentHistoryRepositoryImpl,
+        allocatedAccountsRepository: mockAllocatedAccountsRepository,
+        recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
+        getStatCardRepository: mockGetStatCardRepository,
+        latLongRepo: mockLatLongRepository,
+        batteryManager: mockBatteryManager,
+        pennyDropRepository: MockPennyDropRepository());
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: MultiBlocProvider(
@@ -272,6 +277,7 @@ void main() async {
       recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
       getStatCardRepository: mockGetStatCardRepository,
       allocatedAccountsRepository: mockAllocatedAccountsRepository,
+      pennyDropRepository: MockPennyDropRepository(),
       batteryManager: mockBatteryManager,
     );
 
@@ -367,6 +373,7 @@ void main() async {
       recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
       getStatCardRepository: mockGetStatCardRepository,
       allocatedAccountsRepository: mockAllocatedAccountsRepository,
+      pennyDropRepository: MockPennyDropRepository(),
       batteryManager: mockBatteryManager,
     );
 
@@ -415,6 +422,7 @@ void main() async {
       recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
       getStatCardRepository: mockGetStatCardRepository,
       allocatedAccountsRepository: mockAllocatedAccountsRepository,
+      pennyDropRepository: MockPennyDropRepository(),
       batteryManager: mockBatteryManager,
     );
 
@@ -477,6 +485,7 @@ void main() async {
       getStatCardRepository: mockGetStatCardRepository,
       allocatedAccountsRepository: mockAllocatedAccountsRepository,
       batteryManager: MockWarningBatteryManager(),
+      pennyDropRepository: MockPennyDropRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -534,6 +543,7 @@ void main() async {
       getStatCardRepository: mockGetStatCardRepository,
       allocatedAccountsRepository: mockAllocatedAccountsRepository,
       batteryManager: MockDangerBatteryManager(),
+      pennyDropRepository: MockPennyDropRepository(),
     );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -579,5 +589,125 @@ void main() async {
     await tester.tap(okayButton);
 
     await tester.pump();
+  });
+
+  testWidgets("Account Details Screen - Penny Drop Dialog",
+      (WidgetTester tester) async {
+    AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+      legalHistoryRepo: mockLegalHistoryRepository,
+      resendReceiptRepo: mockResendReceiptRepository,
+      userInfoRepo: mockUserInfoRepository,
+      accountDetailsRepo: accountDetailsRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      paymentHistoryRepo: paymentHistoryRepositoryImpl,
+      latLongRepo: mockLatLongRepository,
+      recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
+      getStatCardRepository: mockGetStatCardRepository,
+      allocatedAccountsRepository: mockAllocatedAccountsRepository,
+      batteryManager: MockDangerBatteryManager(),
+      pennyDropRepository: MockPennyDropRepository(),
+    );
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: MultiBlocProvider(
+        providers: [
+          BlocProvider<AccountDetailsBloc>(
+            create: (_) => accountDetailsBloc
+              ..add(
+                GetAccountDetailsEvent(
+                  listContactNumbers: [],
+                  customerEmail: "",
+                  accountDetailsRequestModel:
+                      AccountDetailsRequestModel(hpaNumber: ""),
+                ),
+              ),
+          ),
+          BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        ],
+        child: AccountDetailsView(
+            contactAddresses: [],
+            hpaNumber: hpaNumber,
+            listContactNumber: [],
+            customerEmail: ""),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pump();
+    expect(find.byType(AccountDetailsAccordionsWidget, skipOffstage: false),
+        findsOneWidget);
+    accountDetailsBloc.emit(AccountDetailsDataState(
+        nameMatchResponseEntity: getBankAccountStatusResponseEntity(),
+        status: AccountDetailStatus.pennyDropNameMatchSuccess));
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byType(NACHStatusDialogWidget), findsOneWidget);
+
+    final closeIcon = find.byIcon(Icons.close).first;
+    expect(closeIcon, findsOneWidget);
+    await tester.tap(closeIcon);
+    await tester.pumpAndSettle(const Duration(milliseconds: 4000));
+  });
+
+  testWidgets("Account Details Screen - PennyDrop Dailog With Change account",
+      (WidgetTester tester) async {
+    AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+      legalHistoryRepo: mockLegalHistoryRepository,
+      resendReceiptRepo: mockResendReceiptRepository,
+      userInfoRepo: mockUserInfoRepository,
+      accountDetailsRepo: accountDetailsRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      paymentHistoryRepo: paymentHistoryRepositoryImpl,
+      latLongRepo: mockLatLongRepository,
+      recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
+      getStatCardRepository: mockGetStatCardRepository,
+      allocatedAccountsRepository: mockAllocatedAccountsRepository,
+      batteryManager: MockDangerBatteryManager(),
+      pennyDropRepository: MockPennyDropRepository(),
+    );
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: MultiBlocProvider(
+        providers: [
+          BlocProvider<AccountDetailsBloc>(
+            create: (_) => accountDetailsBloc
+              ..add(
+                GetAccountDetailsEvent(
+                  listContactNumbers: [],
+                  customerEmail: "",
+                  accountDetailsRequestModel:
+                      AccountDetailsRequestModel(hpaNumber: ""),
+                ),
+              ),
+          ),
+          BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        ],
+        child: AccountDetailsView(
+            contactAddresses: [],
+            hpaNumber: hpaNumber,
+            listContactNumber: [],
+            customerEmail: ""),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pump();
+    expect(find.byType(AccountDetailsAccordionsWidget, skipOffstage: false),
+        findsOneWidget);
+    accountDetailsBloc.emit(AccountDetailsDataState(
+        nameMatchResponseEntity: getBankAccountStatusResponseEntity(),
+        status: AccountDetailStatus.pennyDropNameMatchSuccess));
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byType(NACHStatusDialogWidget), findsOneWidget);
+
+    final changeAccountButton = find.text("Change account").first;
+    expect(changeAccountButton, findsOneWidget);
+    await tester.tap(changeAccountButton);
+    await tester.pumpAndSettle(const Duration(milliseconds: 4000));
   });
 }

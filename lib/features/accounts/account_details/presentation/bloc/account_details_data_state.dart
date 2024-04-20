@@ -26,6 +26,9 @@ enum AccountDetailStatus {
   getStatCardLoading,
   getStatCardSuccess,
   getStatCardFailure,
+  pennyDropDialogLoading,
+  pennyDropNameMatchSuccess,
+  pennyDropFailure,
   alertExpansionCollapse
 }
 
@@ -85,6 +88,8 @@ class AccountDetailsDataState extends Equatable {
     this.docType,
     this.fileName,
     this.statCardData,
+    this.tryAgainButtonCount = 0,
+    this.nameMatchResponseEntity,
     this.alerts,
     this.isAlertListExpanded,
     this.accountDetailsListener,
@@ -118,6 +123,8 @@ class AccountDetailsDataState extends Equatable {
   final FileType? docType;
   final String? statCardData;
   final String? fileName;
+  int tryAgainButtonCount;
+  final VerifyBankAccountStatusResponseEntity? nameMatchResponseEntity;
   final List<AccountDetailsAlertEntity>? alerts;
   final bool? isAlertListExpanded;
   final AccountDetailsListener? accountDetailsListener;
@@ -147,6 +154,8 @@ class AccountDetailsDataState extends Equatable {
     FileType? docType,
     String? statCardData,
     String? fileName,
+    int? tryAgainButtonCount,
+    VerifyBankAccountStatusResponseEntity? nameMatchResponseEntity,
     List<AccountDetailsAlertEntity>? alerts,
     bool? isAlertListExpanded,
     AccountDetailsListener? accountDetailsListener,
@@ -177,6 +186,9 @@ class AccountDetailsDataState extends Equatable {
       docType: docType ?? this.docType,
       statCardData: statCardData ?? this.statCardData,
       fileName: fileName ?? this.fileName,
+      tryAgainButtonCount: tryAgainButtonCount ?? this.tryAgainButtonCount,
+      nameMatchResponseEntity:
+          nameMatchResponseEntity ?? this.nameMatchResponseEntity,
       alerts: alerts ?? this.alerts,
       isAlertListExpanded: isAlertListExpanded ?? this.isAlertListExpanded,
       accountDetailsListener: accountDetailsListener ?? null,
@@ -203,6 +215,9 @@ class AccountDetailsDataState extends Equatable {
         isPrinterConnected,
         legalHistoryDocs,
         legalHistoryPDFDocs,
+        docSubType,
+        tryAgainButtonCount,
+        nameMatchResponseEntity,
         docSubType,
         alerts,
         isAlertListExpanded,

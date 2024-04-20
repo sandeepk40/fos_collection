@@ -41,7 +41,7 @@ class TicketDetailBloc extends Bloc<TicketDetailEvent, GetUserTicketDataState> {
     if (result is Success<TicketDetailResponseModel>) {
       emit(state.copyWith(
           status: TicketDetailStateStatus.success,
-          ticketDetailResponseModel: result.data));
+          ticketDetailModel: result.data));
     } else {
       emit(state.copyWith(
         status: TicketDetailStateStatus.noDataFound,

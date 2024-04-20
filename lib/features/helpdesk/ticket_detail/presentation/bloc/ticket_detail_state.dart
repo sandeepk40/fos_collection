@@ -20,35 +20,31 @@ enum TicketDetailStateStatus {
 
 // ignore: must_be_immutable
 class GetUserTicketDataState extends TicketDetailState {
-  TicketDetailResponseModel? ticketDetailResponseModel;
+  TicketDetailResponseModel? ticketDetailModel;
   final TicketDetailStateStatus? status;
   bool? isSubmitEnable;
   String? showMessage;
 
   GetUserTicketDataState({
     this.showMessage,
-    this.ticketDetailResponseModel,
+    this.ticketDetailModel,
     this.isSubmitEnable,
     this.status = TicketDetailStateStatus.none,
   });
 
   GetUserTicketDataState copyWith(
       {TicketDetailStateStatus? status,
-      TicketDetailResponseModel? ticketDetailResponseModel,
+      TicketDetailResponseModel? ticketDetailModel,
       String? showMessage,
       bool? isSubmitEnable}) {
     return GetUserTicketDataState(
         showMessage: this.showMessage ?? showMessage,
-        ticketDetailResponseModel: ticketDetailResponseModel,
+        ticketDetailModel: ticketDetailModel,
         isSubmitEnable: this.isSubmitEnable ?? isSubmitEnable,
         status: status ?? this.status);
   }
 
   @override
-  List<Object?> get props => <Object?>[
-        ticketDetailResponseModel,
-        isSubmitEnable,
-        ticketDetailResponseModel,
-        showMessage
-      ];
+  List<Object?> get props =>
+      <Object?>[ticketDetailModel, isSubmitEnable, showMessage];
 }

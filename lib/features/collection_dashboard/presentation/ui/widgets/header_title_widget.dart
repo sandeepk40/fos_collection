@@ -6,6 +6,7 @@ import "package:flutter/material.dart";
 class HeaderTitleWidget extends StatelessWidget {
   final String title;
   final IconData iconData;
+  final Widget Function()? titleActionIconData;
   final IconData? trailingIconData;
   final void Function()? onGoActionTapped;
 
@@ -14,6 +15,7 @@ class HeaderTitleWidget extends StatelessWidget {
       required this.title,
       required this.iconData,
       this.trailingIconData,
+      this.titleActionIconData,
       this.onGoActionTapped});
 
   @override
@@ -28,26 +30,40 @@ class HeaderTitleWidget extends StatelessWidget {
         Expanded(
           child: Padding(
             padding: const EdgeInsets.only(left: Constants.kPadding8),
-            child: Text(
-              title,
-              style: TextStyle(
-                  fontSize: Constants.kSize14,
-                  fontWeight: FontWeight.w600,
-                  color: context.getColor(AppColor.primary_black)),
+            child: Row(
+              children: [
+                Text(
+                  title,
+                  style: TextStyle(
+                      fontSize: Constants.kSize14,
+                      fontWeight: FontWeight.w600,
+                      color: context.getColor(AppColor.primary_black)),
+                ),
+                titleActionIconData != null
+                    ? titleActionIconData!()
+                    : SizedBox(),
+              ],
             ),
           ),
         ),
         Visibility(
           visible: trailingIconData != null,
-          child: IconButton(
+          child: RawMaterialButton(
+            materialTapTargetSize:
+            MaterialTapTargetSize.shrinkWrap,
             onPressed: onGoActionTapped,
-            icon: Icon(
+            shape: const CircleBorder(),
+            constraints: const BoxConstraints.tightFor(
+              width: Constants.kSize32,
+              height: Constants.kSize32,
+            ),
+            child: Icon(
               trailingIconData,
               color: context.getColor(AppColor.primary_grey),
               size: Constants.kSize12,
             ),
           ),
-        )
+        ),
       ],
     );
   }

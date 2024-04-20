@@ -183,8 +183,7 @@ class MyTeamsDetailsScreenView extends StatelessWidget {
                                                           return MapEntry(
                                                               StickyColumn(
                                                                   title:
-                                                                      "${key.name}\n(${key.contractCount?.toInt()})" ??
-                                                                          "-"),
+                                                                      "${key.name}\n(${key.contractCount.toInt()})"),
                                                               value.map(
                                                                   (element) {
                                                                 return StickyRow(
@@ -254,8 +253,7 @@ class MyTeamsDetailsScreenView extends StatelessWidget {
                                                           return MapEntry(
                                                               StickyColumn(
                                                                   title:
-                                                                      "${key.name}\n(${key.contractCount?.toInt()})" ??
-                                                                          "-"),
+                                                                      "${key.name}\n(${key.contractCount.toInt()})"),
                                                               value.map(
                                                                   (element) {
                                                                 return StickyRow(
@@ -301,15 +299,15 @@ class MyTeamsDetailsScreenView extends StatelessWidget {
         return context.collectionCommonLocalization.noOfPTPsTaken;
       case CollectionSummaryActivityType.ptpDuevsBroken:
         return context.collectionCommonLocalization.noOfBrokenPTPvsDue;
-      case CollectionSummaryActivityType.threePlusBrokenPtp:
+      case CollectionSummaryActivityType.is3PlusBrokenPtp:
         return context.collectionCommonLocalization.threePlusBrokenPtp;
       case CollectionSummaryActivityType.employeesLoggedIn:
         return context.collectionCommonLocalization.employeesLoggedIn;
-      case CollectionSummaryActivityType.customersCannotPay:
+      case CollectionSummaryActivityType.noOfCustomersThatCannotPay:
         return context.collectionCommonLocalization.customersCannotPay;
-      case CollectionSummaryActivityType.customersWillNotPay:
+      case CollectionSummaryActivityType.noOfCustomersThatWillNotPay:
         return context.collectionCommonLocalization.customersWillNotPay;
-      case CollectionSummaryActivityType.customersNonContactable:
+      case CollectionSummaryActivityType.noOfCustomersNonContactable:
         return context.collectionCommonLocalization.customersNonContactable;
       case CollectionSummaryActivityType.distance:
         return context.collectionCommonLocalization.distance;
@@ -323,7 +321,7 @@ class MyTeamsDetailsScreenView extends StatelessWidget {
     switch (type) {
       case CollectionSummaryMetricsType.totalCollection:
         return context.collectionCommonLocalization.totalCollections;
-      case CollectionSummaryMetricsType.cashDdChkCollection:
+      case CollectionSummaryMetricsType.cashDDChkCollection:
         return context.collectionCommonLocalization.cashDDCheque;
       case CollectionSummaryMetricsType.digitalCollection:
         return context.collectionCommonLocalization.digitalPayments;

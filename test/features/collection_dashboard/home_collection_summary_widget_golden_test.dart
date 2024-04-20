@@ -26,7 +26,7 @@ void main() {
             type: CollectionSummaryMetricsType.digitalCollection),
         CollectionSummaryMetricsEntity(
             value: 1000.00,
-            type: CollectionSummaryMetricsType.cashDdChkCollection),
+            type: CollectionSummaryMetricsType.cashDDChkCollection),
         CollectionSummaryMetricsEntity(
             value: 1000.00, type: CollectionSummaryMetricsType.totalCollection),
       ],
@@ -60,7 +60,7 @@ void main() {
             type: CollectionSummaryMetricsType.digitalCollection),
         CollectionSummaryMetricsEntity(
             value: 100.00,
-            type: CollectionSummaryMetricsType.cashDdChkCollection),
+            type: CollectionSummaryMetricsType.cashDDChkCollection),
         CollectionSummaryMetricsEntity(
             value: 1000.00, type: CollectionSummaryMetricsType.totalCollection),
       ],

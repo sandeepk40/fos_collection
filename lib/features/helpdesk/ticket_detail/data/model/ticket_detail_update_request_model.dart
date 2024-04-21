@@ -4,10 +4,10 @@ part "ticket_detail_update_request_model.g.dart";
 @JsonSerializable()
 class TicketDetailUpdateRequestModel {
   @JsonKey(name: "description")
-  final String? description;
+  late String? description;
 
   @JsonKey(name: "attachments")
-  final List<dynamic>? attachments;
+  late List<dynamic>? attachments;
 
   TicketDetailUpdateRequestModel({this.description, this.attachments});
 

@@ -103,12 +103,6 @@ abstract class HelpDeskLocalizations {
   /// **'Raise a ticket'**
   String get raiseTicket;
 
-  /// No description provided for @open.
-  ///
-  /// In en, this message translates to:
-  /// **'Open'**
-  String get open;
-
   /// No description provided for @resolved.
   ///
   /// In en, this message translates to:
@@ -120,6 +114,42 @@ abstract class HelpDeskLocalizations {
   /// In en, this message translates to:
   /// **'Need a help with your issue?'**
   String get needHelpWithYourIssue;
+
+  /// No description provided for @ticketDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket Details'**
+  String get ticketDetail;
+
+  /// No description provided for @open.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get open;
+
+  /// No description provided for @issueType.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue type'**
+  String get issueType;
+
+  /// No description provided for @issueSubType.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue sub-type'**
+  String get issueSubType;
+
+  /// No description provided for @initialComments.
+  ///
+  /// In en, this message translates to:
+  /// **'Initial Comments'**
+  String get initialComments;
+
+  /// No description provided for @attachments.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachments'**
+  String get attachments;
 }
 
 class _HelpDeskLocalizationsDelegate extends LocalizationsDelegate<HelpDeskLocalizations> {

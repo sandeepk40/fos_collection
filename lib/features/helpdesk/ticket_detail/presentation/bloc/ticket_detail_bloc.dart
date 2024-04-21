@@ -1,11 +1,13 @@
 import "dart:async";
 import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
-import "package:meta/meta.dart";
+import "package:flutter/material.dart";
+import "package:image_picker/image_picker.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../../network/network_service.dart";
 import "../../data/datasource/ticket_detail_api.dart";
+import "../../data/model/ticket_detail_additonal_data_model.dart";
 import "../../data/model/ticket_detail_response_model.dart";
 import "../../data/model/ticket_detail_update_request_model.dart";
 import "../../data/model/ticket_detail_update_response.dart";
@@ -16,6 +18,10 @@ part "ticket_detail_state.dart";
 
 class TicketDetailBloc extends Bloc<TicketDetailEvent, GetUserTicketDataState> {
   final TicketDetailRepository _ticketDetailRepository;
+  late TicketDetailAdditionalData ticketAdditionalData =
+      TicketDetailAdditionalData();
+  late TicketDetail ticketDetail;
+  int count = 0;
 
   TicketDetailBloc({TicketDetailRepository? ticketDetailRepository})
       : _ticketDetailRepository = ticketDetailRepository ??
@@ -26,6 +32,10 @@ class TicketDetailBloc extends Bloc<TicketDetailEvent, GetUserTicketDataState> {
         super(GetUserTicketDataState(status: TicketDetailStateStatus.initial)) {
     on<GetUserTicketDetailEvent>(_onFetchUserTicketDetail);
     on<UpdateTicketEvent>(_onUpdateUserTicketDetail);
+    on<ViewCommetDocumentUploadEvent>(_onAddCommentDocumentClick);
+    on<OnCommentUpdated>(_updateComments);
+    on<UpdateMediaList>(_setMediaList);
+    on<OnMediaItemRemoved>(_removeMediaItem);
   }
 
   FutureOr<void> _onFetchUserTicketDetail(GetUserTicketDetailEvent event,
@@ -33,7 +43,6 @@ class TicketDetailBloc extends Bloc<TicketDetailEvent, GetUserTicketDataState> {
     emit(state.copyWith(
       status: TicketDetailStateStatus.loading,
     ));
-
     final Result<TicketDetailResponseModel> result =
         await _ticketDetailRepository.fetchTicketDetail(
             ticketId: event.ticketId);
@@ -41,7 +50,7 @@ class TicketDetailBloc extends Bloc<TicketDetailEvent, GetUserTicketDataState> {
     if (result is Success<TicketDetailResponseModel>) {
       emit(state.copyWith(
           status: TicketDetailStateStatus.success,
-          ticketDetailModel: result.data));
+          ticketDetailModel: result.data.data));
     } else {
       emit(state.copyWith(
         status: TicketDetailStateStatus.noDataFound,
@@ -57,20 +66,77 @@ class TicketDetailBloc extends Bloc<TicketDetailEvent, GetUserTicketDataState> {
 
     final Result<TicketDetailUpdateResponseModel> result =
         await _ticketDetailRepository.updateTicketDetailData(
-            ticketId: event.ticket ?? "",
+            ticketId: ticketDetail.ticketId ?? "",
             ticketDetailUpdateRequestModel: TicketDetailUpdateRequestModel(
-              description: event.description,
-              attachments: event.attachments,
+              description: ticketAdditionalData.comments,
+              attachments: ticketAdditionalData.files,
             ));
 
     if (result is Success<TicketDetailUpdateResponseModel>) {
       emit(state.copyWith(
-          status: TicketDetailStateStatus.success,
+          ticketDetailModel: ticketDetail,
+          status: TicketDetailStateStatus.updated,
           showMessage: result.data.data));
     } else {
       emit(state.copyWith(
-        status: TicketDetailStateStatus.failure,
+        ticketDetailModel: ticketDetail,
+        status: TicketDetailStateStatus.updateFail,
       ));
     }
+  }
+
+  FutureOr<void> _onAddCommentDocumentClick(ViewCommetDocumentUploadEvent event,
+      Emitter<GetUserTicketDataState> emit) async {
+    emit(state.copyWith(
+      ticketDetailModel: ticketDetail,
+      status: TicketDetailStateStatus.expand,
+    ));
+  }
+
+  Future<void> _updateComments(
+      OnCommentUpdated event, Emitter<GetUserTicketDataState> emit) async {
+    count++;
+    ticketAdditionalData.comments = event.comments;
+    _checkSubmitValid();
+    emit(state.copyWith(
+        additionalData: ticketAdditionalData,
+        key: ValueKey(count),
+        ticketDetailModel: ticketDetail,
+        status: TicketDetailStateStatus.addAdditionalData));
+  }
+
+  Future<void> _setMediaList(
+      UpdateMediaList event, Emitter<GetUserTicketDataState> emit) async {
+    count++;
+    ticketAdditionalData.files.addAll(event.fileList);
+    _checkSubmitValid();
+    emit(state.copyWith(
+        additionalData: ticketAdditionalData,
+        ticketDetailModel: ticketDetail,
+        key: ValueKey(count),
+        status: TicketDetailStateStatus.addAdditionalData));
+  }
+
+  Future<void> _removeMediaItem(
+      OnMediaItemRemoved event, Emitter<TicketDetailState> emit) async {
+    count++;
+    ticketAdditionalData.files.removeAt(event.index);
+    _checkSubmitValid();
+    emit(state.copyWith(
+        additionalData: ticketAdditionalData,
+        ticketDetailModel: ticketDetail,
+        key: ValueKey(count),
+        status: TicketDetailStateStatus.addAdditionalData));
+  }
+
+  void _checkSubmitValid() {
+    bool isValid = true;
+    if (ticketAdditionalData.comments.isEmpty) {
+      isValid = false;
+    }
+    if (ticketAdditionalData.files.isEmpty) {
+      isValid = false;
+    }
+    ticketAdditionalData.isSubmitEnabled = isValid;
   }
 }

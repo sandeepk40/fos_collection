@@ -1,7 +1,6 @@
 import "package:flutter/material.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
-import "../../../helpdesk/presentation/ui/helpdesk_ticket_screen.dart";
 
 class TicketDetailActions {
   TicketDetailActions();
@@ -16,10 +15,10 @@ class TicketDetailActions {
     Navigator.pop(context);
   }
 
-  Future<void> navigateToHelpDeskScreen() async {
-    collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
-      return HelpDeskScreen();
-    }));
+  Future<void> navigateToHelpDeskScreen(String ticketId) async {
+    // collectionGlobalNavigatorKey.currentState
+    //     ?.push(MaterialPageRoute(builder: (context) {
+    //   return HelpdeskScreen();
+    // }));
   }
 }

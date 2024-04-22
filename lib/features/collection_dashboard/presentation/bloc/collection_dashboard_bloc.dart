@@ -22,8 +22,8 @@ import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl
 import "../../../common/master_config.dart";
 import "../../../common/services/data/respository_impl/remote_config_repository_impl.dart";
 import "../../../common/services/domain/repository/remote_config_repository.dart";
+import "../../../common/services/remote_config/remote_config_service.dart";
 import "../../../common/user/data/repository_impl/user_info_repository_impl.dart";
-import '../../../common/services/remote_config/remote_config_manager.dart';
 import "../../../data_sync/inbound/data/repository_impl/allocated_accountsync_manager_impl.dart";
 import "../../../data_sync/inbound/data/repository_impl/allocated_accountsync_repository_impl.dart";
 import "../../../data_sync/inbound/data/repository_impl/config_master_data_repository_impl.dart";
@@ -73,7 +73,7 @@ class CollectionDashboardBloc
         RemoteConfigRepositoryImpl(
             remoteConfigDataDBSource: RemoteConfigDataDBSourceImpl(
                 buildNumber: databaseSchemaVersion),
-            remoteConfigManager: RemoteConfigManager());
+            remoteConfigManager: RemoteConfigService());
     this.connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo();
     this.accountSyncManager = accountSyncManager ??
         AllocatedAccountSyncManagerImpl(

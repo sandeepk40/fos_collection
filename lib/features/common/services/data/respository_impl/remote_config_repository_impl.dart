@@ -6,16 +6,16 @@ import "package:realm/realm.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../domain/entity/remote_config_entity.dart";
 import "../../domain/repository/remote_config_repository.dart";
-import "../../remote_config/remote_config_manager.dart";
+import "../../remote_config/remote_config_service.dart";
 
 class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
-  late RemoteConfigManager remoteConfigManager;
+  late RemoteConfigService remoteConfigManager;
   late RemoteConfigDataDBSource remoteConfigDataDBSource;
 
   RemoteConfigRepositoryImpl(
-      {RemoteConfigManager? remoteConfigManager,
+      {RemoteConfigService? remoteConfigManager,
       RemoteConfigDataDBSource? remoteConfigDataDBSource}) {
-    this.remoteConfigManager = remoteConfigManager ?? RemoteConfigManager();
+    this.remoteConfigManager = remoteConfigManager ?? RemoteConfigService();
     this.remoteConfigDataDBSource = remoteConfigDataDBSource ??
         RemoteConfigDataDBSourceImpl(buildNumber: databaseSchemaVersion);
   }

@@ -157,7 +157,14 @@ class _TicketDetailViewState extends State<TicketDetailView> {
                   }
                 },
                 child: BlocConsumer<TicketDetailBloc, GetUserTicketDataState>(
-                  listener: (context, state) {},
+                  listener: (context, state) {
+                    if (state.status == TicketDetailStateStatus.updateFail) {
+                      _showFailurePopup(context);
+                    } else if (state.status ==
+                        TicketDetailStateStatus.updated) {
+                      _updatedTicketDetailPopup(context, state.showMessage);
+                    }
+                  },
                   builder: (context, state) {
                     if (state.status == TicketDetailStateStatus.failure) {
                       return Expanded(child: NoDataFoundWidget());
@@ -443,10 +450,10 @@ class _TicketDetailViewState extends State<TicketDetailView> {
                                             child: TextButton.icon(
                                               onPressed: () {
                                                 showAddAdditonDataWidget();
-                                                context
-                                                    .read<TicketDetailBloc>()
-                                                    .add(
-                                                        ViewCommetDocumentUploadEvent());
+                                                // context
+                                                //     .read<TicketDetailBloc>()
+                                                //     .add(
+                                                //         ViewCommetDocumentUploadEvent());
                                               },
                                               style: TextButton.styleFrom(),
                                               icon: Icon(

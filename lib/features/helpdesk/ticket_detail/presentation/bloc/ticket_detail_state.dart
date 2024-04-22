@@ -29,7 +29,6 @@ class GetUserTicketDataState extends TicketDetailState {
   final TicketDetailStateStatus? status;
   bool? isSubmitEnable;
   String? showMessage;
-  bool? isExpanded;
   final Key? key;
 
   GetUserTicketDataState({
@@ -38,7 +37,6 @@ class GetUserTicketDataState extends TicketDetailState {
     this.ticketDetailModel,
     this.additionalData,
     this.isSubmitEnable,
-    this.isExpanded,
     this.status = TicketDetailStateStatus.none,
   });
 
@@ -47,11 +45,9 @@ class GetUserTicketDataState extends TicketDetailState {
       Key? key,
       TicketDetail? ticketDetailModel,
       TicketDetailAdditionalData? additionalData,
-      bool? isExpanded,
       String? showMessage,
       bool? isSubmitEnable}) {
     return GetUserTicketDataState(
-        isExpanded: this.isExpanded ?? isExpanded,
         showMessage: this.showMessage ?? showMessage,
         key: key ?? this.key,
         ticketDetailModel: ticketDetailModel,
@@ -61,11 +57,6 @@ class GetUserTicketDataState extends TicketDetailState {
   }
 
   @override
-  List<Object?> get props => <Object?>[
-        ticketDetailModel,
-        isSubmitEnable,
-        isExpanded,
-        additionalData,
-        key
-      ];
+  List<Object?> get props =>
+      <Object?>[ticketDetailModel, isSubmitEnable, additionalData, key, status];
 }

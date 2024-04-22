@@ -1,0 +1,65 @@
+import "dart:async";
+import "package:bloc/bloc.dart";
+import "package:equatable/equatable.dart";
+import "package:meta/meta.dart";
+import "package:network/repository/models/result.dart";
+import "package:network/utils/connectivity_info.dart";
+import "../../../../../network/network_service.dart";
+import "../../data/datasource/helpdesk_ticket_api.dart";
+import "../../data/model/helpdesk_get_ticket_response_model.dart";
+import "../../data/repository_impl/helpdesk_repository_impl.dart";
+import "../../domain/repositories/helpdesk_repository.dart";
+import '../../helpdesk_constants.dart';
+part "helpdesk_ticket_event.dart";
+part "helpdesk_ticket_state.dart";
+
+class HelpDeskTicketBloc
+    extends Bloc<HelpdeskTicketEvent, GetUserTicketDataState> {
+  late HelpdeskRepository helpdeskRepository;
+
+  HelpDeskTicketBloc({
+    HelpdeskRepository? helpdeskRepository,
+  }) : super(
+            GetUserTicketDataState(status: HelpdeskTicketStateStatus.initial)) {
+    this.helpdeskRepository = helpdeskRepository ??
+        HelpdeskRepositoryImpl(
+            networkInfo: NetworkConnectivityInfo(),
+            helpdeskTicketApi:
+                HelpdeskTicketApi(CollectionNetworkClient().dio));
+
+    on<GetUserTicketEvent>(_onFetchUserTicket);
+  }
+
+  FutureOr<void> _onFetchUserTicket(
+      GetUserTicketEvent event, Emitter<GetUserTicketDataState> emit) async {
+    emit(state.copyWith(
+      status: HelpdeskTicketStateStatus.loading,
+    ));
+
+    Result<HelpdeskGetTicketResponseModel> result =
+        await helpdeskRepository.getTicket();
+
+    if (result is Success<HelpdeskGetTicketResponseModel>) {
+      emit(state.copyWith(
+          status: HelpdeskTicketStateStatus.success,
+          listHelpdeskTicketOpen: _getFliterTicketBasedOnStatus(
+              status: HelpdeskConstants.kOpen,
+              helpdeckTicketList: result.data.data ?? []),
+          listHelpdeskTicketResolved: _getFliterTicketBasedOnStatus(
+              status: HelpdeskConstants.kResolved,
+              helpdeckTicketList: result.data.data ?? [])));
+    } else {
+      emit(state.copyWith(
+        status: HelpdeskTicketStateStatus.noDataFound,
+      ));
+    }
+  }
+
+  List<HelpdeskTicketData> _getFliterTicketBasedOnStatus(
+      {required List<HelpdeskTicketData> helpdeckTicketList,
+      required String status}) {
+    return helpdeckTicketList
+        .where((helpdeskTicket) => helpdeskTicket.status == status)
+        .toList();
+  }
+}

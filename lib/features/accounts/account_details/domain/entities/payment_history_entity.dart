@@ -2,6 +2,7 @@ import "dart:collection";
 import "package:equatable/equatable.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/extensions/enum_extensions.dart";
 import "../../data/model/payment_history_response_model.dart";
 import "../../presentation/ui/components/table_widget.dart";
 import "package:intl/intl.dart";
@@ -23,6 +24,9 @@ class PaymentHistoryEntity extends Equatable {
   String? branch;
   String? gstinnumber;
   String? userId;
+  String? accountHolderName;
+  String? accountNumber;
+  String? ifscCode;
 
   PaymentHistoryEntity({
     this.payments,
@@ -39,43 +43,54 @@ class PaymentHistoryEntity extends Equatable {
     this.gstinnumber,
     this.userId,
     this.nachCurrentStatusTypes,
+    this.accountNumber,
+    this.accountHolderName,
+    this.ifscCode,
   });
 
-  PaymentHistoryEntity copyWith(
-      {List<PaymentHistoryItemEntity>? payments,
-      String? lastReceiptIssuedMobileNo,
-      String? currentNACHMandateStatus,
-      bool? isLoading,
-      String? status,
-      String? state,
-      String? contactNo,
-      String? hpaNo,
-      String? principalPlaceForBusiness,
-      String? mahindraFinanceBranchAddress,
-      String? branch,
-      String? userId,
-      NachCurrentStatusTypes? nachCurrentStatusTypes,
-      String? gstinnumber}) {
+  PaymentHistoryEntity copyWith({
+    List<PaymentHistoryItemEntity>? payments,
+    String? lastReceiptIssuedMobileNo,
+    String? currentNACHMandateStatus,
+    bool? isLoading,
+    String? status,
+    String? state,
+    String? contactNo,
+    String? hpaNo,
+    String? principalPlaceForBusiness,
+    String? mahindraFinanceBranchAddress,
+    String? branch,
+    String? userId,
+    NachCurrentStatusTypes? nachCurrentStatusTypes,
+    String? gstinnumber,
+    String? accountNumber,
+    String? accountHolderName,
+    String? ifscCode,
+  }) {
     return PaymentHistoryEntity(
-        currentNACHMandateStatus:
-            currentNACHMandateStatus ?? this.currentNACHMandateStatus,
-        lastReceiptIssuedMobileNo:
-            lastReceiptIssuedMobileNo ?? this.lastReceiptIssuedMobileNo,
-        payments: payments ?? this.payments,
-        isLoading: isLoading ?? this.isLoading,
-        status: status ?? this.status,
-        state: state ?? this.state,
-        hpaNo: hpaNo ?? this.hpaNo,
-        contactNo: contactNo ?? this.contactNo,
-        branch: branch ?? this.branch,
-        userId: userId ?? this.userId,
-        gstinnumber: gstinnumber ?? this.gstinnumber,
-        mahindraFinanceBranchAddress:
-            mahindraFinanceBranchAddress ?? this.mahindraFinanceBranchAddress,
-        nachCurrentStatusTypes:
-            nachCurrentStatusTypes ?? this.nachCurrentStatusTypes,
-        principalPlaceForBusiness:
-            principalPlaceForBusiness ?? this.principalPlaceForBusiness);
+      currentNACHMandateStatus:
+          currentNACHMandateStatus ?? this.currentNACHMandateStatus,
+      lastReceiptIssuedMobileNo:
+          lastReceiptIssuedMobileNo ?? this.lastReceiptIssuedMobileNo,
+      payments: payments ?? this.payments,
+      isLoading: isLoading ?? this.isLoading,
+      status: status ?? this.status,
+      state: state ?? this.state,
+      hpaNo: hpaNo ?? this.hpaNo,
+      contactNo: contactNo ?? this.contactNo,
+      branch: branch ?? this.branch,
+      userId: userId ?? this.userId,
+      gstinnumber: gstinnumber ?? this.gstinnumber,
+      mahindraFinanceBranchAddress:
+          mahindraFinanceBranchAddress ?? this.mahindraFinanceBranchAddress,
+      nachCurrentStatusTypes:
+          nachCurrentStatusTypes ?? this.nachCurrentStatusTypes,
+      principalPlaceForBusiness:
+          principalPlaceForBusiness ?? this.principalPlaceForBusiness,
+      accountNumber: accountNumber ?? this.accountNumber,
+      accountHolderName: accountHolderName ?? this.accountHolderName,
+      ifscCode: ifscCode ?? this.ifscCode,
+    );
   }
 
   LinkedHashMap<String, List<TableCell>>? paymentHistoryDetails() {
@@ -90,7 +105,10 @@ class PaymentHistoryEntity extends Equatable {
       TableCell(cellText: "")
     ];
     paymentHistoryTableData[kCurrentNACHMandateStatus] = [
-      TableCell(cellText: currentNACHMandateStatus ?? ""),
+      TableCell(
+          cellText: currentNACHMandateStatus != null
+              ? (currentNACHMandateStatus ?? "").capitalizeWithLowercase()
+              : ""),
       TableCell(cellText: getNachHyperLinkButtonTitle(), isHyperLink: true)
     ];
     return paymentHistoryTableData;
@@ -99,7 +117,7 @@ class PaymentHistoryEntity extends Equatable {
   String getNachHyperLinkButtonTitle() {
     switch (nachCurrentStatusTypes) {
       case NachCurrentStatusTypes.active:
-        return kSwap;
+        return "";
       case NachCurrentStatusTypes.inActive:
         return kRegister;
       case NachCurrentStatusTypes.rejected:

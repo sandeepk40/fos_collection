@@ -9,6 +9,7 @@ import "../../data/datasource/helpdesk_ticket_api.dart";
 import "../../data/model/helpdesk_get_ticket_response_model.dart";
 import "../../data/repository_impl/helpdesk_repository_impl.dart";
 import "../../domain/repositories/helpdesk_repository.dart";
+import '../../helpdesk_constants.dart';
 part "helpdesk_ticket_event.dart";
 part "helpdesk_ticket_state.dart";
 
@@ -42,9 +43,11 @@ class HelpDeskTicketBloc
       emit(state.copyWith(
           status: HelpdeskTicketStateStatus.success,
           listHelpdeskTicketOpen: _getFliterTicketBasedOnStatus(
-              status: "Open", helpdeckTicketList: result.data.data ?? []),
+              status: HelpdeskConstants.kOpen,
+              helpdeckTicketList: result.data.data ?? []),
           listHelpdeskTicketResolved: _getFliterTicketBasedOnStatus(
-              status: "Resolved", helpdeckTicketList: result.data.data ?? [])));
+              status: HelpdeskConstants.kResolved,
+              helpdeckTicketList: result.data.data ?? [])));
     } else {
       emit(state.copyWith(
         status: HelpdeskTicketStateStatus.noDataFound,

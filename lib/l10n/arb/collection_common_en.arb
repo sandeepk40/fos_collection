@@ -185,6 +185,7 @@
 "issueType":"Issue type",
 "issueSubType":"Issue sub-type",
 "initialComments":"Initial Comments",
-"attachments":"Attachments"
+"attachments":"Attachments",
+"addCommentsAndAttachments":"Add Comments/Attachments"
 }
  

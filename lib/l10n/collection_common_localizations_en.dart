@@ -561,4 +561,7 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get attachments => 'Attachments';
+
+  @override
+  String get addCommentsAndAttachments => 'Add Comments/Attachments';
 }

@@ -1206,6 +1206,12 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'Attachments'**
   String get attachments;
+
+  /// No description provided for @addCommentsAndAttachments.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Comments/Attachments'**
+  String get addCommentsAndAttachments;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

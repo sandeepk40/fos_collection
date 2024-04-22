@@ -35,7 +35,7 @@ class TicketDetailBloc extends Bloc<TicketDetailEvent, GetUserTicketDataState> {
         super(GetUserTicketDataState(status: TicketDetailStateStatus.initial)) {
     on<GetUserTicketDetailEvent>(_onFetchUserTicketDetail);
     on<UpdateTicketEvent>(_onUpdateUserTicketDetail);
-    on<ViewCommetDocumentUploadEvent>(_onAddCommentDocumentClick);
+    on<ViewCommetDocumentUploadEvent>(onAddCommentDocumentClick);
     on<OnCommentUpdated>(_updateComments);
     on<UpdateMediaList>(_setMediaList);
     on<OnMediaItemRemoved>(_removeMediaItem);
@@ -43,24 +43,41 @@ class TicketDetailBloc extends Bloc<TicketDetailEvent, GetUserTicketDataState> {
 
   FutureOr<void> _onFetchUserTicketDetail(GetUserTicketDetailEvent event,
       Emitter<GetUserTicketDataState> emit) async {
+    ticketAdditionalData.isExpanded = false;
+    ticketDetail = TicketDetail(
+        intialComment: "Decrypted error response successful",
+        ticketId: "",
+        issueSubType: "Technical error",
+        issueType: "Deep technical error",
+        createdOn: "23 May 2023",
+        attachments: [
+          Attachments(name: "pexels-pixabay-47367.jpg", attachmentUrl: ""),
+          Attachments(name: "aadhar-pixabay-47367.jpg", attachmentUrl: "")
+        ],
+        status: "Open");
+
     emit(state.copyWith(
-      status: TicketDetailStateStatus.loading,
-    ));
+        additionalData: ticketAdditionalData,
+        status: TicketDetailStateStatus.success,
+        ticketDetailModel: ticketDetail));
+    // emit(state.copyWith(
+    //   status: TicketDetailStateStatus.loading,
+    // ));
 
-    final Result<TicketDetailResponseModel> result =
-        await _ticketDetailRepository.fetchTicketDetail(
-            ticketId: event.ticketId);
+    // final Result<TicketDetailResponseModel> result =
+    //     await _ticketDetailRepository.fetchTicketDetail(
+    //         ticketId: event.ticketId);
 
-    if (result is Success<TicketDetailResponseModel>) {
-      ticketDetail = result.data.data;
-      emit(state.copyWith(
-          status: TicketDetailStateStatus.success,
-          ticketDetailModel: ticketDetail));
-    } else {
-      emit(state.copyWith(
-        status: TicketDetailStateStatus.noDataFound,
-      ));
-    }
+    // if (result is Success<TicketDetailResponseModel>) {
+    //   ticketDetail = result.data.data;
+    //   emit(state.copyWith(
+    //       status: TicketDetailStateStatus.success,
+    //       ticketDetailModel: ticketDetail));
+    // } else {
+    //   emit(state.copyWith(
+    //     status: TicketDetailStateStatus.noDataFound,
+    //   ));
+    // }
   }
 
   FutureOr<void> _onUpdateUserTicketDetail(
@@ -98,15 +115,12 @@ class TicketDetailBloc extends Bloc<TicketDetailEvent, GetUserTicketDataState> {
     }
   }
 
-  FutureOr<void> _onAddCommentDocumentClick(ViewCommetDocumentUploadEvent event,
-      Emitter<GetUserTicketDataState> emit) async {
+  void onAddCommentDocumentClick(ViewCommetDocumentUploadEvent event,
+      Emitter<GetUserTicketDataState> emit) {
+    ticketAdditionalData.isExpanded = true;
     emit(state.copyWith(
       ticketDetailModel: ticketDetail,
-      status: TicketDetailStateStatus.updated,
-    ));
-    emit(state.copyWith(
-      ticketDetailModel: ticketDetail,
-      status: TicketDetailStateStatus.success,
+      status: TicketDetailStateStatus.addAdditionalData,
     ));
   }
 

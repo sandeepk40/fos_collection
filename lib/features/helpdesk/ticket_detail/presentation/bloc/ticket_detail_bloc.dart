@@ -1,4 +1,7 @@
 import "dart:async";
+import "dart:io";
+import "dart:convert";
+import "dart:typed_data";
 import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
@@ -20,7 +23,7 @@ class TicketDetailBloc extends Bloc<TicketDetailEvent, GetUserTicketDataState> {
   final TicketDetailRepository _ticketDetailRepository;
   late TicketDetailAdditionalData ticketAdditionalData =
       TicketDetailAdditionalData();
-  late TicketDetail ticketDetail;
+  late TicketDetail? ticketDetail;
   int count = 0;
 
   TicketDetailBloc({TicketDetailRepository? ticketDetailRepository})
@@ -43,14 +46,16 @@ class TicketDetailBloc extends Bloc<TicketDetailEvent, GetUserTicketDataState> {
     emit(state.copyWith(
       status: TicketDetailStateStatus.loading,
     ));
+
     final Result<TicketDetailResponseModel> result =
         await _ticketDetailRepository.fetchTicketDetail(
             ticketId: event.ticketId);
 
     if (result is Success<TicketDetailResponseModel>) {
+      ticketDetail = result.data.data;
       emit(state.copyWith(
           status: TicketDetailStateStatus.success,
-          ticketDetailModel: result.data.data));
+          ticketDetailModel: ticketDetail));
     } else {
       emit(state.copyWith(
         status: TicketDetailStateStatus.noDataFound,
@@ -64,12 +69,20 @@ class TicketDetailBloc extends Bloc<TicketDetailEvent, GetUserTicketDataState> {
       status: TicketDetailStateStatus.loading,
     ));
 
+    List<dynamic>? attachment;
+    if (ticketAdditionalData.files.isNotEmpty) {
+      attachment = [];
+      for (var file in ticketAdditionalData.files) {
+        attachment.add(await imageToBase64(file));
+      }
+    }
+
     final Result<TicketDetailUpdateResponseModel> result =
         await _ticketDetailRepository.updateTicketDetailData(
-            ticketId: ticketDetail.ticketId ?? "",
+            ticketId: ticketDetail?.ticketId ?? "",
             ticketDetailUpdateRequestModel: TicketDetailUpdateRequestModel(
               description: ticketAdditionalData.comments,
-              attachments: ticketAdditionalData.files,
+              attachments: attachment,
             ));
 
     if (result is Success<TicketDetailUpdateResponseModel>) {
@@ -89,7 +102,11 @@ class TicketDetailBloc extends Bloc<TicketDetailEvent, GetUserTicketDataState> {
       Emitter<GetUserTicketDataState> emit) async {
     emit(state.copyWith(
       ticketDetailModel: ticketDetail,
-      status: TicketDetailStateStatus.expand,
+      status: TicketDetailStateStatus.updated,
+    ));
+    emit(state.copyWith(
+      ticketDetailModel: ticketDetail,
+      status: TicketDetailStateStatus.success,
     ));
   }
 
@@ -138,5 +155,14 @@ class TicketDetailBloc extends Bloc<TicketDetailEvent, GetUserTicketDataState> {
       isValid = false;
     }
     ticketAdditionalData.isSubmitEnabled = isValid;
+  }
+
+  Future<String> imageToBase64(XFile file) async {
+    File imageFile = File(file.path);
+    // Read bytes from the file object
+    Uint8List bytes = await imageFile.readAsBytes();
+    // base64 encode the bytes
+    String base64String = base64.encode(bytes);
+    return base64String;
   }
 }

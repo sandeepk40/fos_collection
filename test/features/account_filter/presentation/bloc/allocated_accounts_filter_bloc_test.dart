@@ -1,5 +1,5 @@
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/accounts/account_filter/domain/entities/category_entity.dart";
+import 'package:fos_collection/core/components/filter/domain/category_entity.dart';
 import "package:fos_collection/features/accounts/account_filter/domain/repositories/allocated_accounts_filters_repository.dart";
 import "package:fos_collection/features/accounts/account_filter/presentation/bloc/allocated_accounts_filter_bloc.dart";
 import "package:mocktail/mocktail.dart";
@@ -55,7 +55,7 @@ void main() {
 
       // Act
       filterBloc.add(UpdateFilterDateEvent(
-          filterList: getListMainCategories(), isSortOptionSelected: true));
+          filterList: getListMainCategories(), isSortOptionSelected: 0));
       await Future.delayed(const Duration(seconds: 1), () {});
       // Assert
       assert(filterBloc.filterDataList?.first.name.isEmpty == true);

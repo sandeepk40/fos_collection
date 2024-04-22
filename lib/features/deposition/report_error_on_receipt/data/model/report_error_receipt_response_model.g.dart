@@ -10,9 +10,9 @@ ReportErrReceiptResponseModel _$ReportErrReceiptResponseModelFromJson(
         Map<String, dynamic> json) =>
     ReportErrReceiptResponseModel(
       status: json['status'] as String? ?? '',
-      receiptData: json['data'] == null
-          ? null
-          : ReceiptData.fromJson(json['data'] as Map<String, dynamic>),
+      receiptData: (json['data'] as List<dynamic>?)
+          ?.map((e) => ReceiptData.fromJson(e as Map<String, dynamic>))
+          .toList(),
       errorCode: json['errorCode'] as String? ?? '',
       errorResponse: json['errorMessages'] == null
           ? null

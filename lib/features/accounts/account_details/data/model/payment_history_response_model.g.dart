@@ -44,12 +44,18 @@ PaymentHistoryData _$PaymentHistoryDataFromJson(Map<String, dynamic> json) =>
       branch: json['branch'] as String? ?? '',
       state: json['state'] as String? ?? '',
       gstinnumber: json['gstinnumber'] as String? ?? '',
+      accountHolderName: json['accountHolderName'] as String? ?? '',
+      accountNumber: json['accountNumber'] as String? ?? '',
+      ifscCode: json['ifscCode'] as String? ?? '',
     );
 
 Map<String, dynamic> _$PaymentHistoryDataToJson(PaymentHistoryData instance) =>
     <String, dynamic>{
       'hpaNo': instance.hpaNo,
       'natchStatus': instance.currentNACHMandateStatus,
+      'accountHolderName': instance.accountHolderName,
+      'accountNumber': instance.accountNumber,
+      'ifscCode': instance.ifscCode,
       'paymentHistory': instance.paymentHistory,
       'principalPlaceForBusiness': instance.principalPlaceForBusiness,
       'mahindraFinanceBranchAddress': instance.mahindraFinanceBranchAddress,
@@ -108,6 +114,8 @@ PaymentsData _$PaymentsDataFromJson(Map<String, dynamic> json) => PaymentsData(
               .toList() ??
           [],
       isReceiptPrintable: json['isReceiptPrintable'] as bool? ?? false,
+      status: json['status'] as String? ?? '',
+      hasError: json['hasError'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$PaymentsDataToJson(PaymentsData instance) =>
@@ -124,4 +132,6 @@ Map<String, dynamic> _$PaymentsDataToJson(PaymentsData instance) =>
       'ifscCode': instance.ifscCode,
       'isReceiptPrintable': instance.isReceiptPrintable,
       'transactionDetails': instance.transactionDetails,
+      'status': instance.status,
+      'hasError': instance.hasError,
     };

@@ -1,3 +1,5 @@
+import "collection_enums.dart";
+
 enum CaseType { pd, sbc, hbc, npc, bd, dl }
 
 enum RiskType { veryLowRisk, lowRisk, mediumRisk, highRisk, veryHighRisk, none }
@@ -55,6 +57,11 @@ enum PTPMoMFields {
   haveYouSeenFIR,
   vehicleSeized,
   deathCertificate,
+  consentLetter,
+  medicalReport,
+  fir,
+  notaryAgreement,
+  govtLetterForVehicleSeize,
   none
 }
 
@@ -131,11 +138,23 @@ enum DocSubTypes {
   final String typeName;
 }
 
+enum AlertType {
+  preApprovedSettlement,
+  settlement,
+  legalInitiated,
+  repossessStatus,
+  aicPendingStatus,
+  linkedLoans,
+  nachStatus,
+  none,
+}
+
 enum NachCurrentStatusTypes {
   active,
   inActive,
   pending,
   declined,
   rejected,
+  initiated,
   none;
 }

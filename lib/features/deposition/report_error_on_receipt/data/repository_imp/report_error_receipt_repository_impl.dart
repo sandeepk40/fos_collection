@@ -20,33 +20,43 @@ class ReportErrReceiptRepositoryImpl extends ReportErrReceiptRepository {
   }
 
   @override
-  Future<Result<ReceiptDataEntity>> reportErrorReceipt(String receiptNo) async {
-    if (await networkInfo.isConnected() == false) {
+  Future<Result<List<ReceiptDataEntity>>> reportErrorReceipt(
+      List<String> receiptNos) async {
+    if (await networkInfo.isInternetAvailable() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
       ReportErrReceiptResponseModel response =
           await _reportErrReceiptApi.reportErrReceiptService(
               reportErrRequestModel:
-                  ReportErrRequestModel(receiptNo: receiptNo));
+                  ReportErrRequestModel(receiptNo: receiptNos));
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
-          return Result.success(ReceiptDataEntity(
-              receiptNo: response.receiptData?.receiptNo,
-              accountType: response.receiptData?.accountType,
-              branch: response.receiptData?.branch,
-              customerName: response.receiptData?.customerName,
-              errorReportedDate: response.receiptData?.errorReportedDate,
-              hasError: response.receiptData?.hasError,
-              hpaNo: response.receiptData?.hpaNo,
-              receiptAmount: response.receiptData?.receiptAmount,
-              receiptDate: response.receiptData?.receiptDate,
-              paymentMode: response.receiptData?.paymentMode));
+          return Result.success(mapReceiptDataEntity(response.receiptData));
+
         case APIStatus.failure:
           return Result.failure(response.errorResponse);
       }
     } catch (e) {
       return Result.apiFailure(e);
     }
+  }
+
+  List<ReceiptDataEntity> mapReceiptDataEntity(
+      List<ReceiptData>? rejectedReceiptData) {
+    return rejectedReceiptData
+            ?.map((e) => ReceiptDataEntity(
+                receiptNo: e.receiptNo,
+                accountType: e.accountType,
+                branch: e.branch,
+                customerName: e.customerName,
+                errorReportedDate: e.errorReportedDate,
+                hasError: e.hasError,
+                hpaNo: e.hpaNo,
+                receiptAmount: e.receiptAmount,
+                receiptDate: e.receiptDate,
+                paymentMode: e.paymentMode))
+            .toList() ??
+        [];
   }
 }

@@ -7,7 +7,7 @@ import "package:flutter/material.dart";
 class PlaceOfDepositWidget extends StatelessWidget {
   final String title;
   final List<String>? radioOptions;
-  final selectedOption;
+  final String? selectedOption;
   final Function(String)? onSelected;
   final bool? isEnabled;
 

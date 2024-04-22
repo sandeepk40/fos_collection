@@ -37,6 +37,15 @@ class PaymentHistoryData {
   @JsonKey(name: "natchStatus", defaultValue: "")
   late String? currentNACHMandateStatus;
 
+  @JsonKey(name: "accountHolderName", defaultValue: "")
+  late String? accountHolderName;
+
+  @JsonKey(name: "accountNumber", defaultValue: "")
+  late String? accountNumber;
+
+  @JsonKey(name: "ifscCode", defaultValue: "")
+  late String? ifscCode;
+
   @JsonKey(name: "paymentHistory", defaultValue: [])
   late List<PaymentsData>? paymentHistory;
 
@@ -64,6 +73,9 @@ class PaymentHistoryData {
     this.branch,
     this.state,
     this.gstinnumber,
+    this.accountHolderName,
+    this.accountNumber,
+    this.ifscCode,
   });
 
   factory PaymentHistoryData.fromJson(Map<String, dynamic> json) =>
@@ -147,6 +159,12 @@ class PaymentsData {
   @JsonKey(name: "transactionDetails", defaultValue: [])
   late List<TransactionType>? transactionDetails;
 
+  @JsonKey(name: "status", defaultValue: "")
+  late String? status;
+
+  @JsonKey(name: "hasError", defaultValue: false)
+  late bool? hasError;
+
   PaymentsData(
       {this.paymentId,
       this.receiptNo,
@@ -159,7 +177,9 @@ class PaymentsData {
       this.instrumentDate,
       this.ifscCode,
       this.transactionDetails,
-      this.isReceiptPrintable});
+      this.isReceiptPrintable,
+      this.status,
+      this.hasError});
 
   factory PaymentsData.fromJson(Map<String, dynamic> json) =>
       _$PaymentsDataFromJson(json);

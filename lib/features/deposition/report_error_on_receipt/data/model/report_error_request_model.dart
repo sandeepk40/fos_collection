@@ -3,7 +3,7 @@ part "report_error_request_model.g.dart";
 
 @JsonSerializable()
 class ReportErrRequestModel {
-  final String receiptNo;
+  final List<String> receiptNo;
 
   ReportErrRequestModel({
     required this.receiptNo,

@@ -37,35 +37,35 @@ void main() {
       ReportErrReceiptResponseModel(status: "failure", receiptData: null);
 
   ReportErrRequestModel reportErrRequestModel =
-      ReportErrRequestModel(receiptNo: "12242425");
+      ReportErrRequestModel(receiptNo: ["12242425"]);
 
   group("Report Error on receipt", () {
     test("Report Error on receipt when Network is not connected", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(false));
       when(() => mockReportErrReceiptApi.reportErrReceiptService(
               reportErrRequestModel: reportErrRequestModel))
           .thenAnswer(
               (_) => Future.value(reportErrReceiptFailureResponseModel));
       // act
-      Result<ReceiptDataEntity> result =
-          await reportErrReceiptRepositoryImpl.reportErrorReceipt("12242425");
+      Result<List<ReceiptDataEntity>> result =
+          await reportErrReceiptRepositoryImpl.reportErrorReceipt(["12242425"]);
       //Assert
       expect(result.status, Status.Failure);
     });
 
     test("Report Error on receipt when API failure", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockReportErrReceiptApi.reportErrReceiptService(
               reportErrRequestModel: reportErrRequestModel))
           .thenAnswer(
               (_) => Future.value(reportErrReceiptFailureResponseModel));
       // act
-      Result<ReceiptDataEntity> result =
-          await reportErrReceiptRepositoryImpl.reportErrorReceipt("12242425");
+      Result<List<ReceiptDataEntity>> result =
+          await reportErrReceiptRepositoryImpl.reportErrorReceipt(["12242425"]);
       //Assert
       expect(result.status, Status.Failure);
     });

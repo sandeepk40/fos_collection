@@ -6,28 +6,31 @@ import "package:golden_toolkit/golden_toolkit.dart";
 import "../../../../common/testable_widget_wrapper.dart";
 
 void main() {
-  var builder;
+  late GoldenBuilder builder;
 
   setUp(
-        () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},
+    () => {builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)},
   );
 
   testGoldens(
     "Record PTP Time Component",
-        (tester) async {
+    (tester) async {
       builder
         ..addScenario(
-          "Denomination component ",
-          DenominationWidget(
-            denominationList: [DenominationEntity("500", 0, 0),DenominationEntity("600", 0, 0)],
-            onDeletePressed: (value) { },
-            onValueChanged: (int, value ) { },
-            onAddPressed: (value) { },)
-        );
+            "Denomination component ",
+            DenominationWidget(
+              denominationList: [
+                DenominationEntity("500", 0, 0),
+                DenominationEntity("600", 0, 0)
+              ],
+              onDeletePressed: (value) {},
+              onValueChanged: () {},
+              onAddPressed: (value) {},
+            ));
       await tester.pumpWidgetBuilder(builder.build(),
-          wrapper: collectionMaterialWidgetWrapper(
-          ));
-      await screenMatchesGolden(tester, "fc_denomination_component_golden_test");
+          wrapper: collectionMaterialWidgetWrapper());
+      await screenMatchesGolden(
+          tester, "fc_denomination_component_golden_test");
     },
   );
 }

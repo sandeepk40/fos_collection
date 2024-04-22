@@ -55,8 +55,9 @@ GetBankAccountsData _$GetBankAccountsDataFromJson(Map<String, dynamic> json) =>
       accountHolderName: json['accountHolderName'] as String? ?? '',
       accountType: json['accountType'] as String? ?? '',
       isRegistered: json['isRegistered'] as bool? ?? false,
-      status: json['status'] as String? ?? '',
-      isNameMatched: json['isNameMatched'] as bool? ?? false,
+      nachStatus: json['nachStatus'] as String? ?? '',
+      nameMatchedPercent: json['nameMatchedPercent'] as String? ?? '',
+      bankAccountDetailsId: json['bankAccountDetailsId'] as int? ?? 0,
     );
 
 Map<String, dynamic> _$GetBankAccountsDataToJson(
@@ -69,6 +70,7 @@ Map<String, dynamic> _$GetBankAccountsDataToJson(
       'accountHolderName': instance.accountHolderName,
       'accountType': instance.accountType,
       'isRegistered': instance.isRegistered,
-      'status': instance.status,
-      'isNameMatched': instance.isNameMatched,
+      'nachStatus': instance.nachStatus,
+      'nameMatchedPercent': instance.nameMatchedPercent,
+      'bankAccountDetailsId': instance.bankAccountDetailsId,
     };

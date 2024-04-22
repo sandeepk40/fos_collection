@@ -391,6 +391,14 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   }
 
   @override
+  String get consumedLimitErrorText => 'Cluster level cash limit exceeded for this customer. Please collect payment using Cheque/DD or digital mode';
+
+  @override
+  String consumedLimitCollectPaymentCashErrorText(String allowedAmount) {
+    return 'Based on cluster cash limit, max. of Rs.$allowedAmount cash payment is only allowed currently.';
+  }
+
+  @override
   String get ptpMomHistory => 'PTP/MOM history';
 
   @override
@@ -490,14 +498,6 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   String get cashOffline => 'Cash Offline';
 
   @override
-  String get consumedLimitErrorText => 'Cluster level cash limit exceeded for this customer. Please collect payment using Cheque/DD or digital mode';
-
-  @override
-  String consumedLimitCollectPaymentCashErrorText(String allowedAmount) {
-    return 'Based on cluster cash limit, max. of Rs.$allowedAmount cash payment is only allowed currently.';
-  }
-
-  @override
   String get noSearchRecordFoundText => 'No Results Found for';
 
   @override
@@ -517,4 +517,25 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
 
   @override
   String get removeReportedErrButtonPrefix => 'Remove reported error on';
+
+  @override
+  String get contentLetter => 'Consent letter for settlement';
+
+  @override
+  String get notaryAgreementText => 'Notary agreement';
+
+  @override
+  String get govtLetterForVehicleSeizeText => 'Govt letter for vehicle seize';
+
+  @override
+  String get medicalReportText => 'Medical report';
+
+  @override
+  String get remove_err_receipt_error_msg => 'Receipt marked as error. Please remove the error marked against the receipt to print';
+
+  @override
+  String get mostRecentReceipt => 'Most recent receipt';
+
+  @override
+  String get rejectedCashReceipts => 'Rejected cash receipts';
 }

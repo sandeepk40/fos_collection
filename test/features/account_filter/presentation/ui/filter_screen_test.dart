@@ -1,5 +1,5 @@
 import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dart";
-import "package:fos_collection/features/accounts/account_filter/domain/entities/category_entity.dart";
+import 'package:fos_collection/core/components/filter/domain/category_entity.dart';
 import "package:fos_collection/features/accounts/account_filter/presentation/bloc/allocated_accounts_filter_bloc.dart";
 import "package:fos_collection/features/accounts/account_filter/presentation/ui/filter_screen.dart";
 import "package:mocktail/mocktail.dart" as mocktail;

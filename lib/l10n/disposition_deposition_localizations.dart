@@ -859,6 +859,18 @@ abstract class DispositionAndDepositionLocalizations {
   /// **'Installment amount exceeds daily cash collection limit of ₹. {kDailyCashCollectionLimit}. Please use any other payment mode other than cash.'**
   String dailyCashLimitErrorMessage(String kDailyCashCollectionLimit);
 
+  /// No description provided for @consumedLimitErrorText.
+  ///
+  /// In en, this message translates to:
+  /// **'Cluster level cash limit exceeded for this customer. Please collect payment using Cheque/DD or digital mode'**
+  String get consumedLimitErrorText;
+
+  /// No description provided for @consumedLimitCollectPaymentCashErrorText.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on cluster cash limit, max. of Rs.{allowedAmount} cash payment is only allowed currently.'**
+  String consumedLimitCollectPaymentCashErrorText(String allowedAmount);
+
   /// No description provided for @ptpMomHistory.
   ///
   /// In en, this message translates to:
@@ -1057,18 +1069,6 @@ abstract class DispositionAndDepositionLocalizations {
   /// **'Cash Offline'**
   String get cashOffline;
 
-  /// No description provided for @consumedLimitErrorText.
-  ///
-  /// In en, this message translates to:
-  /// **'Cluster level cash limit exceeded for this customer. Please collect payment using Cheque/DD or digital mode'**
-  String get consumedLimitErrorText;
-
-  /// No description provided for @consumedLimitCollectPaymentCashErrorText.
-  ///
-  /// In en, this message translates to:
-  /// **'Based on cluster cash limit, max. of Rs.{allowedAmount} cash payment is only allowed currently.'**
-  String consumedLimitCollectPaymentCashErrorText(String allowedAmount);
-
   /// No description provided for @noSearchRecordFoundText.
   ///
   /// In en, this message translates to:
@@ -1110,6 +1110,48 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'Remove reported error on'**
   String get removeReportedErrButtonPrefix;
+
+  /// No description provided for @contentLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Consent letter for settlement'**
+  String get contentLetter;
+
+  /// No description provided for @notaryAgreementText.
+  ///
+  /// In en, this message translates to:
+  /// **'Notary agreement'**
+  String get notaryAgreementText;
+
+  /// No description provided for @govtLetterForVehicleSeizeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Govt letter for vehicle seize'**
+  String get govtLetterForVehicleSeizeText;
+
+  /// No description provided for @medicalReportText.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical report'**
+  String get medicalReportText;
+
+  /// No description provided for @remove_err_receipt_error_msg.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt marked as error. Please remove the error marked against the receipt to print'**
+  String get remove_err_receipt_error_msg;
+
+  /// No description provided for @mostRecentReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Most recent receipt'**
+  String get mostRecentReceipt;
+
+  /// No description provided for @rejectedCashReceipts.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected cash receipts'**
+  String get rejectedCashReceipts;
 }
 
 class _DispositionAndDepositionLocalizationsDelegate extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {

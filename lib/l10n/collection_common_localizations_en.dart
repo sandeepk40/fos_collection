@@ -95,6 +95,12 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get searchFieldHintTextText => 'Search using HPA & Vehicle no.';
 
   @override
+  String get localSearchFieldHintText => 'Enter HPA/Vehicle no./Cust. Name.';
+
+  @override
+  String get globalSearchFieldHintText => 'Enter HPA/ Vehicle no.';
+
+  @override
   String get allocatedAccountSearchResultText1Text => 'results';
 
   @override
@@ -404,20 +410,125 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get collectionsDashboardText => 'Collections Dashboard';
 
   @override
-  String get performanceTableFieldName => 'Executive \n (Total no. of contract)';
-
-  @override
-  String get performanceTableNoData => 'No Data';
-
-  @override
-  String get performanceTableYes => 'YES';
-
-  @override
-  String get performanceTableNo => '-';
-
-  @override
   String get accessDisabled => 'Access Disabled';
 
   @override
   String get youUsedApplicationInOfflineModeBeyondLimit => 'You used the application in offline mode beyond allowed duration.\nPlease contact helpdesk';
+
+  @override
+  String get myTeamsActivityTitle => 'My Team\'s Activity';
+
+  @override
+  String get collectionTableTotal => 'Total';
+
+  @override
+  String get collectionTableFieldsName => 'Executive \n (Total no. of contracts)';
+
+  @override
+  String get collectionTableNoData => '-';
+
+  @override
+  String get collectionTableYes => 'YES';
+
+  @override
+  String get collectionTableNo => '-';
+
+  @override
+  String get customersCannotPay => 'No. of customers that cannot pay';
+
+  @override
+  String get customersWillNotPay => 'No. of customers that will not pay';
+
+  @override
+  String get customersNonContactable => 'No. of customers non-contactable';
+
+  @override
+  String get distance => 'Kms travelled';
+
+  @override
+  String get captureYourLocation => 'Capture your location';
+
+  @override
+  String get locateOnMap => 'Locate on map';
+
+  @override
+  String get addressLine1 => 'Address Line 1';
+
+  @override
+  String get addressLine2 => 'Address Line 2';
+
+  @override
+  String get addressLine3 => 'Address Line 3';
+
+  @override
+  String get pinCode => 'Pincode';
+
+  @override
+  String get cityVillageLocation => 'City / Village / Location';
+
+  @override
+  String get taluka => 'Taluka';
+
+  @override
+  String get district => 'District';
+
+  @override
+  String get state => 'State';
+
+  @override
+  String get locateAddress => 'Locate Address';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get currentAddress => 'Current Address';
+
+  @override
+  String get pleaseEnterValidPinCode => 'Please enter a valid pin code';
+
+  @override
+  String get newAddressAdded => 'New Address Added';
+
+  @override
+  String get youHaveUnSavedInfo => 'You have unsaved information. Are you sure you want to go back?';
+
+  @override
+  String get sso => 'SSO';
+
+  @override
+  String get yms => 'YMS';
+
+  @override
+  String get lowBatteryWarningTitle => 'Low battery (<= 20%)!';
+
+  @override
+  String get lowBatteryWarningSubTitle => 'If the battery charge goes below 10%, application access will be blocked.';
+
+  @override
+  String get lowBatteryDangerTitle => 'Low battery (<=10%)! battery remaining - Access blocked.';
+
+  @override
+  String get lowBatteryDangerSubTitle => 'Please charge your device to continue using the application.';
+
+  @override
+  String get syncInProcess => 'Syncing in Progress';
+
+  @override
+  String get syncFailed => 'Syncing Failed';
+
+  @override
+  String get syncSuccess => 'Last Synced on';
+
+  @override
+  String get noDataExists => 'No data exists currently';
+
+  @override
+  String get tabActivityDetails => 'Activity Details';
+
+  @override
+  String get tabCollectionSummary => 'Collection summary';
 }

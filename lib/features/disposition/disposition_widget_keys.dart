@@ -23,6 +23,7 @@ class RecordPTPWidgetKeys {
   static final backButton = Key("k_back_button");
   static final modeOfContactWidgetKey = Key("k_ModeOfContactWidget");
   static final dispositionWidgetKey = Key("k_disposition_drop_down");
+  static final personContactedWidgetKey = Key("k_person_contact_drop_down");
   static final amountWidgetKey = Key("k_amount_field");
   static final ptpDateWidgetKey = Key("k_ptp_date");
   static final timeWidgetKey = Key("k_time");
@@ -36,4 +37,5 @@ class RecordPTPWidgetKeys {
       Key("k_bottom_sheet_contact_gesture_detect");
   static final contactNumberListItemTappedWidgetKey =
       Key("k_contact_number_list_item_tapped");
+  static final haveYouSeenVehicleWidgetKey = Key("k_have_you_seen_vehicle");
 }

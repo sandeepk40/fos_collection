@@ -68,7 +68,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
   @override
   Future<Result<AllocatedAccountDataEntity>> fetchAllocatedAccounts(
       AllocatedAccountsReqEntity? accountListingReqModel) async {
-    if (await networkInfo.isConnected() == false ||
+    if (await networkInfo.isInternetAvailable() == false ||
         ((accountListingReqModel?.searchText?.isNotEmpty ?? false) &&
             (accountListingReqModel?.searchText?.isAlphabeticalText() ??
                 false))) {
@@ -78,6 +78,8 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
     try {
       var valueCollectionStatus = accountListingReqModel
           ?.filterSortAttributes?[kMapKeyCollectionStatus.toLowerCase()];
+      var   valueFilterByFE = accountListingReqModel
+          ?.filterSortAttributes?[kMapKeyFilterByFEAPI.toLowerCase()];
       var valueAgeing = accountListingReqModel
           ?.filterSortAttributes?[kMapKeyAgeing.toLowerCase()];
       var valueRollRate = accountListingReqModel
@@ -88,6 +90,8 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
           ?.filterSortAttributes?[kMapKeyFrequencyOfPayments.toLowerCase()];
       var valueSortBy = accountListingReqModel
           ?.filterSortAttributes?[kMapKeySortBy.toLowerCase()];
+      var valueSupervisorReferred = accountListingReqModel
+          ?.filterSortAttributes?[kMapKeySupervisorReferred.toLowerCase()];
       var valueRiskRating = accountListingReqModel
           ?.filterSortAttributes?[kMapKeyRiskRating.toLowerCase()];
       var isStage3contractValue = accountListingReqModel
@@ -126,15 +130,15 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
 
         valueCollectionStatus = splitNames.join(",");
       } else {
-        isVisitRequest ?? false
-            ? valueCollectionStatus = kVisitRequestsValue
-            : isSettlementRequest ?? false
-                ? valueCollectionStatus = kSettlementRequestValue
-                : isRepoSuggested ?? false
-                    ? valueCollectionStatus = kRepoSuggestedValue
-                    : isLegalSuggested ?? false
-                        ? valueCollectionStatus = kLegalSuggested
-                        : null;
+        if (isVisitRequest ?? false) {
+          valueCollectionStatus = kVisitRequestsValue;
+        } else if (isSettlementRequest ?? false) {
+          valueCollectionStatus = kSettlementRequestValue;
+        } else if (isRepoSuggested ?? false) {
+          valueCollectionStatus = kRepoSuggestedValue;
+        } else if (isLegalSuggested ?? false) {
+          valueCollectionStatus = kLegalSuggestedValue;
+        }
       }
       var isLastCurrentMonthUnpaidValue = accountListingReqModel
           ?.additionalFilterAttributes?[kIsLastCurrentMonthUnpaid];
@@ -151,6 +155,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
               ageing: valueAgeing,
               rollRate: valueRollRate,
               actions: valueActions,
+              filterByFE: valueFilterByFE,
               frequencyOfPayments: valueFrequencyOfPayments,
               riskRating: valueRiskRating,
               sortBy: valueSortBy,
@@ -164,7 +169,8 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
               is3BrokenPTP: is3BrokenPTP,
               isLastCurrentMonthUnpaid: isLastCurrentMonthUnpaidValue,
               repoStock: accountListingReqModel?.repoStock,
-              sortOrder: sortOrder);
+              sortOrder: sortOrder,
+              supervisorReferred: valueSupervisorReferred);
 
       switch (checkResponseStatus(response.status)) {
         case APIStatus.success:
@@ -262,6 +268,8 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
               isCycleDue: checkCalendarDateSame(calendarDate, account.dDate),
               isPTP: checkCalendarDateSame(calendarDate, account.ptpDate),
               is3BrokenPTP: account.is3BrokenPTP,
+              preApprovedSettlementOffer: account.preApprovedSettlementOffer,
+              approvedSettlement: account.approvedSettlement,
               contactNumberList: account.contactNumberDBList
                   .map(
                     (e) => ContactNumberEntity(

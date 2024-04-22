@@ -8,7 +8,7 @@ import "package:golden_toolkit/golden_toolkit.dart";
 import "../common/testable_widget_wrapper.dart";
 
 void main() {
-  var builder;
+  late GoldenBuilder builder;
   List<MyTaskEntity> myTasksList = [
     MyTaskEntity(
       taskType: MyTaskType.casesToday,

@@ -1,6 +1,14 @@
 import "package:dls/colors/app_color.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../../../core/constants/app_constants.dart";
+import "../../../../../../core/utils/common_utils.dart";
+import "../../../../../common/add_address/presentation/ui/add_address_screen.dart";
+import "consent_letter_image_widget.dart";
+import "fir_image_copy_widget.dart";
+import "govt_letter_image_widget.dart";
+import "medical_report_image_widget.dart";
+import "notary_agreement_image_widget.dart";
 import "supervisor_visit_widget.dart";
 import "vehicle_insurance_image_widget.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
@@ -26,20 +34,24 @@ import "time_dropdown_widget.dart";
 import "visit_proof_widget.dart";
 
 class PTPWidgetList extends StatelessWidget {
-  PTPWidgetList({required this.listOfControls, required this.state});
+  PTPWidgetList(
+      {required this.listOfControls,
+      required this.state,
+      this.isAllocatedUser = false});
 
   final List<String> listOfControls;
   final RecordPtpDataState state;
+  final bool? isAllocatedUser;
 
   @override
   Widget build(BuildContext context) {
     return Column(
-      children: _getListOfWidgets(listOfControls, context),
+      children: _getListOfWidgets(listOfControls, context, isAllocatedUser),
     );
   }
 
-  List<Widget> _getListOfWidgets(
-      List<String> listOfControls, BuildContext context) {
+  List<Widget> _getListOfWidgets(List<String> listOfControls,
+      BuildContext context, bool? isAllocatedUser) {
     List<Widget> widgetList = [];
 
     for (String control in listOfControls) {
@@ -89,6 +101,30 @@ class PTPWidgetList extends StatelessWidget {
                 ),
               );
             },
+            onTapAddAddress: () {
+              collectionGlobalNavigatorKey.currentState
+                  ?.push(MaterialPageRoute(builder: (context) {
+                return AddAddressScreen(
+                    addressType: CommonUtils.getAddressTypeNotAdded(state
+                            .recordPtpEntity
+                            ?.allocatedAccountEntity
+                            ?.addressEntity ??
+                        []),
+                    phoneNumber: CommonUtils.getPrimaryContactNumber(state
+                            .recordPtpEntity
+                            ?.allocatedAccountEntity
+                            ?.contactNumberList ??
+                        []),
+                    hpaNumber: state.recordPtpEntity?.allocatedAccountEntity
+                            ?.loanAccountNumber ??
+                        "");
+              })).then((addAdressEntity) {
+                if (addAdressEntity != null) {
+                  context.read<RecordPtpBloc>().add(UpdateAddAddressEvent(
+                      isAllocatedUser: isAllocatedUser ?? false));
+                }
+              });
+            },
           ));
           break;
         case PTPMoMFields.addComment:
@@ -110,7 +146,10 @@ class PTPWidgetList extends StatelessWidget {
           break;
         case PTPMoMFields.haveYouSeenVehicle:
           widgetList.add(
-            HaveYouSeenVehicleWidget(state: state),
+            HaveYouSeenVehicleWidget(
+              key: RecordPTPWidgetKeys.haveYouSeenVehicleWidgetKey,
+              state: state,
+            ),
           );
           break;
         case PTPMoMFields.superVisorVisit:
@@ -213,6 +252,40 @@ class PTPWidgetList extends StatelessWidget {
           widgetList.add(VehicleInsuranceImageWidget(
             selectedVehicleInsuranceImages:
                 state.recordPtpEntity?.selectedVehicleInsuranceImages ?? [],
+          ));
+          break;
+        case PTPMoMFields.consentLetter:
+          widgetList.add(ConsentLetterImageWidget(
+            selectedConsentLetterImages:
+                state.recordPtpEntity?.selectedConsentLetterImages ?? [],
+          ));
+          break;
+        case PTPMoMFields.medicalReport:
+          widgetList.add(MedicalReportImageWidget(
+            selectedMedicalReportImages:
+                state.recordPtpEntity?.selectedMedicalReportsImages ?? [],
+          ));
+          break;
+        case PTPMoMFields.fir:
+          widgetList.add(Column(
+            children: [
+              FIRImageCopyWidget(
+                  selectedFIRImages:
+                      state.recordPtpEntity?.selectedFIRImages ?? [],
+                  showDivider: true),
+            ],
+          ));
+          break;
+        case PTPMoMFields.notaryAgreement:
+          widgetList.add(NotaryAgreementImageWidget(
+            selectedNotaryAgreementImages:
+                state.recordPtpEntity?.selectedNotaryAgreementImages ?? [],
+          ));
+          break;
+        case PTPMoMFields.govtLetterForVehicleSeize:
+          widgetList.add(GovtLetterImageWidget(
+            selectedGovtLetterImages:
+                state.recordPtpEntity?.selectedGovtLetterImages ?? [],
           ));
           break;
         default:

@@ -79,7 +79,7 @@ void main() {
   });
 
   void stubbingSuccess({DateTime? currentDate}) {
-    when(() => mockNetworkConnectivityInfo.isConnected())
+    when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(true));
     when(() => mockIsolateOutboundSyncManager.executeOutbound())
         .thenAnswer((_) => Future.value());
@@ -271,7 +271,7 @@ void main() {
       "bloc should emit CollectionHomeFailureState and CollectionHomeLoadedState when send StartAccountSyncEvent",
       () async* {
     // Arrange: Stubbing
-    when(() => mockNetworkConnectivityInfo.isConnected())
+    when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(false));
 
     //assert Later

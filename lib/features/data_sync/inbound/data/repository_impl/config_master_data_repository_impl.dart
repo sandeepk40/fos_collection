@@ -49,7 +49,7 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
           responseData?.syncDate?.toLocal() == DateTimeHelper.dayOfToday()) {
         return true;
       }
-      if (!await _connectivityInfo.isConnected()) {
+      if (!await _connectivityInfo.isInternetAvailable()) {
         return false;
       }
       ConfigResponseModel response = await _configApi.fetchConfigData();
@@ -458,7 +458,7 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
           MasterConfig.dataConfig.dashboardDataEntities.add(DashboardDataEntity(
               userMode: UserAccessType.abmOrACM,
               item: DashboardItem.myTask,
-              usertype: UserType.bso,
+              usertype: UserType.chb,
               values: getValues<DashboardDataValueEntity>(item.configValues)));
           break;
         case "MyTasks-field-BRE":

@@ -80,6 +80,18 @@ class AccountDetailsData {
   @JsonKey(name: "allocatedUser", defaultValue: "")
   String? allocatedUser;
 
+  @JsonKey(name: "allocatedToCurrentUser", defaultValue: false)
+  bool? allocatedToCurrentUser;
+
+  @JsonKey(name: "isPresettlementApproved", defaultValue: false)
+  final bool? isPresettlementApproved;
+
+  @JsonKey(name: "isSettlementApproved", defaultValue: false)
+  final bool? isSettlementApproved;
+
+  @JsonKey(name: "settlementvalidtill", defaultValue: "")
+  String? settlementValidTill;
+
   AccountDetailsData(
       {this.loanAccountNumber,
       this.accountType,
@@ -92,7 +104,11 @@ class AccountDetailsData {
       this.locationHistory,
       this.loanAccountBranchCode,
       this.allocatedUser,
-      this.vehicleDetails});
+      this.vehicleDetails,
+      this.allocatedToCurrentUser,
+      this.isPresettlementApproved,
+      this.isSettlementApproved,
+      this.settlementValidTill});
 
   factory AccountDetailsData.fromJson(Map<String, dynamic> json) =>
       _$AccountDetailsDataFromJson(json);
@@ -304,6 +320,9 @@ class LoanDetails {
   @JsonKey(name: "futureSOH", defaultValue: 0.00)
   late double? futureSOH;
 
+  @JsonKey(name: "aum", defaultValue: 0.00)
+  late double? aum;
+
   @JsonKey(name: "contractStatus", defaultValue: "")
   late String? contractStatus;
 
@@ -385,6 +404,18 @@ class LoanDetails {
   @JsonKey(name: "repaymentSchedule", defaultValue: [])
   late List<RepaymentSchedule>? repaymentSchedule;
 
+  @JsonKey(name: "legalInitiated", defaultValue: false)
+  final bool? legalInitiated;
+
+  @JsonKey(name: "nachStatus", defaultValue: "")
+  String? nachStatus;
+
+  @JsonKey(name: "legalInitiatedDate", defaultValue: "")
+  String? legalInitiatedDate;
+
+  @JsonKey(name: "repossessionDate", defaultValue: "")
+  String? repossessionDate;
+
   LoanDetails(
       {this.loanAccountNumber,
       this.aic,
@@ -402,6 +433,7 @@ class LoanDetails {
       this.dueDay,
       this.frequency,
       this.futureSOH,
+      this.aum,
       this.instalmentType,
       this.legalCharges,
       this.lineOfBusiness,
@@ -423,7 +455,10 @@ class LoanDetails {
       this.currentAgeing,
       this.openingAgeing,
       this.vehicleReleaseCharges,
-      this.repoStatus});
+      this.repoStatus,
+      this.legalInitiated,
+      this.legalInitiatedDate,
+      this.repossessionDate});
   factory LoanDetails.fromJson(Map<String, dynamic> json) =>
       _$LoanDetailsFromJson(json);
 

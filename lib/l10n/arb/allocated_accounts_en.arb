@@ -78,7 +78,7 @@
   "manufacturingYearText": "Manufacturing year",
   "yesText": "Yes",
   "noText": "No",
-  "clusterIdText": "CIF/Cluster ID",
+  "clusterIdText": "Cluster ID (Total # of accounts)",
   "nameText": "Name",
   "fatherNameText": "Father's name",
   "permanentAddressText": "Permanent address",
@@ -278,5 +278,49 @@
   "eMandatePending": "E-Mandate Pending",
   "eMandateDeclined": "E-Mandate Declined",
   "beneficiaryAccountNo": "Beneficiary Account No: ",
-  "mandateSetUpOnTheSameAccount": "Do you want to proceed with mandate set up on the same account?"
+  "mandateSetUpOnTheSameAccount": "Do you want to proceed with mandate set up on the same account?",
+  "businessLine": "Business line: ",
+  "executive": "Executive",
+  "contactNumber": "Contact number",
+  "update": "Update",
+  "alertTextAmountReceived":"₹. {amount} received on {date}",
+  "@alertTextAmountReceived": {
+    "placeholders": {
+      "amount": {
+        "type":"int"
+      },
+      "date": {
+        "type":"String"
+      }
+    }
+  },
+  "alertTextRepossessionDone":"Repossession done on {date}",
+  "@alertTextRepossessionDone": {
+    "placeholders": {
+      "date": {
+        "type":"String"
+      }
+    }
+  },
+  "alertTextLegalInitiated":"Legal initiated on {date}",
+  "@alertTextLegalInitiated": {
+    "placeholders": {
+      "date": {
+        "type":"String"
+      }
+    }
+  },
+  "linkedLoanHeaderText": "Total # of Accounts:",
+  "postedDate": "Posted date:",
+  "mandateSetUpOnTheSameAccount": "Do you want to proceed with mandate set up on the same account?",
+  "settlementOfferAvailable": "Settlement offer available",
+  "preApprovedSettlementOfferAvailable": "Pre-approved settlement offer available",
+  "settlementValidTill": "Settlement valid till",
+  "legalInitiated": "Legal initiated",
+  "repossessionDone": "Repossession done",
+  "on": "on",
+  "aicChargesPending": "AIC charges Pending",
+  "totalAicOf" : "Total AIC of",
+  "pendingFoCustomer": "pending for this customer",
+  "viewLinkedLoanUpdates":"View linked loan updates"
 }

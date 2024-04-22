@@ -22,6 +22,11 @@ class MockNetworkConnectivityInfo extends Mock
   Future<bool> isConnected() async {
     return true;
   }
+
+  @override
+  Future<bool> isInternetAvailable() async {
+    return true;
+  }
 }
 
 void main() {
@@ -33,6 +38,7 @@ void main() {
   late MockUpdateReceiptStatusFailureApi mockUpdateReceiptStatusFailureApi;
   late MockNavigatorObserver mockNavigatorObserver;
   late MockRemoveErrorReceiptsActions mockActions;
+  late MockAllocatedAccountSyncDBSource mockDbSource;
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -43,6 +49,7 @@ void main() {
     mockUpdateReceiptStatusFailureApi = MockUpdateReceiptStatusFailureApi();
     mockGetErrorReceiptsFailureApi = MockGetErrorReceiptsFailureApi();
     mockActions = MockRemoveErrorReceiptsActions();
+    mockDbSource = MockAllocatedAccountSyncDBSource();
   });
 
   testWidgets("Remove Error Receipts Screen - Initial Setup with Go Back Tap",
@@ -56,9 +63,9 @@ void main() {
         updateReceiptStatusApi: mockUpdateReceiptStatusSuccessApi);
 
     RemoveErrorReceiptsBloc removeErrorReceiptsBloc = RemoveErrorReceiptsBloc(
-      getErrorReceiptsRepo: getErrorReceiptsRepositoryImpl,
-      updateReceiptStatusRepo: updateReceiptsStatusRepositoryImpl,
-    );
+        getErrorReceiptsRepo: getErrorReceiptsRepositoryImpl,
+        updateReceiptStatusRepo: updateReceiptsStatusRepositoryImpl,
+        accountSyncDb: mockDbSource);
     mockNavigatorObserver = MockNavigatorObserver();
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -90,9 +97,9 @@ void main() {
         updateReceiptStatusApi: mockUpdateReceiptStatusSuccessApi);
 
     RemoveErrorReceiptsBloc removeErrorReceiptsBloc = RemoveErrorReceiptsBloc(
-      getErrorReceiptsRepo: getErrorReceiptsRepositoryImpl,
-      updateReceiptStatusRepo: updateReceiptsStatusRepositoryImpl,
-    );
+        getErrorReceiptsRepo: getErrorReceiptsRepositoryImpl,
+        updateReceiptStatusRepo: updateReceiptsStatusRepositoryImpl,
+        accountSyncDb: mockDbSource);
     mockNavigatorObserver = MockNavigatorObserver();
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -129,9 +136,9 @@ void main() {
         updateReceiptStatusApi: mockUpdateReceiptStatusSuccessApi);
 
     RemoveErrorReceiptsBloc removeErrorReceiptsBloc = RemoveErrorReceiptsBloc(
-      getErrorReceiptsRepo: getErrorReceiptsRepositoryImpl,
-      updateReceiptStatusRepo: updateReceiptsStatusRepositoryImpl,
-    );
+        getErrorReceiptsRepo: getErrorReceiptsRepositoryImpl,
+        updateReceiptStatusRepo: updateReceiptsStatusRepositoryImpl,
+        accountSyncDb: mockDbSource);
     mockNavigatorObserver = MockNavigatorObserver();
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -160,9 +167,9 @@ void main() {
         updateReceiptStatusApi: mockUpdateReceiptStatusSuccessApi);
 
     RemoveErrorReceiptsBloc removeErrorReceiptsBloc = RemoveErrorReceiptsBloc(
-      getErrorReceiptsRepo: getErrorReceiptsRepositoryImpl,
-      updateReceiptStatusRepo: updateReceiptsStatusRepositoryImpl,
-    );
+        getErrorReceiptsRepo: getErrorReceiptsRepositoryImpl,
+        updateReceiptStatusRepo: updateReceiptsStatusRepositoryImpl,
+        accountSyncDb: mockDbSource);
 
     mockNavigatorObserver = MockNavigatorObserver();
 
@@ -202,9 +209,9 @@ void main() {
         updateReceiptStatusApi: mockUpdateReceiptStatusFailureApi);
 
     RemoveErrorReceiptsBloc removeErrorReceiptsBloc = RemoveErrorReceiptsBloc(
-      getErrorReceiptsRepo: getErrorReceiptsRepositoryImpl,
-      updateReceiptStatusRepo: updateReceiptsStatusRepositoryImpl,
-    );
+        getErrorReceiptsRepo: getErrorReceiptsRepositoryImpl,
+        updateReceiptStatusRepo: updateReceiptsStatusRepositoryImpl,
+        accountSyncDb: mockDbSource);
     mockNavigatorObserver = MockNavigatorObserver();
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -240,9 +247,9 @@ void main() {
         updateReceiptStatusApi: mockUpdateReceiptStatusSuccessApi);
 
     RemoveErrorReceiptsBloc removeErrorReceiptsBloc = RemoveErrorReceiptsBloc(
-      getErrorReceiptsRepo: getErrorReceiptsRepositoryImpl,
-      updateReceiptStatusRepo: updateReceiptsStatusRepositoryImpl,
-    );
+        getErrorReceiptsRepo: getErrorReceiptsRepositoryImpl,
+        updateReceiptStatusRepo: updateReceiptsStatusRepositoryImpl,
+        accountSyncDb: mockDbSource);
 
     mockNavigatorObserver = MockNavigatorObserver();
 

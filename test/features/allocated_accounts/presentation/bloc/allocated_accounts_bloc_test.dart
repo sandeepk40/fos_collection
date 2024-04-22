@@ -1,7 +1,7 @@
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/extensions/enum_extensions.dart";
-import "package:fos_collection/features/accounts/account_filter/domain/entities/category_entity.dart";
+import 'package:fos_collection/core/components/filter/domain/category_entity.dart';
 import "package:fos_collection/features/accounts/account_filter/domain/repositories/allocated_accounts_filters_repository.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/presentation/bloc/allocated_accounts_bloc.dart";
@@ -11,12 +11,14 @@ import "package:fos_collection/features/common/account/domain/repositories/alloc
 import "package:fos_collection/features/common/account/domain/repositories/call_status_repository.dart";
 import "package:fos_collection/features/common/account/domain/repositories/online_call_repository.dart";
 import "package:fos_collection/features/common/account/utils/allocated_accounts_utils.dart";
+import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
+import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
-import "../../mock_data/mock_allocated_accounts_remote_data_source.dart";
+import '../../../common/account/mock_data/mock_allocated_accounts_remote_data_source.dart';
 
 class MockAllocatedAccountsRepository extends Mock
     implements AllocatedAccountsRepository {}
@@ -34,6 +36,8 @@ class MockNetworkConnectivityInfo extends Mock
 class MockAllocatedAccountsDbDataSourceImpl extends Mock
     implements AllocatedAccountsDbDataSourceImpl {}
 
+class MockUserInfoRepository extends Mock implements UserInfoRepository {}
+
 late MockAllocatedAccountsRepository mockAllocatedAccountsRepository;
 late MockOnlineCallRepository mockOnlineCallRepository;
 late MockCallStatusRepository mockCallStatusRepository;
@@ -43,7 +47,15 @@ late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
 late AllocatedAccountsBloc allocatedAccountsBloc;
 late MockCallStatusStartedApi mockCallStatusStartedApi;
 late MockCallStatusCompletedApi mockCallStatusCompletedApi;
+late MockUserInfoRepository mockUserInfoRepository;
 List<SubCategoryEntity> subList = [SubCategoryEntity(name: "New Allocation")];
+UserInfoEntity userInfoEntity = UserInfoEntity(
+    name: "Swapnil",
+    branchCode: "HO",
+    designationCode: "L4DH",
+    empCode: "24004088",
+    emailId: "AGARWALLA.ROHIT@MAHINDRA.COM",
+    mobileNo: "9678006780");
 
 void init() {
   mockAllocatedAccountsRepository = MockAllocatedAccountsRepository();
@@ -53,12 +65,14 @@ void init() {
       MockAllocatedAccountsFiltersRepository();
   mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
   mockCallStatusCompletedApi = MockCallStatusCompletedApi();
+  mockUserInfoRepository = MockUserInfoRepository();
   allocatedAccountsBloc = AllocatedAccountsBloc(
       accountListingRepo: mockAllocatedAccountsRepository,
       filterRepositoryRepo: mockAllocatedAccountsFiltersRepository,
       onlineCallRepo: mockOnlineCallRepository,
       connectivityInfo: mockNetworkConnectivityInfo,
-      callStatusRepository: mockCallStatusRepository);
+      callStatusRepository: mockCallStatusRepository,
+      userInfoRepository: mockUserInfoRepository);
   allocatedAccountsBloc.filterMasterList = [
     CategoryEntity(
         name: AllocatedAccountsConstants.kCollectionStatusText,
@@ -67,6 +81,17 @@ void init() {
         viewType: 0,
         order: 1)
   ];
+  when(() => mockUserInfoRepository.getUserInfo()).thenAnswer(
+        (_) => Future.value(UserInfoEntity(
+        name: userInfoEntity.name,
+        branchCode: userInfoEntity.branchCode,
+        designationCode: userInfoEntity.designationCode,
+        emailId: userInfoEntity.emailId,
+        mobileNo: userInfoEntity.mobileNo,
+        empCode: userInfoEntity.empCode,
+        userRole: userInfoEntity.userRole,
+        userType: userInfoEntity.userType)),
+  );
 }
 
 void main() {

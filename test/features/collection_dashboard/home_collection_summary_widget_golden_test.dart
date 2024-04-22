@@ -10,7 +10,7 @@ import "package:golden_toolkit/golden_toolkit.dart";
 import "../common/testable_widget_wrapper.dart";
 
 void main() {
-  var builder;
+  late GoldenBuilder builder;
 
   setUp(
     () {
@@ -45,11 +45,11 @@ void main() {
             value: "1"),
         CollectionSummaryActivityEntity(
             unit: "%",
-            type: CollectionSummaryActivityType.customersVisited,
+            type: CollectionSummaryActivityType.customerVisited,
             value: "1"),
         CollectionSummaryActivityEntity(
             unit: "%",
-            type: CollectionSummaryActivityType.customersContacted,
+            type: CollectionSummaryActivityType.customerContacted,
             value: "1"),
       ]);
   CollectionSummaryEntity mtdEntity = CollectionSummaryEntity(
@@ -79,11 +79,11 @@ void main() {
             value: "1"),
         CollectionSummaryActivityEntity(
             unit: "%",
-            type: CollectionSummaryActivityType.customersVisited,
+            type: CollectionSummaryActivityType.customerVisited,
             value: "1"),
         CollectionSummaryActivityEntity(
             unit: "%",
-            type: CollectionSummaryActivityType.customersContacted,
+            type: CollectionSummaryActivityType.customerContacted,
             value: "1"),
       ]);
 
@@ -97,6 +97,7 @@ void main() {
                 height: 500,
                 child: HomeCollectionSummaryWidget(
                   myCollectionSummary: [ftdEntity, mtdEntity],
+                  isOnline: false,
                 )));
       await tester.pumpWidgetBuilder(builder.build(),
           wrapper: collectionMaterialWidgetWrapper());

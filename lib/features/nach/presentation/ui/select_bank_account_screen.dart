@@ -19,7 +19,7 @@ import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/extensions/context_extensions.dart";
 import "../../../../core/utils/common_utils.dart";
-import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../nach/presentation/bloc/select_bank_account_state.dart";
 import "../../../nach/presentation/bloc/select_bank_account_event.dart";
 import "../../domain/entities/nach_enums.dart";
@@ -208,6 +208,17 @@ class SelectBankAccountView extends StatelessWidget {
                                                                 index));
                                                   }
                                                 },
+                                                editBankAccountTapped: () {
+                                                  context
+                                                      .read<
+                                                          SelectBankAccountBloc>()
+                                                      .add(
+                                                        EditBankAccountEvent(
+                                                            entity),
+                                                      );
+                                                  showAddBankAccountBottomSheet(
+                                                      context, entity);
+                                                },
                                               );
                                             },
                                             itemCount: state
@@ -308,7 +319,7 @@ class SelectBankAccountView extends StatelessWidget {
                                           width: Constants.kSize128,
                                           onButtonPress: () {
                                             showAddBankAccountBottomSheet(
-                                                context);
+                                                context, null);
                                           },
                                         ),
                                       ),
@@ -398,7 +409,8 @@ class SelectBankAccountView extends StatelessWidget {
     );
   }
 
-  void showAddBankAccountBottomSheet(BuildContext buildContext) {
+  void showAddBankAccountBottomSheet(
+      BuildContext buildContext, SelectBankAccountEntity? entity) {
     showModalBottomSheet(
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
@@ -420,6 +432,7 @@ class SelectBankAccountView extends StatelessWidget {
             child: Scaffold(
               key: bottomSheetScaffoldKey,
               body: AddContactBottomSheet(
+                entity: entity,
                 borrowerCoBorrowersMap: borrowerCoBorrowersMap,
                 onSelectCustomerType: (customerType) {
                   buildContext.read<SelectBankAccountBloc>().add(

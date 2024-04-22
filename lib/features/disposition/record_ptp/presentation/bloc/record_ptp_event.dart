@@ -19,6 +19,7 @@ class GetAllocatedAccountEvent extends RecordPtpEvent {
   final bool? isCollectPaymentStatus;
   final String? hpaNumber;
   final bool isAllocatedUser;
+
   const GetAllocatedAccountEvent({
     this.allocatedAccountDataEntity,
     this.hpaNumber,
@@ -26,6 +27,7 @@ class GetAllocatedAccountEvent extends RecordPtpEvent {
     this.isCollectPaymentStatus,
     this.isAllocatedUser = true,
   });
+
   @override
   List<Object?> get props => [
         allocatedAccountDataEntity,
@@ -61,6 +63,10 @@ class RecordPtpFieldChangeEvent extends RecordPtpEvent {
   final List<XFile>? selectedProofOfImages;
   final List<XFile>? selectedFIRImages;
   final List<XFile>? selectedDeathCertificateImages;
+  final List<XFile>? selectedConsentLetterImages;
+  final List<XFile>? selectedMedicalReportImages;
+  final List<XFile>? selectedGovtLetterImages;
+  final List<XFile>? selectedNotaryAgreementImages;
   final bool? isSupervisorVisit;
 
   RecordPtpFieldChangeEvent({
@@ -89,6 +95,10 @@ class RecordPtpFieldChangeEvent extends RecordPtpEvent {
     this.calenderDate,
     this.selectedAddressIndex,
     this.selectedContactNumberIndex,
+    this.selectedConsentLetterImages,
+    this.selectedMedicalReportImages,
+    this.selectedGovtLetterImages,
+    this.selectedNotaryAgreementImages,
   });
 
   @override
@@ -119,7 +129,20 @@ class RecordPtpFieldChangeEvent extends RecordPtpEvent {
         calenderDate,
         selectedAddressIndex,
         selectedContactNumberIndex,
+        selectedConsentLetterImages,
+        selectedGovtLetterImages,
+        selectedMedicalReportImages,
+        selectedNotaryAgreementImages
       ];
+}
+
+class UpdateAddAddressEvent extends RecordPtpEvent {
+  bool isAllocatedUser;
+
+  UpdateAddAddressEvent({required this.isAllocatedUser});
+
+  @override
+  List<Object?> get props => [];
 }
 
 class RecordPtpFieldSubmitEvent extends RecordPtpEvent {

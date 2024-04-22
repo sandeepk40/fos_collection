@@ -250,6 +250,7 @@ class _CalendarViewState extends State<CalendarView> {
                                 ?.callAllocatedAccountApiEvent(context,
                                     date: selectedDate);
                           },
+                          isUpdateCalendar: state.isUpdateCalendar,
                           calendarFormat: state.currentCalendarFormat,
                           availableFormats: {
                             CalendarFormat.week:

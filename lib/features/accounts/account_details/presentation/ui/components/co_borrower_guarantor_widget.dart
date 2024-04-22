@@ -10,6 +10,7 @@ class CoBorrowerGuarantorWidget extends StatelessWidget {
   final List<CoBorrowerEntity>? coBorrowers;
   final List<GuarantorEntity>? guarantors;
   final String? type;
+
   const CoBorrowerGuarantorWidget(
       {super.key, this.coBorrowers, this.guarantors, this.type});
 
@@ -19,7 +20,7 @@ class CoBorrowerGuarantorWidget extends StatelessWidget {
   }
 
   Widget coBorrowerGuarantorListWidget() {
-    var coBorrowerGuarantorList;
+    List<dynamic>? coBorrowerGuarantorList;
     switch (type) {
       case kCoBorrowerTitle:
         coBorrowerGuarantorList = coBorrowers;
@@ -33,7 +34,7 @@ class CoBorrowerGuarantorWidget extends StatelessWidget {
             coBorrowerGuarantorList!.isNotEmpty
         ? ListView.builder(
             shrinkWrap: true,
-            itemCount: coBorrowerGuarantorList?.length,
+            itemCount: coBorrowerGuarantorList.length,
             itemBuilder: (BuildContext context, int index) {
               return Padding(
                 padding: const EdgeInsets.all(Constants.kSize16),

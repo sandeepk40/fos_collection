@@ -271,6 +271,18 @@ abstract class CollectionCommonLocalizations {
   /// **'Search using HPA & Vehicle no.'**
   String get searchFieldHintTextText;
 
+  /// No description provided for @localSearchFieldHintText.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter HPA/Vehicle no./Cust. Name.'**
+  String get localSearchFieldHintText;
+
+  /// No description provided for @globalSearchFieldHintText.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter HPA/ Vehicle no.'**
+  String get globalSearchFieldHintText;
+
   /// No description provided for @allocatedAccountSearchResultText1Text.
   ///
   /// In en, this message translates to:
@@ -889,30 +901,6 @@ abstract class CollectionCommonLocalizations {
   /// **'Collections Dashboard'**
   String get collectionsDashboardText;
 
-  /// No description provided for @performanceTableFieldName.
-  ///
-  /// In en, this message translates to:
-  /// **'Executive \n (Total no. of contract)'**
-  String get performanceTableFieldName;
-
-  /// No description provided for @performanceTableNoData.
-  ///
-  /// In en, this message translates to:
-  /// **'No Data'**
-  String get performanceTableNoData;
-
-  /// No description provided for @performanceTableYes.
-  ///
-  /// In en, this message translates to:
-  /// **'YES'**
-  String get performanceTableYes;
-
-  /// No description provided for @performanceTableNo.
-  ///
-  /// In en, this message translates to:
-  /// **'-'**
-  String get performanceTableNo;
-
   /// No description provided for @accessDisabled.
   ///
   /// In en, this message translates to:
@@ -924,6 +912,240 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'You used the application in offline mode beyond allowed duration.\nPlease contact helpdesk'**
   String get youUsedApplicationInOfflineModeBeyondLimit;
+
+  /// No description provided for @myTeamsActivityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Team\'s Activity'**
+  String get myTeamsActivityTitle;
+
+  /// No description provided for @collectionTableTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get collectionTableTotal;
+
+  /// No description provided for @collectionTableFieldsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Executive \n (Total no. of contracts)'**
+  String get collectionTableFieldsName;
+
+  /// No description provided for @collectionTableNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'-'**
+  String get collectionTableNoData;
+
+  /// No description provided for @collectionTableYes.
+  ///
+  /// In en, this message translates to:
+  /// **'YES'**
+  String get collectionTableYes;
+
+  /// No description provided for @collectionTableNo.
+  ///
+  /// In en, this message translates to:
+  /// **'-'**
+  String get collectionTableNo;
+
+  /// No description provided for @customersCannotPay.
+  ///
+  /// In en, this message translates to:
+  /// **'No. of customers that cannot pay'**
+  String get customersCannotPay;
+
+  /// No description provided for @customersWillNotPay.
+  ///
+  /// In en, this message translates to:
+  /// **'No. of customers that will not pay'**
+  String get customersWillNotPay;
+
+  /// No description provided for @customersNonContactable.
+  ///
+  /// In en, this message translates to:
+  /// **'No. of customers non-contactable'**
+  String get customersNonContactable;
+
+  /// No description provided for @distance.
+  ///
+  /// In en, this message translates to:
+  /// **'Kms travelled'**
+  String get distance;
+
+  /// No description provided for @captureYourLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Capture your location'**
+  String get captureYourLocation;
+
+  /// No description provided for @locateOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Locate on map'**
+  String get locateOnMap;
+
+  /// No description provided for @addressLine1.
+  ///
+  /// In en, this message translates to:
+  /// **'Address Line 1'**
+  String get addressLine1;
+
+  /// No description provided for @addressLine2.
+  ///
+  /// In en, this message translates to:
+  /// **'Address Line 2'**
+  String get addressLine2;
+
+  /// No description provided for @addressLine3.
+  ///
+  /// In en, this message translates to:
+  /// **'Address Line 3'**
+  String get addressLine3;
+
+  /// No description provided for @pinCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Pincode'**
+  String get pinCode;
+
+  /// No description provided for @cityVillageLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'City / Village / Location'**
+  String get cityVillageLocation;
+
+  /// No description provided for @taluka.
+  ///
+  /// In en, this message translates to:
+  /// **'Taluka'**
+  String get taluka;
+
+  /// No description provided for @district.
+  ///
+  /// In en, this message translates to:
+  /// **'District'**
+  String get district;
+
+  /// No description provided for @state.
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get state;
+
+  /// No description provided for @locateAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Locate Address'**
+  String get locateAddress;
+
+  /// No description provided for @confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirm;
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @currentAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Address'**
+  String get currentAddress;
+
+  /// No description provided for @pleaseEnterValidPinCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid pin code'**
+  String get pleaseEnterValidPinCode;
+
+  /// No description provided for @newAddressAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'New Address Added'**
+  String get newAddressAdded;
+
+  /// No description provided for @youHaveUnSavedInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'You have unsaved information. Are you sure you want to go back?'**
+  String get youHaveUnSavedInfo;
+
+  /// No description provided for @sso.
+  ///
+  /// In en, this message translates to:
+  /// **'SSO'**
+  String get sso;
+
+  /// No description provided for @yms.
+  ///
+  /// In en, this message translates to:
+  /// **'YMS'**
+  String get yms;
+
+  /// No description provided for @lowBatteryWarningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Low battery (<= 20%)!'**
+  String get lowBatteryWarningTitle;
+
+  /// No description provided for @lowBatteryWarningSubTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'If the battery charge goes below 10%, application access will be blocked.'**
+  String get lowBatteryWarningSubTitle;
+
+  /// No description provided for @lowBatteryDangerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Low battery (<=10%)! battery remaining - Access blocked.'**
+  String get lowBatteryDangerTitle;
+
+  /// No description provided for @lowBatteryDangerSubTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Please charge your device to continue using the application.'**
+  String get lowBatteryDangerSubTitle;
+
+  /// No description provided for @syncInProcess.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing in Progress'**
+  String get syncInProcess;
+
+  /// No description provided for @syncFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing Failed'**
+  String get syncFailed;
+
+  /// No description provided for @syncSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Synced on'**
+  String get syncSuccess;
+
+  /// No description provided for @noDataExists.
+  ///
+  /// In en, this message translates to:
+  /// **'No data exists currently'**
+  String get noDataExists;
+
+  /// No description provided for @tabActivityDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity Details'**
+  String get tabActivityDetails;
+
+  /// No description provided for @tabCollectionSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection summary'**
+  String get tabCollectionSummary;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

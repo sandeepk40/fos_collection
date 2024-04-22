@@ -79,7 +79,7 @@ class NotificationListingScreenViewState
           return Column(
             children: [
               FutureBuilder<bool>(
-                future: NetworkConnectivityInfo().isConnected(),
+                future: NetworkConnectivityInfo().isInternetAvailable(),
                 builder: (context, snapshot) {
                   if (snapshot.connectionState == ConnectionState.waiting) {
                     return const SizedBox();

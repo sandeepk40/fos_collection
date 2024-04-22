@@ -31,10 +31,12 @@ import "package:fos_collection/features/accounts/account_details/domain/reposito
 import "package:fos_collection/features/accounts/account_details/domain/repositories/resend_receipt_repository.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/bloc/account_details_bloc.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
+import "package:fos_collection/features/common/services/domain/repository/battery_manager.dart";
 import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/user_location/data/local/user_location_db_data_source.dart";
+import "package:fos_collection/features/nach/domain/repository/penny_drop_repository.dart";
 
 import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
@@ -74,6 +76,10 @@ class MockUserLocationDbDataSourceImpl extends Mock
 class MockGetStatCardRepository extends Mock
     implements GetStatCardRepositoryImpl {}
 
+class MockPennyDropRepository extends Mock implements PennyDropRepository {}
+
+class MockBatteryManager extends Mock implements BatteryManager {}
+
 void main() {
   late MockAccountDetailsRepository mockAccountDetailsRepository;
   late MockPaymentHistoryRepository mockPaymentHistoryRepository;
@@ -87,6 +93,7 @@ void main() {
   late MockLegalHistoryRepository mockLegalHistoryRepository;
   late MockUserLocationDbDataSourceImpl mockUserLocationDbDataSourceImpl;
   late MockGetStatCardRepository mockGetStatCardRepositoryImpl;
+  late MockBatteryManager mockBatteryManager;
 
   AccountDetailsRequestModel accountDetailsRequestModel =
       AccountDetailsRequestModel(hpaNumber: "12345");
@@ -326,6 +333,7 @@ void main() {
     mockLegalHistoryRepository = MockLegalHistoryRepository();
     mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
     mockGetStatCardRepositoryImpl = MockGetStatCardRepository();
+    mockBatteryManager = MockBatteryManager();
 
     locationPluginMethod();
     setupPermissions(<int, int>{
@@ -336,17 +344,18 @@ void main() {
     launchUri();
 
     accountDetailsBloc = AccountDetailsBloc(
-      accountDetailsRepo: mockAccountDetailsRepository,
-      paymentHistoryRepo: mockPaymentHistoryRepository,
-      resendReceiptRepo: mockResendReceiptRepository,
-      userInfoRepo: mockUserInfoRepository,
-      recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
-      allocatedAccountsRepository: mockAllocatedAccountsRepository,
-      latLongRepo: mockLatLongRepository,
-      legalHistoryRepo: mockLegalHistoryRepository,
-      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-      getStatCardRepository: mockGetStatCardRepositoryImpl,
-    );
+        accountDetailsRepo: mockAccountDetailsRepository,
+        paymentHistoryRepo: mockPaymentHistoryRepository,
+        resendReceiptRepo: mockResendReceiptRepository,
+        userInfoRepo: mockUserInfoRepository,
+        recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
+        allocatedAccountsRepository: mockAllocatedAccountsRepository,
+        latLongRepo: mockLatLongRepository,
+        legalHistoryRepo: mockLegalHistoryRepository,
+        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+        getStatCardRepository: mockGetStatCardRepositoryImpl,
+        batteryManager: mockBatteryManager,
+        pennyDropRepository: MockPennyDropRepository());
     accountDetailsEntity = getAccountDetails();
     accountDetailsEntity = accountDetailsEntity.copyWith(
         accordionsEntity: accountDetailsEntity.getAccordions());
@@ -363,6 +372,10 @@ void main() {
           .thenAnswer((_) => Future.value(
                 Success(accountDetailsEntity),
               ));
+      when(() => mockBatteryManager.getBatteryStatus)
+          .thenAnswer((_) => Future.value(
+                BatteryLevelStatus.healthy,
+              ));
       accountDetailsBloc.add(GetAccountDetailsEvent(
           accountDetailsRequestModel: accountDetailsRequestModel));
       await untilCalled(() => mockAccountDetailsRepository.fetchAccountDetails(
@@ -377,6 +390,10 @@ void main() {
               accountDetailsRequestModel: accountDetailsRequestModel))
           .thenAnswer((_) => Future.value(
                 Success(accountDetailsEntity),
+              ));
+      when(() => mockBatteryManager.getBatteryStatus)
+          .thenAnswer((_) => Future.value(
+                BatteryLevelStatus.healthy,
               ));
       accountDetailsBloc.add(GetAccountDetailsEvent(
           accountDetailsRequestModel: accountDetailsRequestModel));
@@ -398,7 +415,10 @@ void main() {
           .thenAnswer((_) => Future.value(
                 Fail(ErrorResponse("failure", [""])),
               ));
-
+      when(() => mockBatteryManager.getBatteryStatus)
+          .thenAnswer((_) => Future.value(
+                BatteryLevelStatus.healthy,
+              ));
       accountDetailsBloc.add(GetAccountDetailsEvent(
           accountDetailsRequestModel: accountDetailsRequestModel));
       final expectedStates = [
@@ -603,7 +623,8 @@ void main() {
       accountDetailsBloc.contactNumberListEntity = [];
       accountDetailsBloc.add(ContactApplicationClickEvent(
           contactList: accountDetailsBloc.contactNumberListEntity,
-          contactActionItemType: ContactActionItemType.sms));
+          contactActionItemType: ContactActionItemType.sms,
+          hpaNumber: ""));
       final expectedStates = [
         // accountDetailsBloc.state.copyWith(
         //     status: AccountDetailStatus.noMobileNumberFound,
@@ -628,9 +649,23 @@ void main() {
             isInvalidContactNumber: false,
             isMobileNo: true)
       ];
+      when(() =>
+              mockAllocatedAccountsRepository.fetchAccountForSelectedHPA(hpaNo))
+          .thenAnswer((_) => AllocatedAccountEntity(
+                  clusterId: "",
+                  customerEmail: "",
+                  contactNumberList: [
+                    ContactNumberEntity(
+                        type: "primaryNumber",
+                        phoneNumber: "12334667890",
+                        id: 1,
+                        isInvalidContactNumber: false,
+                        isMobileNo: true)
+                  ]));
       accountDetailsBloc.add(ContactApplicationClickEvent(
           contactList: accountDetailsBloc.contactNumberListEntity,
-          contactActionItemType: ContactActionItemType.sms));
+          contactActionItemType: ContactActionItemType.sms,
+          hpaNumber: hpaNo));
       final expectedStates = [
         accountDetailsBloc.state.copyWith(
             status: AccountDetailStatus.launchApplicationForContact,
@@ -664,9 +699,30 @@ void main() {
             isInvalidContactNumber: true,
             isMobileNo: true)
       ];
+      when(() =>
+              mockAllocatedAccountsRepository.fetchAccountForSelectedHPA(hpaNo))
+          .thenAnswer((_) => AllocatedAccountEntity(
+                clusterId: "",
+                customerEmail: "",
+                contactNumberList: [
+                  ContactNumberEntity(
+                      type: "primaryNumber",
+                      phoneNumber: "12334667890",
+                      id: 1,
+                      isInvalidContactNumber: true,
+                      isMobileNo: true),
+                  ContactNumberEntity(
+                      type: "alternateNumber",
+                      phoneNumber: "12334667890",
+                      id: 2,
+                      isInvalidContactNumber: true,
+                      isMobileNo: true)
+                ],
+              ));
       accountDetailsBloc.add(ContactApplicationClickEvent(
           contactList: accountDetailsBloc.contactNumberListEntity,
-          contactActionItemType: ContactActionItemType.sms));
+          contactActionItemType: ContactActionItemType.sms,
+          hpaNumber: hpaNo));
       final expectedStates = [
         accountDetailsBloc.state.copyWith(
             status: AccountDetailStatus.showBottomSheet,
@@ -785,33 +841,6 @@ void main() {
 
     test(
         "emit AccountDetailsDataState "
-        "Update the print button", () async {
-      final RecordPrintRequestModel recordPrintRequestModel =
-          RecordPrintRequestModel(
-              hpaNo: "12345",
-              receiptNo: "1004260261",
-              amount: "13433",
-              mode: "Cash",
-              mobileNumber: "9845634567");
-
-      when(() => mockRecordPaymentPrintRepository.paymentRecordReceipt(
-              recordPrintRequestModel: recordPrintRequestModel))
-          .thenAnswer(
-              (_) => Future.value(Result.failure(ErrorResponse("", []))));
-
-      accountDetailsBloc.add(PrintReceiptEvent(
-          amount: "13433",
-          hpa: "12345",
-          mobileNumber: "9845634567",
-          mode: "Cash",
-          receiptNo: "1004260261"));
-
-      final expectedStates = [];
-      expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
-    });
-
-    test(
-        "emit AccountDetailsDataState "
         "when GetLegalHistoryEvent is added "
         "when getLegalHistory with failure", () async {
       accountDetailsBloc.hpaNumber = hpaNo;
@@ -885,6 +914,16 @@ void main() {
         ),
       ];
       expectLater(accountDetailsBloc.stream, emitsInOrder(expectedStates));
+    });
+
+    test("Verify when GetBatteryLevelAccDetailsEvent is added", () async {
+      when(() => mockBatteryManager.getBatteryStatus)
+          .thenAnswer((_) => Future.value(
+                BatteryLevelStatus.healthy,
+              ));
+      accountDetailsBloc.add(GetBatteryLevelAccDetailsEvent());
+      await untilCalled(() => mockBatteryManager.getBatteryStatus);
+      verify(() => mockBatteryManager.getBatteryStatus);
     });
   });
 }

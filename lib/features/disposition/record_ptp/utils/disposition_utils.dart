@@ -35,6 +35,16 @@ class DispositionUtils {
         return PTPMoMFields.deathCertificate;
       case kVehicleInsurance:
         return PTPMoMFields.vehicleInsurance;
+      case kConsentLetter:
+        return PTPMoMFields.consentLetter;
+      case kCustomerCriticallyIll:
+        return PTPMoMFields.medicalReport;
+      case kCustomerHasSubleasedTheVehicle:
+        return PTPMoMFields.notaryAgreement;
+      case kVehicleSeizedByGovt:
+        return PTPMoMFields.govtLetterForVehicleSeize;
+      case kCustomerInJail:
+        return PTPMoMFields.fir;
       default:
         return PTPMoMFields.none;
     }
@@ -77,7 +87,6 @@ class DispositionUtils {
       case kPaymentDoneByCustomer:
         return kViewSOA;
       case kSendPaymentLink:
-        return kProceed;
       case kCollectPayment:
         return kProceed;
       default:
@@ -163,6 +172,18 @@ class DispositionUtils {
       kHaveYouSeenVehicle,
     ];
 
+    uiControls[kCustomerReadyToSettle + kCallText] = [
+      kAddComments,
+      kRequestSuperVisorVisit,
+      kConsentLetter,
+    ];
+
+    uiControls[kCustomerReadyToSettle + kVisitText] = [
+      kAddComments,
+      kRequestSuperVisorVisit,
+      kConsentLetter,
+      kHaveYouSeenVehicle,
+    ];
     return uiControls;
   }
 
@@ -239,19 +260,6 @@ class DispositionUtils {
       ];
     }
 
-    if (subDisposition == kVehicleSeized ||
-        subDisposition == kVehicleSeizedAgency) {
-      uiControls[kWillNotPay + kVisitText] = [
-        kAddComments,
-        kRequestSuperVisorVisit,
-      ];
-
-      uiControls[kCanNotPay + kVisitText] = [
-        kAddComments,
-        kRequestSuperVisorVisit,
-      ];
-    }
-
     if (subDisposition.toLowerCase() ==
         "${kWillNotPayVehicleTheftStolen.toLowerCase()}") {
       uiControls[kWillNotPay + kVisitText] = [
@@ -284,6 +292,69 @@ class DispositionUtils {
         kRequestSuperVisorVisit,
         kVehicleInsurance,
         kHaveYouSeenVehicle,
+      ];
+    }
+    if (subDisposition.toLowerCase() ==
+        "${kCustomerCriticallyIll.toLowerCase()}") {
+      uiControls[kWillNotPay + kVisitText] = [
+        kAddComments,
+        kRequestSuperVisorVisit,
+        kCustomerCriticallyIll,
+        kHaveYouSeenVehicle,
+      ];
+
+      uiControls[kCanNotPay + kVisitText] = [
+        kAddComments,
+        kRequestSuperVisorVisit,
+        kCustomerCriticallyIll,
+        kHaveYouSeenVehicle,
+      ];
+    }
+
+    if (subDisposition.toLowerCase() == "${kCustomerInJail.toLowerCase()}") {
+      uiControls[kWillNotPay + kVisitText] = [
+        kAddComments,
+        kRequestSuperVisorVisit,
+        kCustomerInJail,
+        kHaveYouSeenVehicle,
+      ];
+
+      uiControls[kCanNotPay + kVisitText] = [
+        kAddComments,
+        kRequestSuperVisorVisit,
+        kCustomerInJail,
+        kHaveYouSeenVehicle,
+      ];
+    }
+    if (subDisposition.toLowerCase() ==
+        "${kCustomerHasSubleasedTheVehicle.toLowerCase()}") {
+      uiControls[kWillNotPay + kVisitText] = [
+        kAddComments,
+        kRequestSuperVisorVisit,
+        kCustomerHasSubleasedTheVehicle,
+        kHaveYouSeenVehicle,
+      ];
+
+      uiControls[kCanNotPay + kVisitText] = [
+        kAddComments,
+        kRequestSuperVisorVisit,
+        kCustomerHasSubleasedTheVehicle,
+        kHaveYouSeenVehicle,
+      ];
+    }
+
+    if (subDisposition.toLowerCase() == kVehicleSeizedByGovt.toLowerCase() ||
+        subDisposition.toLowerCase() == kVehicleSeizedAgency.toLowerCase()) {
+      uiControls[kWillNotPay + kVisitText] = [
+        kAddComments,
+        kRequestSuperVisorVisit,
+        kVehicleSeizedByGovt
+      ];
+
+      uiControls[kCanNotPay + kVisitText] = [
+        kAddComments,
+        kRequestSuperVisorVisit,
+        kVehicleSeizedByGovt
       ];
     }
 

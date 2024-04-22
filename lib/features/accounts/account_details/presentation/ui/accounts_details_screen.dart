@@ -23,19 +23,31 @@ import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
+import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/timer_service.dart";
 import "../../../../common/account/domain/entities/contact_address_entity.dart";
+import "../../../../common/add_address/presentation/ui/add_address_screen.dart";
 import "../../../../common/attachments_viewer/attachment_view_screen.dart";
 import "../../../../common/components/contact_number_list_widget.dart";
 import "../../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
+import "../../../../common/services/domain/repository/battery_manager.dart";
+import "../../../../common/utils/battery_status_dialog_helper.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
-import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "../../../../nach/domain/entities/nach_enums.dart";
+import "../../../../nach/domain/entities/verify_account_status_response_entity.dart";
+import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../nach/nach_constants.dart";
+import "../../../../nach/nach_widget_keys.dart";
+import "../../../../nach/presentation/ui/ach_mandate_screen.dart";
+import "../../../../nach/presentation/ui/components/nach_status_dialog_widget.dart";
 import "../../../../nach/presentation/ui/select_bank_account_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
+import "../../../linked_loan/presentation/ui/linked_loan_screen.dart";
 import "../../data/model/account_details_request_model.dart";
+import "../../domain/entities/account_details_entity.dart";
 import "../../domain/entities/contact_address_entity.dart";
+import "../../domain/entities/payment_history_entity.dart";
 import "../bloc/account_details_bloc.dart";
 import "components/device_list_widget.dart";
 import "components/account_details_accordions_widget.dart";
@@ -104,6 +116,12 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   TimerService? timerService;
   List<BluetoothDevice> deviceList = [];
   String printerName = "";
+  bool _isAlertListExpanded = false;
+
+  void _toggleViewMoreLessAlerts() {
+    BlocProvider.of<AccountDetailsBloc>(context)
+        .add(ViewMoreOrLessEvent(isAlertListExpanded: _isAlertListExpanded));
+  }
 
   Future<void> startScanning() async {
     await FlutterBluePlus.bondedDevices.then((value) {
@@ -229,6 +247,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     debugPrint("timerService Allocated Account $timerService");
     timerService?.cancelTimer();
   }
+
   // Note:- Call functionality End
 
   @override
@@ -259,24 +278,87 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         centerTitle: false,
         automaticallyImplyLeading: false,
         trailingIcons: <Widget>[
-          kebabMenuButton(
-              key: GlobalKey(),
-              popList: [
-                context.collectionCommonLocalization.raiseATicketText,
-                context.allocatedAccountLocalization.addContactNumberText,
-                context.allocatedAccountLocalization.addAddressText
-              ],
-              onItemSelected: (onItemSelected) {
-                switch (onItemSelected) {
-                  case 0:
-                    {
-                      collectionGlobalNavigatorKey.currentState
-                          ?.push(MaterialPageRoute(builder: (context) {
-                        return RaiseATicketScreen();
-                      }));
-                    }
-                }
-              }),
+          FutureBuilder<bool>(
+            future: CommonUtils.getNetworkStatus(),
+            builder: (BuildContext context, AsyncSnapshot<bool> snapshot) {
+              return BlocBuilder<AccountDetailsBloc, AccountDetailsDataState>(
+                builder: (context, state) {
+                  return kebabMenuButton(
+                      key: GlobalKey(),
+                      menuOptions: [
+                        MenuOptionModel(
+                            menuType: MenuOptions.raiseATicket,
+                            isEnabled: true,
+                            index: 0),
+                        MenuOptionModel(
+                            menuType: MenuOptions.addContactNumber,
+                            isEnabled: snapshot.data ?? false,
+                            index: 0),
+                        MenuOptionModel(
+                            menuType: MenuOptions.addAddress,
+                            isEnabled:
+                                ((snapshot.data ?? false) &&
+                                    (state.accountDetailsEntity != null &&
+                                        state.accountDetailsEntity!
+                                                .borrowerDetailsEntity !=
+                                            null &&
+                                        state
+                                                .accountDetailsEntity!
+                                                .borrowerDetailsEntity!
+                                                .contactAddress !=
+                                            null &&
+                                        state
+                                                .accountDetailsEntity!
+                                                .borrowerDetailsEntity!
+                                                .contactAddress!
+                                                .length <
+                                            kAddressCount)),
+                            index: 0),
+                      ],
+                      popList: [],
+                      onItemSelected: (onItemSelected) {
+                        switch (onItemSelected) {
+                          case 0:
+                            {
+                              collectionGlobalNavigatorKey.currentState
+                                  ?.push(MaterialPageRoute(builder: (context) {
+                                return RaiseATicketScreen();
+                              }));
+                            }
+                            break;
+                          case 2:
+                            {
+                              collectionGlobalNavigatorKey.currentState?.push(
+                                  MaterialPageRoute(builder: (buildContext) {
+                                return AddAddressScreen(
+                                    addressType:
+                                        CommonUtils.getAddressTypeNotAdded(
+                                            widget.contactAddresses),
+                                    phoneNumber:
+                                        CommonUtils.getPrimaryContactNumber(
+                                            widget.listContactNumber),
+                                    hpaNumber: widget.hpaNumber);
+                              })).then((value) {
+                                if (value != null) {
+                                  context.read<AccountDetailsBloc>().add(
+                                      GetAccountDetailsEvent(
+                                          listContactNumbers:
+                                              widget.listContactNumber,
+                                          customerEmail: widget.customerEmail,
+                                          accountDetailsRequestModel:
+                                              AccountDetailsRequestModel(
+                                                  hpaNumber:
+                                                      widget.hpaNumber ?? "")));
+                                }
+                              });
+                              break;
+                            }
+                        }
+                      });
+                },
+              );
+            },
+          ),
         ],
         leadingIcon: IconButton(
           icon: Icon(
@@ -371,9 +453,13 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       } else if (state.status ==
                           AccountDetailStatus.showBottomSheet) {
                         performActionOnClick(
-                            state.actionType, context, widget.hpaNumber,
-                            listContactNumberEntity:
-                                state.contactNumberListEntity);
+                          state.actionType,
+                          context,
+                          widget.hpaNumber,
+                          state.accountDetailsEntity?.allocatedToCurrentUser,
+                          listContactNumberEntity:
+                              state.contactNumberListEntity,
+                        );
                       } else if (state.status ==
                           AccountDetailStatus.legalHistorySuccess) {
                         Navigator.pop(context);
@@ -412,10 +498,40 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                           state.errorMessage ??
                               context.collectionCommonLocalization.failureText,
                         );
+                      } else if (state.status ==
+                          AccountDetailStatus.alertExpansionCollapse) {
+                        _isAlertListExpanded =
+                            state.isAlertListExpanded ?? false;
+                      } else if (state.status ==
+                          AccountDetailStatus.pennyDropNameMatchSuccess) {
+                        Navigator.of(context).pop();
+                        _pennyDropPopup(context,
+                            nameMatchResponseEntity:
+                                state.nameMatchResponseEntity,
+                            accountState: state);
+                      } else if (state.status ==
+                          AccountDetailStatus.pennyDropFailure) {
+                        Navigator.of(context).pop();
+                        _pennyDropPopup(context,
+                            errorMessage: context
+                                .allocatedAccountLocalization.technicalError,
+                            accountState: state);
                       }
+
                       if (msg != "") {
                         var snackBar = SnackBar(content: Text(msg));
                         ScaffoldMessenger.of(context).showSnackBar(snackBar);
+                      }
+                      if (state.accountDetailsListener ==
+                          AccountDetailsListener.lowBatteryLevelWarning) {
+                        BatteryStatusDialogHelper.showLowBatteryDialog(
+                            buildContext: context,
+                            batteryLevelStatus: BatteryLevelStatus.warning);
+                      } else if (state.accountDetailsListener ==
+                          AccountDetailsListener.lowBatteryLevelDanger) {
+                        BatteryStatusDialogHelper.showLowBatteryDialog(
+                            buildContext: context,
+                            batteryLevelStatus: BatteryLevelStatus.danger);
                       }
                     }),
                     BlocListener<CloudTelephonyBloc, CloudTelephonyDataState>(
@@ -477,7 +593,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                               currentState.status ==
                                   AccountDetailStatus.initial ||
                               currentState.status ==
-                                  AccountDetailStatus.accountDetailsFailure));
+                                  AccountDetailStatus.accountDetailsFailure ||
+                              currentState.status ==
+                                  AccountDetailStatus.alertExpansionCollapse));
                     },
                     builder: (BuildContext context, state) {
                       if (state.status == AccountDetailStatus.loading ||
@@ -510,7 +628,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                           ),
                         );
                       } else if (state.status ==
-                          AccountDetailStatus.accountDetailsSuccess) {
+                              AccountDetailStatus.accountDetailsSuccess ||
+                          state.status ==
+                              AccountDetailStatus.alertExpansionCollapse) {
                         return Container(
                           padding: const EdgeInsets.all(Constants.kSize24),
                           child: Column(
@@ -532,7 +652,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                                 contactList:
                                                     widget.listContactNumber,
                                                 contactActionItemType:
-                                                    actionType));
+                                                    actionType,
+                                                hpaNumber: widget.hpaNumber));
                                       }
                                       break;
                                     case ContactActionItemType.sms:
@@ -542,13 +663,18 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                                 contactList:
                                                     widget.listContactNumber,
                                                 contactActionItemType:
-                                                    actionType));
+                                                    actionType,
+                                                hpaNumber: widget.hpaNumber));
                                       }
 
                                       break;
                                     case ContactActionItemType.location:
                                       performActionOnClick(
-                                          actionType, context, widget.hpaNumber,
+                                          actionType,
+                                          context,
+                                          widget.hpaNumber,
+                                          state.accountDetailsEntity
+                                              ?.allocatedToCurrentUser,
                                           contactAddressListEntity: state
                                               .accountDetailsEntity
                                               ?.borrowerDetailsEntity
@@ -557,20 +683,36 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                               .accountDetailsEntity?.isOffline);
                                       break;
                                     case ContactActionItemType.viewStatCard:
-                                      performActionOnClick(actionType, context,
-                                          widget.hpaNumber);
+                                      performActionOnClick(
+                                          actionType,
+                                          context,
+                                          widget.hpaNumber,
+                                          state.accountDetailsEntity
+                                              ?.allocatedToCurrentUser);
                                       break;
                                     case ContactActionItemType.recordPTPMOM:
-                                      performActionOnClick(actionType, context,
-                                          widget.hpaNumber);
+                                      performActionOnClick(
+                                          actionType,
+                                          context,
+                                          widget.hpaNumber,
+                                          state.accountDetailsEntity
+                                              ?.allocatedToCurrentUser);
                                       break;
                                     case ContactActionItemType.collectPayment:
-                                      performActionOnClick(actionType, context,
-                                          widget.hpaNumber);
+                                      performActionOnClick(
+                                          actionType,
+                                          context,
+                                          widget.hpaNumber,
+                                          state.accountDetailsEntity!
+                                              .allocatedToCurrentUser);
                                       break;
                                     case ContactActionItemType.paymentLink:
-                                      performActionOnClick(actionType, context,
-                                          widget.hpaNumber);
+                                      performActionOnClick(
+                                          actionType,
+                                          context,
+                                          widget.hpaNumber,
+                                          state.accountDetailsEntity
+                                              ?.allocatedToCurrentUser);
                                       break;
                                     default:
                                       break;
@@ -634,6 +776,29 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                     );
                                   }));
                                 },
+                                onAlertTap: (alertType) {
+                                  switch (alertType) {
+                                    case AlertType.linkedLoans:
+                                      _openLinkedLoansPage(
+                                          state.accountDetailsEntity);
+                                      break;
+
+                                    case AlertType.nachStatus:
+                                      _actionsOnNACHAlert(
+                                          state.accountDetailsEntity);
+                                      break;
+
+                                    case AlertType.settlement:
+                                    case AlertType.preApprovedSettlement:
+                                    case AlertType.none:
+                                    case AlertType.legalInitiated:
+                                    case AlertType.repossessStatus:
+                                    case AlertType.aicPendingStatus:
+                                      break;
+                                  }
+                                },
+                                isExpanded: state.isAlertListExpanded ?? false,
+                                onAlertListToggle: _toggleViewMoreLessAlerts,
                               ),
                               const SizedBox(
                                 height: Constants.kPadding24,
@@ -695,6 +860,17 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                     ScaffoldMessenger.of(context)
                                         .showSnackBar(snackBar);
                                   }
+                                },
+                                onPennyDropYesButtonTapped:
+                                    (PaymentHistoryEntity?
+                                        paymentHistoryEntity) {
+                                  _showPleaseWaitDialog(
+                                      message: NACHConstants.kPleaseWait,
+                                      buildContext: context);
+                                  BlocProvider.of<AccountDetailsBloc>(context)
+                                      .add(PennyDropEvent(
+                                          paymentHistoryEntity:
+                                              paymentHistoryEntity));
                                 },
                               ),
                               const SizedBox(
@@ -909,8 +1085,11 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     );
   }
 
-  Future<dynamic>? performActionOnClick(ContactActionItemType? actionItemType,
-      BuildContext buildContext, String? hpaNumber,
+  Future<dynamic>? performActionOnClick(
+      ContactActionItemType? actionItemType,
+      BuildContext buildContext,
+      String? hpaNumber,
+      bool? allocatedToCurrentUser,
       {List<ContactNumberEntity>? listContactNumberEntity,
       List<ContactAddressEntity>? contactAddressListEntity,
       bool? isOffline}) {
@@ -937,7 +1116,10 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       case ContactActionItemType.recordPTPMOM:
         return collectionGlobalNavigatorKey.currentState
             ?.push(MaterialPageRoute(builder: (context) {
-          return RecordPtpPage(hpaNumber: hpaNumber ?? "");
+          return RecordPtpPage(
+            hpaNumber: hpaNumber ?? "",
+            isAllocatedUser: allocatedToCurrentUser ?? true,
+          );
         })).then((value) {
           context.read<AccountDetailsBloc>().add(GetAccountDetailsEvent(
               listContactNumbers: widget.listContactNumber,
@@ -950,21 +1132,207 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
             ?.push(MaterialPageRoute(builder: (context) {
           return RecordPtpPage(
             hpaNumber: hpaNumber ?? "",
+            isAllocatedUser: allocatedToCurrentUser ?? true,
             isCollectPaymentStatus: true,
           );
-        }));
+        })).then((value) {
+          context
+              .read<AccountDetailsBloc>()
+              .add(GetBatteryLevelAccDetailsEvent());
+        });
       case ContactActionItemType.paymentLink:
         return collectionGlobalNavigatorKey.currentState
             ?.push(MaterialPageRoute(builder: (context) {
           return RecordPtpPage(
             hpaNumber: hpaNumber ?? "",
+            isAllocatedUser: allocatedToCurrentUser ?? true,
             isSendPaymentLinkStatus: true,
           );
-        }));
+        })).then((value) {
+          context
+              .read<AccountDetailsBloc>()
+              .add(GetBatteryLevelAccDetailsEvent());
+        });
       default:
         return null;
     }
     return null;
+  }
+
+  void _pennyDropPopup(BuildContext buildContext,
+      {required AccountDetailsDataState accountState,
+      VerifyBankAccountStatusResponseEntity? nameMatchResponseEntity,
+      String? errorMessage}) {
+    PennyDropNameMatchingType? nameMatchingType =
+        nameMatchResponseEntity?.getPennyDropNameMatchCase();
+    showDialog(
+      context: buildContext,
+      builder: (BuildContext context) {
+        return NACHStatusDialogWidget(
+          key: NachWidgetKeys.pennyDropDialogKey,
+          image: (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
+                          "") ==
+                      NACHConstants.kValid &&
+                  nameMatchingType == PennyDropNameMatchingType.above80
+              ? AppAsset.document_success
+              : AppAsset.document_failed,
+          title: (errorMessage?.isNotEmpty ?? false)
+              ? errorMessage ?? ""
+              : (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
+                          "") ==
+                      NACHConstants.kValid
+                  ? getPennyDropTitle(
+                      nameMatchingType, errorMessage ?? "", context)
+                  : context.allocatedAccountLocalization.inactiveAccount,
+          beneficiaryName:
+              (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
+                          "") ==
+                      NACHConstants.kValid
+                  ? getPennyDropBeneficiaryName(
+                      nameMatchingType, context, nameMatchResponseEntity)
+                  : "",
+          accountStatus:
+              (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
+                              "") ==
+                          NACHConstants.kValid &&
+                      nameMatchingType != PennyDropNameMatchingType.below60
+                  ? context.allocatedAccountLocalization.active
+                  : "",
+          additionalText:
+              accountState.tryAgainButtonCount == NACHConstants.kTryAgainCount
+                  ? context.allocatedAccountLocalization.pleaseTryAfterSomeTime
+                  : getAdditionalText(nameMatchingType, context),
+          declarationText:
+              (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
+                          "") ==
+                      NACHConstants.kValid
+                  ? getDeclarationText(nameMatchingType, context)
+                  : "",
+          secondaryButtonTitle: accountState.tryAgainButtonCount ==
+                  NACHConstants.kTryAgainCount
+              ? ""
+              : (errorMessage?.isNotEmpty ?? false)
+                  ? context.allocatedAccountLocalization.tryAgain
+                  : (nameMatchResponseEntity?.statusAsPerSource
+                                      ?.toLowerCase() ??
+                                  "") ==
+                              NACHConstants.kInValid ||
+                          nameMatchingType == PennyDropNameMatchingType.below60
+                      ? context.allocatedAccountLocalization.changeAccount
+                      : context.allocatedAccountLocalization.proceed,
+          onSecondaryButtonClick: () {
+            if (errorMessage?.isNotEmpty ?? false) {
+              _showPleaseWaitDialog(
+                  message: NACHConstants.kPleaseWait,
+                  buildContext: buildContext);
+              buildContext.read<AccountDetailsBloc>().add(PennyDropEvent(
+                  paymentHistoryEntity:
+                      accountState.accountDetailsEntity?.paymentHistoryEntity,
+                  isTryAgain: true));
+              Navigator.of(context).pop();
+            } else if ((nameMatchResponseEntity?.statusAsPerSource
+                            ?.toLowerCase() ??
+                        "") ==
+                    NACHConstants.kInValid ||
+                nameMatchingType == PennyDropNameMatchingType.below60) {
+              Navigator.of(context).pop();
+            } else {
+              Navigator.of(context).pop();
+              collectionGlobalNavigatorKey.currentState
+                  ?.push(MaterialPageRoute(builder: (context) {
+                return ACHMandateScreen(
+                  loanAccountNumber: widget.hpaNumber,
+                  listContactNumber: accountState.accountDetailsEntity
+                          ?.borrowerDetailsEntity?.contactNumbers ??
+                      [],
+                  installmentAmount: accountState.accountDetailsEntity
+                          ?.loanDetailsEntity?.installmentAmount ??
+                      0.0,
+                );
+              }));
+            }
+          },
+          primaryButtonTitle: (errorMessage?.isNotEmpty ?? false) ||
+                  nameMatchingType == PennyDropNameMatchingType.above80 ||
+                  nameMatchingType == PennyDropNameMatchingType.below60 ||
+                  (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
+                          "") ==
+                      NACHConstants.kInValid
+              ? ""
+              : context.allocatedAccountLocalization.changeAccount,
+          onPrimaryButtonClick: () {
+            Navigator.of(context).pop();
+          },
+          isCloseButtonVisible: true,
+          onCloseButtonClick: () {
+            Navigator.of(context).pop();
+            accountState.tryAgainButtonCount = 0;
+          },
+        );
+      },
+      barrierDismissible: false,
+    );
+  }
+
+  void _showPleaseWaitDialog(
+      {required String message, required BuildContext buildContext}) {
+    showDialog(
+      useRootNavigator: false,
+      context: buildContext,
+      builder: (BuildContext context) {
+        return DialogBoxWidget(
+          image: AppAsset.circular_loader,
+          title: message,
+        );
+      },
+      barrierDismissible: false,
+    );
+  }
+
+  String getPennyDropTitle(PennyDropNameMatchingType? nameMatchingType,
+      String errorMessage, BuildContext context) {
+    switch (nameMatchingType) {
+      case PennyDropNameMatchingType.above80:
+        return context.allocatedAccountLocalization.pennyDropSuccess;
+      case PennyDropNameMatchingType.between60To80:
+      case PennyDropNameMatchingType.below60:
+        return context.allocatedAccountLocalization.nameMismatchFound;
+      default:
+        return errorMessage;
+    }
+  }
+
+  String getPennyDropBeneficiaryName(
+      PennyDropNameMatchingType? nameMatchingType,
+      BuildContext context,
+      VerifyBankAccountStatusResponseEntity? nameMatchResponseEntity) {
+    switch (nameMatchingType) {
+      case PennyDropNameMatchingType.above80:
+      case PennyDropNameMatchingType.between60To80:
+        return nameMatchResponseEntity?.accountName ?? "";
+      default:
+        return "";
+    }
+  }
+
+  String getAdditionalText(
+      PennyDropNameMatchingType? nameMatchingType, BuildContext context) {
+    switch (nameMatchingType) {
+      case PennyDropNameMatchingType.below60:
+        return context.allocatedAccountLocalization.provideOtherBank;
+      default:
+        return context.allocatedAccountLocalization.provideOtherBank;
+    }
+  }
+
+  String getDeclarationText(
+      PennyDropNameMatchingType? nameMatchingType, BuildContext context) {
+    switch (nameMatchingType) {
+      case PennyDropNameMatchingType.between60To80:
+        return context.allocatedAccountLocalization.pennyDropCheckBoxText;
+      default:
+        return "";
+    }
   }
 
   @override
@@ -973,5 +1341,46 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     _scrollController.dispose();
     FlutterBluePlus.stopScan();
     super.dispose();
+  }
+
+  void _openLinkedLoansPage(AccountDetailsEntity? accountDetailsEntity) {
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (context) {
+      return LinkedLoanScreen(
+          accountDetailsEntity: accountDetailsEntity ?? AccountDetailsEntity());
+    }));
+  }
+
+  void _actionsOnNACHAlert(AccountDetailsEntity? accountDetailsEntity) {
+    if (accountDetailsEntity?.isOffline ?? false) {
+      return;
+    }
+    int count = 0;
+    Map<String, String> borrowerCoBorrowersMap = {};
+    bool isIndividual =
+        accountDetailsEntity?.borrowerDetailsEntity?.isIndividual ?? false;
+    if (isIndividual) {
+      borrowerCoBorrowersMap.putIfAbsent(NACHConstants.kBorrower,
+          () => accountDetailsEntity?.borrowerDetailsEntity?.name() ?? "");
+    } else {
+      borrowerCoBorrowersMap.putIfAbsent(NACHConstants.kBorrower,
+          () => accountDetailsEntity?.borrowerDetailsEntity?.entityName ?? "");
+    }
+    accountDetailsEntity?.coBorrowerEntity?.forEach((element) {
+      count++;
+      borrowerCoBorrowersMap.putIfAbsent(
+          "${NACHConstants.kCoBorrower} $count", () => element.name());
+    });
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (context) {
+      return SelectBankAccountScreen(
+        installmentAmount:
+            accountDetailsEntity?.loanDetailsEntity?.installmentAmount ?? 0.0,
+        listContactNumber: widget.listContactNumber,
+        hpaNumber: accountDetailsEntity?.hpaNumber ?? "",
+        borrowerCoBorrowersMap: borrowerCoBorrowersMap,
+        isIndividual: isIndividual,
+      );
+    }));
   }
 }

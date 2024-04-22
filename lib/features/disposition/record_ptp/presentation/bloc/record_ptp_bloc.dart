@@ -2,6 +2,7 @@ import "dart:async";
 import "package:bloc/bloc.dart";
 import "package:connectivity_plus/connectivity_plus.dart";
 import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
+import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:database/collection/undeposited_payments/undeposited_payments_db_source_impl.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
@@ -53,6 +54,7 @@ import "../../domain/entities/undeposited_payments_entity.dart";
 import "../../domain/repositories/record_ptp_repository_manager.dart";
 import "../../domain/repositories/undeposited_payments_repository.dart";
 import "../../utils/disposition_utils.dart";
+import "package:collection/collection.dart";
 
 part "record_ptp_event.dart";
 
@@ -171,7 +173,38 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     on<RecordPtpFieldChangeEvent>(_getFieldChange);
     on<RecordPtpFieldSubmitEvent>(_onCheckAllDeniedRestriction);
     on<GetAllocatedAccountEvent>(_getAllocatedAccounts);
+    on<UpdateAddAddressEvent>(_updateAddAddress);
     on<RecordPtpCollectPaymentProceedEvent>(_collectPaymentProceed);
+  }
+
+  FutureOr<void> _updateAddAddress(
+      UpdateAddAddressEvent event, Emitter<RecordPtpDataState> emit) async {
+    await callAccountDetailsApi(emit, isAllocatedUser: event.isAllocatedUser);
+  }
+
+  Future<FutureOr<void>> callAccountDetailsApi(Emitter<RecordPtpDataState> emit,
+      {required bool isAllocatedUser}) async {
+    emit(state.copyWith(showLoader: true));
+    final Result<AccountDetailsEntity> result =
+        await accountDetailsRepository.fetchAccountDetails(
+            accountDetailsRequestModel: AccountDetailsRequestModel(
+                hpaNumber: recordPtpMomEntity
+                        .allocatedAccountEntity?.loanAccountNumber ??
+                    ""));
+    if (result is Success<AccountDetailsEntity>) {
+      recordPtpMomEntity.userId = result.data.allocatedUser;
+      recordPtpMomEntity.allocatedAccountEntity =
+          _mapToAllocatedAccountEntity(result.data);
+      if (recordPtpMomEntity.allocatedAccountEntity?.addressEntity != null &&
+          isAllocatedUser) {
+        recordPtpMomRepository.addAddressAllocatedAccountDb(
+            recordPtpMomEntity.allocatedAccountEntity?.loanAccountNumber ?? "",
+            recordPtpMomEntity.allocatedAccountEntity?.addressEntity);
+      }
+      _updateUIBasedOnFields(emit);
+    } else if (result is Fail) {
+      emit(state.copyWith(showLoader: false));
+    }
   }
 
   FutureOr<void> _onCheckAllDeniedRestriction(
@@ -212,7 +245,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         DispositionDataOfflineModelEntity? selectedValue;
         try {
           selectedValue = recordPtpMomEntity.dispositionEntities
-              .firstWhere((element) => element.name == kCollectPayment);
+              .firstWhereOrNull((element) => element.name == kCollectPayment);
         } catch (_) {}
         recordPtpMomEntity.selectDispositionEntity = selectedValue;
       }
@@ -256,7 +289,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   }
 
   Future<void> _getNetworkStatus(Emitter<RecordPtpDataState> emit) async {
-    await NetworkConnectivityInfo().isConnected().then((value) {
+    await NetworkConnectivityInfo().isInternetAvailable().then((value) {
       recordPtpMomEntity.isOffline = !value;
     });
   }
@@ -394,6 +427,10 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       lineOfBusiness: accountDetailsEntity.loanDetailsEntity?.lineOfBusiness,
       contractStatus: accountDetailsEntity.loanDetailsEntity?.contractStatus,
       repoStatus: accountDetailsEntity.loanDetailsEntity?.repoStatus,
+      preApprovedSettlementOffer:
+          accountDetailsEntity.loanDetailsEntity?.preApprovedSettlementOffer,
+      approvedSettlement:
+          accountDetailsEntity.loanDetailsEntity?.approvedSettlement,
       totalOverdue: accountDetailsEntity.loanDetailsEntity?.totalOverdue,
       amount:
           accountDetailsEntity.loanDetailsEntity?.overdueDemand.toString() ??
@@ -444,7 +481,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           DispositionDataOfflineModelEntity? selectedValue;
           try {
             selectedValue = state.recordPtpEntity?.dispositionEntities
-                .firstWhere((element) => element.name == kSendPaymentLink);
+                .firstWhereOrNull(
+                    (element) => element.name == kSendPaymentLink);
           } catch (_) {}
           recordPtpMomEntity.selectDispositionEntity = selectedValue;
 
@@ -452,7 +490,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           try {
             selectedSubDispositionValue = state
                 .recordPtpEntity?.subDispositionEntities
-                .firstWhere((element) => element.name == kQuickPay);
+                .firstWhereOrNull((element) => element.name == kQuickPay);
           } catch (_) {}
           recordPtpMomEntity.selectSubDispositionEntity =
               selectedSubDispositionValue;
@@ -471,7 +509,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           DispositionDataOfflineModelEntity? selectedValue;
           try {
             selectedValue = state.recordPtpEntity?.dispositionEntities
-                .firstWhere(
+                .firstWhereOrNull(
                     (element) => element.name == kCustomerNonContactble);
           } catch (_) {}
           recordPtpMomEntity.selectDispositionEntity = selectedValue;
@@ -486,7 +524,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           try {
             selectedSubDispositionValue = state
                 .recordPtpEntity?.subDispositionEntities
-                .firstWhere((element) => element.name == kQuickPay);
+                .firstWhereOrNull((element) => element.name == kQuickPay);
           } catch (_) {}
           recordPtpMomEntity.selectSubDispositionEntity =
               selectedSubDispositionValue;
@@ -579,6 +617,24 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       case RecordPtpFieldSelect.deathCertificateImages:
         recordPtpMomEntity.selectedDeathCertificateImages =
             event.selectedDeathCertificateImages ?? [];
+        break;
+      case RecordPtpFieldSelect.consentLetterImages:
+        recordPtpMomEntity.selectedConsentLetterImages =
+            event.selectedConsentLetterImages ?? [];
+        break;
+      case RecordPtpFieldSelect.medicalReports:
+        recordPtpMomEntity.selectedMedicalReportsImages =
+            event.selectedMedicalReportImages ?? [];
+        break;
+
+      case RecordPtpFieldSelect.notaryAgreement:
+        recordPtpMomEntity.selectedNotaryAgreementImages =
+            event.selectedNotaryAgreementImages ?? [];
+        break;
+
+      case RecordPtpFieldSelect.govtLetter:
+        recordPtpMomEntity.selectedGovtLetterImages =
+            event.selectedGovtLetterImages ?? [];
         break;
       case RecordPtpFieldSelect.proofOfVisit:
         recordPtpMomEntity.selectProofOfVisitEntity =
@@ -836,6 +892,12 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     return recordPtpMomEntity.selectProofOfVisitEntity == null ? false : true;
   }
 
+  bool validateConsentLetter() {
+    return recordPtpMomEntity.selectedConsentLetterImages.isEmpty
+        ? false
+        : true;
+  }
+
   bool validateMentionText() {
     if (recordPtpMomEntity.selectProofOfVisitEntity?.name == kOther &&
         recordPtpMomEntity.mentionText != null &&
@@ -1056,7 +1118,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             "${kCanNotPayVehicleTheftStolen.toLowerCase()}") {
           return validateVehicleTheftStolen();
         } else if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
-                kVehicleSeized ||
+                kVehicleSeizedByGovt ||
             recordPtpMomEntity.selectSubDispositionEntity?.name ==
                 kVehicleSeizedAgency) {
           bool isSubDispositionValid = validateSubDisposition();
@@ -1080,7 +1142,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           return validateVehicleTheftStolen();
         }
         if (recordPtpMomEntity.selectSubDispositionEntity?.name ==
-                kVehicleSeized ||
+                kVehicleSeizedByGovt ||
             recordPtpMomEntity.selectSubDispositionEntity?.name ==
                 kVehicleSeizedAgency) {
           bool isSubDispositionValid = validateSubDisposition();
@@ -1127,6 +1189,13 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         return isSubDispositionValid &&
             isHaveYouSeenTheVehicleValid &&
             isCollectPaymentCashValid;
+      case RecordPtpWhichForm.customerReadySettleCall:
+        return validateConsentLetter();
+      case RecordPtpWhichForm.customerReadySettleVisit:
+        bool isHaveYouSeenTheVehicleValid = validateHaveYouSeenTheVehicle();
+        return isHaveYouSeenTheVehicleValid
+            ? (validateVehicleWith() && validateConsentLetter())
+            : (isHaveYouSeenTheVehicleValid && validateConsentLetter());
       default:
         break;
     }

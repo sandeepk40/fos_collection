@@ -11,6 +11,8 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
+import "../../../../common/add_address/presentation/ui/add_address_screen.dart";
 import "../../../disposition_widget_keys.dart";
 import "../../utils/disposition_utils.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
@@ -21,22 +23,15 @@ import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
 import "../../../../../core/utils/user_restrictions_dialog_helper.dart";
-import "../../../../common/soa/component/bloc/soa_bloc.dart";
-import "../../../../payment/presentation/bloc/collect_payment_bloc.dart";
-import "../../../../payment/presentation/ui/collect_payment_screen.dart";
-import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../history/presentation/bloc/disposition_history_bloc.dart";
 import "../../../history/presentation/ui/disposition_history_screen.dart";
 import "../../domain/entities/record_ptp_entity.dart";
 import "../../domain/entities/record_ptp_enums.dart";
-import "../bloc/payment_link_bloc.dart";
-import "../bloc/payment_link_event.dart";
 import "../bloc/record_ptp_bloc.dart";
 import "components/mode_of_contact_widget.dart";
 import "components/record_ptp_mom_field_widget.dart";
-import "payment_link_screen.dart";
-import "view_soa_screen.dart";
+import "record_ptp_screen_actions.dart";
 
 class RecordPtpPage extends StatelessWidget {
   const RecordPtpPage(
@@ -61,6 +56,7 @@ class RecordPtpPage extends StatelessWidget {
           isSendPaymentLinkStatus: isSendPaymentLinkStatus,
           isCollectPaymentStatus: isCollectPaymentStatus,
           isAllocatedUser: isAllocatedUser,
+          recordPtpScreenActions: RecordPtpScreenActions(),
         ),
       ),
     );
@@ -73,12 +69,14 @@ class RecordPtpView extends StatefulWidget {
       this.hpaNumber = "",
       this.isSendPaymentLinkStatus,
       this.isCollectPaymentStatus,
-      this.isAllocatedUser = true});
+      this.isAllocatedUser = true,
+      this.recordPtpScreenActions});
 
   final String hpaNumber;
   final bool? isSendPaymentLinkStatus;
   final bool? isCollectPaymentStatus;
   final bool isAllocatedUser;
+  final RecordPtpScreenActions? recordPtpScreenActions;
 
   @override
   State<RecordPtpView> createState() => _RecordPtpViewState();
@@ -130,57 +128,102 @@ class _RecordPtpViewState extends State<RecordPtpView> {
           FutureBuilder<bool>(
             future: CommonUtils.getNetworkStatus(),
             builder: (BuildContext context, AsyncSnapshot<bool> snapshot) {
-              return kebabMenuButton(
-                  key: GlobalKey(),
-                  menuOptions: [
-                    MenuOptionModel(
-                        menuType: MenuOptions.viewPtpMomHistory,
-                        isEnabled: snapshot.data ?? false,
-                        index: 0),
-                    MenuOptionModel(
-                        menuType: MenuOptions.addContactNumber,
-                        isEnabled: snapshot.data ?? false,
-                        index: 1),
-                    MenuOptionModel(
-                        menuType: MenuOptions.addAddress,
-                        isEnabled: snapshot.data ?? false,
-                        index: 2),
-                    MenuOptionModel(
-                        menuType: MenuOptions.helpDesk,
-                        isEnabled: true,
-                        index: 3),
-                  ],
-                  popList: [],
-                  onItemSelected: (onItemSelected) {
-                    switch (onItemSelected) {
-                      case 0:
-                        {
-                          collectionGlobalNavigatorKey.currentState
-                              ?.push(MaterialPageRoute(builder: (buildContext) {
-                            return BlocProvider(
-                              create: (buildContext) => DispositionHistoryBloc()
-                                ..add(IntialDataEvent(
-                                    hpaNumber: context
-                                            .read<RecordPtpBloc>()
-                                            .recordPtpMomEntity
-                                            .allocatedAccountEntity
-                                            ?.loanAccountNumber ??
-                                        "")),
-                              child: DispositionHistoryScreen(),
-                            );
-                          }));
-                          break;
+              return BlocBuilder<RecordPtpBloc, RecordPtpDataState>(
+                builder: (context, state) {
+                  return kebabMenuButton(
+                      key: GlobalKey(),
+                      menuOptions: [
+                        MenuOptionModel(
+                            menuType: MenuOptions.viewPtpMomHistory,
+                            isEnabled: snapshot.data ?? false,
+                            index: 0),
+                        MenuOptionModel(
+                            menuType: MenuOptions.addContactNumber,
+                            isEnabled: snapshot.data ?? false,
+                            index: 1),
+                        MenuOptionModel(
+                            menuType: MenuOptions.addAddress,
+                            isEnabled: ((snapshot.data ?? false) &&
+                                (state.recordPtpEntity?.allocatedAccountEntity
+                                            ?.addressEntity !=
+                                        null &&
+                                    state
+                                            .recordPtpEntity!
+                                            .allocatedAccountEntity!
+                                            .addressEntity!
+                                            .length <
+                                        kAddressCount)),
+                            index: 2),
+                        MenuOptionModel(
+                            menuType: MenuOptions.helpDesk,
+                            isEnabled: true,
+                            index: 3),
+                      ],
+                      popList: [],
+                      onItemSelected: (onItemSelected) {
+                        switch (onItemSelected) {
+                          case 0:
+                            {
+                              collectionGlobalNavigatorKey.currentState?.push(
+                                  MaterialPageRoute(builder: (buildContext) {
+                                return BlocProvider(
+                                  create: (buildContext) =>
+                                      DispositionHistoryBloc()
+                                        ..add(IntialDataEvent(
+                                            hpaNumber: context
+                                                    .read<RecordPtpBloc>()
+                                                    .recordPtpMomEntity
+                                                    .allocatedAccountEntity
+                                                    ?.loanAccountNumber ??
+                                                "")),
+                                  child: DispositionHistoryScreen(),
+                                );
+                              }));
+                              break;
+                            }
+                          case 2:
+                            collectionGlobalNavigatorKey.currentState?.push(
+                                MaterialPageRoute(builder: (buildContext) {
+                              return AddAddressScreen(
+                                  addressType:
+                                      CommonUtils.getAddressTypeNotAdded(state
+                                              .recordPtpEntity
+                                              ?.allocatedAccountEntity
+                                              ?.addressEntity ??
+                                          []),
+                                  phoneNumber:
+                                      CommonUtils.getPrimaryContactNumber(state
+                                              .recordPtpEntity
+                                              ?.allocatedAccountEntity
+                                              ?.contactNumberList ??
+                                          []),
+                                  hpaNumber: context
+                                          .read<RecordPtpBloc>()
+                                          .recordPtpMomEntity
+                                          .allocatedAccountEntity
+                                          ?.loanAccountNumber ??
+                                      "");
+                            })).then((addAdressEntity) {
+                              if (addAdressEntity != null) {
+                                context.read<RecordPtpBloc>().add(
+                                    UpdateAddAddressEvent(
+                                        isAllocatedUser:
+                                            widget.isAllocatedUser));
+                              }
+                            });
+                            break;
+                          case 3:
+                            {
+                              collectionGlobalNavigatorKey.currentState
+                                  ?.push(MaterialPageRoute(builder: (context) {
+                                return RaiseATicketScreen();
+                              }));
+                            }
+                            break;
                         }
-                      case 3:
-                        {
-                          collectionGlobalNavigatorKey.currentState
-                              ?.push(MaterialPageRoute(builder: (context) {
-                            return RaiseATicketScreen();
-                          }));
-                        }
-                        break;
-                    }
-                  });
+                      });
+                },
+              );
             },
           ),
         ],
@@ -194,18 +237,7 @@ class _RecordPtpViewState extends State<RecordPtpView> {
             CommonUtils.showSnackBar(state.showMessage.toString(), context);
           }
           if (state.collectPaymentScreenNavigation == true) {
-            RecordPtpEntity? recordPtpEntity =
-                context.read<RecordPtpBloc>().recordPtpMomEntity;
-            collectionGlobalNavigatorKey.currentState?.push(
-              MaterialPageRoute(
-                builder: (context) => BlocProvider(
-                  create: (context) => CollectPaymentBloc()
-                    ..add(InitialCollectPaymentEvent(
-                        recordPtpEntity: recordPtpEntity)),
-                  child: CollectPaymentScreen(),
-                ),
-              ),
-            );
+            widget.recordPtpScreenActions?.collectPaymentNavigation(context);
           }
           if (state.restriction != null && state.restriction!.isNotEmpty) {
             List<RestrictionType> restriction = state.restriction!;
@@ -358,9 +390,9 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                                             "")
                                         .isNotEmpty) ...[
                                   RecordPtpMomFieldWidget(
-                                    key: ValueKey("k_RecordPtpMomFields"),
-                                    state: state,
-                                  ),
+                                      key: ValueKey("k_RecordPtpMomFields"),
+                                      state: state,
+                                      isAllocatedUser: widget.isAllocatedUser),
                                 ],
                               ]),
                             ],
@@ -395,49 +427,19 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                                 ? () async {
                                     switch (buttonTitle) {
                                       case kViewSOA:
-                                        collectionGlobalNavigatorKey
-                                            .currentState
-                                            ?.push(
-                                          MaterialPageRoute(
-                                            builder: (buildContext) {
-                                              return MultiBlocProvider(
-                                                providers: [
-                                                  BlocProvider.value(
-                                                      value: BlocProvider.of<
-                                                              RecordPtpBloc>(
-                                                          context)),
-                                                  BlocProvider<SOABloc>(
-                                                    create: (BuildContext
-                                                            context) =>
-                                                        SOABloc(),
-                                                  ),
-                                                ],
-                                                child: ViewSOAScreen(
-                                                    contractNo: hpaNo,
-                                                    empCode: state
-                                                        .recordPtpEntity
-                                                        ?.userId),
-                                              );
-                                            },
-                                          ),
-                                        );
+                                        widget.recordPtpScreenActions
+                                            ?.viewSOANavigation(
+                                                context: context,
+                                                hpaNumber: hpaNo ?? "",
+                                                userID: state.recordPtpEntity
+                                                        ?.userId ??
+                                                    "");
                                         break;
                                       case kProceed:
                                         if (disposition == kSendPaymentLink) {
-                                          await Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                              builder: (context) =>
-                                                  BlocProvider(
-                                                create: (context) =>
-                                                    PaymentLinkBloc()
-                                                      ..add(InitialPaymentLinkEvent(
-                                                          recordPtpEntity:
-                                                              recordPtpEntity)),
-                                                child: PaymentLinkScreen(),
-                                              ),
-                                            ),
-                                          );
+                                          widget.recordPtpScreenActions
+                                              ?.paymentLinkANavigation(
+                                                  recordPtpEntity);
                                         } else if (disposition ==
                                             kCollectPayment) {
                                           context.read<RecordPtpBloc>().add(

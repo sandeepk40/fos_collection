@@ -28,7 +28,7 @@ class ResendReceiptRepositoryImpl extends ResendReceiptRepository {
         String? receiptEmail,
         String? clusterId,
         PaymentHistoryItemEntity? paymentItemEntity}) async {
-    if (!await networkInfo.isConnected()) {
+    if (!await networkInfo.isInternetAvailable()) {
       return Result.failure(ErrorResponse(kFail, []));
     }
     try {

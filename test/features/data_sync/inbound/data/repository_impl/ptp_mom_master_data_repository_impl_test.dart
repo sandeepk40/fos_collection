@@ -416,7 +416,7 @@ void main() {
         .thenAnswer((_) => []);
     when(() => mockDBSource.getAllFinnOneUnassignedReceiptNo())
         .thenAnswer((_) => []);
-    when(() => mockNetworkConnectivityInfo.isConnected())
+    when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(true));
     when(() => mockApi.getReceiptNumbers())
         .thenAnswer((_) => Future.value(receiptNumberResModelSuccess));
@@ -441,7 +441,7 @@ void main() {
         .thenAnswer((_) => []);
     when(() => mockDBSource.getAllFinnOneUnassignedReceiptNo())
         .thenAnswer((_) => []);
-    when(() => mockNetworkConnectivityInfo.isConnected())
+    when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(false));
     // Act
     Result result = await repositoryImpl.getReceiptNumbers();
@@ -458,7 +458,7 @@ void main() {
         .thenAnswer((_) => []);
     when(() => mockDBSource.getAllFinnOneUnassignedReceiptNo())
         .thenAnswer((_) => []);
-    when(() => mockNetworkConnectivityInfo.isConnected())
+    when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(true));
     when(() => mockApi.getReceiptNumbers())
         .thenAnswer((_) => Future.value(response));
@@ -476,7 +476,7 @@ void main() {
         .thenAnswer((_) => []);
     when(() => mockDBSource.getAllFinnOneUnassignedReceiptNo())
         .thenAnswer((_) => []);
-    when(() => mockNetworkConnectivityInfo.isConnected())
+    when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(true));
     when(() => mockApi.getReceiptNumbers()).thenThrow((_) => Exception());
 
@@ -492,7 +492,7 @@ void main() {
         .thenAnswer((_) => []);
     when(() => mockDBSource.getAllFinnOneUnassignedReceiptNo())
         .thenAnswer((_) => []);
-    when(() => mockNetworkConnectivityInfo.isConnected())
+    when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(true));
     when(() =>
             mockApi.getReceiptNumbers(accountType: ApiParamsConstants.autoFin))
@@ -519,7 +519,7 @@ void main() {
         .thenAnswer((_) => []);
     when(() => mockDBSource.getAllFinnOneUnassignedReceiptNo())
         .thenAnswer((_) => []);
-    when(() => mockNetworkConnectivityInfo.isConnected())
+    when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(true));
     when(() =>
             mockApi.getReceiptNumbers(accountType: ApiParamsConstants.finnOne))
@@ -571,7 +571,7 @@ void main() {
                   InboundSyncEventDBConstants.finnOne,
                   InboundSyncEventDBConstants.unassigned),
             ]);
-    when(() => mockNetworkConnectivityInfo.isConnected())
+    when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(true));
     when(() =>
             mockApi.getReceiptNumbers(accountType: ApiParamsConstants.autoFin))
@@ -621,7 +621,7 @@ void main() {
             ]);
     when(() => mockDBSource.getAllFinnOneUnassignedReceiptNo())
         .thenAnswer((_) => []);
-    when(() => mockNetworkConnectivityInfo.isConnected())
+    when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(true));
     when(() =>
             mockApi.getReceiptNumbers(accountType: ApiParamsConstants.finnOne))

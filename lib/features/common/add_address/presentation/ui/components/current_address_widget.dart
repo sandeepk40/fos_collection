@@ -1,0 +1,99 @@
+import "package:dls/assets/constants.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
+import "package:dls/fonts/app_fonts.dart";
+import "package:flutter/material.dart";
+
+import "../../../../../../core/extensions/collection_localization_extension.dart";
+
+class CurrentAddressWidget extends StatelessWidget {
+  CurrentAddressWidget(
+      {Key? key,
+      required this.locateOnMap,
+      this.address,
+      required this.isLocationSelected})
+      : super(key: key);
+
+  Function locateOnMap;
+  bool isLocationSelected;
+  String? address;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: EdgeInsets.only(
+        left: Constants.kPadding20,
+        right: Constants.kPadding20,
+        top: Constants.kPadding26,
+      ),
+      decoration: BoxDecoration(
+        color: context.getColor(AppColor.secondary_light_blue1),
+        borderRadius: BorderRadius.circular(Constants.kSize10),
+      ),
+      child: !isLocationSelected
+          ? Padding(
+              padding: const EdgeInsets.symmetric(
+                  horizontal: Constants.kSize18, vertical: Constants.kSize20),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    context.collectionCommonLocalization.captureYourLocation,
+                    style: AppFonts.georamaMedium12.copyWith(
+                        color: context.getColor(AppColor.primary_dark_grey)),
+                  ),
+                  Text(
+                    context.collectionCommonLocalization.locateOnMap,
+                    style: AppFonts.georamaSemiBold14.copyWith(
+                        color: context.getColor(AppColor.secondary_blue)),
+                  ),
+                ],
+              ),
+            )
+          : Padding(
+              padding: const EdgeInsets.only(
+                  top: Constants.kSize8,
+                  left: Constants.kSize20,
+                  right: Constants.kSize20,
+                  bottom: Constants.kSize16),
+              child: Column(
+                children: [
+                  Align(
+                    alignment: Alignment.topRight,
+                    child: InkWell(
+                      onTap: () {
+                        locateOnMap.call();
+                      },
+                      child: Text(
+                        context.collectionCommonLocalization.edit,
+                        style: AppFonts.georamaSemiBold12.copyWith(
+                            color: context.getColor(AppColor.secondary_blue)),
+                      ),
+                    ),
+                  ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        context.collectionCommonLocalization.currentAddress,
+                        style: AppFonts.georamaSemiBold12.copyWith(
+                            color:
+                                context.getColor(AppColor.primary_dark_grey)),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.only(top: Constants.kSize6),
+                        child: Text(
+                          address ?? "",
+                          style: AppFonts.georamaRegular12.copyWith(
+                              color:
+                                  context.getColor(AppColor.primary_dark_grey)),
+                        ),
+                      )
+                    ],
+                  )
+                ],
+              ),
+            ),
+    );
+  }
+}

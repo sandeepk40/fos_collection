@@ -6,6 +6,7 @@ class AllocatedAccountsConstants {
   static const String kRiskRatingLow = "Low Risk";
   static const String kPackageName = "fos_collection";
   static const String kSortBy = "Sort by";
+  static const String kFilterByFE = "FE";
   static const String kFilter = "Filter";
   static const int kPageSize = 10;
   static const String kVeryLowRisk = "very low";

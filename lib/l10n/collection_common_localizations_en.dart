@@ -563,6 +563,9 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get attachments => 'Attachments';
 
   @override
+  String get addCommentsAndAttachments => 'Add Comments/Attachments';
+
+  @override
   String get lastSyncedOn => '*Last Synced on : ';
 
   @override

@@ -26,14 +26,18 @@ import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
+import "../../../helpdesk/helpdesk_constants.dart";
 import "../../../raise_ticket/presentation/ui/component/media_widget.dart";
-import "../../../raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../data/model/ticket_detail_response_model.dart";
 import "../bloc/ticket_detail_bloc.dart";
+import "ticket_detail_action.dart";
 
 class TicketDetailScreen extends StatelessWidget {
   final String ticketId;
-  const TicketDetailScreen({super.key, required this.ticketId});
+  const TicketDetailScreen({
+    super.key,
+    required this.ticketId,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -45,8 +49,9 @@ class TicketDetailScreen extends StatelessWidget {
 }
 
 class TicketDetailView extends StatefulWidget {
-  TicketDetailView({super.key, required this.ticketId});
-  TextEditingController addCommentsController = TextEditingController();
+  TicketDetailView(
+      {super.key, required this.ticketId, this.ticketDetailActions});
+  final TicketDetailActions? ticketDetailActions;
   final String ticketId;
 
   @override
@@ -54,20 +59,13 @@ class TicketDetailView extends StatefulWidget {
 }
 
 class _TicketDetailViewState extends State<TicketDetailView> {
-  bool? isShowSubmit = true;
-  bool _showAddAdditionWidget = true;
+  bool isShowSubmit = false;
   @override
   void initState() {
     context
         .read<TicketDetailBloc>()
         .add(GetUserTicketDetailEvent(ticketId: widget.ticketId));
     super.initState();
-  }
-
-  void showAddAdditonDataWidget() {
-    setState(() {
-      _showAddAdditionWidget = !_showAddAdditionWidget;
-    });
   }
 
   void onDeleted(int index, List<XFile> files) {
@@ -82,7 +80,6 @@ class _TicketDetailViewState extends State<TicketDetailView> {
         backgroundColor: context.getColor(AppColor.primary_background_white),
         appBar: AppBarFullScreenWidget(
           titleWidget: Text(
-            // "Ticket Detail",
             context.collectionCommonLocalization.ticketDetail,
             style: Theme.of(context).textTheme.titleMedium,
           ),
@@ -100,10 +97,7 @@ class _TicketDetailViewState extends State<TicketDetailView> {
                   switch (onItemSelected) {
                     case 0:
                       {
-                        collectionGlobalNavigatorKey.currentState
-                            ?.push(MaterialPageRoute(builder: (context) {
-                          return RaiseATicketScreen();
-                        }));
+                        widget.ticketDetailActions?.onHelpDeskKebabMenuTap();
                       }
                   }
                 }),
@@ -128,7 +122,7 @@ class _TicketDetailViewState extends State<TicketDetailView> {
           child: BlocBuilder<TicketDetailBloc, GetUserTicketDataState>(
             builder: (context, state) {
               bool? isShowSubmit = state.additionalData?.isSubmitEnabled;
-              return !_showAddAdditionWidget
+              return state.additionalData?.isExpanded == true
                   ? FilledButtonWidget(
                       key: const ValueKey("k_submit"),
                       onButtonPress: isShowSubmit == true
@@ -158,10 +152,8 @@ class _TicketDetailViewState extends State<TicketDetailView> {
                   }
                 },
                 builder: (context, state) {
-                  if (state.status == TicketDetailStateStatus.failure) {
-                    return Expanded(child: NoDataFoundWidget());
-                  } else if (state.status ==
-                      TicketDetailStateStatus.noDataFound) {
+                  if (state.status == TicketDetailStateStatus.failure ||
+                      state.status == TicketDetailStateStatus.noDataFound) {
                     return Expanded(child: NoDataFoundWidget());
                   } else if (state.status == TicketDetailStateStatus.loading ||
                       state.status == TicketDetailStateStatus.initial) {
@@ -197,13 +189,15 @@ class _TicketDetailViewState extends State<TicketDetailView> {
                                           MainAxisAlignment.spaceBetween,
                                       children: [
                                         Text(
-                                            // "${context.collectionCommonLocalization.ticketDetail}: ${widget.ticketId}",
-                                            "${"ticket id"}: ${state.ticketDetailModel?.ticketId ?? widget.ticketId}",
+                                            "${context.collectionCommonLocalization.ticketDetail}: ${widget.ticketId}",
                                             style: AppFonts.georamaMedium14
                                                 .copyWith(
                                                     fontSize:
                                                         Constants.kPadding16)),
-                                        Text("29 May 2020",
+                                        Text(
+                                            state.ticketDetailModel
+                                                    ?.createdOn ??
+                                                "",
                                             style: AppFonts.georamaRegular12
                                                 .copyWith(
                                                     fontSize:
@@ -239,8 +233,7 @@ class _TicketDetailViewState extends State<TicketDetailView> {
                                       height: Constants.kSize24,
                                     ),
                                     Text(
-                                        // "${context.collectionCommonLocalization.issueType}",
-                                        "${"Issuetype"}",
+                                        "${context.collectionCommonLocalization.issueType}",
                                         style: AppFonts.georamaSemiBold16
                                             .copyWith(
                                                 fontSize:
@@ -258,8 +251,7 @@ class _TicketDetailViewState extends State<TicketDetailView> {
                                       height: Constants.kSize20,
                                     ),
                                     Text(
-                                        // "${context.collectionCommonLocalization.issueSubType}",
-                                        "IssueSubType",
+                                        "${context.collectionCommonLocalization.issueSubType}",
                                         style: AppFonts.georamaSemiBold16
                                             .copyWith(
                                                 fontSize:
@@ -277,8 +269,7 @@ class _TicketDetailViewState extends State<TicketDetailView> {
                                       height: Constants.kSize20,
                                     ),
                                     Text(
-                                        // "${context.collectionCommonLocalization.issueType}",
-                                        "${"Initial comments"}",
+                                        "${context.collectionCommonLocalization.initialComments}",
                                         style: AppFonts.georamaSemiBold16
                                             .copyWith(
                                                 fontSize:
@@ -296,8 +287,7 @@ class _TicketDetailViewState extends State<TicketDetailView> {
                                       height: Constants.kSize20,
                                     ),
                                     Text(
-                                        // "${context.collectionCommonLocalization.attachments}",
-                                        "${"Attactment"}",
+                                        "${context.collectionCommonLocalization.attachments}",
                                         style: AppFonts.georamaSemiBold16
                                             .copyWith(
                                                 fontSize:
@@ -315,7 +305,7 @@ class _TicketDetailViewState extends State<TicketDetailView> {
                                 ),
                               ),
                               (state.ticketDetailModel?.status ==
-                                      "Open") //Constant
+                                      HelpdeskConstants.kOpen)
                                   ? state.additionalData?.isExpanded == false
                                       ? Padding(
                                           padding: EdgeInsets.symmetric(
@@ -323,7 +313,6 @@ class _TicketDetailViewState extends State<TicketDetailView> {
                                               vertical: Constants.kSize10),
                                           child: TextButton.icon(
                                             onPressed: () {
-                                              // showAddAdditonDataWidget();
                                               context.read<TicketDetailBloc>().add(
                                                   ViewCommetDocumentUploadEvent(
                                                       isExpanded: true));
@@ -336,7 +325,7 @@ class _TicketDetailViewState extends State<TicketDetailView> {
                                                   AppColor.secondary_blue),
                                             ),
                                             label: Text(
-                                              "Add Comments/Attachments", //locallization
+                                              "${context.collectionCommonLocalization.addCommentsAndAttachments}",
                                               style: Theme.of(context)
                                                   .textTheme
                                                   .bodyMedium
@@ -531,7 +520,7 @@ class _TicketDetailViewState extends State<TicketDetailView> {
             title: getTranslated(context, "technical_error"),
             primaryButtonTitle: getTranslated(context, "close"),
             onPrimaryButtonClick: () {
-              Navigator.of(context).pop();
+              widget.ticketDetailActions?.navigateToHelpDeskScreen();
             });
       },
       barrierDismissible: false,

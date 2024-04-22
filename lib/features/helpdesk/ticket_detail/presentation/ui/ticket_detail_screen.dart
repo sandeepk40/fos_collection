@@ -82,8 +82,8 @@ class _TicketDetailViewState extends State<TicketDetailView> {
         backgroundColor: context.getColor(AppColor.primary_background_white),
         appBar: AppBarFullScreenWidget(
           titleWidget: Text(
-            "Ticket Detail",
-            // context.helpDeskLocalizationsEn.ticketDetail,
+            // "Ticket Detail",
+            context.collectionCommonLocalization.ticketDetail,
             style: Theme.of(context).textTheme.titleMedium,
           ),
           centerTitle: false,
@@ -148,344 +148,328 @@ class _TicketDetailViewState extends State<TicketDetailView> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              BlocListener<TicketDetailBloc, GetUserTicketDataState>(
+              BlocConsumer<TicketDetailBloc, GetUserTicketDataState>(
                 listener: (context, state) {
                   if (state.status == TicketDetailStateStatus.updateFail) {
                     _showFailurePopup(context);
-                  } else if (state.status == TicketDetailStateStatus.updated) {
+                  }
+                  if (state.status == TicketDetailStateStatus.updated) {
                     _updatedTicketDetailPopup(context, state.showMessage);
                   }
                 },
-                child: BlocConsumer<TicketDetailBloc, GetUserTicketDataState>(
-                  listener: (context, state) {
-                    if (state.status == TicketDetailStateStatus.updateFail) {
-                      _showFailurePopup(context);
-                    } else if (state.status ==
-                        TicketDetailStateStatus.updated) {
-                      _updatedTicketDetailPopup(context, state.showMessage);
-                    }
-                  },
-                  builder: (context, state) {
-                    if (state.status == TicketDetailStateStatus.failure) {
-                      return Expanded(child: NoDataFoundWidget());
-                    } else if (state.status ==
-                        TicketDetailStateStatus.noDataFound) {
-                      return Expanded(child: NoDataFoundWidget());
-                    } else if (state.status ==
-                            TicketDetailStateStatus.loading ||
-                        state.status == TicketDetailStateStatus.initial) {
-                      return const CustomLoadingIndicator();
-                    } else if (state.status ==
-                            TicketDetailStateStatus.success ||
-                        state.status ==
-                            TicketDetailStateStatus.addAdditionalData) {
-                      return Card(
-                          shadowColor: context.getColor(
-                            AppColor.primary_dark_grey,
-                          ),
-                          margin: const EdgeInsets.all(Constants.kSize20),
-                          clipBehavior: Clip.antiAliasWithSaveLayer,
-                          shape: RoundedRectangleBorder(
-                            borderRadius:
-                                BorderRadius.circular(Constants.kSize10),
-                          ),
-                          color: context.getColor(AppColor.primary_white),
-                          child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: Constants.kSize18),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      SizedBox(
-                                        height: Constants.kSize24,
-                                      ),
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Text(
-                                              // "${context.helpDeskLocalizationsEn.ticketDetail}: ${widget.ticketId}",
-                                              "${"ticket id"}: ${state.ticketDetailModel?.ticketId ?? widget.ticketId}",
-                                              style: AppFonts.georamaMedium14
-                                                  .copyWith(
-                                                      fontSize: Constants
-                                                          .kPadding16)),
-                                          Text("29 May 2020",
-                                              style: AppFonts.georamaRegular12
-                                                  .copyWith(
-                                                      fontSize: Constants
-                                                          .kPadding12)),
-                                        ],
-                                      ),
-                                      Padding(
-                                        padding: EdgeInsets.symmetric(
-                                            vertical: Constants.kSize10),
-                                        child: Divider(
-                                          thickness: Constants.kSize1,
-                                          color: kLightGreyColor,
-                                        ),
-                                      ),
-                                      Container(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: Constants.kSize14,
-                                            vertical: Constants.kSize6),
-                                        decoration: BoxDecoration(
-                                            color: context.getColor(
-                                              AppColor.primary_light_grey2,
-                                            ),
-                                            borderRadius: BorderRadius.circular(
-                                                Constants.kSize4)),
-                                        child: Text(
-                                            "${state.ticketDetailModel?.status}",
+                builder: (context, state) {
+                  if (state.status == TicketDetailStateStatus.failure) {
+                    return Expanded(child: NoDataFoundWidget());
+                  } else if (state.status ==
+                      TicketDetailStateStatus.noDataFound) {
+                    return Expanded(child: NoDataFoundWidget());
+                  } else if (state.status == TicketDetailStateStatus.loading ||
+                      state.status == TicketDetailStateStatus.initial) {
+                    return const CustomLoadingIndicator();
+                  } else if (state.status == TicketDetailStateStatus.success ||
+                      state.status ==
+                          TicketDetailStateStatus.addAdditionalData) {
+                    return Card(
+                        shadowColor: context.getColor(
+                          AppColor.primary_dark_grey,
+                        ),
+                        margin: const EdgeInsets.all(Constants.kSize20),
+                        clipBehavior: Clip.antiAliasWithSaveLayer,
+                        shape: RoundedRectangleBorder(
+                          borderRadius:
+                              BorderRadius.circular(Constants.kSize10),
+                        ),
+                        color: context.getColor(AppColor.primary_white),
+                        child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: Constants.kSize18),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    SizedBox(
+                                      height: Constants.kSize24,
+                                    ),
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Text(
+                                            // "${context.collectionCommonLocalization.ticketDetail}: ${widget.ticketId}",
+                                            "${"ticket id"}: ${state.ticketDetailModel?.ticketId ?? widget.ticketId}",
                                             style: AppFonts.georamaMedium14
                                                 .copyWith(
                                                     fontSize:
-                                                        Constants.kPadding14)),
+                                                        Constants.kPadding16)),
+                                        Text("29 May 2020",
+                                            style: AppFonts.georamaRegular12
+                                                .copyWith(
+                                                    fontSize:
+                                                        Constants.kPadding12)),
+                                      ],
+                                    ),
+                                    Padding(
+                                      padding: EdgeInsets.symmetric(
+                                          vertical: Constants.kSize10),
+                                      child: Divider(
+                                        thickness: Constants.kSize1,
+                                        color: kLightGreyColor,
                                       ),
-                                      SizedBox(
-                                        height: Constants.kSize24,
-                                      ),
-                                      Text(
-                                          // "${context.helpDeskLocalizationsEn.issueType}",
-                                          "${"Issuetype"}",
-                                          style: AppFonts.georamaSemiBold16
-                                              .copyWith(
-                                                  fontSize:
-                                                      Constants.kPadding16)),
-                                      SizedBox(
-                                        height: Constants.kSize8,
-                                      ),
-                                      Text(
-                                          "${state.ticketDetailModel?.issueType}",
-                                          style: AppFonts.georamaRegular14
-                                              .copyWith(
-                                                  fontSize:
-                                                      Constants.kPadding14)),
-                                      SizedBox(
-                                        height: Constants.kSize20,
-                                      ),
-                                      Text(
-                                          // "${context.helpDeskLocalizationsEn.issueSubType}",
-                                          "IssueSubType",
-                                          style: AppFonts.georamaSemiBold16
-                                              .copyWith(
-                                                  fontSize:
-                                                      Constants.kPadding16)),
-                                      SizedBox(
-                                        height: Constants.kSize8,
-                                      ),
-                                      Text(
-                                          "${state.ticketDetailModel?.issueSubType}",
-                                          style: AppFonts.georamaRegular14
+                                    ),
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: Constants.kSize14,
+                                          vertical: Constants.kSize6),
+                                      decoration: BoxDecoration(
+                                          color: context.getColor(
+                                            AppColor.primary_light_grey2,
+                                          ),
+                                          borderRadius: BorderRadius.circular(
+                                              Constants.kSize4)),
+                                      child: Text(
+                                          "${state.ticketDetailModel?.status}",
+                                          style: AppFonts.georamaMedium14
                                               .copyWith(
                                                   fontSize:
                                                       Constants.kPadding14)),
-                                      SizedBox(
-                                        height: Constants.kSize20,
-                                      ),
-                                      Text(
-                                          // "${context.helpDeskLocalizationsEn.issueType}",
-                                          "${"Initial comments"}",
-                                          style: AppFonts.georamaSemiBold16
-                                              .copyWith(
-                                                  fontSize:
-                                                      Constants.kPadding16)),
-                                      SizedBox(
-                                        height: Constants.kSize8,
-                                      ),
-                                      Text(
-                                          "${state.ticketDetailModel?.intialComment}",
-                                          style: AppFonts.georamaRegular14
-                                              .copyWith(
-                                                  fontSize:
-                                                      Constants.kPadding14)),
-                                      SizedBox(
-                                        height: Constants.kSize20,
-                                      ),
-                                      Text(
-                                          // "${context.helpDeskLocalizationsEn.attachments}",
-                                          "${"Attactment"}",
-                                          style: AppFonts.georamaSemiBold16
-                                              .copyWith(
-                                                  fontSize:
-                                                      Constants.kPadding16)),
-                                      SizedBox(
-                                        height: Constants.kSize4,
-                                      ),
-                                      _getListAttachmentDocumentWidget(state
-                                              .ticketDetailModel?.attachments ??
-                                          []),
-                                      SizedBox(
-                                        height: Constants.kSize8,
-                                      ),
-                                    ],
-                                  ),
+                                    ),
+                                    SizedBox(
+                                      height: Constants.kSize24,
+                                    ),
+                                    Text(
+                                        // "${context.collectionCommonLocalization.issueType}",
+                                        "${"Issuetype"}",
+                                        style: AppFonts.georamaSemiBold16
+                                            .copyWith(
+                                                fontSize:
+                                                    Constants.kPadding16)),
+                                    SizedBox(
+                                      height: Constants.kSize8,
+                                    ),
+                                    Text(
+                                        "${state.ticketDetailModel?.issueType}",
+                                        style: AppFonts.georamaRegular14
+                                            .copyWith(
+                                                fontSize:
+                                                    Constants.kPadding14)),
+                                    SizedBox(
+                                      height: Constants.kSize20,
+                                    ),
+                                    Text(
+                                        // "${context.collectionCommonLocalization.issueSubType}",
+                                        "IssueSubType",
+                                        style: AppFonts.georamaSemiBold16
+                                            .copyWith(
+                                                fontSize:
+                                                    Constants.kPadding16)),
+                                    SizedBox(
+                                      height: Constants.kSize8,
+                                    ),
+                                    Text(
+                                        "${state.ticketDetailModel?.issueSubType}",
+                                        style: AppFonts.georamaRegular14
+                                            .copyWith(
+                                                fontSize:
+                                                    Constants.kPadding14)),
+                                    SizedBox(
+                                      height: Constants.kSize20,
+                                    ),
+                                    Text(
+                                        // "${context.collectionCommonLocalization.issueType}",
+                                        "${"Initial comments"}",
+                                        style: AppFonts.georamaSemiBold16
+                                            .copyWith(
+                                                fontSize:
+                                                    Constants.kPadding16)),
+                                    SizedBox(
+                                      height: Constants.kSize8,
+                                    ),
+                                    Text(
+                                        "${state.ticketDetailModel?.intialComment}",
+                                        style: AppFonts.georamaRegular14
+                                            .copyWith(
+                                                fontSize:
+                                                    Constants.kPadding14)),
+                                    SizedBox(
+                                      height: Constants.kSize20,
+                                    ),
+                                    Text(
+                                        // "${context.collectionCommonLocalization.attachments}",
+                                        "${"Attactment"}",
+                                        style: AppFonts.georamaSemiBold16
+                                            .copyWith(
+                                                fontSize:
+                                                    Constants.kPadding16)),
+                                    SizedBox(
+                                      height: Constants.kSize4,
+                                    ),
+                                    _getListAttachmentDocumentWidget(
+                                        state.ticketDetailModel?.attachments ??
+                                            []),
+                                    SizedBox(
+                                      height: Constants.kSize8,
+                                    ),
+                                  ],
                                 ),
-                                (state.ticketDetailModel?.status ==
-                                        "Open") //Constant
-                                    ? !_showAddAdditionWidget
-                                        ? Column(
-                                            children: [
-                                              TextAreaWithCharacterCountWidget(
-                                                key: ValueKey("k_add_comments"),
-                                                maxLines: kAddCommentsMinLength,
-                                                maxLength:
-                                                    kAddCommentsMaxLength,
-                                                textValue: state.additionalData
-                                                        ?.comments ??
-                                                    "",
-                                                labelText: kAddComments,
-                                                isMandatory: true,
-                                                onSelected: (selectedValue) {
-                                                  context
-                                                      .read<TicketDetailBloc>()
-                                                      .add(OnCommentUpdated(
-                                                          comments:
-                                                              selectedValue));
-                                                },
-                                              ),
-                                              SizedBox(
-                                                height: Constants.kSize12,
-                                              ),
-                                              Padding(
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                        vertical:
-                                                            Constants.kPadding6,
-                                                        horizontal:
-                                                            Constants.kSize18),
-                                                child: Column(
-                                                  children: [
-                                                    (state.additionalData?.files
-                                                                .isNotEmpty ??
-                                                            false)
-                                                        ? MediaWidget(
-                                                            state.additionalData
-                                                                    ?.files ??
-                                                                [],
-                                                            onDeleted:
-                                                                (value, files) {
-                                                            onDeleted(
-                                                                value, files);
-                                                          })
-                                                        : SizedBox(),
-                                                    (state.additionalData?.files
-                                                                    .length ??
-                                                                0) <
-                                                            kMaxFileLength
-                                                        ? ImageCaptureWidget(
-                                                            isFileUpload: true,
-                                                            title: context
-                                                                .dispositionAndDepositionLocalization
-                                                                .addAttachmentText,
-                                                            toolTiptext: context
-                                                                .dispositionAndDepositionLocalization
-                                                                .acceptableTooltipText,
-                                                            subTitle: context
-                                                                .collectionCommonLocalization
-                                                                .captureAdditionalImagesText,
-                                                            onCaptureSuccess:
-                                                                (imageList) {
-                                                              for (var element
-                                                                  in imageList) {
-                                                                if (element.mimeType ==
-                                                                        kVideoMime ||
-                                                                    element.mimeType ==
-                                                                        kTextMime) {
-                                                                  imageList.remove(
-                                                                      element);
-                                                                  context.showSnackBarView(
-                                                                      kUnsupportedFormat);
-                                                                }
-                                                              }
-                                                              context
-                                                                  .read<
-                                                                      TicketDetailBloc>()
-                                                                  .add(UpdateMediaList(
-                                                                      fileList:
-                                                                          imageList));
-                                                            },
-                                                            onImageDeleted:
-                                                                (imageList) {},
-                                                            imageList: [],
-                                                          )
-                                                        : SizedBox(),
-                                                    Divider(
-                                                      height: Constants.kSize10,
-                                                    ),
-                                                    (state.additionalData?.files
-                                                                    .length ??
-                                                                0) <
-                                                            kMaxFileLength
-                                                        ? Text(
-                                                            context
-                                                                .dispositionAndDepositionLocalization
-                                                                .acknowledgmentImageTooltipText,
-                                                            style: TextStyle(
-                                                                fontSize:
-                                                                    Constants
-                                                                        .kSize8,
-                                                                color: context
-                                                                    .getColor(
-                                                                        AppColor
-                                                                            .dark_error_red)),
-                                                          )
-                                                        : SizedBox()
-                                                  ],
-                                                ),
-                                              ),
-                                              SizedBox(
-                                                height: Constants.kSize20,
-                                              ),
-                                            ],
-                                          )
-                                        : Padding(
-                                            padding: EdgeInsets.symmetric(
-                                                horizontal: Constants.kSize14,
-                                                vertical: Constants.kSize10),
-                                            child: TextButton.icon(
-                                              onPressed: () {
-                                                showAddAdditonDataWidget();
-                                                // context
-                                                //     .read<TicketDetailBloc>()
-                                                //     .add(
-                                                //         ViewCommetDocumentUploadEvent());
+                              ),
+                              (state.ticketDetailModel?.status ==
+                                      "Open") //Constant
+                                  ? state.additionalData?.isExpanded == false
+                                      ? Padding(
+                                          padding: EdgeInsets.symmetric(
+                                              horizontal: Constants.kSize14,
+                                              vertical: Constants.kSize10),
+                                          child: TextButton.icon(
+                                            onPressed: () {
+                                              // showAddAdditonDataWidget();
+                                              context.read<TicketDetailBloc>().add(
+                                                  ViewCommetDocumentUploadEvent(
+                                                      isExpanded: true));
+                                            },
+                                            style: TextButton.styleFrom(),
+                                            icon: Icon(
+                                              FOSIcons.plus_icon,
+                                              size: Constants.kPadding12,
+                                              color: context.getColor(
+                                                  AppColor.secondary_blue),
+                                            ),
+                                            label: Text(
+                                              "Add Comments/Attachments", //locallization
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .bodyMedium
+                                                  ?.copyWith(
+                                                    fontWeight: FontWeight.w500,
+                                                    color: context.getColor(
+                                                        AppColor
+                                                            .secondary_blue),
+                                                  ),
+                                            ),
+                                          ),
+                                        )
+                                      : Column(
+                                          children: [
+                                            TextAreaWithCharacterCountWidget(
+                                              key: ValueKey("k_add_comments"),
+                                              maxLines: kAddCommentsMinLength,
+                                              maxLength: kAddCommentsMaxLength,
+                                              textValue: state.additionalData
+                                                      ?.comments ??
+                                                  "",
+                                              labelText: kAddComments,
+                                              isMandatory: true,
+                                              onSelected: (selectedValue) {
+                                                context
+                                                    .read<TicketDetailBloc>()
+                                                    .add(OnCommentUpdated(
+                                                        comments:
+                                                            selectedValue));
                                               },
-                                              style: TextButton.styleFrom(),
-                                              icon: Icon(
-                                                FOSIcons.plus_icon,
-                                                size: Constants.kPadding12,
-                                                color: context.getColor(
-                                                    AppColor.secondary_blue),
-                                              ),
-                                              label: Text(
-                                                "Add Comments/Attachments", //locallization
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .bodyMedium
-                                                    ?.copyWith(
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                      color: context.getColor(
-                                                          AppColor
-                                                              .secondary_blue),
-                                                    ),
+                                            ),
+                                            SizedBox(
+                                              height: Constants.kSize12,
+                                            ),
+                                            Padding(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                      vertical:
+                                                          Constants.kPadding6,
+                                                      horizontal:
+                                                          Constants.kSize18),
+                                              child: Column(
+                                                children: [
+                                                  (state.additionalData?.files
+                                                              .isNotEmpty ??
+                                                          false)
+                                                      ? MediaWidget(
+                                                          state.additionalData
+                                                                  ?.files ??
+                                                              [],
+                                                          onDeleted:
+                                                              (value, files) {
+                                                          onDeleted(
+                                                              value, files);
+                                                        })
+                                                      : SizedBox(),
+                                                  (state.additionalData?.files
+                                                                  .length ??
+                                                              0) <
+                                                          kMaxFileLength
+                                                      ? ImageCaptureWidget(
+                                                          isFileUpload: true,
+                                                          title: context
+                                                              .dispositionAndDepositionLocalization
+                                                              .addAttachmentText,
+                                                          toolTiptext: context
+                                                              .dispositionAndDepositionLocalization
+                                                              .acceptableTooltipText,
+                                                          subTitle: context
+                                                              .collectionCommonLocalization
+                                                              .captureAdditionalImagesText,
+                                                          onCaptureSuccess:
+                                                              (imageList) {
+                                                            for (var element
+                                                                in imageList) {
+                                                              if (element.mimeType ==
+                                                                      kVideoMime ||
+                                                                  element.mimeType ==
+                                                                      kTextMime) {
+                                                                imageList.remove(
+                                                                    element);
+                                                                context.showSnackBarView(
+                                                                    kUnsupportedFormat);
+                                                              }
+                                                            }
+                                                            context
+                                                                .read<
+                                                                    TicketDetailBloc>()
+                                                                .add(UpdateMediaList(
+                                                                    fileList:
+                                                                        imageList));
+                                                          },
+                                                          onImageDeleted:
+                                                              (imageList) {},
+                                                          imageList: [],
+                                                        )
+                                                      : SizedBox(),
+                                                  Divider(
+                                                    height: Constants.kSize10,
+                                                  ),
+                                                  (state.additionalData?.files
+                                                                  .length ??
+                                                              0) <
+                                                          kMaxFileLength
+                                                      ? Text(
+                                                          context
+                                                              .dispositionAndDepositionLocalization
+                                                              .acknowledgmentImageTooltipText,
+                                                          style: TextStyle(
+                                                              fontSize:
+                                                                  Constants
+                                                                      .kSize8,
+                                                              color: context
+                                                                  .getColor(AppColor
+                                                                      .dark_error_red)),
+                                                        )
+                                                      : SizedBox()
+                                                ],
                                               ),
                                             ),
-                                          )
-                                    : SizedBox(
-                                        height: Constants.kPadding20,
-                                      )
-                              ]));
-                    } else {
-                      return Expanded(child: NoDataFoundWidget());
-                    }
-                  },
-                ),
+                                            SizedBox(
+                                              height: Constants.kSize20,
+                                            ),
+                                          ],
+                                        )
+                                  : SizedBox(
+                                      height: Constants.kPadding20,
+                                    )
+                            ]));
+                  } else {
+                    return Expanded(child: NoDataFoundWidget());
+                  }
+                },
               ),
             ],
           ),

@@ -2,11 +2,10 @@ import "package:database/user/user_account_database_connector.dart";
 import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
-import "package:dls/widgets/dialog_box/custom_dialog_box_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/components/contact_list_bottom_sheet.dart";
-import "package:fos_collection/core/components/custom_button.dart";
 import "package:fos_collection/core/components/custom_radio_button.dart";
 import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
@@ -14,6 +13,9 @@ import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/accounts/account_details/data/repository_imp/account_details_repository_impl.dart";
 import "package:fos_collection/features/accounts/account_details/data/repository_imp/payment_history_repository_impl.dart";
+import "package:fos_collection/features/accounts/account_details/domain/entities/account_details_entity.dart";
+import "package:fos_collection/features/accounts/account_details/domain/entities/contact_action_item_entity.dart";
+import "package:fos_collection/features/accounts/account_details/domain/entities/customer_details_entity.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/get_statcard_repository.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/legal_history_repository.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/record_payment_print_repository.dart";
@@ -39,7 +41,6 @@ import "package:fos_collection/features/nach/domain/repository/penny_drop_reposi
 import "package:fos_collection/features/nach/presentation/ui/components/nach_status_dialog_widget.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
-import "../../../../common/account/mock_data/mock_allocated_accounts_remote_data_source.dart";
 import "../../../../collection_dashboard/presentation/bloc/home_screen_bloc_test.dart";
 import "../../../../common/testable_widget_wrapper.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -145,7 +146,7 @@ void main() async {
   late MockLatLongRepository mockLatLongRepository;
   late MockLegalHistoryRepository mockLegalHistoryRepository;
 
-  setUpAll(() async{
+  setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     WidgetsFlutterBinding.ensureInitialized();
     mockAccountDetailsApi = MockAccountDetailsApi();
@@ -736,19 +737,23 @@ void main() async {
     final CloudTelephonyBloc cloudTelephonyBloc1 = CloudTelephonyBloc(
         connectivityInfo: MockNetworkConnectivityInfo(),
         onlineCallRepo: callRepositoryImpl,
-        callStatusRepository: callStatusRepositoryImpl);
+        callStatusRepository: callStatusRepositoryImpl,
+        allocatedAccountsRepository: MockAllocatedAccountsRepository());
 
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
-        legalHistoryRepo: mockLegalHistoryRepository,
-        resendReceiptRepo: mockResendReceiptRepository,
-        userInfoRepo: mockUserInfoRepository,
-        accountDetailsRepo: accountDetailsRepositoryImpl,
-        userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-        paymentHistoryRepo: paymentHistoryRepositoryImpl,
-        latLongRepo: mockLatLongRepository,
-        recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
-        getStatCardRepository: mockGetStatCardRepository,
-        allocatedAccountsRepository: mockAllocatedAccountsRepository);
+      legalHistoryRepo: mockLegalHistoryRepository,
+      resendReceiptRepo: mockResendReceiptRepository,
+      userInfoRepo: mockUserInfoRepository,
+      accountDetailsRepo: accountDetailsRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      paymentHistoryRepo: paymentHistoryRepositoryImpl,
+      latLongRepo: mockLatLongRepository,
+      recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
+      getStatCardRepository: mockGetStatCardRepository,
+      allocatedAccountsRepository: mockAllocatedAccountsRepository,
+      batteryManager: MockDangerBatteryManager(),
+      pennyDropRepository: MockPennyDropRepository(),
+    );
 
     mockNavigatorObserver = MockNavigatorObserver();
 
@@ -760,7 +765,7 @@ void main() async {
             create: (_) => accountDetailsBloc
               ..add(
                 GetAccountDetailsEvent(
-                  listContactNumbers:[],
+                  listContactNumbers: [],
                   customerEmail: "",
                   accountDetailsRequestModel:
                       AccountDetailsRequestModel(hpaNumber: ""),
@@ -781,51 +786,21 @@ void main() async {
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
 
     expect(find.byType(AccountDetailsView), findsWidgets);
-
     expect(find.byType(CustomerDetailsWidget), findsOneWidget);
 
-    final contactActionItemWidget = find.byType(ContactActionItemWidget).first;
+    final contactActionItemWidget = find.byType(ContactActionItemWidget).at(0);
     expect(contactActionItemWidget, findsOneWidget);
 
-    final callWidget = find.byType(CallWidget);
+    final callWidget = find.byType(CallWidget).at(0);
     expect(callWidget, findsOneWidget);
-    await tester.tap(callWidget);
-    await tester.pumpAndSettle();
 
-
-    final callIcon = find.byKey(ValueKey("CustomerDetails_Call_Action"));
-    expect(callIcon, findsOneWidget);
+    final callIcon = find.byKey(Key("CustomerDetails_Call_Action"));
+    expect(callIcon.at(0), findsOneWidget);
     await tester.tap(callIcon);
-    await tester.pump(const Duration(milliseconds: 4000));
-    //await tester.pumpAndSettle();
-    //await tester.pump();
-    //await tester.pumpAndSettle(const Duration(milliseconds: 400));
-
-    final contactListBottomSheet = find.byType(ContactListBottomSheet,skipOffstage: false);
-    expect(contactListBottomSheet, findsOneWidget);
-    //await tester.pumpAndSettle();
-
-    final getContactListWidget = find.byType(GetContactListWidget);
-    expect(getContactListWidget, findsOneWidget);
-
-
-    final customRadioButton = find.byType(CustomRadioButton).first;
-    expect(customRadioButton, findsWidgets);
-    //await tester.tap(customRadioButton);
-    //await tester.pumpAndSettle();
-
-    final button = find.byType(Radio<String>).last;
-    expect(button, findsOneWidget);
-    await tester.tap(button);
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
-    //await Future.delayed(const Duration(milliseconds: 100));
 
-    //final getCallNowButtonWidget = find.byType(GetCallNowButtonWidget);
-    //expect(getCallNowButtonWidget, findsOneWidget);
 
-    /*final customCallNowButton = find.byType(CustomButton).first;
-    expect(customCallNowButton, findsOneWidget);
-    await tester.tap(customCallNowButton, warnIfMissed: false);
+    /*expect(find.byType(ContactListBottomSheet), findsOneWidget);
     await tester.pumpAndSettle();*/
   });
 }

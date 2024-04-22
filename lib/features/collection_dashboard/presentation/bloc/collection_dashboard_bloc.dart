@@ -4,6 +4,7 @@ import "dart:async";
 import "package:clock/clock.dart";
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:database/collection/remote_config/remote_config_db_source_impl.dart";
+
 import "package:equatable/equatable.dart";
 import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
@@ -140,7 +141,7 @@ class CollectionDashboardBloc
       accountSyncManager.startAccountSync(),
       ptpmomMasterDataRepository.fetchPtpMomMasterData(),
       ptpmomMasterDataRepository.getReceiptNumbers(),
-      remoteConfigRepository.storeRemoteConfigData()
+
     ]);
     emit(state.copyWith(status: CollectionDashboardStatus.loaded));
   }
@@ -208,8 +209,10 @@ class CollectionDashboardBloc
       localStorage.setItem(
           key: LocalStorageConstants.lastAppAccessDateKey, value: clock.now());
     }
+
     emit(state.copyWith(
         toastMessage: CollectionDashboardToastMessage.outboundSyncFinished));
+    remoteConfigRepository.storeRemoteConfigData();
   }
 
   @override

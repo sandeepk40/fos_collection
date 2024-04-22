@@ -77,8 +77,12 @@ class FilterBloc extends Bloc<FilterEvent, FilterDataState> {
                   ? selectedCount = selectedCount + 1
                   : selectedCount;
             }
+            selectedCount = selectedCount -1;
           } else {
             for (var element in catFilter.subCategories ?? []) {
+              if(element.name == FilterConstants.kSelectAll){
+                element.isOptionSelected = false;
+              }
               if (element.value != null && element.value.toString().isNotEmpty
                   ? element.value == selectedSubCategory?.value
                   : element.name == selectedSubCategory?.name) {

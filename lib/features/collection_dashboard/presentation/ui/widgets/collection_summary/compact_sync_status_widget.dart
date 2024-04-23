@@ -17,7 +17,7 @@ class CompactSyncStatusWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Visibility(
-      visible: syncStatus != SyncStatus.success,
+      visible: syncStatus != SyncStatus.Success,
       child: Container(
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(5),
@@ -65,7 +65,7 @@ class CompactSyncStatusWidget extends StatelessWidget {
     switch (syncStatus) {
       case SyncStatus.inProgress:
         return context.getColor(AppColor.secondary_orange_light);
-      case SyncStatus.success:
+      case SyncStatus.Success:
         return context.getColor(AppColor.primary_light_grey1);
       case SyncStatus.failed:
         return context.getColor(AppColor.primary_red_background3);
@@ -78,7 +78,7 @@ class CompactSyncStatusWidget extends StatelessWidget {
     switch (syncStatus) {
       case SyncStatus.inProgress:
         return context.collectionCommonLocalization.syncInProcess;
-      case SyncStatus.success:
+      case SyncStatus.Success:
         return context.collectionCommonLocalization.syncSuccess;
       case SyncStatus.failed:
         return context.collectionCommonLocalization.syncFailed;

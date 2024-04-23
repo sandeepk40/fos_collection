@@ -111,7 +111,7 @@ class CollectionsStickyTableDataCellWidget extends StatelessWidget {
 
   String _formatFooterLabel(BuildContext context, HeaderRow column,
       StickyRow<CollectionsMetricEntity?> row) {
-    if (row.value == null) {
+    if (row.value == null || row.value == -1) {
       return context.collectionCommonLocalization.collectionTableNoData;
     }
     final metricEntity = row.value!;
@@ -138,7 +138,7 @@ class CollectionsStickyTableDataCellWidget extends StatelessWidget {
 
   String _formatDataLabel(
       BuildContext context, CollectionsMetricEntity? metricEntity) {
-    if (metricEntity == null) {
+    if (metricEntity == null || metricEntity.value == -1) {
       return context.collectionCommonLocalization.collectionTableNoData;
     }
     switch (metricEntity.format) {

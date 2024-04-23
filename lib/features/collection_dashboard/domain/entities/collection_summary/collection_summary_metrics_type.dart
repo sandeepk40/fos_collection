@@ -1,6 +1,6 @@
 enum CollectionSummaryMetricsType {
   totalCollection,
-  cashDdChkCollection,
+  cashDDChkCollection,
   digitalCollection,
   cashInHand,
   undefined

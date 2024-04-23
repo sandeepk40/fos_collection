@@ -1,4 +1,5 @@
 import "../../../../core/utils/fos_number_formatter.dart";
+import "../../../common/collection_summary/domain/sync_status.dart";
 import "../../../common/master_config.dart";
 import "../../../common/user/domain/entities/user_info_entity.dart";
 import "../../data/models/remote/landing_page_response_model.dart";
@@ -28,6 +29,8 @@ class MapperHomeScreenEntity {
     required UserAccessType userAccessType,
     required bool isSupervisor,
     required ScreenType screenType,
+    required SyncStatus syncStatus,
+    required DateTime? lastSynced,
   }) {
     final performanceMetricList = mapperPerformanceMetricEntity.transform(
       items: collectionDashboard.performance!,
@@ -61,6 +64,8 @@ class MapperHomeScreenEntity {
           items: collectionSummaryList,
           userType: userType,
         ),
-        isSuperVisor: isSupervisor);
+        isSuperVisor: isSupervisor,
+        lastSynced: lastSynced,
+        syncStatus: syncStatus);
   }
 }

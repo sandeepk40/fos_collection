@@ -1,6 +1,8 @@
 import "package:json_annotation/json_annotation.dart";
 import "package:network/endpoints/common/error_response.dart";
 
+import "../../../../common/collection_summary/domain/model/json_date_time_converter.dart";
+
 part "landing_page_response_model.g.dart";
 
 @JsonSerializable()
@@ -32,6 +34,10 @@ class LandingPageResponseModel {
 
 @JsonSerializable()
 class CollectionDashboard {
+  @JsonKey(name: "dataStatus")
+  String? dataStatus;
+  @JsonKey(name: "last_synced")
+  DateTime? lastSynced;
   IncentiveThisMonth? incentiveThisMonth;
   @JsonKey(name: "performance", defaultValue: {})
   Map<String, num?>? performance;
@@ -41,6 +47,8 @@ class CollectionDashboard {
   CollectionSummary? collectionSummary;
 
   CollectionDashboard({
+    this.dataStatus,
+    this.lastSynced,
     this.incentiveThisMonth,
     this.performance,
     this.myTasks,
@@ -72,6 +80,7 @@ class IncentiveThisMonth {
 }
 
 @JsonSerializable()
+@DateTimeConverter()
 class CollectionSummary {
   CollectionSummary({
     this.totalCollectionMtd,
@@ -100,6 +109,7 @@ class CollectionSummary {
   @JsonKey(name: "cashInHandFtd", defaultValue: -1)
   num? cashInHandFtd;
   ActivityDetails? activityDetails;
+
 
   factory CollectionSummary.fromJson(Map<String, dynamic> json) =>
       _$CollectionSummaryFromJson(json);

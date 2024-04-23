@@ -10,9 +10,15 @@ import "home_collection_activity_details_item.dart";
 
 class HomeCollectionActivityDetailsWidget extends StatelessWidget {
   final List<CollectionSummaryActivityEntity> myCollectionSummaryWidgetList;
+  final bool isSuperVisor;
+  final DateTime? lastSynced;
 
-  HomeCollectionActivityDetailsWidget(
-      {super.key, required this.myCollectionSummaryWidgetList});
+  HomeCollectionActivityDetailsWidget({
+    super.key,
+    required this.myCollectionSummaryWidgetList,
+    this.lastSynced,
+    required this.isSuperVisor,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -40,13 +46,23 @@ class HomeCollectionActivityDetailsWidget extends StatelessWidget {
             final item = myCollectionSummaryWidgetList[index];
             return HomeCollectionActivityDetailsItem(
               title: mapToSubTitle(context, item.type),
-              count: "${item.value} ${item.unit}",
+              count: getMetricDataValue(context,item),
             );
           },
           itemCount: myCollectionSummaryWidgetList.length,
         ),
       ],
     );
+  }
+
+  String getMetricDataValue(
+      BuildContext context, CollectionSummaryActivityEntity item) {
+    if (isSuperVisor && lastSynced == null) {
+      return context
+          .collectionCommonLocalization.dashboardCollectionSummaryNoData;
+    } else {
+      return "${item.value} ${item.unit}";
+    }
   }
 
   String mapToSubTitle(
@@ -62,14 +78,14 @@ class HomeCollectionActivityDetailsWidget extends StatelessWidget {
         return context.collectionCommonLocalization.noOfPTPsTaken;
       case CollectionSummaryActivityType.ptpDuevsBroken:
         return context.collectionCommonLocalization.noOfBrokenPTPvsDue;
-      case CollectionSummaryActivityType.threePlusBrokenPtp:
+      case CollectionSummaryActivityType.is3PlusBrokenPtp:
         return context.collectionCommonLocalization.threePlusBrokenPtp;
       case CollectionSummaryActivityType.employeesLoggedIn:
         return context.collectionCommonLocalization.employeesLoggedIn;
       case CollectionSummaryActivityType.undefined:
-      case CollectionSummaryActivityType.customersCannotPay:
-      case CollectionSummaryActivityType.customersWillNotPay:
-      case CollectionSummaryActivityType.customersNonContactable:
+      case CollectionSummaryActivityType.noOfCustomersThatCannotPay:
+      case CollectionSummaryActivityType.noOfCustomersThatWillNotPay:
+      case CollectionSummaryActivityType.noOfCustomersNonContactable:
       case CollectionSummaryActivityType.distance:
         return context.collectionCommonLocalization.undefined;
     }

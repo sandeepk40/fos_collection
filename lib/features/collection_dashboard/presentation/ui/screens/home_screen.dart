@@ -294,9 +294,22 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                 .isNotEmpty ??
                             false,
                         child: HomeCollectionSummaryWidget(
+                            status: state.homeScreenEntity?.syncStatus,
+                            lastSynced: state.homeScreenEntity?.lastSynced,
                             isSuperVisor: state.homeScreenEntity?.isSuperVisor,
                             isOnline: state.isNetworkStatus,
-                            //onGoActionTapped: () => _openMyTeamsDetailScreen(),
+                            onGoActionTapped: () async {
+                              _openMyTeamsDetailScreen().then((value) {
+                                context.read<HomeScreenBloc>().add(
+                                    FetchDashboardDetails(
+                                        userInfoEntity: state.userInfoEntity));
+                              });
+                            },
+                            onRefreshTapped: () {
+                              context
+                                  .read<HomeScreenBloc>()
+                                  .add(CollectionsRefreshEvent());
+                            },
                             myCollectionSummary:
                                 state.homeScreenEntity?.myCollectionSummary ??
                                     []),
@@ -469,8 +482,8 @@ class _HomeScreenViewState extends State<HomeScreenView> {
         }));
   }
 
-  Future<void> _openMyTeamsDetailScreen() async {
-    collectionGlobalNavigatorKey.currentState
+  Future _openMyTeamsDetailScreen() async {
+    return collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
       return MyTeamsDetailsScreen();
     }));

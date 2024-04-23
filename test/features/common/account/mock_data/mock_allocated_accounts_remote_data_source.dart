@@ -43,8 +43,63 @@ final allocatedAccountsNoResponse = json.decode(
 final allocatedAccountsResponseMultipleContact = json.decode(
     '''{"status":"success","data":{"totalCount":24,"allocatedAccounts":[{"loanAccountNumber":"96457","overdueDemand":40004000,"currentDemand":8590,"riskRating":"medium","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"15 Jul 2023","isCCReferred":false,"accountStatus":"PD","allocatedUser":true,"firstName":"ANWAR   ALAM","middleName":"SHEKH MULTAN","contactNumber":[{"primaryBorrowerContactNumberId":3,"primaryBorrowerContactNumberType":"PRIMARYMOBILENO","contactNumber":"1234567890","invalidContactNumber":false},{"primaryBorrowerContactNumberId":4,"primaryBorrowerContactNumberType":"ALTERNATEMOBILENO","contactNumber":"1234567890","invalidContactNumber":false}]},{"loanAccountNumber":"96457001","overdueDemand":40004000,"currentDemand":8590,"riskRating":"medium","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"15 Jul 2023","isCCReferred":false,"accountStatus":"BD","allocatedUser":true,"firstName":"ANWAR ALAM","middleName":"","lastName":"","contactNumber":[{"primaryBorrowerContactNumberId":3,"primaryBorrowerContactNumberType":"PRIMARYMOBILENO","contactNumber":"1234567890","invalidContactNumber":false},{"primaryBorrowerContactNumberId":4,"primaryBorrowerContactNumberType":"ALTERNATEMOBILENO","contactNumber":"1234567890","invalidContactNumber":false}]}]}}''');
 
-final allocatedAccountResponseSingleContact = json.decode(
-    '''{"status":"success","data":{"totalCount":24,"allocatedAccounts":[{"loanAccountNumber":"96457","overdueDemand":40004000,"currentDemand":8590,"riskRating":"medium","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"15 Jul 2023","isCCReferred":false,"accountStatus":"PD","allocatedUser":true,"firstName":"ANWAR   ALAM","middleName":"SHEKH MULTAN","contactNumber":[{"primaryBorrowerContactNumberId":3,"primaryBorrowerContactNumberType":"PRIMARYMOBILENO","contactNumber":"1234567890","invalidContactNumber":false},{"primaryBorrowerContactNumberId":4,"primaryBorrowerContactNumberType":"ALTERNATEMOBILENO","contactNumber":"","invalidContactNumber":false}]},{"loanAccountNumber":"96457001","overdueDemand":40004000,"currentDemand":8590,"riskRating":"medium","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"15 Jul 2023","isCCReferred":false,"accountStatus":"BD","allocatedUser":true,"firstName":"ANWAR ALAM","middleName":"","lastName":"","contactNumber":[{"primaryBorrowerContactNumberId":3,"primaryBorrowerContactNumberType":"PRIMARYMOBILENO","contactNumber":"1234567890","invalidContactNumber":false},{"primaryBorrowerContactNumberId":4,"primaryBorrowerContactNumberType":"ALTERNATEMOBILENO","contactNumber":"","invalidContactNumber":false}]}]}}''');
+final allocatedAccountResponseSingleContact = json.decode('''
+    {
+  "status": "success",
+  "data": {
+    "totalCount": 24,
+    "allocatedAccounts": [
+      {
+        "loanAccountNumber": "96457",
+        "overdueDemand": 40004000,
+        "currentDemand": 8590,
+        "riskRating": "medium",
+        "dueDate": "02 Dec 2018",
+        "openingDPD": "65",
+        "currentDPD": "23",
+        "lastEMIDate": "15 Jul 2023",
+        "isCCReferred": false,
+        "accountStatus": "PD",
+        "allocatedUser": true,
+        "firstName": "ANWAR   ALAM",
+        "middleName": "SHEKH MULTAN",
+        "contactNumber": [
+          {
+            "primaryBorrowerContactNumberId": 3,
+            "primaryBorrowerContactNumberType": "PRIMARYMOBILENO",
+            "contactNumber": "1234567890",
+            "invalidContactNumber": false
+          }
+        ]
+      },
+      {
+        "loanAccountNumber": "96457001",
+        "overdueDemand": 40004000,
+        "currentDemand": 8590,
+        "riskRating": "medium",
+        "dueDate": "02 Dec 2018",
+        "openingDPD": "65",
+        "currentDPD": "23",
+        "lastEMIDate": "15 Jul 2023",
+        "isCCReferred": false,
+        "accountStatus": "BD",
+        "allocatedUser": true,
+        "firstName": "ANWAR ALAM",
+        "middleName": "",
+        "lastName": "",
+        "contactNumber": [
+          {
+            "primaryBorrowerContactNumberId": 3,
+            "primaryBorrowerContactNumberType": "PRIMARYMOBILENO",
+            "contactNumber": "1234567890",
+            "invalidContactNumber": false
+          }
+        ]
+      }
+    ]
+  }
+}
+    ''');
 
 final onlineCallResponse = json.decode(
     '''{"status":"success","data":{"message":"Call successfully placed","status":"success","call_id":"501b9e18-33fc-4bbc-a92b-443bd2ca4cad"}}''');
@@ -341,6 +396,7 @@ class MockNetworkConnectivityInfo extends Mock
   Future<bool> isConnected() async {
     return true;
   }
+
   @override
   Future<bool> isInternetAvailable() async {
     return true;
@@ -354,7 +410,14 @@ class MockAllocatedAccountsDbSource extends Mock
       int currentPage, int itemsPerPage, Map? filterSortSearch,
       {String? searchText, String? calendarDate, bool? is3BrokenPTP}) {
     return [
-      AllocatedAccountDB("1234567", DateTime.now(), accountStatus: "SBC")
+      AllocatedAccountDB("1234567", DateTime.now(),
+          accountStatus: "SBC",
+          contactNumberDBList: [
+            ContactNumberListDB(3,
+                primaryBorrowerContactNumberType: "PRIMARYMOBILENO",
+                contactNumber: "1234567890",
+                invalidContactNumber: false)
+          ])
     ];
   }
 }
@@ -505,6 +568,6 @@ class MockAllocatedAccountsActions extends Mock
 
   @override
   Future<void> navigateToRecordPTP(String hpaNumber) async {
-    collectionGlobalNavigatorKey.currentState?.push(recordPtpScreen);
+    //return nothing
   }
 }

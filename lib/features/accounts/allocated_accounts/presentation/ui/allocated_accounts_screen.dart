@@ -176,11 +176,6 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
   Widget build(BuildContext context) {
     return MultiBlocListener(
       listeners: [
-        BlocListener<AccountsSearchBloc, AccountsSearchDataState>(
-            listener: (context, state) {}),
-        BlocListener<AllocatedAccountsBloc,
-                AllocatedAccountsWithFilterDataState>(
-            listener: (context, state) {}),
         BlocListener<CloudTelephonyBloc, CloudTelephonyDataState>(
           listener: (context, state) {
             if (state.status ==

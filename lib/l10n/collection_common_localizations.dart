@@ -1284,6 +1284,72 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'-'**
   String get dashboardCollectionSummaryNoData;
+
+  /// No description provided for @helpdesk.
+  ///
+  /// In en, this message translates to:
+  /// **'HelpDesk'**
+  String get helpdesk;
+
+  /// No description provided for @raiseTicket.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise a ticket'**
+  String get raiseTicket;
+
+  /// No description provided for @resolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolved'**
+  String get resolved;
+
+  /// No description provided for @needHelpWithYourIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Need a help with your issue?'**
+  String get needHelpWithYourIssue;
+
+  /// No description provided for @ticketDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket Details'**
+  String get ticketDetail;
+
+  /// No description provided for @open.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get open;
+
+  /// No description provided for @issueType.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue type'**
+  String get issueType;
+
+  /// No description provided for @issueSubType.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue sub-type'**
+  String get issueSubType;
+
+  /// No description provided for @initialComments.
+  ///
+  /// In en, this message translates to:
+  /// **'Initial Comments'**
+  String get initialComments;
+
+  /// No description provided for @attachments.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachments'**
+  String get attachments;
+
+  /// No description provided for @addCommentsAndAttachments.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Comments/Attachments'**
+  String get addCommentsAndAttachments;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

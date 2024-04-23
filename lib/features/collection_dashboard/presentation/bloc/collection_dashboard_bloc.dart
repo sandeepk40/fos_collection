@@ -123,7 +123,6 @@ class CollectionDashboardBloc
         isOffline: await getNetworkStatus(),
         key: UniqueKey(),
         depositionChipFilterType: event.depositionChipFilterType));
-    remoteConfigRepository.storeRemoteConfigData();
   }
 
   FutureOr<void> _onDataSync(StartAccountSyncEvent event,

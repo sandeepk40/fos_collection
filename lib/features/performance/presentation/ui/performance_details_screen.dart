@@ -91,7 +91,7 @@ class PerformanceDetailsScreenView extends StatelessWidget {
                         return MapEntry(
                             StickyColumn(
                                 title:
-                                    "${key.name}\n(${key.contractCount?.toInt()})" ??
+                                    "${key.name}\n(${key.contractCount.toInt()})" ??
                                         "-"),
                             value.map((element) {
                               return StickyRow(

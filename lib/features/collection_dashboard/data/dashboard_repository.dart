@@ -8,7 +8,9 @@ import "package:realm/realm.dart";
 import "../../../core/constants/app_constants.dart";
 import "../../../core/constants/app_strings.dart";
 import "../../../core/extensions/enum_extensions.dart";
+import "../../../core/utils/network_helper.dart";
 import "../../../network/network_service.dart";
+import "../../common/collection_summary/domain/sync_status.dart";
 import "../../common/master_config.dart";
 import "../../common/user/domain/entities/user_info_entity.dart";
 import "../domain/entities/collection_summary/collection_summary_activity_type.dart";
@@ -37,7 +39,6 @@ class DashboardRepositoryImpl extends DashboardRepository {
       LandingPageDataDBSource? landingPageDataDBSource}) {
     _landingPageApi = landingPageApi ??
         LandingPageApi(
-          //DioHelper.getDioClientMockoon(),
           CollectionNetworkClient().dio,
         );
     _mapperHomeScreenEntity =
@@ -64,8 +65,12 @@ class DashboardRepositoryImpl extends DashboardRepository {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
-      LandingPageResponseModel response =
-          await _landingPageApi.fetchLandingPageDetails(isSupervisor: isSuperVisor);
+      LandingPageResponseModel response = await _landingPageApi
+          .fetchLandingPageDetails(isSupervisor: isSuperVisor);
+      SyncStatus syncStatus = enumFromString(SyncStatus.values,
+          response.data?.dataStatus ?? "", SyncStatus.failed);
+      DateTime? lastSynced = response.data?.lastSynced;
+
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           if (response.data != null) {
@@ -74,7 +79,9 @@ class DashboardRepositoryImpl extends DashboardRepository {
                 userType: userType,
                 userAccessType: userAccessType,
                 isSupervisor: isSuperVisor,
-                screenType: ScreenType.landing);
+                screenType: ScreenType.landing,
+                syncStatus: syncStatus,
+                lastSynced: lastSynced);
             final dashboardDBData =
                 _mappingDataIntoLandingPageDB(homeScreenEntity, empId);
             final dashBoardOfflineData = await _landingPageDataDBSource
@@ -91,6 +98,7 @@ class DashboardRepositoryImpl extends DashboardRepository {
               xoxodayIncentive: "",
               xoxodayUrl: "",
               isSuperVisor: isSuperVisor,
+              syncStatus: SyncStatus.failed,
             ));
           }
         case APIStatus.failure:
@@ -101,6 +109,7 @@ class DashboardRepositoryImpl extends DashboardRepository {
             xoxodayIncentive: "",
             xoxodayUrl: "",
             isSuperVisor: isSuperVisor,
+            syncStatus: SyncStatus.failed,
           ));
       }
     } catch (e) {
@@ -159,14 +168,14 @@ class DashboardRepositoryImpl extends DashboardRepository {
       );
     }).toList();
 
-    return LandingPageData(
-      empId,
-      xoxodayIncentive: homeScreenEntity.xoxodayIncentive ?? "",
-      xoxodayUrl: homeScreenEntity.xoxodayUrl ?? "",
-      performanceMetricDBList: performanceList,
-      myTasksDBList: myTasksList,
-      myCollectionSummaryDBList: myCollectionSummaryList,
-    );
+    return LandingPageData(empId,
+        xoxodayIncentive: homeScreenEntity.xoxodayIncentive ?? "",
+        xoxodayUrl: homeScreenEntity.xoxodayUrl ?? "",
+        performanceMetricDBList: performanceList,
+        myTasksDBList: myTasksList,
+        myCollectionSummaryDBList: myCollectionSummaryList,
+        syncStatus: homeScreenEntity.syncStatus.name,
+        lastSynced: homeScreenEntity.lastSynced?.millisecondsSinceEpoch);
   }
 
   HomeScreenEntity _getDataFromLandingPageDB(
@@ -230,12 +239,16 @@ class DashboardRepositoryImpl extends DashboardRepository {
     }).toList();
 
     return HomeScreenEntity(
-      xoxodayIncentive: landingPageData.xoxodayIncentive,
-      xoxodayUrl: landingPageData.xoxodayUrl,
-      performanceMetricList: performanceMetricList,
-      myTasksList: myTasksList,
-      myCollectionSummary: myCollectionSummary,
-      isSuperVisor: isSupervisor,
-    );
+        xoxodayIncentive: landingPageData.xoxodayIncentive,
+        xoxodayUrl: landingPageData.xoxodayUrl,
+        performanceMetricList: performanceMetricList,
+        myTasksList: myTasksList,
+        myCollectionSummary: myCollectionSummary,
+        isSuperVisor: isSupervisor,
+        lastSynced: landingPageData.lastSynced != null
+            ? DateTime.fromMillisecondsSinceEpoch(landingPageData.lastSynced!)
+            : null,
+        syncStatus: enumFromString(SyncStatus.values,
+            landingPageData.syncStatus ?? "", SyncStatus.none));
   }
 }

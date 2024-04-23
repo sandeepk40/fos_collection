@@ -33,7 +33,7 @@ MyTeamsActivityData _$MyTeamsActivityDataFromJson(Map<String, dynamic> json) =>
     MyTeamsActivityData(
       dataStatus: json['dataStatus'] as String,
       lastSynced:
-          const DateTimeConverter().fromJson(json['lastSynced'] as String?),
+          const DateTimeConverter().fromJson(json['last_synced'] as String?),
       ftd: json['FTD'] == null
           ? null
           : CollectionMetricItemResponse.fromJson(
@@ -48,7 +48,7 @@ Map<String, dynamic> _$MyTeamsActivityDataToJson(
         MyTeamsActivityData instance) =>
     <String, dynamic>{
       'dataStatus': instance.dataStatus,
-      'lastSynced': const DateTimeConverter().toJson(instance.lastSynced),
+      'last_synced': const DateTimeConverter().toJson(instance.lastSynced),
       'FTD': instance.ftd,
       'MTD': instance.mtd,
     };

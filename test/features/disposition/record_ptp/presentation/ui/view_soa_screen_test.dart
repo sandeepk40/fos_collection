@@ -9,9 +9,6 @@ import "package:fos_collection/features/common/soa/component/bloc/soa_bloc.dart"
 import "package:fos_collection/features/common/soa/component/bloc/soa_event.dart";
 import "package:fos_collection/features/common/soa/component/widget/soa_widget.dart";
 import "package:fos_collection/features/common/soa/data/repository_impl/soa_repository_impl.dart";
-import "package:fos_collection/features/common/user/data/models/user_info_response_model.dart";
-import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
-import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/record_ptp_repository_manager_impl.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/view_soa_screen.dart";

@@ -10,7 +10,6 @@ import "package:fos_collection/core/utils/date_time_helper.dart"
     as date_time_helper;
 import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/account_details_repository.dart";
-import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
 import "package:fos_collection/features/common/account/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/master_config.dart";

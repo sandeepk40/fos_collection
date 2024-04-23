@@ -173,6 +173,10 @@ final accountDetailsSuccessResponse = json.decode('''{
           "amountFinanced": 500000,
           "loanTenure": 60,
           "loanRate": "12",
+          "legalInitiated": true,
+          "nachStatus" : "Active",
+          "legalInitiatedDate": "23 May 2023",
+          "repossessionDate" : "16 Jun 2024",
           "repaymentSchedules": [
             {
               "installmentNo": 1,

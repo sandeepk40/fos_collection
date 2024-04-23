@@ -49,6 +49,7 @@ import "../../domain/entities/account_details_entity.dart";
 import "../../domain/entities/contact_address_entity.dart";
 import "../../domain/entities/payment_history_entity.dart";
 import "../bloc/account_details_bloc.dart";
+import "account_deatils_screen_actions.dart";
 import "components/device_list_widget.dart";
 import "components/account_details_accordions_widget.dart";
 import "components/address_list_bottom_sheet.dart";
@@ -85,6 +86,7 @@ class AccountDetailsScreen extends StatelessWidget {
         userName: userName,
         customerEmail: customerEmail,
         contactAddresses: contactAddresses,
+        accountDetailsScreenActions: AccountDetailsScreenActions(),
       ),
     );
   }
@@ -96,6 +98,7 @@ class AccountDetailsView extends StatefulWidget {
   final List<AddressEntity> contactAddresses;
   final String? userName;
   final String customerEmail;
+  final AccountDetailsScreenActions? accountDetailsScreenActions;
 
   const AccountDetailsView(
       {Key? key,
@@ -103,7 +106,8 @@ class AccountDetailsView extends StatefulWidget {
       required this.listContactNumber,
       this.userName,
       required this.customerEmail,
-      required this.contactAddresses})
+      required this.contactAddresses,
+      this.accountDetailsScreenActions})
       : super(key: key);
 
   @override
@@ -1114,45 +1118,27 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
             .add(GetStatCardClickEvent(hpaNumber: widget.hpaNumber));
         break;
       case ContactActionItemType.recordPTPMOM:
-        return collectionGlobalNavigatorKey.currentState
-            ?.push(MaterialPageRoute(builder: (context) {
-          return RecordPtpPage(
+        widget.accountDetailsScreenActions?.recordPTPButtonTapped(
+            context: context,
             hpaNumber: hpaNumber ?? "",
-            isAllocatedUser: allocatedToCurrentUser ?? true,
-          );
-        })).then((value) {
-          context.read<AccountDetailsBloc>().add(GetAccountDetailsEvent(
-              listContactNumbers: widget.listContactNumber,
-              customerEmail: widget.customerEmail,
-              accountDetailsRequestModel:
-                  AccountDetailsRequestModel(hpaNumber: hpaNumber ?? "")));
-        });
+            allocatedToCurrentUser: allocatedToCurrentUser ?? true,
+            listContactNumber: widget.listContactNumber,
+            customerEmail: widget.customerEmail);
+        break;
       case ContactActionItemType.collectPayment:
-        return collectionGlobalNavigatorKey.currentState
-            ?.push(MaterialPageRoute(builder: (context) {
-          return RecordPtpPage(
+        widget.accountDetailsScreenActions?.collectPaymentButtonTapped(
+            context: context,
             hpaNumber: hpaNumber ?? "",
-            isAllocatedUser: allocatedToCurrentUser ?? true,
-            isCollectPaymentStatus: true,
-          );
-        })).then((value) {
-          context
-              .read<AccountDetailsBloc>()
-              .add(GetBatteryLevelAccDetailsEvent());
-        });
+            allocatedToCurrentUser: allocatedToCurrentUser ?? true,
+            isCollectPaymentStatus: true);
+        break;
       case ContactActionItemType.paymentLink:
-        return collectionGlobalNavigatorKey.currentState
-            ?.push(MaterialPageRoute(builder: (context) {
-          return RecordPtpPage(
+        widget.accountDetailsScreenActions?.paymentLinkButtonTapped(
+            context: context,
             hpaNumber: hpaNumber ?? "",
-            isAllocatedUser: allocatedToCurrentUser ?? true,
-            isSendPaymentLinkStatus: true,
-          );
-        })).then((value) {
-          context
-              .read<AccountDetailsBloc>()
-              .add(GetBatteryLevelAccDetailsEvent());
-        });
+            allocatedToCurrentUser: allocatedToCurrentUser ?? true,
+            isSendPaymentLinkStatus: true);
+        break;
       default:
         return null;
     }

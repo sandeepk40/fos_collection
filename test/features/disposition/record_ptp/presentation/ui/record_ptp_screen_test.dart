@@ -44,7 +44,7 @@ import "package:image_picker/image_picker.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../account_details/mock_data/mock_account_details_remote_data_source.dart";
-import '../../../../common/account/mock_data/mock_allocated_accounts_remote_data_source.dart';
+import "../../../../common/account/mock_data/mock_allocated_accounts_remote_data_source.dart";
 import "../../../../common/testable_widget_wrapper.dart";
 import "../../../../deposition/bank_branch_deposition/mock_data/mock_bank_branch_deposition_remote_data_source.dart";
 import "../../mock_data/mock_ptp_record_remote_data_source.dart";

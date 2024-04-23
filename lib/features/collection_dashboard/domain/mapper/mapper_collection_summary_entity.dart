@@ -6,60 +6,60 @@ import "../entities/collection_summary/collection_summary_metrics_type.dart";
 import "../entities/collection_summary/collection_summary_type.dart";
 
 class MapperCollectionSummaryEntity {
-  List<CollectionSummaryEntity> transform({required CollectionSummary item}) {
+  List<CollectionSummaryEntity> transform({required CollectionSummary? item}) {
     return [
       CollectionSummaryEntity(
           type: CollectionSummaryType.ftd,
           collectionSummaryMetrics: [
             CollectionSummaryMetricsEntity(
               type: CollectionSummaryMetricsType.totalCollection,
-              value: item.totalCollectionFtd?.toDouble() ?? -1,
+              value: item?.totalCollectionFtd?.toDouble() ?? -1,
             ),
             CollectionSummaryMetricsEntity(
               type: CollectionSummaryMetricsType.cashDDChkCollection,
-              value: item.cashDDChkCollectionFtd?.toDouble() ?? -1,
+              value: item?.cashDDChkCollectionFtd?.toDouble() ?? -1,
             ),
             CollectionSummaryMetricsEntity(
               type: CollectionSummaryMetricsType.digitalCollection,
-              value: item.digitalCollectionFtd?.toDouble() ?? -1,
+              value: item?.digitalCollectionFtd?.toDouble() ?? -1,
             ),
             CollectionSummaryMetricsEntity(
               type: CollectionSummaryMetricsType.cashInHand,
-              value: item.cashInHandFtd?.toDouble() ?? -1,
+              value: item?.cashInHandFtd?.toDouble() ?? -1,
             )
           ],
           activityDetails: [
             CollectionSummaryActivityEntity(
                 type: CollectionSummaryActivityType.customerContacted,
-                value: item.activityDetails?.customerContactedFtd
+                value: item?.activityDetails?.customerContactedFtd
                         ?.toStringAsFixed(0) ??
                     ""),
             CollectionSummaryActivityEntity(
                 type: CollectionSummaryActivityType.customerVisited,
-                value: item.activityDetails?.customerVisitedFtd
+                value: item?.activityDetails?.customerVisitedFtd
                         ?.toStringAsFixed(0) ??
                     ""),
             CollectionSummaryActivityEntity(
                 type: CollectionSummaryActivityType.receiptsIssued,
-                value: item.activityDetails?.receiptsIssuedFtd
+                value: item?.activityDetails?.receiptsIssuedFtd
                         ?.toStringAsFixed(0) ??
                     ""),
             CollectionSummaryActivityEntity(
                 type: CollectionSummaryActivityType.ptpCount,
-                value: item.activityDetails?.ptpCountFtd?.toStringAsFixed(0) ??
+                value: item?.activityDetails?.ptpCountFtd?.toStringAsFixed(0) ??
                     ""),
             CollectionSummaryActivityEntity(
                 type: CollectionSummaryActivityType.ptpDuevsBroken,
                 value:
-                    item.activityDetails?.ptpDuevsBrokenFtd?.toString() ?? ""),
+                    item?.activityDetails?.ptpDuevsBrokenFtd?.toString() ?? ""),
             CollectionSummaryActivityEntity(
                 type: CollectionSummaryActivityType.is3PlusBrokenPtp,
                 value:
-                    item.activityDetails?.threePlusBrokenPtpFtd?.toString() ??
+                    item?.activityDetails?.threePlusBrokenPtpFtd?.toString() ??
                         ""),
             CollectionSummaryActivityEntity(
                 type: CollectionSummaryActivityType.employeesLoggedIn,
-                value: item.activityDetails?.employeesLoggedInFtd?.toString() ??
+                value: item?.activityDetails?.employeesLoggedInFtd?.toString() ??
                     "")
           ]),
 
@@ -68,54 +68,54 @@ class MapperCollectionSummaryEntity {
           collectionSummaryMetrics: [
             CollectionSummaryMetricsEntity(
               type: CollectionSummaryMetricsType.totalCollection,
-              value: item.totalCollectionMtd?.toDouble() ?? -1,
+              value: item?.totalCollectionMtd?.toDouble() ?? -1,
             ),
             CollectionSummaryMetricsEntity(
               type: CollectionSummaryMetricsType.cashDDChkCollection,
-              value: item.cashDDChkCollectionMtd?.toDouble() ?? -1,
+              value: item?.cashDDChkCollectionMtd?.toDouble() ?? -1,
             ),
             CollectionSummaryMetricsEntity(
               type: CollectionSummaryMetricsType.digitalCollection,
-              value: item.digitalCollectionMtd?.toDouble() ?? -1,
+              value: item?.digitalCollectionMtd?.toDouble() ?? -1,
             ),
             CollectionSummaryMetricsEntity(
               type: CollectionSummaryMetricsType.cashInHand,
-              value: item.cashInHandMtd?.toDouble() ?? -1,
+              value: item?.cashInHandMtd?.toDouble() ?? -1,
             )
           ],
           activityDetails: [
             CollectionSummaryActivityEntity(
                 type: CollectionSummaryActivityType.customerContacted,
-                value: item.activityDetails?.customerContactedMtd
+                value: item?.activityDetails?.customerContactedMtd
                         ?.toStringAsFixed(0) ??
                     ""),
             CollectionSummaryActivityEntity(
                 type: CollectionSummaryActivityType.customerVisited,
-                value: item.activityDetails?.customerVisitedMtd
+                value: item?.activityDetails?.customerVisitedMtd
                         ?.toStringAsFixed(0) ??
                     ""),
             CollectionSummaryActivityEntity(
                 type: CollectionSummaryActivityType.receiptsIssued,
-                value: item.activityDetails?.receiptsIssuedMtd
+                value: item?.activityDetails?.receiptsIssuedMtd
                         ?.toStringAsFixed(0) ??
                     ""),
             CollectionSummaryActivityEntity(
                 type: CollectionSummaryActivityType.ptpCount,
-                value: item.activityDetails?.ptpCountMtd?.toStringAsFixed(0) ??
+                value: item?.activityDetails?.ptpCountMtd?.toStringAsFixed(0) ??
                     ""),
             CollectionSummaryActivityEntity(
                 type: CollectionSummaryActivityType.ptpDuevsBroken,
                 value:
-                    item.activityDetails?.ptpDuevsBrokenMtd?.toString() ?? ""),
+                    item?.activityDetails?.ptpDuevsBrokenMtd?.toString() ?? ""),
             CollectionSummaryActivityEntity(
                 type: CollectionSummaryActivityType.is3PlusBrokenPtp,
                 value:
-                    item.activityDetails?.threePlusBrokenPtpMtd?.toString() ??
+                    item?.activityDetails?.threePlusBrokenPtpMtd?.toString() ??
                         ""),
             CollectionSummaryActivityEntity(
                 type: CollectionSummaryActivityType.employeesLoggedIn,
                 value:
-                    item.activityDetails?.employeesLoggedInMtd?.toString() ??
+                    item?.activityDetails?.employeesLoggedInMtd?.toString() ??
                         "")
           ]),
     ];

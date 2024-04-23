@@ -21,9 +21,7 @@ part "ticket_detail_state.dart";
 
 class TicketDetailBloc extends Bloc<TicketDetailEvent, GetUserTicketDataState> {
   final TicketDetailRepository _ticketDetailRepository;
-  // late TicketDetailAdditionalData ticketAdditionalData =
-  //     TicketDetailAdditionalData();
-  // late TicketDetail? ticketDetail;
+  var data = TicketDetailAdditionalData();
   int count = 0;
 
   TicketDetailBloc({TicketDetailRepository? ticketDetailRepository})
@@ -43,55 +41,23 @@ class TicketDetailBloc extends Bloc<TicketDetailEvent, GetUserTicketDataState> {
 
   FutureOr<void> _onFetchUserTicketDetail(GetUserTicketDetailEvent event,
       Emitter<GetUserTicketDataState> emit) async {
-    state.additionalData.copyWith(isExpanded: false);
-    // state.additionalData?.isExpanded = false;
-    // ticketDetail = TicketDetail(
-    //     intialComment: "Decrypted error response successful",
-    //     ticketId: "",
-    //     issueSubType: "Technical error",
-    //     issueType: "Deep technical error",
-    //     createdOn: "23 May 2023",
-    //     attachments: [
-    //       Attachments(name: "pexels-pixabay-47367.jpg", attachmentUrl: ""),
-    //       Attachments(name: "aadhar-pixabay-47367.jpg", attachmentUrl: "")
-    //     ],
-    //     status: "Open");
-
     emit(state.copyWith(
-        additionalData: state.additionalData,
-        status: TicketDetailStateStatus.success,
-        ticketDetailModel: TicketDetail(
-            intialComment: "Decrypted error response successful",
-            ticketId: "",
-            issueSubType: "Technical error",
-            issueType: "Deep technical error",
-            createdOn: "23 May 2023",
-            attachments: [
-              Attachments(name: "pexels-pixabay-47367.jpg", attachmentUrl: ""),
-              Attachments(name: "aadhar-pixabay-47367.jpg", attachmentUrl: "")
-            ],
-            status: "Open")));
+      status: TicketDetailStateStatus.loading,
+    ));
 
-    // emit(state.copyWith(
-    //   status: TicketDetailStateStatus.loading,
-    // ));
-
-    // final Result<TicketDetailResponseModel> result =
-    //     await _ticketDetailRepository.fetchTicketDetail(
-    //         ticketId: event.ticketId);
-    // if (result is Success<TicketDetailResponseModel>) {
-    //   ticketAdditionalData.isExpanded = false;
-
-    //   // ticketDetail = result.data.data;
-    //   emit(state.copyWith(
-    //       additionalData: ticketAdditionalData,
-    //       status: TicketDetailStateStatus.success,
-    //       ticketDetailModel: result.data.data));
-    // } else {
-    //   emit(state.copyWith(
-    //     status: TicketDetailStateStatus.noDataFound,
-    //   ));
-    // }
+    final Result<TicketDetailResponseModel> result =
+        await _ticketDetailRepository.fetchTicketDetail(
+            ticketId: event.ticketId);
+    if (result is Success<TicketDetailResponseModel>) {
+      emit(state.copyWith(
+          additionalData: data,
+          status: TicketDetailStateStatus.success,
+          ticketDetailModel: result.data.data));
+    } else {
+      emit(state.copyWith(
+        status: TicketDetailStateStatus.noDataFound,
+      ));
+    }
   }
 
   FutureOr<void> _onUpdateUserTicketDetail(
@@ -99,42 +65,42 @@ class TicketDetailBloc extends Bloc<TicketDetailEvent, GetUserTicketDataState> {
     emit(state.copyWith(
       status: TicketDetailStateStatus.loading,
     ));
-    // List<dynamic>? attachment;
-    // if (ticketAdditionalData.files.isNotEmpty) {
-    //   attachment = [];
-    //   for (var file in ticketAdditionalData.files) {
-    //     attachment.add(await imageToBase64(file));
-    //   }
-    // }
+    List<dynamic>? attachment;
+    if (data.files.isNotEmpty) {
+      attachment = [];
+      for (var file in data.files) {
+        attachment.add(await imageToBase64(file));
+      }
+    }
 
-    // final Result<TicketDetailUpdateResponseModel> result =
-    //     await _ticketDetailRepository.updateTicketDetailData(
-    //         ticketId: ticketDetail?.ticketId ?? "",
-    //         ticketDetailUpdateRequestModel: TicketDetailUpdateRequestModel(
-    //           description: ticketAdditionalData.comments,
-    //           attachments: attachment,
-    //         ));
+    final Result<TicketDetailUpdateResponseModel> result =
+        await _ticketDetailRepository.updateTicketDetailData(
+            ticketId: state.ticketDetailModel?.ticketId ?? "",
+            ticketDetailUpdateRequestModel: TicketDetailUpdateRequestModel(
+              description: data.comments,
+              attachments: attachment,
+            ));
 
-    // if (result is Success<TicketDetailUpdateResponseModel>) {
-    //   emit(state.copyWith(
-    //       ticketDetailModel: state.ticketDetailModel,
-    //       status: TicketDetailStateStatus.updated,
-    //       showMessage: result.data.data));
-    // } else {
-    //   emit(state.copyWith(
-    //     ticketDetailModel: ticketDetail,
-    //     status: TicketDetailStateStatus.updateFail,
-    //   ));
-    // }
+    if (result is Success<TicketDetailUpdateResponseModel>) {
+      emit(state.copyWith(
+          additionalData: data,
+          ticketDetailModel: state.ticketDetailModel,
+          status: TicketDetailStateStatus.updated,
+          showMessage: result.data.data));
+    } else {
+      emit(state.copyWith(
+        additionalData: data,
+        ticketDetailModel: state.ticketDetailModel,
+        status: TicketDetailStateStatus.updateFail,
+      ));
+    }
   }
 
   void _onAddCommentDocumentClick(ViewCommetDocumentUploadEvent event,
       Emitter<GetUserTicketDataState> emit) {
-    // ticketAdditionalData.isExpanded
-    // state.copyWith(
-    //     additionalData: state.additionalData.copyWith(isExpanded: true));
+    data.isExpanded = true;
     emit(state.copyWith(
-      additionalData: state.additionalData.copyWith(isExpanded: true),
+      additionalData: data,
       ticketDetailModel: state.ticketDetailModel,
       status: TicketDetailStateStatus.addAdditionalData,
     ));
@@ -143,11 +109,10 @@ class TicketDetailBloc extends Bloc<TicketDetailEvent, GetUserTicketDataState> {
   Future<void> _updateComments(
       OnCommentUpdated event, Emitter<GetUserTicketDataState> emit) async {
     count++;
-    state.additionalData.copyWith(comments: event.comments);
-    // ticketAdditionalData.copyWith(comments: event.comments);
+    data.comments = event.comments;
     _checkSubmitValid();
     emit(state.copyWith(
-        additionalData: state.additionalData,
+        additionalData: data,
         key: ValueKey(count),
         ticketDetailModel: state.ticketDetailModel,
         status: TicketDetailStateStatus.addAdditionalData));
@@ -156,14 +121,10 @@ class TicketDetailBloc extends Bloc<TicketDetailEvent, GetUserTicketDataState> {
   Future<void> _setMediaList(
       UpdateMediaList event, Emitter<GetUserTicketDataState> emit) async {
     count++;
-    // final file = state.additionalData.files.addAll(event.fileList);
-    // state.additionalData.files.addAll(event.fileList);
-    // ticketAdditionalData.files.addAll(event.fileList);
-
-    state.additionalData.copyWith(files: event.fileList);
+    data.files.addAll(event.fileList);
     _checkSubmitValid();
     emit(state.copyWith(
-        additionalData: state.additionalData,
+        additionalData: data,
         ticketDetailModel: state.ticketDetailModel,
         key: ValueKey(count),
         status: TicketDetailStateStatus.addAdditionalData));
@@ -172,11 +133,10 @@ class TicketDetailBloc extends Bloc<TicketDetailEvent, GetUserTicketDataState> {
   Future<void> _removeMediaItem(
       OnMediaItemRemoved event, Emitter<TicketDetailState> emit) async {
     count++;
-    state.additionalData.files.removeAt(event.index);
-    // ticketAdditionalData.files.removeAt(event.index);
+    data.files.removeAt(event.index);
     _checkSubmitValid();
     emit(state.copyWith(
-        additionalData: state.additionalData,
+        additionalData: data,
         ticketDetailModel: state.ticketDetailModel,
         key: ValueKey(count),
         status: TicketDetailStateStatus.addAdditionalData));
@@ -184,12 +144,11 @@ class TicketDetailBloc extends Bloc<TicketDetailEvent, GetUserTicketDataState> {
 
   void _checkSubmitValid() {
     bool isValid = true;
-    if (state.additionalData.comments.isEmpty ||
-        state.additionalData.files.isEmpty) {
+    if ((state.additionalData?.comments.isEmpty ?? false) ||
+        (state.additionalData?.files.isEmpty ?? false)) {
       isValid = false;
     }
-
-    // ticketAdditionalData.isSubmitEnabled = isValid;
+    data.isSubmitEnabled = isValid;
   }
 
   Future<String> imageToBase64(XFile file) async {

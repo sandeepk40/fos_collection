@@ -114,9 +114,8 @@ class ContactAddressListWidget extends StatelessWidget {
                                 onPressed: () {},
                               ),
                               Text(
-                              ""
-                                /*context.collectionCommonLocalization
-                                    .addNewAddressText*/,
+                                context.collectionCommonLocalization
+                                    .addNewAddressText,
                                 style: AppFonts.georamaMedium14.copyWith(
                                   color: snapshot.data ?? false
                                       ? listAddressEntity!.length < 6

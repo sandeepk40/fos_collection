@@ -116,12 +116,14 @@ class CollectionDashboardBloc
   }
 
   FutureOr<void> _onTabChange(
+
       TabChangeEvent event, Emitter<CollectionDashboardDataState> emit) async {
     emit(state.copyWith(
         tabIndex: event.tabIndex,
         isOffline: await getNetworkStatus(),
         key: UniqueKey(),
         depositionChipFilterType: event.depositionChipFilterType));
+    remoteConfigRepository.storeRemoteConfigData();
   }
 
   FutureOr<void> _onDataSync(StartAccountSyncEvent event,

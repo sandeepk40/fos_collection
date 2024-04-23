@@ -1,5 +1,6 @@
 import "package:database/collection/remote_config/remote_config_db_source_impl.dart";
 import "package:database/collection/remote_config/tables/remote_config_data.dart";
+import "package:flutter/foundation.dart";
 import "package:network/repository/models/result.dart";
 import "package:realm/realm.dart";
 
@@ -36,6 +37,9 @@ class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
     try {
       final Map<String, dynamic> remoteConfigValues =
           remoteConfigManager.getAll();
+      if (kDebugMode) {
+        print("the remote config values are -->$remoteConfigValues");
+      }
       final remoteConfigData =
           await remoteConfigDataDBSource.storeRemoteConfigData(
               remoteConfigData: RemoteConfigData(ObjectId(),

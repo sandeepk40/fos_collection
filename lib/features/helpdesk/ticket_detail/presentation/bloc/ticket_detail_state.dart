@@ -25,20 +25,29 @@ enum TicketDetailStateStatus {
 // ignore: must_be_immutable
 class GetUserTicketDataState extends TicketDetailState {
   TicketDetail? ticketDetailModel;
-  TicketDetailAdditionalData? additionalData;
-  final TicketDetailStateStatus? status;
+  TicketDetailAdditionalData additionalData;
+  TicketDetailStateStatus? status;
   bool? isSubmitEnable;
   String? showMessage;
-  final Key? key;
+  Key? key;
 
   GetUserTicketDataState({
+    this.ticketDetailModel,
+    this.additionalData = const TicketDetailAdditionalData(),
+    this.status = TicketDetailStateStatus.none,
+    this.isSubmitEnable,
     this.showMessage,
     this.key,
-    this.ticketDetailModel,
-    this.additionalData,
-    this.isSubmitEnable,
-    this.status = TicketDetailStateStatus.none,
   });
+
+  // GetUserTicketDataState({
+  //   this.showMessage,
+  //   this.key,
+  //   this.ticketDetailModel,
+  //   this.additionalData,
+  //   this.isSubmitEnable,
+  //   this.status = TicketDetailStateStatus.none,
+  // });
 
   GetUserTicketDataState copyWith(
       {TicketDetailStateStatus? status,
@@ -48,12 +57,13 @@ class GetUserTicketDataState extends TicketDetailState {
       String? showMessage,
       bool? isSubmitEnable}) {
     return GetUserTicketDataState(
-        showMessage: this.showMessage ?? showMessage,
-        key: key ?? this.key,
-        ticketDetailModel: ticketDetailModel,
-        isSubmitEnable: this.isSubmitEnable ?? isSubmitEnable,
-        additionalData: this.additionalData ?? additionalData,
-        status: status ?? this.status);
+      showMessage: showMessage ?? this.showMessage,
+      key: key ?? this.key,
+      ticketDetailModel: ticketDetailModel ?? this.ticketDetailModel,
+      isSubmitEnable: isSubmitEnable ?? this.isSubmitEnable,
+      additionalData: additionalData ?? this.additionalData,
+      status: status ?? this.status,
+    );
   }
 
   @override

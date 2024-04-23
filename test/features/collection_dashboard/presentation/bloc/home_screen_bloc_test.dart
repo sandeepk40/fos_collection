@@ -9,6 +9,8 @@ import "package:fos_collection/features/collection_dashboard/presentation/bloc/h
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/account/utils/allocated_accounts_utils.dart";
+import "package:fos_collection/features/common/collection_summary/domain/repo/collection_summary_repo.dart";
+import "package:fos_collection/features/common/collection_summary/domain/sync_status.dart";
 import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/notifications/domain/repositories/notifications_repository.dart";
@@ -31,6 +33,8 @@ class MockNotificationRepository extends Mock
 
 class MockDashboardRepository extends Mock implements DashboardRepository {}
 
+class MockCollectionSummaryRepo extends Mock implements CollectionSummaryRepo {}
+
 late MockAllocatedAccountsRepository mockAllocatedAccountsRepository;
 late MockUserInfoRepository mockUserInfoRepository;
 late HomeScreenBloc homeScreenBloc;
@@ -38,6 +42,7 @@ late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
 late MockNotificationRepository mockNotificationRepository;
 late MockDashboardRepository mockDashboardRepository;
 late URLLauncherHelper urlLauncherHelper;
+late MockCollectionSummaryRepo mockCollectionSummaryRepo;
 
 void init() {
   mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
@@ -45,6 +50,7 @@ void init() {
   mockAllocatedAccountsRepository = MockAllocatedAccountsRepository();
   mockNotificationRepository = MockNotificationRepository();
   mockDashboardRepository = MockDashboardRepository();
+  mockCollectionSummaryRepo = MockCollectionSummaryRepo();
   urlLauncherHelper = URLLauncherHelper();
   homeScreenBloc = HomeScreenBloc(
       networkConnectivityInfo: mockNetworkConnectivityInfo,
@@ -52,7 +58,8 @@ void init() {
       userInfoRepository: mockUserInfoRepository,
       notificationsRepo: mockNotificationRepository,
       dashboardRepository: mockDashboardRepository,
-      urlLauncherHelper: urlLauncherHelper);
+      urlLauncherHelper: urlLauncherHelper,
+      collectionSummaryRepo: mockCollectionSummaryRepo);
 }
 
 void main() {
@@ -147,11 +154,13 @@ void main() {
           userAccessType: UserAccessType.fieldExecutive,
           isSuperVisor: false)).thenAnswer(
         (_) => Future.value(Success(HomeScreenEntity(
-            myCollectionSummary: [],
-            myTasksList: [],
-            performanceMetricList: [],
-            xoxodayIncentive: "",
-            xoxodayUrl: ""))),
+          myCollectionSummary: [],
+          myTasksList: [],
+          performanceMetricList: [],
+          xoxodayIncentive: "",
+          xoxodayUrl: "",
+          syncStatus: SyncStatus.Success,
+        ))),
       );
       // Act
       homeScreenBloc.add(GetLandingCollectionsEvent());
@@ -196,11 +205,13 @@ void main() {
         userAccessType: UserAccessType.fieldExecutive,
         isSuperVisor: false)).thenAnswer(
       (_) => Future.value(Success(HomeScreenEntity(
-          myCollectionSummary: [],
-          myTasksList: [],
-          performanceMetricList: [],
-          xoxodayIncentive: "",
-          xoxodayUrl: ""))),
+        myCollectionSummary: [],
+        myTasksList: [],
+        performanceMetricList: [],
+        xoxodayIncentive: "",
+        xoxodayUrl: "",
+        syncStatus: SyncStatus.Success,
+      ))),
     );
 
     when(() => mockUserInfoRepository.fetchUserInfoData()).thenAnswer(
@@ -258,11 +269,13 @@ void main() {
         userAccessType: UserAccessType.fieldExecutive,
         isSuperVisor: false)).thenAnswer(
       (_) => Future.value(Success(HomeScreenEntity(
-          myCollectionSummary: [],
-          myTasksList: [],
-          performanceMetricList: [],
-          xoxodayIncentive: "",
-          xoxodayUrl: ""))),
+        myCollectionSummary: [],
+        myTasksList: [],
+        performanceMetricList: [],
+        xoxodayIncentive: "",
+        xoxodayUrl: "",
+        syncStatus: SyncStatus.Success,
+      ))),
     );
 
     when(() => mockUserInfoRepository.fetchUserInfoData())

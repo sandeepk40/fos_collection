@@ -192,7 +192,8 @@ class _CalendarViewState extends State<CalendarView> {
                     CloudTelephonyStateStatus.callCompleted) {
                   _stopTimer();
                   Navigator.pop(context);
-                  _navigateToRecordPTP(state.hpaNumber ?? "");
+                  widget.calendarScreenActions
+                      ?.navigateToRecordPTP(state.hpaNumber ?? "");
                 } else if (state.status ==
                     CloudTelephonyStateStatus.callStatusFailure) {
                   _stopTimer();
@@ -201,7 +202,8 @@ class _CalendarViewState extends State<CalendarView> {
                     showContactListBottomSheet(
                         context, state.contactNumberListEntity);
                   } else {
-                    _navigateToRecordPTP(state.hpaNumber ?? "");
+                    widget.calendarScreenActions
+                        ?.navigateToRecordPTP(state.hpaNumber ?? "");
                   }
                 }
               },
@@ -363,12 +365,5 @@ class _CalendarViewState extends State<CalendarView> {
     buildContext
         .read<CloudTelephonyBloc>()
         .add(OnlineCallStatusEvent(callerId: callerId ?? ""));
-  }
-
-  void _navigateToRecordPTP(String hpaNumber) {
-    collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
-      return RecordPtpPage(hpaNumber: hpaNumber);
-    }));
   }
 }

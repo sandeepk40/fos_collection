@@ -27,10 +27,9 @@ class MyTeamsRepositoryImpl extends MyTeamsRepository {
     required this.networkInfo,
     MyTeamsDetailsApi? apiProvider,
   }) {
-    this.apiProvider =
-        apiProvider ?? MyTeamsDetailsApi(
-           CollectionNetworkClient().dio,
-           // DioHelper.getDioClientMockoon(),
+    this.apiProvider = apiProvider ??
+        MyTeamsDetailsApi(
+          CollectionNetworkClient().dio,
         );
   }
 
@@ -97,12 +96,12 @@ class MyTeamsRepositoryImpl extends MyTeamsRepository {
                           case CollectionSummaryActivityType.receiptsIssued:
                           case CollectionSummaryActivityType.ptpCount:
 
-                          case CollectionSummaryActivityType.threePlusBrokenPtp:
-                          case CollectionSummaryActivityType.customersCannotPay:
+                          case CollectionSummaryActivityType.is3PlusBrokenPtp:
+                          case CollectionSummaryActivityType.noOfCustomersThatCannotPay:
                           case CollectionSummaryActivityType
-                              .customersWillNotPay:
+                              .noOfCustomersThatWillNotPay:
                           case CollectionSummaryActivityType
-                              .customersNonContactable:
+                              .noOfCustomersNonContactable:
                           case CollectionSummaryActivityType.undefined:
                             formatType = DashboardItemFormat.none;
                             break;

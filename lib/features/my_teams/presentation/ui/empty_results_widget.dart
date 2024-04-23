@@ -56,7 +56,7 @@ class EmptyResultsWidget extends StatelessWidget {
       case SyncStatus.inProgress:
         return context.collectionCommonLocalization.noDataExists;
       case SyncStatus.failed:
-      case SyncStatus.success:
+      case SyncStatus.Success:
         return context.collectionCommonLocalization.noDataExists;
       case SyncStatus.none:
         return "-";

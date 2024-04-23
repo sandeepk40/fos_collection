@@ -443,9 +443,6 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get customersNonContactable => 'No. of customers non-contactable';
 
   @override
-  String get distance => 'Kms travelled';
-
-  @override
   String get captureYourLocation => 'Capture your location';
 
   @override
@@ -497,6 +494,9 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get youHaveUnSavedInfo => 'You have unsaved information. Are you sure you want to go back?';
 
   @override
+  String get distance => 'Kms travelled';
+
+  @override
   String get sso => 'SSO';
 
   @override
@@ -531,4 +531,10 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get tabCollectionSummary => 'Collection summary';
+
+  @override
+  String get lastSyncedOn => '*Last Synced on : ';
+
+  @override
+  String get dashboardCollectionSummaryNoData => '-';
 }

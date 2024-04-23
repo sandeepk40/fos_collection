@@ -31,6 +31,10 @@ Map<String, dynamic> _$LandingPageResponseModelToJson(
 
 CollectionDashboard _$CollectionDashboardFromJson(Map<String, dynamic> json) =>
     CollectionDashboard(
+      dataStatus: json['dataStatus'] as String?,
+      lastSynced: json['last_synced'] == null
+          ? null
+          : DateTime.parse(json['last_synced'] as String),
       incentiveThisMonth: json['incentiveThisMonth'] == null
           ? null
           : IncentiveThisMonth.fromJson(
@@ -52,6 +56,8 @@ CollectionDashboard _$CollectionDashboardFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$CollectionDashboardToJson(
         CollectionDashboard instance) =>
     <String, dynamic>{
+      'dataStatus': instance.dataStatus,
+      'last_synced': instance.lastSynced?.toIso8601String(),
       'incentiveThisMonth': instance.incentiveThisMonth,
       'performance': instance.performance,
       'myTasks': instance.myTasks,

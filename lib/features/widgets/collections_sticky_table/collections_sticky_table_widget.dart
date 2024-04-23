@@ -39,7 +39,8 @@ class CollectionsStickyTableWidget extends StatelessWidget {
           return StickyRow<CollectionsMetricEntity>(
             order: order,
             value: CollectionsMetricEntity(
-                title: "-",
+                title:
+                    context.collectionCommonLocalization.collectionTableNoData,
                 value: 0,
                 type: "",
                 format: DashboardItemFormat.invalid),
@@ -128,7 +129,8 @@ class CollectionsStickyTableWidget extends StatelessWidget {
         case HeaderFormatType.checkBox:
         case HeaderFormatType.yesOrNo:
         case HeaderFormatType.percent:
-          count = (element.value?.value as num).toDouble();
+          num numberValue = element.value?.value as num;
+          count = numberValue.clamp(0, double.infinity).toDouble();
           break;
 
         case HeaderFormatType.outOf:
@@ -145,7 +147,12 @@ class CollectionsStickyTableWidget extends StatelessWidget {
       case HeaderFormatType.outOf:
         totalCount = columnDataItems
             .map((element) {
-              return _parseFraction(element.value?.value);
+              String value = "0/0";
+              switch (element.value?.value.runtimeType) {
+                case String:
+                  value = element.value?.value;
+              }
+              return _parseFraction(value);
             })
             .fold(Fraction(0, 0), (acc, fraction) => acc + fraction)
             .toString();

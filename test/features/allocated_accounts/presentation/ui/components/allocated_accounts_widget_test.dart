@@ -928,8 +928,6 @@ void main() async {
         MockAllocatedAccountSuccessApiWithMultipleContacts();
     final MockOnlineCallApi mockOnlineCallApi = MockOnlineCallApi();
     final MockCallStatusApi mockCallStatusApi = MockCallStatusApi();
-    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
-        MockAllocatedAccountsDbSource();
     final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
         MockAllocatedAccountSyncDBSource();
     final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
@@ -1085,8 +1083,6 @@ void main() async {
         MockAllocatedAccountSuccessApiWithMultipleContacts();
     final MockOnlineCallApi mockOnlineCallApi = MockOnlineCallApi();
     final MockCallStatusApi mockCallStatusApi = MockCallStatusApi();
-    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
-        MockAllocatedAccountsDbSource();
     final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
         MockAllocatedAccountSyncDBSource();
     final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
@@ -1189,8 +1185,6 @@ void main() async {
     final MockOnlineCallApi mockOnlineCallApi = MockOnlineCallApi();
     final MockCallStatusApiNotConnected mockCallStatusApiNotConnected =
         MockCallStatusApiNotConnected();
-    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
-        MockAllocatedAccountsDbSource();
     final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
         MockAllocatedAccountSyncDBSource();
     final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
@@ -1293,8 +1287,6 @@ void main() async {
     final MockOnlineCallApi mockOnlineCallApi = MockOnlineCallApi();
     final MockCallStatusFailureApi mockCallStatusFailureApi =
         MockCallStatusFailureApi();
-    final MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource =
-        MockAllocatedAccountsDbSource();
     final MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource =
         MockAllocatedAccountSyncDBSource();
     final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =

@@ -291,7 +291,10 @@ class _AddAdressViewState extends State<AddAdressView> {
                                 isLocationSelected:
                                     state.isLocateAddressFromMap ?? false,
                                 address: "",
-                                locateOnMap: () {},
+                                locateOnMap: () {
+                                  widget.addAddressScreenActions
+                                      ?.openLocateOnMap(addressSelected: () {});
+                                },
                               ),
                               OutlinedTextFieldWidgetV2(
                                 hintText: "",

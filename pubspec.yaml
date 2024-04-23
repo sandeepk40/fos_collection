@@ -82,6 +82,8 @@ dependencies:
   pointycastle: any #not listing
   external_app_launcher: ^4.0.0
   fluttertoast: ^8.2.5
+  google_maps_flutter: 2.3.0
+  geocoding: ^3.0.0
 
 dev_dependencies:
   golden_toolkit: 0.15.0

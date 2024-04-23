@@ -10,6 +10,7 @@ import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../domain/entities/add_address_enums.dart";
 import "../bloc/add_address_bloc.dart";
+import "locate_on_map_screen.dart";
 
 class AddAddressScreenActions {
   AddAddressScreenActions();
@@ -23,6 +24,15 @@ class AddAddressScreenActions {
         ?.push(MaterialPageRoute(builder: (context) {
       return RaiseATicketScreen();
     }));
+  }
+
+  Future<void> openLocateOnMap({Function? addressSelected}) async {
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (context) {
+      return LocateOnMapScreen();
+    })).then((addressSelected) {
+
+    });
   }
 
   Future<void> updatePinCodeEvent(

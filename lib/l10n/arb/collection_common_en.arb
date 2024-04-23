@@ -145,7 +145,6 @@
  "customersCannotPay": "No. of customers that cannot pay",
  "customersWillNotPay": "No. of customers that will not pay",
  "customersNonContactable": "No. of customers non-contactable",
-  "distance": "Kms travelled",
  "captureYourLocation": "Capture your location",
  "locateOnMap": "Locate on map",
  "addressLine1": "Address Line 1",
@@ -162,7 +161,7 @@
  "currentAddress": "Current Address",
  "pleaseEnterValidPinCode": "Please enter a valid pin code",
  "newAddressAdded": "New Address Added",
- "youHaveUnSavedInfo": "You have unsaved information. Are you sure you want to go back?"
+ "youHaveUnSavedInfo": "You have unsaved information. Are you sure you want to go back?",
  "distance": "Kms travelled",
  "sso":"SSO",
  "yms":"YMS",
@@ -175,5 +174,7 @@
  "syncSuccess": "Last Synced on",
  "noDataExists": "No data exists currently",
  "tabActivityDetails": "Activity Details",
- "tabCollectionSummary": "Collection summary"
+ "tabCollectionSummary": "Collection summary",
+ "lastSyncedOn": "*Last Synced on : ",
+ "dashboardCollectionSummaryNoData": "-"
  }

@@ -1146,6 +1146,18 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'Collection summary'**
   String get tabCollectionSummary;
+
+  /// No description provided for @lastSyncedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'*Last Synced on : '**
+  String get lastSyncedOn;
+
+  /// No description provided for @dashboardCollectionSummaryNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'-'**
+  String get dashboardCollectionSummaryNoData;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

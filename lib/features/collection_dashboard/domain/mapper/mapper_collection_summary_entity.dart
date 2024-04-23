@@ -16,7 +16,7 @@ class MapperCollectionSummaryEntity {
               value: item.totalCollectionFtd?.toDouble() ?? -1,
             ),
             CollectionSummaryMetricsEntity(
-              type: CollectionSummaryMetricsType.cashDdChkCollection,
+              type: CollectionSummaryMetricsType.cashDDChkCollection,
               value: item.cashDDChkCollectionFtd?.toDouble() ?? -1,
             ),
             CollectionSummaryMetricsEntity(
@@ -53,7 +53,7 @@ class MapperCollectionSummaryEntity {
                 value:
                     item.activityDetails?.ptpDuevsBrokenFtd?.toString() ?? ""),
             CollectionSummaryActivityEntity(
-                type: CollectionSummaryActivityType.threePlusBrokenPtp,
+                type: CollectionSummaryActivityType.is3PlusBrokenPtp,
                 value:
                     item.activityDetails?.threePlusBrokenPtpFtd?.toString() ??
                         ""),
@@ -71,7 +71,7 @@ class MapperCollectionSummaryEntity {
               value: item.totalCollectionMtd?.toDouble() ?? -1,
             ),
             CollectionSummaryMetricsEntity(
-              type: CollectionSummaryMetricsType.cashDdChkCollection,
+              type: CollectionSummaryMetricsType.cashDDChkCollection,
               value: item.cashDDChkCollectionMtd?.toDouble() ?? -1,
             ),
             CollectionSummaryMetricsEntity(
@@ -108,7 +108,7 @@ class MapperCollectionSummaryEntity {
                 value:
                     item.activityDetails?.ptpDuevsBrokenMtd?.toString() ?? ""),
             CollectionSummaryActivityEntity(
-                type: CollectionSummaryActivityType.threePlusBrokenPtp,
+                type: CollectionSummaryActivityType.is3PlusBrokenPtp,
                 value:
                     item.activityDetails?.threePlusBrokenPtpMtd?.toString() ??
                         ""),

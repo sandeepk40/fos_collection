@@ -1,6 +1,6 @@
 enum SyncStatus{
   inProgress,
-  success,
+  Success,
   failed,
   none
 }

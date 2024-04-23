@@ -11,11 +11,8 @@ import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:image_picker/image_picker.dart";
-import "../../../../../core/collection_enums.dart";
 import "../../../../../core/extensions/context_extensions.dart";
-import "../../../../common/attachments_viewer/attachment_view_screen.dart";
 import "../../../../disposition/record_ptp/presentation/ui/components/image_capture_component.dart";
-import "../../../../disposition/history_details/presentation/ui/components/attachment_widget.dart";
 import "../../../../disposition/record_ptp/presentation/ui/components/textarea_with_character_count.dart";
 import "package:localization/localization.dart";
 import "../../../../../core/constants/app_colors.dart";
@@ -28,8 +25,8 @@ import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../helpdesk/helpdesk_constants.dart";
 import "../../../raise_ticket/presentation/ui/component/media_widget.dart";
-import "../../data/model/ticket_detail_response_model.dart";
 import "../bloc/ticket_detail_bloc.dart";
+import "components/list_of_document_widget.dart";
 import "ticket_detail_action.dart";
 
 class TicketDetailScreen extends StatelessWidget {
@@ -134,7 +131,7 @@ class _TicketDetailViewState extends State<TicketDetailView> {
                           : null,
                       title: context.collectionCommonLocalization.submitText,
                     )
-                  : SizedBox();
+                  : IgnorePointer();
             },
           ),
         ),
@@ -189,7 +186,7 @@ class _TicketDetailViewState extends State<TicketDetailView> {
                                           MainAxisAlignment.spaceBetween,
                                       children: [
                                         Text(
-                                            "${context.collectionCommonLocalization.ticketDetail}: ${widget.ticketId}",
+                                            "${context.collectionCommonLocalization.ticketId}: ${state.ticketDetailModel?.ticketId}",
                                             style: AppFonts.georamaMedium14
                                                 .copyWith(
                                                     fontSize:
@@ -295,9 +292,15 @@ class _TicketDetailViewState extends State<TicketDetailView> {
                                     SizedBox(
                                       height: Constants.kSize4,
                                     ),
-                                    _getListAttachmentDocumentWidget(
-                                        state.ticketDetailModel?.attachments ??
+
+                                    ListOfDocumentWidget(
+                                        ticketdetailList: state
+                                                .ticketDetailModel
+                                                ?.attachments ??
                                             []),
+                                    // _getListAttachmentDocumentWidget(
+                                    //     state.ticketDetailModel?.attachments ??
+                                    //         []),
                                     SizedBox(
                                       height: Constants.kSize8,
                                     ),
@@ -381,7 +384,7 @@ class _TicketDetailViewState extends State<TicketDetailView> {
                                                           onDeleted(
                                                               value, files);
                                                         })
-                                                      : SizedBox(),
+                                                      : IgnorePointer(),
                                                   (state.additionalData?.files
                                                                   .length ??
                                                               0) <
@@ -422,7 +425,7 @@ class _TicketDetailViewState extends State<TicketDetailView> {
                                                               (imageList) {},
                                                           imageList: [],
                                                         )
-                                                      : SizedBox(),
+                                                      : IgnorePointer(),
                                                   Divider(
                                                     height: Constants.kSize10,
                                                   ),
@@ -442,7 +445,7 @@ class _TicketDetailViewState extends State<TicketDetailView> {
                                                                   .getColor(AppColor
                                                                       .dark_error_red)),
                                                         )
-                                                      : SizedBox()
+                                                      : IgnorePointer()
                                                 ],
                                               ),
                                             ),
@@ -463,30 +466,6 @@ class _TicketDetailViewState extends State<TicketDetailView> {
             ],
           ),
         ));
-  }
-
-  Widget _getListAttachmentDocumentWidget(List<Attachments> ticketdetailList) {
-    return Column(
-        children: ticketdetailList
-            .map(
-              (value) => AttachmentWidget(
-                imageName: value.name ?? "",
-                imagePath: value.attachmentUrl ?? "",
-                onTapAttachment: (imageName, imagePath) {
-                  collectionGlobalNavigatorKey.currentState
-                      ?.push(MaterialPageRoute(builder: (context) {
-                    return AttachmentViewerScreen(
-                      fileType: imageName.contains("pdf")
-                          ? FileType.pdf
-                          : FileType.image,
-                      base64Data: imagePath,
-                      fileName: imageName,
-                    );
-                  }));
-                },
-              ),
-            )
-            .toList());
   }
 
   void _updatedTicketDetailPopup(BuildContext context, String? message) {
@@ -517,8 +496,9 @@ class _TicketDetailViewState extends State<TicketDetailView> {
       builder: (BuildContext context) {
         return DialogBoxWidget(
             image: AppAsset.technical_error,
-            title: getTranslated(context, "technical_error"),
-            primaryButtonTitle: getTranslated(context, "close"),
+            title: getTranslated(context, HelpdeskConstants.kTechnicalError),
+            primaryButtonTitle:
+                getTranslated(context, HelpdeskConstants.kClose),
             onPrimaryButtonClick: () {
               widget.ticketDetailActions?.navigateToHelpDeskScreen();
             });

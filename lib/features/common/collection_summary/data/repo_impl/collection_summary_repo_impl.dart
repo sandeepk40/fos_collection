@@ -1,10 +1,8 @@
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
-import "package:storage/storage_manager.dart";
 
 import "../../../../../core/constants/app_strings.dart";
-import "../../../../../core/utils/network_helper.dart";
 import "../../../../../network/network_service.dart";
 import "../../data/model/refresh_collection_summary_response_model.dart";
 import "../../domain/repo/collection_summary_repo.dart";
@@ -15,9 +13,7 @@ class CollectionSummaryRepoImpl extends CollectionSummaryRepo {
   late final RefreshCollectionSummaryApi apiProvider;
 
   CollectionSummaryRepoImpl(
-      {required this.networkInfo,
-      RefreshCollectionSummaryApi? apiProvider,
-      Storage? storage}) {
+      {required this.networkInfo, RefreshCollectionSummaryApi? apiProvider}) {
     this.apiProvider = apiProvider ??
         RefreshCollectionSummaryApi(
           CollectionNetworkClient().dio,

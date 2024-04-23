@@ -8,7 +8,14 @@ import "package:flutter/cupertino.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/features/common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "package:fos_collection/features/common/account/data/datasource/remote/allocated_account_api.dart";
+import "package:fos_collection/features/common/account/data/datasource/remote/call_status_api.dart";
+import "package:fos_collection/features/common/account/data/datasource/remote/online_call_api.dart";
 import "package:fos_collection/features/common/account/data/model/allocated_account_resp_model.dart";
+import "package:fos_collection/features/common/account/data/model/call_status_resp_model.dart";
+import "package:fos_collection/features/common/account/data/model/online_call_model/online_call_request_model.dart";
+import "package:fos_collection/features/common/account/data/model/online_call_model/online_call_response_model.dart";
+import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
+import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/account/domain/repositories/call_status_repository.dart";
 import "package:fos_collection/features/common/account/domain/repositories/online_call_repository.dart";
 import "package:fos_collection/features/common/user/data/datasource/remote/user_info_api.dart";
@@ -29,6 +36,9 @@ final allocatedAccountsSuccess = json.decode(
 
 final allocatedAccountsNoData = json.decode(
     '''{"status":"success","data":{"totalCount":24,"allocatedAccounts":[{"loanAccountNumber":"96457","isPTP": false,"overdueDemand":40004000,"currentDemand":8590,"riskRating":"medium","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"15 Jul 2023","isCCReferred":false,"accountStatus":"PD","allocatedUser":true,"firstName":"ANWAR   ALAM","middleName":""},{"loanAccountNumber":"96457001","overdueDemand":40004000,"currentDemand":8590,"riskRating":"medium","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"15 Jul 2023","isCCReferred":false,"accountStatus":"BD","allocatedUser":true,"firstName":"ANWAR ALAM","middleName":"","lastName":""},{"loanAccountNumber":"896457","overdueDemand":40004000,"currentDemand":8590,"riskRating":"high","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"05 Mar 2023","isCCReferred":true,"accountStatus":"NPC","allocatedUser":true,"firstName":"RAJENDRA KUMAR SHARMA","lastName":""},{"loanAccountNumber":"896457","overdueDemand":40004000,"currentDemand":8590,"riskRating":"high","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"05 Mar 2023","isCCReferred":false,"accountStatus":"HBC","allocatedUser":true,"firstName":"DINESH KUMAR","lastName":"SHARMA","isPtp": true,"isFollowup": false,"isCycleDue": false}]}}''');
+
+final allocatedAccountsResponseMultipleContact = json.decode(
+    '''{"status":"success","data":{"totalCount":24,"allocatedAccounts":[{"loanAccountNumber":"96457","isPTP": true,"overdueDemand":40004000,"currentDemand":8590,"riskRating":"medium","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"15 Jul 2023","isCCReferred":false,"accountStatus":"PD","allocatedUser":true,"firstName":"ANWAR   ALAM","middleName":"SHEKH MULTAN","contactNumber":[{"primaryBorrowerContactNumberId":3,"primaryBorrowerContactNumberType":"PRIMARYMOBILENO","contactNumber":"1234567890","invalidContactNumber":false},{"primaryBorrowerContactNumberId":4,"primaryBorrowerContactNumberType":"ALTERNATEMOBILENO","contactNumber":"1234567890","invalidContactNumber":false}]},{"loanAccountNumber":"96457001","isPTP": true,"overdueDemand":40004000,"currentDemand":8590,"riskRating":"medium","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"15 Jul 2023","isCCReferred":false,"accountStatus":"BD","allocatedUser":true,"firstName":"ANWAR ALAM","middleName":"","lastName":"","contactNumber":[{"primaryBorrowerContactNumberId":3,"primaryBorrowerContactNumberType":"PRIMARYMOBILENO","contactNumber":"1234567890","invalidContactNumber":false},{"primaryBorrowerContactNumberId":4,"primaryBorrowerContactNumberType":"ALTERNATEMOBILENO","contactNumber":"1234567890","invalidContactNumber":false}]}]}}''');
 
 final allocatedAccountfailureResponse = json.decode(
     '''{"status":"failure","data":null,"errorCode":"400","errorResponse":{"code":"400","messages":[""]}}''');
@@ -65,6 +75,10 @@ WeekViewCalendarRespModel activitiesFailureRes =
 
 AllocatedAccountRespModel allocatedAccountSuccessRes =
     AllocatedAccountRespModel.fromJson(allocatedAccountsSuccess);
+
+AllocatedAccountRespModel allocatedAccountSuccessResMultipleContacts =
+    AllocatedAccountRespModel.fromJson(
+        allocatedAccountsResponseMultipleContact);
 
 AllocatedAccountRespModel allocatedAccountSuccessNoData =
     AllocatedAccountRespModel.fromJson(allocatedAccountsNoData);
@@ -118,6 +132,40 @@ class MockAllocatedAccountApiNoData extends Mock
     String? supervisorReferred,
   }) async {
     return allocatedAccountSuccessNoData;
+  }
+}
+
+class MockAllocatedAccountApiContacts extends Mock
+    implements AllocatedAccountApi {
+  @override
+  Future<AllocatedAccountRespModel> fetchAllocatedAccounts({
+    DateTime? lastSyncDate,
+    int? pageNumber,
+    int? pageSize,
+    String? collectionStatus,
+    String? ageing,
+    String? rollRate,
+    String? actions,
+    String? frequencyOfPayments,
+    String? riskRating,
+    String? filterByFE,
+    String? sortBy,
+    String? sortOrder,
+    String? calendarDate,
+    String? searchText,
+    bool? globalSearch,
+    bool? isStage3contract,
+    bool? isAgeing1FF,
+    bool? isAgeing2FF,
+    bool? isAgeing3FF,
+    bool? isAgeing412FF,
+    bool? is3BrokenPTP,
+    bool? isLastCurrentMonthUnpaid,
+    String? repoStock,
+    String? userDateId,
+    String? supervisorReferred,
+  }) async {
+    return allocatedAccountSuccessResMultipleContacts;
   }
 }
 
@@ -248,6 +296,7 @@ class MockNetworkConnectivityInfoConnected extends Mock
   Future<bool> isConnected() async {
     return true;
   }
+
   @override
   Future<bool> isInternetAvailable() async {
     return true;
@@ -312,6 +361,9 @@ class MockMyCalendarActions extends Mock implements MyCalendarScreenActions {
   void onBackButtonTap() {}
 
   @override
+  void navigateToRecordPTP(String hpaNumber) {}
+
+  @override
   void callActivitiesCalendarApiEvent(BuildContext context,
       {DateTime? startDate, DateTime? endDate}) {}
 
@@ -326,3 +378,189 @@ class MockMyCalendarActions extends Mock implements MyCalendarScreenActions {
 }
 
 class MockDio extends Mock implements Dio {}
+
+final onlineCallResponse = json.decode(
+    '''{"status":"success","data":{"message":"Call successfully placed","status":"success","call_id":"501b9e18-33fc-4bbc-a92b-443bd2ca4cad"}}''');
+
+final failureResponse = json.decode(
+    '''{"status":"failure","data":null,"errorCode":"400","errorResponse":{"code":"400","messages":[""]}}''');
+
+final callStatusResponse = json.decode(
+    '''{"status":"success","data":{"message":"Knowlarity info","status":"COMPLETED","call_id":"501b9e18-33fc-4bbc-a92b-443bd2ca4cad"}}''');
+
+final callStatusResponseNotConnected = json.decode(
+    '''{"status":"success","data":{"message":"Knowlarity info","status":"Not Connected","call_id":"501b9e18-33fc-4bbc-a92b-443bd2ca4cad"}}''');
+
+class MockOnlineCallApi extends Mock implements OnlineCallApi {
+  @override
+  Future<OnlineCallResponseModel> requestOnlineCall(
+      {OnlineCallRequestModel? onlineCallRequestModel}) async {
+    final value = OnlineCallResponseModel.fromJson(onlineCallResponse);
+    return Future.value(value);
+  }
+}
+
+final allocatedAccountsResponse = json.decode(
+    '''{"status":"success","data":{"totalCount":24,"allocatedAccounts":[{"loanAccountNumber":"96457","isPTP": true,"overdueDemand":40004000,"currentDemand":8590,"riskRating":"medium","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"15 Jul 2023","isCCReferred":false,"accountStatus":"PD","allocatedUser":true,"firstName":"ANWAR   ALAM","middleName":"SHEKH MULTAN"},{"loanAccountNumber":"96457001","isPtp": true,"overdueDemand":40004000,"currentDemand":8590,"riskRating":"medium","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"15 Jul 2023","isCCReferred":false,"accountStatus":"BD","allocatedUser":true,"firstName":"ANWAR ALAM","middleName":"","lastName":""}]}}''');
+
+class MockAllocatedAccountsRepository extends Mock
+    implements AllocatedAccountsRepository {}
+
+class MockAllocatedAccountSuccessApi extends Mock
+    implements AllocatedAccountApi {
+  @override
+  Future<AllocatedAccountRespModel> fetchAllocatedAccounts({
+    String? calendarDate,
+    DateTime? lastSyncDate,
+    int? pageNumber,
+    int? pageSize,
+    String? collectionStatus,
+    String? ageing,
+    String? rollRate,
+    String? filterByFE,
+    String? actions,
+    String? frequencyOfPayments,
+    String? riskRating,
+    String? sortBy,
+    String? sortOrder,
+    String? searchText,
+    bool? globalSearch,
+    bool? isStage3contract,
+    bool? isAgeing1FF,
+    bool? isAgeing2FF,
+    bool? isAgeing3FF,
+    bool? isAgeing412FF,
+    bool? is3BrokenPTP,
+    bool? isLastCurrentMonthUnpaid,
+    String? repoStock,
+    String? supervisorReferred,
+    String? userDateId,
+  }) async {
+    final value = AllocatedAccountRespModel.fromJson(allocatedAccountsResponse);
+    return Future.value(value);
+  }
+}
+
+class MockOnlineCallFailureApi extends Mock implements OnlineCallApi {
+  @override
+  Future<OnlineCallResponseModel> requestOnlineCall(
+      {OnlineCallRequestModel? onlineCallRequestModel}) async {
+    final value = OnlineCallResponseModel.fromJson(failureResponse);
+    return Future.value(value);
+  }
+}
+
+class MockCallStatusCompletedApi extends Mock implements CallStatusApi {
+  @override
+  Future<CallStatusResponseModel> getCallStatus({String? callerId}) async {
+    final CallStatusResponseModel response = CallStatusResponseModel(
+        status: "success",
+        data: CallStatusDetailsResponseModel(
+            callId: "123456", message: "test", status: "COMPLETED"));
+
+    return Future.value(response);
+  }
+}
+
+class MockCallStatusApi extends Mock implements CallStatusApi {
+  @override
+  Future<CallStatusResponseModel> getCallStatus({String? callerId}) async {
+    final value = CallStatusResponseModel.fromJson(callStatusResponse);
+    return Future.value(value);
+  }
+}
+
+class MockCallStatusApiNotConnected extends Mock implements CallStatusApi {
+  @override
+  Future<CallStatusResponseModel> getCallStatus({String? callerId}) async {
+    final value =
+        CallStatusResponseModel.fromJson(callStatusResponseNotConnected);
+    return Future.value(value);
+  }
+}
+
+class MockCallStatusFailureApi extends Mock implements CallStatusApi {
+  @override
+  Future<CallStatusResponseModel> getCallStatus({String? callerId}) async {
+    final value = CallStatusResponseModel.fromJson(failureResponse);
+    return Future.value(value);
+  }
+}
+
+class MockAllocatedAccountsWithContactListDbSource extends Mock
+    implements AllocatedAccountsDbDataSource {
+  @override
+  List<AllocatedAccountDB> fetchAccountListing(
+      int currentPage, int itemsPerPage, Map? filterSortSearch,
+      {String? searchText, String? calendarDate, bool? is3BrokenPTP}) {
+    return [
+      AllocatedAccountDB("1234567", DateTime.now(),
+          accountStatus: "SBC",
+          contactNumberDBList: [
+            ContactNumberListDB(4215,
+                primaryBorrowerContactNumberType: "PRIMARYMOBILENO",
+                contactNumber: "9619803979",
+                invalidContactNumber: false,
+                isMobileNo: false),
+            ContactNumberListDB(4216,
+                primaryBorrowerContactNumberType: "PRIMARYMOBILENO",
+                contactNumber: "9619803979",
+                invalidContactNumber: false,
+                isMobileNo: false)
+          ])
+    ];
+  }
+}
+
+class MockCallStatusStartedApi extends Mock implements CallStatusApi {
+  @override
+  Future<CallStatusResponseModel> getCallStatus({String? callerId}) async {
+    final CallStatusResponseModel response = CallStatusResponseModel(
+        status: "success",
+        data: CallStatusDetailsResponseModel(
+            callId: "123456", message: "test", status: "STARTED"));
+    return Future.value(response);
+  }
+}
+
+class MockAllocatedAccountRepository extends Mock
+    implements AllocatedAccountsRepository {
+  @override
+  AllocatedAccountEntity? fetchAccountForSelectedHPA(String? hpaNumber) {}
+}
+
+class MockAllocatedAccountSuccessApiWithMultipleContacts extends Mock
+    implements AllocatedAccountApi {
+  @override
+  Future<AllocatedAccountRespModel> fetchAllocatedAccounts({
+    String? calendarDate,
+    DateTime? lastSyncDate,
+    int? pageNumber,
+    int? pageSize,
+    String? collectionStatus,
+    String? ageing,
+    String? filterByFE,
+    String? rollRate,
+    String? actions,
+    String? frequencyOfPayments,
+    String? riskRating,
+    String? sortBy,
+    String? sortOrder,
+    String? searchText,
+    bool? globalSearch,
+    bool? isStage3contract,
+    bool? isAgeing1FF,
+    bool? isAgeing2FF,
+    bool? isAgeing3FF,
+    bool? isAgeing412FF,
+    bool? is3BrokenPTP,
+    bool? isLastCurrentMonthUnpaid,
+    String? repoStock,
+    String? supervisorReferred,
+    String? userDateId,
+  }) async {
+    final value = AllocatedAccountRespModel.fromJson(
+        allocatedAccountsResponseMultipleContact);
+    return Future.value(value);
+  }
+}

@@ -85,8 +85,11 @@ extension StringExtension on String {
   }
 }
 
-T enumFromString<T>(Iterable<T> values, String value, T defaultValue) {
+T enumFromString<T>(Iterable<T> values, String value, T defaultValue,
+    {bool ignoreCaps = true}) {
   return values.firstWhere((type) {
-    return type.toString().split(".").last == value;
+    return ignoreCaps
+        ? type.toString().split(".").last.toLowerCase() == value.toLowerCase()
+        : (type.toString().split(".").last == value);
   }, orElse: () => defaultValue);
 }

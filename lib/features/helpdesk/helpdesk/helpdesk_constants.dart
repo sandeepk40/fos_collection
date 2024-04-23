@@ -5,4 +5,7 @@ class HelpdeskConstants {
   static const String kIssueType = "Issue Type";
   static const String kIssueSubType = "Issue Sub Type";
   static const String kCreatedOn = "Created On";
+  static const String kClose = "close";
+  static const String kTechnicalError = "technical_error";
+  static const String kPdf = "pdf";
 }

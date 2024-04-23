@@ -292,15 +292,11 @@ class _TicketDetailViewState extends State<TicketDetailView> {
                                     SizedBox(
                                       height: Constants.kSize4,
                                     ),
-
                                     ListOfDocumentWidget(
                                         ticketdetailList: state
                                                 .ticketDetailModel
                                                 ?.attachments ??
                                             []),
-                                    // _getListAttachmentDocumentWidget(
-                                    //     state.ticketDetailModel?.attachments ??
-                                    //         []),
                                     SizedBox(
                                       height: Constants.kSize8,
                                     ),

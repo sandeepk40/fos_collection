@@ -185,36 +185,13 @@
 "issueSubType":"Issue sub-type",
 "initialComments":"Initial Comments",
 "attachments":"Attachments",
-"addCommentsAndAttachments":"Add Comments/Attachments"
-}
-
- "tabCollectionSummary": "Collection summary",
- "helpdesk": "HelpDesk",
-"raiseTicket": "Raise a ticket",
-"resolved": "Resolved",
-"needHelpWithYourIssue" : "Need a help with your issue?",
-"ticketDetail": "Ticket Details",
-"open":"Open",
-"issueType":"Issue type",
-"issueSubType":"Issue sub-type",
-"initialComments":"Initial Comments",
-"attachments":"Attachments"
-}
-
- "tabCollectionSummary": "Collection summary",
+"addCommentsAndAttachments":"Add Comments/Attachments",
+"ticketId" : "Ticket ID",
  "lastSyncedOn": "*Last Synced on : ",
  "dashboardCollectionSummaryNoData": "-"
- }
- "tabCollectionSummary": "Collection summary",
- "helpdesk": "HelpDesk",
-"raiseTicket": "Raise a ticket",
-"resolved": "Resolved",
-"needHelpWithYourIssue" : "Need a help with your issue?",
-"ticketDetail": "Ticket Details",
-"open":"Open",
-"issueType":"Issue type",
-"issueSubType":"Issue sub-type",
-"initialComments":"Initial Comments",
-"attachments":"Attachments",
-"addCommentsAndAttachments":"Add Comments/Attachments"
 }
+
+ 
+
+
+

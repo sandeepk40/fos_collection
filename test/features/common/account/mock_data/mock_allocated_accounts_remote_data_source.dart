@@ -347,6 +347,7 @@ class MockNetworkConnectivityInfo extends Mock
   }
 }
 
+
 class MockAllocatedAccountsDbSource extends Mock
     implements AllocatedAccountsDbDataSource {
   @override

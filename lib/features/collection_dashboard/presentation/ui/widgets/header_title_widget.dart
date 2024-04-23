@@ -41,7 +41,7 @@ class HeaderTitleWidget extends StatelessWidget {
                 ),
                 titleActionIconData != null
                     ? titleActionIconData!()
-                    : SizedBox(),
+                    : IgnorePointer(),
               ],
             ),
           ),

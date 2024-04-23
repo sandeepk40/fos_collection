@@ -549,18 +549,12 @@ class SelectBankAccountView extends StatelessWidget {
                       NACHConstants.kValid
                   ? getDeclarationText(nameMatchingType, context)
                   : "",
-          secondaryButtonTitle: accountState.tryAgainButtonCount ==
-                  NACHConstants.kTryAgainCount
-              ? ""
-              : (errorMessage?.isNotEmpty ?? false)
-                  ? context.allocatedAccountLocalization.tryAgain
-                  : (nameMatchResponseEntity?.statusAsPerSource
-                                      ?.toLowerCase() ??
-                                  "") ==
-                              NACHConstants.kInValid ||
-                          nameMatchingType == PennyDropNameMatchingType.below60
-                      ? context.allocatedAccountLocalization.changeAccount
-                      : context.allocatedAccountLocalization.proceed,
+          secondaryButtonTitle: getSecondaryButtonTitle(
+              accountState: accountState,
+              errorMessage: errorMessage,
+              nameMatchResponseEntity: nameMatchResponseEntity,
+              nameMatchingType: nameMatchingType,
+              context: context),
           onSecondaryButtonClick: () {
             if (errorMessage?.isNotEmpty ?? false) {
               _showPleaseWaitDialog(
@@ -574,8 +568,8 @@ class SelectBankAccountView extends StatelessWidget {
               Navigator.of(context).pop();
             } else if ((nameMatchResponseEntity?.statusAsPerSource
                             ?.toLowerCase() ??
-                        "") ==
-                    NACHConstants.kInValid ||
+                        "") !=
+                    NACHConstants.kValid ||
                 nameMatchingType == PennyDropNameMatchingType.below60) {
               Navigator.of(context).pop();
               if ((nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
@@ -604,8 +598,8 @@ class SelectBankAccountView extends StatelessWidget {
                   nameMatchingType == PennyDropNameMatchingType.above80 ||
                   nameMatchingType == PennyDropNameMatchingType.below60 ||
                   (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
-                          "") ==
-                      NACHConstants.kInValid
+                          "") !=
+                      NACHConstants.kValid
               ? ""
               : context.allocatedAccountLocalization.changeAccount,
           onPrimaryButtonClick: () {
@@ -620,6 +614,28 @@ class SelectBankAccountView extends StatelessWidget {
       },
       barrierDismissible: false,
     );
+  }
+
+  String getSecondaryButtonTitle(
+      {required SelectBankAccountState accountState,
+      String? errorMessage,
+      VerifyBankAccountStatusResponseEntity? nameMatchResponseEntity,
+      PennyDropNameMatchingType? nameMatchingType,
+      required BuildContext context}) {
+    return accountState.tryAgainButtonCount == NACHConstants.kTryAgainCount
+        ? ""
+        : (errorMessage?.isNotEmpty ?? false)
+            ? context.allocatedAccountLocalization.tryAgain
+            : (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
+                            "") ==
+                        NACHConstants.kInValid ||
+                    nameMatchingType == PennyDropNameMatchingType.below60
+                ? context.allocatedAccountLocalization.changeAccount
+                : (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
+                            "") ==
+                        NACHConstants.kValid
+                    ? context.allocatedAccountLocalization.proceed
+                    : context.allocatedAccountLocalization.changeAccount;
   }
 
   String getPennyDropTitle(PennyDropNameMatchingType? nameMatchingType,
@@ -653,7 +669,8 @@ class SelectBankAccountView extends StatelessWidget {
       required BuildContext context,
       required String pennyDropStatus}) {
     if (nameMatchingType == PennyDropNameMatchingType.between60To80 ||
-        pennyDropStatus == NACHConstants.kInValid) {
+        (pennyDropStatus.isNotEmpty &&
+            pennyDropStatus != NACHConstants.kValid)) {
       return context.allocatedAccountLocalization.provideOtherBank;
     }
     return "";

@@ -1199,18 +1199,12 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       NACHConstants.kValid
                   ? getDeclarationText(nameMatchingType, context)
                   : "",
-          secondaryButtonTitle: accountState.tryAgainButtonCount ==
-                  NACHConstants.kTryAgainCount
-              ? ""
-              : (errorMessage?.isNotEmpty ?? false)
-                  ? context.allocatedAccountLocalization.tryAgain
-                  : (nameMatchResponseEntity?.statusAsPerSource
-                                      ?.toLowerCase() ??
-                                  "") ==
-                              NACHConstants.kInValid ||
-                          nameMatchingType == PennyDropNameMatchingType.below60
-                      ? context.allocatedAccountLocalization.changeAccount
-                      : context.allocatedAccountLocalization.proceed,
+          secondaryButtonTitle: getSecondaryButtonTitle(
+              accountState: accountState,
+              errorMessage: errorMessage,
+              nameMatchResponseEntity: nameMatchResponseEntity,
+              nameMatchingType: nameMatchingType,
+              context: context),
           onSecondaryButtonClick: () {
             if (errorMessage?.isNotEmpty ?? false) {
               _showPleaseWaitDialog(
@@ -1223,8 +1217,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
               Navigator.of(context).pop();
             } else if ((nameMatchResponseEntity?.statusAsPerSource
                             ?.toLowerCase() ??
-                        "") ==
-                    NACHConstants.kInValid ||
+                        "") !=
+                    NACHConstants.kValid ||
                 nameMatchingType == PennyDropNameMatchingType.below60) {
               Navigator.of(context).pop();
             } else {
@@ -1248,7 +1242,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                   nameMatchingType == PennyDropNameMatchingType.below60 ||
                   (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
                           "") ==
-                      NACHConstants.kInValid
+                      NACHConstants.kValid
               ? ""
               : context.allocatedAccountLocalization.changeAccount,
           onPrimaryButtonClick: () {
@@ -1278,6 +1272,28 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       },
       barrierDismissible: false,
     );
+  }
+
+  String getSecondaryButtonTitle(
+      {required AccountDetailsDataState accountState,
+      String? errorMessage,
+      VerifyBankAccountStatusResponseEntity? nameMatchResponseEntity,
+      PennyDropNameMatchingType? nameMatchingType,
+      required BuildContext context}) {
+    return accountState.tryAgainButtonCount == NACHConstants.kTryAgainCount
+        ? ""
+        : (errorMessage?.isNotEmpty ?? false)
+            ? context.allocatedAccountLocalization.tryAgain
+            : (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
+                            "") ==
+                        NACHConstants.kInValid ||
+                    nameMatchingType == PennyDropNameMatchingType.below60
+                ? context.allocatedAccountLocalization.changeAccount
+                : (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
+                            "") ==
+                        NACHConstants.kInValid
+                    ? context.allocatedAccountLocalization.proceed
+                    : "";
   }
 
   String getPennyDropTitle(PennyDropNameMatchingType? nameMatchingType,
@@ -1311,7 +1327,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       required BuildContext context,
       required String pennyDropStatus}) {
     if (nameMatchingType == PennyDropNameMatchingType.between60To80 ||
-        pennyDropStatus == NACHConstants.kInValid) {
+        (pennyDropStatus.isNotEmpty &&
+            pennyDropStatus != NACHConstants.kValid)) {
       return context.allocatedAccountLocalization.provideOtherBank;
     }
     return "";

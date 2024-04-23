@@ -61,7 +61,7 @@ class BankDetailsRepositoryImpl extends BankAccountsRepository {
                 accountHolderName: accounts.accountHolderName ?? "",
                 accountType: accounts.accountType ?? "",
                 isRegistered: accounts.isRegistered ?? false,
-                accountStatus: accounts.status ?? "",
+                accountStatus: accounts.nachStatus ?? "",
                 nameMatchedPercent: accounts.nameMatchedPercent ?? "",
                 bankAccountDetailsId: accounts.bankAccountDetailsId ?? 0))
             .toList() ??

@@ -99,7 +99,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   late Storage storage;
   late UserInfoRepository userInfoRepository;
   RecordPtpEntity recordPtpMomEntity = RecordPtpEntity();
-  late UserInfoEntity userInfoEntity;
   List<UnDepositedPaymentsEntity> unDepositedPaymentsListEntity = [];
   PtpMomFieldError? fieldError;
   int counter = 0;
@@ -255,6 +254,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         } else {
           await _submitButtonClicked(emit);
         }
+      } else {
+        await _submitButtonClicked(emit);
       }
     }
   }
@@ -342,7 +343,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     recordPtpMomEntity.isSendPaymentLinkStatus = event.isSendPaymentLinkStatus;
     recordPtpMomEntity.isCollectPaymentStatus = event.isCollectPaymentStatus;
     recordPtpMomEntity.isAllocatedUser = event.isAllocatedUser;
-    userInfoEntity = await userInfoRepository.getUserInfo();
     if (event.isAllocatedUser) {
       AllocatedAccountEntity? allocatedAccountEntity =
           allocatedAccountsRepository
@@ -368,6 +368,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   Future<void> _checkLinkedLoan(
       GetAllocatedAccountEvent event, Emitter<RecordPtpDataState> emit) async {
+    UserInfoEntity  userInfoEntity = await userInfoRepository.getUserInfo();
+
     // add condition if abm acm user and not isAllocatedUser=false
     int linkedLoanCount = 0;
     if (userInfoEntity.isSupervisor() &&
@@ -791,7 +793,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   FutureOr<void> _submitButtonClicked(Emitter<RecordPtpDataState> emit,
       {bool allowLinkedLoanDisposition = false}) async {
     emit(state.copyWith(showLoader: true));
-    recordPtpMomEntity.isSupervisor =  userInfoEntity.isSupervisor();
+    UserInfoEntity  userInfoEntity  = await userInfoRepository.getUserInfo();
+    recordPtpMomEntity.isSupervisor = userInfoEntity.isSupervisor();
     recordPtpMomEntity.allowLinkedLoanDisposition = allowLinkedLoanDisposition;
     userLocationDbDataSourceImpl.storeUserLocationData(
         latitude: recordPtpMomEntity.latitude ?? 0,

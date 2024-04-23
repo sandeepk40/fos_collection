@@ -98,4 +98,31 @@ void main() {
           tester, "address_list_bottom_sheet_golden_test");
     },
   );
+
+  testGoldens(
+    "Address List BottomSheet With Single Address",
+        (tester) async {
+      builder
+        ..addScenario(
+            "Address List With With Single Address",
+            SizedBox(
+              height: 400,
+              child: AddressListBottomSheet(
+                contactAddressListEntity: [
+                  ContactAddressEntity(
+                      type: "PERMANENT",
+                      addressLine1: "33, Chakan MIDC",
+                      addressLine2: "Pimpri-chinchwad",
+                      state: "Maharashtra",
+                      city: "Pune")
+                ],
+                isEnable: true,
+              ),
+            ));
+      await tester.pumpWidgetBuilder(builder.build(),
+          wrapper: collectionMaterialWidgetWrapper());
+      await screenMatchesGolden(
+          tester, "address_list_bottom_sheet_with_single_address_golden_test");
+    },
+  );
 }

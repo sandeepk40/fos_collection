@@ -33,13 +33,13 @@ class MapperHomeScreenEntity {
     required DateTime? lastSynced,
   }) {
     final performanceMetricList = mapperPerformanceMetricEntity.transform(
-      items: collectionDashboard.performance!,
+      items: collectionDashboard.performance ?? {},
     );
     final myTasksList = mapperMyTaskEntity.transform(
-      items: collectionDashboard.myTasks!,
+      items: collectionDashboard.myTasks ?? {},
     );
     final collectionSummaryList = mapperCollectionSummaryEntity.transform(
-      item: collectionDashboard.collectionSummary!,
+      item: collectionDashboard.collectionSummary,
     );
     return HomeScreenEntity(
         xoxodayIncentive:

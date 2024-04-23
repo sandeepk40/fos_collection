@@ -238,8 +238,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     } else {
       if (recordPtpMomEntity.allocatedAccountEntity?.clusterId != null &&
           (event.hpaNumber?.isNotEmpty ?? false)) {
-        if ((state.linkedLoanCount ?? 0) > 0) {
-          if ((recordPtpMomEntity.modeOfContact == kCall &&
+        if ((recordPtpMomEntity.linkedLoanCount ?? 0) > 0) {
+          if ((recordPtpMomEntity.selectModeOfContact == kCall &&
                   !(recordPtpMomEntity.selectedSupervisorVisitStatus ??
                       true)) ||
               (recordPtpMomEntity.modeOfContact == kVisit &&
@@ -247,7 +247,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
                   recordPtpMomEntity.selectedVehicleSeenOption == kNo)) {
             emit(state.copyWith(
                 ptpMomState: RecordPtpStateStatus.showBottomSheet,
-                key: UniqueKey()));
+                stateCounter: uniqueStateCounter()));
           } else {
             await _submitButtonClicked(emit);
           }
@@ -368,10 +368,9 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   Future<void> _checkLinkedLoan(
       GetAllocatedAccountEvent event, Emitter<RecordPtpDataState> emit) async {
-    UserInfoEntity  userInfoEntity = await userInfoRepository.getUserInfo();
+    UserInfoEntity userInfoEntity = await userInfoRepository.getUserInfo();
 
     // add condition if abm acm user and not isAllocatedUser=false
-    int linkedLoanCount = 0;
     if (userInfoEntity.isSupervisor() &&
         !(recordPtpMomEntity.allocatedAccountEntity?.allocatedUser ?? false)) {
       String userIds = userInfoEntity.empCode ?? "";
@@ -386,16 +385,15 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
               userIds: userIds);
       if (result is Success<LinkedLoanAccountDetailsEntity>) {
         // Receive linked loan response data
-        linkedLoanCount = result.data.linkedLoanCount ?? 0;
-        state.copyWith(linkedLoanCount: linkedLoanCount);
+        recordPtpMomEntity.linkedLoanCount = result.data.linkedLoanCount ?? 0;
       } else if (result is Fail) {
         emit(state.copyWith(showLoader: false));
       }
     } else {
-      linkedLoanCount = recordPtpMomRepository.getLinkedLoanCountFromDB(
-          hpaNumber: event.hpaNumber,
-          clusterId: recordPtpMomEntity.allocatedAccountEntity?.clusterId);
-      state.copyWith(linkedLoanCount: linkedLoanCount);
+      recordPtpMomEntity.linkedLoanCount =
+          recordPtpMomRepository.getLinkedLoanCountFromDB(
+              hpaNumber: event.hpaNumber,
+              clusterId: recordPtpMomEntity.allocatedAccountEntity?.clusterId);
     }
   }
 
@@ -793,7 +791,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   FutureOr<void> _submitButtonClicked(Emitter<RecordPtpDataState> emit,
       {bool allowLinkedLoanDisposition = false}) async {
     emit(state.copyWith(showLoader: true));
-    UserInfoEntity  userInfoEntity  = await userInfoRepository.getUserInfo();
+    UserInfoEntity userInfoEntity = await userInfoRepository.getUserInfo();
     recordPtpMomEntity.isSupervisor = userInfoEntity.isSupervisor();
     recordPtpMomEntity.allowLinkedLoanDisposition = allowLinkedLoanDisposition;
     userLocationDbDataSourceImpl.storeUserLocationData(

@@ -327,7 +327,7 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                           .read<RecordPtpBloc>()
                           .add(RecordPtpFieldSkipEvent());
                     },
-                    linkedLoanCount: state.linkedLoanCount,
+                    linkedLoanCount: state.recordPtpEntity?.linkedLoanCount,
                   );
                 });
           }

@@ -206,7 +206,8 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                 CloudTelephonyStateStatus.callCompleted) {
               _stopTimer();
               Navigator.pop(context);
-              widget.allocatedAccountsActions?.navigateToRecordPTP(state.hpaNumber ?? "");
+              widget.allocatedAccountsActions
+                  ?.navigateToRecordPTP(state.hpaNumber ?? "");
             } else if (state.status ==
                 CloudTelephonyStateStatus.callStatusFailure) {
               _stopTimer();
@@ -215,7 +216,8 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                 showContactListBottomSheet(
                     context, state.contactNumberListEntity);
               } else {
-                widget.allocatedAccountsActions?.navigateToRecordPTP(state.hpaNumber ?? "");
+                widget.allocatedAccountsActions
+                    ?.navigateToRecordPTP(state.hpaNumber ?? "");
               }
             }
           },
@@ -295,6 +297,13 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                             {
                               widget.allocatedAccountsActions
                                   ?.onHelpDeskKebabMenuTap();
+                              break;
+                            }
+                          case 2:
+                            {
+                              widget.allocatedAccountsActions
+                                  ?.openAddAddressScreen(context);
+                              break;
                             }
                         }
                       }),

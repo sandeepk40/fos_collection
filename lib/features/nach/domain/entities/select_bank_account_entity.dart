@@ -16,10 +16,11 @@ class SelectBankAccountEntity with EquatableMixin {
   final String accountNumber;
   final String accountHolderName;
   final String accountType;
-  final bool isRegistered;
+  final bool? isRegistered;
   final String accountStatus;
   final String nameMatchedPercent;
   final int bankAccountDetailsId;
+  final bool updatedAtContract;
 
   SelectBankAccountEntity(
       {required this.customerType,
@@ -31,7 +32,8 @@ class SelectBankAccountEntity with EquatableMixin {
       required this.isRegistered,
       required this.accountStatus,
       required this.nameMatchedPercent,
-      required this.bankAccountDetailsId});
+      required this.bankAccountDetailsId,
+      required this.updatedAtContract});
 
   @override
   List<Object?> get props => [
@@ -44,6 +46,7 @@ class SelectBankAccountEntity with EquatableMixin {
         isRegistered,
         accountStatus,
         nameMatchedPercent,
-        bankAccountDetailsId
+        bankAccountDetailsId,
+        updatedAtContract
       ];
 }

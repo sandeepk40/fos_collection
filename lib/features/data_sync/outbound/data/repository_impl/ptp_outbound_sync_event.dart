@@ -91,11 +91,6 @@ class PtpOutboundSyncEventImpl implements PtpOutboundSyncEvent {
     // Database to entity model mapper
     var requestBody = await RecordPtpRequestMapper(fileHandler: fileHandler)
         .toJson(dbModel: dbModel);
-    if (dbModel.isSupervisor ?? false) {
-      // COL-247 as abm/acm user offline case need to be discuss
-      requestBody.remove(RecordPtpRequestMapper.isSupervisor);
-      requestBody.remove(RecordPtpRequestMapper.allowLinkedLoanDisposition);
-    }
     try {
       var httpResponse = await recordPtpApi.recordPtp(
           idempotencyId: idempotentId, requestValues: requestBody);

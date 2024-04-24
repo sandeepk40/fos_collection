@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:bloc/bloc.dart';
 import "package:database/user/user_account_database_connectorImpl.dart";
+import "package:flutter/material.dart";
 import 'package:meta/meta.dart';
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
@@ -26,6 +27,7 @@ class AddAddressSearchHpaBloc
     extends Bloc<AddAddressSearchHpaEvent, AddAddressSearchDataState> {
   late AllocatedAccountsRepository allocatedAccountsRepository;
   late UserInfoRepository userInfoRepository;
+  int counter = 0;
 
   AddAddressSearchHpaBloc({
     AllocatedAccountsRepository? allocatedAccountsRepository,
@@ -45,6 +47,11 @@ class AddAddressSearchHpaBloc
     on<HpaNumberSearchEvent>(_onSearchHpaNumber);
   }
 
+  int uniqueStateCounter() {
+    counter = counter + 1;
+    return counter;
+  }
+
   FutureOr<void> _onSearchHpaNumber(HpaNumberSearchEvent event,
       Emitter<AddAddressSearchDataState> emit) async {
     final userInfoEntity = await userInfoRepository.getUserInfo();
@@ -53,7 +60,9 @@ class AddAddressSearchHpaBloc
     event.allocatedAccountsReqEntity?.pageSize = kPageSize;
     event.allocatedAccountsReqEntity?.globalSearch = true;
     emit(AddAddressSearchDataState(
-        hpaSearchStatus: AddAddressSearchStatus.loading));
+      hpaSearchStatus: AddAddressSearchStatus.loading,
+      stateCounter: uniqueStateCounter(),
+    ));
     final Result<AllocatedAccountDataEntity> result =
         await allocatedAccountsRepository
             .fetchAllocatedAccounts(event.allocatedAccountsReqEntity);
@@ -68,6 +77,7 @@ class AddAddressSearchHpaBloc
   void handleSearchFailure(Emitter<AddAddressSearchDataState> emit,
       Fail failure, UserInfoEntity? userInfoEntity) {
     emit(AddAddressSearchDataState(
+      stateCounter: uniqueStateCounter(),
       hpaSearchStatus: AddAddressSearchStatus.loaded,
       noRecordFound: false,
       showMessage: failure.errorMessage,
@@ -82,14 +92,15 @@ class AddAddressSearchHpaBloc
       UserInfoEntity? userInfoEntity) {
     if (accEntity.allocatedAccounts.isNotEmpty) {
       emit(AddAddressSearchDataState(
-        hpaSearchStatus: AddAddressSearchStatus.loaded,
-        noRecordFound: false,
-        allocatedAccountEntity: accEntity.allocatedAccounts.first,
-        userInfoEntity: userInfoEntity,
-        searchedHpaNumber: searchedHpaNumber
-      ));
+          stateCounter: uniqueStateCounter(),
+          hpaSearchStatus: AddAddressSearchStatus.loaded,
+          noRecordFound: false,
+          allocatedAccountEntity: accEntity.allocatedAccounts.first,
+          userInfoEntity: userInfoEntity,
+          searchedHpaNumber: searchedHpaNumber));
     } else {
       emit(AddAddressSearchDataState(
+        stateCounter: uniqueStateCounter(),
         hpaSearchStatus: AddAddressSearchStatus.loaded,
         noRecordFound: true,
         searchedHpaNumber: searchedHpaNumber,

@@ -1,5 +1,7 @@
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:database/master/master_database_connector.dart";
+import "package:database/master/tables/city_district_state_master.dart";
+import "package:database/master/tables/zipcode_taluk_master.dart";
 import "package:flutter/material.dart";
 import "package:fos_collection/features/common/add_address/data/datasource/remote/add_address_api.dart";
 import "package:fos_collection/features/common/add_address/data/model/add_address_req_model.dart";
@@ -46,8 +48,8 @@ class MockAddAddressRepository extends Mock implements AddAddressRepository {
       String phoneNumber,
       String addressType,
       AddAddressEntity addAddressEntity) {
-    // TODO: implement addAddressForHpa
-    throw UnimplementedError();
+    return Future.value(
+        Result.success(AddAddressResponseModel(status: "success")));
   }
 }
 
@@ -55,13 +57,45 @@ class MockAddAddressApi extends Mock implements AddAddressApi {
   @override
   Future<AddAddressResponseModel> addAddressForHpa(
       {required AddAddressRequestModel addAddressRequestModel}) {
-    // TODO: implement addAddressForHpa
-    throw UnimplementedError();
+    return Future.value(AddAddressResponseModel(status: "success"));
+  }
+}
+
+class MockAddAddressApiFailure extends Mock implements AddAddressApi {
+  @override
+  Future<AddAddressResponseModel> addAddressForHpa(
+      {required AddAddressRequestModel addAddressRequestModel}) {
+    return Future.value(AddAddressResponseModel(status: "failure"));
   }
 }
 
 class MockMasterDatabaseConnector extends Mock
-    implements MasterDatabaseConnector {}
+    implements MasterDatabaseConnector {
+  @override
+  List<ZipCodeTalukMasterDB> queryTalukByPinCode({required String pinCode}) {
+    return [
+      ZipCodeTalukMasterDB(1,
+          zipcode: "135002",
+          talukName: "Anthiyur",
+          talukCode: "123",
+          cityCode: "123"),
+    ];
+  }
+
+  @override
+  List<CityDistrictStateMasterDB> queryCityDataByCityCode(
+      {required List<String> cityCodeList}) {
+    return [
+      CityDistrictStateMasterDB("1",
+          cityCode: "079",
+          cityName: "Erode",
+          stateName: "Tamil Nadu",
+          stateCode: "01",
+          districtCode: "03",
+          districtName: "Erode"),
+    ];
+  }
+}
 
 class MockNetWorkConnectivity extends Mock implements NetworkConnectivityInfo {
   @override
@@ -72,6 +106,12 @@ class MockNetWorkConnectivity extends Mock implements NetworkConnectivityInfo {
 
 class MockAddAddressScreenActions extends Mock
     implements AddAddressScreenActions {
+
+  @override
+  Future<void> showPopUpAddressSaved(BuildContext context, {required bool isAddressUpdated}) async {
+
+  }
+
   @override
   Future<void> onBackButtonTap() async {}
 

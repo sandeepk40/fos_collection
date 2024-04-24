@@ -43,7 +43,7 @@ class RecordMomAllLinkedLoanBottomSheet extends StatelessWidget {
             ),
           ),
           Text(
-              !isSuperVisor
+              isSuperVisor
                   ? context.dispositionAndDepositionLocalization
                       .recordMOMAllLinkedLoanAccountTitleSuperVisor
                   : context.dispositionAndDepositionLocalization
@@ -51,7 +51,7 @@ class RecordMomAllLinkedLoanBottomSheet extends StatelessWidget {
               style: Theme.of(context).textTheme.displayLarge),
           SizedBox(height: Constants.kSize18),
           Text(
-              "${!isSuperVisor ? context.dispositionAndDepositionLocalization.recordMOMAllLinkedLoanAccountSubTitleSuperVisor : context.dispositionAndDepositionLocalization.recordMOMAllLinkedLoanAccountSubTitleFE}: ${linkedLoanCount ?? 0}",
+              "${isSuperVisor ? context.dispositionAndDepositionLocalization.recordMOMAllLinkedLoanAccountSubTitleSuperVisor : context.dispositionAndDepositionLocalization.recordMOMAllLinkedLoanAccountSubTitleFE}: ${linkedLoanCount ?? 0}",
               style: Theme.of(context).textTheme.bodyMedium),
           SizedBox(height: Constants.kSize20),
           Divider(

@@ -1,3 +1,4 @@
+import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:flutter/cupertino.dart";
 import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -7,6 +8,7 @@ import "package:fos_collection/features/common/account/domain/entities/allocated
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/add_address/add_address_widget_keys.dart";
 import "package:fos_collection/features/common/add_address/presentation/bloc/add_address_search_hpa_bloc.dart";
+import "package:fos_collection/features/common/add_address/presentation/ui/add_address_screen.dart";
 import "package:fos_collection/features/common/add_address/presentation/ui/add_address_search_hpa_screen.dart";
 import "package:fos_collection/features/common/user/data/repository_impl/user_info_repository_impl.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
@@ -19,11 +21,30 @@ class MockNavigatorObserver extends Mock implements NavigatorObserver {}
 
 class MockBuildContext extends Mock implements BuildContext {}
 
+void checkNetwork() {
+  MethodChannel("dev.fluttercommunity.plus/connectivity")
+      .setMockMethodCallHandler((MethodCall methodCall) async {
+    if (methodCall.method == "isConnected") {
+      return true; // set initial values here if desired
+    }
+    return "isConnected";
+  });
+
+  MethodChannel("dev.fluttercommunity.plus/NetworkConnectivityInfo")
+      .setMockMethodCallHandler((MethodCall methodCall) async {
+    if (methodCall.method == "isConnected") {
+      return true; // set initial values here if desired
+    }
+    return "isConnected";
+  });
+}
+
 void main() {
   setUp(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     WidgetsFlutterBinding.ensureInitialized();
     registerFallbackValue(FakeRoute());
+    checkNetwork();
   });
 
   testWidgets("Add Address Search Screen Initial Launch",
@@ -177,7 +198,7 @@ void main() {
         userInfoApi: MockUserInfoApi(MockDio()));
 
     final AddAddressSearchHpaBloc addAddressBloc = AddAddressSearchHpaBloc(
-        allocatedAccountsRepository: MockAllocatedAccountsRepository(),
+        allocatedAccountsRepository: MockAllocatedAccountsRepositoryFailure(),
         userInfoRepository: userInfoRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -189,13 +210,70 @@ void main() {
       ),
     );
 
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
     addAddressBloc.add(HpaNumberSearchEvent(
         allocatedAccountsReqEntity:
             AllocatedAccountsReqEntity(searchText: "123456")));
+    expect(find.byKey(AddAddressWidgetKeys.scaffold), findsOneWidget);
+  });
+
+  testWidgets("Hpa Search Success Succes", (WidgetTester tester) async {
+    final UserInfoRepository userInfoRepository = UserInfoRepositoryImpl(
+        userAccountDatabaseConnector: MockUserInfoDataDBSource(),
+        networkInfo: MockNetworkConnectivityAddressSearch(),
+        userInfoApi: MockUserInfoApi(MockDio()));
+
+    final AddAddressSearchHpaBloc addAddressBloc = AddAddressSearchHpaBloc(
+        allocatedAccountsRepository: MockAllocatedAccountsRepositorySuccess(),
+        userInfoRepository: userInfoRepository);
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<AddAddressSearchHpaBloc>(
+        create: (_) => addAddressBloc,
+        child: AddAddressSearchHpaView(
+          addAddressScreenActions: MockAddAddressScreenActions(),
+        ),
+      ),
+    );
 
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
-    expect(find.byKey(AddAddressWidgetKeys.scaffold), findsOneWidget);
+
+    addAddressBloc.add(HpaNumberSearchEvent(
+        allocatedAccountsReqEntity:
+            AllocatedAccountsReqEntity(searchText: "123456")));
+  });
+
+  testWidgets("On Press Back Button", (WidgetTester tester) async {
+    final UserInfoRepository userInfoRepository = UserInfoRepositoryImpl(
+        userAccountDatabaseConnector: MockUserInfoDataDBSource(),
+        networkInfo: MockNetworkConnectivityAddressSearch(),
+        userInfoApi: MockUserInfoApi(MockDio()));
+
+    final AddAddressSearchHpaBloc addAddressBloc = AddAddressSearchHpaBloc(
+        allocatedAccountsRepository: MockAllocatedAccountsRepositorySuccess(),
+        userInfoRepository: userInfoRepository);
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<AddAddressSearchHpaBloc>(
+        create: (_) => addAddressBloc,
+        child: AddAddressSearchHpaView(
+          addAddressScreenActions: MockAddAddressScreenActions(),
+        ),
+      ),
+    );
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    final backIcon = find.byIcon(FOSIcons.back_icon).first;
+    expect(backIcon, findsOneWidget);
+    await tester.tap(backIcon);
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
   });
 }

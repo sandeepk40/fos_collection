@@ -1,3 +1,6 @@
+import "package:dls/assets/f_o_s_icons_icons.dart";
+import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
+import "package:dls/widgets/dialog_box/custom_dialog_box_widget.dart";
 import "package:flutter/cupertino.dart";
 import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -300,5 +303,240 @@ void main() {
     expect(find.byKey(AddAddressWidgetKeys.scaffold), findsOneWidget);
     expect(find.byKey(AddAddressWidgetKeys.addAddressFieldContainer),
         findsOneWidget);
+  });
+
+  testWidgets("Add Address click on Submit Success",
+      (WidgetTester tester) async {
+    final MockAddAddressApi mockAddAddressApi = MockAddAddressApi();
+
+    final AddAddressRepository addAddressRepository = AddAddressRepositoryImpl(
+        networkInfo: MockNetWorkConnectivity(),
+        addAddressApi: mockAddAddressApi,
+        allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+        masterDatabaseConnector: MockMasterDatabaseConnector());
+
+    final AddAddressBloc addAddressBloc = AddAddressBloc(
+      addAddressRepository: addAddressRepository,
+    );
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<AddAddressBloc>(
+        create: (_) => addAddressBloc,
+        child: AddAdressView(
+          addressType: "Correspondence Address",
+          phoneNumber: "12345666",
+          hpaNumber: "12345678",
+          addAddressScreenActions: MockAddAddressScreenActions(),
+        ),
+      ),
+    );
+
+    addAddressBloc
+      ..add(UpdateFieldDataEvent(
+          addAddressFields: AddAddressFields.addressLine1, value: "test"));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    addAddressBloc
+      ..add(UpdateFieldDataEvent(
+          addAddressFields: AddAddressFields.addressLine2, value: "test"));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    addAddressBloc
+      ..add(UpdateFieldDataEvent(
+          addAddressFields: AddAddressFields.addressLine3, value: "test"));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    addAddressBloc.add(UpdatePinCodeEvent(
+        pinCode: "135002", isPinCodeSelected: true, pinCodeError: false));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byKey(AddAddressWidgetKeys.scaffold), findsOneWidget);
+    expect(find.byKey(AddAddressWidgetKeys.addAddressFieldContainer),
+        findsOneWidget);
+
+    final submitButton = find.byType(FilledButtonWidget).first;
+    expect(submitButton, findsOneWidget);
+    await tester.tap(submitButton);
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    addAddressBloc.add(SubmitButtonEvent(
+        hpaNumber: "12345678",
+        phoneNumber: "123456789",
+        addressType: "Correspondence Address"));
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+  });
+
+  testWidgets("Add Address click on Submit Failure",
+      (WidgetTester tester) async {
+    final MockAddAddressApiFailure mockAddAddressApi =
+        MockAddAddressApiFailure();
+
+    final AddAddressRepository addAddressRepository = AddAddressRepositoryImpl(
+        networkInfo: MockNetWorkConnectivity(),
+        addAddressApi: mockAddAddressApi,
+        allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+        masterDatabaseConnector: MockMasterDatabaseConnector());
+
+    final AddAddressBloc addAddressBloc = AddAddressBloc(
+      addAddressRepository: addAddressRepository,
+    );
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<AddAddressBloc>(
+        create: (_) => addAddressBloc,
+        child: AddAdressView(
+          addressType: "Correspondence Address",
+          phoneNumber: "12345666",
+          hpaNumber: "12345678",
+          addAddressScreenActions: MockAddAddressScreenActions(),
+        ),
+      ),
+    );
+
+    addAddressBloc
+      ..add(UpdateFieldDataEvent(
+          addAddressFields: AddAddressFields.addressLine1, value: "test"));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    addAddressBloc
+      ..add(UpdateFieldDataEvent(
+          addAddressFields: AddAddressFields.addressLine2, value: "test"));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    addAddressBloc
+      ..add(UpdateFieldDataEvent(
+          addAddressFields: AddAddressFields.addressLine3, value: "test"));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    addAddressBloc.add(UpdatePinCodeEvent(
+        pinCode: "135002", isPinCodeSelected: true, pinCodeError: false));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byKey(AddAddressWidgetKeys.scaffold), findsOneWidget);
+    expect(find.byKey(AddAddressWidgetKeys.addAddressFieldContainer),
+        findsOneWidget);
+
+    final submitButton = find.byType(FilledButtonWidget).first;
+    expect(submitButton, findsOneWidget);
+    await tester.tap(submitButton);
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    addAddressBloc.add(SubmitButtonEvent(
+        hpaNumber: "12345678",
+        phoneNumber: "123456789",
+        addressType: "Correspondence Address"));
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byKey(AddAddressWidgetKeys.failureSnakbar), findsOneWidget);
+  });
+
+  testWidgets("Add Address click on Back Button with data",
+      (WidgetTester tester) async {
+    final MockAddAddressApiFailure mockAddAddressApi =
+        MockAddAddressApiFailure();
+
+    final AddAddressRepository addAddressRepository = AddAddressRepositoryImpl(
+        networkInfo: MockNetWorkConnectivity(),
+        addAddressApi: mockAddAddressApi,
+        allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+        masterDatabaseConnector: MockMasterDatabaseConnector());
+
+    final AddAddressBloc addAddressBloc = AddAddressBloc(
+      addAddressRepository: addAddressRepository,
+    );
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<AddAddressBloc>(
+        create: (_) => addAddressBloc,
+        child: AddAdressView(
+          addressType: "Correspondence Address",
+          phoneNumber: "12345666",
+          hpaNumber: "12345678",
+          addAddressScreenActions: MockAddAddressScreenActions(),
+        ),
+      ),
+    );
+
+    addAddressBloc
+      ..add(UpdateFieldDataEvent(
+          addAddressFields: AddAddressFields.addressLine1, value: "test"));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    addAddressBloc
+      ..add(UpdateFieldDataEvent(
+          addAddressFields: AddAddressFields.addressLine2, value: "test"));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    addAddressBloc
+      ..add(UpdateFieldDataEvent(
+          addAddressFields: AddAddressFields.addressLine3, value: "test"));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    addAddressBloc.add(UpdatePinCodeEvent(
+        pinCode: "135002", isPinCodeSelected: true, pinCodeError: false));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byKey(AddAddressWidgetKeys.scaffold), findsOneWidget);
+    expect(find.byKey(AddAddressWidgetKeys.addAddressFieldContainer),
+        findsOneWidget);
+
+    final backIcon = find.byIcon(FOSIcons.back_icon).first;
+    expect(backIcon, findsOneWidget);
+    await tester.tap(backIcon);
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+  });
+
+  testWidgets("Add Address click on Back Button Without Data",
+      (WidgetTester tester) async {
+    final MockAddAddressApiFailure mockAddAddressApi =
+        MockAddAddressApiFailure();
+
+    final AddAddressRepository addAddressRepository = AddAddressRepositoryImpl(
+        networkInfo: MockNetWorkConnectivity(),
+        addAddressApi: mockAddAddressApi,
+        allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+        masterDatabaseConnector: MockMasterDatabaseConnector());
+
+    final AddAddressBloc addAddressBloc = AddAddressBloc(
+      addAddressRepository: addAddressRepository,
+    );
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<AddAddressBloc>(
+        create: (_) => addAddressBloc,
+        child: AddAdressView(
+          addressType: "Correspondence Address",
+          phoneNumber: "12345666",
+          hpaNumber: "12345678",
+          addAddressScreenActions: MockAddAddressScreenActions(),
+        ),
+      ),
+    );
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byKey(AddAddressWidgetKeys.scaffold), findsOneWidget);
+    expect(find.byKey(AddAddressWidgetKeys.addAddressFieldContainer),
+        findsOneWidget);
+
+    final backIcon = find.byIcon(FOSIcons.back_icon).first;
+    expect(backIcon, findsOneWidget);
+    await tester.tap(backIcon);
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
   });
 }

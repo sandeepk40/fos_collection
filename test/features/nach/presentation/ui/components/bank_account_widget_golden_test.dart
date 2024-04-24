@@ -19,7 +19,8 @@ void main() {
           accountNumber: "1234567890123456",
           nameMatchedPercent: "",
           isRegistered: true,
-          bankAccountDetailsId: 0);
+          bankAccountDetailsId: 0,
+          updatedAtContract: false);
 
   SelectBankAccountEntity selectBankAccountEntityInActive =
       SelectBankAccountEntity(
@@ -32,7 +33,8 @@ void main() {
           accountNumber: "1234567890123456",
           nameMatchedPercent: "",
           isRegistered: false,
-          bankAccountDetailsId: 0);
+          bankAccountDetailsId: 0,
+          updatedAtContract: true);
   setUp(
     () {
       builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 1);

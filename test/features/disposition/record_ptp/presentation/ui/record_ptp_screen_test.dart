@@ -205,14 +205,13 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi(),
-            masterDatabaseConnector: MockAMasterDatabaseConnector());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -277,14 +276,13 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi(),
-            masterDatabaseConnector: MockAMasterDatabaseConnector());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -373,14 +371,13 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi(),
-            masterDatabaseConnector: MockAMasterDatabaseConnector());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -468,14 +465,13 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi(),
-            masterDatabaseConnector: MockAMasterDatabaseConnector());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -542,14 +538,13 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi(),
-            masterDatabaseConnector: MockAMasterDatabaseConnector());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -672,14 +667,13 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi(),
-            masterDatabaseConnector: MockAMasterDatabaseConnector());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -796,13 +790,13 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSource(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi(),
-            masterDatabaseConnector: MockAMasterDatabaseConnector());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSource(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -927,14 +921,13 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi(),
-            masterDatabaseConnector: MockAMasterDatabaseConnector());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -1059,14 +1052,13 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi(),
-            masterDatabaseConnector: MockAMasterDatabaseConnector());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -1224,14 +1216,13 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi(),
-            masterDatabaseConnector: MockAMasterDatabaseConnector());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -1350,14 +1341,13 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi(),
-            masterDatabaseConnector: MockAMasterDatabaseConnector());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -1473,14 +1463,13 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi(),
-            masterDatabaseConnector: MockAMasterDatabaseConnector());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -1598,14 +1587,13 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi(),
-            masterDatabaseConnector: MockAMasterDatabaseConnector());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -1734,14 +1722,13 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi(),
-            masterDatabaseConnector: MockAMasterDatabaseConnector());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -1849,14 +1836,13 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi(),
-            masterDatabaseConnector: MockAMasterDatabaseConnector());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -1990,14 +1976,13 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi(),
-            masterDatabaseConnector: MockAMasterDatabaseConnector());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -2131,14 +2116,13 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi(),
-            masterDatabaseConnector: MockAMasterDatabaseConnector());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -2273,14 +2257,13 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi(),
-            masterDatabaseConnector: MockAMasterDatabaseConnector());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -2414,14 +2397,13 @@ void main() {
             networkInfo: MockNoInternetNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNoInternetNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi(),
-            masterDatabaseConnector: MockAMasterDatabaseConnector());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNoInternetNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -2560,14 +2542,13 @@ void main() {
             networkInfo: MockNoInternetNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNoInternetNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi(),
-            masterDatabaseConnector: MockAMasterDatabaseConnector());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNoInternetNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -2689,14 +2670,13 @@ void main() {
             networkInfo: MockNoInternetNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNoInternetNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi(),
-            masterDatabaseConnector: MockAMasterDatabaseConnector());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNoInternetNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(

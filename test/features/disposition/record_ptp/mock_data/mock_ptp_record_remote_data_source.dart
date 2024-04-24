@@ -3,7 +3,6 @@ import "dart:convert";
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:database/collection/undeposited_payments/tables/undeposited_payments_db.dart";
 import "package:database/collection/undeposited_payments/undeposited_payments_db_source_impl.dart";
-import "package:database/master/master_database_connector.dart";
 import "package:flutter/src/widgets/framework.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
@@ -256,8 +255,7 @@ class MockConfigMasterDataRepository extends Mock
     return Future.value(true);
   }
 }
-class MockAMasterDatabaseConnector extends Mock
-    implements MasterDatabaseConnector {}
+
 class MockAllocatedAccountSyncDBSource extends Mock
     implements AllocatedAccountSyncDBSource {
   @override

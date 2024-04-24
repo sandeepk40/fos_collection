@@ -241,9 +241,10 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         if ((recordPtpMomEntity.linkedLoanCount ?? 0) > 0) {
           if ((recordPtpMomEntity.selectModeOfContact == kCall &&
                   !(recordPtpMomEntity.selectedSupervisorVisitStatus ??
-                      true)) ||
-              (recordPtpMomEntity.modeOfContact == kVisit &&
-                  !(recordPtpMomEntity.selectedSupervisorVisitStatus ?? true) &&
+                      false)) ||
+              (recordPtpMomEntity.selectModeOfContact == kVisit &&
+                  !(recordPtpMomEntity.selectedSupervisorVisitStatus ??
+                      false) &&
                   recordPtpMomEntity.selectedVehicleSeenOption == kNo)) {
             emit(state.copyWith(
                 ptpMomState: RecordPtpStateStatus.showBottomSheet,
@@ -790,7 +791,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   FutureOr<void> _submitButtonClicked(Emitter<RecordPtpDataState> emit,
       {bool allowLinkedLoanDisposition = false}) async {
-    emit(state.copyWith(showLoader: true));
+    emit(state.copyWith(
+        showLoader: true, ptpMomState: RecordPtpStateStatus.loading));
     UserInfoEntity userInfoEntity = await userInfoRepository.getUserInfo();
     recordPtpMomEntity.isSupervisor = userInfoEntity.isSupervisor();
     recordPtpMomEntity.allowLinkedLoanDisposition = allowLinkedLoanDisposition;
@@ -882,6 +884,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
     emit(state.copyWith(
       stateCounter: uniqueStateCounter(),
+      ptpMomState: RecordPtpStateStatus.submittedSuccessfully,
       showLoader: false,
       recordPtpMomAlert: RecordPtpAlert(
           image: AppAsset.document_success,

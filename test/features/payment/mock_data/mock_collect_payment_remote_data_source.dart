@@ -178,9 +178,7 @@ class MockNetworkConnectivityInfoNotConnected extends Mock
 }
 
 class MockAllocatedAccountSyncDBSourceViewSoa extends Mock
-    implements AllocatedAccountSyncDBSourceImpl {
-
-}
+    implements AllocatedAccountSyncDBSourceImpl {}
 
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {
@@ -197,9 +195,6 @@ class MockNetworkConnectivityInfo extends Mock
 
 class MockAllocatedAccountsDbDataSourceImpl extends Mock
     implements AllocatedAccountsDbDataSourceImpl {}
-
-class MockMasterDatabaseConnector extends Mock
-    implements MasterDatabaseConnector {}
 
 class MockPTPMOMMasterDataRepositoryFailure extends Mock
     implements PTPMOMMasterDataRepository {
@@ -286,14 +281,10 @@ class MockSystemStatusManager extends Mock implements SystemStatusManager {
 }
 
 class MockAllocatedAccountSyncDBSourceImpl extends Mock
-    implements AllocatedAccountSyncDBSourceImpl {
-
-}
+    implements AllocatedAccountSyncDBSourceImpl {}
 
 class MockAllocatedAccountSyncDBSource extends Mock
-    implements AllocatedAccountSyncDBSourceImpl {
-
-}
+    implements AllocatedAccountSyncDBSourceImpl {}
 
 class MockRecordPtpApi extends Mock implements RecordPtpApi {
   @override

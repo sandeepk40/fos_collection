@@ -751,12 +751,15 @@ void main() {
       when(() => mockUserInfoRepository.getUserInfo()).thenAnswer((_) =>
           Future.value(UserInfoEntity(branchCode: "Code", empCode: "userId")));
       recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
-      var loadingState =
-          recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
+      var loadingState = recordPtpMomBloc.state.copyWith(
+          stateCounter: 0,
+          showLoader: true,
+          ptpMomState: RecordPtpStateStatus.loading);
       var updatedState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
           showLoader: false,
-          recordPtpMomAlert: successRecordPtpMomAlert);
+          recordPtpMomAlert: successRecordPtpMomAlert,
+          ptpMomState: RecordPtpStateStatus.submittedSuccessfully);
       final expectedStates = [loadingState, updatedState];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -790,12 +793,15 @@ void main() {
               mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
           .thenAnswer((_) => []);
       recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
-      var loadingState =
-          recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
+      var loadingState = recordPtpMomBloc.state.copyWith(
+          stateCounter: 0,
+          showLoader: true,
+          ptpMomState: RecordPtpStateStatus.loading);
       var updatedState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
           showLoader: false,
-          recordPtpMomAlert: successRecordPtpMomAlert);
+          recordPtpMomAlert: successRecordPtpMomAlert,
+          ptpMomState: RecordPtpStateStatus.submittedSuccessfully);
       final expectedStates = [loadingState, updatedState];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -828,12 +834,15 @@ void main() {
               mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
           .thenAnswer((_) => []);
       recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
-      var loadingState =
-          recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
+      var loadingState = recordPtpMomBloc.state.copyWith(
+          stateCounter: 0,
+          showLoader: true,
+          ptpMomState: RecordPtpStateStatus.loading);
       var updatedState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
           showLoader: false,
-          recordPtpMomAlert: successRecordPtpMomAlert);
+          recordPtpMomAlert: successRecordPtpMomAlert,
+          ptpMomState: RecordPtpStateStatus.submittedSuccessfully);
       final expectedStates = [loadingState, updatedState];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -871,12 +880,15 @@ void main() {
               mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
           .thenAnswer((_) => []);
       recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
-      var loadingState =
-          recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
+      var loadingState = recordPtpMomBloc.state.copyWith(
+          stateCounter: 0,
+          showLoader: true,
+          ptpMomState: RecordPtpStateStatus.loading);
       var updatedState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
           showLoader: false,
-          recordPtpMomAlert: successRecordPtpMomAlert);
+          recordPtpMomAlert: successRecordPtpMomAlert,
+          ptpMomState: RecordPtpStateStatus.submittedSuccessfully);
       final expectedStates = [loadingState, updatedState];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -914,12 +926,15 @@ void main() {
               mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
           .thenAnswer((_) => []);
       recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
-      var loadingState =
-          recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
+      var loadingState = recordPtpMomBloc.state.copyWith(
+          stateCounter: 0,
+          showLoader: true,
+          ptpMomState: RecordPtpStateStatus.loading);
       var updatedState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
           showLoader: false,
-          recordPtpMomAlert: successRecordPtpMomAlert);
+          recordPtpMomAlert: successRecordPtpMomAlert,
+          ptpMomState: RecordPtpStateStatus.submittedSuccessfully);
       final expectedStates = [loadingState, updatedState];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -957,12 +972,15 @@ void main() {
               mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
           .thenAnswer((_) => []);
       recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
-      var loadingState =
-          recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
+      var loadingState = recordPtpMomBloc.state.copyWith(
+          stateCounter: 0,
+          showLoader: true,
+          ptpMomState: RecordPtpStateStatus.loading);
       var updatedState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
           showLoader: false,
-          recordPtpMomAlert: successRecordPtpMomAlert);
+          recordPtpMomAlert: successRecordPtpMomAlert,
+          ptpMomState: RecordPtpStateStatus.submittedSuccessfully);
       final expectedStates = [loadingState, updatedState];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -998,12 +1016,15 @@ void main() {
               mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
           .thenAnswer((_) => []);
       recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
-      var loadingState =
-          recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
+      var loadingState = recordPtpMomBloc.state.copyWith(
+          stateCounter: 0,
+          showLoader: true,
+          ptpMomState: RecordPtpStateStatus.loading);
       var updatedState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
           showLoader: false,
-          recordPtpMomAlert: successRecordPtpMomAlert);
+          recordPtpMomAlert: successRecordPtpMomAlert,
+          ptpMomState: RecordPtpStateStatus.submittedSuccessfully);
       final expectedStates = [loadingState, updatedState];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1046,12 +1067,15 @@ void main() {
               mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
           .thenAnswer((_) => []);
       recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
-      var loadingState =
-          recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
+      var loadingState = recordPtpMomBloc.state.copyWith(
+          stateCounter: 0,
+          showLoader: true,
+          ptpMomState: RecordPtpStateStatus.loading);
       var updatedState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
           showLoader: false,
-          recordPtpMomAlert: successRecordPtpMomAlert);
+          recordPtpMomAlert: successRecordPtpMomAlert,
+          ptpMomState: RecordPtpStateStatus.submittedSuccessfully);
       final expectedStates = [loadingState, updatedState];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1089,12 +1113,15 @@ void main() {
               mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
           .thenAnswer((_) => []);
       recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
-      var loadingState =
-          recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
+      var loadingState = recordPtpMomBloc.state.copyWith(
+          stateCounter: 0,
+          showLoader: true,
+          ptpMomState: RecordPtpStateStatus.loading);
       var updatedState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
           showLoader: false,
-          recordPtpMomAlert: successRecordPtpMomAlert);
+          recordPtpMomAlert: successRecordPtpMomAlert,
+          ptpMomState: RecordPtpStateStatus.submittedSuccessfully);
       final expectedStates = [loadingState, updatedState];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1128,12 +1155,15 @@ void main() {
               mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
           .thenAnswer((_) => []);
       recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
-      var loadingState =
-          recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
+      var loadingState = recordPtpMomBloc.state.copyWith(
+          stateCounter: 0,
+          showLoader: true,
+          ptpMomState: RecordPtpStateStatus.loading);
       var updatedState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
           showLoader: false,
-          recordPtpMomAlert: successRecordPtpMomAlert);
+          recordPtpMomAlert: successRecordPtpMomAlert,
+          ptpMomState: RecordPtpStateStatus.submittedSuccessfully);
       final expectedStates = [loadingState, updatedState];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1169,12 +1199,15 @@ void main() {
               mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
           .thenAnswer((_) => []);
       recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
-      var loadingState =
-          recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
+      var loadingState = recordPtpMomBloc.state.copyWith(
+          stateCounter: 0,
+          showLoader: true,
+          ptpMomState: RecordPtpStateStatus.loading);
       var updatedState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
           showLoader: false,
-          recordPtpMomAlert: successRecordPtpMomAlert);
+          recordPtpMomAlert: successRecordPtpMomAlert,
+          ptpMomState: RecordPtpStateStatus.submittedSuccessfully);
       final expectedStates = [loadingState, updatedState];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1208,11 +1241,11 @@ void main() {
           Future.value(UserInfoEntity(branchCode: "Code", empCode: "userId")));
       recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
       var loadingState =
-          recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
+          recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true,ptpMomState:RecordPtpStateStatus.loading);
       var updatedState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
           showLoader: false,
-          recordPtpMomAlert: failureRecordPtpMomAlert);
+          recordPtpMomAlert: failureRecordPtpMomAlert,ptpMomState:RecordPtpStateStatus.loading);
       final expectedStates = [loadingState, updatedState];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1248,12 +1281,15 @@ void main() {
               mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
           .thenAnswer((_) => []);
       recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
-      var loadingState =
-          recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
+      var loadingState = recordPtpMomBloc.state.copyWith(
+          stateCounter: 0,
+          showLoader: true,
+          ptpMomState: RecordPtpStateStatus.loading);
       var updatedState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
           showLoader: false,
-          recordPtpMomAlert: successRecordPtpMomAlert);
+          recordPtpMomAlert: successRecordPtpMomAlert,
+          ptpMomState: RecordPtpStateStatus.submittedSuccessfully);
       final expectedStates = [loadingState, updatedState];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1295,12 +1331,15 @@ void main() {
       when(() => mockUserInfoRepository.getUserInfo()).thenAnswer((_) =>
           Future.value(UserInfoEntity(branchCode: "Code", empCode: "userId")));
       recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
-      var loadingState =
-          recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
+      var loadingState = recordPtpMomBloc.state.copyWith(
+          stateCounter: 0,
+          showLoader: true,
+          ptpMomState: RecordPtpStateStatus.loading);
       var updatedState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
           showLoader: false,
-          recordPtpMomAlert: successRecordPtpMomAlert);
+          recordPtpMomAlert: successRecordPtpMomAlert,
+          ptpMomState: RecordPtpStateStatus.submittedSuccessfully);
       final expectedStates = [loadingState, updatedState];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1338,12 +1377,15 @@ void main() {
               mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
           .thenAnswer((_) => []);
       recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
-      var loadingState =
-          recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
+      var loadingState = recordPtpMomBloc.state.copyWith(
+          stateCounter: 0,
+          showLoader: true,
+          ptpMomState: RecordPtpStateStatus.loading);
       var updatedState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
           showLoader: false,
-          recordPtpMomAlert: successRecordPtpMomAlert);
+          recordPtpMomAlert: successRecordPtpMomAlert,
+          ptpMomState: RecordPtpStateStatus.submittedSuccessfully);
       final expectedStates = [loadingState, updatedState];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1379,12 +1421,15 @@ void main() {
               mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
           .thenAnswer((_) => []);
       recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
-      var loadingState =
-          recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
+      var loadingState = recordPtpMomBloc.state.copyWith(
+          stateCounter: 0,
+          showLoader: true,
+          ptpMomState: RecordPtpStateStatus.loading);
       var updatedState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
           showLoader: false,
-          recordPtpMomAlert: successRecordPtpMomAlert);
+          recordPtpMomAlert: successRecordPtpMomAlert,
+          ptpMomState: RecordPtpStateStatus.submittedSuccessfully);
       final expectedStates = [loadingState, updatedState];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });
@@ -1422,12 +1467,15 @@ void main() {
               mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
           .thenAnswer((_) => []);
       recordPtpMomBloc.add(RecordPtpFieldSubmitEvent());
-      var loadingState =
-          recordPtpMomBloc.state.copyWith(stateCounter: 0, showLoader: true);
+      var loadingState = recordPtpMomBloc.state.copyWith(
+          stateCounter: 0,
+          showLoader: true,
+          ptpMomState: RecordPtpStateStatus.loading);
       var updatedState = recordPtpMomBloc.state.copyWith(
           stateCounter: 1,
           showLoader: false,
-          recordPtpMomAlert: successRecordPtpMomAlert);
+          recordPtpMomAlert: successRecordPtpMomAlert,
+          ptpMomState: RecordPtpStateStatus.submittedSuccessfully);
       final expectedStates = [loadingState, updatedState];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
     });

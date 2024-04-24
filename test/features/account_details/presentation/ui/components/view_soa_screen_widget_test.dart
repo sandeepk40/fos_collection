@@ -15,6 +15,7 @@ import "package:webview_flutter/webview_flutter.dart";
 import "../../../../common/testable_widget_wrapper.dart";
 import "../../../../disposition/record_ptp/mock_data/mock_view_soa_data.dart";
 import "../../../../payment/mock_data/mock_collect_payment_remote_data_source.dart";
+
 class MockUserInfoRepository extends Mock implements UserInfoRepository {}
 
 void main() {
@@ -35,7 +36,7 @@ void main() {
 
   testWidgets("View Soa Screen Intial State", (WidgetTester tester) async {
     final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
-    RecordPtpRepositoryManagerImpl(
+        RecordPtpRepositoryManagerImpl(
       allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceViewSoa(),
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpMomApi: MockRecordPtpApi(),
@@ -43,7 +44,6 @@ void main() {
       fileHandler: fileHandler,
       uploadRepository: mockCloudUploadRepository,
       isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
-      masterDatabaseConnector: MockMasterDatabaseConnector()
     );
 
     RecordPtpBloc recordPtpBloc = RecordPtpBloc(
@@ -55,12 +55,13 @@ void main() {
         storage: MockStorage(),
         systemStatusManager: MockSystemStatusManager(),
         configMasterDataRepository: MockConfigMasterDataRepository(),
-        userLocationDbDataSourceImpl: MockUserLocationDbDataSourceImpl(),userInfoRepository: MockUserInfoRepository());
+        userLocationDbDataSourceImpl: MockUserLocationDbDataSourceImpl(),
+        userInfoRepository: MockUserInfoRepository());
     SOABloc soaBloc = SOABloc(
         soaRepository: SOARepositoryImpl(
-          networkInfo: MockNetworkConnectivityInfo(),
-          soaDataApi: MockSOADataApi(),
-        ));
+      networkInfo: MockNetworkConnectivityInfo(),
+      soaDataApi: MockSOADataApi(),
+    ));
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: MultiBlocProvider(

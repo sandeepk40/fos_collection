@@ -42,7 +42,6 @@ class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
   late CloudUploadRepository _uploadRepository;
   final IsolateOutboundSyncManager _isolateOutboundSyncManager;
   late AllocatedAccountSyncDBSource _allocatedAccountSyncDBSource;
-  late MasterDatabaseConnector _masterDatabaseConnector;
 
   RecordPtpRepositoryManagerImpl({
     required this.networkInfo,
@@ -52,7 +51,6 @@ class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
     CloudUploadRepository? uploadRepository,
     IsolateOutboundSyncManager? isolateOutboundSyncManager,
     AllocatedAccountSyncDBSource? allocatedAccountSyncDBSource,
-    MasterDatabaseConnector? masterDatabaseConnector,
   }) : _isolateOutboundSyncManager =
             isolateOutboundSyncManager ?? IsolateOutboundSyncManager.shared {
     _recordPtpMomApi =
@@ -63,8 +61,6 @@ class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
     _uploadRepository = uploadRepository ?? CloudUploadRepositoryImpl();
     _allocatedAccountSyncDBSource = allocatedAccountSyncDBSource ??
         AllocatedAccountSyncDBSourceImpl(buildNumber: databaseSchemaVersion);
-    _masterDatabaseConnector = masterDatabaseConnector ??
-        MasterDatabaseConnectorImpl(buildNumber: databaseSchemaVersion);
   }
 
   @override
@@ -276,9 +272,8 @@ class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
                 city: e.city))
             .toList() ??
         [];
-    return /*_allocatedAccountSyncDBSource.addAddressAllocatedAccount(
-        hpaNumber: hpaNumber, contactAddressListDB: contactAddressListDB)*/
-        Future.value(true);
+    return _allocatedAccountSyncDBSource.addAddressAllocatedAccount(
+        hpaNumber: hpaNumber, contactAddressListDB: contactAddressListDB);
   }
 
   @override
@@ -315,7 +310,7 @@ class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
 
   @override
   int getLinkedLoanCountFromDB({String? hpaNumber, String? clusterId}) {
-    return _masterDatabaseConnector.getLinkedLoanCountFromAllocatedAccountDB(
+    return _allocatedAccountSyncDBSource.getLinkedLoanCountFromAllocatedAccountDB(
         hpaNumber ?? "", clusterId ?? "");
   }
 }

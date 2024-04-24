@@ -171,7 +171,6 @@ void main() {
       dataSource: dataSource,
       uploadRepository: MockCloudUploadRepository(),
       isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-      masterDatabaseConnector: MockMasterDatabaseConnector()
     );
     recordPtpEntity = RecordPtpEntity();
     recordPtpEntity.allocatedAccountEntity = AllocatedAccountEntity(

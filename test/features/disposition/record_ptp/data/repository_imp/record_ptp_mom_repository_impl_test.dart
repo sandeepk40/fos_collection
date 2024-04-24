@@ -53,8 +53,7 @@ class MockIsolateOutboundSyncManager extends Mock
   @override
   void startOutboundSyncScheduler() {}
 }
-class MockAMasterDatabaseConnector extends Mock
-    implements MasterDatabaseConnector {}
+
 void main() {
   late MockRecordPtpMomApi mockRecordPtpMomApi;
   late RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl;
@@ -81,7 +80,6 @@ void main() {
       recordPtpMomApi: mockRecordPtpMomApi,
       uploadRepository: mockCloudUploadRepository,
       isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-      masterDatabaseConnector: MockAMasterDatabaseConnector()
     );
   });
 

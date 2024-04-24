@@ -19,9 +19,6 @@ import "../../../../common/testable_widget_wrapper.dart";
 import "../../../../payment/mock_data/mock_collect_payment_remote_data_source.dart";
 import "package:path_provider_platform_interface/path_provider_platform_interface.dart";
 
-class MockAMasterDatabaseConnector extends Mock
-    implements MasterDatabaseConnector {}
-
 void main() {
   late FileHandler fileHandler;
   late MockOutboundSyncEventDBSourceImpl mockDBSource;
@@ -51,7 +48,7 @@ void main() {
             fileHandler: fileHandler,
             uploadRepository: mockCloudUploadRepository,
             isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
-            masterDatabaseConnector: MockAMasterDatabaseConnector());
+            );
 
     RecordPtpBloc recordPtpBloc = RecordPtpBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -99,7 +96,7 @@ void main() {
             fileHandler: fileHandler,
             uploadRepository: mockCloudUploadRepository,
             isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
-            masterDatabaseConnector: MockAMasterDatabaseConnector());
+           );
 
     RecordPtpBloc recordPtpBloc = RecordPtpBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -154,7 +151,7 @@ void main() {
             fileHandler: fileHandler,
             uploadRepository: mockCloudUploadRepository,
             isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
-            masterDatabaseConnector: MockAMasterDatabaseConnector());
+           );
 
     RecordPtpBloc recordPtpBloc = RecordPtpBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -210,7 +207,7 @@ void main() {
             fileHandler: fileHandler,
             uploadRepository: mockCloudUploadRepository,
             isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
-            masterDatabaseConnector: MockAMasterDatabaseConnector());
+           );
 
     RecordPtpBloc recordPtpBloc = RecordPtpBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,
@@ -264,7 +261,7 @@ void main() {
             fileHandler: fileHandler,
             uploadRepository: mockCloudUploadRepository,
             isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
-            masterDatabaseConnector: MockAMasterDatabaseConnector());
+           );
 
     RecordPtpBloc recordPtpBloc = RecordPtpBloc(
         recordPtpMomRepository: recordPtpMomRepositoryImpl,

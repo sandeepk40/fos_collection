@@ -13,79 +13,72 @@ class RecordMomAllLinkedLoanBottomSheet extends StatelessWidget {
       {super.key,
       this.onSkipButtonTap,
       this.onConfirmButtonTap,
-      this.linkedLoanCount});
+      this.linkedLoanCount,
+      this.isSuperVisor = false});
   final Function? onSkipButtonTap;
   final Function? onConfirmButtonTap;
   final int? linkedLoanCount;
+  final bool isSuperVisor;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(
-          vertical: Constants.kPadding16, horizontal: Constants.kPadding18),
+          vertical: Constants.kPadding20, horizontal: Constants.kPadding20),
       child: Column(
-        // crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          Align(
+            alignment: Alignment.topRight,
+            child: InkWell(
+              onTap: () {
+                Navigator.pop(context);
+              },
+              child: Icon(
+                FOSIcons.close,
+                color: context.getColor(AppColor.primary_shadow_black),
+                size: Constants.kSize24,
+              ),
+            ),
+          ),
+          Text(
+              !isSuperVisor
+                  ? context.dispositionAndDepositionLocalization
+                      .recordMOMAllLinkedLoanAccountTitleSuperVisor
+                  : context.dispositionAndDepositionLocalization
+                      .recordMOMAllLinkedLoanAccountTitleFE,
+              style: Theme.of(context).textTheme.displayLarge),
+          SizedBox(height: Constants.kSize18),
+          Text(
+              "${!isSuperVisor ? context.dispositionAndDepositionLocalization.recordMOMAllLinkedLoanAccountSubTitleSuperVisor : context.dispositionAndDepositionLocalization.recordMOMAllLinkedLoanAccountSubTitleFE}: ${linkedLoanCount ?? 0}",
+              style: Theme.of(context).textTheme.bodyMedium),
+          SizedBox(height: Constants.kSize20),
+          Divider(
+            thickness: Constants.kSize1,
+            color: context.getColor(AppColor.primary_light_grey1),
+          ),
+          SizedBox(height: Constants.kSize20),
           Row(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Spacer(),
-              InkWell(
-                onTap: () {
-                  Navigator.pop(context);
-                },
-                child: Icon(
-                  FOSIcons.close,
-                  color: context.getColor(AppColor.primary_shadow_black),
-                  size: Constants.kSize24,
+              Expanded(
+                child: OutlinedButtonWidget(
+                  title: context.dispositionAndDepositionLocalization.skipText,
+                  height: Constants.kSize40,
+                  onButtonPress: () => onSkipButtonTap?.call(),
                 ),
               ),
-              const SizedBox(width: Constants.kSize12),
+              SizedBox(width: Constants.kSize20),
+              Expanded(
+                child: FilledButtonWidget(
+                  title:
+                      context.dispositionAndDepositionLocalization.confirmText,
+                  onButtonPress: () => onConfirmButtonTap?.call(),
+                ),
+              ),
             ],
           ),
-          Padding(
-              padding: const EdgeInsets.symmetric(vertical: Constants.kSize20),
-              child: Column(
-                children: [
-                  Text(
-                      context.dispositionAndDepositionLocalization
-                          .recordMOMAllLinkedLoanAccountTitleFE,
-                      style: Theme.of(context).textTheme.displayLarge),
-                  SizedBox(height: Constants.kSize18),
-                  Text(
-                      context.dispositionAndDepositionLocalization
-                          .recordMOMAllLinkedLoanAccountSubTitleFE(
-                              linkedLoanCount ?? 0),
-                      style: Theme.of(context).textTheme.bodyMedium),
-                  SizedBox(height: Constants.kSize20),
-                  Divider(
-                    thickness: Constants.kSize1,
-                    color: context.getColor(AppColor.primary_light_grey1),
-                  ),
-                  SizedBox(height: Constants.kSize20),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Expanded(
-                        child: OutlinedButtonWidget(
-                          title: context
-                              .dispositionAndDepositionLocalization.skipText,
-                          height: Constants.kSize40,
-                          onButtonPress: () => onSkipButtonTap?.call(),
-                        ),
-                      ),
-                      SizedBox(width: Constants.kSize20),
-                      Expanded(
-                        child: FilledButtonWidget(
-                          title: context
-                              .dispositionAndDepositionLocalization.confirmText,
-                          onButtonPress: () => onConfirmButtonTap?.call(),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              )),
         ],
       ),
     );

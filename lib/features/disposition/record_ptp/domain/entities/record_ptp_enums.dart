@@ -52,7 +52,7 @@ enum RecordPtpWhichForm {
   customerReadySettleVisit,
 }
 
-enum RecordPtpStateStatus { initial, updateField, loading, showBottomSheet }
+enum RecordPtpStateStatus { initial, updateField, loading, showBottomSheet,submittedSuccessfully }
 
 enum UploadMediaType {
   vehicleImage,

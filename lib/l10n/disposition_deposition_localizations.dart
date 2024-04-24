@@ -1150,14 +1150,26 @@ abstract class DispositionAndDepositionLocalizations {
   /// No description provided for @recordMOMAllLinkedLoanAccountTitleFE.
   ///
   /// In en, this message translates to:
-  /// **'Do you want to record MOM details for\nall the linked loans allocated to you ?'**
+  /// **'Do you want to record MOM details for all the linked loans allocated to you ?'**
   String get recordMOMAllLinkedLoanAccountTitleFE;
 
   /// No description provided for @recordMOMAllLinkedLoanAccountSubTitleFE.
   ///
   /// In en, this message translates to:
-  /// **'Total Number of HPA allocated to you : {totalAccountCount}'**
-  String recordMOMAllLinkedLoanAccountSubTitleFE(int totalAccountCount);
+  /// **'Total Number of HPA allocated to you'**
+  String get recordMOMAllLinkedLoanAccountSubTitleFE;
+
+  /// No description provided for @recordMOMAllLinkedLoanAccountTitleSuperVisor.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you want to record MOM details for all the linked loans allocated to you/reportees?'**
+  String get recordMOMAllLinkedLoanAccountTitleSuperVisor;
+
+  /// No description provided for @recordMOMAllLinkedLoanAccountSubTitleSuperVisor.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Number of HPA allocated to you/reportees'**
+  String get recordMOMAllLinkedLoanAccountSubTitleSuperVisor;
 
   /// No description provided for @skipText.
   ///

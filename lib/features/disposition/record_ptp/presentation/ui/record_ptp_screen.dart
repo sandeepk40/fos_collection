@@ -315,19 +315,22 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                       topRight: Radius.circular(Constants.kPadding16)),
                 ),
                 context: context,
-                builder: (context) {
+                builder: (ctx) {
                   return RecordMomAllLinkedLoanBottomSheet(
                     onConfirmButtonTap: () {
                       context
                           .read<RecordPtpBloc>()
                           .add(RecordPtpFieldConfirmEvent());
+                      Navigator.of(context).pop();
                     },
                     onSkipButtonTap: () {
                       context
                           .read<RecordPtpBloc>()
                           .add(RecordPtpFieldSkipEvent());
+                      Navigator.of(context).pop();
                     },
                     linkedLoanCount: state.recordPtpEntity?.linkedLoanCount,
+                    isSuperVisor:state.recordPtpEntity?.isSupervisor??false
                   );
                 });
           }

@@ -537,12 +537,16 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   String get removeReportedErrButtonPrefix => 'Remove reported error on';
 
   @override
-  String get recordMOMAllLinkedLoanAccountTitleFE => 'Do you want to record MOM details for\nall the linked loans allocated to you ?';
+  String get recordMOMAllLinkedLoanAccountTitleFE => 'Do you want to record MOM details for all the linked loans allocated to you ?';
 
   @override
-  String recordMOMAllLinkedLoanAccountSubTitleFE(int totalAccountCount) {
-    return 'Total Number of HPA allocated to you : $totalAccountCount';
-  }
+  String get recordMOMAllLinkedLoanAccountSubTitleFE => 'Total Number of HPA allocated to you';
+
+  @override
+  String get recordMOMAllLinkedLoanAccountTitleSuperVisor => 'Do you want to record MOM details for all the linked loans allocated to you/reportees?';
+
+  @override
+  String get recordMOMAllLinkedLoanAccountSubTitleSuperVisor => 'Total Number of HPA allocated to you/reportees';
 
   @override
   String get skipText => 'Skip';

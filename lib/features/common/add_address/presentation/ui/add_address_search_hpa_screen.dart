@@ -116,16 +116,10 @@ class _AddAddressSearchHpaViewState extends State<AddAddressSearchHpaView> {
           BlocConsumer<AddAddressSearchHpaBloc, AddAddressSearchDataState>(
             listener: (context, state) {
               if (state.allocatedAccountEntity != null) {
-                collectionGlobalNavigatorKey.currentState
-                    ?.push(MaterialPageRoute(builder: (context) {
-                  return AddAddressScreen(
-                    addressType: CommonUtils.getAddressTypeNotAdded(
-                        state.allocatedAccountEntity!.addressEntity ?? []),
-                    phoneNumber: CommonUtils.getPrimaryContactNumber(
-                        state.allocatedAccountEntity!.contactNumberList ?? []),
-                    hpaNumber: state.searchedHpaNumber ?? "",
-                  );
-                }));
+                widget.addAddressScreenActions?.openAddAddressScreen(
+                    state.allocatedAccountEntity!.addressEntity,
+                    state.allocatedAccountEntity!.contactNumberList,
+                    state.searchedHpaNumber);
               } else if (state.showMessage != null) {
                 CommonUtils.showSnackBar(state.showMessage.toString(), context);
               }
@@ -141,7 +135,7 @@ class _AddAddressSearchHpaViewState extends State<AddAddressSearchHpaView> {
               } else {
                 if (state.hpaSearchStatus == AddAddressSearchStatus.loading) {
                   return Expanded(
-                    key: ValueKey("k_CircularLoader"),
+                    key: AddAddressWidgetKeys.loader,
                     child: Center(
                       child: ImageViewWidget(
                         asset: AppAsset.circular_loader,

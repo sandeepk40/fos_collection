@@ -49,7 +49,6 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
     }
     isStartAccountSync = true;
     await _startedAccountSync();
-    isStartAccountSync = false;
   }
 
   Future<void> _startedAccountSync() async {
@@ -59,8 +58,8 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
     DateTime currentDate = clock.now();
     if (lastSyncDate != null &&
         DateTimeHelper.isSameDay(lastSyncDate, currentDate)) {
-      await fetchHPANumbersAndUserInfo();
-      isStartAccountSync = false;
+      // fetch payment history parallel without waiting
+      fetchHPANumbersAndUserInfo();
       return;
     }
 
@@ -115,8 +114,8 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
   }
 
   Future<void> _stoppedAccountSync(DateTime currentDate) async {
-    await fetchHPANumbersAndUserInfo();
-    isStartAccountSync = false;
+    // fetch payment history parallel without waiting
+    fetchHPANumbersAndUserInfo();
   }
 
   Future<void> _finishedAccountSync(DateTime currentDate) async {
@@ -129,9 +128,8 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
         key: LocalStorageKey.inProgressAllocAccSyncDate, value: null);
     await storage.setItem(
         key: LocalStorageKey.inProgressAllocAccCurrentPageNumber, value: null);
-    // await new method call
-    await fetchHPANumbersAndUserInfo();
-    isStartAccountSync = false;
+    // fetch payment history parallel without waiting
+    fetchHPANumbersAndUserInfo();
   }
 
   Future<void> _clearOutDatedAccountsFromDB(DateTime currentDate) async {
@@ -147,6 +145,7 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
       final userInfoEntity = await userInfoRepository.getUserInfo();
       await fetchPaymentHistory(hpaNumbers, userInfoEntity.branchCode ?? "");
     }
+    isStartAccountSync = false;
   }
 
   Future<void> fetchPaymentHistory(

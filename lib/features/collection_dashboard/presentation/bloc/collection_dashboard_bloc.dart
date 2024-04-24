@@ -1,7 +1,6 @@
 import "dart:async";
 
 import "package:clock/clock.dart";
-import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -15,9 +14,6 @@ import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
 import "../../../common/master_config.dart";
-import "../../../common/user/data/repository_impl/user_info_repository_impl.dart";
-import "../../../data_sync/inbound/data/repository_impl/allocated_accountsync_manager_impl.dart";
-import "../../../data_sync/inbound/data/repository_impl/allocated_accountsync_repository_impl.dart";
 import "../../../data_sync/inbound/data/repository_impl/config_master_data_repository_impl.dart";
 import "../../../data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
 import "../../../data_sync/inbound/domain/repository/allocated_accountsync_manager.dart";
@@ -60,14 +56,9 @@ class CollectionDashboardBloc
       : super(const CollectionDashboardDataState(
             tabIndex: 0, status: CollectionDashboardStatus.initial)) {
     this.connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo();
-    this.accountSyncManager = accountSyncManager ??
-        AllocatedAccountSyncManagerImpl(
-          accountSyncRepository: AllocatedAccountSyncRepositoryImpl(),
-          userInfoRepository: UserInfoRepositoryImpl(),
-          storage: Storage.localManager,
-          allocatedAccountSyncDBSource: AllocatedAccountSyncDBSourceImpl(
-              buildNumber: databaseSchemaVersion),
-        );
+    this.accountSyncManager =
+        accountSyncManager ?? AllocatedAccountSyncManager.shared;
+
     this.ptpmomMasterDataRepository = ptpmomMasterDataRepository ??
         PTPMOMMasterDataRepositoryImpl(
             dataSource: PTPMOMMasterDataDBSourceImpl(
@@ -88,6 +79,7 @@ class CollectionDashboardBloc
     this.configMasterDataRepository =
         configMasterDataRepository ?? ConfigMasterDataRepositoryImpl();
     this.localStorage = localStorage ?? Storage.localManager;
+
     on<TabChangeEvent>(_onTabChange);
     on<StartAccountSyncEvent>(_onDataSync);
     on<FetchNotificationEvent>(_onFetchNotification);

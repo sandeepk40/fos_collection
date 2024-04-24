@@ -370,31 +370,36 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   Future<void> _checkLinkedLoan(
       GetAllocatedAccountEvent event, Emitter<RecordPtpDataState> emit) async {
     UserInfoEntity userInfoEntity = await userInfoRepository.getUserInfo();
-
-    // add condition if abm acm user and not isAllocatedUser=false
-    if (userInfoEntity.isSupervisor() &&
-        !(recordPtpMomEntity.allocatedAccountEntity?.allocatedUser ?? false)) {
-      String userIds = userInfoEntity.empCode ?? "";
-      if (userInfoEntity.reporteesList?.isNotEmpty ?? false) {
-        userIds += ",";
-        userIds +=
-            userInfoEntity.reporteesList?.map((e) => e.sapCode).join(",") ?? "";
+    // added condition if abm acm user and not isAllocatedUser=false
+    if (recordPtpMomEntity.allocatedAccountEntity?.clusterId?.isNotEmpty ??
+        false) {
+      if (userInfoEntity.isSupervisor() &&
+          !(recordPtpMomEntity.allocatedAccountEntity?.allocatedUser ??
+              false)) {
+        String userIds = userInfoEntity.empCode ?? "";
+        if (userInfoEntity.reporteesList?.isNotEmpty ?? false) {
+          userIds += ",";
+          userIds +=
+              userInfoEntity.reporteesList?.map((e) => e.sapCode).join(",") ??
+                  "";
+        }
+        final Result<LinkedLoanAccountDetailsEntity> result =
+            await recordPtpMomRepository.checkLinkedLoan(
+                clusterId: recordPtpMomEntity.allocatedAccountEntity?.clusterId,
+                userIds: userIds);
+        if (result is Success<LinkedLoanAccountDetailsEntity>) {
+          // Receive linked loan response data
+          recordPtpMomEntity.linkedLoanCount = result.data.linkedLoanCount ?? 0;
+        } else if (result is Fail) {
+          emit(state.copyWith(showLoader: false));
+        }
+      } else {
+        recordPtpMomEntity.linkedLoanCount =
+            recordPtpMomRepository.getLinkedLoanCountFromDB(
+                hpaNumber: event.hpaNumber,
+                clusterId:
+                    recordPtpMomEntity.allocatedAccountEntity?.clusterId);
       }
-      final Result<LinkedLoanAccountDetailsEntity> result =
-          await recordPtpMomRepository.checkLinkedLoan(
-              clusterId: recordPtpMomEntity.allocatedAccountEntity?.clusterId,
-              userIds: userIds);
-      if (result is Success<LinkedLoanAccountDetailsEntity>) {
-        // Receive linked loan response data
-        recordPtpMomEntity.linkedLoanCount = result.data.linkedLoanCount ?? 0;
-      } else if (result is Fail) {
-        emit(state.copyWith(showLoader: false));
-      }
-    } else {
-      recordPtpMomEntity.linkedLoanCount =
-          recordPtpMomRepository.getLinkedLoanCountFromDB(
-              hpaNumber: event.hpaNumber,
-              clusterId: recordPtpMomEntity.allocatedAccountEntity?.clusterId);
     }
   }
 

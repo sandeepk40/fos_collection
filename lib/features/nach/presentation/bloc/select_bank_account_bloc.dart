@@ -134,16 +134,15 @@ class SelectBankAccountBloc
     final Result<SelectBankAccountListEntity> result =
         await bankAccountsRepository.fetchBankAccountsData(event.hpaNumber);
     if (result is Success<SelectBankAccountListEntity>) {
-      var list = result.data.accountList.firstWhereOrNull(
-          (element) => element.accountStatus == NACHConstants.kActive);
+      var list = result.data.accountList
+          .firstWhereOrNull((element) => element.isRegistered == true);
       list?.customerType = "${list.customerType}${NACHConstants.kDefaultText}";
       emit(state.copyWith(
           hpaNumber: event.hpaNumber,
           isIndividual: event.isIndividual,
           borrowerCoBorrowersMap: event.borrowerCoBorrowersMap,
           selectedAccount: result.data.accountList.isNotEmpty &&
-                  result.data.accountList.first.accountStatus ==
-                      NACHConstants.kActive
+                  result.data.accountList.first.isRegistered == true
               ? result.data.accountList.first.accountNumber
               : "",
           selectBankAccountListEntity: result.data,

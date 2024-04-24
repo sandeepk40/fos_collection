@@ -24,6 +24,9 @@ final accountDetailsSuccessResponse = json.decode('''{
     "accountdetails": [
       {
         "loanAccountNumber": "9442496",
+        "isPresettlementApproved": true,
+        "isSettlementApproved" : true,
+        "settlementvalidtill" : "12 Aug 2024",
         "vehicleDetails": {
           "serialNumber": null,
           "rcUpdated": false,
@@ -163,7 +166,8 @@ final accountDetailsSuccessResponse = json.decode('''{
           "noOfInstallmentsPaid": 14,
           "totalOverdue": 2000,
           "chequeReturnCharges": 500,
-          "aic": 0,
+          "aic": 65.00,
+          "repoStatus" : "R",
           "legalCharges": 2000,
           "vehicleReleaseCharges": 4000,
           "cashHandlingCharges": 50000,
@@ -177,6 +181,10 @@ final accountDetailsSuccessResponse = json.decode('''{
           "amountFinanced": 500000,
           "loanTenure": 60,
           "loanRate": "12",
+          "legalInitiated": true,
+          "nachStatus" : "Active",
+          "legalInitiatedDate": "23 May 2023",
+          "repossessionDate" : "16 Jun 2024",
           "repaymentSchedules": [
             {
               "installmentNo": 1,

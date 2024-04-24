@@ -48,6 +48,7 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
             designationCode: userData?.designationCode ?? "",
             branchCode: userData?.branchCode ?? "",
             reportingTo: userData?.reportingTo ?? "",
+            reporteesList: [], //TODO:- Ignore or Don't merge this line in phase2 branch
           );
           if (!userProfileData) {
             return Result.apiFailure(kUserDataStorageFailure);

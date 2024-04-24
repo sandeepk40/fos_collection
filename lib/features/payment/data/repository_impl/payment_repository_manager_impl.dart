@@ -17,7 +17,7 @@ import "../../../../core/utils/file_handler/file_system.dart";
 import "../../../../network/network_service.dart";
 import "../../../data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
 import "../../../data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
-import "../../../data_sync/outbound/domain/repository/Isolate_outbound_sync_manager.dart";
+import "../../../data_sync/outbound/domain/repository/isolate_outbound_sync_manager.dart";
 import "../../../disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "../../../disposition/record_ptp/data/model/record_ptp_idempotent_res_model.dart";
 import "../../../disposition/record_ptp/data/repository_impl/cloud _upload_repository_impl.dart";
@@ -144,7 +144,7 @@ class PaymentRepositoryManagerImpl extends PaymentRepositoryManager {
         case APIStatus.failure:
           await masterDataRepository.updateReceiptNumbersAssigned(
               receiptNumber:
-              collectionPaymentEntity.paymentReceiptNumber ?? "");
+                  collectionPaymentEntity.paymentReceiptNumber ?? "");
           if (NetworkErrorHelper.isErrorFromFrontendAndApigee(
               response.status)) {
             return await collectPaymentInOffline(

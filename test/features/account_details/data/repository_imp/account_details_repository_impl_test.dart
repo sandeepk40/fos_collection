@@ -303,8 +303,8 @@ void main() {
           .fetchAccountListing(0, AllocatedAccountsConstants.kPageSize, query,
               searchText: hpaNo)).thenAnswer((_) => [
             AllocatedAccountDB(
-              DateTime.now(),
               "",
+              DateTime.now(),
               paymentHistoryDataDB:
                   PaymentHistoryDataDB("123", paymentHistory: [
                 PaymentHistoryDB(ObjectId(), receiptNo: "12"),

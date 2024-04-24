@@ -68,6 +68,15 @@ class NotificationsListData {
   @JsonKey(name: "errorreporteddate")
   late String? errorReportedDate;
 
+  @JsonKey(name: "ticketid")
+  late String? ticketid;
+
+  @JsonKey(name: "allocateduser")
+  late String? allocateduser;
+
+  @JsonKey(name: "ticketstatus")
+  late String? ticketstatus;
+
   NotificationsListData(
       {this.notificationId,
       this.notificationDateEpoch,
@@ -75,6 +84,9 @@ class NotificationsListData {
       this.notificationDateTime,
       this.receiptNo,
       this.notificationType,
+      this.allocateduser,
+      this.ticketid,
+      this.ticketstatus,
       this.errorReportedDate});
 
   factory NotificationsListData.fromJson(Map<String, dynamic> json) =>

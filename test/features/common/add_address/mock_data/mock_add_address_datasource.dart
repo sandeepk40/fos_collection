@@ -108,6 +108,11 @@ class MockAddAddressScreenActions extends Mock
     implements AddAddressScreenActions {
 
   @override
+  Future<void> showPopUpOnBackPress(BuildContext context) async {
+
+  }
+
+  @override
   Future<void> showPopUpAddressSaved(BuildContext context, {required bool isAddressUpdated}) async {
 
   }

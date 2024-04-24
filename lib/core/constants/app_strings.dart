@@ -466,6 +466,7 @@ const String kDueDayErrorMessage =
 const String kAllocatedAccountsNotificationType = "allocationuser";
 const String kCCReferredNotificationType = "ccreferred";
 const String kReceiptWithErrorNotificationType = "RECEIPT_WITH_ERROR";
+const String kHelpdeskNotificationType = "HELPDESK";
 const String kTimeFormat24Hours = "HH:mm";
 const String kDateTimeFormat24HourMonthInName = "dd MMM, HH:mm";
 const String kUserDataStorageFailure = "UserDataStorageFailure";

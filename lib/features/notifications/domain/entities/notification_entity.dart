@@ -8,6 +8,9 @@ class NotificationEntity extends Equatable {
   bool? isNotificationReadByUser;
   final String? receiptNo;
   final String? errorReportedDate;
+  final String? ticketid;
+  final String? allocateduser;
+  final String? ticketstatus;
 
   NotificationEntity(
       {this.notificationId,
@@ -16,6 +19,9 @@ class NotificationEntity extends Equatable {
       this.notificationTime,
       this.isNotificationReadByUser,
       this.receiptNo,
+      this.ticketid,
+      this.allocateduser,
+      this.ticketstatus,
       this.errorReportedDate});
 
   @override
@@ -26,6 +32,9 @@ class NotificationEntity extends Equatable {
         notificationTime,
         isNotificationReadByUser,
         receiptNo,
-        errorReportedDate
+        errorReportedDate,
+        ticketid,
+        allocateduser,
+        ticketstatus
       ];
 }

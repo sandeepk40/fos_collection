@@ -14,10 +14,6 @@ class HelpdeskActions {
     }));
   }
 
-  Future<void> onBackTap(BuildContext context) async {
-    Navigator.pop(context);
-  }
-
   Future<void> navigateToTicketDetail(String ticketId) async {
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {

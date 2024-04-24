@@ -84,7 +84,6 @@ class _HelpDeskViewState extends State<HelpDeskView> {
               semanticLabel: "backButton",
             ),
             onPressed: () {
-              // widget.helpdeskActions?.onBackTap(context);
               Navigator.pop(context);
             },
           ),

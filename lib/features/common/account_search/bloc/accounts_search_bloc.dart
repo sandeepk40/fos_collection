@@ -6,15 +6,15 @@ import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../network/network_service.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
-import "../../../accounts/account_filter/domain/entities/category_entity.dart";
+import "../../../../core/components/filter/domain/category_entity.dart";
+import "../../../../core/components/filter/domain/filter_category_entity.dart";
+import "../../../../core/components/filter/domain/search_filter_entity.dart";
 import "../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../../account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../account/data/datasource/remote/allocated_account_api.dart";
 import "../../account/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "../../account/domain/entities/allocated_account_entity.dart";
 import "../../account/domain/entities/allocated_account_request_entity.dart";
-import "../../account/domain/entities/filter_category_entity.dart";
-import "../../account/domain/entities/search_filter_entity.dart";
 import "../../account/domain/repositories/allocated_accounts_repository.dart";
 
 part "accounts_search_event.dart";
@@ -196,6 +196,6 @@ class AccountsSearchBloc
   }
 
   Future<bool> getNetworkStatus() async {
-    return connectivityInfo.isConnected();
+    return connectivityInfo.isInternetAvailable();
   }
 }

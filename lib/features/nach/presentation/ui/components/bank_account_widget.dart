@@ -13,15 +13,16 @@ class BankAccountWidget extends StatelessWidget {
   final SelectBankAccountEntity? selectBankAccountEntity;
   final String? selectedAccount;
   final Function(String value)? selectBankAccount;
+  final Function? editBankAccountTapped;
   final bool hideCheckBoxSelection;
 
-  const BankAccountWidget({
-    super.key,
-    this.selectBankAccountEntity,
-    this.selectedAccount,
-    this.selectBankAccount,
-    this.hideCheckBoxSelection = false,
-  });
+  const BankAccountWidget(
+      {super.key,
+      this.selectBankAccountEntity,
+      this.selectedAccount,
+      this.selectBankAccount,
+      this.hideCheckBoxSelection = false,
+      this.editBankAccountTapped});
 
   @override
   Widget build(BuildContext context) {
@@ -124,7 +125,8 @@ class BankAccountWidget extends StatelessWidget {
                                     ],
                                   ),
                                 ),
-                                if (selectBankAccountEntity?.isRegistered ==
+                                if (selectBankAccountEntity
+                                        ?.accountStatus.isEmpty ??
                                     false)
                                   InkWell(
                                     child: Icon(
@@ -133,7 +135,9 @@ class BankAccountWidget extends StatelessWidget {
                                           .getColor(AppColor.secondary_blue),
                                       size: Constants.kSize20,
                                     ),
-                                    onTap: () {},
+                                    onTap: () {
+                                      editBankAccountTapped?.call();
+                                    },
                                   ),
                               ],
                             ),
@@ -269,9 +273,7 @@ class BankAccountWidget extends StatelessWidget {
                   ],
                 ),
               ),
-              if (_getAccountStatus() ||
-                  selectBankAccountEntity?.accountStatus ==
-                      NACHConstants.kRejected)
+              if (_getAccountStatus())
                 Positioned(
                   right: 0,
                   child: Container(
@@ -312,17 +314,13 @@ class BankAccountWidget extends StatelessWidget {
   }
 
   bool _getAccountStatus() {
-    return (selectBankAccountEntity?.accountStatus.isNotEmpty ?? false) &&
-        selectBankAccountEntity?.accountStatus == NACHConstants.kInActive;
+    return (selectBankAccountEntity?.isRegistered != null &&
+        selectBankAccountEntity?.isRegistered == false);
   }
 
   String _getLocalizedAccountStatus(BuildContext context) {
-    switch (selectBankAccountEntity?.accountStatus) {
-      case NACHConstants.kInActive:
-        return context.allocatedAccountLocalization.inactive;
-      case NACHConstants.kRejected:
-        return context.allocatedAccountLocalization.rejected;
-    }
-    return "";
+    return _getAccountStatus()
+        ? context.allocatedAccountLocalization.inactive
+        : "";
   }
 }

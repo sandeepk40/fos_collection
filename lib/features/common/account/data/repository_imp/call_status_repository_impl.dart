@@ -20,7 +20,7 @@ class CallStatusRepositoryImpl extends CallStatusRepository {
 
   @override
   Future<Result<CallStatusEntity>> getCallStatus({String? callerId}) async {
-    if (await networkInfo.isConnected() == false) {
+    if (await networkInfo.isInternetAvailable() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {

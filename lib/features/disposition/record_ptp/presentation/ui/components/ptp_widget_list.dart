@@ -1,6 +1,9 @@
 import "package:dls/colors/app_color.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../../../core/constants/app_constants.dart";
+import "../../../../../../core/utils/common_utils.dart";
+import "../../../../../common/add_address/presentation/ui/add_address_screen.dart";
 import "consent_letter_image_widget.dart";
 import "fir_image_copy_widget.dart";
 import "govt_letter_image_widget.dart";
@@ -31,20 +34,26 @@ import "time_dropdown_widget.dart";
 import "visit_proof_widget.dart";
 
 class PTPWidgetList extends StatelessWidget {
-  PTPWidgetList({required this.listOfControls, required this.state,required this.onAddNewNumber});
+  PTPWidgetList(
+      {required this.listOfControls,
+      required this.state,
+        required this.onAddNewNumber,
+      this.isAllocatedUser = false});
 
   final List<String> listOfControls;
   final RecordPtpDataState state;
   final Function()? onAddNewNumber;
+  final bool? isAllocatedUser;
+
   @override
   Widget build(BuildContext context) {
     return Column(
-      children: _getListOfWidgets(listOfControls, context),
+      children: _getListOfWidgets(listOfControls, context, isAllocatedUser),
     );
   }
 
-  List<Widget> _getListOfWidgets(
-      List<String> listOfControls, BuildContext context) {
+  List<Widget> _getListOfWidgets(List<String> listOfControls,
+      BuildContext context, bool? isAllocatedUser) {
     List<Widget> widgetList = [];
 
     for (String control in listOfControls) {
@@ -93,6 +102,30 @@ class PTPWidgetList extends StatelessWidget {
                   selectedAddressIndex: selectedIndex,
                 ),
               );
+            },
+            onTapAddAddress: () {
+              collectionGlobalNavigatorKey.currentState
+                  ?.push(MaterialPageRoute(builder: (context) {
+                return AddAddressScreen(
+                    addressType: CommonUtils.getAddressTypeNotAdded(state
+                            .recordPtpEntity
+                            ?.allocatedAccountEntity
+                            ?.addressEntity ??
+                        []),
+                    phoneNumber: CommonUtils.getPrimaryContactNumber(state
+                            .recordPtpEntity
+                            ?.allocatedAccountEntity
+                            ?.contactNumberList ??
+                        []),
+                    hpaNumber: state.recordPtpEntity?.allocatedAccountEntity
+                            ?.loanAccountNumber ??
+                        "");
+              })).then((addAdressEntity) {
+                if (addAdressEntity != null) {
+                  context.read<RecordPtpBloc>().add(UpdateAddAddressEvent(
+                      isAllocatedUser: isAllocatedUser ?? false));
+                }
+              });
             },
           ));
           break;

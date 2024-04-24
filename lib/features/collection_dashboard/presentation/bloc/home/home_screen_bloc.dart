@@ -18,6 +18,9 @@ import "../../../../common/account/data/repository_imp/allocated_accounts_reposi
 import "../../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../../common/account/domain/entities/allocated_account_request_entity.dart";
 import "../../../../common/account/domain/repositories/allocated_accounts_repository.dart";
+import "../../../../common/collection_summary/data/repo_impl/collection_summary_repo_impl.dart";
+import "../../../../common/collection_summary/domain/repo/collection_summary_repo.dart";
+import "../../../../common/collection_summary/domain/sync_status.dart";
 import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../common/user/domain/repository/user_info_repository.dart";
@@ -41,6 +44,7 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
   late DashboardRepository dashboardRepository;
   late URLLauncherHelper urlLauncherHelper;
   int stateCounter = 0;
+  late CollectionSummaryRepo collectionSummaryRepo;
 
   HomeScreenBloc(
       {UserInfoRepository? userInfoRepository,
@@ -48,7 +52,8 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
       NotificationsRepository? notificationsRepo,
       NetworkConnectivityInfo? networkConnectivityInfo,
       DashboardRepository? dashboardRepository,
-      URLLauncherHelper? urlLauncherHelper})
+      URLLauncherHelper? urlLauncherHelper,
+      CollectionSummaryRepo? collectionSummaryRepo})
       : super(HomeScreenCompletedState(status: HomeScreenStatus.initial)) {
     this.urlLauncherHelper = urlLauncherHelper ?? URLLauncherHelper();
     this.networkConnectivityInfo =
@@ -71,11 +76,15 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
         DashboardRepositoryImpl(
           networkInfo: this.networkConnectivityInfo,
         );
+    this.collectionSummaryRepo = collectionSummaryRepo ??
+        CollectionSummaryRepoImpl(networkInfo: NetworkConnectivityInfo());
     on<GetLandingCollectionsEvent>(_getUserInfo);
     on<HomeSearchIconTapEvent>(_homeScreenSearchIconTap);
     on<SearchScreenSearchIconTapEvent>(_onFetchAllocatedAccountsOnSearch);
     on<UpdateNotificationCountEvent>(_updateNotificationCount);
     on<XOXOUrlLaunchTapEvent>(_launchXOXOUrl);
+    on<CollectionsRefreshEvent>(_eventRefreshCollectionsSummary);
+    on<FetchDashboardDetails>(_eventFetchDashboardDetails);
   }
 
   FutureOr<void> _onFetchAllocatedAccountsOnSearch(
@@ -135,8 +144,25 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
         handleFailure(emit, result as Fail);
       }
     }
+    await fetchDashboardDetails(
+      userInfoEntity: userInfoEntity,
+      emit: emit,
+    );
+  }
 
-    if (userInfoEntity.userType != null) {
+  Future<void> _eventFetchDashboardDetails(FetchDashboardDetails event,
+      Emitter<HomeScreenCompletedState> emit) async {
+    await fetchDashboardDetails(
+      emit: emit,
+      userInfoEntity: event.userInfoEntity,
+    );
+  }
+
+  Future fetchDashboardDetails({
+    required UserInfoEntity? userInfoEntity,
+    required Emitter<HomeScreenCompletedState> emit,
+  }) async {
+    if (userInfoEntity != null) {
       final Result<HomeScreenEntity> resultHomeScreenData =
           await dashboardRepository.fetchDashboardDetails(
         userType: userInfoEntity.userType!,
@@ -167,9 +193,13 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
       UserInfoEntity? userInfoEntity,
       HomeScreenEntity? homeScreenEntity}) async {
     bool isNetworkStatus = await _getNetworkStatus();
-    //TODO - moved to Singleton class
-    loggedInUserMobileNumber = userInfoEntity?.mobileNo;
-    loggedInUserEmail = userInfoEntity?.emailId;
+    //Check if user info entity is null then call local db
+    if (userInfoEntity == null) {
+      userInfoEntity = await userInfoRepository.getUserInfo();
+    }
+    //TODO - Remove loggedInUserMobileNumber, loggedInUserEmail variable and directly use from realm table user info
+    loggedInUserMobileNumber = userInfoEntity.mobileNo;
+    loggedInUserEmail = userInfoEntity.emailId;
     int? unReadNotificationCount =
         await notificationsRepository.getUnReadNotificationCount();
     emit(state.copyWith(
@@ -191,7 +221,7 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
   }
 
   Future<bool> _getNetworkStatus() async {
-    return networkConnectivityInfo.isConnected();
+    return networkConnectivityInfo.isInternetAvailable();
   }
 
   FutureOr<void> _launchXOXOUrl(XOXOUrlLaunchTapEvent event,
@@ -203,6 +233,26 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
     } else {
       emit(state.copyWith(
           errorMessage: "", status: HomeScreenStatus.urlRedirectFailure));
+    }
+  }
+
+  Future<void> _eventRefreshCollectionsSummary(CollectionsRefreshEvent event,
+      Emitter<HomeScreenCompletedState> emit) async {
+    emit(state.copyWith(
+        homeScreenEntity:
+            state.homeScreenEntity?.copyWith(status: SyncStatus.inProgress)));
+    final Result<bool> result = await collectionSummaryRepo.refreshTeamsData();
+    if (result is Success<bool>) {
+      if (!result.data) {
+        emit(state.copyWith(
+            homeScreenEntity:
+                state.homeScreenEntity?.copyWith(status: SyncStatus.failed)));
+      }
+    } else if (result is Fail) {
+      handleFailure(emit, result as Fail);
+      emit(state.copyWith(
+          homeScreenEntity:
+              state.homeScreenEntity?.copyWith(status: SyncStatus.failed)));
     }
   }
 

@@ -8,18 +8,25 @@ class ContactNumberEntity extends Equatable {
   String? type;
   bool? isInvalidContactNumber;
   bool? isMobileNo;
+  bool? isMainContact;
+  int? contactIndex;
 
   ContactNumberEntity(
-      {this.id, this.phoneNumber, this.type, this.isInvalidContactNumber, this.isMobileNo});
+      {this.id,
+      this.phoneNumber,
+      this.type,
+      this.isInvalidContactNumber,
+      this.isMobileNo,
+      this.isMainContact,this.contactIndex});
 
   ContactNumberEntity copyWith() {
     return ContactNumberEntity(
-      id: id,
-      phoneNumber: phoneNumber,
-      type: type,
-      isInvalidContactNumber: isInvalidContactNumber,
-        isMobileNo: isMobileNo
-    );
+        id: id,
+        phoneNumber: phoneNumber,
+        type: type,
+        isInvalidContactNumber: isInvalidContactNumber,
+        isMobileNo: isMobileNo,
+        isMainContact: isMainContact,contactIndex: contactIndex);
   }
 
   String contactTypeName() {
@@ -34,5 +41,12 @@ class ContactNumberEntity extends Equatable {
 
   @override
   // TODO: implement props
-  List<Object?> get props => [id, phoneNumber, type, isInvalidContactNumber, isMobileNo];
+  List<Object?> get props => [
+        id,
+        phoneNumber,
+        type,
+        isInvalidContactNumber,
+        isMobileNo,
+        isMainContact
+      ];
 }

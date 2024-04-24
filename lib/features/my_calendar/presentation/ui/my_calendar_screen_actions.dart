@@ -1,8 +1,10 @@
 import "package:flutter/cupertino.dart";
+import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:table_calendar/table_calendar.dart";
 import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
+import "../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../domain/entities/reportee_entity.dart";
 import "../bloc/my_calendar_bloc.dart";
 
@@ -11,6 +13,13 @@ class MyCalendarScreenActions {
 
   void onBackButtonTap() {
     collectionGlobalNavigatorKey.currentState?.pop();
+  }
+
+  void navigateToRecordPTP(String hpaNumber) {
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (context) {
+      return RecordPtpPage(hpaNumber: hpaNumber);
+    }));
   }
 
   void callActivitiesCalendarApiEvent(BuildContext context,

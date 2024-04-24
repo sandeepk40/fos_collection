@@ -6,7 +6,7 @@ import "package:flutter/material.dart";
 import "package:network_logger/network_logger.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
-import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 
 class MoreScreen extends StatefulWidget {
   const MoreScreen({Key? key}) : super(key: key);

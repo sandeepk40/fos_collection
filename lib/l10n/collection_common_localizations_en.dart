@@ -422,10 +422,10 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get collectionTableTotal => 'Total';
 
   @override
-  String get collectionTableFieldsName => 'Executive \n (Total no. of contract)';
+  String get collectionTableFieldsName => 'Executive \n (Total no. of contracts)';
 
   @override
-  String get collectionTableNoData => 'No Data';
+  String get collectionTableNoData => '-';
 
   @override
   String get collectionTableYes => 'YES';
@@ -443,5 +443,149 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get customersNonContactable => 'No. of customers non-contactable';
 
   @override
+  String get captureYourLocation => 'Capture your location';
+
+  @override
+  String get locateOnMap => 'Locate on map';
+
+  @override
+  String get addressLine1 => 'Address Line 1';
+
+  @override
+  String get addressLine2 => 'Address Line 2';
+
+  @override
+  String get addressLine3 => 'Address Line 3';
+
+  @override
+  String get pinCode => 'Pincode';
+
+  @override
+  String get cityVillageLocation => 'City / Village / Location';
+
+  @override
+  String get taluka => 'Taluka';
+
+  @override
+  String get district => 'District';
+
+  @override
+  String get state => 'State';
+
+  @override
+  String get locateAddress => 'Locate Address';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get currentAddress => 'Current Address';
+
+  @override
+  String get pleaseEnterValidPinCode => 'Please enter a valid pin code';
+
+  @override
+  String get newAddressAdded => 'New Address Added';
+
+  @override
+  String get youHaveUnSavedInfo => 'You have unsaved information. Are you sure you want to go back?';
+
+  @override
   String get distance => 'Kms travelled';
+
+  @override
+  String get sso => 'SSO';
+
+  @override
+  String get yms => 'YMS';
+
+  @override
+  String get lowBatteryWarningTitle => 'Low battery (<= 20%)!';
+
+  @override
+  String get lowBatteryWarningSubTitle => 'If the battery charge goes below 10%, application access will be blocked.';
+
+  @override
+  String get lowBatteryDangerTitle => 'Low battery (<=10%)! battery remaining - Access blocked.';
+
+  @override
+  String get lowBatteryDangerSubTitle => 'Please charge your device to continue using the application.';
+
+  @override
+  String get syncInProcess => 'Syncing in Progress';
+
+  @override
+  String get syncFailed => 'Syncing Failed';
+
+  @override
+  String get syncSuccess => 'Last Synced on';
+
+  @override
+  String get noDataExists => 'No data exists currently';
+
+  @override
+  String get tabActivityDetails => 'Activity Details';
+
+  @override
+  String get tabCollectionSummary => 'Collection summary';
+
+  @override
+  String get helpdesk => 'HelpDesk';
+
+  @override
+  String get raiseTicket => 'Raise a ticket';
+
+  @override
+  String get resolved => 'Resolved';
+
+  @override
+  String get needHelpWithYourIssue => 'Need a help with your issue?';
+
+  @override
+  String get ticketDetail => 'Ticket Details';
+
+  @override
+  String get open => 'Open';
+
+  @override
+  String get issueType => 'Issue type';
+
+  @override
+  String get issueSubType => 'Issue sub-type';
+
+  @override
+  String get initialComments => 'Initial Comments';
+
+  @override
+  String get attachments => 'Attachments';
+
+  @override
+  String get addCommentsAndAttachments => 'Add Comments/Attachments';
+
+  @override
+  String get ticketId => 'Ticket ID';
+
+  @override
+  String get lastSyncedOn => '*Last Synced on : ';
+
+  @override
+  String get dashboardCollectionSummaryNoData => '-';
+
+  @override
+  String get addAttachmentText => 'Add Attachment';
+
+  @override
+  String get acceptableTooltipText => 'Acceptable file formats: .pdf, .jpeg, .png. Maximum size per image: 2 MB';
+
+  @override
+  String get acknowledgmentImageTooltipText => 'Acceptable file formats: .pdf, .jpeg, .png, .tiff. Maximum size per image: 2 MB';
+
+  @override
+  String get okText => 'Ok';
+
+  @override
+  String get technicalError => 'Technical Error';
 }

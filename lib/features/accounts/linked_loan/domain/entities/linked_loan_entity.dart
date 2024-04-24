@@ -1,22 +1,217 @@
+import "package:collection/collection.dart";
 import "package:equatable/equatable.dart";
 
-class LinkedLoanEntity extends Equatable {
-  String headerTitle;
+import "../../../../../core/entity/contact_number_entity.dart";
+import "../../../account_details/domain/entities/contact_address_entity.dart";
 
-  LinkedLoanEntity({
-    required this.headerTitle,
+class LinkedLoanDataEntity extends Equatable {
+  int? totalNoOfAccountsToDisplay;
+  int? totalNoOfAccounts;
+  String? customerName;
+  List<LinkedLoanItemEntity>? linkedLoans;
+  List<ContactNumberEntity>? contactNumberList;
+  List<ContactAddressEntity>? contactAddressList;
+
+  LinkedLoanDataEntity({
+    this.totalNoOfAccountsToDisplay,
+    this.totalNoOfAccounts,
+    this.customerName,
+    this.linkedLoans,
+    this.contactNumberList,
+    this.contactAddressList,
   });
 
-  LinkedLoanEntity copyWith({
-    String? headerTitle,
-  }) {
-    return LinkedLoanEntity(
-      headerTitle: headerTitle ?? this.headerTitle,
+  LinkedLoanDataEntity copyWith(
+      {totalNoOfAccountsToDisplay,
+      int? totalNoOfAccounts,
+      String? customerName,
+      List<LinkedLoanItemEntity>? linkedLoans,
+      List<ContactNumberEntity>? contactNumberList,
+      List<ContactAddressEntity>? contactAddressList}) {
+    return LinkedLoanDataEntity(
+      totalNoOfAccountsToDisplay:
+          totalNoOfAccountsToDisplay ?? this.totalNoOfAccountsToDisplay,
+      totalNoOfAccounts: totalNoOfAccounts ?? this.totalNoOfAccounts,
+      customerName: customerName ?? this.customerName,
+      linkedLoans: linkedLoans ?? this.linkedLoans,
+      contactNumberList: contactNumberList ?? this.contactNumberList,
+      contactAddressList: contactAddressList ?? this.contactAddressList,
     );
   }
 
   @override
   List<Object?> get props => [
-        headerTitle,
+        totalNoOfAccountsToDisplay,
+        totalNoOfAccounts,
+        customerName,
+        linkedLoans,
+        contactNumberList,
+        contactAddressList
+      ];
+}
+
+enum LinkedLoanContractStatus {
+  disposalLoss("Disposal Loss"),
+  badDebt("Bad Debt"),
+  npa("NPA"),
+  probableNPA("Probable NPA"),
+  standard("Standard");
+
+  final String value;
+
+  const LinkedLoanContractStatus(this.value);
+
+  static LinkedLoanContractStatus? type(String value) {
+    return LinkedLoanContractStatus.values
+        .firstWhereOrNull((element) => element.value == value);
+  }
+}
+
+class LinkedLoanItemEntity extends Equatable {
+  LinkedLoanContractStatus? contractStatusType;
+  String? contractStatus;
+  int? updatesCount;
+  String? lineOfBusiness;
+  String? hpaNo;
+  String? executiveName;
+  String? allocationUser;
+  String? executiveContactNumber;
+  DispositionAlertEntity? dispositionAlert;
+  NonDispositionAlertEntity? nonDispositionAlert;
+
+  LinkedLoanItemEntity({
+    this.contractStatusType,
+    this.contractStatus,
+    this.updatesCount,
+    this.lineOfBusiness,
+    this.hpaNo,
+    this.executiveName,
+    this.allocationUser,
+    this.executiveContactNumber,
+    this.dispositionAlert,
+    this.nonDispositionAlert,
+  });
+
+  LinkedLoanItemEntity copyWith({
+    LinkedLoanContractStatus? contractStatusType,
+    String? contractStatus,
+    int? updatesCount,
+    String? lineOfBusiness,
+    String? hpaNo,
+    String? executiveName,
+    String? allocationUser,
+    String? executiveContactNumber,
+    DispositionAlertEntity? dispositionAlert,
+    NonDispositionAlertEntity? nonDispositionAlert,
+  }) {
+    return LinkedLoanItemEntity(
+      contractStatusType: contractStatusType ?? this.contractStatusType,
+      contractStatus: contractStatus ?? this.contractStatus,
+      updatesCount: updatesCount ?? this.updatesCount,
+      lineOfBusiness: lineOfBusiness ?? this.lineOfBusiness,
+      hpaNo: hpaNo ?? this.hpaNo,
+      executiveName: executiveName ?? this.executiveName,
+      allocationUser: allocationUser ?? this.allocationUser,
+      executiveContactNumber:
+          executiveContactNumber ?? this.executiveContactNumber,
+      dispositionAlert: dispositionAlert ?? this.dispositionAlert,
+      nonDispositionAlert: nonDispositionAlert ?? this.nonDispositionAlert,
+    );
+  }
+
+  @override
+  List<Object?> get props => [
+        contractStatusType,
+        contractStatus,
+        updatesCount,
+        lineOfBusiness,
+        hpaNo,
+        executiveName,
+        allocationUser,
+        executiveContactNumber,
+        dispositionAlert,
+        nonDispositionAlert,
+      ];
+}
+
+class DispositionAlertEntity extends Equatable {
+  String? disposition;
+  String? subDisposition;
+  String? actionCode;
+  String? dispositionAlertDate;
+
+  DispositionAlertEntity({
+    this.disposition,
+    this.subDisposition,
+    this.actionCode,
+    this.dispositionAlertDate,
+  });
+
+  DispositionAlertEntity copyWith({
+    String? disposition,
+    String? subDisposition,
+    String? actionCode,
+    String? dispositionAlertDate,
+  }) {
+    return DispositionAlertEntity(
+      disposition: disposition ?? this.disposition,
+      subDisposition: subDisposition ?? this.subDisposition,
+      actionCode: actionCode ?? this.actionCode,
+      dispositionAlertDate: dispositionAlertDate ?? this.dispositionAlertDate,
+    );
+  }
+
+  @override
+  List<Object?> get props => [
+        disposition,
+        subDisposition,
+        actionCode,
+        dispositionAlertDate,
+      ];
+}
+
+class NonDispositionAlertEntity extends Equatable {
+  bool? legalInitiated;
+  String? legalInitiatedDate;
+  double? paymentAmount;
+  String? paymentDate;
+  String? repossessionDate;
+  String? repossessionStatus;
+
+  NonDispositionAlertEntity({
+    this.legalInitiated,
+    this.legalInitiatedDate,
+    this.paymentAmount,
+    this.paymentDate,
+    this.repossessionDate,
+    this.repossessionStatus,
+  });
+
+  NonDispositionAlertEntity copyWith({
+    bool? legalInitiated,
+    String? legalInitiatedDate,
+    double? paymentAmount,
+    String? paymentDate,
+    String? repossessionDate,
+    String? repossessionStatus,
+  }) {
+    return NonDispositionAlertEntity(
+      legalInitiated: legalInitiated ?? this.legalInitiated,
+      legalInitiatedDate: legalInitiatedDate ?? this.legalInitiatedDate,
+      paymentAmount: paymentAmount ?? this.paymentAmount,
+      paymentDate: paymentDate ?? this.paymentDate,
+      repossessionDate: repossessionDate ?? this.repossessionDate,
+      repossessionStatus: repossessionStatus ?? this.repossessionStatus,
+    );
+  }
+
+  @override
+  List<Object?> get props => [
+        legalInitiated,
+        legalInitiatedDate,
+        paymentAmount,
+        paymentDate,
+        repossessionDate,
+        repossessionStatus,
       ];
 }

@@ -17,10 +17,11 @@ import "sub_disposition_widget.dart";
 
 class RecordPtpMomFieldWidget extends StatelessWidget {
   final RecordPtpDataState state;
+  final bool? isAllocatedUser;
   final Function() onAddNumber;
 
   RecordPtpMomFieldWidget(
-      {Key? key, required this.state, required this.onAddNumber})
+      {Key? key, required this.state,required this.onAddNumber, this.isAllocatedUser = false})
       : super(key: key);
 
   @override
@@ -98,6 +99,7 @@ class RecordPtpMomFieldWidget extends StatelessWidget {
           SubDispositionWidget(state: state),
         ],
         PTPWidgetList(
+          isAllocatedUser: isAllocatedUser,
           listOfControls: (state
                           .recordPtpEntity?.selectSubDispositionEntity?.name ??
                       "")

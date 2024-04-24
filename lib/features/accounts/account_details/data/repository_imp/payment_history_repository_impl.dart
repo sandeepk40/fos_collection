@@ -1,10 +1,12 @@
 import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:database/user/user_account_database_connector.dart";
 import "package:database/user/user_account_database_connectorImpl.dart";
+import "package:flutter/cupertino.dart";
 
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
@@ -34,7 +36,7 @@ class PaymentHistoryRepositoryImpl extends PaymentHistoryRepository {
   @override
   Future<Result<PaymentHistoryEntity>> fetchPaymentHistory(
       {String? hpaNumber, String? branchCode}) async {
-    if (await networkInfo.isConnected() == false) {
+    if (await networkInfo.isInternetAvailable() == false) {
       return Result.success(_fetchOfflinePaymentHistory(hpaNumber ?? ""));
     }
     try {
@@ -57,54 +59,65 @@ class PaymentHistoryRepositoryImpl extends PaymentHistoryRepository {
   PaymentHistoryEntity _mapPaymentHistoryEntity(
       PaymentHistoryData paymentHistoryData) {
     return PaymentHistoryEntity(
-      lastReceiptIssuedMobileNo:
-          paymentHistoryData.paymentHistory?.isNotEmpty ?? false
-              ? paymentHistoryData.paymentHistory?.first.mobileNo
-              : "",
-      currentNACHMandateStatus:
-          paymentHistoryData.currentNACHMandateStatus ?? "",
-      nachCurrentStatusTypes:
-          getNachType(paymentHistoryData.currentNACHMandateStatus ?? ""),
-      payments: paymentHistoryData.paymentHistory
-          ?.map((e) => PaymentHistoryItemEntity(
-              paymentId: e.paymentId,
-              receiptNo: e.receiptNo,
-              paymentDate: e.paymentDate,
-              paymentMode: e.paymentMode,
-              isReceiptPrintable: e.isReceiptPrintable,
-              amount: e.amount,
-              mobileNo: e.mobileNo,
-              denominationList: e.denominationList,
-              ifscCode: e.ifscCode,
-              instrumentDate: e.instrumentDate,
-              instrumentNo: e.instrumentNo,
-              transactionDetails: e.transactionDetails))
-          .toList(),
-      branch: paymentHistoryData.branch,
-      principalPlaceForBusiness: paymentHistoryData.principalPlaceForBusiness,
-      mahindraFinanceBranchAddress:
-          paymentHistoryData.mahindraFinanceBranchAddress,
-      gstinnumber: paymentHistoryData.gstinnumber,
-      state: paymentHistoryData.state,
-      hpaNo: paymentHistoryData.hpaNo,
-    );
+        lastReceiptIssuedMobileNo:
+            paymentHistoryData.paymentHistory?.isNotEmpty ?? false
+                ? paymentHistoryData.paymentHistory?.first.mobileNo
+                : "",
+        currentNACHMandateStatus:
+            paymentHistoryData.currentNACHMandateStatus ?? "",
+        nachCurrentStatusTypes:
+            getNachType(paymentHistoryData.currentNACHMandateStatus ?? ""),
+        payments: paymentHistoryData.paymentHistory
+            ?.map((e) => PaymentHistoryItemEntity(
+                paymentId: e.paymentId,
+                receiptNo: e.receiptNo,
+                paymentDate: e.paymentDate,
+                paymentMode: e.paymentMode,
+                isReceiptPrintable: e.isReceiptPrintable,
+                amount: e.amount,
+                mobileNo: e.mobileNo,
+                denominationList: e.denominationList,
+                ifscCode: e.ifscCode,
+                instrumentDate: e.instrumentDate,
+                instrumentNo: e.instrumentNo,
+                transactionDetails: e.transactionDetails,
+                status: e.status,
+                hasError: e.hasError))
+            .toList(),
+        branch: paymentHistoryData.branch,
+        principalPlaceForBusiness: paymentHistoryData.principalPlaceForBusiness,
+        mahindraFinanceBranchAddress:
+            paymentHistoryData.mahindraFinanceBranchAddress,
+        gstinnumber: paymentHistoryData.gstinnumber,
+        state: paymentHistoryData.state,
+        hpaNo: paymentHistoryData.hpaNo,
+        accountNumber: paymentHistoryData.accountNumber,
+        accountHolderName: paymentHistoryData.accountHolderName,
+        ifscCode: paymentHistoryData.ifscCode);
   }
 
   NachCurrentStatusTypes getNachType(String currentNACHMandateStatus) {
-    switch (currentNACHMandateStatus) {
-      case kActive:
-        return NachCurrentStatusTypes.active;
-      case kInActive:
-        return NachCurrentStatusTypes.inActive;
-      case kDeclined:
-        return NachCurrentStatusTypes.declined;
-      case kPending:
-        return NachCurrentStatusTypes.pending;
-      case kRejected:
-        return NachCurrentStatusTypes.rejected;
-      default:
-        return NachCurrentStatusTypes.none;
+    NachCurrentStatusTypes nachCurrentStatusTypes = NachCurrentStatusTypes.none;
+    if (currentNACHMandateStatus.isNotEmpty) {
+      switch (currentNACHMandateStatus.capitalizeWithLowercase()) {
+        case kActive:
+          nachCurrentStatusTypes = NachCurrentStatusTypes.active;
+          break;
+        case kInActive:
+          nachCurrentStatusTypes = NachCurrentStatusTypes.inActive;
+          break;
+        case kDeclined:
+          nachCurrentStatusTypes = NachCurrentStatusTypes.declined;
+          break;
+        case kPending:
+          nachCurrentStatusTypes = NachCurrentStatusTypes.pending;
+          break;
+        case kRejected:
+          nachCurrentStatusTypes = NachCurrentStatusTypes.rejected;
+          break;
+      }
     }
+    return nachCurrentStatusTypes;
   }
 
   PaymentHistoryEntity _fetchOfflinePaymentHistory(String hpaNumber) {
@@ -130,6 +143,8 @@ class PaymentHistoryRepositoryImpl extends PaymentHistoryRepository {
                   instrumentDate: e.instrumentNo,
                   instrumentNo: e.instrumentNo,
                   isReceiptPrintable: e.isReceiptPrintable,
+                  status: e.status,
+                  hasError: e.hasError,
                   denominationList: e.denominationList
                       .map((e) => DenominationEntity(
                             e.denominationValue ?? "",

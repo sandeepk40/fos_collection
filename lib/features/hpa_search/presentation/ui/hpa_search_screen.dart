@@ -11,12 +11,16 @@ import "../../../../core/components/search_widget_component.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/utils/common_utils.dart";
+import "../../../common/services/domain/repository/battery_manager.dart";
+import "../../../common/utils/battery_status_dialog_helper.dart";
+import "../../../common/add_address/presentation/ui/add_address_screen.dart";
+import "../../../common/add_address/presentation/ui/add_address_search_hpa_screen.dart";
 import "../../../add_contact/add_number/presentation/ui/screens/add_contact_screen.dart";
 import "../../../disposition/history/presentation/bloc/disposition_history_bloc.dart";
 import "../../../disposition/history/presentation/ui/disposition_history_screen.dart";
-import "../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../common/account/domain/entities/allocated_account_request_entity.dart";
 import "../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
+import "../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../payment/presentation/ui/payment_screen.dart";
 
 import "../bloc/hpa_search_bloc.dart";
@@ -114,6 +118,14 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
 
                         }
                         break;
+                      case 2:
+                        {
+                          collectionGlobalNavigatorKey.currentState
+                              ?.push(MaterialPageRoute(builder: (context) {
+                            return AddAddressSearchHpaScreen();
+                          }));
+                          break;
+                        }
                       case 3:
                         collectionGlobalNavigatorKey.currentState
                             ?.push(MaterialPageRoute(builder: (context) {
@@ -151,7 +163,11 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
                       isSupervisor:
                           state.userInfoEntity?.isSupervisor() ?? false,
                     );
-                  }));
+                  })).then((value) {
+                    context
+                        .read<HpaSearchBloc>()
+                        .add(GetBatteryLevelHpaSearchEvent());
+                  });
                 } else if (widget.navigationFrom ==
                     NavigationFrom.ptpMomBottomTab) {
                   collectionGlobalNavigatorKey.currentState
@@ -162,10 +178,25 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
                       isAllocatedUser:
                           state.allocatedAccountEntity?.allocatedUser ?? true,
                     );
-                  }));
+                  })).then((value) {
+                    context
+                        .read<HpaSearchBloc>()
+                        .add(GetBatteryLevelHpaSearchEvent());
+                  });
                 }
               } else if (state.showMessage != null) {
                 CommonUtils.showSnackBar(state.showMessage.toString(), context);
+              }
+              if (state.hpaSearchListener ==
+                  HpaSearchListener.lowBatteryLevelWarning) {
+                BatteryStatusDialogHelper.showLowBatteryDialog(
+                    buildContext: context,
+                    batteryLevelStatus: BatteryLevelStatus.warning);
+              } else if (state.hpaSearchListener ==
+                  HpaSearchListener.lowBatteryLevelDanger) {
+                BatteryStatusDialogHelper.showLowBatteryDialog(
+                    buildContext: context,
+                    batteryLevelStatus: BatteryLevelStatus.danger);
               }
             },
             builder: (context, state) {

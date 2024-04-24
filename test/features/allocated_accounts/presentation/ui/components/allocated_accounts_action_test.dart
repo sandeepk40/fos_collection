@@ -17,13 +17,14 @@ import "package:fos_collection/features/common/account_search/bloc/accounts_sear
 import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
-import "package:fos_collection/features/helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "package:fos_collection/features/helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "package:mocktail/mocktail.dart";
 import '../../../../common/account/data/datasource/local/allocated_accounts_db_datasource_test.dart';
 import "../../../../common/testable_widget_wrapper.dart";
 import '../../../../common/account/mock_data/mock_allocated_accounts_remote_data_source.dart';
 
 class MockUserInfoRepository extends Mock implements UserInfoRepository {}
+
 void main() async {
   late AllocatedAccountsActions allocatedAccountsActions;
   late MockOnlineCallApi mockOnlineCallApi;
@@ -46,19 +47,20 @@ void main() async {
       emailId: "AGARWALLA.ROHIT@MAHINDRA.COM",
       mobileNo: "9678006780");
 
+  accountsRepositoryImpl = AllocatedAccountsRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      allocatedAccountApi: MockAllocatedAccountSuccessApi(),
+      dbSource: MockAllocatedAccountSyncDBSource(),
+      accountListingDbDataSource: MockAllocatedAccountsDbSource());
+
   final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
       onlineCallRepo: OnlineCallRepositoryImpl(
           networkInfo: MockNetworkConnectivityInfo(),
           onlineCallApi: MockOnlineCallApi()),
       callStatusRepository: CallStatusRepositoryImpl(
           networkInfo: MockNetworkConnectivityInfo(),
-          callStatusInfoApi: MockCallStatusCompletedApi()));
-
-  accountsRepositoryImpl = AllocatedAccountsRepositoryImpl(
-      networkInfo: MockNetworkConnectivityInfo(),
-      allocatedAccountApi: MockAllocatedAccountSuccessApi(),
-      dbSource: MockAllocatedAccountSyncDBSource(),
-      accountListingDbDataSource: MockAllocatedAccountsDbSource());
+          callStatusInfoApi: MockCallStatusCompletedApi()),
+      allocatedAccountsRepository: accountsRepositoryImpl);
 
   final AccountsSearchBloc accountsSearchBloc =
       AccountsSearchBloc(accountListingRepo: accountsRepositoryImpl);
@@ -89,7 +91,7 @@ void main() async {
         networkInfo: MockNetworkConnectivityInfo(),
         callStatusInfoApi: mockCallStatusCompletedApi);
     when(() => mockUserInfoRepository.getUserInfo()).thenAnswer(
-          (_) => Future.value(UserInfoEntity(
+      (_) => Future.value(UserInfoEntity(
           name: userInfoEntity.name,
           branchCode: userInfoEntity.branchCode,
           designationCode: userInfoEntity.designationCode,
@@ -106,7 +108,8 @@ void main() async {
         accountListingRepo: accountsRepositoryImpl,
         filterRepositoryRepo: filterRepositoryImpl,
         onlineCallRepo: onlineCallRepositoryImpl,
-        callStatusRepository: callStatusRepositoryImpl,userInfoRepository: mockUserInfoRepository);
+        callStatusRepository: callStatusRepositoryImpl,
+        userInfoRepository: mockUserInfoRepository);
 
     final widget = TestableWidgetWrapperWithoutNavigator(
       childWidget: MultiBlocProvider(
@@ -143,7 +146,8 @@ void main() async {
         accountListingRepo: accountsRepositoryImpl,
         filterRepositoryRepo: filterRepositoryImpl,
         onlineCallRepo: onlineCallRepositoryImpl,
-        callStatusRepository: callStatusRepositoryImpl,userInfoRepository: mockUserInfoRepository);
+        callStatusRepository: callStatusRepositoryImpl,
+        userInfoRepository: mockUserInfoRepository);
 
     final widget = TestableWidgetWrapperWithoutNavigator(
       childWidget: MultiBlocProvider(
@@ -173,7 +177,8 @@ void main() async {
         accountListingRepo: accountsRepositoryImpl,
         filterRepositoryRepo: filterRepositoryImpl,
         onlineCallRepo: onlineCallRepositoryImpl,
-        callStatusRepository: callStatusRepositoryImpl,userInfoRepository: mockUserInfoRepository);
+        callStatusRepository: callStatusRepositoryImpl,
+        userInfoRepository: mockUserInfoRepository);
 
     final widget = TestableWidgetWrapperWithoutNavigator(
       childWidget: MultiBlocProvider(

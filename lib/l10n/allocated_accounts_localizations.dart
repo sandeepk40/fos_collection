@@ -1770,6 +1770,120 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'Do you want to proceed with mandate set up on the same account?'**
   String get mandateSetUpOnTheSameAccount;
+
+  /// No description provided for @businessLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Business line: '**
+  String get businessLine;
+
+  /// No description provided for @executive.
+  ///
+  /// In en, this message translates to:
+  /// **'Executive'**
+  String get executive;
+
+  /// No description provided for @contactNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact number'**
+  String get contactNumber;
+
+  /// No description provided for @update.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get update;
+
+  /// No description provided for @alertTextAmountReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'₹. {amount} received on {date}'**
+  String alertTextAmountReceived(int amount, String date);
+
+  /// No description provided for @alertTextRepossessionDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Repossession done on {date}'**
+  String alertTextRepossessionDone(String date);
+
+  /// No description provided for @alertTextLegalInitiated.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal initiated on {date}'**
+  String alertTextLegalInitiated(String date);
+
+  /// No description provided for @linkedLoanHeaderText.
+  ///
+  /// In en, this message translates to:
+  /// **'Total # of Accounts:'**
+  String get linkedLoanHeaderText;
+
+  /// No description provided for @postedDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Posted date:'**
+  String get postedDate;
+
+  /// No description provided for @settlementOfferAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Settlement offer available'**
+  String get settlementOfferAvailable;
+
+  /// No description provided for @preApprovedSettlementOfferAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Pre-approved settlement offer available'**
+  String get preApprovedSettlementOfferAvailable;
+
+  /// No description provided for @settlementValidTill.
+  ///
+  /// In en, this message translates to:
+  /// **'Settlement valid till'**
+  String get settlementValidTill;
+
+  /// No description provided for @legalInitiated.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal initiated'**
+  String get legalInitiated;
+
+  /// No description provided for @repossessionDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Repossession done'**
+  String get repossessionDone;
+
+  /// No description provided for @on.
+  ///
+  /// In en, this message translates to:
+  /// **'on'**
+  String get on;
+
+  /// No description provided for @aicChargesPending.
+  ///
+  /// In en, this message translates to:
+  /// **'AIC charges Pending'**
+  String get aicChargesPending;
+
+  /// No description provided for @totalAicOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Total AIC of'**
+  String get totalAicOf;
+
+  /// No description provided for @pendingFoCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'pending for this customer'**
+  String get pendingFoCustomer;
+
+  /// No description provided for @viewLinkedLoanUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'View linked loan updates'**
+  String get viewLinkedLoanUpdates;
 }
 
 class _AllocatedAccountLocalizationsDelegate extends LocalizationsDelegate<AllocatedAccountLocalizations> {

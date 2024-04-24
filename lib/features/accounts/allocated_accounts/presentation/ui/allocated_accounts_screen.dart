@@ -13,16 +13,14 @@ import "../../../../../core/components/contact_list_bottom_sheet.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../core/constants/allocated_accounts_widget_keys.dart";
-import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/utils/timer_service.dart";
 import "../../../../collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
 import "../../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
-import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../../widgets/offline_widget.dart";
-import "../../../account_filter/domain/entities/category_entity.dart";
+import "../../../../../core/components/filter/domain/category_entity.dart";
 import "../../allocated_accounts_constants.dart";
 import "../../filter_type.dart";
 import "../bloc/allocated_accounts_bloc.dart";
@@ -178,11 +176,6 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
   Widget build(BuildContext context) {
     return MultiBlocListener(
       listeners: [
-        BlocListener<AccountsSearchBloc, AccountsSearchDataState>(
-            listener: (context, state) {}),
-        BlocListener<AllocatedAccountsBloc,
-                AllocatedAccountsWithFilterDataState>(
-            listener: (context, state) {}),
         BlocListener<CloudTelephonyBloc, CloudTelephonyDataState>(
           listener: (context, state) {
             if (state.status ==
@@ -213,7 +206,8 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                 CloudTelephonyStateStatus.callCompleted) {
               _stopTimer();
               Navigator.pop(context);
-              widget.allocatedAccountsActions?.navigateToRecordPTP(state.hpaNumber ?? "");
+              widget.allocatedAccountsActions
+                  ?.navigateToRecordPTP(state.hpaNumber ?? "");
             } else if (state.status ==
                 CloudTelephonyStateStatus.callStatusFailure) {
               _stopTimer();
@@ -222,7 +216,8 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                 showContactListBottomSheet(
                     context, state.contactNumberListEntity);
               } else {
-                widget.allocatedAccountsActions?.navigateToRecordPTP(state.hpaNumber ?? "");
+                widget.allocatedAccountsActions
+                    ?.navigateToRecordPTP(state.hpaNumber ?? "");
               }
             }
           },
@@ -302,6 +297,13 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                             {
                               widget.allocatedAccountsActions
                                   ?.onHelpDeskKebabMenuTap();
+                              break;
+                            }
+                          case 2:
+                            {
+                              widget.allocatedAccountsActions
+                                  ?.openAddAddressScreen(context);
+                              break;
                             }
                         }
                       }),
@@ -436,7 +438,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
   }
 
   Future<bool> getNetworkStatus() async {
-    return NetworkConnectivityInfo().isConnected();
+    return NetworkConnectivityInfo().isInternetAvailable();
   }
 
   @override

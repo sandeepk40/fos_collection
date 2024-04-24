@@ -1,7 +1,7 @@
 import "package:flutter/material.dart";
 
 import "../../../../../core/constants/app_constants.dart";
-import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
 import "../../../bank_branch_deposition/presentation/ui/bank_branch_deposition_screen.dart";
 import "../bloc/pis_details_state.dart";

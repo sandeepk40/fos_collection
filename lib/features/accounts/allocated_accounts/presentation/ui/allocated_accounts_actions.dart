@@ -4,8 +4,9 @@ import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_route.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../common/account/domain/entities/contact_address_entity.dart";
+import "../../../../common/add_address/presentation/ui/add_address_search_hpa_screen.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
-import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../account_details/presentation/ui/accounts_details_screen.dart";
 
 class AllocatedAccountsActions {
@@ -20,6 +21,13 @@ class AllocatedAccountsActions {
 
   Future<void> onBackTap(BuildContext context) async {
     Navigator.pop(context);
+  }
+
+  Future<void> openAddAddressScreen(BuildContext context) async {
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (context) {
+      return AddAddressSearchHpaScreen();
+    }));
   }
 
   Future<void> onCardTap(
@@ -41,7 +49,7 @@ class AllocatedAccountsActions {
         }));
   }
 
-  Future<void> navigateToRecordPTP(String hpaNumber) async{
+  Future<void> navigateToRecordPTP(String hpaNumber) async {
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
       return RecordPtpPage(hpaNumber: hpaNumber);

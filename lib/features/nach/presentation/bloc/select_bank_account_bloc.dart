@@ -64,6 +64,7 @@ class SelectBankAccountBloc
     on<SaveBankAccountEvent>(_saveBankAccount);
     on<GetParticipatingBankListEvent>(_getParticipatingBankList);
     on<ProceedButtonEvent>(_proceedButtonAction);
+    on<EditBankAccountEvent>(_editBankAccount);
   }
 
   void handleFailure(Emitter<SelectBankAccountState> emit, Fail failure,
@@ -133,16 +134,15 @@ class SelectBankAccountBloc
     final Result<SelectBankAccountListEntity> result =
         await bankAccountsRepository.fetchBankAccountsData(event.hpaNumber);
     if (result is Success<SelectBankAccountListEntity>) {
-      var list = result.data.accountList.firstWhereOrNull(
-          (element) => element.accountStatus == NACHConstants.kActive);
+      var list = result.data.accountList
+          .firstWhereOrNull((element) => element.isRegistered == true);
       list?.customerType = "${list.customerType}${NACHConstants.kDefaultText}";
       emit(state.copyWith(
           hpaNumber: event.hpaNumber,
           isIndividual: event.isIndividual,
           borrowerCoBorrowersMap: event.borrowerCoBorrowersMap,
           selectedAccount: result.data.accountList.isNotEmpty &&
-                  result.data.accountList.first.accountStatus ==
-                      NACHConstants.kActive
+                  result.data.accountList.first.isRegistered == true
               ? result.data.accountList.first.accountNumber
               : "",
           selectBankAccountListEntity: result.data,
@@ -206,6 +206,7 @@ class SelectBankAccountBloc
         accountName: "",
         bankName: "",
         customerType: "",
+        accountType: "",
         ifscCodeErrMessage: "",
         accountNumberErrMessage: "",
         confirmAccountNumberErrMessage: "",
@@ -319,6 +320,31 @@ class SelectBankAccountBloc
     emit(state.copyWith(
         isSubmittable: addBankAccountEntity?.isAllInputValid(),
         status: SelectBankAccountStatus.showAddAccountBottomSheet));
+  }
+
+  Future<void> _editBankAccount(
+      EditBankAccountEvent event, Emitter<SelectBankAccountState> emit) async {
+    addBankAccountEntity?.customerType =
+        event.selectBankAccountEntity?.customerType;
+    addBankAccountEntity?.ifscCode = event.selectBankAccountEntity?.ifscCode;
+    addBankAccountEntity?.bankName = event.selectBankAccountEntity?.bankName;
+    addBankAccountEntity?.accountNumber =
+        event.selectBankAccountEntity?.accountNumber;
+    addBankAccountEntity?.accountHolderName =
+        event.selectBankAccountEntity?.accountHolderName;
+    addBankAccountEntity?.accountType =
+        event.selectBankAccountEntity?.accountType;
+    addBankAccountEntity?.bankAccountDetailsId =
+        event.selectBankAccountEntity?.bankAccountDetailsId;
+
+    emit(state.copyWith(
+        accountName: event.selectBankAccountEntity?.accountHolderName,
+        bankName: event.selectBankAccountEntity?.bankName,
+        customerType: event.selectBankAccountEntity?.customerType,
+        accountType: event.selectBankAccountEntity?.accountType,
+        showIFSCConfirmButton: true,
+        isSubmittable: addBankAccountEntity?.isAllInputValid(),
+        status: SelectBankAccountStatus.editBankAccount));
   }
 
   Future<void> _saveBankAccount(

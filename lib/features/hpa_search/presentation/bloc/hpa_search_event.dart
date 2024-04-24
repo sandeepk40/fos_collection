@@ -16,3 +16,8 @@ class OnCheckInternetEvent extends HpaSearchEvent {
   @override
   List<Object?> get props => [];
 }
+
+class GetBatteryLevelHpaSearchEvent extends HpaSearchEvent {
+  @override
+  List<Object?> get props => [];
+}

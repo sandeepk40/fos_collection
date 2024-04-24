@@ -33,6 +33,8 @@ class GetAccountDetailsEvent extends AccountDetailsEvent {
       this.legalInitiated});
 }
 
+class GetBatteryLevelAccDetailsEvent extends AccountDetailsEvent {}
+
 class noContactDetailsPresent extends AccountDetailsEvent {
   const noContactDetailsPresent();
 }
@@ -55,8 +57,11 @@ class GetSOAPdfEvent extends AccountDetailsEvent {
 class ContactApplicationClickEvent extends AccountDetailsEvent {
   final ContactActionItemType? contactActionItemType;
   final List<ContactNumberEntity> contactList;
+  final String hpaNumber;
   ContactApplicationClickEvent(
-      {required this.contactActionItemType, required this.contactList});
+      {required this.contactActionItemType,
+      required this.contactList,
+      required this.hpaNumber});
 }
 
 class GetStatCardClickEvent extends AccountDetailsEvent {
@@ -102,4 +107,19 @@ class PrintReceiptEvent extends AccountDetailsEvent {
 class GetLegalHistoryEvent extends AccountDetailsEvent {
   final DocSubTypes docSubTypes;
   const GetLegalHistoryEvent({required this.docSubTypes});
+}
+
+class PennyDropEvent extends AccountDetailsEvent {
+  final PaymentHistoryEntity? paymentHistoryEntity;
+  final int? count;
+  final bool isTryAgain;
+  const PennyDropEvent(
+      {required this.paymentHistoryEntity,
+      this.count,
+      this.isTryAgain = false});
+}
+
+class ViewMoreOrLessEvent extends AccountDetailsEvent {
+  final bool? isAlertListExpanded;
+  const ViewMoreOrLessEvent({this.isAlertListExpanded});
 }

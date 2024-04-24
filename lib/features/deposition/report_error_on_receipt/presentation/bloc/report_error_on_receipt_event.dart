@@ -13,6 +13,15 @@ class GetReportErrorOnReceiptsEvent extends ReportErrorOnReceiptEvent {
 }
 
 class ReportErrorReceiptEvent extends ReportErrorOnReceiptEvent {
-  final String receiptNo;
-  const ReportErrorReceiptEvent({required this.receiptNo});
+  final List<String> receiptNos;
+  const ReportErrorReceiptEvent({required this.receiptNos});
+}
+
+class SelectManuallyReceiptsEvent extends ReportErrorOnReceiptEvent {
+  final bool? selectedValue;
+  final int index;
+  final bool? isRecentReceipt;
+
+  const SelectManuallyReceiptsEvent(
+      {this.selectedValue, required this.index, this.isRecentReceipt = false});
 }

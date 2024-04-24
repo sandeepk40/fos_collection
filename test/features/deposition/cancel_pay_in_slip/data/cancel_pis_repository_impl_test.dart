@@ -47,7 +47,7 @@ void main() {
         CancelPayInSlipRequestModel(pisNumbers: ["123456", "123654"]);
     test("Cancel Pay-In Slip when Network is connected", () async {
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockCancelPISApi.cancelPayInSlipService(
               cancelPayInSlipRequestModel: cancelPayInSlipRequestModel))
@@ -63,7 +63,7 @@ void main() {
       CancelPayInSlipResponseModel cancelPayInSlipResponseModel =
           CancelPayInSlipResponseModel(status: "failure", data: "");
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(false));
       when(() => mockCancelPISApi.cancelPayInSlipService(
               cancelPayInSlipRequestModel: cancelPayInSlipRequestModel))
@@ -79,7 +79,7 @@ void main() {
       CancelPayInSlipResponseModel cancelPayInSlipResponseModel =
           CancelPayInSlipResponseModel(status: "failure", data: "");
       // Stub the `sound` method.
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockCancelPISApi.cancelPayInSlipService(
               cancelPayInSlipRequestModel: cancelPayInSlipRequestModel))
@@ -93,7 +93,7 @@ void main() {
 
     test("Cancel Pay-In Slip when API failure, failure => Api Error", () async {
       // Arrange
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockCancelPISApi.cancelPayInSlipService(
               cancelPayInSlipRequestModel: cancelPayInSlipRequestModel))

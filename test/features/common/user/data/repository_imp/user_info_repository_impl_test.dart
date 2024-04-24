@@ -48,18 +48,18 @@ void main() {
 
   test("Network Status when connected", () async {
     // Stub the `sound` method.
-    when(() => mockNetworkConnectivityInfo.isConnected())
+    when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(true));
-    final result = await mockNetworkConnectivityInfo.isConnected();
+    final result = await mockNetworkConnectivityInfo.isInternetAvailable();
     //assert
     expect(result, equals(true));
   });
 
   test("Network Status when not connected", () async {
     // Stub the `sound` method.
-    when(() => mockNetworkConnectivityInfo.isConnected())
+    when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(false));
-    final result = await mockNetworkConnectivityInfo.isConnected();
+    final result = await mockNetworkConnectivityInfo.isInternetAvailable();
     //Assert
     expect(result, equals(false));
   });
@@ -79,7 +79,7 @@ void main() {
     var response =
         UserInfoResponseModel(status: "success", data: userInfoResponseData);
     // Stub the `sound` method.
-    when(() => mockNetworkConnectivityInfo.isConnected())
+    when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(true));
     when(() => mockUserInfoApi.fetchLandingCollectionsData())
         .thenAnswer((_) => Future.value(response));
@@ -93,7 +93,7 @@ void main() {
     var expectedResponse =
         UserInfoResponseModel(status: "failure", data: userInfoResponseData);
     // Stub the `sound` method.
-    when(() => mockNetworkConnectivityInfo.isConnected())
+    when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(true));
     when(() => mockUserInfoApi.fetchLandingCollectionsData())
         .thenAnswer((_) => Future.value(expectedResponse));

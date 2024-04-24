@@ -111,13 +111,13 @@ class CollectionDashboardBloc
 
   FutureOr<void> _onDataSync(StartAccountSyncEvent event,
       Emitter<CollectionDashboardDataState> emit) async {
-    if (!await connectivityInfo.isConnected()) {
+    if (!await connectivityInfo.isInternetAvailable()) {
       emit(state.copyWith(
           errorMessage: noInternetConnection,
           status: CollectionDashboardStatus.loaded));
       return;
     }
-    emit(state.copyWith(status: CollectionDashboardStatus.loading));
+   // emit(state.copyWith(status: CollectionDashboardStatus.loading));
     isolateOutboundSyncManager.delegate = this;
     isolateOutboundSyncManager.executeOutbound();
     await Future.wait([
@@ -165,7 +165,7 @@ class CollectionDashboardBloc
   }
 
   Future<bool> getNetworkStatus() async {
-    return NetworkConnectivityInfo().isConnected();
+    return NetworkConnectivityInfo().isInternetAvailable();
   }
 
   @override

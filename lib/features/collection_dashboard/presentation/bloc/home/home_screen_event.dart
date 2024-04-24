@@ -37,3 +37,19 @@ class XOXOUrlLaunchTapEvent extends HomeScreenEvent {
   @override
   List<Object?> get props => [];
 }
+
+class CollectionsRefreshEvent extends HomeScreenEvent {
+  const CollectionsRefreshEvent();
+
+  @override
+  List<Object?> get props => [];
+}
+
+class FetchDashboardDetails extends HomeScreenEvent {
+  final UserInfoEntity? userInfoEntity;
+
+  const FetchDashboardDetails({required this.userInfoEntity});
+
+  @override
+  List<Object?> get props => [this.userInfoEntity];
+}

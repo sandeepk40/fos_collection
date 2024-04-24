@@ -129,6 +129,21 @@ class MockAllocatedAccountSyncDBSource implements AllocatedAccountSyncDBSource {
     // TODO: implement addContactNumber
     throw UnimplementedError();
   }
+
+ @override
+  Future<bool> addAddressAllocatedAccount({required String hpaNumber, required List<ContactAddressListDB> contactAddressListDB}) {
+    // TODO: implement addAddressAllocatedAccount
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<bool> updatePaymentReceiptStatus(
+      {required String hpaNumber,
+      required bool hasError,
+      required String receiptNo}) {
+    // TODO: implement updatePaymentReceiptStatus
+    throw UnimplementedError();
+  }
 }
 
 void main() {
@@ -150,6 +165,7 @@ void main() {
       (WidgetTester tester) async {
     final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
         RecordPtpRepositoryManagerImpl(
+          allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpMomApi: MockRecordPtpApi(),
       dataSource: mockDBSource,
@@ -180,6 +196,7 @@ void main() {
   testWidgets("Collect Payment on info tap State", (WidgetTester tester) async {
     final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
         RecordPtpRepositoryManagerImpl(
+          allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpMomApi: MockRecordPtpApi(),
       dataSource: mockDBSource,
@@ -219,6 +236,7 @@ void main() {
       (WidgetTester tester) async {
     final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
         RecordPtpRepositoryManagerImpl(
+          allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpMomApi: MockRecordPtpApi(),
       dataSource: mockDBSource,
@@ -255,6 +273,7 @@ void main() {
       (WidgetTester tester) async {
     final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
         RecordPtpRepositoryManagerImpl(
+          allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpMomApi: MockRecordPtpApi(),
       dataSource: mockDBSource,
@@ -298,6 +317,7 @@ void main() {
       (WidgetTester tester) async {
     final RecordPtpRepositoryManagerImpl recordPtpMomRepositoryImpl =
         RecordPtpRepositoryManagerImpl(
+          allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
       networkInfo: MockNetworkConnectivityInfo(),
       recordPtpMomApi: MockRecordPtpApiFailure(),
       dataSource: mockDBSource,

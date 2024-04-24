@@ -9,6 +9,8 @@ import "package:fos_collection/features/collection_dashboard/presentation/bloc/h
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/account/utils/allocated_accounts_utils.dart";
+import "package:fos_collection/features/common/collection_summary/domain/repo/collection_summary_repo.dart";
+import "package:fos_collection/features/common/collection_summary/domain/sync_status.dart";
 import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/notifications/domain/repositories/notifications_repository.dart";
@@ -31,6 +33,8 @@ class MockNotificationRepository extends Mock
 
 class MockDashboardRepository extends Mock implements DashboardRepository {}
 
+class MockCollectionSummaryRepo extends Mock implements CollectionSummaryRepo {}
+
 late MockAllocatedAccountsRepository mockAllocatedAccountsRepository;
 late MockUserInfoRepository mockUserInfoRepository;
 late HomeScreenBloc homeScreenBloc;
@@ -38,6 +42,7 @@ late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
 late MockNotificationRepository mockNotificationRepository;
 late MockDashboardRepository mockDashboardRepository;
 late URLLauncherHelper urlLauncherHelper;
+late MockCollectionSummaryRepo mockCollectionSummaryRepo;
 
 void init() {
   mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
@@ -45,6 +50,7 @@ void init() {
   mockAllocatedAccountsRepository = MockAllocatedAccountsRepository();
   mockNotificationRepository = MockNotificationRepository();
   mockDashboardRepository = MockDashboardRepository();
+  mockCollectionSummaryRepo = MockCollectionSummaryRepo();
   urlLauncherHelper = URLLauncherHelper();
   homeScreenBloc = HomeScreenBloc(
       networkConnectivityInfo: mockNetworkConnectivityInfo,
@@ -52,7 +58,8 @@ void init() {
       userInfoRepository: mockUserInfoRepository,
       notificationsRepo: mockNotificationRepository,
       dashboardRepository: mockDashboardRepository,
-      urlLauncherHelper: urlLauncherHelper);
+      urlLauncherHelper: urlLauncherHelper,
+      collectionSummaryRepo: mockCollectionSummaryRepo);
 }
 
 void main() {
@@ -109,7 +116,7 @@ void main() {
     test("emits HomeScreenLoadedState when HomeSearchIconTapEvent is added",
         () async {
       // Act
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockNotificationRepository.getUnReadNotificationCount())
           .thenAnswer((_) => Future.value(2));
@@ -125,7 +132,7 @@ void main() {
         "emits AllocatedAccountsLoadedState when GetLandingCollectionsEvent is added",
         () async {
       // Arrange
-      when(() => mockNetworkConnectivityInfo.isConnected())
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockNotificationRepository.getUnReadNotificationCount())
           .thenAnswer((_) => Future.value(2));
@@ -147,11 +154,13 @@ void main() {
           userAccessType: UserAccessType.fieldExecutive,
           isSuperVisor: false)).thenAnswer(
         (_) => Future.value(Success(HomeScreenEntity(
-            myCollectionSummary: [],
-            myTasksList: [],
-            performanceMetricList: [],
-            xoxodayIncentive: "",
-            xoxodayUrl: ""))),
+          myCollectionSummary: [],
+          myTasksList: [],
+          performanceMetricList: [],
+          xoxodayIncentive: "",
+          xoxodayUrl: "",
+          syncStatus: SyncStatus.Success,
+        ))),
       );
       // Act
       homeScreenBloc.add(GetLandingCollectionsEvent());
@@ -174,7 +183,7 @@ void main() {
   test("emits FetchUserData when GetLandingCollectionsEvent is added",
       () async {
     // Arrange
-    when(() => mockNetworkConnectivityInfo.isConnected())
+    when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(true));
     when(() => mockNotificationRepository.getUnReadNotificationCount())
         .thenAnswer((_) => Future.value(2));
@@ -196,11 +205,13 @@ void main() {
         userAccessType: UserAccessType.fieldExecutive,
         isSuperVisor: false)).thenAnswer(
       (_) => Future.value(Success(HomeScreenEntity(
-          myCollectionSummary: [],
-          myTasksList: [],
-          performanceMetricList: [],
-          xoxodayIncentive: "",
-          xoxodayUrl: ""))),
+        myCollectionSummary: [],
+        myTasksList: [],
+        performanceMetricList: [],
+        xoxodayIncentive: "",
+        xoxodayUrl: "",
+        syncStatus: SyncStatus.Success,
+      ))),
     );
 
     when(() => mockUserInfoRepository.fetchUserInfoData()).thenAnswer(
@@ -235,7 +246,7 @@ void main() {
   });
 
   test("Emit Error States User Data", () async {
-    when(() => mockNetworkConnectivityInfo.isConnected())
+    when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(true));
 
     when(() => mockNotificationRepository.getUnReadNotificationCount())
@@ -258,11 +269,13 @@ void main() {
         userAccessType: UserAccessType.fieldExecutive,
         isSuperVisor: false)).thenAnswer(
       (_) => Future.value(Success(HomeScreenEntity(
-          myCollectionSummary: [],
-          myTasksList: [],
-          performanceMetricList: [],
-          xoxodayIncentive: "",
-          xoxodayUrl: ""))),
+        myCollectionSummary: [],
+        myTasksList: [],
+        performanceMetricList: [],
+        xoxodayIncentive: "",
+        xoxodayUrl: "",
+        syncStatus: SyncStatus.Success,
+      ))),
     );
 
     when(() => mockUserInfoRepository.fetchUserInfoData())
@@ -304,7 +317,7 @@ void main() {
       "emits HomeScreenLoadedState when SearchScreenSearchIconTapEvent is added",
       () async {
     // Arrang
-    when(() => mockNetworkConnectivityInfo.isConnected())
+    when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(true));
     when(() => mockNotificationRepository.getUnReadNotificationCount())
         .thenAnswer((_) => Future.value(2));
@@ -314,6 +327,17 @@ void main() {
       (_) => Future.value(
         Success(AllocatedAccountDataEntity(listAllocatedAccounts, 1)),
       ),
+    );
+
+    when(() => mockUserInfoRepository.getUserInfo()).thenAnswer(
+      (_) => Future.value(UserInfoEntity(
+          name: userInfoEntity.name,
+          branchCode: userInfoEntity.branchCode,
+          designationCode: userInfoEntity.designationCode,
+          emailId: userInfoEntity.emailId,
+          mobileNo: userInfoEntity.mobileNo,
+          empCode: userInfoEntity.empCode,
+          userRole: userInfoEntity.userRole)),
     );
 
     // Act
@@ -328,7 +352,7 @@ void main() {
       "emits AllocatedAccountsLoadedState with Allocated Accounts List Empty when GetAllocatedAccountsEvent is added",
       () async {
     // Arrange
-    when(() => mockNetworkConnectivityInfo.isConnected())
+    when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(true));
     when(() => mockNotificationRepository.getUnReadNotificationCount())
         .thenAnswer((_) => Future.value(2));
@@ -343,6 +367,17 @@ void main() {
         )),
       ),
     );
+
+    when(() => mockUserInfoRepository.getUserInfo()).thenAnswer(
+      (_) => Future.value(UserInfoEntity(
+          name: userInfoEntity.name,
+          branchCode: userInfoEntity.branchCode,
+          designationCode: userInfoEntity.designationCode,
+          emailId: userInfoEntity.emailId,
+          mobileNo: userInfoEntity.mobileNo,
+          empCode: userInfoEntity.empCode,
+          userRole: userInfoEntity.userRole)),
+    );
     // Act
     homeScreenBloc
         .add(SearchScreenSearchIconTapEvent(searchText: "LOREM123456354"));
@@ -353,7 +388,7 @@ void main() {
   });
 
   test("Emit Error States Verify when OnSearchIconTapEvent is added", () async {
-    when(() => mockNetworkConnectivityInfo.isConnected())
+    when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(true));
 
     when(() => mockNotificationRepository.getUnReadNotificationCount())
@@ -363,6 +398,16 @@ void main() {
         .thenAnswer((_) => Future.value(
               Fail(ErrorResponse("", [""])),
             ));
+    when(() => mockUserInfoRepository.getUserInfo()).thenAnswer(
+      (_) => Future.value(UserInfoEntity(
+          name: userInfoEntity.name,
+          branchCode: userInfoEntity.branchCode,
+          designationCode: userInfoEntity.designationCode,
+          emailId: userInfoEntity.emailId,
+          mobileNo: userInfoEntity.mobileNo,
+          empCode: userInfoEntity.empCode,
+          userRole: userInfoEntity.userRole)),
+    );
     // Act
     homeScreenBloc
         .add(SearchScreenSearchIconTapEvent(searchText: "LOREM123456354"));

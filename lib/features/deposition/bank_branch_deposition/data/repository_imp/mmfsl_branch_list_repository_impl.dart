@@ -23,7 +23,7 @@ class MMFSLBranchListRepositoryImpl extends MMFSLBranchListRepository {
 
   @override
   Future<Result<List<MMFSLBranchDetailEntity>>> getMMFSLBranches() async {
-    if (await networkInfo.isConnected() == false) {
+    if (await networkInfo.isInternetAvailable() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {

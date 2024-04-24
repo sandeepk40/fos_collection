@@ -5,27 +5,36 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 
 import "../../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../../core/utils/date_time_helper.dart";
 import "../../../../../../core/utils/fos_number_formatter.dart";
+import "../../../../../common/collection_summary/domain/sync_status.dart";
 import "../../../../domain/entities/collection_summary/collection_summary_entity.dart";
 import "../../../../domain/entities/collection_summary/collection_summary_metrics_type.dart";
 import "../header_title_widget.dart";
 import "collection_toggle_button_widget.dart";
+import "compact_sync_status_widget.dart";
 import "home_collection_activity_details_widget.dart";
 import "home_collection_summary_item.dart";
 
 class HomeCollectionSummaryWidget extends StatelessWidget {
   final List<CollectionSummaryEntity> myCollectionSummary;
-  final bool isSuperVisor;
+  bool isSuperVisor;
   final bool isOnline;
-
+  final SyncStatus syncStatus;
+  final DateTime? lastSynced;
   final void Function()? onGoActionTapped;
+  final void Function()? onRefreshTapped;
 
   HomeCollectionSummaryWidget({
     required this.myCollectionSummary,
     bool? isSuperVisor,
     required this.isOnline,
     this.onGoActionTapped,
-  }) : isSuperVisor = isSuperVisor ?? false;
+    this.onRefreshTapped,
+    SyncStatus? status,
+    this.lastSynced,
+  })  : isSuperVisor = isSuperVisor ?? false,
+        syncStatus = status ?? SyncStatus.none;
 
   late ValueNotifier<CollectionSummaryEntity> selectedCollectionSummaryNotifier;
   CollectionSummaryEntity? collectionSummaryEntity;
@@ -42,12 +51,38 @@ class HomeCollectionSummaryWidget extends StatelessWidget {
             children: [
               Container(
                 padding: const EdgeInsets.only(
-                    top: Constants.kPadding24, bottom: Constants.kSize12),
+                  top: Constants.kPadding24,
+                  bottom: Constants.kPadding12,
+                ),
                 child: HeaderTitleWidget(
                   iconData: isSuperVisor
                       ? FOSIcons.performance_icon
                       : FOSIcons.collection_summary,
-                  trailingIconData:( isSuperVisor && isOnline)? FOSIcons.arrow_icon : null,
+                  trailingIconData:
+                      (isSuperVisor && isOnline) ? FOSIcons.arrow_icon : null,
+                  titleActionIconData: (isSuperVisor && isOnline)
+                      ? () {
+                          return RawMaterialButton(
+                            materialTapTargetSize:
+                                MaterialTapTargetSize.shrinkWrap,
+                            onPressed: isRefreshEnabled(syncStatus)
+                                ? onRefreshTapped
+                                : null,
+                            shape: const CircleBorder(),
+                            constraints: const BoxConstraints.tightFor(
+                              width: Constants.kSize32,
+                              height: Constants.kSize32,
+                            ),
+                            child: Icon(
+                              FOSIcons.refresh,
+                              color: context
+                                  .getColor(AppColor.secondary_blue)
+                                  .withAlpha(getAlphaColorForState()),
+                              size: Constants.kSize16,
+                            ),
+                          );
+                        }
+                      : null,
                   title: isSuperVisor
                       ? context.collectionCommonLocalization.myTeamsActivity
                       : context.collectionCommonLocalization.collectionSummary,
@@ -67,6 +102,15 @@ class HomeCollectionSummaryWidget extends StatelessWidget {
                   children: [
                     Row(
                       children: [
+                        Visibility(
+                          visible: isSuperVisor,
+                          child: Padding(
+                            padding: const EdgeInsets.only(left: 16),
+                            child: CompactSyncStatusWidget(
+                              syncStatus: syncStatus,
+                            ),
+                          ),
+                        ),
                         const Spacer(),
                         Container(
                           padding: const EdgeInsets.only(
@@ -105,8 +149,7 @@ class HomeCollectionSummaryWidget extends StatelessWidget {
                                   .map((e) {
                                 return Expanded(
                                   child: HomeCollectionSummaryItem(
-                                    title:
-                                        "${FosNumberFormatter.formatAmount(e.value, symbol: "${e.unit}")}",
+                                    title: getMetricData(context, e),
                                     subTitle: mapToSubTitle(context, e.type),
                                   ),
                                 );
@@ -123,13 +166,57 @@ class HomeCollectionSummaryWidget extends StatelessWidget {
                       myCollectionSummaryWidgetList:
                           selectedCollectionSummaryNotifier
                               .value.activityDetails,
+                      isSuperVisor: isSuperVisor,
+                      lastSynced: lastSynced,
                     ),
                   ],
                 ),
               ),
+              Visibility(
+                visible: isSuperVisor,
+                child: lastSynced != null
+                    ? Row(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(top: 12, bottom: 12),
+                            child: Text(
+                              "${context.collectionCommonLocalization.lastSyncedOn}${_formatDate(lastSynced)}",
+                              textAlign: TextAlign.left,
+                              style: TextStyle(
+                                color: context.getColor(AppColor.primary_black),
+                                fontSize: 12.0,
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                          ),
+                        ],
+                      )
+                    : SizedBox(),
+              )
             ],
           );
         });
+  }
+
+  String getMetricData(BuildContext context, CollectionSummaryMetricsEntity e) {
+    if (isSuperVisor && lastSynced == null) {
+      return context
+          .collectionCommonLocalization.dashboardCollectionSummaryNoData;
+    } else {
+      return "${FosNumberFormatter.formatAmount(e.value, symbol: "${e.unit}")}";
+    }
+  }
+
+  int getAlphaColorForState() {
+    return isRefreshEnabled(syncStatus) ? 255 : 125;
+  }
+
+  bool isRefreshEnabled(SyncStatus syncStatus) {
+    return syncStatus != SyncStatus.inProgress;
+  }
+
+  String _formatDate(DateTime? dateTime) {
+    return DateTimeHelper.getCollectionsLastSyncedDate(dateTime);
   }
 
   String mapToSubTitle(
@@ -137,7 +224,7 @@ class HomeCollectionSummaryWidget extends StatelessWidget {
     switch (type) {
       case CollectionSummaryMetricsType.totalCollection:
         return context.collectionCommonLocalization.totalCollections;
-      case CollectionSummaryMetricsType.cashDdChkCollection:
+      case CollectionSummaryMetricsType.cashDDChkCollection:
         return context.collectionCommonLocalization.cashDDCheque;
       case CollectionSummaryMetricsType.digitalCollection:
         return context.collectionCommonLocalization.digitalPayments;

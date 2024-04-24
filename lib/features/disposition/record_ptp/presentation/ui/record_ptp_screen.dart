@@ -11,6 +11,8 @@ import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
+import "../../../../common/add_address/presentation/ui/add_address_screen.dart";
 import "../../../../add_contact/add_number/presentation/ui/screens/add_contact_screen.dart";
 import "../../../disposition_widget_keys.dart";
 import "../../utils/disposition_utils.dart";
@@ -22,7 +24,6 @@ import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
 import "../../../../../core/utils/user_restrictions_dialog_helper.dart";
-import "../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../history/presentation/bloc/disposition_history_bloc.dart";
 import "../../../history/presentation/ui/disposition_history_screen.dart";
@@ -125,79 +126,124 @@ class _RecordPtpViewState extends State<RecordPtpView> {
           },
         ),
         trailingIcons: <Widget>[
-          BlocConsumer<RecordPtpBloc, RecordPtpDataState>(
-            listener: (context, state) {},
-            builder: (context, state) {
-              return kebabMenuButton(
-                  key: GlobalKey(),
-                  menuOptions: [
-                    MenuOptionModel(
-                        menuType: MenuOptions.viewPtpMomHistory,
-                        isEnabled: state.isOffline ?? false ? false : true,
-                        index: 0),
-                    MenuOptionModel(
-                        menuType: MenuOptions.addContactNumber,
-                        isEnabled: state.isAddNumber ?? false ? true : false,
-                        index: 1),
-                    MenuOptionModel(
-                        menuType: MenuOptions.addAddress,
-                        isEnabled: state.isOffline ?? false ? false : true,
-                        index: 2),
-                    MenuOptionModel(
-                        menuType: MenuOptions.helpDesk,
-                        isEnabled: true,
-                        index: 3),
-                  ],
-                  popList: [],
-                  onItemSelected: (onItemSelected) {
-                    switch (onItemSelected) {
-                      case 0:
-                        {
-                          collectionGlobalNavigatorKey.currentState
-                              ?.push(MaterialPageRoute(builder: (buildContext) {
-                            return BlocProvider(
-                              create: (buildContext) => DispositionHistoryBloc()
-                                ..add(IntialDataEvent(
-                                    hpaNumber: context
-                                            .read<RecordPtpBloc>()
-                                            .recordPtpMomEntity
-                                            .allocatedAccountEntity
-                                            ?.loanAccountNumber ??
-                                        "")),
-                              child: DispositionHistoryScreen(),
-                            );
-                          }));
-                          break;
-                        }
-                      case 1:
-                        {
-                          collectionGlobalNavigatorKey.currentState
-                              ?.push(MaterialPageRoute(builder: (context) {
-                            return AddContactScreen(
-                                isSearched: true,
-                                hpaNumber: state
+          FutureBuilder<bool>(
+            future: CommonUtils.getNetworkStatus(),
+            builder: (BuildContext context, AsyncSnapshot<bool> snapshot) {
+              return BlocBuilder<RecordPtpBloc, RecordPtpDataState>(
+                builder: (context, state) {
+                  return kebabMenuButton(
+                      key: GlobalKey(),
+                      menuOptions: [
+                        MenuOptionModel(
+                            menuType: MenuOptions.viewPtpMomHistory,
+                            isEnabled: snapshot.data ?? false,
+                            index: 0),
+                        MenuOptionModel(
+                            menuType: MenuOptions.addContactNumber,
+                            isEnabled: state.isAddNumber ?? false ? true : false,
+                            index: 1),
+                        MenuOptionModel(
+                            menuType: MenuOptions.addAddress,
+                            isEnabled: ((snapshot.data ?? false) &&
+                                (state.recordPtpEntity?.allocatedAccountEntity
+                                            ?.addressEntity !=
+                                        null &&
+                                    state
+                                            .recordPtpEntity!
+                                            .allocatedAccountEntity!
+                                            .addressEntity!
+                                            .length <
+                                        kAddressCount)),
+                            index: 2),
+                        MenuOptionModel(
+                            menuType: MenuOptions.helpDesk,
+                            isEnabled: true,
+                            index: 3),
+                      ],
+                      popList: [],
+                      onItemSelected: (onItemSelected) {
+                        switch (onItemSelected) {
+                          case 0:
+                            {
+                              collectionGlobalNavigatorKey.currentState?.push(
+                                  MaterialPageRoute(builder: (buildContext) {
+                                return BlocProvider(
+                                  create: (buildContext) =>
+                                      DispositionHistoryBloc()
+                                        ..add(IntialDataEvent(
+                                            hpaNumber: context
+                                                    .read<RecordPtpBloc>()
+                                                    .recordPtpMomEntity
+                                                    .allocatedAccountEntity
+                                                    ?.loanAccountNumber ??
+                                                "")),
+                                  child: DispositionHistoryScreen(),
+                                );
+                              }));
+                              break;
+                            }
+                          case 1:
+                            {
+                              collectionGlobalNavigatorKey.currentState
+                                  ?.push(MaterialPageRoute(builder: (context) {
+                                return AddContactScreen(
+                                    isSearched: true,
+                                    hpaNumber: state
                                         .recordPtpEntity
                                         ?.allocatedAccountEntity
                                         ?.loanAccountNumber ??
-                                    "",
-                                contactNumberList: state
+                                        "",
+                                    contactNumberList: state
                                         .recordPtpEntity
                                         ?.allocatedAccountEntity
                                         ?.contactNumberList ??
-                                    []);
-                          }));
+                                        []);
+                              }));
+                            }
+                            break;
+                          case 2:
+                            collectionGlobalNavigatorKey.currentState?.push(
+                                MaterialPageRoute(builder: (buildContext) {
+                              return AddAddressScreen(
+                                  addressType:
+                                      CommonUtils.getAddressTypeNotAdded(state
+                                              .recordPtpEntity
+                                              ?.allocatedAccountEntity
+                                              ?.addressEntity ??
+                                          []),
+                                  phoneNumber:
+                                      CommonUtils.getPrimaryContactNumber(state
+                                              .recordPtpEntity
+                                              ?.allocatedAccountEntity
+                                              ?.contactNumberList ??
+                                          []),
+                                  hpaNumber: context
+                                          .read<RecordPtpBloc>()
+                                          .recordPtpMomEntity
+                                          .allocatedAccountEntity
+                                          ?.loanAccountNumber ??
+                                      "");
+                            })).then((addAdressEntity) {
+                              if (addAdressEntity != null) {
+                                context.read<RecordPtpBloc>().add(
+                                    UpdateAddAddressEvent(
+                                        isAllocatedUser:
+                                            widget.isAllocatedUser));
+                              }
+                            });
+                            break;
+                          case 3:
+                            {
+                              collectionGlobalNavigatorKey.currentState
+                                  ?.push(MaterialPageRoute(builder: (context) {
+                                return RaiseATicketScreen();
+                              }));
+                            }
+                            break;
                         }
-                        break;
-                      case 3:
-                        {
-                          collectionGlobalNavigatorKey.currentState
-                              ?.push(MaterialPageRoute(builder: (context) {
-                            return RaiseATicketScreen();
-                          }));
-                        }
-                        break;
-                    }
-                  });
+                      });
+                },
+              );
             },
           ),
         ],
@@ -366,6 +412,7 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                                   RecordPtpMomFieldWidget(
                                     key: ValueKey("k_RecordPtpMomFields"),
                                     state: state,
+          isAllocatedUser: widget.isAllocatedUser),
                                     onAddNumber: () {
                                       collectionGlobalNavigatorKey.currentState
                                           ?.push(MaterialPageRoute(

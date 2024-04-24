@@ -843,4 +843,67 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get mandateSetUpOnTheSameAccount => 'Do you want to proceed with mandate set up on the same account?';
+
+  @override
+  String get businessLine => 'Business line: ';
+
+  @override
+  String get executive => 'Executive';
+
+  @override
+  String get contactNumber => 'Contact number';
+
+  @override
+  String get update => 'Update';
+
+  @override
+  String alertTextAmountReceived(int amount, String date) {
+    return '₹. $amount received on $date';
+  }
+
+  @override
+  String alertTextRepossessionDone(String date) {
+    return 'Repossession done on $date';
+  }
+
+  @override
+  String alertTextLegalInitiated(String date) {
+    return 'Legal initiated on $date';
+  }
+
+  @override
+  String get linkedLoanHeaderText => 'Total # of Accounts:';
+
+  @override
+  String get postedDate => 'Posted date:';
+
+  @override
+  String get settlementOfferAvailable => 'Settlement offer available';
+
+  @override
+  String get preApprovedSettlementOfferAvailable => 'Pre-approved settlement offer available';
+
+  @override
+  String get settlementValidTill => 'Settlement valid till';
+
+  @override
+  String get legalInitiated => 'Legal initiated';
+
+  @override
+  String get repossessionDone => 'Repossession done';
+
+  @override
+  String get on => 'on';
+
+  @override
+  String get aicChargesPending => 'AIC charges Pending';
+
+  @override
+  String get totalAicOf => 'Total AIC of';
+
+  @override
+  String get pendingFoCustomer => 'pending for this customer';
+
+  @override
+  String get viewLinkedLoanUpdates => 'View linked loan updates';
 }

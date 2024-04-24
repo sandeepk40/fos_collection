@@ -14,6 +14,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../domain/entities/select_bank_account_entity.dart";
 import "../../../nach_constants.dart";
 import "../../../nach_widget_keys.dart";
 import "../../bloc/select_bank_account_bloc.dart";
@@ -32,6 +33,7 @@ class AddContactBottomSheet extends StatefulWidget {
   final Function(String hpaNumber, Map<String, String>? borrowerCoBorrowersMap)
       onSubmitSuccess;
   final Function(String errorMsg) onSubmitFailure;
+  SelectBankAccountEntity? entity;
 
   AddContactBottomSheet(
       {super.key,
@@ -44,7 +46,8 @@ class AddContactBottomSheet extends StatefulWidget {
       required this.onSaveAccount,
       required this.clearDropDownValues,
       required this.onSubmitSuccess,
-      required this.onSubmitFailure});
+      required this.onSubmitFailure,
+      this.entity});
 
   @override
   State<AddContactBottomSheet> createState() => _AddContactBottomSheetState();
@@ -65,6 +68,11 @@ class _AddContactBottomSheetState extends State<AddContactBottomSheet> {
     accountNumberController = TextEditingController();
     confirmAccountNumberController = TextEditingController();
     accountHolderNameController = TextEditingController();
+    if (widget.entity != null) {
+      ifscCodeController?.text = widget.entity?.ifscCode ?? "";
+      accountNumberController?.text = widget.entity?.accountNumber ?? "";
+      confirmAccountNumberController?.text = widget.entity?.accountNumber ?? "";
+    }
   }
 
   @override
@@ -293,7 +301,7 @@ class _AddContactBottomSheetState extends State<AddContactBottomSheet> {
                               hintText: context
                                   .allocatedAccountLocalization.accountType,
                               isMandatory: true,
-                              selectedItem: "",
+                              selectedItem: state.accountType,
                               errorIcon: FOSIcons.error_icon,
                               errorText: kRequiredFieldMsg,
                               dropdownItems: [

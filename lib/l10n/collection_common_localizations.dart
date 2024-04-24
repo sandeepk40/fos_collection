@@ -1230,6 +1230,36 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'-'**
   String get dashboardCollectionSummaryNoData;
+
+  /// No description provided for @addAttachmentText.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Attachment'**
+  String get addAttachmentText;
+
+  /// No description provided for @acceptableTooltipText.
+  ///
+  /// In en, this message translates to:
+  /// **'Acceptable file formats: .pdf, .jpeg, .png. Maximum size per image: 2 MB'**
+  String get acceptableTooltipText;
+
+  /// No description provided for @acknowledgmentImageTooltipText.
+  ///
+  /// In en, this message translates to:
+  /// **'Acceptable file formats: .pdf, .jpeg, .png, .tiff. Maximum size per image: 2 MB'**
+  String get acknowledgmentImageTooltipText;
+
+  /// No description provided for @okText.
+  ///
+  /// In en, this message translates to:
+  /// **'Ok'**
+  String get okText;
+
+  /// No description provided for @technicalError.
+  ///
+  /// In en, this message translates to:
+  /// **'Technical Error'**
+  String get technicalError;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

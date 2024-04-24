@@ -573,4 +573,19 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get dashboardCollectionSummaryNoData => '-';
+
+  @override
+  String get addAttachmentText => 'Add Attachment';
+
+  @override
+  String get acceptableTooltipText => 'Acceptable file formats: .pdf, .jpeg, .png. Maximum size per image: 2 MB';
+
+  @override
+  String get acknowledgmentImageTooltipText => 'Acceptable file formats: .pdf, .jpeg, .png, .tiff. Maximum size per image: 2 MB';
+
+  @override
+  String get okText => 'Ok';
+
+  @override
+  String get technicalError => 'Technical Error';
 }

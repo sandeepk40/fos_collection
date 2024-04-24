@@ -3,11 +3,18 @@ import "package:equatable/equatable.dart";
 
 // ignore: must_be_immutable
 class TicketDetailAdditionalData extends Equatable {
-  String comments = "";
-  String ticketId = "";
-  bool isExpanded = false;
-  bool isSubmitEnabled = false;
-  List<XFile> files = [];
+  late String comments;
+  late String ticketId;
+  late bool isExpanded;
+  late bool isSubmitEnabled;
+  late List<XFile> files = [];
+
+  TicketDetailAdditionalData({
+    this.comments = "",
+    this.isExpanded = false,
+    this.isSubmitEnabled = false,
+    this.ticketId = "",
+  });
 
   @override
   List<Object?> get props => [

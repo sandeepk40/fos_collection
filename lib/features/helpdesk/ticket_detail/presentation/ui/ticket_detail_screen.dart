@@ -14,7 +14,6 @@ import "package:image_picker/image_picker.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../disposition/record_ptp/presentation/ui/components/image_capture_component.dart";
 import "../../../../disposition/record_ptp/presentation/ui/components/textarea_with_character_count.dart";
-import "package:localization/localization.dart";
 import "../../../../../core/constants/app_colors.dart";
 
 import "../../../../../core/components/custom_loading_indicator.dart";
@@ -31,8 +30,11 @@ import "ticket_detail_action.dart";
 
 class TicketDetailScreen extends StatelessWidget {
   final String ticketId;
+  final TicketDetailActions? ticketDetailActions;
+
   const TicketDetailScreen({
     super.key,
+    this.ticketDetailActions,
     required this.ticketId,
   });
 
@@ -388,10 +390,10 @@ class _TicketDetailViewState extends State<TicketDetailView> {
                                                       ? ImageCaptureWidget(
                                                           isFileUpload: true,
                                                           title: context
-                                                              .dispositionAndDepositionLocalization
+                                                              .collectionCommonLocalization
                                                               .addAttachmentText,
                                                           toolTiptext: context
-                                                              .dispositionAndDepositionLocalization
+                                                              .collectionCommonLocalization
                                                               .acceptableTooltipText,
                                                           subTitle: context
                                                               .collectionCommonLocalization
@@ -431,7 +433,7 @@ class _TicketDetailViewState extends State<TicketDetailView> {
                                                           kMaxFileLength
                                                       ? Text(
                                                           context
-                                                              .dispositionAndDepositionLocalization
+                                                              .collectionCommonLocalization
                                                               .acknowledgmentImageTooltipText,
                                                           style: TextStyle(
                                                               fontSize:
@@ -471,8 +473,7 @@ class _TicketDetailViewState extends State<TicketDetailView> {
         return CustomDialogBoxWidget(
           image: AppAsset.document_success,
           title: "$message",
-          primaryButtonTitle:
-              context.dispositionAndDepositionLocalization.okText,
+          primaryButtonTitle: context.collectionCommonLocalization.okText,
           onPrimaryButtonClick: () {
             Navigator.of(context).pop();
           },
@@ -492,9 +493,8 @@ class _TicketDetailViewState extends State<TicketDetailView> {
       builder: (BuildContext context) {
         return DialogBoxWidget(
             image: AppAsset.technical_error,
-            title: getTranslated(context, HelpdeskConstants.kTechnicalError),
-            primaryButtonTitle:
-                getTranslated(context, HelpdeskConstants.kClose),
+            title: context.collectionCommonLocalization.technicalError,
+            primaryButtonTitle: context.collectionCommonLocalization.okText,
             onPrimaryButtonClick: () {
               widget.ticketDetailActions?.navigateToHelpDeskScreen();
             });

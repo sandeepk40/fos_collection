@@ -1184,28 +1184,27 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       nameMatchingType != PennyDropNameMatchingType.below60
                   ? context.allocatedAccountLocalization.active
                   : "",
-          additionalText:
-              accountState.tryAgainButtonCount == NACHConstants.kTryAgainCount
-                  ? context.allocatedAccountLocalization.pleaseTryAfterSomeTime
-                  : getAdditionalText(nameMatchingType, context),
+          additionalText: accountState.tryAgainButtonCount ==
+                  NACHConstants.kTryAgainCount
+              ? context.allocatedAccountLocalization.pleaseTryAfterSomeTime
+              : getAdditionalText(
+                  nameMatchingType: nameMatchingType,
+                  context: context,
+                  pennyDropStatus: nameMatchResponseEntity?.statusAsPerSource
+                          ?.toLowerCase() ??
+                      ""),
           declarationText:
               (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
                           "") ==
                       NACHConstants.kValid
                   ? getDeclarationText(nameMatchingType, context)
                   : "",
-          secondaryButtonTitle: accountState.tryAgainButtonCount ==
-                  NACHConstants.kTryAgainCount
-              ? ""
-              : (errorMessage?.isNotEmpty ?? false)
-                  ? context.allocatedAccountLocalization.tryAgain
-                  : (nameMatchResponseEntity?.statusAsPerSource
-                                      ?.toLowerCase() ??
-                                  "") ==
-                              NACHConstants.kInValid ||
-                          nameMatchingType == PennyDropNameMatchingType.below60
-                      ? context.allocatedAccountLocalization.changeAccount
-                      : context.allocatedAccountLocalization.proceed,
+          secondaryButtonTitle: getSecondaryButtonTitle(
+              accountState: accountState,
+              errorMessage: errorMessage,
+              nameMatchResponseEntity: nameMatchResponseEntity,
+              nameMatchingType: nameMatchingType,
+              context: context),
           onSecondaryButtonClick: () {
             if (errorMessage?.isNotEmpty ?? false) {
               _showPleaseWaitDialog(
@@ -1218,8 +1217,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
               Navigator.of(context).pop();
             } else if ((nameMatchResponseEntity?.statusAsPerSource
                             ?.toLowerCase() ??
-                        "") ==
-                    NACHConstants.kInValid ||
+                        "") !=
+                    NACHConstants.kValid ||
                 nameMatchingType == PennyDropNameMatchingType.below60) {
               Navigator.of(context).pop();
             } else {
@@ -1243,7 +1242,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                   nameMatchingType == PennyDropNameMatchingType.below60 ||
                   (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
                           "") ==
-                      NACHConstants.kInValid
+                      NACHConstants.kValid
               ? ""
               : context.allocatedAccountLocalization.changeAccount,
           onPrimaryButtonClick: () {
@@ -1275,6 +1274,28 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     );
   }
 
+  String getSecondaryButtonTitle(
+      {required AccountDetailsDataState accountState,
+      String? errorMessage,
+      VerifyBankAccountStatusResponseEntity? nameMatchResponseEntity,
+      PennyDropNameMatchingType? nameMatchingType,
+      required BuildContext context}) {
+    return accountState.tryAgainButtonCount == NACHConstants.kTryAgainCount
+        ? ""
+        : (errorMessage?.isNotEmpty ?? false)
+            ? context.allocatedAccountLocalization.tryAgain
+            : (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
+                            "") ==
+                        NACHConstants.kInValid ||
+                    nameMatchingType == PennyDropNameMatchingType.below60
+                ? context.allocatedAccountLocalization.changeAccount
+                : (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
+                            "") ==
+                        NACHConstants.kInValid
+                    ? context.allocatedAccountLocalization.proceed
+                    : "";
+  }
+
   String getPennyDropTitle(PennyDropNameMatchingType? nameMatchingType,
       String errorMessage, BuildContext context) {
     switch (nameMatchingType) {
@@ -1302,13 +1323,15 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   }
 
   String getAdditionalText(
-      PennyDropNameMatchingType? nameMatchingType, BuildContext context) {
-    switch (nameMatchingType) {
-      case PennyDropNameMatchingType.below60:
-        return context.allocatedAccountLocalization.provideOtherBank;
-      default:
-        return context.allocatedAccountLocalization.provideOtherBank;
+      {PennyDropNameMatchingType? nameMatchingType,
+      required BuildContext context,
+      required String pennyDropStatus}) {
+    if (nameMatchingType == PennyDropNameMatchingType.between60To80 ||
+        (pennyDropStatus.isNotEmpty &&
+            pennyDropStatus != NACHConstants.kValid)) {
+      return context.allocatedAccountLocalization.provideOtherBank;
     }
+    return "";
   }
 
   String getDeclarationText(

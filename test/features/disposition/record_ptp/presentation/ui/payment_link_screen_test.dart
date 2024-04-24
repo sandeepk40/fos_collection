@@ -1,6 +1,5 @@
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:database/collection/data_sync/tables/allocated_account_db.dart";
-import "package:database/master/master_database_connector.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";

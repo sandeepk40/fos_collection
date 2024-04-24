@@ -2,7 +2,6 @@ import "dart:convert";
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
 import "package:database/collection/data_sync/tables/collect_payment_db.dart";
-import "package:database/master/master_database_connector.dart";
 import "package:flutter/cupertino.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/constants/app_constants.dart";

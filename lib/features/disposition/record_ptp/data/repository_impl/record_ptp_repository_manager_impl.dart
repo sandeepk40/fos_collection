@@ -2,8 +2,6 @@ import "package:database/collection/data_sync/allocated_accountsync_db_source_im
 import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
 import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:database/collection/data_sync/tables/collect_payment_db.dart";
-import "package:database/master/master_database_connector.dart";
-import "package:database/master/master_database_connector_impl.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/error/network_error_helper.dart";

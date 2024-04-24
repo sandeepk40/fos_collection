@@ -25,7 +25,10 @@ class HelpDeskScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(create: (context) => HelpDeskTicketBloc());
+    return BlocProvider(
+      create: (context) => HelpDeskTicketBloc(),
+      child: HelpDeskView(),
+    );
   }
 }
 
@@ -51,7 +54,7 @@ class _HelpDeskViewState extends State<HelpDeskView> {
         backgroundColor: context.getColor(AppColor.primary_background_white),
         appBar: AppBarFullScreenWidget(
           titleWidget: Text(
-            context.helpDeskLocalizationsEn.helpdesk,
+            context.collectionCommonLocalization.helpdesk,
             style: Theme.of(context).textTheme.titleMedium,
           ),
           centerTitle: false,
@@ -81,7 +84,7 @@ class _HelpDeskViewState extends State<HelpDeskView> {
               semanticLabel: "backButton",
             ),
             onPressed: () {
-              widget.helpdeskActions?.onBackTap(context);
+              Navigator.pop(context);
             },
           ),
         ),
@@ -98,13 +101,14 @@ class _HelpDeskViewState extends State<HelpDeskView> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      context.helpDeskLocalizationsEn.needHelpWithYourIssue,
+                      context
+                          .collectionCommonLocalization.needHelpWithYourIssue,
                       style: AppFonts.georamaSemiBold16.copyWith(
                           color: context.getColor(AppColor.primary_dark_grey)),
                     ),
                     const SizedBox(height: Constants.kPadding8),
                     OutlinedButtonWidget(
-                      title: context.helpDeskLocalizationsEn.raiseTicket,
+                      title: context.collectionCommonLocalization.raiseTicket,
                       height: Constants.kSize40,
                       width: Constants.kSize128,
                       onButtonPress: () {
@@ -166,7 +170,8 @@ class _HelpDeskViewState extends State<HelpDeskView> {
                                       height: Constants.kPadding54,
                                       child: Align(
                                         child: Text(
-                                          context.helpDeskLocalizationsEn.open,
+                                          context.collectionCommonLocalization
+                                              .open,
                                           style: Theme.of(context)
                                               .textTheme
                                               .bodyMedium
@@ -185,8 +190,8 @@ class _HelpDeskViewState extends State<HelpDeskView> {
                                       height: Constants.kPadding54,
                                       child: Align(
                                         child: Text(
-                                          context
-                                              .helpDeskLocalizationsEn.resolved,
+                                          context.collectionCommonLocalization
+                                              .resolved,
                                           style: Theme.of(context)
                                               .textTheme
                                               .bodyMedium

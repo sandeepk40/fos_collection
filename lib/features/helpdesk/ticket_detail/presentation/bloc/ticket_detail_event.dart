@@ -12,11 +12,43 @@ class GetUserTicketDetailEvent extends TicketDetailEvent {
 }
 
 class UpdateTicketEvent extends TicketDetailEvent {
-  final String? ticket;
-  final String? description;
-  final List<dynamic>? attachments;
-
-  UpdateTicketEvent({this.description, this.ticket, this.attachments});
+  UpdateTicketEvent();
   @override
-  List<Object?> get props => [description, attachments, ticket];
+  List<Object?> get props => [];
+}
+
+class ViewCommetDocumentUploadEvent extends TicketDetailEvent {
+  final bool? isExpanded;
+
+  ViewCommetDocumentUploadEvent({this.isExpanded});
+  @override
+  List<Object?> get props => [isExpanded];
+}
+
+class OnCommentUpdated extends TicketDetailEvent {
+  final String comments;
+
+  OnCommentUpdated({required this.comments});
+
+  @override
+  List<Object?> get props => [comments];
+}
+
+class UpdateMediaList extends TicketDetailEvent {
+  final List<XFile> fileList;
+
+  UpdateMediaList({required this.fileList});
+
+  @override
+  List<Object?> get props => [fileList];
+}
+
+class OnMediaItemRemoved extends TicketDetailEvent {
+  final int index;
+  final List<XFile> fileList;
+
+  OnMediaItemRemoved({required this.index, required this.fileList});
+
+  @override
+  List<Object?> get props => [index, fileList];
 }

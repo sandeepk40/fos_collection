@@ -6,7 +6,11 @@ import "nach_enums.dart";
 
 class VerifyBankAccountStatusResponseEntity with EquatableMixin {
   VerifyBankAccountStatusResponseEntity(
-      {this.statusAsPerSource, this.accountName, this.accountNumber,this.score,this.result});
+      {this.statusAsPerSource,
+      this.accountName,
+      this.accountNumber,
+      this.score,
+      this.result});
   String? statusAsPerSource;
   String? accountNumber;
   String? accountName;
@@ -24,7 +28,7 @@ class VerifyBankAccountStatusResponseEntity with EquatableMixin {
       double actualScore = (score! * 100);
       for (var index = 0; index < nameMatchingEntity.length; index++) {
         if (actualScore > nameMatchingEntity[index].lowerLimit &&
-            actualScore < nameMatchingEntity[index].higherLimit) {
+            actualScore <= nameMatchingEntity[index].higherLimit) {
           switch (nameMatchingEntity[index].nameMatchRange) {
             case NACHConstants.kAbove80:
               return PennyDropNameMatchingType.above80;

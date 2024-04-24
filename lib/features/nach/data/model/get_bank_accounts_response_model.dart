@@ -59,7 +59,7 @@ class GetBankAccountsData {
   String? accountHolderName;
   @JsonKey(name: "accountType", defaultValue: "")
   String? accountType;
-  @JsonKey(name: "isRegistered", defaultValue: false)
+  @JsonKey(name: "isRegistered", defaultValue: null)
   bool? isRegistered;
   @JsonKey(name: "nachStatus", defaultValue: "")
   String? nachStatus;

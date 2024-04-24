@@ -63,4 +63,11 @@ class AccountDetailsScreenActions {
       context.read<AccountDetailsBloc>().add(GetBatteryLevelAccDetailsEvent());
     });
   }
+
+  Future<void> navigateToRecordPTP(String hpaNumber) async {
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (context) {
+      return RecordPtpPage(hpaNumber: hpaNumber);
+    }));
+  }
 }

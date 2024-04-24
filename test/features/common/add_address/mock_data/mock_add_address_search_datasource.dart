@@ -4,15 +4,22 @@ import "package:database/collection/data_sync/allocated_accountsync_db_source_im
 import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:database/user/user_account_database_connector.dart";
 import "package:dio/dio.dart";
+import "package:fos_collection/core/collection_enums.dart";
+import "package:fos_collection/core/entity/contact_number_entity.dart";
+import "package:fos_collection/core/extensions/enum_extensions.dart";
+import "package:fos_collection/features/accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "package:fos_collection/features/common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "package:fos_collection/features/common/account/data/datasource/remote/allocated_account_api.dart";
 import "package:fos_collection/features/common/account/data/model/allocated_account_resp_model.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_request_entity.dart";
+import "package:fos_collection/features/common/account/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
+import "package:fos_collection/features/common/account/utils/allocated_accounts_utils.dart";
 import "package:fos_collection/features/common/add_address/presentation/ui/add_address_screen_actions.dart";
 import "package:fos_collection/features/common/user/data/datasource/remote/user_info_api.dart";
 import "package:mocktail/mocktail.dart";
+import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:realm/realm.dart";
@@ -160,6 +167,42 @@ class MockAllocatedAccountsDbSource extends Mock
   }
 }
 
+class MockAllocatedAccountsRepositoryFailure extends Mock
+    implements AllocatedAccountsRepository {
+  @override
+  Future<Result<AllocatedAccountDataEntity>> fetchAllocatedAccounts(
+      AllocatedAccountsReqEntity? accountListingReqModel) {
+    return Future.value(
+        Result.failure(ErrorResponse("404", ["No Service Available"])));
+  }
+}
+
+class MockAllocatedAccountsRepositorySuccess extends Mock
+    implements AllocatedAccountsRepository {
+  @override
+  Future<Result<AllocatedAccountDataEntity>> fetchAllocatedAccounts(
+      AllocatedAccountsReqEntity? accountListingReqModel) {
+    return Future.value(Result.success(AllocatedAccountDataEntity([
+      AllocatedAccountEntity(
+        accountName: "Balram",
+        loanAccountNumber: "LOREM123456354",
+        amount: "10000",
+        dDate: "23 Sep 2023",
+        caseType: CaseType.pd,
+        ccReferred: true,
+        openingDPD: "10",
+        currentDPD: "20",
+        riskRatingColor: AllocatedAccountsUtils.getRiskType(
+                AllocatedAccountsConstants.kVeryLowRisk)
+            .riskTypeColor,
+        riskRatingText: AllocatedAccountsUtils.getRiskType(
+                AllocatedAccountsConstants.kVeryLowRisk)
+            .riskTypeText,
+      )
+    ], 100)));
+  }
+}
+
 class MockAllocatedAccountsRepository extends Mock
     implements AllocatedAccountsRepository {
   @override
@@ -215,6 +258,10 @@ class MockAddAddressScreenActions extends Mock
 
   @override
   Future<void> onBackButtonTap() async {}
+
+  @override
+  Future<void> openAddAddressScreen(List<AddressEntity>? addressEntity,
+      List<ContactNumberEntity>? contactNumberList, String? hpaNumber) async {}
 }
 
 class MockUserInfoDataDBSource extends Mock

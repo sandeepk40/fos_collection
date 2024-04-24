@@ -333,7 +333,7 @@ void main() {
     expect(find.byType(BankAccountWidget).last, findsOneWidget);
     await tester.pumpAndSettle();
 
-    final editIcon = find.byIcon(FOSIcons.edit_icon).first;
+    final editIcon = find.byIcon(FOSIcons.edit_icon);
     expect(editIcon, findsOneWidget);
     await tester.tap(editIcon);
     await tester.pumpAndSettle();

@@ -109,7 +109,7 @@ class CollectionDashboardBloc
           status: CollectionDashboardStatus.loaded));
       return;
     }
-    emit(state.copyWith(status: CollectionDashboardStatus.loading));
+   // emit(state.copyWith(status: CollectionDashboardStatus.loading));
     isolateOutboundSyncManager.delegate = this;
     isolateOutboundSyncManager.executeOutbound();
     await Future.wait([

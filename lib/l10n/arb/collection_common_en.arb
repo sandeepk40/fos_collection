@@ -175,6 +175,29 @@
  "noDataExists": "No data exists currently",
  "tabActivityDetails": "Activity Details",
  "tabCollectionSummary": "Collection summary",
+ "helpdesk": "HelpDesk",
+"raiseTicket": "Raise a ticket",
+"resolved": "Resolved",
+"needHelpWithYourIssue" : "Need a help with your issue?",
+"ticketDetail": "Ticket Details",
+"open":"Open",
+"issueType":"Issue type",
+"issueSubType":"Issue sub-type",
+"initialComments":"Initial Comments",
+"attachments":"Attachments",
+"addCommentsAndAttachments":"Add Comments/Attachments",
+"ticketId" : "Ticket ID",
  "lastSyncedOn": "*Last Synced on : ",
- "dashboardCollectionSummaryNoData": "-"
- }
+ "dashboardCollectionSummaryNoData": "-",
+ "addAttachmentText":"Add Attachment",
+ "acceptableTooltipText":  "Acceptable file formats: .pdf, .jpeg, .png. Maximum size per image: 2 MB",
+ "acknowledgmentImageTooltipText":  "Acceptable file formats: .pdf, .jpeg, .png, .tiff. Maximum size per image: 2 MB",
+ "okText":"Ok",
+ "technicalError":"Technical Error"
+
+}
+
+ 
+
+
+

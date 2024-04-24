@@ -428,10 +428,17 @@ class CommonUtils {
 
   static String getPrimaryContactNumber(
       List<ContactNumberEntity> contactNumbers) {
-    ContactNumberEntity contactNumberEntity = contactNumbers.firstWhere(
-        (element) =>
-            (element.type ?? "").toLowerCase() == kPrimaryNumber.toLowerCase());
-    return contactNumberEntity.phoneNumber.toString();
+    if (contactNumbers.isNotEmpty) {
+      ContactNumberEntity contactNumberEntity = contactNumbers.firstWhere(
+          (element) =>
+              (element.type ?? "").toLowerCase() ==
+              kPrimaryNumber.toLowerCase(),
+          orElse: () => ContactNumberEntity(
+              phoneNumber: contactNumbers.first.phoneNumber));
+      return contactNumberEntity.phoneNumber.toString();
+    } else {
+      return "";
+    }
   }
 
   static bool containsOnlyChars(String inputString) {

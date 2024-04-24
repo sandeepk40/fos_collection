@@ -14,7 +14,7 @@ import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
 
 final getBankAccountsAPIResponse = json.decode(
-    '''{"status":"success","data":{"bankAccounts":[{"customerType":"Co-borrower","ifscCode":"HDFC67543","bankName":"SBI","accountNumber":"1234567890123457","accountHolderName":"Bala","accountType":"Current","isRegistered":true,"status":"Inactive","nameMatchedPercent":""},{"customerType":"Borrower","ifscCode":"HDFC67543","bankName":"HDFC","accountNumber":"1234567890123456","accountHolderName":"Gopinath","accountType":"Savings","isRegistered":false,"status":"Active","nameMatchedPercent":""},{"customerType":"Co-borrower","ifscCode":"HDFC67543","bankName":"UNION","accountNumber":"1234567890123458","accountHolderName":"Sameer","accountType":"Savings","isRegistered":false,"status":"Active","nameMatchedPercent":""}]}}''');
+    '''{"status":"success","data":{"bankAccounts":[{"customerType":"Co-borrower","ifscCode":"HDFC67543","bankName":"SBI","accountNumber":"1234567890123457","accountHolderName":"Bala","accountType":"Current","isRegistered":true,"status":"Inactive","nameMatchedPercent":"","updatedAtContract": false},{"customerType":"Borrower","ifscCode":"HDFC67543","bankName":"HDFC","accountNumber":"1234567890123456","accountHolderName":"Gopinath","accountType":"Savings","isRegistered":false,"status":"Active","nameMatchedPercent":"","updatedAtContract": false},{"customerType":"Co-borrower","ifscCode":"HDFC67543","bankName":"UNION","accountNumber":"1234567890123458","accountHolderName":"Sameer","accountType":"Savings","isRegistered":false,"status":"Active","nameMatchedPercent":"","updatedAtContract": false}]}}''');
 
 final getBankAccountsAPINoDataResponse =
     json.decode('''{"status": "success", "data": {"bankAccounts": null}}''');
@@ -41,7 +41,7 @@ final failureResponse = json.decode(
     '''{"status":"failure","data":null,"errorCode":"400","errorResponse":{"code":"400","messages":["Technical error occurred"]}}''');
 
 final getBankAccountsEditAPIResponse = json.decode(
-    '''{"status":"success","data":{"bankAccounts":[{"customerType":"Co-borrower","ifscCode":"HDFC67543","bankName":"SBI","accountNumber":"1234567890123457","accountHolderName":"Bala","accountType":"Current","isRegistered":false,"nameMatchedPercent":""}]}}''');
+    '''{"status":"success","data":{"bankAccounts":[{"customerType":"Co-borrower","ifscCode":"HDFC67543","bankName":"SBI","accountNumber":"1234567890123457","accountHolderName":"Bala","accountType":"Current","isRegistered":false,"nameMatchedPercent":"","updatedAtContract": false}]}}''');
 
 class MockGetBankAccountsSuccessApi extends Mock implements GetBankAccountsApi {
   @override
@@ -197,7 +197,8 @@ SelectBankAccountListEntity getBankAccountsList() {
         accountNumber: "1234567890123456",
         nameMatchedPercent: "",
         isRegistered: true,
-        bankAccountDetailsId: 0),
+        bankAccountDetailsId: 0,
+        updatedAtContract: false),
     SelectBankAccountEntity(
         accountStatus: "Active",
         bankName: "HDFC",
@@ -208,7 +209,8 @@ SelectBankAccountListEntity getBankAccountsList() {
         accountNumber: "1234567890123455",
         nameMatchedPercent: "",
         isRegistered: true,
-        bankAccountDetailsId: 0)
+        bankAccountDetailsId: 0,
+        updatedAtContract: false)
   ]);
   return entity;
 }

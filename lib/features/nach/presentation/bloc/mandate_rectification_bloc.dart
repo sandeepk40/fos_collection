@@ -28,6 +28,7 @@ class MandateRectificationBloc
         accountStatus: "Rejected",
         nameMatchedPercent: "",
         bankAccountDetailsId: 0,
+        updatedAtContract: true
       )
     ])));
   }

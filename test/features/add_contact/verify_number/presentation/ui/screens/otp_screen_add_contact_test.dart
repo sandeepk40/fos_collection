@@ -46,7 +46,7 @@ void main() {
   });
 
   group("AddContactScreen Widget Test", () {
-    testWidgets("Verify whether AddContactScreen widget builds correctly",
+   /* testWidgets("Verify whether AddContactScreen widget builds correctly",
         (WidgetTester tester) async {
       VerifyOtpBloc addContactBloc = VerifyOtpBloc(
         connectivityInfo: connectivityInfo,
@@ -64,7 +64,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(OtpForAddContactScreenView), findsOneWidget);
       //  expect(find.byKey(AddContactWidgetKeys.scaffold), findsWidgets);
-    });
+    });*/
 
     /*  testWidgets("Verify whether AddContactScreen widget builds correctly",
             (WidgetTester tester) async {

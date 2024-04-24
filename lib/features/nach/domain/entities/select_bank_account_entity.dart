@@ -16,7 +16,7 @@ class SelectBankAccountEntity with EquatableMixin {
   final String accountNumber;
   final String accountHolderName;
   final String accountType;
-  final bool isRegistered;
+  final bool? isRegistered;
   final String accountStatus;
   final String nameMatchedPercent;
   final int bankAccountDetailsId;

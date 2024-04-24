@@ -533,8 +533,59 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get tabCollectionSummary => 'Collection summary';
 
   @override
+  String get helpdesk => 'HelpDesk';
+
+  @override
+  String get raiseTicket => 'Raise a ticket';
+
+  @override
+  String get resolved => 'Resolved';
+
+  @override
+  String get needHelpWithYourIssue => 'Need a help with your issue?';
+
+  @override
+  String get ticketDetail => 'Ticket Details';
+
+  @override
+  String get open => 'Open';
+
+  @override
+  String get issueType => 'Issue type';
+
+  @override
+  String get issueSubType => 'Issue sub-type';
+
+  @override
+  String get initialComments => 'Initial Comments';
+
+  @override
+  String get attachments => 'Attachments';
+
+  @override
+  String get addCommentsAndAttachments => 'Add Comments/Attachments';
+
+  @override
+  String get ticketId => 'Ticket ID';
+
+  @override
   String get lastSyncedOn => '*Last Synced on : ';
 
   @override
   String get dashboardCollectionSummaryNoData => '-';
+
+  @override
+  String get addAttachmentText => 'Add Attachment';
+
+  @override
+  String get acceptableTooltipText => 'Acceptable file formats: .pdf, .jpeg, .png. Maximum size per image: 2 MB';
+
+  @override
+  String get acknowledgmentImageTooltipText => 'Acceptable file formats: .pdf, .jpeg, .png, .tiff. Maximum size per image: 2 MB';
+
+  @override
+  String get okText => 'Ok';
+
+  @override
+  String get technicalError => 'Technical Error';
 }

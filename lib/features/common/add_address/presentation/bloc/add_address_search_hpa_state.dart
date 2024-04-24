@@ -10,6 +10,7 @@ class AddAddressSearchDataState extends AddAddressSearchState {
   String? searchedHpaNumber;
   bool? loading;
   String? showMessage;
+  int? stateCounter;
   AllocatedAccountEntity? allocatedAccountEntity;
   AddAddressSearchStatus hpaSearchStatus;
   final UserInfoEntity? userInfoEntity;
@@ -17,6 +18,7 @@ class AddAddressSearchDataState extends AddAddressSearchState {
   AddAddressSearchDataState({
     this.noRecordFound,
     this.showMessage,
+    this.stateCounter,
     this.searchedHpaNumber,
     this.allocatedAccountEntity,
     required this.hpaSearchStatus,
@@ -30,5 +32,6 @@ class AddAddressSearchDataState extends AddAddressSearchState {
         showMessage,
         searchedHpaNumber,
         userInfoEntity,
+        stateCounter,
       ];
 }

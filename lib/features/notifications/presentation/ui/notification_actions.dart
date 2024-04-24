@@ -9,8 +9,7 @@ import "../../domain/entities/notification_entity.dart";
 
 class NotificationActions {
   NotificationActions();
-
-  void onTapNotificationCard(NotificationEntity item) {
+  Future<void> onTapNotificationCard(NotificationEntity item) async {
     switch (item.notificationType) {
       case kAllocatedAccountsNotificationType:
         collectionGlobalNavigatorKey.currentState

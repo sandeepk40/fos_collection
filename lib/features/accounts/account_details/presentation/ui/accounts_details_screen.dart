@@ -240,13 +240,6 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         .add(OnlineCallStatusEvent(callerId: callerId ?? ""));
   }
 
-  void _navigateToRecordPTP(String hpaNumber) {
-    collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
-      return RecordPtpPage(hpaNumber: hpaNumber);
-    }));
-  }
-
   void _stopTimer() {
     debugPrint("timerService Allocated Account $timerService");
     timerService?.cancelTimer();
@@ -571,7 +564,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                             CloudTelephonyStateStatus.callCompleted) {
                           _stopTimer();
                           Navigator.pop(context);
-                          _navigateToRecordPTP(state.hpaNumber ?? "");
+                          widget.accountDetailsScreenActions
+                              ?.navigateToRecordPTP(state.hpaNumber ?? "");
                         } else if (state.status ==
                             CloudTelephonyStateStatus.callStatusFailure) {
                           _stopTimer();
@@ -580,7 +574,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                             showContactListBottomSheet(
                                 context, state.contactNumberListEntity);
                           } else {
-                            _navigateToRecordPTP(state.hpaNumber ?? "");
+                            widget.accountDetailsScreenActions
+                                ?.navigateToRecordPTP(state.hpaNumber ?? "");
                           }
                         }
                       },

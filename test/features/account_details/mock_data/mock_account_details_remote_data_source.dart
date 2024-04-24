@@ -345,6 +345,10 @@ class MockAccountDetailsActions extends Mock
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (_) => Container()));
   }
+  @override
+  Future<void> navigateToRecordPTP(String hpaNumber) async {
+    //return nothing
+  }
 }
 
 class MockNetworkConnectivityInfo extends Mock

@@ -1,11 +1,8 @@
 import "dart:convert";
 
 import "package:fos_collection/core/entity/contact_number_entity.dart";
-import "package:flutter/cupertino.dart";
 import "package:flutter/material.dart";
-import "package:flutter/src/widgets/framework.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
-import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:fos_collection/features/accounts/account_details/data/datasource/remote/account_details_api.dart";
 import "package:fos_collection/features/accounts/account_details/data/datasource/remote/payment_history_api.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/account_details_response_model.dart";

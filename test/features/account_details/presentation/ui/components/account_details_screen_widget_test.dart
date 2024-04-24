@@ -4,18 +4,12 @@ import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/core/collection_enums.dart";
-import "package:fos_collection/core/components/contact_list_bottom_sheet.dart";
-import "package:fos_collection/core/components/custom_radio_button.dart";
 import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/accounts/account_details/data/repository_imp/account_details_repository_impl.dart";
 import "package:fos_collection/features/accounts/account_details/data/repository_imp/payment_history_repository_impl.dart";
-import "package:fos_collection/features/accounts/account_details/domain/entities/account_details_entity.dart";
-import "package:fos_collection/features/accounts/account_details/domain/entities/contact_action_item_entity.dart";
-import "package:fos_collection/features/accounts/account_details/domain/entities/customer_details_entity.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/get_statcard_repository.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/legal_history_repository.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/record_payment_print_repository.dart";
@@ -38,16 +32,17 @@ import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_teleph
 import "package:fos_collection/features/common/services/domain/repository/battery_manager.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/common/user_location/data/local/user_location_db_data_source.dart";
-import "package:fos_collection/features/disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "package:fos_collection/features/nach/domain/repository/penny_drop_repository.dart";
 import "package:fos_collection/features/nach/presentation/ui/components/nach_status_dialog_widget.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../collection_dashboard/presentation/bloc/home_screen_bloc_test.dart";
+import "../../../../common/account/mock_data/mock_allocated_accounts_remote_data_source.dart";
 import "../../../../common/testable_widget_wrapper.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../nach/mock_data/mock_bank_account_remote_data_source.dart";
-import "../../../mock_data/mock_account_details_remote_data_source.dart";
+import "../../../mock_data/mock_account_details_remote_data_source.dart"
+    as account_details;
 
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {
@@ -121,9 +116,10 @@ class MockDangerBatteryManager extends Mock implements BatteryManager {
 void main() async {
   late AccountDetailsRepositoryImpl accountDetailsRepositoryImpl;
   late PaymentHistoryRepositoryImpl paymentHistoryRepositoryImpl;
-  late MockAccountDetailsApi mockAccountDetailsApi;
-  late MockAccountDetailsFailureApi mockAccountDetailsFailureApi;
-  late MockPaymentHistoryApi mockPaymentHistoryApi;
+  late account_details.MockAccountDetailsApi mockAccountDetailsApi;
+  late account_details.MockAccountDetailsFailureApi
+      mockAccountDetailsFailureApi;
+  late account_details.MockPaymentHistoryApi mockPaymentHistoryApi;
   late MockUserInfoRepository mockUserInfoRepository;
   late MockAllocatedAccountsRepository mockAllocatedAccountsRepository;
   final String hpaNumber = "1234";
@@ -140,10 +136,10 @@ void main() async {
   final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
       onlineCallRepo: OnlineCallRepositoryImpl(
           networkInfo: MockNetworkConnectivityInfo(),
-          onlineCallApi: MockOnlineCallApi()),
+          onlineCallApi: account_details.MockOnlineCallApi()),
       callStatusRepository: CallStatusRepositoryImpl(
           networkInfo: MockNetworkConnectivityInfo(),
-          callStatusInfoApi: MockCallStatusApi()),
+          callStatusInfoApi: account_details.MockCallStatusApi()),
       allocatedAccountsRepository: MockAllocatedAccountsRepository());
   late MockLatLongRepository mockLatLongRepository;
   late MockLegalHistoryRepository mockLegalHistoryRepository;
@@ -151,11 +147,12 @@ void main() async {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     WidgetsFlutterBinding.ensureInitialized();
-    mockAccountDetailsApi = MockAccountDetailsApi();
-    mockAccountDetailsFailureApi = MockAccountDetailsFailureApi();
+    mockAccountDetailsApi = account_details.MockAccountDetailsApi();
+    mockAccountDetailsFailureApi =
+        account_details.MockAccountDetailsFailureApi();
     mockAllocatedAccountsRepository = MockAllocatedAccountsRepository();
     mockUserInfoRepository = MockUserInfoRepository();
-    mockPaymentHistoryApi = MockPaymentHistoryApi();
+    mockPaymentHistoryApi = account_details.MockPaymentHistoryApi();
     mockAllocatedAccountSyncDBSource = MockAllocatedAccountSyncDBSource();
     mockUserInfoRepository = MockUserInfoRepository();
     mockResendReceiptRepository = MockResendReceiptRepository();
@@ -214,7 +211,8 @@ void main() async {
           BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
         ],
         child: AccountDetailsView(
-            accountDetailsScreenActions: MockAccountDetailsActions(),
+            accountDetailsScreenActions:
+                account_details.MockAccountDetailsActions(),
             contactAddresses: [],
             hpaNumber: hpaNumber,
             listContactNumber: [],
@@ -851,8 +849,10 @@ void main() async {
       (WidgetTester tester) async {
     loggedInUserMobileNumber = "9876543211";
 
-    final MockOnlineCallApi mockOnlineCallApi = MockOnlineCallApi();
-    final MockCallStatusApi mockCallStatusApi = MockCallStatusApi();
+    final account_details.MockOnlineCallApi mockOnlineCallApi =
+        account_details.MockOnlineCallApi();
+    final account_details.MockCallStatusApi mockCallStatusApi =
+        account_details.MockCallStatusApi();
 
     final OnlineCallRepositoryImpl callRepositoryImpl =
         OnlineCallRepositoryImpl(
@@ -906,7 +906,7 @@ void main() async {
         child: AccountDetailsView(
             contactAddresses: [],
             hpaNumber: "9442496",
-            listContactNumber: getContactNumbers(),
+            listContactNumber: account_details.getContactNumbers(),
             customerEmail: ""),
       ),
     );
@@ -927,7 +927,6 @@ void main() async {
     expect(callIcon.at(0), findsOneWidget);
     await tester.tap(callIcon);
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
-
 
     /*expect(find.byType(ContactListBottomSheet), findsOneWidget);
     await tester.pumpAndSettle();*/

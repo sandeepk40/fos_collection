@@ -1,10 +1,16 @@
 import "dart:convert";
 
 import "package:fos_collection/core/entity/contact_number_entity.dart";
+import "package:flutter/cupertino.dart";
+import "package:flutter/material.dart";
+import "package:flutter/src/widgets/framework.dart";
+import "package:fos_collection/core/constants/app_constants.dart";
+import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:fos_collection/features/accounts/account_details/data/datasource/remote/account_details_api.dart";
 import "package:fos_collection/features/accounts/account_details/data/datasource/remote/payment_history_api.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/account_details_response_model.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/payment_history_response_model.dart";
+import "package:fos_collection/features/accounts/account_details/presentation/ui/account_deatils_screen_actions.dart";
 import "package:fos_collection/features/common/account/data/datasource/remote/call_status_api.dart";
 import "package:fos_collection/features/common/account/data/datasource/remote/online_call_api.dart";
 import "package:fos_collection/features/common/account/data/model/call_status_resp_model.dart";
@@ -12,6 +18,8 @@ import "package:fos_collection/features/common/account/data/model/online_call_mo
 import "package:fos_collection/features/common/account/data/model/online_call_model/online_call_response_model.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
+
+import "../../common/testable_widget_wrapper.dart";
 
 final accountDetailsSuccessResponse = json.decode('''{
   "status": "success",
@@ -306,6 +314,39 @@ class MockCallStatusFailureApi extends Mock implements CallStatusApi {
   Future<CallStatusResponseModel> getCallStatus({String? callerId}) async {
     final value = CallStatusResponseModel.fromJson(failureResponse);
     return Future.value(value);
+  }
+}
+
+class MockAccountDetailsActions extends Mock
+    implements AccountDetailsScreenActions {
+  @override
+  Future<void>? recordPTPButtonTapped(
+      {required BuildContext context,
+      required String hpaNumber,
+      required bool allocatedToCurrentUser,
+      required List<ContactNumberEntity> listContactNumber,
+      required String customerEmail}) {
+    collectionGlobalNavigatorKey.currentState?.push(accountDetailsScreen);
+  }
+
+  @override
+  Future<void>? collectPaymentButtonTapped(
+      {required BuildContext context,
+      required String hpaNumber,
+      required bool allocatedToCurrentUser,
+      required bool isCollectPaymentStatus}) {
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (_) => Container()));
+  }
+
+  @override
+  Future<void>? paymentLinkButtonTapped(
+      {required BuildContext context,
+      required String hpaNumber,
+      required bool allocatedToCurrentUser,
+      required bool isSendPaymentLinkStatus}) {
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (_) => Container()));
   }
 }
 

@@ -37,7 +37,7 @@ class MyTeamsDetailsResponseModel {
 class MyTeamsActivityData {
   @JsonKey(name: "dataStatus")
   late String dataStatus;
-  @JsonKey(name: "lastSynced")
+  @JsonKey(name: "last_synced")
   late DateTime? lastSynced;
   @JsonKey(name: "FTD")
   CollectionMetricItemResponse? ftd;

@@ -226,4 +226,10 @@ class MockAllocatedAccountSyncDBSource implements AllocatedAccountSyncDBSource {
     // TODO: implement addAddressAllocatedAccount
     throw UnimplementedError();
   }
+
+  @override
+  Future<bool> addContactNumber({required AllocatedAccountDB allocatedAccount, required ContactNumberListDB contactNumberListDB}) {
+    // TODO: implement addContactNumber
+    throw UnimplementedError();
+  }
 }

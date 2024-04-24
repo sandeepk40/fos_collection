@@ -140,7 +140,8 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                             index: 0),
                         MenuOptionModel(
                             menuType: MenuOptions.addContactNumber,
-                            isEnabled: state.isAddNumber ?? false ? true : false,
+                            isEnabled:
+                                state.isAddNumber ?? false ? true : false,
                             index: 1),
                         MenuOptionModel(
                             menuType: MenuOptions.addAddress,
@@ -189,14 +190,14 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                                 return AddContactScreen(
                                     isSearched: true,
                                     hpaNumber: state
-                                        .recordPtpEntity
-                                        ?.allocatedAccountEntity
-                                        ?.loanAccountNumber ??
+                                            .recordPtpEntity
+                                            ?.allocatedAccountEntity
+                                            ?.loanAccountNumber ??
                                         "",
                                     contactNumberList: state
-                                        .recordPtpEntity
-                                        ?.allocatedAccountEntity
-                                        ?.contactNumberList ??
+                                            .recordPtpEntity
+                                            ?.allocatedAccountEntity
+                                            ?.contactNumberList ??
                                         []);
                               }));
                             }
@@ -412,7 +413,7 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                                   RecordPtpMomFieldWidget(
                                     key: ValueKey("k_RecordPtpMomFields"),
                                     state: state,
-          isAllocatedUser: widget.isAllocatedUser),
+                                    isAllocatedUser: widget.isAllocatedUser,
                                     onAddNumber: () {
                                       collectionGlobalNavigatorKey.currentState
                                           ?.push(MaterialPageRoute(

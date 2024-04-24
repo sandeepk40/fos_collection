@@ -1,7 +1,6 @@
 import "dart:async";
 import "package:equatable/equatable.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:get_ip_address/get_ip_address.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/constants/app_constants.dart";
@@ -150,9 +149,6 @@ class AddContactBloc extends Bloc<AddContactEvent, AddContactDataState> {
     if ((data.mobileNumber ?? "").length < 10) {
       isValid = false;
     }
-   /* if ((data.searchedHpaNumber ?? "").isEmpty) {
-      isValid = false;
-    }*/
     data.isSubmitEnabled = isValid;
   }
 

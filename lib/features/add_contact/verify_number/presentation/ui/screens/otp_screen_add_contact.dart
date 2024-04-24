@@ -12,7 +12,7 @@ import "../../../../../../../core/extensions/collection_localization_extension.d
 import "../../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../../core/extensions/context_extensions.dart";
 import "../../../../../../core/utils/user_restrictions_dialog_helper.dart";
-import "../../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "../../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../bloc/verify_otp_bloc.dart";
 
 class OtpForAddContactScreen extends StatelessWidget {
@@ -230,7 +230,6 @@ class OtpForAddContactScreenView extends StatelessWidget {
                               child: Text(
                                 "OTP Expires in ${state.otpExpiryDurationMinute ?? 0}:${state.otpExpiryDurationSecond ?? 0}",
                                 style: AppFonts.georamaRegular14.copyWith(color: AppColors.primaryRed),
-                               // style: AppFonts.georamaRedRegular14,
                               ),
                             ),
                           ),

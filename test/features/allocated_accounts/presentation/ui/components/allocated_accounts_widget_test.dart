@@ -32,6 +32,7 @@ import "package:fos_collection/features/common/cloud_telephony/widget/call_widge
 import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:mocktail/mocktail.dart";
+import "package:realm/realm.dart";
 import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource_test.dart";
 import "../../../../common/testable_widget_wrapper.dart";
 import "../../../../common/account/mock_data/mock_allocated_accounts_remote_data_source.dart";
@@ -55,12 +56,15 @@ class MockAllocatedAccountsWithContactListDbSource extends Mock
       AllocatedAccountDB("1234567", DateTime.now(),
           accountStatus: "SBC",
           contactNumberDBList: [
-            ContactNumberListDB(4215,
+            ContactNumberListDB(ObjectId(),
+                primaryBorrowerContactNumberId: 4215,
                 primaryBorrowerContactNumberType: "PRIMARYMOBILENO",
                 contactNumber: "9619803979",
                 invalidContactNumber: false,
                 isMobileNo: false),
-            ContactNumberListDB(4216,
+            ContactNumberListDB(
+                ObjectId(),
+                primaryBorrowerContactNumberId:4216,
                 primaryBorrowerContactNumberType: "PRIMARYMOBILENO",
                 contactNumber: "9619803979",
                 invalidContactNumber: false,

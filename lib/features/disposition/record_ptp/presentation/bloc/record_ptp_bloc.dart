@@ -288,7 +288,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     ));
   }
 
-  Future<void> _getNetworkStatus(Emitter<RecordPtpDataState> emit) async {
+  Future<void> _getNetworkStatus() async {
     await NetworkConnectivityInfo().isInternetAvailable().then((value) {
       recordPtpMomEntity.isOffline = !value;
     });
@@ -307,6 +307,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           allocatedAccountsRepository
               .fetchAccountForSelectedHPA(event.hpaNumber);
       recordPtpMomEntity.allocatedAccountEntity = allocatedAccountEntity;
+      await _getNetworkStatus();
       _updateUIBasedOnFields(emit, isShowLoader: true);
     } else {
       await getAccountDetailsApi(event.hpaNumber ?? "", emit);
@@ -318,7 +319,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       _getCustomerTraceableDetails(event.hpaNumber ?? "", emit),
       _getUnDepositedPayments(emit),
       _getLocationDetails(emit),
-      _getNetworkStatus(emit),
+      _getNetworkStatus(),
     ]).then((value) {
       _updateUIBasedOnFields(emit);
     });

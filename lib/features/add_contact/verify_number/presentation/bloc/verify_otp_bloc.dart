@@ -78,16 +78,17 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
     _resetTimer(emit);
     emit(state.copyWith(key: generateCounter(), isShowLoader: true));
     final result = await verifyOtpRepository.requestVerifyOtp(
+        otp: event.pin,
         customerNumber: event.mobileNumber,
         ipAddress: await CommonUtils.getIpAddress());
     if (result is Success<VerifyOtpEntity>) {
       if (state.isPrimaryOtpVerified ?? false) {
-/*        emit(state.copyWith(
+        emit(state.copyWith(
             key: generateCounter(),
             isShowLoader: false,
-            alert: VerifyOtpAlert.success));*/
-        //  _addContact(event.mobileNumber,emit);
-        await _insertNewNumberInDb(emit);
+            alert: VerifyOtpAlert.success));
+         // _addContact(event.mobileNumber,emit);
+       // await _insertNewNumberInDb(emit);
       } else {
         emit(state.copyWith(
             key: generateCounter(),
@@ -118,6 +119,7 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
     _otpExpiryDuration--;
     emit(state.copyWith(
       key: generateCounter(),
+      isShowLoader: false,
       otpExpiryDurationMinute: _otpExpiryDuration ~/ 60, // convert into min
       otpExpiryDurationSecond: _otpExpiryDuration % 60, // convert into sec
     ));
@@ -125,8 +127,7 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
     if (_otpExpiryDuration == 0) {
       tickerSubscription?.cancel();
     } else if (_otpExpiryDuration == resendOptionTime) {
-
-      emit(state.copyWith(key: generateCounter(), isOtpResend: true));
+      emit(state.copyWith(key: generateCounter(), isOtpResend: true,isShowLoader: false));
     }
   }
 
@@ -150,6 +151,11 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
         customerNumber: customerNumber,
         ipAddress: await CommonUtils.getIpAddress());
     if (result is Success<ReGenerateOtpEntity>) {
+      emit(state.copyWith(
+          key: generateCounter(),
+          isShowLoader: false,
+          toastMessage: VerifyOtpToastMessage.failure
+         ));
     } else if (result is Fail) {
       emit(state.copyWith(
           key: generateCounter(),
@@ -171,7 +177,8 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
         String? addressLine1 = contactAddressDBList.first.addressLine1;
         String? addressLine2 = contactAddressDBList.first.addressLine2;
         String? addressLine3 = contactAddressDBList.first.addressLine3;
-        String? primaryBorrowerAddressType = contactAddressDBList.first.primaryBorrowerAddressType;
+        String? primaryBorrowerAddressType =
+            contactAddressDBList.first.primaryBorrowerAddressType;
       }
     }
 

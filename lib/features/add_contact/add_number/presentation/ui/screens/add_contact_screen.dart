@@ -19,7 +19,7 @@ import "../../../../../../core/extensions/collection_localization_extension.dart
 import "../../../../../../core/extensions/context_extensions.dart";
 import "../../../../../../core/utils/user_restrictions_dialog_helper.dart";
 import "../../../../../common/account/domain/entities/allocated_account_request_entity.dart";
-import "../../../../../helpdesk/presentation/ui/raise_a_ticket_screen.dart";
+import "../../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../verify_number/presentation/ui/screens/otp_screen_add_contact.dart";
 import "../../bloc/add_contact_bloc.dart";
 

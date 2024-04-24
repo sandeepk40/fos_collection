@@ -1241,7 +1241,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                   nameMatchingType == PennyDropNameMatchingType.above80 ||
                   nameMatchingType == PennyDropNameMatchingType.below60 ||
                   (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
-                          "") ==
+                          "") !=
                       NACHConstants.kValid
               ? ""
               : context.allocatedAccountLocalization.changeAccount,
@@ -1291,9 +1291,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                 ? context.allocatedAccountLocalization.changeAccount
                 : (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
                             "") ==
-                        NACHConstants.kInValid
+                        NACHConstants.kValid
                     ? context.allocatedAccountLocalization.proceed
-                    : "";
+                    : context.allocatedAccountLocalization.changeAccount;
   }
 
   String getPennyDropTitle(PennyDropNameMatchingType? nameMatchingType,

@@ -833,7 +833,7 @@ void main() async {
 
     expect(find.byType(NACHStatusDialogWidget), findsOneWidget);
 
-    final changeAccountButton = find.text("Change account").first;
+    final changeAccountButton = find.text("Change account");
     expect(changeAccountButton, findsOneWidget);
     await tester.tap(changeAccountButton);
     await tester.pumpAndSettle(const Duration(milliseconds: 4000));

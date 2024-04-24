@@ -238,7 +238,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     } else {
       if (recordPtpMomEntity.allocatedAccountEntity?.clusterId != null &&
           (event.hpaNumber?.isNotEmpty ?? false)) {
-        if ((recordPtpMomEntity.linkedLoanCount ?? 0) > 0) {
+        if ((recordPtpMomEntity.linkedLoanCount ?? 0) > 1) {
           if ((recordPtpMomEntity.selectModeOfContact == kCall &&
                   !(recordPtpMomEntity.selectedSupervisorVisitStatus ??
                       false)) ||

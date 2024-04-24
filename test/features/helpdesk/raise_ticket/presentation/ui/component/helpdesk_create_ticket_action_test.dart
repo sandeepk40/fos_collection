@@ -77,10 +77,5 @@ void main() {
     // Tap the submit button
     await tester.tap(submitButtonFinder);
     await tester.pumpAndSettle();
-    // Add assertions here based on the expected behavior after submitting,
-    // for example, you can check if a success message is displayed or navigate to a new screen.
-    // Example: Assert that a success message is displayed
-    /* final successMessageFinder = find.text('Form Submitted Successfully');
-    expect(successMessageFinder, findsOneWidget);*/
   });
 }

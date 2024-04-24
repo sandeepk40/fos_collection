@@ -115,9 +115,9 @@ void main() {
       var requestModel = HelpdeskCreateTicketRequestModel(
           email: "mathivanan.t1@techmahindra.com",
           briefDescription: "unable to scan QR code",
-          applicationName: "FOS APP",
-          subCategory1: "Collections issuess", // Note: intentional Error
-          subCategory2: "QR codde not generated"); // Note: intentional Error
+          applicationName: "FOS APPLICATION",// Note: intentional Error
+          subCategory1: "Collections issues", 
+          subCategory2: "QR code not generated");
       when(() => mockNetworkConnectivityInfo.isInternetAvailable())
           .thenAnswer((_) => Future.value(true));
       when(() => mockHelpdeskCreateTicketApi.createTicket(requestModel))

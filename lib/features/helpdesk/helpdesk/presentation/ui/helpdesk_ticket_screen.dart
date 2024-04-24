@@ -25,7 +25,10 @@ class HelpDeskScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(create: (context) => HelpDeskTicketBloc());
+    return BlocProvider(
+      create: (context) => HelpDeskTicketBloc(),
+      child: HelpDeskView(),
+    );
   }
 }
 
@@ -98,7 +101,8 @@ class _HelpDeskViewState extends State<HelpDeskView> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      context.collectionCommonLocalization.needHelpWithYourIssue,
+                      context
+                          .collectionCommonLocalization.needHelpWithYourIssue,
                       style: AppFonts.georamaSemiBold16.copyWith(
                           color: context.getColor(AppColor.primary_dark_grey)),
                     ),
@@ -166,7 +170,8 @@ class _HelpDeskViewState extends State<HelpDeskView> {
                                       height: Constants.kPadding54,
                                       child: Align(
                                         child: Text(
-                                          context.collectionCommonLocalization.open,
+                                          context.collectionCommonLocalization
+                                              .open,
                                           style: Theme.of(context)
                                               .textTheme
                                               .bodyMedium
@@ -185,8 +190,8 @@ class _HelpDeskViewState extends State<HelpDeskView> {
                                       height: Constants.kPadding54,
                                       child: Align(
                                         child: Text(
-                                          context
-                                              .collectionCommonLocalization.resolved,
+                                          context.collectionCommonLocalization
+                                              .resolved,
                                           style: Theme.of(context)
                                               .textTheme
                                               .bodyMedium

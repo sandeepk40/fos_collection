@@ -132,28 +132,6 @@ class NotificationListingScreenViewState
     }
   }
 
-  // void navigateToTappedScreen(NotificationEntity item) {
-  //   if (item.notificationType == kReceiptWithErrorNotificationType) {
-  //     collectionGlobalNavigatorKey.currentState
-  //         ?.popUntil((route) => route.isFirst);
-  //     if (homeNavigatorKey.currentContext != null) {
-  //       homeNavigatorKey.currentContext?.read<CollectionDashboardBloc>().add(
-  //           TabChangeEvent(
-  //               tabIndex: 3,
-  //               depositionChipFilterType:
-  //                   DepositionChipFilterType.receiptsWithError));
-  //     }
-  //   } else {
-  //     //
-  //     collectionGlobalNavigatorKey.currentState
-  //         ?.push(MaterialPageRoute(builder: (context) {
-  //       return AllocatedAccountsPage(
-  //           allocatedAccountsActions: AllocatedAccountsActions(),
-  //           hpaNumbers: item.loanAccounts?.join(",") ?? "");
-  //     }));
-  //   }
-  // }
-
   Widget showListView(NotificationState state) {
     return ListView.builder(
         physics: const NeverScrollableScrollPhysics(),

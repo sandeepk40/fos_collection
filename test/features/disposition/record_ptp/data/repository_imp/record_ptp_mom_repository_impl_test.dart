@@ -4,7 +4,7 @@ import "package:database/collection/data_sync/tables/record_ptp_db.dart";
 import "package:dio/dio.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/utils/file_handler/file_handler.dart";
-import "package:fos_collection/features/data_sync/outbound/domain/repository/Isolate_outbound_sync_manager.dart";
+import "package:fos_collection/features/data_sync/outbound/domain/repository/isolate_outbound_sync_manager.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_response_model.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/repository_impl/record_ptp_repository_manager_impl.dart";

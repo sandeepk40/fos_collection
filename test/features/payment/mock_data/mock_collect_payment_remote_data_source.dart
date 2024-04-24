@@ -18,7 +18,7 @@ import "package:fos_collection/features/common/account/utils/allocated_accounts_
 import "package:fos_collection/features/data_sync/inbound/data/datasource/ptp_mom_master_data_api.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
-import "package:fos_collection/features/data_sync/outbound/domain/repository/Isolate_outbound_sync_manager.dart";
+import "package:fos_collection/features/data_sync/outbound/domain/repository/isolate_outbound_sync_manager.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_idempotent_res_model.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/record_ptp_response_model.dart";
@@ -117,7 +117,8 @@ CollectPaymentFieldChangeEvent getCollectionFieldChangeEvent(
         DenominationEntity("500", 1, 500)
       ],
       transactionList: [
-        TransactionTypeData(name: "Insurance", value: 200, selectedChildName: "MLS", code: 1),
+        TransactionTypeData(
+            name: "Insurance", value: 200, selectedChildName: "MLS", code: 1),
       ]);
 }
 

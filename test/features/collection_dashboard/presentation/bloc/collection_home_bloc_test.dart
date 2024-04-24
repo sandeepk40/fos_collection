@@ -6,7 +6,7 @@ import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mo
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/repository/config_master_data_repository.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
-import "package:fos_collection/features/data_sync/outbound/domain/repository/Isolate_outbound_sync_manager.dart";
+import "package:fos_collection/features/data_sync/outbound/domain/repository/isolate_outbound_sync_manager.dart";
 import "package:fos_collection/features/notifications/domain/repositories/notifications_repository.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/repository/models/result.dart";

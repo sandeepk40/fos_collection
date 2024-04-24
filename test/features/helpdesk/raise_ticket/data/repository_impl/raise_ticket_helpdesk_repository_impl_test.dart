@@ -48,6 +48,10 @@ void main() {
           errorResponse: ErrorResponse("", ["No Internet Connection"]));
     }
 
+    HelpdeskCreateTicketResponseModel getFailureResponseOnCreateTicket() {
+      return HelpdeskCreateTicketResponseModel(status: "failure");
+    }
+
     test("Network Status when connected", () async {
       // Stub the `sound` method.
       when(() => mockNetworkConnectivityInfo.isInternetAvailable())
@@ -103,6 +107,23 @@ void main() {
                   applicationName: "FOS APP",
                   subCategory1: "Collections issues",
                   subCategory2: "QR code not generated"));
+      //Assert
+      expect(result.status, Status.Failure);
+    });
+
+    test("Helpdesk  Create Ticket Failure Response", () async {
+      var requestModel = HelpdeskCreateTicketRequestModel(
+          email: "mathivanan.t1@techmahindra.com",
+          briefDescription: "unable to scan QR code",
+          applicationName: "FOS APP",
+          subCategory1: "Collections issuess", // Note: intentional Error
+          subCategory2: "QR codde not generated"); // Note: intentional Error
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockHelpdeskCreateTicketApi.createTicket(requestModel))
+          .thenAnswer((_) => Future.value(getFailureResponseOnCreateTicket()));
+
+      final result = await helpdeskRepositoryImpl.createTicket(requestModel);
       //Assert
       expect(result.status, Status.Failure);
     });

@@ -41,7 +41,7 @@ final failureResponse = json.decode(
     '''{"status":"failure","data":null,"errorCode":"400","errorResponse":{"code":"400","messages":["Technical error occurred"]}}''');
 
 final getBankAccountsEditAPIResponse = json.decode(
-    '''{"status":"success","data":{"bankAccounts":[{"customerType":"Co-borrower","ifscCode":"HDFC67543","bankName":"SBI","accountNumber":"1234567890123457","accountHolderName":"Bala","accountType":"Current","isRegistered":false,"status":"Inactive","nameMatchedPercent":""}]}}''');
+    '''{"status":"success","data":{"bankAccounts":[{"customerType":"Co-borrower","ifscCode":"HDFC67543","bankName":"SBI","accountNumber":"1234567890123457","accountHolderName":"Bala","accountType":"Current","isRegistered":false,"nameMatchedPercent":""}]}}''');
 
 class MockGetBankAccountsSuccessApi extends Mock implements GetBankAccountsApi {
   @override

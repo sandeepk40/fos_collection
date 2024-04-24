@@ -125,12 +125,9 @@ class BankAccountWidget extends StatelessWidget {
                                     ],
                                   ),
                                 ),
-                                if (selectBankAccountEntity?.isRegistered == false ||
-                                    selectBankAccountEntity?.accountStatus ==
-                                        null ||
-                                    selectBankAccountEntity?.accountStatus
-                                            .toLowerCase() ==
-                                        NACHConstants.kInActive.toLowerCase())
+                                if (selectBankAccountEntity
+                                        ?.accountStatus.isEmpty ??
+                                    false)
                                   InkWell(
                                     child: Icon(
                                       FOSIcons.edit_icon,
@@ -276,9 +273,7 @@ class BankAccountWidget extends StatelessWidget {
                   ],
                 ),
               ),
-              if (_getAccountStatus() ||
-                  selectBankAccountEntity?.accountStatus ==
-                      NACHConstants.kRejected)
+              if (_getAccountStatus())
                 Positioned(
                   right: 0,
                   child: Container(
@@ -319,17 +314,13 @@ class BankAccountWidget extends StatelessWidget {
   }
 
   bool _getAccountStatus() {
-    return (selectBankAccountEntity?.accountStatus.isNotEmpty ?? false) &&
-        selectBankAccountEntity?.accountStatus == NACHConstants.kInActive;
+    return (selectBankAccountEntity?.isRegistered != null &&
+        selectBankAccountEntity?.isRegistered == false);
   }
 
   String _getLocalizedAccountStatus(BuildContext context) {
-    switch (selectBankAccountEntity?.accountStatus) {
-      case NACHConstants.kInActive:
-        return context.allocatedAccountLocalization.inactive;
-      case NACHConstants.kRejected:
-        return context.allocatedAccountLocalization.rejected;
-    }
-    return "";
+    return _getAccountStatus()
+        ? context.allocatedAccountLocalization.inactive
+        : "";
   }
 }

@@ -1,6 +1,5 @@
 import "dart:async";
 
-
 import "package:clock/clock.dart";
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:database/collection/remote_config/remote_config_db_source_impl.dart";
@@ -116,7 +115,6 @@ class CollectionDashboardBloc
   }
 
   FutureOr<void> _onTabChange(
-
       TabChangeEvent event, Emitter<CollectionDashboardDataState> emit) async {
     emit(state.copyWith(
         tabIndex: event.tabIndex,
@@ -133,16 +131,14 @@ class CollectionDashboardBloc
           status: CollectionDashboardStatus.loaded));
       return;
     }
-    emit(state.copyWith(status: CollectionDashboardStatus.loading));
-
+   // emit(state.copyWith(status: CollectionDashboardStatus.loading));
     isolateOutboundSyncManager.delegate = this;
     isolateOutboundSyncManager.executeOutbound();
     await Future.wait([
       configMasterDataRepository.fetchMasterConfigData(),
       accountSyncManager.startAccountSync(),
       ptpmomMasterDataRepository.fetchPtpMomMasterData(),
-      ptpmomMasterDataRepository.getReceiptNumbers(),
-
+      ptpmomMasterDataRepository.getReceiptNumbers()
     ]);
     emit(state.copyWith(status: CollectionDashboardStatus.loaded));
   }
@@ -210,7 +206,6 @@ class CollectionDashboardBloc
       localStorage.setItem(
           key: LocalStorageConstants.lastAppAccessDateKey, value: clock.now());
     }
-
     emit(state.copyWith(
         toastMessage: CollectionDashboardToastMessage.outboundSyncFinished));
     remoteConfigRepository.storeRemoteConfigData();

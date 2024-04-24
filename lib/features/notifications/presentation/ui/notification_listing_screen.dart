@@ -19,9 +19,11 @@ import "../../../widgets/offline_widget.dart";
 import "../../domain/entities/notification_entity.dart";
 import "../bloc/notification_bloc.dart";
 import "component/un_read_notification_widget.dart";
+import "notification_actions.dart";
 
 class NotificationListingScreen extends StatelessWidget {
-  const NotificationListingScreen({super.key});
+  const NotificationListingScreen({super.key, this.notificationActions});
+  final NotificationActions? notificationActions;
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +35,9 @@ class NotificationListingScreen extends StatelessWidget {
 }
 
 class NotificationListingScreenView extends StatefulWidget {
-  const NotificationListingScreenView({Key? key}) : super(key: key);
+  const NotificationListingScreenView({Key? key, this.notificationActions})
+      : super(key: key);
+  final NotificationActions? notificationActions;
 
   @override
   State<NotificationListingScreenView> createState() =>
@@ -71,8 +75,13 @@ class NotificationListingScreenViewState
             listener: (context, state) {
           if (state.networkStatus ?? false) {
             if (state.isNotificationItemClicked ?? false) {
-              navigateToTappedScreen(
-                  state.selectedNotification ?? NotificationEntity());
+              if (state.selectedNotification?.notificationType ==
+                  kReceiptWithErrorNotificationType) {
+                handleReceiptWithErrorNotification();
+              } else {
+                widget.notificationActions?.onTapNotificationCard(
+                    state.selectedNotification ?? NotificationEntity());
+              }
             }
           }
         }, builder: (context, state) {
@@ -111,26 +120,39 @@ class NotificationListingScreenViewState
     );
   }
 
-  void navigateToTappedScreen(NotificationEntity item) {
-    if (item.notificationType == kReceiptWithErrorNotificationType) {
-      collectionGlobalNavigatorKey.currentState
-          ?.popUntil((route) => route.isFirst);
-      if (homeNavigatorKey.currentContext != null) {
-        homeNavigatorKey.currentContext?.read<CollectionDashboardBloc>().add(
-            TabChangeEvent(
-                tabIndex: 3,
-                depositionChipFilterType:
-                    DepositionChipFilterType.receiptsWithError));
-      }
-    } else {
-      collectionGlobalNavigatorKey.currentState
-          ?.push(MaterialPageRoute(builder: (context) {
-        return AllocatedAccountsPage(
-            allocatedAccountsActions: AllocatedAccountsActions(),
-            hpaNumbers: item.loanAccounts?.join(",") ?? "");
-      }));
+  void handleReceiptWithErrorNotification() {
+    collectionGlobalNavigatorKey.currentState
+        ?.popUntil((route) => route.isFirst);
+    if (homeNavigatorKey.currentContext != null) {
+      homeNavigatorKey.currentContext?.read<CollectionDashboardBloc>().add(
+          TabChangeEvent(
+              tabIndex: 3,
+              depositionChipFilterType:
+                  DepositionChipFilterType.receiptsWithError));
     }
   }
+
+  // void navigateToTappedScreen(NotificationEntity item) {
+  //   if (item.notificationType == kReceiptWithErrorNotificationType) {
+  //     collectionGlobalNavigatorKey.currentState
+  //         ?.popUntil((route) => route.isFirst);
+  //     if (homeNavigatorKey.currentContext != null) {
+  //       homeNavigatorKey.currentContext?.read<CollectionDashboardBloc>().add(
+  //           TabChangeEvent(
+  //               tabIndex: 3,
+  //               depositionChipFilterType:
+  //                   DepositionChipFilterType.receiptsWithError));
+  //     }
+  //   } else {
+  //     //
+  //     collectionGlobalNavigatorKey.currentState
+  //         ?.push(MaterialPageRoute(builder: (context) {
+  //       return AllocatedAccountsPage(
+  //           allocatedAccountsActions: AllocatedAccountsActions(),
+  //           hpaNumbers: item.loanAccounts?.join(",") ?? "");
+  //     }));
+  //   }
+  // }
 
   Widget showListView(NotificationState state) {
     return ListView.builder(

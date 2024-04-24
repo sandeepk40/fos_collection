@@ -56,6 +56,9 @@ NotificationsListData _$NotificationsListDataFromJson(
           : DateTime.parse(json['notificationdatetime'] as String),
       receiptNo: json['receiptno'] as String?,
       notificationType: json['notificationtype'] as String? ?? '',
+      allocateduser: json['allocateduser'] as String?,
+      ticketid: json['ticketid'] as String?,
+      ticketstatus: json['ticketstatus'] as String?,
       errorReportedDate: json['errorreporteddate'] as String?,
     );
 
@@ -69,4 +72,7 @@ Map<String, dynamic> _$NotificationsListDataToJson(
       'receiptno': instance.receiptNo,
       'notificationtype': instance.notificationType,
       'errorreporteddate': instance.errorReportedDate,
+      'ticketid': instance.ticketid,
+      'allocateduser': instance.allocateduser,
+      'ticketstatus': instance.ticketstatus,
     };

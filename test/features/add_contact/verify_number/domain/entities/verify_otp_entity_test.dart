@@ -5,9 +5,9 @@ import "package:fos_collection/features/add_contact/verify_number/domain/entitie
 void main() {
   group("VerifyOtpEntity tests", () {
     test("Creating an instance with message and status", () {
-      final entity = VerifyOtpEntity(message: "Success", status: "OK");
+      final entity = VerifyOtpEntity(message: "Success", status: true);
       expect(entity.message, "Success");
-      expect(entity.status, "OK");
+      expect(entity.status, true);
     });
     test("Creating an instance with only message", () {
       final entity = VerifyOtpEntity(message: "Error");
@@ -15,9 +15,9 @@ void main() {
       expect(entity.status, null);
     });
     test("Creating an instance with only status", () {
-      final entity = VerifyOtpEntity(status: "Failed");
+      final entity = VerifyOtpEntity(status: true);
       expect(entity.message, null);
-      expect(entity.status, "Failed");
+      expect(entity.status, true);
     });
     test("Creating an instance with no message or status", () {
       final entity = VerifyOtpEntity();
@@ -26,15 +26,15 @@ void main() {
     });
     test("Checking equality between two instances with same message and status",
         () {
-      final entity1 = VerifyOtpEntity(message: "Success", status: "OK");
-      final entity2 = VerifyOtpEntity(message: "Success", status: "OK");
+      final entity1 = VerifyOtpEntity(message: "Success", status: true);
+      final entity2 = VerifyOtpEntity(message: "Success", status: true);
       expect(entity1, equals(entity2));
     });
     test(
         "Checking equality between two instances with different message and status",
         () {
-      final entity1 = VerifyOtpEntity(message: "Success", status: "OK");
-      final entity2 = VerifyOtpEntity(message: "Error", status: "Failed");
+      final entity1 = VerifyOtpEntity(message: "Success", status: false);
+      final entity2 = VerifyOtpEntity(message: "Error", status: true);
       expect(entity1, isNot(equals(entity2)));
     });
     test("Checking equality between two instances with null message and status",
@@ -49,9 +49,9 @@ void main() {
       expect(entity.status, null);
     });
     test("Creating an instance with empty status", () {
-      final entity = VerifyOtpEntity(status: "");
+      final entity = VerifyOtpEntity(status:false);
       expect(entity.message, null);
-      expect(entity.status, "");
+      expect(entity.status, false);
     });
   });
 }

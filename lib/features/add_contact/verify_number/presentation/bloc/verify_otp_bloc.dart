@@ -37,6 +37,7 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
   late ReGenerateOtpRepository reGenerateOtpRepository;
   late AddContactRepository addContactRepository;
   late AllocatedAccountSyncDBSource allocatedAccountSyncDBSource;
+  final String otpExpired="OTPEXPIRED";
 
   VerifyOtpBloc(
       {NetworkConnectivityInfo? connectivityInfo,
@@ -82,19 +83,34 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
         customerNumber: event.mobileNumber,
         ipAddress: await CommonUtils.getIpAddress());
     if (result is Success<VerifyOtpEntity>) {
-      if (state.isPrimaryOtpVerified ?? false) {
-        emit(state.copyWith(
-            key: generateCounter(),
-            isShowLoader: false,
-            alert: VerifyOtpAlert.success));
-         // _addContact(event.mobileNumber,emit);
-       // await _insertNewNumberInDb(emit);
+      if (result.data.status ?? false) {
+        if (state.isPrimaryOtpVerified ?? false) {
+          emit(state.copyWith(
+              key: generateCounter(),
+              isShowLoader: false,
+              alert: VerifyOtpAlert.success));
+          // Add number logic is pending due to api has some issues.
+          // _addContact(event.mobileNumber,emit);
+          // await _insertNewNumberInDb(emit);
+        } else {
+          emit(state.copyWith(
+              key: generateCounter(),
+              isPrimaryOtpVerified: true,
+              isShowLoader: false,
+              alert: VerifyOtpAlert.OTPPrimaryVerified));
+        }
       } else {
-        emit(state.copyWith(
-            key: generateCounter(),
-            isPrimaryOtpVerified: true,
-            isShowLoader: false,
-            alert: VerifyOtpAlert.OTPPrimaryVerified));
+        if (result.data.message == otpExpired) {
+          emit(state.copyWith(
+              key: generateCounter(),
+              isShowLoader: false,
+              alert: VerifyOtpAlert.OTPExpired));
+        } else {
+          emit(state.copyWith(
+              key: generateCounter(),
+              isShowLoader: false,
+              alert: VerifyOtpAlert.OTPPrimaryFailed));
+        }
       }
     } else if (result is Fail) {
       emit(state.copyWith(
@@ -127,7 +143,8 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
     if (_otpExpiryDuration == 0) {
       tickerSubscription?.cancel();
     } else if (_otpExpiryDuration == resendOptionTime) {
-      emit(state.copyWith(key: generateCounter(), isOtpResend: true,isShowLoader: false));
+      emit(state.copyWith(
+          key: generateCounter(), isOtpResend: true, isShowLoader: false));
     }
   }
 
@@ -154,8 +171,7 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
       emit(state.copyWith(
           key: generateCounter(),
           isShowLoader: false,
-          toastMessage: VerifyOtpToastMessage.failure
-         ));
+          toastMessage: VerifyOtpToastMessage.failure));
     } else if (result is Fail) {
       emit(state.copyWith(
           key: generateCounter(),
@@ -199,7 +215,7 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
     _otpExpiryDuration = kOTPExpiryDuration; // Reset timer duration
     _startTimer(emit);
   }
-
+  // logic is used when addconatct api worked
   Future<void> _insertNewNumberInDb(Emitter<VerifyOtpDataState> emit) async {
     // db insert logic
     AllocatedAccountDB? allocatedAccountDB =

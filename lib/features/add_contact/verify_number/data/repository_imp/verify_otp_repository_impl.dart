@@ -11,28 +11,41 @@ import "../model/verify_otp_response_model.dart" hide Result;
 
 class VerifyOtpRepositoryImpl extends VerifyOtpRepository {
   final NetworkConnectivityInfo networkInfo;
-  late  VerifyOtpApi verifyOtpApi;
+  late VerifyOtpApi verifyOtpApi;
 
   VerifyOtpRepositoryImpl(
       {required this.networkInfo, required VerifyOtpApi? verifyOtpApi}) {
-     this.verifyOtpApi = verifyOtpApi ?? VerifyOtpApi(CollectionNetworkClient().dio);
+    this.verifyOtpApi =
+        verifyOtpApi ?? VerifyOtpApi(CollectionNetworkClient().dio);
   }
 
   @override
   Future<Result<VerifyOtpEntity>> requestVerifyOtp(
-      {String? customerNumber,String? ipAddress,String? otp}) async {
+      {String? customerNumber, String? ipAddress, String? otp}) async {
     if (await networkInfo.isConnected() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
-      final VerifyOtpRequestModel verifyOtpRequestModel =
-          VerifyOtpRequestModel(ipaddress: ipAddress??"", otp: otp??"", mobile: customerNumber??"");
+      final VerifyOtpRequestModel verifyOtpRequestModel = VerifyOtpRequestModel(
+          ipaddress: ipAddress ?? "",
+          otp: otp ?? "",
+          mobile: customerNumber ?? "");
       VerifyOtpResponseModel response = await verifyOtpApi.requestVerifyOtpCall(
           verifyOtpRequestModel: verifyOtpRequestModel);
       switch (checkResponseStatus(response.status ?? "")) {
         case APIStatus.success:
           VerifyOtpEntity verifyOtpEntity = VerifyOtpEntity();
-          verifyOtpEntity.message = response.data?.message??"";
+
+          if (response.data?.success == "true") {
+            verifyOtpEntity.status=true;
+            verifyOtpEntity.message =
+                response.data?.result?.statusMessage ?? "";
+          } else if (response.data?.success == "false") {
+            verifyOtpEntity.status=false;
+            verifyOtpEntity.message =
+                response.data?.result?.statusMessage ?? "";
+          }
+
           return Result.success(verifyOtpEntity);
         case APIStatus.failure:
           return Result.failure(ErrorResponse(

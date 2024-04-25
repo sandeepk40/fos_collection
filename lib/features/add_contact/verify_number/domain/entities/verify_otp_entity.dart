@@ -2,7 +2,7 @@ import "package:equatable/equatable.dart";
 
 class VerifyOtpEntity extends Equatable {
   String? message;
-  String? status;
+  bool? status;
 
   VerifyOtpEntity({this.message, this.status});
 

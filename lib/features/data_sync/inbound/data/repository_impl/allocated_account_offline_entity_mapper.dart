@@ -120,7 +120,8 @@ class AllocatedAccountOfflineEntityMapper {
               serialNumber: e.vehicleDetails?.serialNumber ?? "",
               vehicleColor: e.vehicleDetails?.vehicleColour ?? "",
               vehicleMakeAndModel: e.vehicleDetails?.vehicleMakeAndModel ?? ""),
-          is3BrokenPTP: e.is3BrokenPTP);
+          is3BrokenPTP: e.is3BrokenPTP,
+          linkedLoanCount: e.linkedLoanCount);
     }).toList();
   }
 

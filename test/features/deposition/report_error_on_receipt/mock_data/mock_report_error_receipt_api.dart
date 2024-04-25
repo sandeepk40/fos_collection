@@ -279,4 +279,10 @@ class MockAllocatedAccountSyncDBSource implements AllocatedAccountSyncDBSource {
     // TODO: implement addAddressAllocatedAccount
     throw UnimplementedError();
   }
+
+  @override
+  int getLinkedLoanCountFromAllocatedAccountDB(String hpaNo, String clusterId) {
+    // TODO: implement getLinkedLoanCountFromAllocatedAccountDB
+    throw UnimplementedError();
+  }
 }

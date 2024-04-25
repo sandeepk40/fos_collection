@@ -43,14 +43,11 @@ import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:image_picker/image_picker.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
-
 import "../../../../account_details/mock_data/mock_account_details_remote_data_source.dart";
-import "../../../../account_details/presentation/ui/components/account_details_screen_widget_test.dart";
 import "../../../../common/account/mock_data/mock_allocated_accounts_remote_data_source.dart";
 import "../../../../common/testable_widget_wrapper.dart";
 import "../../../../deposition/bank_branch_deposition/mock_data/mock_bank_branch_deposition_remote_data_source.dart";
 import "../../mock_data/mock_ptp_record_remote_data_source.dart";
-import "../bloc/record_ptp_mom_bloc_test.dart";
 
 class MockBuildContext extends Mock implements BuildContext {}
 
@@ -208,13 +205,13 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -240,7 +237,8 @@ void main() {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockSystemStatusManagerData(),
         storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository);
+        configMasterDataRepository: mockConfigMasterDataRepository,
+        userInfoRepository: MockUserInfoRepository());
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -278,13 +276,13 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -310,7 +308,8 @@ void main() {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockSystemStatusManagerData(),
         storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository);
+        configMasterDataRepository: mockConfigMasterDataRepository,
+        userInfoRepository: MockUserInfoRepository());
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -372,13 +371,13 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -404,7 +403,8 @@ void main() {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockSystemStatusManagerData(),
         storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository);
+        configMasterDataRepository: mockConfigMasterDataRepository,
+        userInfoRepository: MockUserInfoRepository());
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -465,13 +465,13 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -497,7 +497,8 @@ void main() {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockSystemStatusManagerData(),
         storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository);
+        configMasterDataRepository: mockConfigMasterDataRepository,
+        userInfoRepository: MockUserInfoRepository());
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -537,13 +538,13 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -569,7 +570,8 @@ void main() {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockSystemStatusManagerData(),
         storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository);
+        configMasterDataRepository: mockConfigMasterDataRepository,
+        userInfoRepository: MockUserInfoRepository());
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -665,13 +667,13 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -697,7 +699,8 @@ void main() {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockSystemStatusManagerData(),
         storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository);
+        configMasterDataRepository: mockConfigMasterDataRepository,
+        userInfoRepository: MockUserInfoRepository());
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -787,12 +790,13 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSource(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSource(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -818,7 +822,8 @@ void main() {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockSystemStatusManagerData(),
         storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository);
+        configMasterDataRepository: mockConfigMasterDataRepository,
+        userInfoRepository: MockUserInfoRepository());
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -916,13 +921,13 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -948,7 +953,8 @@ void main() {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockRecordPtpSystemStatusManagerDataWithOption(),
         storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository);
+        configMasterDataRepository: mockConfigMasterDataRepository,
+        userInfoRepository: MockUserInfoRepository());
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -1046,13 +1052,13 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -1078,7 +1084,8 @@ void main() {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockRecordPtpSystemStatusManagerData(),
         storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository);
+        configMasterDataRepository: mockConfigMasterDataRepository,
+        userInfoRepository: MockUserInfoRepository());
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -1209,13 +1216,13 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -1241,7 +1248,8 @@ void main() {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockSystemStatusManagerData(),
         storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository);
+        configMasterDataRepository: mockConfigMasterDataRepository,
+        userInfoRepository: MockUserInfoRepository());
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -1333,13 +1341,13 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -1365,7 +1373,8 @@ void main() {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockRecordPtpSystemStatusManagerDataWithOption(),
         storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository);
+        configMasterDataRepository: mockConfigMasterDataRepository,
+        userInfoRepository: MockUserInfoRepository());
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -1454,13 +1463,13 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -1486,7 +1495,8 @@ void main() {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockSystemStatusManagerData(),
         storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository);
+        configMasterDataRepository: mockConfigMasterDataRepository,
+        userInfoRepository: MockUserInfoRepository());
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -1577,13 +1587,13 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -1609,7 +1619,8 @@ void main() {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockSystemStatusManagerData(),
         storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository);
+        configMasterDataRepository: mockConfigMasterDataRepository,
+        userInfoRepository: MockUserInfoRepository());
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -1711,13 +1722,13 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -1743,7 +1754,8 @@ void main() {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockSystemStatusManagerData(),
         storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository);
+        configMasterDataRepository: mockConfigMasterDataRepository,
+        userInfoRepository: MockUserInfoRepository());
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -1824,13 +1836,13 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -1856,7 +1868,8 @@ void main() {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockRecordPtpSystemStatusManagerData(),
         storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository);
+        configMasterDataRepository: mockConfigMasterDataRepository,
+        userInfoRepository: MockUserInfoRepository());
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -1963,13 +1976,13 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -1995,7 +2008,8 @@ void main() {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockRecordPtpSystemStatusManagerData(),
         storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository);
+        configMasterDataRepository: mockConfigMasterDataRepository,
+        userInfoRepository: MockUserInfoRepository());
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -2102,13 +2116,13 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -2134,7 +2148,8 @@ void main() {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockRecordPtpSystemStatusManagerData(),
         storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository);
+        configMasterDataRepository: mockConfigMasterDataRepository,
+        userInfoRepository: MockUserInfoRepository());
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -2242,13 +2257,13 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -2274,7 +2289,8 @@ void main() {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockRecordPtpSystemStatusManagerData(),
         storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository);
+        configMasterDataRepository: mockConfigMasterDataRepository,
+        userInfoRepository: MockUserInfoRepository());
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -2382,13 +2398,13 @@ void main() {
             networkInfo: MockNoInternetNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNoInternetNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNoInternetNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -2414,7 +2430,8 @@ void main() {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockRecordPtpSystemStatusManagerData(),
         storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository);
+        configMasterDataRepository: mockConfigMasterDataRepository,
+        userInfoRepository: MockUserInfoRepository());
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -2526,13 +2543,13 @@ void main() {
             networkInfo: MockNoInternetNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNoInternetNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNoInternetNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -2558,7 +2575,8 @@ void main() {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockRecordPtpSystemStatusManagerData(),
         storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository);
+        configMasterDataRepository: mockConfigMasterDataRepository,
+        userInfoRepository: MockUserInfoRepository());
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -2653,13 +2671,13 @@ void main() {
             networkInfo: MockNoInternetNetworkConnectivityInfo());
     final RecordPtpRepositoryManagerImpl recordPtpRepositoryManagerImpl =
         RecordPtpRepositoryManagerImpl(
-            allocatedAccountSyncDBSource:
-                MockAllocatedAccountSyncDBSourceImpl(),
-            uploadRepository: MockCloudUploadRepository(),
-            dataSource: MockOutboundSyncEventDBSource(),
-            isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
-            networkInfo: MockNoInternetNetworkConnectivityInfo(),
-            recordPtpMomApi: MockRecordPtpApi());
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+      uploadRepository: MockCloudUploadRepository(),
+      dataSource: MockOutboundSyncEventDBSource(),
+      isolateOutboundSyncManager: MockIsolateOutboundSyncManager(),
+      networkInfo: MockNoInternetNetworkConnectivityInfo(),
+      recordPtpMomApi: MockRecordPtpApi(),
+    );
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     var accountDetailsRepositoryImpl = AccountDetailsRepositoryImpl(
@@ -2685,7 +2703,8 @@ void main() {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         systemStatusManager: MockRecordPtpSystemStatusManagerData(),
         storage: mockStorage,
-        configMasterDataRepository: mockConfigMasterDataRepository);
+        configMasterDataRepository: mockConfigMasterDataRepository,
+        userInfoRepository: MockUserInfoRepository());
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(

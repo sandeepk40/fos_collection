@@ -82,6 +82,8 @@ dependencies:
   pointycastle: any #not listing
   external_app_launcher: ^4.0.0
   fluttertoast: ^8.2.5
+  firebase_core: 2.15.1
+  firebase_remote_config: ^4.2.1
 
 dev_dependencies:
   golden_toolkit: 0.15.0

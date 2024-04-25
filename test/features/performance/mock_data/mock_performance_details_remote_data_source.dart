@@ -32,6 +32,7 @@ UserInfoEntity userInfoEntity = UserInfoEntity(
     userAccessType: UserAccessType.fieldExecutive,
     reporteesList: [reportee]);
 
+
 class MockPerformanceDetailsSuccessApi extends Mock
     implements PerformanceDetailsApi {
   @override

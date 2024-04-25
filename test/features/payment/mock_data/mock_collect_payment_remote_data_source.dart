@@ -2,7 +2,6 @@ import "dart:convert";
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:database/collection/data_sync/outbound_sync_event_db_source_impl.dart";
 import "package:database/collection/data_sync/tables/collect_payment_db.dart";
-import "package:database/master/master_database_connector.dart";
 import "package:flutter/cupertino.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
@@ -178,9 +177,7 @@ class MockNetworkConnectivityInfoNotConnected extends Mock
 }
 
 class MockAllocatedAccountSyncDBSourceViewSoa extends Mock
-    implements AllocatedAccountSyncDBSourceImpl {
-
-}
+    implements AllocatedAccountSyncDBSourceImpl {}
 
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {
@@ -197,9 +194,6 @@ class MockNetworkConnectivityInfo extends Mock
 
 class MockAllocatedAccountsDbDataSourceImpl extends Mock
     implements AllocatedAccountsDbDataSourceImpl {}
-
-class MockMasterDatabaseConnector extends Mock
-    implements MasterDatabaseConnector {}
 
 class MockPTPMOMMasterDataRepositoryFailure extends Mock
     implements PTPMOMMasterDataRepository {
@@ -286,14 +280,10 @@ class MockSystemStatusManager extends Mock implements SystemStatusManager {
 }
 
 class MockAllocatedAccountSyncDBSourceImpl extends Mock
-    implements AllocatedAccountSyncDBSourceImpl {
-
-}
+    implements AllocatedAccountSyncDBSourceImpl {}
 
 class MockAllocatedAccountSyncDBSource extends Mock
-    implements AllocatedAccountSyncDBSourceImpl {
-
-}
+    implements AllocatedAccountSyncDBSourceImpl {}
 
 class MockRecordPtpApi extends Mock implements RecordPtpApi {
   @override

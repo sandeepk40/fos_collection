@@ -49,6 +49,9 @@ class TicketDetail {
   @JsonKey(name: "intialComment", defaultValue: "")
   late String? intialComment;
 
+  @JsonKey(name: "finalComment", defaultValue: "")
+  late String? finalComment;
+
   @JsonKey(name: "attachments")
   late List<Attachments>? attachments;
 
@@ -59,6 +62,7 @@ class TicketDetail {
       this.createdOn,
       this.status,
       this.attachments,
+      this.finalComment,
       this.intialComment});
 
   factory TicketDetail.fromJson(Map<String, dynamic> json) =>

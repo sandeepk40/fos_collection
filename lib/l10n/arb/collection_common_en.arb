@@ -196,6 +196,8 @@
  "technicalError":"Technical Error",
  "ticketHasBeenResolved":"Your ticket has been resolved",
  "ticketResolvedSubtitle":"This message is to confirm that we have resolved and closed your ticket Number",
+ "latestComment":"Latest comment"
+ "ticketResolvedSubtitle":"This message is to confirm that we have resolved and closed your ticket Number",
  "nachInActive" : "Register NACH(Inactive)",
  "nachPending" : "Register NACH(Pending)",
  "nachDeclined" : "Register NACH(Declined)"

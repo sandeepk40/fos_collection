@@ -38,6 +38,7 @@ TicketDetail _$TicketDetailFromJson(Map<String, dynamic> json) => TicketDetail(
       attachments: (json['attachments'] as List<dynamic>?)
           ?.map((e) => Attachments.fromJson(e as Map<String, dynamic>))
           .toList(),
+      finalComment: json['finalComment'] as String? ?? '',
       intialComment: json['intialComment'] as String? ?? '',
     );
 
@@ -49,6 +50,7 @@ Map<String, dynamic> _$TicketDetailToJson(TicketDetail instance) =>
       'createdOn': instance.createdOn,
       'status': instance.status,
       'intialComment': instance.intialComment,
+      'finalComment': instance.finalComment,
       'attachments': instance.attachments,
     };
 

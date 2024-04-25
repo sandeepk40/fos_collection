@@ -1272,6 +1272,12 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'This message is to confirm that we have resolved and closed your ticket Number'**
   String get ticketResolvedSubtitle;
+
+  /// No description provided for @latestComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest comment'**
+  String get latestComment;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

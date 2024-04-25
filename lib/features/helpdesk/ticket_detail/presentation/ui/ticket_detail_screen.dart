@@ -27,6 +27,7 @@ import "../../../raise_ticket/presentation/ui/component/media_widget.dart";
 import "../bloc/ticket_detail_bloc.dart";
 import "components/list_of_document_widget.dart";
 import "../ticket_detail_widget_keys.dart";
+import "components/ticket_data_widget.dart";
 import "ticket_detail_action.dart";
 
 class TicketDetailScreen extends StatelessWidget {
@@ -237,77 +238,73 @@ class _TicketDetailViewState extends State<TicketDetailView> {
                                       SizedBox(
                                         height: Constants.kSize24,
                                       ),
-                                      Text(
-                                          "${context.collectionCommonLocalization.issueType}",
-                                          style: AppFonts.georamaSemiBold16
-                                              .copyWith(
-                                                  fontSize:
-                                                      Constants.kPadding16)),
-                                      SizedBox(
-                                        height: Constants.kSize8,
-                                      ),
-                                      Text(
-                                          "${state.ticketDetailModel?.issueType}",
-                                          style: AppFonts.georamaRegular14
-                                              .copyWith(
-                                                  fontSize:
-                                                      Constants.kPadding14)),
-                                      SizedBox(
-                                        height: Constants.kSize20,
-                                      ),
-                                      Text(
-                                          "${context.collectionCommonLocalization.issueSubType}",
-                                          style: AppFonts.georamaSemiBold16
-                                              .copyWith(
-                                                  fontSize:
-                                                      Constants.kPadding16)),
-                                      SizedBox(
-                                        height: Constants.kSize8,
-                                      ),
-                                      Text(
-                                          "${state.ticketDetailModel?.issueSubType}",
-                                          style: AppFonts.georamaRegular14
-                                              .copyWith(
-                                                  fontSize:
-                                                      Constants.kPadding14)),
-                                      SizedBox(
-                                        height: Constants.kSize20,
-                                      ),
-                                      Text(
-                                          "${context.collectionCommonLocalization.initialComments}",
-                                          style: AppFonts.georamaSemiBold16
-                                              .copyWith(
-                                                  fontSize:
-                                                      Constants.kPadding16)),
-                                      SizedBox(
-                                        height: Constants.kSize8,
-                                      ),
-                                      Text(
-                                          "${state.ticketDetailModel?.intialComment}",
-                                          style: AppFonts.georamaRegular14
-                                              .copyWith(
-                                                  fontSize:
-                                                      Constants.kPadding14)),
-                                      SizedBox(
-                                        height: Constants.kSize20,
-                                      ),
-                                      Text(
-                                          "${context.collectionCommonLocalization.attachments}",
-                                          style: AppFonts.georamaSemiBold16
-                                              .copyWith(
-                                                  fontSize:
-                                                      Constants.kPadding16)),
-                                      SizedBox(
-                                        height: Constants.kSize4,
-                                      ),
-                                      ListOfDocumentWidget(
-                                          ticketdetailList: state
-                                                  .ticketDetailModel
-                                                  ?.attachments ??
-                                              []),
-                                      SizedBox(
-                                        height: Constants.kSize8,
-                                      ),
+                                      (state.ticketDetailModel?.issueType != ""
+                                          ? TicketDetailInfoWidget(
+                                              title: context
+                                                  .collectionCommonLocalization
+                                                  .issueType,
+                                              subTitle: state.ticketDetailModel
+                                                      ?.issueType ??
+                                                  "")
+                                          : IgnorePointer()),
+                                      (state.ticketDetailModel?.issueSubType !=
+                                              ""
+                                          ? TicketDetailInfoWidget(
+                                              title: context
+                                                  .collectionCommonLocalization
+                                                  .issueSubType,
+                                              subTitle: state.ticketDetailModel
+                                                      ?.issueSubType ??
+                                                  "")
+                                          : IgnorePointer()),
+                                      (state.ticketDetailModel?.intialComment !=
+                                              ""
+                                          ? TicketDetailInfoWidget(
+                                              title: context
+                                                  .collectionCommonLocalization
+                                                  .initialComments,
+                                              subTitle: state.ticketDetailModel
+                                                      ?.intialComment ??
+                                                  "")
+                                          : IgnorePointer()),
+                                      (state.ticketDetailModel?.intialComment !=
+                                              ""
+                                          ? TicketDetailInfoWidget(
+                                              title: context
+                                                  .collectionCommonLocalization
+                                                  .latestComment,
+                                              subTitle: state.ticketDetailModel
+                                                      ?.finalComment ??
+                                                  "")
+                                          : IgnorePointer()),
+                                      (state.ticketDetailModel?.attachments
+                                                  ?.isEmpty ==
+                                              false
+                                          ? Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Text(
+                                                    "${context.collectionCommonLocalization.attachments}",
+                                                    style: AppFonts
+                                                        .georamaSemiBold16
+                                                        .copyWith(
+                                                            fontSize: Constants
+                                                                .kPadding16)),
+                                                SizedBox(
+                                                  height: Constants.kSize4,
+                                                ),
+                                                ListOfDocumentWidget(
+                                                    ticketdetailList: state
+                                                            .ticketDetailModel
+                                                            ?.attachments ??
+                                                        []),
+                                                SizedBox(
+                                                  height: Constants.kSize8,
+                                                ),
+                                              ],
+                                            )
+                                          : IgnorePointer()),
                                     ],
                                   ),
                                 ),

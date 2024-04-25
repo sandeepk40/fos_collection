@@ -49,6 +49,7 @@ String kAccountDetailsDocFolder = "AccountDetailsDocs";
 String? loggedInUserName = "";
 String? loggedInUserMobileNumber = "";
 String? loggedInUserEmail = "";
+bool? isOfflineMode = false;
 
 final GlobalKey<NavigatorState> homeNavigatorKey =
     GlobalKey<NavigatorState>(debugLabel: "homeNavigatorKey");

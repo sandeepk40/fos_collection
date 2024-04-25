@@ -354,18 +354,25 @@ class AccountDetailsBloc
           status: AccountDetailStatus.accountDetailsSuccess,
           accountDetailsEntity: accountDetailsEntity.copyWith(
               paymentHistoryEntity: result.data.copyWith(
-            hpaNo: hpaNumber,
-            contactNo: contactNo,
-            state: result.data.state,
-            gstinnumber: result.data.gstinnumber,
-            mahindraFinanceBranchAddress:
-                result.data.mahindraFinanceBranchAddress,
-            principalPlaceForBusiness: result.data.principalPlaceForBusiness,
-            branch: result.data.branch,
-            currentNACHMandateStatus: result.data.currentNACHMandateStatus,
-            payments: result.data.payments,
-            userId: userInfoEntity?.empCode,
-          ))));
+                  hpaNo: hpaNumber,
+                  contactNo: contactNo,
+                  state: result.data.state,
+                  gstinnumber: result.data.gstinnumber,
+                  mahindraFinanceBranchAddress:
+                      result.data.mahindraFinanceBranchAddress,
+                  principalPlaceForBusiness:
+                      result.data.principalPlaceForBusiness,
+                  branch: result.data.branch,
+                  currentNACHMandateStatus:
+                      accountDetailsEntity.loanBankAccountEntity?.nachStatus,
+                  payments: result.data.payments,
+                  userId: userInfoEntity?.empCode,
+                  accountHolderName: accountDetailsEntity
+                      .loanBankAccountEntity?.bankAccountName,
+                  ifscCode:
+                      accountDetailsEntity.loanBankAccountEntity?.ifscCode,
+                  accountNumber: accountDetailsEntity
+                      .loanBankAccountEntity?.bankAccountNumber))));
     } else if (result is Fail) {
       emit(state.copyWith(
           status: AccountDetailStatus.accountDetailsSuccess,

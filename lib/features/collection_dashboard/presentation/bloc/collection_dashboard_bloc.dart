@@ -1,7 +1,7 @@
 import "dart:async";
 
 import "package:clock/clock.dart";
-import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
+
 import "package:database/collection/remote_config/remote_config_db_source_impl.dart";
 
 import "package:equatable/equatable.dart";
@@ -9,7 +9,6 @@ import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:network/utils/connectivity_info.dart";
-import "package:realm/realm.dart";
 import "package:storage/assets/local_storage_constants.dart";
 import "package:storage/storage_manager.dart";
 import "package:database/collection/upload_debug/upload_debug_db_datasource.dart";
@@ -22,9 +21,7 @@ import "../../../common/master_config.dart";
 import "../../../common/services/data/respository_impl/remote_config_repository_impl.dart";
 import "../../../common/services/domain/repository/remote_config_repository.dart";
 import "../../../common/services/remote_config/remote_config_service.dart";
-import "../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../data_sync/inbound/data/repository_impl/allocated_accountsync_manager_impl.dart";
-import "../../../data_sync/inbound/data/repository_impl/allocated_accountsync_repository_impl.dart";
 import "../../../data_sync/inbound/data/repository_impl/config_master_data_repository_impl.dart";
 import "../../../data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
 import "../../../data_sync/inbound/domain/repository/allocated_accountsync_manager.dart";
@@ -74,14 +71,9 @@ class CollectionDashboardBloc
                 buildNumber: databaseSchemaVersion),
             remoteConfigManager: RemoteConfigService());
     this.connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo();
-    this.accountSyncManager = accountSyncManager ??
-        AllocatedAccountSyncManagerImpl(
-          accountSyncRepository: AllocatedAccountSyncRepositoryImpl(),
-          userInfoRepository: UserInfoRepositoryImpl(),
-          storage: Storage.localManager,
-          allocatedAccountSyncDBSource: AllocatedAccountSyncDBSourceImpl(
-              buildNumber: databaseSchemaVersion),
-        );
+    this.accountSyncManager =
+        accountSyncManager ?? AllocatedAccountSyncManagerImpl();
+
     this.ptpmomMasterDataRepository = ptpmomMasterDataRepository ??
         PTPMOMMasterDataRepositoryImpl(
             dataSource: PTPMOMMasterDataDBSourceImpl(
@@ -102,6 +94,7 @@ class CollectionDashboardBloc
     this.configMasterDataRepository =
         configMasterDataRepository ?? ConfigMasterDataRepositoryImpl();
     this.localStorage = localStorage ?? Storage.localManager;
+
     on<TabChangeEvent>(_onTabChange);
     on<StartAccountSyncEvent>(_onDataSync);
     on<FetchNotificationEvent>(_onFetchNotification);
@@ -131,7 +124,7 @@ class CollectionDashboardBloc
           status: CollectionDashboardStatus.loaded));
       return;
     }
-   // emit(state.copyWith(status: CollectionDashboardStatus.loading));
+    emit(state.copyWith(status: CollectionDashboardStatus.loading));
     isolateOutboundSyncManager.delegate = this;
     isolateOutboundSyncManager.executeOutbound();
     await Future.wait([

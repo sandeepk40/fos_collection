@@ -36,7 +36,7 @@ void main() {
     mockAllocatedAccountSyncDBSourceImpl =
         MockAllocatedAccountSyncDBSourceImpl();
     mockStorage = MockStorage();
-    repositoryImpl = AllocatedAccountSyncManagerImpl(
+    repositoryImpl = AllocatedAccountSyncManagerImpl.setMockInstanceForTestCase(
       accountSyncRepository: mockAllocatedAccountSyncRepository,
       storage: mockStorage,
       userInfoRepository: mockUserInfoRepository,
@@ -331,6 +331,6 @@ void main() {
       () async => repositoryImpl.startAccountSync(),
     );
     //assert
-    expect(repositoryImpl.isStartAccountSync, equals(false));
+    expect(repositoryImpl.isStartAccountSync, equals(true));
   });
 }

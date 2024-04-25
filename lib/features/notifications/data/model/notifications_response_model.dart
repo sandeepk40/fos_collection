@@ -47,34 +47,34 @@ class NotificationsData {
 
 @JsonSerializable()
 class NotificationsListData {
-  @JsonKey(name: "notificationid")
+  @JsonKey(name: "notificationid", defaultValue: "")
   late int? notificationId;
 
-  @JsonKey(name: "notificationdateepoch")
+  @JsonKey(name: "notificationdateepoch", defaultValue: 0)
   late int? notificationDateEpoch;
 
-  @JsonKey(name: "loanaccountnumber")
+  @JsonKey(name: "loanaccountnumber", defaultValue: "")
   late String? loanAccountNumber;
 
   @JsonKey(name: "notificationdatetime")
   late DateTime? notificationDateTime;
 
-  @JsonKey(name: "receiptno")
+  @JsonKey(name: "receiptno", defaultValue: "")
   late String? receiptNo;
 
   @JsonKey(name: "notificationtype", defaultValue: "")
   late String? notificationType;
 
-  @JsonKey(name: "errorreporteddate")
+  @JsonKey(name: "errorreporteddate", defaultValue: "")
   late String? errorReportedDate;
 
-  @JsonKey(name: "ticketid")
+  @JsonKey(name: "ticketid", defaultValue: "")
   late String? ticketid;
 
-  @JsonKey(name: "allocateduser")
+  @JsonKey(name: "allocateduser", defaultValue: "")
   late String? allocateduser;
 
-  @JsonKey(name: "ticketstatus")
+  @JsonKey(name: "ticketstatus", defaultValue: "")
   late String? ticketstatus;
 
   NotificationsListData(

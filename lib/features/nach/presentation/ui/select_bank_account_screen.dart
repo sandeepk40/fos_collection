@@ -668,7 +668,7 @@ class SelectBankAccountView extends StatelessWidget {
       {PennyDropNameMatchingType? nameMatchingType,
       required BuildContext context,
       required String pennyDropStatus}) {
-    if (nameMatchingType == PennyDropNameMatchingType.between60To80 ||
+    if (nameMatchingType == PennyDropNameMatchingType.below60 ||
         (pennyDropStatus.isNotEmpty &&
             pennyDropStatus != NACHConstants.kValid)) {
       return context.allocatedAccountLocalization.provideOtherBank;

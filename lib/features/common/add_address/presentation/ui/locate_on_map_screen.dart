@@ -9,7 +9,9 @@ import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_collection/features/common/add_address/presentation/bloc/locate_on_map_bloc.dart";
-import "package:google_maps_flutter/google_maps_flutter.dart";
+
+//TODO: This will use in later part
+// import "package:google_maps_flutter/google_maps_flutter.dart";
 
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../add_address_widget_keys.dart";
@@ -50,23 +52,26 @@ class LocateOnMapView extends StatefulWidget {
 }
 
 class _LocateOnMapViewState extends State<LocateOnMapView> {
-  late GoogleMapController mapController;
-  LatLng _center = LatLng(0, 0);
-  Set<Marker> _markers = {};
+  //TODO: This will use in later part
+  // late GoogleMapController mapController;
+  // LatLng _center = LatLng(0, 0);
+  // Set<Marker> _markers = {};
 
-  void _onMapCreated(GoogleMapController googleMapController) {
-    mapController = googleMapController;
-  }
+  //TODO: This will use in later part
+  // void _onMapCreated(GoogleMapController googleMapController) {
+  //   mapController = googleMapController;
+  // }
 
-  void _onMapTapped(LatLng latLng, BuildContext context) {
-    setState(() {
-      _markers.clear();
-      _markers.add(
-        Marker(markerId: MarkerId(latLng.toString()), position: latLng),
-      );
-      _center = latLng;
-    });
-  }
+  //TODO: This will use in later part
+  // void _onMapTapped(LatLng latLng, BuildContext context) {
+  //   setState(() {
+  //     _markers.clear();
+  //     _markers.add(
+  //       Marker(markerId: MarkerId(latLng.toString()), position: latLng),
+  //     );
+  //     _center = latLng;
+  //   });
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -100,15 +105,17 @@ class _LocateOnMapViewState extends State<LocateOnMapView> {
               Column(
                 children: [
                   Expanded(
-                    child: GoogleMap(
-                      onMapCreated: _onMapCreated,
-                      onTap: (latLng) {
-                        _onMapTapped(latLng, context);
-                      },
-                      markers: _markers,
-                      initialCameraPosition: CameraPosition(
-                          target: state.latLng ?? LatLng(0, 0), zoom: 5.0),
-                    ),
+                    child: Container(),
+                    //TODO: This will use in later part
+                    // child: GoogleMap(
+                    //   onMapCreated: _onMapCreated,
+                    //   onTap: (latLng) {
+                    //     _onMapTapped(latLng, context);
+                    //   },
+                    //   markers: _markers,
+                    //   initialCameraPosition: CameraPosition(
+                    //       target: state.latLng ?? LatLng(0, 0), zoom: 5.0),
+                    // ),
                   ),
                   Container(
                     decoration: BoxDecoration(

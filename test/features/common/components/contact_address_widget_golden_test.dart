@@ -62,9 +62,13 @@ void main() {
       height: 200.0,
       child: ContactAddressWidget(
         contactAddressText: contactAddressText,
-        onTapAddAddress: () {},
+        onTapAddAddress: () {
+
+        },
         addressEntity: getAddressEntityList(),
-        onSelectedContactAddress: (valus) {},
+        onSelectedContactAddress: (valus) {
+
+        },
       ),
     );
   }

@@ -48,6 +48,7 @@ void main() {
 
     final dropdownIssueFinder = find.byType(DropdownWidget).at(0);
     expect(dropdownIssueFinder, findsOneWidget);
+
     // Tap the first dropdown to open the menu
     await tester.tap(dropdownIssueFinder);
     await tester.pumpAndSettle();
@@ -55,28 +56,35 @@ void main() {
     // Finder for an item in the dropdown menu (replace with actual value)
     final dropdownIssueItemFinder = dropdownIssueFinder.first;
     expect(dropdownIssueItemFinder, findsOneWidget);
+
     // Tap the desired item in the dropdown menu
-    /*await tester.tap(dropdownIssueItemFinder);
-    await tester.pumpAndSettle();*/
-    // Repeat the same process for the second dropdown, editable text field, and submit button
+    await tester.tap(dropdownIssueItemFinder);
+    await tester.pumpAndSettle();
+
     // Finder for the second dropdown button
     final dropdownSubIssueFinder = find.byType(DropdownWidget).at(1);
     expect(dropdownSubIssueFinder, findsOneWidget);
+
     // Tap the second dropdown to open the menu
     await tester.tap(dropdownSubIssueFinder);
     await tester.pumpAndSettle();
+
     // Finder for an item in the second dropdown menu (replace with actual value)
     final dropdownSubIssueItemFinder = dropdownSubIssueFinder.first;
     expect(dropdownSubIssueItemFinder, findsOneWidget);
+
     // Tap the desired item in the second dropdown menu
     await tester.tap(dropdownSubIssueItemFinder);
     await tester.pumpAndSettle();
+
     // Finder for the editable text field
     final textFieldFinder = find.byKey(Key("k_add_comments"));
     expect(textFieldFinder, findsOneWidget);
+
     // Enter text into the editable text field
     await tester.enterText(textFieldFinder, "Test Comments");
     await tester.pumpAndSettle();
+
     // Finder for the submit button
     final submitButtonFinder = find.byKey(Key("k_submit"));
     expect(submitButtonFinder, findsOneWidget);
@@ -85,6 +93,7 @@ void main() {
       // widget you want to scroll
       const Offset(0, 50),
     );
+
     // Tap the submit button
     await tester.tap(submitButtonFinder);
     await tester.pumpAndSettle();
@@ -94,6 +103,5 @@ void main() {
     // Tap the first Icon to open the menu
     await tester.tap(backButton);
     await tester.pumpAndSettle();
-    // Add any additional assertions based on the expected behavior after submitting
   });
 }

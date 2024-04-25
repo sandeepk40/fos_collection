@@ -36,7 +36,7 @@ void main() {
     mockAllocatedAccountSyncDBSourceImpl =
         MockAllocatedAccountSyncDBSourceImpl();
     mockStorage = MockStorage();
-    repositoryImpl = AllocatedAccountSyncManagerImpl(
+    repositoryImpl = AllocatedAccountSyncManagerImpl.setMockInstanceForTestCase(
       accountSyncRepository: mockAllocatedAccountSyncRepository,
       storage: mockStorage,
       userInfoRepository: mockUserInfoRepository,

@@ -377,8 +377,7 @@ class _TicketDetailViewState extends State<TicketDetailView> {
                                                               .isNotEmpty ??
                                                           false)
                                                       ? MediaWidget(
-                                                          key: ValueKey(
-                                                              "k_add_media_widget"),
+                                                          key: TicketDetailWidgetKeys.addMediaWidget,
                                                           state.additionalData
                                                                   ?.files ??
                                                               [],
@@ -393,8 +392,7 @@ class _TicketDetailViewState extends State<TicketDetailView> {
                                                               0) <
                                                           kMaxFileLength
                                                       ? ImageCaptureWidget(
-                                                          key: ValueKey(
-                                                              "k_add_image_capture_widget"),
+                                                          key: TicketDetailWidgetKeys.addImageCaptureWidget,
                                                           isFileUpload: true,
                                                           title: context
                                                               .collectionCommonLocalization

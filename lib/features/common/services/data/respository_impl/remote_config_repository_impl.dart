@@ -7,6 +7,7 @@ import "package:realm/realm.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../domain/entity/remote_config_entity.dart";
 import "../../domain/repository/remote_config_repository.dart";
+import "../../remote_config/remote_config_constants.dart";
 import "../../remote_config/remote_config_service.dart";
 
 class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
@@ -36,24 +37,31 @@ class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
   Future<Result<bool>> storeRemoteConfigData() async {
     try {
       final Map<String, dynamic> remoteConfigValues =
-      remoteConfigService.getAll();
+          remoteConfigService.getAll();
       if (kDebugMode) {
         print("the remote config values are -->$remoteConfigValues");
       }
       final remoteConfigData =
-          await remoteConfigDataDBSource.storeRemoteConfigData(
-              remoteConfigData: RemoteConfigData(ObjectId(),
-                  forceUpdate: remoteConfigValues["ForceUpdate"],
-                  enableRootDetection:
-                      remoteConfigValues["Enable_Root_Detection"],
-                  forceUpdateTitle: remoteConfigValues["ForceUpdateTitle"],
-                  fosAppMaintanceMode:
-                      remoteConfigValues["Fos_App_MaintanceMode"],
-                  fosAppVersion: remoteConfigValues["Fos_AppVersion"],
-                  maintanceTitle: remoteConfigValues["MaintanceTitle"],
-                  offlineMode: remoteConfigValues["Offline_Mode"],
-                  refreshCollectionData:
-                      remoteConfigValues["Refresh_collection_Data"]));
+          await remoteConfigDataDBSource
+              .storeRemoteConfigData(
+                  remoteConfigData:
+                      RemoteConfigData(ObjectId(),
+                          forceUpdate: remoteConfigValues[
+                              RemoteConfigConstants.kForceUpdate],
+                          enableRootDetection: remoteConfigValues[
+                              RemoteConfigConstants.kEnableRootDetection],
+                          forceUpdateTitle: remoteConfigValues[
+                              RemoteConfigConstants.kForceUpdateTitle],
+                          fosAppMaintanceMode: remoteConfigValues[
+                              RemoteConfigConstants.kFosAppMaintanceMode],
+                          fosAppVersion: remoteConfigValues[
+                              RemoteConfigConstants.kFosAppVersion],
+                          maintanceTitle: remoteConfigValues[
+                              RemoteConfigConstants.kMaintanceTitle],
+                          offlineMode: remoteConfigValues[
+                              RemoteConfigConstants.kOfflineMode],
+                          refreshCollectionData: remoteConfigValues[
+                              RemoteConfigConstants.kRefreshCollectionData]));
       if (!remoteConfigData) {
         return Result.apiFailure("Remote config data storage failure");
       }

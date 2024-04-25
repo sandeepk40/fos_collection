@@ -125,7 +125,7 @@ class _TicketDetailViewState extends State<TicketDetailView> {
               bool? isShowSubmit = state.additionalData?.isSubmitEnabled;
               return state.additionalData?.isExpanded == true
                   ? FilledButtonWidget(
-                      key: const ValueKey("k_submit"),
+                      key: TicketDetailWidgetKeys.submitButton,
                       onButtonPress: isShowSubmit == true
                           ? () {
                               context
@@ -315,8 +315,7 @@ class _TicketDetailViewState extends State<TicketDetailView> {
                                               horizontal: Constants.kSize14,
                                               vertical: Constants.kSize10),
                                           child: TextButton.icon(
-                                            key: ValueKey(
-                                                "k_add_commentsAndAttachments"),
+                                            key: TicketDetailWidgetKeys.addCommentAndAttachment,
                                             onPressed: () {
                                               context.read<TicketDetailBloc>().add(
                                                   ViewCommetDocumentUploadEvent(
@@ -346,7 +345,7 @@ class _TicketDetailViewState extends State<TicketDetailView> {
                                       : Column(
                                           children: [
                                             TextAreaWithCharacterCountWidget(
-                                              key: ValueKey("k_add_comments"),
+                                              key: TicketDetailWidgetKeys.kaddComments,
                                               maxLines: kAddCommentsMinLength,
                                               maxLength: kAddCommentsMaxLength,
                                               textValue: state.additionalData
@@ -479,7 +478,6 @@ class _TicketDetailViewState extends State<TicketDetailView> {
       context: context,
       builder: (BuildContext context) {
         return CustomDialogBoxWidget(
-          
           image: AppAsset.document_success,
           title: "$message",
           primaryButtonTitle: context.collectionCommonLocalization.okText,

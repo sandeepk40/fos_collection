@@ -95,7 +95,7 @@ void main() {
       expect(find.byKey(TicketDetailWidgetKeys.scaffold), findsOneWidget);
       await tester.pumpWidget(widget);
 
-      final addButtonFinder = find.byKey(Key("k_add_commentsAndAttachments"));
+      final addButtonFinder = find.byKey(TicketDetailWidgetKeys.addCommentAndAttachment);
 
       expect(addButtonFinder, findsOneWidget);
       await tester.pumpWidget(widget);
@@ -129,13 +129,13 @@ void main() {
       expect(find.byKey(TicketDetailWidgetKeys.scaffold), findsOneWidget);
       await tester.pumpWidget(widget);
 
-      final addButtonFinder = find.byKey(Key("k_add_commentsAndAttachments"));
+      final addButtonFinder = find.byKey(TicketDetailWidgetKeys.addCommentAndAttachment);
 
       ticketDetailBloc.add(ViewCommetDocumentUploadEvent(isExpanded: true));
       expect(addButtonFinder, findsOneWidget);
       await tester.pumpWidget(widget);
 
-      final textFieldFinder = find.byKey(Key("k_add_comments"));
+      final textFieldFinder = find.byKey(TicketDetailWidgetKeys.kaddComments);
       expect(textFieldFinder, findsOneWidget);
       await tester.pumpWidget(widget);
     });
@@ -168,13 +168,13 @@ void main() {
       expect(find.byKey(TicketDetailWidgetKeys.scaffold), findsOneWidget);
       await tester.pumpWidget(widget);
 
-      final addButtonFinder = find.byKey(Key("k_add_commentsAndAttachments"));
+      final addButtonFinder = find.byKey(TicketDetailWidgetKeys.addCommentAndAttachment);
 
       ticketDetailBloc.add(ViewCommetDocumentUploadEvent(isExpanded: true));
       expect(addButtonFinder, findsOneWidget);
       await tester.pumpWidget(widget);
 
-      final textFieldFinder = find.byKey(Key("k_add_comments"));
+      final textFieldFinder = find.byKey(TicketDetailWidgetKeys.kaddComments);
       expect(textFieldFinder, findsOneWidget);
       await tester.pumpWidget(widget);
       await tester.enterText(textFieldFinder, "Test Comments");
@@ -210,17 +210,17 @@ void main() {
       expect(find.byKey(TicketDetailWidgetKeys.scaffold), findsOneWidget);
       await tester.pumpWidget(widget);
 
-      final addButtonFinder = find.byKey(Key("k_add_commentsAndAttachments"));
+      final addButtonFinder = find.byKey(TicketDetailWidgetKeys.addCommentAndAttachment);
 
       ticketDetailBloc.add(ViewCommetDocumentUploadEvent(isExpanded: true));
       expect(addButtonFinder, findsOneWidget);
       await tester.pumpWidget(widget);
 
-      final textFieldFinder = find.byKey(Key("k_add_comments"));
+      final textFieldFinder = find.byKey(TicketDetailWidgetKeys.kaddComments);
       expect(textFieldFinder, findsOneWidget);
       await tester.pumpWidget(widget);
 
-      final submitButtonFinder = find.byKey(Key("k_submit"));
+      final submitButtonFinder = find.byKey(TicketDetailWidgetKeys.submitButton);
       expect(submitButtonFinder, findsOneWidget);
       await tester.dragUntilVisible(
         submitButtonFinder, find.byType(SingleChildScrollView),

@@ -1,6 +1,5 @@
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:clock/clock.dart";
-import "package:network/assets/constants.dart";
 import "package:network/repository/models/result.dart";
 import "package:storage/storage_manager.dart";
 
@@ -82,13 +81,13 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
     }
 
     String userIds = userInfoEntity.empCode ?? "";
-    if (userInfoEntity.isSupervisor()) {
-      // ABM/ACM User
-      if (userInfoEntity.reporteesList?.isNotEmpty ?? false) {
-        userIds += ",";
-        userIds +=
-            userInfoEntity.reporteesList?.map((e) => e.sapCode).join(",") ?? "";
-      }
+    // ABM/ACM User
+    if (userIds.isNotEmpty &&
+        userInfoEntity.isSupervisor() &&
+        (userInfoEntity.reporteesList?.isNotEmpty ?? false)) {
+      userIds += ",";
+      userIds +=
+          userInfoEntity.reporteesList?.map((e) => e.sapCode).join(",") ?? "";
     }
     final Result<dynamic> result =
         await accountSyncRepository.fetchAllocatedAccountsForOffline(

@@ -1,6 +1,7 @@
 import "package:intl/intl.dart";
 import "package:network/repository/models/result.dart";
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../accounts/account_details/data/datasource/remote/payment_history_api.dart";
 import "../../../../accounts/account_details/data/model/payment_history_response_model.dart";
@@ -35,7 +36,7 @@ class AllocatedAccountSyncRepositoryImpl
           int pageSize, String userIds) async {
     try {
       String? dateString = lastSyncDate != null
-          ? DateFormat("dd/MM/yyyy").format(lastSyncDate)
+          ? DateFormat(DateTimeHelper.dateFormatDdMMyyyy).format(lastSyncDate)
           : null;
       AllocatedAccountOfflineResp response =
           await _accountSyncApi.fetchAllocatedAccountsForOffline(

@@ -379,7 +379,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           !(recordPtpMomEntity.allocatedAccountEntity?.allocatedUser ??
               false)) {
         String userIds = userInfoEntity.empCode ?? "";
-        if (userInfoEntity.reporteesList?.isNotEmpty ?? false) {
+        if ( userIds.isNotEmpty && (userInfoEntity.reporteesList?.isNotEmpty ?? false)) {
           userIds += ",";
           userIds +=
               userInfoEntity.reporteesList?.map((e) => e.sapCode).join(",") ??

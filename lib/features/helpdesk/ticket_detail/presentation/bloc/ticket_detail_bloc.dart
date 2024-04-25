@@ -94,6 +94,11 @@ class TicketDetailBloc extends Bloc<TicketDetailEvent, GetUserTicketDataState> {
         status: TicketDetailStateStatus.updateFail,
       ));
     }
+    emit(state.copyWith(
+      additionalData: data,
+      ticketDetailModel: state.ticketDetailModel,
+      status: TicketDetailStateStatus.success,
+    ));
   }
 
   void _onAddCommentDocumentClick(ViewCommetDocumentUploadEvent event,

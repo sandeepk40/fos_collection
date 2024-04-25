@@ -26,6 +26,7 @@ import "../../../helpdesk/helpdesk_constants.dart";
 import "../../../raise_ticket/presentation/ui/component/media_widget.dart";
 import "../bloc/ticket_detail_bloc.dart";
 import "components/list_of_document_widget.dart";
+import "../ticket_detail_widget_keys.dart";
 import "ticket_detail_action.dart";
 
 class TicketDetailScreen extends StatelessWidget {
@@ -76,6 +77,7 @@ class _TicketDetailViewState extends State<TicketDetailView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+        key: TicketDetailWidgetKeys.scaffold,
         backgroundColor: context.getColor(AppColor.primary_background_white),
         appBar: AppBarFullScreenWidget(
           titleWidget: Text(
@@ -313,6 +315,8 @@ class _TicketDetailViewState extends State<TicketDetailView> {
                                               horizontal: Constants.kSize14,
                                               vertical: Constants.kSize10),
                                           child: TextButton.icon(
+                                            key: ValueKey(
+                                                "k_add_commentsAndAttachments"),
                                             onPressed: () {
                                               context.read<TicketDetailBloc>().add(
                                                   ViewCommetDocumentUploadEvent(
@@ -374,6 +378,8 @@ class _TicketDetailViewState extends State<TicketDetailView> {
                                                               .isNotEmpty ??
                                                           false)
                                                       ? MediaWidget(
+                                                          key: ValueKey(
+                                                              "k_add_media_widget"),
                                                           state.additionalData
                                                                   ?.files ??
                                                               [],
@@ -388,6 +394,8 @@ class _TicketDetailViewState extends State<TicketDetailView> {
                                                               0) <
                                                           kMaxFileLength
                                                       ? ImageCaptureWidget(
+                                                          key: ValueKey(
+                                                              "k_add_image_capture_widget"),
                                                           isFileUpload: true,
                                                           title: context
                                                               .collectionCommonLocalization
@@ -471,6 +479,7 @@ class _TicketDetailViewState extends State<TicketDetailView> {
       context: context,
       builder: (BuildContext context) {
         return CustomDialogBoxWidget(
+          
           image: AppAsset.document_success,
           title: "$message",
           primaryButtonTitle: context.collectionCommonLocalization.okText,

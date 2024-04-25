@@ -47,7 +47,7 @@ class NotificationsData {
 
 @JsonSerializable()
 class NotificationsListData {
-  @JsonKey(name: "notificationid", defaultValue: "")
+  @JsonKey(name: "notificationid", defaultValue: 0)
   late int? notificationId;
 
   @JsonKey(name: "notificationdateepoch", defaultValue: 0)

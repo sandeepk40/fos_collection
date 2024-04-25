@@ -48,7 +48,7 @@ Map<String, dynamic> _$NotificationsDataToJson(NotificationsData instance) =>
 NotificationsListData _$NotificationsListDataFromJson(
         Map<String, dynamic> json) =>
     NotificationsListData(
-      notificationId: json['notificationid'] as int? ?? '',
+      notificationId: json['notificationid'] as int? ?? 0,
       notificationDateEpoch: json['notificationdateepoch'] as int? ?? 0,
       loanAccountNumber: json['loanaccountnumber'] as String? ?? '',
       notificationDateTime: json['notificationdatetime'] == null

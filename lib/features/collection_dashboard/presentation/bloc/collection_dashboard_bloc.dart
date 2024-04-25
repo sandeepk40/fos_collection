@@ -2,10 +2,14 @@ import "dart:async";
 
 import "package:clock/clock.dart";
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
+import "package:database/collection/remote_config/remote_config_db_source_impl.dart";
+
 import "package:equatable/equatable.dart";
+import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:network/utils/connectivity_info.dart";
+import "package:realm/realm.dart";
 import "package:storage/assets/local_storage_constants.dart";
 import "package:storage/storage_manager.dart";
 import "package:database/collection/upload_debug/upload_debug_db_datasource.dart";
@@ -15,6 +19,9 @@ import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
 import "../../../common/master_config.dart";
+import "../../../common/services/data/respository_impl/remote_config_repository_impl.dart";
+import "../../../common/services/domain/repository/remote_config_repository.dart";
+import "../../../common/services/remote_config/remote_config_service.dart";
 import "../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../data_sync/inbound/data/repository_impl/allocated_accountsync_manager_impl.dart";
 import "../../../data_sync/inbound/data/repository_impl/allocated_accountsync_repository_impl.dart";
@@ -47,6 +54,7 @@ class CollectionDashboardBloc
   late IsolateOutboundSyncManager isolateOutboundSyncManager;
   late ConfigMasterDataRepository configMasterDataRepository;
   late Storage localStorage;
+  late RemoteConfigRepository remoteConfigRepository;
 
   CollectionDashboardBloc(
       {NetworkConnectivityInfo? connectivityInfo,
@@ -56,9 +64,15 @@ class CollectionDashboardBloc
       CommonServiceRepository? commonServiceRepository,
       IsolateOutboundSyncManager? isolateOutboundSyncManager,
       ConfigMasterDataRepository? configMasterDataRepository,
+      RemoteConfigRepository? remoteConfigRepository,
       Storage? localStorage})
       : super(const CollectionDashboardDataState(
             tabIndex: 0, status: CollectionDashboardStatus.initial)) {
+    this.remoteConfigRepository = remoteConfigRepository ??
+        RemoteConfigRepositoryImpl(
+            remoteConfigDataDBSource: RemoteConfigDataDBSourceImpl(
+                buildNumber: databaseSchemaVersion),
+            remoteConfigManager: RemoteConfigService());
     this.connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo();
     this.accountSyncManager = accountSyncManager ??
         AllocatedAccountSyncManagerImpl(
@@ -194,6 +208,7 @@ class CollectionDashboardBloc
     }
     emit(state.copyWith(
         toastMessage: CollectionDashboardToastMessage.outboundSyncFinished));
+    remoteConfigRepository.storeRemoteConfigData();
   }
 
   @override

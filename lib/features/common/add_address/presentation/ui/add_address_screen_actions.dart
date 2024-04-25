@@ -5,18 +5,35 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../../core/utils/common_utils.dart";
 import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
+import "../../../account/domain/entities/contact_address_entity.dart";
 import "../../domain/entities/add_address_enums.dart";
 import "../bloc/add_address_bloc.dart";
 import "locate_on_map_screen.dart";
+import "add_address_screen.dart";
 
 class AddAddressScreenActions {
   AddAddressScreenActions();
 
   Future<void> onBackButtonTap() async {
     collectionGlobalNavigatorKey.currentState?.pop();
+  }
+
+  Future<void> openAddAddressScreen(List<AddressEntity>? addressEntity,
+      List<ContactNumberEntity>? contactNumberList, String? hpaNumber) async {
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (context) {
+      return AddAddressScreen(
+        addressType: CommonUtils.getAddressTypeNotAdded(addressEntity ?? []),
+        phoneNumber:
+            CommonUtils.getPrimaryContactNumber(contactNumberList ?? []),
+        hpaNumber: hpaNumber ?? "",
+      );
+    }));
   }
 
   Future<void> openRaiseTicketScreen() async {
@@ -30,9 +47,7 @@ class AddAddressScreenActions {
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
       return LocateOnMapScreen();
-    })).then((addressSelected) {
-
-    });
+    })).then((addressSelected) {});
   }
 
   Future<void> updatePinCodeEvent(

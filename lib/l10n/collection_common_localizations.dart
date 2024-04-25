@@ -967,12 +967,6 @@ abstract class CollectionCommonLocalizations {
   /// **'No. of customers non-contactable'**
   String get customersNonContactable;
 
-  /// No description provided for @distance.
-  ///
-  /// In en, this message translates to:
-  /// **'Kms travelled'**
-  String get distance;
-
   /// No description provided for @captureYourLocation.
   ///
   /// In en, this message translates to:
@@ -1075,6 +1069,12 @@ abstract class CollectionCommonLocalizations {
   /// **'You have unsaved information. Are you sure you want to go back?'**
   String get youHaveUnSavedInfo;
 
+  /// No description provided for @distance.
+  ///
+  /// In en, this message translates to:
+  /// **'Kms travelled'**
+  String get distance;
+
   /// No description provided for @sso.
   ///
   /// In en, this message translates to:
@@ -1146,6 +1146,120 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'Collection summary'**
   String get tabCollectionSummary;
+
+  /// No description provided for @helpdesk.
+  ///
+  /// In en, this message translates to:
+  /// **'HelpDesk'**
+  String get helpdesk;
+
+  /// No description provided for @raiseTicket.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise a ticket'**
+  String get raiseTicket;
+
+  /// No description provided for @resolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolved'**
+  String get resolved;
+
+  /// No description provided for @needHelpWithYourIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Need a help with your issue?'**
+  String get needHelpWithYourIssue;
+
+  /// No description provided for @ticketDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket Details'**
+  String get ticketDetail;
+
+  /// No description provided for @open.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get open;
+
+  /// No description provided for @issueType.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue type'**
+  String get issueType;
+
+  /// No description provided for @issueSubType.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue sub-type'**
+  String get issueSubType;
+
+  /// No description provided for @initialComments.
+  ///
+  /// In en, this message translates to:
+  /// **'Initial Comments'**
+  String get initialComments;
+
+  /// No description provided for @attachments.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachments'**
+  String get attachments;
+
+  /// No description provided for @addCommentsAndAttachments.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Comments/Attachments'**
+  String get addCommentsAndAttachments;
+
+  /// No description provided for @ticketId.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket ID'**
+  String get ticketId;
+
+  /// No description provided for @lastSyncedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'*Last Synced on : '**
+  String get lastSyncedOn;
+
+  /// No description provided for @dashboardCollectionSummaryNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'-'**
+  String get dashboardCollectionSummaryNoData;
+
+  /// No description provided for @addAttachmentText.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Attachment'**
+  String get addAttachmentText;
+
+  /// No description provided for @acceptableTooltipText.
+  ///
+  /// In en, this message translates to:
+  /// **'Acceptable file formats: .pdf, .jpeg, .png. Maximum size per image: 2 MB'**
+  String get acceptableTooltipText;
+
+  /// No description provided for @acknowledgmentImageTooltipText.
+  ///
+  /// In en, this message translates to:
+  /// **'Acceptable file formats: .pdf, .jpeg, .png, .tiff. Maximum size per image: 2 MB'**
+  String get acknowledgmentImageTooltipText;
+
+  /// No description provided for @okText.
+  ///
+  /// In en, this message translates to:
+  /// **'Ok'**
+  String get okText;
+
+  /// No description provided for @technicalError.
+  ///
+  /// In en, this message translates to:
+  /// **'Technical Error'**
+  String get technicalError;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

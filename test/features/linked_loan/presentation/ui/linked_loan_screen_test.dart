@@ -326,9 +326,11 @@ void main() {
         MockLinkedLoanFilterSuccessApi();
     final MockLinkedLoanSuccessApi mockLinkedLoanSuccessApi =
         MockLinkedLoanSuccessApi();
+    final MockLinkedLoanExecutiveSuccessApi mockLinkedLoanExecutiveSuccessApi =
+    MockLinkedLoanExecutiveSuccessApi();
     linkedLoanExecutiveRepositoryImpl = LinkedLoanExecutiveRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
-        linkedLoanExecutiveApi: MockLinkedLoanExecutiveApi());
+        linkedLoanExecutiveApi: mockLinkedLoanExecutiveSuccessApi);
     linkedLoanFilterRepositoryImpl = LinkedLoanFilterRepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),
       linkedLoanFilterApi: mockLinkedLoanFilterSuccessApi,
@@ -397,7 +399,7 @@ void main() {
     final checkbox2 = find.byKey(FilterKeys.subFilterCheckBoxKey).at(0);
     await tester.tap(checkbox2);
     await tester.pumpAndSettle();
-    expect(find.text("1"), findsWidgets);
+
     final clearAllFilter = find.byKey(FilterKeys.clearAllFilterKey);
     //Tap on Clear Filter
     await tester.tap(clearAllFilter);

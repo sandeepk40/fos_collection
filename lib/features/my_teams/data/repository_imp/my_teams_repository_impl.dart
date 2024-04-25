@@ -4,7 +4,6 @@ import "package:network/utils/connectivity_info.dart";
 
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../core/extensions/enum_extensions.dart";
-import "../../../../core/utils/network_helper.dart";
 import "../../../../network/network_service.dart";
 import "../../../collection_dashboard/domain/entities/collection_summary/collection_summary_activity_type.dart";
 import "../../../collection_dashboard/domain/entities/collection_summary/collection_summary_metrics_type.dart";
@@ -27,10 +26,9 @@ class MyTeamsRepositoryImpl extends MyTeamsRepository {
     required this.networkInfo,
     MyTeamsDetailsApi? apiProvider,
   }) {
-    this.apiProvider =
-        apiProvider ?? MyTeamsDetailsApi(
-           CollectionNetworkClient().dio,
-           // DioHelper.getDioClientMockoon(),
+    this.apiProvider = apiProvider ??
+        MyTeamsDetailsApi(
+          CollectionNetworkClient().dio,
         );
   }
 
@@ -97,12 +95,12 @@ class MyTeamsRepositoryImpl extends MyTeamsRepository {
                           case CollectionSummaryActivityType.receiptsIssued:
                           case CollectionSummaryActivityType.ptpCount:
 
-                          case CollectionSummaryActivityType.threePlusBrokenPtp:
-                          case CollectionSummaryActivityType.customersCannotPay:
+                          case CollectionSummaryActivityType.is3PlusBrokenPtp:
+                          case CollectionSummaryActivityType.noOfCustomersThatCannotPay:
                           case CollectionSummaryActivityType
-                              .customersWillNotPay:
+                              .noOfCustomersThatWillNotPay:
                           case CollectionSummaryActivityType
-                              .customersNonContactable:
+                              .noOfCustomersNonContactable:
                           case CollectionSummaryActivityType.undefined:
                             formatType = DashboardItemFormat.none;
                             break;

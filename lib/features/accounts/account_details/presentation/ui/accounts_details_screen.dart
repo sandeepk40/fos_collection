@@ -49,6 +49,7 @@ import "../../domain/entities/account_details_entity.dart";
 import "../../domain/entities/contact_address_entity.dart";
 import "../../domain/entities/payment_history_entity.dart";
 import "../bloc/account_details_bloc.dart";
+import "account_deatils_screen_actions.dart";
 import "components/device_list_widget.dart";
 import "components/account_details_accordions_widget.dart";
 import "components/address_list_bottom_sheet.dart";
@@ -85,6 +86,7 @@ class AccountDetailsScreen extends StatelessWidget {
         userName: userName,
         customerEmail: customerEmail,
         contactAddresses: contactAddresses,
+        accountDetailsScreenActions: AccountDetailsScreenActions(),
       ),
     );
   }
@@ -96,6 +98,7 @@ class AccountDetailsView extends StatefulWidget {
   final List<AddressEntity> contactAddresses;
   final String? userName;
   final String customerEmail;
+  final AccountDetailsScreenActions? accountDetailsScreenActions;
 
   const AccountDetailsView(
       {Key? key,
@@ -103,7 +106,8 @@ class AccountDetailsView extends StatefulWidget {
       required this.listContactNumber,
       this.userName,
       required this.customerEmail,
-      required this.contactAddresses})
+      required this.contactAddresses,
+      this.accountDetailsScreenActions})
       : super(key: key);
 
   @override
@@ -234,13 +238,6 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     buildContext
         .read<CloudTelephonyBloc>()
         .add(OnlineCallStatusEvent(callerId: callerId ?? ""));
-  }
-
-  void _navigateToRecordPTP(String hpaNumber) {
-    collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
-      return RecordPtpPage(hpaNumber: hpaNumber);
-    }));
   }
 
   void _stopTimer() {
@@ -567,7 +564,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                             CloudTelephonyStateStatus.callCompleted) {
                           _stopTimer();
                           Navigator.pop(context);
-                          _navigateToRecordPTP(state.hpaNumber ?? "");
+                          widget.accountDetailsScreenActions
+                              ?.navigateToRecordPTP(state.hpaNumber ?? "");
                         } else if (state.status ==
                             CloudTelephonyStateStatus.callStatusFailure) {
                           _stopTimer();
@@ -576,7 +574,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                             showContactListBottomSheet(
                                 context, state.contactNumberListEntity);
                           } else {
-                            _navigateToRecordPTP(state.hpaNumber ?? "");
+                            widget.accountDetailsScreenActions
+                                ?.navigateToRecordPTP(state.hpaNumber ?? "");
                           }
                         }
                       },
@@ -1114,45 +1113,27 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
             .add(GetStatCardClickEvent(hpaNumber: widget.hpaNumber));
         break;
       case ContactActionItemType.recordPTPMOM:
-        return collectionGlobalNavigatorKey.currentState
-            ?.push(MaterialPageRoute(builder: (context) {
-          return RecordPtpPage(
+        widget.accountDetailsScreenActions?.recordPTPButtonTapped(
+            context: context,
             hpaNumber: hpaNumber ?? "",
-            isAllocatedUser: allocatedToCurrentUser ?? true,
-          );
-        })).then((value) {
-          context.read<AccountDetailsBloc>().add(GetAccountDetailsEvent(
-              listContactNumbers: widget.listContactNumber,
-              customerEmail: widget.customerEmail,
-              accountDetailsRequestModel:
-                  AccountDetailsRequestModel(hpaNumber: hpaNumber ?? "")));
-        });
+            allocatedToCurrentUser: allocatedToCurrentUser ?? true,
+            listContactNumber: widget.listContactNumber,
+            customerEmail: widget.customerEmail);
+        break;
       case ContactActionItemType.collectPayment:
-        return collectionGlobalNavigatorKey.currentState
-            ?.push(MaterialPageRoute(builder: (context) {
-          return RecordPtpPage(
+        widget.accountDetailsScreenActions?.collectPaymentButtonTapped(
+            context: context,
             hpaNumber: hpaNumber ?? "",
-            isAllocatedUser: allocatedToCurrentUser ?? true,
-            isCollectPaymentStatus: true,
-          );
-        })).then((value) {
-          context
-              .read<AccountDetailsBloc>()
-              .add(GetBatteryLevelAccDetailsEvent());
-        });
+            allocatedToCurrentUser: allocatedToCurrentUser ?? true,
+            isCollectPaymentStatus: true);
+        break;
       case ContactActionItemType.paymentLink:
-        return collectionGlobalNavigatorKey.currentState
-            ?.push(MaterialPageRoute(builder: (context) {
-          return RecordPtpPage(
+        widget.accountDetailsScreenActions?.paymentLinkButtonTapped(
+            context: context,
             hpaNumber: hpaNumber ?? "",
-            isAllocatedUser: allocatedToCurrentUser ?? true,
-            isSendPaymentLinkStatus: true,
-          );
-        })).then((value) {
-          context
-              .read<AccountDetailsBloc>()
-              .add(GetBatteryLevelAccDetailsEvent());
-        });
+            allocatedToCurrentUser: allocatedToCurrentUser ?? true,
+            isSendPaymentLinkStatus: true);
+        break;
       default:
         return null;
     }
@@ -1198,28 +1179,27 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       nameMatchingType != PennyDropNameMatchingType.below60
                   ? context.allocatedAccountLocalization.active
                   : "",
-          additionalText:
-              accountState.tryAgainButtonCount == NACHConstants.kTryAgainCount
-                  ? context.allocatedAccountLocalization.pleaseTryAfterSomeTime
-                  : getAdditionalText(nameMatchingType, context),
+          additionalText: accountState.tryAgainButtonCount ==
+                  NACHConstants.kTryAgainCount
+              ? context.allocatedAccountLocalization.pleaseTryAfterSomeTime
+              : getAdditionalText(
+                  nameMatchingType: nameMatchingType,
+                  context: context,
+                  pennyDropStatus: nameMatchResponseEntity?.statusAsPerSource
+                          ?.toLowerCase() ??
+                      ""),
           declarationText:
               (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
                           "") ==
                       NACHConstants.kValid
                   ? getDeclarationText(nameMatchingType, context)
                   : "",
-          secondaryButtonTitle: accountState.tryAgainButtonCount ==
-                  NACHConstants.kTryAgainCount
-              ? ""
-              : (errorMessage?.isNotEmpty ?? false)
-                  ? context.allocatedAccountLocalization.tryAgain
-                  : (nameMatchResponseEntity?.statusAsPerSource
-                                      ?.toLowerCase() ??
-                                  "") ==
-                              NACHConstants.kInValid ||
-                          nameMatchingType == PennyDropNameMatchingType.below60
-                      ? context.allocatedAccountLocalization.changeAccount
-                      : context.allocatedAccountLocalization.proceed,
+          secondaryButtonTitle: getSecondaryButtonTitle(
+              accountState: accountState,
+              errorMessage: errorMessage,
+              nameMatchResponseEntity: nameMatchResponseEntity,
+              nameMatchingType: nameMatchingType,
+              context: context),
           onSecondaryButtonClick: () {
             if (errorMessage?.isNotEmpty ?? false) {
               _showPleaseWaitDialog(
@@ -1232,8 +1212,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
               Navigator.of(context).pop();
             } else if ((nameMatchResponseEntity?.statusAsPerSource
                             ?.toLowerCase() ??
-                        "") ==
-                    NACHConstants.kInValid ||
+                        "") !=
+                    NACHConstants.kValid ||
                 nameMatchingType == PennyDropNameMatchingType.below60) {
               Navigator.of(context).pop();
             } else {
@@ -1256,8 +1236,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                   nameMatchingType == PennyDropNameMatchingType.above80 ||
                   nameMatchingType == PennyDropNameMatchingType.below60 ||
                   (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
-                          "") ==
-                      NACHConstants.kInValid
+                          "") !=
+                      NACHConstants.kValid
               ? ""
               : context.allocatedAccountLocalization.changeAccount,
           onPrimaryButtonClick: () {
@@ -1289,6 +1269,28 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     );
   }
 
+  String getSecondaryButtonTitle(
+      {required AccountDetailsDataState accountState,
+      String? errorMessage,
+      VerifyBankAccountStatusResponseEntity? nameMatchResponseEntity,
+      PennyDropNameMatchingType? nameMatchingType,
+      required BuildContext context}) {
+    return accountState.tryAgainButtonCount == NACHConstants.kTryAgainCount
+        ? ""
+        : (errorMessage?.isNotEmpty ?? false)
+            ? context.allocatedAccountLocalization.tryAgain
+            : (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
+                            "") ==
+                        NACHConstants.kInValid ||
+                    nameMatchingType == PennyDropNameMatchingType.below60
+                ? context.allocatedAccountLocalization.changeAccount
+                : (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
+                            "") ==
+                        NACHConstants.kValid
+                    ? context.allocatedAccountLocalization.proceed
+                    : context.allocatedAccountLocalization.changeAccount;
+  }
+
   String getPennyDropTitle(PennyDropNameMatchingType? nameMatchingType,
       String errorMessage, BuildContext context) {
     switch (nameMatchingType) {
@@ -1316,13 +1318,15 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   }
 
   String getAdditionalText(
-      PennyDropNameMatchingType? nameMatchingType, BuildContext context) {
-    switch (nameMatchingType) {
-      case PennyDropNameMatchingType.below60:
-        return context.allocatedAccountLocalization.provideOtherBank;
-      default:
-        return context.allocatedAccountLocalization.provideOtherBank;
+      {PennyDropNameMatchingType? nameMatchingType,
+      required BuildContext context,
+      required String pennyDropStatus}) {
+    if (nameMatchingType == PennyDropNameMatchingType.below60 ||
+        (pennyDropStatus.isNotEmpty &&
+            pennyDropStatus != NACHConstants.kValid)) {
+      return context.allocatedAccountLocalization.provideOtherBank;
     }
+    return "";
   }
 
   String getDeclarationText(

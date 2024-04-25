@@ -196,8 +196,8 @@ class SelectBankAccountView extends StatelessWidget {
                                                 selectedAccount:
                                                     state.selectedAccount,
                                                 selectBankAccount: (value) {
-                                                  if (entity?.accountStatus !=
-                                                      NACHConstants.kInActive) {
+                                                  if (entity?.isRegistered !=
+                                                      false) {
                                                     context
                                                         .read<
                                                             SelectBankAccountBloc>()
@@ -534,28 +534,27 @@ class SelectBankAccountView extends StatelessWidget {
                       nameMatchingType != PennyDropNameMatchingType.below60
                   ? context.allocatedAccountLocalization.active
                   : "",
-          additionalText:
-              accountState.tryAgainButtonCount == NACHConstants.kTryAgainCount
-                  ? context.allocatedAccountLocalization.pleaseTryAfterSomeTime
-                  : getAdditionalText(nameMatchingType, context),
+          additionalText: accountState.tryAgainButtonCount ==
+                  NACHConstants.kTryAgainCount
+              ? context.allocatedAccountLocalization.pleaseTryAfterSomeTime
+              : getAdditionalText(
+                  nameMatchingType: nameMatchingType,
+                  context: context,
+                  pennyDropStatus: nameMatchResponseEntity?.statusAsPerSource
+                          ?.toLowerCase() ??
+                      ""),
           declarationText:
               (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
                           "") ==
                       NACHConstants.kValid
                   ? getDeclarationText(nameMatchingType, context)
                   : "",
-          secondaryButtonTitle: accountState.tryAgainButtonCount ==
-                  NACHConstants.kTryAgainCount
-              ? ""
-              : (errorMessage?.isNotEmpty ?? false)
-                  ? context.allocatedAccountLocalization.tryAgain
-                  : (nameMatchResponseEntity?.statusAsPerSource
-                                      ?.toLowerCase() ??
-                                  "") ==
-                              NACHConstants.kInValid ||
-                          nameMatchingType == PennyDropNameMatchingType.below60
-                      ? context.allocatedAccountLocalization.changeAccount
-                      : context.allocatedAccountLocalization.proceed,
+          secondaryButtonTitle: getSecondaryButtonTitle(
+              accountState: accountState,
+              errorMessage: errorMessage,
+              nameMatchResponseEntity: nameMatchResponseEntity,
+              nameMatchingType: nameMatchingType,
+              context: context),
           onSecondaryButtonClick: () {
             if (errorMessage?.isNotEmpty ?? false) {
               _showPleaseWaitDialog(
@@ -569,10 +568,20 @@ class SelectBankAccountView extends StatelessWidget {
               Navigator.of(context).pop();
             } else if ((nameMatchResponseEntity?.statusAsPerSource
                             ?.toLowerCase() ??
-                        "") ==
-                    NACHConstants.kInValid ||
+                        "") !=
+                    NACHConstants.kValid ||
                 nameMatchingType == PennyDropNameMatchingType.below60) {
               Navigator.of(context).pop();
+              if ((nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
+                      "") ==
+                  NACHConstants.kInValid) {
+                if (borrowerCoBorrowersMap != null) {
+                  buildContext.read<SelectBankAccountBloc>().add(
+                      SelectBankAccountInitialEvent(
+                          hpaNumber: accountState.hpaNumber,
+                          borrowerCoBorrowersMap: borrowerCoBorrowersMap!));
+                }
+              }
             } else {
               Navigator.of(context).pop();
               collectionGlobalNavigatorKey.currentState
@@ -589,8 +598,8 @@ class SelectBankAccountView extends StatelessWidget {
                   nameMatchingType == PennyDropNameMatchingType.above80 ||
                   nameMatchingType == PennyDropNameMatchingType.below60 ||
                   (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
-                          "") ==
-                      NACHConstants.kInValid
+                          "") !=
+                      NACHConstants.kValid
               ? ""
               : context.allocatedAccountLocalization.changeAccount,
           onPrimaryButtonClick: () {
@@ -605,6 +614,28 @@ class SelectBankAccountView extends StatelessWidget {
       },
       barrierDismissible: false,
     );
+  }
+
+  String getSecondaryButtonTitle(
+      {required SelectBankAccountState accountState,
+      String? errorMessage,
+      VerifyBankAccountStatusResponseEntity? nameMatchResponseEntity,
+      PennyDropNameMatchingType? nameMatchingType,
+      required BuildContext context}) {
+    return accountState.tryAgainButtonCount == NACHConstants.kTryAgainCount
+        ? ""
+        : (errorMessage?.isNotEmpty ?? false)
+            ? context.allocatedAccountLocalization.tryAgain
+            : (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
+                            "") ==
+                        NACHConstants.kInValid ||
+                    nameMatchingType == PennyDropNameMatchingType.below60
+                ? context.allocatedAccountLocalization.changeAccount
+                : (nameMatchResponseEntity?.statusAsPerSource?.toLowerCase() ??
+                            "") ==
+                        NACHConstants.kValid
+                    ? context.allocatedAccountLocalization.proceed
+                    : context.allocatedAccountLocalization.changeAccount;
   }
 
   String getPennyDropTitle(PennyDropNameMatchingType? nameMatchingType,
@@ -634,13 +665,15 @@ class SelectBankAccountView extends StatelessWidget {
   }
 
   String getAdditionalText(
-      PennyDropNameMatchingType? nameMatchingType, BuildContext context) {
-    switch (nameMatchingType) {
-      case PennyDropNameMatchingType.below60:
-        return context.allocatedAccountLocalization.provideOtherBank;
-      default:
-        return context.allocatedAccountLocalization.provideOtherBank;
+      {PennyDropNameMatchingType? nameMatchingType,
+      required BuildContext context,
+      required String pennyDropStatus}) {
+    if (nameMatchingType == PennyDropNameMatchingType.below60 ||
+        (pennyDropStatus.isNotEmpty &&
+            pennyDropStatus != NACHConstants.kValid)) {
+      return context.allocatedAccountLocalization.provideOtherBank;
     }
+    return "";
   }
 
   String getDeclarationText(

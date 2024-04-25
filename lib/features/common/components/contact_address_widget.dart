@@ -22,6 +22,7 @@ class ContactAddressWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BottomSheetDropDownWidget(
+      key: Key("bottomSheet_contact_address_widget"),
       helperText: (contactAddressText?.isNotEmpty ?? false)
           ? context.collectionCommonLocalization.chooseAddressText
           : "",
@@ -47,6 +48,7 @@ class ContactAddressWidget extends StatelessWidget {
       context: buildContext,
       builder: (context) {
         return ContactAddressListWidget(
+          key: Key("ContactAddressListWidget"),
           listAddressEntity: listAdressEntity,
           onTapAddressItem: (selectedIndex) {
             onSelectedContactAddress(selectedIndex);

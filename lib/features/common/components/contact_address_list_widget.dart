@@ -87,6 +87,7 @@ class ContactAddressListWidget extends StatelessWidget {
                       builder:
                           (BuildContext context, AsyncSnapshot<bool> snapshot) {
                         return InkWell(
+                          key: Key("on_Tap_Add_Address"),
                           onTap: () {
                             if ((snapshot.data ?? false) &&
                                 listAddressEntity!.length < kAddressCount) {
@@ -144,6 +145,7 @@ class ContactAddressListWidget extends StatelessWidget {
                 physics: NeverScrollableScrollPhysics(),
                 itemBuilder: (context, index) {
                   return GestureDetector(
+                    key: Key("on_tap_add_address"),
                       onTap: () {
                         _onTapAdAddress(index, context);
                       },

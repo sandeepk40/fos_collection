@@ -140,8 +140,8 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                             index: 0),
                         MenuOptionModel(
                             menuType: MenuOptions.addContactNumber,
-                            isEnabled:
-                                state.isAddNumber ?? false ? true : false,
+                            isEnabled: (state.isAddNumber ?? false) &&
+                                (snapshot.data ?? false),
                             index: 1),
                         MenuOptionModel(
                             menuType: MenuOptions.addAddress,

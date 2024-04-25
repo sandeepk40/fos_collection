@@ -307,7 +307,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           allocatedAccountsRepository
               .fetchAccountForSelectedHPA(event.hpaNumber);
       recordPtpMomEntity.allocatedAccountEntity = allocatedAccountEntity;
-      await _getNetworkStatus();
       _updateUIBasedOnFields(emit, isShowLoader: true);
     } else {
       await getAccountDetailsApi(event.hpaNumber ?? "", emit);
@@ -865,8 +864,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     final contactNumberList =
         recordPtpMomEntity.allocatedAccountEntity?.contactNumberList;
     if (contactNumberList?.isNotEmpty == true &&
-        contactNumberList!.length < 6 &&
-        recordPtpMomEntity.isOffline == false) {
+        contactNumberList!.length < 6) {
       return true;
     }
     return false;

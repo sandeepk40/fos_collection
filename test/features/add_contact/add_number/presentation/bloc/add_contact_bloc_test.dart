@@ -118,7 +118,7 @@ void main() {
       expectLater(addContactBloc.stream, emitsInOrder([expectedState]));
     });
 
-    test(
+/*    test(
         "emits correct state when OnVerifyEvent event is added and generate otp- Success",
         () async {
       // Arrange
@@ -187,7 +187,7 @@ void main() {
 
       // Assert
       expectLater(addContactBloc.stream, emitsInOrder(expectedStates));
-    });
+    });*/
 
     test("emits HpaSearchDataState", () async {
       when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))

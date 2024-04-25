@@ -11,7 +11,7 @@ void main() {
       final props = entity.props;
 
       // Assert
-      expect(props, [null, null,null]);
+      expect(props, [null, null,null,null]);
     });
 
     test("equality should work correctly", () {

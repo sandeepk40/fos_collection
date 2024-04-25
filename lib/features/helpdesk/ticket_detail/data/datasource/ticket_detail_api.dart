@@ -10,9 +10,9 @@ part "ticket_detail_api.g.dart";
 abstract class TicketDetailApi {
   factory TicketDetailApi(Dio dio) = _TicketDetailApi;
 
-  @GET("helpdesk/ticket")
+  @GET("helpdesk/ticket/{id}")
   Future<TicketDetailResponseModel> getTicketDetail(
-      {@Query("id") required String? ticketId});
+      {@Path("id") required String? ticketId});
 
   @PUT("helpdesk/ticket")
   Future<TicketDetailUpdateResponseModel> updateTicketDetail(

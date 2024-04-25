@@ -1,3 +1,5 @@
+import "package:dls/assets/f_o_s_icons_icons.dart";
+import "package:dls/widgets/search_bar/search_bar_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
@@ -6,6 +8,8 @@ import "package:fos_collection/core/components/custom_radio_button.dart";
 import "package:fos_collection/core/components/filter/filter_keys.dart";
 import "package:fos_collection/core/components/filter/presentation/ui/filter_widget.dart";
 import "package:fos_collection/core/components/filter_chip/filter_chip_widget.dart";
+import "package:fos_collection/core/components/info_window_widget.dart";
+import "package:fos_collection/core/components/no_data_found_widget.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/address_list_bottom_sheet.dart";
 import "package:fos_collection/features/accounts/linked_loan/data/datasource/remote/linked_loan_api.dart";
 import "package:fos_collection/features/accounts/linked_loan/data/datasource/remote/linked_loan_executive_api.dart";
@@ -14,6 +18,7 @@ import "package:fos_collection/features/accounts/linked_loan/data/repository_imp
 import "package:fos_collection/features/accounts/linked_loan/data/repository_imp/linked_loan_filter_repository_impl.dart";
 import "package:fos_collection/features/accounts/linked_loan/data/repository_imp/linked_loan_repository_impl.dart";
 import "package:fos_collection/features/accounts/linked_loan/presentation/bloc/linked_loan_bloc.dart";
+import "package:fos_collection/features/accounts/linked_loan/presentation/ui/components/linked_loan_card_widget.dart";
 import "package:fos_collection/features/accounts/linked_loan/presentation/ui/components/linked_loan_header_widget.dart";
 import "package:fos_collection/features/accounts/linked_loan/presentation/ui/linked_loan_screen.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
@@ -56,6 +61,89 @@ void main() {
     latLongRepositoryImpl = LatLongRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
         latLongApi: MockLatLongApi());
+  });
+
+  testWidgets("Linked Loan Screen with Tap on Search",
+      (WidgetTester tester) async {
+    final MockLinkedLoanFilterSuccessApi mockLinkedLoanFilterSuccessApi =
+        MockLinkedLoanFilterSuccessApi();
+    final MockLinkedLoanSuccessApi mockLinkedLoanSuccessApi =
+        MockLinkedLoanSuccessApi();
+    final MockLinkedLoanNoResponseApi mockLinkedLoanNoResponseApi =
+        MockLinkedLoanNoResponseApi();
+    final MockLinkedLoanExecutiveSuccessApi mockLinkedLoanExecutiveSuccessApi =
+        MockLinkedLoanExecutiveSuccessApi();
+    linkedLoanExecutiveRepositoryImpl = LinkedLoanExecutiveRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        linkedLoanExecutiveApi: mockLinkedLoanExecutiveSuccessApi);
+    linkedLoanFilterRepositoryImpl = LinkedLoanFilterRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      linkedLoanFilterApi: mockLinkedLoanFilterSuccessApi,
+    );
+    linkedLoanRepositoryImpl = LinkedLoanRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        linkedLoanApi: mockLinkedLoanSuccessApi);
+
+    final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
+        linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
+        linkedLoanRepository: linkedLoanRepositoryImpl,
+        latLongRepo: latLongRepositoryImpl,
+        linkedLoanExecutiveRepository: linkedLoanExecutiveRepositoryImpl);
+
+    mockNavigatorObserver = MockNavigatorObserver();
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
+      childWidget: MultiBlocProvider(
+        providers: [
+          BlocProvider<LinkedLoanBloc>(
+            create: (_) => linkedLoanBloc
+              ..add(LinkedLoanInitialEvent(getAccountDetailsEntity())),
+          ),
+          BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        ],
+        child: LinkedLoanView(
+          accountDetailsEntity: getAccountDetailsEntity(),
+        ),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byType(LinkedLoanView), findsWidgets);
+
+    await tester.tap(find.byIcon(FOSIcons.search_icon).first);
+    await tester.pumpAndSettle();
+    // expect(find.byType(SearchWidget), findsOneWidget);
+
+    final textField = find.byKey(ValueKey("search_widget_x_icon"));
+    expect(textField, findsOneWidget);
+    await tester.enterText(textField, "sfdas");
+    await tester.pumpAndSettle();
+
+    linkedLoanBloc.linkedLoanRepository = LinkedLoanRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        linkedLoanApi: mockLinkedLoanNoResponseApi);
+
+    await tester.tap(find.byKey(ValueKey("search_widget_search_icon")));
+    await tester.pumpAndSettle();
+    expect(find.byType(NoDataFoundWidget), findsOneWidget);
+
+    linkedLoanBloc.linkedLoanRepository = LinkedLoanRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        linkedLoanApi: mockLinkedLoanSuccessApi);
+
+    await tester.tap(find.byIcon(FOSIcons.back_icon).first);
+    await tester.pumpAndSettle();
+    expect(find.byType(LinkedLoanCardWidget), findsWidgets);
+
+    await tester.tap(find.byIcon(Icons.info_outlined).first);
+    await tester.pumpAndSettle();
+    expect(find.byKey(ValueKey("info_widget_key")), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.close).first);
+    await tester.pumpAndSettle();
   });
 
   testWidgets("Linked Loan Screen with Chip filter Data",
@@ -327,7 +415,7 @@ void main() {
     final MockLinkedLoanSuccessApi mockLinkedLoanSuccessApi =
         MockLinkedLoanSuccessApi();
     final MockLinkedLoanExecutiveSuccessApi mockLinkedLoanExecutiveSuccessApi =
-    MockLinkedLoanExecutiveSuccessApi();
+        MockLinkedLoanExecutiveSuccessApi();
     linkedLoanExecutiveRepositoryImpl = LinkedLoanExecutiveRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
         linkedLoanExecutiveApi: mockLinkedLoanExecutiveSuccessApi);

@@ -268,9 +268,10 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
                           _showAddressListBottomSheet(
                               buildContext: context,
                               contactAddressList: state.linkedLoanDataEntity
-                                  ?.contactAddressList ??
+                                      ?.contactAddressList ??
                                   []);
-                        },                      ),
+                        },
+                      ),
                     ),
                     Visibility(
                       visible: !state.isSearched,

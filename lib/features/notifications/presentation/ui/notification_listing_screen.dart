@@ -20,11 +20,9 @@ import "../../../widgets/offline_widget.dart";
 import "../../domain/entities/notification_entity.dart";
 import "../bloc/notification_bloc.dart";
 import "component/un_read_notification_widget.dart";
-import "notification_actions.dart";
 
 class NotificationListingScreen extends StatelessWidget {
-  const NotificationListingScreen({super.key, this.notificationActions});
-  final NotificationActions? notificationActions;
+  const NotificationListingScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -36,9 +34,7 @@ class NotificationListingScreen extends StatelessWidget {
 }
 
 class NotificationListingScreenView extends StatefulWidget {
-  const NotificationListingScreenView({Key? key, this.notificationActions})
-      : super(key: key);
-  final NotificationActions? notificationActions;
+  const NotificationListingScreenView({Key? key}) : super(key: key);
 
   @override
   State<NotificationListingScreenView> createState() =>

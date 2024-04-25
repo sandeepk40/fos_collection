@@ -82,7 +82,10 @@ class RecordPtpEntity with EquatableMixin {
       this.uploadedConsentLetterImages,
       this.uploadMedicalReportsImages,
       this.uploadNotaryAgreementImages,
-      this.uploadGovtLetterImages});
+      this.uploadGovtLetterImages,
+      this.isSupervisor,
+      this.allowLinkedLoanDisposition,
+      this.linkedLoanCount});
 
   AllocatedAccountEntity? allocatedAccountEntity;
   List<String> modeOfContact;
@@ -151,6 +154,9 @@ class RecordPtpEntity with EquatableMixin {
   SuperVisorVisitStatusTypes? superVisorVisitStatus;
   CustomerTraceableStatusTypes? customerTraceableStatusTypes;
   int? totalConsumedLimit;
+  bool? isSupervisor;
+  bool? allowLinkedLoanDisposition;
+  int? linkedLoanCount;
 
   @override
   List<Object?> get props => [
@@ -215,7 +221,10 @@ class RecordPtpEntity with EquatableMixin {
         selectedNotaryAgreementImages,
         uploadMedicalReportsImages,
         uploadGovtLetterImages,
-        uploadNotaryAgreementImages
+        uploadNotaryAgreementImages,
+        isSupervisor,
+        allowLinkedLoanDisposition,
+        linkedLoanCount
       ];
 
   RecordPtpWhichForm? whichFormCase() {
@@ -330,6 +339,9 @@ class RecordPtpEntity with EquatableMixin {
       RecordPtpRequestMapper.disposition: selectDispositionEntity?.name ?? "",
       RecordPtpRequestMapper.dispositionSubmitDate:
           DateTimeHelper.getCurrentCreationDate(),
+      RecordPtpRequestMapper.isSupervisor: isSupervisor,
+      RecordPtpRequestMapper.allowLinkedLoanDisposition:
+          allowLinkedLoanDisposition,
     };
     if (comments != null) {
       data[RecordPtpRequestMapper.comments] = comments;

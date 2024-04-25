@@ -84,6 +84,10 @@ AccountDetailsData _$AccountDetailsDataFromJson(Map<String, dynamic> json) =>
           json['isPresettlementApproved'] as bool? ?? false,
       isSettlementApproved: json['isSettlementApproved'] as bool? ?? false,
       settlementValidTill: json['settlementvalidtill'] as String? ?? '',
+      loanBankAccount: json['loanBankAccount'] == null
+          ? null
+          : LoanBankAccount.fromJson(
+              json['loanBankAccount'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$AccountDetailsDataToJson(AccountDetailsData instance) =>
@@ -104,6 +108,7 @@ Map<String, dynamic> _$AccountDetailsDataToJson(AccountDetailsData instance) =>
       'isPresettlementApproved': instance.isPresettlementApproved,
       'isSettlementApproved': instance.isSettlementApproved,
       'settlementvalidtill': instance.settlementValidTill,
+      'loanBankAccount': instance.loanBankAccount,
     };
 
 PrimaryBorrower _$PrimaryBorrowerFromJson(Map<String, dynamic> json) =>
@@ -458,4 +463,34 @@ Map<String, dynamic> _$LocationHistoryDetailsToJson(
       'contactAddress': instance.contactAddress,
       'latitude': instance.latitude,
       'longitude': instance.longitude,
+    };
+
+LoanBankAccount _$LoanBankAccountFromJson(Map<String, dynamic> json) =>
+    LoanBankAccount(
+      loanBankAccountDetailsId: json['loanbankaccountdetailsid'] as int? ?? 0,
+      loanAccountNumber: json['loanaccountnumber'] as String? ?? '',
+      accountHolderName: json['accountholdername'] as String? ?? '',
+      bankAccountNumber: json['bankaccountnumber'] as String? ?? '',
+      bankAccountType: json['bankaccounttype'] as String? ?? '',
+      bankAccountName: json['bankaccountname'] as String? ?? '',
+      customerType: json['customertype'] as String? ?? '',
+      ifscCode: json['ifsccode'] as String? ?? '',
+      bankAccountStatus: json['bankaccountstatus'] as String? ?? '',
+      nachStatus: json['nachstatus'] as String? ?? '',
+      nachInitiatedDate: json['nachinitiateddate'] as String? ?? '',
+    );
+
+Map<String, dynamic> _$LoanBankAccountToJson(LoanBankAccount instance) =>
+    <String, dynamic>{
+      'loanbankaccountdetailsid': instance.loanBankAccountDetailsId,
+      'loanaccountnumber': instance.loanAccountNumber,
+      'accountholdername': instance.accountHolderName,
+      'bankaccountnumber': instance.bankAccountNumber,
+      'bankaccounttype': instance.bankAccountType,
+      'bankaccountname': instance.bankAccountName,
+      'customertype': instance.customerType,
+      'ifsccode': instance.ifscCode,
+      'bankaccountstatus': instance.bankAccountStatus,
+      'nachstatus': instance.nachStatus,
+      'nachinitiateddate': instance.nachInitiatedDate,
     };

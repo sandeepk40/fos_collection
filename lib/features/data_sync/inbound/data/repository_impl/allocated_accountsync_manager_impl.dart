@@ -1,14 +1,18 @@
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:clock/clock.dart";
+import "package:flutter/cupertino.dart";
 import "package:network/repository/models/result.dart";
 import "package:storage/storage_manager.dart";
 
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/utils/date_time_helper.dart";
+import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
+import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../common/user/domain/repository/user_info_repository.dart";
 import "../../domain/entities/allocated_account_offline_entity.dart";
 import "../../domain/repository/allocated_accountsync_manager.dart";
 import "../../domain/repository/allocated_accountsync_repository.dart";
+import "allocated_accountsync_repository_impl.dart";
 
 class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
   late AllocatedAccountSyncRepository accountSyncRepository;
@@ -16,11 +20,37 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
   late Storage storage;
   late AllocatedAccountSyncDBSource allocatedAccountSyncDBSource;
 
-  AllocatedAccountSyncManagerImpl(
+  AllocatedAccountSyncManagerImpl._privateConstructor(
       {required this.accountSyncRepository,
       required this.userInfoRepository,
       required this.allocatedAccountSyncDBSource,
       required this.storage});
+
+  static final AllocatedAccountSyncManagerImpl _singletonInstance =
+      AllocatedAccountSyncManagerImpl._privateConstructor(
+    accountSyncRepository: AllocatedAccountSyncRepositoryImpl(),
+    userInfoRepository: UserInfoRepositoryImpl(),
+    storage: Storage.localManager,
+    allocatedAccountSyncDBSource:
+        AllocatedAccountSyncDBSourceImpl(buildNumber: databaseSchemaVersion),
+  );
+
+  factory AllocatedAccountSyncManagerImpl() => _singletonInstance;
+
+  // Set mock objects to create instance
+  @visibleForTesting
+  static AllocatedAccountSyncManagerImpl setMockInstanceForTestCase({
+    required AllocatedAccountSyncRepository accountSyncRepository,
+    required UserInfoRepository userInfoRepository,
+    required Storage storage,
+    required AllocatedAccountSyncDBSource allocatedAccountSyncDBSource,
+  }) {
+    return AllocatedAccountSyncManagerImpl._privateConstructor(
+        userInfoRepository: userInfoRepository,
+        accountSyncRepository: accountSyncRepository,
+        allocatedAccountSyncDBSource: allocatedAccountSyncDBSource,
+        storage: storage);
+  }
 
   bool isStartAccountSync = false;
   int pageSize = 50;
@@ -31,6 +61,7 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
   final int numberOfGetPaymentHistory = 3;
   final int apiCallInSingleRequest = 5;
   late bool oneMoreTryForFailureHPA = true;
+  late UserInfoEntity userInfoEntity;
 
   @override
   Future<void> startAccountSync() async {
@@ -47,9 +78,9 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
     if (isStartAccountSync) {
       return;
     }
+    userInfoEntity = await userInfoRepository.getUserInfo();
     isStartAccountSync = true;
     await _startedAccountSync();
-    isStartAccountSync = false;
   }
 
   Future<void> _startedAccountSync() async {
@@ -59,8 +90,8 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
     DateTime currentDate = clock.now();
     if (lastSyncDate != null &&
         DateTimeHelper.isSameDay(lastSyncDate, currentDate)) {
-      await fetchHPANumbersAndUserInfo();
-      isStartAccountSync = false;
+      // fetch payment history parallel without waiting
+      fetchHPANumbersAndUserInfo();
       return;
     }
 
@@ -77,8 +108,18 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
       }
     }
 
-    final Result<dynamic> result = await accountSyncRepository
-        .fetchAllocatedAccountsForOffline(null, currentPageNumber, pageSize);
+    String userIds = userInfoEntity.empCode ?? "";
+    // ABM/ACM User
+    if (userIds.isNotEmpty &&
+        userInfoEntity.isSupervisor() &&
+        (userInfoEntity.reporteesList?.isNotEmpty ?? false)) {
+      userIds += ",";
+      userIds +=
+          userInfoEntity.reporteesList?.map((e) => e.sapCode).join(",") ?? "";
+    }
+    final Result<dynamic> result =
+        await accountSyncRepository.fetchAllocatedAccountsForOffline(
+            null, currentPageNumber, pageSize, userIds);
     if (result is Success<AllocatedAccountOfflineDataEntity>) {
       var allocatedAccountsCounts = result.data.allocatedAccountsCounts;
 
@@ -115,8 +156,8 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
   }
 
   Future<void> _stoppedAccountSync(DateTime currentDate) async {
-    await fetchHPANumbersAndUserInfo();
-    isStartAccountSync = false;
+    // fetch payment history parallel without waiting
+    fetchHPANumbersAndUserInfo();
   }
 
   Future<void> _finishedAccountSync(DateTime currentDate) async {
@@ -129,9 +170,8 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
         key: LocalStorageKey.inProgressAllocAccSyncDate, value: null);
     await storage.setItem(
         key: LocalStorageKey.inProgressAllocAccCurrentPageNumber, value: null);
-    // await new method call
-    await fetchHPANumbersAndUserInfo();
-    isStartAccountSync = false;
+    // fetch payment history parallel without waiting
+    fetchHPANumbersAndUserInfo();
   }
 
   Future<void> _clearOutDatedAccountsFromDB(DateTime currentDate) async {
@@ -144,9 +184,9 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
     final hpaNumbers =
         allocatedAccountSyncDBSource.getHPANumbersWithNoPaymentHistory();
     if (hpaNumbers.isNotEmpty) {
-      final userInfoEntity = await userInfoRepository.getUserInfo();
       await fetchPaymentHistory(hpaNumbers, userInfoEntity.branchCode ?? "");
     }
+    isStartAccountSync = false;
   }
 
   Future<void> fetchPaymentHistory(

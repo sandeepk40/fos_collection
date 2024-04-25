@@ -67,6 +67,8 @@ class GetBankAccountsData {
   String? nameMatchedPercent;
   @JsonKey(name: "bankAccountDetailsId", defaultValue: 0)
   int? bankAccountDetailsId;
+  @JsonKey(name: "updatedAtContract", defaultValue: true)
+  bool? updatedAtContract;
 
   GetBankAccountsData(
       {this.customerType,
@@ -78,7 +80,8 @@ class GetBankAccountsData {
       this.isRegistered,
       this.nachStatus,
       this.nameMatchedPercent,
-      this.bankAccountDetailsId});
+      this.bankAccountDetailsId,
+      this.updatedAtContract});
 
   factory GetBankAccountsData.fromJson(Map<String, dynamic> json) =>
       _$GetBankAccountsDataFromJson(json);

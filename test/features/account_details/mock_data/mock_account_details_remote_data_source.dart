@@ -231,7 +231,7 @@ final failureResponse = json.decode('''
 }''');
 
 final paymentHistorySuccessResponse = json.decode(
-    '''{"status":"success","data":[{"hpaNo":"7552900","natchStatus":false,"paymentHistory":[{"paymentId":46,"receiptNo":"65565675","amount":8000000.0,"mode":"DD","date":"2023-09-05","mobileNumber":"65565675"},{"paymentId":13,"receiptNo":"65565675","amount":69900.0,"mode":"DD","date":"2023-09-05","mobileNumber":"65565675"},{"paymentId":1144,"receiptNo":"65565675","amount":69900.0,"mode":"CASH","date":"2022-12-06","mobileNumber":"65565675"},{"paymentId":9,"receiptNo":"65565675","amount":7467.0,"mode":"CASH","date":"2020-12-10","mobileNumber":"65565675"}]}]}''');
+    '''{"status":"success","data":[{"hpaNo":"1234","natchStatus":"Active","paymentHistory":[{"paymentId":46,"receiptNo":"65565675","amount":8000000.0,"mode":"DD","date":"2023-09-05","mobileNumber":"65565675"},{"paymentId":13,"receiptNo":"65565675","amount":69900.0,"mode":"DD","date":"2023-09-05","mobileNumber":"65565675"},{"paymentId":1144,"receiptNo":"65565675","amount":69900.0,"mode":"CASH","date":"2022-12-06","mobileNumber":"65565675"},{"paymentId":9,"receiptNo":"65565675","amount":7467.0,"mode":"CASH","date":"2020-12-10","mobileNumber":"65565675"}]}]}''');
 
 final onlineCallResponse = json.decode(
     '''{"status":"success","data":{"message":"Call successfully placed","status":"success","call_id":"501b9e18-33fc-4bbc-a92b-443bd2ca4cad"}}''');

@@ -106,8 +106,8 @@ class PaymentHistoryEntity extends Equatable {
     ];
     paymentHistoryTableData[kCurrentNACHMandateStatus] = [
       TableCell(
-          cellText: currentNACHMandateStatus != null
-              ? (currentNACHMandateStatus ?? "").capitalizeWithLowercase()
+          cellText: currentNACHMandateStatus != null && (currentNACHMandateStatus?.isNotEmpty ?? false)
+              ? (currentNACHMandateStatus)?.capitalizeWithLowercase() ?? ""
               : ""),
       TableCell(cellText: getNachHyperLinkButtonTitle(), isHyperLink: true)
     ];

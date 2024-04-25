@@ -4,7 +4,7 @@ import "../entities/allocated_account_offline_entity.dart";
 abstract class AllocatedAccountSyncRepository {
   Future<Result<AllocatedAccountOfflineDataEntity>>
       fetchAllocatedAccountsForOffline(
-          DateTime? lastSyncDate, int pageNumber, int pageSize);
+          DateTime? lastSyncDate, int pageNumber, int pageSize, String userIds);
 
   Future<bool> clearOutDatedAccountsFromDB(DateTime lastSyncDate);
 

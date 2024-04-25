@@ -24,6 +24,7 @@ class _AllocatedAccountSyncApi implements AllocatedAccountSyncApi {
     int? pageNumber,
     int? pageSize,
     bool? isOffline,
+    String? userIds,
   }) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
@@ -31,6 +32,7 @@ class _AllocatedAccountSyncApi implements AllocatedAccountSyncApi {
       r'pageNumber': pageNumber,
       r'pageSize': pageSize,
       r'isOffline': isOffline,
+      r'userIds': userIds,
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};

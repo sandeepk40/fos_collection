@@ -841,17 +841,17 @@ abstract class DispositionAndDepositionLocalizations {
   /// **'Please note that for any receipts marked as error today, you have time until tomorrow to remove the error mark against that receipt and include it for deposition.'**
   String get infoMsgForErrorOnReceipt;
 
-  /// No description provided for @pleaseComeOnlineMsg.
-  ///
-  /// In en, this message translates to:
-  /// **'Please come online to perform deposition.'**
-  String get pleaseComeOnlineMsg;
-
   /// No description provided for @paymentReceiptGeneratedAndMOMRecordedSuccessfully.
   ///
   /// In en, this message translates to:
   /// **'Payment receipt generated and MOM recorded successfully'**
   String get paymentReceiptGeneratedAndMOMRecordedSuccessfully;
+
+  /// No description provided for @pleaseComeOnlineMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Please come online to perform deposition.'**
+  String get pleaseComeOnlineMsg;
 
   /// No description provided for @dailyCashLimitErrorMessage.
   ///
@@ -1105,18 +1105,6 @@ abstract class DispositionAndDepositionLocalizations {
   /// **'Remove Reported Error'**
   String get removeReportedError;
 
-  /// No description provided for @removeReportedErrButtonPrefix.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove reported error on'**
-  String get removeReportedErrButtonPrefix;
-
-  /// No description provided for @contentLetter.
-  ///
-  /// In en, this message translates to:
-  /// **'Consent letter for settlement'**
-  String get contentLetter;
-
   /// No description provided for @notaryAgreementText.
   ///
   /// In en, this message translates to:
@@ -1128,12 +1116,6 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'Govt letter for vehicle seize'**
   String get govtLetterForVehicleSeizeText;
-
-  /// No description provided for @medicalReportText.
-  ///
-  /// In en, this message translates to:
-  /// **'Medical report'**
-  String get medicalReportText;
 
   /// No description provided for @remove_err_receipt_error_msg.
   ///
@@ -1152,6 +1134,54 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'Rejected cash receipts'**
   String get rejectedCashReceipts;
+
+  /// No description provided for @medicalReportText.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical report'**
+  String get medicalReportText;
+
+  /// No description provided for @removeReportedErrButtonPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove reported error on'**
+  String get removeReportedErrButtonPrefix;
+
+  /// No description provided for @recordMOMAllLinkedLoanAccountTitleFE.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you want to record MOM details for all the linked loans allocated to you ?'**
+  String get recordMOMAllLinkedLoanAccountTitleFE;
+
+  /// No description provided for @recordMOMAllLinkedLoanAccountSubTitleFE.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Number of HPA allocated to you'**
+  String get recordMOMAllLinkedLoanAccountSubTitleFE;
+
+  /// No description provided for @recordMOMAllLinkedLoanAccountTitleSuperVisor.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you want to record MOM details for all the linked loans allocated to you/reportees?'**
+  String get recordMOMAllLinkedLoanAccountTitleSuperVisor;
+
+  /// No description provided for @recordMOMAllLinkedLoanAccountSubTitleSuperVisor.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Number of HPA allocated to you/reportees'**
+  String get recordMOMAllLinkedLoanAccountSubTitleSuperVisor;
+
+  /// No description provided for @skipText.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skipText;
+
+  /// No description provided for @contentLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Content letter'**
+  String get contentLetter;
 }
 
 class _DispositionAndDepositionLocalizationsDelegate extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {

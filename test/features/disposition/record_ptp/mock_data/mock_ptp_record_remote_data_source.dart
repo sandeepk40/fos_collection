@@ -5,9 +5,12 @@ import "package:database/collection/undeposited_payments/tables/undeposited_paym
 import "package:database/collection/undeposited_payments/undeposited_payments_db_source_impl.dart";
 import "package:flutter/src/widgets/framework.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
+import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
+import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/data_sync/inbound/data/datasource/ptp_mom_master_data_api.dart";
 import "package:fos_collection/features/data_sync/inbound/data/models/ptp_mom_config_collections_data_response.dart";
 import "package:fos_collection/features/data_sync/inbound/data/models/ptp_mom_master_data_offline_resp.dart";
+import "package:fos_collection/features/data_sync/inbound/data/repository_impl/config_master_data_repository_impl.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/datasource/remote/undeposited_payments_api.dart";
 import "package:fos_collection/features/disposition/record_ptp/data/model/consumed_limit_response_model.dart";
@@ -21,6 +24,7 @@ import "package:fos_collection/features/disposition/record_ptp/domain/entities/r
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/record_ptp_screen_actions.dart";
 import "package:mocktail/mocktail.dart";
 import "package:retrofit/dio.dart";
+import "package:storage/storage_manager.dart";
 
 import "../../../common/testable_widget_wrapper.dart";
 import "../../../data_sync/outbound/mock_data/mock_outbound_sync_event.dart";
@@ -77,7 +81,13 @@ final unDepositedPaymentSuccessResponse = json.decode('''{
   }
 }
 ''');
-
+UserInfoEntity userInfoEntity = UserInfoEntity(
+    name: "Swapnil",
+    branchCode: "HO",
+    designationCode: "L4DH",
+    empCode: "24004088",
+    emailId: "AGARWALLA.ROHIT@MAHINDRA.COM",
+    mobileNo: "9678006780");
 class MockRecordPtpApi extends Mock implements RecordPtpApi {
   @override
   Future<HttpResponse<RecordPtpIdempotentIdResponseModel>>
@@ -221,5 +231,39 @@ class MockUnDepositedPaymentsDB extends Mock
   bool saveUnDepositedPayments(
       List<UnDepositedPaymentsDB> unDepositedPayments) {
     return true;
+  }
+}
+class MockUserInfoRepository extends Mock implements UserInfoRepository {
+  @override
+  Future<UserInfoEntity> getUserInfo() async {
+    final value = userInfoEntity;
+    return Future.value(value);
+  }
+}
+class MockStorage extends Mock implements Storage {
+  @override
+  Future getItem({required String key}) {
+    return Future.value("");
+  }
+}
+
+class MockConfigMasterDataRepository extends Mock
+    implements ConfigMasterDataRepositoryImpl {
+  @override
+  Future<bool> fetchMasterConfigData() {
+    // TODO: implement fetchMasterConfigData
+    return Future.value(true);
+  }
+}
+
+class MockAllocatedAccountSyncDBSource extends Mock
+    implements AllocatedAccountSyncDBSource {
+  @override
+  Future<bool> updateAllocatedAccounts(
+      {required String hpaNumber,
+        int? contactNumberId,
+        bool? invalidContactNumberStatus,
+        String? superVisorVisitStatus}) {
+    return Future.value(true);
   }
 }

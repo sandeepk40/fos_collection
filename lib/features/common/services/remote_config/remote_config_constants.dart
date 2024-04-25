@@ -1,0 +1,10 @@
+class RemoteConfigConstants {
+  static const String kForceUpdate = "ForceUpdate";
+  static const String kEnableRootDetection = "Enable_Root_Detection";
+  static const String kForceUpdateTitle = "ForceUpdateTitle";
+  static const String kFosAppMaintanceMode = "Fos_App_MaintanceMode";
+  static const String kFosAppVersion = "Fos_AppVersion";
+  static const String kMaintanceTitle = "MaintanceTitle";
+  static const String kOfflineMode = "Offline_Mode";
+  static const String kRefreshCollectionData = "Refresh_collection_Data";
+}

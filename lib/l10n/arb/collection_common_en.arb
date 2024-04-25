@@ -194,6 +194,8 @@
  "acknowledgmentImageTooltipText":  "Acceptable file formats: .pdf, .jpeg, .png, .tiff. Maximum size per image: 2 MB",
  "okText":"Ok",
  "technicalError":"Technical Error",
+ "ticketHasBeenResolved":"Your ticket has been resolved",
+ "ticketResolvedSubtitle":"This message is to confirm that we have resolved and closed your ticket Number"
  "noValidNumberForAuthentication":"Customer does not have a registered mobile number for authentication",
  "mobile":"Mobile",
  "phoneType":"Phone type",

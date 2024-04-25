@@ -71,53 +71,25 @@ void main() {
 
   testWidgets("Contact Address View on  Tap",
       (WidgetTester tester) async {
-    // final TestableWidgetWrapper widget = TestableWidgetWrapper(
-    //   childWidget: buildAddressWidget(),
-    // );
-    // await tester.pumpWidget(widget);
-    // await tester.binding.setSurfaceSize(Size(1064, 768));
-    // var bottomSheet =find.byKey( Key("bottomSheet_contact_address_widget"));
-    // await tester.drag(bottomSheet, const Offset(0.0, 150.0));
-    // //await tester.pumpAndSettle();
-    // //await tester.pump();
-    // await tester.pumpAndSettle(Duration(seconds: 2));
-    // expect(find.byType(ContactAddressListWidget), findsWidgets);
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: buildAddressWidget(),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    var bottomSheet =find.byKey( Key("bottomSheet_contact_address_widget"));
 
-       // final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-        int buildCount = 0;
-        await tester.pumpWidget(MaterialApp(
-          home: Scaffold(
-            //key: scaffoldKey,
-            body: TestableWidgetWrapper(childWidget: buildAddressWidget()),
-          ),
-        ));
-        await tester.pump();
-        expect(buildCount, 0);
-        var bottomSheet =find.byKey( Key("bottomSheet_contact_address_widget"));
-        expect(bottomSheet, findsOneWidget);
-        var showBottomSheet= find.byKey( Key("ContactAddressListWidget"));
 
-        // scaffoldKey.currentState!.showBottomSheet((BuildContext context) {
-        //   buildCount++;
-        //   return  SizedBox(
-        //     height: 200.0,
-        //     child: TestableWidgetWrapper(
-        //       childWidget: ContactAddressListWidget(listAddressEntity: [],
-        //
-        //       ),
-        //     ),
-        //   );
-        // },
-        //   enableDrag: true,
-        // );
-        //  await tester.pumpAndSettle();
-        //  expect(buildCount, 1);
-        //expect(bottomSheet, findsOneWidget);
-        // // Tap on bottom sheet should not trigger a rebuild.
-         await tester.tap(bottomSheet);
-         await tester.pumpAndSettle();
-        // expect(buildCount, 1);
-        expect(ContactAddressListWidget, findsWidgets);
+    expect(bottomSheet, findsWidgets);
+
+    GestureDetector? inkWellButton() =>
+        find.byKey(Key("k_bottom_sheet_contact_gesture_detect")).evaluate().first.widget
+        as GestureDetector;
+    inkWellButton()?.onTap!();
+
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ContactAddressListWidget), findsWidgets);
+
 
 
   });

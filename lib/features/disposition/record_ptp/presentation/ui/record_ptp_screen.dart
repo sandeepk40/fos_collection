@@ -30,6 +30,7 @@ import "../../domain/entities/record_ptp_entity.dart";
 import "../../domain/entities/record_ptp_enums.dart";
 import "../bloc/record_ptp_bloc.dart";
 import "components/mode_of_contact_widget.dart";
+import "components/record_mom_all_linked_loan_bottom_sheet.dart";
 import "components/record_ptp_mom_field_widget.dart";
 import "record_ptp_screen_actions.dart";
 
@@ -305,6 +306,9 @@ class _RecordPtpViewState extends State<RecordPtpView> {
               },
             );
           }
+          if (state.ptpMomState == RecordPtpStateStatus.showBottomSheet) {
+            _showBottomSheet(context, state);
+          }
         },
         builder: (context, state) {
           return Container(
@@ -447,9 +451,9 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                                         }
                                         break;
                                       default:
-                                        context
-                                            .read<RecordPtpBloc>()
-                                            .add(RecordPtpFieldSubmitEvent());
+                                        context.read<RecordPtpBloc>().add(
+                                            RecordPtpFieldSubmitEvent(
+                                                hpaNumber: hpaNo ?? ""));
                                         break;
                                     }
                                   }
@@ -480,6 +484,29 @@ class _RecordPtpViewState extends State<RecordPtpView> {
         },
       ),
     );
+  }
+
+  void _showBottomSheet(BuildContext context, RecordPtpDataState state) {
+    showModalBottomSheet(
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(Constants.kPadding16),
+              topRight: Radius.circular(Constants.kPadding16)),
+        ),
+        context: context,
+        builder: (ctx) {
+          return RecordMomAllLinkedLoanBottomSheet(
+              onConfirmButtonTap: () {
+                context.read<RecordPtpBloc>().add(RecordPtpFieldConfirmEvent());
+                Navigator.of(context).pop();
+              },
+              onSkipButtonTap: () {
+                context.read<RecordPtpBloc>().add(RecordPtpFieldSkipEvent());
+                Navigator.of(context).pop();
+              },
+              linkedLoanCount: state.recordPtpEntity?.linkedLoanCount,
+              isSuperVisor: state.recordPtpEntity?.isSupervisor ?? false);
+        });
   }
 
   void _recordDialogPopup(RecordPtpAlert alert) {

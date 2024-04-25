@@ -10,10 +10,11 @@ abstract class AllocatedAccountSyncApi {
   factory AllocatedAccountSyncApi(Dio dio) = _AllocatedAccountSyncApi;
 
   @GET("account/allocatedaccountsforoffline")
-  Future<AllocatedAccountOfflineResp> fetchAllocatedAccountsForOffline(
-      {@Query("lastSynchDate") String? lastSyncDate,
-      @Query("pageNumber") int? pageNumber,
-      @Query("pageSize") int? pageSize,
-      @Query("isOffline") bool? isOffline,
-    });
+  Future<AllocatedAccountOfflineResp> fetchAllocatedAccountsForOffline({
+    @Query("lastSynchDate") String? lastSyncDate,
+    @Query("pageNumber") int? pageNumber,
+    @Query("pageSize") int? pageSize,
+    @Query("isOffline") bool? isOffline,
+    @Query("userIds") String? userIds,
+  });
 }

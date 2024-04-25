@@ -5,6 +5,7 @@ import "package:storage/storage_manager.dart";
 
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/utils/date_time_helper.dart";
+import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../common/user/domain/repository/user_info_repository.dart";
 import "../../domain/entities/allocated_account_offline_entity.dart";
 import "../../domain/repository/allocated_accountsync_manager.dart";
@@ -31,6 +32,7 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
   final int numberOfGetPaymentHistory = 3;
   final int apiCallInSingleRequest = 5;
   late bool oneMoreTryForFailureHPA = true;
+  late UserInfoEntity userInfoEntity;
 
   @override
   Future<void> startAccountSync() async {
@@ -47,6 +49,7 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
     if (isStartAccountSync) {
       return;
     }
+    userInfoEntity = await userInfoRepository.getUserInfo();
     isStartAccountSync = true;
     await _startedAccountSync();
     isStartAccountSync = false;
@@ -77,8 +80,18 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
       }
     }
 
-    final Result<dynamic> result = await accountSyncRepository
-        .fetchAllocatedAccountsForOffline(null, currentPageNumber, pageSize);
+    String userIds = userInfoEntity.empCode ?? "";
+    // ABM/ACM User
+    if (userIds.isNotEmpty &&
+        userInfoEntity.isSupervisor() &&
+        (userInfoEntity.reporteesList?.isNotEmpty ?? false)) {
+      userIds += ",";
+      userIds +=
+          userInfoEntity.reporteesList?.map((e) => e.sapCode).join(",") ?? "";
+    }
+    final Result<dynamic> result =
+        await accountSyncRepository.fetchAllocatedAccountsForOffline(
+            null, currentPageNumber, pageSize, userIds);
     if (result is Success<AllocatedAccountOfflineDataEntity>) {
       var allocatedAccountsCounts = result.data.allocatedAccountsCounts;
 
@@ -144,7 +157,6 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
     final hpaNumbers =
         allocatedAccountSyncDBSource.getHPANumbersWithNoPaymentHistory();
     if (hpaNumbers.isNotEmpty) {
-      final userInfoEntity = await userInfoRepository.getUserInfo();
       await fetchPaymentHistory(hpaNumbers, userInfoEntity.branchCode ?? "");
     }
   }

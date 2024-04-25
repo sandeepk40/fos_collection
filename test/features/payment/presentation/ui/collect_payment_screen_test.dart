@@ -1,5 +1,6 @@
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:database/collection/data_sync/tables/allocated_account_db.dart";
+import "package:database/master/master_database_connector.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
@@ -171,10 +172,19 @@ class MockAllocatedAccountSyncDBSource implements AllocatedAccountSyncDBSource {
     // TODO: implement addAddressAllocatedAccount
     throw UnimplementedError();
   }
+
+  @override
+  int getLinkedLoanCountFromAllocatedAccountDB(String hpaNo, String clusterId) {
+    // TODO: implement getLinkedLoanCountFromAllocatedAccountDB
+    throw UnimplementedError();
+  }
 }
 
 class MockUserLocationDbDataSourceImpl extends Mock
     implements UserLocationDbDataSourceImpl {}
+
+class MockMasterDatabaseConnector extends Mock
+    implements MasterDatabaseConnector {}
 
 void main() {
   late MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource;

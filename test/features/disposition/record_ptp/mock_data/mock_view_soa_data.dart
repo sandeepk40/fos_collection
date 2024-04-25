@@ -4,6 +4,9 @@ import "package:fos_collection/features/accounts/account_details/domain/reposito
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/soa/data/datasource/remote/soa_api.dart";
 import "package:fos_collection/features/common/soa/data/model/soa_res_model.dart";
+import "package:fos_collection/features/common/user/data/models/user_info_response_model.dart";
+import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
+import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/common/user_location/data/local/user_location_db_data_source.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/repository/config_master_data_repository.dart";
 import "package:fos_collection/features/disposition/record_ptp/domain/repositories/undeposited_payments_repository.dart";
@@ -27,9 +30,7 @@ class MockUserLocationDbDataSourceImpl extends Mock
 }
 
 class MockAllocatedAccountSyncDBSource extends Mock
-    implements AllocatedAccountSyncDBSourceImpl {
-
-}
+    implements AllocatedAccountSyncDBSourceImpl {}
 
 class MockUnDepositedPaymentsRepository extends Mock
     implements UnDepositedPaymentsRepository {}
@@ -50,9 +51,7 @@ class MockAllocatedAccountsRepository extends Mock
 }
 
 class MockAllocatedAccountSyncDBSourceImpl extends Mock
-    implements AllocatedAccountSyncDBSourceImpl {
-
-}
+    implements AllocatedAccountSyncDBSourceImpl {}
 
 class MockConfigMasterDataRepository extends Mock
     implements ConfigMasterDataRepository {}
@@ -196,5 +195,22 @@ class MockWebViewWidget extends PlatformWebViewWidget {
   @override
   Widget build(BuildContext context) {
     return Container();
+  }
+}
+
+UserInfoEntity userInfoEntity = UserInfoEntity(
+    empCode: "24004088",
+    name: "Amit",
+    designationCode: "L4DH",
+    branchCode: "HO",
+    emailId: "AGARWALLA.ROHIT@MAHINDRA.COM",
+    mobileNo: "9678006780",
+    reporteesList: [Reportee(sapCode: "100005595", userName: "Dinesh")]);
+
+class MockUserInfoRepository extends Mock implements UserInfoRepository {
+  @override
+  Future<UserInfoEntity> getUserInfo() async {
+    final value = userInfoEntity;
+    return Future.value(value);
   }
 }

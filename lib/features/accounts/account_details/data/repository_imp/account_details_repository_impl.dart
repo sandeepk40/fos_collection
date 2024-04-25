@@ -9,6 +9,7 @@ import "../../../allocated_accounts/allocated_accounts_constants.dart";
 import "../../domain/entities/account_details_alert_entity.dart";
 import "../../domain/entities/contact_address_entity.dart";
 import "../../domain/entities/collateral_details_entity.dart";
+import "../../domain/entities/loan_bank_account_entity.dart";
 import "../../domain/entities/location_history_entity.dart";
 import "../../domain/entities/repayment_schedule_entity.dart";
 import "../../domain/entities/bureau_history_entity.dart";
@@ -394,6 +395,26 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                   longitude: accountDetailsData.locationHistory
                       ?.lastReceiptGenerationAddress?.longitude),
             )
+          : null,
+      loanBankAccountEntity: accountDetailsData.loanBankAccount != null
+          ? LoanBankAccountEntity(
+              loanBankAccountDetailsId:
+                  accountDetailsData.loanBankAccount?.loanBankAccountDetailsId,
+              loanAccountNumber:
+                  accountDetailsData.loanBankAccount?.loanAccountNumber,
+              customerType: accountDetailsData.loanBankAccount?.customerType,
+              ifscCode: accountDetailsData.loanBankAccount?.ifscCode,
+              accountHolderName:
+                  accountDetailsData.loanBankAccount?.accountHolderName,
+              bankAccountName:
+                  accountDetailsData.loanBankAccount?.bankAccountName,
+              bankAccountNumber:
+                  accountDetailsData.loanBankAccount?.bankAccountNumber,
+              bankAccountStatus:
+                  accountDetailsData.loanBankAccount?.bankAccountStatus,
+              bankAccountType:
+                  accountDetailsData.loanBankAccount?.bankAccountType,
+              nachStatus: accountDetailsData.loanBankAccount?.nachStatus)
           : null,
     );
   }

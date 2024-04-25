@@ -7,6 +7,7 @@ import "package:network/utils/connectivity_info.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../collection_dashboard/domain/entities/collection_summary/collection_summary_type.dart";
 import "../../../common/collection_summary/data/repo_impl/collection_summary_repo_impl.dart";
+import "../../../common/collection_summary/domain/repo/collection_summary_repo.dart";
 import "../../../common/collection_summary/domain/sync_status.dart";
 import "../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../common/user/domain/entities/user_info_entity.dart";
@@ -20,12 +21,12 @@ import "my_teams_event.dart";
 class MyTeamsScreenBloc extends Bloc<MyTeamsEvent, MyTeamsState> {
   late MyTeamsRepository repository;
   late UserInfoRepository? userInfoRepository;
-  late CollectionSummaryRepoImpl collectionSummaryRepo;
+  late CollectionSummaryRepo collectionSummaryRepo;
 
   MyTeamsScreenBloc(
       {MyTeamsRepository? repository,
       UserInfoRepository? userInfoRepository,
-      CollectionSummaryRepoImpl? collectionSummaryRepo})
+      CollectionSummaryRepo? collectionSummaryRepo})
       : super(MyTeamsState(status: MyTeamsStatus.initial)) {
     this.repository = repository ??
         MyTeamsRepositoryImpl(networkInfo: NetworkConnectivityInfo());

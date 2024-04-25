@@ -7,7 +7,6 @@ import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/utils/common_utils.dart";
-import "../../../../../core/utils/ip_address.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../../../common/account/data/datasource/remote/allocated_account_api.dart";
@@ -92,11 +91,6 @@ class AddContactBloc extends Bloc<AddContactEvent, AddContactDataState> {
           data: data,
           isShowLoader: false,
           toastMessage: AddContactToastMessage.noRecordFound));
-      /*
-      emit(HpaSearchDataState(
-          hpaSearchStatus: HpaSearchStatus.loaded,
-          noRecordFound: true,
-          searchedHpaNumber: searchedHpaNumber));*/
     }
   }
 
@@ -114,7 +108,11 @@ class AddContactBloc extends Bloc<AddContactEvent, AddContactDataState> {
       bool hasMobileNumber =
           hasValidMobileNumber(event.contactNumberList ?? []);
       if (hasMobileNumber) {
-        await _generateOtp(data.mobileNumber, emit);
+        String? primaryMobileNumber = getPrimaryMobileNumber(event.contactNumberList ?? []);
+        if(primaryMobileNumber!=null){
+          data.primaryMobileNumber=primaryMobileNumber;
+          await _generateOtp(primaryMobileNumber, emit);
+        }
       } else {
         emit(commonState.copyWith(
             key: generateCounter(),
@@ -170,15 +168,21 @@ class AddContactBloc extends Bloc<AddContactEvent, AddContactDataState> {
         contact.contactTypeName().toLowerCase() == kMobileNumber.toLowerCase());
   }
 
+  String? getPrimaryMobileNumber(List<ContactNumberEntity>? contactNumberList) {
+    final mobileContact = contactNumberList?.firstWhere(
+          (contact) =>
+      contact.contactTypeName().toLowerCase() == kMobileNumber.toLowerCase(),
+    );
+    return mobileContact?.phoneNumber??null;
+  }
+
   FutureOr<void> _generateOtp(
       String? customerNumber, Emitter<AddContactDataState> emit) async {
     emit(
         state.copyWith(key: generateCounter(), data: data, isShowLoader: true));
-    final ipAddressProvider = IpAddressProviderImpl();
     final Result<GenerateOtpEntity> result =
         await generateOtpRepository.requestGenerateOtp(
             customerNumber: customerNumber,
-            //  ipAddress: await GetIpAddress(ipAddressProvider).getCurrentIpAddress()
             ipAddress: await CommonUtils.getIpAddress());
     if (result is Success<GenerateOtpEntity>) {
       emit(state.copyWith(

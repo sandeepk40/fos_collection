@@ -1,7 +1,5 @@
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/entity/contact_number_entity.dart";
-import "package:fos_collection/core/utils/common_utils.dart";
-import "package:fos_collection/core/utils/ip_address.dart";
 import "package:fos_collection/features/add_contact/add_number/data/repository_imp/generate_otp_repository_impl.dart";
 import "package:fos_collection/features/add_contact/add_number/domain/entities/add_contact_entity.dart";
 import "package:fos_collection/features/add_contact/add_number/domain/entities/generate_otp_entity.dart";
@@ -9,7 +7,6 @@ import "package:fos_collection/features/add_contact/add_number/domain/repositori
 import "package:fos_collection/features/add_contact/add_number/presentation/bloc/add_contact_bloc.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
-import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
@@ -68,7 +65,7 @@ void main() {
           addContactBloc.state.copyWith(status: AddContactStatus.none));
     });
 
-  /*  test("emits correct state when OnNumberUpdated event is added", () {
+    /*  test("emits correct state when OnNumberUpdated event is added", () {
       // Arrange
       final expectedState = addContactBloc.state.copyWith(
           data: AddContactEntity(
@@ -224,7 +221,7 @@ void main() {
           () => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()));
     });
 
-  /*  test("Emit Error States Verify when _onApplyFilterDataUpdateEvent is added",
+    /*  test("Emit Error States Verify when _onApplyFilterDataUpdateEvent is added",
         () async {
       when(() => mockAllocatedAccountsRepository.fetchAllocatedAccounts(any()))
           .thenAnswer((_) => Future.value(

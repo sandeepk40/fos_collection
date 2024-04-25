@@ -117,6 +117,7 @@ class AddContactScreenView extends StatelessWidget {
                   collectionGlobalNavigatorKey.currentState
                       ?.push(MaterialPageRoute(builder: (context) {
                     return OtpForAddContactScreen(
+                        primaryMobileNumber: state.data?.primaryMobileNumber??"",
                         mobileNumber: state.data?.mobileNumber ?? "");
                   }));
                 }

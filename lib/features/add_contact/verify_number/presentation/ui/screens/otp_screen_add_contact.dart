@@ -16,22 +16,24 @@ import "../../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_scre
 import "../../bloc/verify_otp_bloc.dart";
 
 class OtpForAddContactScreen extends StatelessWidget {
-  OtpForAddContactScreen({super.key, required this.mobileNumber});
+  OtpForAddContactScreen({super.key, required this.mobileNumber,required this.primaryMobileNumber});
   final String mobileNumber;
+  final String primaryMobileNumber;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => VerifyOtpBloc()..add(OnOtpStartTimer()),
-      child: OtpForAddContactScreenView(mobileNumber: mobileNumber),
+      child: OtpForAddContactScreenView(mobileNumber: mobileNumber,primaryMobileNumber: primaryMobileNumber),
     );
   }
 }
 
 class OtpForAddContactScreenView extends StatelessWidget {
-  OtpForAddContactScreenView({super.key, required this.mobileNumber});
+  OtpForAddContactScreenView({super.key, required this.mobileNumber,required this.primaryMobileNumber});
 
   final String mobileNumber;
+  final String primaryMobileNumber;
   FocusNode pinFocusNode = FocusNode();
   TextEditingController pinController = TextEditingController();
   @override
@@ -157,8 +159,9 @@ class OtpForAddContactScreenView extends StatelessWidget {
                                   child: SizedBox(width: Constants.kSize5),
                                 ),
                                 TextSpan(
-                                  text:
-                                      "XXXXXX${getLastFourDigits(mobileNumber,context.collectionCommonLocalization.invalidNumber)}",
+                                  text:state.isPrimaryOtpVerified ?? false
+                                     ? "XXXXXX${getLastFourDigits(mobileNumber,context.collectionCommonLocalization.invalidNumber)}"
+                                      :"XXXXXX${getLastFourDigits(primaryMobileNumber,context.collectionCommonLocalization.invalidNumber)}",
                                 ),
                                 WidgetSpan(
                                   child: SizedBox(width: Constants.kSize5),

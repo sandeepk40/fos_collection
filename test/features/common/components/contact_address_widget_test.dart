@@ -89,6 +89,12 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(ContactAddressListWidget), findsWidgets);
+    var addAddress=find.byKey(Key("on_tap_add_address")).first;
+    await tester.tap(addAddress);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ContactAddressListWidget), findsNothing);
+
 
 
 

@@ -49,7 +49,6 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../nach/mock_data/mock_bank_account_remote_data_source.dart";
 import "../../../mock_data/mock_account_details_remote_data_source.dart"
     as account_details;
-import "../../../mock_data/mock_account_details_remote_data_source.dart";
 
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {
@@ -172,6 +171,7 @@ void main() async {
     mockUserInfoRepository = MockUserInfoRepository();
     mockPaymentHistoryApi = account_details.MockPaymentHistoryApi();
     mockAllocatedAccountSyncDBSource = MockAllocatedAccountSyncDBSource();
+    mockUserInfoRepository = MockUserInfoRepository();
     mockResendReceiptRepository = MockResendReceiptRepository();
     mockLatLongRepository = MockLatLongRepository();
     mockLegalHistoryRepository = MockLegalHistoryRepository();
@@ -1547,139 +1547,139 @@ void main() async {
   });
 
   testWidgets("Account Details Screen - PaymentHistory Accordions Widget onTap",
-      (WidgetTester tester) async {
-    account_details.MockPaymentHistoryApi mockPaymentHistorySuccessApi =
+          (WidgetTester tester) async {
+        account_details.MockPaymentHistoryApi mockPaymentHistorySuccessApi =
         account_details.MockPaymentHistoryApi();
-    paymentHistoryRepositoryImpl = PaymentHistoryRepositoryImpl(
-        networkInfo: MockNetworkConnectivityInfo(),
-        paymentHistoryApi: mockPaymentHistorySuccessApi,
-        userInfoDataDBSource: userInfoDataDBSource,
-        accountListingDbDataSource: allocatedAccountsDbDataSource);
+        paymentHistoryRepositoryImpl = PaymentHistoryRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            paymentHistoryApi: mockPaymentHistorySuccessApi,
+            userInfoDataDBSource: userInfoDataDBSource,
+            accountListingDbDataSource: allocatedAccountsDbDataSource);
 
-    final UserInfoRepository userInfoRepository = UserInfoRepositoryImpl(
-        userAccountDatabaseConnector: MockUserInfoDataDBSource(),
-        networkInfo: MockNetworkConnectivityInfo(),
-        userInfoApi: MockUserInfoApi(MockDio()));
+        final UserInfoRepository userInfoRepository = UserInfoRepositoryImpl(
+            userAccountDatabaseConnector: MockUserInfoDataDBSource(),
+            networkInfo: MockNetworkConnectivityInfo(),
+            userInfoApi: MockUserInfoApi(MockDio()));
 
-    AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
-      legalHistoryRepo: mockLegalHistoryRepository,
-      resendReceiptRepo: mockResendReceiptRepository,
-      userInfoRepo: userInfoRepository,
-      accountDetailsRepo: accountDetailsRepositoryImpl,
-      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-      paymentHistoryRepo: paymentHistoryRepositoryImpl,
-      latLongRepo: mockLatLongRepository,
-      recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
-      getStatCardRepository: mockGetStatCardRepository,
-      allocatedAccountsRepository: mockAllocatedAccountsRepository,
-      pennyDropRepository: MockPennyDropRepository(),
-      batteryManager: mockBatteryManager,
-    );
+        AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+          legalHistoryRepo: mockLegalHistoryRepository,
+          resendReceiptRepo: mockResendReceiptRepository,
+          userInfoRepo: userInfoRepository,
+          accountDetailsRepo: accountDetailsRepositoryImpl,
+          userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+          paymentHistoryRepo: paymentHistoryRepositoryImpl,
+          latLongRepo: mockLatLongRepository,
+          recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
+          getStatCardRepository: mockGetStatCardRepository,
+          allocatedAccountsRepository: mockAllocatedAccountsRepository,
+          pennyDropRepository: MockPennyDropRepository(),
+          batteryManager: mockBatteryManager,
+        );
 
-    final TestableWidgetWrapper widget = TestableWidgetWrapper(
-        childWidget: MultiBlocProvider(
-      providers: [
-        BlocProvider<AccountDetailsBloc>(
-          create: (_) => accountDetailsBloc
-            ..add(
-              GetAccountDetailsEvent(
-                listContactNumbers: [],
+        final TestableWidgetWrapper widget = TestableWidgetWrapper(
+            childWidget: MultiBlocProvider(
+              providers: [
+                BlocProvider<AccountDetailsBloc>(
+                  create: (_) => accountDetailsBloc
+                    ..add(
+                      GetAccountDetailsEvent(
+                        listContactNumbers: [],
+                        customerEmail: "",
+                        accountDetailsRequestModel:
+                        AccountDetailsRequestModel(hpaNumber: ""),
+                      ),
+                    ),
+                ),
+                BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+              ],
+              child: AccountDetailsView(
+                contactAddresses: [],
+                hpaNumber: hpaNumber,
+                listContactNumber: [],
                 customerEmail: "",
-                accountDetailsRequestModel:
-                    AccountDetailsRequestModel(hpaNumber: ""),
               ),
-            ),
-        ),
-        BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
-      ],
-      child: AccountDetailsView(
-        contactAddresses: [],
-        hpaNumber: hpaNumber,
-        listContactNumber: [],
-        customerEmail: "",
-      ),
-    ));
-    await tester.pumpWidget(widget);
-    await tester.binding.setSurfaceSize(Size(1064, 768));
-    await tester.pump();
-    expect(find.byType(AccountDetailsAccordionsWidget), findsOneWidget);
+            ));
+        await tester.pumpWidget(widget);
+        await tester.binding.setSurfaceSize(Size(1064, 768));
+        await tester.pump();
+        expect(find.byType(AccountDetailsAccordionsWidget), findsOneWidget);
 
-    final paymentHistoryWidgetDropDown = find.byType(AccordionWidget).at(5);
-    expect(paymentHistoryWidgetDropDown, findsOneWidget);
-    await tester.ensureVisible(paymentHistoryWidgetDropDown);
-    await tester.tap(paymentHistoryWidgetDropDown);
-    await tester.pumpAndSettle();
+        final paymentHistoryWidgetDropDown = find.byType(AccordionWidget).at(5);
+        expect(paymentHistoryWidgetDropDown, findsOneWidget);
+        await tester.ensureVisible(paymentHistoryWidgetDropDown);
+        await tester.tap(paymentHistoryWidgetDropDown);
+        await tester.pumpAndSettle();
 
-    expect(find.byType(PaymentHistoryWidget), findsOneWidget);
+        expect(find.byType(PaymentHistoryWidget), findsOneWidget);
 
-  });
+      });
 
   testWidgets("Account Details Screen - PaymentHistory Failure Widget",
-      (WidgetTester tester) async {
-    account_details.MockPaymentHistoryFailureApi mockPaymentHistoryFailureApi =
+          (WidgetTester tester) async {
+        account_details.MockPaymentHistoryFailureApi mockPaymentHistoryFailureApi =
         account_details.MockPaymentHistoryFailureApi();
-    paymentHistoryRepositoryImpl = PaymentHistoryRepositoryImpl(
-        networkInfo: MockNetworkConnectivityInfo(),
-        paymentHistoryApi: mockPaymentHistoryFailureApi,
-        userInfoDataDBSource: userInfoDataDBSource,
-        accountListingDbDataSource: allocatedAccountsDbDataSource);
+        paymentHistoryRepositoryImpl = PaymentHistoryRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            paymentHistoryApi: mockPaymentHistoryFailureApi,
+            userInfoDataDBSource: userInfoDataDBSource,
+            accountListingDbDataSource: allocatedAccountsDbDataSource);
 
-    final UserInfoRepository userInfoRepository = UserInfoRepositoryImpl(
-        userAccountDatabaseConnector: MockUserInfoDataDBSource(),
-        networkInfo: MockNetworkConnectivityInfo(),
-        userInfoApi: MockUserInfoApi(MockDio()));
+        final UserInfoRepository userInfoRepository = UserInfoRepositoryImpl(
+            userAccountDatabaseConnector: MockUserInfoDataDBSource(),
+            networkInfo: MockNetworkConnectivityInfo(),
+            userInfoApi: MockUserInfoApi(MockDio()));
 
-    AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
-      legalHistoryRepo: mockLegalHistoryRepository,
-      resendReceiptRepo: mockResendReceiptRepository,
-      userInfoRepo: userInfoRepository,
-      accountDetailsRepo: accountDetailsRepositoryImpl,
-      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-      paymentHistoryRepo: paymentHistoryRepositoryImpl,
-      latLongRepo: mockLatLongRepository,
-      recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
-      getStatCardRepository: mockGetStatCardRepository,
-      allocatedAccountsRepository: mockAllocatedAccountsRepository,
-      pennyDropRepository: MockPennyDropRepository(),
-      batteryManager: mockBatteryManager,
-    );
+        AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+          legalHistoryRepo: mockLegalHistoryRepository,
+          resendReceiptRepo: mockResendReceiptRepository,
+          userInfoRepo: userInfoRepository,
+          accountDetailsRepo: accountDetailsRepositoryImpl,
+          userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+          paymentHistoryRepo: paymentHistoryRepositoryImpl,
+          latLongRepo: mockLatLongRepository,
+          recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
+          getStatCardRepository: mockGetStatCardRepository,
+          allocatedAccountsRepository: mockAllocatedAccountsRepository,
+          pennyDropRepository: MockPennyDropRepository(),
+          batteryManager: mockBatteryManager,
+        );
 
-    final TestableWidgetWrapper widget = TestableWidgetWrapper(
-        childWidget: MultiBlocProvider(
-      providers: [
-        BlocProvider<AccountDetailsBloc>(
-          create: (_) => accountDetailsBloc
-            ..add(
-              GetAccountDetailsEvent(
-                listContactNumbers: [],
+        final TestableWidgetWrapper widget = TestableWidgetWrapper(
+            childWidget: MultiBlocProvider(
+              providers: [
+                BlocProvider<AccountDetailsBloc>(
+                  create: (_) => accountDetailsBloc
+                    ..add(
+                      GetAccountDetailsEvent(
+                        listContactNumbers: [],
+                        customerEmail: "",
+                        accountDetailsRequestModel:
+                        AccountDetailsRequestModel(hpaNumber: ""),
+                      ),
+                    ),
+                ),
+                BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+              ],
+              child: AccountDetailsView(
+                contactAddresses: [],
+                hpaNumber: hpaNumber,
+                listContactNumber: [],
                 customerEmail: "",
-                accountDetailsRequestModel:
-                    AccountDetailsRequestModel(hpaNumber: ""),
               ),
-            ),
-        ),
-        BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
-      ],
-      child: AccountDetailsView(
-        contactAddresses: [],
-        hpaNumber: hpaNumber,
-        listContactNumber: [],
-        customerEmail: "",
-      ),
-    ));
-    await tester.pumpWidget(widget);
-    await tester.binding.setSurfaceSize(Size(1064, 768));
-    await tester.pump();
-    expect(find.byType(AccountDetailsAccordionsWidget), findsOneWidget);
+            ));
+        await tester.pumpWidget(widget);
+        await tester.binding.setSurfaceSize(Size(1064, 768));
+        await tester.pump();
+        expect(find.byType(AccountDetailsAccordionsWidget), findsOneWidget);
 
-    final paymentHistoryWidgetDropDown = find.byType(AccordionWidget).at(5);
-    expect(paymentHistoryWidgetDropDown, findsOneWidget);
-    await tester.ensureVisible(paymentHistoryWidgetDropDown);
-    await tester.tap(paymentHistoryWidgetDropDown);
-    await tester.pumpAndSettle();
+        final paymentHistoryWidgetDropDown = find.byType(AccordionWidget).at(5);
+        expect(paymentHistoryWidgetDropDown, findsOneWidget);
+        await tester.ensureVisible(paymentHistoryWidgetDropDown);
+        await tester.tap(paymentHistoryWidgetDropDown);
+        await tester.pumpAndSettle();
 
-    expect(find.byType(PaymentHistoryWidget), findsOneWidget);
-  });
+        expect(find.byType(PaymentHistoryWidget), findsOneWidget);
+      });
 
   testWidgets("Account Details Screen - PaymentHistory Widget With Success",
           (WidgetTester tester) async {

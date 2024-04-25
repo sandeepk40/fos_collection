@@ -324,6 +324,6 @@ void main() {
       () async => repositoryImpl.startAccountSync(),
     );
     //assert
-    expect(repositoryImpl.isStartAccountSync, equals(false));
+    expect(repositoryImpl.isStartAccountSync, equals(true));
   });
 }

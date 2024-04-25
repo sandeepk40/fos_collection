@@ -239,13 +239,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       if (recordPtpMomEntity.allocatedAccountEntity?.clusterId != null &&
           (event.hpaNumber?.isNotEmpty ?? false)) {
         if ((recordPtpMomEntity.linkedLoanCount ?? 0) > 1) {
-          if ((recordPtpMomEntity.selectModeOfContact == kCall &&
-                  !(recordPtpMomEntity.selectedSupervisorVisitStatus ??
-                      false)) ||
-              (recordPtpMomEntity.selectModeOfContact == kVisit &&
-                  !(recordPtpMomEntity.selectedSupervisorVisitStatus ??
-                      false) &&
-                  recordPtpMomEntity.selectedVehicleSeenOption == kNo)) {
+          if (_showLinkedBottomSheet) {
             emit(state.copyWith(
                 ptpMomState: RecordPtpStateStatus.showBottomSheet,
                 stateCounter: uniqueStateCounter()));
@@ -259,6 +253,14 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         await _submitButtonClicked(emit);
       }
     }
+  }
+
+  bool get _showLinkedBottomSheet {
+    return ((recordPtpMomEntity.selectModeOfContact == kCall &&
+            !(recordPtpMomEntity.selectedSupervisorVisitStatus ?? false)) ||
+        (recordPtpMomEntity.selectModeOfContact == kVisit &&
+            !(recordPtpMomEntity.selectedSupervisorVisitStatus ?? false) &&
+            recordPtpMomEntity.selectedVehicleSeenOption == kNo));
   }
 
   int uniqueStateCounter() {

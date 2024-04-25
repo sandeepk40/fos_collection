@@ -306,33 +306,8 @@ class _RecordPtpViewState extends State<RecordPtpView> {
               },
             );
           }
-          if (state.ptpMomState ==
-              RecordPtpStateStatus.showBottomSheet) {
-            showModalBottomSheet(
-                shape: const RoundedRectangleBorder(
-                  borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(Constants.kPadding16),
-                      topRight: Radius.circular(Constants.kPadding16)),
-                ),
-                context: context,
-                builder: (ctx) {
-                  return RecordMomAllLinkedLoanBottomSheet(
-                    onConfirmButtonTap: () {
-                      context
-                          .read<RecordPtpBloc>()
-                          .add(RecordPtpFieldConfirmEvent());
-                      Navigator.of(context).pop();
-                    },
-                    onSkipButtonTap: () {
-                      context
-                          .read<RecordPtpBloc>()
-                          .add(RecordPtpFieldSkipEvent());
-                      Navigator.of(context).pop();
-                    },
-                    linkedLoanCount: state.recordPtpEntity?.linkedLoanCount,
-                    isSuperVisor:state.recordPtpEntity?.isSupervisor??false
-                  );
-                });
+          if (state.ptpMomState == RecordPtpStateStatus.showBottomSheet) {
+            _showBottomSheet(context, state);
           }
         },
         builder: (context, state) {
@@ -509,6 +484,29 @@ class _RecordPtpViewState extends State<RecordPtpView> {
         },
       ),
     );
+  }
+
+  void _showBottomSheet(BuildContext context, RecordPtpDataState state) {
+    showModalBottomSheet(
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(Constants.kPadding16),
+              topRight: Radius.circular(Constants.kPadding16)),
+        ),
+        context: context,
+        builder: (ctx) {
+          return RecordMomAllLinkedLoanBottomSheet(
+              onConfirmButtonTap: () {
+                context.read<RecordPtpBloc>().add(RecordPtpFieldConfirmEvent());
+                Navigator.of(context).pop();
+              },
+              onSkipButtonTap: () {
+                context.read<RecordPtpBloc>().add(RecordPtpFieldSkipEvent());
+                Navigator.of(context).pop();
+              },
+              linkedLoanCount: state.recordPtpEntity?.linkedLoanCount,
+              isSuperVisor: state.recordPtpEntity?.isSupervisor ?? false);
+        });
   }
 
   void _recordDialogPopup(RecordPtpAlert alert) {

@@ -124,7 +124,7 @@ class AddContactScreenView extends StatelessWidget {
                 if (state.alert == AddContactAlert.noValidNumber) {
                   UserRestrictionsDialogHelper.showPopupForMoreScreen(
                       context,
-                      "Customer does not have a registered mobile number for authentication",
+                       context.collectionCommonLocalization.noValidNumberForAuthentication,
                       "");
                 }
               }, builder: (context, state) {
@@ -175,8 +175,8 @@ class AddContactScreenView extends StatelessWidget {
                               ),
                               DropdownWidget(
                                 dropdownItems: [],
-                                selectedItem: "Mobile",
-                                labelText: "Phone type",
+                                selectedItem: context.collectionCommonLocalization.mobile,
+                                labelText: context.collectionCommonLocalization.phoneType,
                                 jsonKey: "FC_Disposition",
                                 isEditable: false,
                                 isRemoveFloatingOverlay: true,
@@ -188,12 +188,12 @@ class AddContactScreenView extends StatelessWidget {
                                 helperIconData: FOSIcons.error_icon,
                                 isError: state.isNumberDuplicate ?? false,
                                 helperText: state.isNumberDuplicate ?? false
-                                    ? "Number already exists"
+                                    ? context.collectionCommonLocalization.numberAlreadyExists
                                     : "",
                                 hintText: "",
                                 maxChars: 10,
                                 keyBoardType: TextInputType.number,
-                                labelText: "Mobile contact number",
+                                labelText: context.collectionCommonLocalization.mobileContactNumber,
                                 textEditingController: textEditingController,
                                 isMandatory: true,
                                 onChanged: (enterText) {

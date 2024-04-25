@@ -1260,6 +1260,156 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'Technical Error'**
   String get technicalError;
+
+  /// No description provided for @noValidNumberForAuthentication.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer does not have a registered mobile number for authentication'**
+  String get noValidNumberForAuthentication;
+
+  /// No description provided for @mobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile'**
+  String get mobile;
+
+  /// No description provided for @phoneType.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone type'**
+  String get phoneType;
+
+  /// No description provided for @numberAlreadyExists.
+  ///
+  /// In en, this message translates to:
+  /// **'Number already exists'**
+  String get numberAlreadyExists;
+
+  /// No description provided for @mobileContactNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile contact number'**
+  String get mobileContactNumber;
+
+  /// No description provided for @verify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get verify;
+
+  /// No description provided for @contactAuthentication.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact No. Authentication'**
+  String get contactAuthentication;
+
+  /// No description provided for @otpTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'OTP Timeout'**
+  String get otpTimeout;
+
+  /// No description provided for @otpTimeoutMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You have exhausted all {limit} attempts. Please try again after sometime'**
+  String otpTimeoutMessage(Object limit);
+
+  /// No description provided for @otpExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'OTP Expired'**
+  String get otpExpired;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Please try again'**
+  String get tryAgain;
+
+  /// No description provided for @verificationSuccessful.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification successful'**
+  String get verificationSuccessful;
+
+  /// No description provided for @otpSent.
+  ///
+  /// In en, this message translates to:
+  /// **'OTP sent on customer’s registered mobile no verified successfully,verify the new number to be added'**
+  String get otpSent;
+
+  /// No description provided for @incorrectOTP.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect OTP'**
+  String get incorrectOTP;
+
+  /// No description provided for @newNumberAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'New number added'**
+  String get newNumberAdded;
+
+  /// No description provided for @otpSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'OTP verification done successfully'**
+  String get otpSuccess;
+
+  /// No description provided for @verifyNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify Mobile Number'**
+  String get verifyNumber;
+
+  /// No description provided for @passwordNewlyNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter One Time Password sent on customer’s newly added mobile number'**
+  String get passwordNewlyNumber;
+
+  /// No description provided for @passwordRegisteredNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter One Time Password sent on customer’s registered mobile number'**
+  String get passwordRegisteredNumber;
+
+  /// No description provided for @enterOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter OTP'**
+  String get enterOtp;
+
+  /// No description provided for @otpNotReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Didn\'t receive OTP?'**
+  String get otpNotReceived;
+
+  /// No description provided for @resendOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend OTP'**
+  String get resendOtp;
+
+  /// No description provided for @otpExpire.
+  ///
+  /// In en, this message translates to:
+  /// **'OTP Expires in'**
+  String get otpExpire;
+
+  /// No description provided for @invalidNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid mobile number'**
+  String get invalidNumber;
+
+  /// No description provided for @forVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'for verification'**
+  String get forVerification;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

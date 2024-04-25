@@ -40,7 +40,7 @@ class OtpForAddContactScreenView extends StatelessWidget {
         key: const ValueKey("k_add_contact_scaffold"),
         appBar: AppBarFullScreenWidget(
           titleWidget: Text(
-            "Contact No. Authentication",
+            context.collectionCommonLocalization.contactAuthentication,
             style: AppFonts.georamaMedium16,
           ),
           centerTitle: false,
@@ -88,38 +88,37 @@ class OtpForAddContactScreenView extends StatelessWidget {
           if (state.alert == VerifyOtpAlert.maxOTPattempt) {
             UserRestrictionsDialogHelper.showPopupForOTPScreen(
                 buildContext: context,
-                title: "OTP Timeout",
-                subTitle:
-                    "You have exhausted all $kOTPResendMaxLimit attempts. Please try again after sometime.",
+                title: context.collectionCommonLocalization.otpTimeout,
+                subTitle: context.collectionCommonLocalization.otpTimeoutMessage(kOTPResendMaxLimit),
                 isDismissBackScreen: true);
           } else if (state.alert == VerifyOtpAlert.OTPExpired) {
             UserRestrictionsDialogHelper.showPopupForOTPScreen(
                 buildContext: context,
-                title: "OTP Expired",
-                subTitle: "Please try again.",
+                title:context.collectionCommonLocalization.otpExpired,
+                subTitle: context.collectionCommonLocalization.tryAgain,
                 isDismissBackScreen: false);
           } else if (state.alert == VerifyOtpAlert.OTPPrimaryVerified) {
             pinFocusNode.unfocus();
             pinController.clear();
             UserRestrictionsDialogHelper.showPopupForSuccessPrimaryNumber(
                 buildContext: context,
-                title: "Verification successful",
+                title: context.collectionCommonLocalization.verificationSuccessful,
                 subTitle:
-                    "OTP sent on customer’s registered mobile no verified successfully , verify the new number to be added.",
+                context.collectionCommonLocalization.otpSent,
                 onVerify: () {
                   context.read<VerifyOtpBloc>().add(OnResendOtp(mobileNumber));
                 });
           } else if (state.alert == VerifyOtpAlert.OTPPrimaryFailed) {
             UserRestrictionsDialogHelper.showPopupForOTPScreen(
                 buildContext: context,
-                title: "Incorrect OTP",
-                subTitle: "Please try again.",
+                title:context.collectionCommonLocalization.incorrectOTP,
+                subTitle: context.collectionCommonLocalization.tryAgain,
                 isDismissBackScreen: false);
           } else if (state.alert == VerifyOtpAlert.success) {
             UserRestrictionsDialogHelper.showPopupForOTPScreen(
                 buildContext: context,
-                title: "New number added",
-                subTitle: "OTP verification done successfully.",
+                title: context.collectionCommonLocalization.newAddressAdded,
+                subTitle: context.collectionCommonLocalization.otpSuccess,
                 isDismissBackScreen: true);
           }
         }, builder: (context, state) {
@@ -141,7 +140,7 @@ class OtpForAddContactScreenView extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            "Verify Mobile Number",
+                            context.collectionCommonLocalization.verifyNumber,
                             style: AppFonts.georamaSemiBold16,
                           ),
                           SizedBox(height: Constants.kSize20),
@@ -151,28 +150,28 @@ class OtpForAddContactScreenView extends StatelessWidget {
                               children: [
                                 TextSpan(
                                   text: state.isPrimaryOtpVerified ?? false
-                                      ? "Please enter One Time Password sent on customer’s newly added mobile number"
-                                      : "Please enter One Time Password sent on customer’s registered mobile number",
+                                      ? context.collectionCommonLocalization.passwordNewlyNumber
+                                      : context.collectionCommonLocalization.passwordRegisteredNumber,
                                 ),
                                 WidgetSpan(
                                   child: SizedBox(width: Constants.kSize5),
                                 ),
                                 TextSpan(
                                   text:
-                                      "XXXXXX${getLastFourDigits(mobileNumber)}",
+                                      "XXXXXX${getLastFourDigits(mobileNumber,context.collectionCommonLocalization.invalidNumber)}",
                                 ),
                                 WidgetSpan(
                                   child: SizedBox(width: Constants.kSize5),
                                 ),
                                 TextSpan(
-                                  text: "for verification.",
+                                  text: context.collectionCommonLocalization.forVerification,
                                 ),
                               ],
                             ),
                           ),
                           SizedBox(height: Constants.kSize20),
                           OTPTextFieldWidget(
-                            labelText: "Enter OTP",
+                            labelText: context.collectionCommonLocalization.enterOtp,
                             length: 4,
                             isObscure: true,
                             onCompleted: (pin) {
@@ -204,14 +203,14 @@ class OtpForAddContactScreenView extends StatelessWidget {
                                     text: TextSpan(
                                       children: [
                                         TextSpan(
-                                            text: "Didn't receive OTP?",
+                                            text: context.collectionCommonLocalization.otpNotReceived,
                                             style: AppFonts.georamaRegular16),
                                         WidgetSpan(
                                           child:
                                               SizedBox(width: Constants.kSize8),
                                         ),
                                         TextSpan(
-                                            text: "Resend OTP",
+                                            text: context.collectionCommonLocalization.resendOtp,
                                             style:
                                             AppFonts.georamaRegular14.copyWith(color: AppColors.secondaryBlue)),
                                       ],
@@ -228,7 +227,7 @@ class OtpForAddContactScreenView extends StatelessWidget {
                             child: Align(
                               alignment: Alignment.centerRight,
                               child: Text(
-                                "OTP Expires in ${state.otpExpiryDurationMinute ?? 0}:${state.otpExpiryDurationSecond ?? 0}",
+                                  "${context.collectionCommonLocalization.otpExpire} ${state.otpExpiryDurationMinute ?? 0}:${state.otpExpiryDurationSecond ?? 0}",
                                 style: AppFonts.georamaRegular14.copyWith(color: AppColors.primaryRed),
                               ),
                             ),
@@ -243,11 +242,11 @@ class OtpForAddContactScreenView extends StatelessWidget {
         }));
   }
 
-  String getLastFourDigits(String mobileNumber) {
+  String getLastFourDigits(String mobileNumber,String inValidNumber) {
     if (mobileNumber.length >= 4) {
       return mobileNumber.substring(mobileNumber.length - 4);
     } else {
-      return "Invalid mobile number";
+      return inValidNumber;
     }
   }
 

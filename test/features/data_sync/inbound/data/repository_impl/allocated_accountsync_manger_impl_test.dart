@@ -43,6 +43,7 @@ void main() {
       allocatedAccountSyncDBSource: mockAllocatedAccountSyncDBSourceImpl,
     );
   });
+  var branchCode = "CODE";
 
   test("startAccountSync, check already in sync", () async {
     //arrange
@@ -76,12 +77,13 @@ void main() {
     when(() => mockStorage.getItem(
             key: LocalStorageKey.inProgressAllocAccSyncDate))
         .thenAnswer((_) => Future.value());
-    when(() => mockAllocatedAccountSyncRepository
-            .fetchAllocatedAccountsForOffline(null, 1, repositoryImpl.pageSize))
-        .thenAnswer((_) => Future.value(Result.success(
-            AllocatedAccountOfflineDataEntity(
-                allocatedAccountsCounts: 0,
-                totalCount: repositoryImpl.pageSize))));
+    when(() => mockUserInfoRepository.getUserInfo()).thenAnswer(
+        (_) => Future.value(UserInfoEntity(branchCode: branchCode,empCode: "userId")));
+    when(() =>
+        mockAllocatedAccountSyncRepository.fetchAllocatedAccountsForOffline(
+            null, 1, repositoryImpl.pageSize, "userId")).thenAnswer((_) =>
+        Future.value(Result.success(AllocatedAccountOfflineDataEntity(
+            allocatedAccountsCounts: 0, totalCount: repositoryImpl.pageSize))));
     when(() => mockAllocatedAccountSyncRepository.clearOutDatedAccountsFromDB(
         currentDay)).thenAnswer((_) => Future.value(true));
 
@@ -123,10 +125,12 @@ void main() {
     when(() => mockStorage.getItem(
             key: LocalStorageKey.inProgressAllocAccSyncDate))
         .thenAnswer((_) => Future.value());
-
-    when(() => mockAllocatedAccountSyncRepository
-            .fetchAllocatedAccountsForOffline(null, 1, repositoryImpl.pageSize))
-        .thenAnswer((_) => Future.value(Result.success(
+    when(() => mockUserInfoRepository.getUserInfo()).thenAnswer(
+            (_) => Future.value(UserInfoEntity(branchCode: branchCode,empCode: "userId")));
+    when(() =>
+        mockAllocatedAccountSyncRepository.fetchAllocatedAccountsForOffline(
+            null, 1, repositoryImpl.pageSize, "userId")).thenAnswer((_) =>
+        Future.value(Result.success(
             AllocatedAccountOfflineDataEntity(allocatedAccountsCounts: 1))));
 
     when(() => mockAllocatedAccountSyncRepository.clearOutDatedAccountsFromDB(
@@ -169,18 +173,19 @@ void main() {
     when(() => mockStorage.getItem(
             key: LocalStorageKey.inProgressAllocAccCurrentPageNumber))
         .thenAnswer((_) => Future.value());
+    when(() => mockUserInfoRepository.getUserInfo()).thenAnswer(
+            (_) => Future.value(UserInfoEntity(branchCode: branchCode,empCode: "userId")));
+    when(() =>
+        mockAllocatedAccountSyncRepository.fetchAllocatedAccountsForOffline(
+            null, 1, repositoryImpl.pageSize, "userId")).thenAnswer((_) =>
+        Future.value(Result.success(AllocatedAccountOfflineDataEntity(
+            allocatedAccountsCounts: 50, totalCount: 100))));
 
-    when(() => mockAllocatedAccountSyncRepository
-            .fetchAllocatedAccountsForOffline(null, 1, repositoryImpl.pageSize))
-        .thenAnswer((_) => Future.value(Result.success(
-            AllocatedAccountOfflineDataEntity(
-                allocatedAccountsCounts: 50, totalCount: 100))));
-
-    when(() => mockAllocatedAccountSyncRepository
-            .fetchAllocatedAccountsForOffline(null, 2, repositoryImpl.pageSize))
-        .thenAnswer((_) => Future.value(Result.success(
-            AllocatedAccountOfflineDataEntity(
-                allocatedAccountsCounts: 50, totalCount: 100))));
+    when(() =>
+        mockAllocatedAccountSyncRepository.fetchAllocatedAccountsForOffline(
+            null, 2, repositoryImpl.pageSize, "userId")).thenAnswer((_) =>
+        Future.value(Result.success(AllocatedAccountOfflineDataEntity(
+            allocatedAccountsCounts: 50, totalCount: 100))));
 
     when(() => mockAllocatedAccountSyncRepository.clearOutDatedAccountsFromDB(
         currentDay)).thenAnswer((_) => Future.value(true));
@@ -233,12 +238,13 @@ void main() {
     when(() => mockStorage.getItem(
             key: LocalStorageKey.inProgressAllocAccCurrentPageNumber))
         .thenAnswer((_) => Future.value(2));
-
-    when(() => mockAllocatedAccountSyncRepository
-            .fetchAllocatedAccountsForOffline(null, 2, repositoryImpl.pageSize))
-        .thenAnswer((_) => Future.value(Result.success(
-            AllocatedAccountOfflineDataEntity(
-                allocatedAccountsCounts: 50, totalCount: 100))));
+    when(() => mockUserInfoRepository.getUserInfo()).thenAnswer(
+            (_) => Future.value(UserInfoEntity(branchCode: branchCode,empCode: "userId")));
+    when(() =>
+        mockAllocatedAccountSyncRepository.fetchAllocatedAccountsForOffline(
+            null, 2, repositoryImpl.pageSize, "userId")).thenAnswer((_) =>
+        Future.value(Result.success(AllocatedAccountOfflineDataEntity(
+            allocatedAccountsCounts: 50, totalCount: 100))));
 
     when(() => mockAllocatedAccountSyncRepository.clearOutDatedAccountsFromDB(
         currentDay)).thenAnswer((_) => Future.value(true));
@@ -285,10 +291,12 @@ void main() {
             key: LocalStorageKey.inProgressAllocAccSyncDate))
         .thenAnswer((_) => Future.value());
 
-    when(() => mockAllocatedAccountSyncRepository
-            .fetchAllocatedAccountsForOffline(null, 1, repositoryImpl.pageSize))
+    when(() =>
+            mockAllocatedAccountSyncRepository.fetchAllocatedAccountsForOffline(
+                null, 1, repositoryImpl.pageSize, "userId"))
         .thenAnswer((_) => Future.value(Result.apiFailure("Bad Request")));
-
+    when(() => mockUserInfoRepository.getUserInfo()).thenAnswer(
+            (_) => Future.value(UserInfoEntity(branchCode: branchCode,empCode: "userId")));
     when(() => mockAllocatedAccountSyncDBSourceImpl
         .getHPANumbersWithNoPaymentHistory()).thenAnswer((_) => []);
 
@@ -303,7 +311,6 @@ void main() {
 
   test("fetchHPANumbersAndUserInfo, success", () async {
     //arrange
-    var branchCode = "CODE";
     var hpaNumbers = ["987654321"];
     var currentDate = DateTime.now();
     var lastSyncDate = DateTime.now();

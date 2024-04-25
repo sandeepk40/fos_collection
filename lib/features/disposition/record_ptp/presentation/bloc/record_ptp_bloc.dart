@@ -2,8 +2,8 @@ import "dart:async";
 import "package:bloc/bloc.dart";
 import "package:connectivity_plus/connectivity_plus.dart";
 import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
-import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:database/collection/undeposited_payments/undeposited_payments_db_source_impl.dart";
+import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
@@ -30,6 +30,9 @@ import "../../../../common/account/domain/entities/allocated_account_entity.dart
 import "../../../../common/account/domain/entities/contact_address_entity.dart";
 import "../../../../common/account/domain/repositories/allocated_accounts_repository.dart";
 import "../../../../common/master_config.dart";
+import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
+import "../../../../common/user/domain/entities/user_info_entity.dart";
+import "../../../../common/user/domain/repository/user_info_repository.dart";
 import "../../../../common/user_location/data/local/user_location_db_data_source.dart";
 import "../../../../data_sync/inbound/data/repository_impl/config_master_data_repository_impl.dart";
 import "../../../../data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
@@ -41,6 +44,7 @@ import "../../data/datasource/remote/undeposited_payments_api.dart";
 import "../../data/repository_impl/undeposited_payments_repository_impl.dart";
 import "../../domain/entities/consumed_limit_entity.dart";
 import "../../domain/entities/customer_traceable_entity.dart";
+import "../../domain/entities/linked_loan_account_details_entity.dart";
 import "../../domain/entities/record_ptp_enums.dart";
 import "package:image_picker/image_picker.dart";
 import "package:network/repository/models/result.dart";
@@ -93,6 +97,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   late AccountDetailsRepository accountDetailsRepository;
   late UnDepositedPaymentsRepository unDepositedPaymentsRepository;
   late Storage storage;
+  late UserInfoRepository userInfoRepository;
   RecordPtpEntity recordPtpMomEntity = RecordPtpEntity();
   List<UnDepositedPaymentsEntity> unDepositedPaymentsListEntity = [];
   PtpMomFieldError? fieldError;
@@ -101,17 +106,18 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   late ConfigMasterDataRepository configMasterDataRepository;
   late UserLocationDbDataSourceImpl userLocationDbDataSourceImpl;
 
-  RecordPtpBloc(
-      {RecordPtpRepositoryManager? recordPtpMomRepository,
-      PTPMOMMasterDataRepository? masterDataRepositoryObj,
-      AllocatedAccountsRepository? allocatedAccountsRepository,
-      AccountDetailsRepository? accountDetailsRepository,
-      UnDepositedPaymentsRepository? unDepositedPaymentsRepository,
-      SystemStatusManager? systemStatusManager,
-      Storage? storage,
-      UserLocationDbDataSourceImpl? userLocationDbDataSourceImpl,
-      ConfigMasterDataRepository? configMasterDataRepository})
-      : super(RecordPtpDataState()) {
+  RecordPtpBloc({
+    RecordPtpRepositoryManager? recordPtpMomRepository,
+    PTPMOMMasterDataRepository? masterDataRepositoryObj,
+    AllocatedAccountsRepository? allocatedAccountsRepository,
+    AccountDetailsRepository? accountDetailsRepository,
+    UnDepositedPaymentsRepository? unDepositedPaymentsRepository,
+    SystemStatusManager? systemStatusManager,
+    Storage? storage,
+    UserLocationDbDataSourceImpl? userLocationDbDataSourceImpl,
+    ConfigMasterDataRepository? configMasterDataRepository,
+    UserInfoRepository? userInfoRepository,
+  }) : super(RecordPtpDataState()) {
     this.allocatedAccountsRepository = allocatedAccountsRepository ??
         AllocatedAccountsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
@@ -169,12 +175,27 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
                     datetimeSettingWrapper: DatetimeSettingWrapper())));
     this.configMasterDataRepository =
         configMasterDataRepository ?? ConfigMasterDataRepositoryImpl();
-
+    this.userInfoRepository = userInfoRepository ??
+        UserInfoRepositoryImpl(
+            userAccountDatabaseConnector: UserAccountDatabaseConnectorImpl(
+                buildNumber: databaseSchemaVersion));
     on<RecordPtpFieldChangeEvent>(_getFieldChange);
     on<RecordPtpFieldSubmitEvent>(_onCheckAllDeniedRestriction);
     on<GetAllocatedAccountEvent>(_getAllocatedAccounts);
     on<UpdateAddAddressEvent>(_updateAddAddress);
     on<RecordPtpCollectPaymentProceedEvent>(_collectPaymentProceed);
+    on<RecordPtpFieldConfirmEvent>(_onRecordPtpFieldConfirmEvent);
+    on<RecordPtpFieldSkipEvent>(_onRecordPtpFieldSkipEvent);
+  }
+
+  FutureOr<void> _onRecordPtpFieldConfirmEvent(RecordPtpFieldConfirmEvent event,
+      Emitter<RecordPtpDataState> emit) async {
+    await _submitButtonClicked(emit, allowLinkedLoanDisposition: true);
+  }
+
+  FutureOr<void> _onRecordPtpFieldSkipEvent(
+      RecordPtpFieldSkipEvent event, Emitter<RecordPtpDataState> emit) async {
+    await _submitButtonClicked(emit);
   }
 
   FutureOr<void> _updateAddAddress(
@@ -215,8 +236,31 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     if (deniedRestrictions.isNotEmpty) {
       emit(state.copyWith(restriction: deniedRestrictions, key: UniqueKey()));
     } else {
-      await _submitButtonClicked(event, emit);
+      if (recordPtpMomEntity.allocatedAccountEntity?.clusterId != null &&
+          (event.hpaNumber?.isNotEmpty ?? false)) {
+        if ((recordPtpMomEntity.linkedLoanCount ?? 0) > 1) {
+          if (_showLinkedBottomSheet) {
+            emit(state.copyWith(
+                ptpMomState: RecordPtpStateStatus.showBottomSheet,
+                stateCounter: uniqueStateCounter()));
+          } else {
+            await _submitButtonClicked(emit);
+          }
+        } else {
+          await _submitButtonClicked(emit);
+        }
+      } else {
+        await _submitButtonClicked(emit);
+      }
     }
+  }
+
+  bool get _showLinkedBottomSheet {
+    return ((recordPtpMomEntity.selectModeOfContact == kCall &&
+            !(recordPtpMomEntity.selectedSupervisorVisitStatus ?? false)) ||
+        (recordPtpMomEntity.selectModeOfContact == kVisit &&
+            !(recordPtpMomEntity.selectedSupervisorVisitStatus ?? false) &&
+            recordPtpMomEntity.selectedVehicleSeenOption == kNo));
   }
 
   int uniqueStateCounter() {
@@ -314,6 +358,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     await Future.wait([
       _getMasterData(emit),
       _getConsumedLimit(emit),
+      _checkLinkedLoan(event, emit),
       _getSuperVisorVisitDetails(event.hpaNumber ?? "", emit),
       _getCustomerTraceableDetails(event.hpaNumber ?? "", emit),
       _getUnDepositedPayments(emit),
@@ -322,6 +367,42 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     ]).then((value) {
       _updateUIBasedOnFields(emit);
     });
+  }
+
+  Future<void> _checkLinkedLoan(
+      GetAllocatedAccountEvent event, Emitter<RecordPtpDataState> emit) async {
+    UserInfoEntity userInfoEntity = await userInfoRepository.getUserInfo();
+    // added condition if abm acm user and not isAllocatedUser=false
+    if (recordPtpMomEntity.allocatedAccountEntity?.clusterId?.isNotEmpty ??
+        false) {
+      if (userInfoEntity.isSupervisor() &&
+          !(recordPtpMomEntity.allocatedAccountEntity?.allocatedUser ??
+              false)) {
+        String userIds = userInfoEntity.empCode ?? "";
+        if ( userIds.isNotEmpty && (userInfoEntity.reporteesList?.isNotEmpty ?? false)) {
+          userIds += ",";
+          userIds +=
+              userInfoEntity.reporteesList?.map((e) => e.sapCode).join(",") ??
+                  "";
+        }
+        final Result<LinkedLoanAccountDetailsEntity> result =
+            await recordPtpMomRepository.checkLinkedLoan(
+                clusterId: recordPtpMomEntity.allocatedAccountEntity?.clusterId,
+                userIds: userIds);
+        if (result is Success<LinkedLoanAccountDetailsEntity>) {
+          // Receive linked loan response data
+          recordPtpMomEntity.linkedLoanCount = result.data.linkedLoanCount ?? 0;
+        } else if (result is Fail) {
+          emit(state.copyWith(showLoader: false));
+        }
+      } else {
+        recordPtpMomEntity.linkedLoanCount =
+            recordPtpMomRepository.getLinkedLoanCountFromDB(
+                hpaNumber: event.hpaNumber,
+                clusterId:
+                    recordPtpMomEntity.allocatedAccountEntity?.clusterId);
+      }
+    }
   }
 
   Future<void> _getSuperVisorVisitDetails(
@@ -715,9 +796,13 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     ));
   }
 
-  FutureOr<void> _submitButtonClicked(
-      RecordPtpFieldSubmitEvent event, Emitter<RecordPtpDataState> emit) async {
-    emit(state.copyWith(showLoader: true));
+  FutureOr<void> _submitButtonClicked(Emitter<RecordPtpDataState> emit,
+      {bool allowLinkedLoanDisposition = false}) async {
+    emit(state.copyWith(
+        showLoader: true, ptpMomState: RecordPtpStateStatus.loading));
+    UserInfoEntity userInfoEntity = await userInfoRepository.getUserInfo();
+    recordPtpMomEntity.isSupervisor = userInfoEntity.isSupervisor();
+    recordPtpMomEntity.allowLinkedLoanDisposition = allowLinkedLoanDisposition;
     userLocationDbDataSourceImpl.storeUserLocationData(
         latitude: recordPtpMomEntity.latitude ?? 0,
         longitude: recordPtpMomEntity.longitude ?? 0,
@@ -806,6 +891,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
     emit(state.copyWith(
       stateCounter: uniqueStateCounter(),
+      ptpMomState: RecordPtpStateStatus.submittedSuccessfully,
       showLoader: false,
       recordPtpMomAlert: RecordPtpAlert(
           image: AppAsset.document_success,

@@ -593,18 +593,18 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get ticketHasBeenResolved => 'Your ticket has been resolved';
 
   @override
-  String get latestComment => 'Latest comment';
-
-  @override
-  String get helpdeskNotificationSubtitlePrefix => 'Your Ticket number';
-
-  @override
-  String get helpdeskNotificationSubtitleSuffix => 'has been resolved by the support team. To know more click here';
+  String get ticketResolvedSubtitle => 'This message is to confirm that we have resolved and closed your ticket Number';
 
   @override
   String get nachInActive => 'Register NACH(Inactive)';
 
   @override
+  String get nachPending => 'Register NACH(Pending)';
+
+  @override
+  String get nachDeclined => 'Register NACH(Declined)';
+
+  @override
   String get latestComment => 'Latest comment';
 
   @override
@@ -612,8 +612,4 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get helpdeskNotificationSubtitleSuffix => 'has been resolved by the support team. To know more click here';
-  String get nachPending => 'Register NACH(Pending)';
-
-  @override
-  String get nachDeclined => 'Register NACH(Declined)';
 }

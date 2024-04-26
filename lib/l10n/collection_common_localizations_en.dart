@@ -605,6 +605,13 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get nachInActive => 'Register NACH(Inactive)';
 
   @override
+  String get latestComment => 'Latest comment';
+
+  @override
+  String get helpdeskNotificationSubtitlePrefix => 'Your Ticket number';
+
+  @override
+  String get helpdeskNotificationSubtitleSuffix => 'has been resolved by the support team. To know more click here';
   String get nachPending => 'Register NACH(Pending)';
 
   @override

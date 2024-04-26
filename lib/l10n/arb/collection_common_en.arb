@@ -195,7 +195,6 @@
  "okText":"Ok",
  "technicalError":"Technical Error",
  "ticketHasBeenResolved":"Your ticket has been resolved",
- "ticketResolvedSubtitle":"This message is to confirm that we have resolved and closed your ticket Number",
  "latestComment":"Latest comment",
  "helpdeskNotificationSubtitlePrefix":"Your Ticket number",
  "helpdeskNotificationSubtitleSuffix":"has been resolved by the support team. To know more click here"

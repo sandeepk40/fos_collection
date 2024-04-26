@@ -2,6 +2,7 @@ import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
 
 import "../../../../../core/collection_enums.dart";
+import "../../data/model/account_details_response_model.dart";
 
 class AccountDetailsAlertEntity with EquatableMixin {
   AccountDetailsAlertEntity(
@@ -11,6 +12,7 @@ class AccountDetailsAlertEntity with EquatableMixin {
       this.nachCurrentStatusTypes,
       this.clusterId,
       this.hpaNumber,
+      this.loanBankAccount,
       required this.alertType});
 
   final bool? status;
@@ -20,6 +22,7 @@ class AccountDetailsAlertEntity with EquatableMixin {
   final NachCurrentStatusTypes? nachCurrentStatusTypes;
   final String? clusterId;
   final String? hpaNumber;
+  final LoanBankAccount? loanBankAccount;
 
   AccountDetailsAlertEntity copyWith({
     bool? status,
@@ -28,6 +31,7 @@ class AccountDetailsAlertEntity with EquatableMixin {
     NachCurrentStatusTypes? nachCurrentStatusTypes,
     String? clusterId,
     String? hpaNumber,
+    LoanBankAccount? loanBankAccount,
     AlertType? alertType,
   }) {
     return AccountDetailsAlertEntity(
@@ -38,6 +42,7 @@ class AccountDetailsAlertEntity with EquatableMixin {
             nachCurrentStatusTypes ?? this.nachCurrentStatusTypes,
         clusterId: clusterId ?? this.clusterId,
         hpaNumber: hpaNumber ?? this.hpaNumber,
+        loanBankAccount: loanBankAccount ?? this.loanBankAccount,
         alertType: alertType ?? this.alertType);
   }
 
@@ -49,6 +54,7 @@ class AccountDetailsAlertEntity with EquatableMixin {
         nachCurrentStatusTypes,
         clusterId,
         hpaNumber,
+        loanBankAccount,
         alertType
       ];
 }

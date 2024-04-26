@@ -1260,6 +1260,18 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'Technical Error'**
   String get technicalError;
+
+  /// No description provided for @ticketHasBeenResolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ticket has been resolved'**
+  String get ticketHasBeenResolved;
+
+  /// No description provided for @ticketResolvedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This message is to confirm that we have resolved and closed your ticket Number'**
+  String get ticketResolvedSubtitle;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

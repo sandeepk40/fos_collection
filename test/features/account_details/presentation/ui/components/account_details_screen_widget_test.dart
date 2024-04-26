@@ -1,5 +1,6 @@
 import "package:database/user/user_account_database_connector.dart";
 import "package:database/user/user_account_database_connectorImpl.dart";
+import "package:dio/dio.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
 import "package:flutter/material.dart";
@@ -20,6 +21,7 @@ import "package:fos_collection/features/accounts/account_details/presentation/ui
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/address_list_bottom_sheet.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/contact_action_item_widget.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/no_contact_number_found_bottomsheet.dart";
+import "package:fos_collection/features/accounts/account_details/presentation/ui/components/payment_history_widget.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "package:fos_collection/features/common/cloud_telephony/widget/call_widget.dart";
 import "package:fos_collection/features/common/latlong/domain/repositories/lat_long_repository.dart";
@@ -34,6 +36,7 @@ import "package:fos_collection/features/common/account/data/repository_imp/onlin
 import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "package:fos_collection/features/common/services/domain/repository/battery_manager.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
+import "package:fos_collection/features/common/user/user_info_imports.dart";
 import "package:fos_collection/features/common/user_location/data/local/user_location_db_data_source.dart";
 import "package:fos_collection/features/nach/domain/repository/penny_drop_repository.dart";
 import "package:fos_collection/features/nach/presentation/ui/components/nach_status_dialog_widget.dart";
@@ -94,6 +97,15 @@ class MockRecordPaymentPrintRepository extends Mock
 class MockGetStatCardRepository extends Mock implements GetStatCardRepository {}
 
 class MockPennyDropRepository extends Mock implements PennyDropRepository {}
+
+class MockUserInfoDataDBSource extends Mock
+    implements UserAccountDatabaseConnector {}
+
+class MockUserInfoApi extends Mock implements UserInfoApi {
+  MockUserInfoApi(MockDio mockDio);
+}
+
+class MockDio extends Mock implements Dio {}
 
 class MockBatteryManager extends Mock implements BatteryManager {
   @override
@@ -1181,355 +1193,559 @@ void main() async {
 
   testWidgets(
       "Account Details Screen - Cloud Telephony- Multiple Contact-Call Not Connected ",
-          (WidgetTester tester) async {
-        loggedInUserMobileNumber = "9876543211";
+      (WidgetTester tester) async {
+    loggedInUserMobileNumber = "9876543211";
 
-        final account_details.MockOnlineCallApi mockOnlineCallApi =
+    final account_details.MockOnlineCallApi mockOnlineCallApi =
         account_details.MockOnlineCallApi();
-        final account_details.MockCallStatusApiNotConnected mockCallStatusApiNotConnected =
+    final account_details.MockCallStatusApiNotConnected
+        mockCallStatusApiNotConnected =
         account_details.MockCallStatusApiNotConnected();
 
-        final MockAllocatedAccountSuccessApiWithMultipleContacts
+    final MockAllocatedAccountSuccessApiWithMultipleContacts
         mockAllocatedAccountSuccessApiWithMultipleContacts =
         MockAllocatedAccountSuccessApiWithMultipleContacts();
 
-        final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
+    final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
         AllocatedAccountsRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
             allocatedAccountApi:
-            mockAllocatedAccountSuccessApiWithMultipleContacts,
+                mockAllocatedAccountSuccessApiWithMultipleContacts,
             dbSource: mockAllocatedAccountSyncDBSource,
             accountListingDbDataSource:
-            MockAllocatedAccountsWithContactListDbSource());
+                MockAllocatedAccountsWithContactListDbSource());
 
-        final OnlineCallRepositoryImpl callRepositoryImpl =
+    final OnlineCallRepositoryImpl callRepositoryImpl =
         OnlineCallRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
             onlineCallApi: mockOnlineCallApi);
-        final CallStatusRepositoryImpl callStatusRepositoryImpl =
+    final CallStatusRepositoryImpl callStatusRepositoryImpl =
         CallStatusRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
             callStatusInfoApi: mockCallStatusApiNotConnected);
 
-        final CloudTelephonyBloc cloudTelephonyBloc1 = CloudTelephonyBloc(
-            connectivityInfo: MockNetworkConnectivityInfo(),
-            onlineCallRepo: callRepositoryImpl,
-            callStatusRepository: callStatusRepositoryImpl,
-            allocatedAccountsRepository: accountsRepositoryImpl);
+    final CloudTelephonyBloc cloudTelephonyBloc1 = CloudTelephonyBloc(
+        connectivityInfo: MockNetworkConnectivityInfo(),
+        onlineCallRepo: callRepositoryImpl,
+        callStatusRepository: callStatusRepositoryImpl,
+        allocatedAccountsRepository: accountsRepositoryImpl);
 
-        AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
-          legalHistoryRepo: mockLegalHistoryRepository,
-          resendReceiptRepo: mockResendReceiptRepository,
-          userInfoRepo: mockUserInfoRepository,
-          accountDetailsRepo: accountDetailsRepositoryImpl,
-          userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-          paymentHistoryRepo: paymentHistoryRepositoryImpl,
-          latLongRepo: mockLatLongRepository,
-          recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
-          getStatCardRepository: mockGetStatCardRepository,
-          allocatedAccountsRepository: accountsRepositoryImpl,
-          batteryManager: MockDangerBatteryManager(),
-          pennyDropRepository: MockPennyDropRepository(),
-        );
+    AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+      legalHistoryRepo: mockLegalHistoryRepository,
+      resendReceiptRepo: mockResendReceiptRepository,
+      userInfoRepo: mockUserInfoRepository,
+      accountDetailsRepo: accountDetailsRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      paymentHistoryRepo: paymentHistoryRepositoryImpl,
+      latLongRepo: mockLatLongRepository,
+      recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
+      getStatCardRepository: mockGetStatCardRepository,
+      allocatedAccountsRepository: accountsRepositoryImpl,
+      batteryManager: MockDangerBatteryManager(),
+      pennyDropRepository: MockPennyDropRepository(),
+    );
 
-        mockNavigatorObserver = MockNavigatorObserver();
+    mockNavigatorObserver = MockNavigatorObserver();
 
-        final TestableWidgetWrapper widget = TestableWidgetWrapper(
-          mockObserver: mockNavigatorObserver,
-          childWidget: MultiBlocProvider(
-            providers: [
-              BlocProvider<AccountDetailsBloc>(
-                create: (_) => accountDetailsBloc
-                  ..add(
-                    GetAccountDetailsEvent(
-                      listContactNumbers: [],
-                      customerEmail: "",
-                      accountDetailsRequestModel:
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
+      childWidget: MultiBlocProvider(
+        providers: [
+          BlocProvider<AccountDetailsBloc>(
+            create: (_) => accountDetailsBloc
+              ..add(
+                GetAccountDetailsEvent(
+                  listContactNumbers: [],
+                  customerEmail: "",
+                  accountDetailsRequestModel:
                       AccountDetailsRequestModel(hpaNumber: ""),
-                    ),
-                  ),
+                ),
               ),
-              BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc1),
-            ],
-            child: AccountDetailsView(
-                contactAddresses: [],
-                hpaNumber: "96457",
-                listContactNumber: account_details.getContactNumbers(),
-                customerEmail: "",
-                accountDetailsScreenActions:
-                account_details.MockAccountDetailsActions()),
           ),
-        );
-        await tester.pumpWidget(widget);
-        await tester.binding.setSurfaceSize(Size(1064, 768));
-        await tester.pumpAndSettle(const Duration(milliseconds: 400));
+          BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc1),
+        ],
+        child: AccountDetailsView(
+            contactAddresses: [],
+            hpaNumber: "96457",
+            listContactNumber: account_details.getContactNumbers(),
+            customerEmail: "",
+            accountDetailsScreenActions:
+                account_details.MockAccountDetailsActions()),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
 
-        expect(find.byType(AccountDetailsView), findsWidgets);
+    expect(find.byType(AccountDetailsView), findsWidgets);
 
-        expect(find.byType(CustomerDetailsWidget), findsOneWidget);
+    expect(find.byType(CustomerDetailsWidget), findsOneWidget);
 
-        final contactActionItemWidget = find.byType(ContactActionItemWidget).at(0);
-        expect(contactActionItemWidget, findsOneWidget);
+    final contactActionItemWidget = find.byType(ContactActionItemWidget).at(0);
+    expect(contactActionItemWidget, findsOneWidget);
 
-        final callWidget = find.byType(CallWidget).at(0);
-        expect(callWidget, findsOneWidget);
+    final callWidget = find.byType(CallWidget).at(0);
+    expect(callWidget, findsOneWidget);
 
-        InkWell? inkWellButton() =>
-            find.byKey(Key("CustomerDetails_Call_Action")).evaluate().first.widget
+    InkWell? inkWellButton() =>
+        find.byKey(Key("CustomerDetails_Call_Action")).evaluate().first.widget
             as InkWell;
-        inkWellButton()?.onTap!();
-        await tester.pumpAndSettle();
+    inkWellButton()?.onTap!();
+    await tester.pumpAndSettle();
 
-        expect(find.byType(ContactListBottomSheet), findsOneWidget);
-        await tester.pumpAndSettle();
+    expect(find.byType(ContactListBottomSheet), findsOneWidget);
+    await tester.pumpAndSettle();
 
-        expect(find.byType(GetContactListWidget), findsOneWidget);
-        await tester.pumpAndSettle();
+    expect(find.byType(GetContactListWidget), findsOneWidget);
+    await tester.pumpAndSettle();
 
-        final customRadioButton = find.byType(CustomRadioButton).first;
-        expect(customRadioButton, findsOneWidget);
-        await tester.tap(customRadioButton);
-        await tester.pumpAndSettle();
+    final customRadioButton = find.byType(CustomRadioButton).first;
+    expect(customRadioButton, findsOneWidget);
+    await tester.tap(customRadioButton);
+    await tester.pumpAndSettle();
 
-        final button = find.byType(Radio<String>).last;
-        expect(button, findsOneWidget);
-        await tester.tap(button);
-        await tester.pumpAndSettle();
+    final button = find.byType(Radio<String>).last;
+    expect(button, findsOneWidget);
+    await tester.tap(button);
+    await tester.pumpAndSettle();
 
-        expect(find.byType(GetCallNowButtonWidget), findsOneWidget);
-        await tester.pumpAndSettle();
+    expect(find.byType(GetCallNowButtonWidget), findsOneWidget);
+    await tester.pumpAndSettle();
 
-        final customCallNowButton = find.byType(CustomButton).first;
-        expect(customCallNowButton, findsOneWidget);
-        await tester.tap(customCallNowButton);
-        await tester.pumpAndSettle(Duration(seconds: 2));
-      });
+    final customCallNowButton = find.byType(CustomButton).first;
+    expect(customCallNowButton, findsOneWidget);
+    await tester.tap(customCallNowButton);
+    await tester.pumpAndSettle(Duration(seconds: 2));
+  });
 
   testWidgets(
       "Account Details Screen - Cloud Telephony- Multiple Contact-Call Failure ",
-          (WidgetTester tester) async {
-        loggedInUserMobileNumber = "9876543211";
+      (WidgetTester tester) async {
+    loggedInUserMobileNumber = "9876543211";
 
-        final account_details.MockOnlineCallApi mockOnlineCallApi =
+    final account_details.MockOnlineCallApi mockOnlineCallApi =
         account_details.MockOnlineCallApi();
-        final account_details.MockCallStatusFailureApi mockCallStatusFailureApi =
+    final account_details.MockCallStatusFailureApi mockCallStatusFailureApi =
         account_details.MockCallStatusFailureApi();
 
-        final MockAllocatedAccountSuccessApiWithMultipleContacts
+    final MockAllocatedAccountSuccessApiWithMultipleContacts
         mockAllocatedAccountSuccessApiWithMultipleContacts =
         MockAllocatedAccountSuccessApiWithMultipleContacts();
 
-        final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
+    final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
         AllocatedAccountsRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
             allocatedAccountApi:
-            mockAllocatedAccountSuccessApiWithMultipleContacts,
+                mockAllocatedAccountSuccessApiWithMultipleContacts,
             dbSource: mockAllocatedAccountSyncDBSource,
             accountListingDbDataSource:
-            MockAllocatedAccountsWithContactListDbSource());
+                MockAllocatedAccountsWithContactListDbSource());
 
-        final OnlineCallRepositoryImpl callRepositoryImpl =
+    final OnlineCallRepositoryImpl callRepositoryImpl =
         OnlineCallRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
             onlineCallApi: mockOnlineCallApi);
-        final CallStatusRepositoryImpl callStatusRepositoryImpl =
+    final CallStatusRepositoryImpl callStatusRepositoryImpl =
         CallStatusRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
             callStatusInfoApi: mockCallStatusFailureApi);
 
-        final CloudTelephonyBloc cloudTelephonyBloc1 = CloudTelephonyBloc(
-            connectivityInfo: MockNetworkConnectivityInfo(),
-            onlineCallRepo: callRepositoryImpl,
-            callStatusRepository: callStatusRepositoryImpl,
-            allocatedAccountsRepository: accountsRepositoryImpl);
+    final CloudTelephonyBloc cloudTelephonyBloc1 = CloudTelephonyBloc(
+        connectivityInfo: MockNetworkConnectivityInfo(),
+        onlineCallRepo: callRepositoryImpl,
+        callStatusRepository: callStatusRepositoryImpl,
+        allocatedAccountsRepository: accountsRepositoryImpl);
 
-        AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
-          legalHistoryRepo: mockLegalHistoryRepository,
-          resendReceiptRepo: mockResendReceiptRepository,
-          userInfoRepo: mockUserInfoRepository,
-          accountDetailsRepo: accountDetailsRepositoryImpl,
-          userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-          paymentHistoryRepo: paymentHistoryRepositoryImpl,
-          latLongRepo: mockLatLongRepository,
-          recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
-          getStatCardRepository: mockGetStatCardRepository,
-          allocatedAccountsRepository: accountsRepositoryImpl,
-          batteryManager: MockDangerBatteryManager(),
-          pennyDropRepository: MockPennyDropRepository(),
-        );
+    AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+      legalHistoryRepo: mockLegalHistoryRepository,
+      resendReceiptRepo: mockResendReceiptRepository,
+      userInfoRepo: mockUserInfoRepository,
+      accountDetailsRepo: accountDetailsRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      paymentHistoryRepo: paymentHistoryRepositoryImpl,
+      latLongRepo: mockLatLongRepository,
+      recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
+      getStatCardRepository: mockGetStatCardRepository,
+      allocatedAccountsRepository: accountsRepositoryImpl,
+      batteryManager: MockDangerBatteryManager(),
+      pennyDropRepository: MockPennyDropRepository(),
+    );
 
-        mockNavigatorObserver = MockNavigatorObserver();
+    mockNavigatorObserver = MockNavigatorObserver();
 
-        final TestableWidgetWrapper widget = TestableWidgetWrapper(
-          mockObserver: mockNavigatorObserver,
-          childWidget: MultiBlocProvider(
-            providers: [
-              BlocProvider<AccountDetailsBloc>(
-                create: (_) => accountDetailsBloc
-                  ..add(
-                    GetAccountDetailsEvent(
-                      listContactNumbers: [],
-                      customerEmail: "",
-                      accountDetailsRequestModel:
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
+      childWidget: MultiBlocProvider(
+        providers: [
+          BlocProvider<AccountDetailsBloc>(
+            create: (_) => accountDetailsBloc
+              ..add(
+                GetAccountDetailsEvent(
+                  listContactNumbers: [],
+                  customerEmail: "",
+                  accountDetailsRequestModel:
                       AccountDetailsRequestModel(hpaNumber: ""),
-                    ),
-                  ),
+                ),
               ),
-              BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc1),
-            ],
-            child: AccountDetailsView(
-                contactAddresses: [],
-                hpaNumber: "96457",
-                listContactNumber: account_details.getContactNumbers(),
-                customerEmail: "",
-                accountDetailsScreenActions:
-                account_details.MockAccountDetailsActions()),
           ),
-        );
-        await tester.pumpWidget(widget);
-        await tester.binding.setSurfaceSize(Size(1064, 768));
-        await tester.pumpAndSettle(const Duration(milliseconds: 400));
+          BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc1),
+        ],
+        child: AccountDetailsView(
+            contactAddresses: [],
+            hpaNumber: "96457",
+            listContactNumber: account_details.getContactNumbers(),
+            customerEmail: "",
+            accountDetailsScreenActions:
+                account_details.MockAccountDetailsActions()),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
 
-        expect(find.byType(AccountDetailsView), findsWidgets);
+    expect(find.byType(AccountDetailsView), findsWidgets);
 
-        expect(find.byType(CustomerDetailsWidget), findsOneWidget);
+    expect(find.byType(CustomerDetailsWidget), findsOneWidget);
 
-        final contactActionItemWidget = find.byType(ContactActionItemWidget).at(0);
-        expect(contactActionItemWidget, findsOneWidget);
+    final contactActionItemWidget = find.byType(ContactActionItemWidget).at(0);
+    expect(contactActionItemWidget, findsOneWidget);
 
-        final callWidget = find.byType(CallWidget).at(0);
-        expect(callWidget, findsOneWidget);
+    final callWidget = find.byType(CallWidget).at(0);
+    expect(callWidget, findsOneWidget);
 
-        InkWell? inkWellButton() =>
-            find.byKey(Key("CustomerDetails_Call_Action")).evaluate().first.widget
+    InkWell? inkWellButton() =>
+        find.byKey(Key("CustomerDetails_Call_Action")).evaluate().first.widget
             as InkWell;
-        inkWellButton()?.onTap!();
-        await tester.pumpAndSettle();
+    inkWellButton()?.onTap!();
+    await tester.pumpAndSettle();
 
-        expect(find.byType(ContactListBottomSheet), findsOneWidget);
-        await tester.pumpAndSettle();
+    expect(find.byType(ContactListBottomSheet), findsOneWidget);
+    await tester.pumpAndSettle();
 
-        expect(find.byType(GetContactListWidget), findsOneWidget);
-        await tester.pumpAndSettle();
+    expect(find.byType(GetContactListWidget), findsOneWidget);
+    await tester.pumpAndSettle();
 
-        final customRadioButton = find.byType(CustomRadioButton).first;
-        expect(customRadioButton, findsOneWidget);
-        await tester.tap(customRadioButton);
-        await tester.pumpAndSettle();
+    final customRadioButton = find.byType(CustomRadioButton).first;
+    expect(customRadioButton, findsOneWidget);
+    await tester.tap(customRadioButton);
+    await tester.pumpAndSettle();
 
-        final button = find.byType(Radio<String>).last;
-        expect(button, findsOneWidget);
-        await tester.tap(button);
-        await tester.pumpAndSettle();
+    final button = find.byType(Radio<String>).last;
+    expect(button, findsOneWidget);
+    await tester.tap(button);
+    await tester.pumpAndSettle();
 
-        expect(find.byType(GetCallNowButtonWidget), findsOneWidget);
-        await tester.pumpAndSettle();
+    expect(find.byType(GetCallNowButtonWidget), findsOneWidget);
+    await tester.pumpAndSettle();
 
-        final customCallNowButton = find.byType(CustomButton).first;
-        expect(customCallNowButton, findsOneWidget);
-        await tester.tap(customCallNowButton);
-        await tester.pumpAndSettle(Duration(seconds: 2));
-      });
+    final customCallNowButton = find.byType(CustomButton).first;
+    expect(customCallNowButton, findsOneWidget);
+    await tester.tap(customCallNowButton);
+    await tester.pumpAndSettle(Duration(seconds: 2));
+  });
 
   testWidgets(
       "Account Details Screen - Cloud Telephony- Single Contact-Call Failure ",
-          (WidgetTester tester) async {
-        loggedInUserMobileNumber = "9876543211";
+      (WidgetTester tester) async {
+    loggedInUserMobileNumber = "9876543211";
 
-        final account_details.MockOnlineCallApi mockOnlineCallApi =
+    final account_details.MockOnlineCallApi mockOnlineCallApi =
         account_details.MockOnlineCallApi();
-        final account_details.MockCallStatusFailureApi mockCallStatusFailureApi =
+    final account_details.MockCallStatusFailureApi mockCallStatusFailureApi =
         account_details.MockCallStatusFailureApi();
 
-        final MockAllocatedAccountSuccessApiWithSingleContact
+    final MockAllocatedAccountSuccessApiWithSingleContact
         mockAllocatedAccountSuccessApiWithSingleContacts =
         MockAllocatedAccountSuccessApiWithSingleContact();
 
-        final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
+    final AllocatedAccountsRepositoryImpl accountsRepositoryImpl =
         AllocatedAccountsRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
             allocatedAccountApi:
-            mockAllocatedAccountSuccessApiWithSingleContacts,
+                mockAllocatedAccountSuccessApiWithSingleContacts,
             dbSource: mockAllocatedAccountSyncDBSource,
             accountListingDbDataSource:
-            MockAllocatedAccountsWithContactListDbSource());
+                MockAllocatedAccountsWithContactListDbSource());
 
-        final OnlineCallRepositoryImpl callRepositoryImpl =
+    final OnlineCallRepositoryImpl callRepositoryImpl =
         OnlineCallRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
             onlineCallApi: mockOnlineCallApi);
-        final CallStatusRepositoryImpl callStatusRepositoryImpl =
+    final CallStatusRepositoryImpl callStatusRepositoryImpl =
         CallStatusRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfo(),
             callStatusInfoApi: mockCallStatusFailureApi);
 
-        final CloudTelephonyBloc cloudTelephonyBloc1 = CloudTelephonyBloc(
-            connectivityInfo: MockNetworkConnectivityInfo(),
-            onlineCallRepo: callRepositoryImpl,
-            callStatusRepository: callStatusRepositoryImpl,
-            allocatedAccountsRepository: accountsRepositoryImpl);
+    final CloudTelephonyBloc cloudTelephonyBloc1 = CloudTelephonyBloc(
+        connectivityInfo: MockNetworkConnectivityInfo(),
+        onlineCallRepo: callRepositoryImpl,
+        callStatusRepository: callStatusRepositoryImpl,
+        allocatedAccountsRepository: accountsRepositoryImpl);
+
+    AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+      legalHistoryRepo: mockLegalHistoryRepository,
+      resendReceiptRepo: mockResendReceiptRepository,
+      userInfoRepo: mockUserInfoRepository,
+      accountDetailsRepo: accountDetailsRepositoryImpl,
+      userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+      paymentHistoryRepo: paymentHistoryRepositoryImpl,
+      latLongRepo: mockLatLongRepository,
+      recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
+      getStatCardRepository: mockGetStatCardRepository,
+      allocatedAccountsRepository: accountsRepositoryImpl,
+      batteryManager: MockDangerBatteryManager(),
+      pennyDropRepository: MockPennyDropRepository(),
+    );
+
+    mockNavigatorObserver = MockNavigatorObserver();
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
+      childWidget: MultiBlocProvider(
+        providers: [
+          BlocProvider<AccountDetailsBloc>(
+            create: (_) => accountDetailsBloc
+              ..add(
+                GetAccountDetailsEvent(
+                  listContactNumbers: [],
+                  customerEmail: "",
+                  accountDetailsRequestModel:
+                      AccountDetailsRequestModel(hpaNumber: ""),
+                ),
+              ),
+          ),
+          BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc1),
+        ],
+        child: AccountDetailsView(
+            contactAddresses: [],
+            hpaNumber: "96457",
+            listContactNumber: account_details.getContactNumbers(),
+            customerEmail: "",
+            accountDetailsScreenActions:
+                account_details.MockAccountDetailsActions()),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byType(AccountDetailsView), findsWidgets);
+
+    expect(find.byType(CustomerDetailsWidget), findsOneWidget);
+
+    final contactActionItemWidget = find.byType(ContactActionItemWidget).at(0);
+    expect(contactActionItemWidget, findsOneWidget);
+
+    final callWidget = find.byType(CallWidget).at(0);
+    expect(callWidget, findsOneWidget);
+
+    InkWell? inkWellButton() =>
+        find.byKey(Key("CustomerDetails_Call_Action")).evaluate().first.widget
+            as InkWell;
+    inkWellButton()?.onTap!();
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets("Account Details Screen - PaymentHistory Accordions Widget onTap",
+          (WidgetTester tester) async {
+        account_details.MockPaymentHistoryApi mockPaymentHistorySuccessApi =
+        account_details.MockPaymentHistoryApi();
+        paymentHistoryRepositoryImpl = PaymentHistoryRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            paymentHistoryApi: mockPaymentHistorySuccessApi,
+            userInfoDataDBSource: userInfoDataDBSource,
+            accountListingDbDataSource: allocatedAccountsDbDataSource);
+
+        final UserInfoRepository userInfoRepository = UserInfoRepositoryImpl(
+            userAccountDatabaseConnector: MockUserInfoDataDBSource(),
+            networkInfo: MockNetworkConnectivityInfo(),
+            userInfoApi: MockUserInfoApi(MockDio()));
 
         AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
           legalHistoryRepo: mockLegalHistoryRepository,
           resendReceiptRepo: mockResendReceiptRepository,
-          userInfoRepo: mockUserInfoRepository,
+          userInfoRepo: userInfoRepository,
           accountDetailsRepo: accountDetailsRepositoryImpl,
           userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
           paymentHistoryRepo: paymentHistoryRepositoryImpl,
           latLongRepo: mockLatLongRepository,
           recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
           getStatCardRepository: mockGetStatCardRepository,
-          allocatedAccountsRepository: accountsRepositoryImpl,
-          batteryManager: MockDangerBatteryManager(),
+          allocatedAccountsRepository: mockAllocatedAccountsRepository,
           pennyDropRepository: MockPennyDropRepository(),
+          batteryManager: mockBatteryManager,
         );
-
-        mockNavigatorObserver = MockNavigatorObserver();
 
         final TestableWidgetWrapper widget = TestableWidgetWrapper(
-          mockObserver: mockNavigatorObserver,
-          childWidget: MultiBlocProvider(
-            providers: [
-              BlocProvider<AccountDetailsBloc>(
-                create: (_) => accountDetailsBloc
-                  ..add(
-                    GetAccountDetailsEvent(
-                      listContactNumbers: [],
-                      customerEmail: "",
-                      accountDetailsRequestModel:
-                      AccountDetailsRequestModel(hpaNumber: ""),
+            childWidget: MultiBlocProvider(
+              providers: [
+                BlocProvider<AccountDetailsBloc>(
+                  create: (_) => accountDetailsBloc
+                    ..add(
+                      GetAccountDetailsEvent(
+                        listContactNumbers: [],
+                        customerEmail: "",
+                        accountDetailsRequestModel:
+                        AccountDetailsRequestModel(hpaNumber: ""),
+                      ),
                     ),
-                  ),
-              ),
-              BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc1),
-            ],
-            child: AccountDetailsView(
+                ),
+                BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+              ],
+              child: AccountDetailsView(
                 contactAddresses: [],
-                hpaNumber: "96457",
-                listContactNumber: account_details.getContactNumbers(),
+                hpaNumber: hpaNumber,
+                listContactNumber: [],
                 customerEmail: "",
-                accountDetailsScreenActions:
-                account_details.MockAccountDetailsActions()),
-          ),
-        );
+              ),
+            ));
         await tester.pumpWidget(widget);
         await tester.binding.setSurfaceSize(Size(1064, 768));
-        await tester.pumpAndSettle(const Duration(milliseconds: 400));
+        await tester.pump();
+        expect(find.byType(AccountDetailsAccordionsWidget), findsOneWidget);
 
-        expect(find.byType(AccountDetailsView), findsWidgets);
-
-        expect(find.byType(CustomerDetailsWidget), findsOneWidget);
-
-        final contactActionItemWidget = find.byType(ContactActionItemWidget).at(0);
-        expect(contactActionItemWidget, findsOneWidget);
-
-        final callWidget = find.byType(CallWidget).at(0);
-        expect(callWidget, findsOneWidget);
-
-        InkWell? inkWellButton() =>
-            find.byKey(Key("CustomerDetails_Call_Action")).evaluate().first.widget
-            as InkWell;
-        inkWellButton()?.onTap!();
+        final paymentHistoryWidgetDropDown = find.byType(AccordionWidget).at(5);
+        expect(paymentHistoryWidgetDropDown, findsOneWidget);
+        await tester.ensureVisible(paymentHistoryWidgetDropDown);
+        await tester.tap(paymentHistoryWidgetDropDown);
         await tester.pumpAndSettle();
+
+        expect(find.byType(PaymentHistoryWidget), findsOneWidget);
+
+      });
+
+  testWidgets("Account Details Screen - PaymentHistory Failure Widget",
+          (WidgetTester tester) async {
+        account_details.MockPaymentHistoryFailureApi mockPaymentHistoryFailureApi =
+        account_details.MockPaymentHistoryFailureApi();
+        paymentHistoryRepositoryImpl = PaymentHistoryRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            paymentHistoryApi: mockPaymentHistoryFailureApi,
+            userInfoDataDBSource: userInfoDataDBSource,
+            accountListingDbDataSource: allocatedAccountsDbDataSource);
+
+        final UserInfoRepository userInfoRepository = UserInfoRepositoryImpl(
+            userAccountDatabaseConnector: MockUserInfoDataDBSource(),
+            networkInfo: MockNetworkConnectivityInfo(),
+            userInfoApi: MockUserInfoApi(MockDio()));
+
+        AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+          legalHistoryRepo: mockLegalHistoryRepository,
+          resendReceiptRepo: mockResendReceiptRepository,
+          userInfoRepo: userInfoRepository,
+          accountDetailsRepo: accountDetailsRepositoryImpl,
+          userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+          paymentHistoryRepo: paymentHistoryRepositoryImpl,
+          latLongRepo: mockLatLongRepository,
+          recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
+          getStatCardRepository: mockGetStatCardRepository,
+          allocatedAccountsRepository: mockAllocatedAccountsRepository,
+          pennyDropRepository: MockPennyDropRepository(),
+          batteryManager: mockBatteryManager,
+        );
+
+        final TestableWidgetWrapper widget = TestableWidgetWrapper(
+            childWidget: MultiBlocProvider(
+              providers: [
+                BlocProvider<AccountDetailsBloc>(
+                  create: (_) => accountDetailsBloc
+                    ..add(
+                      GetAccountDetailsEvent(
+                        listContactNumbers: [],
+                        customerEmail: "",
+                        accountDetailsRequestModel:
+                        AccountDetailsRequestModel(hpaNumber: ""),
+                      ),
+                    ),
+                ),
+                BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+              ],
+              child: AccountDetailsView(
+                contactAddresses: [],
+                hpaNumber: hpaNumber,
+                listContactNumber: [],
+                customerEmail: "",
+              ),
+            ));
+        await tester.pumpWidget(widget);
+        await tester.binding.setSurfaceSize(Size(1064, 768));
+        await tester.pump();
+        expect(find.byType(AccountDetailsAccordionsWidget), findsOneWidget);
+
+        final paymentHistoryWidgetDropDown = find.byType(AccordionWidget).at(5);
+        expect(paymentHistoryWidgetDropDown, findsOneWidget);
+        await tester.ensureVisible(paymentHistoryWidgetDropDown);
+        await tester.tap(paymentHistoryWidgetDropDown);
+        await tester.pumpAndSettle();
+
+        expect(find.byType(PaymentHistoryWidget), findsOneWidget);
+      });
+
+  testWidgets("Account Details Screen - PaymentHistory Widget With Success",
+          (WidgetTester tester) async {
+        account_details.MockPaymentHistoryApi mockPaymentHistorySuccessApi =
+        account_details.MockPaymentHistoryApi();
+        paymentHistoryRepositoryImpl = PaymentHistoryRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            paymentHistoryApi: mockPaymentHistorySuccessApi,
+            userInfoDataDBSource: userInfoDataDBSource,
+            accountListingDbDataSource: allocatedAccountsDbDataSource);
+
+        final UserInfoRepository userInfoRepository = UserInfoRepositoryImpl(
+            userAccountDatabaseConnector: MockUserInfoDataDBSource(),
+            networkInfo: MockNetworkConnectivityInfo(),
+            userInfoApi: MockUserInfoApi(MockDio()));
+
+        AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
+          legalHistoryRepo: mockLegalHistoryRepository,
+          resendReceiptRepo: mockResendReceiptRepository,
+          userInfoRepo: userInfoRepository,
+          accountDetailsRepo: accountDetailsRepositoryImpl,
+          userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
+          paymentHistoryRepo: paymentHistoryRepositoryImpl,
+          latLongRepo: mockLatLongRepository,
+          recordPaymentPrintRepo: mockRecordPaymentPrintRepository,
+          getStatCardRepository: mockGetStatCardRepository,
+          allocatedAccountsRepository: mockAllocatedAccountsRepository,
+          pennyDropRepository: MockPennyDropRepository(),
+          batteryManager: mockBatteryManager,
+        );
+
+        final TestableWidgetWrapper widget = TestableWidgetWrapper(
+            childWidget: MultiBlocProvider(
+              providers: [
+                BlocProvider<AccountDetailsBloc>(
+                  create: (_) => accountDetailsBloc
+                    ..add(
+                      GetAccountDetailsEvent(
+                        listContactNumbers: [],
+                        customerEmail: "",
+                        accountDetailsRequestModel:
+                        AccountDetailsRequestModel(hpaNumber: ""),
+                      ),
+                    ),
+                ),
+                BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+              ],
+              child: AccountDetailsView(
+                contactAddresses: [],
+                hpaNumber: hpaNumber,
+                listContactNumber: [],
+                customerEmail: "",
+              ),
+            ));
+        await tester.pumpWidget(widget);
+        await tester.binding.setSurfaceSize(Size(1064, 768));
+        await tester.pump();
+        expect(find.byType(AccountDetailsAccordionsWidget), findsOneWidget);
+
+        final paymentHistoryWidgetDropDown = find.byType(AccordionWidget).at(5);
+        expect(paymentHistoryWidgetDropDown, findsOneWidget);
+        await tester.ensureVisible(paymentHistoryWidgetDropDown);
+        await tester.tap(paymentHistoryWidgetDropDown);
+        await tester.pumpAndSettle();
+
+        expect(find.byType(PaymentHistoryWidget), findsOneWidget);
+
       });
 }

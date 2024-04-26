@@ -15,6 +15,7 @@ import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
 import "../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
 import "../../../collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
+import "../../../helpdesk/ticket_detail/presentation/ui/ticket_detail_screen.dart";
 import "../../../widgets/offline_widget.dart";
 import "../../domain/entities/notification_entity.dart";
 import "../bloc/notification_bloc.dart";
@@ -71,8 +72,13 @@ class NotificationListingScreenViewState
             listener: (context, state) {
           if (state.networkStatus ?? false) {
             if (state.isNotificationItemClicked ?? false) {
-              navigateToTappedScreen(
-                  state.selectedNotification ?? NotificationEntity());
+              if (state.selectedNotification?.notificationType ==
+                  kReceiptWithErrorNotificationType) {
+                handleReceiptWithErrorNotification();
+              } else {
+                onTapNotificationCard(
+                    state.selectedNotification ?? NotificationEntity());
+              }
             }
           }
         }, builder: (context, state) {
@@ -111,24 +117,15 @@ class NotificationListingScreenViewState
     );
   }
 
-  void navigateToTappedScreen(NotificationEntity item) {
-    if (item.notificationType == kReceiptWithErrorNotificationType) {
-      collectionGlobalNavigatorKey.currentState
-          ?.popUntil((route) => route.isFirst);
-      if (homeNavigatorKey.currentContext != null) {
-        homeNavigatorKey.currentContext?.read<CollectionDashboardBloc>().add(
-            TabChangeEvent(
-                tabIndex: 3,
-                depositionChipFilterType:
-                    DepositionChipFilterType.receiptsWithError));
-      }
-    } else {
-      collectionGlobalNavigatorKey.currentState
-          ?.push(MaterialPageRoute(builder: (context) {
-        return AllocatedAccountsPage(
-            allocatedAccountsActions: AllocatedAccountsActions(),
-            hpaNumbers: item.loanAccounts?.join(",") ?? "");
-      }));
+  void handleReceiptWithErrorNotification() {
+    collectionGlobalNavigatorKey.currentState
+        ?.popUntil((route) => route.isFirst);
+    if (homeNavigatorKey.currentContext != null) {
+      homeNavigatorKey.currentContext?.read<CollectionDashboardBloc>().add(
+          TabChangeEvent(
+              tabIndex: 3,
+              depositionChipFilterType:
+                  DepositionChipFilterType.receiptsWithError));
     }
   }
 
@@ -142,7 +139,28 @@ class NotificationListingScreenViewState
               onTap: (item) {
             context.read<NotificationBloc>().add(
                 UpdateReadStatus(notificationId: item.notificationId ?? ""));
+            onTapNotificationCard(item);
           });
         });
+  }
+
+  void onTapNotificationCard(NotificationEntity item) {
+    switch (item.notificationType) {
+      case kAllocatedAccountsNotificationType:
+        collectionGlobalNavigatorKey.currentState
+            ?.push(MaterialPageRoute(builder: (context) {
+          return AllocatedAccountsPage(
+              allocatedAccountsActions: AllocatedAccountsActions(),
+              hpaNumbers: item.loanAccounts?.join(",") ?? "");
+        }));
+        break;
+      case kHelpdeskNotificationType:
+        collectionGlobalNavigatorKey.currentState
+            ?.push(MaterialPageRoute(builder: (context) {
+          return TicketDetailScreen(ticketId: item.ticketid ?? "");
+        }));
+        break;
+      case kCCReferredNotificationType:
+    }
   }
 }

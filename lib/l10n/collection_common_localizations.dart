@@ -1273,23 +1273,17 @@ abstract class CollectionCommonLocalizations {
   /// **'Latest comment'**
   String get latestComment;
 
-  /// No description provided for @nachInActive.
+  /// No description provided for @helpdeskNotificationSubtitlePrefix.
   ///
   /// In en, this message translates to:
-  /// **'Register NACH(Inactive)'**
-  String get nachInActive;
+  /// **'Your Ticket number'**
+  String get helpdeskNotificationSubtitlePrefix;
 
-  /// No description provided for @nachPending.
+  /// No description provided for @helpdeskNotificationSubtitleSuffix.
   ///
   /// In en, this message translates to:
-  /// **'Register NACH(Pending)'**
-  String get nachPending;
-
-  /// No description provided for @nachDeclined.
-  ///
-  /// In en, this message translates to:
-  /// **'Register NACH(Declined)'**
-  String get nachDeclined;
+  /// **'has been resolved by the support team. To know more click here'**
+  String get helpdeskNotificationSubtitleSuffix;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

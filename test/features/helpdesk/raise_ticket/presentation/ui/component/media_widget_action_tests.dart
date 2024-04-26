@@ -56,23 +56,18 @@ void main() {
     await tester.tap(gestureDetector);
     await tester.pumpAndSettle();
 
-    final listViewFinder = find.byType(ListView);
-    expect(listViewFinder, findsOneWidget);
-
-    InkWell? inkWellButton() =>
-        find.byKey(Key("gesture_detector")).evaluate().first.widget
-        as InkWell;
-    inkWellButton()?.onTap!();
-    await tester.pumpAndSettle();
-
     expect(find.byType(AlertDialog).first, findsOneWidget);
 
-    final yesButton = find.byType(ElevatedButton);
-    expect(yesButton.first, findsOneWidget);
-    
-    await tester.tap(yesButton.first);
+    final yesButton = find.byType(ElevatedButton).first;
+    expect(yesButton, findsOneWidget);
+
+    await tester.tap(yesButton);
     await tester.pumpAndSettle();
 
     expect(deletedIndex, 0);
+
+    final listViewFinder = find.byType(ListView);
+    expect(listViewFinder, findsOneWidget);
+    
   });
 }

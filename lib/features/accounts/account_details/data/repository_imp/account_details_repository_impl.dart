@@ -470,19 +470,15 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
           alertType: AlertType.linkedLoans));
     }
 
-    //TODO: For NACH
-    String nachCurrentStatus = accountDetailsData.loanBankAccount?.nachStatus ?? kNACHActive;
-    if (nachCurrentStatus.toLowerCase() !=
-            NachStatus.active.stringValue.toLowerCase() &&
-        nachCurrentStatus.toLowerCase() !=
-            NachStatus.none.stringValue.toLowerCase()) {
-      accountAlerts.add(AlertEntity(
-          true,
-          null,
-          null,
-          _getNachType(nachCurrentStatus),
-          accountDetailsData.primaryBorrower?.clusterId,
-          accountDetailsData.loanDetails?.loanAccountNumber,
+    String nachCurrentStatus =
+        accountDetailsData.loanBankAccount?.nachStatus ?? kInActive;
+    if (nachCurrentStatus.toLowerCase() == kInActive.toLowerCase() ||
+        nachCurrentStatus.toLowerCase() == kPending.toLowerCase() ||
+        nachCurrentStatus.toLowerCase() == kDeclined.toLowerCase()) {
+      accountAlerts.add(AccountDetailsAlertEntity(
+          status: true,
+          nachCurrentStatusTypes: _getNachType(nachCurrentStatus),
+          loanBankAccount: accountDetailsData.loanBankAccount,
           alertType: AlertType.nachStatus));
     }
 

@@ -23,7 +23,6 @@ part 'add_address_state.dart';
 class AddAddressBloc extends Bloc<AddAddressEvent, AddAddressDataState> {
   final AddAddressRepository? addAddressRepository;
 
-  AddAddressEntity addAddressEntity = AddAddressEntity();
   int counter = 0;
 
   AddAddressBloc({AddAddressRepository? addAddressRepository})
@@ -33,6 +32,7 @@ class AddAddressBloc extends Bloc<AddAddressEvent, AddAddressDataState> {
                 addAddressApi: AddAddressApi(CollectionNetworkClient().dio)),
         super(AddAddressDataState()) {
     on<IntialDataEvent>(_fetchIntialData);
+    on<LocateFromMapEvent>(_locatefromMap);
     on<UpdateFieldDataEvent>(_updateFieldData);
     on<UpdatePinCodeEvent>(_updatePincode);
     on<SubmitButtonEvent>(_submitButton);
@@ -48,6 +48,8 @@ class AddAddressBloc extends Bloc<AddAddressEvent, AddAddressDataState> {
     emit(state.copyWith(
         addAddressStatus: AddAddressStatus.showloader,
         stateCounter: uniqueStateCounter()));
+    AddAddressEntity addAddressEntity =
+        state.addAddressEntity ?? AddAddressEntity();
     Result<AddAddressResponseModel>? result =
         await addAddressRepository?.addAddressForHpa(event.hpaNumber,
             event.phoneNumber, event.addressType, addAddressEntity);
@@ -63,6 +65,8 @@ class AddAddressBloc extends Bloc<AddAddressEvent, AddAddressDataState> {
   }
 
   void updateAddressEntity(PinCodeAddressEnity? pinCodeAddressEnity) {
+    AddAddressEntity addAddressEntity =
+        state.addAddressEntity ?? AddAddressEntity();
     addAddressEntity.cityVillage =
         pinCodeAddressEnity != null ? pinCodeAddressEnity.cityVillage : "";
     addAddressEntity.cityVillageCode =
@@ -84,6 +88,8 @@ class AddAddressBloc extends Bloc<AddAddressEvent, AddAddressDataState> {
   FutureOr<void> _updatePincode(
       UpdatePinCodeEvent event, Emitter<AddAddressDataState> emit) async {
     if (!event.pinCodeError) {
+      AddAddressEntity addAddressEntity =
+          state.addAddressEntity ?? AddAddressEntity();
       addAddressEntity.pincode = event.pinCode;
       addAddressEntity.isPinCodeValid = false;
       if (event.pinCode.length < 3) {
@@ -99,10 +105,41 @@ class AddAddressBloc extends Bloc<AddAddressEvent, AddAddressDataState> {
         validateFields(emit);
       }
     } else {
+      AddAddressEntity addAddressEntity =
+          state.addAddressEntity ?? AddAddressEntity();
       updateAddressEntity(null);
       addAddressEntity.isPinCodeValid = false;
       validateFields(emit);
     }
+  }
+
+  FutureOr<void> _locatefromMap(
+      LocateFromMapEvent event, Emitter<AddAddressDataState> emit) async {
+    AddAddressEntity addAddressEntity =
+        state.addAddressEntity ?? AddAddressEntity();
+    addAddressEntity.addressLine1 = event.addressLine1;
+    addAddressEntity.addressLine2 = event.addressLine2;
+    addAddressEntity.addressLine3 = event.addressLine3;
+    addAddressEntity.cityVillage = event.city;
+    addAddressEntity.state = event.state;
+    addAddressEntity.district = event.district;
+    addAddressEntity.pincode = event.pinCode;
+    addAddressEntity.isPinCodeValid = true;
+    addAddressEntity.isSubmitEnabled = true;
+    addAddressEntity.fullAddress = event.fullAddress;
+    addAddressEntity.latitiude = event.latitude;
+    addAddressEntity.longitude = event.longitude;
+    addAddressEntity.taluka = "";
+    addAddressEntity.talukaCode = "";
+    addAddressEntity.cityVillageCode = "";
+    addAddressEntity.stateCode = "";
+    addAddressEntity.districtCode = "";
+    emit(state.copyWith(
+        addAddressStatus: AddAddressStatus.locateFromMap,
+        isSubmitEnabled: true,
+        isLocateAddressFromMap: true,
+        addAddressEntity: addAddressEntity,
+        stateCounter: uniqueStateCounter()));
   }
 
   FutureOr<void> _fetchIntialData(
@@ -110,6 +147,8 @@ class AddAddressBloc extends Bloc<AddAddressEvent, AddAddressDataState> {
 
   FutureOr<void> _updateFieldData(
       UpdateFieldDataEvent event, Emitter<AddAddressDataState> emit) async {
+    AddAddressEntity addAddressEntity =
+        state.addAddressEntity ?? AddAddressEntity();
     switch (event.addAddressFields) {
       case AddAddressFields.addressLine1:
         addAddressEntity.addressLine1 = event.value;
@@ -137,6 +176,8 @@ class AddAddressBloc extends Bloc<AddAddressEvent, AddAddressDataState> {
   }
 
   void validateFields(Emitter<AddAddressDataState> emit) {
+    AddAddressEntity addAddressEntity =
+        state.addAddressEntity ?? AddAddressEntity();
     if ((addAddressEntity.addressLine1 ?? "").isEmpty) {
       addAddressEntity.isSubmitEnabled = false;
     } else if ((addAddressEntity.addressLine2 ?? "").isEmpty) {
@@ -147,6 +188,7 @@ class AddAddressBloc extends Bloc<AddAddressEvent, AddAddressDataState> {
       addAddressEntity.isSubmitEnabled = true;
     }
     emit(state.copyWith(
+        addAddressStatus: AddAddressStatus.none,
         addAddressEntity: addAddressEntity,
         stateCounter: uniqueStateCounter()));
   }

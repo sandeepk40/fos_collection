@@ -23,20 +23,26 @@ class LocateFromMapEvent extends AddAddressEvent {
   String? taluka;
   String district;
   String state;
-  String address;
   String addressLine1;
   String addressLine2;
   String addressLine3;
+  String fullAddress;
+  String pinCode;
+  double latitude;
+  double longitude;
 
   LocateFromMapEvent({
-    required this.address,
     required this.city,
     this.taluka,
     required this.district,
+    required this.latitude,
+    required this.longitude,
     required this.state,
     required this.addressLine1,
     required this.addressLine2,
     required this.addressLine3,
+    required this.fullAddress,
+    required this.pinCode,
   });
 }
 

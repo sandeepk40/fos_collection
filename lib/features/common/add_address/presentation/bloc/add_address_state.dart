@@ -7,6 +7,7 @@ enum AddAddressStatus {
   addAddressFailure,
   noInternet,
   none,
+  locateFromMap,
 }
 
 class AddAddressDataState extends Equatable {

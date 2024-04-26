@@ -16,6 +16,9 @@ class AddAddressEntity extends Equatable {
   String? districtCode;
   String? state;
   String? stateCode;
+  String? fullAddress;
+  double? latitiude;
+  double? longitude;
   bool? isSubmitEnabled;
 
   AddAddressEntity({
@@ -33,6 +36,9 @@ class AddAddressEntity extends Equatable {
     this.stateCode,
     this.isSubmitEnabled,
     this.isPinCodeValid,
+    this.fullAddress,
+    this.latitiude,
+    this.longitude,
   });
 
   @override
@@ -50,6 +56,9 @@ class AddAddressEntity extends Equatable {
         state,
         stateCode,
         isPinCodeValid,
+        fullAddress,
+        latitiude,
+        longitude,
         isSubmitEnabled
       ];
 }

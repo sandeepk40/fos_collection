@@ -4,13 +4,15 @@ enum LocateOnMapStatus {
   initial,
   showloader,
   success,
+  currentLocationNotFound,
   none,
 }
 
 class LocateOnMapDataState extends Equatable {
   const LocateOnMapDataState({
     this.locateOnMapStatus,
-    // this.latLng,
+    this.latLng,
+    this.locateMapAddress,
     this.stateCounter,
     this.key,
   });
@@ -19,22 +21,26 @@ class LocateOnMapDataState extends Equatable {
   final int? stateCounter;
 
   //TODO: This will use in later part
-  // final LatLng? latLng;
+  final LatLng? latLng;
+  final LocateMapAddress? locateMapAddress;
   final LocateOnMapStatus? locateOnMapStatus;
 
   LocateOnMapDataState copyWith(
       {Key? key,
       final LocateOnMapStatus? locateOnMapStatus,
-      // final LatLng? latLng,
+      final LatLng? latLng,
+      final LocateMapAddress? locateMapAddress,
       final int? stateCounter}) {
     return LocateOnMapDataState(
       key: key ?? this.key,
-      // latLng: latLng ?? this.latLng,
+      latLng: latLng ?? this.latLng,
       locateOnMapStatus: locateOnMapStatus ?? this.locateOnMapStatus,
+      locateMapAddress: locateMapAddress ?? this.locateMapAddress,
       stateCounter: stateCounter ?? this.stateCounter,
     );
   }
 
   @override
-  List<Object?> get props => [key, locateOnMapStatus, stateCounter];
+  List<Object?> get props =>
+      [key, locateOnMapStatus, stateCounter, locateMapAddress, latLng];
 }

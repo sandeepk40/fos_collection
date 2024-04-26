@@ -1,4 +1,4 @@
-part of 'locate_on_map_bloc.dart';
+part of '../../../locate_map/presentation/bloc/locate_on_map_bloc.dart';
 
 @immutable
 abstract class LocateOnMapEvent {}

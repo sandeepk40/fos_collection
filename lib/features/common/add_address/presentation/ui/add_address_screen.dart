@@ -108,34 +108,6 @@ class _AddAdressViewState extends State<AddAdressView> {
   }
 
   void addListenerFormFields(BuildContext context) {
-    textEditingControllerCity?.addListener(() {
-      widget.addAddressScreenActions?.updateFieldValueEvent(
-          textEditingControllerCity?.text ?? "",
-          context,
-          AddAddressFields.cityVillage);
-    });
-
-    textEditingControllerTaluka?.addListener(() {
-      widget.addAddressScreenActions?.updateFieldValueEvent(
-          textEditingControllerTaluka?.text ?? "",
-          context,
-          AddAddressFields.taluka);
-    });
-
-    textEditingControllerDistrict?.addListener(() {
-      widget.addAddressScreenActions?.updateFieldValueEvent(
-          textEditingControllerDistrict?.text ?? "",
-          context,
-          AddAddressFields.district);
-    });
-
-    textEditingControllerState?.addListener(() {
-      widget.addAddressScreenActions?.updateFieldValueEvent(
-          textEditingControllerState?.text ?? "",
-          context,
-          AddAddressFields.state);
-    });
-
     textEditingControllerAddressLine1?.addListener(() {
       widget.addAddressScreenActions?.updateFieldValueEvent(
           textEditingControllerAddressLine1?.text ?? "",
@@ -248,6 +220,15 @@ class _AddAdressViewState extends State<AddAdressView> {
           textEditingControllerDistrict?.text =
               state.addAddressEntity?.district ?? "";
 
+          if (state.addAddressStatus == AddAddressStatus.locateFromMap) {
+            textEditingControllerAddressLine1?.text =
+                state.addAddressEntity?.addressLine1 ?? "";
+            textEditingControllerAddressLine2?.text =
+                state.addAddressEntity?.addressLine2 ?? "";
+            textEditingControllerAddressLine3?.text =
+                state.addAddressEntity?.addressLine3 ?? "";
+          }
+
           return Container(
             key: AddAddressWidgetKeys.addAddressFieldContainer,
             color: context.getColor(AppColor.primary_background_white),
@@ -288,12 +269,15 @@ class _AddAdressViewState extends State<AddAdressView> {
                                 isOutLinedSearchBox: true,
                               ),
                               CurrentAddressWidget(
+                                latitude: state.addAddressEntity?.latitiude,
+                                longitude: state.addAddressEntity?.longitude,
                                 isLocationSelected:
                                     state.isLocateAddressFromMap ?? false,
-                                address: "",
-                                locateOnMap: () {
+                                address: state.addAddressEntity?.fullAddress,
+                                locateOnMap: (latitude, longitude) {
                                   widget.addAddressScreenActions
-                                      ?.openLocateOnMap(addressSelected: () {});
+                                      ?.openLocateOnMap(
+                                          context, latitude, longitude);
                                 },
                               ),
                               OutlinedTextFieldWidgetV2(
@@ -384,7 +368,10 @@ class _AddAdressViewState extends State<AddAdressView> {
                                 selectedValue:
                                     state.addAddressEntity?.pincode ?? "",
                                 isEditable:
-                                    state.isLocateAddressFromMap ?? true,
+                                    state.isLocateAddressFromMap != null &&
+                                            state.isLocateAddressFromMap == true
+                                        ? false
+                                        : true,
                               ),
                               OutlinedTextFieldWidgetV2(
                                 isMandatory: true,

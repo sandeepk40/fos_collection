@@ -8,14 +8,11 @@ import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:fos_collection/features/common/add_address/presentation/bloc/locate_on_map_bloc.dart";
-
-//TODO: This will use in later part
-// import "package:google_maps_flutter/google_maps_flutter.dart";
-
-import "../../../../../core/extensions/collection_localization_extension.dart";
-import "../../add_address_widget_keys.dart";
-import "locate_on_map_screen_actions.dart";
+import 'package:fos_collection/features/common/locate_map/presentation/bloc/locate_on_map_bloc.dart';
+import "package:google_maps_flutter/google_maps_flutter.dart";
+import '../../../../../core/extensions/collection_localization_extension.dart';
+import '../../../add_address/add_address_widget_keys.dart';
+import 'locate_on_map_screen_actions.dart';
 
 class LocateOnMapScreen extends StatelessWidget {
   const LocateOnMapScreen({
@@ -52,26 +49,19 @@ class LocateOnMapView extends StatefulWidget {
 }
 
 class _LocateOnMapViewState extends State<LocateOnMapView> {
-  //TODO: This will use in later part
-  // late GoogleMapController mapController;
-  // LatLng _center = LatLng(0, 0);
-  // Set<Marker> _markers = {};
+  late GoogleMapController mapController;
+  LatLng _center = LatLng(0, 0);
+  Set<Marker> _markers = {};
 
-  //TODO: This will use in later part
-  // void _onMapCreated(GoogleMapController googleMapController) {
-  //   mapController = googleMapController;
-  // }
+  void _onMapCreated(GoogleMapController googleMapController) {
+    mapController = googleMapController;
+  }
 
-  //TODO: This will use in later part
-  // void _onMapTapped(LatLng latLng, BuildContext context) {
-  //   setState(() {
-  //     _markers.clear();
-  //     _markers.add(
-  //       Marker(markerId: MarkerId(latLng.toString()), position: latLng),
-  //     );
-  //     _center = latLng;
-  //   });
-  // }
+  void _onMapTapped(LatLng latLng, BuildContext context) {
+    _markers.clear();
+    BlocProvider.of<LocateOnMapBloc>(context).add(UpdateLocationOnMap(
+        latitude: latLng.latitude, longitude: latLng.longitude));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -102,47 +92,52 @@ class _LocateOnMapViewState extends State<LocateOnMapView> {
         builder: (context, state) {
           return Stack(
             children: [
-              Column(
-                children: [
-                  Expanded(
-                    child: Container(),
-                    //TODO: This will use in later part
-                    // child: GoogleMap(
-                    //   onMapCreated: _onMapCreated,
-                    //   onTap: (latLng) {
-                    //     _onMapTapped(latLng, context);
-                    //   },
-                    //   markers: _markers,
-                    //   initialCameraPosition: CameraPosition(
-                    //       target: state.latLng ?? LatLng(0, 0), zoom: 5.0),
-                    // ),
-                  ),
-                  Container(
-                    decoration: BoxDecoration(
-                      color: AppColors.primaryWhite,
-                      borderRadius: BorderRadius.circular(Constants.kSize10),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.grey.withOpacity(0.3),
-                          blurRadius: Constants.kSize10,
-                        ),
-                      ],
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.all(
-                        Constants.kPadding20,
-                      ),
-                      child: FilledButtonWidget(
-                        onButtonPress: () async {
-                          widget.locateOnMapScreenActions?.onConfirmTap();
+              if (state.locateOnMapStatus == LocateOnMapStatus.success) ...[
+                Column(
+                  children: [
+                    Expanded(
+                      child: GoogleMap(
+                        onMapCreated: _onMapCreated,
+                        onTap: (latLng) {
+                          _onMapTapped(latLng, context);
                         },
-                        title: context
-                            .dispositionAndDepositionLocalization.confirmText,
+                        markers: _markers
+                          ..add(
+                            Marker(
+                                markerId: MarkerId(state.latLng.toString()),
+                                position: state.latLng ?? LatLng(0, 0)),
+                          ),
+                        initialCameraPosition: CameraPosition(
+                            target: state.latLng ?? LatLng(0, 0), zoom: 17.0),
                       ),
                     ),
-                  )
-                ],
-              ),
+                    Container(
+                      decoration: BoxDecoration(
+                        color: AppColors.primaryWhite,
+                        borderRadius: BorderRadius.circular(Constants.kSize10),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.grey.withOpacity(0.3),
+                            blurRadius: Constants.kSize10,
+                          ),
+                        ],
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(
+                          Constants.kPadding20,
+                        ),
+                        child: FilledButtonWidget(
+                          onButtonPress: () async {
+                            widget.locateOnMapScreenActions?.onConfirmTap(state.locateMapAddress);
+                          },
+                          title: context
+                              .dispositionAndDepositionLocalization.confirmText,
+                        ),
+                      ),
+                    )
+                  ],
+                ),
+              ],
               if (state.locateOnMapStatus == LocateOnMapStatus.showloader) ...[
                 Container(
                   key: AddAddressWidgetKeys.loader,

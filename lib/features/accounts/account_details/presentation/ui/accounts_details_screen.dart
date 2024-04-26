@@ -1277,17 +1277,13 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
           "${NACHConstants.kCoBorrower} $count", () => element.name());
     });
 
-    collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
-      return SelectBankAccountScreen(
+    widget.accountDetailsScreenActions?.navigateToSelectBankAccountScreen(
         installmentAmount:
             accountDetailsEntity?.loanDetailsEntity?.installmentAmount ?? 0.0,
         listContactNumber: widget.listContactNumber,
-        hpaNumber: accountDetailsEntity?.paymentHistoryEntity?.hpaNo ?? "",
         borrowerCoBorrowersMap: borrowerCoBorrowersMap,
-        isIndividual: isIndividual,
-      );
-    }));
+        hpaNumber: accountDetailsEntity?.paymentHistoryEntity?.hpaNo ?? "",
+        isIndividual: isIndividual);
   }
 
   void _showPleaseWaitDialog(

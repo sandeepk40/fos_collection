@@ -1272,6 +1272,24 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'This message is to confirm that we have resolved and closed your ticket Number'**
   String get ticketResolvedSubtitle;
+
+  /// No description provided for @nachInActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Register NACH(Inactive)'**
+  String get nachInActive;
+
+  /// No description provided for @nachPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Register NACH(Pending)'**
+  String get nachPending;
+
+  /// No description provided for @nachDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Register NACH(Declined)'**
+  String get nachDeclined;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

@@ -593,9 +593,6 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get ticketHasBeenResolved => 'Your ticket has been resolved';
 
   @override
-  String get ticketResolvedSubtitle => 'This message is to confirm that we have resolved and closed your ticket Number';
-
-  @override
   String get latestComment => 'Latest comment';
 
   @override

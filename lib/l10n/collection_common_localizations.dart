@@ -1278,6 +1278,18 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'Latest comment'**
   String get latestComment;
+
+  /// No description provided for @helpdeskNotificationSubtitlePrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Ticket number'**
+  String get helpdeskNotificationSubtitlePrefix;
+
+  /// No description provided for @helpdeskNotificationSubtitleSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'has been resolved by the support team. To know more click here'**
+  String get helpdeskNotificationSubtitleSuffix;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

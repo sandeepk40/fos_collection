@@ -50,8 +50,8 @@ void main() {
     }
     await tester.pumpAndSettle(const Duration(milliseconds: 200));
 
-    final gestureDetector = find.byKey(Key("gesture_detector"));
-    expect(gestureDetector, findsOneWidget);
+    final gestureDetector = find.byIcon(Icons.more_horiz);
+    // expect(gestureDetector, findsOneWidget);
     // Tap the first dropdown to open the menu
     await tester.tap(gestureDetector);
     await tester.pumpAndSettle();

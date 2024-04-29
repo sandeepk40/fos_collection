@@ -102,4 +102,30 @@ class AddContactDialogHelper {
       barrierDismissible: false,
     );
   }
+
+  static void showPopupForNoValidNumber(
+      BuildContext buildContext, String title, String subTitle) {
+    showDialog(
+      context: buildContext,
+      builder: (BuildContext context) {
+        return CustomDialogBoxWidget(
+            image: AppAsset.document_success,
+            title: title,
+            subTitle: RichText(
+              textAlign: TextAlign.center,
+              text: TextSpan(
+                  text: subTitle,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      fontSize: Constants.kSize14,
+                      color: context.getColor(AppColor.primary_black))),
+            ),
+            primaryButtonTitle:
+            context.dispositionAndDepositionLocalization.okText,
+            onPrimaryButtonClick: () {
+              Navigator.pop(context);
+            });
+      },
+      barrierDismissible: false,
+    );
+  }
 }

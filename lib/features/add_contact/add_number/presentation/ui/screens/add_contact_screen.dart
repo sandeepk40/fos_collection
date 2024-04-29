@@ -126,7 +126,7 @@ class AddContactScreenView extends StatelessWidget {
                 }
 
                 if (state.alert == AddContactAlert.noValidNumber) {
-                  UserRestrictionsDialogHelper.showPopupForMoreScreen(
+                  AddContactDialogHelper.showPopupForNoValidNumber(
                       context,
                        context.collectionCommonLocalization.noValidNumberForAuthentication,
                       "");

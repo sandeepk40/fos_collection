@@ -10,15 +10,15 @@ final ticketDetailSucsessResponse = json.decode('''{
   "status": "success",
   "errorMessage":"",
   "data": {
-        "intialComment": "Decrypted error response successful",
-        "ticketId": "ticket123",
+    "ticket" : {  "intialComment": "Decrypted error response successful",
+        "ticketId": 123,
         "issueSubType": "Technical error",
         "issueType": "Deep technical error",
         "createdOn": "23 May 2023",
         "attachments": [
           
         ],
-        "status": "Open"
+        "status": "OPEN"}
   },
   "errorResponse":null
 }''');

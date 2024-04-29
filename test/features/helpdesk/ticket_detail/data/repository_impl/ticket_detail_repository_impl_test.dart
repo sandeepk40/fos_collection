@@ -69,9 +69,9 @@ void main() {
       when(() => mockTicketDetailSuccessApi.updateTicketDetail(
           ticketDetailUpdateRequestModel:
               TicketDetailUpdateRequestModel(attachments: [], description: ""),
-          ticketId: "ticket123"));
+          ticketId: "123"));
       final result = await mockTicketRepositoryImpl.updateTicketDetailData(
-          ticketId: "ticket123",
+          ticketId: "123",
           ticketDetailUpdateRequestModel:
               TicketDetailUpdateRequestModel(attachments: [], description: ""));
       expect(result.status, Status.Success);
@@ -83,9 +83,9 @@ void main() {
           ticketDetailApi: mockTicketDetailFailureApi);
       when(() => mockTicketDetailFailureApi.updateTicketDetail(
               ticketDetailUpdateRequestModel:  TicketDetailUpdateRequestModel(attachments: [], description: ""),
-              ticketId: "ticket123"));
+              ticketId: "123"));
       final result = await mockTicketRepositoryImpl.updateTicketDetailData(
-          ticketId: "ticket123",
+          ticketId: "123",
           ticketDetailUpdateRequestModel:  TicketDetailUpdateRequestModel(attachments: [], description: ""));
       expect(result.status, Status.Failure);
     });

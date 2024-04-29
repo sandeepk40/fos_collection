@@ -143,6 +143,7 @@ AllocatedAccountOfflineModel _$AllocatedAccountOfflineModelFromJson(
       loanDetails: json['loanDetails'] == null
           ? null
           : LoanDetails.fromJson(json['loanDetails'] as Map<String, dynamic>),
+      linkedLoanCount: json['linkedLoanCount'] as int? ?? 0,
     );
 
 Map<String, dynamic> _$AllocatedAccountOfflineModelToJson(
@@ -219,6 +220,7 @@ Map<String, dynamic> _$AllocatedAccountOfflineModelToJson(
       'followupDate': instance.followupDate,
       'vehicleDetails': instance.vehicleDetails,
       'loanDetails': instance.loanDetails,
+      'linkedLoanCount': instance.linkedLoanCount,
     };
 
 ContactNumberListModel _$ContactNumberListModelFromJson(

@@ -54,16 +54,16 @@ void main() {
                 allocatedAccountOfflineResp.offlineData?.allocatedAccounts,
             totalCount: 100));
     when(() => mockApi.fetchAllocatedAccountsForOffline(
-          pageNumber: 0,
-          pageSize: 50,
-          isOffline: true,
-        )).thenAnswer((_) => Future.value(response));
+        pageNumber: 0,
+        pageSize: 50,
+        isOffline: true,
+        userIds: "100005761")).thenAnswer((_) => Future.value(response));
     when(() => mockDBSource.storeAllocatedAccounts(any()))
         .thenAnswer((_) => Future.value(true));
 
     // Act
-    Result<AllocatedAccountOfflineDataEntity> result =
-        await repositoryImpl.fetchAllocatedAccountsForOffline(null, 0, 50);
+    Result<AllocatedAccountOfflineDataEntity> result = await repositoryImpl
+        .fetchAllocatedAccountsForOffline(null, 0, 50, "100005761");
     // Expect
     verify(() => mockDBSource.storeAllocatedAccounts(any()));
     expect(result.status, Status.Success);
@@ -85,16 +85,19 @@ void main() {
       ),
     );
     when(() => mockApi.fetchAllocatedAccountsForOffline(
-          pageNumber: 0,
-          pageSize: 50,
-          isOffline: true,
-        )).thenAnswer((_) => Future.value(response));
+        pageNumber: 0,
+        pageSize: 50,
+        isOffline: true,
+        userIds: "userId")).thenAnswer((_) => Future.value(response));
     when(() => mockDBSource.storeAllocatedAccounts(any()))
         .thenAnswer((_) => Future.value(false));
-
+    when(() =>
+            mockDBSource.getLinkedLoanCountFromAllocatedAccountDB(any(), any()))
+        .thenAnswer((_) => 2);
     // Act
-    Result<AllocatedAccountOfflineDataEntity> result =
-        await repositoryImpl.fetchAllocatedAccountsForOffline(null, 0, 50);
+    Result<AllocatedAccountOfflineDataEntity> result = await repositoryImpl
+        .fetchAllocatedAccountsForOffline(null, 0, 50, "userId");
+
     // Expect
     verify(() => mockDBSource.storeAllocatedAccounts(any()));
     expect(result.status, Status.Failure);
@@ -107,14 +110,16 @@ void main() {
     AllocatedAccountOfflineResp response = AllocatedAccountOfflineResp.fromJson(
         allocatedAccountOfflineRespMapFailure);
     when(() => mockApi.fetchAllocatedAccountsForOffline(
-          pageNumber: 0,
-          pageSize: 50,
-          isOffline: true,
-        )).thenAnswer((_) => Future.value(response));
-
+        pageNumber: 0,
+        pageSize: 50,
+        isOffline: true,
+        userIds: "userId")).thenAnswer((_) => Future.value(response));
+    when(() =>
+            mockDBSource.getLinkedLoanCountFromAllocatedAccountDB(any(), any()))
+        .thenAnswer((_) => 2);
     // Act
-    Result<AllocatedAccountOfflineDataEntity> result =
-        await repositoryImpl.fetchAllocatedAccountsForOffline(null, 0, 50);
+    Result<AllocatedAccountOfflineDataEntity> result = await repositoryImpl
+        .fetchAllocatedAccountsForOffline(null, 0, 50, "userId");
     // Expect
     verifyNever(() => mockDBSource.storeAllocatedAccounts(any()));
     expect(result.status, Status.Failure);
@@ -125,14 +130,14 @@ void main() {
   test("fetchAllocatedAccountsForOffline, failure => Api Error", () async {
     // Arrange
     when(() => mockApi.fetchAllocatedAccountsForOffline(
-          pageNumber: 0,
-          pageSize: 50,
-          isOffline: true,
-        )).thenAnswer((_) => throw Exception("Api Error"));
+        pageNumber: 0,
+        pageSize: 50,
+        isOffline: true,
+        userIds: "userId")).thenAnswer((_) => throw Exception("Api Error"));
 
     // Act
-    Result<AllocatedAccountOfflineDataEntity> result =
-        await repositoryImpl.fetchAllocatedAccountsForOffline(null, 0, 50);
+    Result<AllocatedAccountOfflineDataEntity> result = await repositoryImpl
+        .fetchAllocatedAccountsForOffline(null, 0, 50, "userId");
     // Expect
     verifyNever(() => mockDBSource.storeAllocatedAccounts(any()));
     expect((result as Fail<AllocatedAccountOfflineDataEntity>).errorMessage,
@@ -142,14 +147,14 @@ void main() {
   test("fetchAllocatedAccountsForOffline, failure => Api Error", () async {
     // Arrange
     when(() => mockApi.fetchAllocatedAccountsForOffline(
-          pageNumber: 0,
-          pageSize: 50,
-          isOffline: true,
-        )).thenAnswer((_) => throw Error());
+        pageNumber: 0,
+        pageSize: 50,
+        isOffline: true,
+        userIds: "userId")).thenAnswer((_) => throw Error());
 
     // Act
-    Result<AllocatedAccountOfflineDataEntity> result =
-        await repositoryImpl.fetchAllocatedAccountsForOffline(null, 0, 50);
+    Result<AllocatedAccountOfflineDataEntity> result = await repositoryImpl
+        .fetchAllocatedAccountsForOffline(null, 0, 50, "userId");
     // Expect
     verifyNever(() => mockDBSource.storeAllocatedAccounts(any()));
     expect((result as Fail<AllocatedAccountOfflineDataEntity>).errorMessage,

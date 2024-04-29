@@ -1,21 +1,20 @@
 part of "record_ptp_bloc.dart";
 
 class RecordPtpDataState extends Equatable {
-  RecordPtpDataState(
-      {this.ptpMomState = RecordPtpStateStatus.initial,
-      this.recordPtpEntity,
-      this.fieldError,
-      this.showMessage,
-      this.showLoader,
-      this.recordPtpMomAlert,
-      this.collectPaymentScreenNavigation = false,
-      this.stateCounter = 0,
-      this.restriction,
-      this.isUnDepositedPayments = false,
-      this.unDepositedPaymentsErrMsg,
-        this.key
-
-      });
+  RecordPtpDataState({
+    this.ptpMomState = RecordPtpStateStatus.initial,
+    this.recordPtpEntity,
+    this.fieldError,
+    this.showMessage,
+    this.showLoader,
+    this.recordPtpMomAlert,
+    this.collectPaymentScreenNavigation = false,
+    this.stateCounter = 0,
+    this.restriction,
+    this.isUnDepositedPayments = false,
+    this.unDepositedPaymentsErrMsg,
+    this.key,
+  });
 
   final RecordPtpStateStatus ptpMomState;
   final RecordPtpEntity? recordPtpEntity;
@@ -29,7 +28,6 @@ class RecordPtpDataState extends Equatable {
   final int? stateCounter;
   final List<RestrictionType>? restriction;
   Key? key;
-
 
   RecordPtpDataState copyWith(
       {Key? key,
@@ -45,19 +43,19 @@ class RecordPtpDataState extends Equatable {
       String? unDepositedPaymentsErrMsg,
       int? stateCounter}) {
     return RecordPtpDataState(
-        key: key ?? this.key,
-        ptpMomState: ptpMomState ?? this.ptpMomState,
-        recordPtpEntity: recordPtpEntity ?? this.recordPtpEntity,
-        fieldError: fieldError?.copyWith() ?? this.fieldError,
-        showMessage: showMessage ?? this.showMessage,
-        showLoader: showLoader ?? this.showLoader,
-        recordPtpMomAlert: recordPtpMomAlert?.copyWith() ?? null,
-        collectPaymentScreenNavigation: collectPaymentScreenNavigation ?? false,
-        isUnDepositedPayments: isUnDepositedPayments ?? false,
-        unDepositedPaymentsErrMsg:
-            unDepositedPaymentsErrMsg ?? this.unDepositedPaymentsErrMsg,
-        stateCounter: stateCounter ?? this.stateCounter,
-        restriction: restriction ?? null
+      key: key ?? this.key,
+      ptpMomState: ptpMomState ?? this.ptpMomState,
+      recordPtpEntity: recordPtpEntity ?? this.recordPtpEntity,
+      fieldError: fieldError?.copyWith() ?? this.fieldError,
+      showMessage: showMessage ?? this.showMessage,
+      showLoader: showLoader ?? this.showLoader,
+      recordPtpMomAlert: recordPtpMomAlert?.copyWith() ?? null,
+      collectPaymentScreenNavigation: collectPaymentScreenNavigation ?? false,
+      isUnDepositedPayments: isUnDepositedPayments ?? false,
+      unDepositedPaymentsErrMsg:
+          unDepositedPaymentsErrMsg ?? this.unDepositedPaymentsErrMsg,
+      stateCounter: stateCounter ?? this.stateCounter,
+      restriction: restriction ?? null,
     );
   }
 
@@ -74,7 +72,5 @@ class RecordPtpDataState extends Equatable {
         stateCounter,
         restriction,
         key,
-
-  ];
+      ];
 }
-

@@ -30,7 +30,7 @@ class MediaWidget extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(
                       left: Constants.kSize40, top: Constants.kSize15),
-                  child: GestureDetector(
+                  child: InkWell(
                     key: const Key("gesture_detector"),
                     onTap: () {
                       showAlert(index, context);
@@ -72,6 +72,7 @@ class MediaWidget extends StatelessWidget {
     showDialog(context: context,
         builder: (BuildContext context) {
           return AlertDialog(
+            key: const Key("delete_item_alert"),
             title:  Text(context.dispositionAndDepositionLocalization.doYouWantToDeleteThisItemText),
             actions: [
               ElevatedButton(

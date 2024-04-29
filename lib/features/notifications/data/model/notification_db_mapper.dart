@@ -35,6 +35,24 @@ class NotificationDbMapper {
                 );
               }
             }
+          } else if (element == kHelpdeskNotificationType) {
+            for (var item in categorisedNotifications) {
+              for (NotificationsListData data
+                  in (item.notificationsListData ?? [])) {
+                notificationDBDataList.add(
+                  CollectionsNotificationsDB(
+                    ObjectId().toString(),
+                    notificationTime: data.notificationDateTime,
+                    notificationType: element,
+                    ticketid: data.ticketid,
+                    allocateduser: data.allocateduser,
+                    ticketstatus: data.ticketstatus,
+                    isNotificationRead: false,
+                    receiptNumber: data.receiptNo,
+                  ),
+                );
+              }
+            }
           } else {
             List<NotificationsListData> categorisedClubbedNotification = [];
             for (var element in categorisedNotifications) {

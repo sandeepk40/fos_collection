@@ -1,7 +1,11 @@
 import "package:clock/clock.dart";
+import "package:database/collection/remote_config/remote_config_db_source_impl.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
 import "package:fos_collection/features/common/services/data/respository_impl/common_service_repository_impl.dart";
+import "package:fos_collection/features/common/services/data/respository_impl/remote_config_repository_impl.dart";
+import "package:fos_collection/features/common/services/domain/repository/remote_config_repository.dart";
+import "package:fos_collection/features/common/services/remote_config/remote_config_service.dart";
 import "package:fos_collection/features/data_sync/inbound/data/repository_impl/config_master_data_repository_impl.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
@@ -36,6 +40,11 @@ class MockConfigMasterDataRepository extends Mock
 
 class MockStorage extends Mock implements Storage {}
 
+class MockRemoteConfigService extends Mock implements RemoteConfigService {}
+
+class MockRemoteConfigDataDBSource extends Mock
+    implements RemoteConfigDataDBSource {}
+
 void main() {
   late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
   late MockAllocatedAccountSyncManager mockAllocatedAccountSyncManager;
@@ -46,6 +55,7 @@ void main() {
   late MockIsolateOutboundSyncManager mockIsolateOutboundSyncManager;
   late MockConfigMasterDataRepository mockConfigMasterDataRepository;
   late MockStorage mockStorage;
+  late RemoteConfigRepository remoteConfigRepository;
 
   setUp(() {
     mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
@@ -56,6 +66,9 @@ void main() {
     mockIsolateOutboundSyncManager = MockIsolateOutboundSyncManager();
     mockConfigMasterDataRepository = MockConfigMasterDataRepository();
     mockStorage = MockStorage();
+    remoteConfigRepository = RemoteConfigRepositoryImpl(
+        remoteConfigManager: MockRemoteConfigService(),
+        remoteConfigDataDBSource: MockRemoteConfigDataDBSource());
     bloc = CollectionDashboardBloc(
         connectivityInfo: mockNetworkConnectivityInfo,
         accountSyncManager: mockAllocatedAccountSyncManager,
@@ -64,7 +77,8 @@ void main() {
         commonServiceRepository: mockCommonServiceRepository,
         isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
         configMasterDataRepository: mockConfigMasterDataRepository,
-        localStorage: mockStorage);
+        localStorage: mockStorage,
+        remoteConfigRepository: remoteConfigRepository);
   });
 
   tearDown(() {
@@ -175,10 +189,10 @@ void main() {
     // Arrange: Stubbing
     stubbingSuccess(currentDate: currentDate);
     when(() => mockStorage.getItem(
-        key: LocalStorageConstants.offlineAppAccessCountKey))
+            key: LocalStorageConstants.offlineAppAccessCountKey))
         .thenAnswer((_) => Future.value(1));
     when(() => mockStorage.getItem(
-        key: LocalStorageConstants.lastAppAccessDateKey))
+            key: LocalStorageConstants.lastAppAccessDateKey))
         .thenAnswer((_) => Future.value(clock.now()));
     when(() => mockStorage.setItem(
         key: LocalStorageConstants.offlineAppAccessCountKey,
@@ -209,11 +223,11 @@ void main() {
     // Arrange: Stubbing
     stubbingSuccess(currentDate: currentDate);
     when(() => mockStorage.getItem(
-        key: LocalStorageConstants.offlineAppAccessCountKey))
+            key: LocalStorageConstants.offlineAppAccessCountKey))
         .thenAnswer((_) => Future.value(3));
     when(() => mockStorage.getItem(
-        key: LocalStorageConstants.lastAppAccessDateKey))
-        .thenAnswer((_) => Future.value(DateTime(2024,3,24)));
+            key: LocalStorageConstants.lastAppAccessDateKey))
+        .thenAnswer((_) => Future.value(DateTime(2024, 3, 24)));
     //assert Later
     final expectedStates = [
       CollectionDashboardDataState(

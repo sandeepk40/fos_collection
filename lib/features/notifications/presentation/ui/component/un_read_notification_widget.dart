@@ -66,7 +66,7 @@ class UnReadNotificationCardWidget extends StatelessWidget {
                     ],
                   ),
                   Text(
-                    "${_getReadableContent(item.notificationType, item.loanAccounts?.length ?? 0, receiptNumber: item.receiptNo, errorReportedDate: item.errorReportedDate, context: context)}",
+                    "${_getReadableContent(item.notificationType, item.loanAccounts?.length ?? 0, receiptNumber: item.receiptNo, errorReportedDate: item.errorReportedDate, ticketId: item.ticketid, context: context)}",
                     style: TextStyle(
                         fontWeight: FontWeight.normal,
                         color: context.getColor(AppColor.primary_black)),
@@ -89,6 +89,9 @@ class UnReadNotificationCardWidget extends StatelessWidget {
       case kCCReferredNotificationType:
         return context.collectionCommonLocalization.newCCCaseNotificationHeader;
 
+      case kHelpdeskNotificationType:
+        return context.collectionCommonLocalization.ticketHasBeenResolved;
+
       case kReceiptWithErrorNotificationType:
         return context
             .collectionCommonLocalization.receiptWithErrorNotificationHeader;
@@ -100,6 +103,7 @@ class UnReadNotificationCardWidget extends StatelessWidget {
   String? _getReadableContent(String? category, int count,
       {String? receiptNumber,
       String? errorReportedDate,
+      String? ticketId,
       required BuildContext context}) {
     switch (category) {
       case kAllocatedAccountsNotificationType:
@@ -107,6 +111,12 @@ class UnReadNotificationCardWidget extends StatelessWidget {
 
       case kCCReferredNotificationType:
         return "${context.collectionCommonLocalization.ccNotificationBodyPrefix} $count ${context.collectionCommonLocalization.ccNotificationBodySuffix}";
+
+      case kCCReferredNotificationType:
+        return "${context.collectionCommonLocalization.ccNotificationBodyPrefix} $count ${context.collectionCommonLocalization.ccNotificationBodySuffix}";
+
+      case kHelpdeskNotificationType:
+        return "${context.collectionCommonLocalization.helpdeskNotificationSubtitlePrefix} $ticketId ${context.collectionCommonLocalization.helpdeskNotificationSubtitleSuffix}";
 
       case kReceiptWithErrorNotificationType:
         int noOfDays = (errorReportedDate?.isNotEmpty ?? false)

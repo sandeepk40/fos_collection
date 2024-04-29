@@ -1216,6 +1216,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                     NACHConstants.kValid ||
                 nameMatchingType == PennyDropNameMatchingType.below60) {
               Navigator.of(context).pop();
+              _navigateSelectBankAccountScreen(
+                  accountDetailsEntity: accountState.accountDetailsEntity);
             } else {
               Navigator.of(context).pop();
               collectionGlobalNavigatorKey.currentState
@@ -1242,6 +1244,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
               : context.allocatedAccountLocalization.changeAccount,
           onPrimaryButtonClick: () {
             Navigator.of(context).pop();
+            _navigateSelectBankAccountScreen(
+                accountDetailsEntity: accountState.accountDetailsEntity);
           },
           isCloseButtonVisible: true,
           onCloseButtonClick: () {
@@ -1252,6 +1256,34 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       },
       barrierDismissible: false,
     );
+  }
+
+  void _navigateSelectBankAccountScreen(
+      {AccountDetailsEntity? accountDetailsEntity}) {
+    int count = 0;
+    Map<String, String> borrowerCoBorrowersMap = {};
+    bool isIndividual =
+        accountDetailsEntity?.borrowerDetailsEntity?.isIndividual ?? false;
+    if (isIndividual) {
+      borrowerCoBorrowersMap.putIfAbsent(NACHConstants.kBorrower,
+          () => accountDetailsEntity?.borrowerDetailsEntity?.name() ?? "");
+    } else {
+      borrowerCoBorrowersMap.putIfAbsent(NACHConstants.kBorrower,
+          () => accountDetailsEntity?.borrowerDetailsEntity?.entityName ?? "");
+    }
+    accountDetailsEntity?.coBorrowerEntity?.forEach((element) {
+      count++;
+      borrowerCoBorrowersMap.putIfAbsent(
+          "${NACHConstants.kCoBorrower} $count", () => element.name());
+    });
+
+    widget.accountDetailsScreenActions?.navigateToSelectBankAccountScreen(
+        installmentAmount:
+            accountDetailsEntity?.loanDetailsEntity?.installmentAmount ?? 0.0,
+        listContactNumber: widget.listContactNumber,
+        borrowerCoBorrowersMap: borrowerCoBorrowersMap,
+        hpaNumber: accountDetailsEntity?.paymentHistoryEntity?.hpaNo ?? "",
+        isIndividual: isIndividual);
   }
 
   void _showPleaseWaitDialog(
@@ -1321,7 +1353,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       {PennyDropNameMatchingType? nameMatchingType,
       required BuildContext context,
       required String pennyDropStatus}) {
-    if (nameMatchingType == PennyDropNameMatchingType.between60To80 ||
+    if (nameMatchingType == PennyDropNameMatchingType.below60 ||
         (pennyDropStatus.isNotEmpty &&
             pennyDropStatus != NACHConstants.kValid)) {
       return context.allocatedAccountLocalization.provideOtherBank;

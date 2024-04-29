@@ -34,8 +34,14 @@ void main() {
     RaiseTicketHelpDeskBloc(helpdeskRepository: helpdeskRepositoryImpl);
     final List<XFile> files = [XFile("test/resources/test_image.png")];
 
+    int deletedIndex = -1;
+
+    void onDelete(int index, List<XFile> fileList) {
+      deletedIndex = index;
+    }
+
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: MediaWidget(files, onDeleted: (value, files) {}),
+      childWidget: MediaWidget(files, onDeleted: onDelete),
     );
 
     await tester.pumpWidget(widget);
@@ -52,5 +58,21 @@ void main() {
 
     final listViewFinder = find.byType(ListView);
     expect(listViewFinder, findsOneWidget);
+
+    InkWell? inkWellButton() =>
+        find.byKey(Key("gesture_detector")).evaluate().first.widget
+        as InkWell;
+    inkWellButton()?.onTap!();
+    await tester.pumpAndSettle();
+
+    expect(find.byType(AlertDialog).first, findsOneWidget);
+
+    final yesButton = find.byType(ElevatedButton);
+    expect(yesButton.first, findsOneWidget);
+    
+    await tester.tap(yesButton.first);
+    await tester.pumpAndSettle();
+
+    expect(deletedIndex, 0);
   });
 }

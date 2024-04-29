@@ -1,14 +1,12 @@
 import "package:database/collection/landing_page/landing_page_db_source_impl.dart";
 import "package:database/collection/landing_page/tables/landing_page_data.dart";
 import "package:collection/collection.dart";
-import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:realm/realm.dart";
 import "../../../core/constants/app_constants.dart";
 import "../../../core/constants/app_strings.dart";
 import "../../../core/extensions/enum_extensions.dart";
-import "../../../core/utils/network_helper.dart";
 import "../../../network/network_service.dart";
 import "../../common/collection_summary/domain/sync_status.dart";
 import "../../common/master_config.dart";
@@ -62,7 +60,15 @@ class DashboardRepositoryImpl extends DashboardRepository {
             _getDataFromLandingPageDB(landingPageData, isSuperVisor);
         return Result.success(homeScreenEntity);
       }
-      return Result.failure(ErrorResponse("", [noInternetConnection]));
+      return Result.success(HomeScreenEntity(
+        myCollectionSummary: [],
+        myTasksList: [],
+        performanceMetricList: [],
+        xoxodayIncentive: "",
+        xoxodayUrl: "",
+        isSuperVisor: isSuperVisor,
+        syncStatus: SyncStatus.failed,
+      ));
     }
     try {
       LandingPageResponseModel response = await _landingPageApi

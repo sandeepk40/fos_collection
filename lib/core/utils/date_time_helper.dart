@@ -7,6 +7,7 @@ import "functions_utils.dart";
 
 class DateTimeHelper {
   static const String dateFormatDdMmmYyyy = "dd MMM yyyy";
+  static const String dateFormatDdMMyyyy = "dd/MM/yyyy";
 
   static String changeDateFormatPtpMomHistory(String inputDate) {
     final inputFormat = DateFormat(DateFormater.yyyyMMddTHHmmss);

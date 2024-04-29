@@ -7,6 +7,7 @@ import "package:flutter/material.dart";
 
 import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/components/info_window_widget.dart";
+import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../../core/utils/common_utils.dart";
 import "../../../domain/entities/account_details_alert_entity.dart";
@@ -189,10 +190,20 @@ class CustomerCardAlertListItemWidget extends StatelessWidget {
         }
         return legalInitated;
       case AlertType.nachStatus:
-        break;
+        switch (alertEntity?.loanBankAccount?.nachStatus ?? kInActive) {
+          case kPending:
+            return "${context.collectionCommonLocalization.nachPending}";
+
+          case kDeclined:
+            return "${context.collectionCommonLocalization.nachDeclined}";
+
+          default:
+            return "${context.collectionCommonLocalization.nachInActive}";
+        }
+
       case AlertType.linkedLoans:
         return "${context.allocatedAccountLocalization.viewLinkedLoanUpdates}";
-        break;
+
       case AlertType.none:
         break;
       case AlertType.repossessStatus:

@@ -193,8 +193,15 @@
  "acceptableTooltipText":  "Acceptable file formats: .pdf, .jpeg, .png. Maximum size per image: 2 MB",
  "acknowledgmentImageTooltipText":  "Acceptable file formats: .pdf, .jpeg, .png, .tiff. Maximum size per image: 2 MB",
  "okText":"Ok",
- "technicalError":"Technical Error"
-
+ "technicalError":"Technical Error",
+ "ticketHasBeenResolved":"Your ticket has been resolved",
+ "ticketResolvedSubtitle":"This message is to confirm that we have resolved and closed your ticket Number",
+ "nachInActive" : "Register NACH(Inactive)",
+ "nachPending" : "Register NACH(Pending)",
+ "nachDeclined" : "Register NACH(Declined)",
+ "latestComment":"Latest comment",
+ "helpdeskNotificationSubtitlePrefix":"Your Ticket number",
+ "helpdeskNotificationSubtitleSuffix":"has been resolved by the support team. To know more click here"
 }
 
  

@@ -15,6 +15,8 @@ import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
+import "../../../../../core/extensions/enum_extensions.dart";
+import "../../../../../core/utils/network_helper.dart";
 import "../../../../../core/utils/printer_utils.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../network/network_service.dart";
@@ -354,24 +356,56 @@ class AccountDetailsBloc
           status: AccountDetailStatus.accountDetailsSuccess,
           accountDetailsEntity: accountDetailsEntity.copyWith(
               paymentHistoryEntity: result.data.copyWith(
-            hpaNo: hpaNumber,
-            contactNo: contactNo,
-            state: result.data.state,
-            gstinnumber: result.data.gstinnumber,
-            mahindraFinanceBranchAddress:
-                result.data.mahindraFinanceBranchAddress,
-            principalPlaceForBusiness: result.data.principalPlaceForBusiness,
-            branch: result.data.branch,
-            currentNACHMandateStatus: result.data.currentNACHMandateStatus,
-            payments: result.data.payments,
-            userId: userInfoEntity?.empCode,
-          ))));
+                  hpaNo: hpaNumber,
+                  contactNo: contactNo,
+                  state: result.data.state,
+                  gstinnumber: result.data.gstinnumber,
+                  mahindraFinanceBranchAddress:
+                      result.data.mahindraFinanceBranchAddress,
+                  principalPlaceForBusiness:
+                      result.data.principalPlaceForBusiness,
+                  branch: result.data.branch,
+                  currentNACHMandateStatus:
+                      accountDetailsEntity.loanBankAccountEntity?.nachStatus,
+                  payments: result.data.payments,
+                  userId: userInfoEntity?.empCode,
+                  accountHolderName: accountDetailsEntity
+                      .loanBankAccountEntity?.accountHolderName,
+                  ifscCode:
+                      accountDetailsEntity.loanBankAccountEntity?.ifscCode,
+                  accountNumber: accountDetailsEntity
+                      .loanBankAccountEntity?.bankAccountNumber,
+                  nachCurrentStatusTypes: getNachType(accountDetailsEntity.loanBankAccountEntity?.nachStatus ?? "")))));
     } else if (result is Fail) {
       emit(state.copyWith(
           status: AccountDetailStatus.accountDetailsSuccess,
           accountDetailsEntity: accountDetailsEntity.copyWith(
               paymentHistoryEntity: PaymentHistoryEntity(status: kFail))));
     }
+  }
+
+  NachCurrentStatusTypes getNachType(String currentNACHMandateStatus) {
+    NachCurrentStatusTypes nachCurrentStatusTypes = NachCurrentStatusTypes.none;
+    if (currentNACHMandateStatus.isNotEmpty) {
+      switch (currentNACHMandateStatus.capitalizeWithLowercase()) {
+        case kActive:
+          nachCurrentStatusTypes = NachCurrentStatusTypes.active;
+          break;
+        case kInActive:
+          nachCurrentStatusTypes = NachCurrentStatusTypes.inActive;
+          break;
+        case kDeclined:
+          nachCurrentStatusTypes = NachCurrentStatusTypes.declined;
+          break;
+        case kPending:
+          nachCurrentStatusTypes = NachCurrentStatusTypes.pending;
+          break;
+        case kRejected:
+          nachCurrentStatusTypes = NachCurrentStatusTypes.rejected;
+          break;
+      }
+    }
+    return nachCurrentStatusTypes;
   }
 
   FutureOr<void> _resendReceipt(

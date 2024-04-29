@@ -19,10 +19,10 @@ class _TicketDetailApi implements TicketDetailApi {
   String? baseUrl;
 
   @override
-  Future<TicketDetailResponseModel> getTicketDetail({String? ticketId}) async {
+  Future<TicketDetailResponseModel> getTicketDetail(
+      {required int ticketId}) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'id': ticketId};
-    queryParameters.removeWhere((k, v) => v == null);
+    final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
@@ -33,7 +33,7 @@ class _TicketDetailApi implements TicketDetailApi {
     )
             .compose(
               _dio.options,
-              'helpdesk/ticket',
+              'helpdesk/ticket/${ticketId}',
               queryParameters: queryParameters,
               data: _data,
             )
@@ -52,7 +52,7 @@ class _TicketDetailApi implements TicketDetailApi {
     required TicketDetailUpdateRequestModel ticketDetailUpdateRequestModel,
   }) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'id': ticketId};
+    final queryParameters = <String, dynamic>{};
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
@@ -65,7 +65,7 @@ class _TicketDetailApi implements TicketDetailApi {
     )
             .compose(
               _dio.options,
-              'helpdesk/ticket',
+              'helpdesk/ticket/${ticketId}',
               queryParameters: queryParameters,
               data: _data,
             )

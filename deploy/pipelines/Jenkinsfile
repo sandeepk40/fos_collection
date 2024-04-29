@@ -1,4 +1,4 @@
-@Library('MfSharedPipeline') _
+@Library('MfSharedPipeline') _ 
 
 buildMobileCollectionsAppCI {
     gitUrl = 'https://bitbucket.org/mmfss/fos-mobile-app.git'

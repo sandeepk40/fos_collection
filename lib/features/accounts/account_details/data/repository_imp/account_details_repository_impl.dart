@@ -3,6 +3,7 @@ import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
+import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
@@ -469,38 +470,42 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
           alertType: AlertType.linkedLoans));
     }
 
-    //TODO: For NACH
-    /*String nachCurrentStatus = accountDetailsData.loanDetails?.nachStatus ??
-        NachStatus.none.stringValue;
-    if (nachCurrentStatus.toLowerCase() !=
-            NachStatus.active.stringValue.toLowerCase() &&
-        nachCurrentStatus.toLowerCase() !=
-            NachStatus.none.stringValue.toLowerCase()) {
-      accountAlerts.add(AlertEntity(
-          true,
-          null,
-          null,
-          _getNachStatus(nachCurrentStatus),
-          accountDetailsData.primaryBorrower?.clusterId,
-          accountDetailsData.loanDetails?.loanAccountNumber,
+    String nachCurrentStatus =
+        accountDetailsData.loanBankAccount?.nachStatus ?? kInActive;
+    if (nachCurrentStatus.toLowerCase() == kInActive.toLowerCase() ||
+        nachCurrentStatus.toLowerCase() == kPending.toLowerCase() ||
+        nachCurrentStatus.toLowerCase() == kDeclined.toLowerCase()) {
+      accountAlerts.add(AccountDetailsAlertEntity(
+          status: true,
+          nachCurrentStatusTypes: _getNachType(nachCurrentStatus),
+          loanBankAccount: accountDetailsData.loanBankAccount,
           alertType: AlertType.nachStatus));
-    }*/
+    }
 
     return accountAlerts;
   }
 
-  NachCurrentStatusTypes _getNachStatus(String nachCurrentStatus) {
-    switch (nachCurrentStatus.toLowerCase()) {
-      case "inactive":
-        return NachCurrentStatusTypes.inActive;
-      case "pending":
-        return NachCurrentStatusTypes.pending;
-      case "declined":
-        return NachCurrentStatusTypes.declined;
-      case "intiated":
-        return NachCurrentStatusTypes.initiated;
-      default:
-        return NachCurrentStatusTypes.none;
+  NachCurrentStatusTypes _getNachType(String currentNACHMandateStatus) {
+    NachCurrentStatusTypes nachCurrentStatusTypes = NachCurrentStatusTypes.none;
+    if (currentNACHMandateStatus.isNotEmpty) {
+      switch (currentNACHMandateStatus.capitalizeWithLowercase()) {
+        case kActive:
+          nachCurrentStatusTypes = NachCurrentStatusTypes.active;
+          break;
+        case kInActive:
+          nachCurrentStatusTypes = NachCurrentStatusTypes.inActive;
+          break;
+        case kDeclined:
+          nachCurrentStatusTypes = NachCurrentStatusTypes.declined;
+          break;
+        case kPending:
+          nachCurrentStatusTypes = NachCurrentStatusTypes.pending;
+          break;
+        case kRejected:
+          nachCurrentStatusTypes = NachCurrentStatusTypes.rejected;
+          break;
+      }
     }
+    return nachCurrentStatusTypes;
   }
 }

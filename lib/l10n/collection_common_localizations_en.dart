@@ -680,4 +680,13 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get addContact => 'Add Contact Number';
+
+  @override
+  String get nachInActive => 'Register NACH(Inactive)';
+
+  @override
+  String get nachPending => 'Register NACH(Pending)';
+
+  @override
+  String get nachDeclined => 'Register NACH(Declined)';
 }

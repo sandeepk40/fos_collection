@@ -353,10 +353,19 @@ class MockAccountDetailsActions extends Mock
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (_) => Container()));
   }
+
   @override
   Future<void> navigateToRecordPTP(String hpaNumber) async {
     //return nothing
   }
+
+  @override
+  Future<void> navigateToSelectBankAccountScreen(
+      {required double installmentAmount,
+      required List<ContactNumberEntity> listContactNumber,
+      required Map<String, String> borrowerCoBorrowersMap,
+      required String hpaNumber,
+      required bool isIndividual}) async {}
 }
 
 class MockNetworkConnectivityInfo extends Mock

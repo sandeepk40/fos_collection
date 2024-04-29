@@ -195,7 +195,7 @@
  "okText":"Ok",
  "technicalError":"Technical Error",
  "ticketHasBeenResolved":"Your ticket has been resolved",
- "ticketResolvedSubtitle":"This message is to confirm that we have resolved and closed your ticket Number"
+ "ticketResolvedSubtitle":"This message is to confirm that we have resolved and closed your ticket Number",
  "noValidNumberForAuthentication":"Customer does not have a registered mobile number for authentication",
  "mobile":"Mobile",
  "phoneType":"Phone type",
@@ -227,8 +227,10 @@
   "resendOtp":"Resend OTP",
   "otpExpire":"OTP Expires in",
   "invalidNumber":"Invalid mobile number",
-  "forVerification":"for verification"
-
+  "forVerification":"for verification",
+  "maskedPlaceHolder":"XXXXXX",
+  "showAllContact":"Showing all contact details",
+  "addContact":"Add Contact Number"
 }
 
  

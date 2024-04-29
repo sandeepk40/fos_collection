@@ -5,6 +5,7 @@ import "package:flutter/cupertino.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
+import "../../../../../core/utils/common_utils.dart";
 import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../../../common/account/data/datasource/remote/allocated_account_api.dart";
 import "../../../../common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
@@ -28,6 +29,7 @@ class PaymentLinkBloc extends Bloc<PaymentLinkEvent, PaymentLinkDataState> {
   late RecordPtpRepositoryManager recordPtpMomRepository;
   late SystemStatusManager systemStatusManager;
   late AllocatedAccountsRepository allocatedAccountsRepository;
+  final maxNumberSize=6;
   PaymentLinkBloc({
     RecordPtpRepositoryManager? recordPtpMomRepository,
     AllocatedAccountsRepository? allocatedAccountsRepository,
@@ -182,14 +184,14 @@ class PaymentLinkBloc extends Bloc<PaymentLinkEvent, PaymentLinkDataState> {
         ptpEntity?.allocatedAccountEntity?.contactNumberList;
     var isOffline = ptpEntity?.isOffline ?? false;
     if (contactNumberList?.isNotEmpty == true &&
-        contactNumberList!.length < 6 &&
+        contactNumberList!.length < maxNumberSize &&
         isOffline == false) {
       return true;
     }
     return false;
   }
   FutureOr<void> _getNetworkStatus() async {
-    await NetworkConnectivityInfo().isConnected().then((value) {
+    await CommonUtils.getNetworkStatus().then((value) {
       ptpEntity?.isOffline = !value;
     });
   }

@@ -10,7 +10,7 @@ void main() {
         message: "Success",
         result: Result(statusMessage: "OTP generated successfully"),
       );
-      final responseModel = ReGenerateOtpResponseModel(
+      final responseModel = RegenerateOtpResponseModel(
         status: "success",
         data: data,
       );
@@ -27,7 +27,7 @@ void main() {
           "result": {"statusMessage": "OTP generated successfully"}
         }
       };
-      final responseModel = ReGenerateOtpResponseModel.fromJson(json);
+      final responseModel = RegenerateOtpResponseModel.fromJson(json);
       expect(responseModel.status, "success");
       expect(responseModel.data?.success, "true");
       expect(responseModel.data?.statusCode, "200");
@@ -42,7 +42,7 @@ void main() {
         message: "Success",
         result: Result(statusMessage: "OTP generated successfully"),
       );
-      final responseModel = ReGenerateOtpResponseModel(
+      final responseModel = RegenerateOtpResponseModel(
         status: "success",
         data: data,
       );

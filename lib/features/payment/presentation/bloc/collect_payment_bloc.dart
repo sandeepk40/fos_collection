@@ -54,6 +54,7 @@ class CollectPaymentBloc
   late UserInfoRepository userInfoRepository;
   late UserLocationDbDataSourceImpl userLocationDbDataSourceImpl;
   late AllocatedAccountsRepository allocatedAccountsRepository;
+  final maxNumberSize=6;
 
   CollectPaymentBloc({RecordPtpRepositoryManager? recordPtpMomRepository,
     PaymentRepositoryManager? paymentRepository,
@@ -617,7 +618,7 @@ class CollectPaymentBloc
         .allocatedAccountEntity?.contactNumberList;
     var isOffline = paymentEntity.recordPtpEntity.isOffline ?? false;
     if (contactNumberList?.isNotEmpty == true &&
-        contactNumberList!.length < 6 &&
+        contactNumberList!.length < maxNumberSize &&
         isOffline == false) {
       isContactAdd = true;
     }
@@ -625,7 +626,7 @@ class CollectPaymentBloc
   }
 
   FutureOr<void> _getNetworkStatus() async {
-    await NetworkConnectivityInfo().isConnected().then((value) {
+    await CommonUtils.getNetworkStatus().then((value) {
       paymentEntity.recordPtpEntity.isOffline = !value;
     });
   }

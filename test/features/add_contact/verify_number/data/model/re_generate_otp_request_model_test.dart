@@ -4,7 +4,7 @@ import "package:fos_collection/features/add_contact/verify_number/data/model/re_
 void main() {
   group("ReGenerateOtpRequestModel Test", () {
     test("Test JSON Serialization", () {
-      final model = ReGenerateOtpRequestModel(
+      final model = RegenerateOtpRequestModel(
         ipaddress: "192.168.1.1",
         email: "test@example.com",
         mobile: "1234567890",
@@ -20,13 +20,13 @@ void main() {
         "email": "test@example.com",
         "mobile": "1234567890"
       };
-      final model = ReGenerateOtpRequestModel.fromJson(json);
+      final model = RegenerateOtpRequestModel.fromJson(json);
       expect(model.ipaddress, "192.168.1.1");
       expect(model.email, "test@example.com");
       expect(model.mobile, "1234567890");
     });
     test("Test Constructor Initialization", () {
-      final model = ReGenerateOtpRequestModel(
+      final model = RegenerateOtpRequestModel(
         ipaddress: "192.168.1.1",
         email: "test@example.com",
         mobile: "1234567890",
@@ -37,12 +37,12 @@ void main() {
     });
 
     test("Test Inequality", () {
-      final model1 = ReGenerateOtpRequestModel(
+      final model1 = RegenerateOtpRequestModel(
         ipaddress: "192.168.1.1",
         email: "test@example.com",
         mobile: "1234567890",
       );
-      final model2 = ReGenerateOtpRequestModel(
+      final model2 = RegenerateOtpRequestModel(
         ipaddress: "192.168.1.1",
         email: "test@example.com",
         mobile: "0987654321", // Different mobile number

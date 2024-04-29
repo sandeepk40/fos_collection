@@ -11,12 +11,15 @@ import "../../../../../../../core/constants/app_constants.dart";
 import "../../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../../core/extensions/context_extensions.dart";
-import "../../../../../../core/utils/user_restrictions_dialog_helper.dart";
+import "../../../../../../core/utils/add_contact_dialog_helper.dart";
 import "../../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../bloc/verify_otp_bloc.dart";
 
 class OtpForAddContactScreen extends StatelessWidget {
-  OtpForAddContactScreen({super.key, required this.mobileNumber,required this.primaryMobileNumber});
+  OtpForAddContactScreen(
+      {super.key,
+      required this.mobileNumber,
+      required this.primaryMobileNumber});
   final String mobileNumber;
   final String primaryMobileNumber;
 
@@ -24,13 +27,17 @@ class OtpForAddContactScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => VerifyOtpBloc()..add(OnOtpStartTimer()),
-      child: OtpForAddContactScreenView(mobileNumber: mobileNumber,primaryMobileNumber: primaryMobileNumber),
+      child: OtpForAddContactScreenView(
+          mobileNumber: mobileNumber, primaryMobileNumber: primaryMobileNumber),
     );
   }
 }
 
 class OtpForAddContactScreenView extends StatelessWidget {
-  OtpForAddContactScreenView({super.key, required this.mobileNumber,required this.primaryMobileNumber});
+  OtpForAddContactScreenView(
+      {super.key,
+      required this.mobileNumber,
+      required this.primaryMobileNumber});
 
   final String mobileNumber;
   final String primaryMobileNumber;
@@ -88,36 +95,37 @@ class OtpForAddContactScreenView extends StatelessWidget {
                 getToastMessage(message: toastMessage, context: context));
           }
           if (state.alert == VerifyOtpAlert.maxOTPattempt) {
-            UserRestrictionsDialogHelper.showPopupForOTPScreen(
+            AddContactDialogHelper.showPopupForOTPScreen(
                 buildContext: context,
                 title: context.collectionCommonLocalization.otpTimeout,
-                subTitle: context.collectionCommonLocalization.otpTimeoutMessage(kOTPResendMaxLimit),
+                subTitle: context.collectionCommonLocalization
+                    .otpTimeoutMessage(kOTPResendMaxLimit),
                 isDismissBackScreen: true);
           } else if (state.alert == VerifyOtpAlert.OTPExpired) {
-            UserRestrictionsDialogHelper.showPopupForOTPScreen(
+            AddContactDialogHelper.showPopupForOTPScreen(
                 buildContext: context,
-                title:context.collectionCommonLocalization.otpExpired,
+                title: context.collectionCommonLocalization.otpExpired,
                 subTitle: context.collectionCommonLocalization.tryAgain,
                 isDismissBackScreen: false);
           } else if (state.alert == VerifyOtpAlert.OTPPrimaryVerified) {
             pinFocusNode.unfocus();
             pinController.clear();
-            UserRestrictionsDialogHelper.showPopupForSuccessPrimaryNumber(
+            AddContactDialogHelper.showPopupForSuccessPrimaryNumber(
                 buildContext: context,
-                title: context.collectionCommonLocalization.verificationSuccessful,
-                subTitle:
-                context.collectionCommonLocalization.otpSent,
+                title:
+                    context.collectionCommonLocalization.verificationSuccessful,
+                subTitle: context.collectionCommonLocalization.otpSent,
                 onVerify: () {
                   context.read<VerifyOtpBloc>().add(OnResendOtp(mobileNumber));
                 });
           } else if (state.alert == VerifyOtpAlert.OTPPrimaryFailed) {
-            UserRestrictionsDialogHelper.showPopupForOTPScreen(
+            AddContactDialogHelper.showPopupForOTPScreen(
                 buildContext: context,
-                title:context.collectionCommonLocalization.incorrectOTP,
+                title: context.collectionCommonLocalization.incorrectOTP,
                 subTitle: context.collectionCommonLocalization.tryAgain,
                 isDismissBackScreen: false);
           } else if (state.alert == VerifyOtpAlert.success) {
-            UserRestrictionsDialogHelper.showPopupForOTPScreen(
+            AddContactDialogHelper.showPopupForOTPScreen(
                 buildContext: context,
                 title: context.collectionCommonLocalization.newAddressAdded,
                 subTitle: context.collectionCommonLocalization.otpSuccess,
@@ -152,29 +160,33 @@ class OtpForAddContactScreenView extends StatelessWidget {
                               children: [
                                 TextSpan(
                                   text: state.isPrimaryOtpVerified ?? false
-                                      ? context.collectionCommonLocalization.passwordNewlyNumber
-                                      : context.collectionCommonLocalization.passwordRegisteredNumber,
+                                      ? context.collectionCommonLocalization
+                                          .passwordNewlyNumber
+                                      : context.collectionCommonLocalization
+                                          .passwordRegisteredNumber,
                                 ),
                                 WidgetSpan(
                                   child: SizedBox(width: Constants.kSize5),
                                 ),
                                 TextSpan(
-                                  text:state.isPrimaryOtpVerified ?? false
-                                     ? "XXXXXX${getLastFourDigits(mobileNumber,context.collectionCommonLocalization.invalidNumber)}"
-                                      :"XXXXXX${getLastFourDigits(primaryMobileNumber,context.collectionCommonLocalization.invalidNumber)}",
+                                  text: state.isPrimaryOtpVerified ?? false
+                                      ? "${context.collectionCommonLocalization.maskedPlaceHolder}${getLastFourDigits(mobileNumber, context.collectionCommonLocalization.invalidNumber)}"
+                                      : "${context.collectionCommonLocalization.maskedPlaceHolder}${getLastFourDigits(primaryMobileNumber, context.collectionCommonLocalization.invalidNumber)}",
                                 ),
                                 WidgetSpan(
                                   child: SizedBox(width: Constants.kSize5),
                                 ),
                                 TextSpan(
-                                  text: context.collectionCommonLocalization.forVerification,
+                                  text: context.collectionCommonLocalization
+                                      .forVerification,
                                 ),
                               ],
                             ),
                           ),
                           SizedBox(height: Constants.kSize20),
                           OTPTextFieldWidget(
-                            labelText: context.collectionCommonLocalization.enterOtp,
+                            labelText:
+                                context.collectionCommonLocalization.enterOtp,
                             length: 4,
                             isObscure: true,
                             onCompleted: (pin) {
@@ -206,16 +218,22 @@ class OtpForAddContactScreenView extends StatelessWidget {
                                     text: TextSpan(
                                       children: [
                                         TextSpan(
-                                            text: context.collectionCommonLocalization.otpNotReceived,
+                                            text: context
+                                                .collectionCommonLocalization
+                                                .otpNotReceived,
                                             style: AppFonts.georamaRegular16),
                                         WidgetSpan(
                                           child:
                                               SizedBox(width: Constants.kSize8),
                                         ),
                                         TextSpan(
-                                            text: context.collectionCommonLocalization.resendOtp,
-                                            style:
-                                            AppFonts.georamaRegular14.copyWith(color: AppColors.secondaryBlue)),
+                                            text: context
+                                                .collectionCommonLocalization
+                                                .resendOtp,
+                                            style: AppFonts.georamaRegular14
+                                                .copyWith(
+                                                    color: AppColors
+                                                        .secondaryBlue)),
                                       ],
                                     ),
                                   ),
@@ -230,8 +248,9 @@ class OtpForAddContactScreenView extends StatelessWidget {
                             child: Align(
                               alignment: Alignment.centerRight,
                               child: Text(
-                                  "${context.collectionCommonLocalization.otpExpire} ${state.otpExpiryDurationMinute ?? 0}:${state.otpExpiryDurationSecond ?? 0}",
-                                style: AppFonts.georamaRegular14.copyWith(color: AppColors.primaryRed),
+                                "${context.collectionCommonLocalization.otpExpire} ${state.otpExpiryDurationMinute ?? 0}:${state.otpExpiryDurationSecond ?? 0}",
+                                style: AppFonts.georamaRegular14
+                                    .copyWith(color: AppColors.primaryRed),
                               ),
                             ),
                           ),
@@ -245,7 +264,7 @@ class OtpForAddContactScreenView extends StatelessWidget {
         }));
   }
 
-  String getLastFourDigits(String mobileNumber,String inValidNumber) {
+  String getLastFourDigits(String mobileNumber, String inValidNumber) {
     if (mobileNumber.length >= 4) {
       return mobileNumber.substring(mobileNumber.length - 4);
     } else {
@@ -259,7 +278,7 @@ class OtpForAddContactScreenView extends StatelessWidget {
       case VerifyOtpToastMessage.failure:
         return context.collectionCommonLocalization.failureText;
       case VerifyOtpToastMessage.noInternet:
-        return context.collectionCommonLocalization.failureText;
+        return context.collectionCommonLocalization.noInternetConnectionMessage;
     }
   }
 }

@@ -3,7 +3,7 @@ import "package:json_annotation/json_annotation.dart";
 part "re_generate_otp_request_model.g.dart";
 
 @JsonSerializable()
-class ReGenerateOtpRequestModel  with EquatableMixin  {
+class RegenerateOtpRequestModel  with EquatableMixin  {
   @JsonKey(name: "ipaddress")
   String ipaddress;
   @JsonKey(name: "email")
@@ -11,16 +11,16 @@ class ReGenerateOtpRequestModel  with EquatableMixin  {
   @JsonKey(name: "mobile")
   String mobile;
 
-  ReGenerateOtpRequestModel({
+  RegenerateOtpRequestModel({
     required this.ipaddress,
      this.email,
     required this.mobile,
   });
 
-  factory ReGenerateOtpRequestModel.fromJson(Map<String, dynamic> json) =>
-      _$ReGenerateOtpRequestModelFromJson(json);
+  factory RegenerateOtpRequestModel.fromJson(Map<String, dynamic> json) =>
+      _$RegenerateOtpRequestModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$ReGenerateOtpRequestModelToJson(this);
+  Map<String, dynamic> toJson() => _$RegenerateOtpRequestModelToJson(this);
 
   @override
   List<Object?> get props => [ipaddress, email, mobile];

@@ -9,37 +9,37 @@ import "../datasource/remote/re_generate_otp_api.dart";
 import "../model/re_generate_otp_request_model.dart";
 import "../model/re_generate_otp_response_model.dart" hide Result;
 
-class ReGenerateOtpRepositoryImpl extends ReGenerateOtpRepository {
+class RegenerateOtpRepositoryImpl extends RegenerateOtpRepository {
   final NetworkConnectivityInfo networkInfo;
-  late ReGenerateOtpApi _reGenerateOtpApi;
+  late RegenerateOtpApi _reGenerateOtpApi;
 
-  ReGenerateOtpRepositoryImpl(
+  RegenerateOtpRepositoryImpl(
       {required this.networkInfo,
-      required ReGenerateOtpApi? reGenerateOtpApi}) {
+      required RegenerateOtpApi? reGenerateOtpApi}) {
     _reGenerateOtpApi =
-        reGenerateOtpApi ?? ReGenerateOtpApi(CollectionNetworkClient().dio);
+        reGenerateOtpApi ?? RegenerateOtpApi(CollectionNetworkClient().dio);
   }
 
   @override
-  Future<Result<ReGenerateOtpEntity>> requestReGenerateOtp(
+  Future<Result<RegenerateOtpEntity>> requestReGenerateOtp(
       {String? customerNumber, String? ipAddress}) async {
     if (await networkInfo.isConnected() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
-      final ReGenerateOtpRequestModel reGenerateOtpRequestModel =
-          ReGenerateOtpRequestModel(
+      final RegenerateOtpRequestModel reGenerateOtpRequestModel =
+          RegenerateOtpRequestModel(
               ipaddress: ipAddress ?? "",
               email: "",
               mobile: customerNumber ?? "");
-      ReGenerateOtpResponseModel response =
+      RegenerateOtpResponseModel response =
           await _reGenerateOtpApi.requestReGenerateOtpCall(
               reGenerateOtpRequestModel: reGenerateOtpRequestModel);
       switch (checkResponseStatus(response.status ?? "")) {
         case APIStatus.success:
-          ReGenerateOtpEntity reGenerateOtpEntity = ReGenerateOtpEntity();
-          reGenerateOtpEntity.message = response.data?.message ?? "";
-          return Result.success(reGenerateOtpEntity);
+          RegenerateOtpEntity regenerateOtpEntity = RegenerateOtpEntity();
+          regenerateOtpEntity.message = response.data?.message ?? "";
+          return Result.success(regenerateOtpEntity);
         case APIStatus.failure:
           return Result.failure(ErrorResponse(
               response.errorResponse?.code ?? "",

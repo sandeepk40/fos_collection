@@ -6,9 +6,9 @@ part of 're_generate_otp_response_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-ReGenerateOtpResponseModel _$ReGenerateOtpResponseModelFromJson(
+RegenerateOtpResponseModel _$RegenerateOtpResponseModelFromJson(
         Map<String, dynamic> json) =>
-    ReGenerateOtpResponseModel(
+    RegenerateOtpResponseModel(
       status: json['status'] as String?,
       data: json['data'] == null
           ? null
@@ -19,8 +19,8 @@ ReGenerateOtpResponseModel _$ReGenerateOtpResponseModelFromJson(
               json['errorResponse'] as Map<String, dynamic>),
     );
 
-Map<String, dynamic> _$ReGenerateOtpResponseModelToJson(
-        ReGenerateOtpResponseModel instance) =>
+Map<String, dynamic> _$RegenerateOtpResponseModelToJson(
+        RegenerateOtpResponseModel instance) =>
     <String, dynamic>{
       'status': instance.status,
       'data': instance.data,

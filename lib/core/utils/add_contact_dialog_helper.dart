@@ -1,0 +1,105 @@
+import "package:dls/assets/app_asset.dart";
+import "package:dls/assets/constants.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
+import "package:flutter/cupertino.dart";
+import "package:flutter/material.dart";
+import "package:localization/localization.dart";
+
+import "../../features/widgets/custom_dialog_box_widget.dart";
+import "../constants/app_constants.dart";
+import "../extensions/collection_localization_extension.dart";
+
+class AddContactDialogHelper {
+  static void showPopupForSuccessPrimaryNumber(
+      {required BuildContext buildContext,
+      required String title,
+      required String subTitle,
+      required VoidCallback onVerify}) {
+    showDialog(
+      context: buildContext,
+      builder: (BuildContext context) {
+        return CustomDialogBoxWidget(
+            image: AppAsset.document_success,
+            title: title,
+            subTitle: RichText(
+              textAlign: TextAlign.center,
+              text: TextSpan(
+                  text: subTitle,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      fontSize: Constants.kSize14,
+                      color: context.getColor(AppColor.primary_black))),
+            ),
+            primaryButtonTitle: "Verify",
+            onPrimaryButtonClick: () {
+              Navigator.pop(context);
+              onVerify.call();
+            });
+      },
+      barrierDismissible: false,
+    );
+  }
+
+  static void showPopupForOTPScreen(
+      {required BuildContext buildContext,
+      required String title,
+      required String subTitle,
+      required bool isDismissBackScreen}) {
+    showDialog(
+      context: buildContext,
+      builder: (BuildContext context) {
+        return CustomDialogBoxWidget(
+            image: AppAsset.document_warning,
+            title: title,
+            subTitle: RichText(
+              textAlign: TextAlign.center,
+              text: TextSpan(
+                  text: subTitle,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      fontSize: Constants.kSize14,
+                      color: context.getColor(AppColor.primary_black))),
+            ),
+            primaryButtonTitle:
+                context.dispositionAndDepositionLocalization.okText,
+            onPrimaryButtonClick: () {
+              Navigator.pop(context);
+              if (isDismissBackScreen) {
+                Navigator.pop(buildContext);
+              }
+            });
+      },
+      barrierDismissible: false,
+    );
+  }
+
+  static void onBackButtonPopup(BuildContext buildContext) {
+    showDialog(
+      context: buildContext,
+      builder: (BuildContext context) {
+        return CustomDialogBoxWidget(
+          key: ValueKey("k_DialogBoxWidget_OnBackPress"),
+          title: context.dispositionAndDepositionLocalization.alertText,
+          subTitle: RichText(
+            textAlign: TextAlign.center,
+            text: TextSpan(
+                text: context.dispositionAndDepositionLocalization
+                    .youHaveUnsavedInformationText,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontSize: Constants.kSize14,
+                    color: context.getColor(AppColor.primary_black))),
+          ),
+          primaryButtonTitle: getTranslated(context, "ok_text"),
+          onPrimaryButtonClick: () {
+            Navigator.of(context).pop();
+            collectionGlobalNavigatorKey.currentState?.pop();
+          },
+          isCloseButtonVisible: true,
+          onCloseButtonClick: () {
+            Navigator.of(context).pop();
+          },
+        );
+      },
+      barrierDismissible: false,
+    );
+  }
+}

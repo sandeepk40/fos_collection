@@ -1,12 +1,14 @@
 import "dart:async";
 import "package:equatable/equatable.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:get_ip_address/get_ip_address.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/utils/common_utils.dart";
+import "../../../../../core/utils/device_Info_helper.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../../../common/account/data/datasource/remote/allocated_account_api.dart";
@@ -37,21 +39,21 @@ class AddContactBloc extends Bloc<AddContactEvent, AddContactDataState> {
     this.connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo();
     this.generateOtpRepository = generateOtpRepository ??
         GenerateOtpRepositoryImpl(
-            networkInfo: NetworkConnectivityInfo(),
+            networkInfo: this.connectivityInfo,
             generateOtpApi: GenerateOtpApi(CollectionNetworkClient().dio));
     this.allocatedAccountsRepository = allocatedAccountsRepository ??
         AllocatedAccountsRepositoryImpl(
-            networkInfo: NetworkConnectivityInfo(),
+            networkInfo: this.connectivityInfo,
             accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
             allocatedAccountApi:
                 AllocatedAccountApi(CollectionNetworkClient().dio));
 
-    on<OnNumberUpdated>(_updateNumber);
-    on<OnVerifyEvent>(_verifyEvent);
-    on<OnHpaNumberSearchEvent>(_onSearchHpaNumber);
+    on<OnNumberUpdated>(_eventOnUpdateNumber);
+    on<OnVerifyEvent>(_eventOnVerifyEvent);
+    on<OnHpaNumberSearchEvent>(_eventOnSearchHpaNumber);
   }
 
-  FutureOr<void> _onSearchHpaNumber(
+  FutureOr<void> _eventOnSearchHpaNumber(
       OnHpaNumberSearchEvent event, Emitter<AddContactDataState> emit) async {
     event.allocatedAccountsReqEntity?.pageNumber = 1;
     event.allocatedAccountsReqEntity?.pageSize = kPageSize;
@@ -99,7 +101,7 @@ class AddContactBloc extends Bloc<AddContactEvent, AddContactDataState> {
     return count;
   }
 
-  FutureOr<void> _verifyEvent(
+  FutureOr<void> _eventOnVerifyEvent(
       OnVerifyEvent event, Emitter<AddContactDataState> emit) async {
     bool isNumberDuplicate = isPhoneNumberDuplicate(
         data.mobileNumber ?? "", event.contactNumberList ?? []);
@@ -108,9 +110,10 @@ class AddContactBloc extends Bloc<AddContactEvent, AddContactDataState> {
       bool hasMobileNumber =
           hasValidMobileNumber(event.contactNumberList ?? []);
       if (hasMobileNumber) {
-        String? primaryMobileNumber = getPrimaryMobileNumber(event.contactNumberList ?? []);
-        if(primaryMobileNumber!=null){
-          data.primaryMobileNumber=primaryMobileNumber;
+        String? primaryMobileNumber =
+            getPrimaryMobileNumber(event.contactNumberList ?? []);
+        if (primaryMobileNumber != null) {
+          data.primaryMobileNumber = primaryMobileNumber;
           await _generateOtp(primaryMobileNumber, emit);
         }
       } else {
@@ -128,7 +131,7 @@ class AddContactBloc extends Bloc<AddContactEvent, AddContactDataState> {
     }
   }
 
-  FutureOr<void> _updateNumber(
+  FutureOr<void> _eventOnUpdateNumber(
       OnNumberUpdated event, Emitter<AddContactDataState> emit) async {
     data.mobileNumber = event.number;
     _checkVerifyValid();
@@ -170,10 +173,11 @@ class AddContactBloc extends Bloc<AddContactEvent, AddContactDataState> {
 
   String? getPrimaryMobileNumber(List<ContactNumberEntity>? contactNumberList) {
     final mobileContact = contactNumberList?.firstWhere(
-          (contact) =>
-      contact.contactTypeName().toLowerCase() == kMobileNumber.toLowerCase(),
+      (contact) =>
+          contact.contactTypeName().toLowerCase() ==
+          kMobileNumber.toLowerCase(),
     );
-    return mobileContact?.phoneNumber??null;
+    return mobileContact?.phoneNumber ?? null;
   }
 
   FutureOr<void> _generateOtp(
@@ -183,7 +187,8 @@ class AddContactBloc extends Bloc<AddContactEvent, AddContactDataState> {
     final Result<GenerateOtpEntity> result =
         await generateOtpRepository.requestGenerateOtp(
             customerNumber: customerNumber,
-            ipAddress: await CommonUtils.getIpAddress());
+            ipAddress:
+                await DeviceInfoHelper(ipAddress: IpAddress()).getIpAddress());
     if (result is Success<GenerateOtpEntity>) {
       emit(state.copyWith(
           key: generateCounter(),

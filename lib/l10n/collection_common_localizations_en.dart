@@ -671,4 +671,13 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get forVerification => 'for verification';
+
+  @override
+  String get maskedPlaceHolder => 'XXXXXX';
+
+  @override
+  String get showAllContact => 'Showing all contact details';
+
+  @override
+  String get addContact => 'Add Contact Number';
 }

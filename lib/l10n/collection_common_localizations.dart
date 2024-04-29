@@ -1422,6 +1422,24 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'for verification'**
   String get forVerification;
+
+  /// No description provided for @maskedPlaceHolder.
+  ///
+  /// In en, this message translates to:
+  /// **'XXXXXX'**
+  String get maskedPlaceHolder;
+
+  /// No description provided for @showAllContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing all contact details'**
+  String get showAllContact;
+
+  /// No description provided for @addContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Contact Number'**
+  String get addContact;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

@@ -15,17 +15,17 @@ import "package:network/utils/connectivity_info.dart";
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}
 
-class MockReGenerateOtpApi extends Mock implements ReGenerateOtpApi {}
+class MockReGenerateOtpApi extends Mock implements RegenerateOtpApi {}
 
 void main() {
-  late ReGenerateOtpRepositoryImpl repository;
+  late RegenerateOtpRepositoryImpl repository;
   late MockNetworkConnectivityInfo mockNetworkInfo;
   late MockReGenerateOtpApi mockReGenerateOtpApi;
 
   setUp(() {
     mockNetworkInfo = MockNetworkConnectivityInfo();
     mockReGenerateOtpApi = MockReGenerateOtpApi();
-    repository = ReGenerateOtpRepositoryImpl(
+    repository = RegenerateOtpRepositoryImpl(
         networkInfo: mockNetworkInfo, reGenerateOtpApi: mockReGenerateOtpApi);
   });
 
@@ -49,10 +49,10 @@ void main() {
     test("when network is connected and API call is successful", () async {
       // Arrange
 
-      final requestModel = ReGenerateOtpRequestModel(
+      final requestModel = RegenerateOtpRequestModel(
           ipaddress: "192.168.1.1", email: "", mobile: "1234567890");
 
-      final mockResponseModel = ReGenerateOtpResponseModel(
+      final mockResponseModel = RegenerateOtpResponseModel(
         status: "success",
         data: Data(
             success: "false",
@@ -68,7 +68,7 @@ void main() {
           .thenAnswer((_) => Future.value(mockResponseModel));
 
       // Act
-      result_global.Result<ReGenerateOtpEntity> result =
+      result_global.Result<RegenerateOtpEntity> result =
           await repository.requestReGenerateOtp(
         customerNumber: "1234567890",
         ipAddress: "192.168.1.1",
@@ -79,13 +79,13 @@ void main() {
     });
     test("when API call fails", () async {
       // Arrange
-      final mockFailureResponse = ReGenerateOtpResponseModel(
+      final mockFailureResponse = RegenerateOtpResponseModel(
         status: "failure",
         errorResponse: ErrorResponse("500", ["Internal Server Error"]),
       );
       when(() => mockNetworkInfo.isConnected())
           .thenAnswer((_) => Future.value(true));
-      final requestModel = ReGenerateOtpRequestModel(
+      final requestModel = RegenerateOtpRequestModel(
           ipaddress: "192.168.1.1", mobile: "1234567890");
 
       when(() => mockReGenerateOtpApi.requestReGenerateOtpCall(
@@ -93,7 +93,7 @@ void main() {
           .thenAnswer((_) => Future.value(mockFailureResponse));
 
       // Act
-      result_global.Result<ReGenerateOtpEntity> result =
+      result_global.Result<RegenerateOtpEntity> result =
           await repository.requestReGenerateOtp(
         customerNumber: "1234567890",
         ipAddress: "192.168.1.1",

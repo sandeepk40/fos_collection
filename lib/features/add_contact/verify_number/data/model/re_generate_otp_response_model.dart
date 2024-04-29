@@ -4,7 +4,7 @@ import "package:network/endpoints/common/error_response.dart";
 part "re_generate_otp_response_model.g.dart";
 
 @JsonSerializable()
-class ReGenerateOtpResponseModel {
+class RegenerateOtpResponseModel {
   @JsonKey(name: "status")
   String? status;
   @JsonKey(name: "data")
@@ -12,12 +12,12 @@ class ReGenerateOtpResponseModel {
   @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
 
-  ReGenerateOtpResponseModel({this.status, this.data, this.errorResponse});
+  RegenerateOtpResponseModel({this.status, this.data, this.errorResponse});
 
-  factory ReGenerateOtpResponseModel.fromJson(Map<String, dynamic> json) =>
-      _$ReGenerateOtpResponseModelFromJson(json);
+  factory RegenerateOtpResponseModel.fromJson(Map<String, dynamic> json) =>
+      _$RegenerateOtpResponseModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$ReGenerateOtpResponseModelToJson(this);
+  Map<String, dynamic> toJson() => _$RegenerateOtpResponseModelToJson(this);
 }
 
 @JsonSerializable()

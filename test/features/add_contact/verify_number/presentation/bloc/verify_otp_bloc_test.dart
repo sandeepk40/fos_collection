@@ -13,7 +13,7 @@ import "package:network/utils/connectivity_info.dart";
 class MockVerifyOtpRepository extends Mock implements VerifyOtpRepositoryImpl {}
 
 class MockReGenerateOtpRepository extends Mock
-    implements ReGenerateOtpRepositoryImpl {}
+    implements RegenerateOtpRepositoryImpl {}
 
 class MockAddContactRepository extends Mock
     implements AddContactRepositoryImpl {}

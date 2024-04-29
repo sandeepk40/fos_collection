@@ -450,13 +450,5 @@ class CommonUtils {
     // Use RegExp.hasMatch() to check if the entire string matches the pattern
     return pattern.hasMatch(inputString);
   }
-  static Future<String> getIpAddress() async {
-    try {
-      var ipAddress = IpAddress();
-      dynamic ipaddress = await ipAddress.getIpAddress();
-      return ipaddress;
-    } on IpAddressException catch (exception) {
-      return "0.0.0.0";
-    }
-  }
+
 }

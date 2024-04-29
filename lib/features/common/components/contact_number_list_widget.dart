@@ -56,7 +56,7 @@ class ContactNumberListWidget extends StatelessWidget {
                         ),
                         SizedBox(height: Constants.kSize5),
                         Text(
-                          "Showing all contact details",
+                         context.collectionCommonLocalization.showAllContact,
                           style: AppFonts.georamaRegular12,
                         ),
                       ],
@@ -125,7 +125,7 @@ class ContactNumberListWidget extends StatelessWidget {
                             : context.getColor(AppColor.primary_disabled_grey),
                       ),
                       SizedBox(width: Constants.kSize4),
-                      Text("Add Contact Number",
+                      Text(context.collectionCommonLocalization.addContact,
                           style: isContactVisible ?? false
                               ? AppFonts.georamaRegular14.copyWith(color: AppColors.secondaryBlue)
                               : AppFonts.georamaDisabledRegular16),
@@ -171,6 +171,6 @@ class ContactNumberListWidget extends StatelessWidget {
 
   void _onAddNewNumberTap(BuildContext buildContext) {
     onTapAddNumber?.call();
-    // Navigator.of(buildContext).pop();
+     Navigator.of(buildContext).pop();
   }
 }

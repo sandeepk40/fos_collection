@@ -17,6 +17,7 @@ import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../../core/extensions/context_extensions.dart";
+import "../../../../../../core/utils/add_contact_dialog_helper.dart";
 import "../../../../../../core/utils/user_restrictions_dialog_helper.dart";
 import "../../../../../common/account/domain/entities/allocated_account_request_entity.dart";
 import "../../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
@@ -48,6 +49,8 @@ class AddContactScreenView extends StatelessWidget {
   final String? hpaNumber;
   final bool isSearched;
   final List<ContactNumberEntity>? contactNumberList;
+  final maxCharForInput=10;
+  final jsonFc="FC_Disposition";
 
   TextEditingController textEditingController = TextEditingController();
 
@@ -78,7 +81,7 @@ class AddContactScreenView extends StatelessWidget {
               ),
               onPressed: () {
                 if (textEditingController.text.isNotEmpty) {
-                  UserRestrictionsDialogHelper.onBackButtonPopup(context);
+                  AddContactDialogHelper.onBackButtonPopup(context);
                 } else {
                   if (collectionGlobalNavigatorKey.currentState!.canPop()) {
                     collectionGlobalNavigatorKey.currentState?.pop();
@@ -178,7 +181,7 @@ class AddContactScreenView extends StatelessWidget {
                                 dropdownItems: [],
                                 selectedItem: context.collectionCommonLocalization.mobile,
                                 labelText: context.collectionCommonLocalization.phoneType,
-                                jsonKey: "FC_Disposition",
+                                jsonKey: jsonFc,
                                 isEditable: false,
                                 isRemoveFloatingOverlay: true,
                                 onDropDownSelection: (String? selection) {},
@@ -192,7 +195,7 @@ class AddContactScreenView extends StatelessWidget {
                                     ? context.collectionCommonLocalization.numberAlreadyExists
                                     : "",
                                 hintText: "",
-                                maxChars: 10,
+                                maxChars: maxCharForInput,
                                 keyBoardType: TextInputType.number,
                                 labelText: context.collectionCommonLocalization.mobileContactNumber,
                                 textEditingController: textEditingController,
@@ -225,7 +228,7 @@ class AddContactScreenView extends StatelessWidget {
                                 .add(OnVerifyEvent(contactNumberList:contactNumberList));
                           }
                               : null,
-                          title: "Verify",
+                          title: context.collectionCommonLocalization.verify,
                         );
                       },
                     ),
@@ -244,9 +247,9 @@ class AddContactScreenView extends StatelessWidget {
       case AddContactToastMessage.failure:
         return context.collectionCommonLocalization.failureText;
       case AddContactToastMessage.noInternet:
-        return context.collectionCommonLocalization.failureText;
+        return context.collectionCommonLocalization.noInternetConnectionMessage;
       case AddContactToastMessage.noRecordFound:
-        return context.collectionCommonLocalization.failureText;
+        return context.collectionCommonLocalization.noDataExists;
     }
   }
 }

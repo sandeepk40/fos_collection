@@ -6,9 +6,9 @@ import "../../model/re_generate_otp_response_model.dart";
 part "re_generate_otp_api.g.dart";
 
 @RestApi()
-abstract class ReGenerateOtpApi {
-  factory ReGenerateOtpApi(Dio dio) = _ReGenerateOtpApi;
+abstract class RegenerateOtpApi {
+  factory RegenerateOtpApi(Dio dio) = _RegenerateOtpApi;
   @POST("contact/regenerateotp")
-  Future<ReGenerateOtpResponseModel> requestReGenerateOtpCall(
-      {@Body() required ReGenerateOtpRequestModel? reGenerateOtpRequestModel});
+  Future<RegenerateOtpResponseModel> requestReGenerateOtpCall(
+      {@Body() required RegenerateOtpRequestModel? reGenerateOtpRequestModel});
 }

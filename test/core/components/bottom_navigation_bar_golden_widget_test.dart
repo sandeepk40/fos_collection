@@ -1,8 +1,8 @@
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/theme/app_theme.dart";
+import "package:dls/widgets/bottom_navigation_bar/bottom_navigation_bar_widget.dart";
 import "package:flutter/cupertino.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/core/components/bottom_navigation_bar.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {
@@ -51,35 +51,35 @@ void main() {
       builder
         ..addScenario(
           "Selected Home",
-          BottomTabBar(
+          BottomTabBarWidget(
               bottomListItems: getBottomListItems(),
               selectedIndex: 0,
               onTapped: (value) {}),
         )
         ..addScenario(
           "Selected PTP/MOM",
-          BottomTabBar(
+          BottomTabBarWidget(
               bottomListItems: getBottomListItems(),
               selectedIndex: 1,
               onTapped: (value) {}),
         )
         ..addScenario(
           "Selected Payment",
-          BottomTabBar(
+          BottomTabBarWidget(
               bottomListItems: getBottomListItems(),
               selectedIndex: 2,
               onTapped: (value) {}),
         )
         ..addScenario(
           "Selected Deposition",
-          BottomTabBar(
+          BottomTabBarWidget(
               bottomListItems: getBottomListItems(),
               selectedIndex: 3,
               onTapped: (value) {}),
         )
         ..addScenario(
           "Selected More",
-          BottomTabBar(
+          BottomTabBarWidget(
               bottomListItems: getBottomListItems(),
               selectedIndex: 4,
               onTapped: (value) {}),

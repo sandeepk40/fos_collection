@@ -4,12 +4,12 @@ import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_colors.dart";
+import "package:dls/widgets/bottom_navigation_bar/bottom_navigation_bar_widget.dart";
 import "package:dls/widgets/more_utilities/utilities_grid.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "../../../../../core/components/bottom_navigation_bar.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/section_container.dart";
 import "../../../../../core/constants/app_constants.dart";
@@ -168,7 +168,7 @@ class _CollectionBottomNavigationViewState
                   builder: (BuildContext context, int status, Widget? child) {
                     return Stack(
                       children: [
-                        BottomTabBar(
+                        BottomTabBarWidget(
                           selectedItemColour:
                               context.getColor(AppColor.primary_red),
                           unSelectedItemColour:

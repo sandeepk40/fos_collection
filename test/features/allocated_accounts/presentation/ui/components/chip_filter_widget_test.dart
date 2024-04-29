@@ -1,10 +1,10 @@
 import "package:dls/theme/app_theme.dart";
+import "package:dls/widgets/filter/domain/category_entity.dart";
+import "package:dls/widgets/filter/domain/filter_category_entity.dart";
+import "package:dls/widgets/filter/domain/search_filter_entity.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/core/components/filter/domain/category_entity.dart";
-import "package:fos_collection/core/components/filter/domain/search_filter_entity.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/presentation/ui/components/chip_filter_widget.dart";
-import "package:fos_collection/core/components/filter/domain/filter_category_entity.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {

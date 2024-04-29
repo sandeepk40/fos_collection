@@ -1,11 +1,11 @@
 import "package:dls/assets/constants.dart";
+import "package:dls/widgets/filter/bloc/filter_bloc.dart";
+import "package:dls/widgets/filter/domain/category_entity.dart";
+import "package:dls/widgets/filter/domain/search_filter_entity.dart";
+import "package:dls/widgets/filter/presentation/ui/filter_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 
-import "../../../../../../core/components/filter/bloc/filter_bloc.dart";
-import "../../../../../../core/components/filter/domain/category_entity.dart";
-import "../../../../../../core/components/filter/domain/search_filter_entity.dart";
-import "../../../../../../core/components/filter/presentation/ui/filter_widget.dart";
 import "chip_list_keys.dart";
 import "chips_widget.dart";
 import "filter_chip_widget.dart";

@@ -1,10 +1,8 @@
-
 import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
+import "package:dls/widgets/filter/domain/category_entity.dart";
 import "package:flutter/material.dart";
-
-import "../filter/domain/category_entity.dart";
 
 class ChipsWidget extends StatelessWidget {
   const ChipsWidget({this.chipsList, this.onTapSelectChip});
@@ -37,23 +35,23 @@ class ChipsWidget extends StatelessWidget {
                           : context.getColor(AppColor.primary_white),
                       shape: RoundedRectangleBorder(
                           borderRadius:
-                          BorderRadius.circular(Constants.kBorderRadius4),
+                              BorderRadius.circular(Constants.kBorderRadius4),
                           side: BorderSide(
                               width: 1.2,
                               color:
-                              context.getColor(AppColor.secondary_blue)))),
+                                  context.getColor(AppColor.secondary_blue)))),
                   child: Center(
                       child: Padding(
-                        padding: const EdgeInsets.only(
-                            left: Constants.kPadding8, right: Constants.kPadding8),
-                        child: Text(
-                          item.name,
-                          style: TextStyle(
-                              color: item.isApplied == true
-                                  ? context.getColor(AppColor.primary_white)
-                                  : context.getColor(AppColor.secondary_blue)),
-                        ),
-                      )),
+                    padding: const EdgeInsets.only(
+                        left: Constants.kPadding8, right: Constants.kPadding8),
+                    child: Text(
+                      item.name,
+                      style: TextStyle(
+                          color: item.isApplied == true
+                              ? context.getColor(AppColor.primary_white)
+                              : context.getColor(AppColor.secondary_blue)),
+                    ),
+                  )),
                 ),
               ),
             ),

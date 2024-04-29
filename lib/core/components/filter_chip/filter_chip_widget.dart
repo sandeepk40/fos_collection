@@ -3,10 +3,8 @@ import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
+import "package:dls/widgets/filter/domain/filter_category_entity.dart";
 import "package:flutter/material.dart";
-
-import "../filter/domain/filter_category_entity.dart";
-
 
 class FilterChipWidget extends StatelessWidget {
   final FilterCategoryEntity? filterCategory;

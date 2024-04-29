@@ -51,7 +51,7 @@ TicketDetailUpdateResponseModel ticketDetailUpdateFailureRes =
 class MockTicketDetailApi extends Mock implements TicketDetailApi {
   @override
   Future<TicketDetailResponseModel> getTicketDetail(
-      {required String? ticketId}) async {
+      {required int ticketId}) async {
     return Future.value(ticketDetailSuccessRes);
   }
 
@@ -66,7 +66,7 @@ class MockTicketDetailApi extends Mock implements TicketDetailApi {
 class MockTicketDetailApiFailure extends Mock implements TicketDetailApi {
   @override
   Future<TicketDetailResponseModel> getTicketDetail(
-      {required String? ticketId}) async {
+      {required int ticketId}) async {
     return Future.value(ticketDetailFailureRes);
   }
 

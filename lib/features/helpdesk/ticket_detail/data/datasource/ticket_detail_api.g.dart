@@ -52,7 +52,7 @@ class _TicketDetailApi implements TicketDetailApi {
     required TicketDetailUpdateRequestModel ticketDetailUpdateRequestModel,
   }) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'id': ticketId};
+    final queryParameters = <String, dynamic>{};
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
@@ -65,7 +65,7 @@ class _TicketDetailApi implements TicketDetailApi {
     )
             .compose(
               _dio.options,
-              'helpdesk/ticket',
+              'helpdesk/ticket/${ticketId}',
               queryParameters: queryParameters,
               data: _data,
             )

@@ -512,7 +512,7 @@ class _TicketDetailViewState extends State<TicketDetailView> {
             title: context.collectionCommonLocalization.technicalError,
             primaryButtonTitle: context.collectionCommonLocalization.okText,
             onPrimaryButtonClick: () {
-              widget.ticketDetailActions?.navigateToHelpDeskScreen();
+              Navigator.pop(context);
             });
       },
       barrierDismissible: false,

@@ -428,8 +428,7 @@ class _CollectionBottomNavigationViewState
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                                builder: (context) =>
-                                    const RaiseATicketScreen()),
+                                builder: (context) => const HelpDeskScreen()),
                           );
                         }
                         break;

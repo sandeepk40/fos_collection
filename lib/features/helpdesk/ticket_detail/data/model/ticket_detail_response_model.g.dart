@@ -12,7 +12,7 @@ TicketDetailResponseModel _$TicketDetailResponseModelFromJson(
       status: json['status'] as String? ?? '',
       data: json['data'] == null
           ? null
-          : TicketDetail.fromJson(json['data'] as Map<String, dynamic>),
+          : Data.fromJson(json['data'] as Map<String, dynamic>),
       errorCode: json['errorCode'] as String? ?? '',
       errorResponse: json['errorResponse'] == null
           ? null
@@ -27,6 +27,16 @@ Map<String, dynamic> _$TicketDetailResponseModelToJson(
       'data': instance.data,
       'errorCode': instance.errorCode,
       'errorResponse': instance.errorResponse,
+    };
+
+Data _$DataFromJson(Map<String, dynamic> json) => Data(
+      ticketDetail: json['ticket'] == null
+          ? null
+          : TicketDetail.fromJson(json['ticket'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$DataToJson(Data instance) => <String, dynamic>{
+      'ticket': instance.ticketDetail,
     };
 
 TicketDetail _$TicketDetailFromJson(Map<String, dynamic> json) => TicketDetail(
@@ -58,9 +68,9 @@ Attachments _$AttachmentsFromJson(Map<String, dynamic> json) => Attachments(
       attachmentUrl: json['attachmentUrl'] as String? ?? '',
       contentType: json['contentType'] as String? ?? '',
       createdAt: json['createdAt'] as String? ?? '',
-      id: json['id'] as String? ?? '',
+      id: json['id'] as int? ?? 0,
       name: json['name'] as String? ?? '',
-      size: json['size'] as String? ?? '',
+      size: json['size'] as int? ?? 0,
       updatedAt: json['updatedAt'] as String? ?? '',
     );
 

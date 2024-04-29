@@ -226,7 +226,8 @@ class _HelpDeskViewState extends State<HelpDeskView> {
                                             ticketID: state
                                                     .listHelpdeskTicketOpen?[
                                                         index]
-                                                    .ticketId ??
+                                                    .ticketId
+                                                    .toString() ??
                                                 "",
                                             issueType: state
                                                     .listHelpdeskTicketOpen?[
@@ -248,7 +249,8 @@ class _HelpDeskViewState extends State<HelpDeskView> {
                                                   ?.navigateToTicketDetail(state
                                                           .listHelpdeskTicketOpen?[
                                                               index]
-                                                          .ticketId ??
+                                                          .ticketId
+                                                          .toString() ??
                                                       "");
                                             },
                                           );
@@ -275,7 +277,8 @@ class _HelpDeskViewState extends State<HelpDeskView> {
                                               ticketID: state
                                                       .listHelpdeskTicketResolved?[
                                                           index]
-                                                      .ticketId ??
+                                                      .ticketId
+                                                      .toString() ??
                                                   "",
                                               issueType: state
                                                       .listHelpdeskTicketResolved?[
@@ -297,7 +300,8 @@ class _HelpDeskViewState extends State<HelpDeskView> {
                                                     ?.navigateToTicketDetail(state
                                                             .listHelpdeskTicketResolved?[
                                                                 index]
-                                                            .ticketId ??
+                                                            .ticketId
+                                                            .toString() ??
                                                         "");
                                               });
                                         },

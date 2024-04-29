@@ -8,7 +8,7 @@ class TicketDetailResponseModel {
   late String? status;
 
   @JsonKey(name: "data")
-  late TicketDetail? data;
+  late Data? data;
 
   @JsonKey(name: "errorCode", defaultValue: "")
   late String? errorCode;
@@ -27,6 +27,18 @@ class TicketDetailResponseModel {
       _$TicketDetailResponseModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$TicketDetailResponseModelToJson(this);
+}
+
+@JsonSerializable()
+class Data {
+  @JsonKey(name: "ticket")
+  TicketDetail? ticketDetail;
+
+  Data({this.ticketDetail});
+
+  factory Data.fromJson(Map<String, dynamic> json) => _$DataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$DataToJson(this);
 }
 
 @JsonSerializable()
@@ -82,14 +94,14 @@ class Attachments {
   @JsonKey(name: "createdAt", defaultValue: "")
   late String? createdAt;
 
-  @JsonKey(name: "id", defaultValue: "")
-  late String? id;
+  @JsonKey(name: "id", defaultValue: 0)
+  late int? id;
 
   @JsonKey(name: "name", defaultValue: "")
   late String? name;
 
-  @JsonKey(name: "size", defaultValue: "")
-  late String? size;
+  @JsonKey(name: "size", defaultValue: 0)
+  late int? size;
 
   @JsonKey(name: "updatedAt", defaultValue: "")
   late String? updatedAt;

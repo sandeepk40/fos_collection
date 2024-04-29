@@ -12,7 +12,7 @@ abstract class TicketDetailApi {
 
   @GET("helpdesk/ticket/{id}")
   Future<TicketDetailResponseModel> getTicketDetail(
-      {@Path("id") required String? ticketId});
+      {@Path("id") required int ticketId});
 
   @PUT("helpdesk/ticket")
   Future<TicketDetailUpdateResponseModel> updateTicketDetail(

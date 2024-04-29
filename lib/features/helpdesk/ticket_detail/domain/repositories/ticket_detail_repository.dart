@@ -5,7 +5,7 @@ import "../../data/model/ticket_detail_update_response.dart";
 
 abstract class TicketDetailRepository {
   Future<Result<TicketDetailResponseModel>> fetchTicketDetail(
-      {required String ticketId});
+      {required int ticketId});
 
   Future<Result<TicketDetailUpdateResponseModel>> updateTicketDetailData(
       {required String ticketId,

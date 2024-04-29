@@ -16,6 +16,7 @@ import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../deposition/unbatched_deposition/presentation/bloc/deposition_bloc.dart";
 import "../../../../deposition/unbatched_deposition/presentation/ui/unbatched_deposition_screen.dart";
+import "../../../../helpdesk/helpdesk/presentation/ui/helpdesk_ticket_screen.dart";
 import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../hpa_search/presentation/bloc/hpa_search_bloc.dart";
 import "../../../../hpa_search/presentation/ui/hpa_search_screen.dart";
@@ -482,8 +483,7 @@ class _CollectionBottomNavigationViewState
             onPrimaryButtonClick: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(
-                    builder: (context) => const RaiseATicketScreen()),
+                MaterialPageRoute(builder: (context) => const HelpDeskScreen()),
               );
             },
           ),

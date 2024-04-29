@@ -27,7 +27,8 @@ class HelpDeskScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => HelpDeskTicketBloc(),
-      child: HelpDeskView(),
+      child:
+          HelpDeskView(helpdeskActions: helpdeskActions ?? HelpdeskActions()),
     );
   }
 }
@@ -123,23 +124,20 @@ class _HelpDeskViewState extends State<HelpDeskView> {
               ),
             ),
             const SizedBox(height: Constants.kPadding18),
-            Expanded(
-              child: BlocBuilder<HelpDeskTicketBloc, GetUserTicketDataState>(
-                buildWhen: (preState, currentState) {
-                  return ((currentState.status ==
-                          HelpdeskTicketStateStatus.success ||
-                      currentState.status ==
-                          HelpdeskTicketStateStatus.loading ||
-                      currentState.status ==
-                          HelpdeskTicketStateStatus.noDataFound ||
-                      currentState.status ==
-                          HelpdeskTicketStateStatus.initial ||
-                      currentState.status ==
-                          HelpdeskTicketStateStatus.failure));
-                },
-                builder: (context, state) {
-                  if (state.status == HelpdeskTicketStateStatus.success) {
-                    return DefaultTabController(
+            BlocBuilder<HelpDeskTicketBloc, GetUserTicketDataState>(
+              buildWhen: (preState, currentState) {
+                return ((currentState.status ==
+                        HelpdeskTicketStateStatus.success ||
+                    currentState.status == HelpdeskTicketStateStatus.loading ||
+                    currentState.status ==
+                        HelpdeskTicketStateStatus.noDataFound ||
+                    currentState.status == HelpdeskTicketStateStatus.initial ||
+                    currentState.status == HelpdeskTicketStateStatus.failure));
+              },
+              builder: (context, state) {
+                if (state.status == HelpdeskTicketStateStatus.success) {
+                  return Expanded(
+                    child: DefaultTabController(
                       length: 2,
                       child: Column(
                         children: [
@@ -228,7 +226,8 @@ class _HelpDeskViewState extends State<HelpDeskView> {
                                             ticketID: state
                                                     .listHelpdeskTicketOpen?[
                                                         index]
-                                                    .ticketId ??
+                                                    .ticketId
+                                                    .toString() ??
                                                 "",
                                             issueType: state
                                                     .listHelpdeskTicketOpen?[
@@ -250,7 +249,8 @@ class _HelpDeskViewState extends State<HelpDeskView> {
                                                   ?.navigateToTicketDetail(state
                                                           .listHelpdeskTicketOpen?[
                                                               index]
-                                                          .ticketId ??
+                                                          .ticketId
+                                                          .toString() ??
                                                       "");
                                             },
                                           );
@@ -277,7 +277,8 @@ class _HelpDeskViewState extends State<HelpDeskView> {
                                               ticketID: state
                                                       .listHelpdeskTicketResolved?[
                                                           index]
-                                                      .ticketId ??
+                                                      .ticketId
+                                                      .toString() ??
                                                   "",
                                               issueType: state
                                                       .listHelpdeskTicketResolved?[
@@ -299,30 +300,30 @@ class _HelpDeskViewState extends State<HelpDeskView> {
                                                     ?.navigateToTicketDetail(state
                                                             .listHelpdeskTicketResolved?[
                                                                 index]
-                                                            .ticketId ??
+                                                            .ticketId
+                                                            .toString() ??
                                                         "");
                                               });
                                         },
                                       )
-                                    : Expanded(child: NoDataFoundWidget())),
+                                    : NoDataFoundWidget()),
                               ],
                             ),
                           )
                         ],
                       ),
-                    );
-                  } else if (state.status ==
-                      HelpdeskTicketStateStatus.noDataFound) {
-                    return Expanded(child: NoDataFoundWidget());
-                  } else if (state.status ==
-                          HelpdeskTicketStateStatus.loading ||
-                      state.status == HelpdeskTicketStateStatus.initial) {
-                    return const CustomLoadingIndicator();
-                  } else {
-                    return Expanded(child: NoDataFoundWidget());
-                  }
-                },
-              ),
+                    ),
+                  );
+                } else if (state.status ==
+                    HelpdeskTicketStateStatus.noDataFound) {
+                  return Expanded(child: NoDataFoundWidget());
+                } else if (state.status == HelpdeskTicketStateStatus.loading ||
+                    state.status == HelpdeskTicketStateStatus.initial) {
+                  return const CustomLoadingIndicator();
+                } else {
+                  return Expanded(child: NoDataFoundWidget());
+                }
+              },
             ),
           ],
         ));

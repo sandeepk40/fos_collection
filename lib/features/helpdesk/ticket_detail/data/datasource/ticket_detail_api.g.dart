@@ -19,10 +19,10 @@ class _TicketDetailApi implements TicketDetailApi {
   String? baseUrl;
 
   @override
-  Future<TicketDetailResponseModel> getTicketDetail({String? ticketId}) async {
+  Future<TicketDetailResponseModel> getTicketDetail(
+      {required int ticketId}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
-    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(

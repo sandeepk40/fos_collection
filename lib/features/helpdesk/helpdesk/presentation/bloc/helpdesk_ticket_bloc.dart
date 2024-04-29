@@ -50,18 +50,18 @@ class HelpDeskTicketBloc
     UserInfoEntity userInfoEntity = await userInfoRepository.getUserInfo();
 
     if (userInfoEntity.emailId?.isNotEmpty == true) {
-      Result<HelpdeskGetTicketResponseModel> result =
-          await helpdeskRepository.getTicket(email: loggedInUserEmail ?? "");
+      Result<HelpdeskGetTicketResponseModel> result = await helpdeskRepository
+          .getTicket(email: userInfoEntity.emailId ?? "");
 
       if (result is Success<HelpdeskGetTicketResponseModel>) {
         emit(state.copyWith(
             status: HelpdeskTicketStateStatus.success,
             listHelpdeskTicketOpen: _getFliterTicketBasedOnStatus(
                 status: HelpdeskConstants.kOpen,
-                helpdeckTicketList: result.data.data ?? []),
+                helpdeckTicketList: result.data.data?.listOfTickets ?? []),
             listHelpdeskTicketResolved: _getFliterTicketBasedOnStatus(
                 status: HelpdeskConstants.kResolved,
-                helpdeckTicketList: result.data.data ?? [])));
+                helpdeckTicketList: result.data.data?.listOfTickets ?? [])));
       } else {
         emit(state.copyWith(
           status: HelpdeskTicketStateStatus.noDataFound,

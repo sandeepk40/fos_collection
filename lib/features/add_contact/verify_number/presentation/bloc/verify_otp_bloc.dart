@@ -222,23 +222,17 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
 
   // logic is used when addconatct api worked
   Future<void> _insertNewNumberInDb(Emitter<VerifyOtpDataState> emit) async {
-    // db insert logic
-    AllocatedAccountDB? allocatedAccountDB =
-        allocatedAccountSyncDBSource.findAllocatedAccount("8938648");
-    if (allocatedAccountDB != null) {
-      ContactNumberListDB contactNumberListDB = ContactNumberListDB(ObjectId(),
-          contactNumber: "8368771986",
-          primaryBorrowerContactNumberType: "ALTERNATEMOBILENO",
-          invalidContactNumber: false,
-          isMobileNo: true);
-      if (await allocatedAccountSyncDBSource.addContactNumber(
-          allocatedAccount: allocatedAccountDB,
-          contactNumberListDB: contactNumberListDB)) {
-        emit(state.copyWith(
-            key: generateCounter(),
-            isShowLoader: false,
-            alert: VerifyOtpAlert.success));
-      }
+    ContactNumberListDB contactNumberListDB = ContactNumberListDB(ObjectId(),
+        contactNumber: "8368771986",
+        primaryBorrowerContactNumberType: "ALTERNATEMOBILENO",
+        invalidContactNumber: false,
+        isMobileNo: true);
+    if (await allocatedAccountSyncDBSource.addContactNumber(
+        hpaNumber: "8938648", contactNumberListDB: contactNumberListDB)) {
+      emit(state.copyWith(
+          key: generateCounter(),
+          isShowLoader: false,
+          alert: VerifyOtpAlert.success));
     }
   }
 

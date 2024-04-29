@@ -174,7 +174,7 @@ class CollectPaymentBloc
       AddressEntity? addressEntity = paymentEntity
           .recordPtpEntity.addressEntities
           .firstWhereOrNull((element) =>
-              (element.primaryBorrowerAddressType == kPermanentAddress));
+              (element.primaryBorrowerAddressType == KPermanent));
       paymentEntity.customerState = addressEntity?.state;
     }
 

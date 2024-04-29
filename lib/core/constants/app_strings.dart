@@ -97,6 +97,7 @@ const String kClusterId = "CIF/Cluster ID";
 const String kName = "Name";
 const String kFatherName = "Father’s name";
 const String kPermanentAddress = "Permanent address";
+const String KPermanent = "PERMANENT";
 const String kCurrentAddress = "Current address";
 const String kOfficeAddress = "Office address";
 const String kMobileNumber = "Mobile number";

@@ -7,7 +7,7 @@ class DeviceInfoHelper{
 
    Future<String> getIpAddress() async {
     try {
-      dynamic ipaddress = await ipAddress.getIpAddress();
+      String ipaddress = await ipAddress.getIpAddress();
       return ipaddress;
     } on IpAddressException catch (exception) {
       return "0.0.0.0";

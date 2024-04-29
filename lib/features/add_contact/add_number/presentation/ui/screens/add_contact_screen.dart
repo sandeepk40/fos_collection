@@ -235,7 +235,7 @@ class AddContactScreenView extends StatelessWidget {
                   ),
                 ]),
               ),
-              if (state.isShowLoader == true) ...[CustomLoadingIndicator()]
+              if (state.isShowLoader??false) ...[CustomLoadingIndicator()]
             ]);
           }),
         );

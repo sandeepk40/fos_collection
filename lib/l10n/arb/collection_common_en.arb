@@ -201,7 +201,7 @@
  "nachDeclined" : "Register NACH(Declined)",
  "latestComment":"Latest comment",
  "helpdeskNotificationSubtitlePrefix":"Your Ticket number",
- "helpdeskNotificationSubtitleSuffix":"has been resolved by the support team. To know more click here"
+ "helpdeskNotificationSubtitleSuffix":"has been resolved by the support team. To know more click here",
  "noValidNumberForAuthentication":"Customer does not have a registered mobile number for authentication",
  "mobile":"Mobile",
  "phoneType":"Phone type",

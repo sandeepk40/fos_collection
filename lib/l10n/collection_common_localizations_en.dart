@@ -689,4 +689,13 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get nachDeclined => 'Register NACH(Declined)';
+
+  @override
+  String get latestComment => 'Latest comment';
+
+  @override
+  String get helpdeskNotificationSubtitlePrefix => 'Your Ticket number';
+
+  @override
+  String get helpdeskNotificationSubtitleSuffix => 'has been resolved by the support team. To know more click here';
 }

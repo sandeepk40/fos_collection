@@ -139,12 +139,12 @@ class NotificationListingScreenViewState
               onTap: (item) {
             context.read<NotificationBloc>().add(
                 UpdateReadStatus(notificationId: item.notificationId ?? ""));
-            onTapNotificationCard(item);
+            onTapNotificationCard(item, isOffline: state.isOffline);
           });
         });
   }
 
-  void onTapNotificationCard(NotificationEntity item) {
+  void onTapNotificationCard(NotificationEntity item, {bool? isOffline}) {
     switch (item.notificationType) {
       case kAllocatedAccountsNotificationType:
         collectionGlobalNavigatorKey.currentState
@@ -155,10 +155,12 @@ class NotificationListingScreenViewState
         }));
         break;
       case kHelpdeskNotificationType:
-        collectionGlobalNavigatorKey.currentState
-            ?.push(MaterialPageRoute(builder: (context) {
-          return TicketDetailScreen(ticketId: item.ticketid ?? "");
-        }));
+        if (isOffline ?? false) {
+          collectionGlobalNavigatorKey.currentState
+              ?.push(MaterialPageRoute(builder: (context) {
+            return TicketDetailScreen(ticketId: item.ticketid ?? "");
+          }));
+        }
         break;
       case kCCReferredNotificationType:
     }

@@ -10,15 +10,15 @@ final ticketDetailSucsessResponse = json.decode('''{
   "status": "success",
   "errorMessage":"",
   "data": {
-        "intialComment": "Decrypted error response successful",
-        "ticketId": "ticket123",
+    "ticket" : {  "intialComment": "Decrypted error response successful",
+        "ticketId": 123,
         "issueSubType": "Technical error",
         "issueType": "Deep technical error",
         "createdOn": "23 May 2023",
         "attachments": [
           
         ],
-        "status": "Open"
+        "status": "OPEN"}
   },
   "errorResponse":null
 }''');
@@ -51,7 +51,7 @@ TicketDetailUpdateResponseModel ticketDetailUpdateFailureRes =
 class MockTicketDetailApi extends Mock implements TicketDetailApi {
   @override
   Future<TicketDetailResponseModel> getTicketDetail(
-      {required String? ticketId}) async {
+      {required int ticketId}) async {
     return Future.value(ticketDetailSuccessRes);
   }
 
@@ -66,7 +66,7 @@ class MockTicketDetailApi extends Mock implements TicketDetailApi {
 class MockTicketDetailApiFailure extends Mock implements TicketDetailApi {
   @override
   Future<TicketDetailResponseModel> getTicketDetail(
-      {required String? ticketId}) async {
+      {required int ticketId}) async {
     return Future.value(ticketDetailFailureRes);
   }
 

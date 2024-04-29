@@ -10,9 +10,9 @@ HelpdeskGetTicketResponseModel _$HelpdeskGetTicketResponseModelFromJson(
         Map<String, dynamic> json) =>
     HelpdeskGetTicketResponseModel(
       status: json['status'] as String? ?? '',
-      data: (json['data'] as List<dynamic>?)
-          ?.map((e) => HelpdeskTicketData.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      data: json['data'] == null
+          ? null
+          : Data.fromJson(json['data'] as Map<String, dynamic>),
       errorCode: json['errorCode'] as String? ?? '',
       errorResponse: json['errorResponse'] == null
           ? null
@@ -29,9 +29,19 @@ Map<String, dynamic> _$HelpdeskGetTicketResponseModelToJson(
       'errorResponse': instance.errorResponse,
     };
 
+Data _$DataFromJson(Map<String, dynamic> json) => Data(
+      listOfTickets: (json['helpDeskTickets'] as List<dynamic>?)
+          ?.map((e) => HelpdeskTicketData.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+Map<String, dynamic> _$DataToJson(Data instance) => <String, dynamic>{
+      'helpDeskTickets': instance.listOfTickets,
+    };
+
 HelpdeskTicketData _$HelpdeskTicketDataFromJson(Map<String, dynamic> json) =>
     HelpdeskTicketData(
-      ticketId: json['id'] as String? ?? '',
+      ticketId: json['id'] as int?,
       issueType: json['issueType'] as String? ?? '',
       issueSubType: json['issueSubType'] as String? ?? '',
       createdOn: json['createdOn'] as String? ?? '',

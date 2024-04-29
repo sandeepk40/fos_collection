@@ -47,12 +47,12 @@ class TicketDetailBloc extends Bloc<TicketDetailEvent, GetUserTicketDataState> {
 
     final Result<TicketDetailResponseModel> result =
         await _ticketDetailRepository.fetchTicketDetail(
-            ticketId: event.ticketId);
+            ticketId: int.parse(event.ticketId));
     if (result is Success<TicketDetailResponseModel>) {
       emit(state.copyWith(
           additionalData: data,
           status: TicketDetailStateStatus.success,
-          ticketDetailModel: result.data.data));
+          ticketDetailModel: result.data.data?.ticketDetail));
     } else {
       emit(state.copyWith(
         status: TicketDetailStateStatus.noDataFound,
@@ -94,6 +94,11 @@ class TicketDetailBloc extends Bloc<TicketDetailEvent, GetUserTicketDataState> {
         status: TicketDetailStateStatus.updateFail,
       ));
     }
+    emit(state.copyWith(
+      additionalData: data,
+      ticketDetailModel: state.ticketDetailModel,
+      status: TicketDetailStateStatus.success,
+    ));
   }
 
   void _onAddCommentDocumentClick(ViewCommetDocumentUploadEvent event,

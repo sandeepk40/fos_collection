@@ -171,6 +171,5 @@ class ContactNumberListWidget extends StatelessWidget {
 
   void _onAddNewNumberTap(BuildContext buildContext) {
     onTapAddNumber?.call();
-     Navigator.of(buildContext).pop();
   }
 }

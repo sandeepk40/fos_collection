@@ -5,7 +5,7 @@ import "package:fos_collection/features/collection_dashboard/presentation/bloc/c
 import "package:fos_collection/features/common/services/data/respository_impl/common_service_repository_impl.dart";
 import "package:fos_collection/features/common/services/data/respository_impl/remote_config_repository_impl.dart";
 import "package:fos_collection/features/common/services/domain/repository/remote_config_repository.dart";
-import "package:fos_collection/features/common/services/remote_config/remote_config_service.dart";
+import "package:fos_collection/features/common/services/remote_config/remote_config_manager_impl.dart";
 import "package:fos_collection/features/data_sync/inbound/data/repository_impl/config_master_data_repository_impl.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
@@ -40,7 +40,7 @@ class MockConfigMasterDataRepository extends Mock
 
 class MockStorage extends Mock implements Storage {}
 
-class MockRemoteConfigService extends Mock implements RemoteConfigService {}
+class MockRemoteConfigService extends Mock implements RemoteConfigManagerImpl {}
 
 class MockRemoteConfigDataDBSource extends Mock
     implements RemoteConfigDataDBSource {}

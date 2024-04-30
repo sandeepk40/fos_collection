@@ -8,16 +8,16 @@ import "../../../../../core/constants/app_constants.dart";
 import "../../domain/entity/remote_config_entity.dart";
 import "../../domain/repository/remote_config_repository.dart";
 import "../../remote_config/remote_config_constants.dart";
-import "../../remote_config/remote_config_service.dart";
+import "../../remote_config/remote_config_manager.dart";
 
 class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
-  late RemoteConfigService remoteConfigService;
+  late RemoteConfigManager remoteConfigService;
   late RemoteConfigDataDBSource remoteConfigDataDBSource;
 
   RemoteConfigRepositoryImpl(
-      {RemoteConfigService? remoteConfigManager,
+      {RemoteConfigManager? remoteConfigManager,
       RemoteConfigDataDBSource? remoteConfigDataDBSource}) {
-    this.remoteConfigService = remoteConfigManager ?? RemoteConfigService();
+    remoteConfigService = remoteConfigManager ?? RemoteConfigManager.shared;
     this.remoteConfigDataDBSource = remoteConfigDataDBSource ??
         RemoteConfigDataDBSourceImpl(buildNumber: databaseSchemaVersion);
   }
@@ -37,7 +37,7 @@ class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
   Future<Result<bool>> storeRemoteConfigData() async {
     try {
       final Map<String, dynamic> remoteConfigValues =
-          remoteConfigService.getAll();
+          await remoteConfigService.getAll();
       if (kDebugMode) {
         print("the remote config values are -->$remoteConfigValues");
       }

@@ -5,12 +5,12 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
+import "package:dls/widgets/search_bar/search_bar_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
-import "../../../../../core/components/search_widget.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../accounts/account_details/presentation/ui/accounts_details_screen.dart";

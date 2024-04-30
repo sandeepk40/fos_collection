@@ -1,8 +1,8 @@
 import "package:dls/assets/constants.dart";
 import "package:dls/theme/app_theme.dart";
+import "package:dls/widgets/search_bar/search_bar_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/core/components/search_widget.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
@@ -23,10 +23,9 @@ void main() {
           searchTextMaxLength: AllocatedAccountsConstants.kMaxLength15,
           searchFieldHintText: "Search using HPA & Vehicle no.",
           searchRegXText: AllocatedAccountsConstants.kSearchRegXText,
-          onClickSearchIcon: (searchText){
+          onClickSearchIcon: (searchText) {
             //TODO
-          }
-      ),
+          }),
     );
   }
 
@@ -40,11 +39,9 @@ void main() {
           searchTextMaxLength: AllocatedAccountsConstants.kMaxLength15,
           searchFieldHintText: "Search using HPA & Vehicle no.",
           searchRegXText: AllocatedAccountsConstants.kSearchRegXText,
-        onClickSearchIcon: (searchText){
-          //TODO
-        }
-
-      ),
+          onClickSearchIcon: (searchText) {
+            //TODO
+          }),
     );
   }
 

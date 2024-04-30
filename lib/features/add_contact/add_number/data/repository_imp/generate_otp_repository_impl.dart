@@ -11,12 +11,11 @@ import "../model/generate_otp_response_model.dart" hide Result;
 
 class GenerateOtpRepositoryImpl extends GenerateOtpRepository {
   final NetworkConnectivityInfo networkInfo;
-  late GenerateOtpApi _generateOtpApi;
+  final GenerateOtpApi generateOtpApi;
 
   GenerateOtpRepositoryImpl(
-      {required this.networkInfo, required GenerateOtpApi? generateOtpApi}) {
-    _generateOtpApi =
-        generateOtpApi ?? GenerateOtpApi(CollectionNetworkClient().dio);
+      {required this.networkInfo, required this.generateOtpApi}) {
+
   }
 
   @override
@@ -34,7 +33,7 @@ class GenerateOtpRepositoryImpl extends GenerateOtpRepository {
               email: "",
               mobile: customerNumber ?? "");
       GenerateOtpResponseModel response =
-          await _generateOtpApi.requestGenerateOtpCall(
+          await generateOtpApi.requestGenerateOtpCall(
               generateOtpRequestModel: generateOtpRequestModel);
       switch (checkResponseStatus(response.status ?? "")) {
         case APIStatus.success:

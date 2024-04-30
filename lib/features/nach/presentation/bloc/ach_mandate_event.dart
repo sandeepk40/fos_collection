@@ -14,8 +14,12 @@ class ACHMandateInitialEvent extends ACHMandateEvent {
   final List<ContactNumberEntity>? listContactNumber;
   final double? installmentAmount;
   final String? loanAccountNumber;
+  final String? bankAccountNumber;
   const ACHMandateInitialEvent(
-      {this.listContactNumber, this.installmentAmount, this.loanAccountNumber});
+      {this.listContactNumber,
+      this.installmentAmount,
+      this.loanAccountNumber,
+      this.bankAccountNumber});
 }
 
 class SelectACHValueEvent extends ACHMandateEvent {

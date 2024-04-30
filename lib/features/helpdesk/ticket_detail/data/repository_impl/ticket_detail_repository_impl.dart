@@ -20,7 +20,7 @@ class TicketDetailRepositoryImpl extends TicketDetailRepository {
 
   @override
   Future<Result<TicketDetailResponseModel>> fetchTicketDetail(
-      {required String ticketId}) async {
+      {required int ticketId}) async {
     try {
       TicketDetailResponseModel response =
           await _ticketDetailApi.getTicketDetail(ticketId: ticketId);

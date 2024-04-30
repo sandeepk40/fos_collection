@@ -19,10 +19,11 @@ class HelpdeskRepositoryImpl extends HelpdeskRepository {
   }
 
   @override
-  Future<Result<HelpdeskGetTicketResponseModel>> getTicket() async {
+  Future<Result<HelpdeskGetTicketResponseModel>> getTicket(
+      {required String email}) async {
     try {
       HelpdeskGetTicketResponseModel response =
-          await _helpdeskTicketApi.getTicket();
+          await _helpdeskTicketApi.getTicket(email: email);
       switch (checkResponseStatus(response.status?.toLowerCase() ?? "")) {
         case APIStatus.success:
           return Result.success(response);

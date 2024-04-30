@@ -8,11 +8,13 @@ class NotificationState extends Equatable {
     final bool? isNotificationItemClicked,
     NotificationEntity? selectedNotification,
     required List<NotificationEntity> notificationList,
+    final bool? isOffline,
   }) {
     return NotificationState(
         key: key ?? this.key,
         networkStatus: networkStatus ?? this.networkStatus,
         errorMessage: errorMessage ?? this.errorMessage,
+        isOffline: isOffline ?? this.isOffline,
         isNotificationItemClicked:
             isNotificationItemClicked ?? this.isNotificationItemClicked,
         selectedNotification: selectedNotification ?? this.selectedNotification,
@@ -25,10 +27,12 @@ class NotificationState extends Equatable {
   final String? errorMessage;
   final NotificationEntity? selectedNotification;
   final List<NotificationEntity> notificationList;
+  final bool? isOffline;
 
   const NotificationState(
       {this.key,
       this.errorMessage,
+      this.isOffline,
       this.networkStatus,
       this.isNotificationItemClicked,
       this.selectedNotification,
@@ -41,6 +45,7 @@ class NotificationState extends Equatable {
         errorMessage,
         networkStatus,
         selectedNotification,
-        isNotificationItemClicked
+        isNotificationItemClicked,
+        isOffline
       ];
 }

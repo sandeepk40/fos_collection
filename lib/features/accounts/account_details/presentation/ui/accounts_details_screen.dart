@@ -1230,6 +1230,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                   installmentAmount: accountState.accountDetailsEntity
                           ?.loanDetailsEntity?.installmentAmount ??
                       0.0,
+                  bankAccountNumber: accountState.accountDetailsEntity
+                          ?.loanBankAccountEntity?.bankAccountNumber ??
+                      "",
                 );
               }));
             }

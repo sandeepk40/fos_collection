@@ -13,8 +13,10 @@ import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
+import "../../../accounts/account_details/domain/entities/account_details_entity.dart";
 import "../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
 import "../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
+import "../../../accounts/linked_loan/presentation/ui/linked_loan_screen.dart";
 import "../../../collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
 import "../../../helpdesk/ticket_detail/presentation/ui/ticket_detail_screen.dart";
 import "../../../widgets/offline_widget.dart";
@@ -151,7 +153,8 @@ class NotificationListingScreenViewState
         });
   }
 
-  void onTapNotificationCard(NotificationEntity item, {bool? isOffline}) {
+  void onTapNotificationCard(NotificationEntity item,
+      {bool? isOffline, NotificationState? state}) {
     switch (item.notificationType) {
       case kAllocatedAccountsNotificationType:
         collectionGlobalNavigatorKey.currentState
@@ -168,6 +171,16 @@ class NotificationListingScreenViewState
             return TicketDetailScreen(ticketId: item.ticketid ?? "");
           }));
         }
+        break;
+      case kDispositionLinkedLoanNotificationType:
+        collectionGlobalNavigatorKey.currentState?.push(
+          MaterialPageRoute(
+            builder: (context) => LinkedLoanScreen(
+              accountDetailsEntity:
+                  state?.accountDetailsEntity ?? AccountDetailsEntity(),
+            ),
+          ),
+        );
         break;
       case kCCReferredNotificationType:
     }

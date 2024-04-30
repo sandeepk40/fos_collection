@@ -472,6 +472,8 @@ const String kReceiptWithErrorAbmAcmNotificationType =
     "RECEIPT_WITH_ERROR_FOR_ABM_AND_ACM";
 const String kRejectedPisForAbmAcmNotificationType =
     "REJECTED_PIS_FOR_ABM_AND_ACM";
+const String kDispositionLinkedLoanNotificationType =
+    "DISPOSITION_LINKED_LOANS";
 const String kTimeFormat24Hours = "HH:mm";
 const String kDateTimeFormat24HourMonthInName = "dd MMM, HH:mm";
 const String kUserDataStorageFailure = "UserDataStorageFailure";

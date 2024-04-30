@@ -172,9 +172,9 @@ class CollectPaymentBloc
       paymentEntity.depositorName = userInfoEntity.name;
       paymentEntity.depositorMobileNumber = userInfoEntity.mobileNo;
       AddressEntity? addressEntity = paymentEntity
-          .recordPtpEntity.addressEntities
-          .firstWhereOrNull((element) =>
-              (element.primaryBorrowerAddressType == KPermanent));
+          .recordPtpEntity.allocatedAccountEntity?.addressEntity
+          ?.firstWhereOrNull(
+              (element) => (element.primaryBorrowerAddressType == KPermanent));
       paymentEntity.customerState = addressEntity?.state;
     }
 

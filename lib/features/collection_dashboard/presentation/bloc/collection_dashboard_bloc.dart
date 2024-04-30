@@ -215,4 +215,9 @@ class CollectionDashboardBloc
     emit(state.copyWith(
         toastMessage: CollectionDashboardToastMessage.outboundSyncFailed));
   }
+
+  @override
+  void onSyncAlreadyCompleted() {
+    remoteConfigRepository.storeRemoteConfigData();
+  }
 }

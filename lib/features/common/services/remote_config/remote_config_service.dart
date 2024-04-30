@@ -1,10 +1,7 @@
 import "dart:convert";
-import "dart:developer" as developer;
-import "dart:ffi";
-
 import "package:firebase_core/firebase_core.dart";
 import "package:firebase_remote_config/firebase_remote_config.dart";
-import "package:fos_collection/features/common/services/remote_config/remote_config_interface.dart";
+import "remote_config_interface.dart";
 
 class RemoteConfigService extends RemoteConfigInterface {
   final FirebaseRemoteConfig _remoteConfig = FirebaseRemoteConfig.instance;
@@ -50,6 +47,7 @@ class RemoteConfigService extends RemoteConfigInterface {
 
   @override
   Map<String, dynamic> getAll() {
+    _updateRemoteConfigDetails();
     return _remoteConfigDetails;
   }
 }

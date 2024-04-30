@@ -43,4 +43,5 @@ class NACHConstants {
   static const String kMobileNumberKey = "mobileNo";
   static const String kRequestTypeKey = "requestType";
   static const String kLoanAccountNumberKey = "requestnumber";
+  static const String kBankAccountNumberKey = "bankAccountNumber";
 }

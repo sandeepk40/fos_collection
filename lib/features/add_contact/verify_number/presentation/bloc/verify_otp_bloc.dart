@@ -28,7 +28,7 @@ part "verify_otp_state.dart";
 
 class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
   int count = 0;
-  late NetworkConnectivityInfo connectivityInfo;
+  final NetworkConnectivityInfo connectivityInfo;
   int _otpExpiryDuration = kOTPExpiryDuration; // in seconds, configurable
   int resendOptionTime = kOTPResendOptionTime; // in seconds, configurable
   int _maxAttempts = kOTPResendMaxLimit; // configurable
@@ -52,10 +52,8 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
         verifyOtpRepository = verifyOtpRepository ?? VerifyOtpRepositoryImpl(),
         reGenerateOtpRepository =
             reGenerateOtpRepository ?? RegenerateOtpRepositoryImpl(),
-        addContactRepository = addContactRepository ??
-            AddContactRepositoryImpl(
-                networkInfo: NetworkConnectivityInfo(),
-                addContactApi: AddContactApi(CollectionNetworkClient().dio)),
+        addContactRepository =
+            addContactRepository ?? AddContactRepositoryImpl(),
         allocatedAccountSyncDBSource = allocatedAccountSyncDBSource ??
             AllocatedAccountSyncDBSourceImpl(
                 buildNumber: databaseSchemaVersion),

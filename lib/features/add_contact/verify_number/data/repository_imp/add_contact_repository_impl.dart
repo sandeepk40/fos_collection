@@ -11,13 +11,13 @@ import "../model/add_contact_response_model.dart" hide Result;
 
 class AddContactRepositoryImpl extends AddContactRepository {
   final NetworkConnectivityInfo networkInfo;
-  late AddContactApi addContactApi;
+  final AddContactApi addContactApi;
 
   AddContactRepositoryImpl(
-      {required this.networkInfo, required AddContactApi? addContactApi}) {
-    this.addContactApi =
-        addContactApi ?? AddContactApi(CollectionNetworkClient().dio);
-  }
+      {NetworkConnectivityInfo? networkInfo, AddContactApi? addContactApi})
+      : networkInfo = networkInfo ?? NetworkConnectivityInfo(),
+        addContactApi =
+            addContactApi ?? AddContactApi(CollectionNetworkClient().dio);
 
   @override
   Future<Result<AddContactApiEntity>> requestAddContact(

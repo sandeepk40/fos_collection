@@ -1,7 +1,7 @@
 import "package:dio/dio.dart";
+import "package:dls/widgets/filter/domain/category_entity.dart";
 import "../../../../../../core/constants/api_config.dart";
 import "../../../../../../network/network_service.dart";
-import "../../../../../../core/components/filter/domain/category_entity.dart";
 import "../../model/allocated_accounts_filters_response_model.dart";
 
 abstract class AllocatedAccountsFiltersRemoteDataSource {

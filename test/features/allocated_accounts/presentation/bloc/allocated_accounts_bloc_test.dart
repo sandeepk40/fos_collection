@@ -1,7 +1,7 @@
+import "package:dls/widgets/filter/domain/category_entity.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/extensions/enum_extensions.dart";
-import 'package:fos_collection/core/components/filter/domain/category_entity.dart';
 import "package:fos_collection/features/accounts/account_filter/domain/repositories/allocated_accounts_filters_repository.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/presentation/bloc/allocated_accounts_bloc.dart";
@@ -18,7 +18,7 @@ import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
-import '../../../common/account/mock_data/mock_allocated_accounts_remote_data_source.dart';
+import "../../../common/account/mock_data/mock_allocated_accounts_remote_data_source.dart";
 
 class MockAllocatedAccountsRepository extends Mock
     implements AllocatedAccountsRepository {}

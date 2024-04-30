@@ -17,6 +17,7 @@ import "../../../../../core/extensions/collection_localization_extension.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:storage/storage_manager.dart";
 import "../../../../../core/utils/user_restrictions_dialog_helper.dart";
+import "../../../../add_contact/add_number/presentation/ui/screens/add_contact_screen.dart";
 import "../../../../common/components/contact_numbers_widget.dart";
 import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/offline_widget.dart";
@@ -229,23 +230,45 @@ class PaymentLinkScreen extends StatelessWidget {
                                       onDropDownSelection: (value) {},
                                     ),
                                     ContactNumbersWidget(
-                                      hintText: kMobileNumber,
-                                      contactNumberList: state
-                                              .recordPtpEntity
-                                              ?.allocatedAccountEntity
-                                              ?.contactNumberList ??
-                                          [],
-                                      contactNumberText: state
-                                          .recordPtpEntity?.contactNumberText,
-                                      onSelectedContactNumber: (selectedIndex) {
-                                        context.read<PaymentLinkBloc>().add(
-                                              PaymentLinkFieldChangeEvent(
-                                                selectedContactNumberIndex:
-                                                    selectedIndex,
-                                              ),
+                                        isContactVisible:
+                                            state.isAddNumber ?? false,
+                                        hintText: kMobileNumber,
+                                        contactNumberList: state
+                                                .recordPtpEntity
+                                                ?.allocatedAccountEntity
+                                                ?.contactNumberList ??
+                                            [],
+                                        contactNumberText: state
+                                            .recordPtpEntity?.contactNumberText,
+                                        onSelectedContactNumber:
+                                            (selectedIndex) {
+                                          context.read<PaymentLinkBloc>().add(
+                                                PaymentLinkFieldChangeEvent(
+                                                  selectedContactNumberIndex:
+                                                      selectedIndex,
+                                                ),
+                                              );
+                                        },
+                                        onSelectedNewNumber: () {
+                                          collectionGlobalNavigatorKey
+                                              .currentState
+                                              ?.push(MaterialPageRoute(
+                                                  builder: (context) {
+                                            return AddContactScreen(
+                                              isSearched: true,
+                                              hpaNumber: state
+                                                      .recordPtpEntity
+                                                      ?.allocatedAccountEntity
+                                                      ?.loanAccountNumber ??
+                                                  "",
+                                              contactNumberList: state
+                                                      .recordPtpEntity
+                                                      ?.allocatedAccountEntity
+                                                      ?.contactNumberList ??
+                                                  [],
                                             );
-                                      },
-                                    ),
+                                          }));
+                                        }),
                                   ],
                                 ),
                               ),

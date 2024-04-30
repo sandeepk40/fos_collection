@@ -1,6 +1,6 @@
 import "package:dio/dio.dart";
+import "package:dls/widgets/filter/domain/category_entity.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/core/components/filter/domain/category_entity.dart";
 import "package:fos_collection/features/accounts/linked_loan/data/datasource/remote/linked_loan_filter_api.dart";
 import "package:fos_collection/features/accounts/linked_loan/data/repository_imp/linked_loan_filter_repository_impl.dart";
 import "package:mocktail/mocktail.dart";

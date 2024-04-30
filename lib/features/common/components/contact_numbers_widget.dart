@@ -11,6 +11,8 @@ class ContactNumbersWidget extends StatelessWidget {
       this.contactNumberList,
       this.contactNumberText,
       required this.onSelectedContactNumber,
+      this.isContactVisible,
+       this.onSelectedNewNumber,
       this.hintText,
       this.showAddContact});
 
@@ -19,6 +21,8 @@ class ContactNumbersWidget extends StatelessWidget {
   final String? hintText;
   final bool? showAddContact;
   final Function(int selectedIndex) onSelectedContactNumber;
+  final Function()? onSelectedNewNumber;
+  final bool? isContactVisible;
   @override
   Widget build(BuildContext context) {
     return BottomSheetDropDownWidget(
@@ -30,14 +34,17 @@ class ContactNumbersWidget extends StatelessWidget {
           hintText ?? context.collectionCommonLocalization.selectAContactText,
       isMandatoryField: true,
       openBottomSheet: () {
-        _showBottomSheetContact(
-            context, contactNumberList ?? [], showAddContact ?? false);
+        _showBottomSheetContact(context, contactNumberList ?? [],
+            showAddContact ?? false, isContactVisible ?? false);
       },
     );
   }
 
-  void _showBottomSheetContact(BuildContext buildContext,
-      List<ContactNumberEntity>? listContactsEntity, bool showAddContact) {
+  void _showBottomSheetContact(
+      BuildContext buildContext,
+      List<ContactNumberEntity>? listContactsEntity,
+      bool showAddContact,
+      bool isContactVisible) {
     showModalBottomSheet(
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
@@ -49,10 +56,14 @@ class ContactNumbersWidget extends StatelessWidget {
       context: buildContext,
       builder: (context) {
         return ContactNumberListWidget(
+          isContactVisible: isContactVisible,
           showAddContact: showAddContact,
           listContactEntity: listContactsEntity,
           onTapContactItem: (contactNumberEntity, index) {
             onSelectedContactNumber(index);
+          },
+          onTapAddNumber: () {
+            onSelectedNewNumber?.call();
           },
         );
       },

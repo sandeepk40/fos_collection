@@ -1,6 +1,6 @@
 import "package:dls/theme/app_theme.dart";
+import "package:dls/widgets/search_bar/search_bar_widget.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/core/components/search_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 
 void main() {

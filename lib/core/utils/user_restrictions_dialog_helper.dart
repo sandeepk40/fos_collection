@@ -7,7 +7,9 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:flutter/material.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:geolocator/geolocator.dart";
+import "package:localization/localization.dart";
 import "../../features/widgets/custom_dialog_box_widget.dart";
+import "../constants/app_constants.dart";
 import "../extensions/collection_localization_extension.dart";
 
 class UserRestrictionsDialogHelper {

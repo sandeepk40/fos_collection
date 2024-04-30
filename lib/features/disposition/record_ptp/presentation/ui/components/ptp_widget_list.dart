@@ -37,10 +37,12 @@ class PTPWidgetList extends StatelessWidget {
   PTPWidgetList(
       {required this.listOfControls,
       required this.state,
+        required this.onAddNewNumber,
       this.isAllocatedUser = false});
 
   final List<String> listOfControls;
   final RecordPtpDataState state;
+  final Function()? onAddNewNumber;
   final bool? isAllocatedUser;
 
   @override
@@ -232,12 +234,16 @@ class PTPWidgetList extends StatelessWidget {
           break;
         case PTPMoMFields.contactNumber:
           widgetList.add(ContactNumbersWidget(
+            isContactVisible: state.isAddNumber ?? false,
             key: RecordPTPWidgetKeys.contactNumberWidgetKey,
             hintText: context.collectionCommonLocalization.selectAContactText,
             contactNumberList: state.recordPtpEntity?.allocatedAccountEntity
                     ?.contactNumberList ??
                 [],
             contactNumberText: state.recordPtpEntity?.contactNumberText,
+            onSelectedNewNumber: () {
+              onAddNewNumber?.call();
+            },
             onSelectedContactNumber: (selectedIndex) {
               BlocProvider.of<RecordPtpBloc>(context).add(
                 RecordPtpFieldChangeEvent(

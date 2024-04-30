@@ -28,19 +28,18 @@ import "../../../../../core/extensions/string_extensions.dart";
 class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
   final NetworkConnectivityInfo networkInfo;
   final AllocatedAccountsDbDataSource accountListingDbDataSource;
-  late AllocatedAccountSyncDBSource _dbSource;
-  late AllocatedAccountApi _allocatedAccountApi;
+  final AllocatedAccountSyncDBSource _dbSource;
+  final AllocatedAccountApi _allocatedAccountApi;
 
   AllocatedAccountsRepositoryImpl(
-      {required this.networkInfo,
-      required this.accountListingDbDataSource,
+      { NetworkConnectivityInfo? networkInfo,
+        AllocatedAccountsDbDataSource? accountListingDbDataSource,
       AllocatedAccountSyncDBSource? dbSource,
-      AllocatedAccountApi? allocatedAccountApi}) {
-    _allocatedAccountApi = allocatedAccountApi ??
-        AllocatedAccountApi(CollectionNetworkClient().dio);
-    _dbSource = dbSource ??
-        AllocatedAccountSyncDBSourceImpl(buildNumber: databaseSchemaVersion);
-  }
+      AllocatedAccountApi? allocatedAccountApi}) :
+        networkInfo=networkInfo??NetworkConnectivityInfo(),
+        accountListingDbDataSource=accountListingDbDataSource??AllocatedAccountsDbDataSourceImpl(),
+        _allocatedAccountApi = allocatedAccountApi ?? AllocatedAccountApi(CollectionNetworkClient().dio),
+        _dbSource = dbSource ?? AllocatedAccountSyncDBSourceImpl(buildNumber: databaseSchemaVersion);
 
   AllocatedAccountDataEntity fetchAllocatedAccountListingOffline(
       {AllocatedAccountsReqEntity? accountListingReqModel}) {

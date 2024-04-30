@@ -13,6 +13,8 @@ class RecordPtpDataState extends Equatable {
     this.restriction,
     this.isUnDepositedPayments = false,
     this.unDepositedPaymentsErrMsg,
+    this.isAddNumber,
+    this.isOffline,
     this.key,
   });
 
@@ -27,6 +29,8 @@ class RecordPtpDataState extends Equatable {
   final String? unDepositedPaymentsErrMsg;
   final int? stateCounter;
   final List<RestrictionType>? restriction;
+  final bool? isAddNumber;
+  final bool? isOffline;
   Key? key;
 
   RecordPtpDataState copyWith(
@@ -41,6 +45,8 @@ class RecordPtpDataState extends Equatable {
       List<RestrictionType>? restriction,
       bool? isUnDepositedPayments,
       String? unDepositedPaymentsErrMsg,
+      bool? isAddNumber,
+      bool? isOffline,
       int? stateCounter}) {
     return RecordPtpDataState(
       key: key ?? this.key,
@@ -55,6 +61,8 @@ class RecordPtpDataState extends Equatable {
       unDepositedPaymentsErrMsg:
           unDepositedPaymentsErrMsg ?? this.unDepositedPaymentsErrMsg,
       stateCounter: stateCounter ?? this.stateCounter,
+      isAddNumber: isAddNumber ?? this.isAddNumber,
+      isOffline: isOffline ?? this.isOffline,
       restriction: restriction ?? null,
     );
   }
@@ -71,6 +79,8 @@ class RecordPtpDataState extends Equatable {
         unDepositedPaymentsErrMsg,
         stateCounter,
         restriction,
+        isAddNumber,
+        isOffline,
         key,
       ];
 }

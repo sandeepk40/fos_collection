@@ -1,4 +1,7 @@
 import "dart:async";
+import "package:dls/widgets/filter/domain/category_entity.dart";
+import "package:dls/widgets/filter/domain/filter_category_entity.dart";
+import "package:dls/widgets/filter/domain/search_filter_entity.dart";
 import "package:equatable/equatable.dart";
 import "package:bloc/bloc.dart";
 import "package:flutter/cupertino.dart";
@@ -6,9 +9,6 @@ import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../network/network_service.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
-import "../../../../core/components/filter/domain/category_entity.dart";
-import "../../../../core/components/filter/domain/filter_category_entity.dart";
-import "../../../../core/components/filter/domain/search_filter_entity.dart";
 import "../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../../account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../account/data/datasource/remote/allocated_account_api.dart";

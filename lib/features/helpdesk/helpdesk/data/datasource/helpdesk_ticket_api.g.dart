@@ -19,9 +19,10 @@ class _HelpdeskTicketApi implements HelpdeskTicketApi {
   String? baseUrl;
 
   @override
-  Future<HelpdeskGetTicketResponseModel> getTicket() async {
+  Future<HelpdeskGetTicketResponseModel> getTicket(
+      {required String email}) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'email': email};
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(

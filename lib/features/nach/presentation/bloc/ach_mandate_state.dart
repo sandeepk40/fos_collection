@@ -22,6 +22,7 @@ class ACHMandateState extends Equatable {
   final String eMandateStatus;
   final List<ContactNumberEntity>? listContactNumber;
   final String loanAccountNumber;
+  final String bankAccountNumber;
   final bool showLoader;
 
   ACHMandateState(
@@ -34,7 +35,8 @@ class ACHMandateState extends Equatable {
       this.listContactNumber = const [],
       this.eMandateStatus = "",
       this.loanAccountNumber = "",
-      this.showLoader = false});
+      this.showLoader = false,
+      this.bankAccountNumber = ""});
 
   ACHMandateState copyWith(
       {ACHMandateStatus? status,
@@ -46,6 +48,7 @@ class ACHMandateState extends Equatable {
       List<ContactNumberEntity>? listContactNumber,
       String? eMandateStatus,
       String? loanAccountNumber,
+      String? bankAccountNumber,
       bool? showLoader}) {
     return ACHMandateState(
         status: status ?? this.status,
@@ -58,6 +61,7 @@ class ACHMandateState extends Equatable {
         listContactNumber: listContactNumber ?? this.listContactNumber,
         eMandateStatus: eMandateStatus ?? this.eMandateStatus,
         loanAccountNumber: loanAccountNumber ?? this.loanAccountNumber,
+        bankAccountNumber: bankAccountNumber ?? this.bankAccountNumber,
         showLoader: showLoader ?? this.showLoader);
   }
 
@@ -72,6 +76,7 @@ class ACHMandateState extends Equatable {
         eMandateStatus,
         listContactNumber,
         loanAccountNumber,
-        showLoader
+        showLoader,
+        bankAccountNumber
       ];
 }

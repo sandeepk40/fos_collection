@@ -54,7 +54,7 @@ void main() {
         childWidget: BlocProvider<TicketDetailBloc>(
             create: (_) => ticketDetailBloc,
             child: TicketDetailView(
-              ticketId: "ticket123",
+              ticketId: "123",
               ticketDetailActions: mockActions,
             )),
       );
@@ -69,10 +69,12 @@ void main() {
 
     testWidgets("Ticket Detail Test has not additional Data (isExpanded)",
         (WidgetTester tester) async {
+
       final TicketDetailRepository ticketDetailRepository =
           TicketDetailRepositoryImpl(
               networkInfo: MockNetworkConnectivityInfo(),
               ticketDetailApi: mockTicketDetailApi);
+              
       final TicketDetailBloc ticketDetailBloc = TicketDetailBloc(
         ticketDetailRepository: ticketDetailRepository,
       );
@@ -82,7 +84,7 @@ void main() {
         childWidget: BlocProvider<TicketDetailBloc>(
             create: (_) => ticketDetailBloc,
             child: TicketDetailView(
-              ticketId: "ticket123",
+              ticketId: "123",
               ticketDetailActions: mockActions,
             )),
       );
@@ -95,7 +97,8 @@ void main() {
       expect(find.byKey(TicketDetailWidgetKeys.scaffold), findsOneWidget);
       await tester.pumpWidget(widget);
 
-      final addButtonFinder = find.byKey(TicketDetailWidgetKeys.addCommentAndAttachment);
+      final addButtonFinder =
+          find.byKey(TicketDetailWidgetKeys.addCommentAndAttachment);
 
       expect(addButtonFinder, findsOneWidget);
       await tester.pumpWidget(widget);
@@ -116,7 +119,7 @@ void main() {
         childWidget: BlocProvider<TicketDetailBloc>(
             create: (_) => ticketDetailBloc,
             child: TicketDetailView(
-              ticketId: "ticket123",
+              ticketId: "123",
               ticketDetailActions: mockActions,
             )),
       );
@@ -129,7 +132,8 @@ void main() {
       expect(find.byKey(TicketDetailWidgetKeys.scaffold), findsOneWidget);
       await tester.pumpWidget(widget);
 
-      final addButtonFinder = find.byKey(TicketDetailWidgetKeys.addCommentAndAttachment);
+      final addButtonFinder =
+          find.byKey(TicketDetailWidgetKeys.addCommentAndAttachment);
 
       ticketDetailBloc.add(ViewCommetDocumentUploadEvent(isExpanded: true));
       expect(addButtonFinder, findsOneWidget);
@@ -155,7 +159,7 @@ void main() {
         childWidget: BlocProvider<TicketDetailBloc>(
             create: (_) => ticketDetailBloc,
             child: TicketDetailView(
-              ticketId: "ticket123",
+              ticketId: "123",
               ticketDetailActions: mockActions,
             )),
       );
@@ -168,7 +172,8 @@ void main() {
       expect(find.byKey(TicketDetailWidgetKeys.scaffold), findsOneWidget);
       await tester.pumpWidget(widget);
 
-      final addButtonFinder = find.byKey(TicketDetailWidgetKeys.addCommentAndAttachment);
+      final addButtonFinder =
+          find.byKey(TicketDetailWidgetKeys.addCommentAndAttachment);
 
       ticketDetailBloc.add(ViewCommetDocumentUploadEvent(isExpanded: true));
       expect(addButtonFinder, findsOneWidget);
@@ -197,7 +202,7 @@ void main() {
         childWidget: BlocProvider<TicketDetailBloc>(
             create: (_) => ticketDetailBloc,
             child: TicketDetailView(
-              ticketId: "ticket123",
+              ticketId: "123",
               ticketDetailActions: mockActions,
             )),
       );
@@ -210,7 +215,8 @@ void main() {
       expect(find.byKey(TicketDetailWidgetKeys.scaffold), findsOneWidget);
       await tester.pumpWidget(widget);
 
-      final addButtonFinder = find.byKey(TicketDetailWidgetKeys.addCommentAndAttachment);
+      final addButtonFinder =
+          find.byKey(TicketDetailWidgetKeys.addCommentAndAttachment);
 
       ticketDetailBloc.add(ViewCommetDocumentUploadEvent(isExpanded: true));
       expect(addButtonFinder, findsOneWidget);
@@ -220,7 +226,8 @@ void main() {
       expect(textFieldFinder, findsOneWidget);
       await tester.pumpWidget(widget);
 
-      final submitButtonFinder = find.byKey(TicketDetailWidgetKeys.submitButton);
+      final submitButtonFinder =
+          find.byKey(TicketDetailWidgetKeys.submitButton);
       expect(submitButtonFinder, findsOneWidget);
       await tester.dragUntilVisible(
         submitButtonFinder, find.byType(SingleChildScrollView),

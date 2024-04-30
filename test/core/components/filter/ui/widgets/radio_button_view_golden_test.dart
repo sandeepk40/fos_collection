@@ -1,8 +1,8 @@
+import "package:dls/widgets/filter/domain/category_entity.dart";
+import "package:dls/widgets/filter/presentation/ui/filter_widget.dart";
+import "package:dls/widgets/filter/presentation/widgets/radio_button_widget.dart";
 import "package:flutter/cupertino.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/core/components/filter/domain/category_entity.dart";
-import "package:fos_collection/core/components/filter/presentation/ui/filter_widget.dart";
-import "package:fos_collection/core/components/filter/presentation/widgets/radio_button_widget.dart";
 import "package:golden_toolkit/golden_toolkit.dart";
 import "package:dls/theme/app_theme.dart";
 

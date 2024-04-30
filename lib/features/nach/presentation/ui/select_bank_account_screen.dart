@@ -584,14 +584,25 @@ class SelectBankAccountView extends StatelessWidget {
               }
             } else {
               Navigator.of(context).pop();
-              collectionGlobalNavigatorKey.currentState
-                  ?.push(MaterialPageRoute(builder: (context) {
-                return ACHMandateScreen(
-                  loanAccountNumber: accountState.hpaNumber,
-                  listContactNumber: listContactNumber ?? [],
-                  installmentAmount: installmentAmount ?? 0.0,
-                );
-              }));
+              if (accountState.selectAccountIndex != -1 &&
+                  accountState.selectBankAccountListEntity != null &&
+                  (accountState.selectBankAccountListEntity?.accountList
+                          .isNotEmpty ??
+                      false)) {
+                collectionGlobalNavigatorKey.currentState
+                    ?.push(MaterialPageRoute(builder: (context) {
+                  return ACHMandateScreen(
+                    loanAccountNumber: accountState.hpaNumber,
+                    listContactNumber: listContactNumber ?? [],
+                    installmentAmount: installmentAmount ?? 0.0,
+                    bankAccountNumber: accountState
+                            .selectBankAccountListEntity
+                            ?.accountList[accountState.selectAccountIndex]
+                            .accountNumber ??
+                        "",
+                  );
+                }));
+              }
             }
           },
           primaryButtonTitle: (errorMessage?.isNotEmpty ?? false) ||

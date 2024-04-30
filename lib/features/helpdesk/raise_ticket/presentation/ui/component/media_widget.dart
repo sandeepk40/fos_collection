@@ -68,8 +68,8 @@ class MediaWidget extends StatelessWidget {
         });
   }
 
-  Future<void> showAlert(int index,BuildContext context) async {
-    showDialog(context: context,
+  Future<void> showAlert(int index,BuildContext buildContext) async {
+    showDialog(context: buildContext,
         builder: (BuildContext context) {
           return AlertDialog(
             key: const Key("delete_item_alert"),

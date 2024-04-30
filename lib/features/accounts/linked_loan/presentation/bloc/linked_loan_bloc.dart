@@ -1,13 +1,13 @@
 import "dart:async";
 import "package:bloc/bloc.dart";
+import "package:dls/widgets/filter/domain/category_entity.dart";
+import "package:dls/widgets/filter/domain/filter_category_entity.dart";
+import "package:dls/widgets/filter/domain/search_filter_entity.dart";
 import "package:equatable/equatable.dart";
 import "package:meta/meta.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:url_launcher/url_launcher.dart";
-import "../../../../../core/components/filter/domain/category_entity.dart";
-import "../../../../../core/components/filter/domain/filter_category_entity.dart";
-import "../../../../../core/components/filter/domain/search_filter_entity.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../network/network_service.dart";
@@ -44,13 +44,12 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
   LinkedLoanDataEntity? linkedLoanDataEntity = LinkedLoanDataEntity();
   late LatLongRepository latLongRepository;
 
-  LinkedLoanBloc(
-      {LinkedLoanRepository? linkedLoanRepository,
-      LinkedLoanFilterRepository? linkedLoanFilterRepository,
-      LinkedLoanExecutiveRepository? linkedLoanExecutiveRepository,
-        LatLongRepository? latLongRepo,
-      })
-      : super(LinkedLoanState(status: LinkedLoanStatus.initial)) {
+  LinkedLoanBloc({
+    LinkedLoanRepository? linkedLoanRepository,
+    LinkedLoanFilterRepository? linkedLoanFilterRepository,
+    LinkedLoanExecutiveRepository? linkedLoanExecutiveRepository,
+    LatLongRepository? latLongRepo,
+  }) : super(LinkedLoanState(status: LinkedLoanStatus.initial)) {
     this.linkedLoanRepository = linkedLoanRepository ??
         LinkedLoanRepositoryImpl(
           networkInfo: NetworkConnectivityInfo(),
@@ -619,8 +618,8 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
         if ((primaryAddressList?.length ?? 0) == 1) {
           element.addressIndex = 0;
         }
-      }
-     else if (element.type?.toLowerCase() == kCurrentAddressType.toLowerCase()) {
+      } else if (element.type?.toLowerCase() ==
+          kCurrentAddressType.toLowerCase()) {
         element.addressIndex = (currentAddressList?.indexOf(element) ?? 0) + 1;
         if ((currentAddressList?.length ?? 0) == 1) {
           element.addressIndex = 0;

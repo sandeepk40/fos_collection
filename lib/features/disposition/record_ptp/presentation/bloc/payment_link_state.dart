@@ -20,6 +20,7 @@ class PaymentLinkDataState {
   RecordPtpAlert? recordPtpMomAlert;
   final List<RestrictionType>? restriction;
   final RecordPtpStateStatus? ptpMomState;
+  final bool? isAddNumber;
 
   PaymentLinkDataState copyWith({
     Key? key,
@@ -28,6 +29,7 @@ class PaymentLinkDataState {
     bool? showLoader,
     RecordPtpAlert? recordPtpMomAlert,
     bool? showInfoView,
+    bool? isAddNumber,
     RecordPtpStateStatus? ptpMomState,
     List<RestrictionType>? restriction,
   }) {
@@ -39,6 +41,7 @@ class PaymentLinkDataState {
         showLoader: showLoader ?? this.showLoader,
         recordPtpMomAlert: recordPtpMomAlert ?? this.recordPtpMomAlert,
         showInfoView: showInfoView ?? this.showInfoView,
+        isAddNumber: isAddNumber ?? this.isAddNumber,
         restriction: restriction ?? null);
   }
 
@@ -51,6 +54,7 @@ class PaymentLinkDataState {
     this.recordPtpMomAlert,
     this.showInfoView,
     this.restriction,
+    this.isAddNumber,
   });
 
   // @override
@@ -62,6 +66,7 @@ class PaymentLinkDataState {
   //       recordPtpMomAlert,
   //       showInfoView,
   //       restriction,
+  //isAddNumber,
   //       ptpMomState
   //     ];
 }

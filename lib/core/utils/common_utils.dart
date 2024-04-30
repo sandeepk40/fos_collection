@@ -4,6 +4,7 @@ import "dart:io";
 import "dart:typed_data";
 import "package:flutter/material.dart";
 import "package:geolocator/geolocator.dart";
+import "package:get_ip_address/get_ip_address.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../features/accounts/account_details/domain/entities/contact_address_entity.dart";
 import "../../features/accounts/account_details/domain/entities/loan_details_entity.dart";
@@ -449,4 +450,5 @@ class CommonUtils {
     // Use RegExp.hasMatch() to check if the entire string matches the pattern
     return pattern.hasMatch(inputString);
   }
+
 }

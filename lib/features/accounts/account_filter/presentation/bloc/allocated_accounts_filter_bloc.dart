@@ -1,11 +1,11 @@
 import "dart:async";
 
 import "package:bloc/bloc.dart";
+import "package:dls/widgets/filter/domain/category_entity.dart";
 import "package:equatable/equatable.dart";
 import "package:meta/meta.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
-import "../../../../../core/components/filter/domain/category_entity.dart";
 
 part "allocated_accounts_filter_event.dart";
 

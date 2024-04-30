@@ -1,8 +1,8 @@
+import "package:dls/widgets/filter/domain/category_entity.dart";
 import "package:flutter/material.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/colors/app_colors.dart";
 import "../../../../../../core/constants/allocated_accounts_widget_keys.dart";
-import "../../../../../../core/components/filter/domain/category_entity.dart";
 
 class RadioButtonView extends StatelessWidget {
   final List<SubCategoryEntity>? subFilterCategory;

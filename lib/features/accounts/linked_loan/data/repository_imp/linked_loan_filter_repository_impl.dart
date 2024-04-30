@@ -1,9 +1,9 @@
+import "package:dls/widgets/filter/domain/category_entity.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/utils/connectivity_info.dart";
 
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../network/network_service.dart";
-import "../../../../../core/components/filter/domain/category_entity.dart";
 import "package:network/repository/models/result.dart";
 
 import "../../domain/repositories/linked_loan_filter_repository.dart";

@@ -1,14 +1,14 @@
 import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
+import "package:dls/widgets/filter/domain/filter_category_entity.dart";
+import "package:dls/widgets/filter/domain/search_filter_entity.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/components/contact_list_bottom_sheet.dart";
 import "package:fos_collection/core/components/custom_button.dart";
 import "package:fos_collection/core/components/custom_radio_button.dart";
-import "package:fos_collection/core/components/filter/domain/filter_category_entity.dart";
-import "package:fos_collection/core/components/filter/domain/search_filter_entity.dart";
 import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/features/accounts/account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
@@ -63,7 +63,7 @@ class MockAllocatedAccountsWithContactListDbSource extends Mock
                 invalidContactNumber: false,
                 isMobileNo: false),
             ContactNumberListDB(ObjectId(),
-                primaryBorrowerContactNumberId: 4216,
+                primaryBorrowerContactNumberId:4216,
                 primaryBorrowerContactNumberType: "PRIMARYMOBILENO",
                 contactNumber: "9619803979",
                 invalidContactNumber: false,

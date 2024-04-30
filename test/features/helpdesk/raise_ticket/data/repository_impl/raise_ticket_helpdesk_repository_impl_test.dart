@@ -127,5 +127,22 @@ void main() {
       //Assert
       expect(result.status, Status.Failure);
     });
+
+    test("Helpdesk  Create Ticket Failure Response API failure, failure => Api Error", () async {
+      // Arrange
+      var requestModel = HelpdeskCreateTicketRequestModel(
+          email: "mathivanan.t1@techmahindra.com",
+          briefDescription: "unable to scan QR code",
+          applicationName: "FOS APPLICATION",// Note: intentional Error
+          subCategory1: "Collections issues",
+          subCategory2: "QR code not generated");
+      when(() => mockNetworkConnectivityInfo.isInternetAvailable())
+          .thenAnswer((_) => Future.value(true));
+      when(() => mockHelpdeskCreateTicketApi.createTicket(requestModel))
+          .thenAnswer((_) => throw Exception("Api Error"));
+      final result = await helpdeskRepositoryImpl.createTicket(requestModel);
+      //Assert
+      expect(result.status, Status.Failure);
+    });
   });
 }

@@ -21,6 +21,7 @@ class ContactNumberEntity extends Equatable {
 
   ContactNumberEntity copyWith() {
     return ContactNumberEntity(
+        id: id,
         phoneNumber: phoneNumber,
         type: type,
         isInvalidContactNumber: isInvalidContactNumber,

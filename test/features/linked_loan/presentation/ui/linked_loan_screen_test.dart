@@ -1,14 +1,12 @@
 import "package:dls/assets/f_o_s_icons_icons.dart";
-import "package:dls/widgets/search_bar/search_bar_widget.dart";
+import "package:dls/widgets/filter/filter_keys.dart";
+import "package:dls/widgets/filter/presentation/ui/filter_widget.dart";
+import "package:dls/widgets/filter_chip/filter_chip_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/components/custom_button.dart";
 import "package:fos_collection/core/components/custom_radio_button.dart";
-import "package:fos_collection/core/components/filter/filter_keys.dart";
-import "package:fos_collection/core/components/filter/presentation/ui/filter_widget.dart";
-import "package:fos_collection/core/components/filter_chip/filter_chip_widget.dart";
-import "package:fos_collection/core/components/info_window_widget.dart";
 import "package:fos_collection/core/components/no_data_found_widget.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/components/address_list_bottom_sheet.dart";
 import "package:fos_collection/features/accounts/linked_loan/data/datasource/remote/linked_loan_api.dart";

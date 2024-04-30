@@ -332,7 +332,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     ));
   }
 
-  Future<void> _getNetworkStatus(Emitter<RecordPtpDataState> emit) async {
+  Future<void> _getNetworkStatus() async {
     await NetworkConnectivityInfo().isInternetAvailable().then((value) {
       recordPtpMomEntity.isOffline = !value;
     });
@@ -363,7 +363,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       _getCustomerTraceableDetails(event.hpaNumber ?? "", emit),
       _getUnDepositedPayments(emit),
       _getLocationDetails(emit),
-      _getNetworkStatus(emit),
+      _getNetworkStatus(),
     ]).then((value) {
       _updateUIBasedOnFields(emit);
     });
@@ -946,6 +946,16 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     emit(newState);
   }
 
+  bool _isAddContactNumber() {
+    final contactNumberList =
+        recordPtpMomEntity.allocatedAccountEntity?.contactNumberList;
+    if (contactNumberList?.isNotEmpty == true &&
+        contactNumberList!.length < 6) {
+      return true;
+    }
+    return false;
+  }
+
   bool validateAmount() {
     if (recordPtpMomEntity.amount == null || recordPtpMomEntity.amount == 0) {
       fieldError?.amount = kAmountCanNotEmpty;
@@ -1319,12 +1329,13 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     _getAddressText();
     _getContactNumberText();
     return RecordPtpDataState(
-      stateCounter: uniqueStateCounter(),
-      recordPtpEntity: recordPtpMomEntity,
-      ptpMomState: RecordPtpStateStatus.updateField,
-      fieldError: fieldError,
-      showLoader: isShowLoader,
-    );
+        stateCounter: uniqueStateCounter(),
+        recordPtpEntity: recordPtpMomEntity,
+        ptpMomState: RecordPtpStateStatus.updateField,
+        fieldError: fieldError,
+        showLoader: isShowLoader,
+        isAddNumber: _isAddContactNumber(),
+        isOffline: recordPtpMomEntity.isOffline);
   }
 
   FutureOr<void> _restrictNonDigitalPayment(emit) async {

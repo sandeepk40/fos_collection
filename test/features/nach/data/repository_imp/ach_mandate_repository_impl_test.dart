@@ -44,11 +44,12 @@ void main() {
             requestValues: ACHMandateRequestModel.toJson(
                 mobileNumber: "9619803979",
                 loanAccountNumber: "",
-                requestType: "")))
+                requestType: "",
+                bankAccountNumber: "")))
         .thenAnswer((_) => Future.value(eMandateResponseModel));
     // act
-    Result<EMandateEntity> result =
-        await achMandateRepositoryImpl.getEMandateStatus("9619803979", "", "");
+    Result<EMandateEntity> result = await achMandateRepositoryImpl
+        .getEMandateStatus("9619803979", "", "", "");
     //Assert
     expect(result.status, Status.Failure);
   });
@@ -62,11 +63,12 @@ void main() {
             requestValues: ACHMandateRequestModel.toJson(
                 mobileNumber: "9619803979",
                 loanAccountNumber: "",
-                requestType: "")))
+                requestType: "",
+                bankAccountNumber: "")))
         .thenAnswer((_) => Future.value(expectedResponse));
     // act
-    Result<EMandateEntity> result =
-        await achMandateRepositoryImpl.getEMandateStatus("9619803979", "", "");
+    Result<EMandateEntity> result = await achMandateRepositoryImpl
+        .getEMandateStatus("9619803979", "", "", "");
     expect(result.status, Status.Failure);
   });
 
@@ -75,13 +77,15 @@ void main() {
     when(() => mockNetworkConnectivityInfo.isInternetAvailable())
         .thenAnswer((_) => Future.value(true));
     when(() => mockAchMandateApi.getEMandateResult(
-        requestValues: ACHMandateRequestModel.toJson(
-            mobileNumber: "9619803979",
-            loanAccountNumber: "",
-            requestType: ""))).thenAnswer((_) => throw Exception("Api Error"));
+            requestValues: ACHMandateRequestModel.toJson(
+                mobileNumber: "9619803979",
+                loanAccountNumber: "",
+                requestType: "",
+                bankAccountNumber: "")))
+        .thenAnswer((_) => throw Exception("Api Error"));
     // act
-    Result<EMandateEntity> result =
-        await achMandateRepositoryImpl.getEMandateStatus("9619803979", "", "");
+    Result<EMandateEntity> result = await achMandateRepositoryImpl
+        .getEMandateStatus("9619803979", "", "", "");
     // Expect
     expect(
         (result as Fail<EMandateEntity>).errorMessage, "Exception: Api Error");

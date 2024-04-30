@@ -26,7 +26,10 @@ class AchMandateRepositoryImpl extends AchMandatoryRepository {
 
   @override
   Future<Result<EMandateEntity>> getEMandateStatus(
-      String mobileNumber, String loanAccountNumber, String requestType) async {
+      String mobileNumber,
+      String loanAccountNumber,
+      String requestType,
+      String bankAccountNumber) async {
     if (await networkInfo.isInternetAvailable() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
@@ -35,7 +38,8 @@ class AchMandateRepositoryImpl extends AchMandatoryRepository {
           requestValues: ACHMandateRequestModel.toJson(
               mobileNumber: mobileNumber,
               loanAccountNumber: loanAccountNumber,
-              requestType: requestType));
+              requestType: requestType,
+              bankAccountNumber: bankAccountNumber));
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
           if (response.data != null) {

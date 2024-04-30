@@ -37,7 +37,7 @@ class AddContactRepositoryImpl extends AddContactRepository {
               addressLine1: "",
               addressLine2: "",
               addressLine3: "",
-              phoneNumber: "",
+              phoneNumber: customerNumber,
               addressType: "",
               cityCode: "",
               hpaNo: "");

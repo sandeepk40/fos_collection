@@ -124,15 +124,10 @@ class MockAllocatedAccountSyncDBSource implements AllocatedAccountSyncDBSource {
     throw UnimplementedError();
   }
 
-
   @override
-  Future<bool> addContactNumber({required  String hpaNumber, required ContactNumberListDB contactNumberListDB}) {
-    // TODO: implement addContactNumber
-    throw UnimplementedError();
-  }
-
- @override
-  Future<bool> addAddressAllocatedAccount({required String hpaNumber, required List<ContactAddressListDB> contactAddressListDB}) {
+  Future<bool> addAddressAllocatedAccount(
+      {required String hpaNumber,
+      required List<ContactAddressListDB> contactAddressListDB}) {
     // TODO: implement addAddressAllocatedAccount
     throw UnimplementedError();
   }
@@ -282,7 +277,7 @@ void main() {
     await tester.tap(find.byType(ContactNumbersWidget, skipOffstage: false));
     await tester.pumpAndSettle();
     expect(find.byType(ContactNumberListWidget), findsOneWidget);
-   // await tester.tap(find.byType(FcContactDetailsWidget, skipOffstage: false));
+    // await tester.tap(find.byType(FcContactDetailsWidget, skipOffstage: false));
   });
   testWidgets("Collect Payment submit button tap State",
       (WidgetTester tester) async {
@@ -318,7 +313,7 @@ void main() {
     expect(find.byType(ContactNumbersWidget), findsOneWidget);
     await tester.tap(find.byType(ContactNumbersWidget, skipOffstage: false));
     await tester.pumpAndSettle();
-  /*  expect(find.byType(ContactNumberListWidget), findsOneWidget);
+    /*  expect(find.byType(ContactNumberListWidget), findsOneWidget);
     await tester.tap(find.byType(FcContactDetailsWidget, skipOffstage: false));
     await tester.pumpAndSettle();
 */

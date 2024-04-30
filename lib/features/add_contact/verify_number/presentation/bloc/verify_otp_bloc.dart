@@ -34,11 +34,11 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
   int _maxAttempts = kOTPResendMaxLimit; // configurable
   int _attempts = 0;
   StreamSubscription<int>? tickerSubscription;
-  late Ticker _ticker;
-  late VerifyOtpRepository verifyOtpRepository;
-  late RegenerateOtpRepository reGenerateOtpRepository;
-  late AddContactRepository addContactRepository;
-  late AllocatedAccountSyncDBSource allocatedAccountSyncDBSource;
+  final Ticker _ticker;
+  final VerifyOtpRepository verifyOtpRepository;
+  final RegenerateOtpRepository reGenerateOtpRepository;
+  final AddContactRepository addContactRepository;
+  final AllocatedAccountSyncDBSource allocatedAccountSyncDBSource;
   final String otpExpired = "OTPEXPIRED";
 
   VerifyOtpBloc(
@@ -48,23 +48,19 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
       AddContactRepository? addContactRepository,
       AllocatedAccountSyncDBSource? allocatedAccountSyncDBSource,
       Ticker? ticker})
-      : super(VerifyOtpDataState()) {
-    this.connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo();
-    this.verifyOtpRepository = verifyOtpRepository ??
-        VerifyOtpRepositoryImpl(
-            networkInfo: NetworkConnectivityInfo(),
-            verifyOtpApi: VerifyOtpApi(CollectionNetworkClient().dio));
-    this.reGenerateOtpRepository = reGenerateOtpRepository ??
-        RegenerateOtpRepositoryImpl(
-            networkInfo: NetworkConnectivityInfo(),
-            reGenerateOtpApi: RegenerateOtpApi(CollectionNetworkClient().dio));
-    this.addContactRepository = addContactRepository ??
-        AddContactRepositoryImpl(
-            networkInfo: NetworkConnectivityInfo(),
-            addContactApi: AddContactApi(CollectionNetworkClient().dio));
-    this.allocatedAccountSyncDBSource = allocatedAccountSyncDBSource ??
-        AllocatedAccountSyncDBSourceImpl(buildNumber: databaseSchemaVersion);
-    _ticker = ticker ?? Ticker();
+      : connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo(),
+        verifyOtpRepository = verifyOtpRepository ?? VerifyOtpRepositoryImpl(),
+        reGenerateOtpRepository =
+            reGenerateOtpRepository ?? RegenerateOtpRepositoryImpl(),
+        addContactRepository = addContactRepository ??
+            AddContactRepositoryImpl(
+                networkInfo: NetworkConnectivityInfo(),
+                addContactApi: AddContactApi(CollectionNetworkClient().dio)),
+        allocatedAccountSyncDBSource = allocatedAccountSyncDBSource ??
+            AllocatedAccountSyncDBSourceImpl(
+                buildNumber: databaseSchemaVersion),
+        _ticker = ticker ?? Ticker(),
+        super(VerifyOtpDataState()) {
     on<OnOtpStartTimer>(_eventOnOtpStartTimer);
     on<OnResendOtp>(_eventOnRegenerateOp);
     on<TimerTicked>(_eventOnTicked);

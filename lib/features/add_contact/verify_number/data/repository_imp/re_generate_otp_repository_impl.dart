@@ -10,20 +10,20 @@ import "../model/re_generate_otp_request_model.dart";
 import "../model/re_generate_otp_response_model.dart" hide Result;
 
 class RegenerateOtpRepositoryImpl extends RegenerateOtpRepository {
-  final NetworkConnectivityInfo networkInfo;
-  late RegenerateOtpApi _reGenerateOtpApi;
+  final NetworkConnectivityInfo _networkInfo;
+  final RegenerateOtpApi _reGenerateOtpApi;
 
   RegenerateOtpRepositoryImpl(
-      {required this.networkInfo,
-      required RegenerateOtpApi? reGenerateOtpApi}) {
-    _reGenerateOtpApi =
-        reGenerateOtpApi ?? RegenerateOtpApi(CollectionNetworkClient().dio);
-  }
+      {NetworkConnectivityInfo? networkInfo,
+      RegenerateOtpApi? reGenerateOtpApi})
+      : _networkInfo = networkInfo ?? NetworkConnectivityInfo(),
+        _reGenerateOtpApi =
+            reGenerateOtpApi ?? RegenerateOtpApi(CollectionNetworkClient().dio);
 
   @override
   Future<Result<RegenerateOtpEntity>> requestReGenerateOtp(
       {String? customerNumber, String? ipAddress}) async {
-    if (await networkInfo.isConnected() == false) {
+    if (await _networkInfo.isConnected() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {

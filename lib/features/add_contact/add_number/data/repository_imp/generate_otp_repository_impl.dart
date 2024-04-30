@@ -10,20 +10,21 @@ import "../model/generate_otp_request_model.dart";
 import "../model/generate_otp_response_model.dart" hide Result;
 
 class GenerateOtpRepositoryImpl extends GenerateOtpRepository {
-  final NetworkConnectivityInfo networkInfo;
-  final GenerateOtpApi generateOtpApi;
+  final NetworkConnectivityInfo _networkInfo;
+  final GenerateOtpApi _generateOtpApi;
 
   GenerateOtpRepositoryImpl(
-      {required this.networkInfo, required this.generateOtpApi}) {
-
-  }
+      {NetworkConnectivityInfo? networkInfo, GenerateOtpApi? generateOtpApi})
+      : _networkInfo = networkInfo ?? NetworkConnectivityInfo(),
+        _generateOtpApi =
+            generateOtpApi ?? GenerateOtpApi(CollectionNetworkClient().dio);
 
   @override
   Future<Result<GenerateOtpEntity>> requestGenerateOtp({
     String? customerNumber,
     String? ipAddress,
   }) async {
-    if (await networkInfo.isConnected() == false) {
+    if (await _networkInfo.isConnected() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
@@ -33,7 +34,7 @@ class GenerateOtpRepositoryImpl extends GenerateOtpRepository {
               email: "",
               mobile: customerNumber ?? "");
       GenerateOtpResponseModel response =
-          await generateOtpApi.requestGenerateOtpCall(
+          await _generateOtpApi.requestGenerateOtpCall(
               generateOtpRequestModel: generateOtpRequestModel);
       switch (checkResponseStatus(response.status ?? "")) {
         case APIStatus.success:

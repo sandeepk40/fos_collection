@@ -27,27 +27,20 @@ part "add_contact_state.dart";
 class AddContactBloc extends Bloc<AddContactEvent, AddContactDataState> {
   var data = AddContactEntity();
   int count = 0;
-  late NetworkConnectivityInfo connectivityInfo;
-  late GenerateOtpRepository generateOtpRepository;
-  late AllocatedAccountsRepository allocatedAccountsRepository;
+  final NetworkConnectivityInfo _connectivityInfo;
+  final GenerateOtpRepository _generateOtpRepository;
+  final AllocatedAccountsRepository _allocatedAccountsRepository;
 
   AddContactBloc(
       {NetworkConnectivityInfo? connectivityInfo,
       GenerateOtpRepository? generateOtpRepository,
       AllocatedAccountsRepository? allocatedAccountsRepository})
-      : super(AddContactDataState(status: AddContactStatus.none)) {
-    this.connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo();
-    this.generateOtpRepository = generateOtpRepository ??
-        GenerateOtpRepositoryImpl(
-            networkInfo: this.connectivityInfo,
-            generateOtpApi: GenerateOtpApi(CollectionNetworkClient().dio));
-    this.allocatedAccountsRepository = allocatedAccountsRepository ??
-        AllocatedAccountsRepositoryImpl(
-            networkInfo: this.connectivityInfo,
-            accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
-            allocatedAccountApi:
-                AllocatedAccountApi(CollectionNetworkClient().dio));
-
+      : _connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo(),
+        _generateOtpRepository =
+            generateOtpRepository ?? GenerateOtpRepositoryImpl(),
+        _allocatedAccountsRepository =
+            allocatedAccountsRepository ?? AllocatedAccountsRepositoryImpl(),
+        super(AddContactDataState(status: AddContactStatus.none)) {
     on<OnNumberUpdated>(_eventOnUpdateNumber);
     on<OnVerifyEvent>(_eventOnVerifyEvent);
     on<OnHpaNumberSearchEvent>(_eventOnSearchHpaNumber);
@@ -60,7 +53,7 @@ class AddContactBloc extends Bloc<AddContactEvent, AddContactDataState> {
     emit(
         state.copyWith(key: generateCounter(), data: data, isShowLoader: true));
     final Result<AllocatedAccountDataEntity> result =
-        await allocatedAccountsRepository
+        await _allocatedAccountsRepository
             .fetchAllocatedAccounts(event.allocatedAccountsReqEntity);
     if (result is Success<AllocatedAccountDataEntity>) {
       handleSearchSuccess(emit, result.data,
@@ -185,7 +178,7 @@ class AddContactBloc extends Bloc<AddContactEvent, AddContactDataState> {
     emit(
         state.copyWith(key: generateCounter(), data: data, isShowLoader: true));
     final Result<GenerateOtpEntity> result =
-        await generateOtpRepository.requestGenerateOtp(
+        await _generateOtpRepository.requestGenerateOtp(
             customerNumber: customerNumber,
             ipAddress:
                 await DeviceInfoHelper(ipAddress: IpAddress()).getIpAddress());

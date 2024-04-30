@@ -157,12 +157,6 @@ class MockAllocatedAccountSyncDBSource implements AllocatedAccountSyncDBSource {
   }
 
   @override
-  Future<bool> addContactNumber({required  String hpaNumber, required ContactNumberListDB contactNumberListDB}) {
-    // TODO: implement addContactNumber
-    throw UnimplementedError();
-  }
-
-  @override
   Future<bool> updatePaymentReceiptStatus(
       {required String hpaNumber,
       required bool hasError,

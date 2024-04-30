@@ -11,13 +11,13 @@ import "../model/verify_otp_response_model.dart" hide Result;
 
 class VerifyOtpRepositoryImpl extends VerifyOtpRepository {
   final NetworkConnectivityInfo networkInfo;
-  late VerifyOtpApi verifyOtpApi;
+  final VerifyOtpApi verifyOtpApi;
 
   VerifyOtpRepositoryImpl(
-      {required this.networkInfo, required VerifyOtpApi? verifyOtpApi}) {
-    this.verifyOtpApi =
-        verifyOtpApi ?? VerifyOtpApi(CollectionNetworkClient().dio);
-  }
+      {NetworkConnectivityInfo? networkInfo, VerifyOtpApi? verifyOtpApi})
+      : networkInfo = networkInfo ?? NetworkConnectivityInfo(),
+        verifyOtpApi =
+            verifyOtpApi ?? VerifyOtpApi(CollectionNetworkClient().dio);
 
   @override
   Future<Result<VerifyOtpEntity>> requestVerifyOtp(
@@ -37,11 +37,11 @@ class VerifyOtpRepositoryImpl extends VerifyOtpRepository {
           VerifyOtpEntity verifyOtpEntity = VerifyOtpEntity();
 
           if (response.data?.success == "true") {
-            verifyOtpEntity.status=true;
+            verifyOtpEntity.status = true;
             verifyOtpEntity.message =
                 response.data?.result?.statusMessage ?? "";
           } else if (response.data?.success == "false") {
-            verifyOtpEntity.status=false;
+            verifyOtpEntity.status = false;
             verifyOtpEntity.message =
                 response.data?.result?.statusMessage ?? "";
           }

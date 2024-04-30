@@ -40,8 +40,11 @@ class ACHMandateBloc extends Bloc<ACHMandateEvent, ACHMandateState> {
       ACHProceedButtonEvent event, Emitter<ACHMandateState> emit) async {
     emit(state.copyWith(showLoader: true));
     final Result<EMandateEntity> result =
-        await mandatoryRepository.getEMandateStatus(state.selectedContactNumber,
-            state.loanAccountNumber, state.selectedAchValue);
+        await mandatoryRepository.getEMandateStatus(
+            state.selectedContactNumber,
+            state.loanAccountNumber,
+            state.selectedAchValue,
+            state.bankAccountNumber);
     if (result is Success<EMandateEntity>) {
       emit(state.copyWith(
           showLoader: false,
@@ -59,6 +62,7 @@ class ACHMandateBloc extends Bloc<ACHMandateEvent, ACHMandateState> {
         showLoader: false,
         loanAccountNumber: event.loanAccountNumber,
         listContactNumber: event.listContactNumber,
+        bankAccountNumber: event.bankAccountNumber,
         achMandateList: achMandateList,
         isUPIValid: (event.installmentAmount ?? 0.0) <
                 MasterConfig.dataConfig.nachUpiInstallmentAmountLimit

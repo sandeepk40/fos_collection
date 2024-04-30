@@ -221,7 +221,7 @@ class SelectBankAccountBloc
         event.confirmAccountNumber != event.accountNumber) {
       addBankAccountEntity?.accountNumber = null;
       String accountNumberError = "";
-      if (event.accountNumber.length < NACHConstants.kAccountNumberMaxLength) {
+      if (event.accountNumber.length > NACHConstants.kAccountNumberMaxLength) {
         accountNumberError = NACHConstants.kInvalidAccountNumber;
       } else if (state.selectBankAccountListEntity?.accountList
               .any((e) => "${e.accountNumber}" == event.accountNumber) ??
@@ -242,7 +242,7 @@ class SelectBankAccountBloc
           isSubmittable: addBankAccountEntity?.isAllInputValid(),
           accountNumberErrMessage: NACHConstants.kAccountAlreadyExist,
           status: SelectBankAccountStatus.showAddAccountBottomSheet));
-    } else if (event.accountNumber.length <
+    } else if (event.accountNumber.length >
         NACHConstants.kAccountNumberMaxLength) {
       addBankAccountEntity?.accountNumber = null;
       emit(state.copyWith(

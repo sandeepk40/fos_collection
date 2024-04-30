@@ -26,14 +26,16 @@ import "../bloc/ach_mandate_state.dart";
 import "components/ach_mandate_widget.dart";
 
 class ACHMandateScreen extends StatelessWidget {
-  final List<ContactNumberEntity>? listContactNumber;
-  final double? installmentAmount;
-  final String? loanAccountNumber;
+  final List<ContactNumberEntity> listContactNumber;
+  final double installmentAmount;
+  final String loanAccountNumber;
+  final String bankAccountNumber;
   ACHMandateScreen(
       {super.key,
-      this.listContactNumber,
-      this.installmentAmount,
-      this.loanAccountNumber});
+      required this.listContactNumber,
+      required this.installmentAmount,
+      required this.loanAccountNumber,
+      required this.bankAccountNumber});
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +44,8 @@ class ACHMandateScreen extends StatelessWidget {
         ..add(ACHMandateInitialEvent(
             listContactNumber: listContactNumber,
             installmentAmount: installmentAmount,
-            loanAccountNumber: loanAccountNumber)),
+            loanAccountNumber: loanAccountNumber,
+            bankAccountNumber: bankAccountNumber)),
       child: ACHMandateView(
         listContactNumber: listContactNumber ?? [],
       ),

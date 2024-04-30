@@ -34,8 +34,7 @@ class TransactionListEvent extends CollectPaymentEvent {
   bool isDelete;
   TransactionTypeData? value;
 
-  TransactionListEvent(
-      {this.isAdd = false, this.isDelete = false, this.value});
+  TransactionListEvent({this.isAdd = false, this.isDelete = false, this.value});
 
   @override
   List<Object?> get props => [isAdd, isDelete, value];
@@ -91,4 +90,9 @@ class InitialCollectPaymentEvent extends CollectPaymentEvent {
 
   @override
   List<Object?> get props => [recordPtpEntity];
+}
+
+class AddNewContactEvent extends CollectPaymentEvent {
+  @override
+  List<Object?> get props => [];
 }

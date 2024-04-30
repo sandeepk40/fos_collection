@@ -84,6 +84,7 @@ dependencies:
   fluttertoast: ^8.2.5
   firebase_core: 2.15.1
   firebase_remote_config: ^4.2.1
+  get_ip_address: ^0.0.5
 
 dev_dependencies:
   golden_toolkit: 0.15.0

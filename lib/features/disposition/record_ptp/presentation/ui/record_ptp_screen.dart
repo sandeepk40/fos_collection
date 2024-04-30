@@ -13,6 +13,7 @@ import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../common/add_address/presentation/ui/add_address_screen.dart";
+import "../../../../add_contact/add_number/presentation/ui/screens/add_contact_screen.dart";
 import "../../../disposition_widget_keys.dart";
 import "../../utils/disposition_utils.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
@@ -140,7 +141,8 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                             index: 0),
                         MenuOptionModel(
                             menuType: MenuOptions.addContactNumber,
-                            isEnabled: snapshot.data ?? false,
+                            isEnabled: (state.isAddNumber ?? false) &&
+                                (snapshot.data ?? false),
                             index: 1),
                         MenuOptionModel(
                             menuType: MenuOptions.addAddress,
@@ -182,6 +184,25 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                               }));
                               break;
                             }
+                          case 1:
+                            {
+                              collectionGlobalNavigatorKey.currentState
+                                  ?.push(MaterialPageRoute(builder: (context) {
+                                return AddContactScreen(
+                                    isSearched: true,
+                                    hpaNumber: state
+                                            .recordPtpEntity
+                                            ?.allocatedAccountEntity
+                                            ?.loanAccountNumber ??
+                                        "",
+                                    contactNumberList: state
+                                            .recordPtpEntity
+                                            ?.allocatedAccountEntity
+                                            ?.contactNumberList ??
+                                        []);
+                              }));
+                            }
+                            break;
                           case 2:
                             collectionGlobalNavigatorKey.currentState?.push(
                                 MaterialPageRoute(builder: (buildContext) {
@@ -394,9 +415,29 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                                             "")
                                         .isNotEmpty) ...[
                                   RecordPtpMomFieldWidget(
-                                      key: ValueKey("k_RecordPtpMomFields"),
-                                      state: state,
-                                      isAllocatedUser: widget.isAllocatedUser),
+                                    key: ValueKey("k_RecordPtpMomFields"),
+                                    state: state,
+                                    isAllocatedUser: widget.isAllocatedUser,
+                                    onAddNumber: () {
+                                      collectionGlobalNavigatorKey.currentState
+                                          ?.push(MaterialPageRoute(
+                                              builder: (context) {
+                                        return AddContactScreen(
+                                          isSearched: true,
+                                          hpaNumber: state
+                                                  .recordPtpEntity
+                                                  ?.allocatedAccountEntity
+                                                  ?.loanAccountNumber ??
+                                              "",
+                                          contactNumberList: state
+                                                  .recordPtpEntity
+                                                  ?.allocatedAccountEntity
+                                                  ?.contactNumberList ??
+                                              [],
+                                        );
+                                      }));
+                                    },
+                                  ),
                                 ],
                               ]),
                             ],

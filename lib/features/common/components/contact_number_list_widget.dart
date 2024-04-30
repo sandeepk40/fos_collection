@@ -1,6 +1,7 @@
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
@@ -17,12 +18,16 @@ class ContactNumberListWidget extends StatelessWidget {
   final bool showAddContact;
   final Function(ContactNumberEntity contactNumberEntity, int selectedIndex)?
       onTapContactItem;
+  final bool? isContactVisible;
+  final Function()? onTapAddNumber;
 
   const ContactNumberListWidget(
       {super.key,
       this.contactActionItemType,
       required this.listContactEntity,
       required this.onTapContactItem,
+      this.isContactVisible,
+      this.onTapAddNumber,
       this.showAddContact = false});
 
   @override
@@ -48,6 +53,11 @@ class ContactNumberListWidget extends StatelessWidget {
                           context
                               .collectionCommonLocalization.selectAContactText,
                           style: AppFonts.georamaSemiBold16,
+                        ),
+                        SizedBox(height: Constants.kSize5),
+                        Text(
+                         context.collectionCommonLocalization.showAllContact,
+                          style: AppFonts.georamaRegular12,
                         ),
                       ],
                     ),
@@ -99,6 +109,30 @@ class ContactNumberListWidget extends StatelessWidget {
                   ),
                 ),
               ),
+              Padding(
+                padding: EdgeInsets.only(
+                    left: Constants.kSize6, bottom: Constants.kSize20),
+                child: GestureDetector(
+                  onTap: isContactVisible ?? false
+                      ? () => _onAddNewNumberTap(context)
+                      : null, // Only enable tap when text is enabled
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.add,
+                        color: isContactVisible ?? false
+                            ? context.getColor(AppColor.secondary_blue)
+                            : context.getColor(AppColor.primary_disabled_grey),
+                      ),
+                      SizedBox(width: Constants.kSize4),
+                      Text(context.collectionCommonLocalization.addContact,
+                          style: isContactVisible ?? false
+                              ? AppFonts.georamaRegular14.copyWith(color: AppColors.secondaryBlue)
+                              : AppFonts.georamaDisabledRegular16),
+                    ],
+                  ),
+                ),
+              ),
               ListView.separated(
                 separatorBuilder: (BuildContext context, int index) {
                   return SizedBox();
@@ -133,5 +167,9 @@ class ContactNumberListWidget extends StatelessWidget {
   void _onContactNumberTap(int index, BuildContext buildContext) {
     onTapContactItem?.call(listContactEntity![index], index);
     Navigator.of(buildContext).pop();
+  }
+
+  void _onAddNewNumberTap(BuildContext buildContext) {
+    onTapAddNumber?.call();
   }
 }

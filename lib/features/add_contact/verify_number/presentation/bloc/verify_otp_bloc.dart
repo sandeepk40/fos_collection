@@ -184,7 +184,7 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
     }
   }
 
-  FutureOr<void> _addContact(
+/*  FutureOr<void> _addContact(
       String? customerNumber, Emitter<VerifyOtpDataState> emit) async {
     AllocatedAccountDB? allocatedAccountDB =
         allocatedAccountSyncDBSource.findAllocatedAccount("8938648");
@@ -212,7 +212,7 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
           isShowLoader: false,
           toastMessage: VerifyOtpToastMessage.failure));
     }
-  }
+  }*/
 
   void _resetTimer(Emitter<VerifyOtpDataState> emit) {
     tickerSubscription?.cancel();

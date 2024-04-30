@@ -116,7 +116,7 @@ class UnReadNotificationCardWidget extends StatelessWidget {
         return "${context.collectionCommonLocalization.ccNotificationBodyPrefix} $count ${context.collectionCommonLocalization.ccNotificationBodySuffix}";
 
       case kHelpdeskNotificationType:
-        return "${context.collectionCommonLocalization.ticketResolvedSubtitle} - $ticketId";
+        return "${context.collectionCommonLocalization.helpdeskNotificationSubtitlePrefix} $ticketId ${context.collectionCommonLocalization.helpdeskNotificationSubtitleSuffix}";
 
       case kReceiptWithErrorNotificationType:
         int noOfDays = (errorReportedDate?.isNotEmpty ?? false)

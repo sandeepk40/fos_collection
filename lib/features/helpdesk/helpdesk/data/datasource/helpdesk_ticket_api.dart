@@ -10,5 +10,6 @@ abstract class HelpdeskTicketApi {
   factory HelpdeskTicketApi(Dio dio) = _HelpdeskTicketApi;
 
   @GET("helpdesk/ticket")
-  Future<HelpdeskGetTicketResponseModel> getTicket();
+  Future<HelpdeskGetTicketResponseModel> getTicket(
+      {@Query("email") required String email});
 }

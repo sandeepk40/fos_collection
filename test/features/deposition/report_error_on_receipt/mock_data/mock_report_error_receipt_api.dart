@@ -275,7 +275,9 @@ class MockAllocatedAccountSyncDBSource implements AllocatedAccountSyncDBSource {
   }
 
   @override
-  Future<bool> addAddressAllocatedAccount({required String hpaNumber, required List<ContactAddressListDB> contactAddressListDB}) {
+  Future<bool> addAddressAllocatedAccount(
+      {required String hpaNumber,
+      required List<ContactAddressListDB> contactAddressListDB}) {
     // TODO: implement addAddressAllocatedAccount
     throw UnimplementedError();
   }
@@ -283,6 +285,14 @@ class MockAllocatedAccountSyncDBSource implements AllocatedAccountSyncDBSource {
   @override
   int getLinkedLoanCountFromAllocatedAccountDB(String hpaNo, String clusterId) {
     // TODO: implement getLinkedLoanCountFromAllocatedAccountDB
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<bool> addContactNumber(
+      {required String hpaNumber,
+      required ContactNumberListDB contactNumberListDB}) {
+    // TODO: implement addContactNumber
     throw UnimplementedError();
   }
 }

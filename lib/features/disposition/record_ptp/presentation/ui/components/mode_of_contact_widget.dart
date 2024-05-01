@@ -1,6 +1,8 @@
 import "package:dls/assets/constants.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
+import "package:dls/widgets/radiobutton/models/sub_options.dart";
+import "package:dls/widgets/radiobutton/radio_button_v2_widget.dart";
 import "package:dls/widgets/radiobutton/radio_button_widget.dart";
 import "package:flutter/material.dart";
 
@@ -26,6 +28,11 @@ class ModeOfContactWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    List<SubOptions> subOptionsList = [];
+    for (var value in radioOptions ?? []) {
+      subOptionsList
+          .add(SubOptions(title: value, isEnabled: isEnabled ?? true));
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -54,11 +61,15 @@ class ModeOfContactWidget extends StatelessWidget {
             ),
           ),
         ),
-        RadioButtonWidget(
-            optionsList: radioOptions ?? [],
-            onOptionSelected:
-                (isEnabled ?? true) ? (p0) => {onSelected?.call(p0)} : null,
-            selectedOption: selectedOption)
+        RadioButtonV2Widget(
+          optionList: subOptionsList,
+          onRadioButtonSelection: ({required String selectedValue}) async {
+            onSelected?.call(selectedValue);
+          },
+          selectedOption: selectedOption ?? "",
+          disabled: !(isEnabled ?? true),
+          title: "",
+        )
       ],
     );
   }

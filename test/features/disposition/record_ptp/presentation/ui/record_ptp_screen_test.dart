@@ -7,6 +7,7 @@ import "package:database/collection/undeposited_payments/tables/undeposited_paym
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
+import "package:dls/widgets/radiobutton/radio_button_v2_widget.dart";
 import "package:dls/widgets/radiobutton/radio_button_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -329,7 +330,7 @@ void main() {
         find.byKey(RecordPTPWidgetKeys.modeOfContactWidgetKey), findsOneWidget);
     await tester.tap(
       find.descendant(
-          of: find.byType(RadioButtonWidget),
+          of: find.byType(RadioButtonV2Widget),
           matching: find.byType(Radio<String>).first),
       warnIfMissed: false,
     );
@@ -424,7 +425,7 @@ void main() {
         find.byKey(RecordPTPWidgetKeys.modeOfContactWidgetKey), findsOneWidget);
     await tester.tap(
       find.descendant(
-          of: find.byType(RadioButtonWidget),
+          of: find.byType(RadioButtonV2Widget),
           matching: find.byType(Radio<String>).first),
       warnIfMissed: false,
     );
@@ -591,7 +592,7 @@ void main() {
         find.byKey(RecordPTPWidgetKeys.modeOfContactWidgetKey), findsOneWidget);
     await tester.tap(
       find.descendant(
-          of: find.byType(RadioButtonWidget),
+          of: find.byType(RadioButtonV2Widget),
           matching: find.byType(Radio<String>).first),
       warnIfMissed: false,
     );
@@ -720,7 +721,7 @@ void main() {
         find.byKey(RecordPTPWidgetKeys.modeOfContactWidgetKey), findsOneWidget);
     await tester.tap(
       find.descendant(
-          of: find.byType(RadioButtonWidget),
+          of: find.byType(RadioButtonV2Widget),
           matching: find.byType(Radio<String>).first),
       warnIfMissed: false,
     );
@@ -844,7 +845,7 @@ void main() {
         find.byKey(RecordPTPWidgetKeys.modeOfContactWidgetKey), findsOneWidget);
     await tester.tap(
       find.descendant(
-          of: find.byType(RadioButtonWidget),
+          of: find.byType(RadioButtonV2Widget),
           matching: find.byType(Radio<String>).first),
       warnIfMissed: false,
     );
@@ -975,7 +976,7 @@ void main() {
         find.byKey(RecordPTPWidgetKeys.modeOfContactWidgetKey), findsOneWidget);
     await tester.tap(
       find.descendant(
-          of: find.byType(RadioButtonWidget),
+          of: find.byType(RadioButtonV2Widget),
           matching: find.byType(Radio<String>).first),
       warnIfMissed: false,
     );
@@ -1106,7 +1107,7 @@ void main() {
         find.byKey(RecordPTPWidgetKeys.modeOfContactWidgetKey), findsOneWidget);
     await tester.tap(
       find.descendant(
-          of: find.byType(RadioButtonWidget),
+          of: find.byType(RadioButtonV2Widget),
           matching: find.byType(Radio<String>).first),
       warnIfMissed: false,
     );
@@ -1269,7 +1270,7 @@ void main() {
         find.byKey(RecordPTPWidgetKeys.modeOfContactWidgetKey), findsOneWidget);
     await tester.tap(
       find.descendant(
-          of: find.byType(RadioButtonWidget),
+          of: find.byType(RadioButtonV2Widget),
           matching: find.byType(Radio<String>).first),
       warnIfMissed: false,
     );
@@ -1395,7 +1396,7 @@ void main() {
         find.byKey(RecordPTPWidgetKeys.modeOfContactWidgetKey), findsOneWidget);
     await tester.tap(
       find.descendant(
-          of: find.byType(RadioButtonWidget),
+          of: find.byType(RadioButtonV2Widget),
           matching: find.byType(Radio<String>).first),
       warnIfMissed: false,
     );
@@ -1517,7 +1518,7 @@ void main() {
         find.byKey(RecordPTPWidgetKeys.modeOfContactWidgetKey), findsOneWidget);
     await tester.tap(
       find.descendant(
-          of: find.byType(RadioButtonWidget),
+          of: find.byType(RadioButtonV2Widget),
           matching: find.byType(Radio<String>).first),
       warnIfMissed: false,
     );
@@ -1641,7 +1642,7 @@ void main() {
         find.byKey(RecordPTPWidgetKeys.modeOfContactWidgetKey), findsOneWidget);
     await tester.tap(
       find.descendant(
-          of: find.byType(RadioButtonWidget),
+          of: find.byType(RadioButtonV2Widget),
           matching: find.byType(Radio<String>).last),
       warnIfMissed: false,
     );
@@ -1678,7 +1679,7 @@ void main() {
         find.byKey(RecordPTPWidgetKeys.modeOfContactWidgetKey), findsOneWidget);
     await tester.tap(
       find.descendant(
-          of: find.byType(RadioButtonWidget),
+          of: find.byType(RadioButtonV2Widget),
           matching: find.byType(Radio<String>).last),
       warnIfMissed: false,
     );
@@ -1776,7 +1777,7 @@ void main() {
         find.byKey(RecordPTPWidgetKeys.modeOfContactWidgetKey), findsOneWidget);
     await tester.tap(
       find.descendant(
-          of: find.byType(RadioButtonWidget),
+          of: find.byType(RadioButtonV2Widget),
           matching: find.byType(Radio<String>).last),
       warnIfMissed: false,
     );
@@ -1890,7 +1891,7 @@ void main() {
         find.byKey(RecordPTPWidgetKeys.modeOfContactWidgetKey), findsOneWidget);
     await tester.tap(
       find.descendant(
-          of: find.byType(RadioButtonWidget),
+          of: find.byType(RadioButtonV2Widget),
           matching: find.byType(Radio<String>).last),
       warnIfMissed: false,
     );
@@ -2030,7 +2031,7 @@ void main() {
         find.byKey(RecordPTPWidgetKeys.modeOfContactWidgetKey), findsOneWidget);
     await tester.tap(
       find.descendant(
-          of: find.byType(RadioButtonWidget),
+          of: find.byType(RadioButtonV2Widget),
           matching: find.byType(Radio<String>).last),
       warnIfMissed: false,
     );
@@ -2170,7 +2171,7 @@ void main() {
         find.byKey(RecordPTPWidgetKeys.modeOfContactWidgetKey), findsOneWidget);
     await tester.tap(
       find.descendant(
-          of: find.byType(RadioButtonWidget),
+          of: find.byType(RadioButtonV2Widget),
           matching: find.byType(Radio<String>).last),
       warnIfMissed: false,
     );
@@ -2311,7 +2312,7 @@ void main() {
         find.byKey(RecordPTPWidgetKeys.modeOfContactWidgetKey), findsOneWidget);
     await tester.tap(
       find.descendant(
-          of: find.byType(RadioButtonWidget),
+          of: find.byType(RadioButtonV2Widget),
           matching: find.byType(Radio<String>).last),
       warnIfMissed: false,
     );
@@ -2452,7 +2453,7 @@ void main() {
         find.byKey(RecordPTPWidgetKeys.modeOfContactWidgetKey), findsOneWidget);
     await tester.tap(
       find.descendant(
-          of: find.byType(RadioButtonWidget),
+          of: find.byType(RadioButtonV2Widget),
           matching: find.byType(Radio<String>).last),
       warnIfMissed: false,
     );
@@ -2506,7 +2507,7 @@ void main() {
     expect(haveYouSeenVehicleWidgetKey, findsOneWidget);
     await tester.tap(
       find.descendant(
-          of: find.byType(RadioButtonWidget),
+          of: find.byType(RadioButtonV2Widget),
           matching: find.byType(Radio<String>).last),
       warnIfMissed: false,
     );
@@ -2596,7 +2597,7 @@ void main() {
         find.byKey(RecordPTPWidgetKeys.modeOfContactWidgetKey), findsOneWidget);
     await tester.tap(
       find.descendant(
-          of: find.byType(RadioButtonWidget),
+          of: find.byType(RadioButtonV2Widget),
           matching: find.byType(Radio<String>).last),
       warnIfMissed: false,
     );
@@ -2724,7 +2725,7 @@ void main() {
         find.byKey(RecordPTPWidgetKeys.modeOfContactWidgetKey), findsOneWidget);
     await tester.tap(
       find.descendant(
-          of: find.byType(RadioButtonWidget),
+          of: find.byType(RadioButtonV2Widget),
           matching: find.byType(Radio<String>).last),
       warnIfMissed: false,
     );
@@ -2766,7 +2767,7 @@ void main() {
     expect(haveYouSeenVehicleWidgetKey, findsOneWidget);
     await tester.tap(
       find.descendant(
-          of: find.byType(RadioButtonWidget),
+          of: find.byType(RadioButtonV2Widget),
           matching: find.byType(Radio<String>).last),
       warnIfMissed: false,
     );

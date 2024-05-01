@@ -26,11 +26,14 @@ class GetAccountDetailsEvent extends AccountDetailsEvent {
   final List<ContactNumberEntity>? listContactNumbers;
   final String? customerEmail;
   final bool? legalInitiated;
-  const GetAccountDetailsEvent(
-      {required this.accountDetailsRequestModel,
-      this.listContactNumbers,
-      this.customerEmail,
-      this.legalInitiated});
+  final bool? isFromInitState;
+  const GetAccountDetailsEvent({
+    required this.accountDetailsRequestModel,
+    this.listContactNumbers,
+    this.customerEmail,
+    this.legalInitiated,
+    this.isFromInitState,
+  });
 }
 
 class GetBatteryLevelAccDetailsEvent extends AccountDetailsEvent {}

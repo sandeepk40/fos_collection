@@ -11,6 +11,7 @@ import "package:fos_collection/features/hpa_search/presentation/ui/hpa_search_sc
 import "package:mocktail/mocktail.dart" as mocktail;
 import "package:bloc_test/bloc_test.dart" as bloc_test;
 import "package:mocktail/mocktail.dart";
+import "package:visibility_detector/visibility_detector.dart";
 
 import "../../../common/testable_widget_wrapper.dart";
 
@@ -30,7 +31,9 @@ void main() {
     );
   }
 
-  setUp(() {});
+  setUp(() {
+    VisibilityDetectorController.instance.updateInterval = Duration.zero;
+  });
 
   AllocatedAccountEntity getHpaSearchentity() {
     return AllocatedAccountEntity(

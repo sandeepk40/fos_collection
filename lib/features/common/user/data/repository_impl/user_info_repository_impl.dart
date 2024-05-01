@@ -70,8 +70,8 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
 
   List<ReporteeModel> modelMapToDB(List<Reportee> reporteesList) {
     return reporteesList
-        .map((e) => ReporteeModel(ObjectId(),
-            sapCode: e.sapCode, userName: e.userName))
+        .map((e) =>
+            ReporteeModel(ObjectId(), sapCode: e.sapCode, userName: e.userName))
         .toList();
   }
 
@@ -104,17 +104,16 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
           .firstWhere((element) => element.name == userData.userAccessType);
     }
     return UserInfoEntity(
-      empCode: userData.sub,
-      name: userData.name,
-      designationCode: userData.designationCode,
-      branchCode: userData.branchCode,
-      emailId: userData.email,
-      mobileNo: userData.mobileNo,
-      userRole: userRole,
-      userType: userType,
-      userAccessType: userAccessType,
-      reporteesList: dbMapToModel(userData.reporteesList)
-    );
+        empCode: userData.sub,
+        name: userData.name,
+        designationCode: userData.designationCode,
+        branchCode: userData.branchCode,
+        emailId: userData.email,
+        mobileNo: userData.mobileNo,
+        userRole: userRole,
+        userType: userType,
+        userAccessType: userAccessType,
+        reporteesList: dbMapToModel(userData.reporteesList));
   }
 
   UserType _getUserType(String typeOfUser) {

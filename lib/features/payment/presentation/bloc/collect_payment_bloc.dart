@@ -54,14 +54,15 @@ class CollectPaymentBloc
   late UserInfoRepository userInfoRepository;
   late UserLocationDbDataSourceImpl userLocationDbDataSourceImpl;
   late AllocatedAccountsRepository allocatedAccountsRepository;
-  final maxNumberSize=6;
+  final maxNumberSize = 6;
 
-  CollectPaymentBloc({RecordPtpRepositoryManager? recordPtpMomRepository,
-    PaymentRepositoryManager? paymentRepository,
-    UserInfoRepository? userInfoRepo,
-    UserLocationDbDataSourceImpl? userLocationDbDataSourceImpl,
-    AllocatedAccountsRepository? allocatedAccountsRepository,
-    SystemStatusManager? systemStatusManager})
+  CollectPaymentBloc(
+      {RecordPtpRepositoryManager? recordPtpMomRepository,
+      PaymentRepositoryManager? paymentRepository,
+      UserInfoRepository? userInfoRepo,
+      UserLocationDbDataSourceImpl? userLocationDbDataSourceImpl,
+      AllocatedAccountsRepository? allocatedAccountsRepository,
+      SystemStatusManager? systemStatusManager})
       : super(CollectPaymentDataState()) {
     on<InitialCollectPaymentEvent>(_initialSetup);
     on<CollectPaymentFieldChangeEvent>(_getFieldChange);
@@ -77,7 +78,7 @@ class CollectPaymentBloc
             networkInfo: NetworkConnectivityInfo(),
             accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
             allocatedAccountApi:
-            AllocatedAccountApi(CollectionNetworkClient().dio));
+                AllocatedAccountApi(CollectionNetworkClient().dio));
     this.paymentRepository = paymentRepository ??
         PaymentRepositoryManagerImpl(
           networkInfo: NetworkConnectivityInfo(),
@@ -125,7 +126,7 @@ class CollectPaymentBloc
       Emitter<CollectPaymentDataState> emit) async {
     await systemStatusManager.requestAllRestrictions();
     final deniedRestrictions =
-    systemStatusManager.permanentlyDeniedMandatoryRestrictions();
+        systemStatusManager.permanentlyDeniedMandatoryRestrictions();
     if (deniedRestrictions.isNotEmpty) {
       emit(state.copyWith(
         key: UniqueKey(),
@@ -136,8 +137,8 @@ class CollectPaymentBloc
     }
   }
 
-  FutureOr<void> _failurePayment(FailurePaymentEvent event,
-      Emitter<CollectPaymentDataState> emit) async {
+  FutureOr<void> _failurePayment(
+      FailurePaymentEvent event, Emitter<CollectPaymentDataState> emit) async {
     emit(state.copyWith(
         key: UniqueKey(),
         showLoader: false,
@@ -151,8 +152,8 @@ class CollectPaymentBloc
         key: UniqueKey(), showInfoView: !(state.showInfoView ?? false)));
   }
 
-  FutureOr<void> _transactionList(TransactionListEvent event,
-      Emitter<CollectPaymentDataState> emit) async {
+  FutureOr<void> _transactionList(
+      TransactionListEvent event, Emitter<CollectPaymentDataState> emit) async {
     if (event.isAdd) {
       state.paymentEntity?.transactionList?.add(event.value!);
     }
@@ -177,16 +178,16 @@ class CollectPaymentBloc
   FutureOr<void> _submitCollectPayment(SubmitCollectPaymentEvent event,
       Emitter<CollectPaymentDataState> emit) async {
     final UserInfoEntity userInfoEntity =
-    await userInfoRepository.getUserInfo();
+        await userInfoRepository.getUserInfo();
     paymentEntity.branchId = userInfoEntity.branchCode;
     if (paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType ==
         kAutofin) {
       paymentEntity.depositorName = userInfoEntity.name;
       paymentEntity.depositorMobileNumber = userInfoEntity.mobileNo;
       AddressEntity? addressEntity = paymentEntity
-          .recordPtpEntity.addressEntities
-          .firstWhereOrNull((element) =>
-      (element.primaryBorrowerAddressType == kPermanentAddress));
+          .recordPtpEntity.allocatedAccountEntity?.addressEntity
+          ?.firstWhereOrNull(
+              (element) => (element.primaryBorrowerAddressType == KPermanent));
       paymentEntity.customerState = addressEntity?.state;
     }
 
@@ -202,7 +203,7 @@ class CollectPaymentBloc
           (paymentEntity.recordPtpEntity.totalConsumedLimit?.toDouble() ?? 0) +
               (paymentEntity.totalTransactionAmount ?? 0);
       if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name ==
-          kCash &&
+              kCash &&
           (currentDayTotalCollectedPayment >
               MasterConfig.dataConfig.kDailyCashCollectionLimit)) {
         emit(state.copyWith(
@@ -210,7 +211,7 @@ class CollectPaymentBloc
             showLoader: false,
             succesAlert: false,
             allowedAmount: (MasterConfig.dataConfig.kDailyCashCollectionLimit -
-                (paymentEntity.recordPtpEntity.totalConsumedLimit ?? 0))
+                    (paymentEntity.recordPtpEntity.totalConsumedLimit ?? 0))
                 .toString(),
             showClusterLimitError: true,
             showMessage: ""));
@@ -236,16 +237,16 @@ class CollectPaymentBloc
 
   Future<void> updateInvalidContactStatusToDB() async {
     ContactNumberEntity? contactNumberList =
-    paymentEntity.recordPtpEntity.selectedPhoneIndex != -1
-        ? (paymentEntity
-        .recordPtpEntity.allocatedAccountEntity?.contactNumberList?[
-    paymentEntity.recordPtpEntity.selectedPhoneIndex ?? 0])
-        : null;
+        paymentEntity.recordPtpEntity.selectedPhoneIndex != -1
+            ? (paymentEntity
+                    .recordPtpEntity.allocatedAccountEntity?.contactNumberList?[
+                paymentEntity.recordPtpEntity.selectedPhoneIndex ?? 0])
+            : null;
     if (contactNumberList != null) {
       if (contactNumberList.isInvalidContactNumber ?? false) {
         await allocatedAccountsRepository.updateAllocatedAccounts(
             hpaNumber: paymentEntity.recordPtpEntity.allocatedAccountEntity
-                ?.loanAccountNumber ??
+                    ?.loanAccountNumber ??
                 "",
             contactNumberId: contactNumberList.id,
             invalidContactNumberStatus: false);
@@ -274,7 +275,7 @@ class CollectPaymentBloc
       }
     });
     final Result result =
-    await paymentRepository.submitCollectPayment(paymentEntity);
+        await paymentRepository.submitCollectPayment(paymentEntity);
     if (result is Success<CollectPaymentResponseModel>) {
       await handleCollectPaymentSuccess(emit, result.data);
       await updateInvalidContactStatusToDB();
@@ -298,10 +299,10 @@ class CollectPaymentBloc
         showMessage: ""));
   }
 
-  FutureOr<void> _searchIfscCode(SearchIfscCodeEvent event,
-      Emitter<CollectPaymentDataState> emit) async {
+  FutureOr<void> _searchIfscCode(
+      SearchIfscCodeEvent event, Emitter<CollectPaymentDataState> emit) async {
     final BankMasterDB? bankMasterDB =
-    await paymentRepository.getBankInBankMasterDb(event.ifscCode);
+        await paymentRepository.getBankInBankMasterDb(event.ifscCode);
     if (bankMasterDB != null) {
       isValidIfsc = true;
       paymentEntity.bankName = bankMasterDB.bankName;
@@ -323,16 +324,10 @@ class CollectPaymentBloc
       if (list.isNotEmpty) {
         paymentEntity.transactionList = [
           TransactionTypeData(
-              name: CommonUtils
-                  .getAutoFinTransactionList()
-                  .first
-                  .name,
+              name: CommonUtils.getAutoFinTransactionList().first.name,
               value: CommonUtils.getAmount(
                   transactionType:
-                  CommonUtils
-                      .getAutoFinTransactionList()
-                      .first
-                      .name,
+                      CommonUtils.getAutoFinTransactionList().first.name,
                   recordPtpEntity: paymentEntity.recordPtpEntity),
               code: 0),
         ];
@@ -342,16 +337,10 @@ class CollectPaymentBloc
       if (list.isNotEmpty) {
         paymentEntity.transactionList = [
           TransactionTypeData(
-              name: CommonUtils
-                  .getFinOneTransactionList()
-                  .first
-                  .name,
+              name: CommonUtils.getFinOneTransactionList().first.name,
               value: CommonUtils.getAmount(
                   transactionType:
-                  CommonUtils
-                      .getFinOneTransactionList()
-                      .first
-                      .name,
+                      CommonUtils.getFinOneTransactionList().first.name,
                   recordPtpEntity: paymentEntity.recordPtpEntity),
               code: 0),
         ];
@@ -372,24 +361,24 @@ class CollectPaymentBloc
           paymentEntity.totalReceivedAmount = paymentEntity.denominationList
               ?.fold<double>(0, (sum, item) => sum + item.total);
           paymentEntity.amountToBeReturned =
-          paymentEntity.totalReceivedAmount! >
-              paymentEntity.totalTransactionAmount!
-              ? (paymentEntity.totalReceivedAmount! -
-              paymentEntity.totalTransactionAmount!)
-              : 0;
+              paymentEntity.totalReceivedAmount! >
+                      paymentEntity.totalTransactionAmount!
+                  ? (paymentEntity.totalReceivedAmount! -
+                      paymentEntity.totalTransactionAmount!)
+                  : 0;
           break;
         }
       case CollectPaymentEnum.transactionList:
         {
           paymentEntity.totalTransactionAmount = paymentEntity.transactionList
-              ?.fold<double>(0, (sum, item) => sum + item.value) ??
+                  ?.fold<double>(0, (sum, item) => sum + item.value) ??
               0;
           paymentEntity.amountToBeReturned =
-          paymentEntity.totalReceivedAmount! >
-              paymentEntity.totalTransactionAmount!
-              ? (paymentEntity.totalReceivedAmount! -
-              paymentEntity.totalTransactionAmount!)
-              : 0;
+              paymentEntity.totalReceivedAmount! >
+                      paymentEntity.totalTransactionAmount!
+                  ? (paymentEntity.totalReceivedAmount! -
+                      paymentEntity.totalTransactionAmount!)
+                  : 0;
           break;
         }
       case CollectPaymentEnum.calenderDate:
@@ -437,7 +426,7 @@ class CollectPaymentBloc
           break;
         }
       case CollectPaymentEnum.totalTransactionAmount:
-      // TODO: Handle this case.
+        // TODO: Handle this case.
         break;
       default:
         break;
@@ -447,14 +436,14 @@ class CollectPaymentBloc
 
   void _getContactNumberText() {
     paymentEntity.recordPtpEntity.contactNumberText =
-    paymentEntity.recordPtpEntity.selectedPhoneIndex != -1
-        ? (paymentEntity
-        .recordPtpEntity
-        .allocatedAccountEntity
-        ?.contactNumberList?[
-    paymentEntity.recordPtpEntity.selectedPhoneIndex ?? 0]
-        .phoneNumber)
-        : "";
+        paymentEntity.recordPtpEntity.selectedPhoneIndex != -1
+            ? (paymentEntity
+                .recordPtpEntity
+                .allocatedAccountEntity
+                ?.contactNumberList?[
+                    paymentEntity.recordPtpEntity.selectedPhoneIndex ?? 0]
+                .phoneNumber)
+            : "";
   }
 
   void _checkValidationsAndEmit(Emitter<CollectPaymentDataState> emit) {
@@ -462,7 +451,7 @@ class CollectPaymentBloc
     bool isDataValid = true;
 
     isDataValid =
-    paymentEntity.recordPtpEntity.selectedPhoneIndex == -1 ? false : true;
+        paymentEntity.recordPtpEntity.selectedPhoneIndex == -1 ? false : true;
 
     if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
         .contains(kCash)) {
@@ -482,9 +471,9 @@ class CollectPaymentBloc
           MasterConfig.dataConfig.kDailyCashCollectionLimit) {
         isDataValid = false;
         CollectionPaymentFieldError collectionPaymentFieldError =
-        CollectionPaymentFieldError(
-            errorMessage: kDailyCashLimitCollectPaymentErrorMessage(),
-            collectPaymentEnum: CollectPaymentEnum.totalTransactionAmount);
+            CollectionPaymentFieldError(
+                errorMessage: kDailyCashLimitCollectPaymentErrorMessage(),
+                collectPaymentEnum: CollectPaymentEnum.totalTransactionAmount);
         listCollectionPaymentFieldError.add(collectionPaymentFieldError);
       }
 
@@ -519,7 +508,7 @@ class CollectPaymentBloc
     }
 
     if (paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
-        .contains(kCheque) ||
+            .contains(kCheque) ||
         paymentEntity.recordPtpEntity.selectSubDispositionEntity!.name
             .contains(kDD)) {
       String confirmAccountNumber = paymentEntity.confirmAccountNumber;
@@ -527,9 +516,9 @@ class CollectPaymentBloc
           confirmAccountNumber.length > kMaxLength16) {
         isDataValid = false;
         CollectionPaymentFieldError collectionPaymentFieldError =
-        CollectionPaymentFieldError(
-            errorMessage: kAccountNumberCannotMoreThan16Digit,
-            collectPaymentEnum: CollectPaymentEnum.confirmAccountNumber);
+            CollectionPaymentFieldError(
+                errorMessage: kAccountNumberCannotMoreThan16Digit,
+                collectPaymentEnum: CollectPaymentEnum.confirmAccountNumber);
         listCollectionPaymentFieldError.add(collectionPaymentFieldError);
       }
 
@@ -538,9 +527,9 @@ class CollectPaymentBloc
           accountHolderName.length > kMaxLength255) {
         isDataValid = false;
         CollectionPaymentFieldError collectionPaymentFieldError =
-        CollectionPaymentFieldError(
-            errorMessage: "",
-            collectPaymentEnum: CollectPaymentEnum.accountHolderName);
+            CollectionPaymentFieldError(
+                errorMessage: "",
+                collectPaymentEnum: CollectPaymentEnum.accountHolderName);
         listCollectionPaymentFieldError.add(collectionPaymentFieldError);
       }
 
@@ -548,9 +537,9 @@ class CollectPaymentBloc
           paymentEntity.confirmAccountNumber.isNotEmpty) {
         isDataValid = false;
         CollectionPaymentFieldError collectionPaymentFieldError =
-        CollectionPaymentFieldError(
-            errorMessage: kAccountNumberDoesNotMatched,
-            collectPaymentEnum: CollectPaymentEnum.confirmAccountNumber);
+            CollectionPaymentFieldError(
+                errorMessage: kAccountNumberDoesNotMatched,
+                collectPaymentEnum: CollectPaymentEnum.confirmAccountNumber);
         listCollectionPaymentFieldError.add(collectionPaymentFieldError);
       }
 
@@ -595,9 +584,9 @@ class CollectPaymentBloc
         isDataValid = false;
         if (paymentEntity.ifsc?.length == 11) {
           CollectionPaymentFieldError collectionPaymentFieldError =
-          CollectionPaymentFieldError(
-              errorMessage: kIfscCodeNotValid,
-              collectPaymentEnum: CollectPaymentEnum.ifsc);
+              CollectionPaymentFieldError(
+                  errorMessage: kIfscCodeNotValid,
+                  collectPaymentEnum: CollectPaymentEnum.ifsc);
           listCollectionPaymentFieldError.add(collectionPaymentFieldError);
         }
       }
@@ -610,12 +599,12 @@ class CollectPaymentBloc
         isSubmitEnable: isDataValid));
   }
 
-  FutureOr<void> _onContactToADD(AddNewContactEvent event,
-      Emitter<CollectPaymentDataState> emit) async {
+  FutureOr<void> _onContactToADD(
+      AddNewContactEvent event, Emitter<CollectPaymentDataState> emit) async {
     await _getNetworkStatus();
     var isContactAdd = false;
-    final contactNumberList = paymentEntity.recordPtpEntity
-        .allocatedAccountEntity?.contactNumberList;
+    final contactNumberList =
+        paymentEntity.recordPtpEntity.allocatedAccountEntity?.contactNumberList;
     var isOffline = paymentEntity.recordPtpEntity.isOffline ?? false;
     if (contactNumberList?.isNotEmpty == true &&
         contactNumberList!.length < maxNumberSize &&

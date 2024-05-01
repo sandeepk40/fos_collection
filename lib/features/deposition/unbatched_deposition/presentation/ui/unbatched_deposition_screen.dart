@@ -7,8 +7,10 @@ import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:dls/widgets/chips/applications_chip_widget.dart";
 import "package:flutter/material.dart";
+import "package:flutter/scheduler.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
+import "package:visibility_detector/visibility_detector.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
@@ -44,265 +46,275 @@ class UnBatchedDepositionScreen extends StatelessWidget {
   UnbatchedDepositionActions? unbatchedDepositionActions;
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: context.getColor(AppColor.primary_background_white),
-      appBar: AppBarFullScreenWidget(
-        titleWidget: Padding(
-          padding: const EdgeInsets.only(left: Constants.kPadding16),
-          child: Text(
-            context.collectionCommonLocalization.depositionBottomBarText,
-            style: Theme.of(context).textTheme.titleMedium,
+    return VisibilityDetector(
+      key: Key("unBatchedDepositionScreen-VD-key"),
+      onVisibilityChanged: (VisibilityInfo info) {
+        if (info.visibleFraction == 1) {
+          context.read<DepositionBloc>().add(GetBatteryLevelDepositionEvent());
+        }
+      },
+      child: Scaffold(
+        backgroundColor: context.getColor(AppColor.primary_background_white),
+        appBar: AppBarFullScreenWidget(
+          titleWidget: Padding(
+            padding: const EdgeInsets.only(left: Constants.kPadding16),
+            child: Text(
+              context.collectionCommonLocalization.depositionBottomBarText,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
           ),
-        ),
-        centerTitle: false,
-        automaticallyImplyLeading: false,
-        trailingIcons: <Widget>[
-          kebabMenuButton(
-              key: GlobalKey(),
-              popList: [
-                context
-                    .dispositionAndDepositionLocalization.reportErrorOnReceipt,
-                context
-                    .dispositionAndDepositionLocalization.removeReportedError,
-                context.dispositionAndDepositionLocalization.viewPayInSlipText,
-                context
-                    .dispositionAndDepositionLocalization.cancelPayInSlipsText,
-                context.collectionCommonLocalization.helpdeskText,
-              ],
-              onItemSelected: (value) {
-                switch (value) {
-                  case 0:
-                    unbatchedDepositionActions
-                        ?.onReportErrorKebabMenuTap(context);
-                    break;
-                  case 1:
-                    unbatchedDepositionActions
-                        ?.onRemoveErrReceiptsKebabMenuTap(context);
+          centerTitle: false,
+          automaticallyImplyLeading: false,
+          trailingIcons: <Widget>[
+            kebabMenuButton(
+                key: GlobalKey(),
+                popList: [
+                  context.dispositionAndDepositionLocalization
+                      .reportErrorOnReceipt,
+                  context
+                      .dispositionAndDepositionLocalization.removeReportedError,
+                  context
+                      .dispositionAndDepositionLocalization.viewPayInSlipText,
+                  context.dispositionAndDepositionLocalization
+                      .cancelPayInSlipsText,
+                  context.collectionCommonLocalization.helpdeskText,
+                ],
+                onItemSelected: (value) {
+                  switch (value) {
+                    case 0:
+                      unbatchedDepositionActions
+                          ?.onReportErrorKebabMenuTap(context);
+                      break;
+                    case 1:
+                      unbatchedDepositionActions
+                          ?.onRemoveErrReceiptsKebabMenuTap(context);
 
-                    break;
-                  case 2:
-                    unbatchedDepositionActions?.onViewPISKebabMenuTap();
-                    break;
-                  case 3:
-                    unbatchedDepositionActions
-                        ?.onCancelPISKebabMenuTap(context);
-                    break;
-                  case 4:
-                    unbatchedDepositionActions?.onHelpDeskKebabMenuTap();
-                    break;
-                }
-              })
-        ],
-      ),
-      body: BlocConsumer<DepositionBloc, DepositionDataState>(
-        listener: (context, state) {
-          if (state.depositionState == DepositionStatus.failure) {
-            context.showSnackBarView(state.errorMessage ??
-                context.collectionCommonLocalization.failureText);
-          }
-          if (state.depositionState ==
-              DepositionStatus.createPayInSlipSuccess) {
-            createPayInSlipEntity = state.createPayInSlipEntity;
-            if (createPayInSlipEntity?.status.toLowerCase() == kSuccess) {
-              _showCreatePisSuccessDialog(context, state);
+                      break;
+                    case 2:
+                      unbatchedDepositionActions?.onViewPISKebabMenuTap();
+                      break;
+                    case 3:
+                      unbatchedDepositionActions
+                          ?.onCancelPISKebabMenuTap(context);
+                      break;
+                    case 4:
+                      unbatchedDepositionActions?.onHelpDeskKebabMenuTap();
+                      break;
+                  }
+                })
+          ],
+        ),
+        body: BlocConsumer<DepositionBloc, DepositionDataState>(
+          listener: (context, state) {
+            if (state.depositionState == DepositionStatus.failure) {
+              context.showSnackBarView(state.errorMessage ??
+                  context.collectionCommonLocalization.failureText);
             }
-          } else if (state.depositionState ==
-                  DepositionStatus.permissionCheck &&
-              state.restriction != null &&
-              state.restriction!.isNotEmpty) {
-            List<RestrictionType> restriction = state.restriction!;
-            UserRestrictionsDialogHelper.showPopUp(
-                buildContext: context, restrictionType: restriction.first);
-          }
-          if (state.depositionListener ==
-              DepositionListener.lowBatteryLevelWarning) {
-            BatteryStatusDialogHelper.showLowBatteryDialog(
-                buildContext: context,
-                batteryLevelStatus: BatteryLevelStatus.warning);
-          } else if (state.depositionListener ==
-              DepositionListener.lowBatteryLevelDanger) {
-            BatteryStatusDialogHelper.showLowBatteryDialog(
-                buildContext: context,
-                batteryLevelStatus: BatteryLevelStatus.danger);
-          }
-        },
-        builder: (context, state) {
-          if (state.depositionState == DepositionStatus.unBatchedSuccess ||
-              state.depositionState == DepositionStatus.initial ||
-              state.depositionState ==
-                  DepositionStatus.createPayInSlipSuccess) {
-            DepositionChipFilterType selectedFilter =
-                state.unBatchedPaymentEntity?.selectedFilterType ??
-                    DepositionChipFilterType.cash;
-            unBatchedPaymentListEntity = state.unBatchedPaymentEntity
-                ?.getUnBatchedPaymentTypeEntityByType(selectedFilter);
-            List<ReceiptDataEntity>? receiptsList = [
-              ...unBatchedPaymentListEntity?.paymentTypeList
-                      ?.where((element) => !(element.hasError ?? true))
-                      .toList() ??
-                  []
-            ];
-            return Stack(
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                          vertical: Constants.kPadding16,
-                          horizontal: Constants.kPadding8),
-                      child: ApplicationChipWidget<DepositionChipFilterType>(
-                        title: "",
-                        isMandatory: false,
-                        spacing: Constants.kPadding8,
-                        options: DepositionChipFilterType.values,
-                        chipLabelBuilder: (DepositionChipFilterType option) {
-                          return _getFilterName(option, context);
-                        },
-                        chipSuperScriptBuilder:
-                            (DepositionChipFilterType option) => null,
-                        defaultSelection: selectedFilter,
-                        onChipSelection: (DepositionChipFilterType? val) {
-                          context.read<DepositionBloc>().add(
-                                OnTapDepositionChipFilterTypeEvent(
-                                  depositionChipFilterType:
-                                      val ?? DepositionChipFilterType.cash,
-                                ),
-                              );
-                        },
-                        isScrollToMaxExtent: selectedFilter ==
-                            DepositionChipFilterType.receiptsWithError,
+            if (state.depositionState ==
+                DepositionStatus.createPayInSlipSuccess) {
+              createPayInSlipEntity = state.createPayInSlipEntity;
+              if (createPayInSlipEntity?.status.toLowerCase() == kSuccess) {
+                _showCreatePisSuccessDialog(context, state);
+              }
+            } else if (state.depositionState ==
+                    DepositionStatus.permissionCheck &&
+                state.restriction != null &&
+                state.restriction!.isNotEmpty) {
+              List<RestrictionType> restriction = state.restriction!;
+              UserRestrictionsDialogHelper.showPopUp(
+                  buildContext: context, restrictionType: restriction.first);
+            }
+            if (state.depositionListener ==
+                DepositionListener.lowBatteryLevelWarning) {
+              BatteryStatusDialogHelper.showLowBatteryDialog(
+                  buildContext: context,
+                  batteryLevelStatus: BatteryLevelStatus.warning);
+            } else if (state.depositionListener ==
+                DepositionListener.lowBatteryLevelDanger) {
+              BatteryStatusDialogHelper.showLowBatteryDialog(
+                  buildContext: context,
+                  batteryLevelStatus: BatteryLevelStatus.danger);
+            }
+          },
+          builder: (context, state) {
+            if (state.depositionState == DepositionStatus.unBatchedSuccess ||
+                state.depositionState == DepositionStatus.initial ||
+                state.depositionState ==
+                    DepositionStatus.createPayInSlipSuccess) {
+              DepositionChipFilterType selectedFilter =
+                  state.unBatchedPaymentEntity?.selectedFilterType ??
+                      DepositionChipFilterType.cash;
+              unBatchedPaymentListEntity = state.unBatchedPaymentEntity
+                  ?.getUnBatchedPaymentTypeEntityByType(selectedFilter);
+              List<ReceiptDataEntity>? receiptsList = [
+                ...unBatchedPaymentListEntity?.paymentTypeList
+                        ?.where((element) => !(element.hasError ?? true))
+                        .toList() ??
+                    []
+              ];
+              return Stack(
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                            vertical: Constants.kPadding16,
+                            horizontal: Constants.kPadding8),
+                        child: ApplicationChipWidget<DepositionChipFilterType>(
+                          title: "",
+                          isMandatory: false,
+                          spacing: Constants.kPadding8,
+                          options: DepositionChipFilterType.values,
+                          chipLabelBuilder: (DepositionChipFilterType option) {
+                            return _getFilterName(option, context);
+                          },
+                          chipSuperScriptBuilder:
+                              (DepositionChipFilterType option) => null,
+                          defaultSelection: selectedFilter,
+                          onChipSelection: (DepositionChipFilterType? val) {
+                            context.read<DepositionBloc>().add(
+                                  OnTapDepositionChipFilterTypeEvent(
+                                    depositionChipFilterType:
+                                        val ?? DepositionChipFilterType.cash,
+                                  ),
+                                );
+                          },
+                          isScrollToMaxExtent: selectedFilter ==
+                              DepositionChipFilterType.receiptsWithError,
+                        ),
                       ),
-                    ),
-                    selectedFilter == DepositionChipFilterType.receiptsWithError
-                        ? (unBatchedPaymentListEntity
-                                    ?.receiptsWithError?.keys.isNotEmpty ??
-                                false)
-                            ? Expanded(
-                                child: ReceiptsWithErrorWidget(
-                                    unBatchedPaymentListEntity:
-                                        unBatchedPaymentListEntity),
-                              )
-                            : Center(child: NoDataFoundWidget())
-                        : _isUnBatchedPaymentListValid(receiptsList)
-                            ? Expanded(
-                                child: Column(
-                                  children: [
-                                    Expanded(
-                                      flex: 8,
-                                      child: ListView.builder(
-                                        itemCount: receiptsList.length,
-                                        itemBuilder: (context, index) {
-                                          return Container(
-                                            margin: const EdgeInsets.only(
-                                                left: Constants.kPadding16,
-                                                right: Constants.kPadding16,
-                                                bottom: Constants.kPadding16),
-                                            child: DepositionCardWidget(
-                                                receiptDataEntity:
-                                                    receiptsList[index]),
-                                          );
-                                        },
-                                      ),
-                                    ),
-                                    Flexible(
-                                      child: Container(
-                                        padding: EdgeInsets.symmetric(
-                                            horizontal: Constants.kPadding16),
-                                        decoration: BoxDecoration(
-                                          color: context.getColor(
-                                              AppColor.secondary_light_blue2),
-                                          borderRadius: BorderRadius.circular(
-                                              Constants.kSize10),
-                                          boxShadow: [
-                                            BoxShadow(
-                                              color:
-                                                  Colors.grey.withOpacity(0.13),
-                                              spreadRadius: 2,
-                                              blurRadius: 5,
-                                              offset: Offset(0, 0),
-                                            ),
-                                          ],
+                      selectedFilter ==
+                              DepositionChipFilterType.receiptsWithError
+                          ? (unBatchedPaymentListEntity
+                                      ?.receiptsWithError?.keys.isNotEmpty ??
+                                  false)
+                              ? Expanded(
+                                  child: ReceiptsWithErrorWidget(
+                                      unBatchedPaymentListEntity:
+                                          unBatchedPaymentListEntity),
+                                )
+                              : Center(child: NoDataFoundWidget())
+                          : _isUnBatchedPaymentListValid(receiptsList)
+                              ? Expanded(
+                                  child: Column(
+                                    children: [
+                                      Expanded(
+                                        flex: 8,
+                                        child: ListView.builder(
+                                          itemCount: receiptsList.length,
+                                          itemBuilder: (context, index) {
+                                            return Container(
+                                              margin: const EdgeInsets.only(
+                                                  left: Constants.kPadding16,
+                                                  right: Constants.kPadding16,
+                                                  bottom: Constants.kPadding16),
+                                              child: DepositionCardWidget(
+                                                  receiptDataEntity:
+                                                      receiptsList[index]),
+                                            );
+                                          },
                                         ),
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                              children: [
-                                                Flexible(
-                                                  child: Text(
-                                                    "${CommonUtils.formatAmountWithCommas(unBatchedPaymentListEntity?.totalAmount ?? 0.0)}",
+                                      ),
+                                      Flexible(
+                                        child: Container(
+                                          padding: EdgeInsets.symmetric(
+                                              horizontal: Constants.kPadding16),
+                                          decoration: BoxDecoration(
+                                            color: context.getColor(
+                                                AppColor.secondary_light_blue2),
+                                            borderRadius: BorderRadius.circular(
+                                                Constants.kSize10),
+                                            boxShadow: [
+                                              BoxShadow(
+                                                color: Colors.grey
+                                                    .withOpacity(0.13),
+                                                spreadRadius: 2,
+                                                blurRadius: 5,
+                                                offset: Offset(0, 0),
+                                              ),
+                                            ],
+                                          ),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.center,
+                                                children: [
+                                                  Flexible(
+                                                    child: Text(
+                                                      "${CommonUtils.formatAmountWithCommas(unBatchedPaymentListEntity?.totalAmount ?? 0.0)}",
+                                                      style: Theme.of(context)
+                                                          .textTheme
+                                                          .displayLarge!
+                                                          .copyWith(
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w700),
+                                                    ),
+                                                  ),
+                                                  Text(
+                                                    "${context.dispositionAndDepositionLocalization.totalReceiptsText} (${unBatchedPaymentListEntity?.totalReceipts})",
                                                     style: Theme.of(context)
                                                         .textTheme
-                                                        .displayLarge!
-                                                        .copyWith(
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .w700),
+                                                        .bodySmall,
                                                   ),
-                                                ),
-                                                Text(
-                                                  "${context.dispositionAndDepositionLocalization.totalReceiptsText} (${unBatchedPaymentListEntity?.totalReceipts})",
-                                                  style: Theme.of(context)
-                                                      .textTheme
-                                                      .bodySmall,
-                                                ),
-                                              ],
-                                            ),
-                                            FilledButtonWidget(
-                                              title: context
-                                                  .dispositionAndDepositionLocalization
-                                                  .confirmText,
-                                              width: Constants.kSize150,
-                                              onButtonPress: () {
-                                                _onConfirmClick(receiptsList,
-                                                    selectedFilter, context);
-                                              },
-                                            ),
-                                          ],
+                                                ],
+                                              ),
+                                              FilledButtonWidget(
+                                                title: context
+                                                    .dispositionAndDepositionLocalization
+                                                    .confirmText,
+                                                width: Constants.kSize150,
+                                                onButtonPress: () {
+                                                  _onConfirmClick(receiptsList,
+                                                      selectedFilter, context);
+                                                },
+                                              ),
+                                            ],
+                                          ),
                                         ),
-                                      ),
-                                    )
-                                  ],
-                                ),
-                              )
-                            : state.depositionState ==
-                                    DepositionStatus.unBatchedSuccess
-                                ? Center(child: NoDataFoundWidget())
-                                : IgnorePointer()
-                  ],
+                                      )
+                                    ],
+                                  ),
+                                )
+                              : state.depositionState ==
+                                      DepositionStatus.unBatchedSuccess
+                                  ? Center(child: NoDataFoundWidget())
+                                  : IgnorePointer()
+                    ],
+                  ),
+                  if (state.depositionState == DepositionStatus.initial)
+                    Container(
+                      padding: const EdgeInsets.only(bottom: kToolbarHeight),
+                      key: ValueKey("k_showLoader_ImageViewWidget"),
+                      color: Colors.transparent,
+                      child: Center(
+                        child: CustomLoadingIndicator(),
+                      ),
+                    )
+                ],
+              );
+            } else if (state.depositionState == DepositionStatus.failure) {
+              return Center(
+                child: Text(
+                  context.collectionCommonLocalization.failureText,
+                  style: TextStyle(
+                      color: context.getColor(
+                        AppColor.primary_disabled_grey,
+                      ),
+                      fontSize: Constants.kSize16),
                 ),
-                if (state.depositionState == DepositionStatus.initial)
-                  Container(
-                    padding: const EdgeInsets.only(bottom: kToolbarHeight),
-                    key: ValueKey("k_showLoader_ImageViewWidget"),
-                    color: Colors.transparent,
-                    child: Center(
-                      child: CustomLoadingIndicator(),
-                    ),
-                  )
-              ],
-            );
-          } else if (state.depositionState == DepositionStatus.failure) {
-            return Center(
-              child: Text(
-                context.collectionCommonLocalization.failureText,
-                style: TextStyle(
-                    color: context.getColor(
-                      AppColor.primary_disabled_grey,
-                    ),
-                    fontSize: Constants.kSize16),
-              ),
-            );
-          } else {
-            return IgnorePointer();
-          }
-        },
+              );
+            } else {
+              return IgnorePointer();
+            }
+          },
+        ),
       ),
     );
   }
@@ -428,9 +440,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
       return BankBranchDepositionScreen(
         bankBranchDepositionEntity: bankBranchDepositionEntity,
       );
-    })).then((value) {
-      context.read<DepositionBloc>().add(GetBatteryLevelDepositionEvent());
-    });
+    }));
   }
 
   bool _isUnBatchedPaymentListValid(List<ReceiptDataEntity>? receiptsList) {

@@ -1,3 +1,5 @@
+import "package:database/user/user_account_database_connector.dart";
+import "package:dio/dio.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/widgets/filter/filter_keys.dart";
 import "package:dls/widgets/filter/presentation/ui/filter_widget.dart";
@@ -23,6 +25,9 @@ import "package:fos_collection/features/common/account/data/repository_imp/call_
 import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
 import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "package:fos_collection/features/common/latlong/data/repository_imp/lat_long_repository_impl.dart";
+import "package:fos_collection/features/common/user/data/datasource/remote/user_info_api.dart";
+import "package:fos_collection/features/common/user/data/repository_impl/user_info_repository_impl.dart";
+import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:mocktail/mocktail.dart";
 
 import "../../../common/testable_widget_wrapper.dart";
@@ -37,11 +42,21 @@ class MockLinkedLinkedLoanApi extends Mock implements LinkedLoanApi {}
 class MockLinkedLoanExecutiveApi extends Mock
     implements LinkedLoanExecutiveApi {}
 
+class MockUserInfoDataDBSource extends Mock
+    implements UserAccountDatabaseConnector {}
+
+class MockDio extends Mock implements Dio {}
+
+class MockUserInfoApi extends Mock implements UserInfoApi {
+  MockUserInfoApi(MockDio mockDio);
+}
+
 void main() {
   late LinkedLoanFilterRepositoryImpl linkedLoanFilterRepositoryImpl;
   late LinkedLoanRepositoryImpl linkedLoanRepositoryImpl;
   late LatLongRepositoryImpl latLongRepositoryImpl;
   late LinkedLoanExecutiveRepositoryImpl linkedLoanExecutiveRepositoryImpl;
+  late UserInfoRepository userInfoRepository;
   late MockNavigatorObserver mockNavigatorObserver;
   final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
       onlineCallRepo: OnlineCallRepositoryImpl(
@@ -59,6 +74,10 @@ void main() {
     latLongRepositoryImpl = LatLongRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
         latLongApi: MockLatLongApi());
+    userInfoRepository = UserInfoRepositoryImpl(
+        userAccountDatabaseConnector: MockUserInfoDataDBSource(),
+        networkInfo: MockNetworkConnectivityInfo(),
+        userInfoApi: MockUserInfoApi(MockDio()));
   });
 
   testWidgets("Linked Loan Screen with Tap on Search",
@@ -83,6 +102,7 @@ void main() {
         linkedLoanApi: mockLinkedLoanSuccessApi);
 
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
+        userInfoRepository: userInfoRepository,
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
         linkedLoanRepository: linkedLoanRepositoryImpl,
         latLongRepo: latLongRepositoryImpl,
@@ -164,6 +184,7 @@ void main() {
         linkedLoanApi: mockLinkedLoanSuccessApi);
 
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
+        userInfoRepository: userInfoRepository,
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
         linkedLoanRepository: linkedLoanRepositoryImpl,
         latLongRepo: latLongRepositoryImpl,
@@ -213,6 +234,7 @@ void main() {
         networkInfo: MockNetworkConnectivityInfo(),
         linkedLoanApi: MockLinkedLinkedLoanApi());
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
+        userInfoRepository: userInfoRepository,
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
         linkedLoanRepository: linkedLoanRepositoryImpl,
         latLongRepo: latLongRepositoryImpl,
@@ -280,6 +302,7 @@ void main() {
         networkInfo: MockNetworkConnectivityInfo(),
         linkedLoanApi: mockLinkedLoanSuccessApi);
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
+        userInfoRepository: userInfoRepository,
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
         linkedLoanRepository: linkedLoanRepositoryImpl,
         latLongRepo: latLongRepositoryImpl,
@@ -338,6 +361,7 @@ void main() {
         networkInfo: MockNetworkConnectivityInfo(),
         linkedLoanApi: mockLinkedLoanSuccessApi);
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
+        userInfoRepository: userInfoRepository,
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
         linkedLoanRepository: linkedLoanRepositoryImpl,
         latLongRepo: latLongRepositoryImpl,
@@ -425,6 +449,7 @@ void main() {
         networkInfo: MockNetworkConnectivityInfo(),
         linkedLoanApi: mockLinkedLoanSuccessApi);
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
+        userInfoRepository: userInfoRepository,
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
         linkedLoanRepository: linkedLoanRepositoryImpl,
         latLongRepo: latLongRepositoryImpl,
@@ -511,6 +536,7 @@ void main() {
         networkInfo: MockNetworkConnectivityInfo(),
         linkedLoanApi: mockLinkedLoanSuccessApi);
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
+        userInfoRepository: userInfoRepository,
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
         linkedLoanRepository: linkedLoanRepositoryImpl,
         latLongRepo: latLongRepositoryImpl,
@@ -567,6 +593,7 @@ void main() {
         networkInfo: MockNetworkConnectivityInfo(),
         linkedLoanApi: mockLinkedLoanSuccessApi);
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
+        userInfoRepository: userInfoRepository,
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
         linkedLoanRepository: linkedLoanRepositoryImpl,
         latLongRepo: latLongRepositoryImpl,

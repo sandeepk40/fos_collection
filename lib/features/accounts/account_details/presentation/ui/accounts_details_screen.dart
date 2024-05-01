@@ -155,7 +155,6 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     }
 
     BlocProvider.of<AccountDetailsBloc>(context).add(GetAccountDetailsEvent(
-        isFromInitState: true,
         listContactNumbers: widget.listContactNumber,
         customerEmail: widget.customerEmail,
         accountDetailsRequestModel:

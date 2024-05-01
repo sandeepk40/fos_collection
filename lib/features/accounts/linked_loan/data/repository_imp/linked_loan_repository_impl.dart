@@ -91,6 +91,8 @@ class LinkedLoanRepositoryImpl extends LinkedLoanRepository {
                 hpaNo: e.hpaNo,
                 lineOfBusiness: e.lineOfBusiness,
                 updatesCount: e.updatesCount,
+                allocatedUser: e.allocatedUser,
+                isAllocatedToMyReportee: e.isAllocatedToMyReportee,
               ),
             )
             .toList(),
@@ -111,7 +113,7 @@ class LinkedLoanRepositoryImpl extends LinkedLoanRepository {
                 state: e.state,
                 type: e.primaryBorrowerAddressType,
                 isMainContact: e.mainContact,
-                isAddressValid: !(e.invalidAddress??false)))
+                isAddressValid: !(e.invalidAddress ?? false)))
             .toList());
     return linkedLoanEntity;
   }

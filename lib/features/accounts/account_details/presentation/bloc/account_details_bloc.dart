@@ -223,22 +223,15 @@ class AccountDetailsBloc
         await accountDetailsRepository.fetchAccountDetails(
             accountDetailsRequestModel: event.accountDetailsRequestModel);
 
-    AccountDetailsListener? accountDetailsListener;
-    if (event.isFromInitState == true) {
-      accountDetailsListener = await _getBatteryStatusAlert;
-    }
-
     if (result is Success<AccountDetailsEntity>) {
       _handleAccountDetailsSuccess(
         emit: emit,
         accEntity: result.data,
-        accountDetailsListener: accountDetailsListener,
       );
     } else if (result is Fail) {
       _handleAccountDetailsFailure(
         emit: emit,
         failure: result as Fail,
-        accountDetailsListener: accountDetailsListener,
       );
     }
   }

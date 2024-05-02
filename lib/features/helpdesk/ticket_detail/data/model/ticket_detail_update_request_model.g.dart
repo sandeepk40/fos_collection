@@ -10,12 +10,14 @@ TicketDetailUpdateRequestModel _$TicketDetailUpdateRequestModelFromJson(
         Map<String, dynamic> json) =>
     TicketDetailUpdateRequestModel(
       description: json['description'] as String?,
-      attachments: json['attachments'] as List<dynamic>?,
+      uploadTicketAttachmentsList: (json['attachments'] as List<dynamic>?)
+          ?.map((e) => UploadAttachments.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
 
 Map<String, dynamic> _$TicketDetailUpdateRequestModelToJson(
         TicketDetailUpdateRequestModel instance) =>
     <String, dynamic>{
       'description': instance.description,
-      'attachments': instance.attachments,
+      'attachments': instance.uploadTicketAttachmentsList,
     };

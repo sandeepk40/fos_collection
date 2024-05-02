@@ -8,7 +8,9 @@ import "package:flutter/material.dart";
 import "package:image_picker/image_picker.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
+import "../../../../../core/utils/common_utils.dart";
 import "../../../../../network/network_service.dart";
+import "../../../raise_ticket/data/model/helpdesk_create_ticket_request_model.dart";
 import "../../data/datasource/ticket_detail_api.dart";
 import "../../data/model/ticket_detail_additonal_data_model.dart";
 import "../../data/model/ticket_detail_response_model.dart";
@@ -65,21 +67,22 @@ class TicketDetailBloc extends Bloc<TicketDetailEvent, GetUserTicketDataState> {
     emit(state.copyWith(
       status: TicketDetailStateStatus.loading,
     ));
-    List<dynamic>? attachment;
-    if (data.files.isNotEmpty) {
-      attachment = [];
-      for (var file in data.files) {
-        attachment.add(await imageToBase64(file));
-      }
+
+    List<UploadAttachments> uploadAttachments = [];
+    for (var image in data.files) {
+      String base64Url = CommonUtils.getImageToBase64(image);
+      String? fileType = CommonUtils.getFileExtension(image.path);
+      String fileName = image.name;
+      uploadAttachments.add(UploadAttachments(
+          content: base64Url, extension: fileType, name: fileName));
     }
 
     final Result<TicketDetailUpdateResponseModel> result =
         await _ticketDetailRepository.updateTicketDetailData(
             ticketId: state.ticketDetailModel?.ticketId ?? "",
             ticketDetailUpdateRequestModel: TicketDetailUpdateRequestModel(
-              description: data.comments,
-              attachments: attachment,
-            ));
+                description: data.comments,
+                uploadTicketAttachmentsList: uploadAttachments));
 
     if (result is Success<TicketDetailUpdateResponseModel>) {
       emit(state.copyWith(

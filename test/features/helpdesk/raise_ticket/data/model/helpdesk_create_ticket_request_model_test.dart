@@ -22,6 +22,6 @@ void main (){
     expect(requestModel.applicationName, "");
     expect(requestModel.subCategory1, "");
     expect(requestModel.subCategory2, "");
-    expect(requestModel.attachments, []);
+    expect(requestModel.uploadTicketAttachmentsList, []);
   });
 }

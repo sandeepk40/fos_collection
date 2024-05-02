@@ -9,7 +9,7 @@ part "customer_contact_details_api.g.dart";
 abstract class CustomerContactDetailsApi {
   factory CustomerContactDetailsApi(Dio dio) = _CustomerContactDetailsApi;
 
-  @POST("saveaddressandphone")
+  @GET("getaddressandphone")
   Future<CustomerContactDetailsResponseModel> getCustomerContactDetails(
-      {@Query("hpaNo") String? hpaNumber});
+      {@Query("hpano") String? hpaNumber, @Query("type") String? type});
 }

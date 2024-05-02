@@ -2,6 +2,7 @@ import "dart:collection";
 import "dart:core";
 import "package:equatable/equatable.dart";
 import "account_details_alert_entity.dart";
+import "loan_bank_account_entity.dart";
 import "location_history_entity.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_strings.dart";
@@ -40,6 +41,7 @@ class AccountDetailsEntity extends Equatable {
   List<AccountDetailsAlertEntity>? alerts;
   bool? isOffline;
   LocationHistoryEntity? locationHistoryEntity;
+  LoanBankAccountEntity? loanBankAccountEntity;
 
   AccountDetailsEntity(
       {this.hpaNumber,
@@ -61,7 +63,8 @@ class AccountDetailsEntity extends Equatable {
       this.isOffline,
       this.allocatedToCurrentUser,
       this.alerts,
-      this.locationHistoryEntity});
+      this.locationHistoryEntity,
+      this.loanBankAccountEntity});
 
   AccountDetailsEntity copyWith({
     CustomerDetailsEntity? customerDetailsEntity,
@@ -74,33 +77,35 @@ class AccountDetailsEntity extends Equatable {
     LegalHistoryEntity? legalHistoryEntity,
     bool? isOffline,
     bool? allocatedToCurrentUser,
+    LoanBankAccountEntity? loanBankAccountEntity,
   }) {
     return AccountDetailsEntity(
-      hpaNumber: hpaNumber ?? "",
-      loanAccountBranchCode: loanAccountBranchCode ?? "",
-      allocatedUser: allocatedUser ?? "",
-      accountType: accountType ?? "",
-      isOffline: isOffline ?? this.isOffline,
-      borrowerDetailsEntity: borrowerDetailsEntity,
-      borrowerCoBorrowerTabs:
-          borrowerCoBorrowerTabs ?? this.borrowerCoBorrowerTabs,
-      bureauHistoryEntity: bureauHistoryEntity,
-      coBorrowerEntity: coBorrowerEntity ?? this.coBorrowerEntity,
-      guarantorEntity: guarantorEntity ?? this.guarantorEntity,
-      collateralDetailsEntity: collateralDetailsEntity,
-      customerDetailsEntity:
-          customerDetailsEntity ?? this.customerDetailsEntity,
-      legalHistoryEntity: legalHistoryEntity ?? this.legalHistoryEntity,
-      linkedLoanEntity: linkedLoanEntity,
-      loanDetailsEntity: loanDetailsEntity,
-      paymentHistoryEntity: paymentHistoryEntity ?? this.paymentHistoryEntity,
-      accordionsEntity: accordionsEntity ?? this.accordionsEntity,
-      allocatedToCurrentUser:
-          allocatedToCurrentUser ?? this.allocatedToCurrentUser,
-      alerts: alerts,
-      locationHistoryEntity:
-          locationHistoryEntity ?? this.locationHistoryEntity,
-    );
+        hpaNumber: hpaNumber ?? "",
+        loanAccountBranchCode: loanAccountBranchCode ?? "",
+        allocatedUser: allocatedUser ?? "",
+        accountType: accountType ?? "",
+        isOffline: isOffline ?? this.isOffline,
+        borrowerDetailsEntity: borrowerDetailsEntity,
+        borrowerCoBorrowerTabs:
+            borrowerCoBorrowerTabs ?? this.borrowerCoBorrowerTabs,
+        bureauHistoryEntity: bureauHistoryEntity,
+        coBorrowerEntity: coBorrowerEntity ?? this.coBorrowerEntity,
+        guarantorEntity: guarantorEntity ?? this.guarantorEntity,
+        collateralDetailsEntity: collateralDetailsEntity,
+        customerDetailsEntity:
+            customerDetailsEntity ?? this.customerDetailsEntity,
+        legalHistoryEntity: legalHistoryEntity ?? this.legalHistoryEntity,
+        linkedLoanEntity: linkedLoanEntity,
+        loanDetailsEntity: loanDetailsEntity,
+        paymentHistoryEntity: paymentHistoryEntity ?? this.paymentHistoryEntity,
+        accordionsEntity: accordionsEntity ?? this.accordionsEntity,
+        allocatedToCurrentUser:
+            allocatedToCurrentUser ?? this.allocatedToCurrentUser,
+        alerts: alerts,
+        locationHistoryEntity:
+            locationHistoryEntity ?? this.locationHistoryEntity,
+        loanBankAccountEntity:
+            loanBankAccountEntity ?? this.loanBankAccountEntity);
   }
 
   List<AccordionEntity>? getAccordions() {
@@ -189,5 +194,6 @@ class AccountDetailsEntity extends Equatable {
   }
 
   @override
-  List<Object?> get props => [accordionsEntity, paymentHistoryEntity];
+  List<Object?> get props =>
+      [accordionsEntity, paymentHistoryEntity, loanBankAccountEntity];
 }

@@ -3,6 +3,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
+import "../../../../nach/presentation/ui/select_bank_account_screen.dart";
 import "../../data/model/account_details_request_model.dart";
 import "../bloc/account_details_bloc.dart";
 
@@ -42,9 +43,7 @@ class AccountDetailsScreenActions {
         isAllocatedUser: allocatedToCurrentUser ?? true,
         isCollectPaymentStatus: true,
       );
-    })).then((value) {
-      context.read<AccountDetailsBloc>().add(GetBatteryLevelAccDetailsEvent());
-    });
+    }));
   }
 
   Future<void>? paymentLinkButtonTapped(
@@ -59,15 +58,31 @@ class AccountDetailsScreenActions {
         isAllocatedUser: allocatedToCurrentUser,
         isSendPaymentLinkStatus: true,
       );
-    })).then((value) {
-      context.read<AccountDetailsBloc>().add(GetBatteryLevelAccDetailsEvent());
-    });
+    }));
   }
 
   Future<void> navigateToRecordPTP(String hpaNumber) async {
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
       return RecordPtpPage(hpaNumber: hpaNumber);
+    }));
+  }
+
+  Future<void> navigateToSelectBankAccountScreen(
+      {required double installmentAmount,
+      required List<ContactNumberEntity> listContactNumber,
+      required Map<String, String> borrowerCoBorrowersMap,
+      required String hpaNumber,
+      required bool isIndividual}) async {
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (context) {
+      return SelectBankAccountScreen(
+        installmentAmount: installmentAmount,
+        listContactNumber: listContactNumber,
+        hpaNumber: hpaNumber,
+        borrowerCoBorrowersMap: borrowerCoBorrowersMap,
+        isIndividual: isIndividual,
+      );
     }));
   }
 }

@@ -49,14 +49,13 @@ class MockAddAddressRepository extends Mock implements AddAddressRepository {
   }
 }
 
-class MockCustomerContactDetailsRepository extends Mock implements CustomerContactDetailsRepository{
-
-}
+class MockCustomerContactDetailsRepository extends Mock
+    implements CustomerContactDetailsRepository {}
 
 class MockContactDetailsApi extends Mock implements CustomerContactDetailsApi {
   @override
   Future<CustomerContactDetailsResponseModel> getCustomerContactDetails(
-      {String? hpaNumber}) async {
+      {String? hpaNumber, String? type}) async {
     return CustomerContactDetailsResponseModel(status: "success");
   }
 }

@@ -1,12 +1,12 @@
 import "dart:convert";
 import "package:database/collection/data_sync/tables/allocated_account_db.dart";
+import "package:dls/widgets/filter/domain/category_entity.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:database/collection/data_sync/allocated_accounts_filters_db_datasource.dart";
 import "package:fos_collection/features/accounts/account_filter/data/datasource/remote/allocated_accounts_filters_remote_datasource.dart";
 import "package:database/collection/data_sync/tables/allocated_accounts_filters_db.dart";
 import "package:fos_collection/features/accounts/account_filter/data/model/allocated_accounts_filters_response_model.dart";
-import "package:fos_collection/core/components/filter/domain/category_entity.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
 import "package:fos_collection/features/common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "package:fos_collection/features/common/account/data/datasource/remote/allocated_account_api.dart";
@@ -20,7 +20,6 @@ import "package:fos_collection/features/common/account/domain/entities/contact_a
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:realm/realm.dart";
-
 
 final allocatedAccountsResponse1 = json.decode(
     '''{"status":"success","data":{"totalCount":24,"allocatedAccounts":[{"loanAccountNumber":"96457","overdueDemand":40004000,"currentDemand":8590,"riskRating":"medium","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"15 Jul 2023","isCCReferred":false,"accountStatus":"PD","allocatedUser":true,"firstName":"ANWAR   ALAM","middleName":""},{"loanAccountNumber":"96457001","overdueDemand":40004000,"currentDemand":8590,"riskRating":"medium","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"15 Jul 2023","isCCReferred":false,"accountStatus":"BD","allocatedUser":true,"firstName":"ANWAR ALAM","middleName":"","lastName":""},{"loanAccountNumber":"896457","overdueDemand":40004000,"currentDemand":8590,"riskRating":"high","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"05 Mar 2023","isCCReferred":true,"accountStatus":"NPC","allocatedUser":true,"firstName":"RAJENDRA KUMAR SHARMA","lastName":""},{"loanAccountNumber":"896457","overdueDemand":40004000,"currentDemand":8590,"riskRating":"high","dueDate":"02 Dec 2018","openingDPD":"65","currentDPD":"23","lastEMIDate":"05 Mar 2023","isCCReferred":false,"accountStatus":"HBC","allocatedUser":true,"firstName":"DINESH KUMAR","lastName":"SHARMA"}]}}''');
@@ -401,7 +400,6 @@ class MockNetworkConnectivityInfo extends Mock
   }
 }
 
-
 class MockAllocatedAccountsDbSource extends Mock
     implements AllocatedAccountsDbDataSource {
   @override
@@ -412,7 +410,8 @@ class MockAllocatedAccountsDbSource extends Mock
       AllocatedAccountDB("1234567", DateTime.now(),
           accountStatus: "SBC",
           contactNumberDBList: [
-            ContactNumberListDB(3,
+            ContactNumberListDB(ObjectId(),
+                primaryBorrowerContactNumberId: 3,
                 primaryBorrowerContactNumberType: "PRIMARYMOBILENO",
                 contactNumber: "1234567890",
                 invalidContactNumber: false)

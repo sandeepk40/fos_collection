@@ -12,6 +12,8 @@ mixin IsolateOutboundSyncManagerDelegate {
 
   void onSyncCompleted();
 
+  void onSyncAlreadyCompleted();
+
   void onSyncFailed();
 }
 

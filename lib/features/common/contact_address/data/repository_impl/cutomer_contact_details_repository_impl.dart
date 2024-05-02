@@ -1,6 +1,7 @@
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/utils/connectivity_info.dart";
 
+import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../network/network_service.dart";
 import "../../domain/entities/customer_contact_details_entity.dart";
@@ -30,7 +31,7 @@ class CustomerContactDetailsRepositoryImpl
     try {
       CustomerContactDetailsResponseModel responseModel =
           await _customerContactDetailsApi.getCustomerContactDetails(
-              hpaNumber: hpaNumber);
+              hpaNumber: hpaNumber, type: ApiParamsConstants.address);
       switch (checkResponseStatus(responseModel.status.toLowerCase())) {
         case APIStatus.success:
           return Result.success(mapCustomerContactDetailsEntity(responseModel));

@@ -54,6 +54,7 @@ class CollectPaymentBloc
   late UserInfoRepository userInfoRepository;
   late UserLocationDbDataSourceImpl userLocationDbDataSourceImpl;
   late AllocatedAccountsRepository allocatedAccountsRepository;
+  final maxNumberSize = 6;
 
   CollectPaymentBloc(
       {RecordPtpRepositoryManager? recordPtpMomRepository,
@@ -71,6 +72,7 @@ class CollectPaymentBloc
     on<DenominationListEvent>(_denominationList);
     on<FailurePaymentEvent>(_failurePayment);
     on<PaymentOverDueInfoTappedEvent>(_infoButtonClicked);
+    on<AddNewContactEvent>(_onContactToADD);
     this.allocatedAccountsRepository = allocatedAccountsRepository ??
         AllocatedAccountsRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
@@ -183,9 +185,9 @@ class CollectPaymentBloc
       paymentEntity.depositorName = userInfoEntity.name;
       paymentEntity.depositorMobileNumber = userInfoEntity.mobileNo;
       AddressEntity? addressEntity = paymentEntity
-          .recordPtpEntity.addressEntities
-          .firstWhereOrNull((element) =>
-              (element.primaryBorrowerAddressType == kPermanentAddress));
+          .recordPtpEntity.allocatedAccountEntity?.addressEntity
+          ?.firstWhereOrNull(
+              (element) => (element.primaryBorrowerAddressType == KPermanent));
       paymentEntity.customerState = addressEntity?.state;
     }
 
@@ -595,5 +597,26 @@ class CollectPaymentBloc
         paymentEntity: paymentEntity,
         listCollectionPaymentFieldError: listCollectionPaymentFieldError,
         isSubmitEnable: isDataValid));
+  }
+
+  FutureOr<void> _onContactToADD(
+      AddNewContactEvent event, Emitter<CollectPaymentDataState> emit) async {
+    await _getNetworkStatus();
+    var isContactAdd = false;
+    final contactNumberList =
+        paymentEntity.recordPtpEntity.allocatedAccountEntity?.contactNumberList;
+    var isOffline = paymentEntity.recordPtpEntity.isOffline ?? false;
+    if (contactNumberList?.isNotEmpty == true &&
+        contactNumberList!.length < maxNumberSize &&
+        isOffline == false) {
+      isContactAdd = true;
+    }
+    emit(state.copyWith(key: UniqueKey(), addContact: isContactAdd));
+  }
+
+  FutureOr<void> _getNetworkStatus() async {
+    await CommonUtils.getNetworkStatus().then((value) {
+      paymentEntity.recordPtpEntity.isOffline = !value;
+    });
   }
 }

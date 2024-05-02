@@ -10,6 +10,7 @@ class InfoWindowWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Stack(
+      key: ValueKey("info_widget_key"),
       alignment: Alignment.bottomCenter,
       children: [
         Container(

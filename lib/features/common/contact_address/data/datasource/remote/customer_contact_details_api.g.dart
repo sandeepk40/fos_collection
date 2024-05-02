@@ -19,22 +19,27 @@ class _CustomerContactDetailsApi implements CustomerContactDetailsApi {
   String? baseUrl;
 
   @override
-  Future<CustomerContactDetailsResponseModel> getCustomerContactDetails(
-      {String? hpaNumber}) async {
+  Future<CustomerContactDetailsResponseModel> getCustomerContactDetails({
+    String? hpaNumber,
+    String? type,
+  }) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'hpaNo': hpaNumber};
+    final queryParameters = <String, dynamic>{
+      r'hpano': hpaNumber,
+      r'type': type,
+    };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
         _setStreamType<CustomerContactDetailsResponseModel>(Options(
-      method: 'POST',
+      method: 'GET',
       headers: _headers,
       extra: _extra,
     )
             .compose(
               _dio.options,
-              'saveaddressandphone',
+              'getaddressandphone',
               queryParameters: queryParameters,
               data: _data,
             )

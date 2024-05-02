@@ -588,4 +588,114 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get technicalError => 'Technical Error';
+
+  @override
+  String get ticketHasBeenResolved => 'Your ticket has been resolved';
+
+  @override
+  String get ticketResolvedSubtitle => 'This message is to confirm that we have resolved and closed your ticket Number';
+
+  @override
+  String get noValidNumberForAuthentication => 'Customer does not have a registered mobile number for authentication';
+
+  @override
+  String get mobile => 'Mobile';
+
+  @override
+  String get phoneType => 'Phone type';
+
+  @override
+  String get numberAlreadyExists => 'Number already exists';
+
+  @override
+  String get mobileContactNumber => 'Mobile contact number';
+
+  @override
+  String get verify => 'Verify';
+
+  @override
+  String get contactAuthentication => 'Contact No. Authentication';
+
+  @override
+  String get otpTimeout => 'OTP Timeout';
+
+  @override
+  String otpTimeoutMessage(Object limit) {
+    return 'You have exhausted all $limit attempts. Please try again after sometime';
+  }
+
+  @override
+  String get otpExpired => 'OTP Expired';
+
+  @override
+  String get tryAgain => 'Please try again';
+
+  @override
+  String get verificationSuccessful => 'Verification successful';
+
+  @override
+  String get otpSent => 'OTP sent on customer’s registered mobile no verified successfully,verify the new number to be added';
+
+  @override
+  String get incorrectOTP => 'Incorrect OTP';
+
+  @override
+  String get newNumberAdded => 'New number added';
+
+  @override
+  String get otpSuccess => 'OTP verification done successfully';
+
+  @override
+  String get verifyNumber => 'Verify Mobile Number';
+
+  @override
+  String get passwordNewlyNumber => 'Please enter One Time Password sent on customer’s newly added mobile number';
+
+  @override
+  String get passwordRegisteredNumber => 'Please enter One Time Password sent on customer’s registered mobile number';
+
+  @override
+  String get enterOtp => 'Enter OTP';
+
+  @override
+  String get otpNotReceived => 'Didn\'t receive OTP?';
+
+  @override
+  String get resendOtp => 'Resend OTP';
+
+  @override
+  String get otpExpire => 'OTP Expires in';
+
+  @override
+  String get invalidNumber => 'Invalid mobile number';
+
+  @override
+  String get forVerification => 'for verification';
+
+  @override
+  String get maskedPlaceHolder => 'XXXXXX';
+
+  @override
+  String get showAllContact => 'Showing all contact details';
+
+  @override
+  String get addContact => 'Add Contact Number';
+
+  @override
+  String get nachInActive => 'Register NACH(Inactive)';
+
+  @override
+  String get nachPending => 'Register NACH(Pending)';
+
+  @override
+  String get nachDeclined => 'Register NACH(Declined)';
+
+  @override
+  String get latestComment => 'Latest comment';
+
+  @override
+  String get helpdeskNotificationSubtitlePrefix => 'Your Ticket number';
+
+  @override
+  String get helpdeskNotificationSubtitleSuffix => 'has been resolved by the support team. To know more click here';
 }

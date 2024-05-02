@@ -1,6 +1,6 @@
 part of "collect_payment_bloc.dart";
 
-class CollectPaymentDataState  {
+class CollectPaymentDataState {
   CollectionPaymentEntity? paymentEntity;
   Key? key;
   bool? isSubmitEnable;
@@ -10,6 +10,7 @@ class CollectPaymentDataState  {
   bool? showClusterLimitError;
   String? allowedAmount;
   bool? showInfoView;
+  bool? addContact;
   String? showMessage;
   String? receiptNumber;
   ContactNumberEntity? contactNumberEntity;
@@ -25,6 +26,7 @@ class CollectPaymentDataState  {
       bool? showClusterLimitError,
       String? allowedAmount,
       bool? showInfoView,
+      bool? addContact,
       bool? showDynamicQrCode,
       List<CollectionPaymentFieldError>? listCollectionPaymentFieldError,
       bool? isSubmitEnable,
@@ -40,6 +42,7 @@ class CollectPaymentDataState  {
         showClusterLimitError: showClusterLimitError ?? null,
         allowedAmount: allowedAmount ?? null,
         showInfoView: showInfoView ?? false,
+        addContact: addContact ?? false,
         showDynamicQrCode: showDynamicQrCode ?? false,
         showMessage: showMessage ?? "",
         ptpMomState: ptpMomState ?? this.ptpMomState,
@@ -58,6 +61,7 @@ class CollectPaymentDataState  {
       this.showDynamicQrCode = false,
       this.showMessage = "",
       this.showInfoView = false,
+      this.addContact = false,
       this.ptpMomState = RecordPtpStateStatus.initial,
       this.restriction,
       this.isSubmitEnable = false});

@@ -11,6 +11,11 @@ class HpaNumberSearchEvent extends HpaSearchEvent {
   @override
   List<Object?> get props => [allocatedAccountsReqEntity, navigationFrom];
 }
+class OnCheckInternetEvent extends HpaSearchEvent {
+  OnCheckInternetEvent();
+  @override
+  List<Object?> get props => [];
+}
 
 class GetBatteryLevelHpaSearchEvent extends HpaSearchEvent {
   @override

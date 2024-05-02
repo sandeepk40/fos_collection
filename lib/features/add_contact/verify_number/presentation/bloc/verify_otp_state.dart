@@ -1,0 +1,74 @@
+part of "verify_otp_bloc.dart";
+
+enum VerifyOtpStatus {
+  popScreen,
+  loading,
+  none,
+}
+
+enum VerifyOtpToastMessage {
+  noInternet,
+  failure,
+
+}
+
+enum VerifyOtpAlert {
+  maxOTPattempt,
+  maxVerifyAttempt,
+  OTPExpired,
+  OTPPrimaryVerified,
+  OTPPrimaryFailed,
+  success,
+
+}
+
+class VerifyOtpDataState extends Equatable {
+  VerifyOtpDataState copyWith({
+    final VerifyOtpStatus? status,
+    final int? key,
+    final VerifyOtpAlert? alert,
+    final VerifyOtpToastMessage? toastMessage,
+    final bool? isShowLoader,
+    final bool? isOtpResend,
+    final bool? isPrimaryOtpVerified,
+    final int? otpExpiryDurationMinute,
+    final int? otpExpiryDurationSecond,
+  }) {
+    return VerifyOtpDataState(
+      key: key ?? this.key,
+      status: status ?? this.status,
+      alert: alert,
+      toastMessage: toastMessage,
+      isShowLoader: isShowLoader ?? this.isShowLoader,
+      isOtpResend: isOtpResend ?? this.isOtpResend,
+      isPrimaryOtpVerified: isPrimaryOtpVerified ?? this.isPrimaryOtpVerified,
+      otpExpiryDurationMinute: otpExpiryDurationMinute ?? this.otpExpiryDurationMinute,
+      otpExpiryDurationSecond: otpExpiryDurationSecond ?? this.otpExpiryDurationSecond,
+    );
+  }
+
+  final VerifyOtpStatus? status;
+  final int? key;
+  final VerifyOtpAlert? alert;
+  final VerifyOtpToastMessage? toastMessage;
+  final bool? isShowLoader;
+  final bool? isOtpResend;
+  final bool? isPrimaryOtpVerified;
+  final int? otpExpiryDurationMinute;
+  final int? otpExpiryDurationSecond;
+
+  const VerifyOtpDataState({
+    this.key,
+    this.status,
+    this.alert,
+    this.toastMessage,
+    this.isShowLoader,
+    this.isOtpResend,
+    this.isPrimaryOtpVerified,
+    this.otpExpiryDurationMinute,
+    this.otpExpiryDurationSecond,
+  });
+  @override
+  List<Object?> get props =>
+      [ key, alert, toastMessage, status, isShowLoader, isOtpResend,isPrimaryOtpVerified,otpExpiryDurationMinute,otpExpiryDurationSecond];
+}

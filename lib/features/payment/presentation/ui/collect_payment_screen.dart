@@ -29,6 +29,7 @@ import "../../../../core/constants/app_strings.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../../core/utils/user_restrictions_dialog_helper.dart";
+import "../../../add_contact/add_number/presentation/ui/screens/add_contact_screen.dart";
 import "../../../common/components/contact_numbers_widget.dart";
 import "../../../disposition/record_ptp/presentation/ui/payment_link_screen.dart";
 import "../../../widgets/custom_dialog_box_widget.dart";
@@ -71,6 +72,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
   void initState() {
     super.initState();
     //context.read<CollectPaymentBloc>().add(InitialCollectPaymentEvent());
+    context.read<CollectPaymentBloc>().add(AddNewContactEvent());
   }
 
   @override
@@ -408,6 +410,7 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                             onSelected: (_) {}),
                                       ),
                                       ContactNumbersWidget(
+                                        isContactVisible: state.addContact ?? false,
                                         hintText: kMobileNumber,
                                         contactNumberList: state
                                                 .paymentEntity
@@ -430,6 +433,26 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                                       selectedIndex,
                                                 ),
                                               );
+                                        },
+                                        onSelectedNewNumber: (){
+                                          collectionGlobalNavigatorKey
+                                              .currentState
+                                              ?.push(MaterialPageRoute(
+                                              builder: (context) {
+                                                return AddContactScreen(
+                                                  isSearched: true,
+                                                  hpaNumber: state
+                                                      .paymentEntity
+                                                      ?.recordPtpEntity.allocatedAccountEntity
+                                                      ?.loanAccountNumber ??
+                                                      "",
+                                                  contactNumberList: state
+                                                      .paymentEntity?.recordPtpEntity
+                                                      .allocatedAccountEntity
+                                                      ?.contactNumberList ??
+                                                      [],
+                                                );
+                                              }));
                                         },
                                       ),
                                       Padding(

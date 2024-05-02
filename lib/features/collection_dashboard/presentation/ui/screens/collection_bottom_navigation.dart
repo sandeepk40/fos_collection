@@ -4,18 +4,19 @@ import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_colors.dart";
+import "package:dls/widgets/bottom_navigation_bar/bottom_navigation_bar_widget.dart";
 import "package:dls/widgets/more_utilities/utilities_grid.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "../../../../../core/components/bottom_navigation_bar.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/section_container.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../deposition/unbatched_deposition/presentation/bloc/deposition_bloc.dart";
 import "../../../../deposition/unbatched_deposition/presentation/ui/unbatched_deposition_screen.dart";
+import "../../../../helpdesk/helpdesk/presentation/ui/helpdesk_ticket_screen.dart";
 import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../hpa_search/presentation/bloc/hpa_search_bloc.dart";
 import "../../../../hpa_search/presentation/ui/hpa_search_screen.dart";
@@ -168,7 +169,7 @@ class _CollectionBottomNavigationViewState
                   builder: (BuildContext context, int status, Widget? child) {
                     return Stack(
                       children: [
-                        BottomTabBar(
+                        BottomTabBarWidget(
                           selectedItemColour:
                               context.getColor(AppColor.primary_red),
                           unSelectedItemColour:
@@ -427,8 +428,7 @@ class _CollectionBottomNavigationViewState
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                                builder: (context) =>
-                                    const RaiseATicketScreen()),
+                                builder: (context) => const HelpDeskScreen()),
                           );
                         }
                         break;
@@ -482,8 +482,7 @@ class _CollectionBottomNavigationViewState
             onPrimaryButtonClick: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(
-                    builder: (context) => const RaiseATicketScreen()),
+                MaterialPageRoute(builder: (context) => const HelpDeskScreen()),
               );
             },
           ),

@@ -8,7 +8,7 @@ class HelpdeskGetTicketResponseModel {
   late String? status;
 
   @JsonKey(name: "data")
-  late List<HelpdeskTicketData>? data;
+  late Data? data;
 
   @JsonKey(name: "errorCode", defaultValue: "")
   late String? errorCode;
@@ -30,9 +30,21 @@ class HelpdeskGetTicketResponseModel {
 }
 
 @JsonSerializable()
+class Data {
+  @JsonKey(name: "helpDeskTickets")
+  late List<HelpdeskTicketData>? listOfTickets;
+
+  Data({this.listOfTickets});
+
+  factory Data.fromJson(Map<String, dynamic> json) => _$DataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$DataToJson(this);
+}
+
+@JsonSerializable()
 class HelpdeskTicketData {
-  @JsonKey(name: "id", defaultValue: "")
-  late String? ticketId;
+  @JsonKey(name: "id")
+  late int? ticketId;
 
   @JsonKey(name: "issueType", defaultValue: "")
   late String? issueType;

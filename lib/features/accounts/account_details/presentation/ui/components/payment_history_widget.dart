@@ -142,8 +142,8 @@ class PaymentHistoryWidget extends StatelessWidget {
             borrowerCoBorrowersMap: borrowerCoBorrowersMap,
             isIndividual: isIndividual,
             statusTitle: context.allocatedAccountLocalization.eMandatePending,
-            accountName: "",
-            accountNumber: "",
+            accountName: paymentHistoryEntity?.accountHolderName,
+            accountNumber: paymentHistoryEntity?.accountNumber,
             image: AppAsset.document_warning);
         break;
       case NachCurrentStatusTypes.declined:
@@ -152,8 +152,8 @@ class PaymentHistoryWidget extends StatelessWidget {
             borrowerCoBorrowersMap: borrowerCoBorrowersMap,
             isIndividual: isIndividual,
             statusTitle: context.allocatedAccountLocalization.eMandateDeclined,
-            accountName: "",
-            accountNumber: "",
+            accountName: paymentHistoryEntity?.accountHolderName,
+            accountNumber: paymentHistoryEntity?.accountNumber,
             image: AppAsset.document_failed);
         break;
       case NachCurrentStatusTypes.rejected:

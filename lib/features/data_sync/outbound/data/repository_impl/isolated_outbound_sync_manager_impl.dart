@@ -152,6 +152,7 @@ class IsolateOutboundSyncManagerImpl implements IsolateOutboundSyncManager {
               delegate?.onSyncFailed();
               break;
             case OutboundSyncStatus.alreadySynced:
+              delegate?.onSyncAlreadyCompleted();
               _stopOutboundSyncScheduler();
               break;
             case OutboundSyncStatus.inProgress:

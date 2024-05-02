@@ -92,6 +92,9 @@ class AccountDetailsData {
   @JsonKey(name: "settlementvalidtill", defaultValue: "")
   String? settlementValidTill;
 
+  @JsonKey(name: "loanBankAccount")
+  LoanBankAccount? loanBankAccount;
+
   AccountDetailsData(
       {this.loanAccountNumber,
       this.accountType,
@@ -108,7 +111,8 @@ class AccountDetailsData {
       this.allocatedToCurrentUser,
       this.isPresettlementApproved,
       this.isSettlementApproved,
-      this.settlementValidTill});
+      this.settlementValidTill,
+      this.loanBankAccount});
 
   factory AccountDetailsData.fromJson(Map<String, dynamic> json) =>
       _$AccountDetailsDataFromJson(json);
@@ -659,4 +663,58 @@ class LocationHistoryDetails {
       _$LocationHistoryDetailsFromJson(json);
 
   Map<String, dynamic> toJson() => _$LocationHistoryDetailsToJson(this);
+}
+
+@JsonSerializable()
+class LoanBankAccount {
+  @JsonKey(name: "loanbankaccountdetailsid", defaultValue: 0)
+  late int? loanBankAccountDetailsId;
+
+  @JsonKey(name: "loanaccountnumber", defaultValue: "")
+  late String? loanAccountNumber;
+
+  @JsonKey(name: "accountholdername", defaultValue: "")
+  late String? accountHolderName;
+
+  @JsonKey(name: "bankaccountnumber", defaultValue: "")
+  late String? bankAccountNumber;
+
+  @JsonKey(name: "bankaccounttype", defaultValue: "")
+  late String? bankAccountType;
+
+  @JsonKey(name: "bankaccountname", defaultValue: "")
+  late String? bankAccountName;
+
+  @JsonKey(name: "customertype", defaultValue: "")
+  late String? customerType;
+
+  @JsonKey(name: "ifsccode", defaultValue: "")
+  late String? ifscCode;
+
+  @JsonKey(name: "bankaccountstatus", defaultValue: "")
+  late String? bankAccountStatus;
+
+  @JsonKey(name: "nachstatus", defaultValue: "")
+  late String? nachStatus;
+
+  @JsonKey(name: "nachinitiateddate", defaultValue: "")
+  late String? nachInitiatedDate;
+
+  LoanBankAccount({
+    this.loanBankAccountDetailsId,
+    this.loanAccountNumber,
+    this.accountHolderName,
+    this.bankAccountNumber,
+    this.bankAccountType,
+    this.bankAccountName,
+    this.customerType,
+    this.ifscCode,
+    this.bankAccountStatus,
+    this.nachStatus,
+    this.nachInitiatedDate,
+  });
+  factory LoanBankAccount.fromJson(Map<String, dynamic> json) =>
+      _$LoanBankAccountFromJson(json);
+
+  Map<String, dynamic> toJson() => _$LoanBankAccountToJson(this);
 }

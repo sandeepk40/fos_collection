@@ -24,10 +24,12 @@ part "hpa_search_state.dart";
 class HpaSearchBloc extends Bloc<HpaSearchEvent, HpaSearchDataState> {
   late AllocatedAccountsRepository allocatedAccountsRepository;
   late UserInfoRepository userInfoRepository;
+  late NetworkConnectivityInfo connectivityInfo;
   final BatteryManager _batteryManager;
   int stateCounter = 0;
 
   HpaSearchBloc({
+    NetworkConnectivityInfo? connectivityInfo,
     AllocatedAccountsRepository? allocatedAccountsRepository,
     UserInfoRepository? userInfoRepository,
     BatteryManager? batteryManager,
@@ -43,7 +45,10 @@ class HpaSearchBloc extends Bloc<HpaSearchEvent, HpaSearchDataState> {
         UserInfoRepositoryImpl(
             userAccountDatabaseConnector: UserAccountDatabaseConnectorImpl(
                 buildNumber: databaseSchemaVersion));
+    this.connectivityInfo = connectivityInfo ?? NetworkConnectivityInfo();
+
     on<HpaNumberSearchEvent>(_onSearchHpaNumber);
+    on<OnCheckInternetEvent>(_getNetworkStatus);
     on<GetBatteryLevelHpaSearchEvent>(_getGetBatteryLevel);
   }
 
@@ -125,4 +130,16 @@ class HpaSearchBloc extends Bloc<HpaSearchEvent, HpaSearchDataState> {
       ));
     }
   }
+
+  FutureOr<void> _getNetworkStatus(OnCheckInternetEvent event,
+      Emitter<HpaSearchDataState> emit) async {
+    await connectivityInfo.isConnected().then((value) {
+      bool isOffline = !value;
+      emit(HpaSearchDataState(
+          hpaSearchStatus: HpaSearchStatus.isOffline,
+          isOffline: isOffline
+      ));
+    });
+  }
+
 }

@@ -44,8 +44,13 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
     emit(state.copyWith(
         notificationList: notificationList,
         isNotificationItemClicked: false,
+        isOffline: await getNetworkStatus(),
         key: ValueKey(count),
         networkStatus: await networkConnectivityInfo.isInternetAvailable()));
+  }
+
+  Future<bool> getNetworkStatus() async {
+    return NetworkConnectivityInfo().isInternetAvailable();
   }
 
   Future<void> _updateReadStatus(

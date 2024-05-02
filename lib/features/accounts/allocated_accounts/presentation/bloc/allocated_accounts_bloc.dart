@@ -1,12 +1,12 @@
 import "dart:async";
 import "package:collection/collection.dart";
 import "package:database/user/user_account_database_connectorImpl.dart";
+import "package:dls/widgets/filter/domain/category_entity.dart";
+import "package:dls/widgets/filter/domain/filter_category_entity.dart";
+import "package:dls/widgets/filter/domain/search_filter_entity.dart";
 import "package:equatable/equatable.dart";
 import "package:bloc/bloc.dart";
 import "package:flutter/cupertino.dart";
-import "../../../../../core/components/filter/domain/category_entity.dart";
-import "../../../../../core/components/filter/domain/filter_category_entity.dart";
-import "../../../../../core/components/filter/domain/search_filter_entity.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";

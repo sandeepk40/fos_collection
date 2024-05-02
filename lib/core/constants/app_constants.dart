@@ -41,6 +41,9 @@ int kSearchTextLength3 = 3;
 const int kOutboundSynPeriodInSecond = 300;
 int kWarningLowBatteryLevel = 20;
 int kDangerLowBatteryLevel = 10;
+int kOTPExpiryDuration = 90; // in seconds,configurable
+int kOTPResendOptionTime = 30; // in seconds, configurable
+int kOTPResendMaxLimit = 3;
 
 List<String> kShowPrintReceiptModes = ["cash", "dd", "cheque"];
 String kRequiredFieldMsg = "This field is required.";
@@ -49,6 +52,7 @@ String kAccountDetailsDocFolder = "AccountDetailsDocs";
 String? loggedInUserName = "";
 String? loggedInUserMobileNumber = "";
 String? loggedInUserEmail = "";
+bool? isOfflineMode = false;
 
 final GlobalKey<NavigatorState> homeNavigatorKey =
     GlobalKey<NavigatorState>(debugLabel: "homeNavigatorKey");
@@ -80,6 +84,7 @@ class LocalStorageKey {
 class ApiParamsConstants {
   static const String finnOne = "FINNONE";
   static const String autoFin = "AUTOFIN";
+  static const String address = "address";
 }
 
 class ApiPageConstants {

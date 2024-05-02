@@ -83,6 +83,15 @@ class AddAddressScreenActions {
     );
   }
 
+  Future<void> updateCityEvent(
+      {required String cityName,
+      required String pinCode,
+      required BuildContext context}) async {
+    BlocProvider.of<AddAddressBloc>(context).add(
+      UpdateCityEvent(cityName: cityName, pinCode: pinCode),
+    );
+  }
+
   Future<void> updateFieldValueEvent(String value, BuildContext context,
       AddAddressFields addAddressFields) async {
     BlocProvider.of<AddAddressBloc>(context).add(

@@ -46,6 +46,16 @@ class LocateFromMapEvent extends AddAddressEvent {
   });
 }
 
+class UpdateCityEvent extends AddAddressEvent {
+  final String pinCode;
+  final String cityName;
+
+  UpdateCityEvent({
+    required this.pinCode,
+    required this.cityName,
+  });
+}
+
 class UpdatePinCodeEvent extends AddAddressEvent {
   final String pinCode;
   final bool pinCodeError;

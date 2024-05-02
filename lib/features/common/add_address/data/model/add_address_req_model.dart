@@ -16,6 +16,12 @@ class AddAddressRequestModel {
   @JsonKey(name: "city")
   String? city;
 
+  @JsonKey(name: "latitude")
+  String? latitude;
+
+  @JsonKey(name: "longitude")
+  String? longitude;
+
   @JsonKey(name: "state")
   String? state;
 
@@ -54,6 +60,8 @@ class AddAddressRequestModel {
       this.addressLine1,
       this.addressLine2,
       this.addressLine3,
+      this.latitude,
+      this.longitude,
       this.phoneNumber,
       this.cityCode,
       this.hpaNo});

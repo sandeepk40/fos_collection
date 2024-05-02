@@ -10,8 +10,13 @@ import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../network/network_service.dart";
+import "../../../contact_address/data/datasource/remote/customer_contact_details_api.dart";
+import "../../../contact_address/data/repository_impl/cutomer_contact_details_repository_impl.dart";
+import "../../../contact_address/domain/entities/customer_contact_details_entity.dart";
+import "../../../contact_address/domain/repositories/customer_contact_details_repository.dart";
 import "../../domain/entities/add_address_entity.dart";
 import "../../domain/entities/pin_code_address_entity.dart";
+import "../../domain/entities/sub_address_code_value_entity.dart";
 import "../../domain/repositories/add_address_repository.dart";
 import "../datasource/remote/add_address_api.dart";
 import "../model/add_address_req_model.dart";
@@ -20,6 +25,7 @@ import "../model/add_address_response_model.dart";
 class AddAddressRepositoryImpl extends AddAddressRepository {
   final NetworkConnectivityInfo networkInfo;
   final AddAddressApi _addAddressApi;
+  final CustomerContactDetailsRepository _customerContactDetailsRepository;
   final MasterDatabaseConnector _masterDatabaseConnector;
   final AllocatedAccountSyncDBSource _allocatedAccountSyncDBSource;
 
@@ -27,6 +33,7 @@ class AddAddressRepositoryImpl extends AddAddressRepository {
       {required this.networkInfo,
       AddAddressApi? addAddressApi,
       MasterDatabaseConnector? masterDatabaseConnector,
+      CustomerContactDetailsRepository? customerContactDetailsRepository,
       AllocatedAccountSyncDBSource? allocatedAccountSyncDBSource})
       : _masterDatabaseConnector = masterDatabaseConnector ??
             MasterDatabaseConnectorImpl(buildNumber: databaseSchemaVersion),
@@ -34,7 +41,12 @@ class AddAddressRepositoryImpl extends AddAddressRepository {
             addAddressApi ?? AddAddressApi(CollectionNetworkClient().dio),
         _allocatedAccountSyncDBSource = allocatedAccountSyncDBSource ??
             AllocatedAccountSyncDBSourceImpl(
-                buildNumber: databaseSchemaVersion);
+                buildNumber: databaseSchemaVersion),
+        _customerContactDetailsRepository = customerContactDetailsRepository ??
+            CustomerContactDetailsRepositoryImpl(
+                networkInfo: networkInfo,
+                customerContactDetailsApi:
+                    CustomerContactDetailsApi(CollectionNetworkClient().dio));
 
   @override
   List<String> searchZipcode(String searchString) {
@@ -46,32 +58,98 @@ class AddAddressRepositoryImpl extends AddAddressRepository {
     }
   }
 
+  List<SubAddressCodeValueEntity> getCitiesDetails(List<String> listCityCodes) {
+    List<SubAddressCodeValueEntity> cities = [];
+    for (String cityCode in listCityCodes) {
+      List<CityDistrictStateMasterDB> cityDistrictMasterDb =
+          _masterDatabaseConnector
+              .queryCityDataByCityCode(cityCodeList: [cityCode]);
+      SubAddressCodeValueEntity subAddressCodeValueEntity =
+          SubAddressCodeValueEntity(
+              subAddressCode: cityDistrictMasterDb.first.cityCode ?? "",
+              subAddressValue: cityDistrictMasterDb.first.cityName ?? "");
+      cities.add(subAddressCodeValueEntity);
+    }
+    return cities;
+  }
+
+  List<SubAddressCodeValueEntity> getTalukasByCityCodeZipCode(
+      {required String cityCode, required String zipCode}) {
+    List<SubAddressCodeValueEntity> talukas = [];
+    List<ZipCodeTalukMasterDB> zipCodeTalukMasterDB = _masterDatabaseConnector
+        .queryTalukaByPinCodeCityCode(cityCode: cityCode, pinCode: zipCode);
+    for (ZipCodeTalukMasterDB zipCodeTalukMasterDB in zipCodeTalukMasterDB) {
+      SubAddressCodeValueEntity subAddressCodeValueEntity =
+          SubAddressCodeValueEntity(
+              subAddressCode: zipCodeTalukMasterDB.talukCode ?? "",
+              subAddressValue: zipCodeTalukMasterDB.talukName ?? "");
+      talukas.add(subAddressCodeValueEntity);
+    }
+    return talukas;
+  }
+
+  @override
+  PinCodeAddressEnity? getAddressByCityCodePinCode(
+      {required String cityCode, required String pinCode}) {
+    List<SubAddressCodeValueEntity> talukas =
+        getTalukasByCityCodeZipCode(cityCode: cityCode, zipCode: pinCode);
+
+    List<CityDistrictStateMasterDB> cityDistrictMasterDb =
+        _masterDatabaseConnector
+            .queryCityDataByCityCode(cityCodeList: [cityCode]);
+
+    String districtName = cityDistrictMasterDb.first.districtName ?? "";
+    String districtCode = cityDistrictMasterDb.first.districtCode ?? "";
+    String stateName = cityDistrictMasterDb.first.stateName ?? "";
+    String stateCode = cityDistrictMasterDb.first.stateCode ?? "";
+
+    PinCodeAddressEnity pinCodeAddressEnity = PinCodeAddressEnity(
+      talukas: talukas,
+      district: districtName,
+      districtCode: districtCode,
+      stateCode: stateCode,
+      state: stateName,
+    );
+
+    return pinCodeAddressEnity;
+  }
+
   @override
   PinCodeAddressEnity? getAddressFromZipCode(String pinCode) {
     try {
       List<ZipCodeTalukMasterDB> zipCodeMasterDb =
           _masterDatabaseConnector.queryTalukByPinCode(pinCode: pinCode);
-      String cityCode = zipCodeMasterDb.first.cityCode ?? "";
-      String talukaCode = zipCodeMasterDb.first.talukCode ?? "";
-      String talukaName = zipCodeMasterDb.first.talukName ?? "";
+
+      List<String> listCityCodes = [];
+      for (ZipCodeTalukMasterDB zipCodeMasterDb in zipCodeMasterDb) {
+        String cityCode = zipCodeMasterDb.cityCode ?? "";
+        listCityCodes.add(cityCode);
+        listCityCodes = listCityCodes.toSet().toList();
+      }
+
+      List<SubAddressCodeValueEntity> cities = getCitiesDetails(listCityCodes);
+
+      List<SubAddressCodeValueEntity> talukas = getTalukasByCityCodeZipCode(
+          cityCode: listCityCodes.first, zipCode: pinCode);
+
       List<CityDistrictStateMasterDB> cityDistrictMasterDb =
           _masterDatabaseConnector
-              .queryCityDataByCityCode(cityCodeList: [cityCode]);
-      String cityName = cityDistrictMasterDb.first.cityName ?? "";
+              .queryCityDataByCityCode(cityCodeList: [listCityCodes.first]);
+
       String districtName = cityDistrictMasterDb.first.districtName ?? "";
       String districtCode = cityDistrictMasterDb.first.districtCode ?? "";
       String stateName = cityDistrictMasterDb.first.stateName ?? "";
       String stateCode = cityDistrictMasterDb.first.stateCode ?? "";
+
       PinCodeAddressEnity pinCodeAddressEnity = PinCodeAddressEnity(
-        cityVillage: cityName,
-        cityVillageCode: cityCode,
-        taluka: talukaName,
-        talukaCode: talukaCode,
+        cities: cities,
+        talukas: talukas,
         district: districtName,
         districtCode: districtCode,
-        state: stateName,
         stateCode: stateCode,
+        state: stateName,
       );
+
       return pinCodeAddressEnity;
     } catch (e) {
       return null;
@@ -94,6 +172,8 @@ class AddAddressRepositoryImpl extends AddAddressRepository {
           isAddContact: false,
           city: addAddressEntity.cityVillage,
           state: addAddressEntity.state,
+          latitude: addAddressEntity.latitiude.toString(),
+          longitude: addAddressEntity.longitude.toString(),
           addressType: addressType,
           zipCode: addAddressEntity.pincode,
           addressLine1: addAddressEntity.addressLine1,
@@ -106,7 +186,32 @@ class AddAddressRepositoryImpl extends AddAddressRepository {
           .addAddressForHpa(addAddressRequestModel: addAddressRequestModel);
       switch (checkResponseStatus(responseModel.status.toLowerCase())) {
         case APIStatus.success:
-          return Result.success(responseModel);
+          Result<CustomerContactDetailsEntity>? customerContactDetailsResult =
+              await _customerContactDetailsRepository
+                  .getCustomerContactDetails(hpaNumber);
+          if (customerContactDetailsResult
+              is Success<CustomerContactDetailsEntity>) {
+            List<ContactAddressListDB> contactAddressListDB =
+                customerContactDetailsResult.data.customerAddresses
+                        ?.map((e) => ContactAddressListDB(
+                            (e.addressId ?? 0) as int,
+                            primaryBorrowerAddressType: e.addressType,
+                            addressLine1: e.addressLine1,
+                            addressLine2: e.addressLine2,
+                            addressLine3: e.addressLine3,
+                            state: e.state,
+                            city: e.city))
+                        .toList() ??
+                    [];
+            await _allocatedAccountSyncDBSource.addAddressAllocatedAccount(
+                hpaNumber: hpaNumber,
+                contactAddressListDB: contactAddressListDB);
+            return Result.success(responseModel);
+          } else if (customerContactDetailsResult is Fail) {
+            return Result.failure(responseModel.errorResponse);
+          } else {
+            return Result.failure(responseModel.errorResponse);
+          }
         case APIStatus.failure:
           return Result.failure(responseModel.errorResponse);
       }

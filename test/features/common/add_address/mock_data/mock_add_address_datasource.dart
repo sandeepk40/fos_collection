@@ -11,6 +11,9 @@ import "package:fos_collection/features/common/add_address/domain/entities/add_a
 import "package:fos_collection/features/common/add_address/domain/entities/pin_code_address_entity.dart";
 import "package:fos_collection/features/common/add_address/domain/repositories/add_address_repository.dart";
 import "package:fos_collection/features/common/add_address/presentation/ui/add_address_screen_actions.dart";
+import "package:fos_collection/features/common/contact_address/data/datasource/remote/customer_contact_details_api.dart";
+import "package:fos_collection/features/common/contact_address/data/model/customer_contact_details_res_model.dart";
+import "package:fos_collection/features/common/contact_address/domain/repositories/customer_contact_details_repository.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
@@ -32,14 +35,7 @@ class MockAddAddressRepository extends Mock implements AddAddressRepository {
   @override
   PinCodeAddressEnity? getAddressFromZipCode(String pinCode) {
     return PinCodeAddressEnity(
-        cityVillage: "test",
-        cityVillageCode: "123",
-        taluka: "test",
-        talukaCode: "123",
-        district: "test",
-        districtCode: "123",
-        state: "test",
-        stateCode: "123");
+        district: "test", districtCode: "123", state: "test", stateCode: "123");
   }
 
   @override
@@ -50,6 +46,18 @@ class MockAddAddressRepository extends Mock implements AddAddressRepository {
       AddAddressEntity addAddressEntity) {
     return Future.value(
         Result.success(AddAddressResponseModel(status: "success")));
+  }
+}
+
+class MockCustomerContactDetailsRepository extends Mock implements CustomerContactDetailsRepository{
+
+}
+
+class MockContactDetailsApi extends Mock implements CustomerContactDetailsApi {
+  @override
+  Future<CustomerContactDetailsResponseModel> getCustomerContactDetails(
+      {String? hpaNumber}) async {
+    return CustomerContactDetailsResponseModel(status: "success");
   }
 }
 
@@ -106,16 +114,12 @@ class MockNetWorkConnectivity extends Mock implements NetworkConnectivityInfo {
 
 class MockAddAddressScreenActions extends Mock
     implements AddAddressScreenActions {
+  @override
+  Future<void> showPopUpOnBackPress(BuildContext context) async {}
 
   @override
-  Future<void> showPopUpOnBackPress(BuildContext context) async {
-
-  }
-
-  @override
-  Future<void> showPopUpAddressSaved(BuildContext context, {required bool isAddressUpdated}) async {
-
-  }
+  Future<void> showPopUpAddressSaved(BuildContext context,
+      {required bool isAddressUpdated}) async {}
 
   @override
   Future<void> onBackButtonTap() async {}

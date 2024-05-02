@@ -10,6 +10,7 @@ import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
+import "package:dls/widgets/drop_down/drop_down_menu_widget.dart";
 import "package:dls/widgets/drop_down/drop_down_searchable_widget.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
@@ -17,7 +18,6 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/components/search_widget_component.dart";
 import "../../../../../core/constants/app_constants.dart";
-import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
@@ -272,7 +272,9 @@ class _AddAdressViewState extends State<AddAdressView> {
                                 latitude: state.addAddressEntity?.latitiude,
                                 longitude: state.addAddressEntity?.longitude,
                                 isLocationSelected:
-                                    state.isLocateAddressFromMap ?? false,
+                                    (state.addAddressEntity?.isPinCodeValid ??
+                                            false) &&
+                                        (state.isLocateAddressFromMap ?? false),
                                 address: state.addAddressEntity?.fullAddress,
                                 locateOnMap: (latitude, longitude) {
                                   widget.addAddressScreenActions
@@ -367,32 +369,64 @@ class _AddAdressViewState extends State<AddAdressView> {
                                 fieldRules: [kSearchRegXText],
                                 selectedValue:
                                     state.addAddressEntity?.pincode ?? "",
-                                isEditable:
-                                    state.isLocateAddressFromMap != null &&
-                                            state.isLocateAddressFromMap == true
-                                        ? false
-                                        : true,
+                                isEditable: true,
                               ),
-                              OutlinedTextFieldWidgetV2(
-                                isMandatory: true,
-                                labelText: context.collectionCommonLocalization
-                                    .cityVillageLocation,
-                                hintText: "",
-                                onChanged: (value) {},
-                                editEnabled: false,
-                                textEditingController:
-                                    textEditingControllerCity ??
-                                        TextEditingController(),
-                              ),
-                              OutlinedTextFieldWidgetV2(
-                                editEnabled: false,
-                                hintText: "",
-                                labelText:
-                                    context.collectionCommonLocalization.taluka,
-                                textEditingController:
-                                    textEditingControllerTaluka ??
-                                        TextEditingController(),
-                              ),
+                              Padding(
+                                  padding: const EdgeInsets.only(
+                                      left: Constants.kPadding20,
+                                      right: Constants.kPadding20,
+                                      top: Constants.kSize10),
+                                  child: DropdownMenuWidget(
+                                    key: AddAddressWidgetKeys.cityWidgetKey,
+                                    hintText: context
+                                        .collectionCommonLocalization
+                                        .cityVillageLocation,
+                                    isMandatory: true,
+                                    selectedItem:
+                                        state.addAddressEntity?.cityVillage ??
+                                            "",
+                                    errorIcon: FOSIcons.error_icon,
+                                    errorText: kRequiredFieldMsg,
+                                    dropdownItems:
+                                        state.addAddressEntity?.cities ?? [],
+                                    width:
+                                        CommonUtils.getDropDownWidth(context),
+                                    onSelected: (selectedValue) {
+                                      if (state.addAddressEntity?.cityVillage !=
+                                          selectedValue) {
+                                        widget.addAddressScreenActions
+                                            ?.updateCityEvent(
+                                                cityName: selectedValue,
+                                                context: context,
+                                                pinCode: state.addAddressEntity
+                                                        ?.pincode ??
+                                                    "");
+                                      }
+                                    },
+                                  )),
+                              Padding(
+                                  padding: const EdgeInsets.only(
+                                      left: Constants.kPadding20,
+                                      right: Constants.kPadding20,
+                                      top: Constants.kSize10),
+                                  child: DropdownMenuWidget(
+                                    key: AddAddressWidgetKeys.talukaWidgetKey,
+                                    hintText: context
+                                        .collectionCommonLocalization.taluka,
+                                    selectedItem:
+                                        state.addAddressEntity?.taluka,
+                                    errorIcon: FOSIcons.error_icon,
+                                    errorText: kRequiredFieldMsg,
+                                    dropdownItems:
+                                        state.addAddressEntity?.talukas ?? [],
+                                    width:
+                                        CommonUtils.getDropDownWidth(context),
+                                    onSelected: (selectedValue) {
+                                      widget.addAddressScreenActions
+                                          ?.updateFieldValueEvent(selectedValue,
+                                              context, AddAddressFields.taluka);
+                                    },
+                                  )),
                               OutlinedTextFieldWidgetV2(
                                 isMandatory: true,
                                 editEnabled: false,
@@ -413,6 +447,46 @@ class _AddAdressViewState extends State<AddAdressView> {
                                     textEditingControllerState ??
                                         TextEditingController(),
                               ),
+                              // OutlinedTextFieldWidgetV2(
+                              //   isMandatory: true,
+                              //   labelText: context.collectionCommonLocalization
+                              //       .cityVillageLocation,
+                              //   hintText: "",
+                              //   onChanged: (value) {},
+                              //   editEnabled: false,
+                              //   textEditingController:
+                              //       textEditingControllerCity ??
+                              //           TextEditingController(),
+                              // ),
+                              // OutlinedTextFieldWidgetV2(
+                              //   editEnabled: false,
+                              //   hintText: "",
+                              //   labelText:
+                              //       context.collectionCommonLocalization.taluka,
+                              //   textEditingController:
+                              //       textEditingControllerTaluka ??
+                              //           TextEditingController(),
+                              // ),
+                              // OutlinedTextFieldWidgetV2(
+                              //   isMandatory: true,
+                              //   editEnabled: false,
+                              //   hintText: "",
+                              //   labelText: context
+                              //       .collectionCommonLocalization.district,
+                              //   textEditingController:
+                              //       textEditingControllerDistrict ??
+                              //           TextEditingController(),
+                              // ),
+                              // OutlinedTextFieldWidgetV2(
+                              //   isMandatory: true,
+                              //   editEnabled: false,
+                              //   hintText: "",
+                              //   labelText:
+                              //       context.collectionCommonLocalization.state,
+                              //   textEditingController:
+                              //       textEditingControllerState ??
+                              //           TextEditingController(),
+                              // ),
                             ],
                           ),
                         ),

@@ -1,6 +1,7 @@
 import "package:equatable/equatable.dart";
 
 import "../../../../data_sync/outbound/data/models/record_ptp_request_mapper.dart";
+import "sub_address_code_value_entity.dart";
 
 class AddAddressEntity extends Equatable {
   String? addressLine1;
@@ -20,6 +21,10 @@ class AddAddressEntity extends Equatable {
   double? latitiude;
   double? longitude;
   bool? isSubmitEnabled;
+  List<String>? cities;
+  List<String>? talukas;
+  List<SubAddressCodeValueEntity>? citiesObj;
+  List<SubAddressCodeValueEntity>? talukasObj;
 
   AddAddressEntity({
     this.addressLine1,
@@ -39,6 +44,10 @@ class AddAddressEntity extends Equatable {
     this.fullAddress,
     this.latitiude,
     this.longitude,
+    this.cities,
+    this.talukas,
+    this.citiesObj,
+    this.talukasObj,
   });
 
   @override
@@ -59,6 +68,10 @@ class AddAddressEntity extends Equatable {
         fullAddress,
         latitiude,
         longitude,
-        isSubmitEnabled
+        isSubmitEnabled,
+        cities,
+        talukas,
+        citiesObj,
+        talukasObj,
       ];
 }

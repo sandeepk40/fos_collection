@@ -1,0 +1,140 @@
+import "dart:ffi";
+
+import "package:dls/assets/constants.dart";
+import "package:dls/assets/f_o_s_icons_icons.dart";
+import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
+import "package:dls/fonts/app_fonts.dart";
+import "package:dls/widgets/buttons/filled_buttons/filled_icon_button_widget.dart";
+import "package:dls/widgets/steppers/time_line_widget.dart";
+import "package:flutter/material.dart";
+
+import "../../../../../core/collection_enums.dart";
+import "../../../../../core/extensions/collection_localization_extension.dart";
+import "../../../../accounts/allocated_accounts/presentation/ui/components/allocated_account_card.dart";
+
+class SRPItemBottomSheet extends StatelessWidget {
+  const SRPItemBottomSheet({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: Container(
+        color: context.getColor(AppColor.primary_white),
+        child: Column(
+          children: [
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.only(
+                    left: Constants.kPadding20, top: Constants.kSize18),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      width: 20.0,
+                      child: ListView.builder(
+                        shrinkWrap: true,
+                        physics: NeverScrollableScrollPhysics(),
+                        itemCount: 8,
+                        itemBuilder: (BuildContext context, int index) {
+                          return SizedBox(
+                            height: 30,
+                            child: TimeLineWidget(
+                              isFirstItem: index == 0,
+                              isLastItem: index == 8 - 1,
+                              cellTopPadding: Constants.kSize10,
+                              verticalLineColor:
+                                  context.getColor(AppColor.primary_dark_grey),
+                              isSelectedIndex: index == 2,
+                              icon: index == 2
+                                  ? Container(
+                                      height: Constants.kSize20,
+                                      width: Constants.kSize20,
+                                      decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        color: context.getColor(AppColor
+                                            .primary_black), // inner circle color
+                                      ),
+                                      child: Center(
+                                        child: Text(
+                                          "$index",
+                                          style: AppFonts.georamaMedium16
+                                              .copyWith(
+                                                  fontSize: 15,
+                                                  fontWeight: FontWeight.w600,
+                                                  color: context.getColor(
+                                                      AppColor.primary_white)),
+                                        ),
+                                      ),
+                                    )
+                                  : Container(
+                                      height: Constants.kSize8,
+                                      width: Constants.kSize8,
+                                      decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        color: context.getColor(
+                                          index == 0
+                                              ? AppColor.primary_red
+                                              : AppColor.primary_black,
+                                        ), // inner circle color
+                                      ),
+                                    ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                    // SizedBox(width: Constants.kSize12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding:
+                                const EdgeInsets.only(left: Constants.kSize20),
+                            child: Text(
+                              "Your location",
+                              style: AppFonts.georamaSemiBold16,
+                            ),
+                          ),
+                          SizedBox(height: Constants.kSize10),
+                          AllocatedAccountCard(
+                            accountName: "Balram Naidu",
+                            loanAccountNumber: "LOREM123456354",
+                            amount: "₹X,XX,XXX",
+                            currentDemand: "₹X,XX,XXX",
+                            riskType: RiskType.mediumRisk,
+                            dDate: "05 Jun 23",
+                            openingDPD: "10",
+                            currentDPD: "23",
+                            ccReferred: false,
+                            caseType: CaseType.sbc,
+                            riskRatingText: "Hight Risk",
+                            riskRatingColor:
+                                context.getColor(AppColor.primary_red),
+                            contactNumberEntity: [],
+                          )
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            Padding(
+              padding:
+                  const EdgeInsets.symmetric(horizontal: Constants.kSize20),
+              child: FilledIconButtonWidget(
+                height: Constants.kSize40,
+                width: double.infinity,
+                title: context.allocatedAccountLocalization.navigate,
+                onButtonPress: () {},
+                iconName: Icons.near_me_outlined,
+              ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+}

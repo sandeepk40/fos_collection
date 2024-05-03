@@ -178,6 +178,7 @@ class PaymentReceiptEntity {
   String? asOnDate;
   String? gstinNo;
   String? branchAddr;
+  String? qrCodeData;
 
   PaymentReceiptEntity({
     this.branch,
@@ -201,6 +202,7 @@ class PaymentReceiptEntity {
     this.asOnDate,
     this.gstinNo,
     this.branchAddr,
+    this.qrCodeData,
   });
 
   PaymentReceiptEntity copy(
@@ -210,32 +212,32 @@ class PaymentReceiptEntity {
     UserInfoEntity userInfoEntity,
   ) {
     return PaymentReceiptEntity(
-      branch: paymentHistoryEntity.branch,
-      state: paymentHistoryEntity.state,
-      hdrKey: "",
-      macNo: "",
-      contractNo: paymentHistoryEntity.hpaNo,
-      dateTime: itemEntity.paymentDate,
-      receiptNo: itemEntity.receiptNo,
-      receiptAmt: itemEntity.amount.toString(),
-      txtInstallment:
-          '${itemEntity.transactionDetails?.isNotEmpty == true ? itemEntity?.transactionDetails?.first?.value : 0.0}',
-      txtTotal: itemEntity.amount.toString(),
-      pymtType: itemEntity.paymentMode ?? "",
-      denominationList: itemEntity.denominationList,
-      instrumentDetailsEntity: InstrumentDetailsEntity(
-          itemEntity.instrumentNo ?? "",
-          itemEntity.instrumentDate ?? "",
-          itemEntity.ifscCode ?? ""),
-      custName: accountEntity.customerName,
-      custMobile: itemEntity.mobileNo,
-      custAddress: accountEntity.addressEntity?.first?.address() ?? "",
-      empName: '${userInfoEntity.name}  ${userInfoEntity.empCode}',
-      outstanding: itemEntity.amount.toString(),
-      asOnDate: DateFormat('yyyy-MM-dd HH:mm:ss').format(DateTime.now()),
-      gstinNo: paymentHistoryEntity.gstinnumber,
-      branchAddr: paymentHistoryEntity.mahindraFinanceBranchAddress,
-    );
+        branch: paymentHistoryEntity.branch,
+        state: paymentHistoryEntity.state,
+        hdrKey: "",
+        macNo: "",
+        contractNo: paymentHistoryEntity.hpaNo,
+        dateTime: itemEntity.paymentDate,
+        receiptNo: itemEntity.receiptNo,
+        receiptAmt: itemEntity.amount.toString(),
+        txtInstallment:
+            "${itemEntity.transactionDetails?.isNotEmpty == true ? itemEntity.transactionDetails?.first.value : 0.0}",
+        txtTotal: itemEntity.amount.toString(),
+        pymtType: itemEntity.paymentMode ?? "",
+        denominationList: itemEntity.denominationList,
+        instrumentDetailsEntity: InstrumentDetailsEntity(
+            itemEntity.instrumentNo ?? "",
+            itemEntity.instrumentDate ?? "",
+            itemEntity.ifscCode ?? ""),
+        custName: accountEntity.customerName,
+        custMobile: itemEntity.mobileNo,
+        custAddress: accountEntity.addressEntity?.first.address() ?? "",
+        empName: "${userInfoEntity.name}  ${userInfoEntity.empCode}",
+        outstanding: itemEntity.amount.toString(),
+        asOnDate: DateFormat("yyyy-MM-dd HH:mm:ss").format(DateTime.now()),
+        gstinNo: paymentHistoryEntity.gstinnumber,
+        branchAddr: paymentHistoryEntity.mahindraFinanceBranchAddress,
+        qrCodeData: "");
   }
 }
 

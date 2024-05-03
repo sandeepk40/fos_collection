@@ -1,4 +1,5 @@
 import "dart:async";
+import "dart:convert";
 import "dart:io" show Platform;
 
 import "package:bloc/bloc.dart";
@@ -15,35 +16,33 @@ import "../../../../../core/utils/common_utils.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../../../common/account/data/datasource/remote/allocated_account_api.dart";
-import "../../../../common/account/data/datasource/remote/call_status_api.dart";
-import "../../../../common/account/data/datasource/remote/online_call_api.dart";
 import "../../../../common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
-import "../../../../common/account/data/repository_imp/call_status_repository_impl.dart";
-import "../../../../common/account/data/repository_imp/online_call_repository_impl.dart";
 import "../../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../../common/account/domain/entities/call_status_entity.dart";
 import "../../../../common/account/domain/repositories/allocated_accounts_repository.dart";
-import "../../../../common/account/domain/repositories/call_status_repository.dart";
-import "../../../../common/account/domain/repositories/online_call_repository.dart";
 import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../common/user/domain/repository/user_info_repository.dart";
 import "../../../../common/user_location/data/local/user_location_db_data_source.dart";
+import "../../data/datasource/remote/get_qr_data_api.dart";
 import "../../data/datasource/remote/payment_history_api.dart";
 import "../../data/datasource/remote/account_details_api.dart";
 import "../../data/datasource/remote/resend_receipt_api.dart";
 import "../../data/model/account_details_request_model.dart";
+import "../../data/model/get_qr_data_request_model.dart";
+import "../../data/model/get_qr_data_response.dart";
 import "../../data/repository_imp/account_details_repository_impl.dart";
 import "../../data/repository_imp/payment_history_repository_impl.dart";
+import "../../data/repository_imp/qr_data_repository_impl.dart";
 import "../../data/repository_imp/resend_receipt_repository_impl.dart";
 import "../../domain/entities/accordion_entity.dart";
 import "../../domain/entities/account_details_entity.dart";
 import "../../domain/entities/payment_history_entity.dart";
 import "../../domain/repositories/account_details_repository.dart";
-import "package:meta/meta.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../domain/repositories/payment_history_repository.dart";
+import "../../domain/repositories/qr_data_repository.dart";
 import "../../domain/repositories/resend_receipt_repository.dart";
 import "../../../../../core/utils/PrinterUtils.dart";
 import "package:collection/collection.dart";
@@ -53,6 +52,7 @@ part "account_details_data_state.dart";
 class AccountDetailsBloc
     extends Bloc<AccountDetailsEvent, AccountDetailsDataState> {
   late AccountDetailsRepository accountDetailsRepository;
+  late QrDataRepository qrDataRepository;
   late UserInfoRepository userInfoRepository;
   late PaymentHistoryRepository paymentHistoryRepository;
   late String hpaNumber;
@@ -71,6 +71,7 @@ class AccountDetailsBloc
   AccountDetailsBloc({
     AccountDetailsRepository? accountDetailsRepo,
     PaymentHistoryRepository? paymentHistoryRepo,
+    QrDataRepository? qrDataRepo,
     UserInfoRepository? userInfoRepo,
     ResendReceiptRepository? resendReceiptRepo,
     AllocatedAccountsRepository? allocatedAccountsRepository,
@@ -87,7 +88,9 @@ class AccountDetailsBloc
             accountListingDbDataSource: AllocatedAccountsDbDataSourceImpl(),
             allocatedAccountApi:
                 AllocatedAccountApi(CollectionNetworkClient().dio));
-
+    qrDataRepository = qrDataRepo ??
+        QrDataRepositoryImpl(
+            getCodeDataApi: QRCodeDataApi(CollectionNetworkClient().dio));
     userInfoRepository = userInfoRepo ??
         UserInfoRepositoryImpl(
             userAccountDatabaseConnector: UserAccountDatabaseConnectorImpl(
@@ -282,12 +285,39 @@ class AccountDetailsBloc
     }
   }
 
+  Future _generateQRLinkData(
+      {required String refType,
+      required String refNo,
+      required String headerKey}) async {
+    late EncryptionValue plainTextValueRequestBody;
+    if (state.accountDetailsEntity?.accountType == ApiParamsConstants.finnOne) {
+      plainTextValueRequestBody =
+          EncryptionValue(refType: refType, refNo: refNo, headerKey: refNo);
+    } else if (state.accountDetailsEntity?.accountType ==
+        ApiParamsConstants.autoFin) {
+      plainTextValueRequestBody =
+          EncryptionValue(refType: refType, refNo: refNo, headerKey: headerKey);
+    }
+    final Result<GetQRDataResponseModel> result =
+        await qrDataRepository.fetchQrData(
+            getQRDataRequestModel: GetQRDataRequestModel(
+                encryptionValue: plainTextValueRequestBody));
+    if (result is Success<GetQRDataResponseModel>) {
+      receiptEntity?.qrCodeData = result.data.data?.encryptionValue;
+    } else {
+      receiptEntity?.qrCodeData = jsonEncode(plainTextValueRequestBody);
+    }
+  }
+
   Future<void> _onPrintReceipt(
       PrintDataEvent event, Emitter<AccountDetailsDataState> emit) async {
     emit(state.copyWith(
         status: AccountDetailStatus.printReceiptLoading,
         isPrinterConnected: state.isPrinterConnected ?? false));
-
+    await _generateQRLinkData(
+        refNo: receiptEntity?.receiptNo ?? "",
+        refType: "RT",
+        headerKey: receiptEntity?.hdrKey ?? "");
     if (event.printerName.startsWith(kEvolutePrefix)) {
       printerName = kEvolutePrefix;
       if (state.isPrinterConnected == true) {

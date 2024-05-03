@@ -179,6 +179,7 @@ class PaymentReceiptEntity {
   String? asOnDate;
   String? gstinNo;
   String? branchAddr;
+  String? qrCodeData;
 
   PaymentReceiptEntity({
     this.branch,
@@ -202,6 +203,7 @@ class PaymentReceiptEntity {
     this.asOnDate,
     this.gstinNo,
     this.branchAddr,
+    this.qrCodeData,
   });
 
   PaymentReceiptEntity copy(

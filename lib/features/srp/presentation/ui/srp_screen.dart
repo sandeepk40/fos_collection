@@ -1,3 +1,4 @@
+import "package:collection/collection.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
@@ -6,6 +7,7 @@ import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
+import "package:geolocator/geolocator.dart";
 import "package:google_maps_flutter/google_maps_flutter.dart";
 
 import "../../../../core/constants/app_constants.dart";
@@ -33,7 +35,10 @@ class SRPScreenView extends StatefulWidget {
 class _SRPScreenViewState extends State<SRPScreenView> {
   late GoogleMapController mapController;
   Map<PolylineId, Polyline> _mapPolylines = {};
+  Map<PolygonId, Polygon> _mapPolygons = {};
   int _polylineIdCounter = 1;
+  Set<Marker> _markers = {};
+  var latLng = LatLng(23.055645, 72.596605);
 
   void _onMapCreated(GoogleMapController googleMapController) {
     mapController = googleMapController;
@@ -84,14 +89,8 @@ class _SRPScreenViewState extends State<SRPScreenView> {
           GoogleMap(
             trafficEnabled: true,
             onMapCreated: _onMapCreated,
-            /*markers: _markers
-            ..add(
-              Marker(
-                  markerId: MarkerId(state.latLng.toString()),
-                  position: state.latLng ?? LatLng(0, 0)),
-            ),*/
-            initialCameraPosition:
-                CameraPosition(target: LatLng(0, 0), zoom: 6.0),
+            markers: _markers,
+            initialCameraPosition: CameraPosition(target: latLng, zoom: 12.0),
             polylines: Set<Polyline>.of(_mapPolylines.values),
           ),
           SRPItemBottomSheet(
@@ -106,6 +105,7 @@ class _SRPScreenViewState extends State<SRPScreenView> {
   void initState() {
     // TODO: implement initState
     super.initState();
+    _getShortestPathLatLng();
     _add();
   }
 
@@ -119,19 +119,61 @@ class _SRPScreenViewState extends State<SRPScreenView> {
       consumeTapEvents: true,
       color: Colors.blue,
       width: 8,
-      points: _createPoints(),
+      points: destinations.map((e) => e.latLng).toList(),
     );
+
+    final PolygonId polygonId = PolygonId(polylineIdVal);
+    final Polygon polygon = Polygon(
+        polygonId: polygonId,
+        points: destinations.map((e) => e.latLng).toList(),
+        fillColor: Colors.blue);
+    _mapPolygons[polygonId] = polygon;
     _mapPolylines[polylineId] = polyline;
   }
 
-  List<LatLng> _createPoints() {
+  void _getShortestPathLatLng() {
     final List<LatLng> points = <LatLng>[];
-    points.add(LatLng(1.875249, 0.845140));
-    points.add(LatLng(4.851221, 1.715736));
-    points.add(LatLng(8.196142, 2.094979));
-    points.add(LatLng(12.196142, 3.094979));
-    points.add(LatLng(16.196142, 4.094979));
-    points.add(LatLng(20.196142, 5.094979));
-    return points;
+    List<Map<double, LatLng>> distanceWithLatLng = <Map<double, LatLng>>[];
+
+    destinations.forEach((element) {
+      final distance = Geolocator.distanceBetween(latLng.latitude,
+          latLng.longitude, element.latLng.latitude, element.latLng.longitude);
+      element.distance = distance;
+    });
+    setState(() {
+      destinations.sort((a, b) {
+        return a.distance.compareTo(b.distance);
+      });
+      destinations.insert(0, Destination(latLng, "Current Location"));
+      destinations.forEach((element) {
+        _markers.add(
+          Marker(
+            markerId: MarkerId(element.latLng.toString()),
+            position: element.latLng,
+            infoWindow: InfoWindow(title: element.name),
+          ),
+        );
+      });
+    });
   }
+}
+
+var destinations = [
+  Destination(
+      LatLng(23.03762419671026, 72.59305626873837), "Dariyapur Darwaja"),
+  Destination(LatLng(23.044961495704094, 72.57013786688204), "Ashram Road"),
+  Destination(
+      LatLng(23.03636755805894, 72.54662590921163), "Gujarat University"),
+  Destination(
+      LatLng(23.02004844135189, 72.52939559571634), "Shivranjani Cross Road"),
+  Destination(LatLng(23.0273316623769, 72.50848735863431), "Iskon Cross Road"),
+  Destination(LatLng(23.014456551591405, 72.56507423989156), "Paldi"),
+];
+
+class Destination {
+  LatLng latLng;
+  String name;
+  double distance;
+
+  Destination(this.latLng, this.name, {this.distance = 0});
 }

@@ -18,6 +18,7 @@ import "package:fos_collection/features/deposition/unbatched_deposition/presenta
 import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
+import "package:visibility_detector/visibility_detector.dart";
 import "../../../../common/testable_widget_wrapper.dart";
 import "../../mock_data/mock_unbatched_deposition_api.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
@@ -63,6 +64,9 @@ void main() {
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
+
+    VisibilityDetectorController.instance.updateInterval = Duration.zero;
+
     registerFallbackValue(FakeRoute());
     WidgetsFlutterBinding.ensureInitialized();
     mockCreatePayInSlipApi = MockCreatePayInSlipApi();

@@ -106,7 +106,8 @@ class PaymentHistoryEntity extends Equatable {
     ];
     paymentHistoryTableData[kCurrentNACHMandateStatus] = [
       TableCell(
-          cellText: currentNACHMandateStatus != null && (currentNACHMandateStatus?.isNotEmpty ?? false)
+          cellText: currentNACHMandateStatus != null &&
+                  (currentNACHMandateStatus?.isNotEmpty ?? false)
               ? (currentNACHMandateStatus)?.capitalizeWithLowercase() ?? ""
               : ""),
       TableCell(cellText: getNachHyperLinkButtonTitle(), isHyperLink: true)
@@ -285,7 +286,7 @@ class PaymentReceiptEntity {
       custAddress: accountEntity.addressEntity?.first.address() ?? "",
       empName: "${userInfoEntity.name}  ${userInfoEntity.empCode}",
       outstanding: itemEntity.amount.toString(),
-      asOnDate: DateFormat("yyyy-MM-dd").format(DateTime.now()),
+      asOnDate: DateFormat('yyyy-MM-dd HH:mm:ss').format(DateTime.now()),
       gstinNo: paymentHistoryEntity.gstinnumber,
       branchAddr: paymentHistoryEntity.mahindraFinanceBranchAddress,
     );

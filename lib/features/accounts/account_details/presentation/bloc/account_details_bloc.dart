@@ -223,19 +223,15 @@ class AccountDetailsBloc
         await accountDetailsRepository.fetchAccountDetails(
             accountDetailsRequestModel: event.accountDetailsRequestModel);
 
-    AccountDetailsListener? accountDetailsListener =
-        await _getBatteryStatusAlert;
     if (result is Success<AccountDetailsEntity>) {
       _handleAccountDetailsSuccess(
         emit: emit,
         accEntity: result.data,
-        accountDetailsListener: accountDetailsListener,
       );
     } else if (result is Fail) {
       _handleAccountDetailsFailure(
         emit: emit,
         failure: result as Fail,
-        accountDetailsListener: accountDetailsListener,
       );
     }
   }
@@ -375,7 +371,9 @@ class AccountDetailsBloc
                       accountDetailsEntity.loanBankAccountEntity?.ifscCode,
                   accountNumber: accountDetailsEntity
                       .loanBankAccountEntity?.bankAccountNumber,
-                  nachCurrentStatusTypes: getNachType(accountDetailsEntity.loanBankAccountEntity?.nachStatus ?? "")))));
+                  nachCurrentStatusTypes: getNachType(
+                      accountDetailsEntity.loanBankAccountEntity?.nachStatus ??
+                          "")))));
     } else if (result is Fail) {
       emit(state.copyWith(
           status: AccountDetailStatus.accountDetailsSuccess,

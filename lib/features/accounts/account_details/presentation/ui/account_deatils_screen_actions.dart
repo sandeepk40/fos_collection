@@ -43,9 +43,7 @@ class AccountDetailsScreenActions {
         isAllocatedUser: allocatedToCurrentUser ?? true,
         isCollectPaymentStatus: true,
       );
-    })).then((value) {
-      context.read<AccountDetailsBloc>().add(GetBatteryLevelAccDetailsEvent());
-    });
+    }));
   }
 
   Future<void>? paymentLinkButtonTapped(
@@ -60,9 +58,7 @@ class AccountDetailsScreenActions {
         isAllocatedUser: allocatedToCurrentUser,
         isSendPaymentLinkStatus: true,
       );
-    })).then((value) {
-      context.read<AccountDetailsBloc>().add(GetBatteryLevelAccDetailsEvent());
-    });
+    }));
   }
 
   Future<void> navigateToRecordPTP(String hpaNumber) async {

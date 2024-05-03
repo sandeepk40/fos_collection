@@ -75,6 +75,12 @@ class NotificationListingScreenViewState
               if (state.selectedNotification?.notificationType ==
                   kReceiptWithErrorNotificationType) {
                 handleReceiptWithErrorNotification();
+              } else if (state.selectedNotification?.notificationType ==
+                  kReceiptWithErrorAbmAcmNotificationType) {
+                //TODO: handle ReceiptWithErrorAbmAcmNotificationType
+              } else if (state.selectedNotification?.notificationType ==
+                  kRejectedPisForAbmAcmNotificationType) {
+                //TODO: handle RejectedPisForAbmAcmNotificationType
               } else {
                 onTapNotificationCard(
                     state.selectedNotification ?? NotificationEntity());

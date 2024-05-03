@@ -78,28 +78,25 @@ class _SRPScreenViewState extends State<SRPScreenView> {
           },
         ),
       ),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      body: Stack(
+        //crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            child: GoogleMap(
-              trafficEnabled: true,
-              onMapCreated: _onMapCreated,
-              /*markers: _markers
-              ..add(
-                Marker(
-                    markerId: MarkerId(state.latLng.toString()),
-                    position: state.latLng ?? LatLng(0, 0)),
-              ),*/
-              initialCameraPosition:
-                  CameraPosition(target: LatLng(0, 0), zoom: 6.0),
-              polylines: Set<Polyline>.of(_mapPolylines.values),
-            ),
+          GoogleMap(
+            trafficEnabled: true,
+            onMapCreated: _onMapCreated,
+            /*markers: _markers
+            ..add(
+              Marker(
+                  markerId: MarkerId(state.latLng.toString()),
+                  position: state.latLng ?? LatLng(0, 0)),
+            ),*/
+            initialCameraPosition:
+                CameraPosition(target: LatLng(0, 0), zoom: 6.0),
+            polylines: Set<Polyline>.of(_mapPolylines.values),
           ),
-          Expanded(
-              child: SRPItemBottomSheet(
+          SRPItemBottomSheet(
             selectedSrpIndex: 3,
-          )),
+          ),
         ],
       ),
     );

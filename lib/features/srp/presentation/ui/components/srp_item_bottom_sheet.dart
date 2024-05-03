@@ -1,7 +1,4 @@
-import "dart:ffi";
-
 import "package:dls/assets/constants.dart";
-import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
@@ -13,25 +10,65 @@ import "../../../../../core/collection_enums.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/components/allocated_account_card.dart";
 
-class SRPItemBottomSheet extends StatelessWidget {
+class SRPItemBottomSheet extends StatefulWidget {
   final int selectedSrpIndex;
   const SRPItemBottomSheet({super.key, required this.selectedSrpIndex});
 
   @override
+  State<SRPItemBottomSheet> createState() => _SRPItemBottomSheetState();
+}
+
+class _SRPItemBottomSheetState extends State<SRPItemBottomSheet> {
+  bool isSwipeUp =false;
+  
+  @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Container(
-        color: context.getColor(AppColor.primary_white),
-        child: Column(
-          children: [
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.only(
-                    left: Constants.kPadding20, top: Constants.kSize18),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+    var size = MediaQuery.of(context).size;
+    return AnimatedPositioned(
+      curve: Curves.decelerate,
+      duration: const Duration(milliseconds: 400),
+      top: !isSwipeUp? size.height *0.4 :size.height * 0.84,
+      child: GestureDetector(
+        onPanEnd: (details) {
+          if (details.velocity.pixelsPerSecond.dy > -100) {
+            setState(() {
+              isSwipeUp = true;
+            });
+          } else {
+            setState(() {
+              isSwipeUp = false;
+            });
+          }
+        },
+        child: Container(
+          height: size.height * 0.84,
+          width: size.width,
+          decoration: BoxDecoration(
+              color: context.getColor(AppColor.primary_white),
+              borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(Constants.kSize20), topRight: Radius.circular(Constants.kSize20))),
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                    vertical: Constants.kSize12,
+                    horizontal: Constants.kSize80),
+                child: Container(
+                  width: Constants.kSize88,
+                  height: Constants.kSize4,
+                  color: context.getColor(AppColor.primary_light_grey1),
+                ),
+              ),
+              if(isSwipeUp == false)
+                Column(
                   children: [
-                    SizedBox(
+                    Padding(
+                      padding: const EdgeInsets.only(
+                          left: Constants.kPadding20),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(
                       width: Constants.kSize20,
                       child: ListView.builder(
                         shrinkWrap: true,
@@ -46,8 +83,8 @@ class SRPItemBottomSheet extends StatelessWidget {
                               cellTopPadding: Constants.kSize10,
                               verticalLineColor:
                                   context.getColor(AppColor.primary_dark_grey),
-                              isSelectedIndex: index == selectedSrpIndex,
-                              icon: index == selectedSrpIndex
+                              isSelectedIndex: index == widget.selectedSrpIndex,
+                              icon: index == widget.selectedSrpIndex
                                   ? Container(
                                       height: Constants.kSize20,
                                       width: Constants.kSize20,
@@ -85,54 +122,57 @@ class SRPItemBottomSheet extends StatelessWidget {
                         },
                       ),
                     ),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.only(
-                                left: Constants.kSize20, top: Constants.kSize6),
-                            child: Text(
-                              context.allocatedAccountLocalization.yourLocation,
-                              style: AppFonts.georamaSemiBold16,
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                      left: Constants.kSize20, top: Constants.kSize6),
+                                  child: Text(
+                                    context.allocatedAccountLocalization.yourLocation,
+                                    style: AppFonts.georamaSemiBold16,
+                                  ),
+                                ),
+                                SizedBox(height: Constants.kSize10),
+                                AllocatedAccountCard(
+                                  accountName: "Balram Naidu",
+                                  loanAccountNumber: "LOREM123456354",
+                                  amount: "₹X,XX,XXX",
+                                  currentDemand: "₹X,XX,XXX",
+                                  riskType: RiskType.mediumRisk,
+                                  dDate: "05 Jun 23",
+                                  openingDPD: "10",
+                                  currentDPD: "23",
+                                  ccReferred: false,
+                                  caseType: CaseType.sbc,
+                                  riskRatingText: "Hight Risk",
+                                  riskRatingColor:
+                                  context.getColor(AppColor.primary_red),
+                                  contactNumberEntity: [],
+                                )
+                              ],
                             ),
                           ),
-                          SizedBox(height: Constants.kSize10),
-                          AllocatedAccountCard(
-                            accountName: "Balram Naidu",
-                            loanAccountNumber: "LOREM123456354",
-                            amount: "₹X,XX,XXX",
-                            currentDemand: "₹X,XX,XXX",
-                            riskType: RiskType.mediumRisk,
-                            dDate: "05 Jun 23",
-                            openingDPD: "10",
-                            currentDPD: "23",
-                            ccReferred: false,
-                            caseType: CaseType.sbc,
-                            riskRatingText: "Hight Risk",
-                            riskRatingColor:
-                                context.getColor(AppColor.primary_red),
-                            contactNumberEntity: [],
-                          )
                         ],
                       ),
                     ),
+                    SizedBox(height:Constants.kSize60),
+                    Padding(
+                        padding:
+                        const EdgeInsets.symmetric(horizontal: Constants.kSize20),
+                        child: FilledIconButtonWidget(
+                          height: Constants.kSize40,
+                          width: double.infinity,
+                          title: context.allocatedAccountLocalization.navigate,
+                          onButtonPress: () {},
+                          iconName: Icons.near_me_outlined,
+                        ),
+                      ),
                   ],
-                ),
-              ),
-            ),
-            Padding(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: Constants.kSize20),
-              child: FilledIconButtonWidget(
-                height: Constants.kSize40,
-                width: double.infinity,
-                title: context.allocatedAccountLocalization.navigate,
-                onButtonPress: () {},
-                iconName: Icons.near_me_outlined,
-              ),
-            )
-          ],
+                )
+            ],
+          ),
         ),
       ),
     );

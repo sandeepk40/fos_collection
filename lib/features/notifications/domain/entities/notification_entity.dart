@@ -16,23 +16,28 @@ class NotificationEntity extends Equatable {
   final String? contactNo; //FE contact number
   final String? pisNumber;
   final String? rejectedDate; //rejected pis Date
+  final String? hpa;
+  final String? subDisposition;
 
-  NotificationEntity(
-      {this.notificationId,
-      this.notificationType,
-      this.loanAccounts,
-      this.notificationTime,
-      this.isNotificationReadByUser,
-      this.receiptNo,
-      this.ticketid,
-      this.allocateduser,
-      this.ticketstatus,
-      this.errorReportedDate,
-      this.noOfReceipts,
-      this.contactNo,
-      this.userName,
-      this.rejectedDate,
-      this.pisNumber});
+  NotificationEntity({
+    this.notificationId,
+    this.notificationType,
+    this.loanAccounts,
+    this.notificationTime,
+    this.isNotificationReadByUser,
+    this.receiptNo,
+    this.ticketid,
+    this.allocateduser,
+    this.ticketstatus,
+    this.errorReportedDate,
+    this.noOfReceipts,
+    this.contactNo,
+    this.userName,
+    this.rejectedDate,
+    this.pisNumber,
+    this.hpa,
+    this.subDisposition,
+  });
 
   @override
   List<Object?> get props => [
@@ -50,6 +55,8 @@ class NotificationEntity extends Equatable {
         contactNo,
         noOfReceipts,
         pisNumber,
-        rejectedDate
+        rejectedDate,
+        hpa,
+        subDisposition,
       ];
 }

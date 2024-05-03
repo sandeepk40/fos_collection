@@ -169,6 +169,7 @@ const String kCustomerNotTrackableAndVehicleTraceable =
     "Customer not trackable and vehicle traceable";
 const String kCustomerNotTraceableAndVehicleTraceable =
     "Customer not traceable and vehicle traceable";
+const String kCustomerWantsToSettle = "Customer wants to settle";
 const String kDoorLocked = "Door locked";
 const String kAmountCanNotEmpty = "PTP amt. cannot be empty.";
 const String kOther = "Other";

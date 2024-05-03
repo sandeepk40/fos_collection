@@ -728,4 +728,52 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get rejectedPisNotificationContentSuffix => 'days. Click this notification to call the FE and notify the executive to rectify this PIS.';
+
+  @override
+  String get customerJailNotificationTitle => 'Customer is in jail for the contract number linked to your contract';
+
+  @override
+  String get customerJailNotificationBody => 'Please note that the customer is in jail for the contract which is linked to your contract number';
+
+  @override
+  String get vehicleSeizedGovNotificationTitle => 'Vehicle seized by government authority for the contract number linked to your contract';
+
+  @override
+  String get vehicleSeizedGovNotificationBody => 'Please note that the vehicle is seized by the government authority for the contract which is linked to your contract number ';
+
+  @override
+  String get customerSettleNotificationTitle => 'Settlement request has been received for the contract number linked to your contract';
+
+  @override
+  String get customerSettleNotificationBody => 'Please note that the customer has asked for settlement and customer details are in the disposition, for the contract which is linked to your contract number ';
+
+  @override
+  String get customerExpiredNotificationTitle => 'Customer has expired for the contract number linked to your contract';
+
+  @override
+  String get customerExpiredNotificationBody => 'Please note: The customer has died and the details are in the disposition, for the contract which is linked to your contract number ';
+
+  @override
+  String get vehicleStolenNotificationTitle => 'Vehicle Theft/Stolen for the contract number linked to your contract';
+
+  @override
+  String get vehicleStolenNotificationBody => 'Please note that the details of the Vehicle that has been stolen are discribed in the disposition for the contract which is linked to your contract number ';
+
+  @override
+  String get vehicleAccidentNotificationTitle => ' Vehicle met an accident for the contract number linked to your contract';
+
+  @override
+  String get vehicleAccidentNotificationBody => 'Please note: All the details of the vehicle that has met with an accident are in the disposition for the contract which is linked to your contract number ';
+
+  @override
+  String get customerNotTraceNotificationTitle => 'Customer and Vehicle aren\'t traceable for the contract number linked to your contract';
+
+  @override
+  String get customerNotTraceNotificationBody => 'Please note that the Customer and Vehicle are not traceable for the contract which is linked to your contract number ';
+
+  @override
+  String get vehicleTraceableNotificationTitle => 'Repossession completed for the contract number linked to your contract';
+
+  @override
+  String get vehicleTraceableNotificationBody => 'Kindly note Repossession has been completed for the contract which is linked to your contract number ';
 }

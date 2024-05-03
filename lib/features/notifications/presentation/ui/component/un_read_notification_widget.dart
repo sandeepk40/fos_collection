@@ -105,6 +105,10 @@ class UnReadNotificationCardWidget extends StatelessWidget {
 
       case kRejectedPisForAbmAcmNotificationType:
         return "${context.collectionCommonLocalization.rejectedPisNotificationTitlePrefix} ${notificationEntity.pisNumber} ${context.collectionCommonLocalization.rejectedPisNotificationTitleSuffix}";
+
+      case kDispositionLinkedLoanNotificationType:
+        return _getSubDespositionTitle(
+            notificationEntity.subDisposition, context);
       default:
         return null;
     }
@@ -143,6 +147,29 @@ class UnReadNotificationCardWidget extends StatelessWidget {
         return "${context.collectionCommonLocalization.rejectedPisNotificationTitlePrefix} ${notificationEntity.pisNumber} ${context.collectionCommonLocalization.rejectedPisNotificationContentPrefix} ${notificationEntity.userName} ${context.collectionCommonLocalization.rejectedPisNotificationContentPrefix1} ${DateTime.now().difference(DateTime.parse(notificationEntity.rejectedDate ?? "")).abs().inDays} ${context.collectionCommonLocalization.rejectedPisNotificationContentSuffix}";
       default:
         return null;
+    }
+    return "";
+  }
+
+  String? _getSubDespositionTitle(
+      String? subDesposition, BuildContext context) {
+    switch (subDesposition) {
+      case kCustomerInJail:
+        return context
+            .collectionCommonLocalization.customerJailNotificationTitle;
+
+      case k:
+        return context.collectionCommonLocalization.newCCCaseNotificationHeader;
+
+      case kHelpdeskNotificationType:
+        return context.collectionCommonLocalization.ticketHasBeenResolved;
+
+      case kReceiptWithErrorNotificationType:
+        return context
+            .collectionCommonLocalization.receiptWithErrorNotificationHeader;
+
+      case kDispositionLinkedLoanNotificationType:
+        return "";
     }
   }
 }

@@ -1536,6 +1536,102 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'days. Click this notification to call the FE and notify the executive to rectify this PIS.'**
   String get rejectedPisNotificationContentSuffix;
+
+  /// No description provided for @customerJailNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer is in jail for the contract number linked to your contract'**
+  String get customerJailNotificationTitle;
+
+  /// No description provided for @customerJailNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Please note that the customer is in jail for the contract which is linked to your contract number'**
+  String get customerJailNotificationBody;
+
+  /// No description provided for @vehicleSeizedGovNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle seized by government authority for the contract number linked to your contract'**
+  String get vehicleSeizedGovNotificationTitle;
+
+  /// No description provided for @vehicleSeizedGovNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Please note that the vehicle is seized by the government authority for the contract which is linked to your contract number '**
+  String get vehicleSeizedGovNotificationBody;
+
+  /// No description provided for @customerSettleNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settlement request has been received for the contract number linked to your contract'**
+  String get customerSettleNotificationTitle;
+
+  /// No description provided for @customerSettleNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Please note that the customer has asked for settlement and customer details are in the disposition, for the contract which is linked to your contract number '**
+  String get customerSettleNotificationBody;
+
+  /// No description provided for @customerExpiredNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer has expired for the contract number linked to your contract'**
+  String get customerExpiredNotificationTitle;
+
+  /// No description provided for @customerExpiredNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Please note: The customer has died and the details are in the disposition, for the contract which is linked to your contract number '**
+  String get customerExpiredNotificationBody;
+
+  /// No description provided for @vehicleStolenNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle Theft/Stolen for the contract number linked to your contract'**
+  String get vehicleStolenNotificationTitle;
+
+  /// No description provided for @vehicleStolenNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Please note that the details of the Vehicle that has been stolen are discribed in the disposition for the contract which is linked to your contract number '**
+  String get vehicleStolenNotificationBody;
+
+  /// No description provided for @vehicleAccidentNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **' Vehicle met an accident for the contract number linked to your contract'**
+  String get vehicleAccidentNotificationTitle;
+
+  /// No description provided for @vehicleAccidentNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Please note: All the details of the vehicle that has met with an accident are in the disposition for the contract which is linked to your contract number '**
+  String get vehicleAccidentNotificationBody;
+
+  /// No description provided for @customerNotTraceNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer and Vehicle aren\'t traceable for the contract number linked to your contract'**
+  String get customerNotTraceNotificationTitle;
+
+  /// No description provided for @customerNotTraceNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Please note that the Customer and Vehicle are not traceable for the contract which is linked to your contract number '**
+  String get customerNotTraceNotificationBody;
+
+  /// No description provided for @vehicleTraceableNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Repossession completed for the contract number linked to your contract'**
+  String get vehicleTraceableNotificationTitle;
+
+  /// No description provided for @vehicleTraceableNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Kindly note Repossession has been completed for the contract which is linked to your contract number '**
+  String get vehicleTraceableNotificationBody;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

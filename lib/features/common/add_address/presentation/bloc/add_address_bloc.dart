@@ -8,8 +8,6 @@ import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
 import "../../../../../network/network_service.dart";
-import "../../../contact_address/data/datasource/remote/customer_contact_details_api.dart";
-import "../../../contact_address/data/repository_impl/cutomer_contact_details_repository_impl.dart";
 import "../../../contact_address/domain/repositories/customer_contact_details_repository.dart";
 import "../../data/datasource/remote/add_address_api.dart";
 import "../../data/model/add_address_response_model.dart";
@@ -58,8 +56,15 @@ class AddAddressBloc extends Bloc<AddAddressEvent, AddAddressDataState> {
     AddAddressEntity addAddressEntity =
         state.addAddressEntity ?? AddAddressEntity();
     Result<AddAddressResponseModel>? result =
-        await addAddressRepository?.addAddressForHpa(event.hpaNumber,
-            event.phoneNumber, event.addressType, addAddressEntity);
+        await addAddressRepository?.addAddressForHpa(
+            hpaNumber: event.hpaNumber,
+            isLocateFromMap: (state.isLocateAddressFromMap ?? false)
+                ? addAddressEntity.isSameValues(
+                    addAddressEntity, state.locateFromMapAddressEntity)
+                : false,
+            phoneNumber: event.phoneNumber,
+            addressType: event.addressType,
+            addAddressEntity: addAddressEntity);
     if (result is Success<AddAddressResponseModel>) {
       emit(state.copyWith(
         addAddressStatus: AddAddressStatus.addAdressSuccess,
@@ -71,7 +76,7 @@ class AddAddressBloc extends Bloc<AddAddressEvent, AddAddressDataState> {
     }
   }
 
-  AddAddressEntity? updateAddressEntityByPinCode(
+  AddAddressEntity? _updateAddressEntityByPinCode(
       {PinCodeAddressEnity? pinCodeAddressEnity,
       AddAddressEntity? addAddressEntity}) {
     int citiesLength = pinCodeAddressEnity?.cities?.length ?? 0;
@@ -172,14 +177,14 @@ class AddAddressBloc extends Bloc<AddAddressEvent, AddAddressDataState> {
       addAddressEntity.isPinCodeValid = false;
       if (event.pinCode.length < 3) {
         addAddressEntity.isPinCodeValid = null;
-        updateAddressEntityByPinCode(addAddressEntity: addAddressEntity);
+        _updateAddressEntityByPinCode(addAddressEntity: addAddressEntity);
         validateFields(emit);
       }
       if (event.isPinCodeSelected) {
         addAddressEntity.isPinCodeValid = true;
         PinCodeAddressEnity? pinCodeAddressEnity =
             addAddressRepository?.getAddressFromZipCode(event.pinCode);
-        updateAddressEntityByPinCode(
+        _updateAddressEntityByPinCode(
             addAddressEntity: addAddressEntity,
             pinCodeAddressEnity: pinCodeAddressEnity);
         validateFields(emit);
@@ -187,7 +192,7 @@ class AddAddressBloc extends Bloc<AddAddressEvent, AddAddressDataState> {
     } else {
       AddAddressEntity addAddressEntity =
           state.addAddressEntity ?? AddAddressEntity();
-      updateAddressEntityByPinCode(addAddressEntity: addAddressEntity);
+      _updateAddressEntityByPinCode(addAddressEntity: addAddressEntity);
       addAddressEntity.isPinCodeValid = false;
       validateFields(emit);
     }
@@ -208,7 +213,7 @@ class AddAddressBloc extends Bloc<AddAddressEvent, AddAddressDataState> {
       addAddressEntity.isPinCodeValid = true;
       addAddressEntity.latitiude = event.latitude;
       addAddressEntity.longitude = event.longitude;
-      updateAddressEntityByPinCode(
+      _updateAddressEntityByPinCode(
           addAddressEntity: addAddressEntity,
           pinCodeAddressEnity: pinCodeAddressEnity);
       emit(state.copyWith(
@@ -216,6 +221,15 @@ class AddAddressBloc extends Bloc<AddAddressEvent, AddAddressDataState> {
           isSubmitEnabled: true,
           isLocateAddressFromMap: true,
           addAddressEntity: addAddressEntity,
+          locateFromMapAddressEntity: addAddressEntity.copyWith(
+              addressLine1: addAddressEntity.addressLine1,
+              addressLine2: addAddressEntity.addressLine2,
+              addressLine3: addAddressEntity.addressLine3,
+              pincode: addAddressEntity.pincode,
+              cityVillage: addAddressEntity.cityVillage,
+              taluka: addAddressEntity.taluka,
+              district: addAddressEntity.district,
+              state: addAddressEntity.state),
           stateCounter: uniqueStateCounter()));
     } else {
       AddAddressEntity addAddressEntity =
@@ -225,7 +239,7 @@ class AddAddressBloc extends Bloc<AddAddressEvent, AddAddressDataState> {
       addAddressEntity.addressLine3 = event.addressLine3;
       addAddressEntity.isPinCodeValid = false;
       addAddressEntity.pincode = event.pinCode;
-      updateAddressEntityByPinCode();
+      _updateAddressEntityByPinCode();
       emit(state.copyWith(
           addAddressStatus: AddAddressStatus.locateFromMap,
           isSubmitEnabled: false,

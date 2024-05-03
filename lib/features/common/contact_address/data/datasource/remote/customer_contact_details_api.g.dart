@@ -25,7 +25,7 @@ class _CustomerContactDetailsApi implements CustomerContactDetailsApi {
   }) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
-      r'hpano': hpaNumber,
+      r'hpaNo': hpaNumber,
       r'type': type,
     };
     queryParameters.removeWhere((k, v) => v == null);

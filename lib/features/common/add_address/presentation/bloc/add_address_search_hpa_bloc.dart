@@ -67,14 +67,14 @@ class AddAddressSearchHpaBloc
         await allocatedAccountsRepository
             .fetchAllocatedAccounts(event.allocatedAccountsReqEntity);
     if (result is Success<AllocatedAccountDataEntity>) {
-      handleSearchSuccess(emit, result.data,
+      _handleSearchSuccess(emit, result.data,
           event.allocatedAccountsReqEntity?.searchText ?? "", userInfoEntity);
     } else if (result is Fail) {
-      handleSearchFailure(emit, result as Fail, userInfoEntity);
+      _handleSearchFailure(emit, result as Fail, userInfoEntity);
     }
   }
 
-  void handleSearchFailure(Emitter<AddAddressSearchDataState> emit,
+  void _handleSearchFailure(Emitter<AddAddressSearchDataState> emit,
       Fail failure, UserInfoEntity? userInfoEntity) {
     emit(AddAddressSearchDataState(
       stateCounter: uniqueStateCounter(),
@@ -85,7 +85,7 @@ class AddAddressSearchHpaBloc
     ));
   }
 
-  void handleSearchSuccess(
+  void _handleSearchSuccess(
       Emitter<AddAddressSearchDataState> emit,
       AllocatedAccountDataEntity accEntity,
       String searchedHpaNumber,

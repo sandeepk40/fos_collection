@@ -158,10 +158,11 @@ class AddAddressRepositoryImpl extends AddAddressRepository {
 
   @override
   Future<Result<AddAddressResponseModel>> addAddressForHpa(
-      String hpaNumber,
-      String phoneNumber,
-      String addressType,
-      AddAddressEntity addAddressEntity) async {
+      {required String hpaNumber,
+      required String phoneNumber,
+      required String addressType,
+      required bool isLocateFromMap,
+      required AddAddressEntity addAddressEntity}) async {
     if (await networkInfo.isConnected() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
@@ -172,15 +173,18 @@ class AddAddressRepositoryImpl extends AddAddressRepository {
           isAddContact: false,
           city: addAddressEntity.cityVillage,
           state: addAddressEntity.state,
-          latitude: addAddressEntity.latitiude.toString(),
-          longitude: addAddressEntity.longitude.toString(),
+          latitude:
+              isLocateFromMap ? addAddressEntity.latitiude.toString() : "",
+          longitude:
+              isLocateFromMap ? addAddressEntity.longitude.toString() : "",
           addressType: addressType,
           zipCode: addAddressEntity.pincode,
           addressLine1: addAddressEntity.addressLine1,
           addressLine2: addAddressEntity.addressLine2,
           addressLine3: addAddressEntity.addressLine3,
           phoneNumber: phoneNumber,
-          cityCode: addAddressEntity.cityVillageCode,
+          //cityCode: addAddressEntity.cityVillageCode,
+          cityCode: "33614",
           hpaNo: hpaNumber);
       AddAddressResponseModel responseModel = await _addAddressApi
           .addAddressForHpa(addAddressRequestModel: addAddressRequestModel);

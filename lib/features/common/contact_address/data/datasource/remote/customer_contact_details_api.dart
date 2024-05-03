@@ -11,5 +11,5 @@ abstract class CustomerContactDetailsApi {
 
   @GET("getaddressandphone")
   Future<CustomerContactDetailsResponseModel> getCustomerContactDetails(
-      {@Query("hpano") String? hpaNumber, @Query("type") String? type});
+      {@Query("hpaNo") String? hpaNumber, @Query("type") String? type});
 }

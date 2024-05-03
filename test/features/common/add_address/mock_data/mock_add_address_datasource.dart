@@ -40,10 +40,11 @@ class MockAddAddressRepository extends Mock implements AddAddressRepository {
 
   @override
   Future<Result<AddAddressResponseModel>> addAddressForHpa(
-      String hpaNumber,
-      String phoneNumber,
-      String addressType,
-      AddAddressEntity addAddressEntity) {
+      {required String hpaNumber,
+      required String phoneNumber,
+      required String addressType,
+      required bool isLocateFromMap,
+      required AddAddressEntity addAddressEntity}) {
     return Future.value(
         Result.success(AddAddressResponseModel(status: "success")));
   }

@@ -13,8 +13,9 @@ abstract class AddAddressRepository {
       {required String cityCode, required String pinCode});
 
   Future<Result<AddAddressResponseModel>> addAddressForHpa(
-      String hpaNumber,
-      String phoneNumber,
-      String addressType,
-      AddAddressEntity addAddressEntity);
+      {required String hpaNumber,
+      required String phoneNumber,
+      required String addressType,
+      required bool isLocateFromMap,
+      required AddAddressEntity addAddressEntity});
 }

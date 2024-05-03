@@ -50,6 +50,44 @@ class AddAddressEntity extends Equatable {
     this.talukasObj,
   });
 
+  bool isSameValues(AddAddressEntity? addAddressEntity,
+      AddAddressEntity? locateOnMapAddAddressEnity) {
+    return addAddressEntity?.addressLine1 ==
+            locateOnMapAddAddressEnity?.addressLine1 &&
+        addAddressEntity?.addressLine2 ==
+            locateOnMapAddAddressEnity?.addressLine2 &&
+        addAddressEntity?.addressLine3 ==
+            locateOnMapAddAddressEnity?.addressLine3 &&
+        addAddressEntity?.pincode == locateOnMapAddAddressEnity?.pincode &&
+        addAddressEntity?.cityVillage ==
+            locateOnMapAddAddressEnity?.cityVillage &&
+        addAddressEntity?.taluka == locateOnMapAddAddressEnity?.taluka &&
+        addAddressEntity?.state == locateOnMapAddAddressEnity?.state &&
+        addAddressEntity?.district == locateOnMapAddAddressEnity?.district;
+  }
+
+  AddAddressEntity copyWith({
+    String? addressLine1,
+    String? addressLine2,
+    String? addressLine3,
+    String? pincode,
+    String? cityVillage,
+    String? taluka,
+    String? district,
+    String? state,
+  }) {
+    return AddAddressEntity(
+      addressLine1: addressLine1 ?? this.addressLine1,
+      addressLine2: addressLine2 ?? this.addressLine2,
+      addressLine3: addressLine3 ?? this.addressLine3,
+      pincode: pincode ?? this.pincode,
+      cityVillage: cityVillage ?? this.cityVillage,
+      taluka: taluka ?? this.taluka,
+      district: district ?? this.district,
+      state: state ?? this.state,
+    );
+  }
+
   @override
   List<Object?> get props => [
         addressLine1,

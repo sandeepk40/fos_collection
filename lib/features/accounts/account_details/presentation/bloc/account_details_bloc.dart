@@ -319,7 +319,7 @@ class AccountDetailsBloc
         refNo: event.itemEntity.receiptNo ?? "",
         refType: "RT",
         headerKey: event.itemEntity.receiptHeaderKey ?? "");
-      
+
     if (event.printerName.startsWith(kEvolutePrefix)) {
       printerName = kEvolutePrefix;
       if (state.isPrinterConnected == true) {

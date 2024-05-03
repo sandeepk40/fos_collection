@@ -322,5 +322,7 @@
   "aicChargesPending": "AIC charges Pending",
   "totalAicOf" : "Total AIC of",
   "pendingFoCustomer": "pending for this customer",
-  "viewLinkedLoanUpdates":"View linked loan updates"
+  "viewLinkedLoanUpdates":"View linked loan updates",
+  "srpTitle": "Suggested route plan",
+  "yourLocation": "Your location"
 }

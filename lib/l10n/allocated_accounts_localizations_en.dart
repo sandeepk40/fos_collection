@@ -906,4 +906,10 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get viewLinkedLoanUpdates => 'View linked loan updates';
+
+  @override
+  String get srpTitle => 'Suggested route plan';
+
+  @override
+  String get yourLocation => 'Your location';
 }

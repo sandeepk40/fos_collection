@@ -45,7 +45,7 @@ class _SRPScreenViewState extends State<SRPScreenView> {
       backgroundColor: context.getColor(AppColor.primary_background_white),
       appBar: AppBarFullScreenWidget(
         titleWidget: Text(
-          context.allocatedAccountLocalization.linkedLoanDetailsLabelText,
+          "${context.allocatedAccountLocalization.srpTitle} (9)",
           style: AppFonts.georamaMedium16,
         ),
         centerTitle: false,
@@ -96,7 +96,10 @@ class _SRPScreenViewState extends State<SRPScreenView> {
               polylines: Set<Polyline>.of(_mapPolylines.values),
             ),
           ),
-          Expanded(child: SRPItemBottomSheet()),
+          Expanded(
+              child: SRPItemBottomSheet(
+            selectedSrpIndex: 3,
+          )),
         ],
       ),
     );

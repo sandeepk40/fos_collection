@@ -14,7 +14,8 @@ import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/components/allocated_account_card.dart";
 
 class SRPItemBottomSheet extends StatelessWidget {
-  const SRPItemBottomSheet({super.key});
+  final int selectedSrpIndex;
+  const SRPItemBottomSheet({super.key, required this.selectedSrpIndex});
 
   @override
   Widget build(BuildContext context) {
@@ -31,22 +32,22 @@ class SRPItemBottomSheet extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     SizedBox(
-                      width: 20.0,
+                      width: Constants.kSize20,
                       child: ListView.builder(
                         shrinkWrap: true,
-                        physics: NeverScrollableScrollPhysics(),
+                        // physics: NeverScrollableScrollPhysics(),
                         itemCount: 8,
                         itemBuilder: (BuildContext context, int index) {
                           return SizedBox(
-                            height: 30,
+                            height: Constants.kSize30,
                             child: TimeLineWidget(
                               isFirstItem: index == 0,
                               isLastItem: index == 8 - 1,
                               cellTopPadding: Constants.kSize10,
                               verticalLineColor:
                                   context.getColor(AppColor.primary_dark_grey),
-                              isSelectedIndex: index == 2,
-                              icon: index == 2
+                              isSelectedIndex: index == selectedSrpIndex,
+                              icon: index == selectedSrpIndex
                                   ? Container(
                                       height: Constants.kSize20,
                                       width: Constants.kSize20,
@@ -60,7 +61,7 @@ class SRPItemBottomSheet extends StatelessWidget {
                                           "$index",
                                           style: AppFonts.georamaMedium16
                                               .copyWith(
-                                                  fontSize: 15,
+                                                  fontSize: Constants.kSize15,
                                                   fontWeight: FontWeight.w600,
                                                   color: context.getColor(
                                                       AppColor.primary_white)),
@@ -84,16 +85,15 @@ class SRPItemBottomSheet extends StatelessWidget {
                         },
                       ),
                     ),
-                    // SizedBox(width: Constants.kSize12),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Padding(
-                            padding:
-                                const EdgeInsets.only(left: Constants.kSize20),
+                            padding: const EdgeInsets.only(
+                                left: Constants.kSize20, top: Constants.kSize6),
                             child: Text(
-                              "Your location",
+                              context.allocatedAccountLocalization.yourLocation,
                               style: AppFonts.georamaSemiBold16,
                             ),
                           ),

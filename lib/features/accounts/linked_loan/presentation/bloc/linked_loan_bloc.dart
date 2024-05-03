@@ -148,13 +148,13 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
       if (result is Success<List<CategoryEntity>>) {
         filterMasterList.clear();
         filterMasterList = result.data;
-        final userInfoEntity = await userInfoRepository.getUserInfo();
-        emit(state.copyWith(
-            isSupervisor: userInfoEntity.isSupervisor(),
-            status: LinkedLoanStatus.success));
       } else if (result is Fail) {
         _handleFailure(emit, result as Fail, LinkedLoanStatus.failure);
       }
+      final userInfoEntity = await userInfoRepository.getUserInfo();
+      emit(state.copyWith(
+          isSupervisor: userInfoEntity.isSupervisor(),
+          status: LinkedLoanStatus.success));
       await _getExecutivesList(
           clusterId: accountDetail.customerDetailsEntity?.clusterId ?? "",
           emit: emit);

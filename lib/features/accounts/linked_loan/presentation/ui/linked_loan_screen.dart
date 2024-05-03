@@ -47,7 +47,9 @@ class LinkedLoanScreen extends StatelessWidget {
   LinkedLoanScreen(
       {super.key,
       required this.accountDetailsEntity,
-      this.linkedLoanScreenActions});
+        LinkedLoanScreenActions? linkedLoanScreenActions}){
+    this.linkedLoanScreenActions = linkedLoanScreenActions ?? LinkedLoanScreenActions();
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -359,21 +361,50 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
                                                 final linkedLoanAccount = state
                                                     .linkedLoanDataEntity
                                                     ?.linkedLoans?[index];
-                                                if (state.isSupervisor ?? false) {
-                                                  if (linkedLoanAccount?.allocatedUser != null &&
-                                                      ((linkedLoanAccount?.allocatedUser ?? false) ||
-                                                          (linkedLoanAccount?.isAllocatedToMyReportee ?? false))) {
-                                                    _navigateToAccountDetailScreen(context: context, linkedLoanState: state, linkedLoanItemEntity: linkedLoanAccount);
+                                                if (state.isSupervisor ??
+                                                    false) {
+                                                  if (linkedLoanAccount
+                                                              ?.allocatedUser !=
+                                                          null &&
+                                                      ((linkedLoanAccount
+                                                                  ?.allocatedUser ??
+                                                              false) ||
+                                                          (linkedLoanAccount
+                                                                  ?.isAllocatedToMyReportee ??
+                                                              false))) {
+                                                    _navigateToAccountDetailScreen(
+                                                        context: context,
+                                                        linkedLoanState: state,
+                                                        linkedLoanItemEntity:
+                                                            linkedLoanAccount);
                                                   } else {
                                                     _nonAllocatedUserPopup(
-                                                        context, linkedLoanAccount?.hpaNo ?? "");
+                                                        context,
+                                                        hpaNumber:
+                                                            linkedLoanAccount
+                                                                    ?.hpaNo ??
+                                                                "",
+                                                        actions: widget
+                                                            .linkedLoanScreenActions);
                                                   }
                                                 } else {
-                                                  if (linkedLoanAccount?.allocatedUser == false) {
+                                                  if (linkedLoanAccount
+                                                          ?.allocatedUser ==
+                                                      false) {
                                                     _nonAllocatedUserPopup(
-                                                        context, linkedLoanAccount?.hpaNo ?? "");
+                                                        context,
+                                                        hpaNumber:
+                                                            linkedLoanAccount
+                                                                    ?.hpaNo ??
+                                                                "",
+                                                        actions: widget
+                                                            .linkedLoanScreenActions);
                                                   } else {
-                                                    _navigateToAccountDetailScreen(context: context, linkedLoanState: state, linkedLoanItemEntity: linkedLoanAccount);
+                                                    _navigateToAccountDetailScreen(
+                                                        context: context,
+                                                        linkedLoanState: state,
+                                                        linkedLoanItemEntity:
+                                                            linkedLoanAccount);
                                                   }
                                                 }
                                               },
@@ -404,19 +435,30 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
   }
 
   void _navigateToAccountDetailScreen(
-      {required BuildContext context, required LinkedLoanState linkedLoanState, required LinkedLoanItemEntity? linkedLoanItemEntity}) {
-    Navigator.push(context, MaterialPageRoute(builder: (context) {
-      return AccountDetailsScreen(
-        hpaNumber: linkedLoanItemEntity?.hpaNo ?? "",
-        contactNumbers: linkedLoanState.linkedLoanDataEntity?.contactNumberList ?? [],
-        userName: linkedLoanState.linkedLoanDataEntity?.customerName,
-        customerEmail: "",
-        contactAddresses: [],
-      );
-    }));
+      {required BuildContext context,
+      required LinkedLoanState linkedLoanState,
+      required LinkedLoanItemEntity? linkedLoanItemEntity}) {
+    collectionGlobalNavigatorKey.currentState?.pop(
+      MaterialPageRoute(
+        /* settings: RouteSettings(
+          name: AppRouteNames.accountDetails,
+        ),*/
+        builder: (context) {
+          return AccountDetailsScreen(
+            hpaNumber: linkedLoanItemEntity?.hpaNo ?? "",
+            contactNumbers:
+                linkedLoanState.linkedLoanDataEntity?.contactNumberList ?? [],
+            userName: linkedLoanState.linkedLoanDataEntity?.customerName,
+            customerEmail: "",
+            contactAddresses: [],
+          );
+        },
+      ),
+    );
   }
 
-  void _nonAllocatedUserPopup(BuildContext context, String hpaNumber) {
+  void _nonAllocatedUserPopup(BuildContext linkedLoanContext,
+      {required String hpaNumber, LinkedLoanScreenActions? actions}) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -429,12 +471,12 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
           secondaryButtonTitle:
               context.collectionCommonLocalization.paymentBottomBarText,
           onPrimaryButtonClick: () {
-            widget.linkedLoanScreenActions
-                ?.onRecordPTPAndMOMButtonTap(context, hpaNumber);
+            Navigator.pop(context);
+            widget.linkedLoanScreenActions?.onRecordPTPAndMOMButtonTap(linkedLoanContext, hpaNumber);
           },
           onSecondaryButtonClick: () {
-            widget.linkedLoanScreenActions
-                ?.onPaymentButtonTap(context, hpaNumber);
+            Navigator.pop(context);
+            widget.linkedLoanScreenActions?.onPaymentButtonTap(linkedLoanContext, hpaNumber);
           },
           isCloseButtonVisible: true,
           onCloseButtonClick: () {

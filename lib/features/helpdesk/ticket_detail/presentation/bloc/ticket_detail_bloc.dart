@@ -85,11 +85,14 @@ class TicketDetailBloc extends Bloc<TicketDetailEvent, GetUserTicketDataState> {
                 uploadTicketAttachmentsList: uploadAttachments));
 
     if (result is Success<TicketDetailUpdateResponseModel>) {
-      emit(state.copyWith(
+      emit(
+        state.copyWith(
           additionalData: data,
           ticketDetailModel: state.ticketDetailModel,
           status: TicketDetailStateStatus.updated,
-          showMessage: result.data.data));
+          showMessage: result.data.data?.message,
+        ),
+      );
     } else {
       emit(state.copyWith(
         additionalData: data,

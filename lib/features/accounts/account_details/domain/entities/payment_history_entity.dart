@@ -104,6 +104,7 @@ class PaymentHistoryItemEntity extends Equatable {
   late double? amount;
   late String? paymentDate;
   late String? paymentMode;
+  late String? receiptHeaderKey;
   late List<DenominationEntity>? denominationList;
   late String? mobileNo;
   late String? instrumentNo;
@@ -120,6 +121,7 @@ class PaymentHistoryItemEntity extends Equatable {
     this.denominationList,
     this.mobileNo,
     this.instrumentNo,
+    this.receiptHeaderKey,
     this.instrumentDate,
     this.ifscCode,
     this.transactionDetails,
@@ -132,6 +134,7 @@ class PaymentHistoryItemEntity extends Equatable {
       amount: amount,
       paymentDate: paymentDate,
       paymentMode: paymentMode,
+      receiptHeaderKey: receiptHeaderKey,
       denominationList: denominationList,
       mobileNo: mobileNo,
       instrumentNo: instrumentNo,
@@ -154,6 +157,7 @@ class PaymentHistoryItemEntity extends Equatable {
         instrumentDate,
         ifscCode,
         transactionDetails,
+        receiptHeaderKey
       ];
 }
 

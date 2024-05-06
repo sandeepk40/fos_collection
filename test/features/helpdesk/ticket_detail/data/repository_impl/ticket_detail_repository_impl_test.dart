@@ -43,10 +43,9 @@ void main() {
           networkInfo: mockNetworkConnectivityInfo,
           ticketDetailApi: mockTicketDetailSuccessApi);
 
-      when(() =>
-          mockTicketDetailSuccessApi.getTicketDetail(ticketId: 123));
-      final result = await mockTicketRepositoryImpl.fetchTicketDetail(
-          ticketId: 123);
+      when(() => mockTicketDetailSuccessApi.getTicketDetail(ticketId: 123));
+      final result =
+          await mockTicketRepositoryImpl.fetchTicketDetail(ticketId: 123);
 
       expect(result.status, Status.Success);
     });
@@ -55,10 +54,9 @@ void main() {
           networkInfo: mockNetworkConnectivityInfo,
           ticketDetailApi: mockTicketDetailFailureApi);
 
-      when(() =>
-          mockTicketDetailFailureApi.getTicketDetail(ticketId: 123));
-      final result = await mockTicketRepositoryImpl.fetchTicketDetail(
-          ticketId: 123);
+      when(() => mockTicketDetailFailureApi.getTicketDetail(ticketId: 123));
+      final result =
+          await mockTicketRepositoryImpl.fetchTicketDetail(ticketId: 123);
 
       expect(result.status, Status.Failure);
     });
@@ -67,26 +65,31 @@ void main() {
           networkInfo: mockNetworkConnectivityInfo,
           ticketDetailApi: mockTicketDetailSuccessApi);
       when(() => mockTicketDetailSuccessApi.updateTicketDetail(
-          ticketDetailUpdateRequestModel:
-              TicketDetailUpdateRequestModel(uploadTicketAttachmentsList: [], description: ""),
+          ticketDetailUpdateRequestModel: TicketDetailUpdateRequestModel(
+              uploadTicketAttachmentsList: [], description: "ASdfdf"),
           ticketId: "123"));
+          
       final result = await mockTicketRepositoryImpl.updateTicketDetailData(
           ticketId: "123",
-          ticketDetailUpdateRequestModel:
-              TicketDetailUpdateRequestModel(uploadTicketAttachmentsList: [], description: ""));
+          ticketDetailUpdateRequestModel: TicketDetailUpdateRequestModel(
+              uploadTicketAttachmentsList: [], description: "Asdffd"));
       expect(result.status, Status.Success);
     });
 
     test("Update Ticket Details Response on Failure Response", () async {
-     mockTicketRepositoryImpl = TicketDetailRepositoryImpl(
+      mockTicketRepositoryImpl = TicketDetailRepositoryImpl(
           networkInfo: mockNetworkConnectivityInfo,
           ticketDetailApi: mockTicketDetailFailureApi);
       when(() => mockTicketDetailFailureApi.updateTicketDetail(
-              ticketDetailUpdateRequestModel:  TicketDetailUpdateRequestModel(uploadTicketAttachmentsList: [], description: ""),
-              ticketId: "123"));
+          ticketDetailUpdateRequestModel: TicketDetailUpdateRequestModel(
+              uploadTicketAttachmentsList: [], description: ""),
+          ticketId: "123"));
+
       final result = await mockTicketRepositoryImpl.updateTicketDetailData(
           ticketId: "123",
-          ticketDetailUpdateRequestModel:  TicketDetailUpdateRequestModel(uploadTicketAttachmentsList: [], description: ""));
+          ticketDetailUpdateRequestModel: TicketDetailUpdateRequestModel(
+              uploadTicketAttachmentsList: [], description: ""));
+              
       expect(result.status, Status.Failure);
     });
   });

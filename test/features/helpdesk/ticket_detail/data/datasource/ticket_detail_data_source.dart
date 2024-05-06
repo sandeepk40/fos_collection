@@ -29,7 +29,7 @@ final ticketDetailFailureResponse = json.decode('''{"status":"failure","data":{
 final ticketDetailUpdateSucessResponse = json.decode('''{
   "status": "success",
   "errorCode":"",
-  "data": "",
+  "data": {"message": ""},
   "errorResponse":null
 }''');
 

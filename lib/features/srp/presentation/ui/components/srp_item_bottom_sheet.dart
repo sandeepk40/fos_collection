@@ -250,8 +250,11 @@ class _SRPItemBottomSheetState extends State<SRPItemBottomSheet> {
                         height: Constants.kSize16,
                       ),
                       Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: Constants.kSize20),
+                        padding: const EdgeInsets.only(
+                            left: Constants.kSize20,
+                            right: Constants.kSize20,
+                            top: Constants.kSize30,
+                            bottom: Constants.kSize20),
                         child: FilledIconButtonWidget(
                           height: Constants.kSize40,
                           width: double.infinity,

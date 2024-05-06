@@ -10,7 +10,9 @@ TicketDetailUpdateResponseModel _$TicketDetailUpdateResponseModelFromJson(
         Map<String, dynamic> json) =>
     TicketDetailUpdateResponseModel(
       status: json['status'] as String? ?? '',
-      data: json['data'] as String?,
+      data: json['data'] == null
+          ? null
+          : Data.fromJson(json['data'] as Map<String, dynamic>),
       errorCode: json['errorCode'] as String? ?? '',
       errorResponse: json['errorResponse'] == null
           ? null
@@ -25,4 +27,12 @@ Map<String, dynamic> _$TicketDetailUpdateResponseModelToJson(
       'data': instance.data,
       'errorCode': instance.errorCode,
       'errorResponse': instance.errorResponse,
+    };
+
+Data _$DataFromJson(Map<String, dynamic> json) => Data(
+      message: json['message'] as String,
+    );
+
+Map<String, dynamic> _$DataToJson(Data instance) => <String, dynamic>{
+      'message': instance.message,
     };

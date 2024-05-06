@@ -23,20 +23,27 @@ class AttachmentWidget extends StatelessWidget {
       padding: const EdgeInsets.only(top: Constants.kSize3),
       child: Row(
         children: [
-          Icon(
-            FOSIcons.paperclip,
-            color: AppColors.primaryGrey,
-            size: Constants.kSize15,
+          Flexible(
+            child: Icon(
+              FOSIcons.paperclip,
+              color: AppColors.primaryGrey,
+              size: Constants.kSize15,
+            ),
           ),
           SizedBox(width: Constants.kSize10),
-          GestureDetector(
-            onTap: () {
-              onTapAttachment?.call(imageName, imagePath);
-            },
-            child: Text(
-              imageName,
-              style: AppFonts.georamaRegular12
-                  .copyWith(color: AppColors.secondaryBlue),
+          Flexible(
+            flex: 10,
+            fit: FlexFit.tight,
+            child: GestureDetector(
+              onTap: () {
+                onTapAttachment?.call(imageName, imagePath);
+              },
+              child: Text(
+                imageName,
+                style: AppFonts.georamaRegular12.copyWith(
+                  color: AppColors.secondaryBlue,
+                ),
+              ),
             ),
           ),
         ],

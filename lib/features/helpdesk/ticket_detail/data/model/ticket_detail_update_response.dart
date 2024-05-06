@@ -8,7 +8,7 @@ class TicketDetailUpdateResponseModel {
   late String? status;
 
   @JsonKey(name: "data")
-  late String? data;
+  late Data? data;
 
   @JsonKey(name: "errorCode", defaultValue: "")
   late String? errorCode;
@@ -28,4 +28,18 @@ class TicketDetailUpdateResponseModel {
 
   Map<String, dynamic> toJson() =>
       _$TicketDetailUpdateResponseModelToJson(this);
+}
+
+@JsonSerializable()
+class Data {
+  @JsonKey(name: "message")
+  final String message;
+
+  Data({
+    required this.message,
+  });
+
+  factory Data.fromJson(Map<String, dynamic> json) => _$DataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$DataToJson(this);
 }

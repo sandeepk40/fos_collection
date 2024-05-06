@@ -1,3 +1,6 @@
+import "dart:ffi";
+
+import "package:google_maps_flutter/google_maps_flutter.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/utils/connectivity_info.dart";
 
@@ -56,8 +59,10 @@ class SRPRepositoryImpl extends SRPRepository {
         srpResponseDataModel.srpAccountDetails?.map((e) {
               return SRPDetailsEntity(
                   address: e.address,
-                  latitude: e.latitude,
-                  longitude: e.longitude,
+                  latLng: LatLng(
+                    double.parse(e.latitude ?? "0"),
+                    double.parse(e.longitude ?? "0"),
+                  ),
                   srpAccountsListEntity:
                       getSRPAccountsListEntities(e.srpAccountList ?? []));
             }).toList() ??

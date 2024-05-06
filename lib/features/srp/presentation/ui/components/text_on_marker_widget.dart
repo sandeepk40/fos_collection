@@ -5,13 +5,16 @@ import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 
 class TextOnMarkerWidget extends StatelessWidget {
-  const TextOnMarkerWidget({super.key, required this.count});
-  final int count;
+  const TextOnMarkerWidget(
+      {super.key, required this.startIndex, this.lastIndex});
+  final int startIndex;
+  final int? lastIndex;
+
   @override
   Widget build(BuildContext context) {
     return CircleAvatar(
       backgroundColor: context.getColor(AppColor.primary_black),
-      child: count == 0
+      child: startIndex == 0
           ? Padding(
               padding: const EdgeInsets.all(Constants.kSize8),
               child: CircleAvatar(
@@ -19,7 +22,7 @@ class TextOnMarkerWidget extends StatelessWidget {
               ),
             )
           : Text(
-              "$count",
+              lastIndex != null ? "$startIndex-${lastIndex!}" : "$startIndex",
               style: AppFonts.georamaMedium16.copyWith(
                 fontSize: Constants.kSize15,
                 fontWeight: FontWeight.w600,

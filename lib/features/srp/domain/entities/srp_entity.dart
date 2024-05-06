@@ -1,5 +1,6 @@
 import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
+import "package:google_maps_flutter/google_maps_flutter.dart";
 import "../../../../core/collection_enums.dart";
 import "../../../../core/entity/contact_number_entity.dart";
 
@@ -15,19 +16,18 @@ class SRPDataEntity with EquatableMixin {
 
 class SRPDetailsEntity with EquatableMixin {
   final String? address;
-  final String? latitude;
-  final String? longitude;
   final List<SRPAccountsListEntity>? srpAccountsListEntity;
+  final LatLng? latLng;
+  late double distance;
 
   SRPDetailsEntity(
       {this.address,
-      this.latitude,
-      this.longitude,
-      this.srpAccountsListEntity});
+      this.srpAccountsListEntity,
+      this.latLng,
+      this.distance = 0.0});
 
   @override
-  List<Object?> get props =>
-      [address, latitude, longitude, srpAccountsListEntity];
+  List<Object?> get props => [address, latLng, distance, srpAccountsListEntity];
 }
 
 class SRPAccountsListEntity with EquatableMixin {

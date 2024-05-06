@@ -6,14 +6,16 @@ import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
-import "package:geolocator/geolocator.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
 import "package:google_maps_flutter/google_maps_flutter.dart";
 import "package:widget_to_marker/widget_to_marker.dart";
 
+import "../../../../core/components/custom_loading_indicator.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
+import "../bloc/srp_bloc.dart";
 import "components/srp_item_bottom_sheet.dart";
 import "components/text_on_marker_widget.dart";
 
@@ -22,7 +24,12 @@ class SRPScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const SRPScreenView();
+    return Scaffold(
+      body: BlocProvider(
+        create: (context) => SrpBloc(),
+        child: SRPScreenView(),
+      ),
+    );
   }
 }
 
@@ -36,157 +43,157 @@ class SRPScreenView extends StatefulWidget {
 class _SRPScreenViewState extends State<SRPScreenView> {
   late GoogleMapController mapController;
   Map<PolylineId, Polyline> _mapPolylines = {};
-  Map<PolygonId, Polygon> _mapPolygons = {};
-  int _polylineIdCounter = 1;
   Set<Marker> _markers = {};
-  var latLng = LatLng(23.055645, 72.596605);
-
-  void _onMapCreated(GoogleMapController googleMapController) {
-    mapController = googleMapController;
-  }
-
-  var destinations = [
-    Destination(
-        LatLng(23.03762419671026, 72.59305626873837), "Dariyapur Darwaja"),
-    Destination(LatLng(23.044961495704094, 72.57013786688204), "Ashram Road"),
-    Destination(
-        LatLng(23.03636755805894, 72.54662590921163), "Gujarat University"),
-    Destination(
-        LatLng(23.02004844135189, 72.52939559571634), "Shivranjani Cross Road"),
-    Destination(
-        LatLng(23.0273316623769, 72.50848735863431), "Iskon Cross Road"),
-    Destination(LatLng(23.014456551591405, 72.56507423989156), "Paldi"),
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: context.getColor(AppColor.primary_background_white),
-      appBar: AppBarFullScreenWidget(
-        titleWidget: Text(
-          "${context.allocatedAccountLocalization.srpTitle} (9)",
-          style: AppFonts.georamaMedium16,
-        ),
-        centerTitle: false,
-        automaticallyImplyLeading: false,
-        trailingIcons: <Widget>[
-          kebabMenuButton(
-              key: GlobalKey(),
-              popList: [
-                context.collectionCommonLocalization.raiseATicketText,
-              ],
-              onItemSelected: (onItemSelected) {
-                switch (onItemSelected) {
-                  case 0:
-                    collectionGlobalNavigatorKey.currentState
-                        ?.push(MaterialPageRoute(builder: (context) {
-                      return RaiseATicketScreen();
-                    }));
-                }
-              }),
-        ],
-        leadingIcon: IconButton(
-          icon: Icon(
-            FOSIcons.back_icon,
-            size: Constants.kSize16,
-            color: context.getColor(AppColor.primary_dark_grey),
-            semanticLabel: AllocatedAccountsConstants.kBackButtonLabel,
-          ),
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
-        ),
-      ),
-      body: Stack(
-        //crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          GoogleMap(
-            compassEnabled: false,
-            myLocationEnabled: true,
-            trafficEnabled: true,
-            onMapCreated: _onMapCreated,
-            markers: _markers,
-            initialCameraPosition: CameraPosition(target: latLng, zoom: 12.0),
-            polylines: Set<Polyline>.of(_mapPolylines.values),
-          ),
-          SRPItemBottomSheet(
-            selectedSrpIndex: 3,
-          ),
-        ],
-      ),
-    );
-  }
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    _getShortestPathLatLng();
-    _add();
+    context.read<SrpBloc>().add(SRPInitialEvent());
   }
 
-  Future<void> _add() async {
-    final String polylineIdVal = "polyline_id_$_polylineIdCounter";
-    _polylineIdCounter++;
-    final PolylineId polylineId = PolylineId(polylineIdVal);
+  void _onMapCreated(GoogleMapController googleMapController) {
+    mapController = googleMapController;
+  }
 
+  @override
+  Widget build(BuildContext context) {
+    return BlocConsumer<SrpBloc, SrpState>(
+      listener: (context, state) {
+        // TODO: implement listener
+        if (state.status == SRPStatus.success) {
+          context.read<SrpBloc>().add(const GetShortestPathEvent());
+        } else if (state.status == SRPStatus.receivedShortestPath) {
+          _drawShortestPath(state);
+        }
+      },
+      builder: (context, state) {
+        return state.status == SRPStatus.loading
+            ? const CustomLoadingIndicator()
+            : Scaffold(
+                backgroundColor:
+                    context.getColor(AppColor.primary_background_white),
+                appBar: AppBarFullScreenWidget(
+                  titleWidget: Text(
+                    "${context.allocatedAccountLocalization.srpTitle} (${state.srpDataEntity?.srpDetailsEntity?.map((e) => e.srpAccountsListEntity).toList().length ?? 0})",
+                    style: AppFonts.georamaMedium16,
+                  ),
+                  centerTitle: false,
+                  automaticallyImplyLeading: false,
+                  trailingIcons: <Widget>[
+                    kebabMenuButton(
+                        key: GlobalKey(),
+                        popList: [
+                          context.collectionCommonLocalization.raiseATicketText,
+                        ],
+                        onItemSelected: (onItemSelected) {
+                          switch (onItemSelected) {
+                            case 0:
+                              collectionGlobalNavigatorKey.currentState
+                                  ?.push(MaterialPageRoute(builder: (context) {
+                                return RaiseATicketScreen();
+                              }));
+                          }
+                        }),
+                  ],
+                  leadingIcon: IconButton(
+                    icon: Icon(
+                      FOSIcons.back_icon,
+                      size: Constants.kSize16,
+                      color: context.getColor(AppColor.primary_dark_grey),
+                      semanticLabel:
+                          AllocatedAccountsConstants.kBackButtonLabel,
+                    ),
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                  ),
+                ),
+                body: Stack(
+                  //crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    GoogleMap(
+                      compassEnabled: false,
+                      trafficEnabled: true,
+                      onMapCreated: _onMapCreated,
+                      markers: _markers,
+                      initialCameraPosition: CameraPosition(
+                          target: state.currentLocation ?? LatLng(0, 0),
+                          zoom: Constants.kSize12),
+                      polylines: Set<Polyline>.of(_mapPolylines.values),
+                    ),
+                    SRPItemBottomSheet(
+                      selectedSrpIndex: 3,
+                    ),
+                  ],
+                ),
+              );
+      },
+    );
+  }
+
+  Future<void> _drawShortestPath(SrpState state) async {
+    if (state.currentLocation == null) return;
+    final String polylineIdVal = "polyline_id";
+    final locations =
+        state.srpDataEntity?.srpDetailsEntity?.map((e) => e.latLng!).toList() ??
+            [];
+    locations.insert(0, state.currentLocation!);
+    final PolylineId polylineId = PolylineId(polylineIdVal);
     final Polyline polyline = Polyline(
       polylineId: polylineId,
       consumeTapEvents: true,
       color: Colors.blue,
-      width: 8,
-      points: destinations.map((e) => e.latLng).toList(),
+      width: Constants.kSize8.toInt(),
+      points: locations,
     );
 
-    final PolygonId polygonId = PolygonId(polylineIdVal);
-    final Polygon polygon = Polygon(
-        polygonId: polygonId,
-        points: destinations.map((e) => e.latLng).toList(),
-        fillColor: Colors.blue);
-    _mapPolygons[polygonId] = polygon;
     _mapPolylines[polylineId] = polyline;
     _markers.clear();
-    await createMarkers();
+    await createMarkers(state);
   }
 
-  Future<void> createMarkers() async {
-    destinations.asMap().forEach((index, element) async {
-      debugPrint("$index");
-      final double value = index == 0 ? 900 : 500;
-      final widget = await TextOnMarkerWidget(count: index).toBitmapDescriptor(
-          logicalSize: Size(value, value),
-          waitToRender: Duration(milliseconds: 200));
-      _markers.add(
-        Marker(
-          markerId: MarkerId(element.latLng.toString()),
-          position: element.latLng,
-          infoWindow: InfoWindow(title: element.name),
-          icon: widget,
-        ),
-      );
-      if (destinations.length == _markers.length) {
-        setState(() {});
-      }
-    });
-  }
-
-  void _getShortestPathLatLng() {
-    for (var element in destinations) {
-      final distance = Geolocator.distanceBetween(latLng.latitude,
-          latLng.longitude, element.latLng.latitude, element.latLng.longitude);
-      element.distance = distance;
+  Future<void> createMarkers(SrpState state) async {
+    if (state.currentLocation != null) {
+      await _createMarker(
+          latLng: state.currentLocation!,
+          startIndex: 0,
+          size: Constants.kSize900);
+      state.srpDataEntity?.srpDetailsEntity
+          ?.asMap()
+          .forEach((index, element) async {
+        final lastIndex = (element.srpAccountsListEntity?.length ?? 0) > 1
+            ? element.srpAccountsListEntity?.length
+            : null;
+        await _createMarker(
+            latLng: element.latLng!,
+            startIndex: index + 1,
+            lastIndex: lastIndex != null ? index + lastIndex : lastIndex);
+        if (state.srpDataEntity?.srpDetailsEntity?.length == _markers.length) {
+          setState(() {});
+        }
+      });
     }
-    destinations.sort((a, b) {
-      return a.distance.compareTo(b.distance);
-    });
-    destinations.insert(0, Destination(latLng, "Current Location"));
   }
-}
 
-class Destination {
-  LatLng latLng;
-  String name;
-  double distance;
-
-  Destination(this.latLng, this.name, {this.distance = 0});
+  Future<void> _createMarker({
+    required LatLng latLng,
+    required int startIndex,
+    int? lastIndex,
+    double size = Constants.kSize500,
+  }) async {
+    final widget = await TextOnMarkerWidget(
+      startIndex: startIndex,
+      lastIndex: lastIndex,
+    ).toBitmapDescriptor(
+        logicalSize: Size(size, size), waitToRender: Duration());
+    _markers.add(Marker(
+        markerId: MarkerId(latLng.toString()),
+        position: latLng,
+        icon: widget,
+        infoWindow: InfoWindow(),
+        onTap: () {
+          context.read<SrpBloc>().add(OnMarkerTapEvent(latLng: latLng));
+        }));
+  }
 }

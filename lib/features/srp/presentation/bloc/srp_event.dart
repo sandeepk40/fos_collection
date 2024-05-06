@@ -9,3 +9,12 @@ abstract class SrpEvent extends Equatable {
 class SRPInitialEvent extends SrpEvent {
   const SRPInitialEvent();
 }
+
+class GetShortestPathEvent extends SrpEvent {
+  const GetShortestPathEvent();
+}
+
+class OnMarkerTapEvent extends SrpEvent {
+  final LatLng latLng;
+  const OnMarkerTapEvent({required this.latLng});
+}

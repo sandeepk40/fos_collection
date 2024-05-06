@@ -1,0 +1,272 @@
+import "package:equatable/equatable.dart";
+import "package:flutter/material.dart";
+import "../../../../core/collection_enums.dart";
+import "../../../../core/entity/contact_number_entity.dart";
+
+class SRPDataEntity with EquatableMixin {
+  final List<SRPDetailsEntity>? srpDetailsEntity;
+  final int? count;
+
+  SRPDataEntity({this.srpDetailsEntity, this.count});
+
+  @override
+  List<Object?> get props => [srpDetailsEntity, count];
+}
+
+class SRPDetailsEntity with EquatableMixin {
+  final String? address;
+  final String? latitude;
+  final String? longitude;
+  final List<SRPAccountsListEntity>? srpAccountsListEntity;
+
+  SRPDetailsEntity(
+      {this.address,
+      this.latitude,
+      this.longitude,
+      this.srpAccountsListEntity});
+
+  @override
+  List<Object?> get props =>
+      [address, latitude, longitude, srpAccountsListEntity];
+}
+
+class SRPAccountsListEntity with EquatableMixin {
+  final String accountName;
+  final String loanAccountNumber;
+  final String amount;
+  final double? currentDemand;
+  final String? lastEmiDate;
+  final String dDate;
+  final String? openingDPD;
+  final String? currentDPD;
+  final RiskType? riskType;
+  final CaseType? caseType;
+  final bool ccReferred;
+  final String riskRatingText;
+  final Color? riskRatingColor;
+  final bool? allocatedUser;
+  final bool? isAllocatedToMyReportee;
+  final String? vehicleRegNumber;
+  final bool? legalInitiated;
+  final String? lineOfBusiness;
+  final String? contractStatus;
+  final String? clusterId;
+  final String? customerEmail;
+  final String? customerName;
+  final String? repoStatus;
+  final double? totalOverdue;
+  final List<ContactNumberEntity>? contactNumberList;
+  final double? aic;
+  final double? chequeReturnCharges;
+  final double? legalCharges;
+  final double? vehicleReleaseCharges;
+  final double? cashHandlingCharges;
+  final double? totalOutstanding;
+  final bool? assetClassificationNPA;
+  final bool? thirtyPlusSixtyOnBooks;
+  final String? accountType;
+  final bool? isIndividual;
+  final bool? isFollowup;
+  final bool? isPTP;
+  final bool? isCycleDue;
+  final DateTime? ptpDate;
+  final DateTime? followupDate;
+  final String? entityName;
+  final String? superVisorVisitStatus;
+  final String? loanAccountBranchCode;
+  final bool? is3BrokenPTP;
+  final bool? preApprovedSettlementOffer;
+  final bool? approvedSettlement;
+
+  SRPAccountsListEntity(
+      {this.accountName = "",
+      this.loanAccountNumber = "",
+      this.amount = "",
+      this.currentDemand,
+      this.riskType,
+      this.dDate = "",
+      this.ccReferred = false,
+      this.openingDPD,
+      this.currentDPD,
+      this.lastEmiDate,
+      this.caseType,
+      this.riskRatingText = "",
+      this.riskRatingColor,
+      this.allocatedUser,
+      this.isAllocatedToMyReportee,
+      this.vehicleRegNumber,
+      this.legalInitiated,
+      this.lineOfBusiness,
+      this.contractStatus,
+      this.clusterId,
+      this.customerEmail,
+      this.customerName,
+      this.repoStatus,
+      this.totalOverdue,
+      this.aic,
+      this.legalCharges,
+      this.cashHandlingCharges,
+      this.vehicleReleaseCharges,
+      this.chequeReturnCharges,
+      this.thirtyPlusSixtyOnBooks,
+      this.totalOutstanding,
+      this.accountType,
+      this.isIndividual,
+      this.isFollowup,
+      this.isPTP,
+      this.isCycleDue,
+      this.ptpDate,
+      this.followupDate,
+      this.entityName,
+      this.assetClassificationNPA,
+      this.superVisorVisitStatus,
+      this.loanAccountBranchCode,
+      this.contactNumberList = const [],
+      this.is3BrokenPTP,
+      this.approvedSettlement,
+      this.preApprovedSettlementOffer});
+
+  SRPAccountsListEntity copyWith({
+    String? accountName,
+    String? loanAccountNumber,
+    String? amount,
+    double? currentDemand,
+    String? lastEmiDate,
+    String? dDate,
+    String? openingDPD,
+    String? currentDPD,
+    RiskType? riskType,
+    CaseType? caseType,
+    bool? ccReferred,
+    String? riskRatingText,
+    Color? riskRatingColor,
+    bool? allocatedUser,
+    bool? isAllocatedToMyReportee,
+    String? vehicleRegNumber,
+    bool? legalInitiated,
+    String? lineOfBusiness,
+    String? contractStatus,
+    String? clusterId,
+    String? customerEmail,
+    String? customerName,
+    String? repoStatus,
+    double? totalOverdue,
+    double? aic,
+    double? chequeReturnCharges,
+    double? legalCharges,
+    double? vehicleReleaseCharges,
+    double? cashHandlingCharges,
+    double? totalOutstanding,
+    bool? assetClassificationNPA,
+    bool? thirtyPlusSixtyOnBooks,
+    String? accountType,
+    bool? isIndividual,
+    bool? isFollowup,
+    bool? isPTP,
+    bool? isCycleDue,
+    String? entityName,
+    DateTime? ptpDate,
+    DateTime? followupDate,
+    String? superVisorVisitStatus,
+    bool? isCustomerVehicleTracebleStatus,
+    String? loanAccountBranchCode,
+    List<ContactNumberEntity>? contactNumberList,
+    bool? is3BrokenPTP,
+    bool? preApprovedSettlementOffer,
+    bool? approvedSettlement,
+  }) {
+    return SRPAccountsListEntity(
+        accountName: accountName ?? this.accountName,
+        loanAccountNumber: loanAccountNumber ?? this.loanAccountNumber,
+        amount: amount ?? this.amount,
+        currentDemand: currentDemand ?? this.currentDemand,
+        lastEmiDate: lastEmiDate ?? this.lastEmiDate,
+        dDate: dDate ?? this.dDate,
+        openingDPD: openingDPD ?? this.openingDPD,
+        currentDPD: currentDPD ?? this.currentDPD,
+        riskType: riskType ?? this.riskType,
+        caseType: caseType ?? this.caseType,
+        ccReferred: ccReferred ?? this.ccReferred,
+        riskRatingText: riskRatingText ?? this.riskRatingText,
+        riskRatingColor: riskRatingColor ?? this.riskRatingColor,
+        allocatedUser: allocatedUser ?? this.allocatedUser,
+        isAllocatedToMyReportee:
+            isAllocatedToMyReportee ?? this.isAllocatedToMyReportee,
+        vehicleRegNumber: vehicleRegNumber ?? this.vehicleRegNumber,
+        legalInitiated: legalInitiated ?? this.legalInitiated,
+        lineOfBusiness: lineOfBusiness ?? this.lineOfBusiness,
+        contractStatus: contractStatus ?? this.contractStatus,
+        clusterId: clusterId ?? this.clusterId,
+        customerEmail: customerEmail ?? this.customerEmail,
+        customerName: customerName ?? this.customerName,
+        repoStatus: repoStatus ?? this.repoStatus,
+        totalOverdue: totalOverdue ?? this.totalOverdue,
+        aic: aic ?? this.aic,
+        legalCharges: legalCharges ?? this.legalCharges,
+        cashHandlingCharges: cashHandlingCharges ?? this.cashHandlingCharges,
+        vehicleReleaseCharges:
+            vehicleReleaseCharges ?? this.vehicleReleaseCharges,
+        chequeReturnCharges: chequeReturnCharges ?? this.chequeReturnCharges,
+        totalOutstanding: totalOutstanding ?? this.totalOutstanding,
+        assetClassificationNPA:
+            assetClassificationNPA ?? this.assetClassificationNPA,
+        accountType: accountType ?? this.accountType,
+        entityName: entityName ?? this.entityName,
+        isIndividual: isIndividual ?? this.isIndividual,
+        isFollowup: isFollowup ?? this.isFollowup,
+        isPTP: isPTP ?? this.isPTP,
+        isCycleDue: isCycleDue ?? this.isCycleDue,
+        followupDate: followupDate ?? this.followupDate,
+        ptpDate: ptpDate ?? this.ptpDate,
+        superVisorVisitStatus:
+            superVisorVisitStatus ?? this.superVisorVisitStatus,
+        thirtyPlusSixtyOnBooks:
+            thirtyPlusSixtyOnBooks ?? this.thirtyPlusSixtyOnBooks,
+        loanAccountBranchCode:
+            loanAccountBranchCode ?? this.loanAccountBranchCode,
+        contactNumberList: contactNumberList ?? this.contactNumberList,
+        is3BrokenPTP: is3BrokenPTP ?? this.is3BrokenPTP,
+        approvedSettlement: approvedSettlement ?? this.approvedSettlement,
+        preApprovedSettlementOffer:
+            preApprovedSettlementOffer ?? this.preApprovedSettlementOffer);
+  }
+
+  @override
+  List<Object?> get props => [
+        accountName,
+        loanAccountNumber,
+        amount,
+        currentDemand,
+        lastEmiDate,
+        dDate,
+        openingDPD,
+        currentDPD,
+        riskType,
+        caseType,
+        ccReferred,
+        riskRatingText,
+        riskRatingColor,
+        allocatedUser,
+        isAllocatedToMyReportee,
+        contactNumberList,
+        loanAccountBranchCode,
+        vehicleRegNumber,
+        legalInitiated,
+        lineOfBusiness,
+        contractStatus,
+        clusterId,
+        customerEmail,
+        customerName,
+        repoStatus,
+        superVisorVisitStatus,
+        totalOverdue,
+        isFollowup,
+        isPTP,
+        isCycleDue,
+        ptpDate,
+        followupDate,
+        is3BrokenPTP,
+        preApprovedSettlementOffer,
+        approvedSettlement
+      ];
+}

@@ -8,6 +8,7 @@ import "package:dls/colors/app_color.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:storage/storage_manager.dart";
+import "package:url_launcher/url_launcher_string.dart";
 import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
@@ -69,18 +70,18 @@ class NotificationListingScreenViewState
       ),
       body: SingleChildScrollView(
         child: BlocConsumer<NotificationBloc, NotificationState>(
-            listener: (context, state) {
+            listener: (context, state) async {
           if (state.networkStatus ?? false) {
             if (state.isNotificationItemClicked ?? false) {
               if (state.selectedNotification?.notificationType ==
                   kReceiptWithErrorNotificationType) {
                 handleReceiptWithErrorNotification();
               } else if (state.selectedNotification?.notificationType ==
-                  kReceiptWithErrorAbmAcmNotificationType) {
-                //TODO: handle ReceiptWithErrorAbmAcmNotificationType
-              } else if (state.selectedNotification?.notificationType ==
-                  kRejectedPisForAbmAcmNotificationType) {
-                //TODO: handle RejectedPisForAbmAcmNotificationType
+                      kReceiptWithErrorAbmAcmNotificationType ||
+                  state.selectedNotification?.notificationType ==
+                      kRejectedPisForAbmAcmNotificationType) {
+                await launchUrlString(
+                    "tel://${state.selectedNotification?.contactNo}");
               } else {
                 onTapNotificationCard(
                     state.selectedNotification ?? NotificationEntity());

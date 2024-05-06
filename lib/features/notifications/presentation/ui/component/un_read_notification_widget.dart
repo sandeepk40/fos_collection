@@ -101,10 +101,10 @@ class UnReadNotificationCardWidget extends StatelessWidget {
             .collectionCommonLocalization.receiptWithErrorNotificationHeader;
 
       case kReceiptWithErrorAbmAcmNotificationType:
-        return "${notificationEntity.userName} has not resolved error reported on ${notificationEntity.noOfReceipts} receipts"; //TODO: add in localizations
+        return "${context.collectionCommonLocalization.errorReceiptNotificationTitlePrefix} ${notificationEntity.userName} ${context.collectionCommonLocalization.errorReceiptNotificationTitlePrefix1} ${notificationEntity.noOfReceipts} ${context.collectionCommonLocalization.errorReceiptNotificationTitleSuffix}";
 
       case kRejectedPisForAbmAcmNotificationType:
-        return "PIS no. ${notificationEntity.pisNumber} has not been actioned.";
+        return "${context.collectionCommonLocalization.rejectedPisNotificationTitlePrefix} ${notificationEntity.pisNumber} ${context.collectionCommonLocalization.rejectedPisNotificationTitleSuffix}";
       default:
         return null;
     }
@@ -137,10 +137,10 @@ class UnReadNotificationCardWidget extends StatelessWidget {
         return "${context.collectionCommonLocalization.receiptErrorNotificationBodyPrefix} ${notificationEntity.receiptNo} ${context.collectionCommonLocalization.receiptErrorNotificationBodySuffix} $noOfDays ${context.collectionCommonLocalization.days}.";
 
       case kReceiptWithErrorAbmAcmNotificationType:
-        return "${notificationEntity.userName} has not resolved ${notificationEntity.noOfReceipts} receipts post error being reported. Click this notification to call and notify the executive to resolve this issue."; //TODO: add text in localization
+        return "${notificationEntity.userName} ${context.collectionCommonLocalization.errorReceiptNotificationContentPrefix} ${notificationEntity.noOfReceipts} ${context.collectionCommonLocalization.errorReceiptNotificationContentSuffix}";
 
       case kRejectedPisForAbmAcmNotificationType:
-        return "PIS no. ${notificationEntity.pisNumber} has not been actioned by FE ${notificationEntity.userName} since last ${DateTime.now().difference(DateTime.parse(notificationEntity.rejectedDate ?? "")).abs().inDays} days. Click this notification to call the FE and notify the executive to rectify this PIS.";
+        return "${context.collectionCommonLocalization.rejectedPisNotificationTitlePrefix} ${notificationEntity.pisNumber} ${context.collectionCommonLocalization.rejectedPisNotificationContentPrefix} ${notificationEntity.userName} ${context.collectionCommonLocalization.rejectedPisNotificationContentPrefix1} ${DateTime.now().difference(DateTime.parse(notificationEntity.rejectedDate ?? "")).abs().inDays} ${context.collectionCommonLocalization.rejectedPisNotificationContentSuffix}";
       default:
         return null;
     }

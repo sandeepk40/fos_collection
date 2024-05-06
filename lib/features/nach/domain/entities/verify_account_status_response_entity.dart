@@ -27,13 +27,13 @@ class VerifyBankAccountStatusResponseEntity with EquatableMixin {
     if (score != null) {
       double actualScore = (score! * 100);
       for (var index = 0; index < nameMatchingEntity.length; index++) {
-        if (actualScore > nameMatchingEntity[index].lowerLimit &&
+        if (actualScore >= nameMatchingEntity[index].lowerLimit &&
             actualScore <= nameMatchingEntity[index].higherLimit) {
           switch (nameMatchingEntity[index].nameMatchRange) {
             case NACHConstants.kAbove80:
               return PennyDropNameMatchingType.above80;
             case NACHConstants.kBetween60To80:
-              return PennyDropNameMatchingType.between60To80;
+            //return PennyDropNameMatchingType.between60To80; //TODO:- Disabling due to SCAN NACH stories are blocked.Please enable once Scan NACH are active.
             case NACHConstants.kBelow60:
               return PennyDropNameMatchingType.below60;
             default:

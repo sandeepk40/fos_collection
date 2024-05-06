@@ -412,7 +412,7 @@ class _AddAdressViewState extends State<AddAdressView> {
                                     hintText: context
                                         .collectionCommonLocalization.taluka,
                                     selectedItem:
-                                        state.addAddressEntity?.taluka,
+                                        state.addAddressEntity?.taluka ?? "",
                                     dropdownItems:
                                         state.addAddressEntity?.talukas ?? [],
                                     width:

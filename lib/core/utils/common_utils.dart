@@ -406,7 +406,7 @@ class CommonUtils {
     return amount > 0 ? amount : 0;
   }
 
-  static String getAddressTypeNotAdded(List<AddressEntity> contactAddresses) {
+  static String getAddressTypeNotAddedAccountDetails(List<ContactAddressEntity>? contactAddresses) {
     List<String> allAddressTypes = [
       kPermanentAddressType,
       kCorrespondenceAddress,
@@ -415,16 +415,56 @@ class CommonUtils {
       kAlternateAddress3,
       kAlternateAddress4
     ];
-    List<String?> addedAddressTypes = contactAddresses
-        .map((e) => e.primaryBorrowerAddressType?.toLowerCase())
-        .toList();
     List<String> missingAddressType = [];
-    allAddressTypes.forEach((addressType) {
-      if (!addedAddressTypes.contains(addressType.toLowerCase())) {
-        missingAddressType.add(addressType);
+    if (contactAddresses != null) {
+      List<String?> addedAddressTypes = contactAddresses
+          .map((e) => e.type?.toLowerCase())
+          .toList();
+      for (var addressType in allAddressTypes) {
+        if (!addedAddressTypes.contains(addressType.toLowerCase())) {
+          missingAddressType.add(addressType);
+        }
       }
-    });
+    }
     return missingAddressType.isNotEmpty ? missingAddressType.first : "";
+  }
+
+  static String getAddressTypeNotAdded(List<AddressEntity>? contactAddresses) {
+    List<String> allAddressTypes = [
+      kPermanentAddressType,
+      kCorrespondenceAddress,
+      kAlternateAddress1,
+      kAlternateAddress2,
+      kAlternateAddress3,
+      kAlternateAddress4
+    ];
+    List<String> missingAddressType = [];
+    if (contactAddresses != null) {
+      List<String?> addedAddressTypes = contactAddresses
+          .map((e) => e.primaryBorrowerAddressType?.toLowerCase())
+          .toList();
+      for (var addressType in allAddressTypes) {
+        if (!addedAddressTypes.contains(addressType.toLowerCase())) {
+          missingAddressType.add(addressType);
+        }
+      }
+    }
+    return missingAddressType.isNotEmpty ? missingAddressType.first : "";
+  }
+
+  static String getPrimaryContactNumberAccountDetails(
+      List<ContactNumberEntity>? contactNumbers) {
+    if (contactNumbers != null && contactNumbers.isNotEmpty) {
+      ContactNumberEntity contactNumberEntity = contactNumbers.firstWhere(
+              (element) =>
+          (element.type ?? "").toLowerCase() ==
+              kPrimaryNumber.toLowerCase(),
+          orElse: () => ContactNumberEntity(
+              phoneNumber: contactNumbers.first.phoneNumber));
+      return contactNumberEntity.phoneNumber.toString();
+    } else {
+      return "";
+    }
   }
 
   static String getPrimaryContactNumber(

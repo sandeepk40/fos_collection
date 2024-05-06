@@ -202,7 +202,7 @@ class AddAddressBloc extends Bloc<AddAddressEvent, AddAddressDataState> {
       LocateFromMapEvent event, Emitter<AddAddressDataState> emit) async {
     AddAddressEntity addAddressEntity =
         state.addAddressEntity ?? AddAddressEntity();
-    PinCodeAddressEnity? pinCodeAddressEnity =
+    PinCodeAddressEnity? pinCodeAddressEnity=
         addAddressRepository?.getAddressFromZipCode(event.pinCode);
     if (pinCodeAddressEnity != null) {
       addAddressEntity.addressLine1 = event.addressLine1;

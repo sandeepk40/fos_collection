@@ -183,8 +183,7 @@ class AddAddressRepositoryImpl extends AddAddressRepository {
           addressLine2: addAddressEntity.addressLine2,
           addressLine3: addAddressEntity.addressLine3,
           phoneNumber: phoneNumber,
-          //cityCode: addAddressEntity.cityVillageCode,
-          cityCode: "33614",
+          cityCode: addAddressEntity.cityVillageCode,
           hpaNo: hpaNumber);
       AddAddressResponseModel responseModel = await _addAddressApi
           .addAddressForHpa(addAddressRequestModel: addAddressRequestModel);

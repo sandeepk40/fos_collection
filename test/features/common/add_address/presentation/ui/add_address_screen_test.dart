@@ -610,4 +610,408 @@ void main() {
     await tester.tap(backIcon);
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
   });
+
+  testWidgets(
+      "Add Address locate from map Pin Code Found in master DB with cities",
+      (WidgetTester tester) async {
+    final MockAddAddressApi mockAddAddressApi = MockAddAddressApi();
+
+    final MockContactDetailsApi mockContactDetailsApi = MockContactDetailsApi();
+
+    CustomerContactDetailsRepository customerContactDetailsRepository =
+        CustomerContactDetailsRepositoryImpl(
+            customerContactDetailsApi: mockContactDetailsApi,
+            networkInfo: MockNetWorkConnectivity());
+
+    final AddAddressRepository addAddressRepository = AddAddressRepositoryImpl(
+        networkInfo: MockNetWorkConnectivity(),
+        customerContactDetailsRepository: customerContactDetailsRepository,
+        addAddressApi: mockAddAddressApi,
+        allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+        masterDatabaseConnector: MockMasterDatabaseConnector());
+
+    final AddAddressBloc addAddressBloc = AddAddressBloc(
+      addAddressRepository: addAddressRepository,
+    );
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<AddAddressBloc>(
+        create: (_) => addAddressBloc,
+        child: AddAdressView(
+          addressType: "Correspondence Address",
+          phoneNumber: "12345666",
+          hpaNumber: "12345678",
+          addAddressScreenActions: MockAddAddressScreenActions(),
+        ),
+      ),
+    );
+
+    addAddressBloc.add(LocateFromMapEvent(
+        city: "YamunaNagar",
+        district: "YamunaNagar",
+        latitude: 0,
+        longitude: 0,
+        state: "Haryana",
+        addressLine1: "Test1",
+        addressLine2: "Test1",
+        addressLine3: "Test",
+        fullAddress: "Test 123",
+        pinCode: "135002"));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byKey(AddAddressWidgetKeys.scaffold), findsOneWidget);
+    expect(find.byKey(AddAddressWidgetKeys.addAddressFieldContainer),
+        findsOneWidget);
+
+    addAddressBloc.add(SubmitButtonEvent(
+        hpaNumber: "12345678",
+        phoneNumber: "123456789",
+        addressType: "Correspondence Address"));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+  });
+
+  testWidgets("Add Address locate from map Pin Code Not Valid",
+      (WidgetTester tester) async {
+    final MockAddAddressApi mockAddAddressApi = MockAddAddressApi();
+
+    final MockContactDetailsApi mockContactDetailsApi = MockContactDetailsApi();
+
+    CustomerContactDetailsRepository customerContactDetailsRepository =
+        CustomerContactDetailsRepositoryImpl(
+            customerContactDetailsApi: mockContactDetailsApi,
+            networkInfo: MockNetWorkConnectivity());
+
+    final AddAddressRepository addAddressRepository = AddAddressRepositoryImpl(
+        networkInfo: MockNetWorkConnectivity(),
+        customerContactDetailsRepository: customerContactDetailsRepository,
+        addAddressApi: mockAddAddressApi,
+        allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+        masterDatabaseConnector: MockMasterDatabaseConnectorDataNotFound());
+
+    final AddAddressBloc addAddressBloc = AddAddressBloc(
+      addAddressRepository: addAddressRepository,
+    );
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<AddAddressBloc>(
+        create: (_) => addAddressBloc,
+        child: AddAdressView(
+          addressType: "Correspondence Address",
+          phoneNumber: "12345666",
+          hpaNumber: "12345678",
+          addAddressScreenActions: MockAddAddressScreenActions(),
+        ),
+      ),
+    );
+
+    addAddressBloc.add(LocateFromMapEvent(
+        city: "YamunaNagar",
+        district: "YamunaNagar",
+        latitude: 0,
+        longitude: 0,
+        state: "Haryana",
+        addressLine1: "Test1",
+        addressLine2: "Test1",
+        addressLine3: "Test",
+        fullAddress: "Test 123",
+        pinCode: "135002"));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byKey(AddAddressWidgetKeys.scaffold), findsOneWidget);
+    expect(find.byKey(AddAddressWidgetKeys.addAddressFieldContainer),
+        findsOneWidget);
+
+    addAddressBloc.add(SubmitButtonEvent(
+        hpaNumber: "12345678",
+        phoneNumber: "123456789",
+        addressType: "Correspondence Address"));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+  });
+
+  testWidgets(
+      "Add Address locate from map Pin Code Multiple Cities and Single Taluks",
+      (WidgetTester tester) async {
+    final MockAddAddressApi mockAddAddressApi = MockAddAddressApi();
+
+    final MockContactDetailsApi mockContactDetailsApi = MockContactDetailsApi();
+
+    CustomerContactDetailsRepository customerContactDetailsRepository =
+        CustomerContactDetailsRepositoryImpl(
+            customerContactDetailsApi: mockContactDetailsApi,
+            networkInfo: MockNetWorkConnectivity());
+
+    final AddAddressRepository addAddressRepository = AddAddressRepositoryImpl(
+        networkInfo: MockNetWorkConnectivity(),
+        customerContactDetailsRepository: customerContactDetailsRepository,
+        addAddressApi: mockAddAddressApi,
+        allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+        masterDatabaseConnector:
+            MockMasterDatabaseConnectorDataMultipleCities());
+
+    final AddAddressBloc addAddressBloc = AddAddressBloc(
+      addAddressRepository: addAddressRepository,
+    );
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<AddAddressBloc>(
+        create: (_) => addAddressBloc,
+        child: AddAdressView(
+          addressType: "Correspondence Address",
+          phoneNumber: "12345666",
+          hpaNumber: "12345678",
+          addAddressScreenActions: MockAddAddressScreenActions(),
+        ),
+      ),
+    );
+
+    addAddressBloc.add(LocateFromMapEvent(
+        city: "YamunaNagar",
+        district: "YamunaNagar",
+        latitude: 0,
+        longitude: 0,
+        state: "Haryana",
+        addressLine1: "Test1",
+        addressLine2: "Test1",
+        addressLine3: "Test",
+        fullAddress: "Test 123",
+        pinCode: "135002"));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byKey(AddAddressWidgetKeys.scaffold), findsOneWidget);
+    expect(find.byKey(AddAddressWidgetKeys.addAddressFieldContainer),
+        findsOneWidget);
+
+    addAddressBloc.add(SubmitButtonEvent(
+        hpaNumber: "12345678",
+        phoneNumber: "123456789",
+        addressType: "Correspondence Address"));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+  });
+
+  testWidgets(
+      "Add Address locate from map Pin Code Single Cities and Multiple Taluks",
+      (WidgetTester tester) async {
+    final MockAddAddressApi mockAddAddressApi = MockAddAddressApi();
+
+    final MockContactDetailsApi mockContactDetailsApi = MockContactDetailsApi();
+
+    CustomerContactDetailsRepository customerContactDetailsRepository =
+        CustomerContactDetailsRepositoryImpl(
+            customerContactDetailsApi: mockContactDetailsApi,
+            networkInfo: MockNetWorkConnectivity());
+
+    final AddAddressRepository addAddressRepository = AddAddressRepositoryImpl(
+        networkInfo: MockNetWorkConnectivity(),
+        customerContactDetailsRepository: customerContactDetailsRepository,
+        addAddressApi: mockAddAddressApi,
+        allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+        masterDatabaseConnector:
+            MockMasterDatabaseConnectorDataSingleCityMultipleTalukas());
+
+    final AddAddressBloc addAddressBloc = AddAddressBloc(
+      addAddressRepository: addAddressRepository,
+    );
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<AddAddressBloc>(
+        create: (_) => addAddressBloc,
+        child: AddAdressView(
+          addressType: "Correspondence Address",
+          phoneNumber: "12345666",
+          hpaNumber: "12345678",
+          addAddressScreenActions: MockAddAddressScreenActions(),
+        ),
+      ),
+    );
+
+    addAddressBloc.add(LocateFromMapEvent(
+        city: "YamunaNagar",
+        district: "YamunaNagar",
+        latitude: 0,
+        longitude: 0,
+        state: "Haryana",
+        addressLine1: "Test1",
+        addressLine2: "Test1",
+        addressLine3: "Test",
+        fullAddress: "Test 123",
+        pinCode: "135002"));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byKey(AddAddressWidgetKeys.scaffold), findsOneWidget);
+    expect(find.byKey(AddAddressWidgetKeys.addAddressFieldContainer),
+        findsOneWidget);
+
+    addAddressBloc.add(SubmitButtonEvent(
+        hpaNumber: "12345678",
+        phoneNumber: "123456789",
+        addressType: "Correspondence Address"));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+  });
+
+  testWidgets("Add Address locate from map update city event",
+      (WidgetTester tester) async {
+    final MockAddAddressApi mockAddAddressApi = MockAddAddressApi();
+
+    final MockContactDetailsApi mockContactDetailsApi = MockContactDetailsApi();
+
+    CustomerContactDetailsRepository customerContactDetailsRepository =
+        CustomerContactDetailsRepositoryImpl(
+            customerContactDetailsApi: mockContactDetailsApi,
+            networkInfo: MockNetWorkConnectivity());
+
+    final AddAddressRepository addAddressRepository = AddAddressRepositoryImpl(
+        networkInfo: MockNetWorkConnectivity(),
+        customerContactDetailsRepository: customerContactDetailsRepository,
+        addAddressApi: mockAddAddressApi,
+        allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+        masterDatabaseConnector:
+            MockMasterDatabaseConnectorDataMultipleCities());
+
+    final AddAddressBloc addAddressBloc = AddAddressBloc(
+      addAddressRepository: addAddressRepository,
+    );
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<AddAddressBloc>(
+        create: (_) => addAddressBloc,
+        child: AddAdressView(
+          addressType: "Correspondence Address",
+          phoneNumber: "12345666",
+          hpaNumber: "12345678",
+          addAddressScreenActions: MockAddAddressScreenActions(),
+        ),
+      ),
+    );
+
+    addAddressBloc.add(LocateFromMapEvent(
+        city: "YamunaNagar",
+        district: "YamunaNagar",
+        latitude: 0,
+        longitude: 0,
+        state: "Haryana",
+        addressLine1: "Test1",
+        addressLine2: "Test1",
+        addressLine3: "Test",
+        fullAddress: "Test 123",
+        pinCode: "135002"));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    addAddressBloc.add(UpdateCityEvent(pinCode: "135002", cityName: "Erode"));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byKey(AddAddressWidgetKeys.scaffold), findsOneWidget);
+    expect(find.byKey(AddAddressWidgetKeys.addAddressFieldContainer),
+        findsOneWidget);
+
+    addAddressBloc.add(SubmitButtonEvent(
+        hpaNumber: "12345678",
+        phoneNumber: "123456789",
+        addressType: "Correspondence Address"));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+  });
+
+  testWidgets("Add Address locate from map and do chnages on address",
+      (WidgetTester tester) async {
+    final MockAddAddressApi mockAddAddressApi = MockAddAddressApi();
+
+    final MockContactDetailsApi mockContactDetailsApi = MockContactDetailsApi();
+
+    CustomerContactDetailsRepository customerContactDetailsRepository =
+        CustomerContactDetailsRepositoryImpl(
+            customerContactDetailsApi: mockContactDetailsApi,
+            networkInfo: MockNetWorkConnectivity());
+
+    final AddAddressRepository addAddressRepository = AddAddressRepositoryImpl(
+        networkInfo: MockNetWorkConnectivity(),
+        customerContactDetailsRepository: customerContactDetailsRepository,
+        addAddressApi: mockAddAddressApi,
+        allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+        masterDatabaseConnector:
+            MockMasterDatabaseConnectorDataMultipleCities());
+
+    final AddAddressBloc addAddressBloc = AddAddressBloc(
+      addAddressRepository: addAddressRepository,
+    );
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<AddAddressBloc>(
+        create: (_) => addAddressBloc,
+        child: AddAdressView(
+          addressType: "Correspondence Address",
+          phoneNumber: "12345666",
+          hpaNumber: "12345678",
+          addAddressScreenActions: MockAddAddressScreenActions(),
+        ),
+      ),
+    );
+
+    addAddressBloc.add(LocateFromMapEvent(
+        city: "YamunaNagar",
+        district: "YamunaNagar",
+        latitude: 0,
+        longitude: 0,
+        state: "Haryana",
+        addressLine1: "Test1",
+        addressLine2: "Test1",
+        addressLine3: "Test",
+        fullAddress: "Test 123",
+        pinCode: "135002"));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    addAddressBloc.add(UpdateFieldDataEvent(
+        addAddressFields: AddAddressFields.addressLine1, value: "test2"));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byKey(AddAddressWidgetKeys.scaffold), findsOneWidget);
+    expect(find.byKey(AddAddressWidgetKeys.addAddressFieldContainer),
+        findsOneWidget);
+
+    addAddressBloc.add(SubmitButtonEvent(
+        hpaNumber: "12345678",
+        phoneNumber: "123456789",
+        addressType: "Correspondence Address"));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+  });
 }

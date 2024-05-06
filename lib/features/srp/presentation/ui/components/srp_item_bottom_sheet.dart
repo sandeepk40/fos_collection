@@ -20,9 +20,57 @@ class SRPItemBottomSheet extends StatefulWidget {
 
 class _SRPItemBottomSheetState extends State<SRPItemBottomSheet> {
   bool isSwipeUp = false;
-
+  final PageController _pageController = PageController();
+  int _activePage = 0;
   @override
   Widget build(BuildContext context) {
+    List<Widget> allocatedAccountsCards = [
+      AllocatedAccountCard(
+        accountName: "Balram Naidu",
+        loanAccountNumber: "LOREM123456354",
+        amount: "₹X,XX,XXX",
+        currentDemand: "₹X,XX,XXX",
+        riskType: RiskType.mediumRisk,
+        dDate: "05 Jun 23",
+        openingDPD: "10",
+        currentDPD: "23",
+        ccReferred: false,
+        caseType: CaseType.sbc,
+        riskRatingText: "Hight Risk",
+        riskRatingColor: context.getColor(AppColor.primary_red),
+        contactNumberEntity: [],
+      ),
+      AllocatedAccountCard(
+        accountName: "Gopinath",
+        loanAccountNumber: "LOREM123456354",
+        amount: "₹X,XX,XXX",
+        currentDemand: "₹X,XX,XXX",
+        riskType: RiskType.mediumRisk,
+        dDate: "05 Jun 23",
+        openingDPD: "10",
+        currentDPD: "23",
+        ccReferred: false,
+        caseType: CaseType.sbc,
+        riskRatingText: "Hight Risk",
+        riskRatingColor: context.getColor(AppColor.primary_red),
+        contactNumberEntity: [],
+      ),
+      AllocatedAccountCard(
+        accountName: "Sanjay",
+        loanAccountNumber: "LOREM123456354",
+        amount: "₹X,XX,XXX",
+        currentDemand: "₹X,XX,XXX",
+        riskType: RiskType.mediumRisk,
+        dDate: "05 Jun 23",
+        openingDPD: "10",
+        currentDPD: "23",
+        ccReferred: false,
+        caseType: CaseType.sbc,
+        riskRatingText: "Hight Risk",
+        riskRatingColor: context.getColor(AppColor.primary_red),
+        contactNumberEntity: [],
+      ),
+    ];
     var size = MediaQuery.of(context).size;
     return AnimatedPositioned(
       curve: Curves.decelerate,
@@ -132,6 +180,7 @@ class _SRPItemBottomSheetState extends State<SRPItemBottomSheet> {
                             Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisSize: MainAxisSize.min,
                                 children: [
                                   Padding(
                                     padding: const EdgeInsets.only(
@@ -144,29 +193,62 @@ class _SRPItemBottomSheetState extends State<SRPItemBottomSheet> {
                                     ),
                                   ),
                                   SizedBox(height: Constants.kSize10),
-                                  AllocatedAccountCard(
-                                    accountName: "Balram Naidu",
-                                    loanAccountNumber: "LOREM123456354",
-                                    amount: "₹X,XX,XXX",
-                                    currentDemand: "₹X,XX,XXX",
-                                    riskType: RiskType.mediumRisk,
-                                    dDate: "05 Jun 23",
-                                    openingDPD: "10",
-                                    currentDPD: "23",
-                                    ccReferred: false,
-                                    caseType: CaseType.sbc,
-                                    riskRatingText: "Hight Risk",
-                                    riskRatingColor:
-                                        context.getColor(AppColor.primary_red),
-                                    contactNumberEntity: [],
-                                  )
+                                  Container(
+                                    height: size.height * 0.27,
+                                    child: PageView.builder(
+                                      controller: _pageController,
+                                      onPageChanged: (int page) {
+                                        setState(() {
+                                          _activePage = page;
+                                        });
+                                      },
+                                      itemCount: allocatedAccountsCards.length,
+                                      itemBuilder: (context, index) {
+                                        return allocatedAccountsCards[(index)];
+                                      },
+                                    ),
+                                  ),
+                                  Container(
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: List<Widget>.generate(
+                                          allocatedAccountsCards.length,
+                                          (index) => Padding(
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                        horizontal: 6),
+                                                child: InkWell(
+                                                  onTap: () {
+                                                    _pageController
+                                                        .animateToPage(index,
+                                                            duration:
+                                                                const Duration(
+                                                                    milliseconds:
+                                                                        300),
+                                                            curve:
+                                                                Curves.easeIn);
+                                                  },
+                                                  child: CircleAvatar(
+                                                    radius: 4,
+                                                    backgroundColor:
+                                                        _activePage == index
+                                                            ? Colors.amber
+                                                            : Colors.grey,
+                                                  ),
+                                                ),
+                                              )),
+                                    ),
+                                  ),
                                 ],
                               ),
                             ),
                           ],
                         ),
                       ),
-                      SizedBox(height: Constants.kSize60),
+                      SizedBox(
+                        height: Constants.kSize16,
+                      ),
                       Padding(
                         padding: const EdgeInsets.symmetric(
                             horizontal: Constants.kSize20),
@@ -179,7 +261,7 @@ class _SRPItemBottomSheetState extends State<SRPItemBottomSheet> {
                         ),
                       ),
                     ],
-                  )
+                  ),
               ],
             ),
           ),

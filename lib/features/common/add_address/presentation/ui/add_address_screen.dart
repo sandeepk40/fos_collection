@@ -385,8 +385,6 @@ class _AddAdressViewState extends State<AddAdressView> {
                                     selectedItem:
                                         state.addAddressEntity?.cityVillage ??
                                             "",
-                                    errorIcon: FOSIcons.error_icon,
-                                    errorText: kRequiredFieldMsg,
                                     dropdownItems:
                                         state.addAddressEntity?.cities ?? [],
                                     width:
@@ -415,8 +413,6 @@ class _AddAdressViewState extends State<AddAdressView> {
                                         .collectionCommonLocalization.taluka,
                                     selectedItem:
                                         state.addAddressEntity?.taluka,
-                                    errorIcon: FOSIcons.error_icon,
-                                    errorText: kRequiredFieldMsg,
                                     dropdownItems:
                                         state.addAddressEntity?.talukas ?? [],
                                     width:
@@ -447,46 +443,6 @@ class _AddAdressViewState extends State<AddAdressView> {
                                     textEditingControllerState ??
                                         TextEditingController(),
                               ),
-                              // OutlinedTextFieldWidgetV2(
-                              //   isMandatory: true,
-                              //   labelText: context.collectionCommonLocalization
-                              //       .cityVillageLocation,
-                              //   hintText: "",
-                              //   onChanged: (value) {},
-                              //   editEnabled: false,
-                              //   textEditingController:
-                              //       textEditingControllerCity ??
-                              //           TextEditingController(),
-                              // ),
-                              // OutlinedTextFieldWidgetV2(
-                              //   editEnabled: false,
-                              //   hintText: "",
-                              //   labelText:
-                              //       context.collectionCommonLocalization.taluka,
-                              //   textEditingController:
-                              //       textEditingControllerTaluka ??
-                              //           TextEditingController(),
-                              // ),
-                              // OutlinedTextFieldWidgetV2(
-                              //   isMandatory: true,
-                              //   editEnabled: false,
-                              //   hintText: "",
-                              //   labelText: context
-                              //       .collectionCommonLocalization.district,
-                              //   textEditingController:
-                              //       textEditingControllerDistrict ??
-                              //           TextEditingController(),
-                              // ),
-                              // OutlinedTextFieldWidgetV2(
-                              //   isMandatory: true,
-                              //   editEnabled: false,
-                              //   hintText: "",
-                              //   labelText:
-                              //       context.collectionCommonLocalization.state,
-                              //   textEditingController:
-                              //       textEditingControllerState ??
-                              //           TextEditingController(),
-                              // ),
                             ],
                           ),
                         ),

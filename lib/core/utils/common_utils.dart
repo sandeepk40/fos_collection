@@ -450,5 +450,4 @@ class CommonUtils {
     // Use RegExp.hasMatch() to check if the entire string matches the pattern
     return pattern.hasMatch(inputString);
   }
-
 }

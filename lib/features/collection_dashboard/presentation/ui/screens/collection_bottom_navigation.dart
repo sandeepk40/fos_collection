@@ -341,8 +341,6 @@ class _CollectionBottomNavigationViewState
   ClipRRect getBottomSheetWidget({required bool isOnline}) {
     final List<IconData> utilitiesFirstPage = [
       FOSIcons.suggested_route_plan,
-      // FOSIcons.content_lib,
-      // FOSIcons.handshake_black,
       FOSIcons.support_agent_black,
       FOSIcons.upload_icon,
       FOSIcons.link,
@@ -350,8 +348,6 @@ class _CollectionBottomNavigationViewState
 
     final List<String> gridFirstTitleList = [
       context.collectionCommonLocalization.suggestedRoutePlan,
-      // context.collectionCommonLocalization.contentLibrary,
-      // context.collectionCommonLocalization.referToWin,
       context.collectionCommonLocalization.helpdeskText,
       context.collectionCommonLocalization.uploadDebugText,
       context.collectionCommonLocalization.quickLink,
@@ -359,8 +355,6 @@ class _CollectionBottomNavigationViewState
 
     final List<String> networkSensitiveMenuOptions = [
       context.collectionCommonLocalization.suggestedRoutePlan,
-      // context.collectionCommonLocalization.contentLibrary,
-      // context.collectionCommonLocalization.referToWin,
       context.collectionCommonLocalization.helpdeskText,
       context.collectionCommonLocalization.quickLink,
     ];
@@ -422,8 +416,6 @@ class _CollectionBottomNavigationViewState
                   gridOneIconList: utilitiesFirstPage,
                   onTap: (index) {
                     switch (index) {
-                      case 0:
-                        break;
                       case 1:
                         {
                           Navigator.push(
@@ -447,10 +439,6 @@ class _CollectionBottomNavigationViewState
                             return QuickLinksScreen();
                           }));
                         }
-                        break;
-                      case 4:
-                        break;
-                      case 5:
                         break;
                     }
                   },

@@ -214,6 +214,7 @@ class PaymentReceiptEntity {
     PaymentHistoryItemEntity itemEntity,
     AllocatedAccountEntity accountEntity,
     UserInfoEntity userInfoEntity,
+    String? encriptedValue,
   ) {
     return PaymentReceiptEntity(
         branch: paymentHistoryEntity.branch,
@@ -241,7 +242,7 @@ class PaymentReceiptEntity {
         asOnDate: DateFormat("dd-MM-yyyy HH:mm:ss").format(DateTime.now()),
         gstinNo: paymentHistoryEntity.gstinnumber,
         branchAddr: paymentHistoryEntity.mahindraFinanceBranchAddress,
-        qrCodeData: "");
+        qrCodeData: encriptedValue ?? "");
   }
 }
 

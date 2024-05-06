@@ -285,7 +285,7 @@ class AccountDetailsBloc
     }
   }
 
-  Future _generateQRLinkData(
+  Future<String> _generateQRLinkData(
       {required String refType,
       required String refNo,
       required String headerKey}) async {
@@ -303,9 +303,9 @@ class AccountDetailsBloc
             getQRDataRequestModel: GetQRDataRequestModel(
                 encryptionValue: plainTextValueRequestBody));
     if (result is Success<GetQRDataResponseModel>) {
-      receiptEntity?.qrCodeData = result.data.data?.encryptionValue;
+      return result.data.data?.encryptionValue ?? "";
     } else {
-      receiptEntity?.qrCodeData = jsonEncode(plainTextValueRequestBody);
+      return jsonEncode(plainTextValueRequestBody);
     }
   }
 
@@ -314,11 +314,12 @@ class AccountDetailsBloc
     emit(state.copyWith(
         status: AccountDetailStatus.printReceiptLoading,
         isPrinterConnected: state.isPrinterConnected ?? false));
-        
-    await _generateQRLinkData(
+
+    var encriptedValue = await _generateQRLinkData(
         refNo: event.itemEntity.receiptNo ?? "",
         refType: "RT",
         headerKey: event.itemEntity.receiptHeaderKey ?? "");
+      
     if (event.printerName.startsWith(kEvolutePrefix)) {
       printerName = kEvolutePrefix;
       if (state.isPrinterConnected == true) {
@@ -341,7 +342,7 @@ class AccountDetailsBloc
                 .fetchAccountForSelectedHPA(event.historyEntity.hpaNo);
 
             receiptEntity = PaymentReceiptEntity().copy(event.historyEntity,
-                event.itemEntity, result!, userInfoEntity ?? UserInfoEntity());
+                event.itemEntity, result!, userInfoEntity ?? UserInfoEntity(),encriptedValue);
             await Future.delayed(Duration(seconds: 4));
             emit(state.copyWith(
                 status: AccountDetailStatus.printReceiptSuccess,
@@ -384,7 +385,7 @@ class AccountDetailsBloc
                 .fetchAccountForSelectedHPA(event.historyEntity.hpaNo);
 
             receiptEntity = PaymentReceiptEntity().copy(event.historyEntity,
-                event.itemEntity, result!, userInfoEntity ?? UserInfoEntity());
+                event.itemEntity, result!, userInfoEntity ?? UserInfoEntity(),encriptedValue);
             await Future.delayed(Duration(seconds: 4));
             emit(state.copyWith(
                 status: AccountDetailStatus.printReceiptSuccess,

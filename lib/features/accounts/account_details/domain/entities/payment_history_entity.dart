@@ -215,6 +215,7 @@ class PaymentReceiptEntity {
     PaymentHistoryItemEntity itemEntity,
     AllocatedAccountEntity accountEntity,
     UserInfoEntity userInfoEntity,
+    String? encriptedValue,
   ) {
     return PaymentReceiptEntity(
       branch: paymentHistoryEntity.branch,

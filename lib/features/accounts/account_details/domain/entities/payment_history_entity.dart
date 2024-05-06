@@ -220,7 +220,7 @@ class PaymentReceiptEntity {
     return PaymentReceiptEntity(
       branch: paymentHistoryEntity.branch,
       state: paymentHistoryEntity.state,
-      hdrKey: "",
+      hdrKey: itemEntity.receiptHeaderKey,
       macNo: "",
       contractNo: paymentHistoryEntity.hpaNo,
       dateTime: itemEntity.paymentDate,

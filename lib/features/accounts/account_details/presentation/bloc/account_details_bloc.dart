@@ -314,10 +314,11 @@ class AccountDetailsBloc
     emit(state.copyWith(
         status: AccountDetailStatus.printReceiptLoading,
         isPrinterConnected: state.isPrinterConnected ?? false));
+        
     await _generateQRLinkData(
-        refNo: receiptEntity?.receiptNo ?? "",
+        refNo: event.itemEntity.receiptNo ?? "",
         refType: "RT",
-        headerKey: receiptEntity?.hdrKey ?? "");
+        headerKey: event.itemEntity.receiptHeaderKey ?? "");
     if (event.printerName.startsWith(kEvolutePrefix)) {
       printerName = kEvolutePrefix;
       if (state.isPrinterConnected == true) {

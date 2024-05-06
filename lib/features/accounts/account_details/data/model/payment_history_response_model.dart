@@ -103,7 +103,7 @@ class DenominationEntity {
   int quantity = 0;
   @JsonKey(name: "amount", defaultValue: 0.0)
   double total = 0;
-  DenominationEntity(this.value,this.quantity,this.total);
+  DenominationEntity(this.value, this.quantity, this.total);
 
   factory DenominationEntity.fromJson(Map<String, dynamic> json) =>
       _$DenominationEntityFromJson(json);
@@ -118,7 +118,10 @@ class PaymentsData {
 
   @JsonKey(name: "receiptNo", defaultValue: "")
   late String? receiptNo;
-  
+
+  @JsonKey(name: "receiptHeaderKey", defaultValue: "")
+  late String? receiptHeaderKey;
+
   @JsonKey(name: "amount", defaultValue: 0.00)
   late double? amount;
 
@@ -146,20 +149,19 @@ class PaymentsData {
   @JsonKey(name: "transactionDetails", defaultValue: [])
   late List<TransactionType>? transactionDetails;
 
-  PaymentsData(
-      {
-        this.paymentId,
-        this.receiptNo,
-        this.amount,
-        this.paymentDate,
-        this.paymentMode,
-        this.denominationList,
-        this.mobileNo,
-        this.instrumentNo,
-        this.instrumentDate,
-        this.ifscCode,
-        this.transactionDetails,
-      });
+  PaymentsData({
+    this.paymentId,
+    this.receiptNo,
+    this.amount,
+    this.paymentDate,
+    this.paymentMode,
+    this.denominationList,
+    this.mobileNo,
+    this.instrumentNo,
+    this.instrumentDate,
+    this.ifscCode,
+    this.transactionDetails,
+  });
 
   factory PaymentsData.fromJson(Map<String, dynamic> json) =>
       _$PaymentsDataFromJson(json);

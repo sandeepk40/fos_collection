@@ -184,7 +184,7 @@ class PrinterUtils{
    
     receiptBuffer.write(formatString(
         kDate,
-        DateFormat("dd-MM-yyyy HH:mm:ss")
+        DateFormat(DateFormater.ddMMyyyyHHmmss)
             .format(DateTime.parse(receiptEntity.dateTime ?? ""))));
     receiptBuffer.write(formatString(kReceptNo, receiptEntity.receiptNo ?? ""));
     receiptBuffer.write(formatString(kRcptAmt, receiptEntity.receiptAmt ?? "0"));

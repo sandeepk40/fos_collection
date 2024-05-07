@@ -1,5 +1,6 @@
 import "dart:collection";
 import "package:equatable/equatable.dart";
+import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../data/model/payment_history_response_model.dart";
 import "../../presentation/ui/components/table_widget.dart";
@@ -232,7 +233,7 @@ class PaymentReceiptEntity {
       custAddress: accountEntity.addressEntity?.first?.address() ?? "",
       empName: '${userInfoEntity.name}  ${userInfoEntity.empCode}',
       outstanding: itemEntity.amount.toString(),
-      asOnDate: DateFormat("dd-MM-yyyy HH:mm:ss").format(DateTime.now()),
+      asOnDate: DateFormat(DateFormater.ddMMyyyyHHmmss).format(DateTime.now()),
       gstinNo: paymentHistoryEntity.gstinnumber,
       branchAddr: paymentHistoryEntity.mahindraFinanceBranchAddress,
     );

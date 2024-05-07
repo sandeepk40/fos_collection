@@ -47,8 +47,9 @@ class LinkedLoanScreen extends StatelessWidget {
   LinkedLoanScreen(
       {super.key,
       required this.accountDetailsEntity,
-        LinkedLoanScreenActions? linkedLoanScreenActions}){
-    this.linkedLoanScreenActions = linkedLoanScreenActions ?? LinkedLoanScreenActions();
+      LinkedLoanScreenActions? linkedLoanScreenActions}) {
+    this.linkedLoanScreenActions =
+        linkedLoanScreenActions ?? LinkedLoanScreenActions();
   }
   @override
   Widget build(BuildContext context) {
@@ -372,11 +373,20 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
                                                           (linkedLoanAccount
                                                                   ?.isAllocatedToMyReportee ??
                                                               false))) {
-                                                    _navigateToAccountDetailScreen(
-                                                        context: context,
-                                                        linkedLoanState: state,
-                                                        linkedLoanItemEntity:
-                                                            linkedLoanAccount);
+                                                    widget
+                                                        .linkedLoanScreenActions
+                                                        ?.navigateToAccountDetailScreen(
+                                                            context,
+                                                            hpaNumber:
+                                                                linkedLoanAccount
+                                                                    ?.hpaNo,
+                                                            contactNumbers: state
+                                                                    .linkedLoanDataEntity
+                                                                    ?.contactNumberList ??
+                                                                [],
+                                                            userName: state
+                                                                .linkedLoanDataEntity
+                                                                ?.customerName);
                                                   } else {
                                                     _nonAllocatedUserPopup(
                                                         context,
@@ -400,11 +410,20 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
                                                         actions: widget
                                                             .linkedLoanScreenActions);
                                                   } else {
-                                                    _navigateToAccountDetailScreen(
-                                                        context: context,
-                                                        linkedLoanState: state,
-                                                        linkedLoanItemEntity:
-                                                            linkedLoanAccount);
+                                                    widget
+                                                        .linkedLoanScreenActions
+                                                        ?.navigateToAccountDetailScreen(
+                                                            context,
+                                                            hpaNumber:
+                                                                linkedLoanAccount
+                                                                    ?.hpaNo,
+                                                            contactNumbers: state
+                                                                    .linkedLoanDataEntity
+                                                                    ?.contactNumberList ??
+                                                                [],
+                                                            userName: state
+                                                                .linkedLoanDataEntity
+                                                                ?.customerName);
                                                   }
                                                 }
                                               },
@@ -434,29 +453,6 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
     );
   }
 
-  void _navigateToAccountDetailScreen(
-      {required BuildContext context,
-      required LinkedLoanState linkedLoanState,
-      required LinkedLoanItemEntity? linkedLoanItemEntity}) {
-    collectionGlobalNavigatorKey.currentState?.pop(
-      MaterialPageRoute(
-        /* settings: RouteSettings(
-          name: AppRouteNames.accountDetails,
-        ),*/
-        builder: (context) {
-          return AccountDetailsScreen(
-            hpaNumber: linkedLoanItemEntity?.hpaNo ?? "",
-            contactNumbers:
-                linkedLoanState.linkedLoanDataEntity?.contactNumberList ?? [],
-            userName: linkedLoanState.linkedLoanDataEntity?.customerName,
-            customerEmail: "",
-            contactAddresses: [],
-          );
-        },
-      ),
-    );
-  }
-
   void _nonAllocatedUserPopup(BuildContext linkedLoanContext,
       {required String hpaNumber, LinkedLoanScreenActions? actions}) {
     showDialog(
@@ -472,11 +468,13 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
               context.collectionCommonLocalization.paymentBottomBarText,
           onPrimaryButtonClick: () {
             Navigator.pop(context);
-            widget.linkedLoanScreenActions?.onRecordPTPAndMOMButtonTap(linkedLoanContext, hpaNumber);
+            widget.linkedLoanScreenActions
+                ?.onRecordPTPAndMOMButtonTap(linkedLoanContext, hpaNumber);
           },
           onSecondaryButtonClick: () {
             Navigator.pop(context);
-            widget.linkedLoanScreenActions?.onPaymentButtonTap(linkedLoanContext, hpaNumber);
+            widget.linkedLoanScreenActions
+                ?.onPaymentButtonTap(linkedLoanContext, hpaNumber);
           },
           isCloseButtonVisible: true,
           onCloseButtonClick: () {

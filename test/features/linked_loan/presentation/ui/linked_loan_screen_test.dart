@@ -1,6 +1,7 @@
 import "package:database/user/user_account_database_connector.dart";
 import "package:dio/dio.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
+import "package:dls/widgets/buttons/outlined_buttons/outlined_button_widget.dart";
 import "package:dls/widgets/filter/filter_keys.dart";
 import "package:dls/widgets/filter/presentation/ui/filter_widget.dart";
 import "package:dls/widgets/filter_chip/filter_chip_widget.dart";
@@ -652,4 +653,183 @@ void main() {
     await tester.tap(navigateButton);
     await tester.pumpAndSettle();
   });
+
+  testWidgets("Linked loan Details Screen - OnTap Account Card FE User",
+      (WidgetTester tester) async {
+    final MockLinkedLoanFilterSuccessApi mockLinkedLoanFilterSuccessApi =
+        MockLinkedLoanFilterSuccessApi();
+    final MockLinkedLoanSuccessApi mockLinkedLoanSuccessApi =
+        MockLinkedLoanSuccessApi();
+    final MockLinkedLoanExecutiveSuccessApi mockLinkedLoanExecutiveSuccessApi =
+        MockLinkedLoanExecutiveSuccessApi();
+    linkedLoanFilterRepositoryImpl = LinkedLoanFilterRepositoryImpl(
+      networkInfo: MockNetworkConnectivityInfo(),
+      linkedLoanFilterApi: mockLinkedLoanFilterSuccessApi,
+    );
+    linkedLoanExecutiveRepositoryImpl = LinkedLoanExecutiveRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        linkedLoanExecutiveApi: mockLinkedLoanExecutiveSuccessApi);
+    linkedLoanRepositoryImpl = LinkedLoanRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfo(),
+        linkedLoanApi: mockLinkedLoanSuccessApi);
+    final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
+        userInfoRepository: userInfoRepository,
+        linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
+        linkedLoanRepository: linkedLoanRepositoryImpl,
+        latLongRepo: latLongRepositoryImpl,
+        linkedLoanExecutiveRepository: linkedLoanExecutiveRepositoryImpl);
+
+    mockNavigatorObserver = MockNavigatorObserver();
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      mockObserver: mockNavigatorObserver,
+      childWidget: MultiBlocProvider(
+        providers: [
+          BlocProvider<LinkedLoanBloc>(
+            create: (_) => linkedLoanBloc
+              ..add(LinkedLoanInitialEvent(getAccountDetailsEntity())),
+          ),
+          BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+        ],
+        child: LinkedLoanView(
+          linkedLoanScreenActions: MockLinkedLoanScreenActions(),
+          accountDetailsEntity: getAccountDetailsEntity(),
+        ),
+      ),
+    );
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle();
+    expect(find.byType(LinkedLoanHeaderWidget), findsOneWidget);
+
+    final linkedLoanCard = find.byType(LinkedLoanCardWidget).first;
+    expect(linkedLoanCard, findsOneWidget);
+    await tester.tap(linkedLoanCard);
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets("Linked loan Details Screen - OnTap Account Card Reporte",
+          (WidgetTester tester) async {
+        final MockLinkedLoanFilterSuccessApi mockLinkedLoanFilterSuccessApi =
+        MockLinkedLoanFilterSuccessApi();
+        final MockLinkedLoanSuccessApiWithReportee mockLinkedLoanSuccessApi =
+        MockLinkedLoanSuccessApiWithReportee();
+        final MockLinkedLoanExecutiveSuccessApi mockLinkedLoanExecutiveSuccessApi =
+        MockLinkedLoanExecutiveSuccessApi();
+        linkedLoanFilterRepositoryImpl = LinkedLoanFilterRepositoryImpl(
+          networkInfo: MockNetworkConnectivityInfo(),
+          linkedLoanFilterApi: mockLinkedLoanFilterSuccessApi,
+        );
+        linkedLoanExecutiveRepositoryImpl = LinkedLoanExecutiveRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            linkedLoanExecutiveApi: mockLinkedLoanExecutiveSuccessApi);
+        linkedLoanRepositoryImpl = LinkedLoanRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            linkedLoanApi: mockLinkedLoanSuccessApi);
+        final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
+            userInfoRepository: userInfoRepository,
+            linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
+            linkedLoanRepository: linkedLoanRepositoryImpl,
+            latLongRepo: latLongRepositoryImpl,
+            linkedLoanExecutiveRepository: linkedLoanExecutiveRepositoryImpl);
+
+        mockNavigatorObserver = MockNavigatorObserver();
+
+        final TestableWidgetWrapper widget = TestableWidgetWrapper(
+          mockObserver: mockNavigatorObserver,
+          childWidget: MultiBlocProvider(
+            providers: [
+              BlocProvider<LinkedLoanBloc>(
+                create: (_) => linkedLoanBloc
+                  ..add(LinkedLoanInitialEvent(getAccountDetailsEntity())),
+              ),
+              BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+            ],
+            child: LinkedLoanView(
+              linkedLoanScreenActions: MockLinkedLoanScreenActions(),
+              accountDetailsEntity: getAccountDetailsEntity(),
+            ),
+          ),
+        );
+        await tester.pumpWidget(widget);
+        await tester.binding.setSurfaceSize(Size(1064, 768));
+        await tester.pumpAndSettle(const Duration(milliseconds: 400));
+        await tester.pumpWidget(widget);
+        await tester.binding.setSurfaceSize(Size(1064, 768));
+        await tester.pumpAndSettle();
+        expect(find.byType(LinkedLoanHeaderWidget), findsOneWidget);
+
+        final linkedLoanCard = find.byType(LinkedLoanCardWidget).first;
+        expect(linkedLoanCard, findsOneWidget);
+        await tester.tap(linkedLoanCard);
+        await tester.pumpAndSettle();
+      });
+
+  testWidgets("Linked loan Details Screen - OnTap Account Card Not Allocated to user => RecordPTP Tap",
+          (WidgetTester tester) async {
+        final MockLinkedLoanFilterSuccessApi mockLinkedLoanFilterSuccessApi =
+        MockLinkedLoanFilterSuccessApi();
+        final MockLinkedLoanSuccessApiWithNotAllocatedToUser mockLinkedLoanSuccessApi =
+        MockLinkedLoanSuccessApiWithNotAllocatedToUser();
+        final MockLinkedLoanExecutiveSuccessApi mockLinkedLoanExecutiveSuccessApi =
+        MockLinkedLoanExecutiveSuccessApi();
+        linkedLoanFilterRepositoryImpl = LinkedLoanFilterRepositoryImpl(
+          networkInfo: MockNetworkConnectivityInfo(),
+          linkedLoanFilterApi: mockLinkedLoanFilterSuccessApi,
+        );
+        linkedLoanExecutiveRepositoryImpl = LinkedLoanExecutiveRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            linkedLoanExecutiveApi: mockLinkedLoanExecutiveSuccessApi);
+        linkedLoanRepositoryImpl = LinkedLoanRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            linkedLoanApi: mockLinkedLoanSuccessApi);
+        final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
+            userInfoRepository: userInfoRepository,
+            linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
+            linkedLoanRepository: linkedLoanRepositoryImpl,
+            latLongRepo: latLongRepositoryImpl,
+            linkedLoanExecutiveRepository: linkedLoanExecutiveRepositoryImpl);
+
+        mockNavigatorObserver = MockNavigatorObserver();
+
+        final TestableWidgetWrapper widget = TestableWidgetWrapper(
+          mockObserver: mockNavigatorObserver,
+          childWidget: MultiBlocProvider(
+            providers: [
+              BlocProvider<LinkedLoanBloc>(
+                create: (_) => linkedLoanBloc
+                  ..add(LinkedLoanInitialEvent(getAccountDetailsEntity())),
+              ),
+              BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
+            ],
+            child: LinkedLoanView(
+              linkedLoanScreenActions: MockLinkedLoanScreenActions(),
+              accountDetailsEntity: getAccountDetailsEntity(),
+            ),
+          ),
+        );
+        await tester.pumpWidget(widget);
+        await tester.binding.setSurfaceSize(Size(1064, 768));
+        await tester.pumpAndSettle(const Duration(milliseconds: 400));
+        await tester.pumpWidget(widget);
+        await tester.binding.setSurfaceSize(Size(1064, 768));
+        await tester.pumpAndSettle();
+        expect(find.byType(LinkedLoanHeaderWidget), findsOneWidget);
+
+        final linkedLoanCard = find.byType(LinkedLoanCardWidget).first;
+        expect(linkedLoanCard, findsOneWidget);
+        await tester.tap(linkedLoanCard);
+        await tester.pumpAndSettle();
+
+        final dialogBoxWidget = find.byKey(Key("k_DialogBoxWidget_UserType")).first;
+        expect(dialogBoxWidget, findsOneWidget);
+
+        final outlinedButtonWidget = find.byType(OutlinedButtonWidget).first;
+        expect(outlinedButtonWidget, findsOneWidget);
+        await tester.tap(outlinedButtonWidget);
+        await tester.pumpAndSettle(Duration(seconds: 4));
+      });
 }

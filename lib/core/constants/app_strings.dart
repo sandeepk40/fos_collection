@@ -468,6 +468,10 @@ const String kAllocatedAccountsNotificationType = "allocationuser";
 const String kCCReferredNotificationType = "ccreferred";
 const String kReceiptWithErrorNotificationType = "RECEIPT_WITH_ERROR";
 const String kHelpdeskNotificationType = "HELPDESK";
+const String kReceiptWithErrorAbmAcmNotificationType =
+    "RECEIPT_WITH_ERROR_FOR_ABM_AND_ACM";
+const String kRejectedPisForAbmAcmNotificationType =
+    "REJECTED_PIS_FOR_ABM_AND_ACM";
 const String kTimeFormat24Hours = "HH:mm";
 const String kDateTimeFormat24HourMonthInName = "dd MMM, HH:mm";
 const String kUserDataStorageFailure = "UserDataStorageFailure";

@@ -596,6 +596,24 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get ticketResolvedSubtitle => 'This message is to confirm that we have resolved and closed your ticket Number';
 
   @override
+  String get nachInActive => 'Register NACH(Inactive)';
+
+  @override
+  String get nachPending => 'Register NACH(Pending)';
+
+  @override
+  String get nachDeclined => 'Register NACH(Declined)';
+
+  @override
+  String get latestComment => 'Latest comment';
+
+  @override
+  String get helpdeskNotificationSubtitlePrefix => 'Your Ticket number';
+
+  @override
+  String get helpdeskNotificationSubtitleSuffix => 'has been resolved by the support team. To know more click here';
+
+  @override
   String get noValidNumberForAuthentication => 'Customer does not have a registered mobile number for authentication';
 
   @override
@@ -682,20 +700,32 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get addContact => 'Add Contact Number';
 
   @override
-  String get nachInActive => 'Register NACH(Inactive)';
+  String get errorReceiptNotificationTitlePrefix => 'Attention needed:';
 
   @override
-  String get nachPending => 'Register NACH(Pending)';
+  String get errorReceiptNotificationTitlePrefix1 => 'has not resolved error reported on';
 
   @override
-  String get nachDeclined => 'Register NACH(Declined)';
+  String get errorReceiptNotificationTitleSuffix => 'receipts';
 
   @override
-  String get latestComment => 'Latest comment';
+  String get rejectedPisNotificationTitlePrefix => 'PIS no.';
 
   @override
-  String get helpdeskNotificationSubtitlePrefix => 'Your Ticket number';
+  String get rejectedPisNotificationTitleSuffix => 'has not been actioned.';
 
   @override
-  String get helpdeskNotificationSubtitleSuffix => 'has been resolved by the support team. To know more click here';
+  String get errorReceiptNotificationContentPrefix => 'has not resolved';
+
+  @override
+  String get errorReceiptNotificationContentSuffix => 'receipts post error being reported. Click this notification to call and notify the executive to resolve this issue.';
+
+  @override
+  String get rejectedPisNotificationContentPrefix => 'has not been actioned by FE';
+
+  @override
+  String get rejectedPisNotificationContentPrefix1 => 'since last';
+
+  @override
+  String get rejectedPisNotificationContentSuffix => 'days. Click this notification to call the FE and notify the executive to rectify this PIS.';
 }

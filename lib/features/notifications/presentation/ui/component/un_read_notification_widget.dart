@@ -50,11 +50,13 @@ class UnReadNotificationCardWidget extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        "${_getReadableTitle(item.notificationType, context)}",
-                        style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            color: context.getColor(AppColor.primary_black)),
+                      Expanded(
+                        child: Text(
+                          "${_getReadableTitle(notificationEntity: item, context: context)}",
+                          style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: context.getColor(AppColor.primary_black)),
+                        ),
                       ),
                       Text(
                         item.notificationTime ?? "",
@@ -66,7 +68,7 @@ class UnReadNotificationCardWidget extends StatelessWidget {
                     ],
                   ),
                   Text(
-                    "${_getReadableContent(item.notificationType, item.loanAccounts?.length ?? 0, receiptNumber: item.receiptNo, errorReportedDate: item.errorReportedDate, ticketId: item.ticketid, context: context)}",
+                    "${_getReadableContent(item.loanAccounts?.length ?? 0, context: context, notificationEntity: item)}",
                     style: TextStyle(
                         fontWeight: FontWeight.normal,
                         color: context.getColor(AppColor.primary_black)),
@@ -80,8 +82,10 @@ class UnReadNotificationCardWidget extends StatelessWidget {
     );
   }
 
-  String? _getReadableTitle(String? category, BuildContext context) {
-    switch (category) {
+  String? _getReadableTitle(
+      {required NotificationEntity notificationEntity,
+      required BuildContext context}) {
+    switch (notificationEntity.notificationType) {
       case kAllocatedAccountsNotificationType:
         return context.collectionCommonLocalization
             .newAllocatedAccountCaseNotificationHeader;
@@ -95,17 +99,21 @@ class UnReadNotificationCardWidget extends StatelessWidget {
       case kReceiptWithErrorNotificationType:
         return context
             .collectionCommonLocalization.receiptWithErrorNotificationHeader;
+
+      case kReceiptWithErrorAbmAcmNotificationType:
+        return "${context.collectionCommonLocalization.errorReceiptNotificationTitlePrefix} ${notificationEntity.userName} ${context.collectionCommonLocalization.errorReceiptNotificationTitlePrefix1} ${notificationEntity.noOfReceipts} ${context.collectionCommonLocalization.errorReceiptNotificationTitleSuffix}";
+
+      case kRejectedPisForAbmAcmNotificationType:
+        return "${context.collectionCommonLocalization.rejectedPisNotificationTitlePrefix} ${notificationEntity.pisNumber} ${context.collectionCommonLocalization.rejectedPisNotificationTitleSuffix}";
       default:
         return null;
     }
   }
 
-  String? _getReadableContent(String? category, int count,
-      {String? receiptNumber,
-      String? errorReportedDate,
-      String? ticketId,
-      required BuildContext context}) {
-    switch (category) {
+  String? _getReadableContent(int count,
+      {required BuildContext context,
+      required NotificationEntity notificationEntity}) {
+    switch (notificationEntity.notificationType) {
       case kAllocatedAccountsNotificationType:
         return "$count ${context.collectionCommonLocalization.newAllocatedAccountCaseNotificationBody}";
 
@@ -116,16 +124,23 @@ class UnReadNotificationCardWidget extends StatelessWidget {
         return "${context.collectionCommonLocalization.ccNotificationBodyPrefix} $count ${context.collectionCommonLocalization.ccNotificationBodySuffix}";
 
       case kHelpdeskNotificationType:
-        return "${context.collectionCommonLocalization.helpdeskNotificationSubtitlePrefix} $ticketId ${context.collectionCommonLocalization.helpdeskNotificationSubtitleSuffix}";
+        return "${context.collectionCommonLocalization.helpdeskNotificationSubtitlePrefix} ${notificationEntity.ticketid} ${context.collectionCommonLocalization.helpdeskNotificationSubtitleSuffix}";
 
       case kReceiptWithErrorNotificationType:
-        int noOfDays = (errorReportedDate?.isNotEmpty ?? false)
-            ? DateTime.parse(errorReportedDate!)
-                .difference(DateTime.now().toLocal())
-                .inDays
-                .abs()
-            : 0;
-        return "${context.collectionCommonLocalization.receiptErrorNotificationBodyPrefix} $receiptNumber ${context.collectionCommonLocalization.receiptErrorNotificationBodySuffix} $noOfDays ${context.collectionCommonLocalization.days}.";
+        int noOfDays =
+            (notificationEntity.errorReportedDate?.isNotEmpty ?? false)
+                ? DateTime.parse(notificationEntity.errorReportedDate!)
+                    .difference(DateTime.now().toLocal())
+                    .inDays
+                    .abs()
+                : 0;
+        return "${context.collectionCommonLocalization.receiptErrorNotificationBodyPrefix} ${notificationEntity.receiptNo} ${context.collectionCommonLocalization.receiptErrorNotificationBodySuffix} $noOfDays ${context.collectionCommonLocalization.days}.";
+
+      case kReceiptWithErrorAbmAcmNotificationType:
+        return "${notificationEntity.userName} ${context.collectionCommonLocalization.errorReceiptNotificationContentPrefix} ${notificationEntity.noOfReceipts} ${context.collectionCommonLocalization.errorReceiptNotificationContentSuffix}";
+
+      case kRejectedPisForAbmAcmNotificationType:
+        return "${context.collectionCommonLocalization.rejectedPisNotificationTitlePrefix} ${notificationEntity.pisNumber} ${context.collectionCommonLocalization.rejectedPisNotificationContentPrefix} ${notificationEntity.userName} ${context.collectionCommonLocalization.rejectedPisNotificationContentPrefix1} ${DateTime.now().difference(DateTime.parse(notificationEntity.rejectedDate ?? "")).abs().inDays} ${context.collectionCommonLocalization.rejectedPisNotificationContentSuffix}";
       default:
         return null;
     }

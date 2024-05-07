@@ -31,7 +31,6 @@ class PaymentHistoryResponseModel {
 
 @JsonSerializable()
 class PaymentHistoryData {
-
   @JsonKey(name: "hpaNo", defaultValue: "")
   late String? hpaNo;
 
@@ -94,7 +93,6 @@ class TransactionType {
   Map<String, dynamic> toJson() => _$TransactionTypeToJson(this);
 }
 
-
 @JsonSerializable()
 class DenominationEntity {
   @JsonKey(name: "denominationValue", defaultValue: "")
@@ -119,7 +117,7 @@ class PaymentsData {
   @JsonKey(name: "receiptNo", defaultValue: "")
   late String? receiptNo;
 
-  @JsonKey(name: "receiptHeaderKey", defaultValue: "")
+  @JsonKey(name: "hdrKey", defaultValue: "")
   late String? receiptHeaderKey;
 
   @JsonKey(name: "amount", defaultValue: 0.00)

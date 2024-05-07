@@ -1,6 +1,7 @@
 import "package:config/config.dart";
 import "package:flutter/cupertino.dart";
 import "package:fos_mobile_plugin/flutter_bluetooth_vt97_printer_plugin.dart";
+import "package:intl/intl.dart";
 
 import "../../features/accounts/account_details/domain/entities/payment_history_entity.dart";
 import "../constants/app_constants.dart";
@@ -178,8 +179,13 @@ class PrinterUtils{
 
     receiptBuffer = StringBuffer();
     receiptBuffer.write(formatString(kState, receiptEntity.state ?? ""));
-    receiptBuffer.write(formatString( kContractNo, receiptEntity.contractNo ?? ""));
-    receiptBuffer.write(formatString(kDate, receiptEntity.dateTime ?? ""));
+    receiptBuffer
+        .write(formatString(kContractNo, receiptEntity.contractNo ?? ""));
+   
+    receiptBuffer.write(formatString(
+        kDate,
+        DateFormat("dd-MM-yyyy HH:mm:ss")
+            .format(DateTime.parse(receiptEntity.dateTime ?? ""))));
     receiptBuffer.write(formatString(kReceptNo, receiptEntity.receiptNo ?? ""));
     receiptBuffer.write(formatString(kRcptAmt, receiptEntity.receiptAmt ?? "0"));
     receiptBuffer.write('\n');

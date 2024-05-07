@@ -232,7 +232,7 @@ class PaymentReceiptEntity {
       custAddress: accountEntity.addressEntity?.first?.address() ?? "",
       empName: '${userInfoEntity.name}  ${userInfoEntity.empCode}',
       outstanding: itemEntity.amount.toString(),
-      asOnDate: DateFormat('yyyy-MM-dd HH:mm:ss').format(DateTime.now()),
+      asOnDate: DateFormat("dd-MM-yyyy HH:mm:ss").format(DateTime.now()),
       gstinNo: paymentHistoryEntity.gstinnumber,
       branchAddr: paymentHistoryEntity.mahindraFinanceBranchAddress,
     );

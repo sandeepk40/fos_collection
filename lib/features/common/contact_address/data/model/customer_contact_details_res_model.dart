@@ -96,8 +96,8 @@ class CustomerContactDetails {
 
 @JsonSerializable(explicitToJson: true)
 class CustomerAddressDetails {
-  @JsonKey(name: "addressId", defaultValue: "")
-  late String? addressId;
+  @JsonKey(name: "addressId", defaultValue: 0)
+  late int? addressId;
 
   @JsonKey(name: "loanAccountNumber", defaultValue: "")
   late String? loanAccountNumber;

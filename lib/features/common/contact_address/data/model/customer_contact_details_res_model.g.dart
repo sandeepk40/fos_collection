@@ -93,7 +93,7 @@ CustomerAddressDetails _$CustomerAddressDetailsFromJson(
       addressType: json['addressType'] as String? ?? '',
       loanAccountNumber: json['loanAccountNumber'] as String? ?? '',
       zipCode: json['zipCode'] as String? ?? '',
-      addressId: json['addressId'] as String? ?? '',
+      addressId: json['addressId'] as int? ?? 0,
       isAdressInvalid: json['isAdressInvalid'] as bool? ?? false,
       updateddt: json['updateddt'] as String? ?? '',
     );

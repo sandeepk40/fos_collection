@@ -6,7 +6,7 @@ class CustomerContactDetailsEntity {
 }
 
 class CustomerAddresses {
-  String? addressId;
+  int? addressId;
   String? loanAccountNumber;
   String? clusterId;
   String? addressLine1;

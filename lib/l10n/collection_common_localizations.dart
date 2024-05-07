@@ -1273,6 +1273,42 @@ abstract class CollectionCommonLocalizations {
   /// **'This message is to confirm that we have resolved and closed your ticket Number'**
   String get ticketResolvedSubtitle;
 
+  /// No description provided for @nachInActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Register NACH(Inactive)'**
+  String get nachInActive;
+
+  /// No description provided for @nachPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Register NACH(Pending)'**
+  String get nachPending;
+
+  /// No description provided for @nachDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Register NACH(Declined)'**
+  String get nachDeclined;
+
+  /// No description provided for @latestComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest comment'**
+  String get latestComment;
+
+  /// No description provided for @helpdeskNotificationSubtitlePrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Ticket number'**
+  String get helpdeskNotificationSubtitlePrefix;
+
+  /// No description provided for @helpdeskNotificationSubtitleSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'has been resolved by the support team. To know more click here'**
+  String get helpdeskNotificationSubtitleSuffix;
+
   /// No description provided for @noValidNumberForAuthentication.
   ///
   /// In en, this message translates to:
@@ -1441,41 +1477,11 @@ abstract class CollectionCommonLocalizations {
   /// **'Add Contact Number'**
   String get addContact;
 
-  /// No description provided for @nachInActive.
+  /// No description provided for @feDetailText.
   ///
   /// In en, this message translates to:
-  /// **'Register NACH(Inactive)'**
-  String get nachInActive;
-
-  /// No description provided for @nachPending.
-  ///
-  /// In en, this message translates to:
-  /// **'Register NACH(Pending)'**
-  String get nachPending;
-
-  /// No description provided for @nachDeclined.
-  ///
-  /// In en, this message translates to:
-  /// **'Register NACH(Declined)'**
-  String get nachDeclined;
-
-  /// No description provided for @latestComment.
-  ///
-  /// In en, this message translates to:
-  /// **'Latest comment'**
-  String get latestComment;
-
-  /// No description provided for @helpdeskNotificationSubtitlePrefix.
-  ///
-  /// In en, this message translates to:
-  /// **'Your Ticket number'**
-  String get helpdeskNotificationSubtitlePrefix;
-
-  /// No description provided for @helpdeskNotificationSubtitleSuffix.
-  ///
-  /// In en, this message translates to:
-  /// **'has been resolved by the support team. To know more click here'**
-  String get helpdeskNotificationSubtitleSuffix;
+  /// **'FE Detail'**
+  String get feDetailText;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

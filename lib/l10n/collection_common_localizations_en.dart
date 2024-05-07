@@ -596,6 +596,24 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get ticketResolvedSubtitle => 'This message is to confirm that we have resolved and closed your ticket Number';
 
   @override
+  String get nachInActive => 'Register NACH(Inactive)';
+
+  @override
+  String get nachPending => 'Register NACH(Pending)';
+
+  @override
+  String get nachDeclined => 'Register NACH(Declined)';
+
+  @override
+  String get latestComment => 'Latest comment';
+
+  @override
+  String get helpdeskNotificationSubtitlePrefix => 'Your Ticket number';
+
+  @override
+  String get helpdeskNotificationSubtitleSuffix => 'has been resolved by the support team. To know more click here';
+
+  @override
   String get noValidNumberForAuthentication => 'Customer does not have a registered mobile number for authentication';
 
   @override
@@ -682,20 +700,5 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get addContact => 'Add Contact Number';
 
   @override
-  String get nachInActive => 'Register NACH(Inactive)';
-
-  @override
-  String get nachPending => 'Register NACH(Pending)';
-
-  @override
-  String get nachDeclined => 'Register NACH(Declined)';
-
-  @override
-  String get latestComment => 'Latest comment';
-
-  @override
-  String get helpdeskNotificationSubtitlePrefix => 'Your Ticket number';
-
-  @override
-  String get helpdeskNotificationSubtitleSuffix => 'has been resolved by the support team. To know more click here';
+  String get feDetailText => 'FE Detail';
 }

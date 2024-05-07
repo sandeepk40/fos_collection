@@ -1,0 +1,14 @@
+import "package:equatable/equatable.dart";
+import "package:flutter/cupertino.dart";
+
+@immutable
+abstract class FETrackingEvent extends Equatable {
+  const FETrackingEvent();
+
+  @override
+  List<Object> get props => [];
+}
+
+class FETrackingInitialEvent extends FETrackingEvent {
+  const FETrackingInitialEvent();
+}

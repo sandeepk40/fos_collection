@@ -236,7 +236,8 @@
   "forVerification":"for verification",
   "maskedPlaceHolder":"XXXXXX",
   "showAllContact":"Showing all contact details",
-  "addContact":"Add Contact Number"
+  "addContact":"Add Contact Number",
+  "feDetailText": "FE Detail"
 }
 
  

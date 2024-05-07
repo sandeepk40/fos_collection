@@ -49,6 +49,12 @@ class AddAddressRequestModel {
   @JsonKey(name: "addressType")
   String? addressType;
 
+  @JsonKey(name: "taluka")
+  String? taluka;
+
+  @JsonKey(name: "talukaCode")
+  String? talukaCode;
+
   AddAddressRequestModel(
       {this.isPrimaryNumber,
       this.isPrimaryAddress,
@@ -64,6 +70,8 @@ class AddAddressRequestModel {
       this.longitude,
       this.phoneNumber,
       this.cityCode,
+      this.taluka,
+      this.talukaCode,
       this.hpaNo});
 
   Map<String, dynamic> toJson() => _$AddAddressRequestModelToJson(this);

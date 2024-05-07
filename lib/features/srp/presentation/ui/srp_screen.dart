@@ -124,6 +124,9 @@ class _SRPScreenViewState extends State<SRPScreenView> {
                     ),
                     SRPItemBottomSheet(
                       selectedSrpIndex: 3,
+                      srpAccountsListEntity: state.srpDataEntity
+                              ?.srpDetailsEntity?.first.srpAccountsListEntity ??
+                          [],
                     ),
                   ],
                 ),
@@ -156,9 +159,7 @@ class _SRPScreenViewState extends State<SRPScreenView> {
   Future<void> createMarkers(SrpState state) async {
     if (state.currentLocation != null) {
       await _createMarker(
-          latLng: state.currentLocation!,
-          startIndex: 0,
-          size: Constants.kSize900);
+          latLng: state.currentLocation!, startIndex: 0, size: 900);
       state.srpDataEntity?.srpDetailsEntity
           ?.asMap()
           .forEach((index, element) async {

@@ -84,6 +84,7 @@ class LocalStorageKey {
 class ApiParamsConstants {
   static const String finnOne = "FINNONE";
   static const String autoFin = "AUTOFIN";
+  static const String address = "address";
 }
 
 class ApiPageConstants {

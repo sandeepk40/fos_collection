@@ -77,6 +77,21 @@ class NotificationsListData {
   @JsonKey(name: "ticketstatus", defaultValue: "")
   late String? ticketstatus;
 
+  @JsonKey(name: "noofreceipts", defaultValue: 0)
+  late int? noOfReceipts;
+
+  @JsonKey(name: "username", defaultValue: "")
+  late String? userName;
+
+  @JsonKey(name: "contactno", defaultValue: "")
+  late String? contactNo;
+
+  @JsonKey(name: "pisnumber", defaultValue: "")
+  late String? pisNumber;
+
+  @JsonKey(name: "rejecteddate", defaultValue: "")
+  late String? rejectedDate;
+
   NotificationsListData(
       {this.notificationId,
       this.notificationDateEpoch,
@@ -87,7 +102,12 @@ class NotificationsListData {
       this.allocateduser,
       this.ticketid,
       this.ticketstatus,
-      this.errorReportedDate});
+      this.errorReportedDate,
+      this.noOfReceipts,
+      this.userName,
+      this.contactNo,
+      this.pisNumber,
+      this.rejectedDate});
 
   factory NotificationsListData.fromJson(Map<String, dynamic> json) =>
       _$NotificationsListDataFromJson(json);

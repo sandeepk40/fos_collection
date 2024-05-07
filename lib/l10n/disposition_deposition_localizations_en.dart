@@ -492,6 +492,9 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   String get addAddress => 'Add Address';
 
   @override
+  String get locateAddress => 'Locate Address';
+
+  @override
   String get cashOnline => 'Cash Online';
 
   @override

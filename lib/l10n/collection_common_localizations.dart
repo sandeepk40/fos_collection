@@ -59,15 +59,18 @@ import 'collection_common_localizations_en.dart';
 /// be consistent with the languages listed in the CollectionCommonLocalizations.supportedLocales
 /// property.
 abstract class CollectionCommonLocalizations {
-  CollectionCommonLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  CollectionCommonLocalizations(String locale)
+      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
   static CollectionCommonLocalizations of(BuildContext context) {
-    return Localizations.of<CollectionCommonLocalizations>(context, CollectionCommonLocalizations)!;
+    return Localizations.of<CollectionCommonLocalizations>(
+        context, CollectionCommonLocalizations)!;
   }
 
-  static const LocalizationsDelegate<CollectionCommonLocalizations> delegate = _CollectionCommonLocalizationsDelegate();
+  static const LocalizationsDelegate<CollectionCommonLocalizations> delegate =
+      _CollectionCommonLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -79,7 +82,8 @@ abstract class CollectionCommonLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
     delegate,
     GlobalMaterialLocalizations.delegate,
     GlobalCupertinoLocalizations.delegate,
@@ -87,9 +91,7 @@ abstract class CollectionCommonLocalizations {
   ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en')
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
 
   /// No description provided for @noInternetConnectionMessage.
   ///
@@ -1482,35 +1484,97 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'FE Detail'**
   String get feDetailText;
+
+  /// No description provided for @errorReceiptNotificationTitlePrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Attention needed:'**
+  String get errorReceiptNotificationTitlePrefix;
+
+  /// No description provided for @errorReceiptNotificationTitlePrefix1.
+  ///
+  /// In en, this message translates to:
+  /// **'has not resolved error reported on'**
+  String get errorReceiptNotificationTitlePrefix1;
+
+  /// No description provided for @errorReceiptNotificationTitleSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'receipts'**
+  String get errorReceiptNotificationTitleSuffix;
+
+  /// No description provided for @rejectedPisNotificationTitlePrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'PIS no.'**
+  String get rejectedPisNotificationTitlePrefix;
+
+  /// No description provided for @rejectedPisNotificationTitleSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'has not been actioned.'**
+  String get rejectedPisNotificationTitleSuffix;
+
+  /// No description provided for @errorReceiptNotificationContentPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'has not resolved'**
+  String get errorReceiptNotificationContentPrefix;
+
+  /// No description provided for @errorReceiptNotificationContentSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'receipts post error being reported. Click this notification to call and notify the executive to resolve this issue.'**
+  String get errorReceiptNotificationContentSuffix;
+
+  /// No description provided for @rejectedPisNotificationContentPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'has not been actioned by FE'**
+  String get rejectedPisNotificationContentPrefix;
+
+  /// No description provided for @rejectedPisNotificationContentPrefix1.
+  ///
+  /// In en, this message translates to:
+  /// **'since last'**
+  String get rejectedPisNotificationContentPrefix1;
+
+  /// No description provided for @rejectedPisNotificationContentSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'days. Click this notification to call the FE and notify the executive to rectify this PIS.'**
+  String get rejectedPisNotificationContentSuffix;
 }
 
-class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {
+class _CollectionCommonLocalizationsDelegate
+    extends LocalizationsDelegate<CollectionCommonLocalizations> {
   const _CollectionCommonLocalizationsDelegate();
 
   @override
   Future<CollectionCommonLocalizations> load(Locale locale) {
-    return SynchronousFuture<CollectionCommonLocalizations>(lookupCollectionCommonLocalizations(locale));
+    return SynchronousFuture<CollectionCommonLocalizations>(
+        lookupCollectionCommonLocalizations(locale));
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_CollectionCommonLocalizationsDelegate old) => false;
 }
 
-CollectionCommonLocalizations lookupCollectionCommonLocalizations(Locale locale) {
-
-
+CollectionCommonLocalizations lookupCollectionCommonLocalizations(
+    Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en': return CollectionCommonLocalizationsEn();
+    case 'en':
+      return CollectionCommonLocalizationsEn();
   }
 
   throw FlutterError(
-    'CollectionCommonLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-    'an issue with the localizations generation tool. Please file an issue '
-    'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.'
-  );
+      'CollectionCommonLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+      'an issue with the localizations generation tool. Please file an issue '
+      'on GitHub with a reproducible sample app and the gen-l10n configuration '
+      'that was used.');
 }

@@ -9,5 +9,8 @@ class AddAddressWidgetKeys {
   static final loader = Key("loader");
   static final failureSnakbar = Key("failure_snakbar");
   static final noDataFound = Key("no_data_found");
+  static final cityWidgetKey = Key("city_key");
+  static final talukaWidgetKey = Key("taluka_key");
+
 
 }

@@ -116,19 +116,24 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get amountText => 'Amount';
 
   @override
-  String get currentlyYouAreInOfflineModeText => 'Currently you are in an Offline Mode.';
+  String get currentlyYouAreInOfflineModeText =>
+      'Currently you are in an Offline Mode.';
 
   @override
-  String get dataWillBeUploadedWhenYouAreOnlineText => 'Data will be uploaded when you\'re online';
+  String get dataWillBeUploadedWhenYouAreOnlineText =>
+      'Data will be uploaded when you\'re online';
 
   @override
-  String get locationPermissionPermanentlyDeniedText => 'Location permissions are permanently denied, we cannot request permissions.';
+  String get locationPermissionPermanentlyDeniedText =>
+      'Location permissions are permanently denied, we cannot request permissions.';
 
   @override
-  String get agentMobileNumberNotFoundText => 'Agent mobile number is not found. Please check.';
+  String get agentMobileNumberNotFoundText =>
+      'Agent mobile number is not found. Please check.';
 
   @override
-  String get noContactDetailFoundMessage => 'No contact details found for this account';
+  String get noContactDetailFoundMessage =>
+      'No contact details found for this account';
 
   @override
   String get backButtonLabelText => 'backButton';
@@ -143,22 +148,28 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get settingText => 'Setting';
 
   @override
-  String get pleaseConnectToMobileDataText => 'Please connect to mobile data to continue using the app';
+  String get pleaseConnectToMobileDataText =>
+      'Please connect to mobile data to continue using the app';
 
   @override
-  String get pleaseEnableGPSText => 'Please enable GPS to continue using the app';
+  String get pleaseEnableGPSText =>
+      'Please enable GPS to continue using the app';
 
   @override
-  String get pleaseEnableAutomaticDateAndTimeText => 'Please enable automatic date and time to continue using the app';
+  String get pleaseEnableAutomaticDateAndTimeText =>
+      'Please enable automatic date and time to continue using the app';
 
   @override
-  String get outboundSynchronizationStarted => 'Outbound synchronization started';
+  String get outboundSynchronizationStarted =>
+      'Outbound synchronization started';
 
   @override
-  String get outboundSynchronizationInProgress => 'Outbound synchronization is in progress...';
+  String get outboundSynchronizationInProgress =>
+      'Outbound synchronization is in progress...';
 
   @override
-  String get outboundSynchronizationFinished => 'Outbound synchronization finished';
+  String get outboundSynchronizationFinished =>
+      'Outbound synchronization finished';
 
   @override
   String get outboundSynchronizationFailed => 'Outbound synchronization failed';
@@ -368,28 +379,35 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get noNotificationMessage => 'No Notification Found for User';
 
   @override
-  String get newAllocatedAccountCaseNotificationHeader => 'New cases have been allocated to you.';
+  String get newAllocatedAccountCaseNotificationHeader =>
+      'New cases have been allocated to you.';
 
   @override
-  String get newCCCaseNotificationHeader => 'Call Center has referred cases to you.';
+  String get newCCCaseNotificationHeader =>
+      'Call Center has referred cases to you.';
 
   @override
-  String get receiptWithErrorNotificationHeader => 'Error reported on receipt but not actioned.';
+  String get receiptWithErrorNotificationHeader =>
+      'Error reported on receipt but not actioned.';
 
   @override
-  String get newAllocatedAccountCaseNotificationBody => 'new cases have been allocated to you.';
+  String get newAllocatedAccountCaseNotificationBody =>
+      'new cases have been allocated to you.';
 
   @override
   String get ccNotificationBodyPrefix => 'Call Center has referred';
 
   @override
-  String get ccNotificationBodySuffix => 'new cases to you that require your action.';
+  String get ccNotificationBodySuffix =>
+      'new cases to you that require your action.';
 
   @override
-  String get receiptErrorNotificationBodyPrefix => 'Kindly resolve the error on receipt number';
+  String get receiptErrorNotificationBodyPrefix =>
+      'Kindly resolve the error on receipt number';
 
   @override
-  String get receiptErrorNotificationBodySuffix => 'by visiting the branch. This is pending for last';
+  String get receiptErrorNotificationBodySuffix =>
+      'by visiting the branch. This is pending for last';
 
   @override
   String get days => 'days';
@@ -413,7 +431,8 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get accessDisabled => 'Access Disabled';
 
   @override
-  String get youUsedApplicationInOfflineModeBeyondLimit => 'You used the application in offline mode beyond allowed duration.\nPlease contact helpdesk';
+  String get youUsedApplicationInOfflineModeBeyondLimit =>
+      'You used the application in offline mode beyond allowed duration.\nPlease contact helpdesk';
 
   @override
   String get myTeamsActivityTitle => 'My Team\'s Activity';
@@ -422,7 +441,8 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get collectionTableTotal => 'Total';
 
   @override
-  String get collectionTableFieldsName => 'Executive \n (Total no. of contracts)';
+  String get collectionTableFieldsName =>
+      'Executive \n (Total no. of contracts)';
 
   @override
   String get collectionTableNoData => '-';
@@ -491,7 +511,8 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get newAddressAdded => 'New Address Added';
 
   @override
-  String get youHaveUnSavedInfo => 'You have unsaved information. Are you sure you want to go back?';
+  String get youHaveUnSavedInfo =>
+      'You have unsaved information. Are you sure you want to go back?';
 
   @override
   String get distance => 'Kms travelled';
@@ -506,13 +527,16 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get lowBatteryWarningTitle => 'Low battery (<= 20%)!';
 
   @override
-  String get lowBatteryWarningSubTitle => 'If the battery charge goes below 10%, application access will be blocked.';
+  String get lowBatteryWarningSubTitle =>
+      'If the battery charge goes below 10%, application access will be blocked.';
 
   @override
-  String get lowBatteryDangerTitle => 'Low battery (<=10%)! battery remaining - Access blocked.';
+  String get lowBatteryDangerTitle =>
+      'Low battery (<=10%)! battery remaining - Access blocked.';
 
   @override
-  String get lowBatteryDangerSubTitle => 'Please charge your device to continue using the application.';
+  String get lowBatteryDangerSubTitle =>
+      'Please charge your device to continue using the application.';
 
   @override
   String get syncInProcess => 'Syncing in Progress';
@@ -578,10 +602,12 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get addAttachmentText => 'Add Attachment';
 
   @override
-  String get acceptableTooltipText => 'Acceptable file formats: .pdf, .jpeg, .png. Maximum size per image: 2 MB';
+  String get acceptableTooltipText =>
+      'Acceptable file formats: .pdf, .jpeg, .png. Maximum size per image: 2 MB';
 
   @override
-  String get acknowledgmentImageTooltipText => 'Acceptable file formats: .pdf, .jpeg, .png, .tiff. Maximum size per image: 2 MB';
+  String get acknowledgmentImageTooltipText =>
+      'Acceptable file formats: .pdf, .jpeg, .png, .tiff. Maximum size per image: 2 MB';
 
   @override
   String get okText => 'Ok';
@@ -593,7 +619,8 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get ticketHasBeenResolved => 'Your ticket has been resolved';
 
   @override
-  String get ticketResolvedSubtitle => 'This message is to confirm that we have resolved and closed your ticket Number';
+  String get ticketResolvedSubtitle =>
+      'This message is to confirm that we have resolved and closed your ticket Number';
 
   @override
   String get nachInActive => 'Register NACH(Inactive)';
@@ -611,10 +638,12 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get helpdeskNotificationSubtitlePrefix => 'Your Ticket number';
 
   @override
-  String get helpdeskNotificationSubtitleSuffix => 'has been resolved by the support team. To know more click here';
+  String get helpdeskNotificationSubtitleSuffix =>
+      'has been resolved by the support team. To know more click here';
 
   @override
-  String get noValidNumberForAuthentication => 'Customer does not have a registered mobile number for authentication';
+  String get noValidNumberForAuthentication =>
+      'Customer does not have a registered mobile number for authentication';
 
   @override
   String get mobile => 'Mobile';
@@ -652,7 +681,8 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get verificationSuccessful => 'Verification successful';
 
   @override
-  String get otpSent => 'OTP sent on customer’s registered mobile no verified successfully,verify the new number to be added';
+  String get otpSent =>
+      'OTP sent on customer’s registered mobile no verified successfully,verify the new number to be added';
 
   @override
   String get incorrectOTP => 'Incorrect OTP';
@@ -667,10 +697,12 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get verifyNumber => 'Verify Mobile Number';
 
   @override
-  String get passwordNewlyNumber => 'Please enter One Time Password sent on customer’s newly added mobile number';
+  String get passwordNewlyNumber =>
+      'Please enter One Time Password sent on customer’s newly added mobile number';
 
   @override
-  String get passwordRegisteredNumber => 'Please enter One Time Password sent on customer’s registered mobile number';
+  String get passwordRegisteredNumber =>
+      'Please enter One Time Password sent on customer’s registered mobile number';
 
   @override
   String get enterOtp => 'Enter OTP';
@@ -701,4 +733,38 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get feDetailText => 'FE Detail';
+
+  @override
+  String get errorReceiptNotificationTitlePrefix => 'Attention needed:';
+
+  @override
+  String get errorReceiptNotificationTitlePrefix1 =>
+      'has not resolved error reported on';
+
+  @override
+  String get errorReceiptNotificationTitleSuffix => 'receipts';
+
+  @override
+  String get rejectedPisNotificationTitlePrefix => 'PIS no.';
+
+  @override
+  String get rejectedPisNotificationTitleSuffix => 'has not been actioned.';
+
+  @override
+  String get errorReceiptNotificationContentPrefix => 'has not resolved';
+
+  @override
+  String get errorReceiptNotificationContentSuffix =>
+      'receipts post error being reported. Click this notification to call and notify the executive to resolve this issue.';
+
+  @override
+  String get rejectedPisNotificationContentPrefix =>
+      'has not been actioned by FE';
+
+  @override
+  String get rejectedPisNotificationContentPrefix1 => 'since last';
+
+  @override
+  String get rejectedPisNotificationContentSuffix =>
+      'days. Click this notification to call the FE and notify the executive to rectify this PIS.';
 }

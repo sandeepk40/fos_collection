@@ -3,6 +3,8 @@ import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/common/master_config.dart";
+import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
+import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/helpdesk/raise_ticket/data/datasource/raise_helpdesk_ticket_api.dart";
 import "package:fos_collection/features/helpdesk/raise_ticket/data/model/helpdesk_issue_data_model.dart";
 import "package:fos_collection/features/helpdesk/raise_ticket/data/model/raise_a_ticket_data.dart";
@@ -28,24 +30,30 @@ class MockHelpdeskRepositoryImpl extends Mock
   );
 }
 
+class MockUserInfoRepository extends Mock implements UserInfoRepository {}
+
 class MockDio extends Mock implements Dio {}
 
 void main() {
   late RaiseTicketHelpDeskBloc helpdeskBloc;
+  late MockUserInfoRepository mockUserInfoRepository;
   late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
   late MockHelpdeskCreateTicketApi mockHelpdeskCreateTicketApi;
   late MockDio mockDio;
   late MockHelpdeskRepositoryImpl mockHelpdeskRepositoryImpl;
   setUp(() => {
         mockDio = MockDio(),
+        mockUserInfoRepository = MockUserInfoRepository(),
+        mockUserInfoRepository = MockUserInfoRepository(),
         mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
         mockHelpdeskCreateTicketApi = MockHelpdeskCreateTicketApi(mockDio),
         mockHelpdeskRepositoryImpl = MockHelpdeskRepositoryImpl(
           mockNetworkConnectivityInfo,
           mockHelpdeskCreateTicketApi,
         ),
-        helpdeskBloc =
-            RaiseTicketHelpDeskBloc(helpdeskRepository: mockHelpdeskRepositoryImpl)
+        helpdeskBloc = RaiseTicketHelpDeskBloc(
+            helpdeskRepository: mockHelpdeskRepositoryImpl,
+            userInfoRepo: mockUserInfoRepository)
       });
 
   RaiseATicketData data = RaiseATicketData();
@@ -261,6 +269,10 @@ void main() {
       expected.ticketId = "";
       expected.isSubmitEnabled = false;
       expected.files = [];
+
+      UserInfoEntity userInfo = UserInfoEntity(emailId: "");
+      when(() => mockUserInfoRepository.getUserInfo())
+          .thenAnswer((_) => Future.value(userInfo));
 
       final expectedStates = [
         HelpDeskLoadedState(

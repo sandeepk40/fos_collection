@@ -1,6 +1,8 @@
 import "package:flutter/material.dart";
 import "package:dio/dio.dart";
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
+import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:fos_collection/features/helpdesk/raise_ticket/data/datasource/raise_helpdesk_ticket_api.dart";
 import "package:fos_collection/features/helpdesk/raise_ticket/data/repository_impl/raise_ticket_helpdesk_repository_impl.dart";
 import "package:fos_collection/features/helpdesk/raise_ticket/presentation/bloc/helpdesk_create_ticket_bloc.dart";
@@ -19,6 +21,13 @@ class MockDio extends Mock implements Dio {}
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}
 
+class MockUserInfoRepository extends Mock implements UserInfoRepository {
+  @override
+  Future<UserInfoEntity> getUserInfo() {
+    return Future.value(UserInfoEntity(emailId: "xyz@xyz.com"));
+  }
+}
+
 void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -31,7 +40,9 @@ void main() {
             networkInfo: MockNetworkConnectivityInfo(),
             helpdeskCreateTicketApi: RaiseHelpdeskTicketApi(MockDio()));
 
-    RaiseTicketHelpDeskBloc(helpdeskRepository: helpdeskRepositoryImpl);
+    RaiseTicketHelpDeskBloc(
+        helpdeskRepository: helpdeskRepositoryImpl,
+        userInfoRepo: MockUserInfoRepository());
     final List<XFile> files = [XFile("test/resources/test_image.png")];
 
     int deletedIndex = -1;
@@ -68,6 +79,5 @@ void main() {
 
     final listViewFinder = find.byType(ListView);
     expect(listViewFinder, findsOneWidget);
-    
   });
 }

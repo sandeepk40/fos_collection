@@ -64,9 +64,9 @@ class TicketDetailBloc extends Bloc<TicketDetailEvent, GetUserTicketDataState> {
 
   FutureOr<void> _onUpdateUserTicketDetail(
       UpdateTicketEvent event, Emitter<GetUserTicketDataState> emit) async {
+    data.isSubmitEnabled = false;
     emit(state.copyWith(
-      status: TicketDetailStateStatus.loading,
-    ));
+        status: TicketDetailStateStatus.loading, additionalData: data));
 
     List<UploadAttachments> uploadAttachments = [];
     for (var image in data.files) {
@@ -85,6 +85,9 @@ class TicketDetailBloc extends Bloc<TicketDetailEvent, GetUserTicketDataState> {
                 uploadTicketAttachmentsList: uploadAttachments));
 
     if (result is Success<TicketDetailUpdateResponseModel>) {
+      data.isSubmitEnabled = false;
+      data.comments = "";
+      data.files = [];
       emit(
         state.copyWith(
           additionalData: data,

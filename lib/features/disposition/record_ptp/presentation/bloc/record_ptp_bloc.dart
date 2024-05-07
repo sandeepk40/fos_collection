@@ -200,7 +200,15 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   FutureOr<void> _updateAddAddress(
       UpdateAddAddressEvent event, Emitter<RecordPtpDataState> emit) async {
-    await callAccountDetailsApi(emit, isAllocatedUser: event.isAllocatedUser);
+    if (event.isAllocatedUser) {
+      AllocatedAccountEntity? allocatedAccountEntity =
+          allocatedAccountsRepository.fetchAccountForSelectedHPA(
+              recordPtpMomEntity.allocatedAccountEntity?.loanAccountNumber);
+      recordPtpMomEntity.allocatedAccountEntity = allocatedAccountEntity;
+      _updateUIBasedOnFields(emit);
+    } else {
+      await callAccountDetailsApi(emit, isAllocatedUser: event.isAllocatedUser);
+    }
   }
 
   Future<FutureOr<void>> callAccountDetailsApi(Emitter<RecordPtpDataState> emit,
@@ -216,12 +224,6 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       recordPtpMomEntity.userId = result.data.allocatedUser;
       recordPtpMomEntity.allocatedAccountEntity =
           _mapToAllocatedAccountEntity(result.data);
-      if (recordPtpMomEntity.allocatedAccountEntity?.addressEntity != null &&
-          isAllocatedUser) {
-        recordPtpMomRepository.addAddressAllocatedAccountDb(
-            recordPtpMomEntity.allocatedAccountEntity?.loanAccountNumber ?? "",
-            recordPtpMomEntity.allocatedAccountEntity?.addressEntity);
-      }
       _updateUIBasedOnFields(emit);
     } else if (result is Fail) {
       emit(state.copyWith(showLoader: false));
@@ -379,7 +381,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           !(recordPtpMomEntity.allocatedAccountEntity?.allocatedUser ??
               false)) {
         String userIds = userInfoEntity.empCode ?? "";
-        if ( userIds.isNotEmpty && (userInfoEntity.reporteesList?.isNotEmpty ?? false)) {
+        if (userIds.isNotEmpty &&
+            (userInfoEntity.reporteesList?.isNotEmpty ?? false)) {
           userIds += ",";
           userIds +=
               userInfoEntity.reporteesList?.map((e) => e.sapCode).join(",") ??

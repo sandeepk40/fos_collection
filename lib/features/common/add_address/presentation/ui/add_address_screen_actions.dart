@@ -11,8 +11,10 @@ import "../../../../../core/utils/common_utils.dart";
 import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../account/domain/entities/contact_address_entity.dart";
+import "../../../locate_map/domain/entities/locate_map_address.dart";
 import "../../domain/entities/add_address_enums.dart";
 import "../bloc/add_address_bloc.dart";
+import '../../../locate_map/presentation/ui/locate_on_map_screen.dart';
 import "add_address_screen.dart";
 
 class AddAddressScreenActions {
@@ -42,6 +44,32 @@ class AddAddressScreenActions {
     }));
   }
 
+  Future<void> openLocateOnMap(
+      BuildContext context, double? latitude, double? longitude) async {
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (context) {
+      return LocateOnMapScreen(
+        latitude: latitude,
+        longitude: longitude,
+      );
+    })).then((locateMapAddress) {
+      if (locateMapAddress != null) {
+        LocateMapAddress address = locateMapAddress;
+        BlocProvider.of<AddAddressBloc>(context).add(LocateFromMapEvent(
+            city: address.city ?? "",
+            district: address.district ?? "",
+            state: address.state ?? "",
+            latitude: address.latitude ?? 0,
+            longitude: address.longitude ?? 0,
+            addressLine1: address.addressLine1 ?? "",
+            addressLine2: address.addressLine2 ?? "",
+            addressLine3: address.addressLine3 ?? "",
+            fullAddress: address.fullAddress ?? "",
+            pinCode: address.pinCode ?? ""));
+      }
+    });
+  }
+
   Future<void> updatePinCodeEvent(
       {required String pinCode,
       required BuildContext context,
@@ -52,6 +80,15 @@ class AddAddressScreenActions {
           pinCode: pinCode,
           isPinCodeSelected: isPinCodeSelect,
           pinCodeError: isPincodeError),
+    );
+  }
+
+  Future<void> updateCityEvent(
+      {required String cityName,
+      required String pinCode,
+      required BuildContext context}) async {
+    BlocProvider.of<AddAddressBloc>(context).add(
+      UpdateCityEvent(cityName: cityName, pinCode: pinCode),
     );
   }
 

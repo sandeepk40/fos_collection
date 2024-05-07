@@ -11,13 +11,11 @@ import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../core/components/search_widget_component.dart";
-import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../account/domain/entities/allocated_account_request_entity.dart";
 import "../../add_address_widget_keys.dart";
 import "../bloc/add_address_search_hpa_bloc.dart";
-import "add_address_screen.dart";
 import "add_address_screen_actions.dart";
 
 class AddAddressSearchHpaScreen extends StatelessWidget {

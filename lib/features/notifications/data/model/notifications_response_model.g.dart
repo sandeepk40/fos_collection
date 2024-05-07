@@ -60,6 +60,11 @@ NotificationsListData _$NotificationsListDataFromJson(
       ticketid: json['ticketid'] as String? ?? '',
       ticketstatus: json['ticketstatus'] as String? ?? '',
       errorReportedDate: json['errorreporteddate'] as String? ?? '',
+      noOfReceipts: json['noofreceipts'] as int? ?? 0,
+      userName: json['username'] as String? ?? '',
+      contactNo: json['contactno'] as String? ?? '',
+      pisNumber: json['pisnumber'] as String? ?? '',
+      rejectedDate: json['rejecteddate'] as String? ?? '',
     );
 
 Map<String, dynamic> _$NotificationsListDataToJson(
@@ -75,4 +80,9 @@ Map<String, dynamic> _$NotificationsListDataToJson(
       'ticketid': instance.ticketid,
       'allocateduser': instance.allocateduser,
       'ticketstatus': instance.ticketstatus,
+      'noofreceipts': instance.noOfReceipts,
+      'username': instance.userName,
+      'contactno': instance.contactNo,
+      'pisnumber': instance.pisNumber,
+      'rejecteddate': instance.rejectedDate,
     };

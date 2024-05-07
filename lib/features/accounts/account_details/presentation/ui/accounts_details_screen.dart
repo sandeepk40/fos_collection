@@ -338,12 +338,18 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                 collectionGlobalNavigatorKey.currentState?.push(
                                     MaterialPageRoute(builder: (buildContext) {
                                   return AddAddressScreen(
-                                      addressType:
-                                          CommonUtils.getAddressTypeNotAdded(
-                                              widget.contactAddresses),
-                                      phoneNumber:
-                                          CommonUtils.getPrimaryContactNumber(
-                                              widget.listContactNumber),
+                                      addressType: CommonUtils
+                                          .getAddressTypeNotAddedAccountDetails(
+                                              state
+                                                  .accountDetailsEntity
+                                                  ?.borrowerDetailsEntity
+                                                  ?.contactAddress),
+                                      phoneNumber: CommonUtils
+                                          .getPrimaryContactNumberAccountDetails(
+                                              state
+                                                  .accountDetailsEntity
+                                                  ?.borrowerDetailsEntity
+                                                  ?.contactNumbers),
                                       hpaNumber: widget.hpaNumber);
                                 })).then((value) {
                                   if (value != null) {

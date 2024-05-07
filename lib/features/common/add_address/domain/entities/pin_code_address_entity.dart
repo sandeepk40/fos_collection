@@ -1,35 +1,23 @@
 import "package:equatable/equatable.dart";
+import "package:fos_collection/features/common/add_address/domain/entities/sub_address_code_value_entity.dart";
 
 class PinCodeAddressEnity extends Equatable {
-  String? cityVillage;
-  String? cityVillageCode;
-  String? taluka;
-  String? talukaCode;
+  List<SubAddressCodeValueEntity>? talukas;
+  List<SubAddressCodeValueEntity>? cities;
   String? district;
   String? districtCode;
-  String? state;
   String? stateCode;
+  String? state;
 
-  PinCodeAddressEnity({
-    this.cityVillage,
-    this.taluka,
-    this.district,
-    this.state,
-    this.stateCode,
-    this.talukaCode,
-    this.districtCode,
-    this.cityVillageCode,
-  });
+  PinCodeAddressEnity(
+      {this.talukas,
+      this.cities,
+      this.district,
+      this.districtCode,
+      this.state,
+      this.stateCode});
 
   @override
-  List<Object?> get props => [
-        cityVillage,
-        taluka,
-        district,
-        state,
-        cityVillageCode,
-        talukaCode,
-        districtCode,
-        stateCode
-      ];
+  List<Object?> get props =>
+      [talukas, cities, district, districtCode, state, stateCode];
 }

@@ -183,7 +183,6 @@ class AddAddressRepositoryImpl extends AddAddressRepository {
           addressLine2: addAddressEntity.addressLine2,
           addressLine3: addAddressEntity.addressLine3,
           taluka: addAddressEntity.taluka,
-          talukaCode: addAddressEntity.talukaCode,
           phoneNumber: phoneNumber,
           cityCode: addAddressEntity.cityVillageCode,
           hpaNo: hpaNumber);

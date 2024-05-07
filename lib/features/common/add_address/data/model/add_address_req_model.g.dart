@@ -24,7 +24,6 @@ AddAddressRequestModel _$AddAddressRequestModelFromJson(
       phoneNumber: json['phoneNumber'] as String?,
       cityCode: json['cityCode'] as String?,
       taluka: json['taluka'] as String?,
-      talukaCode: json['talukaCode'] as String?,
       hpaNo: json['hpaNo'] as String?,
     );
 
@@ -47,5 +46,4 @@ Map<String, dynamic> _$AddAddressRequestModelToJson(
       'hpaNo': instance.hpaNo,
       'addressType': instance.addressType,
       'taluka': instance.taluka,
-      'talukaCode': instance.talukaCode,
     };

@@ -159,6 +159,7 @@ class PaymentsData {
     this.instrumentDate,
     this.ifscCode,
     this.transactionDetails,
+    this.receiptHeaderKey,
   });
 
   factory PaymentsData.fromJson(Map<String, dynamic> json) =>

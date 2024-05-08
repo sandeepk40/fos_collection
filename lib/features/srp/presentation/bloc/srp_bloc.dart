@@ -37,6 +37,7 @@ class SrpBloc extends Bloc<SrpEvent, SrpState> {
     on<SRPInitialEvent>(_getSRPInitialData);
     on<GetShortestPathEvent>(_getShortestPath);
     on<OnMarkerTapEvent>(_onMarkerTap);
+    on<OnSRPBottomSheetSwipeEvent>(_onSRPBottomSheetSwipeEvent);
   }
 
   FutureOr<void> _getCurrentLocation(
@@ -68,6 +69,12 @@ class SrpBloc extends Bloc<SrpEvent, SrpState> {
     if (result is Success<SRPDataEntity>) {
       emit(state.copyWith(
           srpDataEntity: result.data, status: SRPStatus.success));
+
+      if (state.srpDataEntity?.srpDetailsEntity != null) {
+        add(OnMarkerTapEvent(
+            latLng: state.srpDataEntity?.srpDetailsEntity?.first.latLng ??
+                LatLng(0, 0)));
+      }
     } else if (result is Fail) {
       _handleFailure(emit, result as Fail);
     }
@@ -93,6 +100,22 @@ class SrpBloc extends Bloc<SrpEvent, SrpState> {
     state.srpDataEntity?.srpDetailsEntity?.sort((a, b) {
       return a.distance.compareTo(b.distance);
     });
+    int startIndex = 1;
+    int endIndex = 0;
+    state.srpDataEntity?.srpDetailsEntity?.asMap().forEach((index, element) {
+      bool isSingleAccountEntity = element.srpAccountsListEntity?.length == 1;
+
+      endIndex += isSingleAccountEntity
+          ? 1
+          : (element.srpAccountsListEntity?.length ?? 1);
+      if (index != 0) {
+        startIndex = isSingleAccountEntity
+            ? endIndex
+            : (endIndex - (element.srpAccountsListEntity?.length ?? 1) + 1);
+      }
+      element.startIndex = startIndex;
+      element.endIndex = endIndex;
+    });
     emit(state.copyWith(status: SRPStatus.receivedShortestPath));
   }
 
@@ -101,7 +124,19 @@ class SrpBloc extends Bloc<SrpEvent, SrpState> {
     final srpDetailEntity = state.srpDataEntity?.srpDetailsEntity
         ?.firstWhere((e) => e.latLng == event.latLng);
     if (srpDetailEntity != null) {
-      debugPrint("${srpDetailEntity.srpAccountsListEntity?.length ?? 0}");
+      emit(state.copyWith(
+          key: ValueKey(counter++),
+          isSwipeUp: false,
+          selectedSRPDetailsEntity: srpDetailEntity,
+          status: SRPStatus.updateBottomSheet));
     }
+  }
+
+  FutureOr<void> _onSRPBottomSheetSwipeEvent(
+      OnSRPBottomSheetSwipeEvent event, Emitter<SrpState> emit) {
+    emit(state.copyWith(
+        key: ValueKey(counter++),
+        isSwipeUp: event.isSwipeUp,
+        status: SRPStatus.updateBottomSheet));
   }
 }

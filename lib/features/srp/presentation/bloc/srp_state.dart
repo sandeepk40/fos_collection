@@ -6,6 +6,7 @@ enum SRPStatus {
   loading,
   failure,
   receivedShortestPath,
+  updateBottomSheet,
   none,
 }
 
@@ -15,6 +16,8 @@ class SrpState extends Equatable {
   final SRPDataEntity? srpDataEntity;
   final LatLng? currentLocation;
   final Key? key;
+  SRPDetailsEntity? selectedSRPDetailsEntity;
+  bool isSwipeUp;
 
   SrpState({
     this.key,
@@ -22,6 +25,8 @@ class SrpState extends Equatable {
     this.errorMessage = "",
     this.srpDataEntity,
     this.currentLocation,
+    this.selectedSRPDetailsEntity,
+    this.isSwipeUp = false,
   });
 
   SrpState copyWith({
@@ -30,15 +35,28 @@ class SrpState extends Equatable {
     String? errorMessage,
     SRPDataEntity? srpDataEntity,
     LatLng? currentLocation,
+    SRPDetailsEntity? selectedSRPDetailsEntity,
+    bool? isSwipeUp,
   }) {
     return SrpState(
         key: key ?? this.key,
         errorMessage: errorMessage ?? this.errorMessage,
         status: status ?? this.status,
         srpDataEntity: srpDataEntity ?? this.srpDataEntity,
-        currentLocation: currentLocation ?? this.currentLocation);
+        currentLocation: currentLocation ?? this.currentLocation,
+        selectedSRPDetailsEntity:
+            selectedSRPDetailsEntity ?? this.selectedSRPDetailsEntity,
+        isSwipeUp: isSwipeUp ?? this.isSwipeUp);
   }
 
   @override
-  List<Object?> get props => [key, status, errorMessage, srpDataEntity];
+  List<Object?> get props => [
+        key,
+        status,
+        errorMessage,
+        srpDataEntity,
+        currentLocation,
+        selectedSRPDetailsEntity,
+        isSwipeUp
+      ];
 }

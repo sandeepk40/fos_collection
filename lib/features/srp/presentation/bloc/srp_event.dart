@@ -18,3 +18,8 @@ class OnMarkerTapEvent extends SrpEvent {
   final LatLng latLng;
   const OnMarkerTapEvent({required this.latLng});
 }
+
+class OnSRPBottomSheetSwipeEvent extends SrpEvent {
+  final bool isSwipeUp;
+  const OnSRPBottomSheetSwipeEvent({required this.isSwipeUp});
+}

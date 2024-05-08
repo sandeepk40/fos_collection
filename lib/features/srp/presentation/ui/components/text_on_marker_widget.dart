@@ -6,9 +6,9 @@ import "package:flutter/material.dart";
 
 class TextOnMarkerWidget extends StatelessWidget {
   const TextOnMarkerWidget(
-      {super.key, required this.startIndex, this.lastIndex});
+      {super.key, required this.startIndex, this.endIndex});
   final int startIndex;
-  final int? lastIndex;
+  final int? endIndex;
 
   @override
   Widget build(BuildContext context) {
@@ -22,9 +22,14 @@ class TextOnMarkerWidget extends StatelessWidget {
               ),
             )
           : Text(
-              lastIndex != null ? "$startIndex-${lastIndex!}" : "$startIndex",
+              startIndex != endIndex
+                  ? "$startIndex-${endIndex!}"
+                  : "$startIndex",
               style: AppFonts.georamaMedium16.copyWith(
-                fontSize: Constants.kSize15,
+                fontSize: (startIndex != endIndex &&
+                        (startIndex > 10 || (endIndex ?? 1) > 10))
+                    ? Constants.kSize10
+                    : Constants.kSize15,
                 fontWeight: FontWeight.w600,
                 color: context.getColor(AppColor.primary_white),
               ),

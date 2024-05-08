@@ -1,6 +1,5 @@
 import "dart:collection";
 import "package:equatable/equatable.dart";
-import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../data/model/payment_history_response_model.dart";
 import "../../presentation/ui/components/table_widget.dart";

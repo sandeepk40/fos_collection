@@ -9,5 +9,6 @@ abstract class FETrackingApi {
   factory FETrackingApi(Dio dio) = _FETrackingApi;
 
   @GET("disposition/latlong")
-  Future<FETrackingResponseModel> getFETrackingList();
+  Future<FETrackingResponseModel> getFETrackingList(
+      {@Query("userIds") String? userIds});
 }

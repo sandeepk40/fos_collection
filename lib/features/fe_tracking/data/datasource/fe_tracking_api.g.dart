@@ -19,9 +19,10 @@ class _FETrackingApi implements FETrackingApi {
   String? baseUrl;
 
   @override
-  Future<FETrackingResponseModel> getFETrackingList() async {
+  Future<FETrackingResponseModel> getFETrackingList({String? userIds}) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'userIds': userIds};
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(

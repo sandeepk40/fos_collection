@@ -23,13 +23,14 @@ class FETrackingRepositoryImpl extends FETrackingRepository {
   }
 
   @override
-  Future<Result<FETrackingDataEntity>> getFETrackingDetails() async {
+  Future<Result<FETrackingDataEntity>> getFETrackingDetails(
+      {required String userIds}) async {
     if (await networkInfo.isInternetAvailable() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
       FETrackingResponseModel feTrackingResponseModel =
-          await _feTrackingApi.getFETrackingList();
+          await _feTrackingApi.getFETrackingList(userIds: userIds);
       switch (
           checkResponseStatus(feTrackingResponseModel.status.toLowerCase())) {
         case APIStatus.success:

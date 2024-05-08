@@ -1,7 +1,11 @@
 import "dart:convert";
 
+import "package:flutter/material.dart";
+import "package:fos_collection/core/constants/app_constants.dart";
+import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:fos_collection/features/accounts/linked_loan/data/datasource/remote/linked_loan_api.dart";
 import "package:fos_collection/features/accounts/linked_loan/data/model/linked_loan_response_model.dart";
+import "package:fos_collection/features/accounts/linked_loan/presentation/ui/linked_loan_screen_actions.dart";
 import "package:fos_collection/features/common/account/data/datasource/remote/call_status_api.dart";
 import "package:fos_collection/features/common/account/data/datasource/remote/online_call_api.dart";
 import "package:fos_collection/features/common/account/data/model/call_status_resp_model.dart";
@@ -12,10 +16,13 @@ import "package:fos_collection/features/common/latlong/data/datasource/remote/la
 import "package:fos_collection/features/common/latlong/data/model/lat_long_response_model.dart";
 import "package:mocktail/mocktail.dart";
 
+import "../../common/testable_widget_wrapper.dart";
+
 final linkedLoanAPIResponse = json.decode('''
     {"status":"success","data":{"totalNoOfAccounts":3,
     "linkedLoanDetails":[
-    {"lineOfBusiness":"BAU","hpaNo":"5573540",
+    {"lineOfBusiness":"BAU","hpaNo":"5573540", "isAllocatedUser": true,
+        "isAllocatedToMyReportee": false,
     "contractStatus":"Disposal Loss","allocationUser":"100005737","executiveFirstName":null,
     "executiveLastName":null,"executiveContactNumber":null,"updatesCount":1,
     "dispositionAlerts":{"disposition":"Will not pay","subDisposition":"Customer in Jail",
@@ -138,6 +145,12 @@ final linkedLoanAPIResponse = json.decode('''
     ]
     }}
     ''');
+
+final linkedLoanAPIReporteeResponse = json.decode(
+    '''{"status":"success","data":{"totalNoOfAccounts":1,"totalCount":0,"linkedLoanDetails":[{"lineOfBusiness":"BSO","hpaNo":"8333578","contractStatus":"Standard","allocationUser":"100005631","executiveName":"Faiyyaz Shaikh","updatesCount":0,"isAllocatedUser":false,"isAllocatedToMyReportee":true,"dispositionAlerts":null,"nonDispositionAlerts":{"legalInitiated":false,"paymentAmount":7000.0,"paymentDate":"2024-04-12","repossessionStatus":"FALSE"}}],"primaryBorrowerContactNumberList":[{"primaryBorrowerContactNumberId":41538,"primaryBorrowerContactNumberType":"PRIMARYMOBILENO","contactNumber":"9461477447","isMobileNo":null,"isMainContact":true,"createdDt":"2023-05-02T01:35:10.275+00:00","updatedDt":"2023-05-02T01:35:10.275+00:00","invalidContactNumber":false}],"contactAddress":[{"primaryBorrowerAddressId":94994,"primaryBorrowerAddressType":"PERMANENT","addressLine1":"ROOM NO 13 SHIV SHAKTI CHAW MALAD EAST SUB POST OFFICE CUTTING NO 10 NEAR GAURI SHANKAR HALL MALAD EAST AAGMAN, MALAD EAST GREATER MUMBAI TLK  MAHARASHTRA 400097","addressLine2":null,"addressLine3":null,"city":null,"state":null,"createdDt":"2023-05-02T01:35:10.275+00:00","updatedDt":"2023-05-02T01:35:10.275+00:00","invalidAddress":false,"mainContact":true},{"primaryBorrowerAddressId":94993,"primaryBorrowerAddressType":"OFFICE","addressLine1":"ROOM NO 13 SHIV SHAKTI CHAW MALAD EAST SUB POST OFFICE CUTTING NO 10 NEAR GAURI SHANKAR HALL MALAD EAST AAGMAN, MALAD EAST GREATER MUMBAI TLK  MAHARASHTRA 400097","addressLine2":null,"addressLine3":null,"city":null,"state":null,"createdDt":"2023-05-02T01:35:10.275+00:00","updatedDt":"2023-05-02T01:35:10.275+00:00","invalidAddress":false,"mainContact":true}]}}''');
+final linkedLoanAPINotAllocatedToUserResponse = json.decode(
+    '''{"status":"success","data":{"totalNoOfAccounts":1,"totalCount":0,"linkedLoanDetails":[{"lineOfBusiness":"BSO","hpaNo":"8333578","contractStatus":"Standard","allocationUser":"100005631","executiveName":"Faiyyaz Shaikh","updatesCount":0,"isAllocatedUser":false,"isAllocatedToMyReportee":false,"dispositionAlerts":null,"nonDispositionAlerts":{"legalInitiated":false,"paymentAmount":7000.0,"paymentDate":"2024-04-12","repossessionStatus":"FALSE"}}],"primaryBorrowerContactNumberList":[{"primaryBorrowerContactNumberId":41538,"primaryBorrowerContactNumberType":"PRIMARYMOBILENO","contactNumber":"9461477447","isMobileNo":null,"isMainContact":true,"createdDt":"2023-05-02T01:35:10.275+00:00","updatedDt":"2023-05-02T01:35:10.275+00:00","invalidContactNumber":false}],"contactAddress":[{"primaryBorrowerAddressId":94994,"primaryBorrowerAddressType":"PERMANENT","addressLine1":"ROOM NO 13 SHIV SHAKTI CHAW MALAD EAST SUB POST OFFICE CUTTING NO 10 NEAR GAURI SHANKAR HALL MALAD EAST AAGMAN, MALAD EAST GREATER MUMBAI TLK  MAHARASHTRA 400097","addressLine2":null,"addressLine3":null,"city":null,"state":null,"createdDt":"2023-05-02T01:35:10.275+00:00","updatedDt":"2023-05-02T01:35:10.275+00:00","invalidAddress":false,"mainContact":true},{"primaryBorrowerAddressId":94993,"primaryBorrowerAddressType":"OFFICE","addressLine1":"ROOM NO 13 SHIV SHAKTI CHAW MALAD EAST SUB POST OFFICE CUTTING NO 10 NEAR GAURI SHANKAR HALL MALAD EAST AAGMAN, MALAD EAST GREATER MUMBAI TLK  MAHARASHTRA 400097","addressLine2":null,"addressLine3":null,"city":null,"state":null,"createdDt":"2023-05-02T01:35:10.275+00:00","updatedDt":"2023-05-02T01:35:10.275+00:00","invalidAddress":false,"mainContact":true}]}}''');
+
 final linkedLoanAPINoDataResponse =
     json.decode('''{"status": "success", "data": null}}''');
 
@@ -162,6 +175,40 @@ class MockLinkedLoanSuccessApi extends Mock implements LinkedLoanApi {
       String? businessLines,
       String? executiveSapCodes}) async {
     final value = LinkedLoanResponseModel.fromJson(linkedLoanAPIResponse);
+    return Future.value(value);
+  }
+}
+
+class MockLinkedLoanSuccessApiWithReportee extends Mock
+    implements LinkedLoanApi {
+  @override
+  Future<LinkedLoanResponseModel> fetchLinkedLoans(String clusterId,
+      {String? hpaNumber,
+      int? pageNumber,
+      int? pageSize,
+      String? searchText,
+      String? contractStatus,
+      String? businessLines,
+      String? executiveSapCodes}) async {
+    final value =
+        LinkedLoanResponseModel.fromJson(linkedLoanAPIReporteeResponse);
+    return Future.value(value);
+  }
+}
+
+class MockLinkedLoanSuccessApiWithNotAllocatedToUser extends Mock
+    implements LinkedLoanApi {
+  @override
+  Future<LinkedLoanResponseModel> fetchLinkedLoans(String clusterId,
+      {String? hpaNumber,
+      int? pageNumber,
+      int? pageSize,
+      String? searchText,
+      String? contractStatus,
+      String? businessLines,
+      String? executiveSapCodes}) async {
+    final value = LinkedLoanResponseModel.fromJson(
+        linkedLoanAPINotAllocatedToUserResponse);
     return Future.value(value);
   }
 }
@@ -228,6 +275,7 @@ class MockLinkedLoanFailureApi extends Mock implements LinkedLoanApi {
     return Future.value(value);
   }
 }
+
 class MockLatLongApi extends Mock implements LatLongApi {
   @override
   Future<LatLongResponseModel> fetchLatLong({
@@ -241,5 +289,28 @@ class MockLatLongApi extends Mock implements LatLongApi {
           )
         ]));
     return Future.value(value);
+  }
+}
+
+class MockLinkedLoanScreenActions extends Mock
+    implements LinkedLoanScreenActions {
+  @override
+  Future<void> navigateToAccountDetailScreen(BuildContext context,
+      {String? hpaNumber,
+      List<ContactNumberEntity>? contactNumbers,
+      String? userName}) async {
+    collectionGlobalNavigatorKey.currentState?.push(accountDetailsScreen);
+  }
+
+  @override
+  Future<void> onRecordPTPAndMOMButtonTap(
+      BuildContext context, String? hpaNumber) async {
+    collectionGlobalNavigatorKey.currentState?.push(recordPtpScreen);
+  }
+
+  @override
+  Future<void> onPaymentButtonTap(
+      BuildContext context, String? hpaNumber) async {
+    collectionGlobalNavigatorKey.currentState?.push(recordPtpScreen);
   }
 }

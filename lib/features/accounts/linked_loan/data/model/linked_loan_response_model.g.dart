@@ -77,6 +77,9 @@ LinkedLoanItemModel _$LinkedLoanItemModelFromJson(Map<String, dynamic> json) =>
           ? null
           : NonDispositionAlertModel.fromJson(
               json['nonDispositionAlerts'] as Map<String, dynamic>),
+      allocatedUser: json['isAllocatedUser'] as bool? ?? false,
+      isAllocatedToMyReportee:
+          json['isAllocatedToMyReportee'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$LinkedLoanItemModelToJson(
@@ -91,6 +94,8 @@ Map<String, dynamic> _$LinkedLoanItemModelToJson(
       'executiveContactNumber': instance.executiveContactNumber,
       'dispositionAlerts': instance.dispositionAlert,
       'nonDispositionAlerts': instance.nonDispositionAlert,
+      'isAllocatedUser': instance.allocatedUser,
+      'isAllocatedToMyReportee': instance.isAllocatedToMyReportee,
     };
 
 DispositionAlertModel _$DispositionAlertModelFromJson(

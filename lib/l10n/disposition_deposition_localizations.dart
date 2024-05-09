@@ -1057,6 +1057,12 @@ abstract class DispositionAndDepositionLocalizations {
   /// **'Add Address'**
   String get addAddress;
 
+  /// No description provided for @locateAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Locate Address'**
+  String get locateAddress;
+
   /// No description provided for @cashOnline.
   ///
   /// In en, this message translates to:

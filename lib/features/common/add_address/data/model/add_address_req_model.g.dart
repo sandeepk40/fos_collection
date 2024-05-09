@@ -19,8 +19,11 @@ AddAddressRequestModel _$AddAddressRequestModelFromJson(
       addressLine1: json['addressLine1'] as String?,
       addressLine2: json['addressLine2'] as String?,
       addressLine3: json['addressLine3'] as String?,
+      latitude: json['latitude'] as String?,
+      longitude: json['longitude'] as String?,
       phoneNumber: json['phoneNumber'] as String?,
       cityCode: json['cityCode'] as String?,
+      taluka: json['taluka'] as String?,
       hpaNo: json['hpaNo'] as String?,
     );
 
@@ -31,6 +34,8 @@ Map<String, dynamic> _$AddAddressRequestModelToJson(
       'isPrimaryAddress': instance.isPrimaryAddress,
       'isAddContact': instance.isAddContact,
       'city': instance.city,
+      'latitude': instance.latitude,
+      'longitude': instance.longitude,
       'state': instance.state,
       'zipCode': instance.zipCode,
       'addressLine1': instance.addressLine1,
@@ -40,4 +45,5 @@ Map<String, dynamic> _$AddAddressRequestModelToJson(
       'cityCode': instance.cityCode,
       'hpaNo': instance.hpaNo,
       'addressType': instance.addressType,
+      'taluka': instance.taluka,
     };

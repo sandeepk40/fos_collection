@@ -11,12 +11,16 @@ class CurrentAddressWidget extends StatelessWidget {
       {Key? key,
       required this.locateOnMap,
       this.address,
+      this.latitude,
+      this.longitude,
       required this.isLocationSelected})
       : super(key: key);
 
-  Function locateOnMap;
+  Function(double?, double?) locateOnMap;
   bool isLocationSelected;
   String? address;
+  double? latitude;
+  double? longitude;
 
   @override
   Widget build(BuildContext context) {
@@ -42,10 +46,15 @@ class CurrentAddressWidget extends StatelessWidget {
                     style: AppFonts.georamaMedium12.copyWith(
                         color: context.getColor(AppColor.primary_dark_grey)),
                   ),
-                  Text(
-                    context.collectionCommonLocalization.locateOnMap,
-                    style: AppFonts.georamaSemiBold14.copyWith(
-                        color: context.getColor(AppColor.secondary_blue)),
+                  InkWell(
+                    onTap: () {
+                      locateOnMap.call(latitude, longitude);
+                    },
+                    child: Text(
+                      context.collectionCommonLocalization.locateOnMap,
+                      style: AppFonts.georamaSemiBold14.copyWith(
+                          color: context.getColor(AppColor.secondary_blue)),
+                    ),
                   ),
                 ],
               ),
@@ -62,7 +71,7 @@ class CurrentAddressWidget extends StatelessWidget {
                     alignment: Alignment.topRight,
                     child: InkWell(
                       onTap: () {
-                        locateOnMap.call();
+                        locateOnMap.call(latitude, longitude);
                       },
                       child: Text(
                         context.collectionCommonLocalization.edit,

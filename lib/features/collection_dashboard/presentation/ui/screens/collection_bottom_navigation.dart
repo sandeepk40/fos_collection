@@ -17,7 +17,6 @@ import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../deposition/unbatched_deposition/presentation/bloc/deposition_bloc.dart";
 import "../../../../deposition/unbatched_deposition/presentation/ui/unbatched_deposition_screen.dart";
 import "../../../../helpdesk/helpdesk/presentation/ui/helpdesk_ticket_screen.dart";
-import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../hpa_search/presentation/bloc/hpa_search_bloc.dart";
 import "../../../../hpa_search/presentation/ui/hpa_search_screen.dart";
 import "../../../../quick_links/presentation/ui/quick_links_screen.dart";
@@ -343,8 +342,6 @@ class _CollectionBottomNavigationViewState
   ClipRRect getBottomSheetWidget({required bool isOnline}) {
     final List<IconData> utilitiesFirstPage = [
       FOSIcons.suggested_route_plan,
-      FOSIcons.content_lib,
-      FOSIcons.handshake_black,
       FOSIcons.support_agent_black,
       FOSIcons.upload_icon,
       FOSIcons.link,
@@ -352,8 +349,6 @@ class _CollectionBottomNavigationViewState
 
     final List<String> gridFirstTitleList = [
       context.collectionCommonLocalization.suggestedRoutePlan,
-      context.collectionCommonLocalization.contentLibrary,
-      context.collectionCommonLocalization.referToWin,
       context.collectionCommonLocalization.helpdeskText,
       context.collectionCommonLocalization.uploadDebugText,
       context.collectionCommonLocalization.quickLink,
@@ -361,8 +356,6 @@ class _CollectionBottomNavigationViewState
 
     final List<String> networkSensitiveMenuOptions = [
       context.collectionCommonLocalization.suggestedRoutePlan,
-      context.collectionCommonLocalization.contentLibrary,
-      context.collectionCommonLocalization.referToWin,
       context.collectionCommonLocalization.helpdeskText,
       context.collectionCommonLocalization.quickLink,
     ];
@@ -426,11 +419,12 @@ class _CollectionBottomNavigationViewState
                     switch (index) {
                       case 0:
                         Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) => const SRPScreen()));
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => const SRPScreen()),
+                        );
                         break;
-                      case 3:
+                      case 1:
                         {
                           Navigator.push(
                             context,
@@ -439,20 +433,21 @@ class _CollectionBottomNavigationViewState
                           );
                         }
                         break;
-                      case 4:
+                      case 2:
                         {
                           context
                               .read<CollectionDashboardBloc>()
                               .add(UploadDebugEvent());
                         }
                         break;
-                      case 5:
+                      case 3:
                         {
                           collectionGlobalNavigatorKey.currentState
                               ?.push(MaterialPageRoute(builder: (context) {
                             return QuickLinksScreen();
                           }));
                         }
+                        break;
                     }
                   },
                 ),

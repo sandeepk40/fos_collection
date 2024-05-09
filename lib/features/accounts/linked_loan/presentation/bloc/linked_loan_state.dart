@@ -27,6 +27,7 @@ class LinkedLoanState extends Equatable {
   final double? latitude;
   final double? longitude;
   final List<LinkedLoanExecutiveEntity>? linkedLoanExecutiveList;
+  final bool? isSupervisor;
   LinkedLoanState({
     this.status = LinkedLoanStatus.none,
     this.chipsList = const [],
@@ -40,7 +41,8 @@ class LinkedLoanState extends Equatable {
     this.searchText = "",
     this.latitude,
     this.longitude,
-    this.linkedLoanExecutiveList = const []
+    this.linkedLoanExecutiveList = const [],
+    this.isSupervisor,
   });
 
   LinkedLoanState copyWith({
@@ -56,25 +58,26 @@ class LinkedLoanState extends Equatable {
     String? searchText,
     double? latitude,
     double? longitude,
-    List<LinkedLoanExecutiveEntity>? linkedLoanExecutiveList
+    List<LinkedLoanExecutiveEntity>? linkedLoanExecutiveList,
+    bool? isSupervisor,
   }) {
     return LinkedLoanState(
-      status: status ?? this.status,
-      filterListWithSelectedItems:
-          filterListWithSelectedItems ?? this.filterListWithSelectedItems,
-      chipsList: chipsList ?? this.chipsList,
-      selectedFilterCount: selectedFilterCount ?? this.selectedFilterCount,
-      searchFilterModel: searchFilterModel ?? this.searchFilterModel,
-      errorMessage: errorMessage ?? this.errorMessage,
-      linkedLoanDataEntity: linkedLoanDataEntity ?? this.linkedLoanDataEntity,
-      isSearched: isSearched ?? this.isSearched,
-      loadMore: loadMore ?? this.loadMore,
-      searchText: searchText ?? this.searchText,
-      latitude: latitude ?? this.latitude,
-      longitude: longitude ?? this.longitude,
+        status: status ?? this.status,
+        filterListWithSelectedItems:
+            filterListWithSelectedItems ?? this.filterListWithSelectedItems,
+        chipsList: chipsList ?? this.chipsList,
+        selectedFilterCount: selectedFilterCount ?? this.selectedFilterCount,
+        searchFilterModel: searchFilterModel ?? this.searchFilterModel,
+        errorMessage: errorMessage ?? this.errorMessage,
+        linkedLoanDataEntity: linkedLoanDataEntity ?? this.linkedLoanDataEntity,
+        isSearched: isSearched ?? this.isSearched,
+        loadMore: loadMore ?? this.loadMore,
+        searchText: searchText ?? this.searchText,
+        latitude: latitude ?? this.latitude,
+        longitude: longitude ?? this.longitude,
         linkedLoanExecutiveList:
-        linkedLoanExecutiveList ?? this.linkedLoanExecutiveList);
-
+            linkedLoanExecutiveList ?? this.linkedLoanExecutiveList,
+        isSupervisor: isSupervisor ?? this.isSupervisor);
   }
 
   @override
@@ -91,6 +94,7 @@ class LinkedLoanState extends Equatable {
         searchText,
         latitude,
         longitude,
-        linkedLoanExecutiveList
+        linkedLoanExecutiveList,
+        isSupervisor
       ];
 }

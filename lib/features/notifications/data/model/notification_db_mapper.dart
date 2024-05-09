@@ -20,18 +20,26 @@ class NotificationDbMapper {
                   .where((notification) =>
                       notification.notificationsType == element)
                   .toList();
-          if (element == kReceiptWithErrorNotificationType) {
+          if (element == kReceiptWithErrorNotificationType ||
+              element == kReceiptWithErrorAbmAcmNotificationType ||
+              element == kRejectedPisForAbmAcmNotificationType) {
             for (var item in categorisedNotifications) {
               for (NotificationsListData data
                   in (item.notificationsListData ?? [])) {
                 notificationDBDataList.add(
                   CollectionsNotificationsDB(ObjectId().toString(),
-                      notificationTime: data.notificationDateTime,
+                      notificationTime:
+                          data.notificationDateTime ?? DateTime.now().toLocal(),
                       notificationType: element,
                       loanAccounts: [data.loanAccountNumber],
                       isNotificationRead: false,
                       receiptNumber: data.receiptNo,
-                      errorReportedDate: data.errorReportedDate),
+                      errorReportedDate: data.errorReportedDate,
+                      userName: data.userName,
+                      noOfReceipts: data.noOfReceipts,
+                      contactNo: data.contactNo,
+                      pisNumber: data.pisNumber,
+                      rejectedDate: data.rejectedDate),
                 );
               }
             }

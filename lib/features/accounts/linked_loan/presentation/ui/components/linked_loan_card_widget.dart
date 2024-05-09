@@ -20,19 +20,21 @@ class LinkedLoanCardWidget extends StatelessWidget {
   final AccountDetailsEntity accountDetailsEntity;
   final LinkedLoanItemEntity linkedLoanItem;
   final Function(Offset, LinkedLoanItemEntity)? onInfoIconTap;
+  final Function()? onTapLinkedLoanCard;
 
   LinkedLoanCardWidget(
       {super.key,
       required this.linkedLoanItem,
       this.onInfoIconTap,
-      required this.accountDetailsEntity});
+      required this.accountDetailsEntity,
+      this.onTapLinkedLoanCard});
 
   GlobalKey infoKey = GlobalKey();
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () {},
+      onTap: onTapLinkedLoanCard,
       child: Container(
         padding: const EdgeInsets.only(top: Constants.kPadding16),
         margin: const EdgeInsets.symmetric(

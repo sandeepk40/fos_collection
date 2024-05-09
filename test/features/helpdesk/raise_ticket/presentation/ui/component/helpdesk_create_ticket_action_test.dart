@@ -2,6 +2,8 @@ import "package:flutter/material.dart";
 import "package:dio/dio.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
+import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import 'package:fos_collection/features/helpdesk/raise_ticket/data/datasource/raise_helpdesk_ticket_api.dart';
 import "package:fos_collection/features/helpdesk/raise_ticket/data/repository_impl/raise_ticket_helpdesk_repository_impl.dart";
 import "package:fos_collection/features/helpdesk/raise_ticket/presentation/bloc/helpdesk_create_ticket_bloc.dart";
@@ -16,6 +18,13 @@ class MockNavigatorObserver extends Mock implements NavigatorObserver {}
 class MockBuildContext extends Mock implements BuildContext {}
 
 class MockDio extends Mock implements Dio {}
+
+class MockUserInfoRepository extends Mock implements UserInfoRepository {
+  @override
+  Future<UserInfoEntity> getUserInfo() {
+    return Future.value(UserInfoEntity(emailId: "xyz@xyz.com"));
+  }
+}
 
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}
@@ -33,7 +42,9 @@ void main() {
             helpdeskCreateTicketApi: RaiseHelpdeskTicketApi(MockDio()));
 
     final RaiseTicketHelpDeskBloc helpdeskCreateTicketBloc =
-        RaiseTicketHelpDeskBloc(helpdeskRepository: helpdeskRepositoryImpl);
+        RaiseTicketHelpDeskBloc(
+            helpdeskRepository: helpdeskRepositoryImpl,
+            userInfoRepo: MockUserInfoRepository());
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RaiseTicketHelpDeskBloc>(

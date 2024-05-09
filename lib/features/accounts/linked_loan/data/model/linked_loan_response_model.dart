@@ -84,6 +84,12 @@ class LinkedLoanItemModel {
   @JsonKey(name: "nonDispositionAlerts")
   late NonDispositionAlertModel? nonDispositionAlert;
 
+  @JsonKey(name: "isAllocatedUser", defaultValue: false)
+  final bool? allocatedUser;
+
+  @JsonKey(name: "isAllocatedToMyReportee", defaultValue: false)
+  final bool? isAllocatedToMyReportee;
+
   LinkedLoanItemModel({
     this.contractStatus,
     this.updatesCount,
@@ -94,6 +100,8 @@ class LinkedLoanItemModel {
     this.executiveContactNumber,
     this.dispositionAlert,
     this.nonDispositionAlert,
+    this.allocatedUser,
+    this.isAllocatedToMyReportee
   });
 
   factory LinkedLoanItemModel.fromJson(Map<String, dynamic> json) =>

@@ -1,15 +1,19 @@
 import "dart:io";
 import "dart:convert";
-import "dart:typed_data";
 import "package:bloc/bloc.dart";
+import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
-import "package:flutter/material.dart";
+import "package:flutter/foundation.dart";
 import "package:image_picker/image_picker.dart";
 import "package:network/repository/models/result.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/utils/common_utils.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/master_config.dart";
+import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
+import "../../../../common/user/domain/entities/user_info_entity.dart";
+import "../../../../common/user/domain/repository/user_info_repository.dart";
 import "../../../../disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "../../data/datasource/raise_helpdesk_ticket_api.dart";
 import "../../data/model/helpdesk_issue_data_model.dart";
@@ -26,18 +30,26 @@ part "helpdesk_create_ticket_event.dart";
 
 part "helpdesk_create_ticket_state.dart";
 
+
 class RaiseTicketHelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
   var data = RaiseATicketData();
   late RaiseTicketHelpdeskRepository repository;
+  late UserInfoRepository userInfoRepository;
   int count = 0;
 
-  RaiseTicketHelpDeskBloc({RaiseTicketHelpdeskRepository? helpdeskRepository})
+  RaiseTicketHelpDeskBloc(
+      {RaiseTicketHelpdeskRepository? helpdeskRepository,
+      UserInfoRepository? userInfoRepo})
       : super(HelpDeskLoadedState()) {
+    userInfoRepository = userInfoRepo ??
+        UserInfoRepositoryImpl(
+            userAccountDatabaseConnector: UserAccountDatabaseConnectorImpl(
+                buildNumber: databaseSchemaVersion));
     repository = helpdeskRepository ??
         RaiseTicketHelpdeskRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
-            helpdeskCreateTicketApi: RaiseHelpdeskTicketApi(
-                CollectionNetworkClient().dio));
+            helpdeskCreateTicketApi:
+                RaiseHelpdeskTicketApi(CollectionNetworkClient().dio));
     on<GetInitialValues>(_getInitialValues);
     on<OnSelectedIssue>(_setSelectedIssue);
     on<OnSelectedSubIssue>(_setSelectedSubIssue);
@@ -136,22 +148,26 @@ class RaiseTicketHelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
         isReset: false,
         key: ValueKey(count),
         status: HelpDeskCreateTicketStatus.loading));
-    List<dynamic>? attachment;
-    if (data.files.isNotEmpty) {
-      attachment = [];
-      for (var file in data.files) {
-        attachment.add(await imageToBase64(file));
-      }
+
+    List<UploadAttachments> uploadAttachments = [];
+    for (var image in data.files) {
+      String base64Url = CommonUtils.getImageToBase64(image);
+      String? fileType = CommonUtils.getFileExtension(image.path);
+      String fileName = image.name;
+      uploadAttachments.add(UploadAttachments(
+          content: base64Url, extension: fileType, name: fileName));
     }
 
-    if (loggedInUserEmail?.isNotEmpty == true) {
+    UserInfoEntity userInfoEntity = await userInfoRepository.getUserInfo();
+
+    if (userInfoEntity.emailId != "") {
       var request = HelpdeskCreateTicketRequestModel(
-          email: loggedInUserEmail ?? "",
+          email: userInfoEntity.emailId ?? "",
           applicationName: "FOS APP",
           subCategory1: data.selectedIssue,
           subCategory2: data.selectedSubIssue,
           briefDescription: data.comments.isEmpty ? "None" : data.comments,
-          attachments: attachment);
+          uploadTicketAttachmentsList: uploadAttachments);
 
       final Result<HelpdeskCreateTicketResponseModel> resultCreateTicket =
           await repository.createTicket(request);

@@ -16,7 +16,11 @@ part '../../../locate_map/presentation/bloc/locate_on_map_event.dart';
 part 'locate_on_map_state.dart';
 
 class LocateOnMapBloc extends Bloc<LocateOnMapEvent, LocateOnMapDataState> {
-  LocateOnMapBloc() : super(LocateOnMapDataState()) {
+  final GeocodingPlatform? geocodingPlatform;
+
+  LocateOnMapBloc({GeocodingPlatform? geocodingPlatform})
+      : geocodingPlatform = geocodingPlatform ?? GeocodingPlatform.instance,
+        super(LocateOnMapDataState()) {
     on<UpdateLocationOnMap>(_updateLocation);
   }
 
@@ -29,9 +33,9 @@ class LocateOnMapBloc extends Bloc<LocateOnMapEvent, LocateOnMapDataState> {
 
   Future<LocateMapAddress>? getLocateMapAddress(
       double latitude, double longitude) async {
-    List<Placemark> placemarks =
-        await placemarkFromCoordinates(latitude, longitude);
-    if (placemarks.isNotEmpty) {
+    List<Placemark>? placemarks =
+        await geocodingPlatform?.placemarkFromCoordinates(latitude, longitude);
+    if (placemarks != null && placemarks.isNotEmpty) {
       String state = placemarks.first.administrativeArea ?? "";
       String district = placemarks.first.subAdministrativeArea ?? "";
       String zipCode = placemarks.first.postalCode ?? "";

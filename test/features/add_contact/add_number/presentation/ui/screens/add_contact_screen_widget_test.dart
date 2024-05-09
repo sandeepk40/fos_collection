@@ -15,7 +15,6 @@ import "package:network/utils/connectivity_info.dart";
 import "../../../../../common/testable_widget_wrapper.dart";
 import "../../../../mock_data/mock_add_contact_data_source.dart";
 
-
 class MockAllocatedAccountSyncDBSource extends Mock
     implements AllocatedAccountSyncDBSource {}
 
@@ -60,9 +59,7 @@ void main() {
         childWidget: BlocProvider<AddContactBloc>(
             create: (_) => addContactBloc,
             child: AddContactScreenView(
-                isSearched: true,
-                hpaNumber: "815678",
-                contactNumberList: getContactList())),
+                hpaNumber: "815678", contactNumberList: getContactList())),
       );
       await tester.pumpWidget(widget);
       await tester.pumpAndSettle();
@@ -82,9 +79,7 @@ void main() {
         childWidget: BlocProvider<AddContactBloc>(
             create: (_) => addContactBloc,
             child: AddContactScreenView(
-                isSearched: true,
-                hpaNumber: "815678",
-                contactNumberList: getContactList())),
+                hpaNumber: "815678", contactNumberList: getContactList())),
       );
       await tester.pumpWidget(widget);
       await tester.pumpAndSettle();
@@ -93,8 +88,6 @@ void main() {
 
     testWidgets("navigates to OtpScreenAddContact on successful verification",
         (WidgetTester tester) async {
-
-
       AddContactBloc addContactBloc = AddContactBloc(
         connectivityInfo: connectivityInfo,
         generateOtpRepository: generateOtpRepository,
@@ -106,18 +99,15 @@ void main() {
         childWidget: BlocProvider<AddContactBloc>(
             create: (_) => addContactBloc,
             child: AddContactScreenView(
-                isSearched: true,
-                hpaNumber: "815678",
-                contactNumberList: getContactList())),
+                hpaNumber: "815678", contactNumberList: getContactList())),
       );
 
       await tester.pumpWidget(widget);
       await tester.binding.setSurfaceSize(Size(1064, 768));
       await tester.pumpAndSettle(const Duration(milliseconds: 400));
 
-
-      await tester.enterText(find.byKey(AddContactWidgetKeys.numberTextField), "8368771990");
-
+      await tester.enterText(
+          find.byKey(AddContactWidgetKeys.numberTextField), "8368771990");
 
       // Verify that navigation occurs
       await tester.tap(find.byKey(AddContactWidgetKeys.verifyButton));
@@ -125,7 +115,7 @@ void main() {
       await tester.pumpAndSettle();
       //expect(find.byKey(AddContactWidgetKeys.verifyButton), findsOneWidget);
 
-    //  verify(() => mockNavigatorObserver.didPush(verifyOtpScreen, any()));
+      //  verify(() => mockNavigatorObserver.didPush(verifyOtpScreen, any()));
     });
   });
 }

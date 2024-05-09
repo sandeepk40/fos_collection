@@ -7,15 +7,15 @@ import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:visibility_detector/visibility_detector.dart";
+import "../../../../core/collection_enums.dart";
 import "../../../../core/components/no_data_found_widget.dart";
 import "../../../../core/components/search_widget_component.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/utils/common_utils.dart";
+import "../../../common/contacts_hpa_search/presentation/ui/contacts_hpa_search_screen.dart";
 import "../../../common/services/domain/repository/battery_manager.dart";
 import "../../../common/utils/battery_status_dialog_helper.dart";
-import "../../../common/add_address/presentation/ui/add_address_screen.dart";
-import "../../../common/add_address/presentation/ui/add_address_search_hpa_screen.dart";
 import "../../../add_contact/add_number/presentation/ui/screens/add_contact_screen.dart";
 import "../../../disposition/history/presentation/bloc/disposition_history_bloc.dart";
 import "../../../disposition/history/presentation/ui/disposition_history_screen.dart";
@@ -127,15 +127,22 @@ class _HpaSearchScreenState extends State<HpaSearchScreen> {
                           {
                             collectionGlobalNavigatorKey.currentState
                                 ?.push(MaterialPageRoute(builder: (context) {
-                              return AddContactScreen(isSearched: false);
+                              return ContactsHpaSearchScreen(
+                                contactsHpaSearchType:
+                                    ContactsHpaSearchType.contactNumber,
+                              );
                             }));
+                            break;
                           }
                           break;
                         case 2:
                           {
                             collectionGlobalNavigatorKey.currentState
                                 ?.push(MaterialPageRoute(builder: (context) {
-                              return AddAddressSearchHpaScreen();
+                              return ContactsHpaSearchScreen(
+                                contactsHpaSearchType:
+                                    ContactsHpaSearchType.contactAddress,
+                              );
                             }));
                             break;
                           }

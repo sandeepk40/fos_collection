@@ -17,6 +17,7 @@ import "package:fos_collection/features/common/account/domain/entities/contact_a
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/account/utils/allocated_accounts_utils.dart";
 import "package:fos_collection/features/common/add_address/presentation/ui/add_address_screen_actions.dart";
+import "package:fos_collection/features/common/contacts_hpa_search/presentation/ui/contacts_hpa_serach_screen_actions.dart";
 import "package:fos_collection/features/common/user/data/datasource/remote/user_info_api.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
@@ -24,7 +25,7 @@ import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:realm/realm.dart";
 
-import "../../../account_details/data/repository_imp/account_details_repository_impl_test.dart";
+import '../../../account_details/data/repository_imp/account_details_repository_impl_test.dart';
 
 class MockRealm extends Mock implements Realm {}
 
@@ -251,8 +252,8 @@ class MockNetworkConnectivityAddressSearch extends Mock
   }
 }
 
-class MockAddAddressScreenActions extends Mock
-    implements AddAddressScreenActions {
+class MockContactsHpaSearchScreenActions extends Mock
+    implements ContactsHpaSearchScreenActions {
   @override
   Future<void> openRaiseTicketScreen() async {}
 

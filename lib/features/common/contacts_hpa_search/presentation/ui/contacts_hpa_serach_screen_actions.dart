@@ -1,0 +1,46 @@
+import "package:flutter/material.dart";
+
+import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/entity/contact_number_entity.dart";
+import "../../../../../core/utils/common_utils.dart";
+import "../../../../add_contact/add_number/presentation/ui/screens/add_contact_screen.dart";
+import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
+import "../../../account/domain/entities/contact_address_entity.dart";
+import "../../../add_address/presentation/ui/add_address_screen.dart";
+
+class ContactsHpaSearchScreenActions {
+  ContactsHpaSearchScreenActions();
+
+  Future<void> onBackButtonTap() async {
+    collectionGlobalNavigatorKey.currentState?.pop();
+  }
+
+  Future<void> openRaiseTicketScreen() async {
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (context) {
+      return RaiseATicketScreen();
+    }));
+  }
+
+  Future<void> openAddContactScreen(
+      List<ContactNumberEntity>? contactNumberList, String? hpaNumber) async {
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (context) {
+      return AddContactScreen(
+          hpaNumber: hpaNumber ?? "", contactNumberList: contactNumberList);
+    }));
+  }
+
+  Future<void> openAddAddressScreen(List<AddressEntity>? addressEntity,
+      List<ContactNumberEntity>? contactNumberList, String? hpaNumber) async {
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (context) {
+      return AddAddressScreen(
+        addressType: CommonUtils.getAddressTypeNotAdded(addressEntity ?? []),
+        phoneNumber:
+            CommonUtils.getPrimaryContactNumber(contactNumberList ?? []),
+        hpaNumber: hpaNumber ?? "",
+      );
+    }));
+  }
+}

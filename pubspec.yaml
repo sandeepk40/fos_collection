@@ -107,7 +107,7 @@ dev_dependencies:
 # The following section is specific to Flutter packages.
 flutter:
   uses-material-design: true
-  # generate: true
+  generate: true
   assets:
     - ../assets/lang/en.json
     - ../packages/dls/assets/images/

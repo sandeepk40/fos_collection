@@ -53,7 +53,7 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
         );
     on<GetInitialValues>(_getInitialValues);
     on<UpdateReadStatus>(_updateReadStatus);
-    on<GetAccountDetails>(_handleDspositionNotification);
+    on<GetAccountDetails>(_handleLinkedLoansNotification);
   }
 
   Future<void> _getInitialValues(
@@ -112,7 +112,7 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
     }
   }
 
-  Future<void> _handleDspositionNotification(
+  Future<void> _handleLinkedLoansNotification(
       GetAccountDetails event, Emitter<NotificationState> emit) async {
     final accountDetailsRequestModel =
         AccountDetailsRequestModel(hpaNumber: event.hpaNo);
@@ -123,6 +123,7 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
       key: ValueKey(count),
       networkStatus: await networkConnectivityInfo.isInternetAvailable(),
       accountDetailsEntity: accountDetailsEntity,
+      redirectToLinkedLoan: true,
     ));
   }
 }

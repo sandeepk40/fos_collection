@@ -16,6 +16,7 @@ import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../accounts/account_details/domain/entities/account_details_entity.dart";
 import "../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
 import "../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
+import "../../../accounts/linked_loan/domain/entities/linked_loan_entity.dart";
 import "../../../accounts/linked_loan/presentation/ui/linked_loan_screen.dart";
 import "../../../collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
 import "../../../helpdesk/ticket_detail/presentation/ui/ticket_detail_screen.dart";
@@ -87,6 +88,81 @@ class NotificationListingScreenViewState
               } else {
                 onTapNotificationCard(
                     state.selectedNotification ?? NotificationEntity());
+              }
+            }
+
+            if (state.redirectToLinkedLoan ?? false) {
+              switch (state.selectedNotification?.notificationType ?? "") {
+                case kDispositionLinkedLoanNotificationType:
+                  collectionGlobalNavigatorKey.currentState?.push(
+                    MaterialPageRoute(
+                      builder: (context) => LinkedLoanScreen(
+                        accountDetailsEntity: state.accountDetailsEntity ??
+                            AccountDetailsEntity(),
+                      ),
+                    ),
+                  );
+                  break;
+
+                case kAccountLinkedLoanNotificationType:
+                  collectionGlobalNavigatorKey.currentState?.push(
+                    MaterialPageRoute(
+                      builder: (context) => LinkedLoanScreen(
+                        accountDetailsEntity: state.accountDetailsEntity ??
+                            AccountDetailsEntity(),
+                      ),
+                    ),
+                  );
+                  break;
+
+                case kDatamartLinkedLoanNotificationType:
+                  if (state.selectedNotification?.notificationSubtype == kNPA ||
+                      state.selectedNotification?.notificationSubtype ==
+                          kPNPA) {
+                    collectionGlobalNavigatorKey.currentState?.push(
+                      MaterialPageRoute(
+                        builder: (context) => LinkedLoanScreen(
+                          accountDetailsEntity: state.accountDetailsEntity ??
+                              AccountDetailsEntity(),
+                          preSelectedCategories: state.selectedNotification
+                                      ?.notificationSubtype ==
+                                  kNPA
+                              ? [LinkedLoanContractStatus.npa.value]
+                              : [LinkedLoanContractStatus.probableNPA.value],
+                        ),
+                      ),
+                    );
+                  } else {
+                    collectionGlobalNavigatorKey.currentState?.push(
+                      MaterialPageRoute(
+                        builder: (context) => LinkedLoanScreen(
+                          accountDetailsEntity: state.accountDetailsEntity ??
+                              AccountDetailsEntity(),
+                        ),
+                      ),
+                    );
+                  }
+                  break;
+
+                case kPaymentLinkedLoanNotificationType:
+                  collectionGlobalNavigatorKey.currentState?.push(
+                    MaterialPageRoute(
+                      builder: (context) => LinkedLoanScreen(
+                        accountDetailsEntity: state.accountDetailsEntity ??
+                            AccountDetailsEntity(),
+                        preSelectedCategories:
+                            state.selectedNotification?.notificationSubtype ==
+                                    kNPA
+                                ? [
+                                    LinkedLoanContractStatus.npa.value,
+                                    LinkedLoanContractStatus.badDebt.value,
+                                    LinkedLoanContractStatus.disposalLoss.value,
+                                  ]
+                                : [],
+                      ),
+                    ),
+                  );
+                  break;
               }
             }
           }
@@ -173,15 +249,29 @@ class NotificationListingScreenViewState
         }
         break;
       case kDispositionLinkedLoanNotificationType:
-        collectionGlobalNavigatorKey.currentState?.push(
-          MaterialPageRoute(
-            builder: (context) => LinkedLoanScreen(
-              accountDetailsEntity:
-                  state?.accountDetailsEntity ?? AccountDetailsEntity(),
-            ),
-          ),
-        );
+        context
+            .read<NotificationBloc>()
+            .add(GetAccountDetails(hpaNo: item.loanAccountNumber ?? ""));
         break;
+
+      case kAccountLinkedLoanNotificationType:
+        context
+            .read<NotificationBloc>()
+            .add(GetAccountDetails(hpaNo: item.loanAccountNumber ?? ""));
+        break;
+
+      case kDatamartLinkedLoanNotificationType:
+        context
+            .read<NotificationBloc>()
+            .add(GetAccountDetails(hpaNo: item.loanAccountNumber ?? ""));
+        break;
+
+      case kPaymentLinkedLoanNotificationType:
+        context
+            .read<NotificationBloc>()
+            .add(GetAccountDetails(hpaNo: item.loanAccountNumber ?? ""));
+        break;
+
       case kCCReferredNotificationType:
     }
   }

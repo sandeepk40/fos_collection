@@ -13,7 +13,6 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:google_maps_flutter/google_maps_flutter.dart";
 import "package:url_launcher/url_launcher.dart";
-import "package:widget_to_marker/widget_to_marker.dart";
 
 import "../../../../core/components/contact_list_bottom_sheet.dart";
 import "../../../../core/components/custom_loading_indicator.dart";
@@ -23,6 +22,7 @@ import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/extensions/context_extensions.dart";
 import "../../../../core/utils/timer_service.dart";
+import "../../../../core/utils/widget_to_bitmap_descriptor.dart";
 import "../../../accounts/account_details/presentation/ui/accounts_details_screen.dart";
 import "../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
@@ -228,8 +228,7 @@ class _SRPScreenViewState extends State<SRPScreenView> {
                               MaterialPageRoute(
                                 builder: (context) {
                                   return AccountDetailsScreen(
-                                    hpaNumber:
-                                        srpAccount.loanAccountNumber ?? "",
+                                    hpaNumber: srpAccount.loanAccountNumber,
                                     contactNumbers:
                                         srpAccount.contactNumberList ?? [],
                                     userName: srpAccount.accountName,

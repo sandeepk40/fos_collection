@@ -56,6 +56,7 @@ class _SRPItemBottomSheetState extends State<SRPItemBottomSheet> {
   Widget build(BuildContext context) {
     var size = MediaQuery.of(context).size;
     SchedulerBinding.instance.addPostFrameCallback((_) {
+      if (widget.isSwipeUp) return;
       _pageController.animateToPage(widget.activePage,
           duration: Duration(milliseconds: SRPConstants.duration300),
           curve: Curves.easeIn);
@@ -323,7 +324,6 @@ class _SRPItemBottomSheetState extends State<SRPItemBottomSheet> {
   }
 
   void _jumpToSelectedContractIndex() {
-    if (widget.isSwipeUp) return;
     _timeLineScrollController
         .jumpTo(widget.selectedSrpIndex * Constants.kSize12);
   }

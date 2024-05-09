@@ -1884,6 +1884,18 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'View linked loan updates'**
   String get viewLinkedLoanUpdates;
+
+  /// No description provided for @srpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested route plan'**
+  String get srpTitle;
+
+  /// No description provided for @yourLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Your location'**
+  String get yourLocation;
 }
 
 class _AllocatedAccountLocalizationsDelegate extends LocalizationsDelegate<AllocatedAccountLocalizations> {

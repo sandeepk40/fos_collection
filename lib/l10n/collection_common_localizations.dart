@@ -1558,7 +1558,7 @@ abstract class CollectionCommonLocalizations {
   /// No description provided for @vehicleSeizedGovNotificationBody.
   ///
   /// In en, this message translates to:
-  /// **'Please note that the vehicle is seized by the government authority for the contract which is linked to your contract number '**
+  /// **'Please note that the vehicle is seized by the government authority for the contract which is linked to your contract number'**
   String get vehicleSeizedGovNotificationBody;
 
   /// No description provided for @customerSettleNotificationTitle.
@@ -1570,7 +1570,7 @@ abstract class CollectionCommonLocalizations {
   /// No description provided for @customerSettleNotificationBody.
   ///
   /// In en, this message translates to:
-  /// **'Please note that the customer has asked for settlement and customer details are in the disposition, for the contract which is linked to your contract number '**
+  /// **'Please note that the customer has asked for settlement and customer details are in the disposition, for the contract which is linked to your contract number'**
   String get customerSettleNotificationBody;
 
   /// No description provided for @customerExpiredNotificationTitle.
@@ -1582,7 +1582,7 @@ abstract class CollectionCommonLocalizations {
   /// No description provided for @customerExpiredNotificationBody.
   ///
   /// In en, this message translates to:
-  /// **'Please note: The customer has died and the details are in the disposition, for the contract which is linked to your contract number '**
+  /// **'Please note: The customer has died and the details are in the disposition, for the contract which is linked to your contract number'**
   String get customerExpiredNotificationBody;
 
   /// No description provided for @vehicleStolenNotificationTitle.
@@ -1594,7 +1594,7 @@ abstract class CollectionCommonLocalizations {
   /// No description provided for @vehicleStolenNotificationBody.
   ///
   /// In en, this message translates to:
-  /// **'Please note that the details of the Vehicle that has been stolen are discribed in the disposition for the contract which is linked to your contract number '**
+  /// **'Please note that the details of the Vehicle that has been stolen are discribed in the disposition for the contract which is linked to your contract number'**
   String get vehicleStolenNotificationBody;
 
   /// No description provided for @vehicleAccidentNotificationTitle.
@@ -1606,7 +1606,7 @@ abstract class CollectionCommonLocalizations {
   /// No description provided for @vehicleAccidentNotificationBody.
   ///
   /// In en, this message translates to:
-  /// **'Please note: All the details of the vehicle that has met with an accident are in the disposition for the contract which is linked to your contract number '**
+  /// **'Please note: All the details of the vehicle that has met with an accident are in the disposition for the contract which is linked to your contract number'**
   String get vehicleAccidentNotificationBody;
 
   /// No description provided for @customerNotTraceNotificationTitle.
@@ -1618,7 +1618,7 @@ abstract class CollectionCommonLocalizations {
   /// No description provided for @customerNotTraceNotificationBody.
   ///
   /// In en, this message translates to:
-  /// **'Please note that the Customer and Vehicle are not traceable for the contract which is linked to your contract number '**
+  /// **'Please note that the Customer and Vehicle are not traceable for the contract which is linked to your contract number'**
   String get customerNotTraceNotificationBody;
 
   /// No description provided for @vehicleTraceableNotificationTitle.
@@ -1630,8 +1630,134 @@ abstract class CollectionCommonLocalizations {
   /// No description provided for @vehicleTraceableNotificationBody.
   ///
   /// In en, this message translates to:
-  /// **'Kindly note Repossession has been completed for the contract which is linked to your contract number '**
+  /// **'Kindly note Repossession has been completed for the contract which is linked to your contract number'**
   String get vehicleTraceableNotificationBody;
+
+  /// No description provided for @probableNPANotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract linked to your contract has become probable NPA (>= 60 DPD)'**
+  String get probableNPANotificationTitle;
+
+  /// No description provided for @probableNPANotificationBodyPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract Linked to your contract number'**
+  String get probableNPANotificationBodyPrefix;
+
+  /// No description provided for @probableNPANotificationBodySuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'has become probable NPA.'**
+  String get probableNPANotificationBodySuffix;
+
+  /// No description provided for @npaNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract linked to your contract has become NPA (>=90 DPD)'**
+  String get npaNotificationTitle;
+
+  /// No description provided for @npaNotificationBodyPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract Linked to your contract number'**
+  String get npaNotificationBodyPrefix;
+
+  /// No description provided for @npaNotificationBodySuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'has become NPA.'**
+  String get npaNotificationBodySuffix;
+
+  /// No description provided for @paymentOnNonNPANotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A Payment has been received in a PD/SBC/HBC contract linked to your contract'**
+  String get paymentOnNonNPANotificationTitle;
+
+  /// No description provided for @paymentOnNonNPANotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment has been made in a PD/SBC/HBC contract which is linked to your contract number'**
+  String get paymentOnNonNPANotificationBody;
+
+  /// No description provided for @paymentOnNPANotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment has been received in a NPA/BD/DL contract linked to your contract'**
+  String get paymentOnNPANotificationTitle;
+
+  /// No description provided for @paymentOnNPANotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment has been made in a NPA/BD/DL contract which is linked to your contract number'**
+  String get paymentOnNPANotificationBody;
+
+  /// No description provided for @legalActionNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal action has been initiated for the contract number linked to your contract'**
+  String get legalActionNotificationTitle;
+
+  /// No description provided for @legalActionNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A legal action has been initiated on the contract which is linked to your contract number'**
+  String get legalActionNotificationBody;
+
+  /// No description provided for @repossessionNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Repossession completed for the contract number linked to your contract'**
+  String get repossessionNotificationTitle;
+
+  /// No description provided for @repossessionNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Kindly note Repossession has been completed for the contract which is linked to your contract number'**
+  String get repossessionNotificationBody;
+
+  /// No description provided for @contactAddUpdateNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact number added/updated for the contract number linked to your contract'**
+  String get contactAddUpdateNotificationTitle;
+
+  /// No description provided for @newAddressContactNotificationBodyPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'A new'**
+  String get newAddressContactNotificationBodyPrefix;
+
+  /// No description provided for @contactAddedNotificationBodySuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'added for the contract which is linked to your contract number'**
+  String get contactAddedNotificationBodySuffix;
+
+  /// No description provided for @contactUpdatedNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'updated for the contract which is linked to your contract number'**
+  String get contactUpdatedNotificationBody;
+
+  /// No description provided for @addressAddUpdateNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Address added/updated for the contract number linked to your contract'**
+  String get addressAddUpdateNotificationTitle;
+
+  /// No description provided for @addressAddedNotificationBodySuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'number added for the contract which is linked to your contract number'**
+  String get addressAddedNotificationBodySuffix;
+
+  /// No description provided for @addressUpdatedNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'updated for the contract which is linked to your contract number'**
+  String get addressUpdatedNotificationBody;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

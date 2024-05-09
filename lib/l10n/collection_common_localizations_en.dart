@@ -739,41 +739,104 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get vehicleSeizedGovNotificationTitle => 'Vehicle seized by government authority for the contract number linked to your contract';
 
   @override
-  String get vehicleSeizedGovNotificationBody => 'Please note that the vehicle is seized by the government authority for the contract which is linked to your contract number ';
+  String get vehicleSeizedGovNotificationBody => 'Please note that the vehicle is seized by the government authority for the contract which is linked to your contract number';
 
   @override
   String get customerSettleNotificationTitle => 'Settlement request has been received for the contract number linked to your contract';
 
   @override
-  String get customerSettleNotificationBody => 'Please note that the customer has asked for settlement and customer details are in the disposition, for the contract which is linked to your contract number ';
+  String get customerSettleNotificationBody => 'Please note that the customer has asked for settlement and customer details are in the disposition, for the contract which is linked to your contract number';
 
   @override
   String get customerExpiredNotificationTitle => 'Customer has expired for the contract number linked to your contract';
 
   @override
-  String get customerExpiredNotificationBody => 'Please note: The customer has died and the details are in the disposition, for the contract which is linked to your contract number ';
+  String get customerExpiredNotificationBody => 'Please note: The customer has died and the details are in the disposition, for the contract which is linked to your contract number';
 
   @override
   String get vehicleStolenNotificationTitle => 'Vehicle Theft/Stolen for the contract number linked to your contract';
 
   @override
-  String get vehicleStolenNotificationBody => 'Please note that the details of the Vehicle that has been stolen are discribed in the disposition for the contract which is linked to your contract number ';
+  String get vehicleStolenNotificationBody => 'Please note that the details of the Vehicle that has been stolen are discribed in the disposition for the contract which is linked to your contract number';
 
   @override
   String get vehicleAccidentNotificationTitle => ' Vehicle met an accident for the contract number linked to your contract';
 
   @override
-  String get vehicleAccidentNotificationBody => 'Please note: All the details of the vehicle that has met with an accident are in the disposition for the contract which is linked to your contract number ';
+  String get vehicleAccidentNotificationBody => 'Please note: All the details of the vehicle that has met with an accident are in the disposition for the contract which is linked to your contract number';
 
   @override
   String get customerNotTraceNotificationTitle => 'Customer and Vehicle aren\'t traceable for the contract number linked to your contract';
 
   @override
-  String get customerNotTraceNotificationBody => 'Please note that the Customer and Vehicle are not traceable for the contract which is linked to your contract number ';
+  String get customerNotTraceNotificationBody => 'Please note that the Customer and Vehicle are not traceable for the contract which is linked to your contract number';
 
   @override
   String get vehicleTraceableNotificationTitle => 'Repossession completed for the contract number linked to your contract';
 
   @override
-  String get vehicleTraceableNotificationBody => 'Kindly note Repossession has been completed for the contract which is linked to your contract number ';
+  String get vehicleTraceableNotificationBody => 'Kindly note Repossession has been completed for the contract which is linked to your contract number';
+
+  @override
+  String get probableNPANotificationTitle => 'Contract linked to your contract has become probable NPA (>= 60 DPD)';
+
+  @override
+  String get probableNPANotificationBodyPrefix => 'Contract Linked to your contract number';
+
+  @override
+  String get probableNPANotificationBodySuffix => 'has become probable NPA.';
+
+  @override
+  String get npaNotificationTitle => 'Contract linked to your contract has become NPA (>=90 DPD)';
+
+  @override
+  String get npaNotificationBodyPrefix => 'Contract Linked to your contract number';
+
+  @override
+  String get npaNotificationBodySuffix => 'has become NPA.';
+
+  @override
+  String get paymentOnNonNPANotificationTitle => 'A Payment has been received in a PD/SBC/HBC contract linked to your contract';
+
+  @override
+  String get paymentOnNonNPANotificationBody => 'Payment has been made in a PD/SBC/HBC contract which is linked to your contract number';
+
+  @override
+  String get paymentOnNPANotificationTitle => 'Payment has been received in a NPA/BD/DL contract linked to your contract';
+
+  @override
+  String get paymentOnNPANotificationBody => 'Payment has been made in a NPA/BD/DL contract which is linked to your contract number';
+
+  @override
+  String get legalActionNotificationTitle => 'Legal action has been initiated for the contract number linked to your contract';
+
+  @override
+  String get legalActionNotificationBody => 'A legal action has been initiated on the contract which is linked to your contract number';
+
+  @override
+  String get repossessionNotificationTitle => 'Repossession completed for the contract number linked to your contract';
+
+  @override
+  String get repossessionNotificationBody => 'Kindly note Repossession has been completed for the contract which is linked to your contract number';
+
+  @override
+  String get contactAddUpdateNotificationTitle => 'Contact number added/updated for the contract number linked to your contract';
+
+  @override
+  String get newAddressContactNotificationBodyPrefix => 'A new';
+
+  @override
+  String get contactAddedNotificationBodySuffix => 'added for the contract which is linked to your contract number';
+
+  @override
+  String get contactUpdatedNotificationBody => 'updated for the contract which is linked to your contract number';
+
+  @override
+  String get addressAddUpdateNotificationTitle => 'Address added/updated for the contract number linked to your contract';
+
+  @override
+  String get addressAddedNotificationBodySuffix => 'number added for the contract which is linked to your contract number';
+
+  @override
+  String get addressUpdatedNotificationBody => 'updated for the contract which is linked to your contract number';
 }

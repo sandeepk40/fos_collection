@@ -109,6 +109,18 @@ class UnReadNotificationCardWidget extends StatelessWidget {
       case kDispositionLinkedLoanNotificationType:
         return _getSubDespositionTitle(
             notificationEntity.subDisposition, context);
+      case kDatamartLinkedLoanNotificationType:
+        return _getDataMartTitle(
+            notificationEntity.notificationSubtype, context);
+
+      case kPaymentLinkedLoanNotificationType:
+        return _getPaymentMadeTitle(
+            notificationEntity.notificationSubtype, context);
+
+      case kAccountLinkedLoanNotificationType:
+        return _getAccountChangeTitle(
+            notificationEntity.notificationSubtype, context);
+
       default:
         return null;
     }
@@ -145,6 +157,150 @@ class UnReadNotificationCardWidget extends StatelessWidget {
 
       case kRejectedPisForAbmAcmNotificationType:
         return "${context.collectionCommonLocalization.rejectedPisNotificationTitlePrefix} ${notificationEntity.pisNumber} ${context.collectionCommonLocalization.rejectedPisNotificationContentPrefix} ${notificationEntity.userName} ${context.collectionCommonLocalization.rejectedPisNotificationContentPrefix1} ${DateTime.now().difference(DateTime.parse(notificationEntity.rejectedDate ?? "")).abs().inDays} ${context.collectionCommonLocalization.rejectedPisNotificationContentSuffix}";
+      case kDispositionLinkedLoanNotificationType:
+        return _getSubDespositionBody(
+          subDesposition: notificationEntity.subDisposition,
+          loanAccountNumber: notificationEntity.loanAccountNumber,
+          context: context,
+        );
+
+      case kDatamartLinkedLoanNotificationType:
+        return _getDataMartBody(
+          notificationSubtype: notificationEntity.notificationSubtype,
+          loanAccountNumber: notificationEntity.loanAccountNumber,
+          context: context,
+        );
+
+      case kPaymentLinkedLoanNotificationType:
+        return _getPaymentMadeBody(
+          notificationSubtype: notificationEntity.notificationSubtype,
+          loanAccountNumber: notificationEntity.loanAccountNumber,
+          context: context,
+        );
+
+      case kAccountLinkedLoanNotificationType:
+        return _getAccountChangeBody(
+          notificationSubtype: notificationEntity.notificationSubtype,
+          loanAccountNumber: notificationEntity.loanAccountNumber,
+          addressOrContactType: notificationEntity.addressOrContactType,
+          context: context,
+        );
+
+      default:
+        return null;
+    }
+  }
+
+  String? _getDataMartBody(
+      {String? notificationSubtype,
+      String? loanAccountNumber,
+      required BuildContext context}) {
+    switch (notificationSubtype) {
+      case kNPA:
+        return "${context.collectionCommonLocalization.npaNotificationBodyPrefix} $loanAccountNumber ${context.collectionCommonLocalization.npaNotificationBodySuffix}";
+
+      case kPNPA:
+        return "${context.collectionCommonLocalization.probableNPANotificationBodyPrefix} $loanAccountNumber ${context.collectionCommonLocalization.probableNPANotificationBodySuffix}";
+
+      case kRepossession:
+        return "${context.collectionCommonLocalization.repossessionNotificationBody} $loanAccountNumber";
+
+      case kLegal:
+        return "${context.collectionCommonLocalization.legalActionNotificationBody} $loanAccountNumber";
+
+      default:
+        return null;
+    }
+  }
+
+  String? _getDataMartTitle(
+    String? notificationSubtype,
+    BuildContext context,
+  ) {
+    switch (notificationSubtype) {
+      case kNPA:
+        return context.collectionCommonLocalization.npaNotificationTitle;
+
+      case kPNPA:
+        return context
+            .collectionCommonLocalization.probableNPANotificationTitle;
+
+      case kRepossession:
+        return context
+            .collectionCommonLocalization.repossessionNotificationTitle;
+
+      case kLegal:
+        return context
+            .collectionCommonLocalization.legalActionNotificationTitle;
+
+      default:
+        return null;
+    }
+  }
+
+  String? _getPaymentMadeBody(
+      {String? notificationSubtype,
+      String? loanAccountNumber,
+      required BuildContext context}) {
+    switch (notificationSubtype) {
+      case kNPA:
+        return "${context.collectionCommonLocalization.paymentOnNPANotificationBody} $loanAccountNumber";
+
+      case kNonNPA:
+        return "${context.collectionCommonLocalization.paymentOnNonNPANotificationBody} $loanAccountNumber";
+
+      default:
+        return null;
+    }
+  }
+
+  String? _getPaymentMadeTitle(
+    String? notificationSubtype,
+    BuildContext context,
+  ) {
+    switch (notificationSubtype) {
+      case kNPA:
+        return context
+            .collectionCommonLocalization.paymentOnNPANotificationTitle;
+
+      case kNonNPA:
+        return context
+            .collectionCommonLocalization.paymentOnNonNPANotificationTitle;
+
+      default:
+        return null;
+    }
+  }
+
+  String? _getSubDespositionBody(
+      {String? subDesposition,
+      String? loanAccountNumber,
+      required BuildContext context}) {
+    switch (subDesposition) {
+      case kCustomerInJail:
+        return "${context.collectionCommonLocalization.customerJailNotificationBody} $loanAccountNumber";
+
+      case kVehicleSeizedByGovt:
+        return "${context.collectionCommonLocalization.vehicleSeizedGovNotificationBody} $loanAccountNumber";
+
+      case kCustomerWantsToSettle:
+        return "${context.collectionCommonLocalization.customerSettleNotificationBody} $loanAccountNumber";
+
+      case kCustomerExpired:
+        return "${context.collectionCommonLocalization.customerExpiredNotificationBody} $loanAccountNumber";
+
+      case kCanNotPayVehicleTheftStolen:
+        return "${context.collectionCommonLocalization.vehicleStolenNotificationBody} $loanAccountNumber";
+
+      case kVehicleAccident:
+        return "${context.collectionCommonLocalization.vehicleAccidentNotificationBody} $loanAccountNumber";
+
+      case kCustomerAndVehicleNotTraceable:
+        return "${context.collectionCommonLocalization.customerNotTraceNotificationBody} $loanAccountNumber";
+
+      case kCustomerNotTraceableAndVehicleTraceable:
+        return "${context.collectionCommonLocalization.vehicleTraceableNotificationBody} $loanAccountNumber";
+
       default:
         return null;
     }
@@ -158,18 +314,86 @@ class UnReadNotificationCardWidget extends StatelessWidget {
         return context
             .collectionCommonLocalization.customerJailNotificationTitle;
 
-      case k:
-        return context.collectionCommonLocalization.newCCCaseNotificationHeader;
-
-      case kHelpdeskNotificationType:
-        return context.collectionCommonLocalization.ticketHasBeenResolved;
-
-      case kReceiptWithErrorNotificationType:
+      case kVehicleSeizedByGovt:
         return context
-            .collectionCommonLocalization.receiptWithErrorNotificationHeader;
+            .collectionCommonLocalization.vehicleSeizedGovNotificationTitle;
 
-      case kDispositionLinkedLoanNotificationType:
-        return "";
+      case kCustomerWantsToSettle:
+        return context
+            .collectionCommonLocalization.customerSettleNotificationTitle;
+
+      case kCustomerExpired:
+        return context
+            .collectionCommonLocalization.customerExpiredNotificationTitle;
+
+      case kCanNotPayVehicleTheftStolen:
+        return context
+            .collectionCommonLocalization.vehicleStolenNotificationTitle;
+
+      case kVehicleAccident:
+        return context
+            .collectionCommonLocalization.vehicleAccidentNotificationTitle;
+
+      case kCustomerAndVehicleNotTraceable:
+        return context
+            .collectionCommonLocalization.customerNotTraceNotificationTitle;
+
+      case kCustomerNotTraceableAndVehicleTraceable:
+        return context
+            .collectionCommonLocalization.vehicleTraceableNotificationTitle;
+
+      default:
+        return null;
+    }
+  }
+
+  String? _getAccountChangeBody({
+    String? notificationSubtype,
+    String? loanAccountNumber,
+    String? addressOrContactType,
+    required BuildContext context,
+  }) {
+    switch (notificationSubtype) {
+      case kContactAdded:
+        return "${context.collectionCommonLocalization.newAddressContactNotificationBodyPrefix} $addressOrContactType ${context.collectionCommonLocalization.contactAddedNotificationBodySuffix} $loanAccountNumber";
+
+      case kContactUpdated:
+        return "$addressOrContactType ${context.collectionCommonLocalization.contactUpdatedNotificationBody} $loanAccountNumber";
+
+      case kAddressAdded:
+        return "${context.collectionCommonLocalization.newAddressContactNotificationBodyPrefix} $addressOrContactType ${context.collectionCommonLocalization.addressAddedNotificationBodySuffix} $loanAccountNumber";
+
+      case kAddressUpdated:
+        return "$addressOrContactType ${context.collectionCommonLocalization.addressUpdatedNotificationBody} $loanAccountNumber";
+
+      default:
+        return null;
+    }
+  }
+
+  String? _getAccountChangeTitle(
+    String? notificationSubtype,
+    BuildContext context,
+  ) {
+    switch (notificationSubtype) {
+      case kContactAdded:
+        return context
+            .collectionCommonLocalization.contactAddUpdateNotificationTitle;
+
+      case kContactUpdated:
+        return context
+            .collectionCommonLocalization.contactAddUpdateNotificationTitle;
+
+      case kAddressAdded:
+        return context
+            .collectionCommonLocalization.addressAddUpdateNotificationTitle;
+
+      case kAddressUpdated:
+        return context
+            .collectionCommonLocalization.addressAddUpdateNotificationTitle;
+
+      default:
+        return null;
     }
   }
 }

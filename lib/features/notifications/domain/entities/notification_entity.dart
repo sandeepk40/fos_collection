@@ -16,8 +16,10 @@ class NotificationEntity extends Equatable {
   final String? contactNo; //FE contact number
   final String? pisNumber;
   final String? rejectedDate; //rejected pis Date
-  final String? hpa;
+  final String? loanAccountNumber;
   final String? subDisposition;
+  final String? notificationSubtype;
+  final String? addressOrContactType;
 
   NotificationEntity({
     this.notificationId,
@@ -35,8 +37,10 @@ class NotificationEntity extends Equatable {
     this.userName,
     this.rejectedDate,
     this.pisNumber,
-    this.hpa,
+    this.loanAccountNumber,
     this.subDisposition,
+    this.notificationSubtype,
+    this.addressOrContactType,
   });
 
   @override
@@ -56,7 +60,9 @@ class NotificationEntity extends Equatable {
         noOfReceipts,
         pisNumber,
         rejectedDate,
-        hpa,
+        loanAccountNumber,
         subDisposition,
+        notificationSubtype,
+        addressOrContactType,
       ];
 }

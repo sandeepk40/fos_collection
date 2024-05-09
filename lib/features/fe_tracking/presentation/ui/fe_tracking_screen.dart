@@ -8,14 +8,21 @@ import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:google_maps_flutter/google_maps_flutter.dart";
+import "package:url_launcher/url_launcher.dart";
+import "package:widget_to_marker/widget_to_marker.dart";
 
 import "../../../../core/constants/app_constants.dart";
+import "../../../../core/constants/app_strings.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
+import "../../../../core/utils/common_utils.dart";
 import "../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
+import "../../domain/entities/fe_tracking_entity.dart";
 import "../bloc/fe_tracking_bloc.dart";
 import "../bloc/fe_tracking_event.dart";
 import "../bloc/fe_tracking_state.dart";
+import "components/fe_circular_marker_text_widget.dart";
+import "components/fe_tracking_bottom_sheet.dart";
 
 class FETrackingScreen extends StatelessWidget {
   const FETrackingScreen({super.key});
@@ -38,6 +45,7 @@ class FETrackingView extends StatefulWidget {
 
 class _FETrackingViewState extends State<FETrackingView> {
   late GoogleMapController mapController;
+  Set<Marker> _markers = {};
 
   void _onMapCreated(GoogleMapController googleMapController) {
     mapController = googleMapController;
@@ -46,7 +54,11 @@ class _FETrackingViewState extends State<FETrackingView> {
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<FETrackingBloc, FETrackingState>(
-      listener: (context, state) {},
+      listener: (context, state) {
+        if (state.status == FETrackingStatus.success) {
+          _createMarkers(state);
+        }
+      },
       builder: (context, state) {
         return Scaffold(
           resizeToAvoidBottomInset: true,
@@ -89,25 +101,8 @@ class _FETrackingViewState extends State<FETrackingView> {
               },
             ),
           ),
-          body: Stack(
-            children: [
-              if (state.status == FETrackingStatus.success) ...[
-                Column(
-                  children: [
-                    Expanded(
-                      child: GoogleMap(
-                        onMapCreated: _onMapCreated,
-                        onTap: (latLng) {},
-                        initialCameraPosition: CameraPosition(
-                            target: state.currentLocation ?? LatLng(0, 0),
-                            zoom: 12.0),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-              if (state.status == FETrackingStatus.loading) ...[
-                Container(
+          body: state.status == FETrackingStatus.loading
+              ? Container(
                   color: Colors.transparent,
                   child: Center(
                     child: ImageViewWidget(
@@ -117,11 +112,84 @@ class _FETrackingViewState extends State<FETrackingView> {
                     ),
                   ),
                 )
-              ],
-            ],
-          ),
+              : Stack(
+                  children: [
+                    Column(
+                      children: [
+                        Expanded(
+                          child: GoogleMap(
+                            compassEnabled: false,
+                            onMapCreated: _onMapCreated,
+                            markers: _markers,
+                            onTap: (latLng) {},
+                            initialCameraPosition: CameraPosition(
+                                target: state.currentLocation ?? LatLng(0, 0),
+                                zoom: 5.0),
+                            myLocationButtonEnabled: false,
+                          ),
+                        ),
+                        if (state.status == FETrackingStatus.updateBottomSheet)
+                          FETrackingBottomSheet(
+                            isSwipeUp: state.isSwipeUp,
+                            selectedTrackingEntity:
+                                state.selectedTrackingEntity,
+                            onTapCallIcon: (number) async {
+                              await _openPhoneDialer(number);
+                            },
+                          )
+                      ],
+                    ),
+                  ],
+                ),
         );
       },
     );
+  }
+
+  Future<void> _openPhoneDialer(String number) async {
+    var parsedUrl = Uri.parse(kPhoneCallAction + number);
+    await launchUrl(parsedUrl);
+  }
+
+  Future<void> _createMarkers(FETrackingState state) async {
+    _markers.clear();
+    if (state.currentLocation != null) {
+      await Future.forEach<FETrackingEntity>(
+          state.trackingDataEntity?.trackingEntity?.toList() ?? [],
+          (element) async {
+        await _createMarker(
+            userId: element.empCode ?? "",
+            name: CommonUtils.getInitials(element.name ?? ""),
+            latLng: LatLng(
+              double.tryParse(element.latitude ?? "0") ?? 0.0,
+              double.tryParse(element.longitude ?? "0") ?? 0.0,
+            ));
+      });
+      if (context.mounted) {
+        context.read<FETrackingBloc>().add(OnFETrackingAddMarkerOnMapEvent());
+      }
+    }
+  }
+
+  Future<void> _createMarker({
+    required LatLng latLng,
+    required String name,
+    required String userId,
+    double size = Constants.kSize500,
+  }) async {
+    final widget = await FECircularMarkerTextWidget(
+      name: name,
+    ).toBitmapDescriptor(
+        logicalSize: Size(size, size), waitToRender: Duration());
+    _markers.add(Marker(
+        markerId: MarkerId(latLng.toString()),
+        position: latLng,
+        icon: widget,
+        infoWindow: InfoWindow(),
+        onTap: () {
+          context
+              .read<FETrackingBloc>()
+              .add(OnFETrackingMarkerTapEvent(userId: userId));
+        }));
   }
 }

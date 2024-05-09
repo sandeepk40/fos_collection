@@ -24,7 +24,7 @@ class FETrackingEntity with EquatableMixin {
   final String? empCode;
   final String? latitude;
   final String? longitude;
-  final String? updatedDate;
+  final DateTime? updatedDate;
   final String? name;
   final String? mobileNo;
 

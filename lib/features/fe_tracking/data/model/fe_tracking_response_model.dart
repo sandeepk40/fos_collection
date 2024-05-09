@@ -1,6 +1,8 @@
 import "package:json_annotation/json_annotation.dart";
 import "package:network/endpoints/common/error_response.dart";
 
+import "../../../common/collection_summary/domain/model/json_date_time_converter.dart";
+
 part "fe_tracking_response_model.g.dart";
 
 @JsonSerializable()
@@ -31,6 +33,7 @@ class FETrackingResponseModel {
 }
 
 @JsonSerializable()
+@DateTimeConverter()
 class FETrackingDataModel {
   @JsonKey(name: "empCode", defaultValue: "")
   String? empCode;
@@ -41,8 +44,8 @@ class FETrackingDataModel {
   @JsonKey(name: "longitude", defaultValue: "")
   String? longitude;
 
-  @JsonKey(name: "updatedDt", defaultValue: "")
-  String? updatedDate;
+  @JsonKey(name: "updatedDt")
+  late DateTime? updatedDate;
 
   @JsonKey(name: "name", defaultValue: "")
   String? name;

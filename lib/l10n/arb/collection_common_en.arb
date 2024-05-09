@@ -237,7 +237,7 @@
   "maskedPlaceHolder":"XXXXXX",
   "showAllContact":"Showing all contact details",
   "addContact":"Add Contact Number",
-  "feDetailText": "FE Detail"
+  "feDetailText": "FE Detail",
   "errorReceiptNotificationTitlePrefix":"Attention needed:",
   "errorReceiptNotificationTitlePrefix1":"has not resolved error reported on",
   "errorReceiptNotificationTitleSuffix":"receipts",
@@ -247,7 +247,8 @@
   "errorReceiptNotificationContentSuffix":"receipts post error being reported. Click this notification to call and notify the executive to resolve this issue.",
   "rejectedPisNotificationContentPrefix":"has not been actioned by FE",
   "rejectedPisNotificationContentPrefix1":"since last",
-  "rejectedPisNotificationContentSuffix":"days. Click this notification to call the FE and notify the executive to rectify this PIS."
+  "rejectedPisNotificationContentSuffix":"days. Click this notification to call the FE and notify the executive to rectify this PIS.",
+  "updatedAsOn": "Updated as on"
 }
 
  

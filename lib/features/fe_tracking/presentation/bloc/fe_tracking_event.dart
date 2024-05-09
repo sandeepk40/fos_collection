@@ -12,3 +12,18 @@ abstract class FETrackingEvent extends Equatable {
 class FETrackingInitialEvent extends FETrackingEvent {
   const FETrackingInitialEvent();
 }
+
+class OnFETrackingBottomSheetSwipeEvent extends FETrackingEvent {
+  final bool isSwipeUp;
+
+  const OnFETrackingBottomSheetSwipeEvent({required this.isSwipeUp});
+}
+
+class OnFETrackingAddMarkerOnMapEvent extends FETrackingEvent {
+  const OnFETrackingAddMarkerOnMapEvent();
+}
+
+class OnFETrackingMarkerTapEvent extends FETrackingEvent {
+  final String userId;
+  const OnFETrackingMarkerTapEvent({required this.userId});
+}

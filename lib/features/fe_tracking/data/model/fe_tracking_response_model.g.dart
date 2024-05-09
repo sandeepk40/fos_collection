@@ -34,7 +34,8 @@ FETrackingDataModel _$FETrackingDataModelFromJson(Map<String, dynamic> json) =>
       empCode: json['empCode'] as String? ?? '',
       latitude: json['latitude'] as String? ?? '',
       longitude: json['longitude'] as String? ?? '',
-      updatedDate: json['updatedDt'] as String? ?? '',
+      updatedDate:
+          const DateTimeConverter().fromJson(json['updatedDt'] as String?),
       name: json['name'] as String? ?? '',
       mobileNo: json['mobileNo'] as String? ?? '',
     );
@@ -45,7 +46,7 @@ Map<String, dynamic> _$FETrackingDataModelToJson(
       'empCode': instance.empCode,
       'latitude': instance.latitude,
       'longitude': instance.longitude,
-      'updatedDt': instance.updatedDate,
+      'updatedDt': const DateTimeConverter().toJson(instance.updatedDate),
       'name': instance.name,
       'mobileNo': instance.mobileNo,
     };

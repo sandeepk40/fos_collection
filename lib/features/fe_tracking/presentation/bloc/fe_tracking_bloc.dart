@@ -1,3 +1,5 @@
+import "dart:async";
+
 import "package:bloc/bloc.dart";
 import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:flutter/cupertino.dart";
@@ -5,9 +7,7 @@ import "package:geolocator/geolocator.dart";
 import "package:google_maps_flutter/google_maps_flutter.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
-import "package:test/expect.dart";
 import "../../../../core/constants/app_constants.dart";
-import "../../../../core/constants/app_strings.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../../network/network_service.dart";
 import "../../../common/user/data/repository_impl/user_info_repository_impl.dart";
@@ -32,20 +32,25 @@ class FETrackingBloc extends Bloc<FETrackingEvent, FETrackingState> {
     this.feTrackingRepository = feTrackingRepository ??
         FETrackingRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
-            feTrackingApi: FETrackingApi(CollectionNetworkClient().dio));
+            feTrackingApi: FETrackingApi(CollectionNetworkClient().dio
+                //DioHelper.getDioClientMockoon()
+                ));
     this.userInfoRepository = userInfoRepository ??
         UserInfoRepositoryImpl(
             userAccountDatabaseConnector: UserAccountDatabaseConnectorImpl(
                 buildNumber: databaseSchemaVersion));
 
     on<FETrackingInitialEvent>(_getFETrackingDetails);
+    on<OnFETrackingBottomSheetSwipeEvent>(_onFETrackingBottomSheetSwipeEvent);
+    on<OnFETrackingAddMarkerOnMapEvent>(_addMarkerOnMapEvent);
+    on<OnFETrackingMarkerTapEvent>(_onMarkerTap);
   }
 
   Future<void> _getFETrackingDetails(
       FETrackingInitialEvent event, Emitter<FETrackingState> emit) async {
-    Position? position = await CommonUtils.getCurrentPosition();
     emit(state.copyWith(
         key: ValueKey(counter++), status: FETrackingStatus.loading));
+    Position? position = await CommonUtils.getCurrentPosition();
     UserInfoEntity userInfoEntity = await userInfoRepository.getUserInfo();
     var reporterList = userInfoEntity.reporteesList ?? [];
     List<String> userIdList = reporterList
@@ -60,7 +65,7 @@ class FETrackingBloc extends Bloc<FETrackingEvent, FETrackingState> {
           key: ValueKey(counter++),
           status: FETrackingStatus.success,
           currentLocation: position != null
-              ? LatLng(position.latitude ?? 0, position.longitude ?? 0)
+              ? LatLng(position.latitude, position.longitude)
               : LatLng(0, 0),
           trackingDataEntity: result.data));
     } else if (result is Fail) {
@@ -75,19 +80,6 @@ class FETrackingBloc extends Bloc<FETrackingEvent, FETrackingState> {
         errorMessage: failure.errorMessage));
   }
 
-  Future<void> _getLocationDetails(Emitter<FETrackingState> emit) async {
-    await CommonUtils.getCurrentPosition().then((position) {
-      if (position != null) {
-        emits(state.copyWith(
-            key: ValueKey(counter++),
-            currentLocation: LatLng(position.latitude, position.longitude)));
-      } else {
-        handleLocationPermissionFailure(
-            kLocationPermissionPermanentlyDenied, emit);
-      }
-    });
-  }
-
   void handleLocationPermissionFailure(
       String message, Emitter<FETrackingState> emit) {
     emit(state.copyWith(
@@ -95,5 +87,32 @@ class FETrackingBloc extends Bloc<FETrackingEvent, FETrackingState> {
       errorMessage: message,
       status: FETrackingStatus.failure,
     ));
+  }
+
+  FutureOr<void> _onFETrackingBottomSheetSwipeEvent(
+      OnFETrackingBottomSheetSwipeEvent event, Emitter<FETrackingState> emit) {
+    emit(state.copyWith(
+        key: ValueKey(counter++),
+        isSwipeUp: event.isSwipeUp,
+        status: FETrackingStatus.updateBottomSheet));
+  }
+
+  FutureOr<void> _addMarkerOnMapEvent(
+      OnFETrackingAddMarkerOnMapEvent event, Emitter<FETrackingState> emit) {
+    emit(state.copyWith(
+        key: ValueKey(counter++), status: FETrackingStatus.mapReload));
+  }
+
+  FutureOr<void> _onMarkerTap(
+      OnFETrackingMarkerTapEvent event, Emitter<FETrackingState> emit) async {
+    final trackingDataEntity = state.trackingDataEntity?.trackingEntity
+        ?.firstWhere((e) => e.empCode == event.userId);
+    if (trackingDataEntity != null) {
+      emit(state.copyWith(
+          key: ValueKey(counter++),
+          isSwipeUp: false,
+          selectedTrackingEntity: trackingDataEntity,
+          status: FETrackingStatus.updateBottomSheet));
+    }
   }
 }

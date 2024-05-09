@@ -107,6 +107,8 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
         accountDetailsRequestModel: accountDetailsRequestModel);
     if (result is Success<AccountDetailsEntity>) {
       accountDetailsEntity = result.data;
+    } else {
+      accountDetailsEntity = AccountDetailsEntity();
     }
   }
 

@@ -12,6 +12,7 @@ import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/components/allocated_account_card.dart";
 import "../../../domain/entities/srp_entity.dart";
+import "../../../srp_constants.dart";
 import "../../bloc/srp_bloc.dart";
 
 class SRPItemBottomSheet extends StatefulWidget {
@@ -48,11 +49,14 @@ class _SRPItemBottomSheetState extends State<SRPItemBottomSheet> {
     });
     return AnimatedPositioned(
       curve: Curves.decelerate,
-      duration: const Duration(milliseconds: 400),
-      top: !widget.isSwipeUp ? size.height * 0.4 : size.height * 0.84,
+      duration: const Duration(milliseconds: SRPConstants.duration400),
+      top: !widget.isSwipeUp
+          ? size.height * SRPConstants.swipeDownHeightRatio
+          : size.height * SRPConstants.swipeUpHeightRatio,
       child: GestureDetector(
         onPanEnd: (details) {
-          final isSwipeUp = details.velocity.pixelsPerSecond.dy > -100;
+          final isSwipeUp = details.velocity.pixelsPerSecond.dy >
+              SRPConstants.isSwipeUpCondition;
           context
               .read<SRPBloc>()
               .add(OnSRPBottomSheetSwipeEvent(isSwipeUp: isSwipeUp));
@@ -119,21 +123,18 @@ class _SRPItemBottomSheetState extends State<SRPItemBottomSheet> {
                                                 child: Center(
                                                   child: Text(
                                                     "$index",
-                                                    style: AppFonts
-                                                        .georamaMedium16
-                                                        .copyWith(
-                                                            fontSize:
-                                                                widget.selectedSrpIndex >
-                                                                        9
-                                                                    ? Constants
-                                                                        .kSize10
-                                                                    : Constants
-                                                                        .kSize15,
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                            color: context
-                                                                .getColor(AppColor
-                                                                    .primary_white)),
+                                                    style: AppFonts.georamaMedium16.copyWith(
+                                                        fontSize: widget
+                                                                    .selectedSrpIndex >
+                                                                SRPConstants
+                                                                    .timeLineTextFontCondition
+                                                            ? Constants.kSize10
+                                                            : Constants.kSize15,
+                                                        fontWeight:
+                                                            FontWeight.w600,
+                                                        color: context.getColor(
+                                                            AppColor
+                                                                .primary_white)),
                                                   ),
                                                 ),
                                               )
@@ -172,7 +173,9 @@ class _SRPItemBottomSheetState extends State<SRPItemBottomSheet> {
                                     ),
                                     SizedBox(height: Constants.kSize10),
                                     Container(
-                                      height: size.height * 0.27,
+                                      height: size.height *
+                                          SRPConstants
+                                              .bottomSheetAccountCardHeightRatio,
                                       child: PageView.builder(
                                         controller: _pageController,
                                         onPageChanged: (int page) {
@@ -233,40 +236,38 @@ class _SRPItemBottomSheetState extends State<SRPItemBottomSheet> {
                                         mainAxisAlignment:
                                             MainAxisAlignment.center,
                                         children: List<Widget>.generate(
-                                            widget
-                                                    .srpDetailsEntity
-                                                    .srpAccountsListEntity
-                                                    ?.length ??
-                                                1,
-                                            (index) => Padding(
-                                                  padding: const EdgeInsets
-                                                          .symmetric(
-                                                      horizontal:
-                                                          Constants.kPadding4),
-                                                  child: InkWell(
-                                                    onTap: () {
-                                                      _pageController.animateToPage(
-                                                          index,
-                                                          duration:
-                                                              const Duration(
-                                                                  milliseconds:
-                                                                      300),
-                                                          curve: Curves.easeIn);
-                                                    },
-                                                    child: CircleAvatar(
-                                                      radius: Constants.kSize4,
-                                                      backgroundColor: widget
-                                                                  .activePage ==
-                                                              index
-                                                          ? context.getColor(
-                                                              AppColor
-                                                                  .primary_red)
-                                                          : context.getColor(
-                                                              AppColor
-                                                                  .primary_grey),
-                                                    ),
-                                                  ),
-                                                )),
+                                          widget
+                                                  .srpDetailsEntity
+                                                  .srpAccountsListEntity
+                                                  ?.length ??
+                                              1,
+                                          (index) => Padding(
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal:
+                                                    Constants.kPadding4),
+                                            child: InkWell(
+                                              onTap: () {
+                                                _pageController.animateToPage(
+                                                    index,
+                                                    duration: const Duration(
+                                                        milliseconds:
+                                                            SRPConstants
+                                                                .duration300),
+                                                    curve: Curves.easeIn);
+                                              },
+                                              child: CircleAvatar(
+                                                radius: Constants.kSize4,
+                                                backgroundColor: widget
+                                                            .activePage ==
+                                                        index
+                                                    ? context.getColor(
+                                                        AppColor.primary_red)
+                                                    : context.getColor(
+                                                        AppColor.primary_grey),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
                                       ),
                                   ],
                                 ),

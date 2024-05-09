@@ -28,6 +28,7 @@ import "../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../domain/entities/srp_entity.dart";
+import "../../srp_constants.dart";
 import "../bloc/srp_bloc.dart";
 import "components/srp_item_bottom_sheet.dart";
 import "components/text_on_marker_widget.dart";
@@ -194,8 +195,10 @@ class _SRPScreenViewState extends State<SRPScreenView> {
                             child: Container(
                               color: Colors.transparent,
                               height: !state.isSwipeUp
-                                  ? size.height * 0.4
-                                  : size.height * 0.84,
+                                  ? size.height *
+                                      SRPConstants.swipeDownHeightRatio
+                                  : size.height *
+                                      SRPConstants.swipeUpHeightRatio,
                             ),
                           ),
                         ],
@@ -224,7 +227,7 @@ class _SRPScreenViewState extends State<SRPScreenView> {
 
   Future<void> _drawShortestPath(SRPState state) async {
     if (state.currentLocation == null) return;
-    final String polylineIdVal = "polyline_id";
+    final String polylineIdVal = SRPConstants.polylineId;
     final locations =
         state.srpDataEntity?.srpDetailsEntity?.map((e) => e.latLng!).toList() ??
             [];

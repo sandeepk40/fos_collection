@@ -51,13 +51,14 @@ class SRPBloc extends Bloc<SRPEvent, SRPState> {
             key: ValueKey(counter++),
             currentLocation: LatLng(position.latitude, position.longitude)));
       } else {
-        handleLocationPermissionFailure(
+        _handleLocationPermissionFailure(
             kLocationPermissionPermanentlyDenied, emit);
       }
     });
   }
 
-  void handleLocationPermissionFailure(String message, Emitter<SRPState> emit) {
+  void _handleLocationPermissionFailure(
+      String message, Emitter<SRPState> emit) {
     emit(state.copyWith(
       errorMessage: message,
       status: SRPStatus.failure,

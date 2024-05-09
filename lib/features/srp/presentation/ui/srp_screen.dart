@@ -23,6 +23,7 @@ import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/extensions/context_extensions.dart";
 import "../../../../core/utils/timer_service.dart";
+import "../../../accounts/account_details/presentation/ui/accounts_details_screen.dart";
 import "../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
@@ -58,7 +59,7 @@ class SRPScreenView extends StatefulWidget {
 }
 
 class _SRPScreenViewState extends State<SRPScreenView> {
-  late GoogleMapController mapController;
+  late GoogleMapController _mapController;
   TimerService? timerService;
   Map<PolylineId, Polyline> _mapPolylines = {};
   Set<Marker> _markers = {};
@@ -70,8 +71,15 @@ class _SRPScreenViewState extends State<SRPScreenView> {
     context.read<SRPBloc>().add(SRPInitialEvent());
   }
 
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    _mapController.dispose();
+    super.dispose();
+  }
+
   void _onMapCreated(GoogleMapController googleMapController) {
-    mapController = googleMapController;
+    _mapController = googleMapController;
   }
 
   @override
@@ -173,7 +181,6 @@ class _SRPScreenViewState extends State<SRPScreenView> {
                     ),
                   ),
                   body: Stack(
-                    //crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Column(
                         children: [
@@ -215,6 +222,23 @@ class _SRPScreenViewState extends State<SRPScreenView> {
                           isSwipeUp: state.isSwipeUp,
                           onNavigateTap: (latLng) {
                             openMap(context, latLng.latitude, latLng.longitude);
+                          },
+                          onAccountCardTap: (srpAccount) {
+                            collectionGlobalNavigatorKey.currentState?.push(
+                              MaterialPageRoute(
+                                builder: (context) {
+                                  return AccountDetailsScreen(
+                                    hpaNumber:
+                                        srpAccount.loanAccountNumber ?? "",
+                                    contactNumbers:
+                                        srpAccount.contactNumberList ?? [],
+                                    userName: srpAccount.accountName,
+                                    customerEmail: "",
+                                    contactAddresses: [],
+                                  );
+                                },
+                              ),
+                            );
                           },
                         ),
                     ],

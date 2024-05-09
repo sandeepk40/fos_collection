@@ -12,6 +12,7 @@ import 'package:fos_collection/features/common/locate_map/presentation/bloc/loca
 import "package:google_maps_flutter/google_maps_flutter.dart";
 import '../../../../../core/extensions/collection_localization_extension.dart';
 import '../../../add_address/add_address_widget_keys.dart';
+import "../../locate_on_map_widget_keys.dart";
 import 'locate_on_map_screen_actions.dart';
 
 class LocateOnMapScreen extends StatelessWidget {
@@ -50,7 +51,6 @@ class LocateOnMapView extends StatefulWidget {
 
 class _LocateOnMapViewState extends State<LocateOnMapView> {
   late GoogleMapController mapController;
-  LatLng _center = LatLng(0, 0);
   Set<Marker> _markers = {};
 
   void _onMapCreated(GoogleMapController googleMapController) {
@@ -66,7 +66,7 @@ class _LocateOnMapViewState extends State<LocateOnMapView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      key: AddAddressWidgetKeys.scaffold,
+      key: LocateOnMapWidgetKeys.scaffold,
       resizeToAvoidBottomInset: true,
       appBar: AppBarFullScreenWidget(
           titleWidget: Text(
@@ -76,7 +76,7 @@ class _LocateOnMapViewState extends State<LocateOnMapView> {
           centerTitle: false,
           automaticallyImplyLeading: false,
           leadingIcon: IconButton(
-            key: AddAddressWidgetKeys.backButton,
+            key: LocateOnMapWidgetKeys.backButton,
             icon: Icon(
               FOSIcons.back_icon,
               size: Constants.kSize16,
@@ -97,6 +97,7 @@ class _LocateOnMapViewState extends State<LocateOnMapView> {
                   children: [
                     Expanded(
                       child: GoogleMap(
+                        key: LocateOnMapWidgetKeys.googleMap,
                         onMapCreated: _onMapCreated,
                         onTap: (latLng) {
                           _onMapTapped(latLng, context);
@@ -128,7 +129,8 @@ class _LocateOnMapViewState extends State<LocateOnMapView> {
                         ),
                         child: FilledButtonWidget(
                           onButtonPress: () async {
-                            widget.locateOnMapScreenActions?.onConfirmTap(state.locateMapAddress);
+                            widget.locateOnMapScreenActions
+                                ?.onConfirmTap(state.locateMapAddress);
                           },
                           title: context
                               .dispositionAndDepositionLocalization.confirmText,
@@ -140,7 +142,7 @@ class _LocateOnMapViewState extends State<LocateOnMapView> {
               ],
               if (state.locateOnMapStatus == LocateOnMapStatus.showloader) ...[
                 Container(
-                  key: AddAddressWidgetKeys.loader,
+                  key: LocateOnMapWidgetKeys.loader,
                   color: Colors.transparent,
                   child: Center(
                     child: ImageViewWidget(

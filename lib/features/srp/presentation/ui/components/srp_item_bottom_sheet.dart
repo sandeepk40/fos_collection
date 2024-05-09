@@ -20,6 +20,7 @@ class SRPItemBottomSheet extends StatefulWidget {
   final int totalAccounts;
   bool isSwipeUp;
   Function(LatLng) onNavigateTap;
+  int activePage;
 
   SRPItemBottomSheet({
     super.key,
@@ -27,6 +28,7 @@ class SRPItemBottomSheet extends StatefulWidget {
     required this.srpDetailsEntity,
     required this.totalAccounts,
     this.isSwipeUp = false,
+    this.activePage = 0,
     required this.onNavigateTap,
   });
 
@@ -36,8 +38,7 @@ class SRPItemBottomSheet extends StatefulWidget {
 
 class _SRPItemBottomSheetState extends State<SRPItemBottomSheet> {
   final PageController _pageController = PageController();
-  int _activePage = 0;
-  ScrollController timeLineScrollController = ScrollController();
+  ScrollController _timeLineScrollController = ScrollController();
 
   @override
   Widget build(BuildContext context) {
@@ -53,13 +54,12 @@ class _SRPItemBottomSheetState extends State<SRPItemBottomSheet> {
         onPanEnd: (details) {
           final isSwipeUp = details.velocity.pixelsPerSecond.dy > -100;
           context
-              .read<SrpBloc>()
+              .read<SRPBloc>()
               .add(OnSRPBottomSheetSwipeEvent(isSwipeUp: isSwipeUp));
         },
         child: SafeArea(
           child: SingleChildScrollView(
             child: Container(
-              // height: size.height * 0.84,
               width: size.width,
               decoration: BoxDecoration(
                   color: context.getColor(AppColor.primary_white),
@@ -92,7 +92,7 @@ class _SRPItemBottomSheetState extends State<SRPItemBottomSheet> {
                                 height: Constants.kSize260,
                                 child: ListView.builder(
                                   shrinkWrap: true,
-                                  controller: timeLineScrollController,
+                                  controller: _timeLineScrollController,
                                   itemCount: widget.totalAccounts + 1,
                                   itemBuilder:
                                       (BuildContext context, int index) {
@@ -176,14 +176,9 @@ class _SRPItemBottomSheetState extends State<SRPItemBottomSheet> {
                                       child: PageView.builder(
                                         controller: _pageController,
                                         onPageChanged: (int page) {
-                                          setState(() {
-                                            widget.selectedSrpIndex = widget
-                                                    .srpDetailsEntity
-                                                    .startIndex +
-                                                page;
-                                            jumpToSelectedContractIndex();
-                                            _activePage = page;
-                                          });
+                                          context.read<SRPBloc>().add(
+                                              OnSRPBottomSheetCardChangeEvent(
+                                                  activeCardPage: page));
                                         },
                                         itemCount: widget
                                                 .srpDetailsEntity
@@ -260,7 +255,8 @@ class _SRPItemBottomSheetState extends State<SRPItemBottomSheet> {
                                                     },
                                                     child: CircleAvatar(
                                                       radius: Constants.kSize4,
-                                                      backgroundColor: _activePage ==
+                                                      backgroundColor: widget
+                                                                  .activePage ==
                                                               index
                                                           ? context.getColor(
                                                               AppColor
@@ -309,7 +305,8 @@ class _SRPItemBottomSheetState extends State<SRPItemBottomSheet> {
   }
 
   void jumpToSelectedContractIndex() {
-    timeLineScrollController
+    if (widget.isSwipeUp) return;
+    _timeLineScrollController
         .jumpTo(widget.selectedSrpIndex * Constants.kSize12);
   }
 }

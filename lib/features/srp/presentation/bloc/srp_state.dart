@@ -10,7 +10,7 @@ enum SRPStatus {
   none,
 }
 
-class SrpState extends Equatable {
+class SRPState extends Equatable {
   final SRPStatus status;
   final String errorMessage;
   final SRPDataEntity? srpDataEntity;
@@ -18,8 +18,9 @@ class SrpState extends Equatable {
   final Key? key;
   SRPDetailsEntity? selectedSRPDetailsEntity;
   bool isSwipeUp;
+  int activeCardPage;
 
-  SrpState({
+  SRPState({
     this.key,
     this.status = SRPStatus.none,
     this.errorMessage = "",
@@ -27,9 +28,10 @@ class SrpState extends Equatable {
     this.currentLocation,
     this.selectedSRPDetailsEntity,
     this.isSwipeUp = false,
+    this.activeCardPage = 0,
   });
 
-  SrpState copyWith({
+  SRPState copyWith({
     Key? key,
     SRPStatus? status,
     String? errorMessage,
@@ -37,16 +39,19 @@ class SrpState extends Equatable {
     LatLng? currentLocation,
     SRPDetailsEntity? selectedSRPDetailsEntity,
     bool? isSwipeUp,
+    int? activeCardPage,
   }) {
-    return SrpState(
-        key: key ?? this.key,
-        errorMessage: errorMessage ?? this.errorMessage,
-        status: status ?? this.status,
-        srpDataEntity: srpDataEntity ?? this.srpDataEntity,
-        currentLocation: currentLocation ?? this.currentLocation,
-        selectedSRPDetailsEntity:
-            selectedSRPDetailsEntity ?? this.selectedSRPDetailsEntity,
-        isSwipeUp: isSwipeUp ?? this.isSwipeUp);
+    return SRPState(
+      key: key ?? this.key,
+      errorMessage: errorMessage ?? this.errorMessage,
+      status: status ?? this.status,
+      srpDataEntity: srpDataEntity ?? this.srpDataEntity,
+      currentLocation: currentLocation ?? this.currentLocation,
+      selectedSRPDetailsEntity:
+          selectedSRPDetailsEntity ?? this.selectedSRPDetailsEntity,
+      isSwipeUp: isSwipeUp ?? this.isSwipeUp,
+      activeCardPage: activeCardPage ?? this.activeCardPage,
+    );
   }
 
   @override
@@ -57,6 +62,7 @@ class SrpState extends Equatable {
         srpDataEntity,
         currentLocation,
         selectedSRPDetailsEntity,
-        isSwipeUp
+        isSwipeUp,
+        activeCardPage
       ];
 }

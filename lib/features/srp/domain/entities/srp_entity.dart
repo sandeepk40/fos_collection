@@ -6,12 +6,12 @@ import "../../../../core/entity/contact_number_entity.dart";
 
 class SRPDataEntity with EquatableMixin {
   final List<SRPDetailsEntity>? srpDetailsEntity;
-  final int? totalAccounts;
+  final int? count;
 
-  SRPDataEntity({this.srpDetailsEntity, this.totalAccounts});
+  SRPDataEntity({this.srpDetailsEntity, this.count});
 
   @override
-  List<Object?> get props => [srpDetailsEntity, totalAccounts];
+  List<Object?> get props => [srpDetailsEntity, count];
 }
 
 class SRPDetailsEntity with EquatableMixin {

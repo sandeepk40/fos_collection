@@ -69,10 +69,7 @@ class SRPRepositoryImpl extends SRPRepository {
             [];
 
     return SRPDataEntity(
-        totalAccounts: srpDetailsEntity
-                .map((e) => e.srpAccountsListEntity?.length ?? 1)
-                .reduce((a, b) => a + b) ??
-            0,
+        count: srpResponseDataModel.count?.toInt(),
         srpDetailsEntity: srpDetailsEntity);
   }
 

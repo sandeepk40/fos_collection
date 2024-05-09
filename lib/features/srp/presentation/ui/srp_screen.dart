@@ -15,15 +15,19 @@ import "package:google_maps_flutter/google_maps_flutter.dart";
 import "package:url_launcher/url_launcher.dart";
 import "package:widget_to_marker/widget_to_marker.dart";
 
+import "../../../../core/components/contact_list_bottom_sheet.dart";
 import "../../../../core/components/custom_loading_indicator.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
+import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/extensions/context_extensions.dart";
 import "../../../../core/utils/timer_service.dart";
 import "../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
+import "../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
+import "../../domain/entities/srp_entity.dart";
 import "../bloc/srp_bloc.dart";
 import "components/srp_item_bottom_sheet.dart";
 import "components/text_on_marker_widget.dart";
@@ -36,7 +40,7 @@ class SRPScreen extends StatelessWidget {
     return Scaffold(
       body: MultiBlocProvider(
         providers: [
-          BlocProvider(create: (context) => SrpBloc()),
+          BlocProvider(create: (context) => SRPBloc()),
           BlocProvider(create: (context) => CloudTelephonyBloc()),
         ],
         child: SRPScreenView(),
@@ -62,7 +66,7 @@ class _SRPScreenViewState extends State<SRPScreenView> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    context.read<SrpBloc>().add(SRPInitialEvent());
+    context.read<SRPBloc>().add(SRPInitialEvent());
   }
 
   void _onMapCreated(GoogleMapController googleMapController) {
@@ -74,7 +78,7 @@ class _SRPScreenViewState extends State<SRPScreenView> {
     return BlocListener<CloudTelephonyBloc, CloudTelephonyDataState>(
       listener: (context, state) {
         if (state.status == CloudTelephonyStateStatus.contactListBottomSheet) {
-          // showContactListBottomSheet(context, state.contactNumberListEntity);
+          showContactListBottomSheet(context, state.contactNumberListEntity);
         } else if (state.status == CloudTelephonyStateStatus.noDataFound) {
           context.showSnackBarView((state.message?.isNotEmpty ?? false)
               ? state.message.toString()
@@ -97,25 +101,25 @@ class _SRPScreenViewState extends State<SRPScreenView> {
         } else if (state.status == CloudTelephonyStateStatus.callCompleted) {
           _stopTimer();
           Navigator.pop(context);
-          // _navigateToRecordPTP(state.hpaNumber ?? "");
+          _navigateToRecordPTP(state.hpaNumber ?? "");
         } else if (state.status ==
             CloudTelephonyStateStatus.callStatusFailure) {
           _stopTimer();
           Navigator.pop(context);
           if (state.hasMultipleContactNumbers ?? false) {
-            // showContactListBottomSheet(context, state.contactNumberListEntity);
+            showContactListBottomSheet(context, state.contactNumberListEntity);
           } else {
-            // _navigateToRecordPTP(state.hpaNumber ?? "");
+            _navigateToRecordPTP(state.hpaNumber ?? "");
           }
         }
       },
-      child: BlocConsumer<SrpBloc, SrpState>(
+      child: BlocConsumer<SRPBloc, SRPState>(
         listener: (context, state) {
           // TODO: implement listener
           if (state.status == SRPStatus.success) {
-            context.read<SrpBloc>().add(const GetShortestPathEvent());
+            context.read<SRPBloc>().add(const GetShortestPathEvent());
             if (state.srpDataEntity?.srpDetailsEntity != null) {
-              context.read<SrpBloc>().add(OnMarkerTapEvent(
+              context.read<SRPBloc>().add(OnMarkerTapEvent(
                   latLng: state.srpDataEntity?.srpDetailsEntity?.first.latLng ??
                       LatLng(0, 0)));
             }
@@ -132,7 +136,7 @@ class _SRPScreenViewState extends State<SRPScreenView> {
                       context.getColor(AppColor.primary_background_white),
                   appBar: AppBarFullScreenWidget(
                     titleWidget: Text(
-                      "${context.allocatedAccountLocalization.srpTitle} (${state.srpDataEntity?.srpDetailsEntity?.map((e) => e.srpAccountsListEntity?.length ?? 1).reduce((a, b) => a + b) ?? 0})",
+                      "${context.allocatedAccountLocalization.srpTitle} (${state.srpDataEntity?.count ?? 0})",
                       style: AppFonts.georamaMedium16,
                     ),
                     centerTitle: false,
@@ -200,10 +204,11 @@ class _SRPScreenViewState extends State<SRPScreenView> {
                           state.selectedSRPDetailsEntity != null)
                         SRPItemBottomSheet(
                           selectedSrpIndex:
-                              state.selectedSRPDetailsEntity!.startIndex,
+                              state.selectedSRPDetailsEntity!.startIndex +
+                                  state.activeCardPage,
+                          activePage: state.activeCardPage,
                           srpDetailsEntity: state.selectedSRPDetailsEntity!,
-                          totalAccounts:
-                              state.srpDataEntity?.totalAccounts ?? 0,
+                          totalAccounts: state.srpDataEntity?.count ?? 0,
                           isSwipeUp: state.isSwipeUp,
                           onNavigateTap: (latLng) {
                             openMap(context, latLng.latitude, latLng.longitude);
@@ -217,7 +222,7 @@ class _SRPScreenViewState extends State<SRPScreenView> {
     );
   }
 
-  Future<void> _drawShortestPath(SrpState state) async {
+  Future<void> _drawShortestPath(SRPState state) async {
     if (state.currentLocation == null) return;
     final String polylineIdVal = "polyline_id";
     final locations =
@@ -238,21 +243,21 @@ class _SRPScreenViewState extends State<SRPScreenView> {
     await createMarkers(state);
   }
 
-  Future<void> createMarkers(SrpState state) async {
+  Future<void> createMarkers(SRPState state) async {
     if (state.currentLocation != null) {
       await _createMarker(
           latLng: state.currentLocation!,
           startIndex: 0,
           size: Constants.kSize900);
-      state.srpDataEntity?.srpDetailsEntity?.forEach((element) async {
+      await Future.forEach<SRPDetailsEntity>(
+          state.srpDataEntity?.srpDetailsEntity?.toList() ?? [],
+          (element) async {
         await _createMarker(
             latLng: element.latLng!,
             startIndex: element.startIndex,
             endIndex: element.endIndex);
-        if (state.srpDataEntity?.srpDetailsEntity?.length == _markers.length) {
-          setState(() {});
-        }
       });
+      if (context.mounted) context.read<SRPBloc>().add(AddMarkerOnMapEvent());
     }
   }
 
@@ -273,8 +278,31 @@ class _SRPScreenViewState extends State<SRPScreenView> {
         icon: widget,
         infoWindow: InfoWindow(),
         onTap: () {
-          context.read<SrpBloc>().add(OnMarkerTapEvent(latLng: latLng));
+          context.read<SRPBloc>().add(OnMarkerTapEvent(latLng: latLng));
         }));
+  }
+
+  // Note:- Call functionality Start
+  void showContactListBottomSheet(BuildContext buildContext,
+      List<ContactNumberEntity> contactNumberListEntity) {
+    showModalBottomSheet(
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(Constants.kPadding16),
+            topRight: Radius.circular(Constants.kPadding16)),
+      ),
+      context: buildContext,
+      builder: (context) {
+        return ContactListBottomSheet(
+          contactNumberListEntity: contactNumberListEntity,
+          onCallButtonTap: (selectContact) {
+            buildContext.read<CloudTelephonyBloc>().add(
+                OnlineOfflineContactsCallEvent(
+                    selectedContactNumber: selectContact.toString()));
+          },
+        );
+      },
+    );
   }
 
   void _timerCallBack({required BuildContext buildContext, String? callerId}) {
@@ -305,6 +333,13 @@ class _SRPScreenViewState extends State<SRPScreenView> {
   void _stopTimer() {
     debugPrint("timerService Allocated Account $timerService");
     timerService?.cancelTimer();
+  }
+
+  Future<void> _navigateToRecordPTP(String hpaNumber) async {
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (context) {
+      return RecordPtpPage(hpaNumber: hpaNumber);
+    }));
   }
 
   Future<void> openMap(BuildContext context, double lat, double lng) async {

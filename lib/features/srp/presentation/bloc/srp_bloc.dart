@@ -11,6 +11,7 @@ import "package:network/utils/connectivity_info.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../../core/utils/network_helper.dart";
+import "../../../../network/network_service.dart";
 import "../../data/datasource/srp_api.dart";
 import "../../data/repository_impl/srp_repository_impl.dart";
 import "../../domain/entities/srp_entity.dart";
@@ -19,13 +20,13 @@ import "../../domain/repository/srp_repository.dart";
 part "srp_event.dart";
 part "srp_state.dart";
 
-class SrpBloc extends Bloc<SrpEvent, SrpState> {
+class SRPBloc extends Bloc<SRPEvent, SRPState> {
   late SRPRepository srpRepository;
   int counter = 0;
 
-  SrpBloc({
+  SRPBloc({
     SRPRepository? srpRepository,
-  }) : super(SrpState(status: SRPStatus.initial)) {
+  }) : super(SRPState(status: SRPStatus.initial)) {
     this.srpRepository = srpRepository ??
         SRPRepositoryImpl(
           networkInfo: NetworkConnectivityInfo(),
@@ -38,10 +39,12 @@ class SrpBloc extends Bloc<SrpEvent, SrpState> {
     on<GetShortestPathEvent>(_getShortestPath);
     on<OnMarkerTapEvent>(_onMarkerTap);
     on<OnSRPBottomSheetSwipeEvent>(_onSRPBottomSheetSwipeEvent);
+    on<OnSRPBottomSheetCardChangeEvent>(_onSRPBottomSheetCardChangeEvent);
+    on<AddMarkerOnMapEvent>(_addMarkerOnMapEvent);
   }
 
   FutureOr<void> _getCurrentLocation(
-      SRPInitialEvent event, Emitter<SrpState> emit) async {
+      SRPInitialEvent event, Emitter<SRPState> emit) async {
     await CommonUtils.getCurrentPosition().then((position) {
       if (position != null) {
         emit(state.copyWith(
@@ -54,7 +57,7 @@ class SrpBloc extends Bloc<SrpEvent, SrpState> {
     });
   }
 
-  void handleLocationPermissionFailure(String message, Emitter<SrpState> emit) {
+  void handleLocationPermissionFailure(String message, Emitter<SRPState> emit) {
     emit(state.copyWith(
       errorMessage: message,
       status: SRPStatus.failure,
@@ -62,7 +65,7 @@ class SrpBloc extends Bloc<SrpEvent, SrpState> {
   }
 
   Future<void> _getSRPInitialData(
-      SRPInitialEvent event, Emitter<SrpState> emit) async {
+      SRPInitialEvent event, Emitter<SRPState> emit) async {
     emit(state.copyWith(status: SRPStatus.loading));
     await _getCurrentLocation(event, emit);
     final Result<SRPDataEntity> result = await srpRepository.fetchSRPAccounts();
@@ -80,12 +83,12 @@ class SrpBloc extends Bloc<SrpEvent, SrpState> {
     }
   }
 
-  void _handleFailure(Emitter<SrpState> emit, Fail failure) {
+  void _handleFailure(Emitter<SRPState> emit, Fail failure) {
     emit(state.copyWith(
         errorMessage: failure.errorMessage ?? "", status: SRPStatus.failure));
   }
 
-  void _getShortestPath(GetShortestPathEvent event, Emitter<SrpState> emit) {
+  void _getShortestPath(GetShortestPathEvent event, Emitter<SRPState> emit) {
     state.srpDataEntity?.srpDetailsEntity?.forEach((element) {
       final latLng = element.latLng!;
       if (state.currentLocation != null) {
@@ -120,23 +123,37 @@ class SrpBloc extends Bloc<SrpEvent, SrpState> {
   }
 
   FutureOr<void> _onMarkerTap(
-      OnMarkerTapEvent event, Emitter<SrpState> emit) async {
+      OnMarkerTapEvent event, Emitter<SRPState> emit) async {
     final srpDetailEntity = state.srpDataEntity?.srpDetailsEntity
         ?.firstWhere((e) => e.latLng == event.latLng);
     if (srpDetailEntity != null) {
       emit(state.copyWith(
           key: ValueKey(counter++),
           isSwipeUp: false,
+          activeCardPage: 0,
           selectedSRPDetailsEntity: srpDetailEntity,
           status: SRPStatus.updateBottomSheet));
     }
   }
 
   FutureOr<void> _onSRPBottomSheetSwipeEvent(
-      OnSRPBottomSheetSwipeEvent event, Emitter<SrpState> emit) {
+      OnSRPBottomSheetSwipeEvent event, Emitter<SRPState> emit) {
     emit(state.copyWith(
         key: ValueKey(counter++),
         isSwipeUp: event.isSwipeUp,
         status: SRPStatus.updateBottomSheet));
+  }
+
+  FutureOr<void> _onSRPBottomSheetCardChangeEvent(
+      OnSRPBottomSheetCardChangeEvent event, Emitter<SRPState> emit) {
+    emit(state.copyWith(
+      key: ValueKey(counter++),
+      activeCardPage: event.activeCardPage,
+    ));
+  }
+
+  FutureOr<void> _addMarkerOnMapEvent(
+      AddMarkerOnMapEvent event, Emitter<SRPState> emit) {
+    emit(state.copyWith(key: ValueKey(counter++)));
   }
 }

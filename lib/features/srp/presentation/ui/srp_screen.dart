@@ -236,7 +236,7 @@ class _SRPScreenViewState extends State<SRPScreenView> {
     final Polyline polyline = Polyline(
       polylineId: polylineId,
       consumeTapEvents: true,
-      color: Colors.blue,
+      color: context.getColor(AppColor.secondary_light_blue3),
       width: Constants.kSize8.toInt(),
       points: locations,
     );

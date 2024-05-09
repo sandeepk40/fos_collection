@@ -15,7 +15,7 @@ import "../../../domain/entities/srp_entity.dart";
 import "../../../srp_constants.dart";
 import "../../bloc/srp_bloc.dart";
 
-class SRPItemBottomSheet extends StatefulWidget {
+class SRPItemBottomSheet extends StatelessWidget {
   int selectedSrpIndex;
   final SRPDetailsEntity srpDetailsEntity;
   final int totalAccounts;
@@ -33,12 +33,8 @@ class SRPItemBottomSheet extends StatefulWidget {
     required this.onNavigateTap,
   });
 
-  @override
-  State<SRPItemBottomSheet> createState() => _SRPItemBottomSheetState();
-}
-
-class _SRPItemBottomSheetState extends State<SRPItemBottomSheet> {
   final PageController _pageController = PageController();
+
   ScrollController _timeLineScrollController = ScrollController();
 
   @override
@@ -50,7 +46,7 @@ class _SRPItemBottomSheetState extends State<SRPItemBottomSheet> {
     return AnimatedPositioned(
       curve: Curves.decelerate,
       duration: const Duration(milliseconds: SRPConstants.duration400),
-      top: !widget.isSwipeUp
+      top: !isSwipeUp
           ? size.height * SRPConstants.swipeDownHeightRatio
           : size.height * SRPConstants.swipeUpHeightRatio,
       child: GestureDetector(
@@ -82,7 +78,7 @@ class _SRPItemBottomSheetState extends State<SRPItemBottomSheet> {
                       color: context.getColor(AppColor.primary_light_grey1),
                     ),
                   ),
-                  if (!widget.isSwipeUp)
+                  if (!isSwipeUp)
                     Column(
                       children: [
                         Padding(
@@ -97,21 +93,20 @@ class _SRPItemBottomSheetState extends State<SRPItemBottomSheet> {
                                 child: ListView.builder(
                                   shrinkWrap: true,
                                   controller: _timeLineScrollController,
-                                  itemCount: widget.totalAccounts + 1,
+                                  itemCount: totalAccounts + 1,
                                   itemBuilder:
                                       (BuildContext context, int index) {
                                     return SizedBox(
                                       height: Constants.kSize30,
                                       child: TimeLineWidget(
                                         isFirstItem: index == 0,
-                                        isLastItem:
-                                            index == widget.totalAccounts,
+                                        isLastItem: index == totalAccounts,
                                         cellTopPadding: Constants.kSize10,
                                         verticalLineColor: context.getColor(
                                             AppColor.primary_dark_grey),
                                         isSelectedIndex:
-                                            index == widget.selectedSrpIndex,
-                                        icon: index == widget.selectedSrpIndex
+                                            index == selectedSrpIndex,
+                                        icon: index == selectedSrpIndex
                                             ? Container(
                                                 height: Constants.kSize20,
                                                 width: Constants.kSize20,
@@ -124,8 +119,7 @@ class _SRPItemBottomSheetState extends State<SRPItemBottomSheet> {
                                                   child: Text(
                                                     "$index",
                                                     style: AppFonts.georamaMedium16.copyWith(
-                                                        fontSize: widget
-                                                                    .selectedSrpIndex >
+                                                        fontSize: selectedSrpIndex >
                                                                 SRPConstants
                                                                     .timeLineTextFontCondition
                                                             ? Constants.kSize10
@@ -183,19 +177,17 @@ class _SRPItemBottomSheetState extends State<SRPItemBottomSheet> {
                                               OnSRPBottomSheetCardChangeEvent(
                                                   activeCardPage: page));
                                         },
-                                        itemCount: widget
-                                                .srpDetailsEntity
+                                        itemCount: srpDetailsEntity
                                                 .srpAccountsListEntity
                                                 ?.length ??
                                             0,
                                         itemBuilder: (context, index) {
-                                          if (widget
-                                                  .srpDetailsEntity
+                                          if (srpDetailsEntity
                                                   .srpAccountsListEntity
                                                   ?.isNotEmpty ==
                                               true) {
                                             SRPAccountsListEntity entity =
-                                                widget.srpDetailsEntity
+                                                srpDetailsEntity
                                                         .srpAccountsListEntity![
                                                     index];
                                             return AllocatedAccountCard(
@@ -226,9 +218,7 @@ class _SRPItemBottomSheetState extends State<SRPItemBottomSheet> {
                                         },
                                       ),
                                     ),
-                                    if ((widget
-                                                .srpDetailsEntity
-                                                .srpAccountsListEntity
+                                    if ((srpDetailsEntity.srpAccountsListEntity
                                                 ?.length ??
                                             1) >
                                         1)
@@ -236,9 +226,7 @@ class _SRPItemBottomSheetState extends State<SRPItemBottomSheet> {
                                         mainAxisAlignment:
                                             MainAxisAlignment.center,
                                         children: List<Widget>.generate(
-                                          widget
-                                                  .srpDetailsEntity
-                                                  .srpAccountsListEntity
+                                          srpDetailsEntity.srpAccountsListEntity
                                                   ?.length ??
                                               1,
                                           (index) => Padding(
@@ -257,8 +245,7 @@ class _SRPItemBottomSheetState extends State<SRPItemBottomSheet> {
                                               },
                                               child: CircleAvatar(
                                                 radius: Constants.kSize4,
-                                                backgroundColor: widget
-                                                            .activePage ==
+                                                backgroundColor: activePage ==
                                                         index
                                                     ? context.getColor(
                                                         AppColor.primary_red)
@@ -287,9 +274,8 @@ class _SRPItemBottomSheetState extends State<SRPItemBottomSheet> {
                             title:
                                 context.allocatedAccountLocalization.navigate,
                             onButtonPress: () {
-                              widget.onNavigateTap(
-                                  widget.srpDetailsEntity.latLng ??
-                                      LatLng(0, 0));
+                              onNavigateTap(
+                                  srpDetailsEntity.latLng ?? LatLng(0, 0));
                             },
                             iconName: Icons.near_me_outlined,
                           ),
@@ -306,8 +292,7 @@ class _SRPItemBottomSheetState extends State<SRPItemBottomSheet> {
   }
 
   void jumpToSelectedContractIndex() {
-    if (widget.isSwipeUp) return;
-    _timeLineScrollController
-        .jumpTo(widget.selectedSrpIndex * Constants.kSize12);
+    if (isSwipeUp) return;
+    _timeLineScrollController.jumpTo(selectedSrpIndex * Constants.kSize12);
   }
 }

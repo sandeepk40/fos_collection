@@ -151,8 +151,10 @@ class ACHMandateView extends StatelessWidget {
                                   selectedAchValue: state.selectedAchValue,
                                   achName: state.achMandateList[index],
                                   onNachSelectedValue: (selectedValue) {
-                                    if (selectedValue == NACHConstants.kUpi &&
-                                        state.isUPIValid) {
+                                    if ((selectedValue == NACHConstants.kUpi &&
+                                            state.isUPIValid) ||
+                                        selectedValue ==
+                                            NACHConstants.kScanNach) {
                                       return;
                                     }
                                     context.read<ACHMandateBloc>().add(
@@ -207,44 +209,62 @@ class ACHMandateView extends StatelessWidget {
                           ),
                         ],
                       )),
-                      Container(
-                        padding: EdgeInsets.all(Constants.kPadding16),
-                        decoration: BoxDecoration(
-                          color: context.getColor(AppColor.primary_white),
-                          borderRadius: BorderRadius.only(
-                              topLeft: Radius.circular(Constants.kPadding24),
-                              topRight: Radius.circular(Constants.kPadding24)),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.grey.withOpacity(0.13),
-                              spreadRadius: 2,
-                              blurRadius: 5,
-                              offset: Offset(0, 0),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.all(Constants.kPadding8),
+                            child: Text(
+                              context.allocatedAccountLocalization
+                                  .eMandateENachUPILinkText,
+                              style: TextStyle(
+                                fontSize: Constants.kSize14,
+                                color: context.getColor(AppColor.primary_black),
+                              ),
                             ),
-                          ],
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.only(
-                            top: Constants.kPadding12,
-                            right: Constants.kPadding16,
-                            left: Constants.kPadding16,
                           ),
-                          child: FilledButtonWidget(
-                              title:
-                                  context.allocatedAccountLocalization.proceed,
-                              width: Constants.kSize128,
-                              onButtonPress: state.selectedAchValue ==
-                                          NACHConstants.kScanNach ||
-                                      (state.selectedAchValue !=
-                                              NACHConstants.kScanNach &&
-                                          state
-                                              .selectedContactNumber.isNotEmpty)
-                                  ? () {
-                                      _proceedButtonAction(
-                                          context, state.selectedAchValue);
-                                    }
-                                  : null),
-                        ),
+                          Container(
+                            padding: EdgeInsets.all(Constants.kPadding8),
+                            decoration: BoxDecoration(
+                              color: context.getColor(AppColor.primary_white),
+                              borderRadius: BorderRadius.only(
+                                  topLeft:
+                                      Radius.circular(Constants.kPadding24),
+                                  topRight:
+                                      Radius.circular(Constants.kPadding24)),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.grey.withOpacity(0.13),
+                                  spreadRadius: 2,
+                                  blurRadius: 5,
+                                  offset: Offset(0, 0),
+                                ),
+                              ],
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.only(
+                                top: Constants.kPadding12,
+                                right: Constants.kPadding16,
+                                left: Constants.kPadding16,
+                              ),
+                              child: FilledButtonWidget(
+                                  title: context
+                                      .allocatedAccountLocalization.proceed,
+                                  width: Constants.kSize128,
+                                  onButtonPress: state.selectedAchValue ==
+                                              NACHConstants.kScanNach ||
+                                          (state.selectedAchValue !=
+                                                  NACHConstants.kScanNach &&
+                                              state.selectedContactNumber
+                                                  .isNotEmpty)
+                                      ? () {
+                                          _proceedButtonAction(
+                                              context, state.selectedAchValue);
+                                        }
+                                      : null),
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),

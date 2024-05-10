@@ -45,15 +45,13 @@ class _SRPItemBottomSheetState extends State<SRPItemBottomSheet> {
 
   @override
   void initState() {
-    // TODO: implement initState
+    super.initState();
     _pageController = PageController();
     _timeLineScrollController = ScrollController();
-    super.initState();
   }
 
   @override
   void dispose() {
-    // TODO: implement dispose
     _pageController.dispose();
     _timeLineScrollController.dispose();
     super.dispose();

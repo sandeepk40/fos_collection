@@ -22,6 +22,7 @@ import "../../../../core/constants/app_strings.dart";
 import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/extensions/context_extensions.dart";
+import "../../../../core/utils/common_utils.dart";
 import "../../../../core/utils/timer_service.dart";
 import "../../../../core/utils/widget_to_bitmap_descriptor.dart";
 import "../../../accounts/account_details/presentation/ui/accounts_details_screen.dart";
@@ -133,6 +134,8 @@ class _SRPScreenViewState extends State<SRPScreenView> {
             }
           } else if (state.status == SRPStatus.receivedShortestPath) {
             _drawShortestPath(state);
+          } else if (state.status == SRPStatus.failure) {
+            CommonUtils.showSnackBar(state.errorMessage, context);
           }
         },
         builder: (context, state) {

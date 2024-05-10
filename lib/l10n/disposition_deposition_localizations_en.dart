@@ -92,7 +92,7 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   String get acknowledgementSlipText => 'Acknowledgment slip';
 
   @override
-  String get acknowledgmentImageTooltipText => 'Acceptable file formats: .pdf, .jpeg, .png, .tiff. Maximum size per image: 2 MB';
+  String get acknowledgmentImageTooltipText => 'Acceptable file formats: .pdf, .jpeg, .png, .tiff.';
 
   @override
   String get ensurePISAmountCorrectText => 'Ensure the pay-in slip amount and acknowledgement slip is Correct';
@@ -216,9 +216,6 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
 
   @override
   String get pleaseCompleteDepositionToProceedText => 'Please complete\ndeposition to proceed';
-
-  @override
-  String get acceptableTooltipText => 'Acceptable file formats: .pdf, .jpeg, .png. Maximum size per image: 2 MB';
 
   @override
   String get cameraText => 'Camera';

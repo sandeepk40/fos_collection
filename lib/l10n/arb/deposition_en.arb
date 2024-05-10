@@ -28,7 +28,7 @@
   "branchText": "Branch",
   "selectBranchText": "Select Branch",
   "acknowledgementSlipText": "Acknowledgment slip",
-  "acknowledgmentImageTooltipText":  "Acceptable file formats: .pdf, .jpeg, .png, .tiff. Maximum size per image: 2 MB",
+  "acknowledgmentImageTooltipText":  "Acceptable file formats: .pdf, .jpeg, .png, .tiff.",
   "ensurePISAmountCorrectText": "Ensure the pay-in slip amount and acknowledgement slip is Correct",
   "pleaseVisitBranchForSubmissionText": "Please visit branch for submission of bank acknowledgement copy",
   "detailsUpdatedSuccessfullyForCashierAckText": "Details updated successfully for cashier acknowledgement",
@@ -70,7 +70,6 @@
   "captureDeathCertificatesText": "Capture death certificate",
   "youHaveUnsavedInformationText": "You have unsaved information. Are you sure you want to go back?",
   "pleaseCompleteDepositionToProceedText":  "Please complete\ndeposition to proceed",
-  "acceptableTooltipText":  "Acceptable file formats: .pdf, .jpeg, .png. Maximum size per image: 2 MB",
   "cameraText":"Camera",
   "galleryText":"Gallery",
   "pdfText":"Pdf",
@@ -196,7 +195,4 @@
   "recordMOMAllLinkedLoanAccountSubTitleSuperVisor": "Total Number of HPA allocated to you/reportees",
   "skipText": "Skip",
   "contentLetter":"Content letter"
-  "remove_err_receipt_error_msg":"Receipt marked as error. Please remove the error marked against the receipt to print",
-  "mostRecentReceipt":"Most recent receipt",
-  "rejectedCashReceipts":"Rejected cash receipts"
   }

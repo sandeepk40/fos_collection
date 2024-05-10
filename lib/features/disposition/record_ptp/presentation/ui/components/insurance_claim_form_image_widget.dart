@@ -17,9 +17,12 @@ class InsuranceClaimFormImageWidget extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.all(Constants.kPadding20),
       child: ImageCaptureWidget(
-        title: context.dispositionAndDepositionLocalization.insuranceClaimFormText,
-        toolTiptext: context.dispositionAndDepositionLocalization.acceptableTooltipText,
-        subTitle: context.collectionCommonLocalization.captureAdditionalImagesText,
+        title:
+            context.dispositionAndDepositionLocalization.insuranceClaimFormText,
+        toolTiptext: context.dispositionAndDepositionLocalization
+            .acknowledgmentImageTooltipText,
+        subTitle:
+            context.collectionCommonLocalization.captureAdditionalImagesText,
         imageList: selectedInsuranceClaimFormImages,
         onCaptureSuccess: (imageList) {
           context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(

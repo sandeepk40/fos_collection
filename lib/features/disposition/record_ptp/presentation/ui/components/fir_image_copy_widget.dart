@@ -37,8 +37,8 @@ class FIRImageCopyWidget extends StatelessWidget {
           padding: const EdgeInsets.all(Constants.kPadding20),
           child: ImageCaptureWidget(
             title: context.dispositionAndDepositionLocalization.firText,
-            toolTiptext: context
-                .dispositionAndDepositionLocalization.acceptableTooltipText,
+            toolTiptext: context.dispositionAndDepositionLocalization
+                .acknowledgmentImageTooltipText,
             subTitle: context
                 .collectionCommonLocalization.captureAdditionalImagesText,
             imageList: selectedFIRImages,

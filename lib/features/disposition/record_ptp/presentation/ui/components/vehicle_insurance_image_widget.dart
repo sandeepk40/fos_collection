@@ -20,8 +20,8 @@ class VehicleInsuranceImageWidget extends StatelessWidget {
         title: "Insurance",
         subTitle: context.dispositionAndDepositionLocalization
             .captureAdditionalVehicleImagesText,
-        toolTiptext:
-            context.dispositionAndDepositionLocalization.acceptableTooltipText,
+        toolTiptext: context.dispositionAndDepositionLocalization
+            .acknowledgmentImageTooltipText,
         imageList: selectedVehicleInsuranceImages,
         onCaptureSuccess: (imageList) {
           context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(

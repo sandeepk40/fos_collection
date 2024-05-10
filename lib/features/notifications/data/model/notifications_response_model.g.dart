@@ -65,6 +65,9 @@ NotificationsListData _$NotificationsListDataFromJson(
       contactNo: json['contactno'] as String? ?? '',
       pisNumber: json['pisnumber'] as String? ?? '',
       rejectedDate: json['rejecteddate'] as String? ?? '',
+      subDisposition: json['subdisposition'] as String? ?? '',
+      notificationSubtype: json['notificationsubtype'] as String? ?? '',
+      addressOrContactType: json['addressorcontacttype'] as String? ?? '',
     );
 
 Map<String, dynamic> _$NotificationsListDataToJson(
@@ -85,4 +88,7 @@ Map<String, dynamic> _$NotificationsListDataToJson(
       'contactno': instance.contactNo,
       'pisnumber': instance.pisNumber,
       'rejecteddate': instance.rejectedDate,
+      'subdisposition': instance.subDisposition,
+      'notificationsubtype': instance.notificationSubtype,
+      'addressorcontacttype': instance.addressOrContactType,
     };

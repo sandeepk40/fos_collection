@@ -9,6 +9,7 @@ class NotificationState extends Equatable {
     NotificationEntity? selectedNotification,
     required List<NotificationEntity> notificationList,
     final bool? isOffline,
+    final AccountDetailsEntity? accountDetailsEntity,
   }) {
     return NotificationState(
         key: key ?? this.key,
@@ -18,7 +19,9 @@ class NotificationState extends Equatable {
         isNotificationItemClicked:
             isNotificationItemClicked ?? this.isNotificationItemClicked,
         selectedNotification: selectedNotification ?? this.selectedNotification,
-        notificationList: notificationList);
+        notificationList: notificationList,
+        accountDetailsEntity:
+            accountDetailsEntity ?? this.accountDetailsEntity);
   }
 
   final Key? key;
@@ -28,6 +31,7 @@ class NotificationState extends Equatable {
   final NotificationEntity? selectedNotification;
   final List<NotificationEntity> notificationList;
   final bool? isOffline;
+  final AccountDetailsEntity? accountDetailsEntity;
 
   const NotificationState(
       {this.key,
@@ -36,7 +40,8 @@ class NotificationState extends Equatable {
       this.networkStatus,
       this.isNotificationItemClicked,
       this.selectedNotification,
-      required this.notificationList});
+      required this.notificationList,
+      this.accountDetailsEntity});
 
   @override
   List<Object?> get props => [

@@ -6,6 +6,14 @@ class SRPConstants {
   static const int timeLineTextFontCondition = 9;
   static const int duration400 = 400;
   static const int duration300 = 300;
-  static const int kMarkerIndexCondition = 10;
+  static const int markerIndexCondition = 10;
   static const String polylineId = "polyline_id";
+  static const String googleMapURL =
+      "https://www.google.com/maps/dir/?api=1&travelmode=driving&dir_action=navigate&";
+  static const String appleMapURL =
+      "http://maps.apple.com/maps?travelmode=driving&dir_action=navigate&";
+  static const String kOrigin = "origin";
+  static const String kDestination = "destination";
+  static const String kSAddr = "saddr";
+  static const String kDAddr = "daddr";
 }

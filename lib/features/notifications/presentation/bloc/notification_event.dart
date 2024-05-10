@@ -19,3 +19,11 @@ class UpdateReadStatus extends NotificationEvent {
   @override
   List<Object?> get props => [notificationId];
 }
+
+class GetAccountDetails extends NotificationEvent {
+  final String hpaNo;
+  const GetAccountDetails({required this.hpaNo});
+
+  @override
+  List<Object?> get props => [hpaNo];
+}

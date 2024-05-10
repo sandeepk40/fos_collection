@@ -9,13 +9,13 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:google_maps_flutter/google_maps_flutter.dart";
 import "package:url_launcher/url_launcher.dart";
-import "package:widget_to_marker/widget_to_marker.dart";
 
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
 import "../../../../core/utils/common_utils.dart";
+import "../../../../core/utils/widget_to_bitmap_descriptor.dart";
 import "../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../domain/entities/fe_tracking_entity.dart";
 import "../bloc/fe_tracking_bloc.dart";

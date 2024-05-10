@@ -251,6 +251,7 @@ class CustomerCardAlertListItemWidget extends StatelessWidget {
       case AlertType.preApprovedSettlement:
       case AlertType.settlement:
       case AlertType.linkedLoans:
+        return AppColor.dark_error_red;
       case AlertType.aicPendingStatus:
       case AlertType.none:
         return AppColor.secondary_blue;

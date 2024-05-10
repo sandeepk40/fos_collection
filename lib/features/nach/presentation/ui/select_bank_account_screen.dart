@@ -275,9 +275,11 @@ class SelectBankAccountView extends StatelessWidget {
                                           Text(
                                             context.allocatedAccountLocalization
                                                 .customersAccountWillBeCredited,
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .bodySmall,
+                                            style: TextStyle(
+                                              fontSize: Constants.kSize14,
+                                              color: context.getColor(
+                                                  AppColor.primary_black),
+                                            ),
                                           ),
                                         ],
                                       ),

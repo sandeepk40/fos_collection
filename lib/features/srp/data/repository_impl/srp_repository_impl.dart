@@ -1,5 +1,3 @@
-import "dart:ffi";
-
 import "package:google_maps_flutter/google_maps_flutter.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/utils/connectivity_info.dart";

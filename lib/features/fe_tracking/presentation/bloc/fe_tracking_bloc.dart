@@ -32,8 +32,8 @@ class FETrackingBloc extends Bloc<FETrackingEvent, FETrackingState> {
     this.feTrackingRepository = feTrackingRepository ??
         FETrackingRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
-            feTrackingApi: FETrackingApi(CollectionNetworkClient().dio
-                //DioHelper.getDioClientMockoon()
+            feTrackingApi: FETrackingApi(
+                CollectionNetworkClient().dio
                 ));
     this.userInfoRepository = userInfoRepository ??
         UserInfoRepositoryImpl(

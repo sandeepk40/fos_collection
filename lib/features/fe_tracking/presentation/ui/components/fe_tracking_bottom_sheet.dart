@@ -8,6 +8,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/date_time_helper.dart";
 import "../../../domain/entities/fe_tracking_entity.dart";
+import "../../../fe_tracking_constants.dart";
 import "../../bloc/fe_tracking_bloc.dart";
 import "../../bloc/fe_tracking_event.dart";
 
@@ -27,17 +28,23 @@ class FETrackingBottomSheet extends StatelessWidget {
     var size = MediaQuery.of(context).size;
     return AnimatedPositioned(
       curve: Curves.decelerate,
-      duration: const Duration(milliseconds: 400),
-      top: !isSwipeUp ? size.height * 0.6 : size.height * 0.8,
+      duration: const Duration(milliseconds: FETrackingConstants.duration400),
+      top: !isSwipeUp
+          ? size.height * FETrackingConstants.swipeDownHeightRatio
+          : size.height * FETrackingConstants.swipeUpHeightRatio,
       child: GestureDetector(
         onPanEnd: (details) {
-          final isSwipeUp = details.velocity.pixelsPerSecond.dy > -100;
+          final isSwipeUp = details.velocity.pixelsPerSecond.dy >
+              -FETrackingConstants.isSwipeUpCondition;
           context
               .read<FETrackingBloc>()
               .add(OnFETrackingBottomSheetSwipeEvent(isSwipeUp: isSwipeUp));
         },
         child: SafeArea(
           child: Container(
+            height: !isSwipeUp
+                ? size.height * FETrackingConstants.swipeDownHeightRatio
+                : size.height * FETrackingConstants.swipeUpHeightRatio,
             width: size.width,
             decoration: BoxDecoration(
                 color: context.getColor(AppColor.primary_white),
@@ -62,48 +69,52 @@ class FETrackingBottomSheet extends StatelessWidget {
                         left: Constants.kPadding16,
                         right: Constants.kPadding16,
                         bottom: Constants.kPadding16),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                selectedTrackingEntity?.name ?? "",
-                                style: TextStyle(
-                                    fontSize: 16.0,
-                                    fontWeight: FontWeight.w600),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.only(top: 12),
-                                child: Text(
-                                  "${"${context.collectionCommonLocalization.updatedAsOn} ${_formatDate(selectedTrackingEntity?.updatedDate)}"}",
+                    child: SingleChildScrollView(
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  selectedTrackingEntity?.name ?? "",
+                                  maxLines: FETrackingConstants.maxTextLines,
                                   style: TextStyle(
-                                      fontSize: 12.0,
-                                      fontWeight: FontWeight.w400),
+                                      fontSize: Constants.kSize16,
+                                      fontWeight: FontWeight.w600),
                                 ),
-                              )
-                            ],
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                      top: Constants.kSize12),
+                                  child: Text(
+                                    "${"${context.collectionCommonLocalization.updatedAsOn} ${_formatDate(selectedTrackingEntity?.updatedDate)}"}",
+                                    style: TextStyle(
+                                        fontSize: Constants.kSize12,
+                                        fontWeight: FontWeight.w400),
+                                  ),
+                                )
+                              ],
+                            ),
                           ),
-                        ),
-                        RawMaterialButton(
-                          shape: const CircleBorder(),
-                          fillColor: context.getColor(AppColor.primary_white),
-                          constraints: const BoxConstraints.tightFor(
-                            width: Constants.kSize36,
-                            height: Constants.kSize36,
+                          RawMaterialButton(
+                            shape: const CircleBorder(),
+                            fillColor: context.getColor(AppColor.primary_white),
+                            constraints: const BoxConstraints.tightFor(
+                              width: Constants.kSize36,
+                              height: Constants.kSize36,
+                            ),
+                            child: Icon(
+                              FOSIcons.phone_icon,
+                              color: context.getColor(AppColor.secondary_blue),
+                              size: Constants.kSize18,
+                            ),
+                            onPressed: () {
+                              onTapCallIcon?.call(
+                                  selectedTrackingEntity?.mobileNo ?? "");
+                            },
                           ),
-                          child: Icon(
-                            FOSIcons.phone_icon,
-                            color: context.getColor(AppColor.secondary_blue),
-                            size: Constants.kSize18,
-                          ),
-                          onPressed: () {
-                            onTapCallIcon
-                                ?.call(selectedTrackingEntity?.mobileNo ?? "");
-                          },
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
               ],

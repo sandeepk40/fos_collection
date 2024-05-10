@@ -114,31 +114,24 @@ class _FETrackingViewState extends State<FETrackingView> {
                 )
               : Stack(
                   children: [
-                    Column(
-                      children: [
-                        Expanded(
-                          child: GoogleMap(
-                            compassEnabled: false,
-                            onMapCreated: _onMapCreated,
-                            markers: _markers,
-                            onTap: (latLng) {},
-                            initialCameraPosition: CameraPosition(
-                                target: state.currentLocation ?? LatLng(0, 0),
-                                zoom: 5.0),
-                            myLocationButtonEnabled: false,
-                          ),
-                        ),
-                        if (state.status == FETrackingStatus.updateBottomSheet)
-                          FETrackingBottomSheet(
-                            isSwipeUp: state.isSwipeUp,
-                            selectedTrackingEntity:
-                                state.selectedTrackingEntity,
-                            onTapCallIcon: (number) async {
-                              await _openPhoneDialer(number);
-                            },
-                          )
-                      ],
+                    GoogleMap(
+                      compassEnabled: false,
+                      onMapCreated: _onMapCreated,
+                      markers: _markers,
+                      onTap: (latLng) {},
+                      initialCameraPosition: CameraPosition(
+                          target: state.currentLocation ?? LatLng(0, 0),
+                          zoom: 5.0),
+                      myLocationButtonEnabled: false,
                     ),
+                    if (state.status == FETrackingStatus.updateBottomSheet)
+                      FETrackingBottomSheet(
+                        isSwipeUp: state.isSwipeUp,
+                        selectedTrackingEntity: state.selectedTrackingEntity,
+                        onTapCallIcon: (number) async {
+                          await _openPhoneDialer(number);
+                        },
+                      )
                   ],
                 ),
         );
@@ -157,13 +150,18 @@ class _FETrackingViewState extends State<FETrackingView> {
       await Future.forEach<FETrackingEntity>(
           state.trackingDataEntity?.trackingEntity?.toList() ?? [],
           (element) async {
-        await _createMarker(
-            userId: element.empCode ?? "",
-            name: CommonUtils.getInitials(element.name ?? ""),
-            latLng: LatLng(
-              double.tryParse(element.latitude ?? "0") ?? 0.0,
-              double.tryParse(element.longitude ?? "0") ?? 0.0,
-            ));
+        if (element.latitude != null &&
+            element.latitude?.isNotEmpty == true &&
+            element.longitude != null &&
+            element.longitude?.isNotEmpty == true) {
+          await _createMarker(
+              userId: element.empCode ?? "",
+              name: CommonUtils.getInitials(element.name ?? ""),
+              latLng: LatLng(
+                double.tryParse(element.latitude ?? "0") ?? 0.0,
+                double.tryParse(element.longitude ?? "0") ?? 0.0,
+              ));
+        }
       });
       if (context.mounted) {
         context.read<FETrackingBloc>().add(OnFETrackingAddMarkerOnMapEvent());

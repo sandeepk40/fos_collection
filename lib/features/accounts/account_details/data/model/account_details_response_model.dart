@@ -86,6 +86,9 @@ class AccountDetailsData {
   @JsonKey(name: "isPresettlementApproved", defaultValue: false)
   final bool? isPresettlementApproved;
 
+  @JsonKey(name: "showLinkedLoanUpdates", defaultValue: false)
+  final bool? showLinkedLoanUpdate;
+
   @JsonKey(name: "isSettlementApproved", defaultValue: false)
   final bool? isSettlementApproved;
 
@@ -109,6 +112,7 @@ class AccountDetailsData {
       this.allocatedUser,
       this.vehicleDetails,
       this.allocatedToCurrentUser,
+      this.showLinkedLoanUpdate,
       this.isPresettlementApproved,
       this.isSettlementApproved,
       this.settlementValidTill,

@@ -423,11 +423,12 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
 
   void _updateMasterFilterListFromPreSelectedFilters(List<String> filters) {
     if (filterMasterList.isNotEmpty) {
+      bool isRecordUpdated = false;
       for (var catFilter in filterMasterList) {
         if (catFilter.type == LinkedLoanConstants.kContractStatus) {
           catFilter.filterSelectedCount = filters.length;
           for (var subFilter in catFilter.subCategories!) {
-            bool isRecordUpdated = false;
+            isRecordUpdated = false;
             if (filters.isNotEmpty) {
               for (var element in filters) {
                 if (subFilter.name == element) {

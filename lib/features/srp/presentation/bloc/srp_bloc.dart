@@ -31,8 +31,8 @@ class SRPBloc extends Bloc<SRPEvent, SRPState> {
         SRPRepositoryImpl(
           networkInfo: NetworkConnectivityInfo(),
           srpApi: SRPApi(
-            // CollectionNetworkClient().dio,
-            DioHelper.getDioClientMockoon(),
+            CollectionNetworkClient().dio,
+            // DioHelper.getDioClientMockoon(),
           ),
         );
     on<SRPInitialEvent>(_getSRPInitialData);

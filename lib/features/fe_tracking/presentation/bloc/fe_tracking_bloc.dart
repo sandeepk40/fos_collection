@@ -1,8 +1,7 @@
 import "dart:async";
-
 import "package:bloc/bloc.dart";
 import "package:database/user/user_account_database_connectorImpl.dart";
-import "package:flutter/cupertino.dart";
+import "package:flutter/foundation.dart";
 import "package:geolocator/geolocator.dart";
 import "package:google_maps_flutter/google_maps_flutter.dart";
 import "package:network/repository/models/result.dart";
@@ -32,9 +31,7 @@ class FETrackingBloc extends Bloc<FETrackingEvent, FETrackingState> {
     this.feTrackingRepository = feTrackingRepository ??
         FETrackingRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
-            feTrackingApi: FETrackingApi(
-                CollectionNetworkClient().dio
-                ));
+            feTrackingApi: FETrackingApi(CollectionNetworkClient().dio));
     this.userInfoRepository = userInfoRepository ??
         UserInfoRepositoryImpl(
             userAccountDatabaseConnector: UserAccountDatabaseConnectorImpl(
@@ -78,15 +75,6 @@ class FETrackingBloc extends Bloc<FETrackingEvent, FETrackingState> {
         key: ValueKey(counter++),
         status: FETrackingStatus.failure,
         errorMessage: failure.errorMessage));
-  }
-
-  void handleLocationPermissionFailure(
-      String message, Emitter<FETrackingState> emit) {
-    emit(state.copyWith(
-      key: ValueKey(counter++),
-      errorMessage: message,
-      status: FETrackingStatus.failure,
-    ));
   }
 
   FutureOr<void> _onFETrackingBottomSheetSwipeEvent(

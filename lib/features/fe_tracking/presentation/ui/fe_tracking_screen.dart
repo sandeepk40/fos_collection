@@ -18,6 +18,7 @@ import "../../../../core/utils/common_utils.dart";
 import "../../../../core/utils/widget_to_bitmap_descriptor.dart";
 import "../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../domain/entities/fe_tracking_entity.dart";
+import "../../fe_tracking_constants.dart";
 import "../bloc/fe_tracking_bloc.dart";
 import "../bloc/fe_tracking_event.dart";
 import "../bloc/fe_tracking_state.dart";
@@ -30,7 +31,7 @@ class FETrackingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => FETrackingBloc()..add(FETrackingInitialEvent()),
+      create: (context) => FETrackingBloc(),
       child: FETrackingView(),
     );
   }
@@ -49,6 +50,12 @@ class _FETrackingViewState extends State<FETrackingView> {
 
   void _onMapCreated(GoogleMapController googleMapController) {
     mapController = googleMapController;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    context.read<FETrackingBloc>().add(FETrackingInitialEvent());
   }
 
   @override
@@ -121,7 +128,7 @@ class _FETrackingViewState extends State<FETrackingView> {
                       onTap: (latLng) {},
                       initialCameraPosition: CameraPosition(
                           target: state.currentLocation ?? LatLng(0, 0),
-                          zoom: 5.0),
+                          zoom: FETrackingConstants.mapZoomValue),
                       myLocationButtonEnabled: false,
                     ),
                     if (state.status == FETrackingStatus.updateBottomSheet)

@@ -170,14 +170,13 @@ class ACHMandateView extends StatelessWidget {
                                 NACHConstants.kScanNach,
                             child: Padding(
                               padding: const EdgeInsets.only(
-                                  left: Constants.kPadding14,
                                   right: Constants.kPadding14),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Padding(
                                     padding: const EdgeInsets.only(
-                                        bottom: Constants.kPadding8),
+                                        left: Constants.kPadding14),
                                     child: Text(
                                       context.allocatedAccountLocalization
                                           .mobileNumber,
@@ -229,15 +228,15 @@ class ACHMandateView extends StatelessWidget {
                               color: context.getColor(AppColor.primary_white),
                               borderRadius: BorderRadius.only(
                                   topLeft:
-                                      Radius.circular(Constants.kPadding24),
+                                      Radius.circular(Constants.kPadding12),
                                   topRight:
-                                      Radius.circular(Constants.kPadding24)),
+                                      Radius.circular(Constants.kPadding12)),
                               boxShadow: [
                                 BoxShadow(
-                                  color: Colors.grey.withOpacity(0.13),
-                                  spreadRadius: 2,
-                                  blurRadius: 5,
-                                  offset: Offset(0, 0),
+                                  color: context
+                                      .getColor(AppColor.primary_light_grey2),
+                                  spreadRadius: Constants.kSize2,
+                                  blurRadius: Constants.kSize5,
                                 ),
                               ],
                             ),

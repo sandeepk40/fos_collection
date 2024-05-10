@@ -145,7 +145,7 @@ class _SRPScreenViewState extends State<SRPScreenView> {
                 context.getColor(AppColor.primary_background_white),
             appBar: AppBarFullScreenWidget(
               titleWidget: Text(
-                state.status == SRPStatus.success
+                state.srpDataEntity != null
                     ? "${context.allocatedAccountLocalization.srpTitle} (${state.srpDataEntity?.count ?? 0})"
                     : context.allocatedAccountLocalization.srpTitle,
                 style: AppFonts.georamaMedium16,

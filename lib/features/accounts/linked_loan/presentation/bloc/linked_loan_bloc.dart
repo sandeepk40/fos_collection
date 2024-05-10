@@ -128,7 +128,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
   FutureOr<void> _onInitialEvent(
       LinkedLoanInitialEvent event, Emitter<LinkedLoanState> emit) async {
     emit(state.copyWith(status: LinkedLoanStatus.loading));
-
+    bool isSearch = false;
     final accountDetail = event.accountDetailsEntity;
     if (accountDetail.customerDetailsEntity?.clusterId != null &&
         accountDetail.hpaNumber != null) {
@@ -145,6 +145,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
     if (filterMasterList.isEmpty) {
       final Result<List<CategoryEntity>> result =
           await linkedLoanFilterRepository.fetchLinkedLoansFilterData();
+
       if (result is Success<List<CategoryEntity>>) {
         filterMasterList.clear();
         filterMasterList = result.data;
@@ -162,8 +163,14 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
       } else if (result is Fail) {
         _handleFailure(emit, result as Fail, LinkedLoanStatus.failure);
       }
+
+      if (event.preSelectedSearch != "") {
+        linkedLoanRequestEntity.searchText = event.preSelectedSearch;
+        isSearch = true;
+      }
+
       final userInfoEntity = await userInfoRepository.getUserInfo();
-      await _fetchLinkedLoanAccounts(emit);
+      await _fetchLinkedLoanAccounts(emit, isSearch: isSearch);
       emit(state.copyWith(
           isSupervisor: userInfoEntity.isSupervisor(),
           status: LinkedLoanStatus.success));

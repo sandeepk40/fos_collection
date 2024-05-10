@@ -110,6 +110,8 @@ class NotificationListingScreenViewState
                       builder: (context) => LinkedLoanScreen(
                         accountDetailsEntity: state.accountDetailsEntity ??
                             AccountDetailsEntity(),
+                        preSelectedSearch:
+                            state.selectedNotification?.loanAccountNumber,
                       ),
                     ),
                   );
@@ -249,23 +251,8 @@ class NotificationListingScreenViewState
         }
         break;
       case kDispositionLinkedLoanNotificationType:
-        context
-            .read<NotificationBloc>()
-            .add(GetAccountDetails(hpaNo: item.loanAccountNumber ?? ""));
-        break;
-
       case kAccountLinkedLoanNotificationType:
-        context
-            .read<NotificationBloc>()
-            .add(GetAccountDetails(hpaNo: item.loanAccountNumber ?? ""));
-        break;
-
       case kDatamartLinkedLoanNotificationType:
-        context
-            .read<NotificationBloc>()
-            .add(GetAccountDetails(hpaNo: item.loanAccountNumber ?? ""));
-        break;
-
       case kPaymentLinkedLoanNotificationType:
         context
             .read<NotificationBloc>()

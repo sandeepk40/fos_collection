@@ -10,11 +10,19 @@ abstract class LinkedLoanEvent extends Equatable {
 class LinkedLoanInitialEvent extends LinkedLoanEvent {
   final AccountDetailsEntity accountDetailsEntity;
   final List<String> preSelectedCategories;
+  final String preSelectedSearch;
   const LinkedLoanInitialEvent(
-      this.accountDetailsEntity, this.preSelectedCategories);
+    this.accountDetailsEntity,
+    this.preSelectedCategories,
+    this.preSelectedSearch,
+  );
 
   @override
-  List<Object> get props => [accountDetailsEntity, preSelectedCategories];
+  List<Object> get props => [
+        accountDetailsEntity,
+        preSelectedCategories,
+        preSelectedSearch,
+      ];
 }
 
 class LoadMoreLinkedLoansEvent extends LinkedLoanEvent {}

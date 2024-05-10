@@ -13,16 +13,19 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:google_maps_flutter/google_maps_flutter.dart";
 import "package:url_launcher/url_launcher.dart";
-import "package:widget_to_marker/widget_to_marker.dart";
 
 import "../../../../core/components/contact_list_bottom_sheet.dart";
 import "../../../../core/components/custom_loading_indicator.dart";
+import "../../../../core/components/no_data_found_widget.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/extensions/context_extensions.dart";
+import "../../../../core/utils/common_utils.dart";
 import "../../../../core/utils/timer_service.dart";
+import "../../../../core/utils/widget_to_bitmap_descriptor.dart";
+import "../../../accounts/account_details/presentation/ui/accounts_details_screen.dart";
 import "../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
@@ -38,14 +41,12 @@ class SRPScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: MultiBlocProvider(
-        providers: [
-          BlocProvider(create: (context) => SRPBloc()),
-          BlocProvider(create: (context) => CloudTelephonyBloc()),
-        ],
-        child: SRPScreenView(),
-      ),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (context) => SRPBloc()),
+        BlocProvider(create: (context) => CloudTelephonyBloc()),
+      ],
+      child: SRPScreenView(),
     );
   }
 }
@@ -58,7 +59,7 @@ class SRPScreenView extends StatefulWidget {
 }
 
 class _SRPScreenViewState extends State<SRPScreenView> {
-  late GoogleMapController mapController;
+  late GoogleMapController _mapController;
   TimerService? timerService;
   Map<PolylineId, Polyline> _mapPolylines = {};
   Set<Marker> _markers = {};
@@ -70,8 +71,15 @@ class _SRPScreenViewState extends State<SRPScreenView> {
     context.read<SRPBloc>().add(SRPInitialEvent());
   }
 
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    _mapController.dispose();
+    super.dispose();
+  }
+
   void _onMapCreated(GoogleMapController googleMapController) {
-    mapController = googleMapController;
+    _mapController = googleMapController;
   }
 
   @override
@@ -126,100 +134,122 @@ class _SRPScreenViewState extends State<SRPScreenView> {
             }
           } else if (state.status == SRPStatus.receivedShortestPath) {
             _drawShortestPath(state);
+          } else if (state.status == SRPStatus.failure) {
+            CommonUtils.showSnackBar(state.errorMessage, context);
           }
         },
         builder: (context, state) {
           var size = MediaQuery.of(context).size;
-          return state.status == SRPStatus.loading
-              ? const CustomLoadingIndicator()
-              : Scaffold(
-                  backgroundColor:
-                      context.getColor(AppColor.primary_background_white),
-                  appBar: AppBarFullScreenWidget(
-                    titleWidget: Text(
-                      "${context.allocatedAccountLocalization.srpTitle} (${state.srpDataEntity?.count ?? 0})",
-                      style: AppFonts.georamaMedium16,
-                    ),
-                    centerTitle: false,
-                    automaticallyImplyLeading: false,
-                    trailingIcons: <Widget>[
-                      kebabMenuButton(
-                          key: GlobalKey(),
-                          popList: [
-                            context
-                                .collectionCommonLocalization.raiseATicketText,
-                          ],
-                          onItemSelected: (onItemSelected) {
-                            switch (onItemSelected) {
-                              case 0:
-                                collectionGlobalNavigatorKey.currentState?.push(
-                                    MaterialPageRoute(builder: (context) {
-                                  return RaiseATicketScreen();
-                                }));
-                            }
-                          }),
+          return Scaffold(
+            backgroundColor:
+                context.getColor(AppColor.primary_background_white),
+            appBar: AppBarFullScreenWidget(
+              titleWidget: Text(
+                state.status == SRPStatus.success
+                    ? "${context.allocatedAccountLocalization.srpTitle} (${state.srpDataEntity?.count ?? 0})"
+                    : context.allocatedAccountLocalization.srpTitle,
+                style: AppFonts.georamaMedium16,
+              ),
+              centerTitle: false,
+              automaticallyImplyLeading: false,
+              trailingIcons: <Widget>[
+                kebabMenuButton(
+                    key: GlobalKey(),
+                    popList: [
+                      context.collectionCommonLocalization.raiseATicketText,
                     ],
-                    leadingIcon: IconButton(
-                      icon: Icon(
-                        FOSIcons.back_icon,
-                        size: Constants.kSize16,
-                        color: context.getColor(AppColor.primary_dark_grey),
-                        semanticLabel:
-                            AllocatedAccountsConstants.kBackButtonLabel,
-                      ),
-                      onPressed: () {
-                        Navigator.of(context).pop();
-                      },
-                    ),
-                  ),
-                  body: Stack(
-                    //crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Column(
+                    onItemSelected: (onItemSelected) {
+                      switch (onItemSelected) {
+                        case 0:
+                          collectionGlobalNavigatorKey.currentState
+                              ?.push(MaterialPageRoute(builder: (context) {
+                            return RaiseATicketScreen();
+                          }));
+                      }
+                    }),
+              ],
+              leadingIcon: IconButton(
+                icon: Icon(
+                  FOSIcons.back_icon,
+                  size: Constants.kSize16,
+                  color: context.getColor(AppColor.primary_dark_grey),
+                  semanticLabel: AllocatedAccountsConstants.kBackButtonLabel,
+                ),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+              ),
+            ),
+            body: state.status == SRPStatus.loading
+                ? const CustomLoadingIndicator()
+                : state.status == SRPStatus.failure
+                    ? NoDataFoundWidget()
+                    : Stack(
                         children: [
-                          Expanded(
-                            child: GoogleMap(
-                              compassEnabled: false,
-                              trafficEnabled: true,
-                              onMapCreated: _onMapCreated,
-                              markers: _markers,
-                              initialCameraPosition: CameraPosition(
-                                  target: state.currentLocation ?? LatLng(0, 0),
-                                  zoom: Constants.kSize12),
-                              polylines: Set<Polyline>.of(_mapPolylines.values),
-                              myLocationButtonEnabled: false,
-                            ),
+                          Column(
+                            children: [
+                              Expanded(
+                                child: GoogleMap(
+                                  compassEnabled: false,
+                                  trafficEnabled: true,
+                                  onMapCreated: _onMapCreated,
+                                  markers: _markers,
+                                  initialCameraPosition: CameraPosition(
+                                      target:
+                                          state.currentLocation ?? LatLng(0, 0),
+                                      zoom: Constants.kSize12),
+                                  polylines:
+                                      Set<Polyline>.of(_mapPolylines.values),
+                                  myLocationButtonEnabled: false,
+                                ),
+                              ),
+                              Visibility(
+                                visible: !state.isSwipeUp,
+                                child: Container(
+                                  color: Colors.transparent,
+                                  height: !state.isSwipeUp
+                                      ? size.height *
+                                          SRPConstants.swipeDownHeightRatio
+                                      : size.height *
+                                          SRPConstants.swipeUpHeightRatio,
+                                ),
+                              ),
+                            ],
                           ),
-                          Visibility(
-                            visible: !state.isSwipeUp,
-                            child: Container(
-                              color: Colors.transparent,
-                              height: !state.isSwipeUp
-                                  ? size.height *
-                                      SRPConstants.swipeDownHeightRatio
-                                  : size.height *
-                                      SRPConstants.swipeUpHeightRatio,
+                          if (state.status == SRPStatus.updateBottomSheet &&
+                              state.selectedSRPDetailsEntity != null)
+                            SRPItemBottomSheet(
+                              selectedSrpIndex:
+                                  state.selectedSRPDetailsEntity!.startIndex +
+                                      state.activeCardPage,
+                              activePage: state.activeCardPage,
+                              srpDetailsEntity: state.selectedSRPDetailsEntity!,
+                              totalAccounts: state.srpDataEntity?.count ?? 0,
+                              isSwipeUp: state.isSwipeUp,
+                              onNavigateTap: (latLng) {
+                                openMap(
+                                    context, latLng.latitude, latLng.longitude);
+                              },
+                              onAccountCardTap: (srpAccount) {
+                                collectionGlobalNavigatorKey.currentState?.push(
+                                  MaterialPageRoute(
+                                    builder: (context) {
+                                      return AccountDetailsScreen(
+                                        hpaNumber: srpAccount.loanAccountNumber,
+                                        contactNumbers:
+                                            srpAccount.contactNumberList ?? [],
+                                        userName: srpAccount.accountName,
+                                        customerEmail: "",
+                                        contactAddresses: [],
+                                      );
+                                    },
+                                  ),
+                                );
+                              },
                             ),
-                          ),
                         ],
                       ),
-                      if (state.status == SRPStatus.updateBottomSheet &&
-                          state.selectedSRPDetailsEntity != null)
-                        SRPItemBottomSheet(
-                          selectedSrpIndex:
-                              state.selectedSRPDetailsEntity!.startIndex +
-                                  state.activeCardPage,
-                          activePage: state.activeCardPage,
-                          srpDetailsEntity: state.selectedSRPDetailsEntity!,
-                          totalAccounts: state.srpDataEntity?.count ?? 0,
-                          isSwipeUp: state.isSwipeUp,
-                          onNavigateTap: (latLng) {
-                            openMap(context, latLng.latitude, latLng.longitude);
-                          },
-                        ),
-                    ],
-                  ),
-                );
+          );
         },
       ),
     );
@@ -239,8 +269,9 @@ class _SRPScreenViewState extends State<SRPScreenView> {
       color: context.getColor(AppColor.secondary_light_blue3),
       width: Constants.kSize8.toInt(),
       points: locations,
+      startCap: Cap.roundCap,
+      endCap: Cap.roundCap,
     );
-
     _mapPolylines[polylineId] = polyline;
     _markers.clear();
     await createMarkers(state);

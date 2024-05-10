@@ -6,5 +6,6 @@ class SRPConstants {
   static const int timeLineTextFontCondition = 9;
   static const int duration400 = 400;
   static const int duration300 = 300;
+  static const int kMarkerIndexCondition = 10;
   static const String polylineId = "polyline_id";
 }

@@ -4,6 +4,8 @@ import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
 
+import "../../../srp_constants.dart";
+
 class TextOnMarkerWidget extends StatelessWidget {
   const TextOnMarkerWidget(
       {super.key, required this.startIndex, this.endIndex});
@@ -27,7 +29,9 @@ class TextOnMarkerWidget extends StatelessWidget {
                   : "$startIndex",
               style: AppFonts.georamaMedium16.copyWith(
                 fontSize: (startIndex != endIndex &&
-                        (startIndex > 10 || (endIndex ?? 1) > 10))
+                        (startIndex > SRPConstants.kMarkerIndexCondition ||
+                            (endIndex ?? 1) >
+                                SRPConstants.kMarkerIndexCondition))
                     ? Constants.kSize10
                     : Constants.kSize15,
                 fontWeight: FontWeight.w600,

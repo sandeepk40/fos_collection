@@ -199,7 +199,8 @@ void main() {
         providers: [
           BlocProvider<LinkedLoanBloc>(
             create: (_) => linkedLoanBloc
-              ..add(LinkedLoanInitialEvent(getAccountDetailsEntity(), [], "")),
+              ..add(LinkedLoanInitialEvent(
+                  getAccountDetailsEntity(), ["NPA"], "")),
           ),
           BlocProvider<CloudTelephonyBloc>(create: (_) => cloudTelephonyBloc),
         ],

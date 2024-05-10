@@ -29,17 +29,19 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
   AccountDetailsEntity accountDetailsEntity = AccountDetailsEntity();
   int count = 0;
 
-  NotificationBloc(
-      {NotificationsRepository? notificationsRepository,
-      NotificationsDbDataSource? notificationSource,
-      AccountDetailsRepository? accountDetailsRepository})
-      : super(NotificationState(notificationList: [])) {
+  NotificationBloc({
+    NotificationsRepository? notificationsRepository,
+    NotificationsDbDataSource? notificationSource,
+    AccountDetailsRepository? accountDetailsRepository,
+    NetworkConnectivityInfo? networkConnectivityInfo,
+  }) : super(NotificationState(notificationList: [])) {
     repository = notificationsRepository ??
         NotificationsRepositoryImpl(
             notificationsApi: NotificationsApi(CollectionNetworkClient().dio),
             notificationsDbDataSource: NotificationsDbDataSourceImpl(
                 buildNumber: databaseSchemaVersion));
-    networkConnectivityInfo = NetworkConnectivityInfo();
+    this.networkConnectivityInfo =
+        networkConnectivityInfo ?? NetworkConnectivityInfo();
     this.notificationSource = notificationSource ??
         NotificationsDbDataSourceImpl(buildNumber: databaseSchemaVersion);
     this.accountDetailsRepository = accountDetailsRepository ??
@@ -69,7 +71,7 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
   }
 
   Future<bool> getNetworkStatus() async {
-    return NetworkConnectivityInfo().isInternetAvailable();
+    return networkConnectivityInfo.isInternetAvailable();
   }
 
   Future<void> _updateReadStatus(

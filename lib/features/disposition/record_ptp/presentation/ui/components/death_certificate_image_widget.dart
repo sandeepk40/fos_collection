@@ -17,9 +17,12 @@ class DeathCertificateImageWidget extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.all(Constants.kPadding20),
       child: ImageCaptureWidget(
-        title: context.dispositionAndDepositionLocalization.captureDeathCertificatesText,
-        subTitle: context.collectionCommonLocalization.captureAdditionalImagesText,
-        toolTiptext: context.dispositionAndDepositionLocalization.acceptableTooltipText,
+        title: context
+            .dispositionAndDepositionLocalization.captureDeathCertificatesText,
+        subTitle:
+            context.collectionCommonLocalization.captureAdditionalImagesText,
+        toolTiptext: context.dispositionAndDepositionLocalization
+            .acknowledgmentImageTooltipText,
         imageList: selectedDeathCertificateImages,
         onCaptureSuccess: (imageList) {
           context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(

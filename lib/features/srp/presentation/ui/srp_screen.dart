@@ -145,7 +145,7 @@ class _SRPScreenViewState extends State<SRPScreenView> {
                 context.getColor(AppColor.primary_background_white),
             appBar: AppBarFullScreenWidget(
               titleWidget: Text(
-                state.status == SRPStatus.success
+                state.srpDataEntity != null
                     ? "${context.allocatedAccountLocalization.srpTitle} (${state.srpDataEntity?.count ?? 0})"
                     : context.allocatedAccountLocalization.srpTitle,
                 style: AppFonts.georamaMedium16,
@@ -228,7 +228,9 @@ class _SRPScreenViewState extends State<SRPScreenView> {
                               isSwipeUp: state.isSwipeUp,
                               onNavigateTap: (latLng) {
                                 openMap(
-                                    context, latLng.latitude, latLng.longitude);
+                                    originLatLng:
+                                        state.currentLocation ?? LatLng(0, 0),
+                                    destinationLatLng: latLng);
                               },
                               onAccountCardTap: (srpAccount) {
                                 collectionGlobalNavigatorKey.currentState?.push(
@@ -376,23 +378,29 @@ class _SRPScreenViewState extends State<SRPScreenView> {
     }));
   }
 
-  Future<void> openMap(BuildContext context, double lat, double lng) async {
+  Future<void> openMap(
+      {required LatLng originLatLng, required LatLng destinationLatLng}) async {
     String url = "";
     String urlAppleMaps = "";
+    String origin = "${originLatLng.latitude},${originLatLng.longitude}";
+    String destination =
+        "${destinationLatLng.latitude},${destinationLatLng.longitude}";
+
+    url =
+        "${SRPConstants.googleMapURL}${SRPConstants.kOrigin}=$origin&${SRPConstants.kDestination}=$destination";
     if (Platform.isAndroid) {
-      url = "$kAndroidGoogleMapsUrl$lat,$lng";
       if (await canLaunchUrl(Uri.parse(url))) {
         await launchUrl(Uri.parse(url));
       } else {
         await launchUrl(Uri.parse(kGoogleMapsPlayStoreUrl));
       }
     } else {
-      urlAppleMaps = "$kAppleMapsUrl$lat,$lng";
-      url = "$kAppleGooleMapsUrl$lat,$lng";
-      if (await canLaunchUrl(Uri.parse(url))) {
-        await launchUrl(Uri.parse(url));
-      } else if (await canLaunchUrl(Uri.parse(urlAppleMaps))) {
+      urlAppleMaps =
+          "${SRPConstants.appleMapURL}${SRPConstants.kSAddr}=$origin&${SRPConstants.kDAddr}=$destination";
+      if (await canLaunchUrl(Uri.parse(urlAppleMaps))) {
         await launchUrl(Uri.parse(urlAppleMaps));
+      } else if (await canLaunchUrl(Uri.parse(url))) {
+        await launchUrl(Uri.parse(url));
       } else {
         await launchUrl(Uri.parse(kAppleGoolgeMapsAppStoreUrl));
       }

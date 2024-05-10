@@ -34,8 +34,8 @@ class MedicalReportImageWidget extends StatelessWidget {
                 context.dispositionAndDepositionLocalization.medicalReportText,
             subTitle: context.dispositionAndDepositionLocalization
                 .captureAdditionalVehicleImagesText,
-            toolTiptext: context
-                .dispositionAndDepositionLocalization.acceptableTooltipText,
+            toolTiptext: context.dispositionAndDepositionLocalization
+                .acknowledgmentImageTooltipText,
             imageList: selectedMedicalReportImages,
             onCaptureSuccess: (imageList) {
               context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(

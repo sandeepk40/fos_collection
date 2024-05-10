@@ -94,8 +94,9 @@ class ScanNatchView extends StatelessWidget {
                       ImageCaptureWidget(
                         isImageMandatory: true,
                         title: context.allocatedAccountLocalization.nachForm,
-                        toolTiptext: context.dispositionAndDepositionLocalization
-                            .acceptableTooltipText,
+                        toolTiptext: context
+                            .dispositionAndDepositionLocalization
+                            .acknowledgmentImageTooltipText,
                         subTitle: context.collectionCommonLocalization
                             .captureAdditionalImagesText,
                         onCaptureSuccess: (imageList) {
@@ -131,8 +132,9 @@ class ScanNatchView extends StatelessWidget {
                             .bankStatementCancelledCheque,
                         //context.dispositionAndDepositionLocalization.nachForm,
                         isMultipleImageRequired: false,
-                        toolTiptext: context.dispositionAndDepositionLocalization
-                            .acceptableTooltipText,
+                        toolTiptext: context
+                            .dispositionAndDepositionLocalization
+                            .acknowledgmentImageTooltipText,
                         subTitle: context.collectionCommonLocalization
                             .captureAdditionalImagesText,
                         onCaptureSuccess: (imageList) {
@@ -143,9 +145,8 @@ class ScanNatchView extends StatelessWidget {
                               context.showSnackBarView(kUnsupportedFormat);
                             }
                           }
-                          context
-                              .read<ScanNatchBloc>()
-                              .add(ScanNatchUploadBankStatementEvent(imageList));
+                          context.read<ScanNatchBloc>().add(
+                              ScanNatchUploadBankStatementEvent(imageList));
                         },
                         onImageDeleted: (imageList) {
                           context

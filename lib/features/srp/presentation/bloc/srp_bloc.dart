@@ -73,12 +73,6 @@ class SRPBloc extends Bloc<SRPEvent, SRPState> {
     if (result is Success<SRPDataEntity>) {
       emit(state.copyWith(
           srpDataEntity: result.data, status: SRPStatus.success));
-
-      if (state.srpDataEntity?.srpDetailsEntity != null) {
-        add(OnMarkerTapEvent(
-            latLng: state.srpDataEntity?.srpDetailsEntity?.first.latLng ??
-                LatLng(0, 0)));
-      }
     } else if (result is Fail) {
       _handleFailure(emit, result as Fail);
     }
@@ -156,5 +150,10 @@ class SRPBloc extends Bloc<SRPEvent, SRPState> {
   FutureOr<void> _addMarkerOnMapEvent(
       AddMarkerOnMapEvent event, Emitter<SRPState> emit) {
     emit(state.copyWith(key: ValueKey(counter++)));
+    if (state.srpDataEntity?.srpDetailsEntity != null) {
+      add(OnMarkerTapEvent(
+          latLng: state.srpDataEntity?.srpDetailsEntity?.first.latLng ??
+              LatLng(0, 0)));
+    }
   }
 }

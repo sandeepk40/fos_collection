@@ -29,9 +29,9 @@ class TextOnMarkerWidget extends StatelessWidget {
                   : "$startIndex",
               style: AppFonts.georamaMedium16.copyWith(
                 fontSize: (startIndex != endIndex &&
-                        (startIndex > SRPConstants.kMarkerIndexCondition ||
+                        (startIndex > SRPConstants.markerIndexCondition ||
                             (endIndex ?? 1) >
-                                SRPConstants.kMarkerIndexCondition))
+                                SRPConstants.markerIndexCondition))
                     ? Constants.kSize10
                     : Constants.kSize15,
                 fontWeight: FontWeight.w600,

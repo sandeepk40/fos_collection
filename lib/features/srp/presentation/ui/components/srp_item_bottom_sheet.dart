@@ -40,9 +40,16 @@ class SRPItemBottomSheet extends StatefulWidget {
 }
 
 class _SRPItemBottomSheetState extends State<SRPItemBottomSheet> {
-  final PageController _pageController = PageController();
+  late PageController _pageController;
+  late ScrollController _timeLineScrollController;
 
-  ScrollController _timeLineScrollController = ScrollController();
+  @override
+  void initState() {
+    // TODO: implement initState
+    _pageController = PageController();
+    _timeLineScrollController = ScrollController();
+    super.initState();
+  }
 
   @override
   void dispose() {

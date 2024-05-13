@@ -24,8 +24,8 @@ class AllocatedAccountOfflineEntityMapper {
       // DateTime? ccReferredDate = parseDateFromString(e.ccReferredDate);
 
       return AllocatedAccountDB(
-        e.loanAccountNumber,
         currentDate,
+        e.loanAccountNumber,
         firstName: e.firstName,
         lastName: e.lastName,
         amount: (caseType == CaseType.DL)
@@ -159,9 +159,7 @@ class AllocatedAccountOfflineEntityMapper {
     return tempModels.map((e) {
       return PaymentHistoryDataDB(
         e.hpaNo,
-        natchStatus: e.currentNACHMandateStatus ?? false
-            ? "Active"
-            : "Inactive", //TODO:- Ignore or Don't merge this line in phase2 branch
+        natchStatus: e.currentNACHMandateStatus ?? false,
         principalPlaceForBusiness: e.principalPlaceForBusiness,
         mahindraFinanceBranchAddress: e.mahindraFinanceBranchAddress,
         branch: e.branch,

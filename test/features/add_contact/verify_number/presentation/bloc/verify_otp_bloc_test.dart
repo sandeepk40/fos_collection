@@ -2,7 +2,6 @@ import "package:database/collection/data_sync/allocated_accountsync_db_source_im
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/utils/ticker.dart";
-import "package:fos_collection/features/add_contact/verify_number/data/repository_imp/add_contact_repository_impl.dart";
 import "package:fos_collection/features/add_contact/verify_number/data/repository_imp/re_generate_otp_repository_impl.dart";
 import "package:fos_collection/features/add_contact/verify_number/data/repository_imp/verify_otp_repository_impl.dart";
 import "package:fos_collection/features/add_contact/verify_number/presentation/bloc/verify_otp_bloc.dart";
@@ -14,9 +13,6 @@ class MockVerifyOtpRepository extends Mock implements VerifyOtpRepositoryImpl {}
 
 class MockReGenerateOtpRepository extends Mock
     implements RegenerateOtpRepositoryImpl {}
-
-class MockAddContactRepository extends Mock
-    implements AddContactRepositoryImpl {}
 
 class MockAllocatedAccountSyncDBSource extends Mock
     implements AllocatedAccountSyncDBSourceImpl {}
@@ -31,7 +27,6 @@ void main() {
     late VerifyOtpBloc verifyOtpBloc;
     late MockVerifyOtpRepository mockVerifyOtpRepository;
     late MockReGenerateOtpRepository mockReGenerateOtpRepository;
-    late MockAddContactRepository mockAddContactRepository;
     late MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource;
     late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
     late Ticker mockTicker;
@@ -43,7 +38,6 @@ void main() {
     setUp(() {
       mockVerifyOtpRepository = MockVerifyOtpRepository();
       mockReGenerateOtpRepository = MockReGenerateOtpRepository();
-      mockAddContactRepository = MockAddContactRepository();
       mockAllocatedAccountSyncDBSource = MockAllocatedAccountSyncDBSource();
       mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
       mockTicker = MockTicker();
@@ -51,7 +45,6 @@ void main() {
       verifyOtpBloc = VerifyOtpBloc(
           verifyOtpRepository: mockVerifyOtpRepository,
           reGenerateOtpRepository: mockReGenerateOtpRepository,
-          addContactRepository: mockAddContactRepository,
           allocatedAccountSyncDBSource: mockAllocatedAccountSyncDBSource,
           ticker: mockTicker,
           connectivityInfo: mockNetworkConnectivityInfo);

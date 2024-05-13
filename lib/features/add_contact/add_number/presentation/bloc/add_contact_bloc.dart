@@ -79,7 +79,7 @@ class AddContactBloc extends Bloc<AddContactEvent, AddContactDataState> {
       OnNumberUpdated event, Emitter<AddContactDataState> emit) async {
     AddContactEntity data = state.data ?? AddContactEntity();
     data.mobileNumber = event.number;
-    _checkVerifyValid();
+    _checkVerifyValid(data);
     emit(state.copyWith(
       data: data,
       isNumberDuplicate: false,
@@ -87,8 +87,7 @@ class AddContactBloc extends Bloc<AddContactEvent, AddContactDataState> {
     ));
   }
 
-  void _checkVerifyValid() {
-    AddContactEntity data = state.data ?? AddContactEntity();
+  void _checkVerifyValid(AddContactEntity data) {
     bool isValid = true;
     if ((data.mobileNumber ?? "").isEmpty) {
       isValid = false;

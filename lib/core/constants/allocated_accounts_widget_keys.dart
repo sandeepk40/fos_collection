@@ -68,3 +68,10 @@ class AddContactWidgetKeys {
   static final verifyButton = Key("k_verify");
   static final numberTextField = Key("k_number_TextField");
 }
+
+class AddContactOtpWidgetKeys {
+  static final scaffold = Key("k_add_contact_otp_scaffold");
+  static final backButton = Key("k_back_button");
+  static final verifyButton = Key("k_verify");
+  static final numberTextField = Key("k_number_TextField");
+}

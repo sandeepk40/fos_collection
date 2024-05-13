@@ -21,23 +21,29 @@ import "../../../../../../core/utils/add_contact_dialog_helper.dart";
 import "../../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../verify_number/presentation/ui/screens/otp_screen_add_contact.dart";
 import "../../bloc/add_contact_bloc.dart";
+import "add_contact_screen_actions.dart";
 
 class AddContactScreen extends StatelessWidget {
   AddContactScreen({
     super.key,
     required this.hpaNumber,
     this.contactNumberList,
+    this.addContactScreenActions,
   });
 
   final String hpaNumber;
   final List<ContactNumberEntity>? contactNumberList;
+  final AddContactScreenActions? addContactScreenActions;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
         create: (context) => AddContactBloc(),
         child: AddContactScreenView(
-            hpaNumber: hpaNumber, contactNumberList: contactNumberList));
+            addContactScreenActions:
+                addContactScreenActions ?? AddContactScreenActions(),
+            hpaNumber: hpaNumber,
+            contactNumberList: contactNumberList));
   }
 }
 
@@ -46,12 +52,14 @@ class AddContactScreenView extends StatelessWidget {
   final List<ContactNumberEntity>? contactNumberList;
   final maxCharForInput = 10;
   final jsonFc = "FC_Disposition";
+  final AddContactScreenActions? addContactScreenActions;
 
   TextEditingController textEditingController = TextEditingController();
 
   AddContactScreenView({
     required this.hpaNumber,
     this.contactNumberList,
+    this.addContactScreenActions,
   });
 
   @override
@@ -77,9 +85,7 @@ class AddContactScreenView extends StatelessWidget {
             if (textEditingController.text.isNotEmpty) {
               AddContactDialogHelper.onBackButtonPopup(context);
             } else {
-              if (collectionGlobalNavigatorKey.currentState!.canPop()) {
-                collectionGlobalNavigatorKey.currentState?.pop();
-              }
+              addContactScreenActions?.onBackButtonTap();
             }
           },
         ),
@@ -91,10 +97,7 @@ class AddContactScreenView extends StatelessWidget {
                 switch (onItemSelected) {
                   case 0:
                     {
-                      collectionGlobalNavigatorKey.currentState
-                          ?.push(MaterialPageRoute(builder: (context) {
-                        return RaiseATicketScreen();
-                      }));
+                      addContactScreenActions?.openRaiseTicketScreen();
                     }
                 }
               }),
@@ -107,16 +110,12 @@ class AddContactScreenView extends StatelessWidget {
           context.showSnackBarView(
               getToastMessage(message: toastMessage, context: context));
         }
-
         if (state.status == AddContactStatus.success) {
-          collectionGlobalNavigatorKey.currentState
-              ?.push(MaterialPageRoute(builder: (context) {
-            return OtpForAddContactScreen(
-                primaryMobileNumber: state.data?.primaryMobileNumber ?? "",
-                mobileNumber: state.data?.mobileNumber ?? "");
-          }));
+          addContactScreenActions?.openOtpVerifictaionAddContactScreen(
+              hpaNumber: hpaNumber,
+              primaryMobileNumber: state.data?.primaryMobileNumber ?? "",
+              mobileNumber: state.data?.mobileNumber ?? "");
         }
-
         if (state.alert == AddContactAlert.noValidNumber) {
           AddContactDialogHelper.showPopupForNoValidNumber(
               context,

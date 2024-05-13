@@ -4,7 +4,6 @@ import "dart:io";
 import "dart:typed_data";
 import "package:flutter/material.dart";
 import "package:geolocator/geolocator.dart";
-import "package:get_ip_address/get_ip_address.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../features/accounts/account_details/domain/entities/contact_address_entity.dart";
 import "../../features/accounts/account_details/domain/entities/loan_details_entity.dart";
@@ -406,7 +405,8 @@ class CommonUtils {
     return amount > 0 ? amount : 0;
   }
 
-  static String getAddressTypeNotAddedAccountDetails(List<ContactAddressEntity>? contactAddresses) {
+  static String getAddressTypeNotAddedAccountDetails(
+      List<ContactAddressEntity>? contactAddresses) {
     List<String> allAddressTypes = [
       kPermanentAddressType,
       kCorrespondenceAddress,
@@ -417,9 +417,8 @@ class CommonUtils {
     ];
     List<String> missingAddressType = [];
     if (contactAddresses != null) {
-      List<String?> addedAddressTypes = contactAddresses
-          .map((e) => e.type?.toLowerCase())
-          .toList();
+      List<String?> addedAddressTypes =
+          contactAddresses.map((e) => e.type?.toLowerCase()).toList();
       for (var addressType in allAddressTypes) {
         if (!addedAddressTypes.contains(addressType.toLowerCase())) {
           missingAddressType.add(addressType);
@@ -456,8 +455,8 @@ class CommonUtils {
       List<ContactNumberEntity>? contactNumbers) {
     if (contactNumbers != null && contactNumbers.isNotEmpty) {
       ContactNumberEntity contactNumberEntity = contactNumbers.firstWhere(
-              (element) =>
-          (element.type ?? "").toLowerCase() ==
+          (element) =>
+              (element.type ?? "").toLowerCase() ==
               kPrimaryNumber.toLowerCase(),
           orElse: () => ContactNumberEntity(
               phoneNumber: contactNumbers.first.phoneNumber));
@@ -489,5 +488,11 @@ class CommonUtils {
 
     // Use RegExp.hasMatch() to check if the entire string matches the pattern
     return pattern.hasMatch(inputString);
+  }
+
+  static String getInitials(String value) {
+    return value.isNotEmpty
+        ? value.trim().split(" ").map((l) => l[0]).take(2).join()
+        : "";
   }
 }

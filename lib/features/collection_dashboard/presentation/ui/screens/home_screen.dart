@@ -14,6 +14,7 @@ import "../../../../accounts/allocated_accounts/filter_type.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
+import "../../../../fe_tracking/presentation/ui/fe_tracking_screen.dart";
 import "../../../../my_calendar/presentation/ui/my_calendar_screen.dart";
 import "../../../../my_teams/presentation/ui/my_teams_details_screen.dart";
 import "../../../../notifications/presentation/ui/notification_listing_screen.dart";
@@ -231,17 +232,18 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                   child: Column(
                     children: [
                       Visibility(
-                        visible: state.homeScreenEntity?.performanceMetricList
-                                .isNotEmpty ??
-                            false,
-                        child: HomePerformanceWidget(
-                          isSuperVisor: state.homeScreenEntity?.isSuperVisor,
-                          performanceMetricList:
-                              state.homeScreenEntity?.performanceMetricList ??
+                          visible: state.homeScreenEntity?.performanceMetricList
+                                  .isNotEmpty ??
+                              false,
+                          child: HomePerformanceWidget(
+                              isSuperVisor:
+                                  state.homeScreenEntity?.isSuperVisor,
+                              performanceMetricList: state.homeScreenEntity
+                                      ?.performanceMetricList ??
                                   [],
-                          isOnline: state.isNetworkStatus,
-                          onGoActionTapped: () => _openPerformanceDetailScreen())
-                      ),
+                              isOnline: state.isNetworkStatus,
+                              onGoActionTapped: () =>
+                                  _openPerformanceDetailScreen())),
                       Visibility(
                         visible:
                             state.homeScreenEntity?.myTasksList.isNotEmpty ??
@@ -322,14 +324,15 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                             QuickUtilitiesHeader(),
                             const SizedBox(height: Constants.kSize16),
                             QuickUtilitiesDetails(
-                              isSuperVisor: state.homeScreenEntity?.isSuperVisor,
+                              isSuperVisor:
+                                  state.homeScreenEntity?.isSuperVisor,
                               isOnline: state.isNetworkStatus,
                               onPressedTile: (menu) {
                                 switch (menu) {
                                   case QuickUtilMenu.account:
                                     collectionGlobalNavigatorKey.currentState
-                                        ?.push(
-                                            MaterialPageRoute(builder: (context) {
+                                        ?.push(MaterialPageRoute(
+                                            builder: (context) {
                                       return AllocatedAccountsPage(
                                           allocatedAccountsActions:
                                               AllocatedAccountsActions());
@@ -339,8 +342,8 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                     break;
                                   case QuickUtilMenu.rollRate:
                                     collectionGlobalNavigatorKey.currentState
-                                        ?.push(
-                                            MaterialPageRoute(builder: (context) {
+                                        ?.push(MaterialPageRoute(
+                                            builder: (context) {
                                       return RollRateScreen();
                                     })).then((value) => context
                                             .read<HomeScreenBloc>()
@@ -348,13 +351,19 @@ class _HomeScreenViewState extends State<HomeScreenView> {
                                     break;
                                   case QuickUtilMenu.calendar:
                                     collectionGlobalNavigatorKey.currentState
-                                        ?.push(
-                                            MaterialPageRoute(builder: (context) {
+                                        ?.push(MaterialPageRoute(
+                                            builder: (context) {
                                       return MyCalendarScreen();
                                     }));
                                     break;
 
                                   case QuickUtilMenu.feTracking:
+                                    collectionGlobalNavigatorKey.currentState
+                                        ?.push(MaterialPageRoute(
+                                            builder: (context) {
+                                      return FETrackingScreen();
+                                    }));
+                                    break;
                                   default:
                                     break;
                                 }
@@ -423,8 +432,8 @@ class _HomeScreenViewState extends State<HomeScreenView> {
             FilterType(filterEnum: FilterEnum.ageing412FF, isFilter: false);
         break;
       case MyTaskType.settlementRequest:
-        filterType =
-            FilterType(filterEnum: FilterEnum.settlementRequest, isFilter: false);
+        filterType = FilterType(
+            filterEnum: FilterEnum.settlementRequest, isFilter: false);
         break;
       case MyTaskType.visitRequests:
         filterType =
@@ -474,12 +483,11 @@ class _HomeScreenViewState extends State<HomeScreenView> {
         .add(TabChangeEvent(tabIndex: 3));
   }
 
-  Future<void> _openPerformanceDetailScreen()  async {
+  Future<void> _openPerformanceDetailScreen() async {
     collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(
-        builder: (context) {
-          return PerformanceDetailsScreen();
-        }));
+        ?.push(MaterialPageRoute(builder: (context) {
+      return PerformanceDetailsScreen();
+    }));
   }
 
   Future _openMyTeamsDetailScreen() async {

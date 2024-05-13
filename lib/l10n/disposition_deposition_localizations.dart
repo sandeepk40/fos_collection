@@ -268,7 +268,7 @@ abstract class DispositionAndDepositionLocalizations {
   /// No description provided for @acknowledgmentImageTooltipText.
   ///
   /// In en, this message translates to:
-  /// **'Acceptable file formats: .pdf, .jpeg, .png, .tiff. Maximum size per image: 2 MB'**
+  /// **'Acceptable file formats: .pdf, .jpeg, .png, .tiff.'**
   String get acknowledgmentImageTooltipText;
 
   /// No description provided for @ensurePISAmountCorrectText.
@@ -516,12 +516,6 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'Please complete\ndeposition to proceed'**
   String get pleaseCompleteDepositionToProceedText;
-
-  /// No description provided for @acceptableTooltipText.
-  ///
-  /// In en, this message translates to:
-  /// **'Acceptable file formats: .pdf, .jpeg, .png. Maximum size per image: 2 MB'**
-  String get acceptableTooltipText;
 
   /// No description provided for @cameraText.
   ///

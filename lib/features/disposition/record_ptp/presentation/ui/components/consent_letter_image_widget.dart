@@ -22,8 +22,8 @@ class ConsentLetterImageWidget extends StatelessWidget {
         title: context.dispositionAndDepositionLocalization.contentLetter,
         subTitle:
             context.collectionCommonLocalization.captureAdditionalImagesText,
-        toolTiptext:
-            context.dispositionAndDepositionLocalization.acceptableTooltipText,
+        toolTiptext: context.dispositionAndDepositionLocalization
+            .acknowledgmentImageTooltipText,
         imageList: selectedConsentLetterImages,
         onCaptureSuccess: (imageList) {
           context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(

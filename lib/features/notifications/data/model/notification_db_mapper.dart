@@ -61,6 +61,56 @@ class NotificationDbMapper {
                 );
               }
             }
+          } else if (element == kDispositionLinkedLoanNotificationType) {
+            for (var item in categorisedNotifications) {
+              for (NotificationsListData data
+                  in (item.notificationsListData ?? [])) {
+                notificationDBDataList.add(
+                  CollectionsNotificationsDB(
+                    ObjectId().toString(),
+                    notificationTime: data.notificationDateTime,
+                    notificationType: element,
+                    isNotificationRead: false,
+                    subDisposition: data.subDisposition,
+                    loanAccountNumber: data.loanAccountNumber,
+                  ),
+                );
+              }
+            }
+          } else if (element == kPaymentLinkedLoanNotificationType ||
+              element == kDatamartLinkedLoanNotificationType) {
+            for (var item in categorisedNotifications) {
+              for (NotificationsListData data
+                  in (item.notificationsListData ?? [])) {
+                notificationDBDataList.add(
+                  CollectionsNotificationsDB(
+                    ObjectId().toString(),
+                    notificationTime: data.notificationDateTime,
+                    notificationType: element,
+                    isNotificationRead: false,
+                    notificationSubtype: data.notificationSubtype,
+                    loanAccountNumber: data.loanAccountNumber,
+                  ),
+                );
+              }
+            }
+          } else if (element == kAccountLinkedLoanNotificationType) {
+            for (var item in categorisedNotifications) {
+              for (NotificationsListData data
+                  in (item.notificationsListData ?? [])) {
+                notificationDBDataList.add(
+                  CollectionsNotificationsDB(
+                    ObjectId().toString(),
+                    notificationTime: data.notificationDateTime,
+                    notificationType: element,
+                    isNotificationRead: false,
+                    notificationSubtype: data.notificationSubtype,
+                    loanAccountNumber: data.loanAccountNumber,
+                    addressOrContactType: data.addressOrContactType,
+                  ),
+                );
+              }
+            }
           } else {
             List<NotificationsListData> categorisedClubbedNotification = [];
             for (var element in categorisedNotifications) {

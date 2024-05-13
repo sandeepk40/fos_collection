@@ -20,6 +20,7 @@ import "../../../../helpdesk/helpdesk/presentation/ui/helpdesk_ticket_screen.dar
 import "../../../../hpa_search/presentation/bloc/hpa_search_bloc.dart";
 import "../../../../hpa_search/presentation/ui/hpa_search_screen.dart";
 import "../../../../quick_links/presentation/ui/quick_links_screen.dart";
+import "../../../../srp/presentation/ui/srp_screen.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../bloc/collection_dashboard_bloc.dart";
 import "../../../../../core/extensions/context_extensions.dart";
@@ -416,6 +417,13 @@ class _CollectionBottomNavigationViewState
                   gridOneIconList: utilitiesFirstPage,
                   onTap: (index) {
                     switch (index) {
+                      case 0:
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => const SRPScreen()),
+                        );
+                        break;
                       case 1:
                         {
                           Navigator.push(

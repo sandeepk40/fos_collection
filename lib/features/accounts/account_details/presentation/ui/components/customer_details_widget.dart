@@ -144,7 +144,8 @@ class CustomerDetailsWidget extends StatelessWidget {
                       showInfoWindow: _showInfo(
                           accountDetailsEntity.alerts![index].alertType),
                       prefixIcon: _prefixIcon(
-                          accountDetailsEntity.alerts![index].alertType),
+                          accountDetailsEntity.alerts![index].alertType,
+                          accountDetailsEntity.alerts![index].status ?? false),
                       suffixIcon: _suffixIcon(
                           accountDetailsEntity.alerts![index].alertType),
                       onClickAlert: onAlertTap);
@@ -189,7 +190,7 @@ class CustomerDetailsWidget extends StatelessWidget {
         (alertType == AlertType.preApprovedSettlement);
   }
 
-  IconData? _prefixIcon(AlertType alertType) {
+  IconData? _prefixIcon(AlertType alertType, bool status) {
     switch (alertType) {
       case AlertType.preApprovedSettlement:
       case AlertType.settlement:
@@ -202,6 +203,7 @@ class CustomerDetailsWidget extends StatelessWidget {
         return FOSIcons.error_icon;
 
       case AlertType.linkedLoans:
+        return status ? FOSIcons.error_icon : null;
       case AlertType.repossessStatus:
       case AlertType.none:
         return null;

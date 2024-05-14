@@ -7,6 +7,7 @@ import "package:database/master/tables/zipcode_taluk_master.dart";
 import "package:network/endpoints/common/error_response.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
+import "package:realm/realm.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../network/network_service.dart";
@@ -153,6 +154,69 @@ class AddAddressRepositoryImpl extends AddAddressRepository {
       return pinCodeAddressEnity;
     } catch (e) {
       return null;
+    }
+  }
+
+  @override
+  Future<Result<AddAddressResponseModel>> addContactNumberForHpa(
+      {required String hpaNumber,
+      required String phoneNumber,
+      required AddAddressEntity addAddressEntity}) async {
+    if (await networkInfo.isConnected() == false) {
+      return Result.failure(ErrorResponse("", [noInternetConnection]));
+    }
+    try {
+      AddAddressRequestModel addAddressRequestModel = AddAddressRequestModel(
+          isPrimaryNumber: true,
+          isPrimaryAddress: false,
+          isAddContact: true,
+          city: addAddressEntity. cityVillage,
+          state: addAddressEntity.state,
+          addressType: "",
+          zipCode: addAddressEntity.pincode,
+          addressLine1: addAddressEntity.addressLine1,
+          addressLine2: addAddressEntity.addressLine2,
+          addressLine3: addAddressEntity.addressLine3,
+          taluka: addAddressEntity.taluka,
+          phoneNumber: phoneNumber,
+          cityCode: addAddressEntity.cityVillageCode,
+          hpaNo: hpaNumber);
+      AddAddressResponseModel responseModel = await _addAddressApi
+          .addAddressForHpa(addAddressRequestModel: addAddressRequestModel);
+      switch (checkResponseStatus(responseModel.status.toLowerCase())) {
+        case APIStatus.success:
+          Result<CustomerContactDetailsEntity>? customerContactDetailsResult =
+              await _customerContactDetailsRepository
+                  .getCustomerContactDetails(hpaNumber);
+          if (customerContactDetailsResult
+              is Success<CustomerContactDetailsEntity>) {
+            if (customerContactDetailsResult.data.customerContacts != null &&
+                customerContactDetailsResult
+                    .data.customerContacts!.isNotEmpty) {
+              CustomerContacts customerContacts =
+                  customerContactDetailsResult.data.customerContacts!.first;
+              ContactNumberListDB contactNumberListDB = ContactNumberListDB(
+                  ObjectId(),
+                  primaryBorrowerContactNumberId: customerContacts.contactid,
+                  primaryBorrowerContactNumberType: customerContacts.phoneType,
+                  contactNumber: customerContacts.phoneNumber,
+                  invalidContactNumber: false,
+                  isMobileNo: true);
+              await _allocatedAccountSyncDBSource.addContactNumber(
+                  hpaNumber: hpaNumber,
+                  contactNumberListDB: contactNumberListDB);
+            }
+            return Result.success(responseModel);
+          } else if (customerContactDetailsResult is Fail) {
+            return Result.failure(responseModel.errorResponse);
+          } else {
+            return Result.failure(responseModel.errorResponse);
+          }
+        case APIStatus.failure:
+          return Result.failure(responseModel.errorResponse);
+      }
+    } catch (e) {
+      return Result.apiFailure(e);
     }
   }
 

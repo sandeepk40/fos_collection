@@ -255,7 +255,6 @@ class PaymentLinkScreen extends StatelessWidget {
                                               ?.push(MaterialPageRoute(
                                                   builder: (context) {
                                             return AddContactScreen(
-                                              isSearched: true,
                                               hpaNumber: state
                                                       .recordPtpEntity
                                                       ?.allocatedAccountEntity

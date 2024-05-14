@@ -6,6 +6,7 @@ abstract class AddContactEvent extends Equatable {
 
 class OnVerifyEvent extends AddContactEvent {
   List<ContactNumberEntity>? contactNumberList;
+
   OnVerifyEvent({this.contactNumberList});
 
   @override
@@ -14,16 +15,9 @@ class OnVerifyEvent extends AddContactEvent {
 
 class OnNumberUpdated extends AddContactEvent {
   String? number;
+
   OnNumberUpdated({this.number});
 
   @override
   List<Object?> get props => [number];
-}
-
-class OnHpaNumberSearchEvent extends AddContactEvent {
-  final AllocatedAccountsReqEntity? allocatedAccountsReqEntity;
-  OnHpaNumberSearchEvent({this.allocatedAccountsReqEntity});
-
-  @override
-  List<Object?> get props => [allocatedAccountsReqEntity];
 }

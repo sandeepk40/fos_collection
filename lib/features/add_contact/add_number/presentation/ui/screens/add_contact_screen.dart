@@ -18,231 +18,217 @@ import "../../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../../core/extensions/context_extensions.dart";
 import "../../../../../../core/utils/add_contact_dialog_helper.dart";
-import "../../../../../../core/utils/user_restrictions_dialog_helper.dart";
-import "../../../../../common/account/domain/entities/allocated_account_request_entity.dart";
 import "../../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../verify_number/presentation/ui/screens/otp_screen_add_contact.dart";
 import "../../bloc/add_contact_bloc.dart";
+import "add_contact_screen_actions.dart";
 
 class AddContactScreen extends StatelessWidget {
   AddContactScreen({
     super.key,
-    required this.isSearched,
-    this.hpaNumber,
+    required this.hpaNumber,
     this.contactNumberList,
+    this.addContactScreenActions,
   });
 
-  final String? hpaNumber;
-  final bool isSearched;
+  final String hpaNumber;
   final List<ContactNumberEntity>? contactNumberList;
+  final AddContactScreenActions? addContactScreenActions;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
         create: (context) => AddContactBloc(),
-        child: AddContactScreenView(isSearched: isSearched,hpaNumber: hpaNumber,contactNumberList: contactNumberList));
+        child: AddContactScreenView(
+            addContactScreenActions:
+                addContactScreenActions ?? AddContactScreenActions(),
+            hpaNumber: hpaNumber,
+            contactNumberList: contactNumberList));
   }
-
-
 }
+
 class AddContactScreenView extends StatelessWidget {
-  final String? hpaNumber;
-  final bool isSearched;
+  final String hpaNumber;
   final List<ContactNumberEntity>? contactNumberList;
-  final maxCharForInput=10;
-  final jsonFc="FC_Disposition";
+  final maxCharForInput = 10;
+  final jsonFc = "FC_Disposition";
+  final AddContactScreenActions? addContactScreenActions;
 
   TextEditingController textEditingController = TextEditingController();
 
   AddContactScreenView({
-    required this.isSearched,
-    this.hpaNumber,
+    required this.hpaNumber,
     this.contactNumberList,
+    this.addContactScreenActions,
   });
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-          key: AddContactWidgetKeys.scaffold,
-          appBar: AppBarFullScreenWidget(
-            titleWidget: Text(
-              context.allocatedAccountLocalization.addContactNumberText,
-              style: AppFonts.georamaMedium16,
-            ),
-            centerTitle: false,
-            automaticallyImplyLeading: false,
-            leadingIcon: IconButton(
-              key: ValueKey("k_back_button"),
-              icon: Icon(
-                FOSIcons.back_icon,
-                size: Constants.kSize16,
-                color: Colors.black,
-                semanticLabel: "backButton",
-              ),
-              onPressed: () {
-                if (textEditingController.text.isNotEmpty) {
-                  AddContactDialogHelper.onBackButtonPopup(context);
-                } else {
-                  if (collectionGlobalNavigatorKey.currentState!.canPop()) {
-                    collectionGlobalNavigatorKey.currentState?.pop();
-                  }
-                }
-              },
-            ),
-            trailingIcons: <Widget>[
-              kebabMenuButton(
-                  key: GlobalKey(),
-                  popList: [
-                    context.collectionCommonLocalization.raiseATicketText
-                  ],
-                  onItemSelected: (onItemSelected) {
-                    switch (onItemSelected) {
-                      case 0:
-                        {
-                          collectionGlobalNavigatorKey.currentState
-                              ?.push(MaterialPageRoute(builder: (context) {
-                            return RaiseATicketScreen();
-                          }));
-                        }
-                    }
-                  }),
-            ],
+      key: AddContactWidgetKeys.scaffold,
+      appBar: AppBarFullScreenWidget(
+        titleWidget: Text(
+          context.allocatedAccountLocalization.addContactNumberText,
+          style: AppFonts.georamaMedium16,
+        ),
+        centerTitle: false,
+        automaticallyImplyLeading: false,
+        leadingIcon: IconButton(
+          key: ValueKey("k_back_button"),
+          icon: Icon(
+            FOSIcons.back_icon,
+            size: Constants.kSize16,
+            color: Colors.black,
+            semanticLabel: "backButton",
           ),
-          body: BlocConsumer<AddContactBloc, AddContactDataState>(
-              listener: (context, state) {
-                var toastMessage = state.toastMessage;
-                if (toastMessage != null) {
-                  context.showSnackBarView(
-                      getToastMessage(message: toastMessage, context: context));
+          onPressed: () {
+            if (textEditingController.text.isNotEmpty) {
+              AddContactDialogHelper.onBackButtonPopup(context);
+            } else {
+              addContactScreenActions?.onBackButtonTap();
+            }
+          },
+        ),
+        trailingIcons: <Widget>[
+          kebabMenuButton(
+              key: GlobalKey(),
+              popList: [context.collectionCommonLocalization.raiseATicketText],
+              onItemSelected: (onItemSelected) {
+                switch (onItemSelected) {
+                  case 0:
+                    {
+                      addContactScreenActions?.openRaiseTicketScreen();
+                    }
                 }
-
-                if (state.status == AddContactStatus.success) {
-                  collectionGlobalNavigatorKey.currentState
-                      ?.push(MaterialPageRoute(builder: (context) {
-                    return OtpForAddContactScreen(
-                        primaryMobileNumber: state.data?.primaryMobileNumber??"",
-                        mobileNumber: state.data?.mobileNumber ?? "");
-                  }));
-                }
-
-                if (state.alert == AddContactAlert.noValidNumber) {
-                  AddContactDialogHelper.showPopupForNoValidNumber(
-                      context,
-                       context.collectionCommonLocalization.noValidNumberForAuthentication,
-                      "");
-                }
-              }, builder: (context, state) {
-            return Stack(children: [
-              Container(
-                color: AppColors.primaryBackgroundWhite,
-                child: Column(children: [
-                  Expanded(
-                    flex: 9,
-                    child: Container(
-                        margin: EdgeInsets.only(
-                          left: Constants.kPadding20,
-                          right: Constants.kPadding20,
-                          top: Constants.kPadding16,
-                          bottom: Constants.kPadding40,
-                        ),
-                        padding: EdgeInsets.symmetric(
-                            vertical: Constants.kPadding12),
-                        decoration: BoxDecoration(
-                          color: AppColors.primaryWhite,
-                          borderRadius: BorderRadius.circular(10),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.grey.withOpacity(0.3),
-                              blurRadius: 10.0,
-                            ),
-                          ],
-                        ),
-                        child: SingleChildScrollView(
-                          child: Column(
-                            children: [
-                              SearchWidgetComponent(
-                                key: ValueKey(kpaymentHpa),
-                                hpaNumber: isSearched?hpaNumber??"":state.data?.searchedHpaNumber??"",
-                                onClickSearchIcon: (value) {
-                                  context
-                                      .read<AddContactBloc>()
-                                      .add(OnHpaNumberSearchEvent(
-                                    allocatedAccountsReqEntity:
-                                    AllocatedAccountsReqEntity(
-                                        searchText: value),
-                                  ));
-                                },
-                                isDisableSearch: isSearched,
-                                label: context
-                                    .collectionCommonLocalization.hpaText,
-                                isOutLinedSearchBox: true,
-                              ),
-                              DropdownWidget(
-                                dropdownItems: [],
-                                selectedItem: context.collectionCommonLocalization.mobile,
-                                labelText: context.collectionCommonLocalization.phoneType,
-                                jsonKey: jsonFc,
-                                isEditable: false,
-                                isRemoveFloatingOverlay: true,
-                                onDropDownSelection: (String? selection) {},
-                                isMandatory: true,
-                              ),
-                              OutlinedTextFieldWidgetV2(
-                                key: AddContactWidgetKeys.numberTextField,
-                                helperIconData: FOSIcons.error_icon,
-                                isError: state.isNumberDuplicate ?? false,
-                                helperText: state.isNumberDuplicate ?? false
-                                    ? context.collectionCommonLocalization.numberAlreadyExists
-                                    : "",
-                                hintText: "",
-                                maxChars: maxCharForInput,
-                                keyBoardType: TextInputType.number,
-                                labelText: context.collectionCommonLocalization.mobileContactNumber,
-                                textEditingController: textEditingController,
-                                isMandatory: true,
-                                onChanged: (enterText) {
-                                  context
-                                      .read<AddContactBloc>()
-                                      .add(OnNumberUpdated(number: enterText));
-                                },
-                              )
-                            ],
-                          ),
-                        )),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(
-                        left: Constants.kPadding20,
-                        right: Constants.kPadding20,
-                        bottom: Constants.kPadding20),
-                    child: BlocBuilder<AddContactBloc, AddContactDataState>(
-                      builder: (context, state) {
-                        bool? isShowSubmit;
-                        isShowSubmit = state.data?.isSubmitEnabled;
-                        return FilledButtonWidget(
-                          key: AddContactWidgetKeys.verifyButton,
-                          onButtonPress: isShowSubmit == true
-                              ? () {
-                            context
-                                .read<AddContactBloc>()
-                                .add(OnVerifyEvent(contactNumberList:contactNumberList));
-                          }
-                              : null,
-                          title: context.collectionCommonLocalization.verify,
-                        );
-                      },
+              }),
+        ],
+      ),
+      body: BlocConsumer<AddContactBloc, AddContactDataState>(
+          listener: (context, state) {
+        var toastMessage = state.toastMessage;
+        if (toastMessage != null) {
+          context.showSnackBarView(
+              getToastMessage(message: toastMessage, context: context));
+        }
+        if (state.status == AddContactStatus.success) {
+          addContactScreenActions?.openOtpVerifictaionAddContactScreen(
+              hpaNumber: hpaNumber,
+              primaryMobileNumber: state.data?.primaryMobileNumber ?? "",
+              mobileNumber: state.data?.mobileNumber ?? "");
+        }
+        if (state.alert == AddContactAlert.noValidNumber) {
+          AddContactDialogHelper.showPopupForNoValidNumber(
+              context,
+              context
+                  .collectionCommonLocalization.noValidNumberForAuthentication,
+              "");
+        }
+      }, builder: (context, state) {
+        return Stack(children: [
+          Container(
+            color: AppColors.primaryBackgroundWhite,
+            child: Column(children: [
+              Expanded(
+                flex: 9,
+                child: Container(
+                    margin: EdgeInsets.only(
+                      left: Constants.kPadding20,
+                      right: Constants.kPadding20,
+                      top: Constants.kPadding16,
+                      bottom: Constants.kPadding40,
                     ),
-                  ),
-                ]),
+                    padding:
+                        EdgeInsets.symmetric(vertical: Constants.kPadding12),
+                    decoration: BoxDecoration(
+                      color: AppColors.primaryWhite,
+                      borderRadius: BorderRadius.circular(10),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.grey.withOpacity(0.3),
+                          blurRadius: 10.0,
+                        ),
+                      ],
+                    ),
+                    child: SingleChildScrollView(
+                      child: Column(
+                        children: [
+                          SearchWidgetComponent(
+                            isDisableSearch: true,
+                            key: ValueKey(kpaymentHpa),
+                            hpaNumber: hpaNumber,
+                            label: context.collectionCommonLocalization.hpaText,
+                            isOutLinedSearchBox: true,
+                          ),
+                          DropdownWidget(
+                            dropdownItems: [],
+                            selectedItem:
+                                context.collectionCommonLocalization.mobile,
+                            labelText:
+                                context.collectionCommonLocalization.phoneType,
+                            jsonKey: jsonFc,
+                            isEditable: false,
+                            isRemoveFloatingOverlay: true,
+                            onDropDownSelection: (String? selection) {},
+                            isMandatory: true,
+                          ),
+                          OutlinedTextFieldWidgetV2(
+                            key: AddContactWidgetKeys.numberTextField,
+                            helperIconData: FOSIcons.error_icon,
+                            isError: state.isNumberDuplicate ?? false,
+                            helperText: state.isNumberDuplicate ?? false
+                                ? context.collectionCommonLocalization
+                                    .numberAlreadyExists
+                                : "",
+                            hintText: "",
+                            maxChars: maxCharForInput,
+                            keyBoardType: TextInputType.number,
+                            labelText: context.collectionCommonLocalization
+                                .mobileContactNumber,
+                            textEditingController: textEditingController,
+                            isMandatory: true,
+                            onChanged: (enterText) {
+                              context
+                                  .read<AddContactBloc>()
+                                  .add(OnNumberUpdated(number: enterText));
+                            },
+                          )
+                        ],
+                      ),
+                    )),
               ),
-              if (state.isShowLoader??false) ...[CustomLoadingIndicator()]
-            ]);
-          }),
-        );
+              Padding(
+                padding: const EdgeInsets.only(
+                    left: Constants.kPadding20,
+                    right: Constants.kPadding20,
+                    bottom: Constants.kPadding20),
+                child: BlocBuilder<AddContactBloc, AddContactDataState>(
+                  builder: (context, state) {
+                    bool? isShowSubmit;
+                    isShowSubmit = state.data?.isSubmitEnabled;
+                    return FilledButtonWidget(
+                      key: AddContactWidgetKeys.verifyButton,
+                      onButtonPress: isShowSubmit == true
+                          ? () {
+                              context.read<AddContactBloc>().add(OnVerifyEvent(
+                                  contactNumberList: contactNumberList));
+                            }
+                          : null,
+                      title: context.collectionCommonLocalization.verify,
+                    );
+                  },
+                ),
+              ),
+            ]),
+          ),
+          if (state.isShowLoader ?? false) ...[CustomLoadingIndicator()]
+        ]);
+      }),
+    );
   }
+
   String getToastMessage(
       {required AddContactToastMessage message,
-        required BuildContext context}) {
+      required BuildContext context}) {
     switch (message) {
       case AddContactToastMessage.failure:
         return context.collectionCommonLocalization.failureText;

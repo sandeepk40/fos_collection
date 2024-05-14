@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'add_contact_api.dart';
+part of 'fe_tracking_api.dart';
 
 // **************************************************************************
 // RetrofitGenerator
@@ -8,8 +8,8 @@ part of 'add_contact_api.dart';
 
 // ignore_for_file: unnecessary_brace_in_string_interps,no_leading_underscores_for_local_identifiers
 
-class _AddContactApi implements AddContactApi {
-  _AddContactApi(
+class _FETrackingApi implements FETrackingApi {
+  _FETrackingApi(
     this._dio, {
     this.baseUrl,
   });
@@ -19,23 +19,21 @@ class _AddContactApi implements AddContactApi {
   String? baseUrl;
 
   @override
-  Future<AddContactResponseModel> requestAddContactCall(
-      {AddContactRequestModel? addContactRequestModel}) async {
+  Future<FETrackingResponseModel> getFETrackingList({String? userIds}) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'userIds': userIds};
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
-    final _data = <String, dynamic>{};
-    _data.addAll(addContactRequestModel?.toJson() ?? <String, dynamic>{});
+    final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<AddContactResponseModel>(Options(
-      method: 'POST',
+        _setStreamType<FETrackingResponseModel>(Options(
+      method: 'GET',
       headers: _headers,
       extra: _extra,
     )
             .compose(
               _dio.options,
-              'saveaddressandphone',
+              'disposition/latlong',
               queryParameters: queryParameters,
               data: _data,
             )
@@ -44,7 +42,7 @@ class _AddContactApi implements AddContactApi {
               _dio.options.baseUrl,
               baseUrl,
             ))));
-    final value = AddContactResponseModel.fromJson(_result.data!);
+    final value = FETrackingResponseModel.fromJson(_result.data!);
     return value;
   }
 

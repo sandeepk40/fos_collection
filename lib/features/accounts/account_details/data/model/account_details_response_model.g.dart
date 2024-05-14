@@ -80,6 +80,7 @@ AccountDetailsData _$AccountDetailsDataFromJson(Map<String, dynamic> json) =>
           : VehicleDetails.fromJson(
               json['vehicleDetails'] as Map<String, dynamic>),
       allocatedToCurrentUser: json['allocatedToCurrentUser'] as bool? ?? false,
+      showLinkedLoanUpdate: json['showLinkedLoanUpdates'] as bool? ?? false,
       isPresettlementApproved:
           json['isPresettlementApproved'] as bool? ?? false,
       isSettlementApproved: json['isSettlementApproved'] as bool? ?? false,
@@ -106,6 +107,7 @@ Map<String, dynamic> _$AccountDetailsDataToJson(AccountDetailsData instance) =>
       'allocatedUser': instance.allocatedUser,
       'allocatedToCurrentUser': instance.allocatedToCurrentUser,
       'isPresettlementApproved': instance.isPresettlementApproved,
+      'showLinkedLoanUpdates': instance.showLinkedLoanUpdate,
       'isSettlementApproved': instance.isSettlementApproved,
       'settlementvalidtill': instance.settlementValidTill,
       'loanBankAccount': instance.loanBankAccount,

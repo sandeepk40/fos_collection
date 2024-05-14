@@ -9,58 +9,70 @@ import "package:flutter/cupertino.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 
+import "../../../../../core/collection_enums.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../core/components/search_widget_component.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../account/domain/entities/allocated_account_request_entity.dart";
-import "../../add_address_widget_keys.dart";
-import "../bloc/add_address_search_hpa_bloc.dart";
-import "add_address_screen_actions.dart";
+import "../../contacts_hpa_serach_widgets_keys.dart";
+import "../bloc/contacts_hpa_search_bloc.dart";
+import "contacts_hpa_serach_screen_actions.dart";
 
-class AddAddressSearchHpaScreen extends StatelessWidget {
-  AddAddressSearchHpaScreen({Key? key, this.addAddressScreenActions});
+class ContactsHpaSearchScreen extends StatelessWidget {
+  ContactsHpaSearchScreen(
+      {Key? key,
+      this.contactsHpaSearchScreenActions,
+      required this.contactsHpaSearchType});
 
-  final AddAddressScreenActions? addAddressScreenActions;
+  final ContactsHpaSearchScreenActions? contactsHpaSearchScreenActions;
+  final ContactsHpaSearchType contactsHpaSearchType;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: BlocProvider(
-        create: (context) => AddAddressSearchHpaBloc(),
-        child: AddAddressSearchHpaView(
-            addAddressScreenActions:
-                addAddressScreenActions ?? AddAddressScreenActions()),
+        create: (context) => ContactsHpaSearchBloc(),
+        child: ContactsHpaSearchView(
+            contactsHpaSearchType: contactsHpaSearchType,
+            contactsHpaSearchScreenActions: contactsHpaSearchScreenActions ??
+                ContactsHpaSearchScreenActions()),
       ),
     );
   }
 }
 
-class AddAddressSearchHpaView extends StatefulWidget {
-  AddAddressSearchHpaView({Key? key, this.addAddressScreenActions});
+class ContactsHpaSearchView extends StatefulWidget {
+  ContactsHpaSearchView(
+      {Key? key,
+      this.contactsHpaSearchScreenActions,
+      required this.contactsHpaSearchType});
 
-  final AddAddressScreenActions? addAddressScreenActions;
+  final ContactsHpaSearchScreenActions? contactsHpaSearchScreenActions;
+  ContactsHpaSearchType contactsHpaSearchType;
 
   @override
-  State<AddAddressSearchHpaView> createState() =>
-      _AddAddressSearchHpaViewState();
+  State<ContactsHpaSearchView> createState() => _AddAddressSearchHpaViewState();
 }
 
-class _AddAddressSearchHpaViewState extends State<AddAddressSearchHpaView> {
+class _AddAddressSearchHpaViewState extends State<ContactsHpaSearchView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      key: AddAddressWidgetKeys.scaffold,
+      key: ContactsHpaSearchWidgetKeys.scaffold,
       resizeToAvoidBottomInset: true,
       appBar: AppBarFullScreenWidget(
         titleWidget: Text(
-          context.dispositionAndDepositionLocalization.addAddress,
+          ContactsHpaSearchType.contactAddress == widget.contactsHpaSearchType
+              ? context.dispositionAndDepositionLocalization.addAddress
+              : context
+                  .dispositionAndDepositionLocalization.addContactNumberText,
           style: AppFonts.georamaMedium16,
         ),
         centerTitle: false,
         automaticallyImplyLeading: false,
         leadingIcon: IconButton(
-          key: AddAddressWidgetKeys.backButton,
+          key: ContactsHpaSearchWidgetKeys.backButton,
           icon: Icon(
             FOSIcons.back_icon,
             size: Constants.kSize16,
@@ -68,7 +80,7 @@ class _AddAddressSearchHpaViewState extends State<AddAddressSearchHpaView> {
             semanticLabel: "backButton",
           ),
           onPressed: () {
-            widget.addAddressScreenActions?.onBackButtonTap();
+            widget.contactsHpaSearchScreenActions?.onBackButtonTap();
           },
         ),
         trailingIcons: <Widget>[
@@ -88,7 +100,7 @@ class _AddAddressSearchHpaViewState extends State<AddAddressSearchHpaView> {
                     switch (onItemSelected) {
                       case 0:
                         {
-                          widget.addAddressScreenActions
+                          widget.contactsHpaSearchScreenActions
                               ?.openRaiseTicketScreen();
                         }
                         break;
@@ -105,19 +117,28 @@ class _AddAddressSearchHpaViewState extends State<AddAddressSearchHpaView> {
             label: context.collectionCommonLocalization.hpaText,
             isOutLinedSearchBox: true,
             onClickSearchIcon: (value) {
-              context.read<AddAddressSearchHpaBloc>().add(HpaNumberSearchEvent(
+              context.read<ContactsHpaSearchBloc>().add(HpaNumberSearchEvent(
                     allocatedAccountsReqEntity:
                         AllocatedAccountsReqEntity(searchText: value),
                   ));
             },
           ),
-          BlocConsumer<AddAddressSearchHpaBloc, AddAddressSearchDataState>(
+          BlocConsumer<ContactsHpaSearchBloc, AddAddressSearchDataState>(
             listener: (context, state) {
               if (state.allocatedAccountEntity != null) {
-                widget.addAddressScreenActions?.openAddAddressScreen(
-                    state.allocatedAccountEntity!.addressEntity,
-                    state.allocatedAccountEntity!.contactNumberList,
-                    state.searchedHpaNumber);
+                if (widget.contactsHpaSearchType ==
+                    ContactsHpaSearchType.contactAddress) {
+                  widget.contactsHpaSearchScreenActions?.openAddAddressScreen(
+                      state.allocatedAccountEntity!.addressEntity,
+                      state.allocatedAccountEntity!.contactNumberList,
+                      state.searchedHpaNumber);
+                }
+                if (widget.contactsHpaSearchType ==
+                    ContactsHpaSearchType.contactNumber) {
+                  widget.contactsHpaSearchScreenActions?.openAddContactScreen(
+                      state.allocatedAccountEntity!.contactNumberList,
+                      state.searchedHpaNumber);
+                }
               } else if (state.showMessage != null) {
                 CommonUtils.showSnackBar(state.showMessage.toString(), context);
               }
@@ -125,7 +146,7 @@ class _AddAddressSearchHpaViewState extends State<AddAddressSearchHpaView> {
             builder: (context, state) {
               if (state.noRecordFound == true) {
                 return Center(
-                  key: AddAddressWidgetKeys.noDataFound,
+                  key: ContactsHpaSearchWidgetKeys.noDataFound,
                   child: NoDataFoundWidget(
                     searchText: state.searchedHpaNumber,
                   ),
@@ -133,7 +154,7 @@ class _AddAddressSearchHpaViewState extends State<AddAddressSearchHpaView> {
               } else {
                 if (state.hpaSearchStatus == AddAddressSearchStatus.loading) {
                   return Expanded(
-                    key: AddAddressWidgetKeys.loader,
+                    key: ContactsHpaSearchWidgetKeys.loader,
                     child: Center(
                       child: ImageViewWidget(
                         asset: AppAsset.circular_loader,

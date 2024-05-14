@@ -3,19 +3,19 @@ import "package:flutter/cupertino.dart";
 import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_request_entity.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/add_address/add_address_widget_keys.dart";
-import "package:fos_collection/features/common/add_address/presentation/bloc/add_address_search_hpa_bloc.dart";
-import "package:fos_collection/features/common/add_address/presentation/ui/add_address_screen.dart";
-import "package:fos_collection/features/common/add_address/presentation/ui/add_address_search_hpa_screen.dart";
+import 'package:fos_collection/features/common/contacts_hpa_search/presentation/bloc/contacts_hpa_search_bloc.dart';
+import "package:fos_collection/features/common/contacts_hpa_search/presentation/ui/contacts_hpa_search_screen.dart";
 import "package:fos_collection/features/common/user/data/repository_impl/user_info_repository_impl.dart";
 import "package:fos_collection/features/common/user/domain/repository/user_info_repository.dart";
 import "package:mocktail/mocktail.dart";
 
-import "../../../testable_widget_wrapper.dart";
-import "../../mock_data/mock_add_address_search_datasource.dart";
+import '../../../testable_widget_wrapper.dart';
+import '../../mock_data/mock_add_address_search_datasource.dart';
 
 class MockNavigatorObserver extends Mock implements NavigatorObserver {}
 
@@ -68,15 +68,16 @@ void main() {
         networkInfo: MockNetworkConnectivityAddressSearch(),
         userInfoApi: MockUserInfoApi(MockDio()));
 
-    final AddAddressSearchHpaBloc addAddressBloc = AddAddressSearchHpaBloc(
+    final ContactsHpaSearchBloc addAddressBloc = ContactsHpaSearchBloc(
         allocatedAccountsRepository: accountsRepositoryImpl,
         userInfoRepository: userInfoRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: BlocProvider<AddAddressSearchHpaBloc>(
+      childWidget: BlocProvider<ContactsHpaSearchBloc>(
         create: (_) => addAddressBloc,
-        child: AddAddressSearchHpaView(
-          addAddressScreenActions: MockAddAddressScreenActions(),
+        child: ContactsHpaSearchView(
+          contactsHpaSearchType: ContactsHpaSearchType.contactAddress,
+          contactsHpaSearchScreenActions: MockContactsHpaSearchScreenActions(),
         ),
       ),
     );
@@ -107,15 +108,16 @@ void main() {
         networkInfo: MockNetworkConnectivityAddressSearch(),
         userInfoApi: MockUserInfoApi(MockDio()));
 
-    final AddAddressSearchHpaBloc addAddressBloc = AddAddressSearchHpaBloc(
+    final ContactsHpaSearchBloc addAddressBloc = ContactsHpaSearchBloc(
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
         userInfoRepository: userInfoRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: BlocProvider<AddAddressSearchHpaBloc>(
+      childWidget: BlocProvider<ContactsHpaSearchBloc>(
         create: (_) => addAddressBloc,
-        child: AddAddressSearchHpaView(
-          addAddressScreenActions: MockAddAddressScreenActions(),
+        child: ContactsHpaSearchView(
+          contactsHpaSearchType: ContactsHpaSearchType.contactAddress,
+          contactsHpaSearchScreenActions: MockContactsHpaSearchScreenActions(),
         ),
       ),
     );
@@ -152,15 +154,16 @@ void main() {
         networkInfo: MockNetworkConnectivityAddressSearch(),
         userInfoApi: MockUserInfoApi(MockDio()));
 
-    final AddAddressSearchHpaBloc addAddressBloc = AddAddressSearchHpaBloc(
+    final ContactsHpaSearchBloc addAddressBloc = ContactsHpaSearchBloc(
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
         userInfoRepository: userInfoRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: BlocProvider<AddAddressSearchHpaBloc>(
+      childWidget: BlocProvider<ContactsHpaSearchBloc>(
         create: (_) => addAddressBloc,
-        child: AddAddressSearchHpaView(
-          addAddressScreenActions: MockAddAddressScreenActions(),
+        child: ContactsHpaSearchView(
+          contactsHpaSearchType: ContactsHpaSearchType.contactAddress,
+          contactsHpaSearchScreenActions: MockContactsHpaSearchScreenActions(),
         ),
       ),
     );
@@ -197,15 +200,16 @@ void main() {
         networkInfo: MockNetworkConnectivityAddressSearch(),
         userInfoApi: MockUserInfoApi(MockDio()));
 
-    final AddAddressSearchHpaBloc addAddressBloc = AddAddressSearchHpaBloc(
+    final ContactsHpaSearchBloc addAddressBloc = ContactsHpaSearchBloc(
         allocatedAccountsRepository: MockAllocatedAccountsRepositoryFailure(),
         userInfoRepository: userInfoRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: BlocProvider<AddAddressSearchHpaBloc>(
+      childWidget: BlocProvider<ContactsHpaSearchBloc>(
         create: (_) => addAddressBloc,
-        child: AddAddressSearchHpaView(
-          addAddressScreenActions: MockAddAddressScreenActions(),
+        child: ContactsHpaSearchView(
+          contactsHpaSearchType: ContactsHpaSearchType.contactAddress,
+          contactsHpaSearchScreenActions: MockContactsHpaSearchScreenActions(),
         ),
       ),
     );
@@ -226,15 +230,16 @@ void main() {
         networkInfo: MockNetworkConnectivityAddressSearch(),
         userInfoApi: MockUserInfoApi(MockDio()));
 
-    final AddAddressSearchHpaBloc addAddressBloc = AddAddressSearchHpaBloc(
+    final ContactsHpaSearchBloc addAddressBloc = ContactsHpaSearchBloc(
         allocatedAccountsRepository: MockAllocatedAccountsRepositorySuccess(),
         userInfoRepository: userInfoRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: BlocProvider<AddAddressSearchHpaBloc>(
+      childWidget: BlocProvider<ContactsHpaSearchBloc>(
         create: (_) => addAddressBloc,
-        child: AddAddressSearchHpaView(
-          addAddressScreenActions: MockAddAddressScreenActions(),
+        child: ContactsHpaSearchView(
+          contactsHpaSearchType: ContactsHpaSearchType.contactAddress,
+          contactsHpaSearchScreenActions: MockContactsHpaSearchScreenActions(),
         ),
       ),
     );
@@ -254,15 +259,16 @@ void main() {
         networkInfo: MockNetworkConnectivityAddressSearch(),
         userInfoApi: MockUserInfoApi(MockDio()));
 
-    final AddAddressSearchHpaBloc addAddressBloc = AddAddressSearchHpaBloc(
+    final ContactsHpaSearchBloc addAddressBloc = ContactsHpaSearchBloc(
         allocatedAccountsRepository: MockAllocatedAccountsRepositorySuccess(),
         userInfoRepository: userInfoRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
-      childWidget: BlocProvider<AddAddressSearchHpaBloc>(
+      childWidget: BlocProvider<ContactsHpaSearchBloc>(
         create: (_) => addAddressBloc,
-        child: AddAddressSearchHpaView(
-          addAddressScreenActions: MockAddAddressScreenActions(),
+        child: ContactsHpaSearchView(
+          contactsHpaSearchType: ContactsHpaSearchType.contactAddress,
+          contactsHpaSearchScreenActions: MockContactsHpaSearchScreenActions(),
         ),
       ),
     );

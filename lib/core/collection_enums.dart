@@ -17,6 +17,11 @@ enum ContactActionItemType {
   paymentLink
 }
 
+enum ContactsHpaSearchType {
+  contactAddress,
+  contactNumber
+}
+
 enum AccAccordionType {
   borrowerDetails,
   loanDetails,

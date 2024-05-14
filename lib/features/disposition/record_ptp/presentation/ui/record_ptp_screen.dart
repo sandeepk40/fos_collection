@@ -189,7 +189,6 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                               collectionGlobalNavigatorKey.currentState
                                   ?.push(MaterialPageRoute(builder: (context) {
                                 return AddContactScreen(
-                                    isSearched: true,
                                     hpaNumber: state
                                             .recordPtpEntity
                                             ?.allocatedAccountEntity
@@ -423,7 +422,6 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                                           ?.push(MaterialPageRoute(
                                               builder: (context) {
                                         return AddContactScreen(
-                                          isSearched: true,
                                           hpaNumber: state
                                                   .recordPtpEntity
                                                   ?.allocatedAccountEntity

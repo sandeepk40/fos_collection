@@ -410,7 +410,8 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                             onSelected: (_) {}),
                                       ),
                                       ContactNumbersWidget(
-                                        isContactVisible: state.addContact ?? false,
+                                        isContactVisible:
+                                            state.addContact ?? false,
                                         hintText: kMobileNumber,
                                         contactNumberList: state
                                                 .paymentEntity
@@ -434,25 +435,26 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                                 ),
                                               );
                                         },
-                                        onSelectedNewNumber: (){
+                                        onSelectedNewNumber: () {
                                           collectionGlobalNavigatorKey
                                               .currentState
                                               ?.push(MaterialPageRoute(
-                                              builder: (context) {
-                                                return AddContactScreen(
-                                                  isSearched: true,
-                                                  hpaNumber: state
+                                                  builder: (context) {
+                                            return AddContactScreen(
+                                              hpaNumber: state
                                                       .paymentEntity
-                                                      ?.recordPtpEntity.allocatedAccountEntity
+                                                      ?.recordPtpEntity
+                                                      .allocatedAccountEntity
                                                       ?.loanAccountNumber ??
-                                                      "",
-                                                  contactNumberList: state
-                                                      .paymentEntity?.recordPtpEntity
+                                                  "",
+                                              contactNumberList: state
+                                                      .paymentEntity
+                                                      ?.recordPtpEntity
                                                       .allocatedAccountEntity
                                                       ?.contactNumberList ??
-                                                      [],
-                                                );
-                                              }));
+                                                  [],
+                                            );
+                                          }));
                                         },
                                       ),
                                       Padding(

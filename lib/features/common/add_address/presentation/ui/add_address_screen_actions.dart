@@ -24,19 +24,6 @@ class AddAddressScreenActions {
     collectionGlobalNavigatorKey.currentState?.pop();
   }
 
-  Future<void> openAddAddressScreen(List<AddressEntity>? addressEntity,
-      List<ContactNumberEntity>? contactNumberList, String? hpaNumber) async {
-    collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
-      return AddAddressScreen(
-        addressType: CommonUtils.getAddressTypeNotAdded(addressEntity ?? []),
-        phoneNumber:
-            CommonUtils.getPrimaryContactNumber(contactNumberList ?? []),
-        hpaNumber: hpaNumber ?? "",
-      );
-    }));
-  }
-
   Future<void> openRaiseTicketScreen() async {
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {

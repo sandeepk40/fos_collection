@@ -9,16 +9,21 @@ class NotificationState extends Equatable {
     NotificationEntity? selectedNotification,
     required List<NotificationEntity> notificationList,
     final bool? isOffline,
+    final AccountDetailsEntity? accountDetailsEntity,
+    final bool? redirectToLinkedLoan,
   }) {
     return NotificationState(
-        key: key ?? this.key,
-        networkStatus: networkStatus ?? this.networkStatus,
-        errorMessage: errorMessage ?? this.errorMessage,
-        isOffline: isOffline ?? this.isOffline,
-        isNotificationItemClicked:
-            isNotificationItemClicked ?? this.isNotificationItemClicked,
-        selectedNotification: selectedNotification ?? this.selectedNotification,
-        notificationList: notificationList);
+      key: key ?? this.key,
+      networkStatus: networkStatus ?? this.networkStatus,
+      errorMessage: errorMessage ?? this.errorMessage,
+      isOffline: isOffline ?? this.isOffline,
+      isNotificationItemClicked:
+          isNotificationItemClicked ?? this.isNotificationItemClicked,
+      selectedNotification: selectedNotification ?? this.selectedNotification,
+      notificationList: notificationList,
+      accountDetailsEntity: accountDetailsEntity ?? this.accountDetailsEntity,
+      redirectToLinkedLoan: redirectToLinkedLoan ?? this.redirectToLinkedLoan,
+    );
   }
 
   final Key? key;
@@ -28,6 +33,8 @@ class NotificationState extends Equatable {
   final NotificationEntity? selectedNotification;
   final List<NotificationEntity> notificationList;
   final bool? isOffline;
+  final AccountDetailsEntity? accountDetailsEntity;
+  final bool? redirectToLinkedLoan;
 
   const NotificationState(
       {this.key,
@@ -36,7 +43,9 @@ class NotificationState extends Equatable {
       this.networkStatus,
       this.isNotificationItemClicked,
       this.selectedNotification,
-      required this.notificationList});
+      required this.notificationList,
+      this.accountDetailsEntity,
+      this.redirectToLinkedLoan});
 
   @override
   List<Object?> get props => [
@@ -46,6 +55,7 @@ class NotificationState extends Equatable {
         networkStatus,
         selectedNotification,
         isNotificationItemClicked,
-        isOffline
+        isOffline,
+        redirectToLinkedLoan,
       ];
 }

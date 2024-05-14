@@ -8,8 +8,7 @@ enum VerifyOtpStatus {
 
 enum VerifyOtpToastMessage {
   noInternet,
-  failure,
-
+  failure
 }
 
 enum VerifyOtpAlert {

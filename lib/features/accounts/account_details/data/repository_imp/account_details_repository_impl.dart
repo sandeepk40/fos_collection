@@ -327,6 +327,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
               repoStatus: accountDetailsData.loanDetails?.repoStatus,
               preApprovedSettlementOffer:
                   accountDetailsData.isPresettlementApproved,
+              showLinkedLoanUpdates: accountDetailsData.showLinkedLoanUpdate,
               approvedSettlement: accountDetailsData.isSettlementApproved)
           : null,
       linkedLoanEntity: accountDetailsData.linkedLoanDetails
@@ -464,7 +465,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
     if (accountDetailsData.linkedLoanDetails != null &&
         (accountDetailsData.linkedLoanDetails?.length ?? 0) > 0) {
       accountAlerts.add(AccountDetailsAlertEntity(
-          status: true,
+          status: accountDetailsData.showLinkedLoanUpdate,
           clusterId: accountDetailsData.primaryBorrower?.clusterId,
           hpaNumber: accountDetailsData.loanDetails?.loanAccountNumber,
           alertType: AlertType.linkedLoans));

@@ -58,7 +58,7 @@ CustomerContactDetails _$CustomerContactDetailsFromJson(
       phoneNumber: json['phoneNumber'] as String? ?? '',
       loanaccountnumber: json['loanaccountnumber'] as String? ?? '',
       clusterId: json['clusterId'] as String? ?? '',
-      contactid: json['contactid'] as String? ?? '',
+      contactid: json['contactid'] as int? ?? 0,
       createdDt: json['createdDt'] as String? ?? '',
       isContactInvalid: json['isContactInvalid'] as bool? ?? false,
       isMobileNo: json['isMobileNo'] as bool? ?? false,

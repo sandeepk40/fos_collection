@@ -1,6 +1,8 @@
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
+import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_colors.dart";
+import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
@@ -10,6 +12,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../../../core/constants/app_constants.dart";
 import "../../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../../core/components/custom_loading_indicator.dart";
+import "../../../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../../../core/extensions/context_extensions.dart";
 import "../../../../../../core/utils/add_contact_dialog_helper.dart";
 import "../../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
@@ -19,8 +22,11 @@ class OtpForAddContactScreen extends StatelessWidget {
   OtpForAddContactScreen(
       {super.key,
       required this.mobileNumber,
+      required this.hpaNumber,
       required this.primaryMobileNumber});
+
   final String mobileNumber;
+  final String hpaNumber;
   final String primaryMobileNumber;
 
   @override
@@ -28,7 +34,9 @@ class OtpForAddContactScreen extends StatelessWidget {
     return BlocProvider(
       create: (context) => VerifyOtpBloc()..add(OnOtpStartTimer()),
       child: OtpForAddContactScreenView(
-          mobileNumber: mobileNumber, primaryMobileNumber: primaryMobileNumber),
+          hpaNumber: hpaNumber,
+          mobileNumber: mobileNumber,
+          primaryMobileNumber: primaryMobileNumber),
     );
   }
 }
@@ -37,16 +45,19 @@ class OtpForAddContactScreenView extends StatelessWidget {
   OtpForAddContactScreenView(
       {super.key,
       required this.mobileNumber,
+      required this.hpaNumber,
       required this.primaryMobileNumber});
 
   final String mobileNumber;
+  final String hpaNumber;
   final String primaryMobileNumber;
   FocusNode pinFocusNode = FocusNode();
   TextEditingController pinController = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        key: const ValueKey("k_add_contact_scaffold"),
+        key: AddContactOtpWidgetKeys.scaffold,
         appBar: AppBarFullScreenWidget(
           titleWidget: Text(
             context.collectionCommonLocalization.contactAuthentication,
@@ -55,17 +66,14 @@ class OtpForAddContactScreenView extends StatelessWidget {
           centerTitle: false,
           automaticallyImplyLeading: false,
           leadingIcon: IconButton(
-            key: ValueKey("k_back_button"),
+            key: AddContactOtpWidgetKeys.backButton,
             icon: Icon(
               FOSIcons.back_icon,
               size: Constants.kSize16,
               color: Colors.black,
-              semanticLabel: "backButton",
             ),
             onPressed: () {
-              if (collectionGlobalNavigatorKey.currentState!.canPop()) {
-                collectionGlobalNavigatorKey.currentState?.pop();
-              }
+              collectionGlobalNavigatorKey.currentState?.pop();
             },
           ),
           trailingIcons: <Widget>[
@@ -127,15 +135,15 @@ class OtpForAddContactScreenView extends StatelessWidget {
           } else if (state.alert == VerifyOtpAlert.success) {
             AddContactDialogHelper.showPopupForOTPScreen(
                 buildContext: context,
-                title: context.collectionCommonLocalization.newAddressAdded,
+                title: context.collectionCommonLocalization.newNumberAdded,
                 subTitle: context.collectionCommonLocalization.otpSuccess,
                 isDismissBackScreen: true);
           }
         }, builder: (context, state) {
-          return Stack(children: [
-            Container(
-              color: AppColors.primaryBackgroundWhite,
-              child: Column(children: [
+          return Container(
+            color: context.getColor(AppColor.primary_background_white),
+            child: Stack(children: [
+              Column(children: [
                 Container(
                     margin: EdgeInsets.only(
                       left: Constants.kPadding32,
@@ -192,7 +200,8 @@ class OtpForAddContactScreenView extends StatelessWidget {
                             onCompleted: (pin) {
                               pinFocusNode.unfocus();
                               context.read<VerifyOtpBloc>().add(
-                                  OnVerifyOtpForPrimaryNo(pin, mobileNumber));
+                                  OnVerifyOtpForPrimaryNo(
+                                      pin, mobileNumber, hpaNumber));
                             },
                             onChanged: (value) {},
                             focusNode: pinFocusNode,
@@ -210,9 +219,11 @@ class OtpForAddContactScreenView extends StatelessWidget {
                                 alignment: Alignment.centerRight,
                                 child: GestureDetector(
                                   onTap: () {
-                                    context
-                                        .read<VerifyOtpBloc>()
-                                        .add(OnResendOtp(mobileNumber));
+                                    context.read<VerifyOtpBloc>().add(
+                                        OnResendOtp(
+                                            state.isPrimaryOtpVerified ?? false
+                                                ? mobileNumber
+                                                : primaryMobileNumber));
                                   },
                                   child: RichText(
                                     text: TextSpan(
@@ -258,9 +269,11 @@ class OtpForAddContactScreenView extends StatelessWidget {
                       ),
                     )),
               ]),
-            ),
-            if (state.isShowLoader == true) ...[CustomLoadingIndicator()]
-          ]);
+              if ((state.isShowLoader ?? false) == true) ...[
+                CustomLoadingIndicator()
+              ]
+            ]),
+          );
         }));
   }
 

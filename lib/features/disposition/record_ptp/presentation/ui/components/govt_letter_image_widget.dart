@@ -17,23 +17,24 @@ class GovtLetterImageWidget extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.all(Constants.kPadding20),
       child: ImageCaptureWidget(
-        title: context.dispositionAndDepositionLocalization.govtLetterForVehicleSeizeText,
+        title: context
+            .dispositionAndDepositionLocalization.govtLetterForVehicleSeizeText,
         subTitle: context.dispositionAndDepositionLocalization
             .captureAdditionalVehicleImagesText,
-        toolTiptext:
-        context.dispositionAndDepositionLocalization.acceptableTooltipText,
+        toolTiptext: context.dispositionAndDepositionLocalization
+            .acknowledgmentImageTooltipText,
         imageList: selectedGovtLetterImages,
         onCaptureSuccess: (imageList) {
           context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
-            selectField: RecordPtpFieldSelect.govtLetter,
-            selectedGovtLetterImages: imageList,
-          ));
+                selectField: RecordPtpFieldSelect.govtLetter,
+                selectedGovtLetterImages: imageList,
+              ));
         },
         onImageDeleted: (imageList) {
           context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
-            selectField: RecordPtpFieldSelect.govtLetter,
-            selectedGovtLetterImages: imageList,
-          ));
+                selectField: RecordPtpFieldSelect.govtLetter,
+                selectedGovtLetterImages: imageList,
+              ));
         },
       ),
     );

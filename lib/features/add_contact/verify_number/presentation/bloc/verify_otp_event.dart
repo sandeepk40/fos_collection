@@ -13,6 +13,7 @@ class OnOtpStartTimer extends VerifyOtpEvent {
 
 class OnResendOtp extends VerifyOtpEvent {
   final String mobileNumber;
+
   OnResendOtp(this.mobileNumber);
 
   @override
@@ -22,10 +23,12 @@ class OnResendOtp extends VerifyOtpEvent {
 class OnVerifyOtpForPrimaryNo extends VerifyOtpEvent {
   final String pin;
   final String mobileNumber;
-  OnVerifyOtpForPrimaryNo(this.pin,this.mobileNumber);
+  final String hpaNumber;
+
+  OnVerifyOtpForPrimaryNo(this.pin, this.mobileNumber, this.hpaNumber);
 
   @override
-  List<Object?> get props => [pin,mobileNumber];
+  List<Object?> get props => [pin, mobileNumber];
 }
 
 class TimerTicked extends VerifyOtpEvent {

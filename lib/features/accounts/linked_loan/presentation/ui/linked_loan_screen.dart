@@ -44,12 +44,18 @@ import "linked_loan_screen_actions.dart";
 class LinkedLoanScreen extends StatelessWidget {
   final AccountDetailsEntity accountDetailsEntity;
   LinkedLoanScreenActions? linkedLoanScreenActions;
+  late List<String> preSelectedCategories;
+  late String preSelectedSearch;
   LinkedLoanScreen(
       {super.key,
       required this.accountDetailsEntity,
+      List<String>? preSelectedCategories,
+      String? preSelectedSearch,
       LinkedLoanScreenActions? linkedLoanScreenActions}) {
+    this.preSelectedCategories = preSelectedCategories ?? [];
     this.linkedLoanScreenActions =
         linkedLoanScreenActions ?? LinkedLoanScreenActions();
+    this.preSelectedSearch = preSelectedSearch ?? "";
   }
   @override
   Widget build(BuildContext context) {
@@ -58,7 +64,11 @@ class LinkedLoanScreen extends StatelessWidget {
         providers: [
           BlocProvider(
               create: (context) => LinkedLoanBloc()
-                ..add(LinkedLoanInitialEvent(accountDetailsEntity))),
+                ..add(LinkedLoanInitialEvent(
+                  accountDetailsEntity,
+                  preSelectedCategories,
+                  preSelectedSearch,
+                ))),
           BlocProvider(create: (context) => CloudTelephonyBloc()),
         ],
         child: LinkedLoanView(
@@ -224,7 +234,7 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
                       if (state.isSearched) {
                         context.read<LinkedLoanBloc>().add(
                             LinkedLoanInitialEvent(
-                                widget.accountDetailsEntity));
+                                widget.accountDetailsEntity, [], ""));
                       } else {
                         Navigator.of(context).pop();
                       }

@@ -169,6 +169,7 @@ const String kCustomerNotTrackableAndVehicleTraceable =
     "Customer not trackable and vehicle traceable";
 const String kCustomerNotTraceableAndVehicleTraceable =
     "Customer not traceable and vehicle traceable";
+const String kCustomerWantsToSettle = "Customer wants to settle";
 const String kDoorLocked = "Door locked";
 const String kAmountCanNotEmpty = "PTP amt. cannot be empty.";
 const String kOther = "Other";
@@ -472,6 +473,20 @@ const String kReceiptWithErrorAbmAcmNotificationType =
     "RECEIPT_WITH_ERROR_FOR_ABM_AND_ACM";
 const String kRejectedPisForAbmAcmNotificationType =
     "REJECTED_PIS_FOR_ABM_AND_ACM";
+const String kDispositionLinkedLoanNotificationType =
+    "DISPOSITION_LINKED_LOANS";
+const String kDatamartLinkedLoanNotificationType = "DATAMART_LINKED_LOANS";
+const String kPaymentLinkedLoanNotificationType = "PAYMENT_LINKED_LOANS";
+const String kAccountLinkedLoanNotificationType = "ACCOUNT_LINKED_LOANS";
+const String kNPA = "NPA";
+const String kPNPA = "PNPA";
+const String kRepossession = "REPOSSESSION";
+const String kLegal = "LEGAL";
+const String kNonNPA = "NON-NPA";
+const String kContactAdded = "CONTACT_ADDED";
+const String kAddressAdded = "ADDRESS_ADDED";
+const String kContactUpdated = "CONTACT_UPDATED";
+const String kAddressUpdated = "ADDRESS_UPDATED";
 const String kTimeFormat24Hours = "HH:mm";
 const String kDateTimeFormat24HourMonthInName = "dd MMM, HH:mm";
 const String kUserDataStorageFailure = "UserDataStorageFailure";

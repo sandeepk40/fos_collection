@@ -37,7 +37,7 @@ class CustomerAddresses {
 }
 
 class CustomerContacts {
-  String? contactid;
+  int? contactid;
   String? loanaccountnumber;
   String? clusterId;
   String? phoneNumber;

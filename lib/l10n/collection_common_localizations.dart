@@ -59,15 +59,18 @@ import 'collection_common_localizations_en.dart';
 /// be consistent with the languages listed in the CollectionCommonLocalizations.supportedLocales
 /// property.
 abstract class CollectionCommonLocalizations {
-  CollectionCommonLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  CollectionCommonLocalizations(String locale)
+      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
   static CollectionCommonLocalizations of(BuildContext context) {
-    return Localizations.of<CollectionCommonLocalizations>(context, CollectionCommonLocalizations)!;
+    return Localizations.of<CollectionCommonLocalizations>(
+        context, CollectionCommonLocalizations)!;
   }
 
-  static const LocalizationsDelegate<CollectionCommonLocalizations> delegate = _CollectionCommonLocalizationsDelegate();
+  static const LocalizationsDelegate<CollectionCommonLocalizations> delegate =
+      _CollectionCommonLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -79,7 +82,8 @@ abstract class CollectionCommonLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
     delegate,
     GlobalMaterialLocalizations.delegate,
     GlobalCupertinoLocalizations.delegate,
@@ -87,9 +91,7 @@ abstract class CollectionCommonLocalizations {
   ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en')
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
 
   /// No description provided for @noInternetConnectionMessage.
   ///
@@ -1477,6 +1479,12 @@ abstract class CollectionCommonLocalizations {
   /// **'Add Contact Number'**
   String get addContact;
 
+  /// No description provided for @feDetailText.
+  ///
+  /// In en, this message translates to:
+  /// **'FE Detail'**
+  String get feDetailText;
+
   /// No description provided for @errorReceiptNotificationTitlePrefix.
   ///
   /// In en, this message translates to:
@@ -1536,35 +1544,265 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'days. Click this notification to call the FE and notify the executive to rectify this PIS.'**
   String get rejectedPisNotificationContentSuffix;
+
+  /// No description provided for @updatedAsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated as on'**
+  String get updatedAsOn;
+
+  /// No description provided for @customerJailNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer is in jail for the contract number linked to your contract'**
+  String get customerJailNotificationTitle;
+
+  /// No description provided for @customerJailNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Please note that the customer is in jail for the contract which is linked to your contract number'**
+  String get customerJailNotificationBody;
+
+  /// No description provided for @vehicleSeizedGovNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle seized by government authority for the contract number linked to your contract'**
+  String get vehicleSeizedGovNotificationTitle;
+
+  /// No description provided for @vehicleSeizedGovNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Please note that the vehicle is seized by the government authority for the contract which is linked to your contract number'**
+  String get vehicleSeizedGovNotificationBody;
+
+  /// No description provided for @customerSettleNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settlement request has been received for the contract number linked to your contract'**
+  String get customerSettleNotificationTitle;
+
+  /// No description provided for @customerSettleNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Please note that the customer has asked for settlement and customer details are in the disposition, for the contract which is linked to your contract number'**
+  String get customerSettleNotificationBody;
+
+  /// No description provided for @customerExpiredNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer has expired for the contract number linked to your contract'**
+  String get customerExpiredNotificationTitle;
+
+  /// No description provided for @customerExpiredNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Please note: The customer has died and the details are in the disposition, for the contract which is linked to your contract number'**
+  String get customerExpiredNotificationBody;
+
+  /// No description provided for @vehicleStolenNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle Theft/Stolen for the contract number linked to your contract'**
+  String get vehicleStolenNotificationTitle;
+
+  /// No description provided for @vehicleStolenNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Please note that the details of the Vehicle that has been stolen are discribed in the disposition for the contract which is linked to your contract number'**
+  String get vehicleStolenNotificationBody;
+
+  /// No description provided for @vehicleAccidentNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **' Vehicle met an accident for the contract number linked to your contract'**
+  String get vehicleAccidentNotificationTitle;
+
+  /// No description provided for @vehicleAccidentNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Please note: All the details of the vehicle that has met with an accident are in the disposition for the contract which is linked to your contract number'**
+  String get vehicleAccidentNotificationBody;
+
+  /// No description provided for @customerNotTraceNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer and Vehicle aren\'t traceable for the contract number linked to your contract'**
+  String get customerNotTraceNotificationTitle;
+
+  /// No description provided for @customerNotTraceNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Please note that the Customer and Vehicle are not traceable for the contract which is linked to your contract number'**
+  String get customerNotTraceNotificationBody;
+
+  /// No description provided for @vehicleTraceableNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Repossession completed for the contract number linked to your contract'**
+  String get vehicleTraceableNotificationTitle;
+
+  /// No description provided for @vehicleTraceableNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Kindly note Repossession has been completed for the contract which is linked to your contract number'**
+  String get vehicleTraceableNotificationBody;
+
+  /// No description provided for @probableNPANotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract linked to your contract has become probable NPA (>= 60 DPD)'**
+  String get probableNPANotificationTitle;
+
+  /// No description provided for @probableNPANotificationBodyPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract Linked to your contract number'**
+  String get probableNPANotificationBodyPrefix;
+
+  /// No description provided for @probableNPANotificationBodySuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'has become probable NPA.'**
+  String get probableNPANotificationBodySuffix;
+
+  /// No description provided for @npaNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract linked to your contract has become NPA (>=90 DPD)'**
+  String get npaNotificationTitle;
+
+  /// No description provided for @npaNotificationBodyPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract Linked to your contract number'**
+  String get npaNotificationBodyPrefix;
+
+  /// No description provided for @npaNotificationBodySuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'has become NPA.'**
+  String get npaNotificationBodySuffix;
+
+  /// No description provided for @paymentOnNonNPANotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A Payment has been received in a PD/SBC/HBC contract linked to your contract'**
+  String get paymentOnNonNPANotificationTitle;
+
+  /// No description provided for @paymentOnNonNPANotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment has been made in a PD/SBC/HBC contract which is linked to your contract number'**
+  String get paymentOnNonNPANotificationBody;
+
+  /// No description provided for @paymentOnNPANotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment has been received in a NPA/BD/DL contract linked to your contract'**
+  String get paymentOnNPANotificationTitle;
+
+  /// No description provided for @paymentOnNPANotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment has been made in a NPA/BD/DL contract which is linked to your contract number'**
+  String get paymentOnNPANotificationBody;
+
+  /// No description provided for @legalActionNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal action has been initiated for the contract number linked to your contract'**
+  String get legalActionNotificationTitle;
+
+  /// No description provided for @legalActionNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A legal action has been initiated on the contract which is linked to your contract number'**
+  String get legalActionNotificationBody;
+
+  /// No description provided for @repossessionNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Repossession completed for the contract number linked to your contract'**
+  String get repossessionNotificationTitle;
+
+  /// No description provided for @repossessionNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Kindly note Repossession has been completed for the contract which is linked to your contract number'**
+  String get repossessionNotificationBody;
+
+  /// No description provided for @contactAddUpdateNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact number added/updated for the contract number linked to your contract'**
+  String get contactAddUpdateNotificationTitle;
+
+  /// No description provided for @newAddressContactNotificationBodyPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'A new'**
+  String get newAddressContactNotificationBodyPrefix;
+
+  /// No description provided for @contactAddedNotificationBodySuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'added for the contract which is linked to your contract number'**
+  String get contactAddedNotificationBodySuffix;
+
+  /// No description provided for @contactUpdatedNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'updated for the contract which is linked to your contract number'**
+  String get contactUpdatedNotificationBody;
+
+  /// No description provided for @addressAddUpdateNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Address added/updated for the contract number linked to your contract'**
+  String get addressAddUpdateNotificationTitle;
+
+  /// No description provided for @addressAddedNotificationBodySuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'number added for the contract which is linked to your contract number'**
+  String get addressAddedNotificationBodySuffix;
+
+  /// No description provided for @addressUpdatedNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'updated for the contract which is linked to your contract number'**
+  String get addressUpdatedNotificationBody;
 }
 
-class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {
+class _CollectionCommonLocalizationsDelegate
+    extends LocalizationsDelegate<CollectionCommonLocalizations> {
   const _CollectionCommonLocalizationsDelegate();
 
   @override
   Future<CollectionCommonLocalizations> load(Locale locale) {
-    return SynchronousFuture<CollectionCommonLocalizations>(lookupCollectionCommonLocalizations(locale));
+    return SynchronousFuture<CollectionCommonLocalizations>(
+        lookupCollectionCommonLocalizations(locale));
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_CollectionCommonLocalizationsDelegate old) => false;
 }
 
-CollectionCommonLocalizations lookupCollectionCommonLocalizations(Locale locale) {
-
-
+CollectionCommonLocalizations lookupCollectionCommonLocalizations(
+    Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en': return CollectionCommonLocalizationsEn();
+    case 'en':
+      return CollectionCommonLocalizationsEn();
   }
 
   throw FlutterError(
-    'CollectionCommonLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-    'an issue with the localizations generation tool. Please file an issue '
-    'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.'
-  );
+      'CollectionCommonLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+      'an issue with the localizations generation tool. Please file an issue '
+      'on GitHub with a reproducible sample app and the gen-l10n configuration '
+      'that was used.');
 }

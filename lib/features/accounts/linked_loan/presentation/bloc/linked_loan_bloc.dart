@@ -128,7 +128,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
   FutureOr<void> _onInitialEvent(
       LinkedLoanInitialEvent event, Emitter<LinkedLoanState> emit) async {
     emit(state.copyWith(status: LinkedLoanStatus.loading));
-
+    bool isSearch = false;
     final accountDetail = event.accountDetailsEntity;
     if (accountDetail.customerDetailsEntity?.clusterId != null &&
         accountDetail.hpaNumber != null) {
@@ -140,18 +140,37 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
         pageNumber: 1,
         pageSize: LinkedLoanConstants.kPageSize,
       );
-      await _fetchLinkedLoanAccounts(emit);
     }
+
     if (filterMasterList.isEmpty) {
       final Result<List<CategoryEntity>> result =
           await linkedLoanFilterRepository.fetchLinkedLoansFilterData();
+
       if (result is Success<List<CategoryEntity>>) {
         filterMasterList.clear();
         filterMasterList = result.data;
+        if (event.preSelectedCategories.isNotEmpty) {
+          _updateMasterFilterListFromPreSelectedFilters(
+              event.preSelectedCategories);
+          final selectedFilterData = _getSelectedFilterData(filterMasterList);
+          linkedLoanRequestEntity.contactStatus =
+              selectedFilterData[LinkedLoanConstants.kContractStatus];
+          linkedLoanRequestEntity.businessLine =
+              selectedFilterData[LinkedLoanConstants.kBusinessLine];
+          linkedLoanRequestEntity.executiveSapCode =
+              selectedFilterData[LinkedLoanConstants.kExecutive];
+        }
       } else if (result is Fail) {
         _handleFailure(emit, result as Fail, LinkedLoanStatus.failure);
       }
+
+      if (event.preSelectedSearch != "") {
+        linkedLoanRequestEntity.searchText = event.preSelectedSearch;
+        isSearch = true;
+      }
+
       final userInfoEntity = await userInfoRepository.getUserInfo();
+      await _fetchLinkedLoanAccounts(emit, isSearch: isSearch);
       emit(state.copyWith(
           isSupervisor: userInfoEntity.isSupervisor(),
           status: LinkedLoanStatus.success));
@@ -388,6 +407,35 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
                   subFilter.isApplied = element.isApplied;
                   isRecordUpdated = true;
                   break;
+                }
+              }
+            }
+            if (!isRecordUpdated) {
+              subFilter.isOptionSelected = false;
+              subFilter.isApplied = false;
+            }
+          }
+          break;
+        }
+      }
+    }
+  }
+
+  void _updateMasterFilterListFromPreSelectedFilters(List<String> filters) {
+    if (filterMasterList.isNotEmpty) {
+      bool isRecordUpdated = false;
+      for (var catFilter in filterMasterList) {
+        if (catFilter.type == LinkedLoanConstants.kContractStatus) {
+          catFilter.filterSelectedCount = filters.length;
+          for (var subFilter in catFilter.subCategories!) {
+            isRecordUpdated = false;
+            if (filters.isNotEmpty) {
+              for (var element in filters) {
+                if (subFilter.name == element) {
+                  subFilter.isOptionSelected = true;
+                  subFilter.isApplied = true;
+                  isRecordUpdated = true;
+                  selectedCollectionStatusList.add(subFilter);
                 }
               }
             }

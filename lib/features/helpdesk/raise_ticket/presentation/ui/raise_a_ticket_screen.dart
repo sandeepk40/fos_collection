@@ -195,7 +195,7 @@ class RaiseATicketScreenViewState extends State<RaiseATicketScreenView> {
                                           .addAttachmentText,
                                       toolTiptext: context
                                           .dispositionAndDepositionLocalization
-                                          .acceptableTooltipText,
+                                          .acknowledgmentImageTooltipText,
                                       subTitle: context
                                           .collectionCommonLocalization
                                           .captureAdditionalImagesText,

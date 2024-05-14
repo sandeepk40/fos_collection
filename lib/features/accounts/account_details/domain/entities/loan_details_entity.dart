@@ -49,6 +49,7 @@ class LoanDetailsEntity {
   String? repoStatus;
   bool? preApprovedSettlementOffer;
   bool? approvedSettlement;
+  bool? showLinkedLoanUpdates;
 
   LoanDetailsEntity(
       {this.hpa,
@@ -91,7 +92,7 @@ class LoanDetailsEntity {
       this.tenure,
       this.repoStatus,
       this.approvedSettlement,
-      this.preApprovedSettlementOffer});
+      this.preApprovedSettlementOffer,this.showLinkedLoanUpdates});
 
   LinkedHashMap<String, List<TableCell>> loanDetails() {
     LinkedHashMap<String, List<TableCell>> data = LinkedHashMap();
@@ -120,8 +121,7 @@ class LoanDetailsEntity {
       TableCell(cellText: nextInstallmentDate ?? "")
     ];
     data[kAUM] = [
-      TableCell(
-          cellText: "${CommonUtils.formatAmountWithCommas(aum ?? 0.00)}")
+      TableCell(cellText: "${CommonUtils.formatAmountWithCommas(aum ?? 0.00)}")
     ];
     data[kContractStatus] = [TableCell(cellText: contractStatus ?? "")];
     data[kOpeningDPD] = [

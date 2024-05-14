@@ -30,23 +30,24 @@ class NotaryAgreementImageWidget extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.all(Constants.kPadding20),
           child: ImageCaptureWidget(
-            title: context.dispositionAndDepositionLocalization.notaryAgreementText,
+            title: context
+                .dispositionAndDepositionLocalization.notaryAgreementText,
             subTitle: context.dispositionAndDepositionLocalization
                 .captureAdditionalVehicleImagesText,
-            toolTiptext:
-            context.dispositionAndDepositionLocalization.acceptableTooltipText,
+            toolTiptext: context.dispositionAndDepositionLocalization
+                .acknowledgmentImageTooltipText,
             imageList: selectedNotaryAgreementImages,
             onCaptureSuccess: (imageList) {
               context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
-                selectField: RecordPtpFieldSelect.notaryAgreement,
-                selectedNotaryAgreementImages: imageList,
-              ));
+                    selectField: RecordPtpFieldSelect.notaryAgreement,
+                    selectedNotaryAgreementImages: imageList,
+                  ));
             },
             onImageDeleted: (imageList) {
               context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
-                selectField: RecordPtpFieldSelect.notaryAgreement,
-                selectedNotaryAgreementImages: imageList,
-              ));
+                    selectField: RecordPtpFieldSelect.notaryAgreement,
+                    selectedNotaryAgreementImages: imageList,
+                  ));
             },
           ),
         ),

@@ -221,9 +221,6 @@ class SRPBloc extends Bloc<SRPEvent, SRPState> {
         destination:
             AddressPoint(lat: destination.latitude, lng: destination.longitude),
         googleAPIKey: GoogleMapInfo.mapKey);
-    /* Directions directions = await getDirections(origin.latitude,
-        origin.longitude, destination.latitude, destination.longitude,
-        mode: TravelMode.driving.name, googleAPIKey: GoogleMapInfo.mapKey);*/
     DirectionRoute route = directions.shortestRoute;
 
     return PolylinePoints()

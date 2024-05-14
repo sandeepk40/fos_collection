@@ -82,6 +82,7 @@ class AllocatedAccountsView extends StatefulWidget {
 class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
   final ScrollController _scrollController = ScrollController();
   TimerService? timerService;
+  String searchText = "";
 
   @override
   void initState() {
@@ -246,10 +247,11 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                         searchRegXText:
                             AllocatedAccountsConstants.kSearchRegXText,
                         initialList: state.listAccounts,
-                        onChange: (searchText) {
+                        onChange: (value) {
+                          searchText = value;
                           context
                               .read<AccountsSearchBloc>()
-                              .add(OnSearchTypeEvent(searchText: searchText));
+                              .add(OnSearchTypeEvent(searchText: value));
                         },
                         onSelect: (allocatedAccountEntity) {
                           context.read<AllocatedAccountsBloc>().add(
@@ -392,7 +394,7 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                                 children: <InlineSpan>[
                                   TextSpan(
                                     text:
-                                        "${context.collectionCommonLocalization.allocatedAccountSearchResultText2Text} ${state.searchText}",
+                                        "${context.collectionCommonLocalization.allocatedAccountSearchResultText2Text} $searchText",
                                     style:
                                         Theme.of(context).textTheme.bodyLarge,
                                   ),

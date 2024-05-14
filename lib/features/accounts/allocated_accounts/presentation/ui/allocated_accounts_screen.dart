@@ -299,6 +299,12 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                                   ?.onHelpDeskKebabMenuTap();
                               break;
                             }
+                          case 1:
+                            {
+                              widget.allocatedAccountsActions
+                                  ?.openAddContactNumberScreen(context);
+                              break;
+                            }
                           case 2:
                             {
                               widget.allocatedAccountsActions

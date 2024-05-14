@@ -35,6 +35,32 @@ List<ContactNumberEntity> getContactList() {
   return contactNumberListEntity;
 }
 
+List<ContactNumberEntity> getContactListNotValid() {
+  List<ContactNumberEntity> contactNumberListEntity = [];
+  contactNumberListEntity.add(ContactNumberEntity(
+      phoneNumber: primaryContact,
+      type: kAlternateNumber,
+      isInvalidContactNumber: isContactNumberValid));
+  contactNumberListEntity.add(ContactNumberEntity(
+      phoneNumber: altContact,
+      type: "Alternate contact no.",
+      isInvalidContactNumber: isContactNumberValid));
+  return contactNumberListEntity;
+}
+
+class MockNetworkConnectivityInfoNotConnected extends Mock
+    implements NetworkConnectivityInfo {
+  @override
+  Future<bool> isConnected() async {
+    return false;
+  }
+
+  @override
+  Future<bool> isInternetAvailable() async {
+    return false;
+  }
+}
+
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {
   @override
@@ -45,6 +71,23 @@ class MockNetworkConnectivityInfo extends Mock
   @override
   Future<bool> isInternetAvailable() async {
     return true;
+  }
+}
+
+class MockSuccessGenerateOtpFailure extends Mock implements GenerateOtpApi {
+  @override
+  Future<GenerateOtpResponseModel> requestGenerateOtpCall(
+      {GenerateOtpRequestModel? generateOtpRequestModel}) async {
+    final GenerateOtpResponseModel response = GenerateOtpResponseModel(
+        status: "failure",
+        data: Data(
+          success: "false",
+          statusCode: "400",
+          message: "failure",
+          result: Result(statusMessage: "Message"),
+        ));
+
+    return Future.value(response);
   }
 }
 

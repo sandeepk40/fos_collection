@@ -1,4 +1,4 @@
-part of 'add_address_search_hpa_bloc.dart';
+part of 'contacts_hpa_search_bloc.dart';
 
 @immutable
 abstract class AddAddressSearchHpaEvent {}

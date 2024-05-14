@@ -7,29 +7,29 @@ import 'package:meta/meta.dart';
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
-import "../../../../../core/constants/app_constants.dart";
-import "../../../../../network/network_service.dart";
-import "../../../account/data/datasource/local/allocated_accounts_db_datasource.dart";
-import "../../../account/data/datasource/remote/allocated_account_api.dart";
-import "../../../account/data/repository_imp/allocated_accounts_repository_impl.dart";
-import "../../../account/domain/entities/allocated_account_entity.dart";
-import "../../../account/domain/entities/allocated_account_request_entity.dart";
-import "../../../account/domain/repositories/allocated_accounts_repository.dart";
-import "../../../user/data/repository_impl/user_info_repository_impl.dart";
-import "../../../user/domain/entities/user_info_entity.dart";
-import "../../../user/domain/repository/user_info_repository.dart";
+import '../../../../../core/constants/app_constants.dart';
+import '../../../../../network/network_service.dart';
+import '../../../account/data/datasource/local/allocated_accounts_db_datasource.dart';
+import '../../../account/data/datasource/remote/allocated_account_api.dart';
+import '../../../account/data/repository_imp/allocated_accounts_repository_impl.dart';
+import '../../../account/domain/entities/allocated_account_entity.dart';
+import '../../../account/domain/entities/allocated_account_request_entity.dart';
+import '../../../account/domain/repositories/allocated_accounts_repository.dart';
+import '../../../user/data/repository_impl/user_info_repository_impl.dart';
+import '../../../user/domain/entities/user_info_entity.dart';
+import '../../../user/domain/repository/user_info_repository.dart';
 
-part 'add_address_search_hpa_event.dart';
+part 'contacts_hpa_search_event.dart';
 
-part 'add_address_search_hpa_state.dart';
+part 'contacts_hpa_search_state.dart';
 
-class AddAddressSearchHpaBloc
+class ContactsHpaSearchBloc
     extends Bloc<AddAddressSearchHpaEvent, AddAddressSearchDataState> {
   late AllocatedAccountsRepository allocatedAccountsRepository;
   late UserInfoRepository userInfoRepository;
   int counter = 0;
 
-  AddAddressSearchHpaBloc({
+  ContactsHpaSearchBloc({
     AllocatedAccountsRepository? allocatedAccountsRepository,
     UserInfoRepository? userInfoRepository,
   }) : super(AddAddressSearchDataState(

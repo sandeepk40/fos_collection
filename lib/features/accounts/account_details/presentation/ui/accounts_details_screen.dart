@@ -27,6 +27,7 @@ import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/timer_service.dart";
+import "../../../../add_contact/add_number/presentation/ui/screens/add_contact_screen.dart";
 import "../../../../common/account/domain/entities/contact_address_entity.dart";
 import "../../../../common/add_address/presentation/ui/add_address_screen.dart";
 import "../../../../common/attachments_viewer/attachment_view_screen.dart";
@@ -333,6 +334,19 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                 }));
                               }
                               break;
+                            case 1:
+                              {
+                                collectionGlobalNavigatorKey.currentState?.push(
+                                    MaterialPageRoute(builder: (context) {
+                                  return AddContactScreen(
+                                      hpaNumber: widget.hpaNumber,
+                                      contactNumberList: state
+                                          .accountDetailsEntity
+                                          ?.borrowerDetailsEntity
+                                          ?.contactNumbers);
+                                }));
+                                break;
+                              }
                             case 2:
                               {
                                 collectionGlobalNavigatorKey.currentState?.push(

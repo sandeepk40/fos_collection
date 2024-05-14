@@ -1,127 +1,606 @@
-import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
+import "package:flutter/cupertino.dart";
+import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:fos_collection/features/add_contact/add_number/presentation/bloc/add_contact_bloc.dart";
+import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dart";
+import "package:fos_collection/core/utils/ticker.dart";
+import "package:fos_collection/features/add_contact/verify_number/data/repository_imp/re_generate_otp_repository_impl.dart";
 import "package:fos_collection/features/add_contact/verify_number/data/repository_imp/verify_otp_repository_impl.dart";
+import "package:fos_collection/features/add_contact/verify_number/domain/repositories/re_generate_otp_repository.dart";
 import "package:fos_collection/features/add_contact/verify_number/domain/repositories/verify_otp_repository.dart";
 import "package:fos_collection/features/add_contact/verify_number/presentation/bloc/verify_otp_bloc.dart";
 import "package:fos_collection/features/add_contact/verify_number/presentation/ui/screens/otp_screen_add_contact.dart";
-import "package:fos_collection/features/common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
-import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
+import "package:fos_collection/features/common/add_address/add_address_widget_keys.dart";
+import "package:fos_collection/features/common/add_address/data/repository_impl/add_address_repository_impl.dart";
+import "package:fos_collection/features/common/add_address/domain/repositories/add_address_repository.dart";
+import "package:fos_collection/features/common/contact_address/data/repository_impl/cutomer_contact_details_repository_impl.dart";
+import "package:fos_collection/features/common/contact_address/domain/repositories/customer_contact_details_repository.dart";
 import "package:mocktail/mocktail.dart";
-import "package:network/utils/connectivity_info.dart";
 
 import "../../../../../common/testable_widget_wrapper.dart";
-import "../../../../mock_data/mock_add_contact_data_source.dart";
+import "../../../../mock_data/mock_otp_screen_add_contact_data_source.dart";
 
-class MockAllocatedAccountSyncDBSource extends Mock
-    implements AllocatedAccountSyncDBSource {}
+class MockNavigatorObserver extends Mock implements NavigatorObserver {}
 
-// Mock classes if needed
-class MockAddContactBloc extends Mock implements AddContactBloc {}
+class MockBuildContext extends Mock implements BuildContext {}
 
-void main() {
-  late NetworkConnectivityInfo connectivityInfo;
-  late VerifyOtpRepository verifyOtpRepository;
-  late AllocatedAccountsRepository allocatedAccountsRepository;
-  late MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource;
-  late MockAllocatedAccountSuccessApi mockAllocatedAccountSuccessApi;
-  late MockAllocatedAccountsDbSource mockAllocatedAccountsDbSource;
-  late MockNavigatorObserver mockNavigatorObserver;
-
-  setUpAll(() {
-    mockNavigatorObserver = MockNavigatorObserver();
-    mockAllocatedAccountsDbSource = MockAllocatedAccountsDbSource();
-    mockAllocatedAccountSyncDBSource = MockAllocatedAccountSyncDBSource();
-    mockAllocatedAccountSuccessApi = MockAllocatedAccountSuccessApi();
-    connectivityInfo = MockNetworkConnectivityInfo();
-    verifyOtpRepository = VerifyOtpRepositoryImpl(
-        networkInfo: MockNetworkConnectivityInfo(),
-        verifyOtpApi: MockSuccessVerifyOtpApi());
-    allocatedAccountsRepository = AllocatedAccountsRepositoryImpl(
-        networkInfo: MockNetworkConnectivityInfo(),
-        accountListingDbDataSource: mockAllocatedAccountsDbSource,
-        dbSource: mockAllocatedAccountSyncDBSource,
-        allocatedAccountApi: mockAllocatedAccountSuccessApi);
+void checkNetwork() {
+  MethodChannel("dev.fluttercommunity.plus/connectivity")
+      .setMockMethodCallHandler((MethodCall methodCall) async {
+    if (methodCall.method == "isConnected") {
+      return true; // set initial values here if desired
+    }
+    return "isConnected";
   });
 
-  group("AddContactScreen Widget Test", () {
-   /* testWidgets("Verify whether AddContactScreen widget builds correctly",
-        (WidgetTester tester) async {
-      VerifyOtpBloc addContactBloc = VerifyOtpBloc(
-        connectivityInfo: connectivityInfo,
-        verifyOtpRepository: verifyOtpRepository,
-      );
-      // Build OtpScreenAddContact widget
-      final TestableWidgetWrapper widget = TestableWidgetWrapper(
-        childWidget: BlocProvider<VerifyOtpBloc>(
-            create: (_) => addContactBloc,
+  MethodChannel("dev.fluttercommunity.plus/NetworkConnectivityInfo")
+      .setMockMethodCallHandler((MethodCall methodCall) async {
+    if (methodCall.method == "isConnected") {
+      return true; // set initial values here if desired
+    }
+    return "isConnected";
+  });
+}
+
+void main() {
+  setUp(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    WidgetsFlutterBinding.ensureInitialized();
+    registerFallbackValue(FakeRoute());
+    checkNetwork();
+  });
+
+  testWidgets("Verify Otp Initial Launch", (WidgetTester tester) async {
+    final MockAddAddressApi mockAddAddressApi = MockAddAddressApi();
+    final MockContactDetailsApi mockContactDetailsApi = MockContactDetailsApi();
+
+    CustomerContactDetailsRepository customerContactDetailsRepository =
+        CustomerContactDetailsRepositoryImpl(
+            customerContactDetailsApi: mockContactDetailsApi,
+            networkInfo: MockNetworkConnectivityInfoOtp());
+
+    final AddAddressRepository addAddressRepository = AddAddressRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfoOtp(),
+        customerContactDetailsRepository: customerContactDetailsRepository,
+        addAddressApi: mockAddAddressApi,
+        allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+        masterDatabaseConnector: MockMasterDatabaseConnector());
+
+    final VerifyOtpRepository verifyOtpRepository = VerifyOtpRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfoOtp(),
+        verifyOtpApi: MockVerifyOtpApi());
+
+    final RegenerateOtpRepository reGenerateOtpRepository =
+        RegenerateOtpRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoOtp(),
+            reGenerateOtpApi: MockRegenerateOtpApi());
+
+    final VerifyOtpBloc addAddressBloc = VerifyOtpBloc(
+      connectivityInfo: MockNetworkConnectivityInfoOtp(),
+      addAddressRepository: addAddressRepository,
+      verifyOtpRepository: verifyOtpRepository,
+      reGenerateOtpRepository: reGenerateOtpRepository,
+      ticker: MockTicker(),
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+    );
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<VerifyOtpBloc>(
+        create: (_) => addAddressBloc..add(OnOtpStartTimer()),
+        child: OtpForAddContactScreenView(
+          mobileNumber: "7777777777",
+          hpaNumber: "123456",
+          primaryMobileNumber: "6666666666",
+        ),
+      ),
+    );
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pump();
+
+    expect(find.byKey(AddContactOtpWidgetKeys.scaffold), findsOneWidget);
+  });
+
+  testWidgets("On Verify Otp Process", (WidgetTester tester) async {
+    final MockAddAddressApi mockAddAddressApi = MockAddAddressApi();
+    final MockContactDetailsApi mockContactDetailsApi = MockContactDetailsApi();
+
+    CustomerContactDetailsRepository customerContactDetailsRepository =
+        CustomerContactDetailsRepositoryImpl(
+            customerContactDetailsApi: mockContactDetailsApi,
+            networkInfo: MockNetworkConnectivityInfoOtp());
+
+    final AddAddressRepository addAddressRepository = AddAddressRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfoOtp(),
+        customerContactDetailsRepository: customerContactDetailsRepository,
+        addAddressApi: mockAddAddressApi,
+        allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+        masterDatabaseConnector: MockMasterDatabaseConnector());
+
+    final VerifyOtpRepository verifyOtpRepository = VerifyOtpRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfoOtp(),
+        verifyOtpApi: MockVerifyOtpApi());
+
+    final RegenerateOtpRepository reGenerateOtpRepository =
+        RegenerateOtpRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoOtp(),
+            reGenerateOtpApi: MockRegenerateOtpApi());
+
+    final VerifyOtpBloc verifyOtpBloc = VerifyOtpBloc(
+      connectivityInfo: MockNetworkConnectivityInfoOtp(),
+      addAddressRepository: addAddressRepository,
+      verifyOtpRepository: verifyOtpRepository,
+      reGenerateOtpRepository: reGenerateOtpRepository,
+      ticker: MockTicker(),
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+    );
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<VerifyOtpBloc>(
+        create: (_) => verifyOtpBloc..add(OnOtpStartTimer()),
+        child: OtpForAddContactScreenView(
+          mobileNumber: "7777777777",
+          hpaNumber: "123456",
+          primaryMobileNumber: "6666666666",
+        ),
+      ),
+    );
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pump();
+
+    verifyOtpBloc.add(OnVerifyOtpForPrimaryNo("1234", "7777777777", "1234"));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    verifyOtpBloc.add(OnResendOtp("6666666666"));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    verifyOtpBloc.add(OnVerifyOtpForPrimaryNo("1234", "6666666666", "1234"));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byKey(AddContactOtpWidgetKeys.scaffold), findsOneWidget);
+  });
+
+  testWidgets("On Verify Otp Process Failure to get the contact list",
+      (WidgetTester tester) async {
+    final MockAddAddressApiFailure mockAddAddressApi =
+        MockAddAddressApiFailure();
+    final MockContactDetailsApi mockContactDetailsApi = MockContactDetailsApi();
+
+    CustomerContactDetailsRepository customerContactDetailsRepository =
+        CustomerContactDetailsRepositoryImpl(
+            customerContactDetailsApi: mockContactDetailsApi,
+            networkInfo: MockNetworkConnectivityInfoOtp());
+
+    final AddAddressRepository addAddressRepository = AddAddressRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfoOtp(),
+        customerContactDetailsRepository: customerContactDetailsRepository,
+        addAddressApi: mockAddAddressApi,
+        allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+        masterDatabaseConnector: MockMasterDatabaseConnector());
+
+    final VerifyOtpRepository verifyOtpRepository = VerifyOtpRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfoOtp(),
+        verifyOtpApi: MockVerifyOtpApi());
+
+    final RegenerateOtpRepository reGenerateOtpRepository =
+        RegenerateOtpRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoOtp(),
+            reGenerateOtpApi: MockRegenerateOtpApi());
+
+    final VerifyOtpBloc verifyOtpBloc = VerifyOtpBloc(
+      connectivityInfo: MockNetworkConnectivityInfoOtp(),
+      addAddressRepository: addAddressRepository,
+      verifyOtpRepository: verifyOtpRepository,
+      reGenerateOtpRepository: reGenerateOtpRepository,
+      ticker: MockTicker(),
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+    );
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<VerifyOtpBloc>(
+        create: (_) => verifyOtpBloc..add(OnOtpStartTimer()),
+        child: OtpForAddContactScreenView(
+          mobileNumber: "7777777777",
+          hpaNumber: "123456",
+          primaryMobileNumber: "6666666666",
+        ),
+      ),
+    );
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pump();
+
+    verifyOtpBloc.add(OnVerifyOtpForPrimaryNo("1234", "7777777777", "1234"));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    verifyOtpBloc.add(OnResendOtp("6666666666"));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    verifyOtpBloc.add(OnVerifyOtpForPrimaryNo("1234", "6666666666", "1234"));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    expect(find.byKey(AddContactOtpWidgetKeys.scaffold), findsOneWidget);
+  });
+
+  testWidgets("On Verify Primary Number Otp Failure",
+      (WidgetTester tester) async {
+    final MockAddAddressApi mockAddAddressApi = MockAddAddressApi();
+    final MockContactDetailsApi mockContactDetailsApi = MockContactDetailsApi();
+
+    CustomerContactDetailsRepository customerContactDetailsRepository =
+        CustomerContactDetailsRepositoryImpl(
+            customerContactDetailsApi: mockContactDetailsApi,
+            networkInfo: MockNetworkConnectivityInfoOtp());
+
+    final AddAddressRepository addAddressRepository = AddAddressRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfoOtp(),
+        customerContactDetailsRepository: customerContactDetailsRepository,
+        addAddressApi: mockAddAddressApi,
+        allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+        masterDatabaseConnector: MockMasterDatabaseConnector());
+
+    final VerifyOtpRepository verifyOtpRepository = VerifyOtpRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfoOtp(),
+        verifyOtpApi: MockVerifyOtpApiFailure());
+
+    final RegenerateOtpRepository reGenerateOtpRepository =
+        RegenerateOtpRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoOtp(),
+            reGenerateOtpApi: MockRegenerateOtpApi());
+
+    final VerifyOtpBloc verifyOtpBloc = VerifyOtpBloc(
+      connectivityInfo: MockNetworkConnectivityInfoOtp(),
+      addAddressRepository: addAddressRepository,
+      verifyOtpRepository: verifyOtpRepository,
+      reGenerateOtpRepository: reGenerateOtpRepository,
+      ticker: MockTicker(),
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+    );
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<VerifyOtpBloc>(
+        create: (_) => verifyOtpBloc..add(OnOtpStartTimer()),
+        child: OtpForAddContactScreenView(
+          mobileNumber: "7777777777",
+          hpaNumber: "123456",
+          primaryMobileNumber: "6666666666",
+        ),
+      ),
+    );
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pump();
+
+    verifyOtpBloc.add(OnVerifyOtpForPrimaryNo("1234", "7777777777", "1234"));
+  });
+
+  testWidgets("On Verify Primary Number With Internet",
+          (WidgetTester tester) async {
+        final MockAddAddressApi mockAddAddressApi = MockAddAddressApi();
+        final MockContactDetailsApi mockContactDetailsApi = MockContactDetailsApi();
+
+        CustomerContactDetailsRepository customerContactDetailsRepository =
+        CustomerContactDetailsRepositoryImpl(
+            customerContactDetailsApi: mockContactDetailsApi,
+            networkInfo: MockNetworkConnectivityInfoOtp());
+
+        final AddAddressRepository addAddressRepository = AddAddressRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoOtp(),
+            customerContactDetailsRepository: customerContactDetailsRepository,
+            addAddressApi: mockAddAddressApi,
+            allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+            masterDatabaseConnector: MockMasterDatabaseConnector());
+
+        final VerifyOtpRepository verifyOtpRepository = VerifyOtpRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoOtp(),
+            verifyOtpApi: MockVerifyOtpApiFailure());
+
+        final RegenerateOtpRepository reGenerateOtpRepository =
+        RegenerateOtpRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoOtp(),
+            reGenerateOtpApi: MockRegenerateOtpApi());
+
+        final VerifyOtpBloc verifyOtpBloc = VerifyOtpBloc(
+          connectivityInfo: MockNetworkConnectivityInfoOtp(),
+          addAddressRepository: addAddressRepository,
+          verifyOtpRepository: verifyOtpRepository,
+          reGenerateOtpRepository: reGenerateOtpRepository,
+          ticker: MockTicker(),
+          allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+        );
+
+        final TestableWidgetWrapper widget = TestableWidgetWrapper(
+          childWidget: BlocProvider<VerifyOtpBloc>(
+            create: (_) => verifyOtpBloc..add(OnOtpStartTimer()),
             child: OtpForAddContactScreenView(
-              mobileNumber: "8368771983",
-            )),
-      );
-      await tester.pumpWidget(widget);
-      await tester.pumpAndSettle();
-      expect(find.byType(OtpForAddContactScreenView), findsOneWidget);
-      //  expect(find.byKey(AddContactWidgetKeys.scaffold), findsWidgets);
-    });*/
+              mobileNumber: "7777777777",
+              hpaNumber: "123456",
+              primaryMobileNumber: "6666666666",
+            ),
+          ),
+        );
 
-    /*  testWidgets("Verify whether AddContactScreen widget builds correctly",
-            (WidgetTester tester) async {
-          AddContactBloc addContactBloc = AddContactBloc(
-            connectivityInfo: connectivityInfo,
-            generateOtpRepository: generateOtpRepository,
-            allocatedAccountsRepository: allocatedAccountsRepository,
-          );
-          // Build AddContactScreen widget
-          final TestableWidgetWrapper widget = TestableWidgetWrapper(
-            childWidget: BlocProvider<AddContactBloc>(
-                create: (_) => addContactBloc,
-                child: AddContactScreenView(
-                    isSearched: true,
-                    hpaNumber: "815678",
-                    contactNumberList: getContactList())),
-          );
-          await tester.pumpWidget(widget);
-          await tester.pumpAndSettle();
-          expect(find.byKey(AddContactWidgetKeys.scaffold), findsWidgets);
-        });
+        await tester.pumpWidget(widget);
+        await tester.binding.setSurfaceSize(Size(1064, 768));
+        await tester.pump();
 
-    testWidgets("navigates to OtpScreenAddContact on successful verification",
-            (WidgetTester tester) async {
+        verifyOtpBloc.add(OnVerifyOtpForPrimaryNo("1234", "7777777777", "1234"));
+      });
 
+  testWidgets("On Verify Primary Number No Internet",
+      (WidgetTester tester) async {
+    final MockAddAddressApi mockAddAddressApi = MockAddAddressApi();
+    final MockContactDetailsApi mockContactDetailsApi = MockContactDetailsApi();
 
-          AddContactBloc addContactBloc = AddContactBloc(
-            connectivityInfo: connectivityInfo,
-            generateOtpRepository: generateOtpRepository,
-            allocatedAccountsRepository: allocatedAccountsRepository,
-          );
-          // Build AddContactScreen widget
-          final TestableWidgetWrapper widget = TestableWidgetWrapper(
-            mockObserver: mockNavigatorObserver,
-            childWidget: BlocProvider<AddContactBloc>(
-                create: (_) => addContactBloc,
-                child: AddContactScreenView(
-                    isSearched: true,
-                    hpaNumber: "815678",
-                    contactNumberList: getContactList())),
-          );
+    CustomerContactDetailsRepository customerContactDetailsRepository =
+        CustomerContactDetailsRepositoryImpl(
+            customerContactDetailsApi: mockContactDetailsApi,
+            networkInfo: MockNetworkConnectivityInfoOtpNotConnected());
 
-          await tester.pumpWidget(widget);
-          await tester.binding.setSurfaceSize(Size(1064, 768));
-          await tester.pumpAndSettle(const Duration(milliseconds: 400));
+    final AddAddressRepository addAddressRepository = AddAddressRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfoOtpNotConnected(),
+        customerContactDetailsRepository: customerContactDetailsRepository,
+        addAddressApi: mockAddAddressApi,
+        allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+        masterDatabaseConnector: MockMasterDatabaseConnector());
 
+    final VerifyOtpRepository verifyOtpRepository = VerifyOtpRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfoOtpNotConnected(),
+        verifyOtpApi: MockVerifyOtpApiFailure());
 
-          await tester.enterText(find.byKey(AddContactWidgetKeys.numberTextField), "8368771990");
+    final RegenerateOtpRepository reGenerateOtpRepository =
+        RegenerateOtpRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoOtpNotConnected(),
+            reGenerateOtpApi: MockRegenerateOtpApi());
 
+    final VerifyOtpBloc verifyOtpBloc = VerifyOtpBloc(
+      connectivityInfo: MockNetworkConnectivityInfoOtpNotConnected(),
+      addAddressRepository: addAddressRepository,
+      verifyOtpRepository: verifyOtpRepository,
+      reGenerateOtpRepository: reGenerateOtpRepository,
+      ticker: MockTicker(),
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+    );
 
-          // Verify that navigation occurs
-          await tester.tap(find.byKey(AddContactWidgetKeys.verifyButton));
-          expect(find.byKey(AddContactWidgetKeys.verifyButton), findsOneWidget);
-          await tester.pumpAndSettle();
-          //expect(find.byKey(AddContactWidgetKeys.verifyButton), findsOneWidget);
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<VerifyOtpBloc>(
+        create: (_) => verifyOtpBloc..add(OnOtpStartTimer()),
+        child: OtpForAddContactScreenView(
+          mobileNumber: "7777777777",
+          hpaNumber: "123456",
+          primaryMobileNumber: "6666666666",
+        ),
+      ),
+    );
 
-          //  verify(() => mockNavigatorObserver.didPush(verifyOtpScreen, any()));
-        });*/
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pump();
+
+    verifyOtpBloc.add(OnVerifyOtpForPrimaryNo("1234", "7777777777", "1234"));
+  });
+
+  testWidgets("On Verify Current Added Mobile Number Failure",
+      (WidgetTester tester) async {
+    final MockAddAddressApi mockAddAddressApi = MockAddAddressApi();
+    final MockContactDetailsApi mockContactDetailsApi = MockContactDetailsApi();
+
+    CustomerContactDetailsRepository customerContactDetailsRepository =
+        CustomerContactDetailsRepositoryImpl(
+            customerContactDetailsApi: mockContactDetailsApi,
+            networkInfo: MockNetworkConnectivityInfoOtp());
+
+    final AddAddressRepository addAddressRepository = AddAddressRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfoOtp(),
+        customerContactDetailsRepository: customerContactDetailsRepository,
+        addAddressApi: mockAddAddressApi,
+        allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+        masterDatabaseConnector: MockMasterDatabaseConnector());
+
+    final VerifyOtpRepository verifyOtpRepository = VerifyOtpRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfoOtp(),
+        verifyOtpApi: MockVerifyOtpApi());
+
+    final RegenerateOtpRepository reGenerateOtpRepository =
+        RegenerateOtpRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoOtp(),
+            reGenerateOtpApi: MockRegenerateOtpApiFailure());
+
+    final VerifyOtpBloc verifyOtpBloc = VerifyOtpBloc(
+      connectivityInfo: MockNetworkConnectivityInfoOtp(),
+      addAddressRepository: addAddressRepository,
+      verifyOtpRepository: verifyOtpRepository,
+      reGenerateOtpRepository: reGenerateOtpRepository,
+      ticker: MockTicker(),
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+    );
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<VerifyOtpBloc>(
+        create: (_) => verifyOtpBloc..add(OnOtpStartTimer()),
+        child: OtpForAddContactScreenView(
+          mobileNumber: "7777777777",
+          hpaNumber: "123456",
+          primaryMobileNumber: "6666666666",
+        ),
+      ),
+    );
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pump();
+
+    verifyOtpBloc.add(OnVerifyOtpForPrimaryNo("1234", "7777777777", "1234"));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    verifyOtpBloc.add(OnResendOtp("6666666666"));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+  });
+
+  testWidgets("On Verify Current Added Mobile No Internet",
+      (WidgetTester tester) async {
+    final MockAddAddressApi mockAddAddressApi = MockAddAddressApi();
+    final MockContactDetailsApi mockContactDetailsApi = MockContactDetailsApi();
+
+    CustomerContactDetailsRepository customerContactDetailsRepository =
+        CustomerContactDetailsRepositoryImpl(
+            customerContactDetailsApi: mockContactDetailsApi,
+            networkInfo: MockNetworkConnectivityInfoOtp());
+
+    final AddAddressRepository addAddressRepository = AddAddressRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfoOtpNotConnected(),
+        customerContactDetailsRepository: customerContactDetailsRepository,
+        addAddressApi: mockAddAddressApi,
+        allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+        masterDatabaseConnector: MockMasterDatabaseConnector());
+
+    final VerifyOtpRepository verifyOtpRepository = VerifyOtpRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfoOtp(),
+        verifyOtpApi: MockVerifyOtpApi());
+
+    final RegenerateOtpRepository reGenerateOtpRepository =
+        RegenerateOtpRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoOtpNotConnected(),
+            reGenerateOtpApi: MockRegenerateOtpApiFailure());
+
+    final VerifyOtpBloc verifyOtpBloc = VerifyOtpBloc(
+      connectivityInfo: MockNetworkConnectivityInfoOtp(),
+      addAddressRepository: addAddressRepository,
+      verifyOtpRepository: verifyOtpRepository,
+      reGenerateOtpRepository: reGenerateOtpRepository,
+      ticker: MockTicker(),
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+    );
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<VerifyOtpBloc>(
+        create: (_) => verifyOtpBloc..add(OnOtpStartTimer()),
+        child: OtpForAddContactScreenView(
+          mobileNumber: "7777777777",
+          hpaNumber: "123456",
+          primaryMobileNumber: "6666666666",
+        ),
+      ),
+    );
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pump();
+
+    verifyOtpBloc.add(OnVerifyOtpForPrimaryNo("1234", "7777777777", "1234"));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    verifyOtpBloc.add(OnResendOtp("6666666666"));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+  });
+
+  testWidgets("More than 3 attampts for otp verification",
+      (WidgetTester tester) async {
+    final MockAddAddressApi mockAddAddressApi = MockAddAddressApi();
+    final MockContactDetailsApi mockContactDetailsApi = MockContactDetailsApi();
+
+    CustomerContactDetailsRepository customerContactDetailsRepository =
+        CustomerContactDetailsRepositoryImpl(
+            customerContactDetailsApi: mockContactDetailsApi,
+            networkInfo: MockNetworkConnectivityInfoOtp());
+
+    final AddAddressRepository addAddressRepository = AddAddressRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfoOtp(),
+        customerContactDetailsRepository: customerContactDetailsRepository,
+        addAddressApi: mockAddAddressApi,
+        allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+        masterDatabaseConnector: MockMasterDatabaseConnector());
+
+    final VerifyOtpRepository verifyOtpRepository = VerifyOtpRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfoOtp(),
+        verifyOtpApi: MockVerifyOtpApi());
+
+    final RegenerateOtpRepository reGenerateOtpRepository =
+        RegenerateOtpRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoOtp(),
+            reGenerateOtpApi: MockRegenerateOtpApiFailure());
+
+    final VerifyOtpBloc verifyOtpBloc = VerifyOtpBloc(
+      connectivityInfo: MockNetworkConnectivityInfoOtp(),
+      addAddressRepository: addAddressRepository,
+      verifyOtpRepository: verifyOtpRepository,
+      reGenerateOtpRepository: reGenerateOtpRepository,
+      ticker: MockTicker(),
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+    );
+
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<VerifyOtpBloc>(
+        create: (_) => verifyOtpBloc..add(OnOtpStartTimer()),
+        child: OtpForAddContactScreenView(
+          mobileNumber: "7777777777",
+          hpaNumber: "123456",
+          primaryMobileNumber: "6666666666",
+        ),
+      ),
+    );
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pump();
+
+    verifyOtpBloc.add(OnVerifyOtpForPrimaryNo("1234", "7777777777", "1234"));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    verifyOtpBloc.add(OnResendOtp("6666666666"));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    verifyOtpBloc.add(OnResendOtp("6666666666"));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+    verifyOtpBloc.add(OnResendOtp("6666666666"));
+
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pumpAndSettle(const Duration(milliseconds: 400));
   });
 }

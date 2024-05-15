@@ -169,7 +169,13 @@ class _CalendarAccountsListWidgetState extends State<CalendarAccountsListWidget>
                         MyCalendarScreenStatus.allocatedAccountsNotFound) ...[
                       Expanded(
                           key: MyCalendarWidgetKeys.noDataFound,
-                          child: NoDataFoundWidget())
+                          child: SingleChildScrollView(
+                            child: Padding(
+                              padding: const EdgeInsets.only(
+                                  bottom: Constants.kSize20),
+                              child: NoDataFoundWidget(),
+                            ),
+                          ))
                     ],
                     if (widget.state.myCalendarScreenStatus ==
                         MyCalendarScreenStatus.allocatedAccountsSuccess) ...[

@@ -35,6 +35,7 @@ class ImageCaptureWidget extends StatelessWidget {
   final ImagePicker _picker = ImagePicker();
   final Widget? leadingTitleWidget;
   final EdgeInsets? contentPaddingTitleWidget;
+  final bool isMaxSingleImageTextRequired;
 
   ImageCaptureWidget(
       {Key? key,
@@ -50,6 +51,7 @@ class ImageCaptureWidget extends StatelessWidget {
       this.isCameraOnly = false,
       this.isMultipleImageRequired = true,
       this.leadingTitleWidget,
+      this.isMaxSingleImageTextRequired = false,
       this.contentPaddingTitleWidget})
       : super(key: key);
 
@@ -88,7 +90,7 @@ class ImageCaptureWidget extends StatelessWidget {
                 subTitle,
                 isCameraOnly: isCameraOnly,
                 isMultipleImageRequired: isMultipleImageRequired,
-            onImageDownload: onImageDownload,
+                onImageDownload: onImageDownload,
                 onImageButtonPressed: (context, imageSource) =>
                     _onImageButtonPressed(context, imageSource!),
                 _showBottomSheet, (index) {
@@ -113,6 +115,7 @@ class ImageCaptureWidget extends StatelessWidget {
                   onImageButtonPressed: (context, imageSource) =>
                       _onImageButtonPressed(context, imageSource!),
                   isImageMandatory: isImageMandatory,
+                  isMaxSingleImageTextRequired: isMaxSingleImageTextRequired,
                 )),
               ),
       ],
@@ -241,18 +244,18 @@ class ImageGalleryWidget extends StatelessWidget {
                       trailing: kebabMenuButton(
                           key: GlobalKey(),
                           popList: [
-                            context
-                                .dispositionAndDepositionLocalization.deleteText,
-                            if(onImageDownload!=null)context.allocatedAccountLocalization.download
+                            context.dispositionAndDepositionLocalization
+                                .deleteText,
+                            if (onImageDownload != null)
+                              context.allocatedAccountLocalization.download
                           ],
                           onItemSelected: (value) {
-                            if (imageList.isNotEmpty&&value==0) {
+                            if (imageList.isNotEmpty && value == 0) {
                               onImageDeleted(0);
                             }
-                            if(onImageDownload!=null&&value==1){
+                            if (onImageDownload != null && value == 1) {
                               onImageDownload!();
                             }
-
                           }),
                       contentPadding: contentPaddingTitleWidget ??
                           EdgeInsets.symmetric(horizontal: Constants.kSize16),
@@ -419,13 +422,19 @@ class EmptyCaptureWidget extends StatelessWidget {
   final bool? isFileUpload;
   final Function(BuildContext) onCaptureImageCLicked;
   final Function(BuildContext, ImageSource? imageSource)? onImageButtonPressed;
+  final bool isMaxSingleImageTextRequired;
 
-  EmptyCaptureWidget(this.title, this.onCaptureImageCLicked, this.toolTipText,
-      {super.key,
-      this.isCameraOnly,
-      this.isFileUpload,
-      this.onImageButtonPressed,
-      this.isImageMandatory});
+  EmptyCaptureWidget(
+    this.title,
+    this.onCaptureImageCLicked,
+    this.toolTipText, {
+    super.key,
+    this.isCameraOnly,
+    this.isFileUpload,
+    this.onImageButtonPressed,
+    this.isImageMandatory,
+    this.isMaxSingleImageTextRequired = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -517,7 +526,34 @@ class EmptyCaptureWidget extends StatelessWidget {
         SizedBox(
           width: double.infinity,
           height: Constants.kElevation20,
-        )
+        ),
+        Visibility(
+          visible: isMaxSingleImageTextRequired,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(Constants.kPadding4),
+                child: Icon(
+                  FOSIcons.error_icon,
+                  size: Constants.kPadding18,
+                  color: AppColors.darkErrorRed,
+                ),
+              ),
+              SizedBox(width: Constants.kPadding8),
+              Expanded(
+                child: Text(
+                  context.dispositionAndDepositionLocalization
+                      .youCanUploadMaxSingleImagesText,
+                  style: TextStyle(
+                      color: AppColors.darkErrorRed,
+                      fontFamily: AppFonts.georamaMedium12.fontFamily,
+                      fontSize: AppFonts.georamaRegular16.fontSize),
+                ),
+              )
+            ],
+          ),
+        ),
       ],
     );
   }

@@ -19,12 +19,13 @@ class ConsentLetterImageWidget extends StatelessWidget {
       child: ImageCaptureWidget(
         isImageMandatory: true,
         isMultipleImageRequired: false,
-        title: context.dispositionAndDepositionLocalization.contentLetter,
+        title: context.dispositionAndDepositionLocalization.consentLetter,
         subTitle:
             context.collectionCommonLocalization.captureAdditionalImagesText,
         toolTiptext: context.dispositionAndDepositionLocalization
             .acknowledgmentImageTooltipText,
         imageList: selectedConsentLetterImages,
+        isMaxSingleImageTextRequired: true,
         onCaptureSuccess: (imageList) {
           context.read<RecordPtpBloc>().add(RecordPtpFieldChangeEvent(
                 selectField: RecordPtpFieldSelect.consentLetterImages,

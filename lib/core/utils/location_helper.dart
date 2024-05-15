@@ -1,14 +1,6 @@
 import "package:geolocator/geolocator.dart";
 
 class LocationHelper {
-  static final LocationHelper _singleton = LocationHelper._internal();
-
-  factory LocationHelper() {
-    return _singleton;
-  }
-
-  LocationHelper._internal();
-
   Future<Position?> getCurrentPosition() async {
     final hasPermission = await _handleLocationPermission();
     if (!hasPermission) return null;

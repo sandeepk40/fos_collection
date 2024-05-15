@@ -73,22 +73,28 @@ class AllocatedAccountsFilterBloc
         if (idx == currentSelectedFilterIndex) {
           //Sub cat
           CategoryEntity catFilter = filterDataList![idx];
-          if(selectedSubCategory?.name == kSelectAll){
-            selectedSubCategory?.isOptionSelected = !selectedSubCategory.isOptionSelected;
+          if (selectedSubCategory?.name == kSelectAll) {
+            selectedSubCategory?.isOptionSelected =
+                !selectedSubCategory.isOptionSelected;
             selectedSubCategory?.isApplied = !selectedSubCategory.isApplied;
-            for(var element in catFilter.subCategories ?? [] ){
-              element.isOptionSelected = selectedSubCategory?.isOptionSelected ??  false;
-              element.isApplied = selectedSubCategory?.isOptionSelected ?? false;
+            for (var element in catFilter.subCategories ?? []) {
+              element.isOptionSelected =
+                  selectedSubCategory?.isOptionSelected ?? false;
+              element.isApplied =
+                  selectedSubCategory?.isOptionSelected ?? false;
               selectedCount = element.isOptionSelected
                   ? selectedCount = selectedCount + 1
                   : selectedCount;
             }
-          }
-          else {
+            selectedCount = selectedCount - 1;
+          } else {
             for (var element in catFilter.subCategories ?? []) {
-
+              if (element.name == kSelectAll) {
+                element.isOptionSelected = false;
+              }
               if (element.name == selectedSubCategory?.name) {
-                element.isOptionSelected = !selectedSubCategory!.isOptionSelected;
+                element.isOptionSelected =
+                    !selectedSubCategory!.isOptionSelected;
                 element.isApplied = !selectedSubCategory.isApplied;
                 selectedCount = element.isOptionSelected
                     ? selectedCount = selectedCount + 1
@@ -106,7 +112,6 @@ class AllocatedAccountsFilterBloc
               }
             }
           }
-
 
           catFilter.filterSelectedCount = selectedCount;
           filterCategories.add(catFilter);
@@ -155,8 +160,8 @@ class AllocatedAccountsFilterBloc
         if (filterDataList![idx].viewType == 2 && isSortOptionSelected == 1) {
           sortByFilterIndex = idx;
           break;
-        }
-        else if(filterDataList![idx].name == kMapKeyFilterByFE && isSortOptionSelected == 2 ){
+        } else if (filterDataList![idx].name == kMapKeyFilterByFE &&
+            isSortOptionSelected == 2) {
           sortByFilterIndex = idx;
           break;
         }

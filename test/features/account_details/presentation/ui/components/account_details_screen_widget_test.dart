@@ -8,6 +8,7 @@ import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/accounts/account_details/data/repository_imp/account_details_repository_impl.dart";
 import "package:fos_collection/features/accounts/account_details/data/repository_imp/payment_history_repository_impl.dart";
+import "package:fos_collection/features/accounts/account_details/domain/repositories/qr_data_repository.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/resend_receipt_repository.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/bloc/account_details_bloc.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/accounts_details_screen.dart";
@@ -50,6 +51,8 @@ class MockAllocatedAccountSyncDBSource extends Mock
 class MockUserLocationDbDataSourceImpl extends Mock
     implements UserLocationDbDataSourceImpl {}
 
+class MockQrDataRepository extends Mock implements QrDataRepository {}
+
 void main() async {
   late AccountDetailsRepositoryImpl accountDetailsRepositoryImpl;
   late PaymentHistoryRepositoryImpl paymentHistoryRepositoryImpl;
@@ -64,6 +67,7 @@ void main() async {
   late MockResendReceiptRepository mockResendReceiptRepository;
   late UserAccountDatabaseConnector userInfoDataDBSource;
   late MockUserLocationDbDataSourceImpl mockUserLocationDbDataSourceImpl;
+  late MockQrDataRepository mockQrDataRepository;
 
   final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
       onlineCallRepo: OnlineCallRepositoryImpl(
@@ -85,6 +89,8 @@ void main() async {
     mockUserInfoRepository = MockUserInfoRepository();
     mockResendReceiptRepository = MockResendReceiptRepository();
     mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
+    mockQrDataRepository = MockQrDataRepository();
+
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
     userInfoDataDBSource = MockUserInfoDataDBSourceImpl();
@@ -109,7 +115,8 @@ void main() async {
         accountDetailsRepo: accountDetailsRepositoryImpl,
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         paymentHistoryRepo: paymentHistoryRepositoryImpl,
-        allocatedAccountsRepository: mockAllocatedAccountsRepository);
+        allocatedAccountsRepository: mockAllocatedAccountsRepository,
+        qrDataRepo: mockQrDataRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
         childWidget: MultiBlocProvider(
@@ -148,7 +155,8 @@ void main() async {
         accountDetailsRepo: accountDetailsRepositoryImpl,
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         paymentHistoryRepo: paymentHistoryRepositoryImpl,
-        allocatedAccountsRepository: mockAllocatedAccountsRepository);
+        allocatedAccountsRepository: mockAllocatedAccountsRepository,
+        qrDataRepo: mockQrDataRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
         childWidget: MultiBlocProvider(
@@ -187,7 +195,8 @@ void main() async {
         accountDetailsRepo: accountDetailsRepositoryImpl,
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         paymentHistoryRepo: paymentHistoryRepositoryImpl,
-        allocatedAccountsRepository: mockAllocatedAccountsRepository);
+        allocatedAccountsRepository: mockAllocatedAccountsRepository,
+        qrDataRepo: mockQrDataRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
         childWidget: MultiBlocProvider(
@@ -225,7 +234,8 @@ void main() async {
         accountDetailsRepo: accountDetailsRepositoryImpl,
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         paymentHistoryRepo: paymentHistoryRepositoryImpl,
-        allocatedAccountsRepository: mockAllocatedAccountsRepository);
+        allocatedAccountsRepository: mockAllocatedAccountsRepository,
+        qrDataRepo: mockQrDataRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
         childWidget: MultiBlocProvider(
@@ -266,7 +276,8 @@ void main() async {
         accountDetailsRepo: accountDetailsRepositoryImpl,
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         paymentHistoryRepo: paymentHistoryRepositoryImpl,
-        allocatedAccountsRepository: mockAllocatedAccountsRepository);
+        allocatedAccountsRepository: mockAllocatedAccountsRepository,
+        qrDataRepo: mockQrDataRepository);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
         childWidget: MultiBlocProvider(

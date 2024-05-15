@@ -104,6 +104,7 @@ class PaymentHistoryItemEntity extends Equatable {
   late double? amount;
   late String? paymentDate;
   late String? paymentMode;
+  late String? receiptHeaderKey;
   late List<DenominationEntity>? denominationList;
   late String? mobileNo;
   late String? instrumentNo;
@@ -120,6 +121,7 @@ class PaymentHistoryItemEntity extends Equatable {
     this.denominationList,
     this.mobileNo,
     this.instrumentNo,
+    this.receiptHeaderKey,
     this.instrumentDate,
     this.ifscCode,
     this.transactionDetails,
@@ -132,6 +134,7 @@ class PaymentHistoryItemEntity extends Equatable {
       amount: amount,
       paymentDate: paymentDate,
       paymentMode: paymentMode,
+      receiptHeaderKey: receiptHeaderKey,
       denominationList: denominationList,
       mobileNo: mobileNo,
       instrumentNo: instrumentNo,
@@ -154,6 +157,7 @@ class PaymentHistoryItemEntity extends Equatable {
         instrumentDate,
         ifscCode,
         transactionDetails,
+        receiptHeaderKey
       ];
 }
 
@@ -179,6 +183,7 @@ class PaymentReceiptEntity {
   String? asOnDate;
   String? gstinNo;
   String? branchAddr;
+  String? qrCodeData;
 
   PaymentReceiptEntity({
     this.branch,
@@ -202,6 +207,7 @@ class PaymentReceiptEntity {
     this.asOnDate,
     this.gstinNo,
     this.branchAddr,
+    this.qrCodeData,
   });
 
   PaymentReceiptEntity copy(
@@ -209,18 +215,19 @@ class PaymentReceiptEntity {
     PaymentHistoryItemEntity itemEntity,
     AllocatedAccountEntity accountEntity,
     UserInfoEntity userInfoEntity,
+    String? encriptedValue,
   ) {
     return PaymentReceiptEntity(
       branch: paymentHistoryEntity.branch,
       state: paymentHistoryEntity.state,
-      hdrKey: "",
+      hdrKey: itemEntity.receiptHeaderKey,
       macNo: "",
       contractNo: paymentHistoryEntity.hpaNo,
       dateTime: itemEntity.paymentDate,
       receiptNo: itemEntity.receiptNo,
       receiptAmt: itemEntity.amount.toString(),
       txtInstallment:
-          '${itemEntity.transactionDetails?.isNotEmpty == true ? itemEntity?.transactionDetails?.first?.value : 0.0}',
+          "${itemEntity.transactionDetails?.isNotEmpty == true ? itemEntity.transactionDetails?.first.value : 0.0}",
       txtTotal: itemEntity.amount.toString(),
       pymtType: itemEntity.paymentMode ?? "",
       denominationList: itemEntity.denominationList,
@@ -230,8 +237,8 @@ class PaymentReceiptEntity {
           itemEntity.ifscCode ?? ""),
       custName: accountEntity.customerName,
       custMobile: itemEntity.mobileNo,
-      custAddress: accountEntity.addressEntity?.first?.address() ?? "",
-      empName: '${userInfoEntity.name}  ${userInfoEntity.empCode}',
+      custAddress: accountEntity.addressEntity?.first.address() ?? "",
+      empName: "${userInfoEntity.name}  ${userInfoEntity.empCode}",
       outstanding: itemEntity.amount.toString(),
       asOnDate: DateFormat(DateFormater.ddMMyyyyHHmmss).format(DateTime.now()),
       gstinNo: paymentHistoryEntity.gstinnumber,

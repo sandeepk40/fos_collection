@@ -4,6 +4,7 @@ import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
+import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
@@ -11,13 +12,16 @@ import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:dls/widgets/dialog_box/dialog_box_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:flutter_polyline_points/flutter_polyline_points.dart";
+import "package:google_maps_directions/google_maps_directions.dart";
+import "../../../../core/constants/app_constants.dart";
+import "srp_screen_actions.dart";
 import "package:google_maps_flutter/google_maps_flutter.dart";
 import "package:url_launcher/url_launcher.dart";
 
 import "../../../../core/components/contact_list_bottom_sheet.dart";
 import "../../../../core/components/custom_loading_indicator.dart";
 import "../../../../core/components/no_data_found_widget.dart";
-import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
@@ -25,11 +29,8 @@ import "../../../../core/extensions/context_extensions.dart";
 import "../../../../core/utils/common_utils.dart";
 import "../../../../core/utils/timer_service.dart";
 import "../../../../core/utils/widget_to_bitmap_descriptor.dart";
-import "../../../accounts/account_details/presentation/ui/accounts_details_screen.dart";
 import "../../../accounts/allocated_accounts/allocated_accounts_constants.dart";
 import "../../../common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
-import "../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
-import "../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../domain/entities/srp_entity.dart";
 import "../../srp_constants.dart";
 import "../bloc/srp_bloc.dart";
@@ -37,8 +38,8 @@ import "components/srp_item_bottom_sheet.dart";
 import "components/text_on_marker_widget.dart";
 
 class SRPScreen extends StatelessWidget {
-  const SRPScreen({super.key});
-
+  SRPScreen({super.key, this.srpScreenActions});
+  final SRPScreenActions? srpScreenActions;
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
@@ -46,40 +47,32 @@ class SRPScreen extends StatelessWidget {
         BlocProvider(create: (context) => SRPBloc()),
         BlocProvider(create: (context) => CloudTelephonyBloc()),
       ],
-      child: SRPScreenView(),
+      child: SRPScreenView(
+          srpScreenActions: srpScreenActions ?? SRPScreenActions()),
     );
   }
 }
 
 class SRPScreenView extends StatefulWidget {
-  const SRPScreenView({super.key});
-
+  SRPScreenView({super.key, this.srpScreenActions});
+  final SRPScreenActions? srpScreenActions;
   @override
   State<SRPScreenView> createState() => _SRPScreenViewState();
 }
 
 class _SRPScreenViewState extends State<SRPScreenView> {
-  late GoogleMapController _mapController;
+  late GoogleMapController? mapController;
   TimerService? timerService;
-  Map<PolylineId, Polyline> _mapPolylines = {};
   Set<Marker> _markers = {};
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     context.read<SRPBloc>().add(SRPInitialEvent());
   }
 
-  @override
-  void dispose() {
-    // TODO: implement dispose
-    _mapController.dispose();
-    super.dispose();
-  }
-
   void _onMapCreated(GoogleMapController googleMapController) {
-    _mapController = googleMapController;
+    mapController = googleMapController;
   }
 
   @override
@@ -110,7 +103,7 @@ class _SRPScreenViewState extends State<SRPScreenView> {
         } else if (state.status == CloudTelephonyStateStatus.callCompleted) {
           _stopTimer();
           Navigator.pop(context);
-          _navigateToRecordPTP(state.hpaNumber ?? "");
+          widget.srpScreenActions?.navigateToRecordPTP(state.hpaNumber ?? "");
         } else if (state.status ==
             CloudTelephonyStateStatus.callStatusFailure) {
           _stopTimer();
@@ -118,22 +111,16 @@ class _SRPScreenViewState extends State<SRPScreenView> {
           if (state.hasMultipleContactNumbers ?? false) {
             showContactListBottomSheet(context, state.contactNumberListEntity);
           } else {
-            _navigateToRecordPTP(state.hpaNumber ?? "");
+            widget.srpScreenActions?.navigateToRecordPTP(state.hpaNumber ?? "");
           }
         }
       },
       child: BlocConsumer<SRPBloc, SRPState>(
-        listener: (context, state) {
-          // TODO: implement listener
+        listener: (context, state) async {
           if (state.status == SRPStatus.success) {
             context.read<SRPBloc>().add(const GetShortestPathEvent());
-            if (state.srpDataEntity?.srpDetailsEntity != null) {
-              context.read<SRPBloc>().add(OnMarkerTapEvent(
-                  latLng: state.srpDataEntity?.srpDetailsEntity?.first.latLng ??
-                      LatLng(0, 0)));
-            }
           } else if (state.status == SRPStatus.receivedShortestPath) {
-            _drawShortestPath(state);
+            await _createMarkers(state);
           } else if (state.status == SRPStatus.failure) {
             CommonUtils.showSnackBar(state.errorMessage, context);
           }
@@ -161,10 +148,7 @@ class _SRPScreenViewState extends State<SRPScreenView> {
                     onItemSelected: (onItemSelected) {
                       switch (onItemSelected) {
                         case 0:
-                          collectionGlobalNavigatorKey.currentState
-                              ?.push(MaterialPageRoute(builder: (context) {
-                            return RaiseATicketScreen();
-                          }));
+                          widget.srpScreenActions?.onHelpDeskKebabMenuTap();
                       }
                     }),
               ],
@@ -176,7 +160,7 @@ class _SRPScreenViewState extends State<SRPScreenView> {
                   semanticLabel: AllocatedAccountsConstants.kBackButtonLabel,
                 ),
                 onPressed: () {
-                  Navigator.of(context).pop();
+                  widget.srpScreenActions?.onBackButtonTap();
                 },
               ),
             ),
@@ -189,22 +173,30 @@ class _SRPScreenViewState extends State<SRPScreenView> {
                           Column(
                             children: [
                               Expanded(
-                                child: GoogleMap(
-                                  compassEnabled: false,
-                                  trafficEnabled: true,
-                                  onMapCreated: _onMapCreated,
-                                  markers: _markers,
-                                  initialCameraPosition: CameraPosition(
-                                      target:
-                                          state.currentLocation ?? LatLng(0, 0),
-                                      zoom: Constants.kSize12),
-                                  polylines:
-                                      Set<Polyline>.of(_mapPolylines.values),
-                                  myLocationButtonEnabled: false,
+                                child: Stack(
+                                  children: [
+                                    GoogleMap(
+                                      compassEnabled: false,
+                                      trafficEnabled: true,
+                                      onMapCreated: _onMapCreated,
+                                      markers: _markers,
+                                      initialCameraPosition: CameraPosition(
+                                          target: state.currentLocation ??
+                                              LatLng(0, 0),
+                                          zoom: Constants.kSize12),
+                                      polylines: Set<Polyline>.of(
+                                          state.mapPolylines.values),
+                                      myLocationButtonEnabled: false,
+                                    ),
+                                    state.isMarkerAndPathLoading
+                                        ? CustomLoadingIndicator()
+                                        : IgnorePointer()
+                                  ],
                                 ),
                               ),
                               Visibility(
-                                visible: !state.isSwipeUp,
+                                visible: !state.isSwipeUp &&
+                                    state.selectedSRPDetailsEntity != null,
                                 child: Container(
                                   color: Colors.transparent,
                                   height: !state.isSwipeUp
@@ -233,20 +225,8 @@ class _SRPScreenViewState extends State<SRPScreenView> {
                                     destinationLatLng: latLng);
                               },
                               onAccountCardTap: (srpAccount) {
-                                collectionGlobalNavigatorKey.currentState?.push(
-                                  MaterialPageRoute(
-                                    builder: (context) {
-                                      return AccountDetailsScreen(
-                                        hpaNumber: srpAccount.loanAccountNumber,
-                                        contactNumbers:
-                                            srpAccount.contactNumberList ?? [],
-                                        userName: srpAccount.accountName,
-                                        customerEmail: "",
-                                        contactAddresses: [],
-                                      );
-                                    },
-                                  ),
-                                );
+                                widget.srpScreenActions
+                                    ?.onAllocatedCardTap(srpAccount);
                               },
                             ),
                         ],
@@ -257,30 +237,9 @@ class _SRPScreenViewState extends State<SRPScreenView> {
     );
   }
 
-  Future<void> _drawShortestPath(SRPState state) async {
-    if (state.currentLocation == null) return;
-    final String polylineIdVal = SRPConstants.polylineId;
-    final locations =
-        state.srpDataEntity?.srpDetailsEntity?.map((e) => e.latLng!).toList() ??
-            [];
-    locations.insert(0, state.currentLocation!);
-    final PolylineId polylineId = PolylineId(polylineIdVal);
-    final Polyline polyline = Polyline(
-      polylineId: polylineId,
-      consumeTapEvents: true,
-      color: context.getColor(AppColor.secondary_light_blue3),
-      width: Constants.kSize8.toInt(),
-      points: locations,
-      startCap: Cap.roundCap,
-      endCap: Cap.roundCap,
-    );
-    _mapPolylines[polylineId] = polyline;
-    _markers.clear();
-    await createMarkers(state);
-  }
-
-  Future<void> createMarkers(SRPState state) async {
+  Future<void> _createMarkers(SRPState state) async {
     if (state.currentLocation != null) {
+      _markers.clear();
       await _createMarker(
           latLng: state.currentLocation!,
           startIndex: 0,
@@ -293,7 +252,7 @@ class _SRPScreenViewState extends State<SRPScreenView> {
             startIndex: element.startIndex,
             endIndex: element.endIndex);
       });
-      if (context.mounted) context.read<SRPBloc>().add(AddMarkerOnMapEvent());
+      if (mounted) context.read<SRPBloc>().add(AddMarkerOnMapEvent());
     }
   }
 
@@ -369,13 +328,6 @@ class _SRPScreenViewState extends State<SRPScreenView> {
   void _stopTimer() {
     debugPrint("timerService Allocated Account $timerService");
     timerService?.cancelTimer();
-  }
-
-  Future<void> _navigateToRecordPTP(String hpaNumber) async {
-    collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
-      return RecordPtpPage(hpaNumber: hpaNumber);
-    }));
   }
 
   Future<void> openMap(

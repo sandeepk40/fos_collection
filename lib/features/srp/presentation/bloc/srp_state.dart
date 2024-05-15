@@ -19,6 +19,8 @@ class SRPState extends Equatable {
   SRPDetailsEntity? selectedSRPDetailsEntity;
   bool isSwipeUp;
   int activeCardPage;
+  bool isMarkerAndPathLoading;
+  Map<PolylineId, Polyline> mapPolylines;
 
   SRPState({
     this.key,
@@ -29,6 +31,8 @@ class SRPState extends Equatable {
     this.selectedSRPDetailsEntity,
     this.isSwipeUp = false,
     this.activeCardPage = 0,
+    this.isMarkerAndPathLoading = false,
+    this.mapPolylines = const {},
   });
 
   SRPState copyWith({
@@ -39,7 +43,9 @@ class SRPState extends Equatable {
     LatLng? currentLocation,
     SRPDetailsEntity? selectedSRPDetailsEntity,
     bool? isSwipeUp,
+    bool? isMarkerAndPathLoading,
     int? activeCardPage,
+    Map<PolylineId, Polyline>? mapPolylines,
   }) {
     return SRPState(
       key: key ?? this.key,
@@ -50,7 +56,10 @@ class SRPState extends Equatable {
       selectedSRPDetailsEntity:
           selectedSRPDetailsEntity ?? this.selectedSRPDetailsEntity,
       isSwipeUp: isSwipeUp ?? this.isSwipeUp,
+      isMarkerAndPathLoading:
+          isMarkerAndPathLoading ?? this.isMarkerAndPathLoading,
       activeCardPage: activeCardPage ?? this.activeCardPage,
+      mapPolylines: mapPolylines ?? this.mapPolylines,
     );
   }
 
@@ -63,6 +72,7 @@ class SRPState extends Equatable {
         currentLocation,
         selectedSRPDetailsEntity,
         isSwipeUp,
-        activeCardPage
+        activeCardPage,
+        mapPolylines
       ];
 }

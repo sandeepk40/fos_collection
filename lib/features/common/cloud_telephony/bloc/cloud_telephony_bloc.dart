@@ -77,7 +77,8 @@ class CloudTelephonyBloc
     AllocatedAccountEntity? allocatedAccountEntity =
         allocatedAccountsRepository.fetchAccountForSelectedHPA(event.hpaNumber);
     List<ContactNumberEntity> validPhoneNumberList = [];
-    contactNumberListEntity = allocatedAccountEntity?.contactNumberList ?? [];
+    contactNumberListEntity =
+        allocatedAccountEntity?.contactNumberList ?? event.contactNumberEntity;
     validPhoneNumberList = contactNumberListEntity
         .where((element) => element.phoneNumber?.isNotEmpty == true)
         .toList();

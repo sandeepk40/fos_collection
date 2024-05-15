@@ -6,6 +6,7 @@ import "package:fos_collection/features/add_contact/verify_number/data/repositor
 import "package:fos_collection/features/add_contact/verify_number/data/repository_imp/verify_otp_repository_impl.dart";
 import "package:fos_collection/features/add_contact/verify_number/presentation/bloc/verify_otp_bloc.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
+import "package:fos_collection/features/common/add_address/data/repository_impl/add_address_repository_impl.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
 
@@ -22,6 +23,9 @@ class MockNetworkConnectivityInfo extends Mock
 
 class MockTicker extends Mock implements Ticker {}
 
+class MockAddAddressRepository extends Mock
+    implements AddAddressRepositoryImpl {}
+
 void main() {
   group("VerifyOtpBloc", () {
     late VerifyOtpBloc verifyOtpBloc;
@@ -30,6 +34,7 @@ void main() {
     late MockAllocatedAccountSyncDBSource mockAllocatedAccountSyncDBSource;
     late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
     late Ticker mockTicker;
+    late MockAddAddressRepository mockAddAddressRepository;
 
     List<AllocatedAccountEntity> getAllocatedAccounts() {
       return [AllocatedAccountEntity(), AllocatedAccountEntity()];
@@ -41,21 +46,22 @@ void main() {
       mockAllocatedAccountSyncDBSource = MockAllocatedAccountSyncDBSource();
       mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
       mockTicker = MockTicker();
+      mockAddAddressRepository = MockAddAddressRepository();
 
       verifyOtpBloc = VerifyOtpBloc(
           verifyOtpRepository: mockVerifyOtpRepository,
           reGenerateOtpRepository: mockReGenerateOtpRepository,
           allocatedAccountSyncDBSource: mockAllocatedAccountSyncDBSource,
           ticker: mockTicker,
-          connectivityInfo: mockNetworkConnectivityInfo);
+          connectivityInfo: mockNetworkConnectivityInfo,
+          addAddressRepository: mockAddAddressRepository);
     });
     test("Initial state should be correct", () {
       expect(verifyOtpBloc.state, isA<VerifyOtpDataState>());
       expect(verifyOtpBloc.count, equals(0));
     });
     test("Start timer when OnOtpStartTimer event is dispatched", () async {
-
-   /*   final initiaLState = verifyOtpBloc.state.copyWith(
+      /*   final initiaLState = verifyOtpBloc.state.copyWith(
           key: 1, otpExpiryDurationMinute: 1, otpExpiryDurationSecond: 29);
 
       final finaLState = verifyOtpBloc.state.copyWith(
@@ -69,14 +75,10 @@ void main() {
       when(() => mockTicker.tick(ticks: kOTPExpiryDuration))
           .thenAnswer((_) => Stream<int>.value(90));
 
-
-
-
-
       verifyOtpBloc.add(OnOtpStartTimer());
-        await Future.delayed(Duration.zero);
+      await Future.delayed(Duration.zero);
       verify(() => mockTicker.tick(ticks: kOTPExpiryDuration));
-     // expectLater(verifyOtpBloc.stream, emitsInOrder(expectedStates));
+      // expectLater(verifyOtpBloc.stream, emitsInOrder(expectedStates));
     });
 
 /*    test("Verify OTP successfully", () async {

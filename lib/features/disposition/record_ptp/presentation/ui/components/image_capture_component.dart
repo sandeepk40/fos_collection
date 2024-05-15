@@ -13,7 +13,6 @@ import "package:file_picker/file_picker.dart";
 import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:image_picker/image_picker.dart";
-
 import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
@@ -35,7 +34,7 @@ class ImageCaptureWidget extends StatelessWidget {
   final ImagePicker _picker = ImagePicker();
   final Widget? leadingTitleWidget;
   final EdgeInsets? contentPaddingTitleWidget;
-  final bool isMaxSingleImageTextRequired;
+  final int maxImagesCount;
 
   ImageCaptureWidget(
       {Key? key,
@@ -51,7 +50,7 @@ class ImageCaptureWidget extends StatelessWidget {
       this.isCameraOnly = false,
       this.isMultipleImageRequired = true,
       this.leadingTitleWidget,
-      this.isMaxSingleImageTextRequired = false,
+      this.maxImagesCount = 4,
       this.contentPaddingTitleWidget})
       : super(key: key);
 
@@ -91,6 +90,7 @@ class ImageCaptureWidget extends StatelessWidget {
                 isCameraOnly: isCameraOnly,
                 isMultipleImageRequired: isMultipleImageRequired,
                 onImageDownload: onImageDownload,
+                maxImagesCount: maxImagesCount,
                 onImageButtonPressed: (context, imageSource) =>
                     _onImageButtonPressed(context, imageSource!),
                 _showBottomSheet, (index) {
@@ -115,7 +115,6 @@ class ImageCaptureWidget extends StatelessWidget {
                   onImageButtonPressed: (context, imageSource) =>
                       _onImageButtonPressed(context, imageSource!),
                   isImageMandatory: isImageMandatory,
-                  isMaxSingleImageTextRequired: isMaxSingleImageTextRequired,
                 )),
               ),
       ],
@@ -210,6 +209,7 @@ class ImageGalleryWidget extends StatelessWidget {
   final Function()? onImageDownload;
   final Widget? leadingTitleWidget;
   final EdgeInsets? contentPaddingTitleWidget;
+  final int maxImagesCount;
 
   ImageGalleryWidget(this.imageList, this.title, this.subTitle,
       this.onCaptureImageCLicked, this.onImageDeleted,
@@ -219,7 +219,8 @@ class ImageGalleryWidget extends StatelessWidget {
       this.onImageButtonPressed,
       this.isMultipleImageRequired = true,
       this.leadingTitleWidget,
-      this.contentPaddingTitleWidget});
+      this.contentPaddingTitleWidget,
+      this.maxImagesCount = 4});
 
   @override
   Widget build(BuildContext context) {
@@ -355,7 +356,7 @@ class ImageGalleryWidget extends StatelessWidget {
         if (isMultipleImageRequired)
           GestureDetector(
             onTap: () {
-              if (imageList.length < kMaxFileLength) {
+              if (imageList.length < maxImagesCount) {
                 if (isCameraOnly!) {
                   onImageButtonPressed!(context, ImageSource.camera);
                 } else {
@@ -363,7 +364,7 @@ class ImageGalleryWidget extends StatelessWidget {
                 }
               }
             },
-            child: imageList.length < kMaxFileLength
+            child: imageList.length < maxImagesCount
                 ? Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -398,8 +399,11 @@ class ImageGalleryWidget extends StatelessWidget {
                       SizedBox(width: Constants.kPadding8),
                       Expanded(
                         child: Text(
-                          context.dispositionAndDepositionLocalization
-                              .youCanUploadMax4ImagesText,
+                          maxImagesCount == kMaxFileLength
+                              ? context.dispositionAndDepositionLocalization
+                                  .youCanUploadMax4ImagesText
+                              : context.dispositionAndDepositionLocalization
+                                  .youCanUploadMaxSingleImagesText,
                           style: TextStyle(
                               color: AppColors.darkErrorRed,
                               fontFamily: AppFonts.georamaMedium12.fontFamily,
@@ -422,7 +426,6 @@ class EmptyCaptureWidget extends StatelessWidget {
   final bool? isFileUpload;
   final Function(BuildContext) onCaptureImageCLicked;
   final Function(BuildContext, ImageSource? imageSource)? onImageButtonPressed;
-  final bool isMaxSingleImageTextRequired;
 
   EmptyCaptureWidget(
     this.title,
@@ -433,7 +436,6 @@ class EmptyCaptureWidget extends StatelessWidget {
     this.isFileUpload,
     this.onImageButtonPressed,
     this.isImageMandatory,
-    this.isMaxSingleImageTextRequired = false,
   });
 
   @override
@@ -526,33 +528,6 @@ class EmptyCaptureWidget extends StatelessWidget {
         SizedBox(
           width: double.infinity,
           height: Constants.kElevation20,
-        ),
-        Visibility(
-          visible: isMaxSingleImageTextRequired,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(Constants.kPadding4),
-                child: Icon(
-                  FOSIcons.error_icon,
-                  size: Constants.kPadding18,
-                  color: AppColors.darkErrorRed,
-                ),
-              ),
-              SizedBox(width: Constants.kPadding8),
-              Expanded(
-                child: Text(
-                  context.dispositionAndDepositionLocalization
-                      .youCanUploadMaxSingleImagesText,
-                  style: TextStyle(
-                      color: AppColors.darkErrorRed,
-                      fontFamily: AppFonts.georamaMedium12.fontFamily,
-                      fontSize: AppFonts.georamaRegular16.fontSize),
-                ),
-              )
-            ],
-          ),
         ),
       ],
     );

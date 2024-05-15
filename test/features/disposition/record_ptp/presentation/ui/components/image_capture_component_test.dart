@@ -30,6 +30,21 @@ void main() {
     );
   }
 
+  Widget buildImageCaptureComponentWithSingleImage(
+      List<XFile> selectedVehicleImages) {
+    return Padding(
+      padding: EdgeInsets.all(Constants.kPadding20),
+      child: ImageCaptureWidget(
+        title: "Vehicle Image",
+        subTitle: "Capture Additional Vehicle images",
+        imageList: selectedVehicleImages,
+        onCaptureSuccess: (imageList) {},
+        onImageDeleted: (imageList) {},
+        maxImagesCount: 1,
+      ),
+    );
+  }
+
   testGoldens(
     "Image Capture Component",
     (tester) async {
@@ -71,6 +86,21 @@ void main() {
           wrapper: collectionMaterialWidgetWrapper());
       await screenMatchesGolden(
           tester, "image_capture_component_single_image_golden_test");
+    },
+  );
+
+  testGoldens(
+    "Image Captures Component With Max Single Image",
+    (tester) async {
+      builderGrid
+        ..addScenario(
+          "Image Capture With Max Single Image",
+          buildImageCaptureComponentWithSingleImage([xFile]),
+        );
+      await tester.pumpWidgetBuilder(builderGrid.build(),
+          wrapper: collectionMaterialWidgetWrapper());
+      await screenMatchesGolden(
+          tester, "image_capture_component_max_single_image_golden_test");
     },
   );
 

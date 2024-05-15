@@ -1,5 +1,6 @@
 import "dart:collection";
 import "package:equatable/equatable.dart";
+import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../data/model/payment_history_response_model.dart";
 import "../../presentation/ui/components/table_widget.dart";
@@ -226,7 +227,7 @@ class PaymentReceiptEntity {
       receiptNo: itemEntity.receiptNo,
       receiptAmt: itemEntity.amount.toString(),
       txtInstallment:
-          '${itemEntity.transactionDetails?.isNotEmpty == true ? itemEntity?.transactionDetails?.first?.value : 0.0}',
+          "${itemEntity.transactionDetails?.isNotEmpty == true ? itemEntity.transactionDetails?.first.value : 0.0}",
       txtTotal: itemEntity.amount.toString(),
       pymtType: itemEntity.paymentMode ?? "",
       denominationList: itemEntity.denominationList,
@@ -236,8 +237,8 @@ class PaymentReceiptEntity {
           itemEntity.ifscCode ?? ""),
       custName: accountEntity.customerName,
       custMobile: itemEntity.mobileNo,
-      custAddress: accountEntity.addressEntity?.first?.address() ?? "",
-      empName: '${userInfoEntity.name}  ${userInfoEntity.empCode}',
+      custAddress: accountEntity.addressEntity?.first.address() ?? "",
+      empName: "${userInfoEntity.name}  ${userInfoEntity.empCode}",
       outstanding: itemEntity.amount.toString(),
       asOnDate: DateFormat(DateFormater.ddMMyyyyHHmmss).format(DateTime.now()),
       gstinNo: paymentHistoryEntity.gstinnumber,

@@ -18,6 +18,7 @@ import "package:fos_collection/features/accounts/account_details/domain/entities
 import "package:fos_collection/features/accounts/account_details/domain/entities/payment_history_entity.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/account_details_repository.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/payment_history_repository.dart";
+import "package:fos_collection/features/accounts/account_details/domain/repositories/qr_data_repository.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/resend_receipt_repository.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/bloc/account_details_bloc.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/allocated_accounts_constants.dart";
@@ -59,6 +60,8 @@ class MockAllocatedAccountsRepository extends Mock
 class MockUserLocationDbDataSourceImpl extends Mock
     implements UserLocationDbDataSourceImpl {}
 
+class MockQrDataRepository extends Mock implements QrDataRepository {}
+
 void main() {
   late MockAccountDetailsRepository mockAccountDetailsRepository;
   late MockPaymentHistoryRepository mockPaymentHistoryRepository;
@@ -68,6 +71,7 @@ void main() {
   late MockUserInfoRepository mockUserInfoRepository;
   late MockAllocatedAccountsRepository mockAllocatedAccountsRepository;
   late MockUserLocationDbDataSourceImpl mockUserLocationDbDataSourceImpl;
+  late MockQrDataRepository mockQrDataRepository;
 
   AccountDetailsRequestModel accountDetailsRequestModel =
       AccountDetailsRequestModel(hpaNumber: "12345");
@@ -316,6 +320,8 @@ void main() {
     mockUserInfoRepository = MockUserInfoRepository();
     mockAllocatedAccountsRepository = MockAllocatedAccountsRepository();
     mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
+    mockQrDataRepository = MockQrDataRepository();
+
     locationPluginMethod();
     setupPermissions(<int, int>{
       Permission.bluetooth.value: PermissionStatus.granted.index,
@@ -330,14 +336,15 @@ void main() {
         resendReceiptRepo: mockResendReceiptRepository,
         userInfoRepo: mockUserInfoRepository,
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-        allocatedAccountsRepository: mockAllocatedAccountsRepository);
+        allocatedAccountsRepository: mockAllocatedAccountsRepository,
+        qrDataRepo: mockQrDataRepository);
     accountDetailsEntity = getAccountDetails();
     accountDetailsEntity = accountDetailsEntity.copyWith(
         accordionsEntity: accountDetailsEntity.getAccordions());
   });
 
   tearDown(() {
-    accountDetailsBloc.close();
+    //accountDetailsBloc.close();
   });
 
   group("AccountDetailsBloc", () {

@@ -111,6 +111,24 @@ class NotificationDbMapper {
                 );
               }
             }
+          }else if (element == kNACHNotificationType) {
+            for (var item in categorisedNotifications) {
+              for (NotificationsListData data
+              in (item.notificationsListData ?? [])) {
+                notificationDBDataList.add(
+                  CollectionsNotificationsDB(
+                    ObjectId().toString(),
+                    notificationTime: data.notificationDateTime,
+                    notificationType: element,
+                    isNotificationRead: false,
+                    nachStatus: data.nachStatus,
+                    nachMode: data.nachMode,
+                    allocateduser: data.allocateduser,
+                    loanAccountNumber: data.loanAccountNumber,
+                  ),
+                );
+              }
+            }
           } else {
             List<NotificationsListData> categorisedClubbedNotification = [];
             for (var element in categorisedNotifications) {

@@ -14,6 +14,7 @@ import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../accounts/account_details/domain/entities/account_details_entity.dart";
+import "../../../accounts/account_details/presentation/ui/accounts_details_screen.dart";
 import "../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
 import "../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
 import "../../../accounts/linked_loan/domain/entities/linked_loan_entity.dart";
@@ -165,6 +166,20 @@ class NotificationListingScreenViewState
                     ),
                   );
                   break;
+                case kNACHNotificationType:
+                  collectionGlobalNavigatorKey.currentState?.push(
+                    MaterialPageRoute(
+                      builder: (context) {
+                        return AccountDetailsScreen(
+                          hpaNumber: state.accountDetailsEntity?.hpaNumber ?? "",
+                          contactNumbers:state.accountDetailsEntity?.borrowerDetailsEntity?.contactNumbers ?? [],
+                          userName: state.accountDetailsEntity?.customerDetailsEntity?.name() ??"",
+                          customerEmail: "",
+                          contactAddresses: [],
+                        );
+                      },
+                    ),
+                  );
               }
             }
           }
@@ -254,6 +269,7 @@ class NotificationListingScreenViewState
       case kAccountLinkedLoanNotificationType:
       case kDatamartLinkedLoanNotificationType:
       case kPaymentLinkedLoanNotificationType:
+      case kNACHNotificationType:
         context
             .read<NotificationBloc>()
             .add(GetAccountDetails(hpaNo: item.loanAccountNumber ?? ""));

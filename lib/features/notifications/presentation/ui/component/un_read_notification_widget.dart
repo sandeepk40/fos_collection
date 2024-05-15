@@ -121,6 +121,10 @@ class UnReadNotificationCardWidget extends StatelessWidget {
         return _getAccountChangeTitle(
             notificationEntity.notificationSubtype, context);
 
+      case kNACHNotificationType:
+        return _getNACHChangeTitle(
+            notificationEntity.nachStatus, context);
+
       default:
         return null;
     }
@@ -183,6 +187,12 @@ class UnReadNotificationCardWidget extends StatelessWidget {
           notificationSubtype: notificationEntity.notificationSubtype,
           loanAccountNumber: notificationEntity.loanAccountNumber,
           addressOrContactType: notificationEntity.addressOrContactType,
+          context: context,
+        );
+      case kNACHNotificationType:
+        return _getNACHChangeBody(
+          notificationSubtype: notificationEntity.nachStatus,
+          loanAccountNumber: notificationEntity.loanAccountNumber,
           context: context,
         );
 
@@ -371,6 +381,26 @@ class UnReadNotificationCardWidget extends StatelessWidget {
     }
   }
 
+  String? _getNACHChangeBody({
+    String? notificationSubtype,
+    String? loanAccountNumber,
+    required BuildContext context,
+  }) {
+    switch (notificationSubtype) {
+      case kSuccess:
+        return "${context.collectionCommonLocalization.nachMandateSuccessBody} $loanAccountNumber";
+
+      case kDeclined:
+        return "${context.collectionCommonLocalization.nachMandateDeclinedBodyPrefix} $loanAccountNumber ${context.collectionCommonLocalization.nachMandateDeclinedBodySuffix}";
+
+      case kPending:
+        return "${context.collectionCommonLocalization.nachMandatePendingBodyPrefix} $loanAccountNumber ${context.collectionCommonLocalization.nachMandatePendingBodySuffix}";
+
+      default:
+        return null;
+    }
+  }
+
   String? _getAccountChangeTitle(
     String? notificationSubtype,
     BuildContext context,
@@ -391,6 +421,27 @@ class UnReadNotificationCardWidget extends StatelessWidget {
       case kAddressUpdated:
         return context
             .collectionCommonLocalization.addressAddUpdateNotificationTitle;
+
+      default:
+        return null;
+    }
+  }
+  String? _getNACHChangeTitle(
+      String? notificationSubtype,
+      BuildContext context,
+      ) {
+    switch (notificationSubtype) {
+      case kSuccess:
+        return context
+            .collectionCommonLocalization.nachMandateSuccessHeader;
+
+      case kDeclined:
+        return context
+            .collectionCommonLocalization.nachMandateDeclinedHeader;
+
+      case kPending:
+        return context
+            .collectionCommonLocalization.nachMandatePendingHeader;
 
       default:
         return null;

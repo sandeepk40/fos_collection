@@ -285,7 +285,15 @@
   "contactUpdatedNotificationBody":"updated for the contract which is linked to your contract number",
    "addressAddUpdateNotificationTitle":"Address added/updated for the contract number linked to your contract",
   "addressAddedNotificationBodySuffix":"number added for the contract which is linked to your contract number",
-  "addressUpdatedNotificationBody":"updated for the contract which is linked to your contract number"
+  "addressUpdatedNotificationBody":"updated for the contract which is linked to your contract number",
+  "nachMandateSuccessHeader":"setup successful for Contract number",
+  "nachMandateSuccessBody":"The mandate setup is successful for Contract number",
+  "nachMandateDeclinedHeader":"declined for Contract Number",
+  "nachMandateDeclinedBodyPrefix":"The mandate setup  for Contract number",
+  "nachMandateDeclinedBodySuffix":"for  has been declined. Please contact the customer for the next steps",
+  "nachMandatePendingHeader":"is pending",
+  "nachMandatePendingBodyPrefix":"The mandate setup is pending for Contract number",
+  "nachMandatePendingBodySuffix":"please follow up with the customer for closure"
 }
 
  

@@ -134,15 +134,17 @@ class SRPBloc extends Bloc<SRPEvent, SRPState> {
 
   FutureOr<void> _onMarkerTap(
       OnMarkerTapEvent event, Emitter<SRPState> emit) async {
-    final srpDetailEntity = state.srpDataEntity?.srpDetailsEntity
-        ?.firstWhere((e) => e.latLng == event.latLng);
-    if (srpDetailEntity != null) {
-      emit(state.copyWith(
-          key: ValueKey(counter++),
-          isSwipeUp: false,
-          activeCardPage: 0,
-          selectedSRPDetailsEntity: srpDetailEntity,
-          status: SRPStatus.updateBottomSheet));
+    if (state.srpDataEntity?.srpDetailsEntity?.isNotEmpty ?? false) {
+      final srpDetailEntity = state.srpDataEntity?.srpDetailsEntity
+          ?.firstWhere((e) => e.latLng == event.latLng);
+      if (srpDetailEntity != null) {
+        emit(state.copyWith(
+            key: ValueKey(counter++),
+            isSwipeUp: false,
+            activeCardPage: 0,
+            selectedSRPDetailsEntity: srpDetailEntity,
+            status: SRPStatus.updateBottomSheet));
+      }
     }
   }
 
@@ -168,7 +170,7 @@ class SRPBloc extends Bloc<SRPEvent, SRPState> {
         key: ValueKey(counter++),
         isMarkerAndPathLoading: false,
         status: SRPStatus.updateBottomSheet));
-    if (state.srpDataEntity?.srpDetailsEntity != null) {
+    if (state.srpDataEntity?.srpDetailsEntity?.isNotEmpty ?? false) {
       add(OnMarkerTapEvent(
           latLng: state.srpDataEntity?.srpDetailsEntity?.first.latLng ??
               LatLng(0, 0)));

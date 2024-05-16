@@ -761,39 +761,6 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                         false) {
                                       return;
                                     }
-                                    int count = 0;
-                                    Map<String, String> borrowerCoBorrowersMap =
-                                        {};
-                                    bool isIndividual = state
-                                            .accountDetailsEntity
-                                            ?.borrowerDetailsEntity
-                                            ?.isIndividual ??
-                                        false;
-                                    if (isIndividual) {
-                                      borrowerCoBorrowersMap.putIfAbsent(
-                                          NACHConstants.kBorrower,
-                                          () =>
-                                              state.accountDetailsEntity
-                                                  ?.borrowerDetailsEntity
-                                                  ?.name() ??
-                                              "");
-                                    } else {
-                                      borrowerCoBorrowersMap.putIfAbsent(
-                                          NACHConstants.kBorrower,
-                                          () =>
-                                              state
-                                                  .accountDetailsEntity
-                                                  ?.borrowerDetailsEntity
-                                                  ?.entityName ??
-                                              "");
-                                    }
-                                    state.accountDetailsEntity?.coBorrowerEntity
-                                        ?.forEach((element) {
-                                      count++;
-                                      borrowerCoBorrowersMap.putIfAbsent(
-                                          "${NACHConstants.kCoBorrower} $count",
-                                          () => element.name());
-                                    });
                                     collectionGlobalNavigatorKey.currentState
                                         ?.push(MaterialPageRoute(
                                             builder: (context) {
@@ -809,8 +776,10 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                                 ?.hpaNumber ??
                                             "",
                                         borrowerCoBorrowersMap:
-                                            borrowerCoBorrowersMap,
-                                        isIndividual: isIndividual,
+                                            _getBorrowAndCoBorrowDetails(
+                                                state.accountDetailsEntity),
+                                        isIndividual: _getIndividual(
+                                            state.accountDetailsEntity),
                                       );
                                     }));
                                   },
@@ -1307,30 +1276,14 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
 
   void _navigateSelectBankAccountScreen(
       {AccountDetailsEntity? accountDetailsEntity}) {
-    int count = 0;
-    Map<String, String> borrowerCoBorrowersMap = {};
-    bool isIndividual =
-        accountDetailsEntity?.borrowerDetailsEntity?.isIndividual ?? false;
-    if (isIndividual) {
-      borrowerCoBorrowersMap.putIfAbsent(NACHConstants.kBorrower,
-          () => accountDetailsEntity?.borrowerDetailsEntity?.name() ?? "");
-    } else {
-      borrowerCoBorrowersMap.putIfAbsent(NACHConstants.kBorrower,
-          () => accountDetailsEntity?.borrowerDetailsEntity?.entityName ?? "");
-    }
-    accountDetailsEntity?.coBorrowerEntity?.forEach((element) {
-      count++;
-      borrowerCoBorrowersMap.putIfAbsent(
-          "${NACHConstants.kCoBorrower} $count", () => element.name());
-    });
-
     widget.accountDetailsScreenActions?.navigateToSelectBankAccountScreen(
         installmentAmount:
             accountDetailsEntity?.loanDetailsEntity?.installmentAmount ?? 0.0,
         listContactNumber: widget.listContactNumber,
-        borrowerCoBorrowersMap: borrowerCoBorrowersMap,
+        borrowerCoBorrowersMap:
+            _getBorrowAndCoBorrowDetails(accountDetailsEntity),
         hpaNumber: accountDetailsEntity?.paymentHistoryEntity?.hpaNo ?? "",
-        isIndividual: isIndividual);
+        isIndividual: _getIndividual(accountDetailsEntity));
   }
 
   void _showPleaseWaitDialog(
@@ -1434,15 +1387,15 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     }));
   }
 
-  void _actionsOnNACHAlert(AccountDetailsEntity? accountDetailsEntity) {
-    if (accountDetailsEntity?.isOffline ?? false) {
-      return;
-    }
+  bool _getIndividual(AccountDetailsEntity? accountDetailsEntity) {
+    return accountDetailsEntity?.borrowerDetailsEntity?.isIndividual ?? false;
+  }
+
+  Map<String, String> _getBorrowAndCoBorrowDetails(
+      AccountDetailsEntity? accountDetailsEntity) {
     int count = 0;
     Map<String, String> borrowerCoBorrowersMap = {};
-    bool isIndividual =
-        accountDetailsEntity?.borrowerDetailsEntity?.isIndividual ?? false;
-    if (isIndividual) {
+    if (_getIndividual(accountDetailsEntity)) {
       borrowerCoBorrowersMap.putIfAbsent(NACHConstants.kBorrower,
           () => accountDetailsEntity?.borrowerDetailsEntity?.name() ?? "");
     } else {
@@ -1451,9 +1404,15 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
     }
     accountDetailsEntity?.coBorrowerEntity?.forEach((element) {
       count++;
-      borrowerCoBorrowersMap.putIfAbsent(
-          "${NACHConstants.kCoBorrower} $count", () => element.name());
+      if (element.name().trim().isNotEmpty) {
+        borrowerCoBorrowersMap.putIfAbsent(
+            "${NACHConstants.kCoBorrower} $count", () => element.name());
+      }
     });
+    return borrowerCoBorrowersMap;
+  }
+
+  void _actionsOnNACHAlert(AccountDetailsEntity? accountDetailsEntity) {
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
       return SelectBankAccountScreen(
@@ -1461,8 +1420,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
             accountDetailsEntity?.loanDetailsEntity?.installmentAmount ?? 0.0,
         listContactNumber: widget.listContactNumber,
         hpaNumber: accountDetailsEntity?.hpaNumber ?? "",
-        borrowerCoBorrowersMap: borrowerCoBorrowersMap,
-        isIndividual: isIndividual,
+        borrowerCoBorrowersMap:
+            _getBorrowAndCoBorrowDetails(accountDetailsEntity),
+        isIndividual: _getIndividual(accountDetailsEntity),
       );
     }));
   }

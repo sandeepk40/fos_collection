@@ -67,102 +67,106 @@ class AllocatedAccountCard extends StatelessWidget {
                 horizontal: Constants.kPadding20,
                 vertical: Constants.kPadding10),
             decoration: _getCardDecoration(context),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(right: Constants.kPadding48),
-                  child: Text(
-                    accountName,
-                    style: AppFonts.georamaSemiBold14.copyWith(
-                        color: (caseType == CaseType.bd ||
-                                caseType == CaseType.dl ||
-                                caseType == CaseType.npc)
-                            ? context.getColor(AppColor.primary_red)
-                            : context.getColor(AppColor.primary_dark_grey)),
-                  ),
-                ),
-                const SizedBox(height: Constants.kPadding4),
-                KeyValueWidget(
-                    "${context.collectionCommonLocalization.hpaText}: ",
-                    loanAccountNumber),
-                const SizedBox(height: Constants.kPadding8),
-                Row(
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        KeyValueWidget(
-                            caseType == CaseType.dl
-                                ? "${context.allocatedAccountLocalization.disposalLossAmountText} "
-                                : "${context.allocatedAccountLocalization.overdueDemandText} ",
-                            amount.toString(),
-                            isBold: true),
-                        const SizedBox(height: Constants.kPadding4),
-                        caseType == CaseType.dl || caseType == CaseType.bd
-                            ? const SizedBox()
-                            : KeyValueWidget(
-                                "${context.allocatedAccountLocalization.currentDemandText} ",
-                                currentDemand.toString(),
-                                isBold: true),
-                      ],
-                    ),
-                  ],
-                ),
-                const SizedBox(height: Constants.kPadding8),
-                RiskTypeWidget(
-                  color: riskRatingColor,
-                  title: riskRatingText,
-                  isCCReferred: ccReferred,
-                  riskTypeEnum:
-                      (caseType == CaseType.bd || caseType == CaseType.dl)
-                          ? RiskType.none
-                          : riskType ?? RiskType.none,
-                ),
-                const SizedBox(height: Constants.kPadding8),
-                Container(
-                    padding: const EdgeInsets.only(right: Constants.kPadding20),
-                    child: const _DividerLineWidget()),
-                const SizedBox(height: Constants.kPadding8),
-                Container(
-                  padding: const EdgeInsets.only(right: Constants.kPadding20),
-                  child: caseType == CaseType.bd || caseType == CaseType.dl
-                      ? _BottomBadDebtSection(
-                          caseType: caseType,
-                          dDate: dDate,
-                          lastEmiDate: lastEmiDate)
-                      : _BottomDueDateSection(
-                          dDate: dDate,
-                          openingDPD: openingDPD,
-                          currentDPD: currentDPD),
-                ),
-                if (is3BrokenPTP) ...[
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
                   Padding(
-                      padding: const EdgeInsets.only(
-                          right: Constants.kPadding20,
-                          top: Constants.kPadding8,
-                          bottom: Constants.kPadding8),
-                      child: const _DividerLineWidget()),
+                    padding: const EdgeInsets.only(right: Constants.kPadding48),
+                    child: Text(
+                      accountName,
+                      style: AppFonts.georamaSemiBold14.copyWith(
+                          color: (caseType == CaseType.bd ||
+                                  caseType == CaseType.dl ||
+                                  caseType == CaseType.npc)
+                              ? context.getColor(AppColor.primary_red)
+                              : context.getColor(AppColor.primary_dark_grey)),
+                    ),
+                  ),
+                  const SizedBox(height: Constants.kPadding4),
+                  KeyValueWidget(
+                      "${context.collectionCommonLocalization.hpaText}: ",
+                      loanAccountNumber),
+                  const SizedBox(height: Constants.kPadding8),
                   Row(
                     children: [
-                      Icon(
-                        Icons.warning,
-                        color: AppColors.darkErrorRed,
-                        size: Constants.kSize16,
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          KeyValueWidget(
+                              caseType == CaseType.dl
+                                  ? "${context.allocatedAccountLocalization.disposalLossAmountText} "
+                                  : "${context.allocatedAccountLocalization.overdueDemandText} ",
+                              amount.toString(),
+                              isBold: true),
+                          const SizedBox(height: Constants.kPadding4),
+                          caseType == CaseType.dl || caseType == CaseType.bd
+                              ? const SizedBox()
+                              : KeyValueWidget(
+                                  "${context.allocatedAccountLocalization.currentDemandText} ",
+                                  currentDemand.toString(),
+                                  isBold: true),
+                        ],
                       ),
-                      SizedBox(width: Constants.kPadding4),
-                      Text(
-                        context.allocatedAccountLocalization.threePlusBrokenPTPs,
-                        style: Theme.of(context)
-                            .textTheme
-                            .labelMedium
-                            ?.copyWith(color: AppColors.darkErrorRed),
-                      )
                     ],
                   ),
-                ]
-              ],
+                  const SizedBox(height: Constants.kPadding8),
+                  RiskTypeWidget(
+                    color: riskRatingColor,
+                    title: riskRatingText,
+                    isCCReferred: ccReferred,
+                    riskTypeEnum:
+                        (caseType == CaseType.bd || caseType == CaseType.dl)
+                            ? RiskType.none
+                            : riskType ?? RiskType.none,
+                  ),
+                  const SizedBox(height: Constants.kPadding8),
+                  Container(
+                      padding:
+                          const EdgeInsets.only(right: Constants.kPadding20),
+                      child: const _DividerLineWidget()),
+                  const SizedBox(height: Constants.kPadding8),
+                  Container(
+                    padding: const EdgeInsets.only(right: Constants.kPadding20),
+                    child: caseType == CaseType.bd || caseType == CaseType.dl
+                        ? _BottomBadDebtSection(
+                            caseType: caseType,
+                            dDate: dDate,
+                            lastEmiDate: lastEmiDate)
+                        : _BottomDueDateSection(
+                            dDate: dDate,
+                            openingDPD: openingDPD,
+                            currentDPD: currentDPD),
+                  ),
+                  if (is3BrokenPTP) ...[
+                    Padding(
+                        padding: const EdgeInsets.only(
+                            right: Constants.kPadding20,
+                            top: Constants.kPadding8,
+                            bottom: Constants.kPadding8),
+                        child: const _DividerLineWidget()),
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.warning,
+                          color: AppColors.darkErrorRed,
+                          size: Constants.kSize16,
+                        ),
+                        SizedBox(width: Constants.kPadding4),
+                        Text(
+                          context
+                              .allocatedAccountLocalization.threePlusBrokenPTPs,
+                          style: Theme.of(context)
+                              .textTheme
+                              .labelMedium
+                              ?.copyWith(color: AppColors.darkErrorRed),
+                        )
+                      ],
+                    ),
+                  ]
+                ],
+              ),
             ),
           ),
           CallWidget(

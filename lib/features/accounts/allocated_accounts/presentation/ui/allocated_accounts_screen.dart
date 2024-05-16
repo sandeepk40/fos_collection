@@ -259,9 +259,11 @@ class _AllocatedAccountsViewState extends State<AllocatedAccountsView> {
                                   searchText: allocatedAccountEntity
                                       .loanAccountNumber));
                         },
-                        onClickSearchIcon: (searchText) {
-                          context.read<AllocatedAccountsBloc>().add(
-                              OnSearchIconTapEvent(searchText: searchText));
+                        onClickSearchIcon: (value) {
+                          searchText = value ?? "";
+                          context
+                              .read<AllocatedAccountsBloc>()
+                              .add(OnSearchIconTapEvent(searchText: value));
                         })
                     : AccountCountWidget(
                         casesCount: state.totalAllocatedAccounts),

@@ -32,3 +32,8 @@ class OnSRPBottomSheetCardChangeEvent extends SRPEvent {
 class AddMarkerOnMapEvent extends SRPEvent {
   const AddMarkerOnMapEvent();
 }
+
+class MapDirectionAPIFailureEvent extends SRPEvent {
+  final String errorMessage;
+  const MapDirectionAPIFailureEvent({required this.errorMessage});
+}

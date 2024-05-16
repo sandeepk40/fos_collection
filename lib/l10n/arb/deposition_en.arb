@@ -194,5 +194,6 @@
   "recordMOMAllLinkedLoanAccountTitleSuperVisor": "Do you want to record MOM details for all the linked loans allocated to you/reportees?",
   "recordMOMAllLinkedLoanAccountSubTitleSuperVisor": "Total Number of HPA allocated to you/reportees",
   "skipText": "Skip",
-  "contentLetter":"Content letter"
+  "consentLetter":"Consent letter for settlement",
+  "youCanUploadMaxSingleImagesText": "You can upload max 1 image"
   }

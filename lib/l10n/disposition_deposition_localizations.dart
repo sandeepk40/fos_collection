@@ -1177,11 +1177,17 @@ abstract class DispositionAndDepositionLocalizations {
   /// **'Skip'**
   String get skipText;
 
-  /// No description provided for @contentLetter.
+  /// No description provided for @consentLetter.
   ///
   /// In en, this message translates to:
-  /// **'Content letter'**
-  String get contentLetter;
+  /// **'Consent letter for settlement'**
+  String get consentLetter;
+
+  /// No description provided for @youCanUploadMaxSingleImagesText.
+  ///
+  /// In en, this message translates to:
+  /// **'You can upload max 1 image'**
+  String get youCanUploadMaxSingleImagesText;
 }
 
 class _DispositionAndDepositionLocalizationsDelegate extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {

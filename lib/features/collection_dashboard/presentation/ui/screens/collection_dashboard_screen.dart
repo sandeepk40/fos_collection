@@ -4,7 +4,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../core/components/section_container.dart";
 import "../../../../../core/constants/app_constants.dart";
-import "../../../../../core/utils/user_info_singleton.dart";
+import "../../../../../core/utils/user_session_info.dart";
 import "../../bloc/collection_dashboard_bloc.dart";
 import "collection_bottom_navigation.dart";
 
@@ -24,7 +24,7 @@ class CollectionDashboard extends StatelessWidget {
 
   void updateAppInfo() {
     databaseSchemaVersion = appBuildNumber!;
-    UserInfoSingleTon().loggedInUserName = userName;
+    UserSessionInfo().loggedInUserName = userName;
   }
 
   @override

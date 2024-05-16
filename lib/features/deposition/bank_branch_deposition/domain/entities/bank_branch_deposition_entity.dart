@@ -2,7 +2,7 @@ import "package:equatable/equatable.dart";
 import "package:image_picker/image_picker.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/utils/common_utils.dart";
-import "../../../../../core/utils/user_info_singleton.dart";
+import "../../../../../core/utils/user_session_info.dart";
 import "../../data/model/bank_branch_deposition_request_model.dart";
 import "../../../unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
 import "bank_branch_ack_pis_entity.dart";
@@ -118,7 +118,7 @@ class BankBranchDepositionEntity with EquatableMixin {
     requestModel.execBranchCode = executiveBranchCode;
     requestModel.placeOfDeposit =
         placeOfDepositType == PlaceOfDepositType.bank ? kBank : kMMFSL;
-    requestModel.custName = UserInfoSingleTon().loggedInUserName;
+    requestModel.custName = UserSessionInfo().loggedInUserName;
     requestModel.latitude = latitude;
     requestModel.longitude = longitude;
     requestModel.isRectify = isRectify;

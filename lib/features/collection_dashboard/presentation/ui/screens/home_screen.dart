@@ -9,7 +9,7 @@ import "package:storage/storage_manager.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/utils/common_utils.dart";
-import "../../../../../core/utils/user_info_singleton.dart";
+import "../../../../../core/utils/user_session_info.dart";
 import "../../../../accounts/allocated_accounts/filter_enum.dart";
 import "../../../../accounts/allocated_accounts/filter_type.dart";
 import "../../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
@@ -126,10 +126,10 @@ class _HomeScreenViewState extends State<HomeScreenView> {
           onlineVisibility: true,
           isOnline: state.isNetworkStatus,
           userLoggedInName:
-              _getUserFullName(UserInfoSingleTon().loggedInUserName, state.userInfoEntity?.name),
+              _getUserFullName(UserSessionInfo().loggedInUserName, state.userInfoEntity?.name),
           hasBellIcon: true,
           notificationCount: state.notificationCount ?? 0,
-          toggleVisibility: UserInfoSingleTon().loggedInUserRole != UserRole.collections ?
+          toggleVisibility: UserSessionInfo().loggedInUserRole != UserRole.collections ?
               state.userInfoEntity?.userRole != UserRole.collections : false,
           selectedToggle: [false, true],
           onPressed: widget.onToggleButtonTapped,

@@ -18,7 +18,7 @@ import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
-import "../../../../core/utils/user_info_singleton.dart";
+import "../../../../core/utils/user_session_info.dart";
 import "../../../common/master_config.dart";
 import "../../../common/services/data/respository_impl/remote_config_repository_impl.dart";
 import "../../../common/services/domain/repository/remote_config_repository.dart";
@@ -128,8 +128,8 @@ class CollectionDashboardBloc
       Emitter<CollectionDashboardDataState> emit) async {
     final userEntity = await userInfoRepository.getUserInfo();
     if (userEntity.userRole.toString().isNotEmpty) {
-      UserInfoSingleTon().loggedInUserRole = userEntity.userRole;
-      UserInfoSingleTon().loggedInUserName = userEntity.name;
+      UserSessionInfo().loggedInUserRole = userEntity.userRole;
+      UserSessionInfo().loggedInUserName = userEntity.name;
     }
     if (!await connectivityInfo.isInternetAvailable()) {
       emit(state.copyWith(

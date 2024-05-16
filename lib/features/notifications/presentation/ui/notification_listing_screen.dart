@@ -176,6 +176,7 @@ class NotificationListingScreenViewState
                           userName: state.accountDetailsEntity?.customerDetailsEntity?.name() ??"",
                           customerEmail: "",
                           contactAddresses: [],
+                          isPaymentHistoryExpand: true,
                         );
                       },
                     ),

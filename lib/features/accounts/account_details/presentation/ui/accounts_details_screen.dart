@@ -66,15 +66,16 @@ class AccountDetailsScreen extends StatelessWidget {
   final List<AddressEntity> contactAddresses;
   final String? userName;
   final String customerEmail;
+  final bool isPaymentHistoryExpand;
 
-  const AccountDetailsScreen({
-    super.key,
-    required this.hpaNumber,
-    required this.contactNumbers,
-    this.userName,
-    required this.customerEmail,
-    required this.contactAddresses,
-  });
+  const AccountDetailsScreen(
+      {super.key,
+      required this.hpaNumber,
+      required this.contactNumbers,
+      this.userName,
+      required this.customerEmail,
+      required this.contactAddresses,
+      this.isPaymentHistoryExpand = false});
 
   @override
   Widget build(BuildContext context) {
@@ -90,6 +91,7 @@ class AccountDetailsScreen extends StatelessWidget {
         customerEmail: customerEmail,
         contactAddresses: contactAddresses,
         accountDetailsScreenActions: AccountDetailsScreenActions(),
+        isPaymentHistoryExpand: isPaymentHistoryExpand,
       ),
     );
   }
@@ -102,6 +104,7 @@ class AccountDetailsView extends StatefulWidget {
   final String? userName;
   final String customerEmail;
   final AccountDetailsScreenActions? accountDetailsScreenActions;
+  final bool? isPaymentHistoryExpand;
 
   const AccountDetailsView(
       {Key? key,
@@ -110,7 +113,8 @@ class AccountDetailsView extends StatefulWidget {
       this.userName,
       required this.customerEmail,
       required this.contactAddresses,
-      this.accountDetailsScreenActions})
+      this.accountDetailsScreenActions,
+      this.isPaymentHistoryExpand})
       : super(key: key);
 
   @override
@@ -159,7 +163,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         listContactNumbers: widget.listContactNumber,
         customerEmail: widget.customerEmail,
         accountDetailsRequestModel:
-            AccountDetailsRequestModel(hpaNumber: widget.hpaNumber)));
+            AccountDetailsRequestModel(hpaNumber: widget.hpaNumber),
+        isPaymentHistoryExpand: widget.isPaymentHistoryExpand));
     _scrollController = ScrollController()
       ..addListener(() {
         double maxHeight = _scrollController.position.maxScrollExtent >= 100

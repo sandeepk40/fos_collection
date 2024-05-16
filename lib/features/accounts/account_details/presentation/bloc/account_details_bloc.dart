@@ -227,7 +227,11 @@ class AccountDetailsBloc
       _handleAccountDetailsSuccess(
         emit: emit,
         accEntity: result.data,
+        paymentHistoryExpand: event.isPaymentHistoryExpand ?? false
       );
+      if(event.isPaymentHistoryExpand ?? false){
+        await _getPaymentHistory(emit, state.accountDetailsEntity!);
+      }
     } else if (result is Fail) {
       _handleAccountDetailsFailure(
         emit: emit,
@@ -295,7 +299,7 @@ class AccountDetailsBloc
   void _handleAccountDetailsSuccess({
     required Emitter<AccountDetailsDataState> emit,
     required AccountDetailsEntity accEntity,
-    AccountDetailsListener? accountDetailsListener,
+    AccountDetailsListener? accountDetailsListener,bool? paymentHistoryExpand = false
   }) {
     AccountDetailsEntity accountDetailsEntity = accEntity;
     contactNumberListEntity =
@@ -312,7 +316,7 @@ class AccountDetailsBloc
     accountDetailsEntity = accountDetailsEntity.copyWith(
         legalHistoryEntity: legalHistoryEntity,
         customerDetailsEntity: customerDetailsEntity,
-        accordionsEntity: accountDetailsEntity.getAccordions(),
+        accordionsEntity: accountDetailsEntity.getAccordions(paymentHistoryExpand: true),
         borrowerCoBorrowerTabs:
             accountDetailsEntity.getBorrowerCoBorrowerTabs());
     emit(state.copyWith(

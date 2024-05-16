@@ -6,6 +6,7 @@ import "package:fos_collection/features/common/services/data/respository_impl/co
 import "package:fos_collection/features/common/services/data/respository_impl/remote_config_repository_impl.dart";
 import "package:fos_collection/features/common/services/domain/repository/remote_config_repository.dart";
 import "package:fos_collection/features/common/services/remote_config/remote_config_manager_impl.dart";
+import "package:fos_collection/features/common/user/user_info_imports.dart";
 import "package:fos_collection/features/data_sync/inbound/data/repository_impl/config_master_data_repository_impl.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/entities/ptp_mom_master_data_offline_entity.dart";
 import "package:fos_collection/features/data_sync/inbound/domain/repository/ptp_mom_master_data_repository.dart";
@@ -45,6 +46,8 @@ class MockRemoteConfigService extends Mock implements RemoteConfigManagerImpl {}
 class MockRemoteConfigDataDBSource extends Mock
     implements RemoteConfigDataDBSource {}
 
+class MockUserInfoRepository extends Mock implements UserInfoRepository {}
+
 void main() {
   late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
   late MockAllocatedAccountSyncManager mockAllocatedAccountSyncManager;
@@ -56,6 +59,7 @@ void main() {
   late MockConfigMasterDataRepository mockConfigMasterDataRepository;
   late MockStorage mockStorage;
   late RemoteConfigRepository remoteConfigRepository;
+  late MockUserInfoRepository mockUserInfoRepository;
 
   setUp(() {
     mockNetworkConnectivityInfo = MockNetworkConnectivityInfo();
@@ -65,6 +69,7 @@ void main() {
     mockPTPMOMMasterDataRepository = MockPTPMOMMasterDataRepository();
     mockIsolateOutboundSyncManager = MockIsolateOutboundSyncManager();
     mockConfigMasterDataRepository = MockConfigMasterDataRepository();
+    mockUserInfoRepository = MockUserInfoRepository();
     mockStorage = MockStorage();
     remoteConfigRepository = RemoteConfigRepositoryImpl(
         remoteConfigManager: MockRemoteConfigService(),
@@ -78,12 +83,20 @@ void main() {
         isolateOutboundSyncManager: mockIsolateOutboundSyncManager,
         configMasterDataRepository: mockConfigMasterDataRepository,
         localStorage: mockStorage,
-        remoteConfigRepository: remoteConfigRepository);
+        remoteConfigRepository: remoteConfigRepository,
+        userInfoRepository: mockUserInfoRepository);
   });
 
   tearDown(() {
     bloc.close();
   });
+  UserInfoEntity userInfoEntity = UserInfoEntity(
+      name: "Swapnil",
+      branchCode: "HO",
+      designationCode: "L4DH",
+      empCode: "24004088",
+      emailId: "AGARWALLA.ROHIT@MAHINDRA.COM",
+      mobileNo: "9678006780");
 
   test("initial state is correct", () {
     expect(
@@ -133,6 +146,17 @@ void main() {
     //action
     bloc.add(StartAccountSyncEvent());
 
+    when(() => mockUserInfoRepository.getUserInfo()).thenAnswer(
+          (_) => Future.value(UserInfoEntity(
+          name: userInfoEntity.name,
+          branchCode: userInfoEntity.branchCode,
+          designationCode: userInfoEntity.designationCode,
+          emailId: userInfoEntity.emailId,
+          mobileNo: userInfoEntity.mobileNo,
+          empCode: userInfoEntity.empCode,
+          userRole: userInfoEntity.userRole,
+          userType: userInfoEntity.userType)),
+    );
     await untilCalled(() => mockAllocatedAccountSyncManager.startAccountSync());
     await untilCalled(
         () => mockPTPMOMMasterDataRepository.fetchPtpMomMasterData());

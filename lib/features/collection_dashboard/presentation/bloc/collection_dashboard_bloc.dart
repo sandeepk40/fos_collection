@@ -3,6 +3,7 @@ import "dart:async";
 import "package:clock/clock.dart";
 
 import "package:database/collection/remote_config/remote_config_db_source_impl.dart";
+import "package:database/user/user_account_database_connectorImpl.dart";
 
 import "package:equatable/equatable.dart";
 import "package:flutter/foundation.dart";
@@ -17,10 +18,12 @@ import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "package:database/collection/data_sync/ptp_mom_master_data_db_source_impl.dart";
+import "../../../../core/utils/user_info_singleton.dart";
 import "../../../common/master_config.dart";
 import "../../../common/services/data/respository_impl/remote_config_repository_impl.dart";
 import "../../../common/services/domain/repository/remote_config_repository.dart";
 import "../../../common/services/remote_config/remote_config_manager.dart";
+import "../../../common/user/user_info_imports.dart";
 import "../../../data_sync/inbound/data/repository_impl/allocated_accountsync_manager_impl.dart";
 import "../../../data_sync/inbound/data/repository_impl/config_master_data_repository_impl.dart";
 import "../../../data_sync/inbound/data/repository_impl/record_ptp_master_data_repository_impl.dart";
@@ -31,7 +34,6 @@ import "../../../data_sync/outbound/domain/repository/isolate_outbound_sync_mana
 import "package:database/collection/notifications/notifications_db_datasourse.dart";
 import "../../../notifications/data/repository_impl/notifications_repository_impl.dart";
 import "../../../notifications/domain/repositories/notifications_repository.dart";
-import "../../../../network/network_service.dart";
 import "../../../common/services/data/datasource/common_service_api.dart";
 import "../../../common/services/data/respository_impl/common_service_repository_impl.dart";
 import "../../../common/services/domain/repository/common_service_repository.dart";
@@ -52,6 +54,7 @@ class CollectionDashboardBloc
   late ConfigMasterDataRepository configMasterDataRepository;
   late Storage localStorage;
   late RemoteConfigRepository remoteConfigRepository;
+  late UserInfoRepository userInfoRepository;
 
   CollectionDashboardBloc(
       {NetworkConnectivityInfo? connectivityInfo,
@@ -62,6 +65,7 @@ class CollectionDashboardBloc
       IsolateOutboundSyncManager? isolateOutboundSyncManager,
       ConfigMasterDataRepository? configMasterDataRepository,
       RemoteConfigRepository? remoteConfigRepository,
+      UserInfoRepository? userInfoRepository,
       Storage? localStorage})
       : super(const CollectionDashboardDataState(
             tabIndex: 0, status: CollectionDashboardStatus.initial)) {
@@ -94,6 +98,10 @@ class CollectionDashboardBloc
     this.configMasterDataRepository =
         configMasterDataRepository ?? ConfigMasterDataRepositoryImpl();
     this.localStorage = localStorage ?? Storage.localManager;
+    this.userInfoRepository = userInfoRepository ??
+        UserInfoRepositoryImpl(
+            userAccountDatabaseConnector: UserAccountDatabaseConnectorImpl(
+                buildNumber: databaseSchemaVersion));
 
     on<TabChangeEvent>(_onTabChange);
     on<StartAccountSyncEvent>(_onDataSync);
@@ -118,6 +126,11 @@ class CollectionDashboardBloc
 
   FutureOr<void> _onDataSync(StartAccountSyncEvent event,
       Emitter<CollectionDashboardDataState> emit) async {
+    final userEntity = await userInfoRepository.getUserInfo();
+    if (userEntity.userRole.toString().isNotEmpty) {
+      UserInfoSingleTon().loggedInUserRole = userEntity.userRole;
+      UserInfoSingleTon().loggedInUserName = userEntity.name;
+    }
     if (!await connectivityInfo.isInternetAvailable()) {
       emit(state.copyWith(
           errorMessage: noInternetConnection,

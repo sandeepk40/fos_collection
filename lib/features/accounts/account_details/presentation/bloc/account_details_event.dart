@@ -26,14 +26,14 @@ class GetAccountDetailsEvent extends AccountDetailsEvent {
   final List<ContactNumberEntity>? listContactNumbers;
   final String? customerEmail;
   final bool? legalInitiated;
-  final bool? isPaymentHistoryExpand;
+  final bool? paymentHistoryExpand;
 
   const GetAccountDetailsEvent({
     required this.accountDetailsRequestModel,
     this.listContactNumbers,
     this.customerEmail,
     this.legalInitiated,
-    this.isPaymentHistoryExpand
+    this.paymentHistoryExpand
   });
 }
 

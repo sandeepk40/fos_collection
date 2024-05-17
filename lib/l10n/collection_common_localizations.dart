@@ -1794,6 +1794,54 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'for your visit. Please visit web module to take action.'**
   String get supervisorVisitNotificationBodySuffix;
+
+  /// No description provided for @nachMandateSuccessHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'setup successful for Contract number'**
+  String get nachMandateSuccessHeader;
+
+  /// No description provided for @nachMandateSuccessBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The mandate setup is successful for Contract number'**
+  String get nachMandateSuccessBody;
+
+  /// No description provided for @nachMandateDeclinedHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'declined for Contract Number'**
+  String get nachMandateDeclinedHeader;
+
+  /// No description provided for @nachMandateDeclinedBodyPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'The mandate setup  for Contract number'**
+  String get nachMandateDeclinedBodyPrefix;
+
+  /// No description provided for @nachMandateDeclinedBodySuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'for  has been declined. Please contact the customer for the next steps'**
+  String get nachMandateDeclinedBodySuffix;
+
+  /// No description provided for @nachMandatePendingHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'is pending'**
+  String get nachMandatePendingHeader;
+
+  /// No description provided for @nachMandatePendingBodyPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'The mandate setup is pending for Contract number'**
+  String get nachMandatePendingBodyPrefix;
+
+  /// No description provided for @nachMandatePendingBodySuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'please follow up with the customer for closure'**
+  String get nachMandatePendingBodySuffix;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

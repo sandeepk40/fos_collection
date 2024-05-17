@@ -66,7 +66,7 @@ class AccountDetailsScreen extends StatelessWidget {
   final List<AddressEntity> contactAddresses;
   final String? userName;
   final String customerEmail;
-  final bool isPaymentHistoryExpand;
+  final bool paymentHistoryExpand;
 
   const AccountDetailsScreen(
       {super.key,
@@ -75,7 +75,7 @@ class AccountDetailsScreen extends StatelessWidget {
       this.userName,
       required this.customerEmail,
       required this.contactAddresses,
-      this.isPaymentHistoryExpand = false});
+      this.paymentHistoryExpand = false});
 
   @override
   Widget build(BuildContext context) {
@@ -91,7 +91,7 @@ class AccountDetailsScreen extends StatelessWidget {
         customerEmail: customerEmail,
         contactAddresses: contactAddresses,
         accountDetailsScreenActions: AccountDetailsScreenActions(),
-        isPaymentHistoryExpand: isPaymentHistoryExpand,
+        paymentHistoryExpand: paymentHistoryExpand,
       ),
     );
   }
@@ -104,7 +104,7 @@ class AccountDetailsView extends StatefulWidget {
   final String? userName;
   final String customerEmail;
   final AccountDetailsScreenActions? accountDetailsScreenActions;
-  final bool? isPaymentHistoryExpand;
+  final bool? paymentHistoryExpand;
 
   const AccountDetailsView(
       {Key? key,
@@ -114,7 +114,7 @@ class AccountDetailsView extends StatefulWidget {
       required this.customerEmail,
       required this.contactAddresses,
       this.accountDetailsScreenActions,
-      this.isPaymentHistoryExpand})
+      this.paymentHistoryExpand})
       : super(key: key);
 
   @override
@@ -164,7 +164,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         customerEmail: widget.customerEmail,
         accountDetailsRequestModel:
             AccountDetailsRequestModel(hpaNumber: widget.hpaNumber),
-        isPaymentHistoryExpand: widget.isPaymentHistoryExpand));
+        paymentHistoryExpand: widget.paymentHistoryExpand));
     _scrollController = ScrollController()
       ..addListener(() {
         double maxHeight = _scrollController.position.maxScrollExtent >= 100

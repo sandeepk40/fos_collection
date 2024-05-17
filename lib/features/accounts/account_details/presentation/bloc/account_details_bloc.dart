@@ -227,9 +227,9 @@ class AccountDetailsBloc
       _handleAccountDetailsSuccess(
         emit: emit,
         accEntity: result.data,
-        paymentHistoryExpand: event.isPaymentHistoryExpand ?? false
+        paymentHistoryExpand: event.paymentHistoryExpand ?? false
       );
-      if(event.isPaymentHistoryExpand ?? false){
+      if(event.paymentHistoryExpand ?? false){
         await _getPaymentHistory(emit, state.accountDetailsEntity!);
       }
     } else if (result is Fail) {

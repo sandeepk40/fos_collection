@@ -253,35 +253,31 @@ class NotificationListingScreenViewState
         await launchUrlString("tel://${item.contactNo}");
         break;
       case kNACHNotificationType:
-        collectionGlobalNavigatorKey.currentState?.push(
-          MaterialPageRoute(
-            builder: (context) {
-              return AccountDetailsScreen(
-                hpaNumber: item.loanAccountNumber ?? "",
-                contactNumbers: [],
-                userName: "",
-                customerEmail: "",
-                contactAddresses: [],
-                isPaymentHistoryExpand: true,
-              );
-            },
-          ),
-        );
+        _navigateToAccountDetailsScreen(
+            loanAccountNumber: item.loanAccountNumber ?? "",
+            paymentHistoryExpand: true);
         break;
       case kSupervisorVisitAbmAcmNotificationType:
-        collectionGlobalNavigatorKey.currentState?.push(MaterialPageRoute(
-            settings: RouteSettings(name: AppRouteNames.accountDetails),
-            builder: (context) {
-              return AccountDetailsScreen(
-                  hpaNumber: item.loanAccountNumber ?? "",
-                  contactNumbers: [],
-                  userName: "",
-                  customerEmail: "",
-                  contactAddresses: []);
-            }));
+        _navigateToAccountDetailsScreen(
+            loanAccountNumber: item.loanAccountNumber ?? "");
         break;
       case kCCReferredNotificationType:
         break;
     }
+  }
+
+  void _navigateToAccountDetailsScreen(
+      {required String loanAccountNumber, bool paymentHistoryExpand = false}) {
+    collectionGlobalNavigatorKey.currentState?.push(MaterialPageRoute(
+        settings: RouteSettings(name: AppRouteNames.accountDetails),
+        builder: (context) {
+          return AccountDetailsScreen(
+              hpaNumber: loanAccountNumber,
+              contactNumbers: [],
+              userName: "",
+              customerEmail: "",
+              contactAddresses: [],
+              paymentHistoryExpand: paymentHistoryExpand);
+        }));
   }
 }

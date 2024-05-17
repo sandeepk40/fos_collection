@@ -285,7 +285,11 @@
   "contactUpdatedNotificationBody":"updated for the contract which is linked to your contract number",
    "addressAddUpdateNotificationTitle":"Address added/updated for the contract number linked to your contract",
   "addressAddedNotificationBodySuffix":"number added for the contract which is linked to your contract number",
-  "addressUpdatedNotificationBody":"updated for the contract which is linked to your contract number"
+  "addressUpdatedNotificationBody":"updated for the contract which is linked to your contract number",
+  "supervisorVisitNotificationTitle":"FE has raised the case for your visit",
+  "supervisorVisitNotificationBodyPrefix":"Contract Number",
+  "supervisorVisitNotificationBodyPrefix1":"is referred by",
+  "supervisorVisitNotificationBodySuffix":"for your visit. Please visit web module to take action."
 }
 
  

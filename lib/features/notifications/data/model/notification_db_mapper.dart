@@ -22,24 +22,29 @@ class NotificationDbMapper {
                   .toList();
           if (element == kReceiptWithErrorNotificationType ||
               element == kReceiptWithErrorAbmAcmNotificationType ||
-              element == kRejectedPisForAbmAcmNotificationType) {
+              element == kRejectedPisForAbmAcmNotificationType ||
+              element == kSupervisorVisitAbmAcmNotificationType) {
             for (var item in categorisedNotifications) {
               for (NotificationsListData data
                   in (item.notificationsListData ?? [])) {
                 notificationDBDataList.add(
-                  CollectionsNotificationsDB(ObjectId().toString(),
-                      notificationTime:
-                          data.notificationDateTime ?? DateTime.now().toLocal(),
-                      notificationType: element,
-                      loanAccounts: [data.loanAccountNumber],
-                      isNotificationRead: false,
-                      receiptNumber: data.receiptNo,
-                      errorReportedDate: data.errorReportedDate,
-                      userName: data.userName,
-                      noOfReceipts: data.noOfReceipts,
-                      contactNo: data.contactNo,
-                      pisNumber: data.pisNumber,
-                      rejectedDate: data.rejectedDate),
+                  CollectionsNotificationsDB(
+                    ObjectId().toString(),
+                    notificationId: data.notificationId,
+                    notificationTime:
+                        data.notificationDateTime ?? DateTime.now().toLocal(),
+                    notificationType: element,
+                    loanAccountNumber: data.loanAccountNumber,
+                    loanAccounts: [data.loanAccountNumber],
+                    isNotificationRead: false,
+                    receiptNumber: data.receiptNo,
+                    errorReportedDate: data.errorReportedDate,
+                    userName: data.userName,
+                    noOfReceipts: data.noOfReceipts,
+                    contactNo: data.contactNo,
+                    pisNumber: data.pisNumber,
+                    rejectedDate: data.rejectedDate,
+                  ),
                 );
               }
             }

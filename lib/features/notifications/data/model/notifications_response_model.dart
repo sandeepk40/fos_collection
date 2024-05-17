@@ -104,7 +104,7 @@ class NotificationsListData {
   @JsonKey(name: "nachstatus", defaultValue: "")
   late String? nachStatus;
 
-  @JsonKey(name: "nachMode", defaultValue: "")
+  @JsonKey(name: "nachmode", defaultValue: "")
   late String? nachMode;
 
   NotificationsListData({

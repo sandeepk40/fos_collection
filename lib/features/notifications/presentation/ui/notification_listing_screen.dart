@@ -166,21 +166,6 @@ class NotificationListingScreenViewState
                     ),
                   );
                   break;
-                case kNACHNotificationType:
-                  collectionGlobalNavigatorKey.currentState?.push(
-                    MaterialPageRoute(
-                      builder: (context) {
-                        return AccountDetailsScreen(
-                          hpaNumber: state.accountDetailsEntity?.hpaNumber ?? "",
-                          contactNumbers:state.accountDetailsEntity?.borrowerDetailsEntity?.contactNumbers ?? [],
-                          userName: state.accountDetailsEntity?.customerDetailsEntity?.name() ??"",
-                          customerEmail: "",
-                          contactAddresses: [],
-                          isPaymentHistoryExpand: true,
-                        );
-                      },
-                    ),
-                  );
               }
             }
           }
@@ -270,12 +255,26 @@ class NotificationListingScreenViewState
       case kAccountLinkedLoanNotificationType:
       case kDatamartLinkedLoanNotificationType:
       case kPaymentLinkedLoanNotificationType:
-      case kNACHNotificationType:
         context
             .read<NotificationBloc>()
             .add(GetAccountDetails(hpaNo: item.loanAccountNumber ?? ""));
         break;
-
+      case kNACHNotificationType:
+        collectionGlobalNavigatorKey.currentState?.push(
+          MaterialPageRoute(
+            builder: (context) {
+              return AccountDetailsScreen(
+                hpaNumber: item.loanAccountNumber ?? "",
+                contactNumbers: [],
+                userName: "",
+                customerEmail: "",
+                contactAddresses: [],
+                isPaymentHistoryExpand: true,
+              );
+            },
+          ),
+        );
+        break;
       case kCCReferredNotificationType:
     }
   }

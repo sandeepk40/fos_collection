@@ -122,8 +122,9 @@ class UnReadNotificationCardWidget extends StatelessWidget {
             notificationEntity.notificationSubtype, context);
 
       case kNACHNotificationType:
-        return _getNACHChangeTitle(
-            notificationEntity.nachStatus, context);
+        return _getNACHChangeTitle(context,
+            nachStatus: notificationEntity.nachStatus,
+            nachMode: notificationEntity.nachMode);
 
       default:
         return null;
@@ -381,26 +382,6 @@ class UnReadNotificationCardWidget extends StatelessWidget {
     }
   }
 
-  String? _getNACHChangeBody({
-    String? notificationSubtype,
-    String? loanAccountNumber,
-    required BuildContext context,
-  }) {
-    switch (notificationSubtype) {
-      case kSuccess:
-        return "${context.collectionCommonLocalization.nachMandateSuccessBody} $loanAccountNumber";
-
-      case kDeclined:
-        return "${context.collectionCommonLocalization.nachMandateDeclinedBodyPrefix} $loanAccountNumber ${context.collectionCommonLocalization.nachMandateDeclinedBodySuffix}";
-
-      case kPending:
-        return "${context.collectionCommonLocalization.nachMandatePendingBodyPrefix} $loanAccountNumber ${context.collectionCommonLocalization.nachMandatePendingBodySuffix}";
-
-      default:
-        return null;
-    }
-  }
-
   String? _getAccountChangeTitle(
     String? notificationSubtype,
     BuildContext context,
@@ -426,22 +407,38 @@ class UnReadNotificationCardWidget extends StatelessWidget {
         return null;
     }
   }
-  String? _getNACHChangeTitle(
-      String? notificationSubtype,
-      BuildContext context,
-      ) {
-    switch (notificationSubtype) {
-      case kSuccess:
-        return context
-            .collectionCommonLocalization.nachMandateSuccessHeader;
+
+  String? _getNACHChangeTitle(BuildContext context,
+      {String? nachStatus, String? nachMode}) {
+    switch (nachStatus) {
+      case kSuccessText:
+        return "$nachMode ${context.collectionCommonLocalization.nachMandateSuccessHeader}";
 
       case kDeclined:
-        return context
-            .collectionCommonLocalization.nachMandateDeclinedHeader;
+        return context.collectionCommonLocalization.nachMandateDeclinedHeader;
 
       case kPending:
-        return context
-            .collectionCommonLocalization.nachMandatePendingHeader;
+        return context.collectionCommonLocalization.nachMandatePendingHeader;
+
+      default:
+        return null;
+    }
+  }
+
+  String? _getNACHChangeBody({
+    String? notificationSubtype,
+    String? loanAccountNumber,
+    required BuildContext context,
+  }) {
+    switch (notificationSubtype) {
+      case kSuccessText:
+        return "${context.collectionCommonLocalization.nachMandateSuccessBody} $loanAccountNumber";
+
+      case kDeclined:
+        return "${context.collectionCommonLocalization.nachMandateDeclinedBodyPrefix} $loanAccountNumber ${context.collectionCommonLocalization.nachMandateDeclinedBodySuffix}";
+
+      case kPending:
+        return "${context.collectionCommonLocalization.nachMandatePendingBodyPrefix} $loanAccountNumber ${context.collectionCommonLocalization.nachMandatePendingBodySuffix}";
 
       default:
         return null;

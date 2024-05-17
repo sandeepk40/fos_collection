@@ -22,24 +22,31 @@ class NotificationDbMapper {
                   .toList();
           if (element == kReceiptWithErrorNotificationType ||
               element == kReceiptWithErrorAbmAcmNotificationType ||
-              element == kRejectedPisForAbmAcmNotificationType) {
+              element == kRejectedPisForAbmAcmNotificationType ||
+              element == kNACHNotificationType) {
             for (var item in categorisedNotifications) {
               for (NotificationsListData data
                   in (item.notificationsListData ?? [])) {
                 notificationDBDataList.add(
-                  CollectionsNotificationsDB(ObjectId().toString(),
-                      notificationTime:
-                          data.notificationDateTime ?? DateTime.now().toLocal(),
-                      notificationType: element,
-                      loanAccounts: [data.loanAccountNumber],
-                      isNotificationRead: false,
-                      receiptNumber: data.receiptNo,
-                      errorReportedDate: data.errorReportedDate,
-                      userName: data.userName,
-                      noOfReceipts: data.noOfReceipts,
-                      contactNo: data.contactNo,
-                      pisNumber: data.pisNumber,
-                      rejectedDate: data.rejectedDate),
+                  CollectionsNotificationsDB(
+                    ObjectId().toString(),
+                    notificationTime:
+                        data.notificationDateTime ?? DateTime.now().toLocal(),
+                    notificationType: element,
+                    loanAccounts: [data.loanAccountNumber],
+                    isNotificationRead: false,
+                    receiptNumber: data.receiptNo,
+                    errorReportedDate: data.errorReportedDate,
+                    userName: data.userName,
+                    noOfReceipts: data.noOfReceipts,
+                    contactNo: data.contactNo,
+                    pisNumber: data.pisNumber,
+                    rejectedDate: data.rejectedDate,
+                    nachStatus: data.nachStatus,
+                    nachMode: data.nachMode,
+                    allocateduser: data.allocateduser,
+                    loanAccountNumber: data.loanAccountNumber,
+                  ),
                 );
               }
             }
@@ -107,24 +114,6 @@ class NotificationDbMapper {
                     notificationSubtype: data.notificationSubtype,
                     loanAccountNumber: data.loanAccountNumber,
                     addressOrContactType: data.addressOrContactType,
-                  ),
-                );
-              }
-            }
-          }else if (element == kNACHNotificationType) {
-            for (var item in categorisedNotifications) {
-              for (NotificationsListData data
-              in (item.notificationsListData ?? [])) {
-                notificationDBDataList.add(
-                  CollectionsNotificationsDB(
-                    ObjectId().toString(),
-                    notificationTime: data.notificationDateTime,
-                    notificationType: element,
-                    isNotificationRead: false,
-                    nachStatus: data.nachStatus,
-                    nachMode: data.nachMode,
-                    allocateduser: data.allocateduser,
-                    loanAccountNumber: data.loanAccountNumber,
                   ),
                 );
               }

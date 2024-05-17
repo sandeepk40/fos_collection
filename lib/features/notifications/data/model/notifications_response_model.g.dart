@@ -69,7 +69,7 @@ NotificationsListData _$NotificationsListDataFromJson(
       notificationSubtype: json['notificationsubtype'] as String? ?? '',
       addressOrContactType: json['addressorcontacttype'] as String? ?? '',
       nachStatus: json['nachstatus'] as String? ?? '',
-      nachMode: json['nachMode'] as String? ?? '',
+      nachMode: json['nachmode'] as String? ?? '',
     );
 
 Map<String, dynamic> _$NotificationsListDataToJson(
@@ -94,5 +94,5 @@ Map<String, dynamic> _$NotificationsListDataToJson(
       'notificationsubtype': instance.notificationSubtype,
       'addressorcontacttype': instance.addressOrContactType,
       'nachstatus': instance.nachStatus,
-      'nachMode': instance.nachMode,
+      'nachmode': instance.nachMode,
     };

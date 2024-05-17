@@ -23,6 +23,7 @@ class NotificationDbMapper {
           if (element == kReceiptWithErrorNotificationType ||
               element == kReceiptWithErrorAbmAcmNotificationType ||
               element == kRejectedPisForAbmAcmNotificationType ||
+              element == kSupervisorVisitAbmAcmNotificationType ||
               element == kNACHNotificationType) {
             for (var item in categorisedNotifications) {
               for (NotificationsListData data
@@ -30,9 +31,11 @@ class NotificationDbMapper {
                 notificationDBDataList.add(
                   CollectionsNotificationsDB(
                     ObjectId().toString(),
+                    notificationId: data.notificationId,
                     notificationTime:
                         data.notificationDateTime ?? DateTime.now().toLocal(),
                     notificationType: element,
+                    loanAccountNumber: data.loanAccountNumber,
                     loanAccounts: [data.loanAccountNumber],
                     isNotificationRead: false,
                     receiptNumber: data.receiptNo,
@@ -45,7 +48,6 @@ class NotificationDbMapper {
                     nachStatus: data.nachStatus,
                     nachMode: data.nachMode,
                     allocateduser: data.allocateduser,
-                    loanAccountNumber: data.loanAccountNumber,
                   ),
                 );
               }

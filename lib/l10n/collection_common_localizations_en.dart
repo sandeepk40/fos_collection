@@ -847,26 +847,14 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get addressUpdatedNotificationBody => 'updated for the contract which is linked to your contract number';
 
   @override
-  String get nachMandateSuccessHeader => 'setup successful for Contract number';
+  String get supervisorVisitNotificationTitle => 'FE has raised the case for your visit';
 
   @override
-  String get nachMandateSuccessBody => 'The mandate setup is successful for Contract number';
+  String get supervisorVisitNotificationBodyPrefix => 'Contract Number';
 
   @override
-  String get nachMandateDeclinedHeader => 'declined for Contract Number';
+  String get supervisorVisitNotificationBodyPrefix1 => 'is referred by';
 
   @override
-  String get nachMandateDeclinedBodyPrefix => 'The mandate setup  for Contract number';
-
-  @override
-  String get nachMandateDeclinedBodySuffix => 'for  has been declined. Please contact the customer for the next steps';
-
-  @override
-  String get nachMandatePendingHeader => 'is pending';
-
-  @override
-  String get nachMandatePendingBodyPrefix => 'The mandate setup is pending for Contract number';
-
-  @override
-  String get nachMandatePendingBodySuffix => 'please follow up with the customer for closure';
+  String get supervisorVisitNotificationBodySuffix => 'for your visit. Please visit web module to take action.';
 }

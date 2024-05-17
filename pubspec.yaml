@@ -88,6 +88,8 @@ dependencies:
   visibility_detector: ^0.4.0+2
   google_maps_flutter: 2.3.0
   geocoding: ^3.0.0
+  flutter_polyline_points:
+  google_maps_directions:
 
 dev_dependencies:
   golden_toolkit: 0.15.0

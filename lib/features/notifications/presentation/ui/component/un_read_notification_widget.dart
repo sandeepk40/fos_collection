@@ -121,6 +121,9 @@ class UnReadNotificationCardWidget extends StatelessWidget {
         return _getAccountChangeTitle(
             notificationEntity.notificationSubtype, context);
 
+      case kSupervisorVisitAbmAcmNotificationType:
+        return "${context.collectionCommonLocalization.supervisorVisitNotificationTitle}";
+
       case kNACHNotificationType:
         return _getNACHChangeTitle(context,
             nachStatus: notificationEntity.nachStatus,
@@ -190,6 +193,8 @@ class UnReadNotificationCardWidget extends StatelessWidget {
           addressOrContactType: notificationEntity.addressOrContactType,
           context: context,
         );
+      case kSupervisorVisitAbmAcmNotificationType:
+        return "${context.collectionCommonLocalization.supervisorVisitNotificationBodyPrefix} ${notificationEntity.loanAccountNumber} ${context.collectionCommonLocalization.supervisorVisitNotificationBodyPrefix1} ${notificationEntity.userName} ${context.collectionCommonLocalization.supervisorVisitNotificationBodySuffix}";
       case kNACHNotificationType:
         return _getNACHChangeBody(
           notificationSubtype: notificationEntity.nachStatus,

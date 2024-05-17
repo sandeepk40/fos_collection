@@ -170,8 +170,8 @@ class AllocatedAccountsBloc
     final userInfoEntity = await userInfoRepository.getUserInfo();
     isSupervisor = userInfoEntity.isSupervisor();
     if (isSupervisor) {
-      filterList.removeWhere((element) =>
-          element.type == kMapKeySupervisorReferred);
+      filterList
+          .removeWhere((element) => element.type == kMapKeySupervisorReferred);
     }
     List<Reportee> reporteeList = userInfoEntity.reporteesList ?? [];
     var filterByFE = filterList
@@ -186,9 +186,8 @@ class AllocatedAccountsBloc
             value: userInfoEntity.empCode?.toString() ?? "");
         filterByFE.subCategories?.add(selectAll);
         filterByFE.subCategories?.add(myContracts);
-        final reporteeSubcategory = reporteeList.map((e) =>
-            SubCategoryEntity(
-                name: e?.userName ?? "-", value: e?.sapCode ?? "-"));
+        final reporteeSubcategory = reporteeList.map((e) => SubCategoryEntity(
+            name: e?.userName ?? "-", value: e?.sapCode ?? "-"));
         filterByFE.subCategories?.addAll(reporteeSubcategory);
       } else {
         filterList.removeWhere((element) => element.name == kMapKeyFilterByFE);
@@ -327,16 +326,15 @@ class AllocatedAccountsBloc
       filterCategoryType: FilterCategoryType.filter,
     );
 
-
     var filterByFE = filterMasterList
         .firstWhereOrNull((element) => element.name == kMapKeyFilterByFE);
     if (filterByFE != null) {
-       if(isSupervisor)  {
-      filterModel = SearchFilterEntity(
-          filterItem: listItemFilter,
-          sortItem: listItemSort,
-          filterByFeItem: listItemFilterByFE);
-       }
+      if (isSupervisor) {
+        filterModel = SearchFilterEntity(
+            filterItem: listItemFilter,
+            sortItem: listItemSort,
+            filterByFeItem: listItemFilterByFE);
+      }
     } else {
       filterModel = SearchFilterEntity(
           filterItem: listItemFilter, sortItem: listItemSort);
@@ -416,14 +414,18 @@ class AllocatedAccountsBloc
             final userInfoEntity = await userInfoRepository.getUserInfo();
             var reporteeList = userInfoEntity.reporteesList ?? [];
             List<String> sapCode = subCategory
-                ?.map((value) => reporteeList
-                .firstWhere((element) => element.userName == value)
-                .sapCode ?? "")
-                .where((code) => code.isNotEmpty)
-                .toList() ?? [];
+                    ?.map((value) =>
+                        reporteeList
+                            .firstWhereOrNull(
+                                (element) => element.userName == value)
+                            ?.sapCode ??
+                        "")
+                    .where((code) => code.isNotEmpty)
+                    .toList() ??
+                [];
             sapCode.remove("");
             selectedFilterData[category.type.toLowerCase()] =
-                sapCode?.join(", ");
+                sapCode.join(", ");
           } else {
             selectedFilterData[category.type.toLowerCase()] =
                 subCategory?.join(", ");

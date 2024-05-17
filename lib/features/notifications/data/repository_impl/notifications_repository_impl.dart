@@ -2,6 +2,7 @@ import "package:network/repository/models/result.dart";
 import "../../../../../network/network_service.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../core/constants/app_constants.dart";
+import "../../../../core/constants/app_strings.dart";
 import "../../domain/entities/notification_entity.dart";
 import "../../domain/repositories/notifications_repository.dart";
 import "package:database/collection/notifications/notifications_db_datasourse.dart";
@@ -38,10 +39,25 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
               _transformNotifications(response.notificationData ?? []);
 
           DateTime lastNDays = _getNDaysBefore(kNotificationThresholdPeriod);
-
           notificationsDbDataSource.deleteOldNotifications(lastNDays);
-          notificationsDbDataSource.saveGroupNotifications(notifications);
 
+          List<int> notificationIDs = notifications
+              .map((element) => element.notificationId ?? 0)
+              .toList();
+          //delete duplicate notifications for REJECTED_PIS_FOR_ABM_AND_ACM and RECEIPT_WITH_ERROR_FOR_ABM_AND_ACM
+          if (notificationIDs.isNotEmpty) {
+            for (var notification in notifications) {
+              if (notification.notificationType ==
+                      kReceiptWithErrorAbmAcmNotificationType ||
+                  notification.notificationType ==
+                      kRejectedPisForAbmAcmNotificationType) {
+                await notificationsDbDataSource.deleteDuplicateNotifications(
+                    notification.notificationId ??
+                        0); //notification ID should be unique
+              }
+            }
+          }
+          notificationsDbDataSource.saveGroupNotifications(notifications);
           DateTime nDaysBeforeDate =
               _getNDaysBefore(kNotificationThresholdPeriod);
           var notificationDBList = notificationsDbDataSource
@@ -58,7 +74,8 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
 
   @override
   Future<Result<List<NotificationEntity>>> fetchStoredUserNotification() async {
-    bool isNetworkConnected = await networkConnectivityInfo.isInternetAvailable();
+    bool isNetworkConnected =
+        await networkConnectivityInfo.isInternetAvailable();
     int notificationDays = kNotificationThresholdPeriod;
     if (!isNetworkConnected) {
       notificationDays = kNotificationThresholdPeriodOffline;
@@ -89,7 +106,8 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
 
   @override
   Future<int?> getUnReadNotificationCount() async {
-    bool isNetworkConnected = await networkConnectivityInfo.isInternetAvailable();
+    bool isNetworkConnected =
+        await networkConnectivityInfo.isInternetAvailable();
     int notificationDays = kNotificationThresholdPeriod;
     if (!isNetworkConnected) {
       notificationDays = kNotificationThresholdPeriodOffline;

@@ -552,5 +552,8 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   String get skipText => 'Skip';
 
   @override
-  String get contentLetter => 'Content letter';
+  String get consentLetter => 'Consent letter for settlement';
+
+  @override
+  String get youCanUploadMaxSingleImagesText => 'You can upload max 1 image';
 }

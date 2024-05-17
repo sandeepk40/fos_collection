@@ -420,8 +420,7 @@ class _CollectionBottomNavigationViewState
                       case 0:
                         Navigator.push(
                           context,
-                          MaterialPageRoute(
-                              builder: (context) => const SRPScreen()),
+                          MaterialPageRoute(builder: (context) => SRPScreen()),
                         );
                         break;
                       case 1:

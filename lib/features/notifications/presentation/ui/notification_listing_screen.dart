@@ -11,6 +11,7 @@ import "package:storage/storage_manager.dart";
 import "package:url_launcher/url_launcher_string.dart";
 import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
+import "../../../../core/constants/app_route.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../accounts/account_details/domain/entities/account_details_entity.dart";
@@ -76,22 +77,6 @@ class NotificationListingScreenViewState
         child: BlocConsumer<NotificationBloc, NotificationState>(
             listener: (context, state) async {
           if (state.networkStatus ?? false) {
-            if (state.isNotificationItemClicked ?? false) {
-              if (state.selectedNotification?.notificationType ==
-                  kReceiptWithErrorNotificationType) {
-                handleReceiptWithErrorNotification();
-              } else if (state.selectedNotification?.notificationType ==
-                      kReceiptWithErrorAbmAcmNotificationType ||
-                  state.selectedNotification?.notificationType ==
-                      kRejectedPisForAbmAcmNotificationType) {
-                await launchUrlString(
-                    "tel://${state.selectedNotification?.contactNo}");
-              } else {
-                onTapNotificationCard(
-                    state.selectedNotification ?? NotificationEntity());
-              }
-            }
-
             if (state.redirectToLinkedLoan ?? false) {
               switch (state.selectedNotification?.notificationType ?? "") {
                 case kDispositionLinkedLoanNotificationType:
@@ -232,8 +217,8 @@ class NotificationListingScreenViewState
         });
   }
 
-  void onTapNotificationCard(NotificationEntity item,
-      {bool? isOffline, NotificationState? state}) {
+  Future<void> onTapNotificationCard(NotificationEntity item,
+      {bool? isOffline, NotificationState? state}) async {
     switch (item.notificationType) {
       case kAllocatedAccountsNotificationType:
         collectionGlobalNavigatorKey.currentState
@@ -259,6 +244,14 @@ class NotificationListingScreenViewState
             .read<NotificationBloc>()
             .add(GetAccountDetails(hpaNo: item.loanAccountNumber ?? ""));
         break;
+
+      case kReceiptWithErrorNotificationType:
+        handleReceiptWithErrorNotification();
+        break;
+      case kReceiptWithErrorAbmAcmNotificationType:
+      case kRejectedPisForAbmAcmNotificationType:
+        await launchUrlString("tel://${item.contactNo}");
+        break;
       case kNACHNotificationType:
         collectionGlobalNavigatorKey.currentState?.push(
           MaterialPageRoute(
@@ -275,7 +268,20 @@ class NotificationListingScreenViewState
           ),
         );
         break;
+      case kSupervisorVisitAbmAcmNotificationType:
+        collectionGlobalNavigatorKey.currentState?.push(MaterialPageRoute(
+            settings: RouteSettings(name: AppRouteNames.accountDetails),
+            builder: (context) {
+              return AccountDetailsScreen(
+                  hpaNumber: item.loanAccountNumber ?? "",
+                  contactNumbers: [],
+                  userName: "",
+                  customerEmail: "",
+                  contactAddresses: []);
+            }));
+        break;
       case kCCReferredNotificationType:
+        break;
     }
   }
 }

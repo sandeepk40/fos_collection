@@ -478,6 +478,7 @@ const String kDispositionLinkedLoanNotificationType =
 const String kDatamartLinkedLoanNotificationType = "DATAMART_LINKED_LOANS";
 const String kPaymentLinkedLoanNotificationType = "PAYMENT_LINKED_LOANS";
 const String kAccountLinkedLoanNotificationType = "ACCOUNT_LINKED_LOANS";
+const String kSupervisorVisitAbmAcmNotificationType = "SUPERVISOR_VISIT";
 const String kNACHNotificationType = "NACH_NOTIFICATIONS";
 const String kNPA = "NPA";
 const String kPNPA = "PNPA";

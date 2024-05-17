@@ -215,7 +215,7 @@ class PaymentReceiptEntity {
     PaymentHistoryItemEntity itemEntity,
     AllocatedAccountEntity accountEntity,
     UserInfoEntity userInfoEntity,
-    String? encriptedValue,
+    String? encryptedValue,
   ) {
     return PaymentReceiptEntity(
       branch: paymentHistoryEntity.branch,
@@ -237,6 +237,7 @@ class PaymentReceiptEntity {
           itemEntity.ifscCode ?? ""),
       custName: accountEntity.customerName,
       custMobile: itemEntity.mobileNo,
+      qrCodeData: encryptedValue,
       custAddress: accountEntity.addressEntity?.first.address() ?? "",
       empName: "${userInfoEntity.name}  ${userInfoEntity.empCode}",
       outstanding: itemEntity.amount.toString(),

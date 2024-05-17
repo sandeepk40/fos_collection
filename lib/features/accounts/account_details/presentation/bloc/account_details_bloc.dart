@@ -296,11 +296,11 @@ class AccountDetailsBloc
     ));
   }
 
-  void _handleAccountDetailsSuccess({
-    required Emitter<AccountDetailsDataState> emit,
-    required AccountDetailsEntity accEntity,
-    AccountDetailsListener? accountDetailsListener,bool? paymentHistoryExpand = false
-  }) {
+  void _handleAccountDetailsSuccess(
+      {required Emitter<AccountDetailsDataState> emit,
+      required AccountDetailsEntity accEntity,
+      AccountDetailsListener? accountDetailsListener,
+      bool? paymentHistoryExpand = false}) {
     AccountDetailsEntity accountDetailsEntity = accEntity;
     contactNumberListEntity =
         accEntity.borrowerDetailsEntity?.contactNumbers ?? [];
@@ -316,7 +316,8 @@ class AccountDetailsBloc
     accountDetailsEntity = accountDetailsEntity.copyWith(
         legalHistoryEntity: legalHistoryEntity,
         customerDetailsEntity: customerDetailsEntity,
-        accordionsEntity: accountDetailsEntity.getAccordions(paymentHistoryExpand: true),
+        accordionsEntity: accountDetailsEntity.getAccordions(
+            paymentHistoryExpand: paymentHistoryExpand),
         borrowerCoBorrowerTabs:
             accountDetailsEntity.getBorrowerCoBorrowerTabs());
     emit(state.copyWith(

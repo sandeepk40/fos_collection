@@ -127,8 +127,10 @@ class PaymentHistoryWidget extends StatelessWidget {
     }
     coBorrowerEntity?.forEach((element) {
       count++;
-      borrowerCoBorrowersMap.putIfAbsent(
-          "${NACHConstants.kCoBorrower} $count", () => element.name());
+      if (element.name().trim().isNotEmpty) {
+        borrowerCoBorrowersMap.putIfAbsent(
+            "${NACHConstants.kCoBorrower} $count", () => element.name());
+      }
     });
 
     switch (paymentHistoryEntity?.nachCurrentStatusTypes) {

@@ -266,8 +266,9 @@ class NotificationListingScreenViewState
     }
   }
 
-  void _navigateToAccountDetailsScreen(
-      {required String loanAccountNumber, bool paymentHistoryExpand = false}) {
+  Future<void> _navigateToAccountDetailsScreen(
+      {required String loanAccountNumber,
+      bool paymentHistoryExpand = false}) async {
     collectionGlobalNavigatorKey.currentState?.push(MaterialPageRoute(
         settings: RouteSettings(name: AppRouteNames.accountDetails),
         builder: (context) {

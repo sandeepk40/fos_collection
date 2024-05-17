@@ -315,7 +315,7 @@ class AccountDetailsBloc
         status: AccountDetailStatus.printReceiptLoading,
         isPrinterConnected: state.isPrinterConnected ?? false));
 
-    var encriptedValue = await _generateQRLinkData(
+    var encryptedValue = await _generateQRLinkData(
         refNo: event.itemEntity.receiptNo ?? "",
         refType: "RT",
         headerKey: event.itemEntity.receiptHeaderKey ?? "");
@@ -341,8 +341,12 @@ class AccountDetailsBloc
             AllocatedAccountEntity? result = allocatedAccountsRepository
                 .fetchAccountForSelectedHPA(event.historyEntity.hpaNo);
 
-            receiptEntity = PaymentReceiptEntity().copy(event.historyEntity,
-                event.itemEntity, result!, userInfoEntity ?? UserInfoEntity(),encriptedValue);
+            receiptEntity = PaymentReceiptEntity().copy(
+                event.historyEntity,
+                event.itemEntity,
+                result!,
+                userInfoEntity ?? UserInfoEntity(),
+                encryptedValue);
             await Future.delayed(Duration(seconds: 4));
             emit(state.copyWith(
                 status: AccountDetailStatus.printReceiptSuccess,
@@ -384,8 +388,12 @@ class AccountDetailsBloc
             AllocatedAccountEntity? result = allocatedAccountsRepository
                 .fetchAccountForSelectedHPA(event.historyEntity.hpaNo);
 
-            receiptEntity = PaymentReceiptEntity().copy(event.historyEntity,
-                event.itemEntity, result!, userInfoEntity ?? UserInfoEntity(),encriptedValue);
+            receiptEntity = PaymentReceiptEntity().copy(
+                event.historyEntity,
+                event.itemEntity,
+                result!,
+                userInfoEntity ?? UserInfoEntity(),
+                encryptedValue);
             await Future.delayed(Duration(seconds: 4));
             emit(state.copyWith(
                 status: AccountDetailStatus.printReceiptSuccess,

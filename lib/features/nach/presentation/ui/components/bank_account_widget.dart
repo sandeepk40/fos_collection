@@ -125,8 +125,8 @@ class BankAccountWidget extends StatelessWidget {
                                   ),
                                 ),
                                 if (selectBankAccountEntity
-                                        ?.updatedAtContract ==
-                                    false)
+                                        ?.updatedAtContract !=
+                                    true)
                                   InkWell(
                                     child: Icon(
                                       FOSIcons.edit_icon,

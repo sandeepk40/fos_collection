@@ -127,7 +127,8 @@ class UnReadNotificationCardWidget extends StatelessWidget {
       case kNACHNotificationType:
         return _getNACHChangeTitle(context,
             nachStatus: notificationEntity.nachStatus,
-            nachMode: notificationEntity.nachMode);
+            nachMode: notificationEntity.nachMode,
+            loanAccountNumber: notificationEntity.loanAccountNumber);
 
       default:
         return null;
@@ -414,16 +415,16 @@ class UnReadNotificationCardWidget extends StatelessWidget {
   }
 
   String? _getNACHChangeTitle(BuildContext context,
-      {String? nachStatus, String? nachMode}) {
+      {String? nachStatus, String? nachMode, String? loanAccountNumber}) {
     switch (nachStatus) {
       case kSuccessText:
         return "$nachMode ${context.collectionCommonLocalization.nachMandateSuccessHeader}";
 
       case kDeclined:
-        return context.collectionCommonLocalization.nachMandateDeclinedHeader;
+        return "$nachMode ${context.collectionCommonLocalization.nachMandateDeclinedHeader} $loanAccountNumber";
 
       case kPending:
-        return context.collectionCommonLocalization.nachMandatePendingHeader;
+        return "$nachMode ${context.collectionCommonLocalization.nachMandatePendingHeader}";
 
       default:
         return null;

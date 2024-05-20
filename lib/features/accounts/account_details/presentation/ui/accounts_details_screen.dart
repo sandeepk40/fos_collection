@@ -50,6 +50,7 @@ import "../../../linked_loan/presentation/ui/linked_loan_screen.dart";
 import "../../data/model/account_details_request_model.dart";
 import "../../domain/entities/account_details_entity.dart";
 import "../../domain/entities/contact_address_entity.dart";
+import "../../domain/entities/loan_bank_account_entity.dart";
 import "../../domain/entities/payment_history_entity.dart";
 import "../bloc/account_details_bloc.dart";
 import "account_deatils_screen_actions.dart";
@@ -1423,25 +1424,27 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
       case kPending:
         _showSuccessPopUp(
             buildContext: context,
-            paymentHistoryEntity: accountDetailsEntity?.paymentHistoryEntity ??
-                PaymentHistoryEntity(),
+            loanBankAccountEntity:
+                accountDetailsEntity?.loanBankAccountEntity ??
+                    LoanBankAccountEntity(),
             statusTitle: context.allocatedAccountLocalization.eMandatePending,
             accountName:
-                accountDetailsEntity?.paymentHistoryEntity?.accountHolderName,
+                accountDetailsEntity?.loanBankAccountEntity?.accountHolderName,
             accountNumber:
-                accountDetailsEntity?.paymentHistoryEntity?.accountNumber,
+                accountDetailsEntity?.loanBankAccountEntity?.bankAccountNumber,
             image: AppAsset.document_warning);
         break;
       case kDeclined:
         _showSuccessPopUp(
             buildContext: context,
-            paymentHistoryEntity: accountDetailsEntity?.paymentHistoryEntity ??
-                PaymentHistoryEntity(),
+            loanBankAccountEntity:
+                accountDetailsEntity?.loanBankAccountEntity ??
+                    LoanBankAccountEntity(),
             statusTitle: context.allocatedAccountLocalization.eMandateDeclined,
             accountName:
-                accountDetailsEntity?.paymentHistoryEntity?.accountHolderName,
+                accountDetailsEntity?.loanBankAccountEntity?.accountHolderName,
             accountNumber:
-                accountDetailsEntity?.paymentHistoryEntity?.accountNumber,
+                accountDetailsEntity?.loanBankAccountEntity?.bankAccountNumber,
             image: AppAsset.document_failed);
         break;
       default:
@@ -1464,7 +1467,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
 
   void _showSuccessPopUp(
       {required BuildContext buildContext,
-      required PaymentHistoryEntity paymentHistoryEntity,
+      required LoanBankAccountEntity loanBankAccountEntity,
       String? statusTitle,
       String? accountNumber,
       String? accountName,
@@ -1485,15 +1488,18 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
           onSecondaryButtonClick: () {
             Navigator.of(context).pop();
             _showPleaseWaitDialog(
-                message: NACHConstants.kPleaseWait, buildContext: context);
-            BlocProvider.of<AccountDetailsBloc>(context).add(
-                PennyDropEvent(paymentHistoryEntity: paymentHistoryEntity));
-            //onPennyDropYesButtonTapped?.call();
+                message: NACHConstants.kPleaseWait, buildContext: buildContext);
+            BlocProvider.of<AccountDetailsBloc>(buildContext).add(
+                PennyDropEvent(
+                    paymentHistoryEntity: PaymentHistoryEntity(
+                        accountNumber: loanBankAccountEntity.bankAccountNumber,
+                        accountHolderName:
+                            loanBankAccountEntity.accountHolderName,
+                        ifscCode: loanBankAccountEntity.ifscCode)));
           },
           primaryButtonTitle: context.allocatedAccountLocalization.noText,
           onPrimaryButtonClick: () {
             Navigator.of(context).pop();
-            _navigateSelectBankAccountScreen();
           },
           isCloseButtonVisible: true,
           onCloseButtonClick: () {

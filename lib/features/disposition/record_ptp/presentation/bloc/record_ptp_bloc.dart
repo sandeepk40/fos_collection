@@ -357,11 +357,13 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     } else {
       await getAccountDetailsApi(event.hpaNumber ?? "", emit);
     }
+    UserInfoEntity userInfoEntity = await userInfoRepository.getUserInfo();
     await Future.wait([
       _getMasterData(emit),
       _getConsumedLimit(emit),
       _checkLinkedLoan(event, emit),
-      _getSuperVisorVisitDetails(event.hpaNumber ?? "", emit),
+      if (!userInfoEntity.isSupervisor())
+        _getSuperVisorVisitDetails(event.hpaNumber ?? "", emit),
       _getCustomerTraceableDetails(event.hpaNumber ?? "", emit),
       _getUnDepositedPayments(emit),
       _getLocationDetails(emit),

@@ -1762,7 +1762,7 @@ abstract class AllocatedAccountLocalizations {
   /// No description provided for @beneficiaryAccountNo.
   ///
   /// In en, this message translates to:
-  /// **'Beneficiary Account No: '**
+  /// **'Beneficiary Account No'**
   String get beneficiaryAccountNo;
 
   /// No description provided for @mandateSetUpOnTheSameAccount.

@@ -839,7 +839,7 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get eMandateDeclined => 'E-Mandate Declined';
 
   @override
-  String get beneficiaryAccountNo => 'Beneficiary Account No: ';
+  String get beneficiaryAccountNo => 'Beneficiary Account No';
 
   @override
   String get mandateSetUpOnTheSameAccount => 'Do you want to proceed with mandate set up on the same account?';

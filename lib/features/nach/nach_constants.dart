@@ -44,4 +44,5 @@ class NACHConstants {
   static const String kRequestTypeKey = "requestType";
   static const String kLoanAccountNumberKey = "requestnumber";
   static const String kBankAccountNumberKey = "bankAccountNumber";
+  static const double kPennyDropSuccessScore = 0.85;
 }

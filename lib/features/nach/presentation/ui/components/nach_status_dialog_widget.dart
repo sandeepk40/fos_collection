@@ -219,8 +219,7 @@ class NACHStatusDialogWidget extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                        "${context.allocatedAccountLocalization
-                                            .accountNumber}: ",
+                                        "${context.allocatedAccountLocalization.beneficiaryAccountNo}: ",
                                         textAlign: TextAlign.center,
                                         style: titleTextStyle ??
                                             Theme.of(context)

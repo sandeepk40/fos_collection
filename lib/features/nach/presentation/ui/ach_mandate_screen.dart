@@ -9,6 +9,7 @@ import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../add_contact/add_number/presentation/ui/screens/add_contact_screen.dart";
 import "../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "components/nach_status_dialog_widget.dart";
 import "scan_nach_screen.dart";
@@ -188,7 +189,7 @@ class ACHMandateView extends StatelessWidget {
                                     ),
                                   ),
                                   ContactNumbersWidget(
-                                    showAddContact: true,
+                                    isContactVisible: true,
                                     hintText: context
                                         .collectionCommonLocalization
                                         .selectAContactText,
@@ -200,6 +201,17 @@ class ACHMandateView extends StatelessWidget {
                                           SelectACHContactEvent(
                                               selectContactIndex:
                                                   selectedIndex));
+                                    },
+                                    onSelectedNewNumber: () {
+                                      collectionGlobalNavigatorKey.currentState
+                                          ?.push(MaterialPageRoute(
+                                              builder: (context) {
+                                        return AddContactScreen(
+                                          hpaNumber: state.loanAccountNumber,
+                                          contactNumberList:
+                                              listContactNumber ?? [],
+                                        );
+                                      }));
                                     },
                                   )
                                 ],

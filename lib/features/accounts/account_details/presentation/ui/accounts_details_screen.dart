@@ -1418,17 +1418,90 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   }
 
   void _actionsOnNACHAlert(AccountDetailsEntity? accountDetailsEntity) {
-    collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
-      return SelectBankAccountScreen(
-        installmentAmount:
-            accountDetailsEntity?.loanDetailsEntity?.installmentAmount ?? 0.0,
-        listContactNumber: widget.listContactNumber,
-        hpaNumber: accountDetailsEntity?.hpaNumber ?? "",
-        borrowerCoBorrowersMap:
-            _getBorrowAndCoBorrowDetails(accountDetailsEntity),
-        isIndividual: _getIndividual(accountDetailsEntity),
-      );
-    }));
+    switch (
+        accountDetailsEntity?.loanBankAccountEntity?.nachStatus ?? kInActive) {
+      case kPending:
+        _showSuccessPopUp(
+            buildContext: context,
+            paymentHistoryEntity: accountDetailsEntity?.paymentHistoryEntity ??
+                PaymentHistoryEntity(),
+            statusTitle: context.allocatedAccountLocalization.eMandatePending,
+            accountName:
+                accountDetailsEntity?.paymentHistoryEntity?.accountHolderName,
+            accountNumber:
+                accountDetailsEntity?.paymentHistoryEntity?.accountNumber,
+            image: AppAsset.document_warning);
+        break;
+      case kDeclined:
+        _showSuccessPopUp(
+            buildContext: context,
+            paymentHistoryEntity: accountDetailsEntity?.paymentHistoryEntity ??
+                PaymentHistoryEntity(),
+            statusTitle: context.allocatedAccountLocalization.eMandateDeclined,
+            accountName:
+                accountDetailsEntity?.paymentHistoryEntity?.accountHolderName,
+            accountNumber:
+                accountDetailsEntity?.paymentHistoryEntity?.accountNumber,
+            image: AppAsset.document_failed);
+        break;
+      default:
+        collectionGlobalNavigatorKey.currentState
+            ?.push(MaterialPageRoute(builder: (context) {
+          return SelectBankAccountScreen(
+            installmentAmount:
+                accountDetailsEntity?.loanDetailsEntity?.installmentAmount ??
+                    0.0,
+            listContactNumber: widget.listContactNumber,
+            hpaNumber: accountDetailsEntity?.hpaNumber ?? "",
+            borrowerCoBorrowersMap:
+                _getBorrowAndCoBorrowDetails(accountDetailsEntity),
+            isIndividual: _getIndividual(accountDetailsEntity),
+          );
+        }));
+        break;
+    }
+  }
+
+  void _showSuccessPopUp(
+      {required BuildContext buildContext,
+      required PaymentHistoryEntity paymentHistoryEntity,
+      String? statusTitle,
+      String? accountNumber,
+      String? accountName,
+      AppAsset? image}) {
+    showDialog(
+      context: buildContext,
+      builder: (BuildContext context) {
+        return NACHStatusDialogWidget(
+          key: NachWidgetKeys.pennyDropDialogKey,
+          image: image,
+          title: statusTitle ?? "",
+          beneficiaryName: accountName,
+          accountNumber: accountNumber,
+          isInfoIconVisible: true,
+          additionalText:
+              context.allocatedAccountLocalization.mandateSetUpOnTheSameAccount,
+          secondaryButtonTitle: context.allocatedAccountLocalization.yesText,
+          onSecondaryButtonClick: () {
+            Navigator.of(context).pop();
+            _showPleaseWaitDialog(
+                message: NACHConstants.kPleaseWait, buildContext: context);
+            BlocProvider.of<AccountDetailsBloc>(context).add(
+                PennyDropEvent(paymentHistoryEntity: paymentHistoryEntity));
+            //onPennyDropYesButtonTapped?.call();
+          },
+          primaryButtonTitle: context.allocatedAccountLocalization.noText,
+          onPrimaryButtonClick: () {
+            Navigator.of(context).pop();
+            _navigateSelectBankAccountScreen();
+          },
+          isCloseButtonVisible: true,
+          onCloseButtonClick: () {
+            Navigator.of(context).pop();
+          },
+        );
+      },
+      barrierDismissible: false,
+    );
   }
 }

@@ -324,5 +324,6 @@
   "pendingFoCustomer": "pending for this customer",
   "viewLinkedLoanUpdates":"View linked loan updates",
   "srpTitle": "Suggested route plan",
-  "yourLocation": "Your location"
+  "yourLocation": "Your location",
+  "beneficiaryAccountNo": "Beneficiary Account No"
 }

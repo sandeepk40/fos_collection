@@ -52,7 +52,7 @@ class _QuickLinksScreenViewState extends State<QuickLinksScreenView> {
           kebabMenuButton(
               key: GlobalKey(),
               popList: [
-                context.collectionCommonLocalization.raiseATicketText,
+                context.collectionCommonLocalization.helpdeskText,
               ],
               onItemSelected: (onItemSelected) {
                 switch (onItemSelected) {

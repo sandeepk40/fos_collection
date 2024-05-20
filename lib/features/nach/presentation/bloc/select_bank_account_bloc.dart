@@ -6,6 +6,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:path_provider/path_provider.dart";
+import "../../../../core/utils/network_helper.dart";
 import "../../../common/user/user_info_imports.dart";
 import "../../../nach/presentation/bloc/select_bank_account_event.dart";
 import "../../../nach/presentation/bloc/select_bank_account_state.dart";
@@ -33,6 +34,7 @@ class SelectBankAccountBloc
   late ParticipatingBankListRepository participatingBankListRepository;
   AddBankAccountEntity? addBankAccountEntity;
   late PennyDropRepository pennyDropRepository;
+  int counter = 0;
 
   SelectBankAccountBloc(
       {BankAccountsRepository? bankAccountsRepository,
@@ -51,7 +53,7 @@ class SelectBankAccountBloc
     this.pennyDropRepository = pennyDropRepository ??
         PennyDropRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
-            pennyDropApi: PennyDropApi(CollectionNetworkClient().dio));
+            pennyDropApi: PennyDropApi(DioHelper.getDioClientMockoon()));
     addBankAccountEntity = AddBankAccountEntity();
     on<SelectBankAccountInitialEvent>(_getBankAccountsList);
     on<OnChangeSelectBankAccountEvent>(_getSelectedAccount);
@@ -96,34 +98,50 @@ class SelectBankAccountBloc
 
   Future<void> _proceedButtonAction(
       ProceedButtonEvent event, Emitter<SelectBankAccountState> emit) async {
-    emit(
-        state.copyWith(status: SelectBankAccountStatus.pennyDropDialogLoading));
-
-    VerifyAccountStatusRequestEntity requestEntity =
-        VerifyAccountStatusRequestEntity(
-      accountNumber: event.selectBankAccountEntity.accountNumber,
-      accountHolderName: event.selectBankAccountEntity.accountHolderName,
-      ifscCode: event.selectBankAccountEntity.ifscCode,
-      type: state.isIndividual
-          ? NACHConstants.kIndividualValue
-          : NACHConstants.kNonIndividualValue,
-    );
-
-    final Result<VerifyBankAccountStatusResponseEntity> result =
-        await pennyDropRepository.verifyBankAccountStatus(
-            requestEntity: requestEntity);
-    if (result is Success<VerifyBankAccountStatusResponseEntity>) {
+    if (event.isPennyDropCompleted) {
+      VerifyBankAccountStatusResponseEntity responseEntity =
+          VerifyBankAccountStatusResponseEntity();
+      responseEntity.accountName =
+          event.selectBankAccountEntity.accountHolderName;
+      responseEntity.accountNumber =
+          event.selectBankAccountEntity.accountNumber;
+      responseEntity.statusAsPerSource = NACHConstants.kValid;
+      responseEntity.score = NACHConstants.kPennyDropSuccessScore;
+      responseEntity.result = true;
       emit(state.copyWith(
-          nameMatchResponseEntity: result.data,
-          status: SelectBankAccountStatus.pennyDropNameMatchSuccess));
-    } else if (result is Fail) {
-      int count = state.tryAgainButtonCount;
-      if (event.isTryAgain) {
-        count += 1;
+          key: ValueKey(counter++),
+          nameMatchResponseEntity: responseEntity,
+          status: SelectBankAccountStatus.pennyDropAlreadyCompleted));
+    } else {
+      emit(state.copyWith(
+          status: SelectBankAccountStatus.pennyDropDialogLoading));
+
+      VerifyAccountStatusRequestEntity requestEntity =
+          VerifyAccountStatusRequestEntity(
+        accountNumber: event.selectBankAccountEntity.accountNumber,
+        accountHolderName: event.selectBankAccountEntity.accountHolderName,
+        ifscCode: event.selectBankAccountEntity.ifscCode,
+        type: state.isIndividual
+            ? NACHConstants.kIndividualValue
+            : NACHConstants.kNonIndividualValue,
+      );
+
+      final Result<VerifyBankAccountStatusResponseEntity> result =
+          await pennyDropRepository.verifyBankAccountStatus(
+              requestEntity: requestEntity);
+      if (result is Success<VerifyBankAccountStatusResponseEntity>) {
+        emit(state.copyWith(
+            nameMatchResponseEntity: result.data,
+            status: SelectBankAccountStatus.pennyDropNameMatchSuccess));
+      } else if (result is Fail) {
+        int count = state.tryAgainButtonCount;
+        if (event.isTryAgain) {
+          count += 1;
+        }
+        emit(state.copyWith(
+            status: SelectBankAccountStatus.pennyDropFailure,
+            tryAgainButtonCount: count));
       }
-      emit(state.copyWith(
-          status: SelectBankAccountStatus.pennyDropFailure,
-          tryAgainButtonCount: count));
     }
   }
 

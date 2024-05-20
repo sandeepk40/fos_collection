@@ -1,4 +1,5 @@
 import "package:equatable/equatable.dart";
+import "package:flutter/foundation.dart";
 
 import "../../domain/entities/select_bank_account_entity.dart";
 import "../../domain/entities/verify_account_status_response_entity.dart";
@@ -15,6 +16,7 @@ enum SelectBankAccountStatus {
   addBankAccountSuccess,
   addBankAccountFailure,
   pennyDropNameMatchSuccess,
+  pennyDropAlreadyCompleted,
   pennyDropFailure,
   participateBankListLoading,
   participateBankListFailure,
@@ -22,6 +24,7 @@ enum SelectBankAccountStatus {
 }
 
 class SelectBankAccountState extends Equatable {
+  final Key? key;
   final SelectBankAccountStatus status;
   final String errorMessage;
   final String selectedAccount;
@@ -64,9 +67,11 @@ class SelectBankAccountState extends Equatable {
     this.selectBankAccountListEntity,
     this.tryAgainButtonCount = 0,
     this.accountType = "",
+    this.key,
   });
 
   SelectBankAccountState copyWith({
+    Key? key,
     String? errorMessage,
     String? accountNumberErrMessage,
     String? confirmAccountNumberErrMessage,
@@ -89,6 +94,7 @@ class SelectBankAccountState extends Equatable {
     String? accountType,
   }) {
     return SelectBankAccountState(
+      key: key ?? this.key,
       errorMessage: errorMessage ?? this.errorMessage,
       accountNumberErrMessage:
           accountNumberErrMessage ?? this.accountNumberErrMessage,
@@ -141,5 +147,6 @@ class SelectBankAccountState extends Equatable {
         nameMatchResponseEntity,
         tryAgainButtonCount,
         accountType,
+        key,
       ];
 }

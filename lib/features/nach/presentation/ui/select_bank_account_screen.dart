@@ -99,6 +99,11 @@ class SelectBankAccountView extends StatelessWidget {
               errorMessage: context.allocatedAccountLocalization.technicalError,
               accountState: state);
           break;
+        case SelectBankAccountStatus.pennyDropAlreadyCompleted:
+          _pennyDropPopup(context,
+              nameMatchResponseEntity: state.nameMatchResponseEntity,
+              accountState: state);
+          break;
         default:
           break;
       }
@@ -355,19 +360,30 @@ class SelectBankAccountView extends StatelessWidget {
                                                               ?.accountList
                                                               .isNotEmpty ??
                                                           false)) {
-                                                    _showPleaseWaitDialog(
-                                                        message: NACHConstants
-                                                            .kPleaseWait,
-                                                        buildContext: context);
-                                                    context
-                                                        .read<
-                                                            SelectBankAccountBloc>()
-                                                        .add(ProceedButtonEvent(
-                                                            selectBankAccountEntity: state
-                                                                    .selectBankAccountListEntity!
-                                                                    .accountList[
-                                                                state
-                                                                    .selectAccountIndex]));
+                                                    if (state
+                                                            .selectBankAccountListEntity!
+                                                            .accountList[state
+                                                                .selectAccountIndex]
+                                                            .isRegistered ==
+                                                        false) {
+                                                      _showPleaseWaitDialog(
+                                                          message: NACHConstants
+                                                              .kPleaseWait,
+                                                          buildContext:
+                                                              context);
+                                                    }
+                                                    context.read<SelectBankAccountBloc>().add(ProceedButtonEvent(
+                                                        selectBankAccountEntity: state
+                                                                .selectBankAccountListEntity!
+                                                                .accountList[
+                                                            state
+                                                                .selectAccountIndex],
+                                                        isPennyDropCompleted: state
+                                                                .selectBankAccountListEntity!
+                                                                .accountList[state
+                                                                    .selectAccountIndex]
+                                                                .isRegistered ??
+                                                            false));
                                                   }
                                                 }
                                               : null,

@@ -58,7 +58,7 @@ GetBankAccountsData _$GetBankAccountsDataFromJson(Map<String, dynamic> json) =>
       nachStatus: json['nachStatus'] as String? ?? '',
       nameMatchedPercent: json['nameMatchedPercent'] as String? ?? '',
       bankAccountDetailsId: json['bankAccountDetailsId'] as int? ?? 0,
-      updatedAtContract: json['updatedAtContract'] as bool? ?? true,
+      updatedAtContract: json['updatedAtContract'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$GetBankAccountsDataToJson(

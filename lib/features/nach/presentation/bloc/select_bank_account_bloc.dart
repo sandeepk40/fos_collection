@@ -146,6 +146,10 @@ class SelectBankAccountBloc
               ? result.data.accountList.first.accountNumber
               : "",
           selectBankAccountListEntity: result.data,
+          selectAccountIndex: result.data.accountList.isNotEmpty &&
+                  result.data.accountList.first.isRegistered == true
+              ? 0
+              : -1,
           status: SelectBankAccountStatus.success));
     } else if (result is Fail) {
       handleFailure(emit, result as Fail, SelectBankAccountStatus.failure);

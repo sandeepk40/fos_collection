@@ -6,7 +6,6 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:path_provider/path_provider.dart";
-import "../../../../core/utils/network_helper.dart";
 import "../../../common/user/user_info_imports.dart";
 import "../../../nach/presentation/bloc/select_bank_account_event.dart";
 import "../../../nach/presentation/bloc/select_bank_account_state.dart";
@@ -53,7 +52,7 @@ class SelectBankAccountBloc
     this.pennyDropRepository = pennyDropRepository ??
         PennyDropRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
-            pennyDropApi: PennyDropApi(DioHelper.getDioClientMockoon()));
+            pennyDropApi: PennyDropApi(CollectionNetworkClient().dio));
     addBankAccountEntity = AddBankAccountEntity();
     on<SelectBankAccountInitialEvent>(_getBankAccountsList);
     on<OnChangeSelectBankAccountEvent>(_getSelectedAccount);

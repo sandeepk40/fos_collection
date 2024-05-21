@@ -18,7 +18,6 @@ class CustomerDetailsWidget extends StatelessWidget {
   final String? userName;
   final List<ContactNumberEntity> listContactNumber;
   final Function(ContactActionItemType actionType)? onActionTap;
-  final Function()? onRegisterNACHTap;
   final Function(AlertType alertType)? onAlertTap;
   final bool isExpanded;
   final Function() onAlertListToggle;
@@ -30,7 +29,6 @@ class CustomerDetailsWidget extends StatelessWidget {
       this.userName = "",
       required this.listContactNumber,
       this.onActionTap,
-      this.onRegisterNACHTap,
       this.onAlertTap,
       this.isExpanded = true,
       required this.onAlertListToggle})

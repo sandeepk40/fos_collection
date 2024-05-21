@@ -38,9 +38,8 @@ class RemoteConfigRepositoryImpl extends RemoteConfigRepository {
     try {
       final Map<String, dynamic> remoteConfigValues =
           await remoteConfigService.getAll();
-      if (kDebugMode) {
-        print("the remote config values are -->$remoteConfigValues");
-      }
+      debugPrint("the remote config values are -->$remoteConfigValues");
+
       final remoteConfigData =
           await remoteConfigDataDBSource
               .storeRemoteConfigData(

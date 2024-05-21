@@ -50,6 +50,7 @@ import "../../../linked_loan/presentation/ui/linked_loan_screen.dart";
 import "../../data/model/account_details_request_model.dart";
 import "../../domain/entities/account_details_entity.dart";
 import "../../domain/entities/contact_address_entity.dart";
+import "../../domain/entities/loan_bank_account_entity.dart";
 import "../../domain/entities/payment_history_entity.dart";
 import "../bloc/account_details_bloc.dart";
 import "account_deatils_screen_actions.dart";
@@ -761,33 +762,6 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                         break;
                                     }
                                   },
-                                  onRegisterNACHTap: () {
-                                    if (state.accountDetailsEntity?.isOffline ??
-                                        false) {
-                                      return;
-                                    }
-                                    collectionGlobalNavigatorKey.currentState
-                                        ?.push(MaterialPageRoute(
-                                            builder: (context) {
-                                      return SelectBankAccountScreen(
-                                        installmentAmount: state
-                                                .accountDetailsEntity
-                                                ?.loanDetailsEntity
-                                                ?.installmentAmount ??
-                                            0.0,
-                                        listContactNumber:
-                                            widget.listContactNumber,
-                                        hpaNumber: state.accountDetailsEntity
-                                                ?.hpaNumber ??
-                                            "",
-                                        borrowerCoBorrowersMap:
-                                            _getBorrowAndCoBorrowDetails(
-                                                state.accountDetailsEntity),
-                                        isIndividual: _getIndividual(
-                                            state.accountDetailsEntity),
-                                      );
-                                    }));
-                                  },
                                   onAlertTap: (alertType) {
                                     switch (alertType) {
                                       case AlertType.linkedLoans:
@@ -796,6 +770,10 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                         break;
 
                                       case AlertType.nachStatus:
+                                        if (state.accountDetailsEntity?.isOffline ??
+                                            false) {
+                                          return;
+                                        }
                                         _actionsOnNACHAlert(
                                             state.accountDetailsEntity);
                                         break;
@@ -1418,17 +1396,95 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
   }
 
   void _actionsOnNACHAlert(AccountDetailsEntity? accountDetailsEntity) {
-    collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
-      return SelectBankAccountScreen(
-        installmentAmount:
-            accountDetailsEntity?.loanDetailsEntity?.installmentAmount ?? 0.0,
-        listContactNumber: widget.listContactNumber,
-        hpaNumber: accountDetailsEntity?.hpaNumber ?? "",
-        borrowerCoBorrowersMap:
-            _getBorrowAndCoBorrowDetails(accountDetailsEntity),
-        isIndividual: _getIndividual(accountDetailsEntity),
-      );
-    }));
+    switch (
+        accountDetailsEntity?.loanBankAccountEntity?.nachStatus ?? kInActive) {
+      case kPending:
+        _showSuccessPopUp(
+            buildContext: context,
+            loanBankAccountEntity:
+                accountDetailsEntity?.loanBankAccountEntity ??
+                    LoanBankAccountEntity(),
+            statusTitle: context.allocatedAccountLocalization.eMandatePending,
+            accountName:
+                accountDetailsEntity?.loanBankAccountEntity?.accountHolderName,
+            accountNumber:
+                accountDetailsEntity?.loanBankAccountEntity?.bankAccountNumber,
+            image: AppAsset.document_warning);
+        break;
+      case kDeclined:
+        _showSuccessPopUp(
+            buildContext: context,
+            loanBankAccountEntity:
+                accountDetailsEntity?.loanBankAccountEntity ??
+                    LoanBankAccountEntity(),
+            statusTitle: context.allocatedAccountLocalization.eMandateDeclined,
+            accountName:
+                accountDetailsEntity?.loanBankAccountEntity?.accountHolderName,
+            accountNumber:
+                accountDetailsEntity?.loanBankAccountEntity?.bankAccountNumber,
+            image: AppAsset.document_failed);
+        break;
+      default:
+        collectionGlobalNavigatorKey.currentState
+            ?.push(MaterialPageRoute(builder: (context) {
+          return SelectBankAccountScreen(
+            installmentAmount:
+                accountDetailsEntity?.loanDetailsEntity?.installmentAmount ??
+                    0.0,
+            listContactNumber: widget.listContactNumber,
+            hpaNumber: accountDetailsEntity?.hpaNumber ?? "",
+            borrowerCoBorrowersMap:
+                _getBorrowAndCoBorrowDetails(accountDetailsEntity),
+            isIndividual: _getIndividual(accountDetailsEntity),
+          );
+        }));
+        break;
+    }
+  }
+
+  void _showSuccessPopUp(
+      {required BuildContext buildContext,
+      required LoanBankAccountEntity loanBankAccountEntity,
+      String? statusTitle,
+      String? accountNumber,
+      String? accountName,
+      AppAsset? image}) {
+    showDialog(
+      context: buildContext,
+      builder: (BuildContext context) {
+        return NACHStatusDialogWidget(
+          key: NachWidgetKeys.pennyDropDialogKey,
+          image: image,
+          title: statusTitle ?? "",
+          beneficiaryName: accountName,
+          accountNumber: accountNumber,
+          isInfoIconVisible: true,
+          additionalText:
+              context.allocatedAccountLocalization.mandateSetUpOnTheSameAccount,
+          secondaryButtonTitle: context.allocatedAccountLocalization.yesText,
+          onSecondaryButtonClick: () {
+            Navigator.of(context).pop();
+            _showPleaseWaitDialog(
+                message: NACHConstants.kPleaseWait, buildContext: buildContext);
+            BlocProvider.of<AccountDetailsBloc>(buildContext).add(
+                PennyDropEvent(
+                    paymentHistoryEntity: PaymentHistoryEntity(
+                        accountNumber: loanBankAccountEntity.bankAccountNumber,
+                        accountHolderName:
+                            loanBankAccountEntity.accountHolderName,
+                        ifscCode: loanBankAccountEntity.ifscCode)));
+          },
+          primaryButtonTitle: context.allocatedAccountLocalization.noText,
+          onPrimaryButtonClick: () {
+            Navigator.of(context).pop();
+          },
+          isCloseButtonVisible: true,
+          onCloseButtonClick: () {
+            Navigator.of(context).pop();
+          },
+        );
+      },
+      barrierDismissible: false,
+    );
   }
 }

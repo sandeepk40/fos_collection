@@ -16,8 +16,10 @@ class PrinterUtils {
       "------------------------------------------------------";
   static late StringBuffer receiptBuffer, transactionBuffer, bottomBuffer;
   static String qrCodeQueryStr = "";
-  static String formatString(String key, String value) {
-    return '${key.padRight(30 - key.length)}: $value\n';
+  static String formatString(String key, String value, int printerType) {
+    return printerType == 1
+        ? '${key.padRight(key.length + 60 - (2 * key.length))}: $value\n'
+        : '${key.padRight(30 - key.length)}: $value\n';
   }
 
   static Future<void> printVisionTekReceipt(
@@ -25,7 +27,7 @@ class PrinterUtils {
       PaymentHistoryEntity paymentHistoryEntity,
       PaymentHistoryItemEntity paymentHistoryItemEntity,
       PaymentReceiptEntity receiptEntity) async {
-    fetchDetails(receiptEntity, paymentHistoryItemEntity);
+    fetchDetails(receiptEntity, paymentHistoryItemEntity, 1);
     try {
       flutterBluetoothVt97PrinterPlugin.printVisiontekData(
           "    ", kFontBold, kFontSize1, kFontAlignCenter);
@@ -44,7 +46,7 @@ class PrinterUtils {
           kSubHead, kFontNormal, kFontSize1, kFontAlignLeft);
 
       flutterBluetoothVt97PrinterPlugin.printVisiontekData(
-          formatString(kBRANCH, paymentHistoryEntity.branch ?? ""),
+          formatString(kBRANCH, paymentHistoryEntity.branch ?? "", 1),
           kFontNormal,
           kFontSize1,
           kFontAlignLeft);
@@ -70,7 +72,7 @@ class PrinterUtils {
           kCustExecutiveSign, kFontNormal, kFontSize1, kFontAlignCenter);
       flutterBluetoothVt97PrinterPlugin.printVisiontekData(
           formatString(kPlaceOfBusiness,
-              paymentHistoryEntity.principalPlaceForBusiness ?? ""),
+              paymentHistoryEntity.principalPlaceForBusiness ?? "", 1),
           kFontNormal,
           kFontSize1,
           kFontAlignLeft);
@@ -81,7 +83,7 @@ class PrinterUtils {
           kFontAlignLeft);
 
       flutterBluetoothVt97PrinterPlugin.printVisiontekData(
-          formatString(kGSTINNo, receiptEntity.gstinNo ?? ""),
+          formatString(kGSTINNo, receiptEntity.gstinNo ?? "", 1),
           kFontNormal,
           kFontSize1,
           kFontAlignLeft);
@@ -112,7 +114,7 @@ class PrinterUtils {
           kSubHead, kFontNormal, kFontSize1, kFontAlignLeft);
 
       flutterBluetoothVt97PrinterPlugin.printVisiontekData(
-          formatString(kBRANCH, paymentHistoryEntity.branch ?? ""),
+          formatString(kBRANCH, paymentHistoryEntity.branch ?? "", 1),
           kFontNormal,
           kFontSize1,
           kFontAlignLeft);
@@ -138,7 +140,7 @@ class PrinterUtils {
           kCustExecutiveSign, kFontNormal, kFontSize1, kFontAlignCenter);
       flutterBluetoothVt97PrinterPlugin.printVisiontekData(
           formatString(kPlaceOfBusiness,
-              paymentHistoryEntity.principalPlaceForBusiness ?? ""),
+              paymentHistoryEntity.principalPlaceForBusiness ?? "", 1),
           kFontNormal,
           kFontSize1,
           kFontAlignLeft);
@@ -149,7 +151,7 @@ class PrinterUtils {
           kFontAlignLeft);
 
       flutterBluetoothVt97PrinterPlugin.printVisiontekData(
-          formatString(kGSTINNo, receiptEntity.gstinNo ?? ""),
+          formatString(kGSTINNo, receiptEntity.gstinNo ?? "", 1),
           kFontNormal,
           kFontSize1,
           kFontAlignLeft);
@@ -169,7 +171,7 @@ class PrinterUtils {
       PaymentHistoryEntity paymentHistoryEntity,
       PaymentHistoryItemEntity paymentHistoryItemEntity,
       PaymentReceiptEntity receiptEntity) async {
-    fetchDetails(receiptEntity, paymentHistoryItemEntity);
+    fetchDetails(receiptEntity, paymentHistoryItemEntity, 2);
     try {
       String title = "    \n     \n    $kMahindraFINANCE \n";
       flutterBluetoothVt97PrinterPlugin.printEvoluteData(title, kFontSize2);
@@ -178,7 +180,8 @@ class PrinterUtils {
       flutterBluetoothVt97PrinterPlugin.printEvoluteData(kSubHead, kFontSize1);
 
       flutterBluetoothVt97PrinterPlugin.printEvoluteData(
-          formatString(kBRANCH, paymentHistoryEntity.branch ?? ""), kFontSize1);
+          formatString(kBRANCH, paymentHistoryEntity.branch ?? "", 2),
+          kFontSize1);
 
       flutterBluetoothVt97PrinterPlugin.printEvoluteData(
           kReceiptRegular, kFontSize1);
@@ -197,13 +200,13 @@ class PrinterUtils {
           kCustExecutiveSign, kFontSize1);
       flutterBluetoothVt97PrinterPlugin.printEvoluteData(
           formatString(kPlaceOfBusiness,
-              paymentHistoryEntity.principalPlaceForBusiness ?? ""),
+              paymentHistoryEntity.principalPlaceForBusiness ?? "", 2),
           kFontSize1);
       flutterBluetoothVt97PrinterPlugin.printEvoluteData(
           receiptEntity.branchAddr ?? "", kFontSize1);
 
       flutterBluetoothVt97PrinterPlugin.printEvoluteData(
-          formatString(kGSTINNo, receiptEntity.gstinNo ?? ""), kFontSize1);
+          formatString(kGSTINNo, receiptEntity.gstinNo ?? "", 2), kFontSize1);
       flutterBluetoothVt97PrinterPlugin.printEvoluteData(
           kDeclaration, kFontSize1);
       flutterBluetoothVt97PrinterPlugin.printEvoluteData("    ", kFontSize2);
@@ -219,7 +222,8 @@ class PrinterUtils {
       flutterBluetoothVt97PrinterPlugin.printEvoluteData(kSubHead, kFontSize1);
 
       flutterBluetoothVt97PrinterPlugin.printEvoluteData(
-          formatString(kBRANCH, paymentHistoryEntity.branch ?? ""), kFontSize1);
+          formatString(kBRANCH, paymentHistoryEntity.branch ?? "", 2),
+          kFontSize1);
 
       flutterBluetoothVt97PrinterPlugin.printEvoluteData(
           kReceiptRegular, kFontSize1);
@@ -238,13 +242,13 @@ class PrinterUtils {
           kCustExecutiveSign, kFontSize1);
       flutterBluetoothVt97PrinterPlugin.printEvoluteData(
           formatString(kPlaceOfBusiness,
-              paymentHistoryEntity.principalPlaceForBusiness ?? ""),
+              paymentHistoryEntity.principalPlaceForBusiness ?? "", 2),
           kFontSize1);
       flutterBluetoothVt97PrinterPlugin.printEvoluteData(
           receiptEntity.branchAddr ?? "", kFontSize1);
 
       flutterBluetoothVt97PrinterPlugin.printEvoluteData(
-          formatString(kGSTINNo, receiptEntity.gstinNo ?? ""), kFontSize1);
+          formatString(kGSTINNo, receiptEntity.gstinNo ?? "", 2), kFontSize1);
       flutterBluetoothVt97PrinterPlugin.printEvoluteData(
           kDeclaration, kFontSize1);
       flutterBluetoothVt97PrinterPlugin.printEvoluteData("    ", kFontSize2);
@@ -256,20 +260,26 @@ class PrinterUtils {
   }
 
   static void fetchDetails(
-      PaymentReceiptEntity receiptEntity, PaymentHistoryItemEntity itemEntity) {
+    PaymentReceiptEntity receiptEntity,
+    PaymentHistoryItemEntity itemEntity,
+    int printerType,
+  ) {
     // qrCodeQueryStr  = "{\"RefType\":\"RT\",\"RefNo\":\"${receiptEntity.receiptNo}\",\"HeaderKey\":\"B+<HeaderKey>\"}";
     qrCodeQueryStr = receiptEntity.qrCodeData ?? "";
     receiptBuffer = StringBuffer();
-    receiptBuffer.write(formatString(kState, receiptEntity.state ?? ""));
     receiptBuffer
-        .write(formatString(kContractNo, receiptEntity.contractNo ?? ""));
+        .write(formatString(kState, receiptEntity.state ?? "", printerType));
+    receiptBuffer.write(
+        formatString(kContractNo, receiptEntity.contractNo ?? "", printerType));
     receiptBuffer.write(formatString(
         kDate,
         DateFormat(DateFormater.ddMMyyyyHHmmss)
-            .format(DateTime.parse(receiptEntity.dateTime ?? ""))));
-    receiptBuffer.write(formatString(kReceptNo, receiptEntity.receiptNo ?? ""));
-    receiptBuffer
-        .write(formatString(kRcptAmt, receiptEntity.receiptAmt ?? "0"));
+            .format(DateTime.parse(receiptEntity.dateTime ?? "")),
+        printerType));
+    receiptBuffer.write(
+        formatString(kReceptNo, receiptEntity.receiptNo ?? "", printerType));
+    receiptBuffer.write(
+        formatString(kRcptAmt, receiptEntity.receiptAmt ?? "0", printerType));
     receiptBuffer.write("\n");
     // receiptBuffer.write("FOURTEEN THOUSAND EIGHT HUNDRED AND FIFTY ONE RUPEES ONLY");
     details = receiptBuffer.toString();
@@ -282,42 +292,53 @@ class PrinterUtils {
       transactionBuffer.write(formatString(
           kDenoTotal,
           (receiptEntity.denominationList
-              ?.fold<double>(0, (sum, item) => sum + item.total)).toString()));
+              ?.fold<double>(0, (sum, item) => sum + item.total)).toString(),
+          printerType));
       transactionBuffer.write(formatString(
           kTotalRcptAmt,
           (receiptEntity.denominationList
-              ?.fold<double>(0, (sum, item) => sum + item.total)).toString()));
+              ?.fold<double>(0, (sum, item) => sum + item.total)).toString(),
+          printerType));
     } else {
       transactionBuffer.write(formatString(
-          kInstNo, receiptEntity.instrumentDetailsEntity?.instumentNo ?? ""));
-      transactionBuffer.write(formatString(kInstDate,
-          receiptEntity.instrumentDetailsEntity?.instumentDate ?? ""));
+          kInstNo,
+          receiptEntity.instrumentDetailsEntity?.instumentNo ?? "",
+          printerType));
       transactionBuffer.write(formatString(
-          kIfscCode, receiptEntity.instrumentDetailsEntity?.ifscCode ?? ""));
-      transactionBuffer
-          .write(formatString(kTotalRcptAmt, receiptEntity.txtTotal ?? "0"));
+          kInstDate,
+          receiptEntity.instrumentDetailsEntity?.instumentDate ?? "",
+          printerType));
+      transactionBuffer.write(formatString(kIfscCode,
+          receiptEntity.instrumentDetailsEntity?.ifscCode ?? "", printerType));
+      transactionBuffer.write(formatString(
+          kTotalRcptAmt, receiptEntity.txtTotal ?? "0", printerType));
     }
     transactionBuffer.write("--------------------------------------------\n");
 
     itemEntity.transactionDetails?.forEach((element) {
-      transactionBuffer
-          .write(formatString(element.name, element.value.toString()));
+      transactionBuffer.write(
+          formatString(element.name, element.value.toString(), printerType));
     });
-    transactionBuffer
-        .write(formatString(kTxtTotal, receiptEntity.txtTotal ?? "0"));
-    transactionBuffer
-        .write(formatString(kPymtType, receiptEntity.pymtType ?? ""));
+    transactionBuffer.write(
+        formatString(kTxtTotal, receiptEntity.txtTotal ?? "0", printerType));
+    transactionBuffer.write(
+        formatString(kPymtType, receiptEntity.pymtType ?? "", printerType));
     transactionBuffer.write("-------------------------------------------");
     bottomBuffer = StringBuffer();
-    bottomBuffer.write(formatString(kCustName, receiptEntity.custName ?? ""));
-    bottomBuffer.write(formatString(kMobile, receiptEntity.custMobile ?? ""));
-    bottomBuffer
-        .write(formatString(kCustAddr, receiptEntity.custAddress ?? ""));
-    bottomBuffer.write(formatString(kEmpName, receiptEntity.empName ?? ""));
-    bottomBuffer.write(formatString(kCustState, receiptEntity.state ?? ""));
-    bottomBuffer
-        .write(formatString(kOutStand, receiptEntity.outstanding ?? ""));
-    bottomBuffer.write(formatString(kAsOnDate, receiptEntity.asOnDate ?? ""));
+    bottomBuffer.write(
+        formatString(kCustName, receiptEntity.custName ?? "", printerType));
+    bottomBuffer.write(
+        formatString(kMobile, receiptEntity.custMobile ?? "", printerType));
+    bottomBuffer.write(
+        formatString(kCustAddr, receiptEntity.custAddress ?? "", printerType));
+    bottomBuffer.write(
+        formatString(kEmpName, receiptEntity.empName ?? "", printerType));
+    bottomBuffer.write(
+        formatString(kCustState, receiptEntity.state ?? "", printerType));
+    bottomBuffer.write(
+        formatString(kOutStand, receiptEntity.outstanding ?? "", printerType));
+    bottomBuffer.write(
+        formatString(kAsOnDate, receiptEntity.asOnDate ?? "", printerType));
     bottomBuffer.write("$kReceptNo    : -----------------------------\n");
     bottomBuffer.write("$kRcptAmt   : ----------------------------\n");
     bottomBuffer.write("$kContNo     : -----------------------------\n");

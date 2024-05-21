@@ -1,5 +1,6 @@
 import "dart:collection";
 import "package:equatable/equatable.dart";
+import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
@@ -147,6 +148,7 @@ class PaymentHistoryItemEntity extends Equatable {
   late double? amount;
   late String? paymentDate;
   late String? paymentMode;
+  late String? receiptHeaderKey;
   late List<DenominationEntity>? denominationList;
   late String? mobileNo;
   late String? instrumentNo;
@@ -166,6 +168,7 @@ class PaymentHistoryItemEntity extends Equatable {
       this.denominationList,
       this.mobileNo,
       this.instrumentNo,
+      this.receiptHeaderKey,
       this.instrumentDate,
       this.ifscCode,
       this.isReceiptPrintable,
@@ -180,6 +183,7 @@ class PaymentHistoryItemEntity extends Equatable {
         amount: amount,
         paymentDate: paymentDate,
         paymentMode: paymentMode,
+        receiptHeaderKey: receiptHeaderKey,
         denominationList: denominationList,
         mobileNo: mobileNo,
         instrumentNo: instrumentNo,
@@ -205,6 +209,7 @@ class PaymentHistoryItemEntity extends Equatable {
         instrumentDate,
         ifscCode,
         transactionDetails,
+        receiptHeaderKey,
         status,
         hasError
       ];
@@ -232,6 +237,7 @@ class PaymentReceiptEntity {
   String? asOnDate;
   String? gstinNo;
   String? branchAddr;
+  String? qrCodeData;
 
   PaymentReceiptEntity({
     this.branch,
@@ -255,6 +261,7 @@ class PaymentReceiptEntity {
     this.asOnDate,
     this.gstinNo,
     this.branchAddr,
+    this.qrCodeData,
   });
 
   PaymentReceiptEntity copy(
@@ -262,11 +269,12 @@ class PaymentReceiptEntity {
     PaymentHistoryItemEntity itemEntity,
     AllocatedAccountEntity accountEntity,
     UserInfoEntity userInfoEntity,
+    String? encryptedValue,
   ) {
     return PaymentReceiptEntity(
       branch: paymentHistoryEntity.branch,
       state: paymentHistoryEntity.state,
-      hdrKey: "",
+      hdrKey: itemEntity.receiptHeaderKey,
       macNo: "",
       contractNo: paymentHistoryEntity.hpaNo,
       dateTime: itemEntity.paymentDate,
@@ -283,10 +291,11 @@ class PaymentReceiptEntity {
           itemEntity.ifscCode ?? ""),
       custName: accountEntity.customerName,
       custMobile: itemEntity.mobileNo,
+      qrCodeData: encryptedValue,
       custAddress: accountEntity.addressEntity?.first.address() ?? "",
       empName: "${userInfoEntity.name}  ${userInfoEntity.empCode}",
       outstanding: itemEntity.amount.toString(),
-      asOnDate: DateFormat('yyyy-MM-dd HH:mm:ss').format(DateTime.now()),
+      asOnDate: DateFormat(DateFormater.ddMMyyyyHHmmss).format(DateTime.now()),
       gstinNo: paymentHistoryEntity.gstinnumber,
       branchAddr: paymentHistoryEntity.mahindraFinanceBranchAddress,
     );

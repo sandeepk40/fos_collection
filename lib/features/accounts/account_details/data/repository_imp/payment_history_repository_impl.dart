@@ -1,12 +1,8 @@
 import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:database/user/user_account_database_connector.dart";
 import "package:database/user/user_account_database_connectorImpl.dart";
-import "package:flutter/cupertino.dart";
-
-import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
-import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
@@ -79,6 +75,7 @@ class PaymentHistoryRepositoryImpl extends PaymentHistoryRepository {
                 instrumentDate: e.instrumentDate,
                 instrumentNo: e.instrumentNo,
                 transactionDetails: e.transactionDetails,
+                receiptHeaderKey: e.receiptHeaderKey,
                 status: e.status,
                 hasError: e.hasError))
             .toList(),

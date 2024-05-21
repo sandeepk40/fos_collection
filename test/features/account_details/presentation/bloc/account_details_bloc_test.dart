@@ -11,7 +11,6 @@ import "package:fos_collection/features/accounts/account_details/data/model/get_
 import "package:fos_collection/features/accounts/account_details/data/model/legal_history_request_model.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/legal_history_response_model.dart"
     as legal_history_res;
-import "package:fos_collection/features/accounts/account_details/data/model/record_print_request_model.dart";
 import "package:fos_collection/features/accounts/account_details/data/repository_imp/get_statcard_repository_impl.dart";
 import "package:fos_collection/features/accounts/account_details/domain/entities/get_statcard_entity.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/legal_history_repository.dart";
@@ -28,6 +27,7 @@ import "package:fos_collection/features/accounts/account_details/domain/entities
 import "package:fos_collection/features/accounts/account_details/domain/repositories/account_details_repository.dart";
 import "package:fos_collection/features/common/latlong/domain/repositories/lat_long_repository.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/payment_history_repository.dart";
+import "package:fos_collection/features/accounts/account_details/domain/repositories/qr_data_repository.dart";
 import "package:fos_collection/features/accounts/account_details/domain/repositories/resend_receipt_repository.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/bloc/account_details_bloc.dart";
 import "package:fos_collection/features/common/account/domain/entities/allocated_account_entity.dart";
@@ -80,6 +80,8 @@ class MockPennyDropRepository extends Mock implements PennyDropRepository {}
 
 class MockBatteryManager extends Mock implements BatteryManager {}
 
+class MockQrDataRepository extends Mock implements QrDataRepository {}
+
 void main() {
   late MockAccountDetailsRepository mockAccountDetailsRepository;
   late MockPaymentHistoryRepository mockPaymentHistoryRepository;
@@ -94,6 +96,7 @@ void main() {
   late MockUserLocationDbDataSourceImpl mockUserLocationDbDataSourceImpl;
   late MockGetStatCardRepository mockGetStatCardRepositoryImpl;
   late MockBatteryManager mockBatteryManager;
+  late MockQrDataRepository mockQrDataRepository;
 
   AccountDetailsRequestModel accountDetailsRequestModel =
       AccountDetailsRequestModel(hpaNumber: "12345");
@@ -335,6 +338,8 @@ void main() {
     mockGetStatCardRepositoryImpl = MockGetStatCardRepository();
     mockBatteryManager = MockBatteryManager();
 
+    mockQrDataRepository = MockQrDataRepository();
+
     locationPluginMethod();
     setupPermissions(<int, int>{
       Permission.bluetooth.value: PermissionStatus.granted.index,
@@ -355,7 +360,9 @@ void main() {
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         getStatCardRepository: mockGetStatCardRepositoryImpl,
         batteryManager: mockBatteryManager,
+        qrDataRepo: mockQrDataRepository,
         pennyDropRepository: MockPennyDropRepository());
+
     accountDetailsEntity = getAccountDetails();
     accountDetailsEntity = accountDetailsEntity.copyWith(
         accordionsEntity: accountDetailsEntity.getAccordions());

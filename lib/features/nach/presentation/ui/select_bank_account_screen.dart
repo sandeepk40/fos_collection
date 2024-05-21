@@ -364,8 +364,8 @@ class SelectBankAccountView extends StatelessWidget {
                                                             .selectBankAccountListEntity!
                                                             .accountList[state
                                                                 .selectAccountIndex]
-                                                            .isRegistered ==
-                                                        false) {
+                                                            .isRegistered !=
+                                                        true) {
                                                       _showPleaseWaitDialog(
                                                           message: NACHConstants
                                                               .kPleaseWait,

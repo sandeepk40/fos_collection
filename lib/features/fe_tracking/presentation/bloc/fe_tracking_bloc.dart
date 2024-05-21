@@ -7,7 +7,7 @@ import "package:google_maps_flutter/google_maps_flutter.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../core/constants/app_constants.dart";
-import "../../../../core/utils/common_utils.dart";
+import "../../../../core/utils/location_helper.dart";
 import "../../../../network/network_service.dart";
 import "../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../common/user/domain/entities/user_info_entity.dart";
@@ -22,12 +22,15 @@ import "fe_tracking_state.dart";
 class FETrackingBloc extends Bloc<FETrackingEvent, FETrackingState> {
   late FETrackingRepository feTrackingRepository;
   late UserInfoRepository userInfoRepository;
+  late LocationHelper locationHelper;
   int counter = 0;
 
   FETrackingBloc({
     FETrackingRepository? feTrackingRepository,
     UserInfoRepository? userInfoRepository,
+    LocationHelper? locationHelper,
   }) : super(FETrackingState(status: FETrackingStatus.initial)) {
+    this.locationHelper = locationHelper ?? LocationHelper();
     this.feTrackingRepository = feTrackingRepository ??
         FETrackingRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
@@ -47,7 +50,7 @@ class FETrackingBloc extends Bloc<FETrackingEvent, FETrackingState> {
       FETrackingInitialEvent event, Emitter<FETrackingState> emit) async {
     emit(state.copyWith(
         key: ValueKey(counter++), status: FETrackingStatus.loading));
-    Position? position = await CommonUtils.getCurrentPosition();
+    Position? position = await locationHelper.getCurrentPosition();
     UserInfoEntity userInfoEntity = await userInfoRepository.getUserInfo();
     var reporterList = userInfoEntity.reporteesList ?? [];
     List<String> userIdList = reporterList

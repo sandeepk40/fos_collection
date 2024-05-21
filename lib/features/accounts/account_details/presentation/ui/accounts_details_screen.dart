@@ -762,33 +762,6 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                         break;
                                     }
                                   },
-                                  onRegisterNACHTap: () {
-                                    if (state.accountDetailsEntity?.isOffline ??
-                                        false) {
-                                      return;
-                                    }
-                                    collectionGlobalNavigatorKey.currentState
-                                        ?.push(MaterialPageRoute(
-                                            builder: (context) {
-                                      return SelectBankAccountScreen(
-                                        installmentAmount: state
-                                                .accountDetailsEntity
-                                                ?.loanDetailsEntity
-                                                ?.installmentAmount ??
-                                            0.0,
-                                        listContactNumber:
-                                            widget.listContactNumber,
-                                        hpaNumber: state.accountDetailsEntity
-                                                ?.hpaNumber ??
-                                            "",
-                                        borrowerCoBorrowersMap:
-                                            _getBorrowAndCoBorrowDetails(
-                                                state.accountDetailsEntity),
-                                        isIndividual: _getIndividual(
-                                            state.accountDetailsEntity),
-                                      );
-                                    }));
-                                  },
                                   onAlertTap: (alertType) {
                                     switch (alertType) {
                                       case AlertType.linkedLoans:
@@ -797,6 +770,10 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                         break;
 
                                       case AlertType.nachStatus:
+                                        if (state.accountDetailsEntity?.isOffline ??
+                                            false) {
+                                          return;
+                                        }
                                         _actionsOnNACHAlert(
                                             state.accountDetailsEntity);
                                         break;

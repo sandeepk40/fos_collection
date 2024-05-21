@@ -72,9 +72,11 @@ TableRow _buildTableRow(
     tableCells.add(Padding(
       padding: const EdgeInsets.all(Constants.kPadding12),
       child: InkWell(
-        onTap: () {
-          value.onTap!(context);
-        },
+        onTap: value.cellText.isNotEmpty
+            ? () {
+                value.onTap!(context);
+              }
+            : null,
         child: Text(value.cellText,
             style: Theme.of(context).textTheme.labelMedium?.copyWith(
                   fontWeight:

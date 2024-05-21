@@ -16,7 +16,6 @@ import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../data_sync/inbound/data/repository_impl/allocated_accountsync_repository_impl_test.dart";
 
-
 class MockAllocatedAccountApi extends Mock implements AllocatedAccountApi {
   MockAllocatedAccountApi(MockDio mockDio);
 }

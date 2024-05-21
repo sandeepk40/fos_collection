@@ -129,6 +129,9 @@ class PaymentsData {
   @JsonKey(name: "receiptNo", defaultValue: "")
   late String? receiptNo;
 
+  @JsonKey(name: "hdrKey", defaultValue: "")
+  late String? receiptHeaderKey;
+
   @JsonKey(name: "amount", defaultValue: 0.00)
   late double? amount;
 
@@ -177,6 +180,7 @@ class PaymentsData {
       this.instrumentDate,
       this.ifscCode,
       this.transactionDetails,
+      this.receiptHeaderKey,
       this.isReceiptPrintable,
       this.status,
       this.hasError});

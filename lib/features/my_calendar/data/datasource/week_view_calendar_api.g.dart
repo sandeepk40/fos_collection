@@ -28,7 +28,7 @@ class _WeekViewCalendarApi implements WeekViewCalendarApi {
     final queryParameters = <String, dynamic>{
       r'startDate': startDate,
       r'endDate': endDate,
-      r'userDateId': userDateId,
+      r'feSapCode': userDateId,
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};

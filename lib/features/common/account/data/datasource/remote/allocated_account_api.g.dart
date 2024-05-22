@@ -71,7 +71,7 @@ class _AllocatedAccountApi implements AllocatedAccountApi {
       r'isAgeing412FF': isAgeing412FF,
       r'isLastCurrentMonthUnpaid': isLastCurrentMonthUnpaid,
       r'status': repoStock,
-      r'userDateId': userDateId,
+      r'feSapCode': userDateId,
       r'is3BrokenPTP': is3BrokenPTP,
     };
     queryParameters.removeWhere((k, v) => v == null);

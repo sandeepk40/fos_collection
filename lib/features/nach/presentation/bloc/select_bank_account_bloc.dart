@@ -123,6 +123,7 @@ class SelectBankAccountBloc
         type: state.isIndividual
             ? NACHConstants.kIndividualValue
             : NACHConstants.kNonIndividualValue,
+        loanAccountNumber: state.hpaNumber,
       );
 
       final Result<VerifyBankAccountStatusResponseEntity> result =

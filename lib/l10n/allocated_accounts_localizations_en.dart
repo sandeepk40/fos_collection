@@ -818,7 +818,7 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
   String get rejected => 'Rejected';
 
   @override
-  String get linkSentToRegisteredMobile => 'Link is sent to the selected/registered mobile number and Email';
+  String get linkSentToRegisteredMobile => 'Link is sent to the selected/registered mobile number and Email.';
 
   @override
   String get okText => 'Ok';
@@ -912,4 +912,7 @@ class AllocatedAccountLocalizationsEn extends AllocatedAccountLocalizations {
 
   @override
   String get yourLocation => 'Your location';
+
+  @override
+  String get eNachAdditionalText => 'Details for e-NACH will be updated in 2-3 days post customer action';
 }

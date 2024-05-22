@@ -36,14 +36,24 @@ class LinkedLoanDetailsWidget extends StatelessWidget {
                           TextSpan(
                               recognizer: TapGestureRecognizer()
                                 ..onTap = () => {
-                                      _openOtherLoanDetails(
-                                          accountDetailsEntity)
+                                      if ((accountDetailsEntity
+                                                  .linkedLoanEntity?.length ??
+                                              0) >
+                                          1)
+                                        {
+                                          _openOtherLoanDetails(
+                                              accountDetailsEntity)
+                                        }
                                     },
                               text:
                                   "${accountDetailsEntity.customerDetailsEntity?.clusterId} (${accountDetailsEntity.linkedLoanEntity?.length})",
                               style: TextStyle(
-                                color:
-                                    context.getColor(AppColor.secondary_blue),
+                                color: context.getColor(((accountDetailsEntity
+                                                .linkedLoanEntity?.length ??
+                                            0) >
+                                        1)
+                                    ? AppColor.secondary_blue
+                                    : AppColor.primary_dark_grey),
                               )),
                         ],
                       ),

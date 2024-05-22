@@ -83,10 +83,15 @@ class LinkedLoanScreen extends StatelessWidget {
 class LinkedLoanView extends StatefulWidget {
   final AccountDetailsEntity accountDetailsEntity;
   final LinkedLoanScreenActions? linkedLoanScreenActions;
-  const LinkedLoanView(
-      {super.key,
-      required this.accountDetailsEntity,
-      this.linkedLoanScreenActions});
+  final List<String>? preSelectedCategories;
+  final String? preSelectedSearch;
+  LinkedLoanView({
+    super.key,
+    required this.accountDetailsEntity,
+    this.linkedLoanScreenActions,
+    this.preSelectedCategories,
+    this.preSelectedSearch,
+  });
 
   @override
   State<LinkedLoanView> createState() => _LinkedLoanViewState();
@@ -478,8 +483,11 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
               context.collectionCommonLocalization.paymentBottomBarText,
           onPrimaryButtonClick: () {
             Navigator.pop(context);
-            widget.linkedLoanScreenActions
-                ?.onRecordPTPAndMOMButtonTap(linkedLoanContext, hpaNumber);
+            widget.linkedLoanScreenActions?.onRecordPTPAndMOMButtonTap(
+                linkedLoanContext, hpaNumber,
+                accountDetailsEntity: widget.accountDetailsEntity,
+                preSelectedCategories: widget.preSelectedCategories,
+                preSelectedSearch: widget.preSelectedSearch);
           },
           onSecondaryButtonClick: () {
             Navigator.pop(context);

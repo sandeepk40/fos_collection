@@ -1,9 +1,12 @@
 import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
+import "../../../account_details/domain/entities/account_details_entity.dart";
 import "../../../account_details/presentation/ui/accounts_details_screen.dart";
+import "../bloc/linked_loan_bloc.dart";
 
 class LinkedLoanScreenActions {
   Future<void> navigateToAccountDetailScreen(BuildContext context,
@@ -26,14 +29,22 @@ class LinkedLoanScreenActions {
   }
 
   Future<void> onRecordPTPAndMOMButtonTap(
-      BuildContext context, String? hpaNumber) async {
-    collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (context) {
+      BuildContext context, String? hpaNumber,
+      {AccountDetailsEntity? accountDetailsEntity,
+      List<String>? preSelectedCategories,
+      String? preSelectedSearch}) async {
+    collectionGlobalNavigatorKey.currentState?.push(
+        MaterialPageRoute(builder: (context) {
       return RecordPtpPage(
         hpaNumber: hpaNumber ?? "",
         isAllocatedUser: false,
       );
-    }));
+    })).then(
+        (value) => context.read<LinkedLoanBloc>().add(LinkedLoanInitialEvent(
+              accountDetailsEntity ?? AccountDetailsEntity(),
+              [],
+              "",
+            )));
   }
 
   Future<void> onPaymentButtonTap(

@@ -176,6 +176,13 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
       FetchLinkedLoanEvent event, Emitter<LinkedLoanState> emit) async {
     emit(state.copyWith(status: LinkedLoanStatus.loading));
     await _getLinkedLoanRequest(event.accountDetailsEntity);
+    final selectedFilterData = _getSelectedFilterData(filterMasterList);
+    linkedLoanRequestEntity.contactStatus =
+    selectedFilterData[LinkedLoanConstants.kContractStatus];
+    linkedLoanRequestEntity.businessLine =
+    selectedFilterData[LinkedLoanConstants.kBusinessLine];
+    linkedLoanRequestEntity.executiveSapCode =
+    selectedFilterData[LinkedLoanConstants.kExecutive];
     await _fetchLinkedLoanAccounts(emit);
     _updateFilterAndLinkedLoansData(emit, LinkedLoanStatus.success);
 

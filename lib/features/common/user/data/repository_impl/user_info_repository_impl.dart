@@ -1,6 +1,7 @@
 import "package:database/user/user_account_database_connector.dart";
 import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:database/user/user_profile_db.dart";
+import "package:network/endpoints/common/error_response.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:network/repository/models/result.dart";
 import "package:realm/realm.dart";
@@ -14,15 +15,16 @@ import "../datasource/remote/user_info_api.dart";
 import "../models/user_info_response_model.dart";
 
 class UserInfoRepositoryImpl extends UserInfoRepository {
-  final NetworkConnectivityInfo? networkInfo;
+  late NetworkConnectivityInfo? networkInfo;
   late UserInfoApi _userInfoApi;
   late UserAccountDatabaseConnector _userAccountDatabaseConnector;
 
   UserInfoRepositoryImpl({
-    this.networkInfo,
+    NetworkConnectivityInfo? networkInfo,
     UserAccountDatabaseConnector? userAccountDatabaseConnector,
     UserInfoApi? userInfoApi,
   }) {
+    this.networkInfo = networkInfo ?? NetworkConnectivityInfo();
     _userAccountDatabaseConnector = userAccountDatabaseConnector ??
         UserAccountDatabaseConnectorImpl(buildNumber: databaseSchemaVersion);
     _userInfoApi = userInfoApi ?? UserInfoApi(CollectionNetworkClient().dio);
@@ -30,6 +32,9 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
 
   @override
   Future<Result<UserInfoEntity>> fetchUserInfoData() async {
+    if (await networkInfo?.isInternetAvailable() == false) {
+      return Result.failure(ErrorResponse("", []));
+    }
     try {
       UserInfoResponseModel response =
           await _userInfoApi.fetchLandingCollectionsData();

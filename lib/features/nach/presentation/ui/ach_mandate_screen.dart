@@ -67,7 +67,7 @@ class ACHMandateView extends StatelessWidget {
           CommonUtils.showSnackBar(state.errorMessage, context);
           break;
         case ACHMandateStatus.eMandateSuccess:
-          _showSuccessPopUp(context);
+          _showSuccessPopUp(context, state.selectedAchValue);
           break;
         case ACHMandateStatus.eMandateFailure:
           CommonUtils.showSnackBar(state.errorMessage, context);
@@ -324,7 +324,7 @@ class ACHMandateView extends StatelessWidget {
     context.read<ACHMandateBloc>().add(ACHProceedButtonEvent());
   }
 
-  void _showSuccessPopUp(BuildContext buildContext) {
+  void _showSuccessPopUp(BuildContext buildContext, String selectedAchValue) {
     showDialog(
       context: buildContext,
       builder: (BuildContext context) {
@@ -333,6 +333,9 @@ class ACHMandateView extends StatelessWidget {
           image: AppAsset.document_success,
           title:
               context.allocatedAccountLocalization.linkSentToRegisteredMobile,
+          additionalText: selectedAchValue == NACHConstants.kENach
+              ? context.allocatedAccountLocalization.eNachAdditionalText
+              : "",
           secondaryButtonTitle: context.allocatedAccountLocalization.okText,
           onSecondaryButtonClick: () {
             _navigateToAccountDetailsScreen(context);

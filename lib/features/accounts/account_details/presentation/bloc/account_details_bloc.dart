@@ -801,6 +801,7 @@ class AccountDetailsBloc
               false
           ? NACHConstants.kIndividualValue
           : NACHConstants.kNonIndividualValue,
+      loanAccountNumber: state.hpaNumber,
     );
 
     final Result<VerifyBankAccountStatusResponseEntity> result =

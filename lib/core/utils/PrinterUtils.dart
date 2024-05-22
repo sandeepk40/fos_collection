@@ -18,8 +18,8 @@ class PrinterUtils {
   static String qrCodeQueryStr = "";
   static String formatString(String key, String value, int printerType) {
     return printerType == 1
-        ? '${key.padRight(key.length + 60 - (2 * key.length))}: $value\n'
-        : '${key.padRight(30 - key.length)}: $value\n';
+        ? "${key.padRight(key.length + 40 - (2 * key.length))} : $value\n"
+        : "${key.padRight(19)}: $value\n";
   }
 
   static Future<void> printVisionTekReceipt(
@@ -339,9 +339,9 @@ class PrinterUtils {
         formatString(kOutStand, receiptEntity.outstanding ?? "", printerType));
     bottomBuffer.write(
         formatString(kAsOnDate, receiptEntity.asOnDate ?? "", printerType));
-    bottomBuffer.write("$kReceptNo    : -----------------------------\n");
-    bottomBuffer.write("$kRcptAmt   : ----------------------------\n");
-    bottomBuffer.write("$kContNo     : -----------------------------\n");
+    bottomBuffer.write("$kReceptNo      : -----------------------------\n");
+    bottomBuffer.write("$kRcptAmt     : ----------------------------\n");
+    bottomBuffer.write("$kContNo       : -----------------------------\n");
     bottomBuffer.write("  ");
 
     trans_details = transactionBuffer.toString();

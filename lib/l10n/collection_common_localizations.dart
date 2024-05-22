@@ -274,7 +274,7 @@ abstract class CollectionCommonLocalizations {
   /// No description provided for @localSearchFieldHintText.
   ///
   /// In en, this message translates to:
-  /// **'Enter HPA/Vehicle no./Cust. Name.'**
+  /// **'Enter HPA/Vehicle no.'**
   String get localSearchFieldHintText;
 
   /// No description provided for @globalSearchFieldHintText.

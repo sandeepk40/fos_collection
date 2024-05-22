@@ -238,8 +238,8 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
                     onPressed: () {
                       if (state.isSearched) {
                         context.read<LinkedLoanBloc>().add(
-                            LinkedLoanInitialEvent(
-                                widget.accountDetailsEntity, [], ""));
+                            FetchLinkedLoanEvent(
+                                widget.accountDetailsEntity));
                       } else {
                         Navigator.of(context).pop();
                       }

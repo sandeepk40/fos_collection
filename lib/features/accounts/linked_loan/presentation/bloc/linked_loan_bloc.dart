@@ -96,6 +96,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
     on<OnExecutiveCallTapEvent>(_onExecutiveCallTapEvent);
     on<SearchBarSearchIconTapEvent>(_onSearchBarSearchIconTapEvent);
     on<GetLatLongEvent>(_getLatLong);
+    on<FetchLinkedLoanEvent>(_fetchLinkedLoans);
   }
 
   void _handleFailure(
@@ -130,17 +131,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
     emit(state.copyWith(status: LinkedLoanStatus.loading));
     bool isSearch = false;
     final accountDetail = event.accountDetailsEntity;
-    if (accountDetail.customerDetailsEntity?.clusterId != null &&
-        accountDetail.hpaNumber != null) {
-      _resetLinkedLoanEntity();
-
-      linkedLoanRequestEntity = LinkedLoanRequestEntity(
-        clusterId: accountDetail.customerDetailsEntity!.clusterId!,
-        hpaNo: accountDetail.hpaNumber!,
-        pageNumber: 1,
-        pageSize: LinkedLoanConstants.kPageSize,
-      );
-    }
+    await _getLinkedLoanRequest(accountDetail);
 
     if (filterMasterList.isEmpty) {
       final Result<List<CategoryEntity>> result =
@@ -179,6 +170,46 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
           emit: emit);
     }
     _updateFilterAndLinkedLoansData(emit, LinkedLoanStatus.success);
+  }
+
+  FutureOr<void> _fetchLinkedLoans(
+      FetchLinkedLoanEvent event, Emitter<LinkedLoanState> emit) async {
+    emit(state.copyWith(status: LinkedLoanStatus.loading));
+    await _getLinkedLoanRequest(event.accountDetailsEntity);
+    await _fetchLinkedLoanAccounts(emit);
+    _updateFilterAndLinkedLoansData(emit, LinkedLoanStatus.success);
+
+    /*final Result<List<CategoryEntity>> result =
+        await linkedLoanFilterRepository.fetchLinkedLoansFilterData();
+    if (result is Success<List<CategoryEntity>>) {
+      filterMasterList.clear();
+      filterMasterList = result.data;
+    } else if (result is Fail) {
+      _handleFailure(emit, result as Fail, LinkedLoanStatus.failure);
+    }
+    final userInfoEntity = await userInfoRepository.getUserInfo();
+    await _fetchLinkedLoanAccounts(emit);
+    emit(state.copyWith(
+        isSupervisor: userInfoEntity.isSupervisor(),
+        status: LinkedLoanStatus.success));
+    await _getExecutivesList(
+        clusterId:
+            event.accountDetailsEntity.customerDetailsEntity?.clusterId ?? "",
+        emit: emit);*/
+  }
+
+  Future<void> _getLinkedLoanRequest(AccountDetailsEntity accountDetail) async {
+    if (accountDetail.customerDetailsEntity?.clusterId != null &&
+        accountDetail.hpaNumber != null) {
+      _resetLinkedLoanEntity();
+
+      linkedLoanRequestEntity = LinkedLoanRequestEntity(
+        clusterId: accountDetail.customerDetailsEntity!.clusterId!,
+        hpaNo: accountDetail.hpaNumber!,
+        pageNumber: 1,
+        pageSize: LinkedLoanConstants.kPageSize,
+      );
+    }
   }
 
   Future<void> _getExecutivesList(

@@ -66,3 +66,8 @@ class GetLatLongEvent extends LinkedLoanEvent {
   final String address;
   const GetLatLongEvent({required this.address});
 }
+
+class FetchLinkedLoanEvent extends LinkedLoanEvent {
+  final AccountDetailsEntity accountDetailsEntity;
+  const FetchLinkedLoanEvent(this.accountDetailsEntity);
+}

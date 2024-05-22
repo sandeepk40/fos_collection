@@ -39,12 +39,8 @@ class LinkedLoanScreenActions {
         hpaNumber: hpaNumber ?? "",
         isAllocatedUser: false,
       );
-    })).then(
-        (value) => context.read<LinkedLoanBloc>().add(LinkedLoanInitialEvent(
-              accountDetailsEntity ?? AccountDetailsEntity(),
-              [],
-              "",
-            )));
+    })).then((value) => context.read<LinkedLoanBloc>().add(
+        FetchLinkedLoanEvent(accountDetailsEntity ?? AccountDetailsEntity())));
   }
 
   Future<void> onPaymentButtonTap(

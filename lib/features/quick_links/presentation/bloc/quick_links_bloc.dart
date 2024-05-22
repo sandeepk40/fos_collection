@@ -35,16 +35,20 @@ class QuickLinksBloc extends Bloc<QuickLinksEvent, QuickLinksState> {
 
   FutureOr<void> _onNavigateToYMS(
       NavigateToYMS event, Emitter<QuickLinksState> emit) async {
-    bool isAppInstalled = await LaunchApp.isAppInstalled(
-      androidPackageName: QuickLinksConstants.kYMSAndroidandroidPackageName,
-      iosUrlScheme: "",
-    );
-    if (isAppInstalled) {
-      await LaunchApp.openApp(
-          androidPackageName:
-              QuickLinksConstants.kYMSAndroidandroidPackageName);
+    if (Platform.isAndroid) {
+      bool isAppInstalled = await LaunchApp.isAppInstalled(
+        androidPackageName: QuickLinksConstants.kYMSAndroidandroidPackageName,
+        iosUrlScheme: "",
+      );
+      if (isAppInstalled) {
+        await LaunchApp.openApp(
+            androidPackageName:
+                QuickLinksConstants.kYMSAndroidandroidPackageName);
+      } else {
+        _urlLauncherHelper.launchUri(Uri.parse(QuickLinksConstants.kYMSUrl));
+      }
     } else {
-      _urlLauncherHelper.launchUri(Uri.parse(QuickLinksConstants.kYMSUrl));
+      _urlLauncherHelper.launchUri(Uri.parse(QuickLinksConstants.kYMSIOSUrl));
     }
   }
 }

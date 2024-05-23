@@ -69,5 +69,7 @@ class GetLatLongEvent extends LinkedLoanEvent {
 
 class FetchLinkedLoanEvent extends LinkedLoanEvent {
   final AccountDetailsEntity accountDetailsEntity;
-  const FetchLinkedLoanEvent(this.accountDetailsEntity);
+  final bool? isBackFromSearch;
+  const FetchLinkedLoanEvent(this.accountDetailsEntity,
+      {this.isBackFromSearch = false});
 }

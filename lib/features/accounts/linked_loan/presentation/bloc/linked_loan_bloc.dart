@@ -176,33 +176,36 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
       FetchLinkedLoanEvent event, Emitter<LinkedLoanState> emit) async {
     emit(state.copyWith(status: LinkedLoanStatus.loading));
     await _getLinkedLoanRequest(event.accountDetailsEntity);
-    final selectedFilterData = _getSelectedFilterData(filterMasterList);
-    linkedLoanRequestEntity.contactStatus =
-    selectedFilterData[LinkedLoanConstants.kContractStatus];
-    linkedLoanRequestEntity.businessLine =
-    selectedFilterData[LinkedLoanConstants.kBusinessLine];
-    linkedLoanRequestEntity.executiveSapCode =
-    selectedFilterData[LinkedLoanConstants.kExecutive];
-    await _fetchLinkedLoanAccounts(emit);
-    _updateFilterAndLinkedLoansData(emit, LinkedLoanStatus.success);
-
-    /*final Result<List<CategoryEntity>> result =
-        await linkedLoanFilterRepository.fetchLinkedLoansFilterData();
-    if (result is Success<List<CategoryEntity>>) {
+    if (event.isBackFromSearch ?? false) {
       filterMasterList.clear();
-      filterMasterList = result.data;
-    } else if (result is Fail) {
-      _handleFailure(emit, result as Fail, LinkedLoanStatus.failure);
+      final Result<List<CategoryEntity>> result =
+          await linkedLoanFilterRepository.fetchLinkedLoansFilterData();
+      if (result is Success<List<CategoryEntity>>) {
+        filterMasterList = result.data;
+      } else if (result is Fail) {
+        _handleFailure(emit, result as Fail, LinkedLoanStatus.failure);
+      }
+      final userInfoEntity = await userInfoRepository.getUserInfo();
+      await _fetchLinkedLoanAccounts(emit);
+      emit(state.copyWith(
+          isSupervisor: userInfoEntity.isSupervisor(),
+          status: LinkedLoanStatus.success));
+      await _getExecutivesList(
+          clusterId:
+              event.accountDetailsEntity.customerDetailsEntity?.clusterId ?? "",
+          emit: emit);
+      _updateFilterAndLinkedLoansData(emit, LinkedLoanStatus.success);
+    } else {
+      final selectedFilterData = _getSelectedFilterData(filterMasterList);
+      linkedLoanRequestEntity.contactStatus =
+          selectedFilterData[LinkedLoanConstants.kContractStatus];
+      linkedLoanRequestEntity.businessLine =
+          selectedFilterData[LinkedLoanConstants.kBusinessLine];
+      linkedLoanRequestEntity.executiveSapCode =
+          selectedFilterData[LinkedLoanConstants.kExecutive];
+      await _fetchLinkedLoanAccounts(emit);
+      _updateFilterAndLinkedLoansData(emit, LinkedLoanStatus.success);
     }
-    final userInfoEntity = await userInfoRepository.getUserInfo();
-    await _fetchLinkedLoanAccounts(emit);
-    emit(state.copyWith(
-        isSupervisor: userInfoEntity.isSupervisor(),
-        status: LinkedLoanStatus.success));
-    await _getExecutivesList(
-        clusterId:
-            event.accountDetailsEntity.customerDetailsEntity?.clusterId ?? "",
-        emit: emit);*/
   }
 
   Future<void> _getLinkedLoanRequest(AccountDetailsEntity accountDetail) async {

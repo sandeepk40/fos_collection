@@ -127,8 +127,7 @@ class CollectionDashboardBloc
   FutureOr<void> _onDataSync(StartAccountSyncEvent event,
       Emitter<CollectionDashboardDataState> emit) async {
     final userEntity = await userInfoRepository.getUserInfo();
-    if (userEntity.userRole.toString().isNotEmpty) {
-      UserSessionInfo().loggedInUserRole = userEntity.userRole;
+    if (userEntity.name != null && userEntity.name.toString().isNotEmpty) {
       UserSessionInfo().loggedInUserName = userEntity.name;
     }
     if (!await connectivityInfo.isInternetAvailable()) {

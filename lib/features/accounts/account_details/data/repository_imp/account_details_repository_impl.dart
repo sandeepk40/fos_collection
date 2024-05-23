@@ -416,7 +416,8 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                   accountDetailsData.loanBankAccount?.bankAccountStatus,
               bankAccountType:
                   accountDetailsData.loanBankAccount?.bankAccountType,
-              nachStatus: accountDetailsData.loanBankAccount?.nachStatus)
+              nachStatus:
+                  accountDetailsData.loanBankAccount?.nachStatus ?? kInActive)
           : null,
     );
   }

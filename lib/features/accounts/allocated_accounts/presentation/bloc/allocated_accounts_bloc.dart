@@ -315,12 +315,25 @@ class AllocatedAccountsBloc
       String searchText = "",
       String contactNumber = "",
       String message = ""}) async {
+    List<CategoryEntity>? deepCopyData =
+        _getFilterDataDeepCopy(filterMasterList);
+
+    SubCategoryEntity? isSelectedAllCategory = deepCopyData
+        ?.firstWhereOrNull((element) => element.name == kMapKeyFilterByFE)
+        ?.subCategories
+        ?.firstWhereOrNull((subCategory) =>
+            subCategory.name == kSelectAll && subCategory.isOptionSelected);
+
     FilterCategoryEntity listItemSort = FilterCategoryEntity(
         categoryName: AllocatedAccountsConstants.kSortBy,
         filterCategoryType: FilterCategoryType.sort);
     FilterCategoryEntity listItemFilterByFE = FilterCategoryEntity(
-        categoryName: AllocatedAccountsConstants.kFilterByFE,
-        filterCategoryType: FilterCategoryType.filterByFE);
+        categoryName: isSelectedAllCategory != null
+            ? kAll
+            : AllocatedAccountsConstants.kFilterByFE,
+        filterCategoryType: isSelectedAllCategory != null
+            ? FilterCategoryType.none
+            : FilterCategoryType.filterByFE);
     FilterCategoryEntity listItemFilter = FilterCategoryEntity(
       categoryName: AllocatedAccountsConstants.kFilter,
       filterCategoryType: FilterCategoryType.filter,
@@ -340,8 +353,6 @@ class AllocatedAccountsBloc
           filterItem: listItemFilter, sortItem: listItemSort);
     }
 
-    List<CategoryEntity>? deepCopyData =
-        _getFilterDataDeepCopy(filterMasterList);
     List<SubCategoryEntity> collectionStatusDataList =
         _getCollectionStatusFromMasterFilterList(filterMasterList);
     int selectedFilterCount = _getFilterCounts(filterMasterList);

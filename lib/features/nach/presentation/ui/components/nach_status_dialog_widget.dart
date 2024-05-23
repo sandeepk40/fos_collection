@@ -260,13 +260,18 @@ class NACHStatusDialogWidget extends StatelessWidget {
                                   children: [
                                     Visibility(
                                       visible: isInfoIconVisible,
-                                      child: Padding(
-                                        padding: const EdgeInsets.only(
-                                            right: Constants.kPadding8),
+                                      child: Container(
+                                        width: Constants.kSize18,
+                                        height: Constants.kSize18,
+                                        decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          color: context.getColor(AppColor
+                                              .secondary_orange), // Circular background color
+                                        ),
                                         child: Icon(
-                                          FOSIcons.info_blue,
-                                          color: context.getColor(
-                                              AppColor.secondary_orange),
+                                          FOSIcons.filled_info,
+                                          color: context
+                                              .getColor(AppColor.primary_white),
                                           size: Constants.kSize18,
                                         ),
                                       ),

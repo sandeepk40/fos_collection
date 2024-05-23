@@ -109,8 +109,9 @@ class PaymentHistoryEntity extends Equatable {
       TableCell(
           cellText: currentNACHMandateStatus != null &&
                   (currentNACHMandateStatus?.isNotEmpty ?? false)
-              ? (currentNACHMandateStatus)?.capitalizeWithLowercase() ?? ""
-              : ""),
+              ? (currentNACHMandateStatus)?.capitalizeWithLowercase() ??
+                  kInActive
+              : kInActive),
       TableCell(cellText: getNachHyperLinkButtonTitle(), isHyperLink: true)
     ];
     return paymentHistoryTableData;
@@ -120,8 +121,6 @@ class PaymentHistoryEntity extends Equatable {
     switch (nachCurrentStatusTypes) {
       case NachCurrentStatusTypes.active:
         return "";
-      case NachCurrentStatusTypes.inActive:
-        return kRegister;
       case NachCurrentStatusTypes.rejected:
         return kRectify;
       case NachCurrentStatusTypes.declined:

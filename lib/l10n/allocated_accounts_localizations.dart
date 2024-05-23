@@ -1720,7 +1720,7 @@ abstract class AllocatedAccountLocalizations {
   /// No description provided for @linkSentToRegisteredMobile.
   ///
   /// In en, this message translates to:
-  /// **'Link is sent to the selected/registered mobile number and Email'**
+  /// **'Link is sent to the selected/registered mobile number and Email.'**
   String get linkSentToRegisteredMobile;
 
   /// No description provided for @okText.
@@ -1762,7 +1762,7 @@ abstract class AllocatedAccountLocalizations {
   /// No description provided for @beneficiaryAccountNo.
   ///
   /// In en, this message translates to:
-  /// **'Beneficiary Account No: '**
+  /// **'Beneficiary Account No'**
   String get beneficiaryAccountNo;
 
   /// No description provided for @mandateSetUpOnTheSameAccount.
@@ -1896,6 +1896,12 @@ abstract class AllocatedAccountLocalizations {
   /// In en, this message translates to:
   /// **'Your location'**
   String get yourLocation;
+
+  /// No description provided for @eNachAdditionalText.
+  ///
+  /// In en, this message translates to:
+  /// **'Details for e-NACH will be updated in 2-3 days post customer action'**
+  String get eNachAdditionalText;
 }
 
 class _AllocatedAccountLocalizationsDelegate extends LocalizationsDelegate<AllocatedAccountLocalizations> {

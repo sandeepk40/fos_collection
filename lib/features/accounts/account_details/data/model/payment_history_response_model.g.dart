@@ -113,6 +113,7 @@ PaymentsData _$PaymentsDataFromJson(Map<String, dynamic> json) => PaymentsData(
               ?.map((e) => TransactionType.fromJson(e as Map<String, dynamic>))
               .toList() ??
           [],
+      receiptHeaderKey: json['hdrKey'] as String? ?? '',
       isReceiptPrintable: json['isReceiptPrintable'] as bool? ?? false,
       status: json['status'] as String? ?? '',
       hasError: json['hasError'] as bool? ?? false,
@@ -122,6 +123,7 @@ Map<String, dynamic> _$PaymentsDataToJson(PaymentsData instance) =>
     <String, dynamic>{
       'paymentId': instance.paymentId,
       'receiptNo': instance.receiptNo,
+      'hdrKey': instance.receiptHeaderKey,
       'amount': instance.amount,
       'date': instance.paymentDate,
       'mode': instance.paymentMode,

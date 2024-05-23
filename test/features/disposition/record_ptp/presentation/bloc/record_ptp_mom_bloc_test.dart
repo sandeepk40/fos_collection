@@ -218,8 +218,6 @@ void main() {
         configMasterDataRepository: mockConfigMasterDataRepository,
         userInfoRepository: mockUserInfoRepository);
     recordPtpMomBloc.recordPtpMomEntity = RecordPtpEntity();
-    recordPtpMomBloc.recordPtpMomEntity.addressEntities = addressEntities;
-    recordPtpMomBloc.recordPtpMomEntity.contactEntities = contactEntities;
     recordPtpMomBloc.recordPtpMomEntity.modeOfContact = modeOfContact;
     recordPtpMomBloc.recordPtpMomEntity.longitude = 0.0;
     recordPtpMomBloc.recordPtpMomEntity.longitude = 0.0;
@@ -233,7 +231,6 @@ void main() {
         dispositionDataEntity;
     recordPtpMomBloc.recordPtpMomEntity.subDispositionEntities =
         subDispositionDataEntity;
-    recordPtpMomBloc.recordPtpMomEntity.contactEntities = contactEntities;
     recordPtpMomBloc.recordPtpMomEntity.vehicleWithEntities =
         vehicleWithDataEntity;
     recordPtpMomBloc.recordPtpMomEntity.selectedVehicleImages = vehicleImages;

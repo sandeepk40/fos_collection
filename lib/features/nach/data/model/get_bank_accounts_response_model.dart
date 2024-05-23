@@ -67,7 +67,7 @@ class GetBankAccountsData {
   String? nameMatchedPercent;
   @JsonKey(name: "bankAccountDetailsId", defaultValue: 0)
   int? bankAccountDetailsId;
-  @JsonKey(name: "updatedAtContract", defaultValue: true)
+  @JsonKey(name: "updatedAtContract", defaultValue: false)
   bool? updatedAtContract;
 
   GetBankAccountsData(

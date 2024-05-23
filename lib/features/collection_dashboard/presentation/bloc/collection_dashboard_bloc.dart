@@ -195,13 +195,13 @@ class CollectionDashboardBloc
 
   @override
   Future<void> onSyncCompleted() async {
-    int userOfflineAppAcessCount = await localStorage.getItem(
+    int userOfflineAppAccessCount = await localStorage.getItem(
             key: LocalStorageConstants.offlineAppAccessCountKey) ??
         0;
     DateTime lastAppAccessDate = await localStorage.getItem(
             key: LocalStorageConstants.lastAppAccessDateKey) ??
         clock.now();
-    if (userOfflineAppAcessCount >=
+    if (userOfflineAppAccessCount >=
             MasterConfig.dataConfig.offlineUsageLockDays &&
         ((clock.now()).difference(lastAppAccessDate) >= Duration(days: 1))) {
       emit(state.copyWith(alert: CollectionDashboardAlert.lockUser));
@@ -213,7 +213,7 @@ class CollectionDashboardBloc
     }
     emit(state.copyWith(
         toastMessage: CollectionDashboardToastMessage.outboundSyncFinished));
-    remoteConfigRepository.storeRemoteConfigData();
+    await remoteConfigRepository.storeRemoteConfigData();
   }
 
   @override
@@ -229,7 +229,7 @@ class CollectionDashboardBloc
   }
 
   @override
-  void onSyncAlreadyCompleted() {
-    remoteConfigRepository.storeRemoteConfigData();
+  Future<void> onSyncAlreadyCompleted() async {
+    await remoteConfigRepository.storeRemoteConfigData();
   }
 }

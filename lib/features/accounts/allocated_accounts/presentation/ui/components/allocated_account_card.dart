@@ -102,7 +102,7 @@ class AllocatedAccountCard extends StatelessWidget {
                               isBold: true),
                           const SizedBox(height: Constants.kPadding4),
                           caseType == CaseType.dl || caseType == CaseType.bd
-                              ? const SizedBox()
+                              ? IgnorePointer()
                               : KeyValueWidget(
                                   "${context.allocatedAccountLocalization.currentDemandText} ",
                                   currentDemand.toString(),

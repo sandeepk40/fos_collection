@@ -91,7 +91,9 @@ class _HomeScreenViewState extends State<HomeScreenView> {
         listener: (context, state) {
       switch (state.status) {
         case HomeScreenStatus.failure:
-          CommonUtils.showSnackBar(state.errorMessage, context);
+          if (state.errorMessage.isNotEmpty) {
+            CommonUtils.showSnackBar(state.errorMessage, context);
+          }
           break;
         case HomeScreenStatus.urlRedirectFailure:
           CommonUtils.showSnackBar(

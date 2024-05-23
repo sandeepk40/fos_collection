@@ -20,6 +20,8 @@ class NotificationEntity extends Equatable {
   final String? subDisposition;
   final String? notificationSubtype;
   final String? addressOrContactType;
+  final String? nachStatus;
+  final String? nachMode;
 
   NotificationEntity({
     this.notificationId,
@@ -41,6 +43,8 @@ class NotificationEntity extends Equatable {
     this.subDisposition,
     this.notificationSubtype,
     this.addressOrContactType,
+    this.nachStatus,
+    this.nachMode,
   });
 
   @override
@@ -64,5 +68,7 @@ class NotificationEntity extends Equatable {
         subDisposition,
         notificationSubtype,
         addressOrContactType,
+        nachStatus,
+        nachMode
       ];
 }

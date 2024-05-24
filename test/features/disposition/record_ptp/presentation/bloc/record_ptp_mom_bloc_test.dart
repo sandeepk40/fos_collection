@@ -2519,7 +2519,7 @@ void main() {
       when(() =>
               mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
           .thenAnswer((_) => [
-                RestrictionType.network,
+                RestrictionType.mobileData,
                 RestrictionType.airplane,
                 RestrictionType.gps,
                 RestrictionType.autoTimeZone
@@ -2530,7 +2530,7 @@ void main() {
       await untilCalled(() =>
           mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions());
       var capturedState = recordPtpMomBloc.state.copyWith(restriction: [
-        RestrictionType.network,
+        RestrictionType.mobileData,
         RestrictionType.airplane,
         RestrictionType.gps,
         RestrictionType.autoTimeZone
@@ -2545,7 +2545,7 @@ void main() {
       expect(capturedState.restriction,
           hasLength(greaterThan(0))); // Expect that the list has elements
       expect(mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions(),
-          contains(RestrictionType.network));
+          contains(RestrictionType.mobileData));
       expect(mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions(),
           contains(RestrictionType.airplane));
       expect(mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions(),

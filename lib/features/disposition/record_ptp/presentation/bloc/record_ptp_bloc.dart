@@ -152,17 +152,18 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     this.systemStatusManager = systemStatusManager ??
         SystemStatusManagerImpl(
             completeRequestList: [
-              RestrictionType.network,
+              RestrictionType.mobileData,
               RestrictionType.airplane,
               RestrictionType.gps,
               RestrictionType.autoTimeZone
             ],
             mandatoryRequestList: [
-              RestrictionType.network,
+              RestrictionType.mobileData,
               RestrictionType.airplane,
               RestrictionType.gps,
               RestrictionType.autoTimeZone
             ],
+            carrierInfo: CarrierInfo(),
             connectivityHelper: ConnectivityHelperImpl(
                 connectivity: Connectivity(),
                 platformWrapper: SystemPlatformWrapper()),

@@ -83,15 +83,10 @@ class LinkedLoanScreen extends StatelessWidget {
 class LinkedLoanView extends StatefulWidget {
   final AccountDetailsEntity accountDetailsEntity;
   final LinkedLoanScreenActions? linkedLoanScreenActions;
-  final List<String>? preSelectedCategories;
-  final String? preSelectedSearch;
-  LinkedLoanView({
-    super.key,
-    required this.accountDetailsEntity,
-    this.linkedLoanScreenActions,
-    this.preSelectedCategories,
-    this.preSelectedSearch,
-  });
+  const LinkedLoanView(
+      {super.key,
+      required this.accountDetailsEntity,
+      this.linkedLoanScreenActions});
 
   @override
   State<LinkedLoanView> createState() => _LinkedLoanViewState();

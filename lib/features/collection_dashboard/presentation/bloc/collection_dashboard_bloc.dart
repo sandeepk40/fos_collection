@@ -203,12 +203,15 @@ class CollectionDashboardBloc
         clock.now();
     if (userOfflineAppAccessCount >=
             MasterConfig.dataConfig.offlineUsageLockDays &&
-        ((clock.now()).difference(lastAppAccessDate) >= Duration(days: 1))) {
+        (getOnlyDate(clock.now())
+                .difference(getOnlyDate(lastAppAccessDate))
+                .inDays >=
+            1)) {
       emit(state.copyWith(alert: CollectionDashboardAlert.lockUser));
     } else {
-      localStorage.setItem(
+      await localStorage.setItem(
           key: LocalStorageConstants.offlineAppAccessCountKey, value: 0);
-      localStorage.setItem(
+      await localStorage.setItem(
           key: LocalStorageConstants.lastAppAccessDateKey, value: clock.now());
     }
     emit(state.copyWith(
@@ -231,5 +234,10 @@ class CollectionDashboardBloc
   @override
   Future<void> onSyncAlreadyCompleted() async {
     await remoteConfigRepository.storeRemoteConfigData();
+  }
+
+  DateTime getOnlyDate(DateTime date) {
+    return date.copyWith(
+        hour: 0, minute: 0, second: 0, millisecond: 0, microsecond: 0);
   }
 }

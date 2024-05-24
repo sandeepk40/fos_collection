@@ -53,7 +53,7 @@ class _AllocatedAccountApi implements AllocatedAccountApi {
       r'pageSize': pageSize,
       r'collectionStatus': collectionStatus,
       r'ageing': ageing,
-      r'FilterByFE': filterByFE,
+      r'filterByFE': filterByFE,
       r'rollRate': rollRate,
       r'actions': actions,
       r'frequencyOfPayments': frequencyOfPayments,

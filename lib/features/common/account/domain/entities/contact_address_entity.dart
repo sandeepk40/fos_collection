@@ -10,6 +10,7 @@ class AddressEntity with EquatableMixin {
   final String? addressLine3;
   final String? city;
   final String? state;
+  final String? zipCode;
   final bool? isAddressValid;
 
   AddressEntity(
@@ -20,6 +21,7 @@ class AddressEntity with EquatableMixin {
       this.addressLine3,
       this.city,
       this.state,
+      this.zipCode,
       this.isAddressValid});
 
   AddressEntity copyWith() {
@@ -31,6 +33,7 @@ class AddressEntity with EquatableMixin {
         addressLine3: addressLine3,
         city: city,
         state: state,
+        zipCode: zipCode,
         isAddressValid: isAddressValid);
   }
 
@@ -43,6 +46,7 @@ class AddressEntity with EquatableMixin {
         addressLine3,
         city,
         state,
+    zipCode,
         isAddressValid
       ];
 

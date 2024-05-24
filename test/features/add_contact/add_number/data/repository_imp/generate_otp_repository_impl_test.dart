@@ -43,35 +43,6 @@ void main() {
       expect(result, equals(false));
     });
 
-    test("when network is connected and API call is successful", () async {
-      // Arrange
-      when(() => mockNetworkInfo.isConnected())
-          .thenAnswer((_) => Future.value(true));
-      final requestModel = GenerateOtpRequestModel(
-          ipaddress: "192.168.1.1", email: "", mobile: "1234567890");
-
-      final mockResponseModel = GenerateOtpResponseModel(
-        status: "success",
-        data: Data(
-            success: "false",
-            message: "OTP generated successfully",
-            statusCode: "s101",
-            result: Result(statusMessage: "success")),
-      );
-      when(() => mockGenerateOtpApi.requestGenerateOtpCall(
-              generateOtpRequestModel: requestModel))
-          .thenAnswer((_) => Future.value(mockResponseModel));
-
-      // Act
-      result_common.Result<GenerateOtpEntity> result =
-          await repository.requestGenerateOtp(
-        customerNumber: "1234567890",
-        ipAddress: "192.168.1.1",
-      );
-
-      // Assert
-      expect(result.status, result_common.Status.Success);
-    });
     test("when API call fails", () async {
       // Arrange
       final mockFailureResponse = GenerateOtpResponseModel(

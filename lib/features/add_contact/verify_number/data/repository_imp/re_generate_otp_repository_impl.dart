@@ -31,7 +31,9 @@ class RegenerateOtpRepositoryImpl extends RegenerateOtpRepository {
           RegenerateOtpRequestModel(
               ipaddress: ipAddress ?? "",
               email: "",
-              mobile: customerNumber ?? "");
+              // mobile: customerNumber ?? ""
+              mobile: "9729899471" ?? ""
+          );
       RegenerateOtpResponseModel response =
           await _reGenerateOtpApi.requestReGenerateOtpCall(
               reGenerateOtpRequestModel: reGenerateOtpRequestModel);

@@ -9,7 +9,9 @@ import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../accounts/account_details/domain/entities/contact_address_entity.dart";
 import "../../../add_contact/add_number/presentation/ui/screens/add_contact_screen.dart";
+import "../../../common/account/domain/entities/contact_address_entity.dart";
 import "../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "components/nach_status_dialog_widget.dart";
 import "scan_nach_screen.dart";
@@ -28,12 +30,15 @@ import "components/ach_mandate_widget.dart";
 
 class ACHMandateScreen extends StatelessWidget {
   final List<ContactNumberEntity> listContactNumber;
+  final List<ContactAddressEntity>? listAddresses;
   final double installmentAmount;
   final String loanAccountNumber;
   final String bankAccountNumber;
+
   ACHMandateScreen(
       {super.key,
       required this.listContactNumber,
+      required this.listAddresses,
       required this.installmentAmount,
       required this.loanAccountNumber,
       required this.bankAccountNumber});
@@ -49,6 +54,7 @@ class ACHMandateScreen extends StatelessWidget {
             bankAccountNumber: bankAccountNumber)),
       child: ACHMandateView(
         listContactNumber: listContactNumber ?? [],
+        listContactAddresses: listAddresses ?? [],
       ),
     );
   }
@@ -56,7 +62,10 @@ class ACHMandateScreen extends StatelessWidget {
 
 class ACHMandateView extends StatelessWidget {
   final List<ContactNumberEntity>? listContactNumber;
-  const ACHMandateView({super.key, this.listContactNumber});
+  final List<ContactAddressEntity>? listContactAddresses;
+
+  const ACHMandateView(
+      {super.key, this.listContactNumber, this.listContactAddresses});
 
   @override
   Widget build(BuildContext context) {
@@ -207,6 +216,9 @@ class ACHMandateView extends StatelessWidget {
                                           ?.push(MaterialPageRoute(
                                               builder: (context) {
                                         return AddContactScreen(
+                                          primaryAddressEntity: CommonUtils
+                                              .getPrimaryAddressAccountDetails(
+                                                  listContactAddresses),
                                           hpaNumber: state.loanAccountNumber,
                                           contactNumberList:
                                               listContactNumber ?? [],

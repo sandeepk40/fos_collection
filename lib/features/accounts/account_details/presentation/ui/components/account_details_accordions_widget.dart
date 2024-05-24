@@ -3,6 +3,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/entity/contact_number_entity.dart";
+import "../../../domain/entities/contact_address_entity.dart";
 import "../../../domain/entities/payment_history_entity.dart";
 import "legal_history_widget.dart";
 import "linked_loan_details_widget.dart";
@@ -20,12 +21,14 @@ import "bureau_history_widget.dart";
 class AccountDetailsAccordionsWidget extends StatelessWidget {
   final AccountDetailsEntity entity;
   final List<ContactNumberEntity>? listContactNumber;
+
   AccountDetailsAccordionsWidget(
       {super.key,
       required this.entity,
       required this.printData,
       this.listContactNumber,
       required this.onPennyDropYesButtonTapped});
+
   Function(PaymentHistoryItemEntity, PaymentHistoryEntity) printData;
   Function(PaymentHistoryEntity? paymentHistoryEntity)
       onPennyDropYesButtonTapped;
@@ -115,16 +118,19 @@ class AccountDetailsAccordionsWidget extends StatelessWidget {
         );
       case AccAccordionType.paymentHistory:
         return PaymentHistoryWidget(
-            installmentAmount: entity.loanDetailsEntity?.installmentAmount,
-            listContactNumber: listContactNumber ?? [],
-            paymentHistoryEntity: entity.paymentHistoryEntity,
-            isOffline: entity.isOffline ?? false,
-            printData: printData,
-            borrowerDetailsEntity: entity.borrowerDetailsEntity,
-            coBorrowerEntity: entity.coBorrowerEntity,
-            onPennyDropYesButtonTapped: () {
-              onPennyDropYesButtonTapped.call(entity.paymentHistoryEntity);
-            });
+          installmentAmount: entity.loanDetailsEntity?.installmentAmount,
+          listContactNumber: listContactNumber ?? [],
+          paymentHistoryEntity: entity.paymentHistoryEntity,
+          isOffline: entity.isOffline ?? false,
+          printData: printData,
+          borrowerDetailsEntity: entity.borrowerDetailsEntity,
+          coBorrowerEntity: entity.coBorrowerEntity,
+          onPennyDropYesButtonTapped: () {
+            onPennyDropYesButtonTapped.call(entity.paymentHistoryEntity);
+          },
+          listContactAddresses:
+              entity.borrowerDetailsEntity?.contactAddress ?? [],
+        );
       case AccAccordionType.locationHistory:
         return LocationHistoryWidget(
             locationHistoryEntity: entity.locationHistoryEntity);

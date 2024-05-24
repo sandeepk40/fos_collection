@@ -11,6 +11,7 @@ import "package:fos_collection/features/add_contact/add_number/presentation/bloc
 import "package:fos_collection/features/add_contact/add_number/presentation/ui/screens/add_contact_screen.dart";
 import "package:fos_collection/features/add_contact/add_number/presentation/ui/screens/add_contact_screen_actions.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
+import "package:fos_collection/features/common/account/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
@@ -32,6 +33,7 @@ class MockAddContactScreenActions extends Mock
   @override
   Future<void> openOtpVerifictaionAddContactScreen(
       {required String hpaNumber,
+      required AddressEntity? primaryAddressEntity,
       required String primaryMobileNumber,
       required String mobileNumber}) async {}
 

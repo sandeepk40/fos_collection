@@ -15,6 +15,7 @@ import "../../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../../core/constants/allocated_accounts_widget_keys.dart";
 import "../../../../../../core/extensions/context_extensions.dart";
 import "../../../../../../core/utils/add_contact_dialog_helper.dart";
+import "../../../../../common/account/domain/entities/contact_address_entity.dart";
 import "../../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../bloc/verify_otp_bloc.dart";
 
@@ -23,17 +24,20 @@ class OtpForAddContactScreen extends StatelessWidget {
       {super.key,
       required this.mobileNumber,
       required this.hpaNumber,
+      required this.primaryAddressEntity,
       required this.primaryMobileNumber});
 
   final String mobileNumber;
   final String hpaNumber;
   final String primaryMobileNumber;
+  final AddressEntity? primaryAddressEntity;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => VerifyOtpBloc()..add(OnOtpStartTimer()),
       child: OtpForAddContactScreenView(
+          primaryAddressEntity: primaryAddressEntity,
           hpaNumber: hpaNumber,
           mobileNumber: mobileNumber,
           primaryMobileNumber: primaryMobileNumber),
@@ -46,10 +50,12 @@ class OtpForAddContactScreenView extends StatelessWidget {
       {super.key,
       required this.mobileNumber,
       required this.hpaNumber,
+      required this.primaryAddressEntity,
       required this.primaryMobileNumber});
 
   final String mobileNumber;
   final String hpaNumber;
+  final AddressEntity? primaryAddressEntity;
   final String primaryMobileNumber;
   FocusNode pinFocusNode = FocusNode();
   TextEditingController pinController = TextEditingController();
@@ -108,6 +114,9 @@ class OtpForAddContactScreenView extends StatelessWidget {
                 title: context.collectionCommonLocalization.otpTimeout,
                 subTitle: context.collectionCommonLocalization
                     .otpTimeoutMessage(kOTPResendMaxLimit),
+                onClickOk: () {
+                  collectionGlobalNavigatorKey.currentState?.pop();
+                },
                 isDismissBackScreen: true);
           } else if (state.alert == VerifyOtpAlert.OTPExpired) {
             AddContactDialogHelper.showPopupForOTPScreen(
@@ -137,6 +146,9 @@ class OtpForAddContactScreenView extends StatelessWidget {
                 buildContext: context,
                 title: context.collectionCommonLocalization.newNumberAdded,
                 subTitle: context.collectionCommonLocalization.otpSuccess,
+                onClickOk: () {
+                  collectionGlobalNavigatorKey.currentState?.pop(true);
+                },
                 isDismissBackScreen: true);
           }
         }, builder: (context, state) {
@@ -200,8 +212,8 @@ class OtpForAddContactScreenView extends StatelessWidget {
                             onCompleted: (pin) {
                               pinFocusNode.unfocus();
                               context.read<VerifyOtpBloc>().add(
-                                  OnVerifyOtpForPrimaryNo(
-                                      pin, mobileNumber, hpaNumber));
+                                  OnVerifyOtpForPrimaryNo(pin, mobileNumber,
+                                      hpaNumber, primaryAddressEntity));
                             },
                             onChanged: (value) {},
                             focusNode: pinFocusNode,
@@ -259,7 +271,7 @@ class OtpForAddContactScreenView extends StatelessWidget {
                             child: Align(
                               alignment: Alignment.centerRight,
                               child: Text(
-                                "${context.collectionCommonLocalization.otpExpire} ${state.otpExpiryDurationMinute ?? 0}:${state.otpExpiryDurationSecond ?? 0}",
+                                "${context.collectionCommonLocalization.otpExpire} ${(state.otpExpiryDurationMinute ?? 0).toString().padLeft(2, '0')}:${(state.otpExpiryDurationSecond ?? 0).toString().padLeft(2, '0')}",
                                 style: AppFonts.georamaRegular14
                                     .copyWith(color: AppColors.primaryRed),
                               ),

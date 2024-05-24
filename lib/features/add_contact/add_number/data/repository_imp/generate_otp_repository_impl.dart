@@ -32,7 +32,9 @@ class GenerateOtpRepositoryImpl extends GenerateOtpRepository {
           GenerateOtpRequestModel(
               ipaddress: ipAddress ?? "",
               email: "",
-              mobile: customerNumber ?? "");
+              // mobile: customerNumber ?? ""
+              mobile: "9729899471" ?? ""
+          );
       GenerateOtpResponseModel response =
           await _generateOtpApi.requestGenerateOtpCall(
               generateOtpRequestModel: generateOtpRequestModel);

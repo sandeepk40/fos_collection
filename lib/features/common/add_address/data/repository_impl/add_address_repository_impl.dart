@@ -161,6 +161,7 @@ class AddAddressRepositoryImpl extends AddAddressRepository {
   Future<Result<AddAddressResponseModel>> addContactNumberForHpa(
       {required String hpaNumber,
       required String phoneNumber,
+      required String addressType,
       required AddAddressEntity addAddressEntity}) async {
     if (await networkInfo.isConnected() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
@@ -170,9 +171,9 @@ class AddAddressRepositoryImpl extends AddAddressRepository {
           isPrimaryNumber: true,
           isPrimaryAddress: false,
           isAddContact: true,
-          city: addAddressEntity. cityVillage,
+          city: addAddressEntity.cityVillage,
           state: addAddressEntity.state,
-          addressType: "",
+          addressType: addressType,
           zipCode: addAddressEntity.pincode,
           addressLine1: addAddressEntity.addressLine1,
           addressLine2: addAddressEntity.addressLine2,

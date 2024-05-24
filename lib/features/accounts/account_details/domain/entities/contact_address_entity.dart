@@ -7,6 +7,7 @@ class ContactAddressEntity {
   String? city;
   String? state;
   String? type;
+  String? zipCode;
   bool? isAddressValid;
   bool? isMainContact;
   int? addressIndex;
@@ -18,6 +19,7 @@ class ContactAddressEntity {
     this.city,
     this.state,
     this.type,
+    this.zipCode,
     this.isAddressValid,
     this.isMainContact,
     this.addressIndex,
@@ -31,6 +33,7 @@ class ContactAddressEntity {
       city: city,
       state: state,
       type: type,
+      zipCode: zipCode,
       isAddressValid: isAddressValid,
       isMainContact: isMainContact,
       addressIndex: addressIndex,

@@ -21,7 +21,7 @@ abstract class AddAddressRepository {
 
   Future<Result<AddAddressResponseModel>> addContactNumberForHpa(
       {required String hpaNumber,
-        required String phoneNumber,
-        required AddAddressEntity addAddressEntity});
-
+      required String phoneNumber,
+      required String addressType,
+      required AddAddressEntity addAddressEntity});
 }

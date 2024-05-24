@@ -12,14 +12,12 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../../core/components/search_widget_component.dart";
 import "../../../../../../core/constants/allocated_accounts_widget_keys.dart";
-import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../../core/extensions/context_extensions.dart";
 import "../../../../../../core/utils/add_contact_dialog_helper.dart";
-import "../../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
-import "../../../../verify_number/presentation/ui/screens/otp_screen_add_contact.dart";
+import "../../../../../common/account/domain/entities/contact_address_entity.dart";
 import "../../bloc/add_contact_bloc.dart";
 import "add_contact_screen_actions.dart";
 
@@ -28,12 +26,14 @@ class AddContactScreen extends StatelessWidget {
     super.key,
     required this.hpaNumber,
     this.contactNumberList,
+    this.primaryAddressEntity,
     this.addContactScreenActions,
   });
 
   final String hpaNumber;
   final List<ContactNumberEntity>? contactNumberList;
   final AddContactScreenActions? addContactScreenActions;
+  final AddressEntity? primaryAddressEntity;
 
   @override
   Widget build(BuildContext context) {
@@ -43,6 +43,7 @@ class AddContactScreen extends StatelessWidget {
             addContactScreenActions:
                 addContactScreenActions ?? AddContactScreenActions(),
             hpaNumber: hpaNumber,
+            primaryAddressEntity: primaryAddressEntity,
             contactNumberList: contactNumberList));
   }
 }
@@ -53,6 +54,7 @@ class AddContactScreenView extends StatelessWidget {
   final maxCharForInput = 10;
   final jsonFc = "FC_Disposition";
   final AddContactScreenActions? addContactScreenActions;
+  final AddressEntity? primaryAddressEntity;
 
   TextEditingController textEditingController = TextEditingController();
 
@@ -60,6 +62,7 @@ class AddContactScreenView extends StatelessWidget {
     required this.hpaNumber,
     this.contactNumberList,
     this.addContactScreenActions,
+    this.primaryAddressEntity,
   });
 
   @override
@@ -113,6 +116,7 @@ class AddContactScreenView extends StatelessWidget {
         if (state.status == AddContactStatus.success) {
           addContactScreenActions?.openOtpVerifictaionAddContactScreen(
               hpaNumber: hpaNumber,
+              primaryAddressEntity: primaryAddressEntity,
               primaryMobileNumber: state.data?.primaryMobileNumber ?? "",
               mobileNumber: state.data?.mobileNumber ?? "");
         }

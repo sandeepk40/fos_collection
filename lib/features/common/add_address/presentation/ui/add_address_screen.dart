@@ -21,6 +21,7 @@ import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
+import "../../../master_config.dart";
 import "../../add_address_widget_keys.dart";
 import "../../domain/entities/add_address_enums.dart";
 import "../bloc/add_address_bloc.dart";
@@ -284,6 +285,9 @@ class _AddAdressViewState extends State<AddAdressView> {
                               ),
                               OutlinedTextFieldWidgetV2(
                                 hintText: "",
+                                showCharCount: true,
+                                maxChars:
+                                    MasterConfig.dataConfig.kAddressMaxLength,
                                 labelText: context
                                     .collectionCommonLocalization.addressLine1,
                                 textEditingController:
@@ -293,6 +297,9 @@ class _AddAdressViewState extends State<AddAdressView> {
                               ),
                               OutlinedTextFieldWidgetV2(
                                 hintText: "",
+                                showCharCount: true,
+                                maxChars:
+                                    MasterConfig.dataConfig.kAddressMaxLength,
                                 labelText: context
                                     .collectionCommonLocalization.addressLine2,
                                 textEditingController:
@@ -302,6 +309,9 @@ class _AddAdressViewState extends State<AddAdressView> {
                               ),
                               OutlinedTextFieldWidgetV2(
                                 hintText: "",
+                                showCharCount: true,
+                                maxChars:
+                                    MasterConfig.dataConfig.kAddressMaxLength,
                                 labelText: context
                                     .collectionCommonLocalization.addressLine3,
                                 textEditingController:

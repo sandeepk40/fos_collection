@@ -152,7 +152,7 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
           }
           break;
 
-          case "offlineUsageLockDays":
+        case "offlineUsageLockDays":
           var value = getFirstValue<int>(item.configValues);
           if (value != null) {
             MasterConfig.dataConfig.offlineUsageLockDays = value;
@@ -187,6 +187,24 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
           break;
 
         case "kAddCommentsMaxLength":
+          var value = getFirstValue<int>(item.configValues);
+          if (value != null) {
+            MasterConfig.dataConfig.kAddCommentsMaxLength = value;
+          }
+          break;
+
+        case "AddressMaxLength":
+          var value = getFirstValue<int>(item.configValues);
+          if (value != null) {
+            MasterConfig.dataConfig.kAddressMaxLength = value;
+          }
+          break;
+
+        case "PhoneNumberMaxLength":
+          var value = getFirstValue<int>(item.configValues);
+          if (value != null) {
+            MasterConfig.dataConfig.kPhoneNumberMaxLength = value;
+          }
           break;
 
         case "kMaxFileLengthForAttactment":

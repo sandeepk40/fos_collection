@@ -127,9 +127,14 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
 
   FutureOr<void> _onInitialEvent(
       LinkedLoanInitialEvent event, Emitter<LinkedLoanState> emit) async {
-    emit(state.copyWith(status: LinkedLoanStatus.loading));
-    bool isSearch = false;
     final accountDetail = event.accountDetailsEntity;
+    emit(state.copyWith(
+      status: LinkedLoanStatus.loading,
+      userName: accountDetail.borrowerDetailsEntity?.isIndividual ?? false
+          ? accountDetail.borrowerDetailsEntity?.name()
+          : accountDetail.borrowerDetailsEntity?.entityName,
+    ));
+    bool isSearch = false;
     if (accountDetail.customerDetailsEntity?.clusterId != null &&
         accountDetail.hpaNumber != null) {
       _resetLinkedLoanEntity();

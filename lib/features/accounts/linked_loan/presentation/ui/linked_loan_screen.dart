@@ -383,28 +383,19 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
                                                           (linkedLoanAccount
                                                                   ?.isAllocatedToMyReportee ??
                                                               false))) {
-                                                    widget.linkedLoanScreenActions?.navigateToAccountDetailScreen(
-                                                        context,
-                                                        hpaNumber:
-                                                            linkedLoanAccount
-                                                                ?.hpaNo,
-                                                        contactNumbers: state
-                                                                .linkedLoanDataEntity
-                                                                ?.contactNumberList ??
-                                                            [],
-                                                        userName: widget
-                                                                    .accountDetailsEntity
-                                                                    .borrowerDetailsEntity
-                                                                    ?.isIndividual ??
-                                                                false
-                                                            ? widget
-                                                                .accountDetailsEntity
-                                                                .borrowerDetailsEntity
-                                                                ?.name()
-                                                            : widget
-                                                                .accountDetailsEntity
-                                                                .borrowerDetailsEntity
-                                                                ?.entityName);
+                                                    widget
+                                                        .linkedLoanScreenActions
+                                                        ?.navigateToAccountDetailScreen(
+                                                            context,
+                                                            hpaNumber:
+                                                                linkedLoanAccount
+                                                                    ?.hpaNo,
+                                                            contactNumbers: state
+                                                                    .linkedLoanDataEntity
+                                                                    ?.contactNumberList ??
+                                                                [],
+                                                            userName:
+                                                                state.userName);
                                                   } else {
                                                     _nonAllocatedUserPopup(
                                                         context,
@@ -439,9 +430,8 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
                                                                     .linkedLoanDataEntity
                                                                     ?.contactNumberList ??
                                                                 [],
-                                                            userName: state
-                                                                .linkedLoanDataEntity
-                                                                ?.customerName);
+                                                            userName:
+                                                                state.userName);
                                                   }
                                                 }
                                               },

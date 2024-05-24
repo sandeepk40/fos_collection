@@ -80,7 +80,7 @@ const String kViewAll = "View All";
 const String kBureauContactDetails = "Bureau contact details";
 //account_details_entity.dart
 const String kBusinessLine = "Business\nline";
-const String kNoOfAccounts = "No. of\naccounts";
+const String kNoOfAccounts = "Number of\naccounts";
 const String kNpcBdDlCaseCount = "NPC/BD/DL case count";
 const String kAmountOverdue = "Amount overdue";
 const String kDueDate = "Due Date";

@@ -193,12 +193,12 @@ class AccountDetailsEntity extends Equatable {
     return data;
   }
 
-  String getLinkedLoanDetailsCount() {
+  int getLinkedLoanDetailsCount() {
     int noOfAccountsTotal = 0;
     linkedLoanEntity?.forEach((linkedLoanData) {
       noOfAccountsTotal += (linkedLoanData.noOfAccounts ?? 0);
     });
-    return "$noOfAccountsTotal";
+    return noOfAccountsTotal;
   }
 
   @override

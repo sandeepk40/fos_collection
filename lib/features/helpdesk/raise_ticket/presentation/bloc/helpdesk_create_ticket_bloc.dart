@@ -30,7 +30,6 @@ part "helpdesk_create_ticket_event.dart";
 
 part "helpdesk_create_ticket_state.dart";
 
-
 class RaiseTicketHelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
   var data = RaiseATicketData();
   late RaiseTicketHelpdeskRepository repository;
@@ -163,7 +162,7 @@ class RaiseTicketHelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
     if (userInfoEntity.emailId != "") {
       var request = HelpdeskCreateTicketRequestModel(
           email: userInfoEntity.emailId ?? "",
-          applicationName: "FOS APP",
+          applicationName: "FOS - Collections",
           subCategory1: data.selectedIssue,
           subCategory2: data.selectedSubIssue,
           briefDescription: data.comments.isEmpty ? "None" : data.comments,

@@ -493,14 +493,15 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
             Navigator.pop(context);
             widget.linkedLoanScreenActions?.onRecordPTPAndMOMButtonTap(
                 linkedLoanContext, hpaNumber,
-                accountDetailsEntity: widget.accountDetailsEntity,
-                preSelectedCategories: widget.preSelectedCategories,
-                preSelectedSearch: widget.preSelectedSearch);
+                accountDetailsEntity: widget.accountDetailsEntity);
           },
           onSecondaryButtonClick: () {
             Navigator.pop(context);
-            widget.linkedLoanScreenActions
-                ?.onPaymentButtonTap(linkedLoanContext, hpaNumber);
+            widget.linkedLoanScreenActions?.onPaymentButtonTap(
+              linkedLoanContext,
+              hpaNumber,
+              accountDetailsEntity: widget.accountDetailsEntity,
+            );
           },
           isCloseButtonVisible: true,
           onCloseButtonClick: () {

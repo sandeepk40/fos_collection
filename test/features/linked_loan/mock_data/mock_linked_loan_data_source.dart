@@ -3,6 +3,7 @@ import "dart:convert";
 import "package:flutter/material.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/entity/contact_number_entity.dart";
+import "package:fos_collection/features/accounts/account_details/domain/entities/account_details_entity.dart";
 import "package:fos_collection/features/accounts/linked_loan/data/datasource/remote/linked_loan_api.dart";
 import "package:fos_collection/features/accounts/linked_loan/data/model/linked_loan_response_model.dart";
 import "package:fos_collection/features/accounts/linked_loan/presentation/ui/linked_loan_screen_actions.dart";
@@ -304,13 +305,14 @@ class MockLinkedLoanScreenActions extends Mock
 
   @override
   Future<void> onRecordPTPAndMOMButtonTap(
-      BuildContext context, String? hpaNumber) async {
+      BuildContext context, String? hpaNumber,
+      {AccountDetailsEntity? accountDetailsEntity}) async {
     collectionGlobalNavigatorKey.currentState?.push(recordPtpScreen);
   }
 
   @override
-  Future<void> onPaymentButtonTap(
-      BuildContext context, String? hpaNumber) async {
+  Future<void> onPaymentButtonTap(BuildContext context, String? hpaNumber,
+      {AccountDetailsEntity? accountDetailsEntity}) async {
     collectionGlobalNavigatorKey.currentState?.push(recordPtpScreen);
   }
 }

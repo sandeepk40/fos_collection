@@ -30,21 +30,22 @@ class LinkedLoanScreenActions {
 
   Future<void> onRecordPTPAndMOMButtonTap(
       BuildContext context, String? hpaNumber,
-      {AccountDetailsEntity? accountDetailsEntity,
-      List<String>? preSelectedCategories,
-      String? preSelectedSearch}) async {
+      {AccountDetailsEntity? accountDetailsEntity}) async {
     collectionGlobalNavigatorKey.currentState?.push(
-        MaterialPageRoute(builder: (context) {
-      return RecordPtpPage(
-        hpaNumber: hpaNumber ?? "",
-        isAllocatedUser: false,
-      );
-    })).then((value) => context.read<LinkedLoanBloc>().add(
+      MaterialPageRoute(
+        builder: (context) {
+          return RecordPtpPage(
+            hpaNumber: hpaNumber ?? "",
+            isAllocatedUser: false,
+          );
+        },
+      ),
+    ).then((value) => context.read<LinkedLoanBloc>().add(
         FetchLinkedLoanEvent(accountDetailsEntity ?? AccountDetailsEntity())));
   }
 
-  Future<void> onPaymentButtonTap(
-      BuildContext context, String? hpaNumber) async {
+  Future<void> onPaymentButtonTap(BuildContext context, String? hpaNumber,
+      {AccountDetailsEntity? accountDetailsEntity}) async {
     collectionGlobalNavigatorKey.currentState?.push(
       MaterialPageRoute(
         builder: (context) {
@@ -55,6 +56,7 @@ class LinkedLoanScreenActions {
               isCollectPaymentStatus: true);
         },
       ),
-    );
+    ).then((value) => context.read<LinkedLoanBloc>().add(
+        FetchLinkedLoanEvent(accountDetailsEntity ?? AccountDetailsEntity())));
   }
 }

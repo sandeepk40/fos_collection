@@ -388,20 +388,28 @@ class _LinkedLoanViewState extends State<LinkedLoanView> {
                                                           (linkedLoanAccount
                                                                   ?.isAllocatedToMyReportee ??
                                                               false))) {
-                                                    widget
-                                                        .linkedLoanScreenActions
-                                                        ?.navigateToAccountDetailScreen(
-                                                            context,
-                                                            hpaNumber:
-                                                                linkedLoanAccount
-                                                                    ?.hpaNo,
-                                                            contactNumbers: state
-                                                                    .linkedLoanDataEntity
-                                                                    ?.contactNumberList ??
-                                                                [],
-                                                            userName: state
+                                                    widget.linkedLoanScreenActions?.navigateToAccountDetailScreen(
+                                                        context,
+                                                        hpaNumber:
+                                                            linkedLoanAccount
+                                                                ?.hpaNo,
+                                                        contactNumbers: state
                                                                 .linkedLoanDataEntity
-                                                                ?.customerName);
+                                                                ?.contactNumberList ??
+                                                            [],
+                                                        userName: widget
+                                                                    .accountDetailsEntity
+                                                                    .borrowerDetailsEntity
+                                                                    ?.isIndividual ??
+                                                                false
+                                                            ? widget
+                                                                .accountDetailsEntity
+                                                                .borrowerDetailsEntity
+                                                                ?.name()
+                                                            : widget
+                                                                .accountDetailsEntity
+                                                                .borrowerDetailsEntity
+                                                                ?.entityName);
                                                   } else {
                                                     _nonAllocatedUserPopup(
                                                         context,

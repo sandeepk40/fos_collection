@@ -264,6 +264,13 @@ class SelectBankAccountBloc
           isSubmittable: addBankAccountEntity?.isAllInputValid(),
           accountNumberErrMessage: NACHConstants.kAccountAlreadyExist,
           status: SelectBankAccountStatus.showAddAccountBottomSheet));
+      if(event.confirmAccountNumber == event.accountNumber){
+        emit(state.copyWith(
+            isSubmittable: addBankAccountEntity?.isAllInputValid(),
+            confirmAccountNumberErrMessage:
+            NACHConstants.kAccountAlreadyExist,
+            status: SelectBankAccountStatus.showAddAccountBottomSheet));
+      }
     } else if (event.accountNumber.length >
         NACHConstants.kAccountNumberMaxLength) {
       addBankAccountEntity?.accountNumber = null;

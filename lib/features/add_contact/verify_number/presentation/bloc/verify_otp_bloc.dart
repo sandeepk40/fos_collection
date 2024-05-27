@@ -197,17 +197,15 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
   ) async {
     AddAddressEntity addAddressEntity = AddAddressEntity();
     String addressType = kPermanentAddressType;
-    PinCodeAddressEnity? pinCodeAddressEnity =
-        addAddressRepository?.getAddressFromZipCode("135002" ?? "135002");
+    PinCodeAddressEnity? pinCodeAddressEnity = addAddressRepository
+        ?.getAddressFromZipCode(primaryAddressEnity?.zipCode ?? "");
     addAddressEntity.addressLine1 = primaryAddressEnity?.addressLine1;
     addAddressEntity.addressLine2 = primaryAddressEnity?.addressLine2;
     addAddressEntity.addressLine3 = primaryAddressEnity?.addressLine3;
-    addAddressEntity.pincode = "135002" ?? "135002";
-    addAddressEntity.cityVillage =
-        pinCodeAddressEnity?.cities?.first.subAddressValue ?? "";
-    // addAddressEntity.cityVillageCode =
-    //     pinCodeAddressEnity?.cities?.first.subAddressCode ?? "";
-    addAddressEntity.cityVillageCode = "6071";
+    addAddressEntity.pincode = primaryAddressEnity?.zipCode ?? "";
+    addAddressEntity.cityVillage = primaryAddressEnity?.city ?? "";
+    addAddressEntity.cityVillageCode =
+        pinCodeAddressEnity?.cities?.first.subAddressCode ?? "";
     addAddressEntity.taluka =
         pinCodeAddressEnity?.talukas?.first.subAddressValue ?? "";
     addAddressEntity.talukaCode =

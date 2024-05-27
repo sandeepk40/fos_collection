@@ -29,9 +29,7 @@ class VerifyOtpRepositoryImpl extends VerifyOtpRepository {
       final VerifyOtpRequestModel verifyOtpRequestModel = VerifyOtpRequestModel(
           ipaddress: ipAddress ?? "",
           otp: otp ?? "",
-          // mobile: customerNumber ?? ""
-          mobile: "9729899471" ?? ""
-      );
+          mobile: customerNumber ?? "");
       VerifyOtpResponseModel response = await verifyOtpApi.requestVerifyOtpCall(
           verifyOtpRequestModel: verifyOtpRequestModel);
       switch (checkResponseStatus(response.status ?? "")) {

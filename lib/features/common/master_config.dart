@@ -35,6 +35,9 @@ class _MasterDataConfig {
   int cashDueDayMaxLimit = 2;
   int chequeDdDueDayMaxLimit = 4;
   int offlineUsageLockDays = 2;
+  int kAddCommentsMaxLength = 500;
+  int kAddressMaxLength = 500;
+  int kPhoneNumberMaxLength = 10;
   List<DashboardDataEntity> dashboardDataEntities = [];
   List<PennyDropAndNameMatchingEntity> pennyDropNameMatchingEntities = [];
   double nachUpiInstallmentAmountLimit = 15000;

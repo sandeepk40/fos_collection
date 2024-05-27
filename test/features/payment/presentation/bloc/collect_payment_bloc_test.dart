@@ -58,7 +58,7 @@ void main() {
       when(() =>
               mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
           .thenAnswer((_) => [
-                RestrictionType.network,
+                RestrictionType.mobileData,
                 RestrictionType.airplane,
                 RestrictionType.gps,
                 RestrictionType.autoTimeZone
@@ -69,7 +69,7 @@ void main() {
       await untilCalled(() =>
           mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions());
       var capturedState = collectPaymentBloc.state.copyWith(restriction: [
-        RestrictionType.network,
+        RestrictionType.mobileData,
         RestrictionType.airplane,
         RestrictionType.gps,
         RestrictionType.autoTimeZone
@@ -82,7 +82,7 @@ void main() {
       expect(capturedState.restriction, isNotEmpty);
       expect(capturedState.key, isA<UniqueKey>());
       expect(mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions(),
-          contains(RestrictionType.network));
+          contains(RestrictionType.mobileData));
       expect(mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions(),
           contains(RestrictionType.airplane));
       expect(mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions(),

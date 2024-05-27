@@ -49,7 +49,14 @@ class CustomerDetailsWidget extends StatelessWidget {
             tileColor: kLightGreyColor,
             leading: const CircleAvatar(child: Icon(Icons.person)),
             title: Text(
-              userName.toString(),
+              userName?.isNotEmpty ?? false
+                  ? userName.toString()
+                  : (accountDetailsEntity.borrowerDetailsEntity?.isIndividual ??
+                              false
+                          ? accountDetailsEntity.borrowerDetailsEntity?.name()
+                          : accountDetailsEntity
+                              .borrowerDetailsEntity?.entityName) ??
+                      "",
               style: Theme.of(context).textTheme.displayLarge?.copyWith(
                   fontWeight: FontWeight.w600,
                   fontSize: Constants.kSize16,

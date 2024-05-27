@@ -103,6 +103,7 @@ class BankBranchDepositionBloc
               RestrictionType.gps,
               RestrictionType.autoTimeZone
             ],
+            carrierInfo: CarrierInfo(),
             connectivityHelper: ConnectivityHelperImpl(
                 connectivity: Connectivity(),
                 platformWrapper: SystemPlatformWrapper()),

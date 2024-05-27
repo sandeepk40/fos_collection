@@ -27,7 +27,7 @@ class AllocatedAccountOfflineResp {
   factory AllocatedAccountOfflineResp.fromJson(Map<String, dynamic> json) =>
       _$AllocatedAccountOfflineRespFromJson(json);
 
-// Map<String, dynamic> toJson() => _$AllocatedAccountOfflineRespToJson(this);
+  // Map<String, dynamic> toJson() => _$AllocatedAccountOfflineRespToJson(this);
 }
 
 @JsonSerializable()
@@ -46,7 +46,7 @@ class AllocatedAccountOfflineData {
   factory AllocatedAccountOfflineData.fromJson(Map<String, dynamic> json) =>
       _$AllocatedAccountOfflineDataFromJson(json);
 
-// Map<String, dynamic> toJson() => _$AllocatedAccountOfflineDataToJson(this);
+  // Map<String, dynamic> toJson() => _$AllocatedAccountOfflineDataToJson(this);
 }
 
 @JsonSerializable()
@@ -348,7 +348,7 @@ class AllocatedAccountOfflineModel {
   factory AllocatedAccountOfflineModel.fromJson(Map<String, dynamic> json) =>
       _$AllocatedAccountOfflineModelFromJson(json);
 
-// Map<String, dynamic> toJson() => _$AllocatedAccountOfflineModelToJson(this);
+  // Map<String, dynamic> toJson() => _$AllocatedAccountOfflineModelToJson(this);
 }
 
 @JsonSerializable()
@@ -378,7 +378,7 @@ class ContactNumberListModel {
   factory ContactNumberListModel.fromJson(Map<String, dynamic> json) =>
       _$ContactNumberListModelFromJson(json);
 
-// Map<String, dynamic> toJson() => _$ContactNumberListModelToJson(this);
+  // Map<String, dynamic> toJson() => _$ContactNumberListModelToJson(this);
 }
 
 @JsonSerializable()
@@ -407,6 +407,9 @@ class ContactAddressListModel {
   @JsonKey(name: "zipCode", defaultValue: "")
   final String? zipCode;
 
+  @JsonKey(name: "invalidAddress", defaultValue: false)
+  final bool? invalidAddress;
+
   ContactAddressListModel(
       {this.primaryBorrowerAddressId,
       this.primaryBorrowerAddressType,
@@ -414,13 +417,14 @@ class ContactAddressListModel {
       this.addressLine2,
       this.addressLine3,
       this.state,
+      this.city,
       this.zipCode,
-      this.city});
+      this.invalidAddress});
 
   factory ContactAddressListModel.fromJson(Map<String, dynamic> json) =>
       _$ContactAddressListModelFromJson(json);
 
-// Map<String, dynamic> toJson() => _$ContactAddressListModelToJson(this);
+  // Map<String, dynamic> toJson() => _$ContactAddressListModelToJson(this);
 }
 
 // @JsonSerializable()
@@ -473,7 +477,7 @@ class VehicleDetails {
   factory VehicleDetails.fromJson(Map<String, dynamic> json) =>
       _$VehicleDetailsFromJson(json);
 
-// Map<String, dynamic> toJson() => _$VehicleDetailsToJson(this);
+  // Map<String, dynamic> toJson() => _$VehicleDetailsToJson(this);
 }
 
 @JsonSerializable()
@@ -491,5 +495,5 @@ class LoanDetails {
   factory LoanDetails.fromJson(Map<String, dynamic> json) =>
       _$LoanDetailsFromJson(json);
 
-// Map<String, dynamic> toJson() => _$LoanDetailsToJson(this);
+  // Map<String, dynamic> toJson() => _$LoanDetailsToJson(this);
 }

@@ -10,19 +10,20 @@ class AddressEntity with EquatableMixin {
   final String? addressLine3;
   final String? city;
   final String? state;
-  final String? zipCode;
   final bool? isAddressValid;
+  final String? zipCode;
 
-  AddressEntity(
-      {this.primaryBorrowerAddressId,
-      this.primaryBorrowerAddressType,
-      this.addressLine1,
-      this.addressLine2,
-      this.addressLine3,
-      this.city,
-      this.state,
-      this.zipCode,
-      this.isAddressValid});
+  AddressEntity({
+    this.primaryBorrowerAddressId,
+    this.primaryBorrowerAddressType,
+    this.addressLine1,
+    this.addressLine2,
+    this.addressLine3,
+    this.city,
+    this.state,
+    this.isAddressValid,
+    this.zipCode,
+  });
 
   AddressEntity copyWith() {
     return AddressEntity(
@@ -33,8 +34,8 @@ class AddressEntity with EquatableMixin {
         addressLine3: addressLine3,
         city: city,
         state: state,
-        zipCode: zipCode,
-        isAddressValid: isAddressValid);
+        isAddressValid: isAddressValid,
+        zipCode: zipCode);
   }
 
   @override
@@ -46,7 +47,7 @@ class AddressEntity with EquatableMixin {
         addressLine3,
         city,
         state,
-    zipCode,
+        zipCode,
         isAddressValid
       ];
 
@@ -66,7 +67,7 @@ class AddressEntity with EquatableMixin {
   }
 
   String address() {
-    return "${addressString(addressLine1)} ${addressString(addressLine2)} ${addressString(addressLine3)} ${addressString(city)} ${addressString(state, delimiter: "")}"
+    return "${addressString(addressLine1)} ${addressString(addressLine2)} ${addressString(addressLine3)} ${addressString(city)} ${addressString(state, delimiter: "")} ${addressString(zipCode)}"
         .trim();
   }
 

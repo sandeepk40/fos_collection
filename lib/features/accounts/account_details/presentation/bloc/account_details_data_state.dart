@@ -198,7 +198,7 @@ class AccountDetailsDataState extends Equatable {
       isAlertListExpanded: isAlertListExpanded ?? this.isAlertListExpanded,
       accountDetailsListener: accountDetailsListener ?? null,
       isAddContact: isAddContact ?? this.isAddContact,
-      isAddAddress: isAddAddress ?? this.isAddAddress,
+      isAddAddress: isAddAddress ?? this.isAddAddress
     );
   }
 

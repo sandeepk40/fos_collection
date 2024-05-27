@@ -96,7 +96,8 @@ class AllocatedAccountOfflineEntityMapper {
                       addressLine3: e.addressLine3,
                       state: e.state,
                       city: e.city,
-                      zipCode: e.zipCode))
+                      zipCode: e.zipCode,
+                      invalidAddress: e.invalidAddress))
                   .toList() ??
               [],
           contactNumberDBList: e.contactNumberList

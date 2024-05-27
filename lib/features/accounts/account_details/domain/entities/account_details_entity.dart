@@ -108,7 +108,7 @@ class AccountDetailsEntity extends Equatable {
             loanBankAccountEntity ?? this.loanBankAccountEntity);
   }
 
-  List<AccordionEntity>? getAccordions({bool? paymentHistoryExpand = false }) {
+  List<AccordionEntity>? getAccordions({bool? paymentHistoryExpand = false}) {
     accordionsEntity = [
       AccordionEntity(
           isEnable: true,
@@ -191,6 +191,14 @@ class AccountDetailsEntity extends Equatable {
           isBoldText: true)
     ];
     return data;
+  }
+
+  int getLinkedLoanDetailsCount() {
+    int noOfAccountsTotal = 0;
+    linkedLoanEntity?.forEach((linkedLoanData) {
+      noOfAccountsTotal += (linkedLoanData.noOfAccounts ?? 0);
+    });
+    return noOfAccountsTotal;
   }
 
   @override

@@ -37,7 +37,7 @@ void main() {
         isUnDepositedPayments: false,
         unDepositedPaymentsErrMsg: "Some thing wrong",
         stateCounter: 99,
-        restriction: [RestrictionType.network],
+        restriction: [RestrictionType.mobileData],
         key: UniqueKey(),
       );
 
@@ -50,7 +50,7 @@ void main() {
       expect(
           updatedState.unDepositedPaymentsErrMsg, equals("Some thing wrong"));
       expect(updatedState.stateCounter, equals(99));
-      expect(updatedState.restriction, equals([RestrictionType.network]));
+      expect(updatedState.restriction, equals([RestrictionType.mobileData]));
       expect(updatedState.key, isNot(equals(originalState.key)));
     });
 

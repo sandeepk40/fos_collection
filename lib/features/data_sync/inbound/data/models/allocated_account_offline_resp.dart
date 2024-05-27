@@ -404,6 +404,12 @@ class ContactAddressListModel {
   @JsonKey(name: "state", defaultValue: "")
   final String? state;
 
+  @JsonKey(name: "zipCode", defaultValue: "")
+  final String? zipCode;
+
+  @JsonKey(name: "invalidAddress", defaultValue: false)
+  final bool? invalidAddress;
+
   ContactAddressListModel(
       {this.primaryBorrowerAddressId,
       this.primaryBorrowerAddressType,
@@ -411,7 +417,9 @@ class ContactAddressListModel {
       this.addressLine2,
       this.addressLine3,
       this.state,
-      this.city});
+      this.city,
+      this.zipCode,
+      this.invalidAddress});
 
   factory ContactAddressListModel.fromJson(Map<String, dynamic> json) =>
       _$ContactAddressListModelFromJson(json);

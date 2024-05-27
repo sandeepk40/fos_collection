@@ -289,7 +289,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                         addressLine2: e.addressLine2,
                         addressLine3: e.addressLine3,
                         state: e.state,
-                        city: e.city),
+                        city: e.city, zipCode: e.zipCode),
                   )
                   .toList(),
               loanDetailsEntity: LoanDetailsEntity(

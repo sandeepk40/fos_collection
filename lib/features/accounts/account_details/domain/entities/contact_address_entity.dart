@@ -10,6 +10,7 @@ class ContactAddressEntity {
   bool? isAddressValid;
   bool? isMainContact;
   int? addressIndex;
+  String? zipCode;
 
   ContactAddressEntity({
     this.addressLine1,
@@ -21,6 +22,7 @@ class ContactAddressEntity {
     this.isAddressValid,
     this.isMainContact,
     this.addressIndex,
+    this.zipCode,
   });
 
   ContactAddressEntity copyWith() {
@@ -34,6 +36,7 @@ class ContactAddressEntity {
       isAddressValid: isAddressValid,
       isMainContact: isMainContact,
       addressIndex: addressIndex,
+      zipCode: zipCode,
     );
   }
 
@@ -50,7 +53,7 @@ class ContactAddressEntity {
   }
 
   String address() {
-    return "${addressString(addressLine1)} ${addressString(addressLine2)} ${addressString(addressLine3)} ${addressString(city)} ${addressString(state, delimiter: "")}"
+    return "${addressString(addressLine1)} ${addressString(addressLine2)} ${addressString(addressLine3)} ${addressString(city)} ${addressString(state, delimiter: "")} ${addressString(zipCode)}"
         .trim();
   }
 

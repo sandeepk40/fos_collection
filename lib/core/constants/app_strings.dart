@@ -109,6 +109,7 @@ const String kCurrentAddress = "Current address";
 const String kOfficeAddress = "Office address";
 const String kMobileNumber = "Mobile number";
 const String kAltMobileNumber = "Alternate mobile number";
+const String kAlternateContact = "Alternate contact";
 const String kCustomerSegmentation = "Customer segmentation";
 const String kCustomerSegmentationSubtype = "Customer segmentation sub-type";
 const String kEntityName = "Entity Name";

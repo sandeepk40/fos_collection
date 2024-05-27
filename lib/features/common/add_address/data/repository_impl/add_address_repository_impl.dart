@@ -11,6 +11,7 @@ import "package:realm/realm.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
+import "../../../../../core/utils/common_utils.dart";
 import "../../../../../network/network_service.dart";
 import "../../../contact_address/data/datasource/remote/customer_contact_details_api.dart";
 import "../../../contact_address/data/repository_impl/cutomer_contact_details_repository_impl.dart";
@@ -169,12 +170,15 @@ class AddAddressRepositoryImpl extends AddAddressRepository {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
+      String contactTypeNotAdded =
+          CommonUtils.getContactTypeNotAdded(contactNumberEntity);
       AddAddressRequestModel addAddressRequestModel = AddAddressRequestModel(
           isPrimaryNumber: true,
           isPrimaryAddress: false,
           isAddContact: true,
           city: addAddressEntity.cityVillage,
           state: addAddressEntity.state,
+          contactType: contactTypeNotAdded,
           addressType: addressType,
           zipCode: addAddressEntity.pincode,
           addressLine1: addAddressEntity.addressLine1,

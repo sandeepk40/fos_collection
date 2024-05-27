@@ -37,7 +37,7 @@ class ContactNumberEntity extends Equatable {
     } else if (type?.toLowerCase() == kAlternateNumber.toLowerCase()) {
       return kAltMobileNumber;
     } else {
-      return ((type ?? "").isNotEmpty) ? type.toString() : kMobileNumber;
+      return type ?? "";
     }
   }
 

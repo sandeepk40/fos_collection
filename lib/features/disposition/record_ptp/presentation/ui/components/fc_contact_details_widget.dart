@@ -7,6 +7,7 @@ import "package:flutter/material.dart";
 
 import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/constants/app_colors.dart";
+import "../../../../../../core/constants/app_strings.dart";
 import "../../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../../core/extensions/collection_localization_extension.dart";
 
@@ -69,7 +70,7 @@ class FcContactDetailsWidget extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        contactEntity.contactTypeName().toString(),
+                        contactEntity.contactTypeName(),
                         style: AppFonts.georamaRegular12,
                       ),
                       SizedBox(height: Constants.kSize8),

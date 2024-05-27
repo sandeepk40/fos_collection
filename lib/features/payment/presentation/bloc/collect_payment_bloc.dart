@@ -54,7 +54,6 @@ class CollectPaymentBloc
   late UserInfoRepository userInfoRepository;
   late UserLocationDbDataSourceImpl userLocationDbDataSourceImpl;
   late AllocatedAccountsRepository allocatedAccountsRepository;
-  final maxNumberSize = 6;
 
   CollectPaymentBloc(
       {RecordPtpRepositoryManager? recordPtpMomRepository,
@@ -607,7 +606,7 @@ class CollectPaymentBloc
         paymentEntity.recordPtpEntity.allocatedAccountEntity?.contactNumberList;
     var isOffline = paymentEntity.recordPtpEntity.isOffline ?? false;
     if (contactNumberList?.isNotEmpty == true &&
-        contactNumberList!.length < maxNumberSize &&
+        contactNumberList!.length < kContactsCount &&
         isOffline == false) {
       isContactAdd = true;
     }

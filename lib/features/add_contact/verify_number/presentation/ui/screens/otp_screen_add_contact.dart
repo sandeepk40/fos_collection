@@ -13,6 +13,7 @@ import "../../../../../../../core/constants/app_constants.dart";
 import "../../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../../core/constants/allocated_accounts_widget_keys.dart";
+import "../../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../../core/extensions/context_extensions.dart";
 import "../../../../../../core/utils/add_contact_dialog_helper.dart";
 import "../../../../../common/account/domain/entities/contact_address_entity.dart";
@@ -24,6 +25,7 @@ class OtpForAddContactScreen extends StatelessWidget {
       {super.key,
       required this.mobileNumber,
       required this.hpaNumber,
+      required this.contactNumberEntity,
       required this.primaryAddressEntity,
       required this.primaryMobileNumber});
 
@@ -31,12 +33,14 @@ class OtpForAddContactScreen extends StatelessWidget {
   final String hpaNumber;
   final String primaryMobileNumber;
   final AddressEntity? primaryAddressEntity;
+  final List<ContactNumberEntity>? contactNumberEntity;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => VerifyOtpBloc()..add(OnOtpStartTimer()),
       child: OtpForAddContactScreenView(
+          contactNumberEntity: contactNumberEntity,
           primaryAddressEntity: primaryAddressEntity,
           hpaNumber: hpaNumber,
           mobileNumber: mobileNumber,
@@ -49,6 +53,7 @@ class OtpForAddContactScreenView extends StatelessWidget {
   OtpForAddContactScreenView(
       {super.key,
       required this.mobileNumber,
+      required this.contactNumberEntity,
       required this.hpaNumber,
       required this.primaryAddressEntity,
       required this.primaryMobileNumber});
@@ -58,6 +63,7 @@ class OtpForAddContactScreenView extends StatelessWidget {
   final AddressEntity? primaryAddressEntity;
   final String primaryMobileNumber;
   FocusNode pinFocusNode = FocusNode();
+  final List<ContactNumberEntity>? contactNumberEntity;
   TextEditingController pinController = TextEditingController();
 
   @override
@@ -212,8 +218,12 @@ class OtpForAddContactScreenView extends StatelessWidget {
                             onCompleted: (pin) {
                               pinFocusNode.unfocus();
                               context.read<VerifyOtpBloc>().add(
-                                  OnVerifyOtpForPrimaryNo(pin, mobileNumber,
-                                      hpaNumber, primaryAddressEntity));
+                                  OnVerifyOtpForPrimaryNo(
+                                      pin,
+                                      mobileNumber,
+                                      hpaNumber,
+                                      primaryAddressEntity,
+                                      contactNumberEntity ?? []));
                             },
                             onChanged: (value) {},
                             focusNode: pinFocusNode,

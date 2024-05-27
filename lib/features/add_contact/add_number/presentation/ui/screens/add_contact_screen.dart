@@ -116,6 +116,7 @@ class AddContactScreenView extends StatelessWidget {
         if (state.status == AddContactStatus.success) {
           addContactScreenActions?.openOtpVerifictaionAddContactScreen(
               hpaNumber: hpaNumber,
+              contactNumberEntity: contactNumberList,
               primaryAddressEntity: primaryAddressEntity,
               primaryMobileNumber: state.data?.primaryMobileNumber ?? "",
               mobileNumber: state.data?.mobileNumber ?? "");

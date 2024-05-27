@@ -1,6 +1,5 @@
 import "dart:async";
 import "package:database/collection/data_sync/allocated_accountsync_db_source_impl.dart";
-import "package:database/collection/data_sync/tables/allocated_account_db.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:get_ip_address/get_ip_address.dart";
@@ -8,6 +7,7 @@ import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/utils/device_Info_helper.dart";
 import "../../../../../core/utils/ticker.dart";
 import "../../../../../network/network_service.dart";
@@ -77,8 +77,8 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
 
   Future<void> _eventOnVerifyOtp(
       OnVerifyOtpForPrimaryNo event, Emitter<VerifyOtpDataState> emit) async {
-    _resetTimer(emit);
-    emit(state.copyWith(key: generateCounter(), isShowLoader: true));
+    emit(state.copyWith(
+        key: generateCounter(), isShowLoader: true, isApiCall: true));
     final result = await verifyOtpRepository.requestVerifyOtp(
         otp: event.pin,
         customerNumber: event.mobileNumber,
@@ -88,12 +88,14 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
       if (result.data.status ?? false) {
         if (state.isPrimaryOtpVerified ?? false) {
           await _addContact(event.hpaNumber, event.mobileNumber, emit,
-              event.primaryAddressEntity);
+              event.primaryAddressEntity, event.contactNumberEntity);
         } else {
           emit(state.copyWith(
               key: generateCounter(),
               isPrimaryOtpVerified: true,
               isShowLoader: false,
+              isApiCall: false,
+              isOtpResend: false,
               alert: VerifyOtpAlert.OTPPrimaryVerified));
         }
       } else {
@@ -101,11 +103,13 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
           emit(state.copyWith(
               key: generateCounter(),
               isShowLoader: false,
+              isApiCall: false,
               alert: VerifyOtpAlert.OTPExpired));
         } else {
           emit(state.copyWith(
               key: generateCounter(),
               isShowLoader: false,
+              isApiCall: false,
               alert: VerifyOtpAlert.OTPPrimaryFailed));
         }
       }
@@ -113,6 +117,7 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
       emit(state.copyWith(
           key: generateCounter(),
           isShowLoader: false,
+          isApiCall: false,
           toastMessage: VerifyOtpToastMessage.failure));
     }
   }
@@ -132,7 +137,7 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
     _otpExpiryDuration--;
     emit(state.copyWith(
       key: generateCounter(),
-      isShowLoader: false,
+      isShowLoader: (state.isApiCall ?? false) ? true : false,
       otpExpiryDurationMinute: _otpExpiryDuration ~/ 60, // convert into min
       otpExpiryDurationSecond: _otpExpiryDuration % 60, // convert into sec
     ));
@@ -151,7 +156,9 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
     if (_attempts >= _maxAttempts) {
       tickerSubscription?.cancel();
       emit(state.copyWith(
-          key: generateCounter(), alert: VerifyOtpAlert.maxOTPattempt));
+          key: generateCounter(),
+          alert: VerifyOtpAlert.maxOTPattempt,
+          isApiCall: false));
     } else {
       _resetTimer(emit);
       await _generateOtp(event.mobileNumber, emit);
@@ -160,7 +167,8 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
 
   FutureOr<void> _generateOtp(
       String? customerNumber, Emitter<VerifyOtpDataState> emit) async {
-    emit(state.copyWith(key: generateCounter(), isShowLoader: true));
+    emit(state.copyWith(
+        key: generateCounter(), isShowLoader: true, isApiCall: true));
     final result = await reGenerateOtpRepository.requestReGenerateOtp(
         customerNumber: customerNumber,
         ipAddress:
@@ -168,26 +176,29 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
     if (result is Success<RegenerateOtpEntity>) {
       emit(state.copyWith(
         key: generateCounter(),
+        isApiCall: false,
         isShowLoader: false,
       ));
     } else if (result is Fail) {
       emit(state.copyWith(
           key: generateCounter(),
           isShowLoader: false,
+          isApiCall: false,
           toastMessage: VerifyOtpToastMessage.failure));
     }
   }
 
   FutureOr<void> _addContact(
-      String hpaNumber,
-      String? customerNumber,
-      Emitter<VerifyOtpDataState> emit,
-      AddressEntity? primaryAddressEnity) async {
-
+    String hpaNumber,
+    String? customerNumber,
+    Emitter<VerifyOtpDataState> emit,
+    AddressEntity? primaryAddressEnity,
+    List<ContactNumberEntity> contactNumberEntity,
+  ) async {
     AddAddressEntity addAddressEntity = AddAddressEntity();
     String addressType = kPermanentAddressType;
     PinCodeAddressEnity? pinCodeAddressEnity =
-    addAddressRepository?.getAddressFromZipCode("135002" ?? "135002");
+        addAddressRepository?.getAddressFromZipCode("135002" ?? "135002");
     addAddressEntity.addressLine1 = primaryAddressEnity?.addressLine1;
     addAddressEntity.addressLine2 = primaryAddressEnity?.addressLine2;
     addAddressEntity.addressLine3 = primaryAddressEnity?.addressLine3;
@@ -209,16 +220,19 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
             hpaNumber: hpaNumber,
             phoneNumber: customerNumber ?? "",
             addAddressEntity: addAddressEntity,
-            addressType: addressType);
+            addressType: addressType,
+            contactNumberEntity: contactNumberEntity);
     if (result is Success<AddAddressResponseModel>) {
       emit(state.copyWith(
           key: generateCounter(),
           isShowLoader: false,
+          isApiCall: false,
           alert: VerifyOtpAlert.success));
     } else if (result is Fail) {
       emit(state.copyWith(
           key: generateCounter(),
           isShowLoader: false,
+          isApiCall: false,
           toastMessage: VerifyOtpToastMessage.failure));
     }
   }

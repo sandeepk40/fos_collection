@@ -1273,7 +1273,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
             accountDetailsEntity?.loanDetailsEntity?.installmentAmount ?? 0.0,
         listContactNumber: widget.listContactNumber,
         listContactAddresses:
-            CommonUtils.convertAddressEntity(widget.contactAddresses),
+            accountDetailsEntity?.borrowerDetailsEntity?.contactAddress ?? [],
         borrowerCoBorrowersMap:
             _getBorrowAndCoBorrowDetails(accountDetailsEntity),
         hpaNumber: accountDetailsEntity?.paymentHistoryEntity?.hpaNo ?? "",
@@ -1444,7 +1444,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                     0.0,
             listContactNumber: widget.listContactNumber,
             listContactAddresses:
-                CommonUtils.convertAddressEntity(widget.contactAddresses),
+                accountDetailsEntity?.borrowerDetailsEntity?.contactAddress ??
+                    [],
             hpaNumber: accountDetailsEntity?.hpaNumber ?? "",
             borrowerCoBorrowersMap:
                 _getBorrowAndCoBorrowDetails(accountDetailsEntity),

@@ -25,9 +25,10 @@ class OnVerifyOtpForPrimaryNo extends VerifyOtpEvent {
   final String mobileNumber;
   final String hpaNumber;
   final AddressEntity? primaryAddressEntity;
+  final List<ContactNumberEntity> contactNumberEntity;
 
-  OnVerifyOtpForPrimaryNo(
-      this.pin, this.mobileNumber, this.hpaNumber, this.primaryAddressEntity);
+  OnVerifyOtpForPrimaryNo(this.pin, this.mobileNumber, this.hpaNumber,
+      this.primaryAddressEntity, this.contactNumberEntity);
 
   @override
   List<Object?> get props => [pin, mobileNumber];

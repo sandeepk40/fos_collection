@@ -481,20 +481,6 @@ class CommonUtils {
     }
   }
 
-  static List<ContactAddressEntity> convertAddressEntity(
-      List<AddressEntity> addressEnitity) {
-    return addressEnitity
-        .map((e) => ContactAddressEntity(
-            addressLine1: e.addressLine1,
-            addressLine2: e.addressLine2,
-            addressLine3: e.addressLine3,
-            city: e.city,
-            state: e.state,
-            type: e.primaryBorrowerAddressType,
-            zipCode: e.zipCode))
-        .toList();
-  }
-
   static AddressEntity? getPrimaryAddressAccountDetails(
       List<ContactAddressEntity>? addressEntity) {
     if (addressEntity != null && addressEntity.isNotEmpty) {

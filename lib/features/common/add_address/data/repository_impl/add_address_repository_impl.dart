@@ -10,6 +10,7 @@ import "package:network/utils/connectivity_info.dart";
 import "package:realm/realm.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
+import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../network/network_service.dart";
 import "../../../contact_address/data/datasource/remote/customer_contact_details_api.dart";
 import "../../../contact_address/data/repository_impl/cutomer_contact_details_repository_impl.dart";
@@ -161,6 +162,7 @@ class AddAddressRepositoryImpl extends AddAddressRepository {
   Future<Result<AddAddressResponseModel>> addContactNumberForHpa(
       {required String hpaNumber,
       required String phoneNumber,
+      required List<ContactNumberEntity> contactNumberEntity,
       required String addressType,
       required AddAddressEntity addAddressEntity}) async {
     if (await networkInfo.isConnected() == false) {
@@ -187,8 +189,8 @@ class AddAddressRepositoryImpl extends AddAddressRepository {
       switch (checkResponseStatus(responseModel.status.toLowerCase())) {
         case APIStatus.success:
           Result<CustomerContactDetailsEntity>? customerContactDetailsResult =
-              await _customerContactDetailsRepository
-                  .getCustomerContactDetails(hpaNumber);
+              await _customerContactDetailsRepository.getCustomerContactDetails(
+                  hpaNumber, ApiParamsConstants.contact);
           if (customerContactDetailsResult
               is Success<CustomerContactDetailsEntity>) {
             if (customerContactDetailsResult.data.customerContacts != null &&
@@ -196,6 +198,14 @@ class AddAddressRepositoryImpl extends AddAddressRepository {
                     .data.customerContacts!.isNotEmpty) {
               CustomerContacts customerContacts =
                   customerContactDetailsResult.data.customerContacts!.first;
+              contactNumberEntity.add(ContactNumberEntity(
+                phoneNumber: customerContacts.phoneNumber,
+                type: customerContacts.phoneType,
+                isInvalidContactNumber: false,
+                isMobileNo: true,
+                id: customerContacts.contactid,
+                contactIndex: contactNumberEntity.length,
+              ));
               ContactNumberListDB contactNumberListDB = ContactNumberListDB(
                   ObjectId(),
                   primaryBorrowerContactNumberId: customerContacts.contactid,
@@ -256,8 +266,8 @@ class AddAddressRepositoryImpl extends AddAddressRepository {
       switch (checkResponseStatus(responseModel.status.toLowerCase())) {
         case APIStatus.success:
           Result<CustomerContactDetailsEntity>? customerContactDetailsResult =
-              await _customerContactDetailsRepository
-                  .getCustomerContactDetails(hpaNumber);
+              await _customerContactDetailsRepository.getCustomerContactDetails(
+                  hpaNumber, ApiParamsConstants.address);
           if (customerContactDetailsResult
               is Success<CustomerContactDetailsEntity>) {
             List<ContactAddressListDB> contactAddressListDB =

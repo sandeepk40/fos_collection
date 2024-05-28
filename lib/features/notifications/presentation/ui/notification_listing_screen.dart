@@ -221,6 +221,8 @@ class NotificationListingScreenViewState
       {bool? isOffline, NotificationState? state}) async {
     switch (item.notificationType) {
       case kAllocatedAccountsNotificationType:
+      case kFESRVisitNotificationType:
+      case kABMACMSRVisitNotificationType:
         collectionGlobalNavigatorKey.currentState
             ?.push(MaterialPageRoute(builder: (context) {
           return AllocatedAccountsPage(

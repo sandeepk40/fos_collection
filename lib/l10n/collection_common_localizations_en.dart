@@ -95,7 +95,7 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get searchFieldHintTextText => 'Search using HPA & Vehicle no.';
 
   @override
-  String get localSearchFieldHintText => 'Enter HPA/Vehicle no./Cust. Name.';
+  String get localSearchFieldHintText => 'Enter HPA/Veh no/Cust Name';
 
   @override
   String get globalSearchFieldHintText => 'Enter HPA/ Vehicle no.';
@@ -881,4 +881,43 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get nachMandatePendingBodySuffix => 'please follow up with the customer for closure';
+
+  @override
+  String get fEJointNotificationHeader => 'Supervisor joint visit due tomorrow.';
+
+  @override
+  String get fESelfNotificationHeader => 'Customer revisit due tomorrow.';
+
+  @override
+  String get abmAcmJointNotificationHeader => 'Joint visit with FE is due tomorrow.';
+
+  @override
+  String get abmAcmSelfNotificationHeader => 'Customer self visit due tomorrow.';
+
+  @override
+  String get fEJointNotificationBodyPrefix => 'Your joint visit with supervisor on';
+
+  @override
+  String get fEJointNotificationBodySuffix => 'contracts is due tomorrow. Please plan accordingly.';
+
+  @override
+  String get fESelfNotificationBodyPrefix => 'Your visit on';
+
+  @override
+  String get fESelfNotificationBodySuffix => 'contracts as per supervisor response is due tomorrow. Please plan accordingly.';
+
+  @override
+  String get abmAcmJointNotificationBodyPrefix => 'Your joint visit with FE';
+
+  @override
+  String get abmAcmJointNotificationBodyMiddle => 'on';
+
+  @override
+  String get abmAcmJointNotificationBodySuffix => 'contracts is due tomorrow. Please plan accordingly.';
+
+  @override
+  String get abmAcmSelfNotificationBodyPrefix => 'Your self visit on';
+
+  @override
+  String get abmAcmSelfNotificationBodySuffix => 'contracts based on your executive\'s request is due tomorrow. Please plan accordingly.';
 }

@@ -29,7 +29,7 @@
  "uploadDebugText": "Upload Debug",
  "logoutText": "Logout",
  "searchFieldHintTextText": "Search using HPA & Vehicle no.",
- "localSearchFieldHintText" : "Enter HPA/Vehicle no./Cust. Name.",
+ "localSearchFieldHintText" : "Enter HPA/Veh no/Cust Name",
  "globalSearchFieldHintText" : "Enter HPA/ Vehicle no.",
  "allocatedAccountSearchResultText1Text": "results",
  "allocatedAccountSearchResultText2Text": "found for",
@@ -297,7 +297,20 @@
   "nachMandateDeclinedBodySuffix":"for  has been declined. Please contact the customer for the next steps",
   "nachMandatePendingHeader":"is pending",
   "nachMandatePendingBodyPrefix":"The mandate setup is pending for Contract number",
-  "nachMandatePendingBodySuffix":"please follow up with the customer for closure"
+  "nachMandatePendingBodySuffix":"please follow up with the customer for closure",
+  "fEJointNotificationHeader":"Supervisor joint visit due tomorrow.",
+  "fESelfNotificationHeader":"Customer revisit due tomorrow.",
+  "abmAcmJointNotificationHeader":"Joint visit with FE is due tomorrow.",
+  "abmAcmSelfNotificationHeader":"Customer self visit due tomorrow.",
+  "fEJointNotificationBodyPrefix":"Your joint visit with supervisor on",
+  "fEJointNotificationBodySuffix":"contracts is due tomorrow. Please plan accordingly.",
+  "fESelfNotificationBodyPrefix":"Your visit on",
+  "fESelfNotificationBodySuffix":"contracts as per supervisor response is due tomorrow. Please plan accordingly.",
+  "abmAcmJointNotificationBodyPrefix":"Your joint visit with FE",
+  "abmAcmJointNotificationBodyMiddle":"on",
+  "abmAcmJointNotificationBodySuffix":"contracts is due tomorrow. Please plan accordingly.",
+  "abmAcmSelfNotificationBodyPrefix":"Your self visit on",
+  "abmAcmSelfNotificationBodySuffix":"contracts based on your executive's request is due tomorrow. Please plan accordingly."
 }
 
  

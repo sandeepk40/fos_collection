@@ -274,7 +274,7 @@ abstract class CollectionCommonLocalizations {
   /// No description provided for @localSearchFieldHintText.
   ///
   /// In en, this message translates to:
-  /// **'Enter HPA/Vehicle no./Cust. Name.'**
+  /// **'Enter HPA/Veh no/Cust Name'**
   String get localSearchFieldHintText;
 
   /// No description provided for @globalSearchFieldHintText.
@@ -1842,6 +1842,84 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'please follow up with the customer for closure'**
   String get nachMandatePendingBodySuffix;
+
+  /// No description provided for @fEJointNotificationHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Supervisor joint visit due tomorrow.'**
+  String get fEJointNotificationHeader;
+
+  /// No description provided for @fESelfNotificationHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer revisit due tomorrow.'**
+  String get fESelfNotificationHeader;
+
+  /// No description provided for @abmAcmJointNotificationHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Joint visit with FE is due tomorrow.'**
+  String get abmAcmJointNotificationHeader;
+
+  /// No description provided for @abmAcmSelfNotificationHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer self visit due tomorrow.'**
+  String get abmAcmSelfNotificationHeader;
+
+  /// No description provided for @fEJointNotificationBodyPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Your joint visit with supervisor on'**
+  String get fEJointNotificationBodyPrefix;
+
+  /// No description provided for @fEJointNotificationBodySuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'contracts is due tomorrow. Please plan accordingly.'**
+  String get fEJointNotificationBodySuffix;
+
+  /// No description provided for @fESelfNotificationBodyPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Your visit on'**
+  String get fESelfNotificationBodyPrefix;
+
+  /// No description provided for @fESelfNotificationBodySuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'contracts as per supervisor response is due tomorrow. Please plan accordingly.'**
+  String get fESelfNotificationBodySuffix;
+
+  /// No description provided for @abmAcmJointNotificationBodyPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Your joint visit with FE'**
+  String get abmAcmJointNotificationBodyPrefix;
+
+  /// No description provided for @abmAcmJointNotificationBodyMiddle.
+  ///
+  /// In en, this message translates to:
+  /// **'on'**
+  String get abmAcmJointNotificationBodyMiddle;
+
+  /// No description provided for @abmAcmJointNotificationBodySuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'contracts is due tomorrow. Please plan accordingly.'**
+  String get abmAcmJointNotificationBodySuffix;
+
+  /// No description provided for @abmAcmSelfNotificationBodyPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Your self visit on'**
+  String get abmAcmSelfNotificationBodyPrefix;
+
+  /// No description provided for @abmAcmSelfNotificationBodySuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'contracts based on your executive\'s request is due tomorrow. Please plan accordingly.'**
+  String get abmAcmSelfNotificationBodySuffix;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

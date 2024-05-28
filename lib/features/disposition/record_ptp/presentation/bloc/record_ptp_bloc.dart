@@ -183,7 +183,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     on<RecordPtpFieldChangeEvent>(_getFieldChange);
     on<RecordPtpFieldSubmitEvent>(_onCheckAllDeniedRestriction);
     on<GetAllocatedAccountEvent>(_getAllocatedAccounts);
-    on<UpdateAddAddressEvent>(_updateAddAddress);
+    on<UpdateAddContactAddressEvent>(_updateAddAddress);
     on<RecordPtpCollectPaymentProceedEvent>(_collectPaymentProceed);
     on<RecordPtpFieldConfirmEvent>(_onRecordPtpFieldConfirmEvent);
     on<RecordPtpFieldSkipEvent>(_onRecordPtpFieldSkipEvent);
@@ -199,8 +199,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     await _submitButtonClicked(emit);
   }
 
-  FutureOr<void> _updateAddAddress(
-      UpdateAddAddressEvent event, Emitter<RecordPtpDataState> emit) async {
+  FutureOr<void> _updateAddAddress(UpdateAddContactAddressEvent event,
+      Emitter<RecordPtpDataState> emit) async {
     if (event.isAllocatedUser) {
       AllocatedAccountEntity? allocatedAccountEntity =
           allocatedAccountsRepository.fetchAccountForSelectedHPA(
@@ -950,11 +950,21 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     emit(newState);
   }
 
+  bool _isAddAddress() {
+    final addressList =
+        recordPtpMomEntity.allocatedAccountEntity?.addressEntity;
+    if (addressList?.isNotEmpty == true &&
+        addressList!.length < kAddressCount) {
+      return true;
+    }
+    return false;
+  }
+
   bool _isAddContactNumber() {
     final contactNumberList =
         recordPtpMomEntity.allocatedAccountEntity?.contactNumberList;
     if (contactNumberList?.isNotEmpty == true &&
-        contactNumberList!.length < 6) {
+        contactNumberList!.length < kContactsCount) {
       return true;
     }
     return false;
@@ -1339,6 +1349,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         fieldError: fieldError,
         showLoader: isShowLoader,
         isAddNumber: _isAddContactNumber(),
+        isAddAddress: _isAddAddress(),
         isOffline: recordPtpMomEntity.isOffline);
   }
 

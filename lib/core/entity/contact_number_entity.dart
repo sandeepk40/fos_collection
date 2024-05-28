@@ -17,7 +17,8 @@ class ContactNumberEntity extends Equatable {
       this.type,
       this.isInvalidContactNumber,
       this.isMobileNo,
-      this.isMainContact,this.contactIndex});
+      this.isMainContact,
+      this.contactIndex});
 
   ContactNumberEntity copyWith() {
     return ContactNumberEntity(
@@ -26,7 +27,8 @@ class ContactNumberEntity extends Equatable {
         type: type,
         isInvalidContactNumber: isInvalidContactNumber,
         isMobileNo: isMobileNo,
-        isMainContact: isMainContact,contactIndex: contactIndex);
+        isMainContact: isMainContact,
+        contactIndex: contactIndex);
   }
 
   String contactTypeName() {
@@ -35,7 +37,7 @@ class ContactNumberEntity extends Equatable {
     } else if (type?.toLowerCase() == kAlternateNumber.toLowerCase()) {
       return kAltMobileNumber;
     } else {
-      return type.toString();
+      return type ?? "";
     }
   }
 

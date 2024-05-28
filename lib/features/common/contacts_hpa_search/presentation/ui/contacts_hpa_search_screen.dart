@@ -137,6 +137,7 @@ class _AddAddressSearchHpaViewState extends State<ContactsHpaSearchView> {
                     ContactsHpaSearchType.contactNumber) {
                   widget.contactsHpaSearchScreenActions?.openAddContactScreen(
                       state.allocatedAccountEntity!.contactNumberList,
+                      state.allocatedAccountEntity!.addressEntity,
                       state.searchedHpaNumber);
                 }
               } else if (state.showMessage != null) {

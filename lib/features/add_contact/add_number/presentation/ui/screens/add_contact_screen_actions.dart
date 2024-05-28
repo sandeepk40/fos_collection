@@ -1,6 +1,8 @@
 import "package:flutter/material.dart";
 
 import "../../../../../../core/constants/app_constants.dart";
+import "../../../../../../core/entity/contact_number_entity.dart";
+import "../../../../../common/account/domain/entities/contact_address_entity.dart";
 import "../../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../../verify_number/presentation/ui/screens/otp_screen_add_contact.dart";
 
@@ -21,13 +23,20 @@ class AddContactScreenActions {
   Future<void> openOtpVerifictaionAddContactScreen(
       {required String hpaNumber,
       required String primaryMobileNumber,
+      required AddressEntity? primaryAddressEntity,
+      required List<ContactNumberEntity>? contactNumberEntity,
       required String mobileNumber}) async {
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
       return OtpForAddContactScreen(
+          contactNumberEntity: contactNumberEntity,
+          primaryAddressEntity: primaryAddressEntity,
           hpaNumber: hpaNumber,
           primaryMobileNumber: primaryMobileNumber,
           mobileNumber: mobileNumber);
-    }));
+    })).then((isContactAdded) => {
+              if (isContactAdded != null)
+                {collectionGlobalNavigatorKey.currentState?.pop(isContactAdded)}
+            });
   }
 }

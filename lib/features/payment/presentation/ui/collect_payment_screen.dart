@@ -441,6 +441,13 @@ class _CollectPaymentScreenState extends State<CollectPaymentScreen> {
                                               ?.push(MaterialPageRoute(
                                                   builder: (context) {
                                             return AddContactScreen(
+                                              primaryAddressEntity: CommonUtils
+                                                  .getPrimaryAddress(state
+                                                          .paymentEntity
+                                                          ?.recordPtpEntity
+                                                          .allocatedAccountEntity
+                                                          ?.addressEntity ??
+                                                      []),
                                               hpaNumber: state
                                                       .paymentEntity
                                                       ?.recordPtpEntity

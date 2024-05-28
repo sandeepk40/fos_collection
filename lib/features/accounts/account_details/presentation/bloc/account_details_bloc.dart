@@ -81,7 +81,9 @@ import "../../domain/repositories/resend_receipt_repository.dart";
 import "package:collection/collection.dart";
 import "../account_details_constants.dart";
 import "../ui/components/doc_sub_type_enum_extensions.dart";
+
 part "account_details_data_state.dart";
+
 part "account_details_event.dart";
 
 class AccountDetailsBloc
@@ -333,7 +335,27 @@ class AccountDetailsBloc
       status: AccountDetailStatus.accountDetailsSuccess,
       accountDetailsEntity: accountDetailsEntity,
       accountDetailsListener: accountDetailsListener,
+      isAddAddress: _isAddAddress(accEntity),
+      isAddContact: _isAddContactNumber(accEntity),
     ));
+  }
+
+  bool _isAddAddress(AccountDetailsEntity accEntity) {
+    final addressList = accEntity.borrowerDetailsEntity?.contactAddress;
+    if (addressList?.isNotEmpty == true &&
+        addressList!.length < kAddressCount) {
+      return true;
+    }
+    return false;
+  }
+
+  bool _isAddContactNumber(AccountDetailsEntity accEntity) {
+    final contactNumberList = accEntity.borrowerDetailsEntity?.contactNumbers;
+    if (contactNumberList?.isNotEmpty == true &&
+        contactNumberList!.length < kContactsCount) {
+      return true;
+    }
+    return false;
   }
 
   Future<void> _getPaymentHistory(Emitter<AccountDetailsDataState> emit,

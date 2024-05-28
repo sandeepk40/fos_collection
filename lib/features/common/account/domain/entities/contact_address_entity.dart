@@ -47,7 +47,8 @@ class AddressEntity with EquatableMixin {
         addressLine3,
         city,
         state,
-        zipCode
+        zipCode,
+        isAddressValid
       ];
 
   String addessTypeName() {

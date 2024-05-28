@@ -307,27 +307,14 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                               index: 0),
                           MenuOptionModel(
                               menuType: MenuOptions.addContactNumber,
-                              isEnabled: snapshot.data ?? false,
-                              index: 0),
+                              isEnabled: (state.isAddContact ?? false) &&
+                                  (snapshot.data ?? false),
+                              index: 1),
                           MenuOptionModel(
                               menuType: MenuOptions.addAddress,
-                              isEnabled: ((snapshot.data ?? false) &&
-                                  (state.accountDetailsEntity != null &&
-                                      state.accountDetailsEntity!
-                                              .borrowerDetailsEntity !=
-                                          null &&
-                                      state
-                                              .accountDetailsEntity!
-                                              .borrowerDetailsEntity!
-                                              .contactAddress !=
-                                          null &&
-                                      state
-                                              .accountDetailsEntity!
-                                              .borrowerDetailsEntity!
-                                              .contactAddress!
-                                              .length <
-                                          kAddressCount)),
-                              index: 0),
+                              isEnabled: (state.isAddAddress ?? false) &&
+                                  (snapshot.data ?? false),
+                              index: 2),
                         ],
                         popList: [],
                         onItemSelected: (onItemSelected) {
@@ -345,12 +332,30 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                 collectionGlobalNavigatorKey.currentState?.push(
                                     MaterialPageRoute(builder: (context) {
                                   return AddContactScreen(
+                                      primaryAddressEntity: CommonUtils
+                                          .getPrimaryAddressAccountDetails(state
+                                              .accountDetailsEntity
+                                              ?.borrowerDetailsEntity
+                                              ?.contactAddress),
                                       hpaNumber: widget.hpaNumber,
                                       contactNumberList: state
                                           .accountDetailsEntity
                                           ?.borrowerDetailsEntity
                                           ?.contactNumbers);
-                                }));
+                                })).then((value) {
+                                  if (value != null) {
+                                    context.read<AccountDetailsBloc>().add(
+                                        GetAccountDetailsEvent(
+                                            listContactNumbers:
+                                                widget.listContactNumber,
+                                            customerEmail: widget.customerEmail,
+                                            accountDetailsRequestModel:
+                                                AccountDetailsRequestModel(
+                                                    hpaNumber:
+                                                        widget.hpaNumber ??
+                                                            "")));
+                                  }
+                                });
                                 break;
                               }
                             case 2:
@@ -770,7 +775,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                         break;
 
                                       case AlertType.nachStatus:
-                                        if (state.accountDetailsEntity?.isOffline ??
+                                        if (state.accountDetailsEntity
+                                                ?.isOffline ??
                                             false) {
                                           return;
                                         }
@@ -1219,6 +1225,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
               collectionGlobalNavigatorKey.currentState
                   ?.push(MaterialPageRoute(builder: (context) {
                 return ACHMandateScreen(
+                  listAddresses: accountState.accountDetailsEntity
+                          ?.borrowerDetailsEntity?.contactAddress ??
+                      [],
                   loanAccountNumber: widget.hpaNumber,
                   listContactNumber: accountState.accountDetailsEntity
                           ?.borrowerDetailsEntity?.contactNumbers ??
@@ -1263,6 +1272,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
         installmentAmount:
             accountDetailsEntity?.loanDetailsEntity?.installmentAmount ?? 0.0,
         listContactNumber: widget.listContactNumber,
+        listContactAddresses:
+            accountDetailsEntity?.borrowerDetailsEntity?.contactAddress ?? [],
         borrowerCoBorrowersMap:
             _getBorrowAndCoBorrowDetails(accountDetailsEntity),
         hpaNumber: accountDetailsEntity?.paymentHistoryEntity?.hpaNo ?? "",
@@ -1432,6 +1443,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                 accountDetailsEntity?.loanDetailsEntity?.installmentAmount ??
                     0.0,
             listContactNumber: widget.listContactNumber,
+            listContactAddresses:
+                accountDetailsEntity?.borrowerDetailsEntity?.contactAddress ??
+                    [],
             hpaNumber: accountDetailsEntity?.hpaNumber ?? "",
             borrowerCoBorrowersMap:
                 _getBorrowAndCoBorrowDetails(accountDetailsEntity),

@@ -409,6 +409,8 @@ void main() {
           status: AccountDetailStatus.loading,
         ),
         accountDetailsBloc.state.copyWith(
+            isAddAddress: false,
+            isAddContact: false,
             status: AccountDetailStatus.accountDetailsSuccess,
             accountDetailsEntity: accountDetailsEntity),
       ];

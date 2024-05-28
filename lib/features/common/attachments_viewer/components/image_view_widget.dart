@@ -13,12 +13,15 @@ class ImageViewWidget extends StatelessWidget {
         // TODO: implement listener
       },
       builder: (context, state) {
+        PaintingBinding.instance.imageCache.clear();
         return Center(
-          child: Image.file(
-            File(state.filePath ?? ""),
-            fit: BoxFit.cover,
-            repeat: ImageRepeat.repeat,
-          ),
+          child: state.filePath != null
+              ? Image.file(
+                  File(state.filePath ?? ""),
+                  fit: BoxFit.cover,
+                  key: UniqueKey(),
+                )
+              : IgnorePointer(),
         );
       },
     );

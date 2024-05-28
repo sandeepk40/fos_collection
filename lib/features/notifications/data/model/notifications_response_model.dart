@@ -107,6 +107,12 @@ class NotificationsListData {
   @JsonKey(name: "nachmode", defaultValue: "")
   late String? nachMode;
 
+  @JsonKey(name: "srVisitStatus", defaultValue: "")
+  late String? srVisitStatus;
+
+  @JsonKey(name: "srVisitActDate", defaultValue: "")
+  late String? srVisitActDate;
+
   NotificationsListData({
     this.notificationId,
     this.notificationDateEpoch,
@@ -127,7 +133,9 @@ class NotificationsListData {
     this.notificationSubtype,
     this.addressOrContactType,
     this.nachStatus,
-    this.nachMode
+    this.nachMode,
+    this.srVisitStatus,
+    this.srVisitActDate,
   });
 
   factory NotificationsListData.fromJson(Map<String, dynamic> json) =>

@@ -26,3 +26,8 @@ class ConfirmDepositionUnBatchedPaymentsEvent extends DepositionEvent {
 }
 
 class GetBatteryLevelDepositionEvent extends DepositionEvent {}
+
+class FromRectifyClickEvent extends DepositionEvent {
+  final RectifyPisEntity? rectifyPisEntity;
+  FromRectifyClickEvent({this.rectifyPisEntity});
+}

@@ -27,6 +27,7 @@ class PISDetailsBloc extends Bloc<PISDetailsEvent, PISDetailsState> {
         );
 
     on<GetPISDetailsEvent>(_getPISDetailsEvent);
+    on<ShowRejectedPISDetailsEvent>(_showRejectedPISDetailsEvent);
   }
 
   FutureOr<void> _getPISDetailsEvent(
@@ -49,9 +50,17 @@ class PISDetailsBloc extends Bloc<PISDetailsEvent, PISDetailsState> {
   }
 
   void _handleSuccess(
-      Emitter<PISDetailsState> emit, PISDetailsEntity pisDetailsEntity) {
-    PISDetailsEntity entity = pisDetailsEntity;
+      Emitter<PISDetailsState> emit, PISDetailsEntity? pisDetailsEntity) {
+    PISDetailsEntity? entity = pisDetailsEntity;
     emit(state.copyWith(
         pisDetailsState: PISDetailsStatus.success, pisDetailsEntity: entity));
+  }
+
+  FutureOr<void> _showRejectedPISDetailsEvent(
+      ShowRejectedPISDetailsEvent event, Emitter<PISDetailsState> emit) async {
+    emit(state.copyWith(pisDetailsState: PISDetailsStatus.initial));
+
+    pisDetailsEntity = event.rejectedPisDetailsEntity;
+    _handleSuccess(emit, event.rejectedPisDetailsEntity);
   }
 }

@@ -1,5 +1,6 @@
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
+import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
@@ -7,7 +8,6 @@ import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:dls/widgets/chips/applications_chip_widget.dart";
 import "package:flutter/material.dart";
-import "package:flutter/scheduler.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:visibility_detector/visibility_detector.dart";
@@ -27,6 +27,8 @@ import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
 import "../../../bank_branch_deposition/presentation/ui/bank_branch_deposition_screen.dart";
 import "../../../common/components/deposition_card_widget.dart";
+import "../../../pis_details/presentation/bloc/pis_details_bloc.dart";
+import "../../../pis_details/presentation/ui/pis_details_screen.dart";
 import "../../data/model/create_pay_in_slip_request_model.dart";
 import "../../domain/entities/create_pay_in_slip_entity.dart";
 import "../../domain/entities/unbatched_payment_entity.dart";
@@ -34,16 +36,133 @@ import "../bloc/deposition_bloc.dart";
 import "components/receipts_with_error_widget.dart";
 import "unbatched_deposition_actions.dart";
 
-class UnBatchedDepositionScreen extends StatelessWidget {
-  UnBatchedDepositionScreen({
-    Key? key,
-    UnbatchedDepositionActions? actions,
-  }) : super(key: key) {
+class DepositionScreen extends StatelessWidget {
+  DepositionScreen({Key? key, UnbatchedDepositionActions? actions})
+      : super(key: key) {
     unbatchedDepositionActions = actions ?? UnbatchedDepositionActions();
   }
+
+  late final UnbatchedDepositionActions? unbatchedDepositionActions;
+  late final CreatePayInSlipEntity? createPayInSlipEntity;
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocConsumer<DepositionBloc, DepositionDataState>(
+        listener: (context, state) {
+      if (state.depositionState == DepositionStatus.failure ||
+          state.depositionState == DepositionStatus.createPayInSlipFailure) {
+        context.showSnackBarView(state.errorMessage ??
+            context.collectionCommonLocalization.failureText);
+      }
+      if (state.depositionState == DepositionStatus.createPayInSlipSuccess) {
+        createPayInSlipEntity = state.createPayInSlipEntity;
+        if (state.createPayInSlipEntity?.status.toLowerCase() == kSuccess) {
+          _showCreatePisSuccessDialog(context, state);
+        }
+      } else if (state.depositionState == DepositionStatus.permissionCheck &&
+          state.restriction != null &&
+          state.restriction!.isNotEmpty) {
+        List<RestrictionType> restriction = state.restriction!;
+        UserRestrictionsDialogHelper.showPopUp(
+            buildContext: context, restrictionType: restriction.first);
+      }
+    }, builder: (context, state) {
+      return Container(
+        child: (state.rejectedPisDetailsEntity?.payInSlipNo != null)
+            ? BlocProvider(
+                create: (context) => PISDetailsBloc()
+                  ..add(
+                    ShowRejectedPISDetailsEvent(state.rejectedPisDetailsEntity),
+                  ),
+                child: PISDetailsScreen(showRectifyPage: true),
+              )
+            : UnBatchedDepositionScreen(
+                unbatchedDepositionActions: unbatchedDepositionActions,
+                isRectify: state.isRectify,
+              ),
+      );
+    });
+  }
+
+  void _showCreatePisSuccessDialog(
+      BuildContext context, DepositionDataState state) {
+    bool isMultiplePis = (createPayInSlipEntity?.payInSlipNo?.length ?? 0) > 1;
+    showDialog(
+      context: collectionGlobalNavigatorKey.currentContext!,
+      builder: (dialogContext) {
+        return CustomDialogBoxWidget(
+          key: UnBatchedDepositionWidgetKeys.dialogKey,
+          image: AppAsset.document_success,
+          primaryButtonTitle:
+              context.dispositionAndDepositionLocalization.viewPayInSlipText,
+          isColumnButton: true,
+          isCloseButtonVisible: true,
+          primaryButtonWidth: Constants.kSize160,
+          onCloseButtonClick: () {
+            Navigator.pop(dialogContext);
+            context
+                .read<DepositionBloc>()
+                .add(GetDepositionUnBatchedPaymentsEvent());
+          },
+          onSecondaryButtonClick: () {
+            Navigator.pop(dialogContext);
+            context
+                .read<DepositionBloc>()
+                .add(GetDepositionUnBatchedPaymentsEvent());
+            _navigateToBankBranchDeposition(state);
+          },
+          onPrimaryButtonClick: () {
+            Navigator.pop(dialogContext);
+            context
+                .read<DepositionBloc>()
+                .add(GetDepositionUnBatchedPaymentsEvent());
+            unbatchedDepositionActions?.viewPISButtonClick(context);
+          },
+          secondaryButtonTitle: isMultiplePis
+              ? null
+              : context
+                  .dispositionAndDepositionLocalization.depositPayInSlipText,
+          title: isMultiplePis
+              ? context.dispositionAndDepositionLocalization
+                  .twoPayInSlipsGeneratedSuccessfullyText
+              : state.createPayInSlipEntity?.message ?? "",
+        );
+      },
+      barrierDismissible: false,
+    );
+  }
+
+  void _navigateToBankBranchDeposition(DepositionDataState state) {
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (pageRouteContext) {
+      final selectedFilterType =
+          state.unBatchedPaymentEntity?.selectedFilterType ??
+              DepositionChipFilterType.cash;
+      final unBatchedPaymentEntity = state.unBatchedPaymentEntity
+          ?.getUnBatchedPaymentTypeEntityByType(selectedFilterType);
+
+      return BankBranchDepositionScreen(
+        bankBranchDepositionEntity: BankBranchDepositionEntity(
+          payInSlipNo: state.createPayInSlipEntity?.payInSlipNo?.first ?? "",
+          paymentMode: selectedFilterType.name.toUpperCase(),
+          totalNoOfReceipts: unBatchedPaymentEntity?.totalReceipts ?? 0,
+          payInSlipAmount: unBatchedPaymentEntity?.totalAmount ?? 0.0,
+          receiptDetails: unBatchedPaymentEntity?.paymentTypeList ?? [],
+          isRectify: false,
+        ),
+      );
+    }));
+  }
+}
+
+class UnBatchedDepositionScreen extends StatelessWidget {
+  UnBatchedDepositionScreen(
+      {Key? key, this.unbatchedDepositionActions, this.isRectify});
+
   UnBatchedPaymentTypeEntity? unBatchedPaymentListEntity;
   CreatePayInSlipEntity? createPayInSlipEntity;
-  UnbatchedDepositionActions? unbatchedDepositionActions;
+  final UnbatchedDepositionActions? unbatchedDepositionActions;
+  final bool? isRectify;
   @override
   Widget build(BuildContext context) {
     return VisibilityDetector(
@@ -103,6 +222,19 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                   }
                 })
           ],
+          leadingIcon: (isRectify ?? false)
+              ? IconButton(
+                  icon: Icon(
+                    FOSIcons.back_icon,
+                    size: Constants.kSize16,
+                    color: context.getColor(AppColor.primary_dark_grey),
+                    semanticLabel: "backButton",
+                  ),
+                  onPressed: () {
+                    unbatchedDepositionActions?.onBackButtonTap();
+                  },
+                )
+              : null,
         ),
         body: BlocConsumer<DepositionBloc, DepositionDataState>(
           listener: (context, state) {
@@ -140,6 +272,8 @@ class UnBatchedDepositionScreen extends StatelessWidget {
             if (state.depositionState == DepositionStatus.unBatchedSuccess ||
                 state.depositionState == DepositionStatus.initial ||
                 state.depositionState ==
+                    DepositionStatus.createPayInSlipFailure ||
+                state.depositionState ==
                     DepositionStatus.createPayInSlipSuccess) {
               DepositionChipFilterType selectedFilter =
                   state.unBatchedPaymentEntity?.selectedFilterType ??
@@ -173,12 +307,13 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                               (DepositionChipFilterType option) => null,
                           defaultSelection: selectedFilter,
                           onChipSelection: (DepositionChipFilterType? val) {
-                            context.read<DepositionBloc>().add(
-                                  OnTapDepositionChipFilterTypeEvent(
-                                    depositionChipFilterType:
-                                        val ?? DepositionChipFilterType.cash,
-                                  ),
-                                );
+                            if (!state.isRectify) {
+                              context.read<DepositionBloc>().add(
+                                    OnTapDepositionChipFilterTypeEvent(
+                                        depositionChipFilterType: val ??
+                                            DepositionChipFilterType.cash),
+                                  );
+                            }
                           },
                           isScrollToMaxExtent: selectedFilter ==
                               DepositionChipFilterType.receiptsWithError,

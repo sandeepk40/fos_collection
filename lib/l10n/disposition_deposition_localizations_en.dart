@@ -556,4 +556,7 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
 
   @override
   String get youCanUploadMaxSingleImagesText => 'You can upload max 1 image';
+
+  @override
+  String get rectify => 'Rectify';
 }

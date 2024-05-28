@@ -4,6 +4,7 @@ enum DepositionStatus {
   initial,
   unBatchedSuccess,
   createPayInSlipSuccess,
+  createPayInSlipFailure,
   permissionCheck,
   failure,
   none,
@@ -23,6 +24,10 @@ class DepositionDataState extends Equatable {
     final CreatePayInSlipEntity? createPayInSlipEntity,
     List<RestrictionType>? restriction,
     DepositionListener? depositionListener,
+    final PISDetailsEntity? rejectedPisDetailsEntity,
+    //final RectifyPisEntity? rectifyPisEntity,
+    final bool? isRectify,
+    final BankBranchDepositionEntity? bankBranchDepositionEntity,
   }) {
     return DepositionDataState(
       key: key ?? this.key,
@@ -33,6 +38,12 @@ class DepositionDataState extends Equatable {
           createPayInSlipEntity?.copyWith() ?? this.createPayInSlipEntity,
       restriction: restriction ?? null,
       depositionListener: depositionListener ?? null,
+      rejectedPisDetailsEntity:
+          rejectedPisDetailsEntity?.copyWith() ?? this.rejectedPisDetailsEntity,
+      //rectifyPisEntity: rectifyPisEntity?.copyWith() ?? this.rectifyPisEntity,
+      isRectify: isRectify ?? false,
+      bankBranchDepositionEntity:
+          bankBranchDepositionEntity ?? this.bankBranchDepositionEntity,
     );
   }
 
@@ -43,6 +54,10 @@ class DepositionDataState extends Equatable {
   final CreatePayInSlipEntity? createPayInSlipEntity;
   final List<RestrictionType>? restriction;
   final DepositionListener? depositionListener;
+  final PISDetailsEntity? rejectedPisDetailsEntity;
+  //final RectifyPisEntity? rectifyPisEntity;
+  final bool isRectify;
+  final BankBranchDepositionEntity? bankBranchDepositionEntity;
 
   const DepositionDataState({
     this.depositionState = DepositionStatus.initial,
@@ -52,6 +67,10 @@ class DepositionDataState extends Equatable {
     this.createPayInSlipEntity,
     this.restriction,
     this.depositionListener,
+    this.rejectedPisDetailsEntity,
+    // this.rectifyPisEntity,
+    this.isRectify = false,
+    this.bankBranchDepositionEntity,
   });
 
   @override
@@ -61,5 +80,9 @@ class DepositionDataState extends Equatable {
         unBatchedPaymentEntity,
         createPayInSlipEntity,
         restriction,
+        rejectedPisDetailsEntity,
+        //rectifyPisEntity,
+        isRectify,
+        bankBranchDepositionEntity
       ];
 }

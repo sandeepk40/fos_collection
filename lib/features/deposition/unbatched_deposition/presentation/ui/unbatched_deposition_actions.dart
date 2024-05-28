@@ -111,4 +111,8 @@ class UnbatchedDepositionActions {
       }
     });
   }
+
+  void onBackButtonTap() {
+    collectionGlobalNavigatorKey.currentState?.pop();
+  }
 }

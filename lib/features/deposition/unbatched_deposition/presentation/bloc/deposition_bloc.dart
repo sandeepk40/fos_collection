@@ -12,12 +12,16 @@ import "../../../../../network/network_service.dart";
 import "../../../../common/services/data/respository_impl/battery_manager_impl.dart";
 import "../../../../common/services/domain/repository/battery_manager.dart";
 import "../../../../common/user_location/data/local/user_location_db_data_source.dart";
+import "../../../bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
+import "../../../pis_details/domain/entities/pis_details_entity.dart";
+import "../../../rectify_pis/short_excess_amount/domain/enitities/rectify_pis_entity.dart";
 import "../../data/datasource/remote/create_pay_in_slip_api.dart";
-import "../../data/datasource/remote/unbatched_deposition_api.dart";
+import "../../data/datasource/remote/payment_deposition_api.dart";
 import "../../data/model/create_pay_in_slip_request_model.dart";
 import "../../data/repository_imp/create_pay_in_slip_repository_impl.dart";
 import "../../data/repository_imp/deposition_repository_impl.dart";
 import "../../domain/entities/create_pay_in_slip_entity.dart";
+import "../../domain/entities/deposition_entity.dart";
 import "../../domain/entities/unbatched_payment_entity.dart";
 import "../../domain/repositories/create_pay_in_slip_repository.dart";
 import "../../domain/repositories/deposition_list_repository.dart";
@@ -29,15 +33,14 @@ part "deposition_state.dart";
 class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
   UnBatchedPaymentEntity? depositionUnBatchedPaymentEntity;
   CreatePayInSlipEntity? createPayInSlipEntity;
-  late DepositionUnBatchedPaymentRepository
-      depositionUnBatchedPaymentRepository;
+  late DepositionPaymentRepository depositionUnBatchedPaymentRepository;
   late CreatePayInSlipRepository createPayInSlipRepository;
   late SystemStatusManager systemStatusManager;
   late UserLocationDbDataSourceImpl userLocationDbDataSourceImpl;
   final BatteryManager _batteryManager;
 
   DepositionBloc({
-    DepositionUnBatchedPaymentRepository? depositionUnBatchedPaymentRepo,
+    DepositionPaymentRepository? depositionUnBatchedPaymentRepo,
     CreatePayInSlipRepository? createPayInSlipRepo,
     UserLocationDbDataSourceImpl? userLocationDbDataSourceImpl,
     SystemStatusManager? systemStatusManagerImp,
@@ -47,8 +50,8 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
     depositionUnBatchedPaymentRepository = depositionUnBatchedPaymentRepo ??
         DepositionRepositoryImpl(
           networkInfo: NetworkConnectivityInfo(),
-          unBatchedDepositionApi:
-              UnBatchedDepositionApi(CollectionNetworkClient().dio),
+          depositionPaymentApi:
+              DepositionPaymentApi(CollectionNetworkClient().dio),
         );
     createPayInSlipRepository = createPayInSlipRepo ??
         CreatePayInSlipRepositoryImpl(
@@ -120,14 +123,15 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
       GetDepositionUnBatchedPaymentsEvent event,
       Emitter<DepositionDataState> emit) async {
     emit(state.copyWith(depositionState: DepositionStatus.initial));
-    final Result<UnBatchedPaymentEntity> result =
-        await depositionUnBatchedPaymentRepository.fetchUnBatchedPayments();
-    if (result is Success<UnBatchedPaymentEntity>) {
-      result.data.selectedFilterType = event.depositionChipFilterType != null
-          ? event.depositionChipFilterType
-          : (depositionUnBatchedPaymentEntity?.selectedFilterType ??
-              DepositionChipFilterType.cash);
-      depositionUnBatchedPaymentEntity = result.data;
+    final Result<DepositionEntity> result =
+        await depositionUnBatchedPaymentRepository.fetchDepositionPayment();
+    if (result is Success<DepositionEntity>) {
+      result.data.unBatchedPaymentEntity?.selectedFilterType =
+          event.depositionChipFilterType != null
+              ? event.depositionChipFilterType
+              : (depositionUnBatchedPaymentEntity?.selectedFilterType ??
+                  DepositionChipFilterType.cash);
+      depositionUnBatchedPaymentEntity = result.data.unBatchedPaymentEntity;
       _handleDepositionSuccess(emit, result.data);
     } else if (result is Fail) {
       _handleDepositionFailure(emit, result as Fail);
@@ -141,12 +145,14 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
         errorMessage: failure.errorMessage ?? ""));
   }
 
-  void _handleDepositionSuccess(Emitter<DepositionDataState> emit,
-      UnBatchedPaymentEntity depositionUnBatchedPaymentEntity) {
-    UnBatchedPaymentEntity entity = depositionUnBatchedPaymentEntity;
+  void _handleDepositionSuccess(
+    Emitter<DepositionDataState> emit,
+    DepositionEntity? depositionEntity,
+  ) {
     emit(state.copyWith(
         depositionState: DepositionStatus.unBatchedSuccess,
-        unBatchedPaymentEntity: entity));
+        unBatchedPaymentEntity: depositionUnBatchedPaymentEntity,
+        rejectedPisDetailsEntity: depositionEntity?.rejectedPisDetailsEntity));
   }
 
   FutureOr<void> _onTapDepositionChipFilterTypeEvent(

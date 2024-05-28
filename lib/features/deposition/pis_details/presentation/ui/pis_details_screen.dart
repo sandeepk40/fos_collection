@@ -7,17 +7,20 @@ import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
+import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
+import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/date_time_helper.dart";
+import "../../../../collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../common/components/deposition_card_widget.dart";
 import "../../../view_pay_in_slip/domain/entities/view_pay_in_slip_entity.dart";
@@ -26,12 +29,14 @@ import "../bloc/pis_details_state.dart";
 import "pis_details_actions.dart";
 
 class PISDetailsScreen extends StatelessWidget {
-  final ViewPayInSlipEntity viewPayInSlipEntity;
-  late bool isRejectedPIS = false;
+  final ViewPayInSlipEntity? viewPayInSlipEntity;
+  bool isRejectedPIS;
+  bool showRectifyPage;
   PISDetailsScreen({
     super.key,
-    required this.viewPayInSlipEntity,
-    required this.isRejectedPIS,
+    this.viewPayInSlipEntity,
+    this.isRejectedPIS = false,
+    this.showRectifyPage = false,
     PISDetailsActions? actions,
   }) : super() {
     pisDetailsActions = actions ?? PISDetailsActions();
@@ -44,23 +49,68 @@ class PISDetailsScreen extends StatelessWidget {
       key: const ValueKey("k_pay_in_slip_details"),
       resizeToAvoidBottomInset: true,
       appBar: AppBarFullScreenWidget(
-        titleWidget: Text(
-          context.dispositionAndDepositionLocalization.payInSlipDetailText,
-          style: Theme.of(context).textTheme.titleMedium,
+        titleWidget: Padding(
+          padding: EdgeInsets.only(
+              left: (showRectifyPage)
+                  ? Constants.kPadding16
+                  : Constants.kPadding0),
+          child: Text(
+            context.dispositionAndDepositionLocalization.payInSlipDetailText,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
         ),
         centerTitle: false,
         automaticallyImplyLeading: false,
-        leadingIcon: IconButton(
-          icon: Icon(
-            FOSIcons.back_icon,
-            size: Constants.kSize16,
-            color: context.getColor(AppColor.primary_dark_grey),
-            semanticLabel: "backButton",
-          ),
-          onPressed: () {
-            pisDetailsActions?.onBackButtonTap();
-          },
-        ),
+        trailingIcons: showRectifyPage
+            ? <Widget>[
+                kebabMenuButton(
+                    key: GlobalKey(),
+                    popList: [
+                      context.dispositionAndDepositionLocalization
+                          .reportErrorOnReceipt,
+                      context.dispositionAndDepositionLocalization
+                          .removeReportedError,
+                      context.dispositionAndDepositionLocalization
+                          .viewPayInSlipText,
+                      context.dispositionAndDepositionLocalization
+                          .cancelPayInSlipsText,
+                      context.collectionCommonLocalization.helpdeskText,
+                    ],
+                    onItemSelected: (value) {
+                      switch (value) {
+                        case 0:
+                          pisDetailsActions?.onReportErrorKebabMenuTap();
+                          break;
+                        case 1:
+                          pisDetailsActions
+                              ?.onRemoveErrReceiptsKebabMenuTap(context);
+                          break;
+                        case 2:
+                          pisDetailsActions?.onViewPISKebabMenuTap();
+                          break;
+                        case 3:
+                          pisDetailsActions?.onCancelPISKebabMenuTap(context);
+                          break;
+                        case 4:
+                          pisDetailsActions?.onHelpDeskKebabMenuTap();
+                          break;
+                      }
+                    })
+              ]
+            : null,
+        leadingIcon: (showRectifyPage)
+            ? null
+            : IconButton(
+                icon: Icon(
+                  FOSIcons.back_icon,
+                  size: Constants.kSize16,
+                  color: context.getColor(AppColor.primary_dark_grey),
+                  semanticLabel: "backButton",
+                ),
+                onPressed: () {
+                  pisDetailsActions?.onBackButtonTap();
+                },
+              ),
       ),
       body: BlocConsumer<PISDetailsBloc, PISDetailsState>(
         listener: (context, state) {
@@ -68,12 +118,16 @@ class PISDetailsScreen extends StatelessWidget {
             context.showSnackBarView(state.errorMessage ??
                 context.collectionCommonLocalization.failureText);
           }
+          if (state.pisDetailsState == PISDetailsStatus.rectifyPis) {
+            pisDetailsActions?.navigateToDepositionScreen(context, state);
+          }
         },
-        buildWhen: (preState, currentState) {
-          return currentState.pisDetailsState == PISDetailsStatus.success;
-        },
+        // buildWhen: (preState, currentState) {
+        //   return currentState.pisDetailsState == PISDetailsStatus.success;
+        // },
         builder: (context, state) {
-          if (state.pisDetailsState == PISDetailsStatus.success) {
+          if (state.pisDetailsState == PISDetailsStatus.success ||
+              state.pisDetailsState == PISDetailsStatus.rectifyPis) {
             return SingleChildScrollView(
               padding: const EdgeInsets.all(Constants.kSize16),
               child: Column(
@@ -115,7 +169,7 @@ class PISDetailsScreen extends StatelessWidget {
                                   .textTheme
                                   .displayMedium
                                   ?.copyWith(
-                                      color: viewPayInSlipEntity.statusColor),
+                                      color: viewPayInSlipEntity?.statusColor),
                             ),
                             Spacer(),
                             Text(
@@ -292,7 +346,7 @@ class PISDetailsScreen extends StatelessWidget {
                             ),
                             const SizedBox(height: Constants.kSize4),
                             Text(
-                              "${viewPayInSlipEntity.reason ?? state.pisDetailsEntity?.reason ?? ""}",
+                              "${viewPayInSlipEntity?.reason ?? state.pisDetailsEntity?.reason ?? ""}",
                               style: Theme.of(context).textTheme.bodyMedium,
                             ),
                           ],
@@ -360,7 +414,28 @@ class PISDetailsScreen extends StatelessWidget {
                               context, state);
                         }
                       },
-                    ),
+                    )
+                  else if ((showRectifyPage) &&
+                      state.pisDetailsEntity?.status?.toLowerCase() ==
+                          ViewPayInSlipType.rejected.name.toLowerCase())
+                    FilledButtonWidget(
+                      title:
+                          context.dispositionAndDepositionLocalization.rectify,
+                      width: Constants.kSize150,
+                      onButtonPress: () {
+                        switch (state.pisDetailsEntity?.reasonType) {
+                          //TODO: rectification starts from here
+                          // case kUnclearAck:
+                          //   _showUpdateBankUnclearAckWidget(context, state);
+                          //   break;
+                          // case kShortAmountSubmitted:
+                          // case kExcessAmountSubmitted:
+                          //   BlocProvider.of<PISDetailsBloc>(context).add(
+                          //       OnRectifyClickEvent(state.pisDetailsEntity));
+                          //   break;
+                        }
+                      },
+                    )
                 ],
               ),
             );
@@ -410,8 +485,14 @@ class PISDetailsScreen extends StatelessWidget {
               Navigator.pop(context);
             },
             onPrimaryButtonClick: () {
-              // TODO: Redirect to the PIS details with rejected status
               Navigator.pop(context);
+              collectionGlobalNavigatorKey.currentState
+                  ?.popUntil((route) => route.isFirst);
+              if (dispositionNavigatorKey.currentContext != null) {
+                dispositionNavigatorKey.currentContext
+                    ?.read<CollectionDashboardBloc>()
+                    .add(TabChangeEvent(tabIndex: 3));
+              }
             },
             subTitle: RichText(
               textAlign: TextAlign.center,

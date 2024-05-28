@@ -1188,6 +1188,12 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'You can upload max 1 image'**
   String get youCanUploadMaxSingleImagesText;
+
+  /// No description provided for @rectify.
+  ///
+  /// In en, this message translates to:
+  /// **'Rectify'**
+  String get rectify;
 }
 
 class _DispositionAndDepositionLocalizationsDelegate extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {

@@ -10,9 +10,9 @@ DepositionResponseModel _$DepositionResponseModelFromJson(
         Map<String, dynamic> json) =>
     DepositionResponseModel(
       status: json['status'] as String? ?? '',
-      depositionListData: json['data'] == null
+      depositionData: json['data'] == null
           ? null
-          : DepositionListData.fromJson(json['data'] as Map<String, dynamic>),
+          : DepositionData.fromJson(json['data'] as Map<String, dynamic>),
       errorCode: json['errorCode'] as String? ?? '',
       errorResponse: json['errorMessages'] == null
           ? null
@@ -24,13 +24,31 @@ Map<String, dynamic> _$DepositionResponseModelToJson(
         DepositionResponseModel instance) =>
     <String, dynamic>{
       'status': instance.status,
-      'data': instance.depositionListData,
+      'data': instance.depositionData,
       'errorCode': instance.errorCode,
       'errorMessages': instance.errorResponse,
     };
 
-DepositionListData _$DepositionListDataFromJson(Map<String, dynamic> json) =>
-    DepositionListData(
+DepositionData _$DepositionDataFromJson(Map<String, dynamic> json) =>
+    DepositionData(
+      unbatchedPayments: json['unbatchedPayments'] == null
+          ? null
+          : UnbatchedDepositionData.fromJson(
+              json['unbatchedPayments'] as Map<String, dynamic>),
+      rejectedPis: json['rejectedPis'] == null
+          ? null
+          : PISData.fromJson(json['rejectedPis'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$DepositionDataToJson(DepositionData instance) =>
+    <String, dynamic>{
+      'unbatchedPayments': instance.unbatchedPayments,
+      'rejectedPis': instance.rejectedPis,
+    };
+
+UnbatchedDepositionData _$UnbatchedDepositionDataFromJson(
+        Map<String, dynamic> json) =>
+    UnbatchedDepositionData(
       cashOnlineList: (json['cashOnline'] as List<dynamic>?)
               ?.map((e) => ReceiptData.fromJson(e as Map<String, dynamic>))
               .toList() ??
@@ -59,7 +77,8 @@ DepositionListData _$DepositionListDataFromJson(Map<String, dynamic> json) =>
       totalDDReceipts: json['totalDDReceipts'] as int? ?? 0,
     );
 
-Map<String, dynamic> _$DepositionListDataToJson(DepositionListData instance) =>
+Map<String, dynamic> _$UnbatchedDepositionDataToJson(
+        UnbatchedDepositionData instance) =>
     <String, dynamic>{
       'cashOnline': instance.cashOnlineList,
       'totalOnlineCashAmount': instance.totalOnlineCashAmount,

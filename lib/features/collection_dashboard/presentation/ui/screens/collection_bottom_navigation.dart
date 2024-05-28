@@ -158,7 +158,7 @@ class _CollectionBottomNavigationViewState
                               depositionChipFilterType:
                                   state.depositionChipFilterType),
                         ),
-                      child: UnBatchedDepositionScreen(),
+                      child: DepositionScreen(),
                     ),
                   ),
                   Scaffold(),

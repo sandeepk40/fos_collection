@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'unbatched_deposition_api.dart';
+part of 'payment_deposition_api.dart';
 
 // **************************************************************************
 // RetrofitGenerator
@@ -8,8 +8,8 @@ part of 'unbatched_deposition_api.dart';
 
 // ignore_for_file: unnecessary_brace_in_string_interps,no_leading_underscores_for_local_identifiers
 
-class _UnBatchedDepositionApi implements UnBatchedDepositionApi {
-  _UnBatchedDepositionApi(
+class _DepositionPaymentApi implements DepositionPaymentApi {
+  _DepositionPaymentApi(
     this._dio, {
     this.baseUrl,
   });
@@ -19,7 +19,7 @@ class _UnBatchedDepositionApi implements UnBatchedDepositionApi {
   String? baseUrl;
 
   @override
-  Future<DepositionResponseModel> fetchUnBatchedPaymentsList() async {
+  Future<DepositionResponseModel> fetchPaymentDepositionList() async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
@@ -32,7 +32,7 @@ class _UnBatchedDepositionApi implements UnBatchedDepositionApi {
     )
             .compose(
               _dio.options,
-              'payment/unbatched',
+              'payment/paymentfordeposition',
               queryParameters: queryParameters,
               data: _data,
             )

@@ -195,5 +195,6 @@
   "recordMOMAllLinkedLoanAccountSubTitleSuperVisor": "Total Number of HPA allocated to you/reportees",
   "skipText": "Skip",
   "consentLetter":"Consent letter for settlement",
-  "youCanUploadMaxSingleImagesText": "You can upload max 1 image"
+  "youCanUploadMaxSingleImagesText": "You can upload max 1 image",
+  "rectify": "Rectify"
   }

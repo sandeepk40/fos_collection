@@ -1,5 +1,7 @@
 import "package:json_annotation/json_annotation.dart";
 import "package:network/endpoints/common/error_response.dart";
+
+import "../../../pis_details/data/model/pis_details_response_model.dart";
 part "deposition_response_model.g.dart";
 
 @JsonSerializable()
@@ -8,7 +10,7 @@ class DepositionResponseModel {
   late String status;
 
   @JsonKey(name: "data")
-  late DepositionListData? depositionListData;
+  late DepositionData? depositionData;
 
   @JsonKey(name: "errorCode", defaultValue: "")
   late String? errorCode;
@@ -18,7 +20,7 @@ class DepositionResponseModel {
 
   DepositionResponseModel({
     required this.status,
-    required this.depositionListData,
+    required this.depositionData,
     this.errorCode = "",
     this.errorResponse,
   });
@@ -30,7 +32,23 @@ class DepositionResponseModel {
 }
 
 @JsonSerializable()
-class DepositionListData {
+class DepositionData {
+  @JsonKey(name: "unbatchedPayments")
+  late UnbatchedDepositionData? unbatchedPayments;
+
+  @JsonKey(name: "rejectedPis")
+  late PISData? rejectedPis;
+
+  DepositionData({this.unbatchedPayments, this.rejectedPis});
+
+  factory DepositionData.fromJson(Map<String, dynamic> json) =>
+      _$DepositionDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$DepositionDataToJson(this);
+}
+
+@JsonSerializable()
+class UnbatchedDepositionData {
   @JsonKey(name: "cashOnline", defaultValue: [])
   late List<ReceiptData>? cashOnlineList;
 
@@ -67,7 +85,7 @@ class DepositionListData {
   @JsonKey(name: "totalDDReceipts", defaultValue: 0)
   late int? totalDDReceipts;
 
-  DepositionListData(
+  UnbatchedDepositionData(
       {this.cashOnlineList,
       this.cashOfflineList,
       this.totalOfflineCashAmount,
@@ -81,10 +99,10 @@ class DepositionListData {
       this.totalDDAmount,
       this.totalDDReceipts});
 
-  factory DepositionListData.fromJson(Map<String, dynamic> json) =>
-      _$DepositionListDataFromJson(json);
+  factory UnbatchedDepositionData.fromJson(Map<String, dynamic> json) =>
+      _$UnbatchedDepositionDataFromJson(json);
 
-  Map<String, dynamic> toJson() => _$DepositionListDataToJson(this);
+  Map<String, dynamic> toJson() => _$UnbatchedDepositionDataToJson(this);
 }
 
 @JsonSerializable()

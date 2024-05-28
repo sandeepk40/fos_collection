@@ -28,6 +28,7 @@ class LinkedLoanState extends Equatable {
   final double? longitude;
   final List<LinkedLoanExecutiveEntity>? linkedLoanExecutiveList;
   final bool? isSupervisor;
+  final String? userName;
   LinkedLoanState({
     this.status = LinkedLoanStatus.none,
     this.chipsList = const [],
@@ -43,6 +44,7 @@ class LinkedLoanState extends Equatable {
     this.longitude,
     this.linkedLoanExecutiveList = const [],
     this.isSupervisor,
+    this.userName,
   });
 
   LinkedLoanState copyWith({
@@ -60,6 +62,7 @@ class LinkedLoanState extends Equatable {
     double? longitude,
     List<LinkedLoanExecutiveEntity>? linkedLoanExecutiveList,
     bool? isSupervisor,
+    String? userName,
   }) {
     return LinkedLoanState(
         status: status ?? this.status,
@@ -77,7 +80,8 @@ class LinkedLoanState extends Equatable {
         longitude: longitude ?? this.longitude,
         linkedLoanExecutiveList:
             linkedLoanExecutiveList ?? this.linkedLoanExecutiveList,
-        isSupervisor: isSupervisor ?? this.isSupervisor);
+        isSupervisor: isSupervisor ?? this.isSupervisor,
+        userName: userName ?? this.userName);
   }
 
   @override
@@ -95,6 +99,7 @@ class LinkedLoanState extends Equatable {
         latitude,
         longitude,
         linkedLoanExecutiveList,
-        isSupervisor
+        isSupervisor,
+        userName
       ];
 }

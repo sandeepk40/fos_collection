@@ -54,7 +54,6 @@ class CollectPaymentBloc
   late UserInfoRepository userInfoRepository;
   late UserLocationDbDataSourceImpl userLocationDbDataSourceImpl;
   late AllocatedAccountsRepository allocatedAccountsRepository;
-  final maxNumberSize = 6;
 
   CollectPaymentBloc(
       {RecordPtpRepositoryManager? recordPtpMomRepository,
@@ -93,17 +92,18 @@ class CollectPaymentBloc
     this.systemStatusManager = systemStatusManager ??
         SystemStatusManagerImpl(
             completeRequestList: [
-              RestrictionType.network,
+              RestrictionType.mobileData,
               RestrictionType.airplane,
               RestrictionType.gps,
               RestrictionType.autoTimeZone
             ],
             mandatoryRequestList: [
-              RestrictionType.network,
+              RestrictionType.mobileData,
               RestrictionType.airplane,
               RestrictionType.gps,
               RestrictionType.autoTimeZone
             ],
+            carrierInfo: CarrierInfo(),
             connectivityHelper: ConnectivityHelperImpl(
                 connectivity: Connectivity(),
                 platformWrapper: SystemPlatformWrapper()),
@@ -607,7 +607,7 @@ class CollectPaymentBloc
         paymentEntity.recordPtpEntity.allocatedAccountEntity?.contactNumberList;
     var isOffline = paymentEntity.recordPtpEntity.isOffline ?? false;
     if (contactNumberList?.isNotEmpty == true &&
-        contactNumberList!.length < maxNumberSize &&
+        contactNumberList!.length < kContactsCount &&
         isOffline == false) {
       isContactAdd = true;
     }

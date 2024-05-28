@@ -6,10 +6,7 @@ enum VerifyOtpStatus {
   none,
 }
 
-enum VerifyOtpToastMessage {
-  noInternet,
-  failure
-}
+enum VerifyOtpToastMessage { noInternet, failure }
 
 enum VerifyOtpAlert {
   maxOTPattempt,
@@ -18,7 +15,6 @@ enum VerifyOtpAlert {
   OTPPrimaryVerified,
   OTPPrimaryFailed,
   success,
-
 }
 
 class VerifyOtpDataState extends Equatable {
@@ -32,6 +28,7 @@ class VerifyOtpDataState extends Equatable {
     final bool? isPrimaryOtpVerified,
     final int? otpExpiryDurationMinute,
     final int? otpExpiryDurationSecond,
+    final bool? isApiCall,
   }) {
     return VerifyOtpDataState(
       key: key ?? this.key,
@@ -40,9 +37,12 @@ class VerifyOtpDataState extends Equatable {
       toastMessage: toastMessage,
       isShowLoader: isShowLoader ?? this.isShowLoader,
       isOtpResend: isOtpResend ?? this.isOtpResend,
+      isApiCall: isApiCall ?? this.isApiCall,
       isPrimaryOtpVerified: isPrimaryOtpVerified ?? this.isPrimaryOtpVerified,
-      otpExpiryDurationMinute: otpExpiryDurationMinute ?? this.otpExpiryDurationMinute,
-      otpExpiryDurationSecond: otpExpiryDurationSecond ?? this.otpExpiryDurationSecond,
+      otpExpiryDurationMinute:
+          otpExpiryDurationMinute ?? this.otpExpiryDurationMinute,
+      otpExpiryDurationSecond:
+          otpExpiryDurationSecond ?? this.otpExpiryDurationSecond,
     );
   }
 
@@ -55,6 +55,7 @@ class VerifyOtpDataState extends Equatable {
   final bool? isPrimaryOtpVerified;
   final int? otpExpiryDurationMinute;
   final int? otpExpiryDurationSecond;
+  final bool? isApiCall;
 
   const VerifyOtpDataState({
     this.key,
@@ -65,9 +66,21 @@ class VerifyOtpDataState extends Equatable {
     this.isOtpResend,
     this.isPrimaryOtpVerified,
     this.otpExpiryDurationMinute,
+    this.isApiCall,
     this.otpExpiryDurationSecond,
   });
+
   @override
-  List<Object?> get props =>
-      [ key, alert, toastMessage, status, isShowLoader, isOtpResend,isPrimaryOtpVerified,otpExpiryDurationMinute,otpExpiryDurationSecond];
+  List<Object?> get props => [
+        key,
+        alert,
+        toastMessage,
+        status,
+        isShowLoader,
+        isOtpResend,
+        isPrimaryOtpVerified,
+        otpExpiryDurationMinute,
+        otpExpiryDurationSecond,
+        isApiCall
+      ];
 }

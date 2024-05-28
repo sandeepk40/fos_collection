@@ -42,7 +42,7 @@ class CollectPaymentDataState {
         showClusterLimitError: showClusterLimitError ?? null,
         allowedAmount: allowedAmount ?? null,
         showInfoView: showInfoView ?? false,
-        addContact: addContact ?? false,
+        addContact: addContact ?? this.addContact,
         showDynamicQrCode: showDynamicQrCode ?? false,
         showMessage: showMessage ?? "",
         ptpMomState: ptpMomState ?? this.ptpMomState,

@@ -188,6 +188,7 @@ Address _$AddressFromJson(Map<String, dynamic> json) => Address(
       state: json['state'] as String? ?? '',
       type: json['type'] as String? ?? '',
       isAddressValid: json['addressValid'] as bool? ?? false,
+      zipCode: json['zipCode'] as String? ?? '',
     );
 
 Map<String, dynamic> _$AddressToJson(Address instance) => <String, dynamic>{
@@ -197,6 +198,7 @@ Map<String, dynamic> _$AddressToJson(Address instance) => <String, dynamic>{
       'state': instance.state,
       'type': instance.type,
       'addressValid': instance.isAddressValid,
+      'zipCode': instance.zipCode,
     };
 
 CoBorrowers _$CoBorrowersFromJson(Map<String, dynamic> json) => CoBorrowers(

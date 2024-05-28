@@ -37,6 +37,13 @@ class UserRestrictionsDialogHelper {
                 .collectionCommonLocalization.pleaseConnectToMobileDataText,
             restrictionType);
         break;
+      case RestrictionType.mobileData:
+        _showPopup(
+            buildContext,
+            buildContext
+                .collectionCommonLocalization.pleaseConnectToMobileDataText,
+            restrictionType);
+        break;
       case RestrictionType.network:
         _showPopup(
             buildContext,
@@ -73,6 +80,10 @@ class UserRestrictionsDialogHelper {
                     break;
                   case RestrictionType.airplane:
                     AppSettings.openAppSettings(type: AppSettingsType.device);
+                    break;
+                  case RestrictionType.mobileData:
+                    AppSettings.openAppSettingsPanel(
+                        AppSettingsPanelType.internetConnectivity);
                     break;
                   case RestrictionType.network:
                     AppSettings.openAppSettingsPanel(

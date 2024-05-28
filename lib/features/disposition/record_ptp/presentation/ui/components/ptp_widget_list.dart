@@ -37,7 +37,7 @@ class PTPWidgetList extends StatelessWidget {
   PTPWidgetList(
       {required this.listOfControls,
       required this.state,
-        required this.onAddNewNumber,
+      required this.onAddNewNumber,
       this.isAllocatedUser = false});
 
   final List<String> listOfControls;
@@ -122,7 +122,7 @@ class PTPWidgetList extends StatelessWidget {
                         "");
               })).then((addAdressEntity) {
                 if (addAdressEntity != null) {
-                  context.read<RecordPtpBloc>().add(UpdateAddAddressEvent(
+                  context.read<RecordPtpBloc>().add(UpdateAddContactAddressEvent(
                       isAllocatedUser: isAllocatedUser ?? false));
                 }
               });

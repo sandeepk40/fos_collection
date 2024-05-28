@@ -152,6 +152,7 @@ class BorrowerDetailsEntity {
         return ContactAddressEntity(
             addressLine1: address.addressLine1,
             addressLine2: address.addressLine2,
+            zipCode: address.zipCode,
             city: address.city,
             state: address.state,
             type: address.type);

@@ -64,36 +64,37 @@ class AccountDetailsAlert extends Equatable {
 }
 
 class AccountDetailsDataState extends Equatable {
-  AccountDetailsDataState({
-    this.callerId,
-    this.status = AccountDetailStatus.none,
-    this.hpaNumber,
-    this.key,
-    this.hasMultipleContactNumbers = false,
-    this.contactNumberListEntity = const [],
-    this.accountDetailsEntity,
-    this.accountDetailsAlert,
-    this.receiptEntity,
-    this.customerNumber,
-    this.actionType,
-    this.errorMessage,
-    this.callStatusEntity,
-    this.stateCounter = 0,
-    this.latitude,
-    this.longitude,
-    this.isPrinterConnected = false,
-    this.legalHistoryDocs = const [],
-    this.legalHistoryPDFDocs = const [],
-    this.docSubType,
-    this.docType,
-    this.fileName,
-    this.statCardData,
-    this.tryAgainButtonCount = 0,
-    this.nameMatchResponseEntity,
-    this.alerts,
-    this.isAlertListExpanded,
-    this.accountDetailsListener,
-  });
+  AccountDetailsDataState(
+      {this.callerId,
+      this.status = AccountDetailStatus.none,
+      this.hpaNumber,
+      this.key,
+      this.hasMultipleContactNumbers = false,
+      this.contactNumberListEntity = const [],
+      this.accountDetailsEntity,
+      this.accountDetailsAlert,
+      this.receiptEntity,
+      this.customerNumber,
+      this.actionType,
+      this.errorMessage,
+      this.callStatusEntity,
+      this.stateCounter = 0,
+      this.latitude,
+      this.longitude,
+      this.isPrinterConnected = false,
+      this.legalHistoryDocs = const [],
+      this.legalHistoryPDFDocs = const [],
+      this.docSubType,
+      this.docType,
+      this.fileName,
+      this.statCardData,
+      this.tryAgainButtonCount = 0,
+      this.nameMatchResponseEntity,
+      this.alerts,
+      this.isAlertListExpanded,
+      this.accountDetailsListener,
+      this.isAddContact,
+      this.isAddAddress});
 
   final String? callerId;
   final AccountDetailStatus? status;
@@ -113,6 +114,8 @@ class AccountDetailsDataState extends Equatable {
   final CallStatusEntity? callStatusEntity;
   final int stateCounter;
   bool? isPrinterConnected;
+  bool? isAddContact;
+  bool? isAddAddress;
 
   final double? latitude;
   final double? longitude;
@@ -135,6 +138,8 @@ class AccountDetailsDataState extends Equatable {
     String? hpaNumber,
     Key? key,
     bool? hasMultipleContactNumbers,
+    bool? isAddContact,
+    bool? isAddAddress,
     List<ContactNumberEntity>? contactNumberListEntity,
     AccountDetailsEntity? accountDetailsEntity,
     AccountDetailsAlert? accountDetailsAlert,
@@ -192,6 +197,8 @@ class AccountDetailsDataState extends Equatable {
       alerts: alerts ?? this.alerts,
       isAlertListExpanded: isAlertListExpanded ?? this.isAlertListExpanded,
       accountDetailsListener: accountDetailsListener ?? null,
+      isAddContact: isAddContact ?? this.isAddContact,
+      isAddAddress: isAddAddress ?? this.isAddAddress
     );
   }
 
@@ -212,6 +219,8 @@ class AccountDetailsDataState extends Equatable {
         stateCounter,
         latitude,
         longitude,
+        isAddAddress,
+        isAddContact,
         isPrinterConnected,
         legalHistoryDocs,
         legalHistoryPDFDocs,

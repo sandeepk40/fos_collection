@@ -5,12 +5,14 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dart";
+import "package:fos_collection/core/entity/contact_number_entity.dart";
 import "package:fos_collection/features/add_contact/add_number/data/repository_imp/generate_otp_repository_impl.dart";
 import "package:fos_collection/features/add_contact/add_number/domain/repositories/generate_otp_repository.dart";
 import "package:fos_collection/features/add_contact/add_number/presentation/bloc/add_contact_bloc.dart";
 import "package:fos_collection/features/add_contact/add_number/presentation/ui/screens/add_contact_screen.dart";
 import "package:fos_collection/features/add_contact/add_number/presentation/ui/screens/add_contact_screen_actions.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
+import "package:fos_collection/features/common/account/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/utils/connectivity_info.dart";
@@ -33,6 +35,8 @@ class MockAddContactScreenActions extends Mock
   Future<void> openOtpVerifictaionAddContactScreen(
       {required String hpaNumber,
       required String primaryMobileNumber,
+      required AddressEntity? primaryAddressEntity,
+      required List<ContactNumberEntity>? contactNumberEntity,
       required String mobileNumber}) async {}
 
   @override

@@ -58,8 +58,8 @@ class TicketDetail {
   @JsonKey(name: "status", defaultValue: "")
   late String? status;
 
-  @JsonKey(name: "intialComment", defaultValue: "")
-  late String? intialComment;
+  @JsonKey(name: "initialComment", defaultValue: "")
+  late String? initialComment;
 
   @JsonKey(name: "finalComment", defaultValue: "")
   late String? finalComment;
@@ -75,7 +75,7 @@ class TicketDetail {
       this.status,
       this.attachments,
       this.finalComment,
-      this.intialComment});
+      this.initialComment});
 
   factory TicketDetail.fromJson(Map<String, dynamic> json) =>
       _$TicketDetailFromJson(json);
@@ -85,7 +85,7 @@ class TicketDetail {
 
 @JsonSerializable()
 class Attachments {
-  @JsonKey(name: "attachmentUrl", defaultValue: "")
+  @JsonKey(name: "attachmentURL", defaultValue: "")
   late String? attachmentUrl;
 
   @JsonKey(name: "contentType", defaultValue: "")

@@ -90,7 +90,10 @@ class ContactAddressListWidget extends StatelessWidget {
                           key: Key("on_Tap_Add_Address"),
                           onTap: () {
                             if ((snapshot.data ?? false) &&
-                                listAddressEntity!.length < kAddressCount) {
+                                (listAddressEntity != null &&
+                                    listAddressEntity!.isNotEmpty &&
+                                    listAddressEntity!.length <
+                                        kAddressCount)) {
                               Navigator.of(context).pop();
                               onTapAddAddress?.call();
                             }
@@ -145,7 +148,7 @@ class ContactAddressListWidget extends StatelessWidget {
                 physics: NeverScrollableScrollPhysics(),
                 itemBuilder: (context, index) {
                   return GestureDetector(
-                    key: Key("on_tap_add_address"),
+                      key: Key("on_tap_add_address"),
                       onTap: () {
                         _onTapAdAddress(index, context);
                       },

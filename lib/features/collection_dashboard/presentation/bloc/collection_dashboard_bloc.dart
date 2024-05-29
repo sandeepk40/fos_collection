@@ -127,8 +127,7 @@ class CollectionDashboardBloc
   FutureOr<void> _onDataSync(StartAccountSyncEvent event,
       Emitter<CollectionDashboardDataState> emit) async {
     final userEntity = await userInfoRepository.getUserInfo();
-    if (userEntity.userRole.toString().isNotEmpty) {
-      UserSessionInfo().loggedInUserRole = userEntity.userRole;
+    if (userEntity.name != null && userEntity.name.toString().isNotEmpty) {
       UserSessionInfo().loggedInUserName = userEntity.name;
     }
     if (!await connectivityInfo.isInternetAvailable()) {
@@ -196,25 +195,28 @@ class CollectionDashboardBloc
 
   @override
   Future<void> onSyncCompleted() async {
-    int userOfflineAppAcessCount = await localStorage.getItem(
+    int userOfflineAppAccessCount = await localStorage.getItem(
             key: LocalStorageConstants.offlineAppAccessCountKey) ??
         0;
     DateTime lastAppAccessDate = await localStorage.getItem(
             key: LocalStorageConstants.lastAppAccessDateKey) ??
         clock.now();
-    if (userOfflineAppAcessCount >=
+    if (userOfflineAppAccessCount >=
             MasterConfig.dataConfig.offlineUsageLockDays &&
-        ((clock.now()).difference(lastAppAccessDate) >= Duration(days: 1))) {
+        (getOnlyDate(clock.now())
+                .difference(getOnlyDate(lastAppAccessDate))
+                .inDays >=
+            1)) {
       emit(state.copyWith(alert: CollectionDashboardAlert.lockUser));
     } else {
-      localStorage.setItem(
+      await localStorage.setItem(
           key: LocalStorageConstants.offlineAppAccessCountKey, value: 0);
-      localStorage.setItem(
+      await localStorage.setItem(
           key: LocalStorageConstants.lastAppAccessDateKey, value: clock.now());
     }
     emit(state.copyWith(
         toastMessage: CollectionDashboardToastMessage.outboundSyncFinished));
-    remoteConfigRepository.storeRemoteConfigData();
+    await remoteConfigRepository.storeRemoteConfigData();
   }
 
   @override
@@ -230,7 +232,12 @@ class CollectionDashboardBloc
   }
 
   @override
-  void onSyncAlreadyCompleted() {
-    remoteConfigRepository.storeRemoteConfigData();
+  Future<void> onSyncAlreadyCompleted() async {
+    await remoteConfigRepository.storeRemoteConfigData();
+  }
+
+  DateTime getOnlyDate(DateTime date) {
+    return date.copyWith(
+        hour: 0, minute: 0, second: 0, millisecond: 0, microsecond: 0);
   }
 }

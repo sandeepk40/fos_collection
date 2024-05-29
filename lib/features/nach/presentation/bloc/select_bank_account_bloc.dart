@@ -33,6 +33,7 @@ class SelectBankAccountBloc
   late ParticipatingBankListRepository participatingBankListRepository;
   AddBankAccountEntity? addBankAccountEntity;
   late PennyDropRepository pennyDropRepository;
+  int counter = 0;
 
   SelectBankAccountBloc(
       {BankAccountsRepository? bankAccountsRepository,
@@ -96,34 +97,51 @@ class SelectBankAccountBloc
 
   Future<void> _proceedButtonAction(
       ProceedButtonEvent event, Emitter<SelectBankAccountState> emit) async {
-    emit(
-        state.copyWith(status: SelectBankAccountStatus.pennyDropDialogLoading));
-
-    VerifyAccountStatusRequestEntity requestEntity =
-        VerifyAccountStatusRequestEntity(
-      accountNumber: event.selectBankAccountEntity.accountNumber,
-      accountHolderName: event.selectBankAccountEntity.accountHolderName,
-      ifscCode: event.selectBankAccountEntity.ifscCode,
-      type: state.isIndividual
-          ? NACHConstants.kIndividualValue
-          : NACHConstants.kNonIndividualValue,
-    );
-
-    final Result<VerifyBankAccountStatusResponseEntity> result =
-        await pennyDropRepository.verifyBankAccountStatus(
-            requestEntity: requestEntity);
-    if (result is Success<VerifyBankAccountStatusResponseEntity>) {
+    if (event.isPennyDropCompleted) {
+      VerifyBankAccountStatusResponseEntity responseEntity =
+          VerifyBankAccountStatusResponseEntity();
+      responseEntity.accountName =
+          event.selectBankAccountEntity.accountHolderName;
+      responseEntity.accountNumber =
+          event.selectBankAccountEntity.accountNumber;
+      responseEntity.statusAsPerSource = NACHConstants.kValid;
+      responseEntity.score = NACHConstants.kPennyDropSuccessScore;
+      responseEntity.result = true;
       emit(state.copyWith(
-          nameMatchResponseEntity: result.data,
-          status: SelectBankAccountStatus.pennyDropNameMatchSuccess));
-    } else if (result is Fail) {
-      int count = state.tryAgainButtonCount;
-      if (event.isTryAgain) {
-        count += 1;
+          key: ValueKey(counter++),
+          nameMatchResponseEntity: responseEntity,
+          status: SelectBankAccountStatus.pennyDropAlreadyCompleted));
+    } else {
+      emit(state.copyWith(
+          status: SelectBankAccountStatus.pennyDropDialogLoading));
+
+      VerifyAccountStatusRequestEntity requestEntity =
+          VerifyAccountStatusRequestEntity(
+        accountNumber: event.selectBankAccountEntity.accountNumber,
+        accountHolderName: event.selectBankAccountEntity.accountHolderName,
+        ifscCode: event.selectBankAccountEntity.ifscCode,
+        type: state.isIndividual
+            ? NACHConstants.kIndividualValue
+            : NACHConstants.kNonIndividualValue,
+        loanAccountNumber: state.hpaNumber,
+      );
+
+      final Result<VerifyBankAccountStatusResponseEntity> result =
+          await pennyDropRepository.verifyBankAccountStatus(
+              requestEntity: requestEntity);
+      if (result is Success<VerifyBankAccountStatusResponseEntity>) {
+        emit(state.copyWith(
+            nameMatchResponseEntity: result.data,
+            status: SelectBankAccountStatus.pennyDropNameMatchSuccess));
+      } else if (result is Fail) {
+        int count = state.tryAgainButtonCount;
+        if (event.isTryAgain) {
+          count += 1;
+        }
+        emit(state.copyWith(
+            status: SelectBankAccountStatus.pennyDropFailure,
+            tryAgainButtonCount: count));
       }
-      emit(state.copyWith(
-          status: SelectBankAccountStatus.pennyDropFailure,
-          tryAgainButtonCount: count));
     }
   }
 
@@ -146,6 +164,10 @@ class SelectBankAccountBloc
               ? result.data.accountList.first.accountNumber
               : "",
           selectBankAccountListEntity: result.data,
+          selectAccountIndex: result.data.accountList.isNotEmpty &&
+                  result.data.accountList.first.isRegistered == true
+              ? 0
+              : -1,
           status: SelectBankAccountStatus.success));
     } else if (result is Fail) {
       handleFailure(emit, result as Fail, SelectBankAccountStatus.failure);
@@ -242,6 +264,13 @@ class SelectBankAccountBloc
           isSubmittable: addBankAccountEntity?.isAllInputValid(),
           accountNumberErrMessage: NACHConstants.kAccountAlreadyExist,
           status: SelectBankAccountStatus.showAddAccountBottomSheet));
+      if(event.confirmAccountNumber == event.accountNumber){
+        emit(state.copyWith(
+            isSubmittable: addBankAccountEntity?.isAllInputValid(),
+            confirmAccountNumberErrMessage:
+            NACHConstants.kAccountAlreadyExist,
+            status: SelectBankAccountStatus.showAddAccountBottomSheet));
+      }
     } else if (event.accountNumber.length >
         NACHConstants.kAccountNumberMaxLength) {
       addBankAccountEntity?.accountNumber = null;

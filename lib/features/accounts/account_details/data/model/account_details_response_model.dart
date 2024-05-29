@@ -250,13 +250,17 @@ class Address {
   @JsonKey(name: "addressValid", defaultValue: false)
   late bool? isAddressValid;
 
+  @JsonKey(name: "zipCode", defaultValue: "")
+  final String? zipCode;
+
   Address(
       {this.addressLine1,
       this.addressLine2,
       this.city,
       this.state,
       this.type,
-      this.isAddressValid});
+      this.isAddressValid,
+      this.zipCode});
 
   factory Address.fromJson(Map<String, dynamic> json) =>
       _$AddressFromJson(json);

@@ -68,6 +68,10 @@ NotificationsListData _$NotificationsListDataFromJson(
       subDisposition: json['subdisposition'] as String? ?? '',
       notificationSubtype: json['notificationsubtype'] as String? ?? '',
       addressOrContactType: json['addressorcontacttype'] as String? ?? '',
+      nachStatus: json['nachstatus'] as String? ?? '',
+      nachMode: json['nachmode'] as String? ?? '',
+      srVisitStatus: json['srVisitStatus'] as String? ?? '',
+      srVisitActDate: json['srVisitActDate'] as String? ?? '',
     );
 
 Map<String, dynamic> _$NotificationsListDataToJson(
@@ -91,4 +95,8 @@ Map<String, dynamic> _$NotificationsListDataToJson(
       'subdisposition': instance.subDisposition,
       'notificationsubtype': instance.notificationSubtype,
       'addressorcontacttype': instance.addressOrContactType,
+      'nachstatus': instance.nachStatus,
+      'nachmode': instance.nachMode,
+      'srVisitStatus': instance.srVisitStatus,
+      'srVisitActDate': instance.srVisitActDate,
     };

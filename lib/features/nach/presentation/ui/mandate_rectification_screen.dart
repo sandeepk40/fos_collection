@@ -8,6 +8,7 @@ import "package:dls/widgets/buttons/outlined_buttons/outlined_button_widget.dart
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../accounts/account_details/domain/entities/contact_address_entity.dart";
 import "../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "select_bank_account_screen.dart";
 import "../../../../core/components/no_data_found_widget.dart";
@@ -23,12 +24,15 @@ class MandateRectificationScreen extends StatelessWidget {
     super.key,
     required this.borrowerCoBorrowersMap,
     required this.listContactNumber,
+    required this.listContactAddresses,
     required this.hpaNumber,
     required this.isIndividual,
     required this.installmentAmount,
   });
+
   final Map<String, String> borrowerCoBorrowersMap;
   final List<ContactNumberEntity> listContactNumber;
+  final List<ContactAddressEntity> listContactAddresses;
   final String hpaNumber;
   final bool isIndividual;
   final double installmentAmount;
@@ -37,8 +41,10 @@ class MandateRectificationScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) =>
-          MandateRectificationBloc()..add(MandateRectificationInitialEvent()),
+      MandateRectificationBloc()
+        ..add(MandateRectificationInitialEvent()),
       child: MandateRectificationView(
+        listContactAddresses: listContactAddresses,
         borrowerCoBorrowersMap: borrowerCoBorrowersMap,
         listContactNumber: listContactNumber,
         hpaNumber: hpaNumber,
@@ -54,12 +60,15 @@ class MandateRectificationView extends StatelessWidget {
     super.key,
     required this.borrowerCoBorrowersMap,
     required this.listContactNumber,
+    required this.listContactAddresses,
     required this.hpaNumber,
     required this.isIndividual,
     required this.installmentAmount,
   });
+
   final Map<String, String> borrowerCoBorrowersMap;
   final List<ContactNumberEntity> listContactNumber;
+  final List<ContactAddressEntity>? listContactAddresses;
   final String hpaNumber;
   final bool isIndividual;
   final double installmentAmount;
@@ -78,7 +87,10 @@ class MandateRectificationView extends StatelessWidget {
           appBar: AppBarFullScreenWidget(
             titleWidget: Text(
               context.allocatedAccountLocalization.mandateRectification,
-              style: Theme.of(context).textTheme.titleMedium,
+              style: Theme
+                  .of(context)
+                  .textTheme
+                  .titleMedium,
             ),
             centerTitle: false,
             automaticallyImplyLeading: false,
@@ -106,7 +118,7 @@ class MandateRectificationView extends StatelessWidget {
                 size: Constants.kSize16,
                 color: context.getColor(AppColor.primary_dark_grey),
                 semanticLabel:
-                    context.collectionCommonLocalization.backButtonLabelText,
+                context.collectionCommonLocalization.backButtonLabelText,
               ),
               onPressed: () {
                 Navigator.pop(context);
@@ -116,66 +128,68 @@ class MandateRectificationView extends StatelessWidget {
           body: Column(
             children: [
               isBankAccountListNotEmpty(
-                      state.bankAccountListEntity?.accountList)
+                  state.bankAccountListEntity?.accountList)
                   ? Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(
+                          top: Constants.kPadding20,
+                          left: Constants.kPadding16,
+                          right: Constants.kPadding16),
+                      child: ListView.builder(
+                        shrinkWrap: true,
+                        itemBuilder: (context, index) {
+                          SelectBankAccountEntity? entity = state
+                              .bankAccountListEntity?.accountList[index];
+                          return BankAccountWidget(
+                            hideCheckBoxSelection: true,
+                            selectBankAccountEntity: entity,
+                          );
+                        },
+                        itemCount: state
+                            .bankAccountListEntity?.accountList.length,
+                      ),
+                    ),
+                    Container(
+                      padding: const EdgeInsets.only(
+                          left: Constants.kPadding20,
+                          right: Constants.kPadding20),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Padding(
-                            padding: const EdgeInsets.only(
-                                top: Constants.kPadding20,
-                                left: Constants.kPadding16,
-                                right: Constants.kPadding16),
-                            child: ListView.builder(
-                              shrinkWrap: true,
-                              itemBuilder: (context, index) {
-                                SelectBankAccountEntity? entity = state
-                                    .bankAccountListEntity?.accountList[index];
-                                return BankAccountWidget(
-                                  hideCheckBoxSelection: true,
-                                  selectBankAccountEntity: entity,
-                                );
-                              },
-                              itemCount: state
-                                  .bankAccountListEntity?.accountList.length,
-                            ),
+                          Text(
+                            context.allocatedAccountLocalization.reason,
+                            style: Theme
+                                .of(context)
+                                .textTheme
+                                .displayMedium
+                                ?.copyWith(
+                                color: context.getColor(
+                                    AppColor.primary_black)),
                           ),
-                          Container(
-                            padding: const EdgeInsets.only(
-                                left: Constants.kPadding20,
-                                right: Constants.kPadding20),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  context.allocatedAccountLocalization.reason,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .displayMedium
-                                      ?.copyWith(
-                                          color: context.getColor(
-                                              AppColor.primary_black)),
-                                ),
-                                SizedBox(height: Constants.kSize4),
-                                Text(
-                                  context.allocatedAccountLocalization
-                                      .signatureMismatched,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodyMedium
-                                      ?.copyWith(
-                                          color: context.getColor(
-                                              AppColor.primary_dark_grey)),
-                                ),
-                              ],
-                            ),
-                          )
+                          SizedBox(height: Constants.kSize4),
+                          Text(
+                            context.allocatedAccountLocalization
+                                .signatureMismatched,
+                            style: Theme
+                                .of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(
+                                color: context.getColor(
+                                    AppColor.primary_dark_grey)),
+                          ),
                         ],
                       ),
                     )
+                  ],
+                ),
+              )
                   : Expanded(
-                      child: NoDataFoundWidget(),
-                    ),
+                child: NoDataFoundWidget(),
+              ),
               Container(
                 padding: EdgeInsets.all(Constants.kPadding16),
                 decoration: BoxDecoration(
@@ -209,6 +223,7 @@ class MandateRectificationView extends StatelessWidget {
                             collectionGlobalNavigatorKey.currentState
                                 ?.push(MaterialPageRoute(builder: (context) {
                               return SelectBankAccountScreen(
+                                listContactAddresses: listContactAddresses,
                                 installmentAmount: installmentAmount,
                                 listContactNumber: listContactNumber,
                                 hpaNumber: hpaNumber,
@@ -278,21 +293,21 @@ class MandateRectificationView extends StatelessWidget {
     );
   }
 
-  // void _showBottomSheet(BuildContext buildContext) {
-  //   showModalBottomSheet(
-  //     isScrollControlled: true,
-  //     shape: const RoundedRectangleBorder(
-  //       borderRadius: BorderRadius.only(
-  //           topLeft: Radius.circular(Constants.kPadding16),
-  //           topRight: Radius.circular(Constants.kPadding16)),
-  //     ),
-  //     context: buildContext,
-  //     builder: (context) {
-  //       return FractionallySizedBox(
-  //         heightFactor: 0.8,
-  //         child: UploadNachBottomSheet(),
-  //       );
-  //     },
-  //   );
-  // }
+// void _showBottomSheet(BuildContext buildContext) {
+//   showModalBottomSheet(
+//     isScrollControlled: true,
+//     shape: const RoundedRectangleBorder(
+//       borderRadius: BorderRadius.only(
+//           topLeft: Radius.circular(Constants.kPadding16),
+//           topRight: Radius.circular(Constants.kPadding16)),
+//     ),
+//     context: buildContext,
+//     builder: (context) {
+//       return FractionallySizedBox(
+//         heightFactor: 0.8,
+//         child: UploadNachBottomSheet(),
+//       );
+//     },
+//   );
+// }
 }

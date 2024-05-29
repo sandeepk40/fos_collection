@@ -34,9 +34,7 @@ class RecordPtpEntity with EquatableMixin {
       this.selectVehicleWithEntity,
       this.proofOfVisitEntities = const [],
       this.selectProofOfVisitEntity,
-      this.addressEntities = const [],
       this.selectAddressEntity,
-      this.contactEntities = const [],
       this.selectContactEntity,
       this.comments,
       this.mentionText,
@@ -105,9 +103,7 @@ class RecordPtpEntity with EquatableMixin {
   ConfigurationsDataCommonEntity? selectVehicleWithEntity;
   List<ConfigurationsDataCommonEntity> proofOfVisitEntities;
   ConfigurationsDataCommonEntity? selectProofOfVisitEntity;
-  List<AddressEntity> addressEntities;
   AddressEntity? selectAddressEntity;
-  List<ContactNumberEntity> contactEntities;
   ContactNumberEntity? selectContactEntity;
   String? comments;
   String? mentionText;
@@ -173,9 +169,7 @@ class RecordPtpEntity with EquatableMixin {
         time,
         vehicleWithEntities,
         selectVehicleWithEntity,
-        addressEntities,
         selectAddressEntity,
-        contactEntities,
         selectContactEntity,
         comments,
         mentionText,

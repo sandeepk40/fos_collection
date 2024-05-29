@@ -19,6 +19,7 @@ import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../core/extensions/context_extensions.dart";
 import "../../../../core/utils/common_utils.dart";
+import "../../../accounts/account_details/domain/entities/contact_address_entity.dart";
 import "../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../nach/presentation/bloc/select_bank_account_state.dart";
 import "../../../nach/presentation/bloc/select_bank_account_event.dart";
@@ -36,13 +37,16 @@ import "components/nach_status_dialog_widget.dart";
 class SelectBankAccountScreen extends StatelessWidget {
   final Map<String, String> borrowerCoBorrowersMap;
   final List<ContactNumberEntity> listContactNumber;
+  final List<ContactAddressEntity>? listContactAddresses;
   final String hpaNumber;
   final bool isIndividual;
   final double installmentAmount;
+
   SelectBankAccountScreen({
     super.key,
     required this.borrowerCoBorrowersMap,
     required this.listContactNumber,
+    this.listContactAddresses,
     required this.hpaNumber,
     required this.isIndividual,
     required this.installmentAmount,
@@ -57,6 +61,7 @@ class SelectBankAccountScreen extends StatelessWidget {
             borrowerCoBorrowersMap: borrowerCoBorrowersMap,
             isIndividual: isIndividual)),
       child: SelectBankAccountView(
+        listContactAddresses: listContactAddresses,
         borrowerCoBorrowersMap: borrowerCoBorrowersMap,
         listContactNumber: listContactNumber,
         installmentAmount: installmentAmount,
@@ -68,11 +73,14 @@ class SelectBankAccountScreen extends StatelessWidget {
 class SelectBankAccountView extends StatelessWidget {
   final Map<String, String>? borrowerCoBorrowersMap;
   final List<ContactNumberEntity>? listContactNumber;
+  final List<ContactAddressEntity>? listContactAddresses;
   final double? installmentAmount;
+
   const SelectBankAccountView(
       {super.key,
       this.borrowerCoBorrowersMap,
       this.listContactNumber,
+      this.listContactAddresses,
       this.installmentAmount});
 
   @override
@@ -97,6 +105,11 @@ class SelectBankAccountView extends StatelessWidget {
           Navigator.of(context).pop();
           _pennyDropPopup(context,
               errorMessage: context.allocatedAccountLocalization.technicalError,
+              accountState: state);
+          break;
+        case SelectBankAccountStatus.pennyDropAlreadyCompleted:
+          _pennyDropPopup(context,
+              nameMatchResponseEntity: state.nameMatchResponseEntity,
               accountState: state);
           break;
         default:
@@ -355,19 +368,30 @@ class SelectBankAccountView extends StatelessWidget {
                                                               ?.accountList
                                                               .isNotEmpty ??
                                                           false)) {
-                                                    _showPleaseWaitDialog(
-                                                        message: NACHConstants
-                                                            .kPleaseWait,
-                                                        buildContext: context);
-                                                    context
-                                                        .read<
-                                                            SelectBankAccountBloc>()
-                                                        .add(ProceedButtonEvent(
-                                                            selectBankAccountEntity: state
-                                                                    .selectBankAccountListEntity!
-                                                                    .accountList[
-                                                                state
-                                                                    .selectAccountIndex]));
+                                                    if (state
+                                                            .selectBankAccountListEntity!
+                                                            .accountList[state
+                                                                .selectAccountIndex]
+                                                            .isRegistered !=
+                                                        true) {
+                                                      _showPleaseWaitDialog(
+                                                          message: NACHConstants
+                                                              .kPleaseWait,
+                                                          buildContext:
+                                                              context);
+                                                    }
+                                                    context.read<SelectBankAccountBloc>().add(ProceedButtonEvent(
+                                                        selectBankAccountEntity: state
+                                                                .selectBankAccountListEntity!
+                                                                .accountList[
+                                                            state
+                                                                .selectAccountIndex],
+                                                        isPennyDropCompleted: state
+                                                                .selectBankAccountListEntity!
+                                                                .accountList[state
+                                                                    .selectAccountIndex]
+                                                                .isRegistered ??
+                                                            false));
                                                   }
                                                 }
                                               : null,
@@ -594,6 +618,7 @@ class SelectBankAccountView extends StatelessWidget {
                 collectionGlobalNavigatorKey.currentState
                     ?.push(MaterialPageRoute(builder: (context) {
                   return ACHMandateScreen(
+                    listAddresses: listContactAddresses,
                     loanAccountNumber: accountState.hpaNumber,
                     listContactNumber: listContactNumber ?? [],
                     installmentAmount: installmentAmount ?? 0.0,

@@ -44,7 +44,9 @@ class AddContactDialogHelper {
       {required BuildContext buildContext,
       required String title,
       required String subTitle,
-      required bool isDismissBackScreen}) {
+      required bool isDismissBackScreen,
+      Function? onClickOk
+      }) {
     showDialog(
       context: buildContext,
       builder: (BuildContext context) {
@@ -64,7 +66,7 @@ class AddContactDialogHelper {
             onPrimaryButtonClick: () {
               Navigator.pop(context);
               if (isDismissBackScreen) {
-                Navigator.pop(buildContext);
+                onClickOk?.call();
               }
             });
       },

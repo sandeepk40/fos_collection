@@ -1,4 +1,5 @@
 import "dart:async";
+import "dart:convert";
 import "dart:io" show Platform;
 
 import "package:bloc/bloc.dart";
@@ -36,16 +37,16 @@ import "../../../../common/user/data/repository_impl/user_info_repository_impl.d
 import "../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../common/user/domain/repository/user_info_repository.dart";
 import "../../../../common/user_location/data/local/user_location_db_data_source.dart";
+import "../../data/datasource/remote/get_qr_data_api.dart";
+import "../../data/datasource/remote/payment_history_api.dart";
 import "../../../../nach/data/data_source/penny_drop_api.dart";
 import "../../../../nach/data/repository_impl/penny_drop_repository_impl.dart";
-import "../../../../nach/domain/entities/select_bank_account_entity.dart";
 import "../../../../nach/domain/entities/verify_account_status_request_entity.dart";
 import "../../../../nach/domain/entities/verify_account_status_response_entity.dart";
 import "../../../../nach/domain/repository/penny_drop_repository.dart";
 import "../../../../nach/nach_constants.dart";
 import "../../data/datasource/remote/account_details_api.dart";
 import "../../data/datasource/remote/legal_history_api.dart";
-import "../../data/datasource/remote/payment_history_api.dart";
 import "../../data/datasource/remote/record_payment_print_api.dart";
 import "../../data/datasource/remote/resend_receipt_api.dart";
 import "../../data/model/account_details_request_model.dart";
@@ -54,10 +55,13 @@ import "../../data/model/legal_history_request_model.dart";
 import "../../data/model/legal_history_response_model.dart"
     as legal_history_res;
 import "../../data/model/record_print_request_model.dart";
+import "../../data/model/get_qr_data_request_model.dart";
+import "../../data/model/get_qr_data_response.dart";
 import "../../data/repository_imp/account_details_repository_impl.dart";
 import "../../data/repository_imp/get_statcard_repository_impl.dart";
 import "../../data/repository_imp/legal_history_repository_impl.dart";
 import "../../data/repository_imp/payment_history_repository_impl.dart";
+import "../../data/repository_imp/qr_data_repository_impl.dart";
 import "../../data/repository_imp/record_payment_print_repository_impl.dart";
 import "../../data/repository_imp/resend_receipt_repository_impl.dart";
 import "../../domain/entities/accordion_entity.dart";
@@ -71,17 +75,21 @@ import "../../domain/repositories/account_details_repository.dart";
 import "../../domain/repositories/get_statcard_repository.dart";
 import "../../domain/repositories/legal_history_repository.dart";
 import "../../domain/repositories/payment_history_repository.dart";
+import "../../domain/repositories/qr_data_repository.dart";
 import "../../domain/repositories/record_payment_print_repository.dart";
 import "../../domain/repositories/resend_receipt_repository.dart";
 import "package:collection/collection.dart";
 import "../account_details_constants.dart";
 import "../ui/components/doc_sub_type_enum_extensions.dart";
+
 part "account_details_data_state.dart";
+
 part "account_details_event.dart";
 
 class AccountDetailsBloc
     extends Bloc<AccountDetailsEvent, AccountDetailsDataState> {
   late AccountDetailsRepository accountDetailsRepository;
+  late QrDataRepository qrDataRepository;
   late UserInfoRepository userInfoRepository;
   late PaymentHistoryRepository paymentHistoryRepository;
   late String hpaNumber;
@@ -109,6 +117,7 @@ class AccountDetailsBloc
   AccountDetailsBloc({
     AccountDetailsRepository? accountDetailsRepo,
     PaymentHistoryRepository? paymentHistoryRepo,
+    QrDataRepository? qrDataRepo,
     UserInfoRepository? userInfoRepo,
     RecordPaymentPrintRepository? recordPaymentPrintRepo,
     ResendReceiptRepository? resendReceiptRepo,
@@ -138,6 +147,9 @@ class AccountDetailsBloc
             networkInfo: NetworkConnectivityInfo(),
             recordPrintApi: RecordPrintApi(CollectionNetworkClient().dio));
 
+    qrDataRepository = qrDataRepo ??
+        QrDataRepositoryImpl(
+            getCodeDataApi: QRCodeDataApi(CollectionNetworkClient().dio));
     userInfoRepository = userInfoRepo ??
         UserInfoRepositoryImpl(
             userAccountDatabaseConnector: UserAccountDatabaseConnectorImpl(
@@ -225,9 +237,12 @@ class AccountDetailsBloc
 
     if (result is Success<AccountDetailsEntity>) {
       _handleAccountDetailsSuccess(
-        emit: emit,
-        accEntity: result.data,
-      );
+          emit: emit,
+          accEntity: result.data,
+          paymentHistoryExpand: event.paymentHistoryExpand ?? false);
+      if (event.paymentHistoryExpand ?? false) {
+        await _getPaymentHistory(emit, state.accountDetailsEntity!);
+      }
     } else if (result is Fail) {
       _handleAccountDetailsFailure(
         emit: emit,
@@ -292,11 +307,11 @@ class AccountDetailsBloc
     ));
   }
 
-  void _handleAccountDetailsSuccess({
-    required Emitter<AccountDetailsDataState> emit,
-    required AccountDetailsEntity accEntity,
-    AccountDetailsListener? accountDetailsListener,
-  }) {
+  void _handleAccountDetailsSuccess(
+      {required Emitter<AccountDetailsDataState> emit,
+      required AccountDetailsEntity accEntity,
+      AccountDetailsListener? accountDetailsListener,
+      bool? paymentHistoryExpand = false}) {
     AccountDetailsEntity accountDetailsEntity = accEntity;
     contactNumberListEntity =
         accEntity.borrowerDetailsEntity?.contactNumbers ?? [];
@@ -312,14 +327,35 @@ class AccountDetailsBloc
     accountDetailsEntity = accountDetailsEntity.copyWith(
         legalHistoryEntity: legalHistoryEntity,
         customerDetailsEntity: customerDetailsEntity,
-        accordionsEntity: accountDetailsEntity.getAccordions(),
+        accordionsEntity: accountDetailsEntity.getAccordions(
+            paymentHistoryExpand: paymentHistoryExpand),
         borrowerCoBorrowerTabs:
             accountDetailsEntity.getBorrowerCoBorrowerTabs());
     emit(state.copyWith(
       status: AccountDetailStatus.accountDetailsSuccess,
       accountDetailsEntity: accountDetailsEntity,
       accountDetailsListener: accountDetailsListener,
+      isAddAddress: _isAddAddress(accEntity),
+      isAddContact: _isAddContactNumber(accEntity),
     ));
+  }
+
+  bool _isAddAddress(AccountDetailsEntity accEntity) {
+    final addressList = accEntity.borrowerDetailsEntity?.contactAddress;
+    if (addressList?.isNotEmpty == true &&
+        addressList!.length < kAddressCount) {
+      return true;
+    }
+    return false;
+  }
+
+  bool _isAddContactNumber(AccountDetailsEntity accEntity) {
+    final contactNumberList = accEntity.borrowerDetailsEntity?.contactNumbers;
+    if (contactNumberList?.isNotEmpty == true &&
+        contactNumberList!.length < kContactsCount) {
+      return true;
+    }
+    return false;
   }
 
   Future<void> _getPaymentHistory(Emitter<AccountDetailsDataState> emit,
@@ -434,11 +470,40 @@ class AccountDetailsBloc
     }
   }
 
+  Future<String> _generateQRLinkData(
+      {required String refType,
+      required String refNo,
+      required String headerKey}) async {
+    late EncryptionValue plainTextValueRequestBody;
+    if (state.accountDetailsEntity?.accountType == ApiParamsConstants.finnOne) {
+      plainTextValueRequestBody =
+          EncryptionValue(refType: refType, refNo: refNo, headerKey: refNo);
+    } else if (state.accountDetailsEntity?.accountType ==
+        ApiParamsConstants.autoFin) {
+      plainTextValueRequestBody =
+          EncryptionValue(refType: refType, refNo: refNo, headerKey: headerKey);
+    }
+    final Result<GetQRDataResponseModel> result =
+        await qrDataRepository.fetchQrData(
+            getQRDataRequestModel: GetQRDataRequestModel(
+                encryptionValue: plainTextValueRequestBody));
+    if (result is Success<GetQRDataResponseModel>) {
+      return result.data.data?.encryptionValue ?? "";
+    } else {
+      return jsonEncode(plainTextValueRequestBody);
+    }
+  }
+
   Future<void> _onPrintReceipt(
       PrintDataEvent event, Emitter<AccountDetailsDataState> emit) async {
     emit(state.copyWith(
         status: AccountDetailStatus.printReceiptLoading,
         isPrinterConnected: state.isPrinterConnected ?? false));
+
+    var encryptedValue = await _generateQRLinkData(
+        refNo: event.itemEntity.receiptNo ?? "",
+        refType: "RT",
+        headerKey: event.itemEntity.receiptHeaderKey ?? "");
 
     if (event.printerName.startsWith(kEvolutePrefix)) {
       printerName = kEvolutePrefix;
@@ -461,8 +526,12 @@ class AccountDetailsBloc
             AllocatedAccountEntity? result = allocatedAccountsRepository
                 .fetchAccountForSelectedHPA(event.historyEntity.hpaNo);
 
-            receiptEntity = PaymentReceiptEntity().copy(event.historyEntity,
-                event.itemEntity, result!, userInfoEntity ?? UserInfoEntity());
+            receiptEntity = PaymentReceiptEntity().copy(
+                event.historyEntity,
+                event.itemEntity,
+                result!,
+                userInfoEntity ?? UserInfoEntity(),
+                encryptedValue);
             await Future.delayed(Duration(seconds: 4));
             emit(state.copyWith(
                 status: AccountDetailStatus.printReceiptSuccess,
@@ -504,8 +573,12 @@ class AccountDetailsBloc
             AllocatedAccountEntity? result = allocatedAccountsRepository
                 .fetchAccountForSelectedHPA(event.historyEntity.hpaNo);
 
-            receiptEntity = PaymentReceiptEntity().copy(event.historyEntity,
-                event.itemEntity, result!, userInfoEntity ?? UserInfoEntity());
+            receiptEntity = PaymentReceiptEntity().copy(
+                event.historyEntity,
+                event.itemEntity,
+                result!,
+                userInfoEntity ?? UserInfoEntity(),
+                encryptedValue);
             await Future.delayed(Duration(seconds: 4));
             emit(state.copyWith(
                 status: AccountDetailStatus.printReceiptSuccess,
@@ -750,6 +823,7 @@ class AccountDetailsBloc
               false
           ? NACHConstants.kIndividualValue
           : NACHConstants.kNonIndividualValue,
+      loanAccountNumber: state.accountDetailsEntity?.hpaNumber,
     );
 
     final Result<VerifyBankAccountStatusResponseEntity> result =

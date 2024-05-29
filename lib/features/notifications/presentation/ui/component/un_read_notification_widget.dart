@@ -121,6 +121,21 @@ class UnReadNotificationCardWidget extends StatelessWidget {
         return _getAccountChangeTitle(
             notificationEntity.notificationSubtype, context);
 
+      case kSupervisorVisitAbmAcmNotificationType:
+        return "${context.collectionCommonLocalization.supervisorVisitNotificationTitle}";
+
+      case kNACHNotificationType:
+        return _getNACHChangeTitle(context,
+            nachStatus: notificationEntity.nachStatus,
+            nachMode: notificationEntity.nachMode,
+            loanAccountNumber: notificationEntity.loanAccountNumber);
+
+      case kFESRVisitNotificationType:
+        return _getFESRVisitChangeTitle(context, notificationEntity);
+
+      case kABMACMSRVisitNotificationType:
+        return _getABMACMSRVisitChangeTitle(context, notificationEntity);
+
       default:
         return null;
     }
@@ -185,7 +200,19 @@ class UnReadNotificationCardWidget extends StatelessWidget {
           addressOrContactType: notificationEntity.addressOrContactType,
           context: context,
         );
+      case kSupervisorVisitAbmAcmNotificationType:
+        return "${context.collectionCommonLocalization.supervisorVisitNotificationBodyPrefix} ${notificationEntity.loanAccountNumber} ${context.collectionCommonLocalization.supervisorVisitNotificationBodyPrefix1} ${notificationEntity.userName} ${context.collectionCommonLocalization.supervisorVisitNotificationBodySuffix}";
+      case kNACHNotificationType:
+        return _getNACHChangeBody(
+          notificationSubtype: notificationEntity.nachStatus,
+          loanAccountNumber: notificationEntity.loanAccountNumber,
+          context: context,
+        );
+      case kFESRVisitNotificationType:
+        return _getFESRVisitChangeBody(context, notificationEntity);
 
+      case kABMACMSRVisitNotificationType:
+        return _getABMACMSRVisitChangeBody(context, notificationEntity);
       default:
         return null;
     }
@@ -304,7 +331,6 @@ class UnReadNotificationCardWidget extends StatelessWidget {
       default:
         return null;
     }
-    return "";
   }
 
   String? _getSubDespositionTitle(
@@ -392,6 +418,93 @@ class UnReadNotificationCardWidget extends StatelessWidget {
         return context
             .collectionCommonLocalization.addressAddUpdateNotificationTitle;
 
+      default:
+        return null;
+    }
+  }
+
+  String? _getNACHChangeTitle(BuildContext context,
+      {String? nachStatus, String? nachMode, String? loanAccountNumber}) {
+    switch (nachStatus) {
+      case kSuccessText:
+        return "$nachMode ${context.collectionCommonLocalization.nachMandateSuccessHeader}";
+
+      case kDeclined:
+        return "$nachMode ${context.collectionCommonLocalization.nachMandateDeclinedHeader} $loanAccountNumber";
+
+      case kPending:
+        return "$nachMode ${context.collectionCommonLocalization.nachMandatePendingHeader}";
+
+      default:
+        return null;
+    }
+  }
+
+  String? _getNACHChangeBody({
+    String? notificationSubtype,
+    String? loanAccountNumber,
+    required BuildContext context,
+  }) {
+    switch (notificationSubtype) {
+      case kSuccessText:
+        return "${context.collectionCommonLocalization.nachMandateSuccessBody} $loanAccountNumber";
+
+      case kDeclined:
+        return "${context.collectionCommonLocalization.nachMandateDeclinedBodyPrefix} $loanAccountNumber ${context.collectionCommonLocalization.nachMandateDeclinedBodySuffix}";
+
+      case kPending:
+        return "${context.collectionCommonLocalization.nachMandatePendingBodyPrefix} $loanAccountNumber ${context.collectionCommonLocalization.nachMandatePendingBodySuffix}";
+
+      default:
+        return null;
+    }
+  }
+
+  String? _getFESRVisitChangeTitle(
+      BuildContext context, NotificationEntity notificationEntity) {
+    switch (notificationEntity.srVisitStatus) {
+      case kFEJointNotificationSubType:
+        return context.collectionCommonLocalization.fEJointNotificationHeader;
+      case kFESelfNotificationSubType:
+        return context.collectionCommonLocalization.fESelfNotificationHeader;
+      default:
+        return null;
+    }
+  }
+
+  String? _getFESRVisitChangeBody(
+      BuildContext context, NotificationEntity notificationEntity) {
+    switch (notificationEntity.srVisitStatus) {
+      case kFEJointNotificationSubType:
+        return "${context.collectionCommonLocalization.fEJointNotificationBodyPrefix} ${notificationEntity.loanAccounts?.length} ${context.collectionCommonLocalization.fEJointNotificationBodySuffix}";
+      case kFESelfNotificationSubType:
+        return "${context.collectionCommonLocalization.fESelfNotificationBodyPrefix} ${notificationEntity.loanAccounts?.length} ${context.collectionCommonLocalization.fESelfNotificationBodySuffix}";
+      default:
+        return null;
+    }
+  }
+
+  String? _getABMACMSRVisitChangeTitle(
+      BuildContext context, NotificationEntity notificationEntity) {
+    switch (notificationEntity.srVisitStatus) {
+      case kABMACMJointNotificationSubType:
+        return context
+            .collectionCommonLocalization.abmAcmJointNotificationHeader;
+      case kABMACMSelfNotificationSubType:
+        return context
+            .collectionCommonLocalization.abmAcmSelfNotificationHeader;
+      default:
+        return null;
+    }
+  }
+
+  String? _getABMACMSRVisitChangeBody(
+      BuildContext context, NotificationEntity notificationEntity) {
+    switch (notificationEntity.srVisitStatus) {
+      case kABMACMJointNotificationSubType:
+        return "${context.collectionCommonLocalization.abmAcmJointNotificationBodyPrefix} ${notificationEntity.userName} ${context.collectionCommonLocalization.abmAcmJointNotificationBodyMiddle} ${notificationEntity.loanAccounts?.length} ${context.collectionCommonLocalization.abmAcmJointNotificationBodySuffix}";
+      case kABMACMSelfNotificationSubType:
+        return "${context.collectionCommonLocalization.abmAcmSelfNotificationBodyPrefix} ${notificationEntity.loanAccounts?.length} ${context.collectionCommonLocalization.abmAcmSelfNotificationBodySuffix}";
       default:
         return null;
     }

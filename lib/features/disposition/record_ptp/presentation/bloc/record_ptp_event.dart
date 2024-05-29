@@ -136,10 +136,10 @@ class RecordPtpFieldChangeEvent extends RecordPtpEvent {
       ];
 }
 
-class UpdateAddAddressEvent extends RecordPtpEvent {
+class UpdateAddContactAddressEvent extends RecordPtpEvent {
   bool isAllocatedUser;
 
-  UpdateAddAddressEvent({required this.isAllocatedUser});
+  UpdateAddContactAddressEvent({required this.isAllocatedUser});
 
   @override
   List<Object?> get props => [];

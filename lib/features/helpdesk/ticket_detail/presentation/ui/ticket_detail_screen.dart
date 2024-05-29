@@ -257,17 +257,18 @@ class _TicketDetailViewState extends State<TicketDetailView> {
                                                       ?.issueSubType ??
                                                   "")
                                           : IgnorePointer()),
-                                      (state.ticketDetailModel?.intialComment !=
+                                      (state.ticketDetailModel
+                                                  ?.initialComment !=
                                               ""
                                           ? TicketDetailInfoWidget(
                                               title: context
                                                   .collectionCommonLocalization
                                                   .initialComments,
                                               subTitle: state.ticketDetailModel
-                                                      ?.intialComment ??
+                                                      ?.initialComment ??
                                                   "")
                                           : IgnorePointer()),
-                                      (state.ticketDetailModel?.intialComment !=
+                                      (state.ticketDetailModel?.finalComment !=
                                               ""
                                           ? TicketDetailInfoWidget(
                                               title: context

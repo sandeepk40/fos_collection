@@ -16,6 +16,7 @@ int kMaxLines1 = 1;
 int kMaxLength15 = 15;
 int kPincodeLength = 6;
 int kAddressCount = 6;
+int kContactsCount = 6;
 int kMaxLength16 = 16;
 int kMaxLength255 = 255;
 int kIfscCodeLength11 = 11;
@@ -85,6 +86,7 @@ class ApiParamsConstants {
   static const String finnOne = "FINNONE";
   static const String autoFin = "AUTOFIN";
   static const String address = "address";
+  static const String contact = "contact";
 }
 
 class ApiPageConstants {
@@ -114,6 +116,7 @@ class DateFormater {
   static const String yyyyMMddTHHmmss = "yyyy-MM-dd'T'HH:mm:ss";
   static const String yyyyMMddHHmmss = "yyyy-MM-dd HH:mm:ss";
   static const String ddMMMyyyyhhmma = "dd MMM yyyy | hh:mm a";
+  static const String ddMMyyyyHHmmss = "dd-MM-yyyy HH:mm:ss";
 }
 
 class GoogleMapInfo {

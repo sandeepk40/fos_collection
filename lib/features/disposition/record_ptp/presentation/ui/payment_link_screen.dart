@@ -265,6 +265,12 @@ class PaymentLinkScreen extends StatelessWidget {
                                                       ?.allocatedAccountEntity
                                                       ?.contactNumberList ??
                                                   [],
+                                              primaryAddressEntity: CommonUtils
+                                                  .getPrimaryAddress(state
+                                                          .recordPtpEntity
+                                                          ?.allocatedAccountEntity
+                                                          ?.addressEntity ??
+                                                      []),
                                             );
                                           }));
                                         }),
@@ -449,7 +455,7 @@ class OverDueDetailWidget extends StatelessWidget {
                       0) >
                   0,
               child: OverDueDetailKeyValueWidget(
-                  keyString: kVehicleReleaseCharges,
+                  keyString: kRepossessionCharges,
                   valueString:
                       " $kRupees ${(recordPtpEntity?.allocatedAccountEntity?.vehicleReleaseCharges ?? 0).toString()}"),
             ),

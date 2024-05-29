@@ -53,7 +53,7 @@ class _AllocatedAccountApi implements AllocatedAccountApi {
       r'pageSize': pageSize,
       r'collectionStatus': collectionStatus,
       r'ageing': ageing,
-      r'FilterByFE': filterByFE,
+      r'filterByFE': filterByFE,
       r'rollRate': rollRate,
       r'actions': actions,
       r'frequencyOfPayments': frequencyOfPayments,
@@ -71,7 +71,7 @@ class _AllocatedAccountApi implements AllocatedAccountApi {
       r'isAgeing412FF': isAgeing412FF,
       r'isLastCurrentMonthUnpaid': isLastCurrentMonthUnpaid,
       r'status': repoStock,
-      r'userDateId': userDateId,
+      r'feSapCode': userDateId,
       r'is3BrokenPTP': is3BrokenPTP,
     };
     queryParameters.removeWhere((k, v) => v == null);

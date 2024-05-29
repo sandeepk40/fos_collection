@@ -12,6 +12,8 @@ class VerifyAccountStatusRequestModel {
     requestData[NACHConstants.kAccountHolderNameKey] =
         requestEntity.accountHolderName;
     requestData[NACHConstants.kTypeKey] = requestEntity.type;
+    requestData[NACHConstants.kPennyDropLoanAccountNumber] =
+        requestEntity.loanAccountNumber;
     return requestData;
   }
 }

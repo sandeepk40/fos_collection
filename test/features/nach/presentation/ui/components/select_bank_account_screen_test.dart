@@ -598,6 +598,76 @@ void main() {
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
   });
 
+  testWidgets(
+      "Add bank account bottom sheet account number exists already",
+          (WidgetTester tester) async {
+        MockGetBankAccountsSuccessApi mockGetBankAccountsSuccessApi =
+        MockGetBankAccountsSuccessApi();
+
+        MockAddBankAccountSuccessApi mockAddBankAccountSuccessApi =
+        MockAddBankAccountSuccessApi();
+
+        MockParticipatingBankListSuccessApi mockParticipatingBankListSuccessApi =
+        MockParticipatingBankListSuccessApi();
+
+        bankDetailsRepositoryImpl = BankDetailsRepositoryImpl(
+          networkInfo: MockNetworkConnectivityInfo(),
+          getBankAccountsApi: mockGetBankAccountsSuccessApi,
+        );
+        addBankAccountRepositoryImpl = AddBankAccountRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            masterDatabaseConnector: mockAMasterDatabaseConnector,
+            addBankAccountApi: mockAddBankAccountSuccessApi);
+
+        participatingBankListRepositoryImpl = ParticipatingBankListRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfo(),
+            participatingBankListApi: mockParticipatingBankListSuccessApi);
+        final SelectBankAccountBloc selectBankAccountBloc = SelectBankAccountBloc(
+            bankAccountsRepository: bankDetailsRepositoryImpl,
+            addBankAccountRepository: addBankAccountRepositoryImpl,
+            pennyDropRepository: MockPennyDropRepository(),
+            participatingBankListRepository: participatingBankListRepositoryImpl);
+
+        mockNavigatorObserver = MockNavigatorObserver();
+
+        final TestableWidgetWrapper widget = TestableWidgetWrapper(
+          mockObserver: mockNavigatorObserver,
+          childWidget: BlocProvider<SelectBankAccountBloc>(
+            create: (_) => selectBankAccountBloc
+              ..add(SelectBankAccountInitialEvent(
+                  hpaNumber: "1222222",
+                  isIndividual: true,
+                  borrowerCoBorrowersMap: getBorrowerAndCoBorrowerMap())),
+            child: SelectBankAccountView(
+              borrowerCoBorrowersMap: getBorrowerAndCoBorrowerMap(),
+            ),
+          ),
+        );
+        await tester.pumpWidget(widget);
+        await tester.binding.setSurfaceSize(Size(1064, 768));
+        await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+        expect(find.byType(SelectBankAccountView), findsWidgets);
+        final button = find.byType(OutlinedButtonWidget).first;
+        expect(button, findsOneWidget);
+        //tap on Add account Button
+        await tester.tap(button);
+        await tester.pumpAndSettle();
+        await tester.pumpWidget(widget);
+        await tester.binding.setSurfaceSize(Size(1064, 768));
+        await tester.pumpAndSettle(const Duration(milliseconds: 400));
+
+
+        var accountNumberText = find.byKey(NachWidgetKeys.accountNumberKey).first;
+        await tester.enterText(accountNumberText, "1234567890123457");
+        expect(find.text("1234567890123457").first, findsOneWidget);
+
+        var confirmAccountNumberText =
+        find.byKey(NachWidgetKeys.confirmAccountNumberKey);
+        await tester.enterText(confirmAccountNumberText, "1234567890123457");
+        expect(find.text("1234567890123457").first, findsOneWidget);
+      });
+
   testWidgets("Add bank account bottom sheet Ifsc code Empty",
       (WidgetTester tester) async {
     MockGetBankAccountsSuccessApi mockGetBankAccountsSuccessApi =

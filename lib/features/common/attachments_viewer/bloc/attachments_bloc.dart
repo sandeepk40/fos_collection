@@ -1,6 +1,7 @@
 import "dart:async";
 import "package:bloc/bloc.dart";
 import "package:equatable/equatable.dart";
+import "package:flutter/foundation.dart";
 import "package:meta/meta.dart";
 import "../../../../core/collection_enums.dart";
 import "../../../../core/utils/file_handler/file_handler.dart";
@@ -21,7 +22,7 @@ class AttachmentsBloc extends Bloc<AttachmentsEvent, AttachmentsDataState> {
   FutureOr<void> _deleteFileEvent(
       DeletFileEvent event, Emitter<AttachmentsDataState> emit) async {
     await _fileHandler
-        ?.deleteFileBase64(filePath: createdFilePath)
+        ?.deleteFileBase64(filePath: state.filePath ?? "")
         .then((value) {});
   }
 
@@ -30,11 +31,10 @@ class AttachmentsBloc extends Bloc<AttachmentsEvent, AttachmentsDataState> {
     await _fileHandler
         ?.createFileBase64(event.base64Data, event.fileType)
         .then((pdfFile) {
-      createdFilePath = pdfFile?.path ?? "";
       emit(state.copyWith(
           byteArray: event.byteData,
           status: AttachmentsDataStateStatus.fileCreated,
-          filePath: createdFilePath));
+          filePath: pdfFile?.path ?? ""));
     });
   }
 }

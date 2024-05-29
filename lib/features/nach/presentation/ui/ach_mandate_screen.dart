@@ -9,6 +9,9 @@ import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "../../../accounts/account_details/domain/entities/contact_address_entity.dart";
+import "../../../add_contact/add_number/presentation/ui/screens/add_contact_screen.dart";
+import "../../../common/account/domain/entities/contact_address_entity.dart";
 import "../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "components/nach_status_dialog_widget.dart";
 import "scan_nach_screen.dart";
@@ -27,12 +30,15 @@ import "components/ach_mandate_widget.dart";
 
 class ACHMandateScreen extends StatelessWidget {
   final List<ContactNumberEntity> listContactNumber;
+  final List<ContactAddressEntity>? listAddresses;
   final double installmentAmount;
   final String loanAccountNumber;
   final String bankAccountNumber;
+
   ACHMandateScreen(
       {super.key,
       required this.listContactNumber,
+      required this.listAddresses,
       required this.installmentAmount,
       required this.loanAccountNumber,
       required this.bankAccountNumber});
@@ -48,6 +54,7 @@ class ACHMandateScreen extends StatelessWidget {
             bankAccountNumber: bankAccountNumber)),
       child: ACHMandateView(
         listContactNumber: listContactNumber ?? [],
+        listContactAddresses: listAddresses ?? [],
       ),
     );
   }
@@ -55,7 +62,10 @@ class ACHMandateScreen extends StatelessWidget {
 
 class ACHMandateView extends StatelessWidget {
   final List<ContactNumberEntity>? listContactNumber;
-  const ACHMandateView({super.key, this.listContactNumber});
+  final List<ContactAddressEntity>? listContactAddresses;
+
+  const ACHMandateView(
+      {super.key, this.listContactNumber, this.listContactAddresses});
 
   @override
   Widget build(BuildContext context) {
@@ -66,7 +76,7 @@ class ACHMandateView extends StatelessWidget {
           CommonUtils.showSnackBar(state.errorMessage, context);
           break;
         case ACHMandateStatus.eMandateSuccess:
-          _showSuccessPopUp(context);
+          _showSuccessPopUp(context, state.selectedAchValue);
           break;
         case ACHMandateStatus.eMandateFailure:
           CommonUtils.showSnackBar(state.errorMessage, context);
@@ -188,7 +198,7 @@ class ACHMandateView extends StatelessWidget {
                                     ),
                                   ),
                                   ContactNumbersWidget(
-                                    showAddContact: true,
+                                    isContactVisible: true,
                                     hintText: context
                                         .collectionCommonLocalization
                                         .selectAContactText,
@@ -200,6 +210,20 @@ class ACHMandateView extends StatelessWidget {
                                           SelectACHContactEvent(
                                               selectContactIndex:
                                                   selectedIndex));
+                                    },
+                                    onSelectedNewNumber: () {
+                                      collectionGlobalNavigatorKey.currentState
+                                          ?.push(MaterialPageRoute(
+                                              builder: (context) {
+                                        return AddContactScreen(
+                                          primaryAddressEntity: CommonUtils
+                                              .getPrimaryAddressAccountDetails(
+                                                  listContactAddresses),
+                                          hpaNumber: state.loanAccountNumber,
+                                          contactNumberList:
+                                              listContactNumber ?? [],
+                                        );
+                                      }));
                                     },
                                   )
                                 ],
@@ -312,7 +336,7 @@ class ACHMandateView extends StatelessWidget {
     context.read<ACHMandateBloc>().add(ACHProceedButtonEvent());
   }
 
-  void _showSuccessPopUp(BuildContext buildContext) {
+  void _showSuccessPopUp(BuildContext buildContext, String selectedAchValue) {
     showDialog(
       context: buildContext,
       builder: (BuildContext context) {
@@ -321,6 +345,9 @@ class ACHMandateView extends StatelessWidget {
           image: AppAsset.document_success,
           title:
               context.allocatedAccountLocalization.linkSentToRegisteredMobile,
+          additionalText: selectedAchValue == NACHConstants.kENach
+              ? context.allocatedAccountLocalization.eNachAdditionalText
+              : "",
           secondaryButtonTitle: context.allocatedAccountLocalization.okText,
           onSecondaryButtonClick: () {
             _navigateToAccountDetailsScreen(context);

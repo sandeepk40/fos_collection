@@ -87,6 +87,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                     city: addressElement.city,
                     addressLine2: addressElement.addressLine2,
                     addressLine1: addressElement.addressLine1,
+                    zipCode: addressElement.zipCode,
                   ))
               .toList(),
           contactNumber: offlineAllocatedDbData.first.contactNumberDBList
@@ -134,12 +135,14 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
         borrowerDetailsEntity: borrower_details.BorrowerDetailsEntity(
           contactAddress: accountDetailsData.primaryBorrower?.contactAddress
               ?.map((e) => ContactAddressEntity(
-                  type: e.type,
-                  state: e.state,
-                  city: e.city,
-                  addressLine2: e.addressLine2,
-                  addressLine1: e.addressLine1,
-                  isAddressValid: e.isAddressValid))
+                    type: e.type,
+                    state: e.state,
+                    city: e.city,
+                    addressLine2: e.addressLine2,
+                    addressLine1: e.addressLine1,
+                    isAddressValid: e.isAddressValid,
+                    zipCode: e.zipCode,
+                  ))
               .toList(),
           contactNumbers: accountDetailsData.primaryBorrower?.contactNumber
               ?.map((e) => ContactNumberEntity(
@@ -193,12 +196,14 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
       borrowerDetailsEntity: borrower_details.BorrowerDetailsEntity(
         contactAddress: accountDetailsData.primaryBorrower?.contactAddress
             ?.map((e) => ContactAddressEntity(
-                type: e.type,
-                state: e.state,
-                city: e.city,
-                addressLine2: e.addressLine2,
-                addressLine1: e.addressLine1,
-                isAddressValid: e.isAddressValid))
+                  type: e.type,
+                  state: e.state,
+                  city: e.city,
+                  addressLine2: e.addressLine2,
+                  addressLine1: e.addressLine1,
+                  isAddressValid: e.isAddressValid,
+                  zipCode: e.zipCode,
+                ))
             .toList(),
         contactNumbers: accountDetailsData.primaryBorrower?.contactNumber
             ?.map((e) => ContactNumberEntity(
@@ -234,11 +239,13 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
               mobileNumber: e.mobileNumber,
               contactAddresses: e.contactAddress
                   ?.map((e) => ContactAddressEntity(
-                      type: e.type,
-                      state: e.state,
-                      city: e.city,
-                      addressLine2: e.addressLine2,
-                      addressLine1: e.addressLine1))
+                        type: e.type,
+                        state: e.state,
+                        city: e.city,
+                        addressLine2: e.addressLine2,
+                        addressLine1: e.addressLine1,
+                        zipCode: e.zipCode,
+                      ))
                   .toList(),
               contactNumbers: e.contactNumber
                   ?.map((e) => ContactNumberEntity(
@@ -254,11 +261,13 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
               mobileNumber: e.mobileNumber,
               contactAddresses: e.contactAddress
                   ?.map((e) => ContactAddressEntity(
-                      type: e.type,
-                      state: e.state,
-                      city: e.city,
-                      addressLine2: e.addressLine2,
-                      addressLine1: e.addressLine1))
+                        type: e.type,
+                        state: e.state,
+                        city: e.city,
+                        addressLine2: e.addressLine2,
+                        addressLine1: e.addressLine1,
+                        zipCode: e.zipCode,
+                      ))
                   .toList(),
               contactNumbers: e.contactNumber
                   ?.map((e) => ContactNumberEntity(
@@ -349,6 +358,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                         addressLine1: e.addressLine1,
                         addressLine2: e.addressLine2,
                         state: e.state,
+                        zipCode: e.zipCode,
                       ))
                   .toList(),
               bureauContactDetails: accountDetailsData
@@ -416,7 +426,8 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                   accountDetailsData.loanBankAccount?.bankAccountStatus,
               bankAccountType:
                   accountDetailsData.loanBankAccount?.bankAccountType,
-              nachStatus: accountDetailsData.loanBankAccount?.nachStatus)
+              nachStatus:
+                  accountDetailsData.loanBankAccount?.nachStatus ?? kInActive)
           : null,
     );
   }

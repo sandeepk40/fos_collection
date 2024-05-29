@@ -77,8 +77,10 @@ class ProceedButtonEvent extends SelectBankAccountEvent {
   final SelectBankAccountEntity selectBankAccountEntity;
   final int? count;
   final bool isTryAgain;
+  final bool isPennyDropCompleted;
   const ProceedButtonEvent(
       {required this.selectBankAccountEntity,
       this.count,
-      this.isTryAgain = false});
+      this.isTryAgain = false,
+      this.isPennyDropCompleted = false});
 }

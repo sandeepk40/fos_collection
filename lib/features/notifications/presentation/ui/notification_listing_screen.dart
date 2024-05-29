@@ -11,9 +11,11 @@ import "package:storage/storage_manager.dart";
 import "package:url_launcher/url_launcher_string.dart";
 import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
+import "../../../../core/constants/app_route.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/extensions/collection_localization_extension.dart";
 import "../../../accounts/account_details/domain/entities/account_details_entity.dart";
+import "../../../accounts/account_details/presentation/ui/accounts_details_screen.dart";
 import "../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_actions.dart";
 import "../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_screen.dart";
 import "../../../accounts/linked_loan/domain/entities/linked_loan_entity.dart";
@@ -75,22 +77,6 @@ class NotificationListingScreenViewState
         child: BlocConsumer<NotificationBloc, NotificationState>(
             listener: (context, state) async {
           if (state.networkStatus ?? false) {
-            if (state.isNotificationItemClicked ?? false) {
-              if (state.selectedNotification?.notificationType ==
-                  kReceiptWithErrorNotificationType) {
-                handleReceiptWithErrorNotification();
-              } else if (state.selectedNotification?.notificationType ==
-                      kReceiptWithErrorAbmAcmNotificationType ||
-                  state.selectedNotification?.notificationType ==
-                      kRejectedPisForAbmAcmNotificationType) {
-                await launchUrlString(
-                    "tel://${state.selectedNotification?.contactNo}");
-              } else {
-                onTapNotificationCard(
-                    state.selectedNotification ?? NotificationEntity());
-              }
-            }
-
             if (state.redirectToLinkedLoan ?? false) {
               switch (state.selectedNotification?.notificationType ?? "") {
                 case kDispositionLinkedLoanNotificationType:
@@ -231,10 +217,12 @@ class NotificationListingScreenViewState
         });
   }
 
-  void onTapNotificationCard(NotificationEntity item,
-      {bool? isOffline, NotificationState? state}) {
+  Future<void> onTapNotificationCard(NotificationEntity item,
+      {bool? isOffline, NotificationState? state}) async {
     switch (item.notificationType) {
       case kAllocatedAccountsNotificationType:
+      case kFESRVisitNotificationType:
+      case kABMACMSRVisitNotificationType:
         collectionGlobalNavigatorKey.currentState
             ?.push(MaterialPageRoute(builder: (context) {
           return AllocatedAccountsPage(
@@ -259,7 +247,40 @@ class NotificationListingScreenViewState
             .add(GetAccountDetails(hpaNo: item.loanAccountNumber ?? ""));
         break;
 
+      case kReceiptWithErrorNotificationType:
+        handleReceiptWithErrorNotification();
+        break;
+      case kReceiptWithErrorAbmAcmNotificationType:
+      case kRejectedPisForAbmAcmNotificationType:
+        await launchUrlString("tel://${item.contactNo}");
+        break;
+      case kNACHNotificationType:
+        _navigateToAccountDetailsScreen(
+            loanAccountNumber: item.loanAccountNumber ?? "",
+            paymentHistoryExpand: true);
+        break;
+      case kSupervisorVisitAbmAcmNotificationType:
+        _navigateToAccountDetailsScreen(
+            loanAccountNumber: item.loanAccountNumber ?? "");
+        break;
       case kCCReferredNotificationType:
+        break;
     }
+  }
+
+  Future<void> _navigateToAccountDetailsScreen(
+      {required String loanAccountNumber,
+      bool paymentHistoryExpand = false}) async {
+    collectionGlobalNavigatorKey.currentState?.push(MaterialPageRoute(
+        settings: RouteSettings(name: AppRouteNames.accountDetails),
+        builder: (context) {
+          return AccountDetailsScreen(
+              hpaNumber: loanAccountNumber,
+              contactNumbers: [],
+              userName: "",
+              customerEmail: "",
+              contactAddresses: [],
+              paymentHistoryExpand: paymentHistoryExpand);
+        }));
   }
 }

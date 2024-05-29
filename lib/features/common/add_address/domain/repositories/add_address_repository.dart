@@ -1,5 +1,6 @@
 import "package:network/repository/models/result.dart";
 
+import "../../../../../core/entity/contact_number_entity.dart";
 import "../../data/model/add_address_response_model.dart";
 import "../entities/add_address_entity.dart";
 import "../entities/pin_code_address_entity.dart";
@@ -21,7 +22,8 @@ abstract class AddAddressRepository {
 
   Future<Result<AddAddressResponseModel>> addContactNumberForHpa(
       {required String hpaNumber,
-        required String phoneNumber,
-        required AddAddressEntity addAddressEntity});
-
+      required String phoneNumber,
+      required String addressType,
+      required List<ContactNumberEntity> contactNumberEntity,
+      required AddAddressEntity addAddressEntity});
 }

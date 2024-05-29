@@ -257,6 +257,8 @@ ContactAddressListModel _$ContactAddressListModelFromJson(
       addressLine3: json['addressLine3'] as String? ?? '',
       state: json['state'] as String? ?? '',
       city: json['city'] as String? ?? '',
+      zipCode: json['zipCode'] as String? ?? '',
+      invalidAddress: json['invalidAddress'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$ContactAddressListModelToJson(
@@ -269,6 +271,8 @@ Map<String, dynamic> _$ContactAddressListModelToJson(
       'addressLine3': instance.addressLine3,
       'city': instance.city,
       'state': instance.state,
+      'zipCode': instance.zipCode,
+      'invalidAddress': instance.invalidAddress,
     };
 
 VehicleDetails _$VehicleDetailsFromJson(Map<String, dynamic> json) =>

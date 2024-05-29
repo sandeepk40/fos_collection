@@ -218,8 +218,6 @@ void main() {
         configMasterDataRepository: mockConfigMasterDataRepository,
         userInfoRepository: mockUserInfoRepository);
     recordPtpMomBloc.recordPtpMomEntity = RecordPtpEntity();
-    recordPtpMomBloc.recordPtpMomEntity.addressEntities = addressEntities;
-    recordPtpMomBloc.recordPtpMomEntity.contactEntities = contactEntities;
     recordPtpMomBloc.recordPtpMomEntity.modeOfContact = modeOfContact;
     recordPtpMomBloc.recordPtpMomEntity.longitude = 0.0;
     recordPtpMomBloc.recordPtpMomEntity.longitude = 0.0;
@@ -233,7 +231,6 @@ void main() {
         dispositionDataEntity;
     recordPtpMomBloc.recordPtpMomEntity.subDispositionEntities =
         subDispositionDataEntity;
-    recordPtpMomBloc.recordPtpMomEntity.contactEntities = contactEntities;
     recordPtpMomBloc.recordPtpMomEntity.vehicleWithEntities =
         vehicleWithDataEntity;
     recordPtpMomBloc.recordPtpMomEntity.selectedVehicleImages = vehicleImages;
@@ -337,6 +334,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -355,6 +353,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -373,6 +372,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -391,6 +391,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -408,6 +409,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -425,6 +427,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -442,6 +445,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -459,6 +463,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -477,6 +482,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -497,6 +503,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -515,6 +522,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -533,6 +541,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -551,6 +560,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -569,6 +579,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -588,6 +599,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -607,6 +619,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -626,6 +639,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -645,6 +659,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -664,6 +679,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -683,6 +699,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -702,6 +719,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -721,6 +739,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -740,6 +759,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -1526,6 +1546,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -1553,6 +1574,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -1580,6 +1602,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -1609,6 +1632,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -1638,6 +1662,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -1667,6 +1692,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -1696,6 +1722,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -1727,6 +1754,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -1754,6 +1782,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -1787,6 +1816,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -1816,6 +1846,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -1843,6 +1874,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -1876,6 +1908,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -1909,6 +1942,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -1942,6 +1976,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -1975,6 +2010,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2008,6 +2044,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2041,6 +2078,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2074,6 +2112,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2107,6 +2146,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2140,6 +2180,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2173,6 +2214,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2202,6 +2244,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2231,6 +2274,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2258,6 +2302,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity)
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2287,6 +2332,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2313,6 +2359,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress: false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity)
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2341,6 +2388,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2367,6 +2415,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity)
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2395,6 +2444,7 @@ void main() {
             fieldError: fieldError,
             showLoader: false,
             isAddNumber: false,
+            isAddAddress:false,
             recordPtpEntity: recordPtpMomBloc.recordPtpMomEntity),
       ];
       expectLater(recordPtpMomBloc.stream, emitsInOrder(expectedStates));
@@ -2522,7 +2572,7 @@ void main() {
       when(() =>
               mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions())
           .thenAnswer((_) => [
-                RestrictionType.network,
+                RestrictionType.mobileData,
                 RestrictionType.airplane,
                 RestrictionType.gps,
                 RestrictionType.autoTimeZone
@@ -2533,7 +2583,7 @@ void main() {
       await untilCalled(() =>
           mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions());
       var capturedState = recordPtpMomBloc.state.copyWith(restriction: [
-        RestrictionType.network,
+        RestrictionType.mobileData,
         RestrictionType.airplane,
         RestrictionType.gps,
         RestrictionType.autoTimeZone
@@ -2548,7 +2598,7 @@ void main() {
       expect(capturedState.restriction,
           hasLength(greaterThan(0))); // Expect that the list has elements
       expect(mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions(),
-          contains(RestrictionType.network));
+          contains(RestrictionType.mobileData));
       expect(mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions(),
           contains(RestrictionType.airplane));
       expect(mockSystemStatusManager.permanentlyDeniedMandatoryRestrictions(),

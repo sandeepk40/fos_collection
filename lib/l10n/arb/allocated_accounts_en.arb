@@ -270,7 +270,7 @@
   "rectify": "Rectify",
   "mandateRectification": "Mandate Rectification",
   "rejected": "Rejected",
-  "linkSentToRegisteredMobile": "Link is sent to the selected/registered mobile number and Email",
+  "linkSentToRegisteredMobile": "Link is sent to the selected/registered mobile number and Email.",
   "okText": "Ok",
   "download":"Download",
   "technicalError": "Technical error",
@@ -324,5 +324,7 @@
   "pendingFoCustomer": "pending for this customer",
   "viewLinkedLoanUpdates":"View linked loan updates",
   "srpTitle": "Suggested route plan",
-  "yourLocation": "Your location"
+  "yourLocation": "Your location",
+  "beneficiaryAccountNo": "Beneficiary Account No",
+  "eNachAdditionalText": "Details for e-NACH will be updated in 2-3 days post customer action"
 }

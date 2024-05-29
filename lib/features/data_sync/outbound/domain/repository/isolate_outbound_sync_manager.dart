@@ -6,15 +6,15 @@ import "../../data/repository_impl/isolated_outbound_sync_manager_impl.dart";
 import "outbound_sync_manager.dart";
 
 mixin IsolateOutboundSyncManagerDelegate {
-  void onSyncStarted();
+  Future<void> onSyncStarted();
 
-  void onSyncInProgress();
+  Future<void> onSyncInProgress();
 
-  void onSyncCompleted();
+  Future<void> onSyncCompleted();
 
-  void onSyncAlreadyCompleted();
+  Future<void> onSyncAlreadyCompleted();
 
-  void onSyncFailed();
+  Future<void> onSyncFailed();
 }
 
 abstract class IsolateOutboundSyncManager {

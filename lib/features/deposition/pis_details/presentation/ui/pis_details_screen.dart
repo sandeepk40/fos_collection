@@ -22,7 +22,9 @@ import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
+import "../../../bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
 import "../../../common/components/deposition_card_widget.dart";
+import "../../../rectify_pis/update_bank_unclear_ack/presentation/ui/components/update_bank_unclear_ack_widget.dart";
 import "../../../view_pay_in_slip/domain/entities/view_pay_in_slip_entity.dart";
 import "../bloc/pis_details_bloc.dart";
 import "../bloc/pis_details_state.dart";
@@ -424,14 +426,14 @@ class PISDetailsScreen extends StatelessWidget {
                       width: Constants.kSize150,
                       onButtonPress: () {
                         switch (state.pisDetailsEntity?.reasonType) {
-                          // case kUnclearAck:
-                          //   _showUpdateBankUnclearAckWidget(context, state);
-                          //   break;
-                          // case kShortAmountSubmitted:
-                          // case kExcessAmountSubmitted:
-                          //   BlocProvider.of<PISDetailsBloc>(context).add(
-                          //       OnRectifyClickEvent(state.pisDetailsEntity));
-                          //   break;
+                          case kUnclearAck:
+                            _showUpdateBankUnclearAckWidget(context, state);
+                            break;
+                          case kShortAmountSubmitted:
+                          case kExcessAmountSubmitted:
+                            BlocProvider.of<PISDetailsBloc>(context).add(
+                                OnRectifyClickEvent(state.pisDetailsEntity));
+                            break;
                         }
                       },
                     )
@@ -504,5 +506,84 @@ class PISDetailsScreen extends StatelessWidget {
             ),
           );
         });
+  }
+
+  void _showUpdateBankUnclearAckWidget(
+      BuildContext context, PISDetailsState state) {
+    showModalBottomSheet(
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(Constants.kSize10),
+            topRight: Radius.circular(Constants.kSize10)),
+      ),
+      isScrollControlled: true,
+      context: context,
+      builder: (updateBankUnclearAckContext) {
+        return UpdateBankUnclearAckWidget(
+          onSuccessSubmitPIS: (title) {
+            Navigator.pop(updateBankUnclearAckContext);
+            _showSuccessDialog(title);
+          },
+          bankBranchDepositionEntity: BankBranchDepositionEntity(
+            payInSlipNo: state.pisDetailsEntity?.payInSlipNo ?? "",
+            paymentMode: state.pisDetailsEntity?.paymentMode ?? "",
+            totalNoOfReceipts:
+                state.pisDetailsEntity?.receiptDataEntity?.length ?? 0,
+            payInSlipAmount: state.pisDetailsEntity?.totalAmount ?? 0.0,
+            placeOfDepositType: PlaceOfDepositType.bank,
+            receiptDetails: state.pisDetailsEntity?.receiptDataEntity ?? [],
+            listBankBranchAckPisEntity:
+                state.pisDetailsEntity?.listBankBranchAckPisEntity ?? [],
+            /*listBankBranchAckPisEntity: state
+                    .pisDetailsEntity?.listBankBranchAckPisEntity
+                    ?.map(
+                      (e) => BankBranchAckPisEntity(
+                        selectedMappedBankDetailEntity: MappedBankDetailEntity(
+                          branchName:
+                              e.selectedMappedBankDetailEntity?.branchName,
+                          tcCode: e.selectedMappedBankDetailEntity?.tcCode,
+                          branchKey:
+                              e.selectedMappedBankDetailEntity?.branchKey,
+                        ),
+                      ),
+                    )
+                    .toList() ??
+                [],*/
+            isRectify: true,
+            reasonType: state.pisDetailsEntity?.reasonType,
+            reason: state.pisDetailsEntity?.reasonType,
+          ),
+        );
+      },
+    );
+  }
+
+  void _showSuccessDialog(String title) {
+    showDialog(
+      context: collectionGlobalNavigatorKey.currentContext!,
+      builder: (context) {
+        return CustomDialogBoxWidget(
+          image: AppAsset.document_success,
+          primaryButtonTitle:
+              context.dispositionAndDepositionLocalization.okText,
+          isCloseButtonVisible: true,
+          onCloseButtonClick: () {
+            Navigator.pop(context);
+          },
+          onPrimaryButtonClick: () {
+            Navigator.pop(context);
+            collectionGlobalNavigatorKey.currentState
+                ?.popUntil((route) => route.isFirst);
+            if (depositionNavigatorKey.currentContext != null) {
+              depositionNavigatorKey.currentContext
+                  ?.read<CollectionDashboardBloc>()
+                  .add(TabChangeEvent(tabIndex: 3));
+            }
+          },
+          title: title,
+        );
+      },
+      barrierDismissible: true,
+    );
   }
 }

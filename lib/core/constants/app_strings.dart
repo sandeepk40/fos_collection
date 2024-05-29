@@ -576,3 +576,8 @@ const String kVisitRequestsValue = "Supervisor Visit Needed";
 const String kRepoSuggestedValue = "Repo Suggested";
 const String kLegalSuggestedValue = "Legal Suggested";
 const String kSuccessText = "Success";
+
+//Deposition: ReasonType pis
+const String kShortAmountSubmitted = "SHORT_AMOUNT_SUBMITTED";
+const String kExcessAmountSubmitted = "EXCESS_AMOUNT_SUBMITTED";
+const String kUnclearAck = "UNCLEAR_ACKNOWLEDGEMENT";

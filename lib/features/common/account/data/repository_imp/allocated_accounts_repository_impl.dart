@@ -289,7 +289,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                         addressLine2: e.addressLine2,
                         addressLine3: e.addressLine3,
                         state: e.state,
-                        city: e.city, zipCode: e.zipCode),
+                        city: e.city, zipCode: e.zipCode, isAddressValid: e.invalidAddress,),
                   )
                   .toList(),
               loanDetailsEntity: LoanDetailsEntity(
@@ -377,12 +377,14 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
   Future<bool> updateAllocatedAccounts(
       {required String hpaNumber,
       int? contactNumberId,
-      bool? invalidContactNumberStatus,
+      bool? invalidContactNumberStatus, int? addressId, bool? invalidAddressStatus,
       String? superVisorVisitStatus}) async {
     return _dbSource.updateAllocatedAccounts(
         hpaNumber: hpaNumber,
         contactNumberId: contactNumberId,
         invalidContactNumberStatus: invalidContactNumberStatus,
+        addressId: addressId,
+        invalidAddressStatus: invalidAddressStatus,
         superVisorVisitStatus: superVisorVisitStatus);
   }
 }

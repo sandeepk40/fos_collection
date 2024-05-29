@@ -24,14 +24,14 @@ class CustomerContactDetailsRepositoryImpl
 
   @override
   Future<Result<CustomerContactDetailsEntity>>? getCustomerContactDetails(
-      String hpaNumber) async {
+      String hpaNumber,String type) async {
     if (await networkInfo.isConnected() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
       CustomerContactDetailsResponseModel responseModel =
           await _customerContactDetailsApi.getCustomerContactDetails(
-              hpaNumber: hpaNumber, type: ApiParamsConstants.address);
+              hpaNumber: hpaNumber, type: type);
       switch (checkResponseStatus(responseModel.status.toLowerCase())) {
         case APIStatus.success:
           return Result.success(mapCustomerContactDetailsEntity(responseModel));

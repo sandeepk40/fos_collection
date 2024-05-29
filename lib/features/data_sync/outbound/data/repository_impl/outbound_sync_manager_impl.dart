@@ -65,7 +65,7 @@ class OutboundSyncManagerImpl implements OutboundSyncManager {
         });
         awaitList = [];
         if ((index + 1) == pendingSyncEvents.length) {
-          dbSource.deleteAllOutboundSyncEvent();
+          await dbSource.deleteAllOutboundSyncEvent();
           if (anyFailure) {
             sendInfo?.call(OutboundSyncStatus.failed);
             return false;

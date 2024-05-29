@@ -428,6 +428,28 @@ class CommonUtils {
     return missingAddressType.isNotEmpty ? missingAddressType.first : "";
   }
 
+  static String getContactTypeNotAdded(List<ContactNumberEntity>? contacts) {
+    List<String> allContactTypes = [
+      kPrimaryNumber,
+      "$kAlternateContact 1",
+      "$kAlternateContact 2",
+      "$kAlternateContact 3",
+      "$kAlternateContact 4",
+      "$kAlternateContact 5",
+    ];
+    List<String> missingContact = [];
+    if (contacts != null) {
+      List<String?> addedAddressTypes =
+          contacts.map((e) => e.type?.toLowerCase()).toList();
+      for (var contactType in allContactTypes) {
+        if (!addedAddressTypes.contains(contactType.toLowerCase())) {
+          missingContact.add(contactType);
+        }
+      }
+    }
+    return missingContact.isNotEmpty ? missingContact.first : "";
+  }
+
   static String getAddressTypeNotAdded(List<AddressEntity>? contactAddresses) {
     List<String> allAddressTypes = [
       kPermanentAddressType,
@@ -478,6 +500,42 @@ class CommonUtils {
       return contactNumberEntity.phoneNumber.toString();
     } else {
       return "";
+    }
+  }
+
+  static AddressEntity? getPrimaryAddressAccountDetails(
+      List<ContactAddressEntity>? addressEntity) {
+    if (addressEntity != null && addressEntity.isNotEmpty) {
+      ContactAddressEntity contactAddressEntity = addressEntity.firstWhere(
+          (element) =>
+              (element.type ?? "").toLowerCase() ==
+              kPermanentAddressType.toLowerCase(),
+          orElse: () => addressEntity.first);
+      return AddressEntity(
+        primaryBorrowerAddressId: contactAddressEntity.addressIndex,
+        primaryBorrowerAddressType: contactAddressEntity.type,
+        addressLine1: contactAddressEntity.addressLine1,
+        addressLine2: contactAddressEntity.addressLine2,
+        addressLine3: contactAddressEntity.addressLine3,
+        city: contactAddressEntity.city,
+        state: contactAddressEntity.state,
+        zipCode: contactAddressEntity.zipCode,
+      );
+    } else {
+      return null;
+    }
+  }
+
+  static AddressEntity? getPrimaryAddress(List<AddressEntity>? addressEntity) {
+    if (addressEntity != null && addressEntity.isNotEmpty) {
+      AddressEntity addressEntityPrimary = addressEntity.firstWhere(
+          (element) =>
+              (element.primaryBorrowerAddressType ?? "").toLowerCase() ==
+              kPermanentAddressType.toLowerCase(),
+          orElse: () => addressEntity.first);
+      return addressEntityPrimary;
+    } else {
+      return null;
     }
   }
 

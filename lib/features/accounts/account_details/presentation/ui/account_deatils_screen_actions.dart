@@ -5,6 +5,7 @@ import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../../nach/presentation/ui/select_bank_account_screen.dart";
 import "../../data/model/account_details_request_model.dart";
+import "../../domain/entities/contact_address_entity.dart";
 import "../bloc/account_details_bloc.dart";
 
 class AccountDetailsScreenActions {
@@ -71,6 +72,7 @@ class AccountDetailsScreenActions {
   Future<void> navigateToSelectBankAccountScreen(
       {required double installmentAmount,
       required List<ContactNumberEntity> listContactNumber,
+      required List<ContactAddressEntity> listContactAddresses,
       required Map<String, String> borrowerCoBorrowersMap,
       required String hpaNumber,
       required bool isIndividual}) async {
@@ -79,6 +81,7 @@ class AccountDetailsScreenActions {
       return SelectBankAccountScreen(
         installmentAmount: installmentAmount,
         listContactNumber: listContactNumber,
+        listContactAddresses: listContactAddresses,
         hpaNumber: hpaNumber,
         borrowerCoBorrowersMap: borrowerCoBorrowersMap,
         isIndividual: isIndividual,

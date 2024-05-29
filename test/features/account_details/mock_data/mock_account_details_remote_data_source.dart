@@ -7,6 +7,7 @@ import "package:fos_collection/features/accounts/account_details/data/datasource
 import "package:fos_collection/features/accounts/account_details/data/datasource/remote/payment_history_api.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/account_details_response_model.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/payment_history_response_model.dart";
+import "package:fos_collection/features/accounts/account_details/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/accounts/account_details/presentation/ui/account_deatils_screen_actions.dart";
 import "package:fos_collection/features/common/account/data/datasource/remote/call_status_api.dart";
 import "package:fos_collection/features/common/account/data/datasource/remote/online_call_api.dart";
@@ -363,6 +364,7 @@ class MockAccountDetailsActions extends Mock
   Future<void> navigateToSelectBankAccountScreen(
       {required double installmentAmount,
       required List<ContactNumberEntity> listContactNumber,
+      required List<ContactAddressEntity> listContactAddresses,
       required Map<String, String> borrowerCoBorrowersMap,
       required String hpaNumber,
       required bool isIndividual}) async {}

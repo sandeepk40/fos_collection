@@ -120,6 +120,84 @@ class NotificationDbMapper {
                 );
               }
             }
+          } else if (element == kFESRVisitNotificationType) {
+            List<NotificationsListData> categorisedClubbedSelfNotification = [];
+            List<NotificationsListData> categorisedClubbedJointNotification =
+                [];
+            for (var item in categorisedNotifications) {
+              for (NotificationsListData data
+                  in (item.notificationsListData ?? [])) {
+                if (data.srVisitStatus == kFESelfNotificationSubType) {
+                  categorisedClubbedSelfNotification.add(data);
+                } else if (data.srVisitStatus == kFEJointNotificationSubType) {
+                  categorisedClubbedJointNotification.add(data);
+                }
+              }
+              if (categorisedClubbedSelfNotification.isNotEmpty) {
+                notificationDBDataList.add(
+                    _getSelfAndJointVisitNotificationsData(
+                        categorisedClubbedNotification:
+                            categorisedClubbedSelfNotification,
+                        notificationType: element ?? ""));
+                categorisedClubbedSelfNotification.clear();
+              }
+              if (categorisedClubbedJointNotification.isNotEmpty) {
+                notificationDBDataList.add(
+                    _getSelfAndJointVisitNotificationsData(
+                        categorisedClubbedNotification:
+                            categorisedClubbedJointNotification,
+                        notificationType: element ?? ""));
+                categorisedClubbedJointNotification.clear();
+              }
+            }
+          } else if (element == kABMACMSRVisitNotificationType) {
+            List<NotificationsListData> categorisedClubbedSelfNotification = [];
+            List<NotificationsListData>
+                categorisedClubbedJointNotificationList = [];
+            List<NotificationsListData>
+                categorisedClubbedJointNotificationFilterList = [];
+            for (var item in categorisedNotifications) {
+              for (NotificationsListData data
+                  in (item.notificationsListData ?? [])) {
+                if (data.srVisitStatus == kABMACMSelfNotificationSubType) {
+                  categorisedClubbedSelfNotification.add(data);
+                } else if (data.srVisitStatus ==
+                    kABMACMJointNotificationSubType) {
+                  categorisedClubbedJointNotificationList.add(data);
+                }
+              }
+              if (categorisedClubbedSelfNotification.isNotEmpty) {
+                notificationDBDataList.add(
+                    _getSelfAndJointVisitNotificationsData(
+                        categorisedClubbedNotification:
+                            categorisedClubbedSelfNotification,
+                        notificationType: element ?? ""));
+                categorisedClubbedSelfNotification.clear();
+              }
+              if (categorisedClubbedJointNotificationList.isNotEmpty) {
+                List<String> allocatedUserWithMultipleEntries =
+                    categorisedClubbedJointNotificationList
+                        .map((e) => e.allocateduser ?? "")
+                        .toSet()
+                        .toList();
+
+                for (var allocatedUser in allocatedUserWithMultipleEntries) {
+                  for (var data in categorisedClubbedJointNotificationList) {
+                    if (allocatedUser == data.allocateduser) {
+                      categorisedClubbedJointNotificationFilterList.add(data);
+                    }
+                  }
+
+                  notificationDBDataList.add(
+                      _getSelfAndJointVisitNotificationsData(
+                          categorisedClubbedNotification:
+                              categorisedClubbedJointNotificationFilterList,
+                          notificationType: element ?? ""));
+
+                  categorisedClubbedJointNotificationFilterList.clear();
+                }
+              }
+            }
           } else {
             List<NotificationsListData> categorisedClubbedNotification = [];
             for (var element in categorisedNotifications) {
@@ -144,6 +222,25 @@ class NotificationDbMapper {
       }
     }
     return notificationDBDataList;
+  }
+
+  CollectionsNotificationsDB _getSelfAndJointVisitNotificationsData(
+      {required List<NotificationsListData> categorisedClubbedNotification,
+      required String notificationType}) {
+    return CollectionsNotificationsDB(
+      ObjectId().toString(),
+      notificationTime:
+          _getMostUpdatedNotificationTime(categorisedClubbedNotification),
+      notificationType: notificationType,
+      notificationSubtype:
+          categorisedClubbedNotification.first.srVisitStatus ?? "",
+      notificationId: categorisedClubbedNotification.first.notificationId,
+      loanAccounts: _getLoanAccounts(categorisedClubbedNotification) ?? [],
+      userName: categorisedClubbedNotification.first.userName ?? "",
+      navigateTo: kAllocatedAccountsScreen,
+      srVisitStatus: categorisedClubbedNotification.first.srVisitStatus ?? "",
+      isNotificationRead: false,
+    );
   }
 
   DateTime _getMostUpdatedNotificationTime(

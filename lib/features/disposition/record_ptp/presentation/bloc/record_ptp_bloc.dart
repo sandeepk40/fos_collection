@@ -183,7 +183,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     on<RecordPtpFieldChangeEvent>(_getFieldChange);
     on<RecordPtpFieldSubmitEvent>(_onCheckAllDeniedRestriction);
     on<GetAllocatedAccountEvent>(_getAllocatedAccounts);
-    on<UpdateAddAddressEvent>(_updateAddAddress);
+    on<UpdateAddContactAddressEvent>(_updateAddAddress);
     on<RecordPtpCollectPaymentProceedEvent>(_collectPaymentProceed);
     on<RecordPtpFieldConfirmEvent>(_onRecordPtpFieldConfirmEvent);
     on<RecordPtpFieldSkipEvent>(_onRecordPtpFieldSkipEvent);
@@ -199,8 +199,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     await _submitButtonClicked(emit);
   }
 
-  FutureOr<void> _updateAddAddress(
-      UpdateAddAddressEvent event, Emitter<RecordPtpDataState> emit) async {
+  FutureOr<void> _updateAddAddress(UpdateAddContactAddressEvent event,
+      Emitter<RecordPtpDataState> emit) async {
     if (event.isAllocatedUser) {
       AllocatedAccountEntity? allocatedAccountEntity =
           allocatedAccountsRepository.fetchAccountForSelectedHPA(
@@ -545,13 +545,16 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       addressEntity: accountDetailsEntity.borrowerDetailsEntity?.contactAddress
           ?.map(
             (e) => AddressEntity(
-                primaryBorrowerAddressId: 0,
-                primaryBorrowerAddressType: e.type,
-                addressLine1: e.addressLine1,
-                addressLine2: e.addressLine2,
-                addressLine3: "",
-                state: e.state,
-                city: e.city),
+              primaryBorrowerAddressId: 0,
+              primaryBorrowerAddressType: e.type,
+              addressLine1: e.addressLine1,
+              addressLine2: e.addressLine2,
+              addressLine3: "",
+              state: e.state,
+              zipCode: e.zipCode,
+              city: e.city,
+              isAddressValid: e.isAddressValid,
+            ),
           )
           .toList(),
     );
@@ -823,6 +826,14 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           (recordPtpMomEntity.selectedPhoneIndex != -1)) {
         await updateInvalidContactStatusToDB();
       }
+
+      if ((recordPtpMomEntity.selectDispositionEntity?.name ==
+                  kCustomerNonContactble &&
+              recordPtpMomEntity.selectSubDispositionEntity?.actionCode ==
+                  kAddressNotFoundText) ||
+          (recordPtpMomEntity.selectedAddressIndex != -1)) {
+        await updateInvalidAddressStatusToDB();
+      }
     } else if (result is Fail) {
       handleRecordPtpMomFailure(emit, result as Fail);
     }
@@ -838,6 +849,26 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           title: kPtpSubmitFailureMessage,
           description: ""),
     ));
+  }
+
+  Future<void> updateInvalidAddressStatusToDB() async {
+    AddressEntity? addressEntityList =
+        recordPtpMomEntity.selectedAddressIndex != -1
+            ? (recordPtpMomEntity.allocatedAccountEntity
+                ?.addressEntity?[recordPtpMomEntity.selectedAddressIndex!])
+            : null;
+    if (addressEntityList != null) {
+      await allocatedAccountsRepository.updateAllocatedAccounts(
+          hpaNumber:
+              recordPtpMomEntity.allocatedAccountEntity?.loanAccountNumber ??
+                  "",
+          addressId: addressEntityList.primaryBorrowerAddressId,
+          invalidAddressStatus:
+              recordPtpMomEntity.selectSubDispositionEntity?.actionCode ==
+                      kAddressNotFoundText
+                  ? true
+                  : false);
+    }
   }
 
   Future<void> updateInvalidContactStatusToDB() async {
@@ -950,11 +981,21 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
     emit(newState);
   }
 
+  bool _isAddAddress() {
+    final addressList =
+        recordPtpMomEntity.allocatedAccountEntity?.addressEntity;
+    if (addressList?.isNotEmpty == true &&
+        addressList!.length < kAddressCount) {
+      return true;
+    }
+    return false;
+  }
+
   bool _isAddContactNumber() {
     final contactNumberList =
         recordPtpMomEntity.allocatedAccountEntity?.contactNumberList;
     if (contactNumberList?.isNotEmpty == true &&
-        contactNumberList!.length < 6) {
+        contactNumberList!.length < kContactsCount) {
       return true;
     }
     return false;
@@ -1339,6 +1380,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         fieldError: fieldError,
         showLoader: isShowLoader,
         isAddNumber: _isAddContactNumber(),
+        isAddAddress: _isAddAddress(),
         isOffline: recordPtpMomEntity.isOffline);
   }
 

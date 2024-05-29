@@ -17,6 +17,7 @@ import "../../../../../nach/presentation/ui/mandate_rectification_screen.dart";
 import "../../../../../nach/presentation/ui/select_bank_account_screen.dart";
 import "../../../domain/entities/borrower_details_entity.dart";
 import "../../../domain/entities/co_borrower_guarantor_entity.dart";
+import "../../../domain/entities/contact_address_entity.dart";
 import "../../../domain/entities/payment_history_entity.dart";
 import "../view_soa_screen.dart";
 import "no_data_found_widget.dart";
@@ -27,6 +28,7 @@ class PaymentHistoryWidget extends StatelessWidget {
   PaymentHistoryWidget(
       {super.key,
       required this.paymentHistoryEntity,
+      required this.listContactAddresses,
       required this.isOffline,
       required this.printData,
       this.installmentAmount,
@@ -34,12 +36,14 @@ class PaymentHistoryWidget extends StatelessWidget {
       this.coBorrowerEntity,
       this.listContactNumber,
       this.onPennyDropYesButtonTapped});
+
   final PaymentHistoryEntity? paymentHistoryEntity;
   Function(PaymentHistoryItemEntity, PaymentHistoryEntity) printData;
   final bool isOffline;
   final BorrowerDetailsEntity? borrowerDetailsEntity;
   final List<CoBorrowerEntity>? coBorrowerEntity;
   final List<ContactNumberEntity>? listContactNumber;
+  final List<ContactAddressEntity>? listContactAddresses;
   final double? installmentAmount;
   final Function? onPennyDropYesButtonTapped;
 
@@ -162,6 +166,7 @@ class PaymentHistoryWidget extends StatelessWidget {
         collectionGlobalNavigatorKey.currentState
             ?.push(MaterialPageRoute(builder: (context) {
           return MandateRectificationScreen(
+            listContactAddresses: listContactAddresses ?? [],
             installmentAmount: installmentAmount ?? 0.0,
             listContactNumber: listContactNumber ?? [],
             hpaNumber: paymentHistoryEntity?.hpaNo ?? "",
@@ -186,6 +191,7 @@ class PaymentHistoryWidget extends StatelessWidget {
       return SelectBankAccountScreen(
         installmentAmount: installmentAmount ?? 0.0,
         listContactNumber: listContactNumber ?? [],
+        listContactAddresses: listContactAddresses ?? [],
         hpaNumber: paymentHistoryEntity?.hpaNo ?? "",
         borrowerCoBorrowersMap: borrowerCoBorrowersMap,
         isIndividual: isIndividual,

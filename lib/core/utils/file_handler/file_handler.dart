@@ -5,6 +5,7 @@ import "package:uuid/uuid.dart";
 import "../../collection_enums.dart";
 import "file_system.dart";
 import "package:path_provider/path_provider.dart";
+import "package:http/http.dart" as http;
 
 class FileHandler {
   final FileSystem fileSystem;
@@ -77,7 +78,17 @@ class FileHandler {
       String base64String = prefixIndex != -1
           ? base64Data.substring(prefixIndex + prefixString.length)
           : base64Data;
-      var decodeData = base64Decode(base64String);
+      bool isHttps = base64Data.startsWith("https://");
+      var decodeData;
+      if (isHttps) {
+        final response = await http.get(Uri.parse(base64Data));
+        if (response.statusCode == 200) {
+          // Get the image bytes
+          decodeData = response.bodyBytes;
+        }
+      } else {
+        decodeData = base64Decode(base64String);
+      }
       final directoryPath = await getTemporaryDirectory();
       File? filePath;
       if (fileType == FileType.pdf) {

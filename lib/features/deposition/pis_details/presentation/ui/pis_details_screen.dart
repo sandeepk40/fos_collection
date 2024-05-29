@@ -424,7 +424,6 @@ class PISDetailsScreen extends StatelessWidget {
                       width: Constants.kSize150,
                       onButtonPress: () {
                         switch (state.pisDetailsEntity?.reasonType) {
-                          //TODO: rectification starts from here
                           // case kUnclearAck:
                           //   _showUpdateBankUnclearAckWidget(context, state);
                           //   break;

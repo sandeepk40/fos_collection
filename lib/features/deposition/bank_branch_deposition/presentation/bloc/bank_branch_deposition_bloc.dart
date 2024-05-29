@@ -361,8 +361,10 @@ class BankBranchDepositionBloc
 
     final UserInfoEntity userInfoEntity =
         await userInfoRepository.getUserInfo();
-    Result<List<MappedBankDetailEntity>> result = await userBankListRepository
-        .getBankListMappedToUser(branchCode: userInfoEntity.branchCode ?? "",);
+    Result<List<MappedBankDetailEntity>> result =
+        await userBankListRepository.getBankListMappedToUser(
+      branchCode: userInfoEntity.branchCode ?? "",
+    );
 
     if (result is Success<List<MappedBankDetailEntity>>) {
       bankBranchDepositionEntity.listBankDetails = result.data;

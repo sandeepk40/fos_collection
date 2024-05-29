@@ -1194,6 +1194,12 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'Rectify'**
   String get rectify;
+
+  /// No description provided for @updateBankDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Update bank details'**
+  String get updateBankDetails;
 }
 
 class _DispositionAndDepositionLocalizationsDelegate extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {

@@ -220,7 +220,9 @@ class OtpForAddContactScreenView extends StatelessWidget {
                               context.read<VerifyOtpBloc>().add(
                                   OnVerifyOtpForPrimaryNo(
                                       pin,
-                                      mobileNumber,
+                                      state.isPrimaryOtpVerified ?? false
+                                          ? mobileNumber
+                                          : primaryMobileNumber,
                                       hpaNumber,
                                       primaryAddressEntity,
                                       contactNumberEntity ?? []));

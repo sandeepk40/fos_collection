@@ -1,6 +1,4 @@
-import "package:dls/widgets/text_field/outlined_text_field_currency_widget.dart";
 import "package:dls/widgets/text_field/outlined_text_field_widget_v2.dart";
-import "package:dls/widgets/utilities/keyboard_type.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -25,14 +23,8 @@ class AmountFieldWidget extends StatelessWidget {
       textEditingController: TextEditingController(
           text: amount != null ? "${amount?.toInt()}" : ""),
       isMandatory: true,
-      // isError: amount != null ? false : true,
       isError: isError,
       maxChars: 12,
-      // inputText: amount != null ? "$amount" : "",
-      // helperText: amount == null
-      //     ? context
-      //         .dispositionAndDepositionLocalization.errorMessagePTPAmountText
-      //     : "",
       helperText: isError
           ? context
               .dispositionAndDepositionLocalization.errorMessagePTPAmountText

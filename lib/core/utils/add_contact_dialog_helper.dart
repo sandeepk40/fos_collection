@@ -40,19 +40,26 @@ class AddContactDialogHelper {
     );
   }
 
-  static void showPopupForOTPScreen(
-      {required BuildContext buildContext,
-      required String title,
-      required String subTitle,
-      required bool isDismissBackScreen,
-      Function? onClickOk
-      }) {
+  static void showPopupForOTPScreen({
+    required BuildContext buildContext,
+    required String title,
+    required String subTitle,
+    required bool isDismissBackScreen,
+    Function? onClickOk,
+    VoidCallback? onCloseClick,
+    bool? isCloseButtonVisible = false,
+  }) {
     showDialog(
       context: buildContext,
       builder: (BuildContext context) {
         return CustomDialogBoxWidget(
             image: AppAsset.document_warning,
             title: title,
+            isCloseButtonVisible: isCloseButtonVisible ?? false,
+            onCloseButtonClick: () {
+              Navigator.pop(context);
+              onCloseClick?.call();
+            },
             subTitle: RichText(
               textAlign: TextAlign.center,
               text: TextSpan(
@@ -122,7 +129,7 @@ class AddContactDialogHelper {
                       color: context.getColor(AppColor.primary_black))),
             ),
             primaryButtonTitle:
-            context.dispositionAndDepositionLocalization.okText,
+                context.dispositionAndDepositionLocalization.okText,
             onPrimaryButtonClick: () {
               Navigator.pop(context);
             });

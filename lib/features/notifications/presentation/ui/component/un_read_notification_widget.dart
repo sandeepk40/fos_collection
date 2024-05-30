@@ -136,6 +136,9 @@ class UnReadNotificationCardWidget extends StatelessWidget {
       case kABMACMSRVisitNotificationType:
         return _getABMACMSRVisitChangeTitle(context, notificationEntity);
 
+      case kRejectedPisNotificationType:
+        return "${context.collectionCommonLocalization.rejectedPisNotificationHeaderPrefix} ${notificationEntity.pisNumber} ${context.collectionCommonLocalization.rejectedPisNotificationHeaderSuffix}";
+
       default:
         return null;
     }
@@ -213,6 +216,9 @@ class UnReadNotificationCardWidget extends StatelessWidget {
 
       case kABMACMSRVisitNotificationType:
         return _getABMACMSRVisitChangeBody(context, notificationEntity);
+
+      case kRejectedPisNotificationType:
+        return "${context.collectionCommonLocalization.rejectedPisNotificationBodyPrefix} ${notificationEntity.pisNumber} ${context.collectionCommonLocalization.rejectedPisNotificationBodySuffix}";
       default:
         return null;
     }

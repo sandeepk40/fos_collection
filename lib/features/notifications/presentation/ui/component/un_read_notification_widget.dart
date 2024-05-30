@@ -526,8 +526,8 @@ class UnReadNotificationCardWidget extends StatelessWidget {
         return "${context.collectionCommonLocalization.superVisorSelfVisitHeader}";
       case kAutoClosedReceivedPaymentNotificationSubType:
         return "${context.collectionCommonLocalization.autoClosedReceivedPaymentHeader}";
-        case kSupervisorReviewCompletedNotificationSubType:
-          return "${context.collectionCommonLocalization.supervisorReviewCompletedHeader}";
+      case kSupervisorReviewCompletedNotificationSubType:
+        return "${context.collectionCommonLocalization.supervisorReviewCompletedHeader}";
       default:
         return null;
     }
@@ -539,29 +539,29 @@ class UnReadNotificationCardWidget extends StatelessWidget {
       case kSupervisorJointNotificationSubType:
         if (notificationEntity.srVisitActDate != null &&
             notificationEntity.srVisitActDate.toString().trim().isNotEmpty) {
-          return "${notificationEntity.loanAccountNumber} have been flagged for supervisor joint visit, scheduled for ${notificationEntity.srVisitActDate}";
+          return "${notificationEntity.loanAccountNumber} ${context.collectionCommonLocalization.superVisorJointVisitDateBody} ${notificationEntity.srVisitActDate}";
         } else {
-          return "${notificationEntity.loanAccountNumber} have been flagged for supervisor joint visit. Please contact supervisor and schedule a follow up based on his/her availability.";
+          return "${notificationEntity.loanAccountNumber} ${context.collectionCommonLocalization.superVisorJointVisitBody}";
         }
 
       case kFESelfNotificationSubType:
         if (notificationEntity.srVisitActDate != null &&
             notificationEntity.srVisitActDate.toString().trim().isNotEmpty) {
-          return "${notificationEntity.loanAccountNumber}  have been flagged for revisit, scheduled for ${notificationEntity.srVisitActDate}";
+          return "${notificationEntity.loanAccountNumber}  ${context.collectionCommonLocalization.superVisorFESelfDateBody} ${notificationEntity.srVisitActDate}";
         } else {
-          return "${notificationEntity.loanAccountNumber} have been flagged for revisit. Please discuss with customer and schedule a follow up based on customer's availability.";
+          return "${notificationEntity.loanAccountNumber} ${context.collectionCommonLocalization.superVisorFESelfBody}";
         }
       case kSupervisorSelfNotificationSubType:
         if (notificationEntity.srVisitActDate != null &&
             notificationEntity.srVisitActDate.toString().trim().isNotEmpty) {
-          return "${notificationEntity.loanAccountNumber}  have been flagged for supervisor self visit, scheduled for ${notificationEntity.srVisitActDate}";
+          return "${notificationEntity.loanAccountNumber}  ${context.collectionCommonLocalization.superVisorSelfVisitDateBody} ${notificationEntity.srVisitActDate}";
         } else {
-          return "${notificationEntity.loanAccountNumber} have been flagged for supervisor self visit. Please contact supervisor and schedule a follow up based on his/her planned visit.";
+          return "${notificationEntity.loanAccountNumber} ${context.collectionCommonLocalization.superVisorSelfVisitBody}";
         }
       case kAutoClosedReceivedPaymentNotificationSubType:
-        return "${notificationEntity.loanAccountNumber} have been auto completed for supervisor visit request as payment received.";
+        return "${notificationEntity.loanAccountNumber} ${context.collectionCommonLocalization.autoClosedReceivedPaymentBody}";
       case kSupervisorReviewCompletedNotificationSubType:
-        return "Supervisor review completed for ${notificationEntity.loanAccountNumber}. Please review the disposition posted by Supervisor.";
+        return "${context.collectionCommonLocalization.supervisorReviewCompletedBodyPrefix} ${notificationEntity.loanAccountNumber}${context.collectionCommonLocalization.supervisorReviewCompletedBodySuffix}";
       default:
         return null;
     }

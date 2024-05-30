@@ -88,12 +88,12 @@ class AllocatedAccountSyncManagerImpl implements AllocatedAccountSyncManager {
         await storage.getItem(key: LocalStorageKey.lastAllocAccSyncDate);
 
     DateTime currentDate = clock.now();
-    if (lastSyncDate != null &&
+    /*if (lastSyncDate != null &&
         DateTimeHelper.isSameDay(lastSyncDate, currentDate)) {
       // fetch payment history parallel without waiting
       fetchHPANumbersAndUserInfo();
       return;
-    }
+    }*/
 
     DateTime? inProgressAllocAccSyncDate =
         await storage.getItem(key: LocalStorageKey.inProgressAllocAccSyncDate);

@@ -89,6 +89,9 @@ AccountDetailsData _$AccountDetailsDataFromJson(Map<String, dynamic> json) =>
           ? null
           : LoanBankAccount.fromJson(
               json['loanBankAccount'] as Map<String, dynamic>),
+      srVisitReqStat: json['srVisitReqStat'] as String? ?? '',
+      srVisitStatusDspDate: json['srVisitStatusDspDate'] as String? ?? '',
+      srVisitStatusExpDate: json['srVisitStatusExpDate'] as String? ?? '',
     );
 
 Map<String, dynamic> _$AccountDetailsDataToJson(AccountDetailsData instance) =>
@@ -111,6 +114,9 @@ Map<String, dynamic> _$AccountDetailsDataToJson(AccountDetailsData instance) =>
       'isSettlementApproved': instance.isSettlementApproved,
       'settlementvalidtill': instance.settlementValidTill,
       'loanBankAccount': instance.loanBankAccount,
+      'srVisitReqStat': instance.srVisitReqStat,
+      'srVisitStatusDspDate': instance.srVisitStatusDspDate,
+      'srVisitStatusExpDate': instance.srVisitStatusExpDate,
     };
 
 PrimaryBorrower _$PrimaryBorrowerFromJson(Map<String, dynamic> json) =>

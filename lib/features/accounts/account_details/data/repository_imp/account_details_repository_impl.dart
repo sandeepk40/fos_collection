@@ -4,6 +4,7 @@ import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
+import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
@@ -119,6 +120,9 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
     if (offlineAllocatedDbData.isNotEmpty) {
       return AccountDetailsEntity(
         isOffline: true,
+        srVisitReqStat: accountDetailsData.srVisitReqStat,
+        srVisitStatusDspDate: DateTimeHelper.getCalendarDateFromString(accountDetailsData.srVisitStatusDspDate ?? ""),
+        srVisitStatusExpDate: DateTimeHelper.getCalendarDateFromString(accountDetailsData.srVisitStatusExpDate ?? ""),
         customerDetailsEntity: CustomerDetailsEntity(),
         collateralDetailsEntity: CollateralDetailsEntity(
             vehicleColor: accountDetailsData.vehicleDetails?.vehicleColour,
@@ -182,6 +186,9 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
     return AccountDetailsEntity(
       alerts: alerts,
       hpaNumber: accountDetailsData.loanAccountNumber,
+      srVisitReqStat: accountDetailsData.srVisitReqStat,
+      srVisitStatusDspDate: DateTimeHelper.getCalendarDateFromString(accountDetailsData.srVisitStatusDspDate ?? ""),
+      srVisitStatusExpDate: DateTimeHelper.getCalendarDateFromString(accountDetailsData.srVisitStatusExpDate ?? ""),
       loanAccountBranchCode: accountDetailsData.loanAccountBranchCode,
       allocatedUser: accountDetailsData.allocatedUser,
       allocatedToCurrentUser: accountDetailsData.allocatedToCurrentUser,

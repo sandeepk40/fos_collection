@@ -413,8 +413,17 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   Future<void> _getSuperVisorVisitDetails(
       String hpaNumber, Emitter<RecordPtpDataState> emit) async {
-    final Result<SuperVisorVisitEntity> result = await recordPtpMomRepository
-        .getSuperVisorVisitDetails(hpaNumber: hpaNumber);
+    var entity = recordPtpMomEntity.allocatedAccountEntity;
+    final Result<SuperVisorVisitEntity> result =
+        await recordPtpMomRepository.getSuperVisorVisitDetails(
+            hpaNumber: hpaNumber,
+            srVisitReqStat: entity?.srVisitReqStat,
+            srVisitStatusDspDate:
+                date_time_helper.DateTimeHelper.getCalendarDate(
+                    entity?.srVisitStatusDspDate ?? DateTime.now()),
+            srVisitStatusExpDate:
+                date_time_helper.DateTimeHelper.getCalendarDate(
+                    entity?.srVisitStatusExpDate ?? DateTime.now()));
     if (result is Success<SuperVisorVisitEntity>) {
       recordPtpMomEntity.superVisorVisitStatus = result.data.status;
     } else if (result is Fail) {
@@ -505,6 +514,9 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   AllocatedAccountEntity _mapToAllocatedAccountEntity(
       AccountDetailsEntity accountDetailsEntity) {
     return AllocatedAccountEntity(
+      srVisitReqStat: accountDetailsEntity.srVisitReqStat,
+      srVisitStatusDspDate: accountDetailsEntity.srVisitStatusDspDate,
+      srVisitStatusExpDate: accountDetailsEntity.srVisitStatusExpDate,
       loanAccountNumber: accountDetailsEntity.hpaNumber ?? "",
       accountName:
           "${accountDetailsEntity.customerDetailsEntity?.firstName.toString()} ${(accountDetailsEntity.customerDetailsEntity?.middleName.toString())} ${accountDetailsEntity.customerDetailsEntity?.lastName.toString()}",

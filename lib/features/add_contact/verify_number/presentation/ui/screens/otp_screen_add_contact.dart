@@ -150,6 +150,10 @@ class OtpForAddContactScreenView extends StatelessWidget {
           } else if (state.alert == VerifyOtpAlert.success) {
             AddContactDialogHelper.showPopupForOTPScreen(
                 buildContext: context,
+                isCloseButtonVisible: true,
+                onCloseClick: () {
+                  collectionGlobalNavigatorKey.currentState?.pop(true);
+                },
                 title: context.collectionCommonLocalization.newNumberAdded,
                 subTitle: context.collectionCommonLocalization.otpSuccess,
                 onClickOk: () {

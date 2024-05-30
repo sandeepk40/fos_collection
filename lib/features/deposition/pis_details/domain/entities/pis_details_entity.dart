@@ -1,6 +1,7 @@
 import "package:equatable/equatable.dart";
 
 import "../../../bank_branch_deposition/domain/entities/bank_branch_ack_pis_entity.dart";
+import "../../../bank_branch_deposition/domain/entities/mapped_bank_detail_entity.dart";
 import "../../../unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
 
 class PISDetailsEntity extends Equatable {
@@ -12,22 +13,19 @@ class PISDetailsEntity extends Equatable {
     String? paymentMode,
     String? placeOfDeposit,
     String? branchOfDeposit,
-    String? imgSlip,
-    String? imgSlipName,
     List<ReceiptDataEntity>? receiptDataEntity,
     String? reason,
     String? reasonType,
-    List<BankBranchAckPisEntity>? listBankBranchAckPisEntity,
+    List<AckPisEntity>? listAckPisEntity,
     String? branchName,
     String? branchCode,
+    MappedBankDetailEntity? bankDetailEntity,
     bool? isCashCollectedOffline,
   }) {
     return PISDetailsEntity(
       status: status ?? this.status,
       paymentMode: paymentMode ?? this.paymentMode,
       totalAmount: totalAmount ?? this.totalAmount,
-      imgSlip: imgSlip ?? this.imgSlip,
-      imgSlipName: imgSlipName ?? this.imgSlipName,
       payInSlipNo: payInSlipNo ?? this.payInSlipNo,
       pisCreationDate: pisCreationDate ?? this.pisCreationDate,
       placeOfDeposit: placeOfDeposit ?? this.placeOfDeposit,
@@ -35,10 +33,10 @@ class PISDetailsEntity extends Equatable {
       reasonType: reasonType ?? this.reasonType,
       reason: reason ?? this.reason,
       receiptDataEntity: receiptDataEntity ?? this.receiptDataEntity,
-      listBankBranchAckPisEntity:
-          listBankBranchAckPisEntity ?? this.listBankBranchAckPisEntity,
+      listAckPisEntity: listAckPisEntity ?? this.listAckPisEntity,
       branchName: branchName ?? this.branchName,
       branchCode: branchCode ?? this.branchCode,
+      bankDetailEntity: bankDetailEntity ?? this.bankDetailEntity,
       isCashCollectedOffline:
           isCashCollectedOffline ?? this.isCashCollectedOffline,
     );
@@ -51,21 +49,19 @@ class PISDetailsEntity extends Equatable {
   final String? paymentMode;
   final String? placeOfDeposit;
   final String? branchOfDeposit;
-  final String? imgSlip;
-  final String? imgSlipName;
   final String? reason;
   final String? reasonType;
   final String? branchName;
   final String? branchCode;
+
   bool? isCashCollectedOffline;
   final List<ReceiptDataEntity>? receiptDataEntity;
-  List<BankBranchAckPisEntity>? listBankBranchAckPisEntity;
+  List<AckPisEntity>? listAckPisEntity;
+  MappedBankDetailEntity? bankDetailEntity;
 
   PISDetailsEntity({
     this.payInSlipNo,
     this.status,
-    this.imgSlip,
-    this.imgSlipName,
     this.placeOfDeposit,
     this.branchOfDeposit,
     this.paymentMode,
@@ -74,9 +70,10 @@ class PISDetailsEntity extends Equatable {
     this.receiptDataEntity,
     this.reason,
     this.reasonType,
-    this.listBankBranchAckPisEntity,
+    this.listAckPisEntity,
     this.branchName,
     this.branchCode,
+    this.bankDetailEntity,
     this.isCashCollectedOffline,
   });
 
@@ -89,14 +86,13 @@ class PISDetailsEntity extends Equatable {
         paymentMode,
         placeOfDeposit,
         branchOfDeposit,
-        imgSlip,
-        imgSlipName,
         receiptDataEntity,
         reasonType,
         reason,
-        listBankBranchAckPisEntity,
+        listAckPisEntity,
         branchName,
         branchCode,
+        bankDetailEntity,
         isCashCollectedOffline,
       ];
 }

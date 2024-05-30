@@ -153,15 +153,13 @@ class BankBranchDepositionBloc
     if (event.placeOfDepositType == PlaceOfDepositType.bank) {
       bankBranchDepositionEntity.bankBranch = null;
       bankBranchDepositionEntity.bankBranchCode = null;
-      bankBranchDepositionEntity.listBankBranchAckPisEntity = [
-        BankBranchAckPisEntity()
-      ];
+      bankBranchDepositionEntity.listAckPisEntity = [AckPisEntity()];
       if (bankBranchDepositionEntity.listBankDetails == null ||
           (bankBranchDepositionEntity.listBankDetails?.isEmpty ?? false)) {
         add(GetBankListMappedToUserEvent());
       }
     } else if (event.placeOfDepositType == PlaceOfDepositType.mmfslBranch) {
-      bankBranchDepositionEntity.listBankBranchAckPisEntity = [];
+      bankBranchDepositionEntity.listAckPisEntity = [];
       // bankBranchDepositionEntity.selectedBankDetail = null;
       // bankBranchDepositionEntity.selectedAcknowledgmentSlipImage = null;
       if (bankBranchDepositionEntity.listMMFSLBranchDetailEntity == null ||
@@ -180,10 +178,9 @@ class BankBranchDepositionBloc
 
   FutureOr<void> _selectBankAccount(
       SelectBankAccountEvent event, Emitter<BankBranchDepositionState> emit) {
-    if (event.selectedMappedBankDetailEntity != null) {
-      bankBranchDepositionEntity.listBankBranchAckPisEntity[event.index]
-              .selectedMappedBankDetailEntity =
-          event.selectedMappedBankDetailEntity;
+    if (event.selectedBankDetailEntity != null) {
+      bankBranchDepositionEntity.selectedBankDetailEntity =
+          event.selectedBankDetailEntity;
       emit(state.copyWith(
         key: UniqueKey(),
         isSubmitEnable: _validateData(),
@@ -215,9 +212,9 @@ class BankBranchDepositionBloc
 
   FutureOr<void> _selectAcknowledgmentSlip(SelectAcknowledgmentSlipEvent event,
       Emitter<BankBranchDepositionState> emit) {
-    bankBranchDepositionEntity.listBankBranchAckPisEntity[event.index]
+    bankBranchDepositionEntity.listAckPisEntity[event.index]
         .selectedAckSlipImage = event.selectedAcknowledgmentSlipImage;
-    bankBranchDepositionEntity.listBankBranchAckPisEntity[event.index]
+    bankBranchDepositionEntity.listAckPisEntity[event.index]
         .acknowledgementSlipName = event.acknowledgementSlipName;
     emit(state.copyWith(
         key: UniqueKey(),
@@ -294,14 +291,15 @@ class BankBranchDepositionBloc
       return true;
     } else if (bankBranchDepositionEntity.placeOfDepositType ==
         PlaceOfDepositType.bank) {
-      if (bankBranchDepositionEntity.listBankBranchAckPisEntity.isEmpty) {
+      if (bankBranchDepositionEntity.selectedBankDetailEntity != null) {
         return false;
       }
-      for (var element
-          in bankBranchDepositionEntity.listBankBranchAckPisEntity) {
-        if ((element.selectedAckSlipImage == null &&
-                element.acknowledgementSlip == null) ||
-            element.selectedMappedBankDetailEntity == null) {
+      if (bankBranchDepositionEntity.listAckPisEntity.isEmpty) {
+        return false;
+      }
+      for (var element in bankBranchDepositionEntity.listAckPisEntity) {
+        if (element.selectedAckSlipImage == null &&
+            element.acknowledgementSlip == null) {
           return false;
         }
       }
@@ -407,8 +405,7 @@ class BankBranchDepositionBloc
   FutureOr<void> _addBankBranchAckPisWidget(
       AddBankBranchAckPisWidgetEvent event,
       Emitter<BankBranchDepositionState> emit) {
-    bankBranchDepositionEntity.listBankBranchAckPisEntity
-        .add(BankBranchAckPisEntity());
+    bankBranchDepositionEntity.listAckPisEntity.add(AckPisEntity());
     emit(state.copyWith(
       key: UniqueKey(),
       isSubmitEnable: _validateData(),
@@ -419,7 +416,7 @@ class BankBranchDepositionBloc
   FutureOr<void> _deleteBankBranchAckPisWidget(
       DeleteBankBranchAckPisWidgetEvent event,
       Emitter<BankBranchDepositionState> emit) {
-    bankBranchDepositionEntity.listBankBranchAckPisEntity.removeAt(event.index);
+    bankBranchDepositionEntity.listAckPisEntity.removeAt(event.index);
     emit(state.copyWith(
       key: UniqueKey(),
       isSubmitEnable: _validateData(),
@@ -430,9 +427,9 @@ class BankBranchDepositionBloc
   FutureOr<void> _deleteServerImage(
       DeleteServerImageEvent event, Emitter<BankBranchDepositionState> emit) {
     bankBranchDepositionEntity
-        .listBankBranchAckPisEntity[event.index].acknowledgementSlip = null;
+        .listAckPisEntity[event.index].acknowledgementSlip = null;
     bankBranchDepositionEntity
-        .listBankBranchAckPisEntity[event.index].acknowledgementSlipName = null;
+        .listAckPisEntity[event.index].acknowledgementSlipName = null;
     emit(state.copyWith(
       key: UniqueKey(),
       isSubmitEnable: _validateData(),

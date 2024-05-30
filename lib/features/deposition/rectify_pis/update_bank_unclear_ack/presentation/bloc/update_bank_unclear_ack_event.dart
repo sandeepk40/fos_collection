@@ -22,6 +22,4 @@ class SelectBankAccountEvent extends UpdateBankUnclearAckEvent {
   SelectBankAccountEvent(this.selectedMappedBankDetailEntity);
 }
 
-class GetBankListMappedToUserEvent extends UpdateBankUnclearAckEvent {}
-
 class SubmitBankBranchDepositionEvent extends UpdateBankUnclearAckEvent {}

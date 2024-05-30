@@ -8,6 +8,7 @@ import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/utils/common_utils.dart";
+import "../../../../../core/utils/network_helper.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/services/data/respository_impl/battery_manager_impl.dart";
 import "../../../../common/services/domain/repository/battery_manager.dart";
@@ -50,8 +51,10 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
     depositionUnBatchedPaymentRepository = depositionUnBatchedPaymentRepo ??
         DepositionRepositoryImpl(
           networkInfo: NetworkConnectivityInfo(),
-          depositionPaymentApi:
-              DepositionPaymentApi(CollectionNetworkClient().dio),
+          depositionPaymentApi: DepositionPaymentApi(
+            DioHelper.getDioClientMockoon(),
+            // CollectionNetworkClient().dio,
+          ),
         );
     createPayInSlipRepository = createPayInSlipRepo ??
         CreatePayInSlipRepositoryImpl(

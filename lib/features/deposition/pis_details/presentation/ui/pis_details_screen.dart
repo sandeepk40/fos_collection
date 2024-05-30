@@ -22,7 +22,9 @@ import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
+import "../../../bank_branch_deposition/domain/entities/bank_branch_ack_pis_entity.dart";
 import "../../../bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
+import "../../../bank_branch_deposition/domain/entities/mapped_bank_detail_entity.dart";
 import "../../../common/components/deposition_card_widget.dart";
 import "../../../rectify_pis/update_bank_unclear_ack/presentation/ui/components/update_bank_unclear_ack_widget.dart";
 import "../../../view_pay_in_slip/domain/entities/view_pay_in_slip_entity.dart";
@@ -171,7 +173,12 @@ class PISDetailsScreen extends StatelessWidget {
                                   .textTheme
                                   .displayMedium
                                   ?.copyWith(
-                                      color: viewPayInSlipEntity?.statusColor),
+                                    color: CommonUtils.getViewPayInSlipType(state
+                                                .pisDetailsEntity?.status
+                                                ?.capitalizeWithLowercase() ??
+                                            "")
+                                        .color,
+                                  ),
                             ),
                             Spacer(),
                             Text(
@@ -218,7 +225,7 @@ class PISDetailsScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: Constants.kSize4),
                           Text(
-                            "${state.pisDetailsEntity?.placeOfDeposit?.toLowerCase() == kBank.toLowerCase() ? context.dispositionAndDepositionLocalization.bankText : context.dispositionAndDepositionLocalization.mmfslBranchText}: ${(state.pisDetailsEntity?.listBankBranchAckPisEntity?.isNotEmpty ?? false) ? state.pisDetailsEntity?.listBankBranchAckPisEntity?.first.selectedMappedBankDetailEntity?.branchName : state.pisDetailsEntity?.branchName}",
+                            "${state.pisDetailsEntity?.placeOfDeposit?.toLowerCase() == kBank.toLowerCase() ? context.dispositionAndDepositionLocalization.bankText : context.dispositionAndDepositionLocalization.mmfslBranchText}: ${(state.pisDetailsEntity?.listAckPisEntity?.isNotEmpty ?? false) ? state.pisDetailsEntity?.bankDetailEntity?.branchName : state.pisDetailsEntity?.branchName}",
                             style: Theme.of(context).textTheme.bodyMedium,
                           ),
                           if (state.pisDetailsEntity?.placeOfDeposit
@@ -284,23 +291,24 @@ class PISDetailsScreen extends StatelessWidget {
                                       borderRadius: BorderRadius.circular(4),
                                       child: (state
                                                       .pisDetailsEntity
-                                                      ?.listBankBranchAckPisEntity
+                                                      ?.listAckPisEntity
                                                       ?.isNotEmpty ??
                                                   false) &&
                                               (state
                                                       .pisDetailsEntity
-                                                      ?.listBankBranchAckPisEntity
+                                                      ?.listAckPisEntity
                                                       ?.first
                                                       .acknowledgementSlip
                                                       ?.isNotEmpty ??
                                                   false)
                                           ? Image.memory(
-                                              CommonUtils.convertBase64ToImage(state
-                                                      .pisDetailsEntity
-                                                      ?.listBankBranchAckPisEntity
-                                                      ?.first
-                                                      .acknowledgementSlip ??
-                                                  ""),
+                                              CommonUtils.convertBase64ToImage(
+                                                  state
+                                                          .pisDetailsEntity
+                                                          ?.listAckPisEntity
+                                                          ?.first
+                                                          .acknowledgementSlip ??
+                                                      ""),
                                               width: double.infinity,
                                               height: double.infinity,
                                               fit: BoxFit.cover,
@@ -313,14 +321,12 @@ class PISDetailsScreen extends StatelessWidget {
                                     ),
                                   ),
                                   const SizedBox(height: Constants.kSize15),
-                                  if ((state
-                                              .pisDetailsEntity
-                                              ?.listBankBranchAckPisEntity
+                                  if ((state.pisDetailsEntity?.listAckPisEntity
                                               ?.isNotEmpty ??
                                           false) &&
                                       (state
                                               .pisDetailsEntity
-                                              ?.listBankBranchAckPisEntity
+                                              ?.listAckPisEntity
                                               ?.first
                                               .acknowledgementSlipName
                                               ?.isNotEmpty ??
@@ -329,7 +335,7 @@ class PISDetailsScreen extends StatelessWidget {
                                       padding: const EdgeInsets.only(
                                           left: Constants.kSize12),
                                       child: Text(
-                                          "${state.pisDetailsEntity?.listBankBranchAckPisEntity?.first.acknowledgementSlipName}.png",
+                                          "${state.pisDetailsEntity?.listAckPisEntity?.first.acknowledgementSlipName}.png",
                                           style: Theme.of(context)
                                               .textTheme
                                               .bodySmall),
@@ -532,23 +538,20 @@ class PISDetailsScreen extends StatelessWidget {
             payInSlipAmount: state.pisDetailsEntity?.totalAmount ?? 0.0,
             placeOfDepositType: PlaceOfDepositType.bank,
             receiptDetails: state.pisDetailsEntity?.receiptDataEntity ?? [],
-            listBankBranchAckPisEntity:
-                state.pisDetailsEntity?.listBankBranchAckPisEntity ?? [],
-            /*listBankBranchAckPisEntity: state
-                    .pisDetailsEntity?.listBankBranchAckPisEntity
+            listAckPisEntity: state.pisDetailsEntity?.listAckPisEntity
                     ?.map(
-                      (e) => BankBranchAckPisEntity(
-                        selectedMappedBankDetailEntity: MappedBankDetailEntity(
-                          branchName:
-                              e.selectedMappedBankDetailEntity?.branchName,
-                          tcCode: e.selectedMappedBankDetailEntity?.tcCode,
-                          branchKey:
-                              e.selectedMappedBankDetailEntity?.branchKey,
-                        ),
-                      ),
+                      (e) => AckPisEntity(
+                          acknowledgementSlipName: e.acknowledgementSlipName,
+                          acknowledgementSlip: e.acknowledgementSlip,
+                          ackIndex: e.ackIndex),
                     )
                     .toList() ??
-                [],*/
+                [],
+            selectedBankDetailEntity: MappedBankDetailEntity(
+                branchName:
+                    state.pisDetailsEntity?.bankDetailEntity?.branchName,
+                tcCode: state.pisDetailsEntity?.bankDetailEntity?.tcCode,
+                branchKey: state.pisDetailsEntity?.bankDetailEntity?.branchKey),
             isRectify: true,
             reasonType: state.pisDetailsEntity?.reasonType,
             reason: state.pisDetailsEntity?.reasonType,

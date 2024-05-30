@@ -8,16 +8,15 @@ import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 
 import "../../../../../../network/network_service.dart";
+import "../../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../../../common/user/domain/entities/user_info_entity.dart";
 import "../../../../../common/user/domain/repository/user_info_repository.dart";
 import "../../../../../disposition/record_ptp/data/datasource/remote/undeposited_payments_api.dart";
 import "../../../../../disposition/record_ptp/data/repository_impl/undeposited_payments_repository_impl.dart";
 import "../../../../../disposition/record_ptp/domain/repositories/undeposited_payments_repository.dart";
 import "../../../../bank_branch_deposition/data/datasource/remote/submit_bank_branch_deposition_api.dart";
-import "../../../../bank_branch_deposition/data/datasource/remote/user_bank_list_api.dart";
 import "../../../../bank_branch_deposition/data/model/bank_branch_deposition_response_model.dart";
 import "../../../../bank_branch_deposition/data/repository_imp/bank_branch_deposition_repository_impl.dart";
-import "../../../../bank_branch_deposition/data/repository_imp/user_bank_list_repository_impl.dart";
 import "../../../../bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
 import "../../../../bank_branch_deposition/domain/entities/mapped_bank_detail_entity.dart";
 import "../../../../bank_branch_deposition/domain/repositories/bank_branch_deposition_repository.dart";
@@ -30,7 +29,6 @@ class UpdateBankUnclearAckBloc
     extends Bloc<UpdateBankUnclearAckEvent, UpdateBankUnclearAckState> {
   late BankBranchDepositionEntity bankBranchDepositionEntity;
   late BankBranchDepositionRepository bankBranchDepositionRepository;
-  late UserBankListRepository userBankListRepository;
   late UnDepositedPaymentsRepository unDepositedPaymentsRepository;
   late UserInfoRepository userInfoRepository;
 
@@ -48,28 +46,17 @@ class UpdateBankUnclearAckBloc
             CollectionNetworkClient().dio,
           ),
         );
-    this.userBankListRepository = userBankListRepository ??
-        UserBankListRepositoryImpl(
-            networkInfo: NetworkConnectivityInfo(),
-            userBankListApi: UserBankListApi(
-              // DioHelper.getDioClientMockoon(),
-              CollectionNetworkClient().dio,
-            ));
+
     this.unDepositedPaymentsRepository = unDepositedPaymentsRepository ??
         UnDepositedPaymentsRepositoryImpl(
           networkInfo: NetworkConnectivityInfo(),
           unDepositedPaymentsApi:
               UnDepositedPaymentsApi(CollectionNetworkClient().dio),
         );
-//TODO: Sanjay please check below lines was giving compile time errors
-    // this.userInfoRepository = userInfoRepository ??
-    //     UserInfoRepositoryImpl(
-    //         userInfoDataDBSource:
-    //             UserInfoDataDBSourceImpl(buildNumber: databaseSchemaVersion));
+    this.userInfoRepository = userInfoRepository ?? UserInfoRepositoryImpl();
 
     on<GetInitialDetailsEvent>(_getInitialDetails);
     on<SelectAcknowledgmentSlipEvent>(_selectAcknowledgmentSlip);
-    on<GetBankListMappedToUserEvent>(_getBankListMappedToUser);
     on<SelectBankAccountEvent>(_selectBankAccount);
     on<SubmitBankBranchDepositionEvent>(_submitBankBranchDeposition);
   }
@@ -77,7 +64,6 @@ class UpdateBankUnclearAckBloc
   FutureOr<void> _getInitialDetails(GetInitialDetailsEvent event,
       Emitter<UpdateBankUnclearAckState> emit) async {
     bankBranchDepositionEntity = event.bankBranchDepositionEntity;
-    add(GetBankListMappedToUserEvent());
     final UserInfoEntity userInfoEntity =
         await userInfoRepository.getUserInfo();
     bankBranchDepositionEntity.executiveBranchCode = userInfoEntity.branchCode;
@@ -90,8 +76,8 @@ class UpdateBankUnclearAckBloc
 
   FutureOr<void> _selectAcknowledgmentSlip(SelectAcknowledgmentSlipEvent event,
       Emitter<UpdateBankUnclearAckState> emit) {
-    bankBranchDepositionEntity.listBankBranchAckPisEntity.first
-        .selectedAckSlipImage = event.selectedAcknowledgmentSlipImage;
+    bankBranchDepositionEntity.listAckPisEntity.first.selectedAckSlipImage =
+        event.selectedAcknowledgmentSlipImage;
 
     emit(state.copyWith(
         key: UniqueKey(),
@@ -100,39 +86,10 @@ class UpdateBankUnclearAckBloc
         bankBranchDepositionEntity: bankBranchDepositionEntity));
   }
 
-  FutureOr<void> _getBankListMappedToUser(GetBankListMappedToUserEvent event,
-      Emitter<UpdateBankUnclearAckState> emit) async {
-    emit(state.copyWith(
-        depositionState: UpdateBankUnclearAckStateStatus.loading));
-    final UserInfoEntity userInfoEntity =
-        await userInfoRepository.getUserInfo();
-
-    Result<List<MappedBankDetailEntity>> result =
-        await userBankListRepository.getBankListMappedToUser(
-      branchCode: userInfoEntity.branchCode ?? "",
-    );
-
-    if (result is Success<List<MappedBankDetailEntity>>) {
-      bankBranchDepositionEntity.listBankDetails = result.data;
-      emit(state.copyWith(
-          key: UniqueKey(),
-          depositionState: UpdateBankUnclearAckStateStatus.loaded,
-          bankBranchDepositionEntity: bankBranchDepositionEntity));
-    } else if (result is Fail) {
-      emit(
-        state.copyWith(
-            key: UniqueKey(),
-            depositionState: UpdateBankUnclearAckStateStatus.failure,
-            errorMessage: (result as Fail).errorMessage),
-      );
-    }
-  }
-
   FutureOr<void> _selectBankAccount(
       SelectBankAccountEvent event, Emitter<UpdateBankUnclearAckState> emit) {
     if (bankBranchDepositionEntity.listBankDetails?.isNotEmpty == true) {
-      bankBranchDepositionEntity
-              .listBankBranchAckPisEntity.first.selectedMappedBankDetailEntity =
+      bankBranchDepositionEntity.selectedBankDetailEntity =
           event.selectedMappedBankDetailEntity;
       emit(state.copyWith(
         key: UniqueKey(),
@@ -179,12 +136,11 @@ class UpdateBankUnclearAckBloc
 
     if (bankBranchDepositionEntity.placeOfDepositType ==
         PlaceOfDepositType.bank) {
-      final listBankBranchAckPisEntity =
-          bankBranchDepositionEntity.listBankBranchAckPisEntity;
-      if (listBankBranchAckPisEntity.isNotEmpty) {
-        if (listBankBranchAckPisEntity.first.selectedMappedBankDetailEntity ==
-                null ||
-            listBankBranchAckPisEntity.first.selectedAckSlipImage == null) {
+      if (bankBranchDepositionEntity.listAckPisEntity.isNotEmpty) {
+        if (bankBranchDepositionEntity.selectedBankDetailEntity == null ||
+            bankBranchDepositionEntity
+                    .listAckPisEntity.first.selectedAckSlipImage ==
+                null) {
           return false;
         }
       }

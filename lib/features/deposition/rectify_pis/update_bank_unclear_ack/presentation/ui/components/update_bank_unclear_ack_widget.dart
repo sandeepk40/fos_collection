@@ -49,22 +49,20 @@ class UpdateBankUnclearAckWidget extends StatelessWidget {
         },
         builder: (context, state) {
           List<XFile> selectedAcknowledgementSlipImages = [];
-          if ((state.bankBranchDepositionEntity?.listBankBranchAckPisEntity
-                      .isNotEmpty ??
+          if ((state.bankBranchDepositionEntity?.listAckPisEntity.isNotEmpty ??
                   false) &&
-              state.bankBranchDepositionEntity?.listBankBranchAckPisEntity.first
+              state.bankBranchDepositionEntity?.listAckPisEntity.first
                       .selectedAckSlipImage !=
                   null) {
             selectedAcknowledgementSlipImages.add(state
                 .bankBranchDepositionEntity!
-                .listBankBranchAckPisEntity
+                .listAckPisEntity
                 .first
                 .selectedAckSlipImage!);
           }
           return Stack(
             children: [
-              state.bankBranchDepositionEntity?.listBankBranchAckPisEntity
-                          .isNotEmpty ??
+              state.bankBranchDepositionEntity?.listAckPisEntity.isNotEmpty ??
                       false
                   ? Column(
                       mainAxisSize: MainAxisSize.min,
@@ -103,18 +101,14 @@ class UpdateBankUnclearAckWidget extends StatelessWidget {
                                   ?.map((e) => e.branchName ?? "")
                                   .toList() ??
                               [],
-                          selectedItem: state
-                                  .bankBranchDepositionEntity
-                                  ?.listBankBranchAckPisEntity
-                                  .first
-                                  .selectedMappedBankDetailEntity
-                                  ?.branchName ??
+                          selectedItem: state.bankBranchDepositionEntity
+                                  ?.selectedBankDetailEntity?.branchName ??
                               "",
                           labelText: context
                               .dispositionAndDepositionLocalization
                               .bankAccountText,
                           jsonKey: "FC_BankAccount",
-                          isEditable: true,
+                          isEditable: false,
                           isRemoveFloatingOverlay: true,
                           onDropDownSelection: (String? selectionValue) {
                             BlocProvider.of<UpdateBankUnclearAckBloc>(context)

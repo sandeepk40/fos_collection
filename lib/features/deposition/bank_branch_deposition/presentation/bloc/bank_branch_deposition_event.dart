@@ -39,9 +39,8 @@ class SelectBankBranchAndCodeEvent extends BankBranchDepositionEvent {
 }
 
 class SelectBankAccountEvent extends BankBranchDepositionEvent {
-  final MappedBankDetailEntity? selectedMappedBankDetailEntity;
-  final int index;
-  SelectBankAccountEvent(this.index, this.selectedMappedBankDetailEntity);
+  final MappedBankDetailEntity? selectedBankDetailEntity;
+  SelectBankAccountEvent(this.selectedBankDetailEntity);
 }
 
 class ClearBankBranchAndCodeEvent extends BankBranchDepositionEvent {}

@@ -94,6 +94,7 @@ class CollectionDashboardBloc
     //Events handling
     this.isolateOutboundSyncManager =
         isolateOutboundSyncManager ?? IsolateOutboundSyncManager.shared;
+    this.isolateOutboundSyncManager.delegate = this;
 
     this.configMasterDataRepository =
         configMasterDataRepository ?? ConfigMasterDataRepositoryImpl();
@@ -137,7 +138,6 @@ class CollectionDashboardBloc
       return;
     }
     emit(state.copyWith(status: CollectionDashboardStatus.loading));
-    isolateOutboundSyncManager.delegate = this;
     isolateOutboundSyncManager.executeOutbound();
     await Future.wait([
       configMasterDataRepository.fetchMasterConfigData(),
@@ -188,7 +188,7 @@ class CollectionDashboardBloc
   }
 
   @override
-  void onSyncStarted() {
+  Future<void> onSyncStarted() async {
     emit(state.copyWith(
         toastMessage: CollectionDashboardToastMessage.outboundSyncStarted));
   }
@@ -220,13 +220,13 @@ class CollectionDashboardBloc
   }
 
   @override
-  void onSyncInProgress() {
+  Future<void> onSyncInProgress() async {
     emit(state.copyWith(
         toastMessage: CollectionDashboardToastMessage.outboundSyncInProgress));
   }
 
   @override
-  void onSyncFailed() {
+  Future<void> onSyncFailed() async {
     emit(state.copyWith(
         toastMessage: CollectionDashboardToastMessage.outboundSyncFailed));
   }

@@ -7,10 +7,10 @@ class ContactAddressEntity {
   String? city;
   String? state;
   String? type;
+  String? zipCode;
   bool? isAddressValid;
   bool? isMainContact;
   int? addressIndex;
-  String? zipCode;
 
   ContactAddressEntity({
     this.addressLine1,
@@ -19,10 +19,10 @@ class ContactAddressEntity {
     this.city,
     this.state,
     this.type,
+    this.zipCode,
     this.isAddressValid,
     this.isMainContact,
     this.addressIndex,
-    this.zipCode,
   });
 
   ContactAddressEntity copyWith() {
@@ -33,10 +33,10 @@ class ContactAddressEntity {
       city: city,
       state: state,
       type: type,
+      zipCode: zipCode,
       isAddressValid: isAddressValid,
       isMainContact: isMainContact,
       addressIndex: addressIndex,
-      zipCode: zipCode,
     );
   }
 

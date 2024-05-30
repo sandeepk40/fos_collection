@@ -12,7 +12,7 @@ class ContactNumbersWidget extends StatelessWidget {
       this.contactNumberText,
       required this.onSelectedContactNumber,
       this.isContactVisible,
-       this.onSelectedNewNumber,
+      this.onSelectedNewNumber,
       this.hintText,
       this.showAddContact});
 
@@ -23,6 +23,7 @@ class ContactNumbersWidget extends StatelessWidget {
   final Function(int selectedIndex) onSelectedContactNumber;
   final Function()? onSelectedNewNumber;
   final bool? isContactVisible;
+
   @override
   Widget build(BuildContext context) {
     return BottomSheetDropDownWidget(
@@ -63,6 +64,7 @@ class ContactNumbersWidget extends StatelessWidget {
             onSelectedContactNumber(index);
           },
           onTapAddNumber: () {
+            Navigator.pop(context);
             onSelectedNewNumber?.call();
           },
         );

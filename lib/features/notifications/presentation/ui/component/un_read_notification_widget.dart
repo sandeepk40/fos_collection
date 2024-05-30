@@ -130,6 +130,12 @@ class UnReadNotificationCardWidget extends StatelessWidget {
             nachMode: notificationEntity.nachMode,
             loanAccountNumber: notificationEntity.loanAccountNumber);
 
+      case kFESRVisitNotificationType:
+        return _getFESRVisitChangeTitle(context, notificationEntity);
+
+      case kABMACMSRVisitNotificationType:
+        return _getABMACMSRVisitChangeTitle(context, notificationEntity);
+
       default:
         return null;
     }
@@ -202,7 +208,11 @@ class UnReadNotificationCardWidget extends StatelessWidget {
           loanAccountNumber: notificationEntity.loanAccountNumber,
           context: context,
         );
+      case kFESRVisitNotificationType:
+        return _getFESRVisitChangeBody(context, notificationEntity);
 
+      case kABMACMSRVisitNotificationType:
+        return _getABMACMSRVisitChangeBody(context, notificationEntity);
       default:
         return null;
     }
@@ -321,7 +331,6 @@ class UnReadNotificationCardWidget extends StatelessWidget {
       default:
         return null;
     }
-    return "";
   }
 
   String? _getSubDespositionTitle(
@@ -446,6 +455,56 @@ class UnReadNotificationCardWidget extends StatelessWidget {
       case kPending:
         return "${context.collectionCommonLocalization.nachMandatePendingBodyPrefix} $loanAccountNumber ${context.collectionCommonLocalization.nachMandatePendingBodySuffix}";
 
+      default:
+        return null;
+    }
+  }
+
+  String? _getFESRVisitChangeTitle(
+      BuildContext context, NotificationEntity notificationEntity) {
+    switch (notificationEntity.srVisitStatus) {
+      case kFEJointNotificationSubType:
+        return context.collectionCommonLocalization.fEJointNotificationHeader;
+      case kFESelfNotificationSubType:
+        return context.collectionCommonLocalization.fESelfNotificationHeader;
+      default:
+        return null;
+    }
+  }
+
+  String? _getFESRVisitChangeBody(
+      BuildContext context, NotificationEntity notificationEntity) {
+    switch (notificationEntity.srVisitStatus) {
+      case kFEJointNotificationSubType:
+        return "${context.collectionCommonLocalization.fEJointNotificationBodyPrefix} ${notificationEntity.loanAccounts?.length} ${context.collectionCommonLocalization.fEJointNotificationBodySuffix}";
+      case kFESelfNotificationSubType:
+        return "${context.collectionCommonLocalization.fESelfNotificationBodyPrefix} ${notificationEntity.loanAccounts?.length} ${context.collectionCommonLocalization.fESelfNotificationBodySuffix}";
+      default:
+        return null;
+    }
+  }
+
+  String? _getABMACMSRVisitChangeTitle(
+      BuildContext context, NotificationEntity notificationEntity) {
+    switch (notificationEntity.srVisitStatus) {
+      case kABMACMJointNotificationSubType:
+        return context
+            .collectionCommonLocalization.abmAcmJointNotificationHeader;
+      case kABMACMSelfNotificationSubType:
+        return context
+            .collectionCommonLocalization.abmAcmSelfNotificationHeader;
+      default:
+        return null;
+    }
+  }
+
+  String? _getABMACMSRVisitChangeBody(
+      BuildContext context, NotificationEntity notificationEntity) {
+    switch (notificationEntity.srVisitStatus) {
+      case kABMACMJointNotificationSubType:
+        return "${context.collectionCommonLocalization.abmAcmJointNotificationBodyPrefix} ${notificationEntity.userName} ${context.collectionCommonLocalization.abmAcmJointNotificationBodyMiddle} ${notificationEntity.loanAccounts?.length} ${context.collectionCommonLocalization.abmAcmJointNotificationBodySuffix}";
+      case kABMACMSelfNotificationSubType:
+        return "${context.collectionCommonLocalization.abmAcmSelfNotificationBodyPrefix} ${notificationEntity.loanAccounts?.length} ${context.collectionCommonLocalization.abmAcmSelfNotificationBodySuffix}";
       default:
         return null;
     }

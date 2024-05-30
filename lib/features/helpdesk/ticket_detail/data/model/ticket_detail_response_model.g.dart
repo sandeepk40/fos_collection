@@ -49,7 +49,7 @@ TicketDetail _$TicketDetailFromJson(Map<String, dynamic> json) => TicketDetail(
           ?.map((e) => Attachments.fromJson(e as Map<String, dynamic>))
           .toList(),
       finalComment: json['finalComment'] as String? ?? '',
-      intialComment: json['intialComment'] as String? ?? '',
+      initialComment: json['initialComment'] as String? ?? '',
     );
 
 Map<String, dynamic> _$TicketDetailToJson(TicketDetail instance) =>
@@ -59,13 +59,13 @@ Map<String, dynamic> _$TicketDetailToJson(TicketDetail instance) =>
       'issueSubType': instance.issueSubType,
       'createdOn': instance.createdOn,
       'status': instance.status,
-      'intialComment': instance.intialComment,
+      'initialComment': instance.initialComment,
       'finalComment': instance.finalComment,
       'attachments': instance.attachments,
     };
 
 Attachments _$AttachmentsFromJson(Map<String, dynamic> json) => Attachments(
-      attachmentUrl: json['attachmentUrl'] as String? ?? '',
+      attachmentUrl: json['attachmentURL'] as String? ?? '',
       contentType: json['contentType'] as String? ?? '',
       createdAt: json['createdAt'] as String? ?? '',
       id: json['id'] as int? ?? 0,
@@ -76,7 +76,7 @@ Attachments _$AttachmentsFromJson(Map<String, dynamic> json) => Attachments(
 
 Map<String, dynamic> _$AttachmentsToJson(Attachments instance) =>
     <String, dynamic>{
-      'attachmentUrl': instance.attachmentUrl,
+      'attachmentURL': instance.attachmentUrl,
       'contentType': instance.contentType,
       'createdAt': instance.createdAt,
       'id': instance.id,

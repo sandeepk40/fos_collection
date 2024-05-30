@@ -50,7 +50,11 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
               if (notification.notificationType ==
                       kReceiptWithErrorAbmAcmNotificationType ||
                   notification.notificationType ==
-                      kRejectedPisForAbmAcmNotificationType) {
+                      kRejectedPisForAbmAcmNotificationType ||
+                  notification.notificationType == kNACHNotificationType ||
+                  notification.notificationType == kFESRVisitNotificationType ||
+                  notification.notificationType ==
+                      kABMACMSRVisitNotificationType) {
                 await notificationsDbDataSource.deleteDuplicateNotifications(
                     notification.notificationId ??
                         0); //notification ID should be unique

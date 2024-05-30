@@ -49,6 +49,9 @@ class AddAddressRequestModel {
   @JsonKey(name: "addressType")
   String? addressType;
 
+  @JsonKey(name: "contactType")
+  String? contactType;
+
   @JsonKey(name: "taluka")
   String? taluka;
 
@@ -60,6 +63,7 @@ class AddAddressRequestModel {
       this.state,
       this.zipCode,
       this.addressType,
+      this.contactType,
       this.addressLine1,
       this.addressLine2,
       this.addressLine3,

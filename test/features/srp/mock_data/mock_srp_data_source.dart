@@ -757,6 +757,8 @@ class MockAllocatedAccountSyncDBSource extends Mock
       {required String hpaNumber,
       int? contactNumberId,
       bool? invalidContactNumberStatus,
+      int? addressId,
+      bool? invalidAddressStatus,
       String? superVisorVisitStatus}) {
     return Future.value(true);
   }

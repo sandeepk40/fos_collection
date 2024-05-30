@@ -146,16 +146,8 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                             index: 1),
                         MenuOptionModel(
                             menuType: MenuOptions.addAddress,
-                            isEnabled: ((snapshot.data ?? false) &&
-                                (state.recordPtpEntity?.allocatedAccountEntity
-                                            ?.addressEntity !=
-                                        null &&
-                                    state
-                                            .recordPtpEntity!
-                                            .allocatedAccountEntity!
-                                            .addressEntity!
-                                            .length <
-                                        kAddressCount)),
+                            isEnabled: (state.isAddAddress ?? false) &&
+                                (snapshot.data ?? false),
                             index: 2),
                         MenuOptionModel(
                             menuType: MenuOptions.helpDesk,
@@ -189,6 +181,12 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                               collectionGlobalNavigatorKey.currentState
                                   ?.push(MaterialPageRoute(builder: (context) {
                                 return AddContactScreen(
+                                    primaryAddressEntity:
+                                        CommonUtils.getPrimaryAddress(state
+                                                .recordPtpEntity
+                                                ?.allocatedAccountEntity
+                                                ?.addressEntity ??
+                                            []),
                                     hpaNumber: state
                                             .recordPtpEntity
                                             ?.allocatedAccountEntity
@@ -199,7 +197,14 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                                             ?.allocatedAccountEntity
                                             ?.contactNumberList ??
                                         []);
-                              }));
+                              })).then((isContactAdded) {
+                                if (isContactAdded != null) {
+                                  context.read<RecordPtpBloc>().add(
+                                      UpdateAddContactAddressEvent(
+                                          isAllocatedUser:
+                                              widget.isAllocatedUser));
+                                }
+                              });
                             }
                             break;
                           case 2:
@@ -227,7 +232,7 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                             })).then((addAdressEntity) {
                               if (addAdressEntity != null) {
                                 context.read<RecordPtpBloc>().add(
-                                    UpdateAddAddressEvent(
+                                    UpdateAddContactAddressEvent(
                                         isAllocatedUser:
                                             widget.isAllocatedUser));
                               }
@@ -422,6 +427,12 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                                           ?.push(MaterialPageRoute(
                                               builder: (context) {
                                         return AddContactScreen(
+                                          primaryAddressEntity: CommonUtils
+                                              .getPrimaryAddress(state
+                                                      .recordPtpEntity
+                                                      ?.allocatedAccountEntity
+                                                      ?.addressEntity ??
+                                                  []),
                                           hpaNumber: state
                                                   .recordPtpEntity
                                                   ?.allocatedAccountEntity
@@ -433,7 +444,14 @@ class _RecordPtpViewState extends State<RecordPtpView> {
                                                   ?.contactNumberList ??
                                               [],
                                         );
-                                      }));
+                                      })).then((isContactAdded) {
+                                        if (isContactAdded != null) {
+                                          context.read<RecordPtpBloc>().add(
+                                              UpdateAddContactAddressEvent(
+                                                  isAllocatedUser:
+                                                      widget.isAllocatedUser));
+                                        }
+                                      });
                                     },
                                   ),
                                 ],

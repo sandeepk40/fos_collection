@@ -10,6 +10,7 @@ import "package:fos_collection/features/add_contact/verify_number/domain/reposit
 import "package:fos_collection/features/add_contact/verify_number/domain/repositories/verify_otp_repository.dart";
 import "package:fos_collection/features/add_contact/verify_number/presentation/bloc/verify_otp_bloc.dart";
 import "package:fos_collection/features/add_contact/verify_number/presentation/ui/screens/otp_screen_add_contact.dart";
+import "package:fos_collection/features/common/account/domain/entities/contact_address_entity.dart";
 import "package:fos_collection/features/common/add_address/add_address_widget_keys.dart";
 import "package:fos_collection/features/common/add_address/data/repository_impl/add_address_repository_impl.dart";
 import "package:fos_collection/features/common/add_address/domain/repositories/add_address_repository.dart";
@@ -91,6 +92,8 @@ void main() {
           mobileNumber: "7777777777",
           hpaNumber: "123456",
           primaryMobileNumber: "6666666666",
+          primaryAddressEntity: null,
+          contactNumberEntity: [],
         ),
       ),
     );
@@ -140,9 +143,11 @@ void main() {
       childWidget: BlocProvider<VerifyOtpBloc>(
         create: (_) => verifyOtpBloc..add(OnOtpStartTimer()),
         child: OtpForAddContactScreenView(
+          primaryAddressEntity: null,
           mobileNumber: "7777777777",
           hpaNumber: "123456",
           primaryMobileNumber: "6666666666",
+          contactNumberEntity: [],
         ),
       ),
     );
@@ -151,7 +156,8 @@ void main() {
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pump();
 
-    verifyOtpBloc.add(OnVerifyOtpForPrimaryNo("1234", "7777777777", "1234"));
+    verifyOtpBloc
+        .add(OnVerifyOtpForPrimaryNo("1234", "7777777777", "1234", null, []));
 
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
@@ -163,7 +169,8 @@ void main() {
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
 
-    verifyOtpBloc.add(OnVerifyOtpForPrimaryNo("1234", "6666666666", "1234"));
+    verifyOtpBloc
+        .add(OnVerifyOtpForPrimaryNo("1234", "6666666666", "1234", null, []));
 
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
@@ -215,6 +222,8 @@ void main() {
           mobileNumber: "7777777777",
           hpaNumber: "123456",
           primaryMobileNumber: "6666666666",
+          primaryAddressEntity: AddressEntity(),
+          contactNumberEntity: [],
         ),
       ),
     );
@@ -223,7 +232,8 @@ void main() {
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pump();
 
-    verifyOtpBloc.add(OnVerifyOtpForPrimaryNo("1234", "7777777777", "1234"));
+    verifyOtpBloc.add(OnVerifyOtpForPrimaryNo(
+        "1234", "7777777777", "1234", AddressEntity(), []));
 
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
@@ -235,7 +245,8 @@ void main() {
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pumpAndSettle(const Duration(milliseconds: 400));
 
-    verifyOtpBloc.add(OnVerifyOtpForPrimaryNo("1234", "6666666666", "1234"));
+    verifyOtpBloc.add(OnVerifyOtpForPrimaryNo(
+        "1234", "6666666666", "1234", AddressEntity(), []));
 
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
@@ -283,9 +294,11 @@ void main() {
       childWidget: BlocProvider<VerifyOtpBloc>(
         create: (_) => verifyOtpBloc..add(OnOtpStartTimer()),
         child: OtpForAddContactScreenView(
+          primaryAddressEntity: AddressEntity(),
           mobileNumber: "7777777777",
           hpaNumber: "123456",
           primaryMobileNumber: "6666666666",
+          contactNumberEntity: [],
         ),
       ),
     );
@@ -294,61 +307,65 @@ void main() {
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pump();
 
-    verifyOtpBloc.add(OnVerifyOtpForPrimaryNo("1234", "7777777777", "1234"));
+    verifyOtpBloc.add(OnVerifyOtpForPrimaryNo(
+        "1234", "7777777777", "1234", AddressEntity(), []));
   });
 
   testWidgets("On Verify Primary Number With Internet",
-          (WidgetTester tester) async {
-        final MockAddAddressApi mockAddAddressApi = MockAddAddressApi();
-        final MockContactDetailsApi mockContactDetailsApi = MockContactDetailsApi();
+      (WidgetTester tester) async {
+    final MockAddAddressApi mockAddAddressApi = MockAddAddressApi();
+    final MockContactDetailsApi mockContactDetailsApi = MockContactDetailsApi();
 
-        CustomerContactDetailsRepository customerContactDetailsRepository =
+    CustomerContactDetailsRepository customerContactDetailsRepository =
         CustomerContactDetailsRepositoryImpl(
             customerContactDetailsApi: mockContactDetailsApi,
             networkInfo: MockNetworkConnectivityInfoOtp());
 
-        final AddAddressRepository addAddressRepository = AddAddressRepositoryImpl(
-            networkInfo: MockNetworkConnectivityInfoOtp(),
-            customerContactDetailsRepository: customerContactDetailsRepository,
-            addAddressApi: mockAddAddressApi,
-            allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
-            masterDatabaseConnector: MockMasterDatabaseConnector());
+    final AddAddressRepository addAddressRepository = AddAddressRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfoOtp(),
+        customerContactDetailsRepository: customerContactDetailsRepository,
+        addAddressApi: mockAddAddressApi,
+        allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+        masterDatabaseConnector: MockMasterDatabaseConnector());
 
-        final VerifyOtpRepository verifyOtpRepository = VerifyOtpRepositoryImpl(
-            networkInfo: MockNetworkConnectivityInfoOtp(),
-            verifyOtpApi: MockVerifyOtpApiFailure());
+    final VerifyOtpRepository verifyOtpRepository = VerifyOtpRepositoryImpl(
+        networkInfo: MockNetworkConnectivityInfoOtp(),
+        verifyOtpApi: MockVerifyOtpApiFailure());
 
-        final RegenerateOtpRepository reGenerateOtpRepository =
+    final RegenerateOtpRepository reGenerateOtpRepository =
         RegenerateOtpRepositoryImpl(
             networkInfo: MockNetworkConnectivityInfoOtp(),
             reGenerateOtpApi: MockRegenerateOtpApi());
 
-        final VerifyOtpBloc verifyOtpBloc = VerifyOtpBloc(
-          connectivityInfo: MockNetworkConnectivityInfoOtp(),
-          addAddressRepository: addAddressRepository,
-          verifyOtpRepository: verifyOtpRepository,
-          reGenerateOtpRepository: reGenerateOtpRepository,
-          ticker: MockTicker(),
-          allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
-        );
+    final VerifyOtpBloc verifyOtpBloc = VerifyOtpBloc(
+      connectivityInfo: MockNetworkConnectivityInfoOtp(),
+      addAddressRepository: addAddressRepository,
+      verifyOtpRepository: verifyOtpRepository,
+      reGenerateOtpRepository: reGenerateOtpRepository,
+      ticker: MockTicker(),
+      allocatedAccountSyncDBSource: MockAllocatedAccountSyncDBSourceImpl(),
+    );
 
-        final TestableWidgetWrapper widget = TestableWidgetWrapper(
-          childWidget: BlocProvider<VerifyOtpBloc>(
-            create: (_) => verifyOtpBloc..add(OnOtpStartTimer()),
-            child: OtpForAddContactScreenView(
-              mobileNumber: "7777777777",
-              hpaNumber: "123456",
-              primaryMobileNumber: "6666666666",
-            ),
-          ),
-        );
+    final TestableWidgetWrapper widget = TestableWidgetWrapper(
+      childWidget: BlocProvider<VerifyOtpBloc>(
+        create: (_) => verifyOtpBloc..add(OnOtpStartTimer()),
+        child: OtpForAddContactScreenView(
+          primaryAddressEntity: AddressEntity(),
+          mobileNumber: "7777777777",
+          hpaNumber: "123456",
+          primaryMobileNumber: "6666666666",
+          contactNumberEntity: [],
+        ),
+      ),
+    );
 
-        await tester.pumpWidget(widget);
-        await tester.binding.setSurfaceSize(Size(1064, 768));
-        await tester.pump();
+    await tester.pumpWidget(widget);
+    await tester.binding.setSurfaceSize(Size(1064, 768));
+    await tester.pump();
 
-        verifyOtpBloc.add(OnVerifyOtpForPrimaryNo("1234", "7777777777", "1234"));
-      });
+    verifyOtpBloc.add(OnVerifyOtpForPrimaryNo(
+        "1234", "7777777777", "1234", AddressEntity(), []));
+  });
 
   testWidgets("On Verify Primary Number No Internet",
       (WidgetTester tester) async {
@@ -392,6 +409,8 @@ void main() {
           mobileNumber: "7777777777",
           hpaNumber: "123456",
           primaryMobileNumber: "6666666666",
+          primaryAddressEntity: AddressEntity(),
+          contactNumberEntity: [],
         ),
       ),
     );
@@ -400,7 +419,8 @@ void main() {
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pump();
 
-    verifyOtpBloc.add(OnVerifyOtpForPrimaryNo("1234", "7777777777", "1234"));
+    verifyOtpBloc.add(OnVerifyOtpForPrimaryNo(
+        "1234", "7777777777", "1234", AddressEntity(), []));
   });
 
   testWidgets("On Verify Current Added Mobile Number Failure",
@@ -445,6 +465,8 @@ void main() {
           mobileNumber: "7777777777",
           hpaNumber: "123456",
           primaryMobileNumber: "6666666666",
+          primaryAddressEntity: AddressEntity(),
+          contactNumberEntity: [],
         ),
       ),
     );
@@ -453,7 +475,8 @@ void main() {
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pump();
 
-    verifyOtpBloc.add(OnVerifyOtpForPrimaryNo("1234", "7777777777", "1234"));
+    verifyOtpBloc.add(OnVerifyOtpForPrimaryNo(
+        "1234", "7777777777", "1234", AddressEntity(), []));
 
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
@@ -507,7 +530,9 @@ void main() {
         child: OtpForAddContactScreenView(
           mobileNumber: "7777777777",
           hpaNumber: "123456",
+          primaryAddressEntity: AddressEntity(),
           primaryMobileNumber: "6666666666",
+          contactNumberEntity: [],
         ),
       ),
     );
@@ -516,7 +541,8 @@ void main() {
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pump();
 
-    verifyOtpBloc.add(OnVerifyOtpForPrimaryNo("1234", "7777777777", "1234"));
+    verifyOtpBloc.add(OnVerifyOtpForPrimaryNo(
+        "1234", "7777777777", "1234", AddressEntity(), []));
 
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));
@@ -568,9 +594,11 @@ void main() {
       childWidget: BlocProvider<VerifyOtpBloc>(
         create: (_) => verifyOtpBloc..add(OnOtpStartTimer()),
         child: OtpForAddContactScreenView(
+          primaryAddressEntity: AddressEntity(),
           mobileNumber: "7777777777",
           hpaNumber: "123456",
           primaryMobileNumber: "6666666666",
+          contactNumberEntity: [],
         ),
       ),
     );
@@ -579,7 +607,8 @@ void main() {
     await tester.binding.setSurfaceSize(Size(1064, 768));
     await tester.pump();
 
-    verifyOtpBloc.add(OnVerifyOtpForPrimaryNo("1234", "7777777777", "1234"));
+    verifyOtpBloc.add(OnVerifyOtpForPrimaryNo(
+        "1234", "7777777777", "1234", AddressEntity(), []));
 
     await tester.pumpWidget(widget);
     await tester.binding.setSurfaceSize(Size(1064, 768));

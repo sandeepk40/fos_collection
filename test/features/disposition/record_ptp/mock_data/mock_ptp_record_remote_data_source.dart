@@ -88,6 +88,7 @@ UserInfoEntity userInfoEntity = UserInfoEntity(
     empCode: "24004088",
     emailId: "AGARWALLA.ROHIT@MAHINDRA.COM",
     mobileNo: "9678006780");
+
 class MockRecordPtpApi extends Mock implements RecordPtpApi {
   @override
   Future<HttpResponse<RecordPtpIdempotentIdResponseModel>>
@@ -176,9 +177,7 @@ class MockRecordPtpFailureApi extends Mock implements RecordPtpApi {
 }
 
 class MockAllocatedAccountSyncDBSourceImpl extends Mock
-    implements AllocatedAccountSyncDBSourceImpl {
-
-}
+    implements AllocatedAccountSyncDBSourceImpl {}
 
 class MockPTPMOMMasterDataApi extends Mock implements PTPMOMMasterDataApi {
   @override
@@ -233,6 +232,7 @@ class MockUnDepositedPaymentsDB extends Mock
     return true;
   }
 }
+
 class MockUserInfoRepository extends Mock implements UserInfoRepository {
   @override
   Future<UserInfoEntity> getUserInfo() async {
@@ -240,6 +240,7 @@ class MockUserInfoRepository extends Mock implements UserInfoRepository {
     return Future.value(value);
   }
 }
+
 class MockStorage extends Mock implements Storage {
   @override
   Future getItem({required String key}) {
@@ -261,9 +262,11 @@ class MockAllocatedAccountSyncDBSource extends Mock
   @override
   Future<bool> updateAllocatedAccounts(
       {required String hpaNumber,
-        int? contactNumberId,
-        bool? invalidContactNumberStatus,
-        String? superVisorVisitStatus}) {
+      int? contactNumberId,
+      bool? invalidContactNumberStatus,
+      int? addressId,
+      bool? invalidAddressStatus,
+      String? superVisorVisitStatus}) {
     return Future.value(true);
   }
 }

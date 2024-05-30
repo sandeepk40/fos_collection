@@ -265,6 +265,12 @@ class PaymentLinkScreen extends StatelessWidget {
                                                       ?.allocatedAccountEntity
                                                       ?.contactNumberList ??
                                                   [],
+                                              primaryAddressEntity: CommonUtils
+                                                  .getPrimaryAddress(state
+                                                          .recordPtpEntity
+                                                          ?.allocatedAccountEntity
+                                                          ?.addressEntity ??
+                                                      []),
                                             );
                                           }));
                                         }),

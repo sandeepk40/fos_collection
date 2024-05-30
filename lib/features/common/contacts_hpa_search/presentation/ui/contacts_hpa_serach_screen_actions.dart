@@ -23,11 +23,16 @@ class ContactsHpaSearchScreenActions {
   }
 
   Future<void> openAddContactScreen(
-      List<ContactNumberEntity>? contactNumberList, String? hpaNumber) async {
+      List<ContactNumberEntity>? contactNumberList,
+      List<AddressEntity>? addressEntityList,
+      String? hpaNumber) async {
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
       return AddContactScreen(
-          hpaNumber: hpaNumber ?? "", contactNumberList: contactNumberList);
+          primaryAddressEntity:
+              CommonUtils.getPrimaryAddress(addressEntityList ?? []),
+          hpaNumber: hpaNumber ?? "",
+          contactNumberList: contactNumberList);
     }));
   }
 

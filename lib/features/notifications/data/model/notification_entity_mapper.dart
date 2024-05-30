@@ -34,7 +34,9 @@ class NotificationEntityMapper {
             subDisposition: dbNotification.subDisposition,
             notificationSubtype: dbNotification.notificationSubtype,
             nachStatus: dbNotification.nachStatus,
-            nachMode: dbNotification.nachMode))
+            nachMode: dbNotification.nachMode,
+            srVisitStatus: dbNotification.srVisitStatus,
+            srVisitActDate: dbNotification.srVisitActDate))
         .toList();
   }
 

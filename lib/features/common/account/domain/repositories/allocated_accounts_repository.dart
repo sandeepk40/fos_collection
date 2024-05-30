@@ -10,5 +10,7 @@ abstract class AllocatedAccountsRepository {
       {required String hpaNumber,
       int? contactNumberId,
       bool? invalidContactNumberStatus,
+      int? addressId,
+      bool? invalidAddressStatus,
       String? superVisorVisitStatus});
 }

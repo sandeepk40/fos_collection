@@ -1920,6 +1920,12 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'contracts based on your executive\'s request is due tomorrow. Please plan accordingly.'**
   String get abmAcmSelfNotificationBodySuffix;
+
+  /// No description provided for @addressWasNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This address was not found'**
+  String get addressWasNotFound;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

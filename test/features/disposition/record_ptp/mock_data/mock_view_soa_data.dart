@@ -45,6 +45,8 @@ class MockAllocatedAccountsRepository extends Mock
       {required String hpaNumber,
       int? contactNumberId,
       bool? invalidContactNumberStatus,
+      int? addressId,
+      bool? invalidAddressStatus,
       String? superVisorVisitStatus}) async {
     return Future.value(true);
   }

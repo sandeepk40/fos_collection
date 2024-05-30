@@ -220,17 +220,15 @@ class NotificationListingScreenViewState
               onTap: (item) {
             context.read<NotificationBloc>().add(
                 UpdateReadStatus(notificationId: item.notificationId ?? ""));
-            onTapNotificationCard(item, isOffline: state.isOffline);
+            onTapNotificationCard(item, isOnline: state.isOffline);
           });
         });
   }
 
   Future<void> onTapNotificationCard(NotificationEntity item,
-      {bool? isOffline, NotificationState? state}) async {
+      {bool? isOnline, NotificationState? state}) async {
     switch (item.notificationType) {
       case kAllocatedAccountsNotificationType:
-      case kFESRVisitNotificationType:
-      case kABMACMSRVisitNotificationType:
         collectionGlobalNavigatorKey.currentState
             ?.push(MaterialPageRoute(builder: (context) {
           return AllocatedAccountsPage(
@@ -238,8 +236,19 @@ class NotificationListingScreenViewState
               hpaNumbers: item.loanAccounts?.join(",") ?? "");
         }));
         break;
+      case kFESRVisitNotificationType:
+      case kABMACMSRVisitNotificationType:
+        if (isOnline == true) {
+          collectionGlobalNavigatorKey.currentState
+              ?.push(MaterialPageRoute(builder: (context) {
+            return AllocatedAccountsPage(
+                allocatedAccountsActions: AllocatedAccountsActions(),
+                hpaNumbers: item.loanAccounts?.join(",") ?? "");
+          }));
+        }
+        break;
       case kHelpdeskNotificationType:
-        if (isOffline ?? false) {
+        if (isOnline ?? false) {
           collectionGlobalNavigatorKey.currentState
               ?.push(MaterialPageRoute(builder: (context) {
             return TicketDetailScreen(ticketId: item.ticketid ?? "");

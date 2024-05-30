@@ -87,6 +87,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                     city: addressElement.city,
                     addressLine2: addressElement.addressLine2,
                     addressLine1: addressElement.addressLine1,
+                    addressLine3: addressElement.addressLine3,
                     zipCode: addressElement.zipCode,
                   ))
               .toList(),
@@ -140,6 +141,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                     city: e.city,
                     addressLine2: e.addressLine2,
                     addressLine1: e.addressLine1,
+                    addressLine3: e.addressLine3,
                     isAddressValid: e.isAddressValid,
                     zipCode: e.zipCode,
                   ))
@@ -201,6 +203,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                   city: e.city,
                   addressLine2: e.addressLine2,
                   addressLine1: e.addressLine1,
+                  addressLine3: e.addressLine3,
                   isAddressValid: e.isAddressValid,
                   zipCode: e.zipCode,
                 ))
@@ -244,6 +247,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                         city: e.city,
                         addressLine2: e.addressLine2,
                         addressLine1: e.addressLine1,
+                        addressLine3: e.addressLine3,
                         zipCode: e.zipCode,
                       ))
                   .toList(),
@@ -266,6 +270,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                         city: e.city,
                         addressLine2: e.addressLine2,
                         addressLine1: e.addressLine1,
+                        addressLine3: e.addressLine3,
                         zipCode: e.zipCode,
                       ))
                   .toList(),
@@ -357,6 +362,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                         city: e.city,
                         addressLine1: e.addressLine1,
                         addressLine2: e.addressLine2,
+                        addressLine3: e.addressLine3,
                         state: e.state,
                         zipCode: e.zipCode,
                       ))

@@ -467,6 +467,21 @@ class AllocatedAccountsBloc
     }
   }
 
+  Future<String> _defaultApplySelectAllFilterByFE() async {
+    final userInfoEntity = await userInfoRepository.getUserInfo();
+    if (userInfoEntity.isSupervisor()) {
+      var reporteeList = userInfoEntity.reporteesList ?? [];
+      List<String> sapCodes = reporteeList
+          .map((element) => element.sapCode ?? "")
+          .where((code) => code.isNotEmpty)
+          .toList();
+      sapCodes.add(userInfoEntity.empCode ?? "");
+      return sapCodes.join(", ");
+      ;
+    }
+    return "";
+  }
+
   //Allocated Accounts API Calls
   FutureOr<void> _fetchAllocatedAccounts(
       Emitter<AllocatedAccountsWithFilterDataState> emit,
@@ -474,6 +489,25 @@ class AllocatedAccountsBloc
       {bool isSearch = false}) async {
     reqEntity.pageNumber = currentPage;
     reqEntity.pageSize = AllocatedAccountsConstants.kPageSize;
+
+    if ((reqEntity.filterSortAttributes?[kMapKeyFilterByFEAPI.toLowerCase()] ==
+            null) ||
+        ((reqEntity.filterSortAttributes?[kMapKeyFilterByFEAPI.toLowerCase()])
+                ?.isEmpty ??
+            false)) {
+      String filterByFEValues = await _defaultApplySelectAllFilterByFE();
+      if (filterByFEValues.isNotEmpty) {
+        if (reqEntity.filterSortAttributes == null) {
+          Map<String, String> filterSortAttributes = {};
+          filterSortAttributes[kMapKeyFilterByFEAPI.toLowerCase()] =
+              filterByFEValues;
+          reqEntity.filterSortAttributes = filterSortAttributes;
+        } else {
+          reqEntity.filterSortAttributes?[kMapKeyFilterByFEAPI.toLowerCase()] =
+              filterByFEValues;
+        }
+      }
+    }
 
     if (!isSearch) {
       reqEntity.additionalFilterAttributes = additionalAppliedFilter;

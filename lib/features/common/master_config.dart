@@ -38,6 +38,7 @@ class _MasterDataConfig {
   int kAddCommentsMaxLength = 500;
   int kAddressMaxLength = 500;
   int kPhoneNumberMaxLength = 10;
+  int kNextPTPFollowDaysValue = 8;
   List<DashboardDataEntity> dashboardDataEntities = [];
   List<PennyDropAndNameMatchingEntity> pennyDropNameMatchingEntities = [];
   double nachUpiInstallmentAmountLimit = 15000;

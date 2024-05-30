@@ -46,6 +46,7 @@ class PTPWidgetList extends StatelessWidget {
         case PTPMoMFields.amount:
           widgetList.add(AmountFieldWidget(
             amount: state.recordPtpEntity?.amount,
+            isError: state.fieldError?.amount == kAmountCanNotEmpty,
           ));
           break;
         case PTPMoMFields.ptpDate:

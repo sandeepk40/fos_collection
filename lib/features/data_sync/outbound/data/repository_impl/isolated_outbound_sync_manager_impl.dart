@@ -1,11 +1,20 @@
 import "dart:async";
+import "dart:io";
 import "dart:isolate";
 import "dart:developer" as developer;
 
 import "package:config/config.dart";
+import "package:database/collection/data_sync/tables/outbound_sync_event_db.dart";
 import "package:database/collection/upload_debug/upload_debug_db_datasource.dart";
 import "package:event_bus/event_bus.dart";
+import "package:firebase_core/firebase_core.dart";
+import "package:firebase_crashlytics/firebase_crashlytics.dart";
+import "package:flutter/foundation.dart";
 import "package:flutter/services.dart";
+import "package:logger/logger.dart";
+import "package:network/networkmanager/http_override.dart";
+import "../../../../common/user/user_info_imports.dart";
+import "../../../../common/utils/logger_env_parsing.dart";
 import "post_event_outbound_sync_event.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:network/assets/constants.dart";
@@ -16,7 +25,6 @@ import "package:database/collection/data_sync/outbound_sync_event_db_source_impl
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/utils/file_handler/file_handler.dart";
 import "../../../../../core/utils/file_handler/file_system.dart";
-import "../../../../../network/isolated_network_client.dart";
 import "../../../../accounts/account_details/data/datasource/remote/record_payment_print_api.dart";
 import "../../../../common/services/data/datasource/common_service_api.dart";
 import "../../../../common/services/data/respository_impl/common_service_repository_impl.dart";
@@ -56,12 +64,7 @@ class IsolateOutboundSyncManagerImpl implements IsolateOutboundSyncManager {
         _isolatedOutboundSyncCall = isolatedOutboundSyncCall {
     startOutboundSyncScheduler();
 
-    bool isConnectivityListenFirstTime = true;
     _networkConnectivityInfo.listenConnectivity((isOnline) {
-      if (isConnectivityListenFirstTime) {
-        isConnectivityListenFirstTime = false;
-        return;
-      }
       if (isOnline) {
         executeOutbound();
       }
@@ -108,25 +111,17 @@ class IsolateOutboundSyncManagerImpl implements IsolateOutboundSyncManager {
     if (!isIsolateRunning) {
       isIsolateRunning = true;
 
-      var config = Config.manager;
-      var localManager = Storage.localManager;
-      String? userId = await localManager.getItem(key: userID);
-
-      ApigeeAuth apigeeAuth = ApigeeAuthImpl();
-      String? accessToken = await apigeeAuth.accessToken;
-      String? accessTokenExpiry = await apigeeAuth.accessTokenExpiry;
+      List<OutboundSyncEventDB> pendingSyncEvents =
+          OutboundSyncEventDBSourceImpl(buildNumber: databaseSchemaVersion)
+              .getPendingSyncEvents();
+      if (pendingSyncEvents.isEmpty) {
+        delegate?.onSyncAlreadyCompleted();
+        _stopOutboundSyncScheduler();
+        isIsolateRunning = false;
+        return;
+      }
 
       var configModel = IsolatedNetworkConfigModel(
-        userId: userId,
-        collectionBaseUrl:
-            config.getStringConfig(key: ConfigKeys.collectionBaseUrl),
-        rsaKey: config.getStringConfig(key: ConfigKeys.rsaKey),
-        isEncryptionEnabled:
-            config.getBoolConfig(key: ConfigKeys.isEncryptionEnabled),
-        connectTimeOut: config.getIntConfig(key: ConfigKeys.connectTimeOut),
-        receiveTimeOut: config.getIntConfig(key: ConfigKeys.receiveTimeOut),
-        accessToken: accessToken,
-        accessTokenExpiry: accessTokenExpiry,
         databaseVersion: databaseSchemaVersion,
       );
       RootIsolateToken rootIsolateToken = RootIsolateToken.instance!;
@@ -182,9 +177,36 @@ class InitiateOutboundSync {
     // Register the background isolate with the root isolate.
     BackgroundIsolateBinaryMessenger.ensureInitialized(rootIsolateToken);
 
+    /**/
+    await initHive();
+    await createBox("mm-fsl_local");
+
+    // Enabling SSL Pinning
+    HttpOverrides.global = MyHttpOverrides();
+
+    await Firebase.initializeApp();
+    if (kReleaseMode) {
+      FlutterError.onError =
+          FirebaseCrashlytics.instance.recordFlutterFatalError;
+    }
+
+    final String env = Config.manager.getStringConfig(key: ConfigKeys.buildEnv);
+    LoggerEnvironment environment = parseEnv(env);
+    if (environment == LoggerEnvironment.dev ||
+        environment == LoggerEnvironment.qa ||
+        environment == LoggerEnvironment.uat ||
+        environment == LoggerEnvironment.preprod) {
+      Logger.setUpLogs(environment: environment, impl: LoggerImpl());
+    } else {
+      Logger.disableLogger();
+    }
+
+    //NOTE: Only NotificationCenter() inside error handler in networkService is not handled yet.
+    /**/
+
     OutboundSyncEventDBSource dataSource =
         OutboundSyncEventDBSourceImpl(buildNumber: configModel.databaseVersion);
-    var dio = IsolatedNetworkClient(configModel).dio;
+    var dio = CollectionNetworkClient().dio;
     RecordPtpApi recordPtpApi = RecordPtpApi(dio);
     RecordPrintApi recordPrintApi = RecordPrintApi(dio);
     CollectPaymentApi collectPaymentApi = CollectPaymentApi(dio);

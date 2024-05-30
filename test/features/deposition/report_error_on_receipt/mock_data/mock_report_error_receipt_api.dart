@@ -247,6 +247,8 @@ class MockAllocatedAccountSyncDBSource implements AllocatedAccountSyncDBSource {
       {required String hpaNumber,
       int? contactNumberId,
       bool? invalidContactNumberStatus,
+      int? addressId,
+      bool? invalidAddressStatus,
       String? superVisorVisitStatus}) {
     // TODO: implement updateAllocatedAccounts
     return Future.value(true);

@@ -545,13 +545,16 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
       addressEntity: accountDetailsEntity.borrowerDetailsEntity?.contactAddress
           ?.map(
             (e) => AddressEntity(
-                primaryBorrowerAddressId: 0,
-                primaryBorrowerAddressType: e.type,
-                addressLine1: e.addressLine1,
-                addressLine2: e.addressLine2,
-                addressLine3: "",
-                state: e.state,
-                city: e.city),
+              primaryBorrowerAddressId: 0,
+              primaryBorrowerAddressType: e.type,
+              addressLine1: e.addressLine1,
+              addressLine2: e.addressLine2,
+              addressLine3: "",
+              state: e.state,
+              zipCode: e.zipCode,
+              city: e.city,
+              isAddressValid: e.isAddressValid,
+            ),
           )
           .toList(),
     );
@@ -823,6 +826,14 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           (recordPtpMomEntity.selectedPhoneIndex != -1)) {
         await updateInvalidContactStatusToDB();
       }
+
+      if ((recordPtpMomEntity.selectDispositionEntity?.name ==
+                  kCustomerNonContactble &&
+              recordPtpMomEntity.selectSubDispositionEntity?.actionCode ==
+                  kAddressNotFoundText) ||
+          (recordPtpMomEntity.selectedAddressIndex != -1)) {
+        await updateInvalidAddressStatusToDB();
+      }
     } else if (result is Fail) {
       handleRecordPtpMomFailure(emit, result as Fail);
     }
@@ -838,6 +849,26 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           title: kPtpSubmitFailureMessage,
           description: ""),
     ));
+  }
+
+  Future<void> updateInvalidAddressStatusToDB() async {
+    AddressEntity? addressEntityList =
+        recordPtpMomEntity.selectedAddressIndex != -1
+            ? (recordPtpMomEntity.allocatedAccountEntity
+                ?.addressEntity?[recordPtpMomEntity.selectedAddressIndex!])
+            : null;
+    if (addressEntityList != null) {
+      await allocatedAccountsRepository.updateAllocatedAccounts(
+          hpaNumber:
+              recordPtpMomEntity.allocatedAccountEntity?.loanAccountNumber ??
+                  "",
+          addressId: addressEntityList.primaryBorrowerAddressId,
+          invalidAddressStatus:
+              recordPtpMomEntity.selectSubDispositionEntity?.actionCode ==
+                      kAddressNotFoundText
+                  ? true
+                  : false);
+    }
   }
 
   Future<void> updateInvalidContactStatusToDB() async {

@@ -4,6 +4,8 @@ import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
+import "../../../../../../core/constants/app_strings.dart";
+import "../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../common/account/domain/entities/contact_address_entity.dart";
 
 class FcAddressDetailsWidget extends StatelessWidget {
@@ -49,8 +51,7 @@ class FcAddressDetailsWidget extends StatelessWidget {
                     style: AppFonts.georamaRegular12,
                   ),
                   SizedBox(height: Constants.kSize5),
-                  /* NOTE: Uncomment it
-                  !recordPtpMomAddressEntity.isAddressValid
+                  recordPtpMomAddressEntity.isAddressValid == false
                       ? Row(
                           children: [
                             Icon(FOSIcons.error_icon,
@@ -58,15 +59,15 @@ class FcAddressDetailsWidget extends StatelessWidget {
                                 color: context.getColor(AppColor.primary_red)),
                             SizedBox(width: Constants.kSize10),
                             Text(
-                              kAddressNotFound,
+                              context.collectionCommonLocalization
+                                  .addressWasNotFound,
                               style: AppFonts.georamaRegular12.copyWith(
-                                  color:
-                                      context.getColor(AppColor.dark_error_red)),
+                                  color: context
+                                      .getColor(AppColor.dark_error_red)),
                             ),
                           ],
                         )
                       : SizedBox()
-                   */
                 ],
               ),
             ),

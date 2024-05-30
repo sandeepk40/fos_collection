@@ -434,6 +434,9 @@ class AllocatedAccountsBloc
                     .where((code) => code.isNotEmpty)
                     .toList() ??
                 [];
+            if (subCategory?.contains(kMyContracts) ?? false) {
+              sapCode.add(userInfoEntity.empCode ?? "");
+            }
             sapCode.remove("");
             selectedFilterData[category.type.toLowerCase()] =
                 sapCode.join(", ");

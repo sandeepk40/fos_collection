@@ -95,7 +95,7 @@ class AddContactScreenView extends StatelessWidget {
         trailingIcons: <Widget>[
           kebabMenuButton(
               key: GlobalKey(),
-              popList: [context.collectionCommonLocalization.raiseATicketText],
+              popList: [context.collectionCommonLocalization.helpdeskText],
               onItemSelected: (onItemSelected) {
                 switch (onItemSelected) {
                   case 0:

@@ -49,20 +49,14 @@ class PISData {
   @JsonKey(name: "placeOfDeposit", defaultValue: "")
   late String? placeOfDeposit;
 
-  @JsonKey(name: "branch", defaultValue: "")
-  late String? branch;
-
   @JsonKey(name: "branchName", defaultValue: "")
   late String? branchName;
 
   @JsonKey(name: "branchCode", defaultValue: "")
   late String? branchCode;
 
-  @JsonKey(name: "imgSlip", defaultValue: "")
-  late String? imgSlip;
-
-  @JsonKey(name: "imgSlipName", defaultValue: "")
-  late String? imgSlipName;
+  @JsonKey(name: "tcCode", defaultValue: "")
+  late String? tcCode;
 
   @JsonKey(name: "reason", defaultValue: "")
   late String? reason;
@@ -73,30 +67,27 @@ class PISData {
   @JsonKey(name: "receiptDetails", defaultValue: [])
   List<ReceiptDetails>? receiptDetails;
 
-  @JsonKey(name: "bankDetailsWithAckSlip", defaultValue: [])
-  late List<BankDetailWithAckSlipModel>? bankDetailsWithAckSlipModel;
+  @JsonKey(name: "ackSlips", defaultValue: [])
+  late List<AckSlipModel>? ackSlipModel;
 
   @JsonKey(name: "isCashCollectedOffline", defaultValue: false)
   bool? isCashCollectedOffline;
 
-  PISData({
-    required this.payInSlipNo,
-    this.status,
-    this.totalAmount,
-    this.imgSlip,
-    this.imgSlipName,
-    this.paymentMode,
-    this.pisCreationDate,
-    this.placeOfDeposit,
-    this.branch,
-    this.receiptDetails,
-    this.reason,
-    this.reasonType,
-    this.bankDetailsWithAckSlipModel,
-    this.branchName,
-    this.branchCode,
-    this.isCashCollectedOffline,
-  });
+  PISData(
+      {required this.payInSlipNo,
+      this.status,
+      this.totalAmount,
+      this.paymentMode,
+      this.pisCreationDate,
+      this.placeOfDeposit,
+      this.receiptDetails,
+      this.reason,
+      this.reasonType,
+      this.ackSlipModel,
+      this.branchName,
+      this.branchCode,
+      this.isCashCollectedOffline,
+      this.tcCode});
 
   factory PISData.fromJson(Map<String, dynamic> json) =>
       _$PISDataFromJson(json);
@@ -147,32 +138,21 @@ class ReceiptDetails {
 }
 
 @JsonSerializable()
-class BankDetailWithAckSlipModel {
-  @JsonKey(name: "bankName", defaultValue: "")
-  late String? bankName;
-
-  @JsonKey(name: "bankCode", defaultValue: "")
-  late String? bankCode;
-
-  @JsonKey(name: "tcCode", defaultValue: "")
-  late String? tcCode;
-
+class AckSlipModel {
   @JsonKey(name: "acknowledgementSlip", defaultValue: "")
   late String? acknowledgementSlip;
 
-  @JsonKey(name: "acknowledgementSlipName", defaultValue: "")
+  @JsonKey(name: "ackName", defaultValue: "")
   late String? acknowledgementSlipName;
 
-  BankDetailWithAckSlipModel({
-    this.bankName,
-    this.bankCode,
-    this.tcCode,
-    this.acknowledgementSlip,
-    this.acknowledgementSlipName,
-  });
+  @JsonKey(name: "ackIndex", defaultValue: "")
+  late String? ackIndex;
 
-  factory BankDetailWithAckSlipModel.fromJson(Map<String, dynamic> json) =>
-      _$BankDetailWithAckSlipModelFromJson(json);
+  AckSlipModel(
+      {this.acknowledgementSlip, this.acknowledgementSlipName, this.ackIndex});
 
-  Map<String, dynamic> toJson() => _$BankDetailWithAckSlipModelToJson(this);
+  factory AckSlipModel.fromJson(Map<String, dynamic> json) =>
+      _$AckSlipModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$AckSlipModelToJson(this);
 }

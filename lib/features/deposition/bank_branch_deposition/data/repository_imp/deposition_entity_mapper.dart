@@ -2,10 +2,10 @@ import "../../../../../core/collection_enums.dart";
 import "../../../unbatched_deposition/data/model/deposition_response_model.dart";
 import "../../../unbatched_deposition/domain/entities/deposition_entity.dart";
 import "../../domain/entities/bank_branch_ack_pis_entity.dart";
-import "../../domain/entities/mapped_bank_detail_entity.dart";
 import "../../../pis_details/data/model/pis_details_response_model.dart";
 import "../../../pis_details/domain/entities/pis_details_entity.dart";
 import "../../../unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
+import "../../domain/entities/mapped_bank_detail_entity.dart";
 
 class DepositionEntityMapper {
   static DepositionEntity mapDepositionListEntity(
@@ -15,8 +15,6 @@ class DepositionEntityMapper {
           placeOfDeposit: depositionData?.rejectedPis?.placeOfDeposit,
           pisCreationDate: depositionData?.rejectedPis?.pisCreationDate,
           payInSlipNo: depositionData?.rejectedPis?.payInSlipNo,
-          imgSlip: depositionData?.rejectedPis?.imgSlip,
-          imgSlipName: depositionData?.rejectedPis?.imgSlipName,
           totalAmount: depositionData?.rejectedPis?.totalAmount,
           paymentMode: depositionData?.rejectedPis?.paymentMode,
           status: depositionData?.rejectedPis?.status,
@@ -32,18 +30,20 @@ class DepositionEntityMapper {
                   receiptNo: e.receiptNo,
                   hpaNo: e.hpaNo))
               .toList(),
-          listBankBranchAckPisEntity:
-              depositionData?.rejectedPis?.bankDetailsWithAckSlipModel
-                  ?.map(
-                    (e) => BankBranchAckPisEntity(
-                        acknowledgementSlipName: e.acknowledgementSlipName,
-                        acknowledgementSlip: e.acknowledgementSlip,
-                        selectedMappedBankDetailEntity: MappedBankDetailEntity(
-                            branchKey: e.bankCode,
-                            branchName: e.bankName,
-                            tcCode: e.tcCode)),
-                  )
-                  .toList(),
+          branchName: depositionData?.rejectedPis?.branchName,
+          branchCode: depositionData?.rejectedPis?.branchCode,
+          bankDetailEntity: MappedBankDetailEntity(
+              branchKey: depositionData?.rejectedPis?.branchCode,
+              branchName: depositionData?.rejectedPis?.branchName,
+              tcCode: depositionData?.rejectedPis?.tcCode),
+          listAckPisEntity: depositionData?.rejectedPis?.ackSlipModel
+              ?.map(
+                (e) => AckPisEntity(
+                    acknowledgementSlipName: e.acknowledgementSlipName,
+                    acknowledgementSlip: e.acknowledgementSlip,
+                    ackIndex: e.ackIndex),
+              )
+              .toList(),
         ),
         unBatchedPaymentEntity:
             mapUnBatchedPaymentEntity(depositionData?.unbatchedPayments));
@@ -54,8 +54,6 @@ class DepositionEntityMapper {
       placeOfDeposit: pisDetailsData?.placeOfDeposit,
       pisCreationDate: pisDetailsData?.pisCreationDate,
       payInSlipNo: pisDetailsData?.payInSlipNo,
-      imgSlip: pisDetailsData?.imgSlip,
-      imgSlipName: pisDetailsData?.imgSlipName,
       totalAmount: pisDetailsData?.totalAmount,
       paymentMode: pisDetailsData?.paymentMode,
       status: pisDetailsData?.status,
@@ -63,6 +61,10 @@ class DepositionEntityMapper {
       reasonType: pisDetailsData?.reasonType,
       branchName: pisDetailsData?.branchName,
       branchCode: pisDetailsData?.branchCode,
+      bankDetailEntity: MappedBankDetailEntity(
+          branchKey: pisDetailsData?.branchCode,
+          branchName: pisDetailsData?.branchName,
+          tcCode: pisDetailsData?.tcCode),
       isCashCollectedOffline: pisDetailsData?.isCashCollectedOffline,
       receiptDataEntity: pisDetailsData?.receiptDetails
           ?.map((e) => ReceiptDataEntity(
@@ -75,16 +77,12 @@ class DepositionEntityMapper {
               hpaNo: e.hpaNo,
               status: e.status))
           .toList(),
-      listBankBranchAckPisEntity: pisDetailsData?.bankDetailsWithAckSlipModel
+      listAckPisEntity: pisDetailsData?.ackSlipModel
           ?.map(
-            (e) => BankBranchAckPisEntity(
-              acknowledgementSlip: e.acknowledgementSlip,
-              acknowledgementSlipName: e.acknowledgementSlipName,
-              selectedMappedBankDetailEntity: MappedBankDetailEntity(
-                  branchKey: e.bankCode,
-                  branchName: e.bankName,
-                  tcCode: e.tcCode),
-            ),
+            (e) => AckPisEntity(
+                acknowledgementSlip: e.acknowledgementSlip,
+                acknowledgementSlipName: e.acknowledgementSlipName,
+                ackIndex: e.ackIndex),
           )
           .toList(),
     );

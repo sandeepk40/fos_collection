@@ -922,6 +922,9 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
   String get abmAcmSelfNotificationBodySuffix => 'contracts based on your executive\'s request is due tomorrow. Please plan accordingly.';
 
   @override
+  String get addressWasNotFound => 'This address was not found';
+
+  @override
   String get superVisorJointVisitHeader => 'Contract flagged for supervisor joint visit.';
 
   @override

@@ -15,6 +15,8 @@ class AddContactDialogHelper {
       {required BuildContext buildContext,
       required String title,
       required String subTitle,
+      VoidCallback? onCloseClick,
+      bool? isCloseButtonVisible = false,
       required VoidCallback onVerify}) {
     showDialog(
       context: buildContext,
@@ -31,6 +33,11 @@ class AddContactDialogHelper {
                       color: context.getColor(AppColor.primary_black))),
             ),
             primaryButtonTitle: "Verify",
+            isCloseButtonVisible: isCloseButtonVisible ?? false,
+            onCloseButtonClick: () {
+              Navigator.pop(context);
+              onCloseClick?.call();
+            },
             onPrimaryButtonClick: () {
               Navigator.pop(context);
               onVerify.call();

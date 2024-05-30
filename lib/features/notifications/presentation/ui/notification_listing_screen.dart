@@ -21,6 +21,7 @@ import "../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_
 import "../../../accounts/linked_loan/domain/entities/linked_loan_entity.dart";
 import "../../../accounts/linked_loan/presentation/ui/linked_loan_screen.dart";
 import "../../../collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
+import "../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
 import "../../../helpdesk/ticket_detail/presentation/ui/ticket_detail_screen.dart";
 import "../../../widgets/offline_widget.dart";
 import "../../domain/entities/notification_entity.dart";
@@ -263,6 +264,9 @@ class NotificationListingScreenViewState
         _navigateToAccountDetailsScreen(
             loanAccountNumber: item.loanAccountNumber ?? "");
         break;
+      case kSuperVisorVisitNotificationType:
+        _navigateToSelectedScreen(item);
+        break;
       case kCCReferredNotificationType:
         break;
     }
@@ -282,5 +286,25 @@ class NotificationListingScreenViewState
               contactAddresses: [],
               paymentHistoryExpand: paymentHistoryExpand);
         }));
+  }
+
+  Future<void> _navigateToSelectedScreen(NotificationEntity item) async {
+    switch (item.srVisitStatus) {
+      case kSupervisorReviewCompletedNotificationSubType:
+        collectionGlobalNavigatorKey.currentState
+            ?.push(MaterialPageRoute(builder: (context) {
+          return RecordPtpPage(hpaNumber: item.loanAccountNumber ?? "");
+        }));
+        break;
+      case kSupervisorJointNotificationSubType:
+      case kSupervisorSelfNotificationSubType:
+      case kFESelfNotificationSubType:
+      case kAutoClosedReceivedPaymentNotificationSubType:
+        _navigateToAccountDetailsScreen(
+            loanAccountNumber: item.loanAccountNumber ?? "");
+        break;
+      default:
+        break;
+    }
   }
 }

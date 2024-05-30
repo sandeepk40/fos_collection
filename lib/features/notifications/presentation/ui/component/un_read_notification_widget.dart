@@ -136,6 +136,8 @@ class UnReadNotificationCardWidget extends StatelessWidget {
       case kABMACMSRVisitNotificationType:
         return _getABMACMSRVisitChangeTitle(context, notificationEntity);
 
+      case kSuperVisorVisitNotificationType:
+        return _getSuperVisorVisitChangeTitle(context, notificationEntity);
       default:
         return null;
     }
@@ -213,6 +215,9 @@ class UnReadNotificationCardWidget extends StatelessWidget {
 
       case kABMACMSRVisitNotificationType:
         return _getABMACMSRVisitChangeBody(context, notificationEntity);
+
+      case kSuperVisorVisitNotificationType:
+        return _getSuperVisorVisitChangeBody(context, notificationEntity);
       default:
         return null;
     }
@@ -463,7 +468,7 @@ class UnReadNotificationCardWidget extends StatelessWidget {
   String? _getFESRVisitChangeTitle(
       BuildContext context, NotificationEntity notificationEntity) {
     switch (notificationEntity.srVisitStatus) {
-      case kFEJointNotificationSubType:
+      case kSupervisorJointNotificationSubType:
         return context.collectionCommonLocalization.fEJointNotificationHeader;
       case kFESelfNotificationSubType:
         return context.collectionCommonLocalization.fESelfNotificationHeader;
@@ -475,7 +480,7 @@ class UnReadNotificationCardWidget extends StatelessWidget {
   String? _getFESRVisitChangeBody(
       BuildContext context, NotificationEntity notificationEntity) {
     switch (notificationEntity.srVisitStatus) {
-      case kFEJointNotificationSubType:
+      case kSupervisorJointNotificationSubType:
         return "${context.collectionCommonLocalization.fEJointNotificationBodyPrefix} ${notificationEntity.loanAccounts?.length} ${context.collectionCommonLocalization.fEJointNotificationBodySuffix}";
       case kFESelfNotificationSubType:
         return "${context.collectionCommonLocalization.fESelfNotificationBodyPrefix} ${notificationEntity.loanAccounts?.length} ${context.collectionCommonLocalization.fESelfNotificationBodySuffix}";
@@ -487,10 +492,10 @@ class UnReadNotificationCardWidget extends StatelessWidget {
   String? _getABMACMSRVisitChangeTitle(
       BuildContext context, NotificationEntity notificationEntity) {
     switch (notificationEntity.srVisitStatus) {
-      case kABMACMJointNotificationSubType:
+      case kSupervisorJointNotificationSubType:
         return context
             .collectionCommonLocalization.abmAcmJointNotificationHeader;
-      case kABMACMSelfNotificationSubType:
+      case kSupervisorSelfNotificationSubType:
         return context
             .collectionCommonLocalization.abmAcmSelfNotificationHeader;
       default:
@@ -501,10 +506,62 @@ class UnReadNotificationCardWidget extends StatelessWidget {
   String? _getABMACMSRVisitChangeBody(
       BuildContext context, NotificationEntity notificationEntity) {
     switch (notificationEntity.srVisitStatus) {
-      case kABMACMJointNotificationSubType:
+      case kSupervisorJointNotificationSubType:
         return "${context.collectionCommonLocalization.abmAcmJointNotificationBodyPrefix} ${notificationEntity.userName} ${context.collectionCommonLocalization.abmAcmJointNotificationBodyMiddle} ${notificationEntity.loanAccounts?.length} ${context.collectionCommonLocalization.abmAcmJointNotificationBodySuffix}";
-      case kABMACMSelfNotificationSubType:
+      case kSupervisorSelfNotificationSubType:
         return "${context.collectionCommonLocalization.abmAcmSelfNotificationBodyPrefix} ${notificationEntity.loanAccounts?.length} ${context.collectionCommonLocalization.abmAcmSelfNotificationBodySuffix}";
+      default:
+        return null;
+    }
+  }
+
+  String? _getSuperVisorVisitChangeTitle(
+      BuildContext context, NotificationEntity notificationEntity) {
+    switch (notificationEntity.srVisitStatus) {
+      case kSupervisorJointNotificationSubType:
+        return "${context.collectionCommonLocalization.superVisorJointVisitHeader}";
+      case kFESelfNotificationSubType:
+        return "${context.collectionCommonLocalization.superVisorFESelfHeader}";
+      case kSupervisorSelfNotificationSubType:
+        return "${context.collectionCommonLocalization.superVisorSelfVisitHeader}";
+      case kAutoClosedReceivedPaymentNotificationSubType:
+        return "${context.collectionCommonLocalization.autoClosedReceivedPaymentHeader}";
+        case kSupervisorReviewCompletedNotificationSubType:
+          return "${context.collectionCommonLocalization.supervisorReviewCompletedHeader}";
+      default:
+        return null;
+    }
+  }
+
+  String? _getSuperVisorVisitChangeBody(
+      BuildContext context, NotificationEntity notificationEntity) {
+    switch (notificationEntity.srVisitStatus) {
+      case kSupervisorJointNotificationSubType:
+        if (notificationEntity.srVisitActDate != null &&
+            notificationEntity.srVisitActDate.toString().trim().isNotEmpty) {
+          return "${notificationEntity.loanAccountNumber} have been flagged for supervisor joint visit, scheduled for ${notificationEntity.srVisitActDate}";
+        } else {
+          return "${notificationEntity.loanAccountNumber} have been flagged for supervisor joint visit. Please contact supervisor and schedule a follow up based on his/her availability.";
+        }
+
+      case kFESelfNotificationSubType:
+        if (notificationEntity.srVisitActDate != null &&
+            notificationEntity.srVisitActDate.toString().trim().isNotEmpty) {
+          return "${notificationEntity.loanAccountNumber}  have been flagged for revisit, scheduled for ${notificationEntity.srVisitActDate}";
+        } else {
+          return "${notificationEntity.loanAccountNumber} have been flagged for revisit. Please discuss with customer and schedule a follow up based on customer's availability.";
+        }
+      case kSupervisorSelfNotificationSubType:
+        if (notificationEntity.srVisitActDate != null &&
+            notificationEntity.srVisitActDate.toString().trim().isNotEmpty) {
+          return "${notificationEntity.loanAccountNumber}  have been flagged for supervisor self visit, scheduled for ${notificationEntity.srVisitActDate}";
+        } else {
+          return "${notificationEntity.loanAccountNumber} have been flagged for supervisor self visit. Please contact supervisor and schedule a follow up based on his/her planned visit.";
+        }
+      case kAutoClosedReceivedPaymentNotificationSubType:
+        return "${notificationEntity.loanAccountNumber} have been auto completed for supervisor visit request as payment received.";
+      case kSupervisorReviewCompletedNotificationSubType:
+        return "Supervisor review completed for ${notificationEntity.loanAccountNumber}. Please review the disposition posted by Supervisor.";
       default:
         return null;
     }

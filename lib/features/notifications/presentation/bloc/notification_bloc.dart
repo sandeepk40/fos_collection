@@ -129,6 +129,7 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
       networkStatus: await networkConnectivityInfo.isInternetAvailable(),
       accountDetailsEntity: accountDetailsEntity,
       redirectToLinkedLoan: true,
+      showLoader: false,
     ));
   }
 }

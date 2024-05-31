@@ -1,29 +1,29 @@
 part of "notification_bloc.dart";
 
 class NotificationState extends Equatable {
-  NotificationState copyWith({
-    final String? errorMessage,
-    final Key? key,
-    final bool? networkStatus,
-    final bool? isNotificationItemClicked,
-    NotificationEntity? selectedNotification,
-    required List<NotificationEntity> notificationList,
-    final bool? isOffline,
-    final AccountDetailsEntity? accountDetailsEntity,
-    final bool? redirectToLinkedLoan,
-  }) {
+  NotificationState copyWith(
+      {final String? errorMessage,
+      final Key? key,
+      final bool? networkStatus,
+      final bool? isNotificationItemClicked,
+      NotificationEntity? selectedNotification,
+      required List<NotificationEntity> notificationList,
+      final bool? isOffline,
+      final AccountDetailsEntity? accountDetailsEntity,
+      final bool? redirectToLinkedLoan,
+      bool? showLoader}) {
     return NotificationState(
-      key: key ?? this.key,
-      networkStatus: networkStatus ?? this.networkStatus,
-      errorMessage: errorMessage ?? this.errorMessage,
-      isOffline: isOffline ?? this.isOffline,
-      isNotificationItemClicked:
-          isNotificationItemClicked ?? this.isNotificationItemClicked,
-      selectedNotification: selectedNotification ?? this.selectedNotification,
-      notificationList: notificationList,
-      accountDetailsEntity: accountDetailsEntity ?? this.accountDetailsEntity,
-      redirectToLinkedLoan: redirectToLinkedLoan ?? this.redirectToLinkedLoan,
-    );
+        key: key ?? this.key,
+        networkStatus: networkStatus ?? this.networkStatus,
+        errorMessage: errorMessage ?? this.errorMessage,
+        isOffline: isOffline ?? this.isOffline,
+        isNotificationItemClicked:
+            isNotificationItemClicked ?? this.isNotificationItemClicked,
+        selectedNotification: selectedNotification ?? this.selectedNotification,
+        notificationList: notificationList,
+        accountDetailsEntity: accountDetailsEntity ?? this.accountDetailsEntity,
+        redirectToLinkedLoan: redirectToLinkedLoan ?? this.redirectToLinkedLoan,
+        showLoader: showLoader ?? this.showLoader);
   }
 
   final Key? key;
@@ -35,6 +35,7 @@ class NotificationState extends Equatable {
   final bool? isOffline;
   final AccountDetailsEntity? accountDetailsEntity;
   final bool? redirectToLinkedLoan;
+  final bool showLoader;
 
   const NotificationState(
       {this.key,
@@ -45,7 +46,8 @@ class NotificationState extends Equatable {
       this.selectedNotification,
       required this.notificationList,
       this.accountDetailsEntity,
-      this.redirectToLinkedLoan});
+      this.redirectToLinkedLoan,
+      this.showLoader = false});
 
   @override
   List<Object?> get props => [
@@ -57,5 +59,6 @@ class NotificationState extends Equatable {
         isNotificationItemClicked,
         isOffline,
         redirectToLinkedLoan,
+        showLoader
       ];
 }

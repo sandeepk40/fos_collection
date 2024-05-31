@@ -301,7 +301,10 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
                   serialNumber: account.vehicleDetails?.serialNumber ?? "",
                   makeAndModel:
                       account.vehicleDetails?.vehicleMakeAndModel ?? "",
-                  vehicleColor: account.vehicleDetails?.vehicleColor)),
+                  vehicleColor: account.vehicleDetails?.vehicleColor),
+              srVisitReqStat: account.srVisitReqStat,
+              srVisitStatusDspDate: account.srVisitStatusDspDate,
+              srVisitStatusExpDate: account.srVisitStatusExpDate),
         )
         .toList();
   }

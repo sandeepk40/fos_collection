@@ -35,6 +35,9 @@ abstract class RecordPtpApi {
   @GET("disposition/supervisorvisit")
   Future<SuperVisorVisitResponseModel> getSuperVisorVisitDetails({
     @Query("hpaNo") required String? hpaNumber,
+    @Query("srVisitReqStat") String? srVisitReqStat,
+    @Query("srVisitStatusDspDate") String? srVisitStatusDspDate,
+    @Query("srVisitStatusExpDate") String? srVisitStatusExpDate,
   });
 
   @GET("disposition/getdispositionexclusions")

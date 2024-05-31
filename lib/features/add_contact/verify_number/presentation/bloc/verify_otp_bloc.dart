@@ -160,7 +160,6 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
           alert: VerifyOtpAlert.maxOTPattempt,
           isApiCall: false));
     } else {
-      _resetTimer(emit);
       await _generateOtp(event.mobileNumber, emit);
     }
   }
@@ -174,6 +173,7 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpDataState> {
         ipAddress:
             await DeviceInfoHelper(ipAddress: IpAddress()).getIpAddress());
     if (result is Success<RegenerateOtpEntity>) {
+      _resetTimer(emit);
       emit(state.copyWith(
         key: generateCounter(),
         isApiCall: false,

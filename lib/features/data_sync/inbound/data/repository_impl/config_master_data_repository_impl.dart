@@ -207,6 +207,13 @@ class ConfigMasterDataRepositoryImpl implements ConfigMasterDataRepository {
           }
           break;
 
+        case "nextPTPFollowDaysValue":
+          var value = getFirstValue<int>(item.configValues);
+          if (value != null) {
+            MasterConfig.dataConfig.kNextPTPFollowDaysValue = value;
+          }
+          break;
+
         case "kMaxFileLengthForAttactment":
           break;
 

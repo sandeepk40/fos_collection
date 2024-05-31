@@ -117,6 +117,10 @@ class OtpForAddContactScreenView extends StatelessWidget {
           if (state.alert == VerifyOtpAlert.maxOTPattempt) {
             AddContactDialogHelper.showPopupForOTPScreen(
                 buildContext: context,
+                isCloseButtonVisible: true,
+                onCloseClick: () {
+                  collectionGlobalNavigatorKey.currentState?.pop();
+                },
                 title: context.collectionCommonLocalization.otpTimeout,
                 subTitle: context.collectionCommonLocalization
                     .otpTimeoutMessage(kOTPResendMaxLimit),
@@ -127,6 +131,7 @@ class OtpForAddContactScreenView extends StatelessWidget {
           } else if (state.alert == VerifyOtpAlert.OTPExpired) {
             AddContactDialogHelper.showPopupForOTPScreen(
                 buildContext: context,
+                isCloseButtonVisible: true,
                 title: context.collectionCommonLocalization.otpExpired,
                 subTitle: context.collectionCommonLocalization.tryAgain,
                 isDismissBackScreen: false);
@@ -135,6 +140,10 @@ class OtpForAddContactScreenView extends StatelessWidget {
             pinController.clear();
             AddContactDialogHelper.showPopupForSuccessPrimaryNumber(
                 buildContext: context,
+                isCloseButtonVisible: true,
+                onCloseClick: () {
+                  context.read<VerifyOtpBloc>().add(OnResendOtp(mobileNumber));
+                },
                 title:
                     context.collectionCommonLocalization.verificationSuccessful,
                 subTitle: context.collectionCommonLocalization.otpSent,
@@ -144,12 +153,17 @@ class OtpForAddContactScreenView extends StatelessWidget {
           } else if (state.alert == VerifyOtpAlert.OTPPrimaryFailed) {
             AddContactDialogHelper.showPopupForOTPScreen(
                 buildContext: context,
+                isCloseButtonVisible: true,
                 title: context.collectionCommonLocalization.incorrectOTP,
                 subTitle: context.collectionCommonLocalization.tryAgain,
                 isDismissBackScreen: false);
           } else if (state.alert == VerifyOtpAlert.success) {
             AddContactDialogHelper.showPopupForOTPScreen(
                 buildContext: context,
+                isCloseButtonVisible: true,
+                onCloseClick: () {
+                  collectionGlobalNavigatorKey.currentState?.pop(true);
+                },
                 title: context.collectionCommonLocalization.newNumberAdded,
                 subTitle: context.collectionCommonLocalization.otpSuccess,
                 onClickOk: () {

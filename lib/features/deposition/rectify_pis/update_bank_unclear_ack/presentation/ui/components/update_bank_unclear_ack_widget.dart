@@ -75,8 +75,8 @@ class UpdateBankUnclearAckView extends StatelessWidget {
                   child: Row(
                     children: [
                       Text(
-                        context.dispositionAndDepositionLocalization
-                            .updateBankDetails,
+                        context
+                            .dispositionAndDepositionLocalization.updateAckSlip,
                         style: Theme.of(context).textTheme.displayLarge,
                       ),
                       Spacer(),

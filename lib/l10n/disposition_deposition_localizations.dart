@@ -1195,11 +1195,11 @@ abstract class DispositionAndDepositionLocalizations {
   /// **'Rectify'**
   String get rectify;
 
-  /// No description provided for @updateBankDetails.
+  /// No description provided for @updateAckSlip.
   ///
   /// In en, this message translates to:
-  /// **'Update bank details'**
-  String get updateBankDetails;
+  /// **'Update Acknowledgment slip'**
+  String get updateAckSlip;
 }
 
 class _DispositionAndDepositionLocalizationsDelegate extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {

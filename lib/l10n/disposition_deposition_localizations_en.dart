@@ -561,5 +561,5 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
   String get rectify => 'Rectify';
 
   @override
-  String get updateBankDetails => 'Update bank details';
+  String get updateAckSlip => 'Update Acknowledgment slip';
 }

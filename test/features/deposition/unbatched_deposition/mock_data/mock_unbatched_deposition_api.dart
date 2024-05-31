@@ -1,7 +1,7 @@
 import "dart:convert";
 import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/data/datasource/remote/create_pay_in_slip_api.dart";
-import "package:fos_collection/features/deposition/unbatched_deposition/data/datasource/remote/unbatched_deposition_api.dart";
+import "package:fos_collection/features/deposition/unbatched_deposition/data/datasource/remote/payment_deposition_api.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/data/model/create_pay_in_slip_request_model.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/data/model/create_pay_in_slip_response_model.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/data/model/deposition_response_model.dart";
@@ -116,7 +116,7 @@ final unBatchedFailureResponse = json.decode(
     '''{"status":"failure","data":null,"errorCode":"400","errorResponse":{"code":"400","messages":["Something went wrong !..."]}}''');
 
 class MockUnBatchedDepositionSuccessApi extends Mock
-    implements UnBatchedDepositionApi {
+    implements DepositionPaymentApi {
   @override
   Future<DepositionResponseModel> fetchUnBatchedPaymentsList() async {
     final value =
@@ -149,7 +149,7 @@ class MockCreatePISSuccessApi extends Mock implements CreatePayInSlipApi {
 }
 
 class MockUnBatchedDepositionEmptyResponseApi extends Mock
-    implements UnBatchedDepositionApi {
+    implements DepositionPaymentApi {
   @override
   Future<DepositionResponseModel> fetchUnBatchedPaymentsList() async {
     final value =
@@ -159,7 +159,7 @@ class MockUnBatchedDepositionEmptyResponseApi extends Mock
 }
 
 class MockUnBatchedDepositionFailureApi extends Mock
-    implements UnBatchedDepositionApi {
+    implements DepositionPaymentApi {
   @override
   Future<DepositionResponseModel> fetchUnBatchedPaymentsList() async {
     final value = DepositionResponseModel.fromJson(unBatchedFailureResponse);

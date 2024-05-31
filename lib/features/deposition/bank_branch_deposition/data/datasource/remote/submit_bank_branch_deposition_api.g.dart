@@ -77,3 +77,34 @@ class _SubmitBankBranchDepositionApi implements SubmitBankBranchDepositionApi {
     return Uri.parse(dioBaseUrl).resolveUri(url).toString();
   }
 }
+
+String MapToJson(Map<String, dynamic> map) {
+  String res = "{";
+  for (String k in map.keys) {
+    res += '"';
+    res += k;
+    res += '":';
+    res += (map[k] is Map)
+        ? MapToJson(map[k] as Map<String, dynamic>)
+        : (map[k] is List<Map<String, dynamic>>)
+            ? ListMapToJson(map[k] as List<Map<String, dynamic>>)
+            : '"${map[k].toString()}"';
+    res += ',';
+  }
+  res = res.substring(0, res.length - 1);
+  res += "},";
+  res = res.substring(0, res.length - 1);
+  return res;
+}
+
+String ListMapToJson(List<Map<String, dynamic>> map) {
+  String res = "[";
+  for (var s in map) {
+    res += MapToJson(s);
+    res = res.substring(0, res.length - 1);
+    res += "},";
+    res = res.substring(0, res.length - 1);
+  }
+  res += "]";
+  return res;
+}

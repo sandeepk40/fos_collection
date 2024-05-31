@@ -251,7 +251,6 @@ class PISDetailsScreen extends StatelessWidget {
                           ],
                           if (state.pisDetailsEntity?.status?.toLowerCase() ==
                               ViewPayInSlipType.rejected.name) ...[
-                            const SizedBox(height: Constants.kSize20),
                             Text(
                               context.dispositionAndDepositionLocalization
                                   .reasonText,
@@ -428,6 +427,7 @@ class PISDetailsScreen extends StatelessWidget {
             topRight: Radius.circular(Constants.kSize10)),
       ),
       isScrollControlled: true,
+      useSafeArea: true,
       context: context,
       builder: (updateBankUnclearAckContext) {
         return UpdateBankUnclearAckWidget(
@@ -459,7 +459,7 @@ class PISDetailsScreen extends StatelessWidget {
                 branchKey: state.pisDetailsEntity?.bankDetailEntity?.branchKey),
             isRectify: true,
             reasonType: state.pisDetailsEntity?.reasonType,
-            reason: state.pisDetailsEntity?.reasonType,
+            reason: state.pisDetailsEntity?.reason,
           ),
         );
       },
@@ -467,77 +467,87 @@ class PISDetailsScreen extends StatelessWidget {
   }
 
   Widget ackSlip(BuildContext context, AckPisEntity? ackPisEntity) {
-    return Container(
-      decoration: BoxDecoration(
-        color: context.getColor(AppColor.primary_white),
-        borderRadius: BorderRadius.circular(Constants.kSize10),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withOpacity(0.13),
-            spreadRadius: 2,
-            blurRadius: 5,
-            offset: Offset(0, 0),
+    return Column(
+      children: [
+        Container(
+          decoration: BoxDecoration(
+            color: context.getColor(AppColor.primary_white),
+            borderRadius: BorderRadius.circular(Constants.kSize10),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.grey.withOpacity(0.13),
+                spreadRadius: 2,
+                blurRadius: 5,
+                offset: Offset(0, 0),
+              ),
+            ],
           ),
-        ],
-      ),
-      padding: const EdgeInsets.symmetric(vertical: Constants.kSize10),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(
-                left: Constants.kSize10, right: Constants.kSize6),
-            child: Row(children: [
-              RichText(
-                text: TextSpan(
-                  text: context.dispositionAndDepositionLocalization
-                      .acknowledgementSlipText,
-                  style: Theme.of(context)
-                      .textTheme
-                      .labelMedium
-                      ?.copyWith(fontWeight: FontWeight.w600),
-                  children: <TextSpan>[
-                    TextSpan(
-                      text: kStar,
-                      style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                            fontWeight: FontWeight.w700,
-                            color: context.getColor(AppColor.dark_error_red),
-                          ),
+          padding: const EdgeInsets.symmetric(vertical: Constants.kSize10),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(
+                    left: Constants.kSize10, right: Constants.kSize6),
+                child: Row(children: [
+                  RichText(
+                    text: TextSpan(
+                      text: context.dispositionAndDepositionLocalization
+                          .acknowledgementSlipText,
+                      style: Theme.of(context)
+                          .textTheme
+                          .labelMedium
+                          ?.copyWith(fontWeight: FontWeight.w600),
+                      children: <TextSpan>[
+                        TextSpan(
+                          text: kStar,
+                          style: Theme.of(context)
+                              .textTheme
+                              .labelMedium
+                              ?.copyWith(
+                                fontWeight: FontWeight.w700,
+                                color:
+                                    context.getColor(AppColor.dark_error_red),
+                              ),
+                        ),
+                      ],
                     ),
-                  ],
+                  ),
+                ]),
+              ),
+              SizedBox(height: Constants.kSize8),
+              Container(
+                width: double.infinity,
+                height: Constants.kSize128,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(Constants.kSize4),
+                  child:
+                      (ackPisEntity?.acknowledgementSlip?.isNotEmpty ?? false)
+                          ? Image.memory(
+                              CommonUtils.convertBase64ToImage(
+                                  ackPisEntity?.acknowledgementSlip ?? ""),
+                              width: double.infinity,
+                              height: double.infinity,
+                              fit: BoxFit.cover,
+                            )
+                          : Image.asset(
+                              context.getAsset(AppAsset.no_data_found_img),
+                              package: "dls",
+                            ),
                 ),
               ),
-            ]),
+              const SizedBox(height: Constants.kSize15),
+              if (ackPisEntity?.acknowledgementSlipName?.isNotEmpty ?? false)
+                Padding(
+                  padding: const EdgeInsets.only(left: Constants.kSize12),
+                  child: Text("${ackPisEntity?.acknowledgementSlipName}.png",
+                      style: Theme.of(context).textTheme.bodySmall),
+                ),
+            ],
           ),
-          SizedBox(height: Constants.kSize8),
-          Container(
-            width: double.infinity,
-            height: Constants.kSize128,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(Constants.kSize4),
-              child: (ackPisEntity?.acknowledgementSlip?.isNotEmpty ?? false)
-                  ? Image.memory(
-                      CommonUtils.convertBase64ToImage(
-                          ackPisEntity?.acknowledgementSlip ?? ""),
-                      width: double.infinity,
-                      height: double.infinity,
-                      fit: BoxFit.cover,
-                    )
-                  : Image.asset(
-                      context.getAsset(AppAsset.no_data_found_img),
-                      package: "dls",
-                    ),
-            ),
-          ),
-          const SizedBox(height: Constants.kSize15),
-          if (ackPisEntity?.acknowledgementSlipName?.isNotEmpty ?? false)
-            Padding(
-              padding: const EdgeInsets.only(left: Constants.kSize12),
-              child: Text("${ackPisEntity?.acknowledgementSlipName}.png",
-                  style: Theme.of(context).textTheme.bodySmall),
-            ),
-        ],
-      ),
+        ),
+        SizedBox(height: Constants.kSize20)
+      ],
     );
   }
 

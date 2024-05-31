@@ -8,15 +8,13 @@ import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:image_picker/image_picker.dart";
 
 import "../../../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../../../core/constants/app_strings.dart";
-import "../../../../../../../core/constants/deposition_widget_keys.dart";
 import "../../../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../../../core/extensions/context_extensions.dart";
-import "../../../../../../disposition/record_ptp/presentation/ui/components/image_capture_component.dart";
 import "../../../../../bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
+import "../../../../../bank_branch_deposition/presentation/ui/components/add_bank_branch_ack_pis_widget.dart";
 import "../../bloc/update_bank_unclear_ack_bloc.dart";
 
 class UpdateBankUnclearAckWidget extends StatelessWidget {
@@ -48,131 +46,148 @@ class UpdateBankUnclearAckWidget extends StatelessWidget {
           }
         },
         builder: (context, state) {
-          List<XFile> selectedAcknowledgementSlipImages = [];
-          if ((state.bankBranchDepositionEntity?.listAckPisEntity.isNotEmpty ??
-                  false) &&
-              state.bankBranchDepositionEntity?.listAckPisEntity.first
-                      .selectedAckSlipImage !=
-                  null) {
-            selectedAcknowledgementSlipImages.add(state
-                .bankBranchDepositionEntity!
-                .listAckPisEntity
-                .first
-                .selectedAckSlipImage!);
-          }
           return Stack(
             children: [
-              state.bankBranchDepositionEntity?.listAckPisEntity.isNotEmpty ??
-                      false
-                  ? Column(
-                      mainAxisSize: MainAxisSize.min,
+              Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(
+                      top: Constants.kSize20,
+                      bottom: Constants.kSize20,
+                      left: Constants.kSize20,
+                    ),
+                    child: Row(
                       children: [
-                        Padding(
-                          padding: const EdgeInsets.only(
-                            top: Constants.kSize20,
-                            bottom: Constants.kSize20,
-                            left: Constants.kSize20,
-                          ),
-                          child: Row(
-                            children: [
-                              Text(
-                                context.dispositionAndDepositionLocalization
-                                    .updateBankDetails,
-                                style: Theme.of(context).textTheme.displayLarge,
-                              ),
-                              Spacer(),
-                              IconButton(
-                                onPressed: () {
-                                  Navigator.pop(context);
-                                },
-                                icon: Icon(
-                                  FOSIcons.close,
-                                  color: context
-                                      .getColor(AppColor.primary_dark_grey),
-                                  semanticLabel: "closeButton",
-                                ),
-                              ),
-                            ],
-                          ),
+                        Text(
+                          context.dispositionAndDepositionLocalization
+                              .updateBankDetails,
+                          style: Theme.of(context).textTheme.displayLarge,
                         ),
-                        DropdownWidget(
-                          dropdownItems: state
-                                  .bankBranchDepositionEntity?.listBankDetails
-                                  ?.map((e) => e.branchName ?? "")
-                                  .toList() ??
-                              [],
-                          selectedItem: state.bankBranchDepositionEntity
-                                  ?.selectedBankDetailEntity?.branchName ??
-                              "",
-                          labelText: context
-                              .dispositionAndDepositionLocalization
-                              .bankAccountText,
-                          jsonKey: "FC_BankAccount",
-                          isEditable: false,
-                          isRemoveFloatingOverlay: true,
-                          onDropDownSelection: (String? selectionValue) {
-                            BlocProvider.of<UpdateBankUnclearAckBloc>(context)
-                                .add(
-                              SelectBankAccountEvent(bankBranchDepositionEntity
-                                  .listBankDetails
-                                  ?.firstWhere(
-                                      (e) => e.branchName == selectionValue)),
-                            );
+                        Spacer(),
+                        IconButton(
+                          onPressed: () {
+                            Navigator.pop(context);
                           },
-                          isMandatory: true,
-                        ),
-                        const SizedBox(height: Constants.kSize12),
-                        Padding(
-                          padding: const EdgeInsets.all(Constants.kSize20),
-                          child: ImageCaptureWidget(
-                            key: BankBranchDepositionWidgetKeys.ackSlip,
-                            title: context.dispositionAndDepositionLocalization
-                                .acknowledgementSlipText,
-                            subTitle: "",
-                            isMultipleImageRequired: false,
-                            toolTiptext: context
-                                .dispositionAndDepositionLocalization
-                                .acknowledgmentImageTooltipText,
-                            imageList: selectedAcknowledgementSlipImages,
-                            isImageMandatory: true,
-                            onCaptureSuccess: (imageList) {
-                              BlocProvider.of<UpdateBankUnclearAckBloc>(context)
-                                  .add(SelectAcknowledgmentSlipEvent(
-                                selectedAcknowledgmentSlipImage:
-                                    imageList.first,
-                              ));
-                            },
-                            onImageDeleted: (imageList) {
-                              BlocProvider.of<UpdateBankUnclearAckBloc>(context)
-                                  .add(SelectAcknowledgmentSlipEvent());
-                            },
+                          icon: Icon(
+                            FOSIcons.close,
+                            color: context.getColor(AppColor.primary_dark_grey),
+                            semanticLabel: "closeButton",
                           ),
                         ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: Constants.kSize20,
-                          ),
-                          child: Row(
-                            children: [
-                              Icon(
-                                color:
-                                    context.getColor(AppColor.secondary_blue),
-                                FOSIcons.info_blue,
-                                size: Constants.kPadding26,
+                      ],
+                    ),
+                  ),
+                  Expanded(
+                      child: state.bankBranchDepositionEntity?.listAckPisEntity
+                                  .isNotEmpty ??
+                              false
+                          ? SingleChildScrollView(
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  DropdownWidget(
+                                    dropdownItems: state
+                                            .bankBranchDepositionEntity
+                                            ?.listBankDetails
+                                            ?.map((e) => e.branchName ?? "")
+                                            .toList() ??
+                                        [],
+                                    selectedItem: state
+                                            .bankBranchDepositionEntity
+                                            ?.selectedBankDetailEntity
+                                            ?.branchName ??
+                                        "",
+                                    labelText: context
+                                        .dispositionAndDepositionLocalization
+                                        .bankAccountText,
+                                    jsonKey: "FC_BankAccount",
+                                    isEditable: false,
+                                    isRemoveFloatingOverlay: true,
+                                    onDropDownSelection:
+                                        (String? selectionValue) {},
+                                    isMandatory: true,
+                                  ),
+                                  const SizedBox(height: Constants.kSize12),
+                                  ListView.builder(
+                                      shrinkWrap: true,
+                                      physics: NeverScrollableScrollPhysics(),
+                                      itemCount: bankBranchDepositionEntity
+                                          .listAckPisEntity.length,
+                                      itemBuilder: (_, index) {
+                                        return AddAckPisWidget(
+                                          index: index,
+                                          onAckPisDelete: () {
+                                            context
+                                                .read<
+                                                    UpdateBankUnclearAckBloc>()
+                                                .add(
+                                                    SelectAcknowledgmentSlipEvent(
+                                                        index));
+                                          },
+                                          ackPisEntity:
+                                              bankBranchDepositionEntity
+                                                  .listAckPisEntity[index],
+                                          onAckPisSelection: (xFile) {
+                                            context
+                                                .read<
+                                                    UpdateBankUnclearAckBloc>()
+                                                .add(
+                                                    SelectAcknowledgmentSlipEvent(
+                                                  index,
+                                                  selectedAcknowledgmentSlipImage:
+                                                      xFile,
+                                                ));
+                                          },
+                                          deleteServerImageAction: (index) {
+                                            context
+                                                .read<
+                                                    UpdateBankUnclearAckBloc>()
+                                                .add(DeleteServerImageEvent(
+                                                    index));
+                                          },
+                                          deleteCardButtonRequired: false,
+                                        );
+                                      }),
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: Constants.kSize20,
+                                      vertical: Constants.kSize20,
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        Icon(
+                                          color: context.getColor(
+                                              AppColor.secondary_blue),
+                                          FOSIcons.info_blue,
+                                          size: Constants.kPadding26,
+                                        ),
+                                        const SizedBox(width: Constants.kSize4),
+                                        Expanded(
+                                          child: Text(
+                                            context
+                                                .dispositionAndDepositionLocalization
+                                                .ensurePISAmountCorrectText,
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .bodySmall,
+                                          ),
+                                        )
+                                      ],
+                                    ),
+                                  ),
+                                ],
                               ),
-                              const SizedBox(width: Constants.kSize4),
-                              Expanded(
-                                child: Text(
-                                  context.dispositionAndDepositionLocalization
-                                      .ensurePISAmountCorrectText,
-                                  style: Theme.of(context).textTheme.bodySmall,
-                                ),
-                              )
-                            ],
-                          ),
-                        ),
-                        const SizedBox(height: Constants.kSize20),
-                        Padding(
+                            )
+                          : Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                NoDataFoundWidget(),
+                              ],
+                            )),
+                  state.bankBranchDepositionEntity?.listAckPisEntity
+                              .isNotEmpty ??
+                          false
+                      ? Padding(
                           padding: const EdgeInsets.only(
                               left: Constants.kPadding20,
                               right: Constants.kPadding20,
@@ -190,15 +205,10 @@ class UpdateBankUnclearAckWidget extends StatelessWidget {
                             title:
                                 context.collectionCommonLocalization.submitText,
                           ),
-                        ),
-                      ],
-                    )
-                  : Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        NoDataFoundWidget(),
-                      ],
-                    ),
+                        )
+                      : IgnorePointer(),
+                ],
+              ),
               if (state.depositionState ==
                   UpdateBankUnclearAckStateStatus.loading)
                 Positioned(

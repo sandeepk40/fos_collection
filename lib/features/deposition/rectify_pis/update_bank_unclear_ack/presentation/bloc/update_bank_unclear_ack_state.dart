@@ -43,6 +43,7 @@ class UpdateBankUnclearAckState extends Equatable {
   @override
   // TODO: implement props
   List<Object?> get props => [
+        key,
         depositionState,
         bankBranchDepositionEntity,
         isSubmitEnable,

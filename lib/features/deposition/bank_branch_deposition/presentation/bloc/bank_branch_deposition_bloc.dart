@@ -291,7 +291,7 @@ class BankBranchDepositionBloc
       return true;
     } else if (bankBranchDepositionEntity.placeOfDepositType ==
         PlaceOfDepositType.bank) {
-      if (bankBranchDepositionEntity.selectedBankDetailEntity != null) {
+      if (bankBranchDepositionEntity.selectedBankDetailEntity == null) {
         return false;
       }
       if (bankBranchDepositionEntity.listAckPisEntity.isEmpty) {

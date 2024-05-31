@@ -12,14 +12,16 @@ class GetInitialDetailsEvent extends UpdateBankUnclearAckEvent {
 
 class SelectAcknowledgmentSlipEvent extends UpdateBankUnclearAckEvent {
   final XFile? selectedAcknowledgmentSlipImage;
-
-  SelectAcknowledgmentSlipEvent({this.selectedAcknowledgmentSlipImage});
-}
-
-class SelectBankAccountEvent extends UpdateBankUnclearAckEvent {
-  final MappedBankDetailEntity? selectedMappedBankDetailEntity;
-
-  SelectBankAccountEvent(this.selectedMappedBankDetailEntity);
+  final int index;
+  SelectAcknowledgmentSlipEvent(
+    this.index, {
+    this.selectedAcknowledgmentSlipImage,
+  });
 }
 
 class SubmitBankBranchDepositionEvent extends UpdateBankUnclearAckEvent {}
+
+class DeleteServerImageEvent extends UpdateBankUnclearAckEvent {
+  final int index;
+  DeleteServerImageEvent(this.index);
+}

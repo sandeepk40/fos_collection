@@ -90,80 +90,129 @@ class DepositionEntityMapper {
 
   static UnBatchedPaymentEntity mapUnBatchedPaymentEntity(
       UnbatchedDepositionData? unBatchedPayments) {
+    UnBatchedPaymentTypeEntity? cashListDetails =
+        unBatchedPayments?.cashOnlineList != null
+            ? UnBatchedPaymentTypeEntity(
+                paymentTypeList: unBatchedPayments?.cashOnlineList
+                    ?.map((e) => ReceiptDataEntity(
+                        receiptNo: e.receiptNo,
+                        branch: e.branch,
+                        hpaNo: e.hpaNo,
+                        customerName: e.customerName,
+                        receiptAmount: e.receiptAmount,
+                        accountType: e.accountType,
+                        receiptDate: e.receiptDate,
+                        errorReportedDate: e.errorReportedDate,
+                        hasError: e.hasError))
+                    .toList(),
+                totalAmount: unBatchedPayments?.totalOnlineCashAmount,
+                totalReceipts: unBatchedPayments?.totalOnlineCashReceipts)
+            : null;
+
+    UnBatchedPaymentTypeEntity? cashOfflineListDetails =
+        unBatchedPayments?.cashOfflineList != null
+            ? UnBatchedPaymentTypeEntity(
+                paymentTypeList: unBatchedPayments?.cashOfflineList
+                    ?.map((e) => ReceiptDataEntity(
+                        receiptNo: e.receiptNo,
+                        branch: e.branch,
+                        hpaNo: e.hpaNo,
+                        customerName: e.customerName,
+                        receiptAmount: e.receiptAmount,
+                        accountType: e.accountType,
+                        receiptDate: e.receiptDate,
+                        errorReportedDate: e.errorReportedDate,
+                        hasError: e.hasError))
+                    .toList(),
+                totalAmount: unBatchedPayments?.totalOfflineCashAmount,
+                totalReceipts: unBatchedPayments?.totalOfflineCashReceipts)
+            : null;
+
+    UnBatchedPaymentTypeEntity? dDListDetails =
+        unBatchedPayments?.dDList != null
+            ? UnBatchedPaymentTypeEntity(
+                paymentTypeList: unBatchedPayments?.dDList
+                    ?.map(
+                      (e) => ReceiptDataEntity(
+                          receiptNo: e.receiptNo,
+                          branch: e.branch,
+                          hpaNo: e.hpaNo,
+                          customerName: e.customerName,
+                          receiptAmount: e.receiptAmount,
+                          accountType: e.accountType,
+                          receiptDate: e.receiptDate,
+                          errorReportedDate: e.errorReportedDate,
+                          hasError: e.hasError),
+                    )
+                    .toList(),
+                totalAmount: unBatchedPayments?.totalDDAmount,
+                totalReceipts: unBatchedPayments?.totalDDReceipts)
+            : null;
+
+    UnBatchedPaymentTypeEntity? chequeListDetails =
+        unBatchedPayments?.chequeList != null
+            ? UnBatchedPaymentTypeEntity(
+                paymentTypeList: unBatchedPayments?.chequeList
+                    ?.map(
+                      (e) => ReceiptDataEntity(
+                          receiptNo: e.receiptNo,
+                          branch: e.branch,
+                          hpaNo: e.hpaNo,
+                          customerName: e.customerName,
+                          receiptAmount: e.receiptAmount,
+                          receiptDate: e.receiptDate,
+                          accountType: e.accountType,
+                          errorReportedDate: e.errorReportedDate,
+                          hasError: e.hasError),
+                    )
+                    .toList(),
+                totalAmount: unBatchedPayments?.totalChequeAmount,
+                totalReceipts: unBatchedPayments?.totalChequeReceipts)
+            : null;
     return UnBatchedPaymentEntity(
-      selectedFilterType: DepositionChipFilterType.cash,
-      cashListDetails: unBatchedPayments?.cashOnlineList != null
-          ? UnBatchedPaymentTypeEntity(
-              paymentTypeList: unBatchedPayments?.cashOnlineList
-                  ?.map((e) => ReceiptDataEntity(
-                      receiptNo: e.receiptNo,
-                      branch: e.branch,
-                      hpaNo: e.hpaNo,
-                      customerName: e.customerName,
-                      receiptAmount: e.receiptAmount,
-                      accountType: e.accountType,
-                      receiptDate: e.receiptDate,
-                      errorReportedDate: e.errorReportedDate,
-                      hasError: e.hasError))
-                  .toList(),
-              totalAmount: unBatchedPayments?.totalOnlineCashAmount,
-              totalReceipts: unBatchedPayments?.totalOnlineCashReceipts)
-          : null,
-      cashOfflineListDetails: unBatchedPayments?.cashOfflineList != null
-          ? UnBatchedPaymentTypeEntity(
-              paymentTypeList: unBatchedPayments?.cashOfflineList
-                  ?.map((e) => ReceiptDataEntity(
-                      receiptNo: e.receiptNo,
-                      branch: e.branch,
-                      hpaNo: e.hpaNo,
-                      customerName: e.customerName,
-                      receiptAmount: e.receiptAmount,
-                      accountType: e.accountType,
-                      receiptDate: e.receiptDate,
-                      errorReportedDate: e.errorReportedDate,
-                      hasError: e.hasError))
-                  .toList(),
-              totalAmount: unBatchedPayments?.totalOfflineCashAmount,
-              totalReceipts: unBatchedPayments?.totalOfflineCashReceipts)
-          : null,
-      dDListDetails: unBatchedPayments?.dDList != null
-          ? UnBatchedPaymentTypeEntity(
-              paymentTypeList: unBatchedPayments?.dDList
-                  ?.map(
-                    (e) => ReceiptDataEntity(
-                        receiptNo: e.receiptNo,
-                        branch: e.branch,
-                        hpaNo: e.hpaNo,
-                        customerName: e.customerName,
-                        receiptAmount: e.receiptAmount,
-                        accountType: e.accountType,
-                        receiptDate: e.receiptDate,
-                        errorReportedDate: e.errorReportedDate,
-                        hasError: e.hasError),
-                  )
-                  .toList(),
-              totalAmount: unBatchedPayments?.totalDDAmount,
-              totalReceipts: unBatchedPayments?.totalDDReceipts)
-          : null,
-      chequeListDetails: unBatchedPayments?.chequeList != null
-          ? UnBatchedPaymentTypeEntity(
-              paymentTypeList: unBatchedPayments?.chequeList
-                  ?.map(
-                    (e) => ReceiptDataEntity(
-                        receiptNo: e.receiptNo,
-                        branch: e.branch,
-                        hpaNo: e.hpaNo,
-                        customerName: e.customerName,
-                        receiptAmount: e.receiptAmount,
-                        receiptDate: e.receiptDate,
-                        accountType: e.accountType,
-                        errorReportedDate: e.errorReportedDate,
-                        hasError: e.hasError),
-                  )
-                  .toList(),
-              totalAmount: unBatchedPayments?.totalChequeAmount,
-              totalReceipts: unBatchedPayments?.totalChequeReceipts)
-          : null,
-    );
+        selectedFilterType: DepositionChipFilterType.cash,
+        cashListDetails: cashListDetails,
+        cashOfflineListDetails: cashOfflineListDetails,
+        dDListDetails: dDListDetails,
+        chequeListDetails: chequeListDetails,
+        receiptsWithErrorDetails: _getReceiptsWithError(cashListDetails,
+            cashOfflineListDetails, dDListDetails, chequeListDetails));
+  }
+
+  static UnBatchedPaymentTypeEntity? _getReceiptsWithError(cashListDetails,
+      cashOfflineListDetails, dDListDetails, chequeListDetails) {
+    Map<DepositionChipFilterType, List<ReceiptDataEntity>>? receiptsWithError =
+        {};
+
+    List<ReceiptDataEntity> cashList = _getReceiptsWithErrorSortedList([
+      ...?cashListDetails?.paymentTypeList,
+      ...?cashOfflineListDetails?.paymentTypeList,
+    ]);
+    List<ReceiptDataEntity> chequeList =
+        _getReceiptsWithErrorSortedList(chequeListDetails?.paymentTypeList);
+    List<ReceiptDataEntity> ddList =
+        _getReceiptsWithErrorSortedList(dDListDetails?.paymentTypeList);
+    if (cashList.isNotEmpty) {
+      receiptsWithError[DepositionChipFilterType.cash] = cashList;
+    }
+    if (chequeList.isNotEmpty) {
+      receiptsWithError[DepositionChipFilterType.cheque] = chequeList;
+    }
+    if (ddList.isNotEmpty) {
+      receiptsWithError[DepositionChipFilterType.dD] = ddList;
+    }
+    return UnBatchedPaymentTypeEntity(
+        receiptsWithError: receiptsWithError,
+        totalReceipts: [cashList, chequeList, ddList].length);
+  }
+
+  static List<ReceiptDataEntity> _getReceiptsWithErrorSortedList(
+      List<ReceiptDataEntity>? receiptDataList) {
+    List<ReceiptDataEntity>? sortedList = receiptDataList
+        ?.where((element) => (element.hasError ?? false))
+        .toList();
+    sortedList?.sort((a, b) => DateTime.parse(a.errorReportedDate ?? "")
+        .compareTo(DateTime.parse(b.errorReportedDate ?? "")));
+    return sortedList ?? [];
   }
 }

@@ -9,11 +9,13 @@ class UnBatchedPaymentEntity extends Equatable {
     this.chequeListDetails,
     this.cashOfflineListDetails,
     this.selectedFilterType,
+    this.receiptsWithErrorDetails,
   });
   final UnBatchedPaymentTypeEntity? cashListDetails;
   final UnBatchedPaymentTypeEntity? dDListDetails;
   final UnBatchedPaymentTypeEntity? chequeListDetails;
   final UnBatchedPaymentTypeEntity? cashOfflineListDetails;
+  UnBatchedPaymentTypeEntity? receiptsWithErrorDetails;
   DepositionChipFilterType? selectedFilterType;
 
   UnBatchedPaymentEntity copyWith(
@@ -21,13 +23,16 @@ class UnBatchedPaymentEntity extends Equatable {
       UnBatchedPaymentTypeEntity? dDListDetails,
       UnBatchedPaymentTypeEntity? chequeListDetails,
       DepositionChipFilterType? selectedFilterType,
-      UnBatchedPaymentTypeEntity? cashOfflineListDetails}) {
+      UnBatchedPaymentTypeEntity? cashOfflineListDetails,
+      UnBatchedPaymentTypeEntity? receiptsWithErrorDetails}) {
     return UnBatchedPaymentEntity(
         cashListDetails: cashListDetails ?? this.cashListDetails,
         dDListDetails: dDListDetails ?? this.dDListDetails,
         chequeListDetails: chequeListDetails ?? this.chequeListDetails,
         cashOfflineListDetails:
             cashOfflineListDetails ?? this.cashOfflineListDetails,
+        receiptsWithErrorDetails:
+            receiptsWithErrorDetails ?? this.receiptsWithErrorDetails,
         selectedFilterType: selectedFilterType ?? this.selectedFilterType);
   }
 
@@ -37,6 +42,7 @@ class UnBatchedPaymentEntity extends Equatable {
         dDListDetails,
         chequeListDetails,
         cashOfflineListDetails,
+        receiptsWithErrorDetails,
         selectedFilterType,
       ];
 
@@ -52,38 +58,8 @@ class UnBatchedPaymentEntity extends Equatable {
       case DepositionChipFilterType.cheque:
         return chequeListDetails;
       case DepositionChipFilterType.receiptsWithError:
-        Map<DepositionChipFilterType, List<ReceiptDataEntity>>?
-            receiptsWithError = {};
-
-        List<ReceiptDataEntity> cashList = _getReceiptsWithErrorSortedList([
-          ...?cashListDetails?.paymentTypeList,
-          ...?cashOfflineListDetails?.paymentTypeList,
-        ]);
-        List<ReceiptDataEntity> chequeList =
-            _getReceiptsWithErrorSortedList(chequeListDetails?.paymentTypeList);
-        List<ReceiptDataEntity> ddList =
-            _getReceiptsWithErrorSortedList(dDListDetails?.paymentTypeList);
-        if (cashList.isNotEmpty) {
-          receiptsWithError[DepositionChipFilterType.cash] = cashList;
-        }
-        if (chequeList.isNotEmpty) {
-          receiptsWithError[DepositionChipFilterType.cheque] = chequeList;
-        }
-        if (ddList.isNotEmpty) {
-          receiptsWithError[DepositionChipFilterType.dD] = ddList;
-        }
-        return UnBatchedPaymentTypeEntity(receiptsWithError: receiptsWithError);
+        return receiptsWithErrorDetails;
     }
-  }
-
-  List<ReceiptDataEntity> _getReceiptsWithErrorSortedList(
-      List<ReceiptDataEntity>? receiptDataList) {
-    List<ReceiptDataEntity>? sortedList = receiptDataList
-        ?.where((element) => (element.hasError ?? false))
-        .toList();
-    sortedList?.sort((a, b) => DateTime.parse(a.errorReportedDate ?? "")
-        .compareTo(DateTime.parse(b.errorReportedDate ?? "")));
-    return sortedList ?? [];
   }
 }
 

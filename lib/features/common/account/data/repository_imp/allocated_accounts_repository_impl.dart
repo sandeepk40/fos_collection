@@ -32,18 +32,14 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
   final AllocatedAccountApi _allocatedAccountApi;
 
   AllocatedAccountsRepositoryImpl(
-      {NetworkConnectivityInfo? networkInfo,
-      AllocatedAccountsDbDataSource? accountListingDbDataSource,
+      { NetworkConnectivityInfo? networkInfo,
+        AllocatedAccountsDbDataSource? accountListingDbDataSource,
       AllocatedAccountSyncDBSource? dbSource,
-      AllocatedAccountApi? allocatedAccountApi})
-      : networkInfo = networkInfo ?? NetworkConnectivityInfo(),
-        accountListingDbDataSource =
-            accountListingDbDataSource ?? AllocatedAccountsDbDataSourceImpl(),
-        _allocatedAccountApi = allocatedAccountApi ??
-            AllocatedAccountApi(CollectionNetworkClient().dio),
-        _dbSource = dbSource ??
-            AllocatedAccountSyncDBSourceImpl(
-                buildNumber: databaseSchemaVersion);
+      AllocatedAccountApi? allocatedAccountApi}) :
+        networkInfo=networkInfo??NetworkConnectivityInfo(),
+        accountListingDbDataSource=accountListingDbDataSource??AllocatedAccountsDbDataSourceImpl(),
+        _allocatedAccountApi = allocatedAccountApi ?? AllocatedAccountApi(CollectionNetworkClient().dio),
+        _dbSource = dbSource ?? AllocatedAccountSyncDBSourceImpl(buildNumber: databaseSchemaVersion);
 
   AllocatedAccountDataEntity fetchAllocatedAccountListingOffline(
       {AllocatedAccountsReqEntity? accountListingReqModel}) {
@@ -81,7 +77,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
     try {
       var valueCollectionStatus = accountListingReqModel
           ?.filterSortAttributes?[kMapKeyCollectionStatus.toLowerCase()];
-      var valueFilterByFE = accountListingReqModel
+      var   valueFilterByFE = accountListingReqModel
           ?.filterSortAttributes?[kMapKeyFilterByFEAPI.toLowerCase()];
       var valueAgeing = accountListingReqModel
           ?.filterSortAttributes?[kMapKeyAgeing.toLowerCase()];
@@ -286,16 +282,14 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
               addressEntity: account.contactAddressDBList
                   .map(
                     (e) => AddressEntity(
-                      primaryBorrowerAddressId: e.primaryBorrowerAddressId,
-                      primaryBorrowerAddressType: e.primaryBorrowerAddressType,
-                      addressLine1: e.addressLine1,
-                      addressLine2: e.addressLine2,
-                      addressLine3: e.addressLine3,
-                      state: e.state,
-                      city: e.city,
-                      zipCode: e.zipCode,
-                      isAddressValid: e.invalidAddress,
-                    ),
+                        primaryBorrowerAddressId: e.primaryBorrowerAddressId,
+                        primaryBorrowerAddressType:
+                            e.primaryBorrowerAddressType,
+                        addressLine1: e.addressLine1,
+                        addressLine2: e.addressLine2,
+                        addressLine3: e.addressLine3,
+                        state: e.state,
+                        city: e.city, zipCode: e.zipCode, isAddressValid: e.invalidAddress,),
                   )
                   .toList(),
               loanDetailsEntity: LoanDetailsEntity(
@@ -386,9 +380,7 @@ class AllocatedAccountsRepositoryImpl extends AllocatedAccountsRepository {
   Future<bool> updateAllocatedAccounts(
       {required String hpaNumber,
       int? contactNumberId,
-      bool? invalidContactNumberStatus,
-      int? addressId,
-      bool? invalidAddressStatus,
+      bool? invalidContactNumberStatus, int? addressId, bool? invalidAddressStatus,
       String? superVisorVisitStatus}) async {
     return _dbSource.updateAllocatedAccounts(
         hpaNumber: hpaNumber,

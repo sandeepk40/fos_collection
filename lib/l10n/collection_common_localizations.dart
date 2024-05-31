@@ -1930,7 +1930,7 @@ abstract class CollectionCommonLocalizations {
   /// No description provided for @rejectedPisNotificationHeaderPrefix.
   ///
   /// In en, this message translates to:
-  /// **' PIS no.'**
+  /// **'PIS no.'**
   String get rejectedPisNotificationHeaderPrefix;
 
   /// No description provided for @rejectedPisNotificationHeaderSuffix.

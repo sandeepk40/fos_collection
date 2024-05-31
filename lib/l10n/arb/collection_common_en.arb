@@ -312,7 +312,7 @@
   "abmAcmSelfNotificationBodyPrefix":"Your self visit on",
   "abmAcmSelfNotificationBodySuffix":"contracts based on your executive's request is due tomorrow. Please plan accordingly.",
   "addressWasNotFound": "This address was not found",
-  "rejectedPisNotificationHeaderPrefix":" PIS no.",
+  "rejectedPisNotificationHeaderPrefix":"PIS no.",
   "rejectedPisNotificationHeaderSuffix":"has been rejected.",
   "rejectedPisNotificationBodyPrefix":"PIS no.",
   "rejectedPisNotificationBodySuffix":"has been rejected by cashier. Please rectify and submit again."

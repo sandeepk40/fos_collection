@@ -1950,6 +1950,90 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'has been rejected by cashier. Please rectify and submit again.'**
   String get rejectedPisNotificationBodySuffix;
+
+  /// No description provided for @superVisorJointVisitHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract flagged for supervisor joint visit.'**
+  String get superVisorJointVisitHeader;
+
+  /// No description provided for @superVisorFESelfHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract flagged for revisit.'**
+  String get superVisorFESelfHeader;
+
+  /// No description provided for @superVisorSelfVisitHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract flagged for supervisor self visit.'**
+  String get superVisorSelfVisitHeader;
+
+  /// No description provided for @autoClosedReceivedPaymentHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract auto completed for supervisor visit request'**
+  String get autoClosedReceivedPaymentHeader;
+
+  /// No description provided for @supervisorReviewCompletedHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Supervisor review completed'**
+  String get supervisorReviewCompletedHeader;
+
+  /// No description provided for @superVisorJointVisitDateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'have been flagged for supervisor joint visit, scheduled for'**
+  String get superVisorJointVisitDateBody;
+
+  /// No description provided for @superVisorJointVisitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'have been flagged for supervisor joint visit. Please contact supervisor and schedule a follow up based on his/her availability.'**
+  String get superVisorJointVisitBody;
+
+  /// No description provided for @superVisorFESelfDateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'have been flagged for revisit, scheduled for'**
+  String get superVisorFESelfDateBody;
+
+  /// No description provided for @superVisorFESelfBody.
+  ///
+  /// In en, this message translates to:
+  /// **'have been flagged for revisit. Please discuss with customer and schedule a follow up based on customer\'s availability.'**
+  String get superVisorFESelfBody;
+
+  /// No description provided for @superVisorSelfVisitDateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'have been flagged for supervisor self visit, scheduled for'**
+  String get superVisorSelfVisitDateBody;
+
+  /// No description provided for @superVisorSelfVisitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'have been flagged for supervisor self visit. Please contact supervisor and schedule a follow up based on his/her planned visit.'**
+  String get superVisorSelfVisitBody;
+
+  /// No description provided for @autoClosedReceivedPaymentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'have been auto completed for supervisor visit request as payment received.'**
+  String get autoClosedReceivedPaymentBody;
+
+  /// No description provided for @supervisorReviewCompletedBodyPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Supervisor review completed for'**
+  String get supervisorReviewCompletedBodyPrefix;
+
+  /// No description provided for @supervisorReviewCompletedBodySuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'. Please review the disposition posted by Supervisor.'**
+  String get supervisorReviewCompletedBodySuffix;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

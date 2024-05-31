@@ -935,4 +935,46 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get rejectedPisNotificationBodySuffix => 'has been rejected by cashier. Please rectify and submit again.';
+
+  @override
+  String get superVisorJointVisitHeader => 'Contract flagged for supervisor joint visit.';
+
+  @override
+  String get superVisorFESelfHeader => 'Contract flagged for revisit.';
+
+  @override
+  String get superVisorSelfVisitHeader => 'Contract flagged for supervisor self visit.';
+
+  @override
+  String get autoClosedReceivedPaymentHeader => 'Contract auto completed for supervisor visit request';
+
+  @override
+  String get supervisorReviewCompletedHeader => 'Supervisor review completed';
+
+  @override
+  String get superVisorJointVisitDateBody => 'have been flagged for supervisor joint visit, scheduled for';
+
+  @override
+  String get superVisorJointVisitBody => 'have been flagged for supervisor joint visit. Please contact supervisor and schedule a follow up based on his/her availability.';
+
+  @override
+  String get superVisorFESelfDateBody => 'have been flagged for revisit, scheduled for';
+
+  @override
+  String get superVisorFESelfBody => 'have been flagged for revisit. Please discuss with customer and schedule a follow up based on customer\'s availability.';
+
+  @override
+  String get superVisorSelfVisitDateBody => 'have been flagged for supervisor self visit, scheduled for';
+
+  @override
+  String get superVisorSelfVisitBody => 'have been flagged for supervisor self visit. Please contact supervisor and schedule a follow up based on his/her planned visit.';
+
+  @override
+  String get autoClosedReceivedPaymentBody => 'have been auto completed for supervisor visit request as payment received.';
+
+  @override
+  String get supervisorReviewCompletedBodyPrefix => 'Supervisor review completed for';
+
+  @override
+  String get supervisorReviewCompletedBodySuffix => '. Please review the disposition posted by Supervisor.';
 }

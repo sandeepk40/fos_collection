@@ -42,6 +42,9 @@ class AccountDetailsEntity extends Equatable {
   bool? isOffline;
   LocationHistoryEntity? locationHistoryEntity;
   LoanBankAccountEntity? loanBankAccountEntity;
+  String? srVisitReqStat;
+  DateTime? srVisitStatusDspDate;
+  DateTime? srVisitStatusExpDate;
 
   AccountDetailsEntity(
       {this.hpaNumber,
@@ -64,7 +67,10 @@ class AccountDetailsEntity extends Equatable {
       this.allocatedToCurrentUser,
       this.alerts,
       this.locationHistoryEntity,
-      this.loanBankAccountEntity});
+      this.loanBankAccountEntity,
+      this.srVisitReqStat,
+      this.srVisitStatusDspDate,
+      this.srVisitStatusExpDate});
 
   AccountDetailsEntity copyWith({
     CustomerDetailsEntity? customerDetailsEntity,
@@ -78,6 +84,9 @@ class AccountDetailsEntity extends Equatable {
     bool? isOffline,
     bool? allocatedToCurrentUser,
     LoanBankAccountEntity? loanBankAccountEntity,
+    String? srVisitReqStat,
+    DateTime? srVisitStatusDspDate,
+    DateTime? srVisitStatusExpDate,
   }) {
     return AccountDetailsEntity(
         hpaNumber: hpaNumber ?? "",
@@ -105,7 +114,11 @@ class AccountDetailsEntity extends Equatable {
         locationHistoryEntity:
             locationHistoryEntity ?? this.locationHistoryEntity,
         loanBankAccountEntity:
-            loanBankAccountEntity ?? this.loanBankAccountEntity);
+            loanBankAccountEntity ?? this.loanBankAccountEntity,
+        srVisitReqStat: srVisitReqStat ?? this.srVisitReqStat,
+        srVisitStatusDspDate: srVisitStatusDspDate ?? this.srVisitStatusDspDate,
+        srVisitStatusExpDate:
+            srVisitStatusExpDate ?? this.srVisitStatusExpDate);
   }
 
   List<AccordionEntity>? getAccordions({bool? paymentHistoryExpand = false}) {

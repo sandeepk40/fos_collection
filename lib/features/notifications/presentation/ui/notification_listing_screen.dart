@@ -1,8 +1,10 @@
+import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
+import "package:dls/widgets/image_view/image_view_widget.dart";
 import "package:flutter/material.dart";
 import "package:dls/colors/app_color.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -24,6 +26,8 @@ import "../../../collection_dashboard/presentation/bloc/collection_dashboard_blo
 import "../../../deposition/pis_details/data/model/pis_details_request_model.dart";
 import "../../../deposition/pis_details/presentation/bloc/pis_details_bloc.dart";
 import "../../../deposition/pis_details/presentation/ui/pis_details_screen.dart";
+import "../../../disposition/history/presentation/bloc/disposition_history_bloc.dart";
+import "../../../disposition/history/presentation/ui/disposition_history_screen.dart";
 import "../../../helpdesk/ticket_detail/presentation/ui/ticket_detail_screen.dart";
 import "../../../widgets/offline_widget.dart";
 import "../../domain/entities/notification_entity.dart";
@@ -54,6 +58,7 @@ class NotificationListingScreenViewState
     extends State<NotificationListingScreenView> {
   @override
   Widget build(BuildContext context) {
+    var height = MediaQuery.of(context).size.height;
     return Scaffold(
       backgroundColor: context.getColor(AppColor.primary_background_white),
       appBar: AppBarFullScreenWidget(
@@ -163,36 +168,53 @@ class NotificationListingScreenViewState
             }
           }
         }, builder: (context, state) {
-          return Column(
-            children: [
-              FutureBuilder<bool>(
-                future: NetworkConnectivityInfo().isInternetAvailable(),
-                builder: (context, snapshot) {
-                  if (snapshot.connectionState == ConnectionState.waiting) {
-                    return const SizedBox();
-                  } else if (snapshot.hasError) {
-                    return const SizedBox();
-                  } else {
-                    return snapshot.requireData
-                        ? const SizedBox()
-                        : OfflineWidget(localStorage: Storage.localManager);
-                  }
-                },
-              ),
-              state.notificationList.isNotEmpty
-                  ? showListView(state)
-                  : Container(
-                      height: Constants.kSiz350,
-                      child: Center(
-                        child: Text(
-                          context.collectionCommonLocalization
-                              .noNotificationMessage,
-                          style: AppFonts.georamaRegular16,
-                        ),
-                      ),
-                    )
-            ],
-          );
+          return state.showLoader == true
+              ? Container(
+                  height: height,
+                  key: ValueKey("k_showLoader_ImageViewWidget"),
+                  color: Colors.transparent,
+                  child: Center(
+                    child: ImageViewWidget(
+                      asset: AppAsset.circular_loader,
+                      height: Constants.kSize60,
+                      width: Constants.kSize60,
+                    ),
+                  ),
+                )
+              : Column(
+                  children: [
+                    FutureBuilder<bool>(
+                      future: NetworkConnectivityInfo().isInternetAvailable(),
+                      builder: (context, snapshot) {
+                        if (snapshot.connectionState ==
+                            ConnectionState.waiting) {
+                          return const SizedBox();
+                        } else if (snapshot.hasError) {
+                          return const SizedBox();
+                        } else {
+                          return snapshot.requireData
+                              ? const SizedBox()
+                              : OfflineWidget(
+                                  localStorage: Storage.localManager);
+                        }
+                      },
+                    ),
+                    state.notificationList.isNotEmpty
+                        ? showListView(state)
+                        : Center(
+                            child: Container(
+                              height: height,
+                              child: Center(
+                                child: Text(
+                                  context.collectionCommonLocalization
+                                      .noNotificationMessage,
+                                  style: AppFonts.georamaRegular16,
+                                ),
+                              ),
+                            ),
+                          )
+                  ],
+                );
         }),
       ),
     );
@@ -280,6 +302,9 @@ class NotificationListingScreenViewState
         _navigateToAccountDetailsScreen(
             loanAccountNumber: item.loanAccountNumber ?? "");
         break;
+      case kSuperVisorVisitNotificationType:
+        _navigateToSelectedScreen(item: item, isOnline: isOnline);
+        break;
       case kCCReferredNotificationType:
         break;
     }
@@ -318,5 +343,33 @@ class NotificationListingScreenViewState
         },
       ),
     );
+  }
+
+  Future<void> _navigateToSelectedScreen(
+      {NotificationEntity? item, bool? isOnline}) async {
+    switch (item?.srVisitStatus) {
+      case kSupervisorReviewCompletedNotificationSubType:
+        if (isOnline == true) {
+          collectionGlobalNavigatorKey.currentState
+              ?.push(MaterialPageRoute(builder: (buildContext) {
+            return BlocProvider(
+              create: (buildContext) => DispositionHistoryBloc()
+                ..add(
+                    IntialDataEvent(hpaNumber: item?.loanAccountNumber ?? "")),
+              child: DispositionHistoryScreen(),
+            );
+          }));
+        }
+        break;
+      case kSupervisorJointNotificationSubType:
+      case kSupervisorSelfNotificationSubType:
+      case kFESelfNotificationSubType:
+      case kAutoClosedReceivedPaymentNotificationSubType:
+        _navigateToAccountDetailsScreen(
+            loanAccountNumber: item?.loanAccountNumber ?? "");
+        break;
+      default:
+        break;
+    }
   }
 }

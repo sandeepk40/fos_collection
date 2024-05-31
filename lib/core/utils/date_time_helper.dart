@@ -17,6 +17,12 @@ class DateTimeHelper {
     return formattedDate;
   }
 
+
+  static DateTime? parseDate(String dateString) {
+    return tryFunction(() => DateFormat("yyyy-MM-dd").parse(dateString));
+  }
+
+
   static DateTime getCalendarDateFromString(String datetime) {
     final outputFormat = DateFormat(DateFormater.yyyyMMdd);
     DateTime date = outputFormat.parse(datetime);

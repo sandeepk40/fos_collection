@@ -153,14 +153,20 @@ class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
 
   @override
   Future<Result<SuperVisorVisitEntity>> getSuperVisorVisitDetails(
-      {String? hpaNumber}) async {
+      {String? hpaNumber,
+      String? srVisitReqStat,
+      String? srVisitStatusDspDate,
+      String? srVisitStatusExpDate}) async {
     if (await networkInfo.isInternetAvailable() == false) {
       return Result.failure(ErrorResponse("", [noInternetConnection]));
     }
     try {
       SuperVisorVisitResponseModel superVisorVisitResponseModel =
           await _recordPtpMomApi.getSuperVisorVisitDetails(
-              hpaNumber: hpaNumber);
+              hpaNumber: hpaNumber,
+              srVisitReqStat: srVisitReqStat,
+              srVisitStatusDspDate: srVisitStatusDspDate,
+              srVisitStatusExpDate: srVisitStatusExpDate);
       switch (checkResponseStatus(
           superVisorVisitResponseModel.status?.toLowerCase() ?? "")) {
         case APIStatus.success:
@@ -308,7 +314,8 @@ class RecordPtpRepositoryManagerImpl extends RecordPtpRepositoryManager {
 
   @override
   int getLinkedLoanCountFromDB({String? hpaNumber, String? clusterId}) {
-    return _allocatedAccountSyncDBSource.getLinkedLoanCountFromAllocatedAccountDB(
-        hpaNumber ?? "", clusterId ?? "");
+    return _allocatedAccountSyncDBSource
+        .getLinkedLoanCountFromAllocatedAccountDB(
+            hpaNumber ?? "", clusterId ?? "");
   }
 }

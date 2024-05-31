@@ -121,8 +121,8 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
       return AccountDetailsEntity(
         isOffline: true,
         srVisitReqStat: accountDetailsData.srVisitReqStat,
-        srVisitStatusDspDate: DateTimeHelper.getCalendarDateFromString(accountDetailsData.srVisitStatusDspDate ?? ""),
-        srVisitStatusExpDate: DateTimeHelper.getCalendarDateFromString(accountDetailsData.srVisitStatusExpDate ?? ""),
+        srVisitStatusDspDate: DateTimeHelper.parseDate(accountDetailsData.srVisitStatusDspDate ?? ""),
+        srVisitStatusExpDate: DateTimeHelper.parseDate(accountDetailsData.srVisitStatusExpDate ?? ""),
         customerDetailsEntity: CustomerDetailsEntity(),
         collateralDetailsEntity: CollateralDetailsEntity(
             vehicleColor: accountDetailsData.vehicleDetails?.vehicleColour,
@@ -187,8 +187,8 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
       alerts: alerts,
       hpaNumber: accountDetailsData.loanAccountNumber,
       srVisitReqStat: accountDetailsData.srVisitReqStat,
-      srVisitStatusDspDate: DateTimeHelper.getCalendarDateFromString(accountDetailsData.srVisitStatusDspDate ?? ""),
-      srVisitStatusExpDate: DateTimeHelper.getCalendarDateFromString(accountDetailsData.srVisitStatusExpDate ?? ""),
+      srVisitStatusDspDate: DateTimeHelper.parseDate(accountDetailsData.srVisitStatusDspDate ?? ""),
+      srVisitStatusExpDate: DateTimeHelper.parseDate(accountDetailsData.srVisitStatusExpDate ?? ""),
       loanAccountBranchCode: accountDetailsData.loanAccountBranchCode,
       allocatedUser: accountDetailsData.allocatedUser,
       allocatedToCurrentUser: accountDetailsData.allocatedToCurrentUser,

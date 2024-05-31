@@ -60,13 +60,14 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
 
   Future<void> _getInitialValues(
       GetInitialValues event, Emitter<NotificationState> emit) async {
-    await _fetchUserNotification();
+    await _fetchUserNotification(event,emit);
     count++;
     emit(state.copyWith(
         notificationList: notificationList,
         isNotificationItemClicked: false,
         isOffline: await getNetworkStatus(),
         key: ValueKey(count),
+        showLoader: false,
         networkStatus: await networkConnectivityInfo.isInternetAvailable()));
   }
 
@@ -84,13 +85,15 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
     emit(state.copyWith(
         notificationList: notificationList,
         isNotificationItemClicked: true,
+        showLoader: false,
         selectedNotification: notificationList.firstWhere(
             (element) => element.notificationId == event.notificationId),
         key: ValueKey(count),
         networkStatus: await networkConnectivityInfo.isInternetAvailable()));
   }
 
-  Future<void> _fetchUserNotification() async {
+  Future<void> _fetchUserNotification(GetInitialValues event, Emitter<NotificationState> emit) async {
+    emit(state.copyWith(showLoader: true,notificationList: []));
     final Result result = await repository.fetchStoredUserNotification();
     if (result is Success<List<NotificationEntity>>) {
       notificationList = result.data;

@@ -24,8 +24,7 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
     NetworkConnectivityInfo? networkConnectivityInfo,
   }) {
     _notificationsApi =
-       // notificationsApi ?? NotificationsApi(CollectionNetworkClient().dio);
-        NotificationsApi(DioHelper.getDioClientMockoon());
+        notificationsApi ?? NotificationsApi(CollectionNetworkClient().dio);
     this.networkConnectivityInfo =
         networkConnectivityInfo ?? NetworkConnectivityInfo();
   }

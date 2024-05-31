@@ -21,7 +21,8 @@ import "../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_
 import "../../../accounts/linked_loan/domain/entities/linked_loan_entity.dart";
 import "../../../accounts/linked_loan/presentation/ui/linked_loan_screen.dart";
 import "../../../collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
-import "../../../disposition/record_ptp/presentation/ui/record_ptp_screen.dart";
+import "../../../disposition/history/presentation/bloc/disposition_history_bloc.dart";
+import "../../../disposition/history/presentation/ui/disposition_history_screen.dart";
 import "../../../helpdesk/ticket_detail/presentation/ui/ticket_detail_screen.dart";
 import "../../../widgets/offline_widget.dart";
 import "../../domain/entities/notification_entity.dart";
@@ -274,7 +275,7 @@ class NotificationListingScreenViewState
             loanAccountNumber: item.loanAccountNumber ?? "");
         break;
       case kSuperVisorVisitNotificationType:
-        _navigateToSelectedScreen(item);
+        _navigateToSelectedScreen(item: item, isOnline: isOnline);
         break;
       case kCCReferredNotificationType:
         break;
@@ -297,20 +298,28 @@ class NotificationListingScreenViewState
         }));
   }
 
-  Future<void> _navigateToSelectedScreen(NotificationEntity item) async {
-    switch (item.srVisitStatus) {
+  Future<void> _navigateToSelectedScreen(
+      {NotificationEntity? item, bool? isOnline}) async {
+    switch (item?.srVisitStatus) {
       case kSupervisorReviewCompletedNotificationSubType:
-        collectionGlobalNavigatorKey.currentState
-            ?.push(MaterialPageRoute(builder: (context) {
-          return RecordPtpPage(hpaNumber: item.loanAccountNumber ?? "");
-        }));
+        if (isOnline == true) {
+          collectionGlobalNavigatorKey.currentState
+              ?.push(MaterialPageRoute(builder: (buildContext) {
+            return BlocProvider(
+              create: (buildContext) => DispositionHistoryBloc()
+                ..add(
+                    IntialDataEvent(hpaNumber: item?.loanAccountNumber ?? "")),
+              child: DispositionHistoryScreen(),
+            );
+          }));
+        }
         break;
       case kSupervisorJointNotificationSubType:
       case kSupervisorSelfNotificationSubType:
       case kFESelfNotificationSubType:
       case kAutoClosedReceivedPaymentNotificationSubType:
         _navigateToAccountDetailsScreen(
-            loanAccountNumber: item.loanAccountNumber ?? "");
+            loanAccountNumber: item?.loanAccountNumber ?? "");
         break;
       default:
         break;

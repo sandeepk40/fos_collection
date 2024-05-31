@@ -549,7 +549,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
               primaryBorrowerAddressType: e.type,
               addressLine1: e.addressLine1,
               addressLine2: e.addressLine2,
-              addressLine3: "",
+              addressLine3: e.addressLine3,
               state: e.state,
               zipCode: e.zipCode,
               city: e.city,
@@ -1366,7 +1366,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
   List<DateTime> _getPTPDateList() {
     List<DateTime> datetimeValuesList =
         date_time_helper.DateTimeHelper.getNextCalenderDays(
-            numberOfDays: kNextEightDays, dateTime: DateTime.now());
+            numberOfDays: MasterConfig.dataConfig.kNextPTPFollowDaysValue,
+            dateTime: DateTime.now());
     return datetimeValuesList;
   }
 

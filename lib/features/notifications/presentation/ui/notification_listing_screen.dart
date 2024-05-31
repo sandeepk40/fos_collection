@@ -21,6 +21,9 @@ import "../../../accounts/allocated_accounts/presentation/ui/allocated_accounts_
 import "../../../accounts/linked_loan/domain/entities/linked_loan_entity.dart";
 import "../../../accounts/linked_loan/presentation/ui/linked_loan_screen.dart";
 import "../../../collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
+import "../../../deposition/pis_details/data/model/pis_details_request_model.dart";
+import "../../../deposition/pis_details/presentation/bloc/pis_details_bloc.dart";
+import "../../../deposition/pis_details/presentation/ui/pis_details_screen.dart";
 import "../../../helpdesk/ticket_detail/presentation/ui/ticket_detail_screen.dart";
 import "../../../widgets/offline_widget.dart";
 import "../../domain/entities/notification_entity.dart";
@@ -153,6 +156,11 @@ class NotificationListingScreenViewState
                   break;
               }
             }
+            if (state.selectedNotification?.notificationType ==
+                kRejectedPisNotificationType) {
+              _navigateToPisDetailsScreen(
+                  state.selectedNotification?.pisNumber ?? "");
+            }
           }
         }, builder: (context, state) {
           return Column(
@@ -212,17 +220,15 @@ class NotificationListingScreenViewState
               onTap: (item) {
             context.read<NotificationBloc>().add(
                 UpdateReadStatus(notificationId: item.notificationId ?? ""));
-            onTapNotificationCard(item, isOffline: state.isOffline);
+            onTapNotificationCard(item, isOnline: state.isOffline);
           });
         });
   }
 
   Future<void> onTapNotificationCard(NotificationEntity item,
-      {bool? isOffline, NotificationState? state}) async {
+      {bool? isOnline, NotificationState? state}) async {
     switch (item.notificationType) {
       case kAllocatedAccountsNotificationType:
-      case kFESRVisitNotificationType:
-      case kABMACMSRVisitNotificationType:
         collectionGlobalNavigatorKey.currentState
             ?.push(MaterialPageRoute(builder: (context) {
           return AllocatedAccountsPage(
@@ -230,8 +236,19 @@ class NotificationListingScreenViewState
               hpaNumbers: item.loanAccounts?.join(",") ?? "");
         }));
         break;
+      case kFESRVisitNotificationType:
+      case kABMACMSRVisitNotificationType:
+        if (isOnline == true) {
+          collectionGlobalNavigatorKey.currentState
+              ?.push(MaterialPageRoute(builder: (context) {
+            return AllocatedAccountsPage(
+                allocatedAccountsActions: AllocatedAccountsActions(),
+                hpaNumbers: item.loanAccounts?.join(",") ?? "");
+          }));
+        }
+        break;
       case kHelpdeskNotificationType:
-        if (isOffline ?? false) {
+        if (isOnline ?? false) {
           collectionGlobalNavigatorKey.currentState
               ?.push(MaterialPageRoute(builder: (context) {
             return TicketDetailScreen(ticketId: item.ticketid ?? "");
@@ -282,5 +299,24 @@ class NotificationListingScreenViewState
               contactAddresses: [],
               paymentHistoryExpand: paymentHistoryExpand);
         }));
+  }
+
+  Future<void> _navigateToPisDetailsScreen(String pisNumber) async {
+    collectionGlobalNavigatorKey.currentState?.push(
+      MaterialPageRoute(
+        builder: (context) {
+          return BlocProvider(
+            create: (context) => PISDetailsBloc()
+              ..add(
+                GetPISDetailsEvent(
+                  pisDetailsRequestModel:
+                      PISDetailsRequestModel(payInSlipNo: pisNumber),
+                ),
+              ),
+            child: PISDetailsScreen(),
+          );
+        },
+      ),
+    );
   }
 }

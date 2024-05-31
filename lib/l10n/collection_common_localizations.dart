@@ -1926,6 +1926,30 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'This address was not found'**
   String get addressWasNotFound;
+
+  /// No description provided for @rejectedPisNotificationHeaderPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'PIS no.'**
+  String get rejectedPisNotificationHeaderPrefix;
+
+  /// No description provided for @rejectedPisNotificationHeaderSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'has been rejected.'**
+  String get rejectedPisNotificationHeaderSuffix;
+
+  /// No description provided for @rejectedPisNotificationBodyPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'PIS no.'**
+  String get rejectedPisNotificationBodyPrefix;
+
+  /// No description provided for @rejectedPisNotificationBodySuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'has been rejected by cashier. Please rectify and submit again.'**
+  String get rejectedPisNotificationBodySuffix;
 }
 
 class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {

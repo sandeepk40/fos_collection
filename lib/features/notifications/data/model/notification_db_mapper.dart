@@ -24,7 +24,8 @@ class NotificationDbMapper {
               element == kReceiptWithErrorAbmAcmNotificationType ||
               element == kRejectedPisForAbmAcmNotificationType ||
               element == kSupervisorVisitAbmAcmNotificationType ||
-              element == kNACHNotificationType) {
+              element == kNACHNotificationType ||
+              element == kRejectedPisNotificationType) {
             for (var item in categorisedNotifications) {
               for (NotificationsListData data
                   in (item.notificationsListData ?? [])) {

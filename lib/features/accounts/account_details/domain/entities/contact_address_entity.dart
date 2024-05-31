@@ -53,7 +53,7 @@ class ContactAddressEntity {
   }
 
   String address() {
-    return "${addressString(addressLine1)} ${addressString(addressLine2)} ${addressString(addressLine3)} ${addressString(city)} ${addressString(state, delimiter: "")} ${addressString(zipCode)}"
+    return "${addressString(addressLine1)} ${addressString(addressLine2)} ${addressString(addressLine3)} ${addressString(city)} ${addressString(state, delimiter: "")} ${addressString(zipCode, delimiter: "")}"
         .trim();
   }
 

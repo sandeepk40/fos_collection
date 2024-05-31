@@ -923,4 +923,16 @@ class CollectionCommonLocalizationsEn extends CollectionCommonLocalizations {
 
   @override
   String get addressWasNotFound => 'This address was not found';
+
+  @override
+  String get rejectedPisNotificationHeaderPrefix => 'PIS no.';
+
+  @override
+  String get rejectedPisNotificationHeaderSuffix => 'has been rejected.';
+
+  @override
+  String get rejectedPisNotificationBodyPrefix => 'PIS no.';
+
+  @override
+  String get rejectedPisNotificationBodySuffix => 'has been rejected by cashier. Please rectify and submit again.';
 }

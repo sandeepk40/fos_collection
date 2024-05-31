@@ -238,6 +238,9 @@ class Address {
   @JsonKey(name: "addressLine2", defaultValue: "")
   late String? addressLine2;
 
+  @JsonKey(name: "addressLine3", defaultValue: "")
+  late String? addressLine3;
+
   @JsonKey(name: "city", defaultValue: "")
   late String? city;
 
@@ -256,6 +259,7 @@ class Address {
   Address(
       {this.addressLine1,
       this.addressLine2,
+      this.addressLine3,
       this.city,
       this.state,
       this.type,

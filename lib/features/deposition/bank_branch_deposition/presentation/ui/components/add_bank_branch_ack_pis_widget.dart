@@ -24,21 +24,23 @@ class AddAckPisWidget extends StatelessWidget {
     required this.ackPisEntity,
     required this.onAckPisSelection,
     required this.onAckPisDelete,
-    required this.deleteCardAction,
     this.deleteServerImageAction,
+    this.deleteCardAction,
+    this.deleteCardButtonRequired = true,
   });
   int index;
   AckPisEntity? ackPisEntity;
-  Function(int) deleteCardAction;
+  Function(int)? deleteCardAction;
   Function(int)? deleteServerImageAction;
   Function(XFile) onAckPisSelection;
   Function onAckPisDelete;
+  bool deleteCardButtonRequired;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        if (index != 0)
+        if (index != 0 && deleteCardButtonRequired)
           Padding(
             padding: const EdgeInsets.only(
                 right: Constants.kSize10, top: Constants.kSize10),
@@ -47,7 +49,7 @@ class AddAckPisWidget extends StatelessWidget {
                 Spacer(),
                 IconButton(
                   onPressed: () {
-                    deleteCardAction.call(index);
+                    deleteCardAction?.call(index);
                   },
                   icon: Icon(
                     FOSIcons.delete,
@@ -142,7 +144,8 @@ class AddAckPisWidget extends StatelessWidget {
           )
         else
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Constants.kSize20),
+            padding: const EdgeInsets.symmetric(
+                horizontal: Constants.kSize20, vertical: Constants.kSize10),
             child: ImageCaptureWidget(
                 key: BankBranchDepositionWidgetKeys.ackSlip,
                 title: context.dispositionAndDepositionLocalization

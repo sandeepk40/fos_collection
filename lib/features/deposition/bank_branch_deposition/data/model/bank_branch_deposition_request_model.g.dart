@@ -90,11 +90,13 @@ Map<String, dynamic> _$ReceiptDetailsRequestModelToJson(
 
 AckSlipModel _$AckSlipModelFromJson(Map<String, dynamic> json) => AckSlipModel(
       acknowledgementSlip: json['acknowledgementSlip'] as String?,
-      acknowledgementSlipName: json['acknowledgementSlipName'] as String?,
+      ackName: json['ackName'] as String?,
+      ackIndex: json['ackIndex'] as String?,
     );
 
 Map<String, dynamic> _$AckSlipModelToJson(AckSlipModel instance) =>
     <String, dynamic>{
       'acknowledgementSlip': instance.acknowledgementSlip,
-      'acknowledgementSlipName': instance.acknowledgementSlipName,
+      'ackName': instance.ackName,
+      'ackIndex': instance.ackIndex,
     };

@@ -44,10 +44,12 @@ void main() {
             paymentMode: "cash",
             pisCreationDate: "24 May 2023",
             totalAmount: 20000,
-            imgSlip: "",
             placeOfDeposit: "Bank",
-            branch: "HDFC - CA - 57500000466620",
-            imgSlipName: "img1",
+            ackSlipModel: [
+              AckSlipModel(
+                  acknowledgementSlip: "", acknowledgementSlipName: ""),
+            ],
+//            branch: "HDFC - CA - 57500000466620",
             receiptDetails: [
               ReceiptDetails(
                   receiptNo: "1004260265",

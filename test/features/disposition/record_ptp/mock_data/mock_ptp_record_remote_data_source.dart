@@ -109,7 +109,10 @@ class MockRecordPtpApi extends Mock implements RecordPtpApi {
 
   @override
   Future<SuperVisorVisitResponseModel> getSuperVisorVisitDetails(
-      {required String? hpaNumber}) {
+      {required String? hpaNumber,
+      String? srVisitReqStat,
+      String? srVisitStatusDspDate,
+      String? srVisitStatusExpDate}) {
     SuperVisorVisitResponseModel responseModel =
         SuperVisorVisitResponseModel.fromJson(supervisorVisitSuccessResponse);
     return Future.value(responseModel);
@@ -157,7 +160,10 @@ class MockRecordPtpFailureApi extends Mock implements RecordPtpApi {
 
   @override
   Future<SuperVisorVisitResponseModel> getSuperVisorVisitDetails(
-      {required String? hpaNumber}) {
+      {required String? hpaNumber,
+      String? srVisitReqStat,
+      String? srVisitStatusDspDate,
+      String? srVisitStatusExpDate}) {
     // TODO: implement getSuperVisorVisitDetails
     throw UnimplementedError();
   }

@@ -24,13 +24,17 @@ class NotificationDbMapper {
               element == kReceiptWithErrorAbmAcmNotificationType ||
               element == kRejectedPisForAbmAcmNotificationType ||
               element == kSupervisorVisitAbmAcmNotificationType ||
-              element == kNACHNotificationType) {
+              element == kNACHNotificationType ||
+              element == kRejectedPisNotificationType ||
+              element == kSuperVisorVisitNotificationType) {
             for (var item in categorisedNotifications) {
               for (NotificationsListData data
                   in (item.notificationsListData ?? [])) {
                 notificationDBDataList.add(
                   CollectionsNotificationsDB(
                     ObjectId().toString(),
+                    srVisitStatus: data.srVisitStatus,
+                    srVisitActDate: data.srVisitActDate,
                     notificationId: data.notificationId,
                     notificationTime:
                         data.notificationDateTime ?? DateTime.now().toLocal(),
@@ -129,7 +133,8 @@ class NotificationDbMapper {
                   in (item.notificationsListData ?? [])) {
                 if (data.srVisitStatus == kFESelfNotificationSubType) {
                   categorisedClubbedSelfNotification.add(data);
-                } else if (data.srVisitStatus == kFEJointNotificationSubType) {
+                } else if (data.srVisitStatus ==
+                    kSupervisorJointNotificationSubType) {
                   categorisedClubbedJointNotification.add(data);
                 }
               }
@@ -159,10 +164,10 @@ class NotificationDbMapper {
             for (var item in categorisedNotifications) {
               for (NotificationsListData data
                   in (item.notificationsListData ?? [])) {
-                if (data.srVisitStatus == kABMACMSelfNotificationSubType) {
+                if (data.srVisitStatus == kSupervisorSelfNotificationSubType) {
                   categorisedClubbedSelfNotification.add(data);
                 } else if (data.srVisitStatus ==
-                    kABMACMJointNotificationSubType) {
+                    kSupervisorJointNotificationSubType) {
                   categorisedClubbedJointNotificationList.add(data);
                 }
               }

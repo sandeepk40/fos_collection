@@ -64,7 +64,10 @@ class AllocatedAccountEntity with EquatableMixin {
       this.vehicleDetailsEntity,
       this.is3BrokenPTP,
       this.approvedSettlement,
-      this.preApprovedSettlementOffer});
+      this.preApprovedSettlementOffer,
+      this.srVisitReqStat,
+      this.srVisitStatusDspDate,
+      this.srVisitStatusExpDate});
 
   final String accountName;
   final String loanAccountNumber;
@@ -115,6 +118,9 @@ class AllocatedAccountEntity with EquatableMixin {
   final bool? is3BrokenPTP;
   final bool? preApprovedSettlementOffer;
   final bool? approvedSettlement;
+  final String? srVisitReqStat;
+  final DateTime? srVisitStatusDspDate;
+  final DateTime? srVisitStatusExpDate;
 
   AllocatedAccountEntity copyWith({
     String? accountName,
@@ -167,6 +173,9 @@ class AllocatedAccountEntity with EquatableMixin {
     bool? is3BrokenPTP,
     bool? preApprovedSettlementOffer,
     bool? approvedSettlement,
+    String? srVisitReqStat,
+    DateTime? srVisitStatusDspDate,
+    DateTime? srVisitStatusExpDate,
   }) {
     return AllocatedAccountEntity(
         accountName: accountName ?? this.accountName,
@@ -224,7 +233,11 @@ class AllocatedAccountEntity with EquatableMixin {
         is3BrokenPTP: is3BrokenPTP ?? this.is3BrokenPTP,
         approvedSettlement: approvedSettlement ?? this.approvedSettlement,
         preApprovedSettlementOffer:
-            preApprovedSettlementOffer ?? this.preApprovedSettlementOffer);
+            preApprovedSettlementOffer ?? this.preApprovedSettlementOffer,
+        srVisitReqStat: srVisitReqStat ?? this.srVisitReqStat,
+        srVisitStatusDspDate: srVisitStatusDspDate ?? this.srVisitStatusDspDate,
+        srVisitStatusExpDate:
+            srVisitStatusExpDate ?? this.srVisitStatusExpDate);
   }
 
   @override
@@ -267,6 +280,9 @@ class AllocatedAccountEntity with EquatableMixin {
         vehicleDetailsEntity,
         is3BrokenPTP,
         preApprovedSettlementOffer,
-        approvedSettlement
+        approvedSettlement,
+        srVisitReqStat,
+        srVisitStatusDspDate,
+        srVisitStatusExpDate
       ];
 }

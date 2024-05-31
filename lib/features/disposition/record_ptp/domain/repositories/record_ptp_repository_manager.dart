@@ -12,7 +12,10 @@ abstract class RecordPtpRepositoryManager {
       {RecordPtpEntity? recordPtpEntity});
 
   Future<Result<SuperVisorVisitEntity>> getSuperVisorVisitDetails(
-      {String? hpaNumber});
+      {String? hpaNumber,
+      String? srVisitReqStat,
+      String? srVisitStatusDspDate,
+      String? srVisitStatusExpDate});
 
   Future<Result<CustomerTraceableEntity>> getCustomerTraceableDetails(
       {String? hpaNumber, String? dispositionType, String? contactMode});

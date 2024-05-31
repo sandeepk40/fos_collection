@@ -110,6 +110,7 @@ class LinkedLoanRepositoryImpl extends LinkedLoanRepository {
                 city: e.city,
                 addressLine1: e.addressLine1,
                 addressLine2: e.addressLine2,
+                addressLine3: e.addressLine3,
                 state: e.state,
                 type: e.primaryBorrowerAddressType,
                 isMainContact: e.mainContact,

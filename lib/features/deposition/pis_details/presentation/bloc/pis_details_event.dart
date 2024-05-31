@@ -17,3 +17,8 @@ class ShowRejectedPISDetailsEvent extends PISDetailsEvent {
   final PISDetailsEntity? rejectedPisDetailsEntity;
   ShowRejectedPISDetailsEvent(this.rejectedPisDetailsEntity);
 }
+
+class OnRectifyClickEvent extends PISDetailsEvent {
+  final PISDetailsEntity? pisDetailsEntity;
+  OnRectifyClickEvent(this.pisDetailsEntity);
+}

@@ -22,7 +22,11 @@ import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
+import "../../../bank_branch_deposition/domain/entities/bank_branch_ack_pis_entity.dart";
+import "../../../bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
+import "../../../bank_branch_deposition/domain/entities/mapped_bank_detail_entity.dart";
 import "../../../common/components/deposition_card_widget.dart";
+import "../../../rectify_pis/update_bank_unclear_ack/presentation/ui/components/update_bank_unclear_ack_widget.dart";
 import "../../../view_pay_in_slip/domain/entities/view_pay_in_slip_entity.dart";
 import "../bloc/pis_details_bloc.dart";
 import "../bloc/pis_details_state.dart";
@@ -228,121 +232,25 @@ class PISDetailsScreen extends StatelessWidget {
                                   ?.toLowerCase() ==
                               kBank.toLowerCase()) ...[
                             const SizedBox(height: Constants.kSize20),
-                            Container(
-                              decoration: BoxDecoration(
-                                color: context.getColor(AppColor.primary_white),
-                                borderRadius:
-                                    BorderRadius.circular(Constants.kSize10),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.grey.withOpacity(0.13),
-                                    spreadRadius: 2,
-                                    blurRadius: 5,
-                                    offset: Offset(0, 0),
-                                  ),
-                                ],
-                              ),
-                              padding: const EdgeInsets.symmetric(
-                                  vertical: Constants.kSize10),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Padding(
-                                    padding: const EdgeInsets.only(
-                                        left: Constants.kSize10,
-                                        right: Constants.kSize6),
-                                    child: Row(children: [
-                                      RichText(
-                                        text: TextSpan(
-                                          text: context
-                                              .dispositionAndDepositionLocalization
-                                              .acknowledgementSlipText,
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .labelMedium
-                                              ?.copyWith(
-                                                  fontWeight: FontWeight.w600),
-                                          children: <TextSpan>[
-                                            TextSpan(
-                                              text: kStar,
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .labelMedium
-                                                  ?.copyWith(
-                                                    fontWeight: FontWeight.w700,
-                                                    color: context.getColor(
-                                                        AppColor
-                                                            .dark_error_red),
-                                                  ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ]),
-                                  ),
-                                  Container(
-                                    width: double.infinity,
-                                    height: Constants.kSize128,
-                                    child: ClipRRect(
-                                      borderRadius: BorderRadius.circular(4),
-                                      child: (state
-                                                      .pisDetailsEntity
-                                                      ?.listAckPisEntity
-                                                      ?.isNotEmpty ??
-                                                  false) &&
-                                              (state
-                                                      .pisDetailsEntity
-                                                      ?.listAckPisEntity
-                                                      ?.first
-                                                      .acknowledgementSlip
-                                                      ?.isNotEmpty ??
-                                                  false)
-                                          ? Image.memory(
-                                              CommonUtils.convertBase64ToImage(
-                                                  state
-                                                          .pisDetailsEntity
-                                                          ?.listAckPisEntity
-                                                          ?.first
-                                                          .acknowledgementSlip ??
-                                                      ""),
-                                              width: double.infinity,
-                                              height: double.infinity,
-                                              fit: BoxFit.cover,
-                                            )
-                                          : Image.asset(
-                                              context.getAsset(
-                                                  AppAsset.no_data_found_img),
-                                              package: "dls",
-                                            ),
-                                    ),
-                                  ),
-                                  const SizedBox(height: Constants.kSize15),
-                                  if ((state.pisDetailsEntity?.listAckPisEntity
-                                              ?.isNotEmpty ??
-                                          false) &&
-                                      (state
-                                              .pisDetailsEntity
-                                              ?.listAckPisEntity
-                                              ?.first
-                                              .acknowledgementSlipName
-                                              ?.isNotEmpty ??
-                                          false))
-                                    Padding(
-                                      padding: const EdgeInsets.only(
-                                          left: Constants.kSize12),
-                                      child: Text(
-                                          "${state.pisDetailsEntity?.listAckPisEntity?.first.acknowledgementSlipName}.png",
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .bodySmall),
-                                    ),
-                                ],
-                              ),
+                            ListView.builder(
+                              physics: NeverScrollableScrollPhysics(),
+                              shrinkWrap: true,
+                              itemCount: state.pisDetailsEntity
+                                          ?.listAckPisEntity?.isEmpty ??
+                                      false
+                                  ? 0
+                                  : state.pisDetailsEntity?.listAckPisEntity
+                                      ?.length,
+                              itemBuilder: (context, index) {
+                                return ackSlip(
+                                    context,
+                                    state.pisDetailsEntity
+                                        ?.listAckPisEntity?[index]);
+                              },
                             ),
                           ],
                           if (state.pisDetailsEntity?.status?.toLowerCase() ==
                               ViewPayInSlipType.rejected.name) ...[
-                            const SizedBox(height: Constants.kSize20),
                             Text(
                               context.dispositionAndDepositionLocalization
                                   .reasonText,
@@ -428,15 +336,14 @@ class PISDetailsScreen extends StatelessWidget {
                       width: Constants.kSize150,
                       onButtonPress: () {
                         switch (state.pisDetailsEntity?.reasonType) {
-                          //TODO: rectification starts from here
-                          // case kUnclearAck:
-                          //   _showUpdateBankUnclearAckWidget(context, state);
-                          //   break;
-                          // case kShortAmountSubmitted:
-                          // case kExcessAmountSubmitted:
-                          //   BlocProvider.of<PISDetailsBloc>(context).add(
-                          //       OnRectifyClickEvent(state.pisDetailsEntity));
-                          //   break;
+                          case kUnclearAck:
+                            _showUpdateBankUnclearAckWidget(context, state);
+                            break;
+                          case kShortAmountSubmitted:
+                          case kExcessAmountSubmitted:
+                            BlocProvider.of<PISDetailsBloc>(context).add(
+                                OnRectifyClickEvent(state.pisDetailsEntity));
+                            break;
                         }
                       },
                     )
@@ -509,5 +416,167 @@ class PISDetailsScreen extends StatelessWidget {
             ),
           );
         });
+  }
+
+  void _showUpdateBankUnclearAckWidget(
+      BuildContext context, PISDetailsState state) {
+    showModalBottomSheet(
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(Constants.kSize10),
+            topRight: Radius.circular(Constants.kSize10)),
+      ),
+      isScrollControlled: true,
+      useSafeArea: true,
+      context: context,
+      builder: (updateBankUnclearAckContext) {
+        return UpdateBankUnclearAckWidget(
+          onSuccessSubmitPIS: (title) {
+            Navigator.pop(updateBankUnclearAckContext);
+            _showSuccessDialog(title);
+          },
+          bankBranchDepositionEntity: BankBranchDepositionEntity(
+            payInSlipNo: state.pisDetailsEntity?.payInSlipNo ?? "",
+            paymentMode: state.pisDetailsEntity?.paymentMode ?? "",
+            totalNoOfReceipts:
+                state.pisDetailsEntity?.receiptDataEntity?.length ?? 0,
+            payInSlipAmount: state.pisDetailsEntity?.totalAmount ?? 0.0,
+            placeOfDepositType: PlaceOfDepositType.bank,
+            receiptDetails: state.pisDetailsEntity?.receiptDataEntity ?? [],
+            listAckPisEntity: state.pisDetailsEntity?.listAckPisEntity
+                    ?.map(
+                      (e) => AckPisEntity(
+                          acknowledgementSlipName: e.acknowledgementSlipName,
+                          acknowledgementSlip: e.acknowledgementSlip,
+                          ackIndex: e.ackIndex),
+                    )
+                    .toList() ??
+                [],
+            selectedBankDetailEntity: MappedBankDetailEntity(
+                branchName:
+                    state.pisDetailsEntity?.bankDetailEntity?.branchName,
+                tcCode: state.pisDetailsEntity?.bankDetailEntity?.tcCode,
+                branchKey: state.pisDetailsEntity?.bankDetailEntity?.branchKey),
+            isRectify: true,
+            reasonType: state.pisDetailsEntity?.reasonType,
+            reason: state.pisDetailsEntity?.reason,
+          ),
+        );
+      },
+    );
+  }
+
+  Widget ackSlip(BuildContext context, AckPisEntity? ackPisEntity) {
+    return Column(
+      children: [
+        Container(
+          decoration: BoxDecoration(
+            color: context.getColor(AppColor.primary_white),
+            borderRadius: BorderRadius.circular(Constants.kSize10),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.grey.withOpacity(0.13),
+                spreadRadius: 2,
+                blurRadius: 5,
+                offset: Offset(0, 0),
+              ),
+            ],
+          ),
+          padding: const EdgeInsets.symmetric(vertical: Constants.kSize10),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(
+                    left: Constants.kSize10, right: Constants.kSize6),
+                child: Row(children: [
+                  RichText(
+                    text: TextSpan(
+                      text: context.dispositionAndDepositionLocalization
+                          .acknowledgementSlipText,
+                      style: Theme.of(context)
+                          .textTheme
+                          .labelMedium
+                          ?.copyWith(fontWeight: FontWeight.w600),
+                      children: <TextSpan>[
+                        TextSpan(
+                          text: kStar,
+                          style: Theme.of(context)
+                              .textTheme
+                              .labelMedium
+                              ?.copyWith(
+                                fontWeight: FontWeight.w700,
+                                color:
+                                    context.getColor(AppColor.dark_error_red),
+                              ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ]),
+              ),
+              SizedBox(height: Constants.kSize8),
+              Container(
+                width: double.infinity,
+                height: Constants.kSize128,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(Constants.kSize4),
+                  child:
+                      (ackPisEntity?.acknowledgementSlip?.isNotEmpty ?? false)
+                          ? Image.memory(
+                              CommonUtils.convertBase64ToImage(
+                                  ackPisEntity?.acknowledgementSlip ?? ""),
+                              width: double.infinity,
+                              height: double.infinity,
+                              fit: BoxFit.cover,
+                            )
+                          : Image.asset(
+                              context.getAsset(AppAsset.no_data_found_img),
+                              package: "dls",
+                            ),
+                ),
+              ),
+              const SizedBox(height: Constants.kSize15),
+              if (ackPisEntity?.acknowledgementSlipName?.isNotEmpty ?? false)
+                Padding(
+                  padding: const EdgeInsets.only(left: Constants.kSize12),
+                  child: Text("${ackPisEntity?.acknowledgementSlipName}.png",
+                      style: Theme.of(context).textTheme.bodySmall),
+                ),
+            ],
+          ),
+        ),
+        SizedBox(height: Constants.kSize20)
+      ],
+    );
+  }
+
+  void _showSuccessDialog(String title) {
+    showDialog(
+      context: collectionGlobalNavigatorKey.currentContext!,
+      builder: (context) {
+        return CustomDialogBoxWidget(
+          image: AppAsset.document_success,
+          primaryButtonTitle:
+              context.dispositionAndDepositionLocalization.okText,
+          isCloseButtonVisible: true,
+          onCloseButtonClick: () {
+            Navigator.pop(context);
+          },
+          onPrimaryButtonClick: () {
+            Navigator.pop(context);
+            collectionGlobalNavigatorKey.currentState
+                ?.popUntil((route) => route.isFirst);
+            if (depositionNavigatorKey.currentContext != null) {
+              depositionNavigatorKey.currentContext
+                  ?.read<CollectionDashboardBloc>()
+                  .add(TabChangeEvent(tabIndex: 3));
+            }
+          },
+          title: title,
+        );
+      },
+      barrierDismissible: true,
+    );
   }
 }

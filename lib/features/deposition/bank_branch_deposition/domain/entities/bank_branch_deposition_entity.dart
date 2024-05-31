@@ -155,11 +155,14 @@ class BankBranchDepositionEntity with EquatableMixin {
 
       for (var element in listAckPisEntity) {
         listBankDetailsWithAckSlipModel.add(
-          AckSlipModel(
-              acknowledgementSlip: element.acknowledgementSlip != null
-                  ? element.acknowledgementSlip
-                  : CommonUtils.getImageToBase64(element.selectedAckSlipImage),
-              acknowledgementSlipName: element.acknowledgementSlipName),
+          element.ackIndex == null
+              ? AckSlipModel(
+                  acknowledgementSlip: CommonUtils.getImageToBase64(
+                      element.selectedAckSlipImage),
+                )
+              : AckSlipModel(
+                  ackIndex: element.ackIndex,
+                  ackName: element.acknowledgementSlipName),
         );
       }
       requestModel.ackSlips = listBankDetailsWithAckSlipModel;

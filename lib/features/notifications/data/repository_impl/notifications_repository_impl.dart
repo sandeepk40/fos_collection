@@ -3,6 +3,7 @@ import "../../../../../network/network_service.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
+import "../../../../core/utils/network_helper.dart";
 import "../../domain/entities/notification_entity.dart";
 import "../../domain/repositories/notifications_repository.dart";
 import "package:database/collection/notifications/notifications_db_datasourse.dart";
@@ -54,7 +55,9 @@ class NotificationsRepositoryImpl extends NotificationsRepository {
                   notification.notificationType == kNACHNotificationType ||
                   notification.notificationType == kFESRVisitNotificationType ||
                   notification.notificationType ==
-                      kABMACMSRVisitNotificationType) {
+                      kABMACMSRVisitNotificationType ||
+                  notification.notificationType ==
+                      kSuperVisorVisitNotificationType) {
                 await notificationsDbDataSource.deleteDuplicateNotifications(
                     notification.notificationId ??
                         0); //notification ID should be unique

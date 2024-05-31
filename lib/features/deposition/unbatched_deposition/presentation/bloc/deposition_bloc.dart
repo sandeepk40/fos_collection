@@ -51,9 +51,10 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
     depositionUnBatchedPaymentRepository = depositionUnBatchedPaymentRepo ??
         DepositionRepositoryImpl(
           networkInfo: NetworkConnectivityInfo(),
-          depositionPaymentApi:
-              DepositionPaymentApi(CollectionNetworkClient().dio),
-              //DepositionPaymentApi(DioHelper.getDioClientMockoon()),
+          depositionPaymentApi: DepositionPaymentApi(
+            // DioHelper.getDioClientMockoon(),
+            CollectionNetworkClient().dio,
+          ),
         );
     createPayInSlipRepository = createPayInSlipRepo ??
         CreatePayInSlipRepositoryImpl(

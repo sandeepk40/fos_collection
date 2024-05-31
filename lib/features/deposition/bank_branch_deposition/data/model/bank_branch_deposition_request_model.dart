@@ -82,9 +82,10 @@ class ReceiptDetailsRequestModel {
 @JsonSerializable()
 class AckSlipModel {
   String? acknowledgementSlip;
-  String? acknowledgementSlipName;
+  String? ackName;
+  String? ackIndex;
 
-  AckSlipModel({this.acknowledgementSlip, this.acknowledgementSlipName});
+  AckSlipModel({this.acknowledgementSlip, this.ackName, this.ackIndex});
   factory AckSlipModel.fromJson(Map<String, dynamic> json) =>
       _$AckSlipModelFromJson(json);
 

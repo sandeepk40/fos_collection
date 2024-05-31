@@ -22,6 +22,8 @@ class AllocatedAccountOfflineEntityMapper {
       DateTime? lastEMIDate = parseDateFromString(e.lastEMIDate ?? "");
       DateTime? ptpDate = parseDate(e.ptpDate ?? "");
       DateTime? followUpDate = parseDate(e.followupDate ?? "");
+      DateTime? srVisitStatusDspDate = parseDate(e.srVisitStatusDspDate ?? "");
+      DateTime? srVisitStatusExpDate = parseDate(e.srVisitStatusExpDate ?? "");
       // DateTime? allocationDate = parseDateFromString(e.allocationDate);
       // DateTime? lastRecieptDate = parseDateFromString(e.lastRecieptDate);
       // DateTime? ccReferredDate = parseDateFromString(e.ccReferredDate);
@@ -124,7 +126,10 @@ class AllocatedAccountOfflineEntityMapper {
               vehicleColor: e.vehicleDetails?.vehicleColour ?? "",
               vehicleMakeAndModel: e.vehicleDetails?.vehicleMakeAndModel ?? ""),
           is3BrokenPTP: e.is3BrokenPTP,
-          linkedLoanCount: e.linkedLoanCount);
+          linkedLoanCount: e.linkedLoanCount,
+          srVisitReqStat: e.srVisitReqStat,
+          srVisitStatusDspDate: srVisitStatusDspDate,
+          srVisitStatusExpDate: srVisitStatusExpDate);
     }).toList();
   }
 

@@ -220,6 +220,9 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
         buildQuery += sortBy(valueOfSortBy);
       }
     }
+    if (buildQuery.trim().endsWith("AND")) {
+      buildQuery = buildQuery.substring(0, buildQuery.length - 4);
+    }
     return buildQuery.trim();
   }
 

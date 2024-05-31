@@ -203,7 +203,7 @@ class DepositionEntityMapper {
     }
     return UnBatchedPaymentTypeEntity(
         receiptsWithError: receiptsWithError,
-        totalReceipts: [cashList, chequeList, ddList].length);
+        totalReceipts: [...cashList, ...chequeList, ...ddList].length);
   }
 
   static List<ReceiptDataEntity> _getReceiptsWithErrorSortedList(

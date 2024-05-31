@@ -99,10 +99,10 @@ class DepositionScreen extends StatelessWidget {
     });
   }
 
-  void _showErrorDialog(BuildContext ctx) {
+  void _showErrorDialog(BuildContext context) {
     showDialog(
-        context: ctx,
-        builder: (context) {
+        context: collectionGlobalNavigatorKey.currentContext!,
+        builder: (dialogContext) {
           return CustomDialogBoxWidget(
             title: context
                 .dispositionAndDepositionLocalization.rejectedPISErrorTitle,
@@ -111,13 +111,16 @@ class DepositionScreen extends StatelessWidget {
             image: AppAsset.document_failed,
             isCloseButtonVisible: true,
             onCloseButtonClick: () {
-              Navigator.pop(context);
+              Navigator.pop(dialogContext);
             },
             onPrimaryButtonClick: () {
-              Navigator.pop(context);
-              // ctx
-              //     .read<CollectionDashboardBloc>()
-              //     .add(TabChangeEvent(tabIndex: 3));
+              Navigator.pop(dialogContext);
+              context.read<DepositionBloc>().add(
+                  GetDepositionUnBatchedPaymentsEvent(
+                      depositionChipFilterType: DepositionChipFilterType.cash));
+              context
+                  .read<CollectionDashboardBloc>()
+                  .add(TabChangeEvent(tabIndex: 3));
             },
             subTitle: RichText(
               textAlign: TextAlign.center,

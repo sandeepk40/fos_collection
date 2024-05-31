@@ -418,12 +418,14 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
         await recordPtpMomRepository.getSuperVisorVisitDetails(
             hpaNumber: hpaNumber,
             srVisitReqStat: entity?.srVisitReqStat,
-            srVisitStatusDspDate:
-                date_time_helper.DateTimeHelper.getCalendarDate(
-                    entity?.srVisitStatusDspDate ?? DateTime.now()),
-            srVisitStatusExpDate:
-                date_time_helper.DateTimeHelper.getCalendarDate(
-                    entity?.srVisitStatusExpDate ?? DateTime.now()));
+            srVisitStatusDspDate: entity?.srVisitStatusDspDate != null
+                ? date_time_helper.DateTimeHelper.getCalendarDate(
+                    entity?.srVisitStatusDspDate ?? DateTime.now())
+                : "",
+            srVisitStatusExpDate: entity?.srVisitStatusExpDate != null
+                ? date_time_helper.DateTimeHelper.getCalendarDate(
+                    entity?.srVisitStatusExpDate ?? DateTime.now())
+                : "");
     if (result is Success<SuperVisorVisitEntity>) {
       recordPtpMomEntity.superVisorVisitStatus = result.data.status;
     } else if (result is Fail) {

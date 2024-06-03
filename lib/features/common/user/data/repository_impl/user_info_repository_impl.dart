@@ -48,6 +48,7 @@ class UserInfoRepositoryImpl extends UserInfoRepository {
             designationCode: userData?.designationCode ?? "",
             branchCode: userData?.branchCode ?? "",
             reportingTo: userData?.reportingTo ?? "",
+            reporteesList: [],
           );
           if (!userProfileData) {
             return Result.apiFailure(kUserDataStorageFailure);

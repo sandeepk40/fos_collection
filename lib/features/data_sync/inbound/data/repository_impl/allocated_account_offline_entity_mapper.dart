@@ -24,8 +24,8 @@ class AllocatedAccountOfflineEntityMapper {
       // DateTime? ccReferredDate = parseDateFromString(e.ccReferredDate);
 
       return AllocatedAccountDB(
-        currentDate,
         e.loanAccountNumber,
+        currentDate,
         firstName: e.firstName,
         lastName: e.lastName,
         amount: (caseType == CaseType.DL)
@@ -98,8 +98,9 @@ class AllocatedAccountOfflineEntityMapper {
                 .toList() ??
             [],
         contactNumberDBList: e.contactNumberList
-                ?.map((e) => ContactNumberListDB(
-                    e.primaryBorrowerContactNumberId,
+                ?.map((e) => ContactNumberListDB(ObjectId(),
+                    primaryBorrowerContactNumberId:
+                        e.primaryBorrowerContactNumberId,
                     primaryBorrowerContactNumberType:
                         e.primaryBorrowerContactNumberType,
                     contactNumber: e.contactNumber,
@@ -159,7 +160,8 @@ class AllocatedAccountOfflineEntityMapper {
     return tempModels.map((e) {
       return PaymentHistoryDataDB(
         e.hpaNo,
-        natchStatus: e.currentNACHMandateStatus ?? false,
+        natchStatus:
+            e.currentNACHMandateStatus ?? false ? "Active" : "Inactive",
         principalPlaceForBusiness: e.principalPlaceForBusiness,
         mahindraFinanceBranchAddress: e.mahindraFinanceBranchAddress,
         branch: e.branch,

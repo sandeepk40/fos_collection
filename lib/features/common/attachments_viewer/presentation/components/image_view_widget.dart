@@ -1,7 +1,7 @@
 import "dart:io";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "../bloc/attachments_bloc.dart";
+import '../bloc/attachments_bloc.dart';
 
 class ImageViewWidget extends StatelessWidget {
   const ImageViewWidget({Key? key}) : super(key: key);

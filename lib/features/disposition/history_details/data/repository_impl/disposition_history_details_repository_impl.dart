@@ -85,7 +85,9 @@ class DispositionHistoryDetailsRepositoryImpl
           break;
         case kPtpDate:
           listFields.add(DispositionHistoryFieldData(
-              title: control, titleValue: DateTimeHelper.changeDateFormat(ptpMomHistoryDetailsModel.ptpDate)));
+              title: control,
+              titleValue: DateTimeHelper.changeDateFormat(
+                  ptpMomHistoryDetailsModel.ptpDate)));
           break;
         case kTime:
           listFields.add(DispositionHistoryFieldData(
@@ -203,7 +205,7 @@ class DispositionHistoryDetailsRepositoryImpl
               DispositionHistoryFieldEntity(
                   createdDate: document.createdDate,
                   name: document.name,
-                  content: document.content);
+                  documentVersionId: document.documentVersionId);
           attachmentEntities.add(attachmentEntity);
         }
         break;

@@ -5,7 +5,7 @@ import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
 import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dart";
 import "package:fos_collection/features/common/attachments_viewer/attachment_view_screen.dart";
-import "package:fos_collection/features/common/attachments_viewer/bloc/attachments_bloc.dart";
+import 'package:fos_collection/features/common/attachments_viewer/presentation/bloc/attachments_bloc.dart';
 import "package:mocktail/mocktail.dart";
 
 import "../testable_widget_wrapper.dart";

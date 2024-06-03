@@ -11,6 +11,17 @@ class IntialDataHistoryDetailsEvent extends PtpMomHistoryDetailsEvent {
       {this.hpaNumber = "", this.refrenceNumber = ""});
 }
 
+class AttachmentDownloadApiEvent extends PtpMomHistoryDetailsEvent {
+  final String documentVersionId;
+  final FileType fileType;
+  final String fileName;
+
+  AttachmentDownloadApiEvent(
+      {required this.documentVersionId,
+      required this.fileType,
+      required this.fileName});
+}
+
 class DispositionHistoryDetailsApiEvent extends PtpMomHistoryDetailsEvent {
   final String hpaNumber;
   final String refrenceNumber;

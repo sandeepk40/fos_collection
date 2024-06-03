@@ -125,11 +125,11 @@ Map<String, dynamic> _$DispositionDocumentsToJson(
 Documents _$DocumentsFromJson(Map<String, dynamic> json) => Documents(
       json['name'] as String? ?? '',
       json['createdDate'] as String? ?? '',
-      (json['content'] as List<dynamic>?)?.map((e) => e as int).toList() ?? [],
+      json['documentVersionId'] as String? ?? '',
     );
 
 Map<String, dynamic> _$DocumentsToJson(Documents instance) => <String, dynamic>{
       'name': instance.name,
       'createdDate': instance.createdDate,
-      'content': instance.content,
+      'documentVersionId': instance.documentVersionId,
     };

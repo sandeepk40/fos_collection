@@ -46,7 +46,7 @@ class TransparentImageViewWidget extends StatelessWidget {
                         icon: Icon(
                           FOSIcons.close,
                           size: Constants.kSize24,
-                          color: Colors.white,
+                          color: context.getColor(AppColor.primary_white),
                           semanticLabel: "close_button",
                         ),
                         onPressed: () {

@@ -2,7 +2,9 @@ import "dart:convert";
 
 import "package:dio/dio.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
+import "package:fos_collection/features/disposition/history_details/data/datasource/remote/attachment_download_api.dart";
 import "package:fos_collection/features/disposition/history_details/data/datasource/remote/disposition_history_details_api.dart";
+import "package:fos_collection/features/disposition/history_details/data/model/attachment_download_res_model.dart";
 import "package:fos_collection/features/disposition/history_details/data/model/disposition_history_details_res_model.dart";
 import "package:fos_collection/features/disposition/history_details/domain/entities/disposition_history_details_entity.dart";
 import "package:fos_collection/features/disposition/history_details/domain/repositories/disposition_history_details_repository.dart";
@@ -106,6 +108,15 @@ class MockPtpMomHistoryDetailsApi extends Mock
       String? hpaNumber, String? refrenceNumber) async {
     // TODO: implement fetchPtpMomHistory
     return ptpMomHistorySuccessRes;
+  }
+}
+
+class MockAttachmentDownloadApi extends Mock implements AttachmentDownloadApi {
+  @override
+  Future<AttachmentDownloadRespModel> attachmentDownload(
+      String? documentVersionId) async {
+    return AttachmentDownloadRespModel(
+        status: "", data: AttachmentDataModel(content: ""));
   }
 }
 

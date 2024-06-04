@@ -2,7 +2,9 @@ import "package:flutter/cupertino.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/features/disposition/disposition_widget_keys.dart";
+import "package:fos_collection/features/disposition/history_details/data/repository_impl/attachment_download_repository_impl.dart";
 import "package:fos_collection/features/disposition/history_details/data/repository_impl/disposition_history_details_repository_impl.dart";
+import "package:fos_collection/features/disposition/history_details/domain/repositories/attachment_download_repository.dart";
 import "package:fos_collection/features/disposition/history_details/presentation/bloc/disposition_history_details_bloc.dart";
 import "package:fos_collection/features/disposition/history_details/presentation/ui/disposition_history_details_screen.dart";
 import "package:mocktail/mocktail.dart";
@@ -31,8 +33,14 @@ void main() {
             networkInfo: MockNetworkConnectivityInfoConnected(),
             dispositionHistoryDetailsApi: MockPtpMomHistoryDetailsApi());
 
+    final AttachmentDownloadRepository attachmentDownloadRepository =
+        AttachmentDownloadRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoConnected(),
+            attachmentDownloadApi: MockAttachmentDownloadApi());
+
     final DispositionHistoryDetailsBloc accountsBloc =
         DispositionHistoryDetailsBloc(
+            attachmentDownloadRepository: attachmentDownloadRepository,
             ptpMomHistoryDetails: ptpMomHistoryRepositoryImpl);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -55,8 +63,14 @@ void main() {
             networkInfo: MockNetworkConnectivityInfoConnected(),
             dispositionHistoryDetailsApi: MockPtpMomHistoryDetailsApi());
 
+    final AttachmentDownloadRepository attachmentDownloadRepository =
+        AttachmentDownloadRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoConnected(),
+            attachmentDownloadApi: MockAttachmentDownloadApi());
+
     final DispositionHistoryDetailsBloc accountsBloc =
         DispositionHistoryDetailsBloc(
+            attachmentDownloadRepository: attachmentDownloadRepository,
             ptpMomHistoryDetails: ptpMomHistoryRepositoryImpl);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -88,8 +102,14 @@ void main() {
             networkInfo: MockNetworkConnectivityInfoNotConnected(),
             dispositionHistoryDetailsApi: MockPtpMomHistoryDetailsApi());
 
+    final AttachmentDownloadRepository attachmentDownloadRepository =
+        AttachmentDownloadRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoConnected(),
+            attachmentDownloadApi: MockAttachmentDownloadApi());
+
     final DispositionHistoryDetailsBloc accountsBloc =
         DispositionHistoryDetailsBloc(
+            attachmentDownloadRepository: attachmentDownloadRepository,
             ptpMomHistoryDetails: ptpMomHistoryRepositoryImpl);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -120,8 +140,14 @@ void main() {
             networkInfo: MockNetworkConnectivityInfoConnected(),
             dispositionHistoryDetailsApi: MockPtpMomHistoryApiFailure());
 
+    final AttachmentDownloadRepository attachmentDownloadRepository =
+        AttachmentDownloadRepositoryImpl(
+            networkInfo: MockNetworkConnectivityInfoConnected(),
+            attachmentDownloadApi: MockAttachmentDownloadApi());
+
     final DispositionHistoryDetailsBloc accountsBloc =
         DispositionHistoryDetailsBloc(
+            attachmentDownloadRepository: attachmentDownloadRepository,
             ptpMomHistoryDetails: ptpMomHistoryRepositoryImpl);
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(

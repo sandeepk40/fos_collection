@@ -1,6 +1,7 @@
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 
+import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_route.dart";
 import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
@@ -85,9 +86,11 @@ class PISDetailsActions {
         child: ReportErrorOnReceiptScreen(),
       );
     })).then((value) {
-      if (value as bool) {
+      if (value != null && (value is bool)) {
         BlocProvider.of<DepositionBloc>(context).add(
             GetDepositionUnBatchedPaymentsEvent(
+                depositionChipFilterType:
+                    DepositionChipFilterType.receiptsWithError,
                 navigateTo: DepositionNavigatePage.unBatchedDepositionScreen));
       }
     });

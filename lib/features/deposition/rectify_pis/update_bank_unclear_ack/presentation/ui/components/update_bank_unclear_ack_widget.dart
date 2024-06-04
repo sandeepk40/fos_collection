@@ -65,6 +65,7 @@ class UpdateBankUnclearAckView extends StatelessWidget {
         return Stack(
           children: [
             Column(
+              mainAxisSize: MainAxisSize.min,
               children: [
                 Padding(
                   padding: const EdgeInsets.only(
@@ -93,7 +94,7 @@ class UpdateBankUnclearAckView extends StatelessWidget {
                     ],
                   ),
                 ),
-                Expanded(
+                Flexible(
                     child: state.bankBranchDepositionEntity?.listAckPisEntity
                                 .isNotEmpty ??
                             false

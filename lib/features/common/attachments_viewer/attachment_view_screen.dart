@@ -41,56 +41,54 @@ class _AttachmentViewerScreenState extends State<AttachmentViewerScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      child: Scaffold(
-          backgroundColor: (widget.isTransparentImageView == true)
-              ? Colors.black.withOpacity(0.8)
-              : null,
-          key: AttachmentsWidgetKeys.scaffold,
-          appBar: (widget.isTransparentImageView == true)
-              ? null
-              : AppBarFullScreenWidget(
-                  titleWidget: Text(
-                    widget.fileName,
-                    style: AppFonts.georamaMedium16,
-                  ),
-                  centerTitle: false,
-                  automaticallyImplyLeading: false,
-                  leadingIcon: IconButton(
-                    key: ValueKey("k_back_button"),
-                    icon: Icon(
-                      FOSIcons.back_icon,
-                      size: Constants.kSize16,
-                      color: Colors.black,
-                      semanticLabel: "backButton",
-                    ),
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                    },
-                  ),
+    return Scaffold(
+        backgroundColor: (widget.isTransparentImageView == true)
+            ? Colors.black.withOpacity(0.8)
+            : null,
+        key: AttachmentsWidgetKeys.scaffold,
+        appBar: (widget.isTransparentImageView == true)
+            ? null
+            : AppBarFullScreenWidget(
+                titleWidget: Text(
+                  widget.fileName,
+                  style: AppFonts.georamaMedium16,
                 ),
-          body: widget.fileType == FileType.pdf
-              ? BlocProvider(
-                  create: (context) => AttachmentsBloc()
-                    ..add(CreateFileEvent(
-                        fileName: widget.fileName,
-                        base64Data: widget.base64Data,
-                        byteData: [],
-                        fileType: widget.fileType)),
-                  child: PdfViewWidget(),
-                )
-              : BlocProvider(
-                  create: (context) => AttachmentsBloc()
-                    ..add(CreateFileEvent(
-                        fileName: widget.fileName,
-                        base64Data: widget.base64Data,
-                        byteData: [],
-                        fileType: widget.fileType)),
-                  child: (widget.isTransparentImageView == true)
-                      ? TransparentImageViewWidget()
-                      : ImageViewWidget(),
-                )),
-    );
+                centerTitle: false,
+                automaticallyImplyLeading: false,
+                leadingIcon: IconButton(
+                  key: ValueKey("k_back_button"),
+                  icon: Icon(
+                    FOSIcons.back_icon,
+                    size: Constants.kSize16,
+                    color: Colors.black,
+                    semanticLabel: "backButton",
+                  ),
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                  },
+                ),
+              ),
+        body: widget.fileType == FileType.pdf
+            ? BlocProvider(
+                create: (context) => AttachmentsBloc()
+                  ..add(CreateFileEvent(
+                      fileName: widget.fileName,
+                      base64Data: widget.base64Data,
+                      byteData: [],
+                      fileType: widget.fileType)),
+                child: PdfViewWidget(),
+              )
+            : BlocProvider(
+                create: (context) => AttachmentsBloc()
+                  ..add(CreateFileEvent(
+                      fileName: widget.fileName,
+                      base64Data: widget.base64Data,
+                      byteData: [],
+                      fileType: widget.fileType)),
+                child: (widget.isTransparentImageView == true)
+                    ? TransparentImageViewWidget()
+                    : ImageViewWidget(),
+              ));
   }
 
   @override

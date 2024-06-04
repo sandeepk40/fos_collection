@@ -7,8 +7,8 @@ import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/collection_enums.dart";
+import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/utils/common_utils.dart";
-import "../../../../../core/utils/network_helper.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/services/data/respository_impl/battery_manager_impl.dart";
 import "../../../../common/services/domain/repository/battery_manager.dart";
@@ -52,7 +52,6 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
         DepositionRepositoryImpl(
           networkInfo: NetworkConnectivityInfo(),
           depositionPaymentApi: DepositionPaymentApi(
-            // DioHelper.getDioClientMockoon(),
             CollectionNetworkClient().dio,
           ),
         );
@@ -135,6 +134,10 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
               : (depositionUnBatchedPaymentEntity?.selectedFilterType ??
                   DepositionChipFilterType.cash);
       depositionUnBatchedPaymentEntity = result.data.unBatchedPaymentEntity;
+      result.data.navigateTo = event.navigateTo != null
+          ? event.navigateTo
+          : DepositionNavigatePage.rejectedPisPage;
+
       _handleDepositionSuccess(emit, result.data);
     } else if (result is Fail) {
       _handleDepositionFailure(emit, result as Fail);
@@ -155,7 +158,8 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
     emit(state.copyWith(
         depositionState: DepositionStatus.unBatchedSuccess,
         unBatchedPaymentEntity: depositionUnBatchedPaymentEntity,
-        rejectedPisDetailsEntity: depositionEntity?.rejectedPisDetailsEntity));
+        rejectedPisDetailsEntity: depositionEntity?.rejectedPisDetailsEntity,
+        navigateTo: depositionEntity?.navigateTo));
   }
 
   FutureOr<void> _onTapDepositionChipFilterTypeEvent(

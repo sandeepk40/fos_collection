@@ -84,7 +84,7 @@ class PISDetailsScreen extends StatelessWidget {
                     onItemSelected: (value) {
                       switch (value) {
                         case 0:
-                          pisDetailsActions?.onReportErrorKebabMenuTap();
+                          pisDetailsActions?.onReportErrorKebabMenuTap(context);
                           break;
                         case 1:
                           pisDetailsActions

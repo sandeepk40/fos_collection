@@ -228,7 +228,9 @@ class NotificationListingScreenViewState
           TabChangeEvent(
               tabIndex: 3,
               depositionChipFilterType:
-                  DepositionChipFilterType.receiptsWithError));
+                  DepositionChipFilterType.receiptsWithError,
+              depositionNavigatePage:
+                  DepositionNavigatePage.unBatchedDepositionScreen));
     }
   }
 

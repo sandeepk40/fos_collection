@@ -8,12 +8,16 @@ class TabChangeEvent extends CollectionDashboardEvent {
   final int? tabIndex;
   final bool? isOffline;
   final DepositionChipFilterType? depositionChipFilterType;
+  final DepositionNavigatePage? depositionNavigatePage;
 
   TabChangeEvent(
-      {this.tabIndex, this.isOffline, this.depositionChipFilterType});
+      {this.tabIndex,
+      this.isOffline,
+      this.depositionChipFilterType,
+      this.depositionNavigatePage});
 
   @override
-  List<Object?> get props => [tabIndex, isOffline];
+  List<Object?> get props => [tabIndex, isOffline, depositionNavigatePage];
 }
 
 class StartAccountSyncEvent extends CollectionDashboardEvent {

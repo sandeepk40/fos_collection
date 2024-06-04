@@ -3,6 +3,7 @@ import "package:flutter/foundation.dart";
 import "package:flutter/services.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
+import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/common/services/domain/repository/battery_manager.dart";
 import "package:fos_collection/features/common/user_location/data/local/user_location_db_data_source.dart";
@@ -197,7 +198,8 @@ void main() {
           .copyWith(depositionState: DepositionStatus.initial);
       var unBatchedSuccessState = depositionBloc.state.copyWith(
           depositionState: DepositionStatus.unBatchedSuccess,
-          unBatchedPaymentEntity: unBatchedPaymentEntity);
+          unBatchedPaymentEntity: unBatchedPaymentEntity,
+          navigateTo: DepositionNavigatePage.rejectedPisPage);
       //assert Later
       final expectedStates = [initialState, unBatchedSuccessState];
       expectLater(depositionBloc.stream, emitsInOrder(expectedStates));
@@ -241,7 +243,8 @@ void main() {
           .copyWith(depositionState: DepositionStatus.initial);
       var unBatchedSuccessState = depositionBloc.state.copyWith(
           depositionState: DepositionStatus.unBatchedSuccess,
-          unBatchedPaymentEntity: unBatchedPaymentEntity);
+          unBatchedPaymentEntity: unBatchedPaymentEntity,
+          navigateTo: DepositionNavigatePage.rejectedPisPage);
       //assert Later
       final expectedStates = [initialState, unBatchedSuccessState];
       expectLater(depositionBloc.stream, emitsInOrder(expectedStates));

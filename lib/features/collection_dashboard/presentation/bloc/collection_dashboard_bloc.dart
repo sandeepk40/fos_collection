@@ -122,7 +122,8 @@ class CollectionDashboardBloc
         tabIndex: event.tabIndex,
         isOffline: await getNetworkStatus(),
         key: UniqueKey(),
-        depositionChipFilterType: event.depositionChipFilterType));
+        depositionChipFilterType: event.depositionChipFilterType,
+        depositionNavigatePage: event.depositionNavigatePage));
   }
 
   FutureOr<void> _onDataSync(StartAccountSyncEvent event,

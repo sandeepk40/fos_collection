@@ -38,8 +38,10 @@ import "components/receipts_with_error_widget.dart";
 import "unbatched_deposition_actions.dart";
 
 class DepositionScreen extends StatelessWidget {
-  DepositionScreen({Key? key, UnbatchedDepositionActions? actions})
-      : super(key: key) {
+  DepositionScreen({
+    Key? key,
+    UnbatchedDepositionActions? actions,
+  }) : super(key: key) {
     unbatchedDepositionActions = actions ?? UnbatchedDepositionActions();
   }
 
@@ -83,7 +85,8 @@ class DepositionScreen extends StatelessWidget {
       }
     }, builder: (context, state) {
       return Container(
-        child: (state.rejectedPisDetailsEntity?.payInSlipNo != null)
+        child: (state.rejectedPisDetailsEntity?.payInSlipNo != null &&
+                state.navigateTo == DepositionNavigatePage.rejectedPisPage)
             ? BlocProvider(
                 create: (context) => PISDetailsBloc()
                   ..add(

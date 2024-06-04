@@ -156,7 +156,8 @@ class _CollectionBottomNavigationViewState
                         ..add(
                           GetDepositionUnBatchedPaymentsEvent(
                               depositionChipFilterType:
-                                  state.depositionChipFilterType),
+                                  state.depositionChipFilterType,
+                              navigateTo: state.depositionNavigatePage),
                         ),
                       child: DepositionScreen(),
                     ),

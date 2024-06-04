@@ -117,6 +117,7 @@ class IsolateOutboundSyncManagerImpl implements IsolateOutboundSyncManager {
       if (pendingSyncEvents.isEmpty) {
         delegate?.onSyncAlreadyCompleted();
         _stopOutboundSyncScheduler();
+        eventBus.fire(OutboundSyncStatus.alreadySynced);
         isIsolateRunning = false;
         return;
       }

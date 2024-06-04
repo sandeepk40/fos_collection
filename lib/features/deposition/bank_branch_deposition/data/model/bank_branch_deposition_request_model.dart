@@ -19,28 +19,31 @@ class BankBranchDepositionRequestModel {
   bool? isRectify;
   List<String>? cancelPisNumbers;
   List<ReceiptDetailsRequestModel>? receiptDetails;
-  List<BankDetailsWithAckSlipModel>? bankDetailsWithAckSlip;
+  List<AckSlipModel>? ackSlips;
+  String? bankCode;
+  String? tcCode;
   String? execBranchCode;
 
-  BankBranchDepositionRequestModel({
-    this.pisNumber,
-    this.pisAmount,
-    this.totalNoOfReceipts,
-    this.paymentMode,
-    this.placeOfDeposit,
-    this.branchName,
-    this.branchCode,
-    this.longitude,
-    this.latitude,
-    this.custName,
-    this.receiptDetails,
-    this.bankDetailsWithAckSlip,
-    this.reason,
-    this.reasonType,
-    this.isRectify,
-    this.cancelPisNumbers,
-    this.execBranchCode,
-  });
+  BankBranchDepositionRequestModel(
+      {this.pisNumber,
+      this.pisAmount,
+      this.totalNoOfReceipts,
+      this.paymentMode,
+      this.placeOfDeposit,
+      this.branchName,
+      this.branchCode,
+      this.longitude,
+      this.latitude,
+      this.custName,
+      this.receiptDetails,
+      this.ackSlips,
+      this.reason,
+      this.reasonType,
+      this.isRectify,
+      this.cancelPisNumbers,
+      this.execBranchCode,
+      this.bankCode,
+      this.tcCode});
 
   factory BankBranchDepositionRequestModel.fromJson(
           Map<String, dynamic> json) =>
@@ -77,21 +80,14 @@ class ReceiptDetailsRequestModel {
 }
 
 @JsonSerializable()
-class BankDetailsWithAckSlipModel {
-  String? branchName;
-  int? bankCode;
-  String? tcCode;
+class AckSlipModel {
   String? acknowledgementSlip;
-  String? acknowledgementSlipName;
+  String? ackName;
+  String? ackIndex;
 
-  BankDetailsWithAckSlipModel(
-      {this.branchName,
-      this.bankCode,
-      this.tcCode,
-      this.acknowledgementSlip,
-      this.acknowledgementSlipName});
-  factory BankDetailsWithAckSlipModel.fromJson(Map<String, dynamic> json) =>
-      _$BankDetailsWithAckSlipModelFromJson(json);
+  AckSlipModel({this.acknowledgementSlip, this.ackName, this.ackIndex});
+  factory AckSlipModel.fromJson(Map<String, dynamic> json) =>
+      _$AckSlipModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$BankDetailsWithAckSlipModelToJson(this);
+  Map<String, dynamic> toJson() => _$AckSlipModelToJson(this);
 }

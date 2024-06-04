@@ -22,7 +22,8 @@ class BankBranchDepositionEntity with EquatableMixin {
     this.listBankBranchAndCode,
     this.receiptDetails,
     this.listBankDetails,
-    this.listBankBranchAckPisEntity = const [],
+    this.listAckPisEntity = const [],
+    this.selectedBankDetailEntity,
     this.latitude,
     this.longitude,
     this.reason,
@@ -44,7 +45,8 @@ class BankBranchDepositionEntity with EquatableMixin {
   List<String>? listBankBranchAndCode;
   List<ReceiptDataEntity>? receiptDetails;
   List<MappedBankDetailEntity>? listBankDetails;
-  List<BankBranchAckPisEntity> listBankBranchAckPisEntity;
+  List<AckPisEntity> listAckPisEntity;
+  MappedBankDetailEntity? selectedBankDetailEntity;
   String? latitude;
   String? longitude;
   String? reason;
@@ -67,7 +69,8 @@ class BankBranchDepositionEntity with EquatableMixin {
     XFile? selectedAcknowledgmentSlipImage,
     List<ReceiptDataEntity>? receiptDetails,
     List<MappedBankDetailEntity>? listBankDetails,
-    List<BankBranchAckPisEntity>? listBankBranchAckPisEntity,
+    MappedBankDetailEntity? selectedBankDetailEntity,
+    List<AckPisEntity>? listAckPisEntity,
     String? latitude,
     String? longitude,
     String? reason,
@@ -91,8 +94,9 @@ class BankBranchDepositionEntity with EquatableMixin {
       placeOfDepositType: placeOfDepositType ?? this.placeOfDepositType,
       receiptDetails: receiptDetails ?? this.receiptDetails,
       listBankDetails: listBankDetails ?? this.listBankDetails,
-      listBankBranchAckPisEntity:
-          listBankBranchAckPisEntity ?? this.listBankBranchAckPisEntity,
+      listAckPisEntity: listAckPisEntity ?? this.listAckPisEntity,
+      selectedBankDetailEntity:
+          selectedBankDetailEntity ?? this.selectedBankDetailEntity,
       latitude: latitude ?? this.latitude,
       longitude: longitude ?? this.longitude,
       reason: reason ?? this.reason,
@@ -115,6 +119,7 @@ class BankBranchDepositionEntity with EquatableMixin {
     if (placeOfDepositType == PlaceOfDepositType.mmfslBranch) {
       requestModel.branchCode = executiveBranchCode;
     }
+
     requestModel.execBranchCode = executiveBranchCode;
     requestModel.placeOfDeposit =
         placeOfDepositType == PlaceOfDepositType.bank ? kBank : kMMFSL;
@@ -139,26 +144,28 @@ class BankBranchDepositionEntity with EquatableMixin {
       listReceiptDetailsRequestModel.add(receiptDetailsRequestModel);
     });
 
-    List<BankDetailsWithAckSlipModel> listBankDetailsWithAckSlipModel = [];
+    List<AckSlipModel> listBankDetailsWithAckSlipModel = [];
     if (placeOfDepositType == PlaceOfDepositType.bank) {
       requestModel.reason = reason;
       requestModel.reasonType = reasonType;
       requestModel.cancelPisNumbers = cancelPisNumbers;
+      requestModel.bankCode = selectedBankDetailEntity?.branchKey;
+      requestModel.tcCode = selectedBankDetailEntity?.tcCode;
+      requestModel.branchName = selectedBankDetailEntity?.branchName;
 
-      for (var element in listBankBranchAckPisEntity) {
+      for (var element in listAckPisEntity) {
         listBankDetailsWithAckSlipModel.add(
-          BankDetailsWithAckSlipModel(
-              bankCode: int.parse(
-                  element.selectedMappedBankDetailEntity?.branchKey ?? "0"),
-              branchName: element.selectedMappedBankDetailEntity?.branchName,
-              tcCode: element.selectedMappedBankDetailEntity?.tcCode,
-              acknowledgementSlip: element.acknowledgementSlip != null
-                  ? element.acknowledgementSlip
-                  : CommonUtils.getImageToBase64(element.selectedAckSlipImage),
-              acknowledgementSlipName: element.acknowledgementSlipName),
+          element.ackIndex == null
+              ? AckSlipModel(
+                  acknowledgementSlip: CommonUtils.getImageToBase64(
+                      element.selectedAckSlipImage),
+                )
+              : AckSlipModel(
+                  ackIndex: element.ackIndex,
+                  ackName: element.acknowledgementSlipName),
         );
       }
-      requestModel.bankDetailsWithAckSlip = listBankDetailsWithAckSlipModel;
+      requestModel.ackSlips = listBankDetailsWithAckSlipModel;
     }
     requestModel.receiptDetails = listReceiptDetailsRequestModel;
     return requestModel;
@@ -202,8 +209,9 @@ class BankBranchDepositionEntity with EquatableMixin {
         listBankBranchAndCode,
         receiptDetails,
         listBankDetails,
-        listBankBranchAckPisEntity,
-        executiveBranchCode
+        listAckPisEntity,
+        executiveBranchCode,
+        selectedBankDetailEntity,
       ];
 }
 

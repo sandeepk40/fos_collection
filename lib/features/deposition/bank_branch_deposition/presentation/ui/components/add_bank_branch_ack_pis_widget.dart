@@ -7,7 +7,6 @@ import "package:dls/colors/app_colors.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
-import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:flutter/material.dart";
 import "package:image_picker/image_picker.dart";
 
@@ -17,34 +16,31 @@ import "../../../../../../core/extensions/collection_localization_extension.dart
 import "../../../../../../core/utils/common_utils.dart";
 import "../../../../../disposition/record_ptp/presentation/ui/components/image_capture_component.dart";
 import "../../../domain/entities/bank_branch_ack_pis_entity.dart";
-import "../../../domain/entities/mapped_bank_detail_entity.dart";
 
-class AddBankBranchAckPisWidget extends StatelessWidget {
-  AddBankBranchAckPisWidget({
+class AddAckPisWidget extends StatelessWidget {
+  AddAckPisWidget({
     super.key,
     required this.index,
-    required this.listBankDetails,
-    required this.selectedBankBranchAckPisEntity,
-    required this.onBankBranchSelection,
+    required this.ackPisEntity,
     required this.onAckPisSelection,
     required this.onAckPisDelete,
-    required this.deleteCardAction,
     this.deleteServerImageAction,
+    this.deleteCardAction,
+    this.deleteCardButtonRequired = true,
   });
   int index;
-  List<MappedBankDetailEntity> listBankDetails;
-  BankBranchAckPisEntity? selectedBankBranchAckPisEntity;
-  Function(int) deleteCardAction;
+  AckPisEntity? ackPisEntity;
+  Function(int)? deleteCardAction;
   Function(int)? deleteServerImageAction;
-  Function(MappedBankDetailEntity?) onBankBranchSelection;
   Function(XFile) onAckPisSelection;
   Function onAckPisDelete;
+  bool deleteCardButtonRequired;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        if (index != 0)
+        if (index != 0 && deleteCardButtonRequired)
           Padding(
             padding: const EdgeInsets.only(
                 right: Constants.kSize10, top: Constants.kSize10),
@@ -53,7 +49,7 @@ class AddBankBranchAckPisWidget extends StatelessWidget {
                 Spacer(),
                 IconButton(
                   onPressed: () {
-                    deleteCardAction.call(index);
+                    deleteCardAction?.call(index);
                   },
                   icon: Icon(
                     FOSIcons.delete,
@@ -64,25 +60,7 @@ class AddBankBranchAckPisWidget extends StatelessWidget {
               ],
             ),
           ),
-        DropdownWidget(
-          dropdownItems:
-              listBankDetails.map((e) => e.branchName ?? "").toList(),
-          selectedItem: selectedBankBranchAckPisEntity
-                  ?.selectedMappedBankDetailEntity?.branchName ??
-              "",
-          labelText:
-              context.dispositionAndDepositionLocalization.bankAccountText,
-          jsonKey: "FC_BankAccount",
-          isEditable: true,
-          isRemoveFloatingOverlay: true,
-          onDropDownSelection: (String? value) {
-            onBankBranchSelection(
-                listBankDetails.firstWhere((e) => e.branchName == value));
-          },
-          isMandatory: true,
-        ),
-        const SizedBox(height: Constants.kSize12),
-        if (selectedBankBranchAckPisEntity?.acknowledgementSlip != null)
+        if (ackPisEntity?.acknowledgementSlip != null)
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: Constants.kSize20),
             child: Card(
@@ -135,34 +113,28 @@ class AddBankBranchAckPisWidget extends StatelessWidget {
                     width: double.infinity,
                     height: Constants.kSize128,
                     child: ClipRRect(
-                      child:
-                          selectedBankBranchAckPisEntity?.acknowledgementSlip !=
-                                      null &&
-                                  selectedBankBranchAckPisEntity!
-                                      .acknowledgementSlip!.isNotEmpty
-                              ? Image.memory(
-                                  CommonUtils.convertBase64ToImage(
-                                      selectedBankBranchAckPisEntity
-                                              ?.acknowledgementSlip ??
-                                          ""),
-                                  width: double.infinity,
-                                  height: double.infinity,
-                                  fit: BoxFit.cover,
-                                )
-                              : Image.asset(
-                                  context.getAsset(AppAsset.no_data_found_img),
-                                  package: "dls",
-                                ),
+                      child: ackPisEntity?.acknowledgementSlip != null &&
+                              ackPisEntity!.acknowledgementSlip!.isNotEmpty
+                          ? Image.memory(
+                              CommonUtils.convertBase64ToImage(
+                                  ackPisEntity?.acknowledgementSlip ?? ""),
+                              width: double.infinity,
+                              height: double.infinity,
+                              fit: BoxFit.cover,
+                            )
+                          : Image.asset(
+                              context.getAsset(AppAsset.no_data_found_img),
+                              package: "dls",
+                            ),
                     ),
                   ),
-                  if (selectedBankBranchAckPisEntity
-                          ?.acknowledgementSlipName?.isNotEmpty ??
+                  if (ackPisEntity?.acknowledgementSlipName?.isNotEmpty ??
                       false)
                     SizedBox(
                         height: Constants.kPadding40,
                         child: Center(
                           child: Text(
-                            "${selectedBankBranchAckPisEntity?.acknowledgementSlipName}.png",
+                            "${ackPisEntity?.acknowledgementSlipName}.png",
                             style: AppFonts.georamaRegular12,
                           ),
                         )),
@@ -172,7 +144,8 @@ class AddBankBranchAckPisWidget extends StatelessWidget {
           )
         else
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Constants.kSize20),
+            padding: const EdgeInsets.symmetric(
+                horizontal: Constants.kSize20, vertical: Constants.kSize10),
             child: ImageCaptureWidget(
                 key: BankBranchDepositionWidgetKeys.ackSlip,
                 title: context.dispositionAndDepositionLocalization
@@ -181,10 +154,8 @@ class AddBankBranchAckPisWidget extends StatelessWidget {
                 isMultipleImageRequired: false,
                 toolTiptext: context.dispositionAndDepositionLocalization
                     .acknowledgmentImageTooltipText,
-                imageList: selectedBankBranchAckPisEntity
-                            ?.selectedAckSlipImage !=
-                        null
-                    ? [selectedBankBranchAckPisEntity!.selectedAckSlipImage!]
+                imageList: ackPisEntity?.selectedAckSlipImage != null
+                    ? [ackPisEntity!.selectedAckSlipImage!]
                     : [],
                 isImageMandatory: true,
                 onCaptureSuccess: (imageList) {

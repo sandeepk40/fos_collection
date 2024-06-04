@@ -33,7 +33,8 @@ class UnbatchedDepositionActions {
                     DepositionChipFilterType.receiptsWithError,
               ),
             );
-        ctx.read<DepositionBloc>().add(GetDepositionUnBatchedPaymentsEvent());
+        ctx.read<DepositionBloc>().add(GetDepositionUnBatchedPaymentsEvent(
+            navigateTo: DepositionNavigatePage.unBatchedDepositionScreen));
       }
     });
   }
@@ -72,8 +73,9 @@ class UnbatchedDepositionActions {
       ),
     ).then((value) {
       if (value as bool) {
-        BlocProvider.of<DepositionBloc>(context)
-            .add(GetDepositionUnBatchedPaymentsEvent());
+        BlocProvider.of<DepositionBloc>(context).add(
+            GetDepositionUnBatchedPaymentsEvent(
+                navigateTo: DepositionNavigatePage.unBatchedDepositionScreen));
       }
     });
   }
@@ -106,9 +108,14 @@ class UnbatchedDepositionActions {
       ),
     ).then((value) {
       if (value as bool) {
-        BlocProvider.of<DepositionBloc>(context)
-            .add(GetDepositionUnBatchedPaymentsEvent());
+        BlocProvider.of<DepositionBloc>(context).add(
+            GetDepositionUnBatchedPaymentsEvent(
+                navigateTo: DepositionNavigatePage.unBatchedDepositionScreen));
       }
     });
+  }
+
+  void onBackButtonTap() {
+    collectionGlobalNavigatorKey.currentState?.pop();
   }
 }

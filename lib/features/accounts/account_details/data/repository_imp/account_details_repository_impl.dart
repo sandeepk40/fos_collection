@@ -4,6 +4,7 @@ import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
+import "../../../../../core/utils/date_time_helper.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../../allocated_accounts/allocated_accounts_constants.dart";
@@ -87,6 +88,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                     city: addressElement.city,
                     addressLine2: addressElement.addressLine2,
                     addressLine1: addressElement.addressLine1,
+                    addressLine3: addressElement.addressLine3,
                     zipCode: addressElement.zipCode,
                   ))
               .toList(),
@@ -119,6 +121,9 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
     if (offlineAllocatedDbData.isNotEmpty) {
       return AccountDetailsEntity(
         isOffline: true,
+        srVisitReqStat: accountDetailsData.srVisitReqStat,
+        srVisitStatusDspDate: DateTimeHelper.parseDate(accountDetailsData.srVisitStatusDspDate ?? ""),
+        srVisitStatusExpDate: DateTimeHelper.parseDate(accountDetailsData.srVisitStatusExpDate ?? ""),
         customerDetailsEntity: CustomerDetailsEntity(),
         collateralDetailsEntity: CollateralDetailsEntity(
             vehicleColor: accountDetailsData.vehicleDetails?.vehicleColour,
@@ -140,6 +145,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                     city: e.city,
                     addressLine2: e.addressLine2,
                     addressLine1: e.addressLine1,
+                    addressLine3: e.addressLine3,
                     isAddressValid: e.isAddressValid,
                     zipCode: e.zipCode,
                   ))
@@ -182,6 +188,9 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
     return AccountDetailsEntity(
       alerts: alerts,
       hpaNumber: accountDetailsData.loanAccountNumber,
+      srVisitReqStat: accountDetailsData.srVisitReqStat,
+      srVisitStatusDspDate: DateTimeHelper.parseDate(accountDetailsData.srVisitStatusDspDate ?? ""),
+      srVisitStatusExpDate: DateTimeHelper.parseDate(accountDetailsData.srVisitStatusExpDate ?? ""),
       loanAccountBranchCode: accountDetailsData.loanAccountBranchCode,
       allocatedUser: accountDetailsData.allocatedUser,
       allocatedToCurrentUser: accountDetailsData.allocatedToCurrentUser,
@@ -201,6 +210,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                   city: e.city,
                   addressLine2: e.addressLine2,
                   addressLine1: e.addressLine1,
+                  addressLine3: e.addressLine3,
                   isAddressValid: e.isAddressValid,
                   zipCode: e.zipCode,
                 ))
@@ -244,6 +254,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                         city: e.city,
                         addressLine2: e.addressLine2,
                         addressLine1: e.addressLine1,
+                        addressLine3: e.addressLine3,
                         zipCode: e.zipCode,
                       ))
                   .toList(),
@@ -266,6 +277,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                         city: e.city,
                         addressLine2: e.addressLine2,
                         addressLine1: e.addressLine1,
+                        addressLine3: e.addressLine3,
                         zipCode: e.zipCode,
                       ))
                   .toList(),
@@ -357,6 +369,7 @@ class AccountDetailsRepositoryImpl extends AccountDetailsRepository {
                         city: e.city,
                         addressLine1: e.addressLine1,
                         addressLine2: e.addressLine2,
+                        addressLine3: e.addressLine3,
                         state: e.state,
                         zipCode: e.zipCode,
                       ))

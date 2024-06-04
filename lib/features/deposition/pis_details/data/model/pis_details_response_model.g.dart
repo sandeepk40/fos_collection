@@ -33,27 +33,23 @@ PISData _$PISDataFromJson(Map<String, dynamic> json) => PISData(
       payInSlipNo: json['payInSlipNo'] as String? ?? '',
       status: json['status'] as String? ?? '',
       totalAmount: (json['totalAmount'] as num?)?.toDouble() ?? 0,
-      imgSlip: json['imgSlip'] as String? ?? '',
-      imgSlipName: json['imgSlipName'] as String? ?? '',
       paymentMode: json['paymentMode'] as String? ?? '',
       pisCreationDate: json['pisCreationDate'] as String? ?? '',
       placeOfDeposit: json['placeOfDeposit'] as String? ?? '',
-      branch: json['branch'] as String? ?? '',
       receiptDetails: (json['receiptDetails'] as List<dynamic>?)
               ?.map((e) => ReceiptDetails.fromJson(e as Map<String, dynamic>))
               .toList() ??
           [],
       reason: json['reason'] as String? ?? '',
       reasonType: json['reasonType'] as String? ?? '',
-      bankDetailsWithAckSlipModel:
-          (json['bankDetailsWithAckSlip'] as List<dynamic>?)
-                  ?.map((e) => BankDetailWithAckSlipModel.fromJson(
-                      e as Map<String, dynamic>))
-                  .toList() ??
-              [],
+      ackSlipModel: (json['ackSlips'] as List<dynamic>?)
+              ?.map((e) => AckSlipModel.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          [],
       branchName: json['branchName'] as String? ?? '',
       branchCode: json['branchCode'] as String? ?? '',
       isCashCollectedOffline: json['isCashCollectedOffline'] as bool? ?? false,
+      tcCode: json['tcCode'] as String? ?? '',
     );
 
 Map<String, dynamic> _$PISDataToJson(PISData instance) => <String, dynamic>{
@@ -63,15 +59,13 @@ Map<String, dynamic> _$PISDataToJson(PISData instance) => <String, dynamic>{
       'totalAmount': instance.totalAmount,
       'paymentMode': instance.paymentMode,
       'placeOfDeposit': instance.placeOfDeposit,
-      'branch': instance.branch,
       'branchName': instance.branchName,
       'branchCode': instance.branchCode,
-      'imgSlip': instance.imgSlip,
-      'imgSlipName': instance.imgSlipName,
+      'tcCode': instance.tcCode,
       'reason': instance.reason,
       'reasonType': instance.reasonType,
       'receiptDetails': instance.receiptDetails,
-      'bankDetailsWithAckSlip': instance.bankDetailsWithAckSlipModel,
+      'ackSlips': instance.ackSlipModel,
       'isCashCollectedOffline': instance.isCashCollectedOffline,
     };
 
@@ -99,22 +93,15 @@ Map<String, dynamic> _$ReceiptDetailsToJson(ReceiptDetails instance) =>
       'status': instance.status,
     };
 
-BankDetailWithAckSlipModel _$BankDetailWithAckSlipModelFromJson(
-        Map<String, dynamic> json) =>
-    BankDetailWithAckSlipModel(
-      bankName: json['bankName'] as String? ?? '',
-      bankCode: json['bankCode'] as String? ?? '',
-      tcCode: json['tcCode'] as String? ?? '',
+AckSlipModel _$AckSlipModelFromJson(Map<String, dynamic> json) => AckSlipModel(
       acknowledgementSlip: json['acknowledgementSlip'] as String? ?? '',
-      acknowledgementSlipName: json['acknowledgementSlipName'] as String? ?? '',
+      acknowledgementSlipName: json['ackName'] as String? ?? '',
+      ackIndex: json['ackIndex'] as String? ?? '',
     );
 
-Map<String, dynamic> _$BankDetailWithAckSlipModelToJson(
-        BankDetailWithAckSlipModel instance) =>
+Map<String, dynamic> _$AckSlipModelToJson(AckSlipModel instance) =>
     <String, dynamic>{
-      'bankName': instance.bankName,
-      'bankCode': instance.bankCode,
-      'tcCode': instance.tcCode,
       'acknowledgementSlip': instance.acknowledgementSlip,
-      'acknowledgementSlipName': instance.acknowledgementSlipName,
+      'ackName': instance.acknowledgementSlipName,
+      'ackIndex': instance.ackIndex,
     };

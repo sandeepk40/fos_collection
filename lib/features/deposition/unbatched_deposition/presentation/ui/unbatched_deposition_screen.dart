@@ -1,5 +1,6 @@
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
+import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
@@ -7,7 +8,6 @@ import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:dls/widgets/chips/applications_chip_widget.dart";
 import "package:flutter/material.dart";
-import "package:flutter/scheduler.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 import "package:visibility_detector/visibility_detector.dart";
@@ -21,12 +21,15 @@ import "../../../../../core/extensions/collection_localization_extension.dart";
 import "../../../../../core/extensions/context_extensions.dart";
 import "../../../../../core/utils/common_utils.dart";
 import "../../../../../core/utils/user_restrictions_dialog_helper.dart";
+import "../../../../collection_dashboard/presentation/bloc/collection_dashboard_bloc.dart";
 import "../../../../common/services/domain/repository/battery_manager.dart";
 import "../../../../common/utils/battery_status_dialog_helper.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
 import "../../../bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
 import "../../../bank_branch_deposition/presentation/ui/bank_branch_deposition_screen.dart";
 import "../../../common/components/deposition_card_widget.dart";
+import "../../../pis_details/presentation/bloc/pis_details_bloc.dart";
+import "../../../pis_details/presentation/ui/pis_details_screen.dart";
 import "../../data/model/create_pay_in_slip_request_model.dart";
 import "../../domain/entities/create_pay_in_slip_entity.dart";
 import "../../domain/entities/unbatched_payment_entity.dart";
@@ -34,16 +37,186 @@ import "../bloc/deposition_bloc.dart";
 import "components/receipts_with_error_widget.dart";
 import "unbatched_deposition_actions.dart";
 
-class UnBatchedDepositionScreen extends StatelessWidget {
-  UnBatchedDepositionScreen({
+class DepositionScreen extends StatelessWidget {
+  DepositionScreen({
     Key? key,
     UnbatchedDepositionActions? actions,
   }) : super(key: key) {
     unbatchedDepositionActions = actions ?? UnbatchedDepositionActions();
   }
+
+  late final UnbatchedDepositionActions? unbatchedDepositionActions;
+  late final CreatePayInSlipEntity? createPayInSlipEntity;
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocConsumer<DepositionBloc, DepositionDataState>(
+        listener: (context, state) {
+      if (state.depositionState == DepositionStatus.failure) {
+        context.showSnackBarView(state.errorMessage ??
+            context.collectionCommonLocalization.failureText);
+      }
+      if (state.depositionState == DepositionStatus.createPayInSlipSuccess) {
+        createPayInSlipEntity = state.createPayInSlipEntity;
+        if (createPayInSlipEntity?.status.toLowerCase() == kSuccess) {
+          if (createPayInSlipEntity?.payInSlipNo?.isNotEmpty ?? false) {
+            _showCreatePisSuccessDialog(context, state);
+          } else {
+            _showErrorDialog(context);
+          }
+        }
+      } else if (state.depositionState == DepositionStatus.permissionCheck &&
+          state.restriction != null &&
+          state.restriction!.isNotEmpty) {
+        List<RestrictionType> restriction = state.restriction!;
+        UserRestrictionsDialogHelper.showPopUp(
+            buildContext: context, restrictionType: restriction.first);
+      }
+      if (state.depositionListener ==
+          DepositionListener.lowBatteryLevelWarning) {
+        BatteryStatusDialogHelper.showLowBatteryDialog(
+            buildContext: context,
+            batteryLevelStatus: BatteryLevelStatus.warning);
+      } else if (state.depositionListener ==
+          DepositionListener.lowBatteryLevelDanger) {
+        BatteryStatusDialogHelper.showLowBatteryDialog(
+            buildContext: context,
+            batteryLevelStatus: BatteryLevelStatus.danger);
+      }
+    }, builder: (context, state) {
+      return Container(
+        child: (state.rejectedPisDetailsEntity?.payInSlipNo != null &&
+                state.navigateTo == DepositionNavigatePage.rejectedPisPage)
+            ? BlocProvider(
+                create: (context) => PISDetailsBloc()
+                  ..add(
+                    ShowRejectedPISDetailsEvent(state.rejectedPisDetailsEntity),
+                  ),
+                child: PISDetailsScreen(showRectifyPage: true),
+              )
+            : UnBatchedDepositionScreen(
+                unbatchedDepositionActions: unbatchedDepositionActions,
+                isRectify: state.isRectify,
+              ),
+      );
+    });
+  }
+
+  void _showErrorDialog(BuildContext context) {
+    showDialog(
+        context: collectionGlobalNavigatorKey.currentContext!,
+        builder: (dialogContext) {
+          return CustomDialogBoxWidget(
+            title: context
+                .dispositionAndDepositionLocalization.rejectedPISErrorTitle,
+            primaryButtonTitle:
+                context.dispositionAndDepositionLocalization.rectifyNow,
+            image: AppAsset.document_failed,
+            isCloseButtonVisible: true,
+            onCloseButtonClick: () {
+              Navigator.pop(dialogContext);
+            },
+            onPrimaryButtonClick: () {
+              Navigator.pop(dialogContext);
+              context.read<DepositionBloc>().add(
+                  GetDepositionUnBatchedPaymentsEvent(
+                      depositionChipFilterType: DepositionChipFilterType.cash));
+              context
+                  .read<CollectionDashboardBloc>()
+                  .add(TabChangeEvent(tabIndex: 3));
+            },
+            subTitle: RichText(
+              textAlign: TextAlign.center,
+              text: TextSpan(
+                  text: context.dispositionAndDepositionLocalization
+                      .rejectedPISErrorMessage,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      fontSize: Constants.kSize14,
+                      color: context.getColor(AppColor.primary_black))),
+            ),
+          );
+        });
+  }
+
+  void _showCreatePisSuccessDialog(
+      BuildContext context, DepositionDataState state) {
+    bool isMultiplePis = (createPayInSlipEntity?.payInSlipNo?.length ?? 0) > 1;
+    showDialog(
+      context: collectionGlobalNavigatorKey.currentContext!,
+      builder: (dialogContext) {
+        return CustomDialogBoxWidget(
+          key: UnBatchedDepositionWidgetKeys.dialogKey,
+          image: AppAsset.document_success,
+          primaryButtonTitle:
+              context.dispositionAndDepositionLocalization.viewPayInSlipText,
+          isColumnButton: true,
+          isCloseButtonVisible: true,
+          primaryButtonWidth: Constants.kSize160,
+          onCloseButtonClick: () {
+            Navigator.pop(dialogContext);
+            context
+                .read<DepositionBloc>()
+                .add(GetDepositionUnBatchedPaymentsEvent());
+          },
+          onSecondaryButtonClick: () {
+            Navigator.pop(dialogContext);
+            context
+                .read<DepositionBloc>()
+                .add(GetDepositionUnBatchedPaymentsEvent());
+            _navigateToBankBranchDeposition(state);
+          },
+          onPrimaryButtonClick: () {
+            Navigator.pop(dialogContext);
+            context
+                .read<DepositionBloc>()
+                .add(GetDepositionUnBatchedPaymentsEvent());
+            unbatchedDepositionActions?.viewPISButtonClick(context);
+          },
+          secondaryButtonTitle: isMultiplePis
+              ? null
+              : context
+                  .dispositionAndDepositionLocalization.depositPayInSlipText,
+          title: isMultiplePis
+              ? context.dispositionAndDepositionLocalization
+                  .twoPayInSlipsGeneratedSuccessfullyText
+              : state.createPayInSlipEntity?.message ?? "",
+        );
+      },
+      barrierDismissible: false,
+    );
+  }
+
+  void _navigateToBankBranchDeposition(DepositionDataState state) {
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (pageRouteContext) {
+      final selectedFilterType =
+          state.unBatchedPaymentEntity?.selectedFilterType ??
+              DepositionChipFilterType.cash;
+      final unBatchedPaymentEntity = state.unBatchedPaymentEntity
+          ?.getUnBatchedPaymentTypeEntityByType(selectedFilterType);
+
+      return BankBranchDepositionScreen(
+        bankBranchDepositionEntity: BankBranchDepositionEntity(
+          payInSlipNo: state.createPayInSlipEntity?.payInSlipNo?.first ?? "",
+          paymentMode: selectedFilterType.name.toUpperCase(),
+          totalNoOfReceipts: unBatchedPaymentEntity?.totalReceipts ?? 0,
+          payInSlipAmount: unBatchedPaymentEntity?.totalAmount ?? 0.0,
+          receiptDetails: unBatchedPaymentEntity?.paymentTypeList ?? [],
+          isRectify: false,
+        ),
+      );
+    }));
+  }
+}
+
+class UnBatchedDepositionScreen extends StatelessWidget {
+  UnBatchedDepositionScreen(
+      {Key? key, this.unbatchedDepositionActions, this.isRectify});
+
   UnBatchedPaymentTypeEntity? unBatchedPaymentListEntity;
   CreatePayInSlipEntity? createPayInSlipEntity;
-  UnbatchedDepositionActions? unbatchedDepositionActions;
+  final UnbatchedDepositionActions? unbatchedDepositionActions;
+  final bool? isRectify;
   @override
   Widget build(BuildContext context) {
     return VisibilityDetector(
@@ -103,42 +276,26 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                   }
                 })
           ],
+          leadingIcon: (isRectify ?? false)
+              ? IconButton(
+                  icon: Icon(
+                    FOSIcons.back_icon,
+                    size: Constants.kSize16,
+                    color: context.getColor(AppColor.primary_dark_grey),
+                    semanticLabel: "backButton",
+                  ),
+                  onPressed: () {
+                    unbatchedDepositionActions?.onBackButtonTap();
+                  },
+                )
+              : null,
         ),
-        body: BlocConsumer<DepositionBloc, DepositionDataState>(
-          listener: (context, state) {
-            if (state.depositionState == DepositionStatus.failure) {
-              context.showSnackBarView(state.errorMessage ??
-                  context.collectionCommonLocalization.failureText);
-            }
-            if (state.depositionState ==
-                DepositionStatus.createPayInSlipSuccess) {
-              createPayInSlipEntity = state.createPayInSlipEntity;
-              if (createPayInSlipEntity?.status.toLowerCase() == kSuccess) {
-                _showCreatePisSuccessDialog(context, state);
-              }
-            } else if (state.depositionState ==
-                    DepositionStatus.permissionCheck &&
-                state.restriction != null &&
-                state.restriction!.isNotEmpty) {
-              List<RestrictionType> restriction = state.restriction!;
-              UserRestrictionsDialogHelper.showPopUp(
-                  buildContext: context, restrictionType: restriction.first);
-            }
-            if (state.depositionListener ==
-                DepositionListener.lowBatteryLevelWarning) {
-              BatteryStatusDialogHelper.showLowBatteryDialog(
-                  buildContext: context,
-                  batteryLevelStatus: BatteryLevelStatus.warning);
-            } else if (state.depositionListener ==
-                DepositionListener.lowBatteryLevelDanger) {
-              BatteryStatusDialogHelper.showLowBatteryDialog(
-                  buildContext: context,
-                  batteryLevelStatus: BatteryLevelStatus.danger);
-            }
-          },
+        body: BlocBuilder<DepositionBloc, DepositionDataState>(
           builder: (context, state) {
             if (state.depositionState == DepositionStatus.unBatchedSuccess ||
                 state.depositionState == DepositionStatus.initial ||
+                state.depositionState ==
+                    DepositionStatus.createPayInSlipFailure ||
                 state.depositionState ==
                     DepositionStatus.createPayInSlipSuccess) {
               DepositionChipFilterType selectedFilter =
@@ -167,18 +324,20 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                           spacing: Constants.kPadding8,
                           options: DepositionChipFilterType.values,
                           chipLabelBuilder: (DepositionChipFilterType option) {
-                            return _getFilterName(option, context);
+                            return _getFilterName(
+                                option, context, state.unBatchedPaymentEntity);
                           },
                           chipSuperScriptBuilder:
                               (DepositionChipFilterType option) => null,
                           defaultSelection: selectedFilter,
                           onChipSelection: (DepositionChipFilterType? val) {
-                            context.read<DepositionBloc>().add(
-                                  OnTapDepositionChipFilterTypeEvent(
-                                    depositionChipFilterType:
-                                        val ?? DepositionChipFilterType.cash,
-                                  ),
-                                );
+                            if (!state.isRectify) {
+                              context.read<DepositionBloc>().add(
+                                    OnTapDepositionChipFilterTypeEvent(
+                                        depositionChipFilterType: val ??
+                                            DepositionChipFilterType.cash),
+                                  );
+                            }
                           },
                           isScrollToMaxExtent: selectedFilter ==
                               DepositionChipFilterType.receiptsWithError,
@@ -348,99 +507,20 @@ class UnBatchedDepositionScreen extends StatelessWidget {
             createPayInSlipRequestModel: createPayInSlipRequest));
   }
 
-  String _getFilterName(DepositionChipFilterType option, BuildContext context) {
+  String _getFilterName(DepositionChipFilterType option, BuildContext context,
+      UnBatchedPaymentEntity? unBatchedPaymentEntity) {
     switch (option) {
-      case DepositionChipFilterType.cash:
-        return context.dispositionAndDepositionLocalization.cashOnline;
-      case DepositionChipFilterType.cashOffline:
-        return context.dispositionAndDepositionLocalization.cashOffline;
-      case DepositionChipFilterType.dD:
-        return context.dispositionAndDepositionLocalization.ddText;
-      case DepositionChipFilterType.cheque:
-        return context.dispositionAndDepositionLocalization.chequeText;
       case DepositionChipFilterType.receiptsWithError:
-        return context
-            .dispositionAndDepositionLocalization.receiptsWithErrorText;
+        return "${context.dispositionAndDepositionLocalization.receiptsWithErrorText} ${(unBatchedPaymentEntity?.receiptsWithErrorDetails?.totalReceipts ?? 0) == 0 ? "" : "(${unBatchedPaymentEntity?.receiptsWithErrorDetails?.totalReceipts})"}";
+      case DepositionChipFilterType.cash:
+        return "${context.dispositionAndDepositionLocalization.cashOnline} ${(unBatchedPaymentEntity?.cashListDetails?.totalReceipts ?? 0) == 0 ? "" : "(${unBatchedPaymentEntity?.cashListDetails?.totalReceipts})"}";
+      case DepositionChipFilterType.cashOffline:
+        return "${context.dispositionAndDepositionLocalization.cashOffline} ${(unBatchedPaymentEntity?.cashOfflineListDetails?.totalReceipts ?? 0) == 0 ? "" : "(${unBatchedPaymentEntity?.cashOfflineListDetails?.totalReceipts})"}";
+      case DepositionChipFilterType.dD:
+        return "${context.dispositionAndDepositionLocalization.ddText} ${((unBatchedPaymentEntity?.dDListDetails?.totalReceipts ?? 0) == 0) ? "" : "(${unBatchedPaymentEntity?.dDListDetails?.totalReceipts})"}";
+      case DepositionChipFilterType.cheque:
+        return "${context.dispositionAndDepositionLocalization.chequeText} ${(unBatchedPaymentEntity?.chequeListDetails?.totalReceipts ?? 0) == 0 ? "" : "(${unBatchedPaymentEntity?.chequeListDetails?.totalReceipts})"}";
     }
-  }
-
-  void _showCreatePisSuccessDialog(
-      BuildContext context, DepositionDataState state) {
-    bool isMultiplePis = (createPayInSlipEntity?.payInSlipNo?.length ?? 0) > 1;
-    showDialog(
-      context: collectionGlobalNavigatorKey.currentContext!,
-      builder: (dialogContext) {
-        return CustomDialogBoxWidget(
-          key: UnBatchedDepositionWidgetKeys.dialogKey,
-          image: AppAsset.document_success,
-          primaryButtonTitle:
-              context.dispositionAndDepositionLocalization.viewPayInSlipText,
-          isColumnButton: true,
-          isCloseButtonVisible: true,
-          primaryButtonWidth: Constants.kSize160,
-          onCloseButtonClick: () {
-            Navigator.pop(dialogContext);
-            context
-                .read<DepositionBloc>()
-                .add(GetDepositionUnBatchedPaymentsEvent());
-          },
-          onSecondaryButtonClick: () {
-            Navigator.pop(dialogContext);
-            context
-                .read<DepositionBloc>()
-                .add(GetDepositionUnBatchedPaymentsEvent());
-            _navigateToBankBranchDeposition(state: state, context: context);
-          },
-          onPrimaryButtonClick: () {
-            Navigator.pop(dialogContext);
-            context
-                .read<DepositionBloc>()
-                .add(GetDepositionUnBatchedPaymentsEvent());
-            unbatchedDepositionActions?.viewPISButtonClick(context);
-          },
-          secondaryButtonTitle: isMultiplePis
-              ? null
-              : context
-                  .dispositionAndDepositionLocalization.depositPayInSlipText,
-          title: isMultiplePis
-              ? context.dispositionAndDepositionLocalization
-                  .twoPayInSlipsGeneratedSuccessfullyText
-              : state.createPayInSlipEntity?.message ?? "",
-        );
-      },
-      barrierDismissible: false,
-    );
-  }
-
-  void _navigateToBankBranchDeposition(
-      {required DepositionDataState state, required BuildContext context}) {
-    collectionGlobalNavigatorKey.currentState
-        ?.push(MaterialPageRoute(builder: (pageRouteContext) {
-      final selectedFilterType =
-          state.unBatchedPaymentEntity?.selectedFilterType ??
-              DepositionChipFilterType.cash;
-      final unBatchedPaymentEntity = state.unBatchedPaymentEntity
-          ?.getUnBatchedPaymentTypeEntityByType(selectedFilterType);
-
-      final bankBranchDepositionEntity = BankBranchDepositionEntity(
-        payInSlipNo:
-            (state.createPayInSlipEntity?.payInSlipNo?.isNotEmpty ?? false)
-                ? state.createPayInSlipEntity!.payInSlipNo!.first
-                : "",
-        paymentMode: selectedFilterType == DepositionChipFilterType.cashOffline
-            ? DepositionChipFilterType.cash.name.toUpperCase()
-            : selectedFilterType.name.toUpperCase(),
-        totalNoOfReceipts: unBatchedPaymentEntity?.totalReceipts ?? 0,
-        payInSlipAmount: unBatchedPaymentEntity?.totalAmount ?? 0.0,
-        receiptDetails: unBatchedPaymentEntity?.paymentTypeList ?? [],
-        isRectify: false,
-        isCashCollectedOffline:
-            selectedFilterType == DepositionChipFilterType.cashOffline,
-      );
-      return BankBranchDepositionScreen(
-        bankBranchDepositionEntity: bankBranchDepositionEntity,
-      );
-    }));
   }
 
   bool _isUnBatchedPaymentListValid(List<ReceiptDataEntity>? receiptsList) {

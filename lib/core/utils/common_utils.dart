@@ -585,4 +585,16 @@ class CommonUtils {
         ? value.trim().split(" ").map((l) => l[0]).take(2).join()
         : "";
   }
+
+  static String capitalizeFirstLetter(String input) {
+    if (input.isEmpty) return input;
+    return input[0].toUpperCase() + input.substring(1);
+  }
+
+  static String capitalizeEachWord(String input) {
+    return input
+        .split(" ")
+        .map((word) => capitalizeFirstLetter(word))
+        .join(" ");
+  }
 }

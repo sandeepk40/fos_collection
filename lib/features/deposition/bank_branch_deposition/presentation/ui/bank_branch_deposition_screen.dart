@@ -1,7 +1,7 @@
-
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
+import "package:dls/widgets/drop_down/drop_down_widget.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
 import "../../../../../core/constants/deposition_widget_keys.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
@@ -96,7 +96,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
     return GestureDetector(
       onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
       child: Scaffold(
-        key:BankBranchDepositionWidgetKeys.bankBranchScaffold ,
+        key: BankBranchDepositionWidgetKeys.bankBranchScaffold,
         backgroundColor: context.getColor(AppColor.primary_background_white),
         appBar: AppBarFullScreenWidget(
           titleWidget: Text(
@@ -136,7 +136,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
               context.showSnackBarView(
                 state.errorMessage ??
                     context.collectionCommonLocalization.failureText,
-                key:BankBranchDepositionWidgetKeys.snackBar ,
+                key: BankBranchDepositionWidgetKeys.snackBar,
               );
             } else if (state.depositionState ==
                 BankBranchDepositionStateStatus.submitDepositionSuccess) {
@@ -144,7 +144,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                 context: collectionGlobalNavigatorKey.currentContext!,
                 builder: (context) {
                   return CustomDialogBoxWidget(
-                    key:BankBranchDepositionWidgetKeys.dialogKey,
+                    key: BankBranchDepositionWidgetKeys.dialogKey,
                     image: AppAsset.document_success,
                     primaryButtonTitle:
                         context.dispositionAndDepositionLocalization.okText,
@@ -254,45 +254,64 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                                 if (state.bankBranchDepositionEntity
                                         ?.placeOfDepositType ==
                                     PlaceOfDepositType.bank) ...[
+                                  DropdownWidget(
+                                    dropdownItems: state
+                                            .bankBranchDepositionEntity
+                                            ?.listBankDetails
+                                            ?.map((e) => e.branchName ?? "")
+                                            .toList() ??
+                                        [],
+                                    selectedItem: state
+                                            .bankBranchDepositionEntity
+                                            ?.selectedBankDetailEntity
+                                            ?.branchName ??
+                                        "",
+                                    labelText: context
+                                        .dispositionAndDepositionLocalization
+                                        .bankAccountText,
+                                    jsonKey: "FC_BankAccount",
+                                    isEditable: true,
+                                    isRemoveFloatingOverlay: true,
+                                    onDropDownSelection: (String? value) {
+                                      final selectedBankDetailEntity = state
+                                          .bankBranchDepositionEntity
+                                          ?.listBankDetails
+                                          ?.firstWhere(
+                                              (e) => e.branchName == value);
+                                      if (selectedBankDetailEntity != null) {
+                                        BlocProvider.of<
+                                                    BankBranchDepositionBloc>(
+                                                context)
+                                            .add(SelectBankAccountEvent(
+                                          selectedBankDetailEntity,
+                                        ));
+                                      }
+                                    },
+                                    isMandatory: true,
+                                  ),
+                                  const SizedBox(height: Constants.kSize12),
                                   ListView.builder(
                                       physics: NeverScrollableScrollPhysics(),
                                       shrinkWrap: true,
                                       itemCount: state
                                                   .bankBranchDepositionEntity
-                                                  ?.listBankBranchAckPisEntity
+                                                  ?.listAckPisEntity
                                                   .isEmpty ??
                                               false
                                           ? 1
-                                          : state
-                                              .bankBranchDepositionEntity
-                                              ?.listBankBranchAckPisEntity
-                                              .length,
+                                          : state.bankBranchDepositionEntity
+                                              ?.listAckPisEntity.length,
                                       itemBuilder: (context, index) {
-                                        return AddBankBranchAckPisWidget(
+                                        return AddAckPisWidget(
                                           index: index,
-                                          listBankDetails: state
-                                                  .bankBranchDepositionEntity
-                                                  ?.listBankDetails ??
-                                              [],
-                                          selectedBankBranchAckPisEntity: state
+                                          ackPisEntity: state
                                                       .bankBranchDepositionEntity
-                                                      ?.listBankBranchAckPisEntity
+                                                      ?.listAckPisEntity
                                                       .isEmpty ??
                                                   false
                                               ? null
                                               : state.bankBranchDepositionEntity
-                                                      ?.listBankBranchAckPisEntity[
-                                                  index],
-                                          onBankBranchSelection:
-                                              (selectedMappedBankDetailEntity) {
-                                            BlocProvider.of<
-                                                        BankBranchDepositionBloc>(
-                                                    context)
-                                                .add(SelectBankAccountEvent(
-                                              index,
-                                              selectedMappedBankDetailEntity,
-                                            ));
-                                          },
+                                                  ?.listAckPisEntity[index],
                                           onAckPisSelection: (selectedAckPis) {
                                             BlocProvider.of<
                                                         BankBranchDepositionBloc>(
@@ -303,14 +322,14 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                                                         selectedAckPis,
                                                     acknowledgementSlipName: (state
                                                                 .bankBranchDepositionEntity
-                                                                ?.listBankBranchAckPisEntity[
+                                                                ?.listAckPisEntity[
                                                                     index]
                                                                 .acknowledgementSlipName
                                                                 ?.isNotEmpty ??
                                                             false)
                                                         ? state
                                                             .bankBranchDepositionEntity
-                                                            ?.listBankBranchAckPisEntity[
+                                                            ?.listAckPisEntity[
                                                                 index]
                                                             .acknowledgementSlipName
                                                         : ""));
@@ -318,8 +337,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                                           onAckPisDelete: () {
                                             BlocProvider.of<
                                                         BankBranchDepositionBloc>(
-                                                    context
-                                          )
+                                                    context)
                                                 .add(
                                                     SelectAcknowledgmentSlipEvent(
                                                         index));
@@ -327,8 +345,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                                           deleteCardAction: (value) {
                                             BlocProvider.of<
                                                         BankBranchDepositionBloc>(
-                                                    context
-                                          )
+                                                    context)
                                                 .add(
                                                     DeleteBankBranchAckPisWidgetEvent(
                                                         value));
@@ -420,8 +437,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                                     ),
                                   ),
                                   const SizedBox(height: Constants.kSize20),
-                                ]
-                                else
+                                ] else
                                   const IgnorePointer(),
                               ],
                             )),

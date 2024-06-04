@@ -59,18 +59,15 @@ import 'collection_common_localizations_en.dart';
 /// be consistent with the languages listed in the CollectionCommonLocalizations.supportedLocales
 /// property.
 abstract class CollectionCommonLocalizations {
-  CollectionCommonLocalizations(String locale)
-      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  CollectionCommonLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
   static CollectionCommonLocalizations of(BuildContext context) {
-    return Localizations.of<CollectionCommonLocalizations>(
-        context, CollectionCommonLocalizations)!;
+    return Localizations.of<CollectionCommonLocalizations>(context, CollectionCommonLocalizations)!;
   }
 
-  static const LocalizationsDelegate<CollectionCommonLocalizations> delegate =
-      _CollectionCommonLocalizationsDelegate();
+  static const LocalizationsDelegate<CollectionCommonLocalizations> delegate = _CollectionCommonLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -82,8 +79,7 @@ abstract class CollectionCommonLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
     delegate,
     GlobalMaterialLocalizations.delegate,
     GlobalCupertinoLocalizations.delegate,
@@ -91,7 +87,9 @@ abstract class CollectionCommonLocalizations {
   ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en')
+  ];
 
   /// No description provided for @noInternetConnectionMessage.
   ///
@@ -1928,37 +1926,143 @@ abstract class CollectionCommonLocalizations {
   /// In en, this message translates to:
   /// **'This address was not found'**
   String get addressWasNotFound;
+
+  /// No description provided for @rejectedPisNotificationHeaderPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'PIS no.'**
+  String get rejectedPisNotificationHeaderPrefix;
+
+  /// No description provided for @rejectedPisNotificationHeaderSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'has been rejected.'**
+  String get rejectedPisNotificationHeaderSuffix;
+
+  /// No description provided for @rejectedPisNotificationBodyPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'PIS no.'**
+  String get rejectedPisNotificationBodyPrefix;
+
+  /// No description provided for @rejectedPisNotificationBodySuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'has been rejected by cashier. Please rectify and submit again.'**
+  String get rejectedPisNotificationBodySuffix;
+
+  /// No description provided for @superVisorJointVisitHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract flagged for supervisor joint visit.'**
+  String get superVisorJointVisitHeader;
+
+  /// No description provided for @superVisorFESelfHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract flagged for revisit.'**
+  String get superVisorFESelfHeader;
+
+  /// No description provided for @superVisorSelfVisitHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract flagged for supervisor self visit.'**
+  String get superVisorSelfVisitHeader;
+
+  /// No description provided for @autoClosedReceivedPaymentHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract auto completed for supervisor visit request'**
+  String get autoClosedReceivedPaymentHeader;
+
+  /// No description provided for @supervisorReviewCompletedHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Supervisor review completed'**
+  String get supervisorReviewCompletedHeader;
+
+  /// No description provided for @superVisorJointVisitDateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'have been flagged for supervisor joint visit, scheduled for'**
+  String get superVisorJointVisitDateBody;
+
+  /// No description provided for @superVisorJointVisitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'have been flagged for supervisor joint visit. Please contact supervisor and schedule a follow up based on his/her availability.'**
+  String get superVisorJointVisitBody;
+
+  /// No description provided for @superVisorFESelfDateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'have been flagged for revisit, scheduled for'**
+  String get superVisorFESelfDateBody;
+
+  /// No description provided for @superVisorFESelfBody.
+  ///
+  /// In en, this message translates to:
+  /// **'have been flagged for revisit. Please discuss with customer and schedule a follow up based on customer\'s availability.'**
+  String get superVisorFESelfBody;
+
+  /// No description provided for @superVisorSelfVisitDateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'have been flagged for supervisor self visit, scheduled for'**
+  String get superVisorSelfVisitDateBody;
+
+  /// No description provided for @superVisorSelfVisitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'have been flagged for supervisor self visit. Please contact supervisor and schedule a follow up based on his/her planned visit.'**
+  String get superVisorSelfVisitBody;
+
+  /// No description provided for @autoClosedReceivedPaymentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'have been auto completed for supervisor visit request as payment received.'**
+  String get autoClosedReceivedPaymentBody;
+
+  /// No description provided for @supervisorReviewCompletedBodyPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Supervisor review completed for'**
+  String get supervisorReviewCompletedBodyPrefix;
+
+  /// No description provided for @supervisorReviewCompletedBodySuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'. Please review the disposition posted by Supervisor.'**
+  String get supervisorReviewCompletedBodySuffix;
 }
 
-class _CollectionCommonLocalizationsDelegate
-    extends LocalizationsDelegate<CollectionCommonLocalizations> {
+class _CollectionCommonLocalizationsDelegate extends LocalizationsDelegate<CollectionCommonLocalizations> {
   const _CollectionCommonLocalizationsDelegate();
 
   @override
   Future<CollectionCommonLocalizations> load(Locale locale) {
-    return SynchronousFuture<CollectionCommonLocalizations>(
-        lookupCollectionCommonLocalizations(locale));
+    return SynchronousFuture<CollectionCommonLocalizations>(lookupCollectionCommonLocalizations(locale));
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_CollectionCommonLocalizationsDelegate old) => false;
 }
 
-CollectionCommonLocalizations lookupCollectionCommonLocalizations(
-    Locale locale) {
+CollectionCommonLocalizations lookupCollectionCommonLocalizations(Locale locale) {
+
+
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en':
-      return CollectionCommonLocalizationsEn();
+    case 'en': return CollectionCommonLocalizationsEn();
   }
 
   throw FlutterError(
-      'CollectionCommonLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-      'an issue with the localizations generation tool. Please file an issue '
-      'on GitHub with a reproducible sample app and the gen-l10n configuration '
-      'that was used.');
+    'CollectionCommonLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.'
+  );
 }

@@ -23,9 +23,8 @@ BankBranchDepositionRequestModel _$BankBranchDepositionRequestModelFromJson(
           ?.map((e) =>
               ReceiptDetailsRequestModel.fromJson(e as Map<String, dynamic>))
           .toList(),
-      bankDetailsWithAckSlip: (json['bankDetailsWithAckSlip'] as List<dynamic>?)
-          ?.map((e) =>
-              BankDetailsWithAckSlipModel.fromJson(e as Map<String, dynamic>))
+      ackSlips: (json['ackSlips'] as List<dynamic>?)
+          ?.map((e) => AckSlipModel.fromJson(e as Map<String, dynamic>))
           .toList(),
       reason: json['reason'] as String?,
       reasonType: json['reasonType'] as String?,
@@ -34,6 +33,8 @@ BankBranchDepositionRequestModel _$BankBranchDepositionRequestModelFromJson(
           ?.map((e) => e as String)
           .toList(),
       execBranchCode: json['execBranchCode'] as String?,
+      bankCode: json['bankCode'] as String?,
+      tcCode: json['tcCode'] as String?,
     );
 
 Map<String, dynamic> _$BankBranchDepositionRequestModelToJson(
@@ -55,8 +56,9 @@ Map<String, dynamic> _$BankBranchDepositionRequestModelToJson(
       'cancelPisNumbers': instance.cancelPisNumbers,
       'receiptDetails':
           instance.receiptDetails?.map((e) => e.toJson()).toList(),
-      'bankDetailsWithAckSlip':
-          instance.bankDetailsWithAckSlip?.map((e) => e.toJson()).toList(),
+      'ackSlips': instance.ackSlips?.map((e) => e.toJson()).toList(),
+      'bankCode': instance.bankCode,
+      'tcCode': instance.tcCode,
       'execBranchCode': instance.execBranchCode,
     };
 
@@ -86,22 +88,15 @@ Map<String, dynamic> _$ReceiptDetailsRequestModelToJson(
       'status': instance.status,
     };
 
-BankDetailsWithAckSlipModel _$BankDetailsWithAckSlipModelFromJson(
-        Map<String, dynamic> json) =>
-    BankDetailsWithAckSlipModel(
-      branchName: json['branchName'] as String?,
-      bankCode: json['bankCode'] as int?,
-      tcCode: json['tcCode'] as String?,
+AckSlipModel _$AckSlipModelFromJson(Map<String, dynamic> json) => AckSlipModel(
       acknowledgementSlip: json['acknowledgementSlip'] as String?,
-      acknowledgementSlipName: json['acknowledgementSlipName'] as String?,
+      ackName: json['ackName'] as String?,
+      ackIndex: json['ackIndex'] as String?,
     );
 
-Map<String, dynamic> _$BankDetailsWithAckSlipModelToJson(
-        BankDetailsWithAckSlipModel instance) =>
+Map<String, dynamic> _$AckSlipModelToJson(AckSlipModel instance) =>
     <String, dynamic>{
-      'branchName': instance.branchName,
-      'bankCode': instance.bankCode,
-      'tcCode': instance.tcCode,
       'acknowledgementSlip': instance.acknowledgementSlip,
-      'acknowledgementSlipName': instance.acknowledgementSlipName,
+      'ackName': instance.ackName,
+      'ackIndex': instance.ackIndex,
     };

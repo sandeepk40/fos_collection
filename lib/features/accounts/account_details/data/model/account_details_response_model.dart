@@ -98,6 +98,15 @@ class AccountDetailsData {
   @JsonKey(name: "loanBankAccount")
   LoanBankAccount? loanBankAccount;
 
+  @JsonKey(name: "srVisitReqStat", defaultValue: "")
+  final String? srVisitReqStat;
+
+  @JsonKey(name: "srVisitStatusDspDate", defaultValue: "")
+  final String? srVisitStatusDspDate;
+
+  @JsonKey(name: "srVisitStatusExpDate", defaultValue: "")
+  final String? srVisitStatusExpDate;
+
   AccountDetailsData(
       {this.loanAccountNumber,
       this.accountType,
@@ -116,7 +125,10 @@ class AccountDetailsData {
       this.isPresettlementApproved,
       this.isSettlementApproved,
       this.settlementValidTill,
-      this.loanBankAccount});
+      this.loanBankAccount,
+      this.srVisitReqStat,
+      this.srVisitStatusDspDate,
+      this.srVisitStatusExpDate});
 
   factory AccountDetailsData.fromJson(Map<String, dynamic> json) =>
       _$AccountDetailsDataFromJson(json);
@@ -238,6 +250,9 @@ class Address {
   @JsonKey(name: "addressLine2", defaultValue: "")
   late String? addressLine2;
 
+  @JsonKey(name: "addressLine3", defaultValue: "")
+  late String? addressLine3;
+
   @JsonKey(name: "city", defaultValue: "")
   late String? city;
 
@@ -256,6 +271,7 @@ class Address {
   Address(
       {this.addressLine1,
       this.addressLine2,
+      this.addressLine3,
       this.city,
       this.state,
       this.type,

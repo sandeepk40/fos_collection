@@ -36,7 +36,8 @@ class CollectionDashboardDataState extends CollectionDashboardState {
       bool? isShowLoader,
       CollectionDashboardToastMessage? toastMessage,
       CollectionDashboardAlert? alert,
-      DepositionChipFilterType? depositionChipFilterType}) {
+      DepositionChipFilterType? depositionChipFilterType,
+      DepositionNavigatePage? depositionNavigatePage}) {
     return CollectionDashboardDataState(
         key: key ?? this.key,
         tabIndex: tabIndex ?? this.tabIndex,
@@ -46,7 +47,8 @@ class CollectionDashboardDataState extends CollectionDashboardState {
         isShowLoader: isShowLoader,
         alert: alert,
         toastMessage: toastMessage,
-        depositionChipFilterType: depositionChipFilterType);
+        depositionChipFilterType: depositionChipFilterType,
+        depositionNavigatePage: depositionNavigatePage);
   }
 
   final Key? key;
@@ -58,6 +60,7 @@ class CollectionDashboardDataState extends CollectionDashboardState {
   final CollectionDashboardToastMessage? toastMessage;
   final CollectionDashboardAlert? alert;
   final DepositionChipFilterType? depositionChipFilterType;
+  final DepositionNavigatePage? depositionNavigatePage;
 
   const CollectionDashboardDataState(
       {this.key,
@@ -68,7 +71,8 @@ class CollectionDashboardDataState extends CollectionDashboardState {
       this.isShowLoader,
       this.toastMessage,
       this.alert,
-      this.depositionChipFilterType});
+      this.depositionChipFilterType,
+      this.depositionNavigatePage});
 
   @override
   List<Object?> get props => [
@@ -80,6 +84,7 @@ class CollectionDashboardDataState extends CollectionDashboardState {
         isShowLoader,
         toastMessage,
         alert,
-        depositionChipFilterType
+        depositionChipFilterType,
+        depositionNavigatePage
       ];
 }

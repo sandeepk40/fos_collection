@@ -483,10 +483,15 @@ const String kSupervisorVisitAbmAcmNotificationType = "SUPERVISOR_VISIT";
 const String kNACHNotificationType = "NACH_NOTIFICATIONS";
 const String kFESRVisitNotificationType = "FE_SR_VISIT";
 const String kABMACMSRVisitNotificationType = "ABM_ACM_SR_VISIT";
+const String kRejectedPisNotificationType = "REJECTED_PIS";
 const String kFESelfNotificationSubType = "FE Revisit";
-const String kFEJointNotificationSubType = "Supervisor joint visit";
-const String kABMACMSelfNotificationSubType = "Supervisor self visit";
-const String kABMACMJointNotificationSubType = "Supervisor joint visit";
+const String kSupervisorSelfNotificationSubType = "Supervisor self visit";
+const String kSupervisorJointNotificationSubType = "Supervisor joint visit";
+const String kSupervisorReviewCompletedNotificationSubType =
+    "Supervisor review completed";
+const String kAutoClosedReceivedPaymentNotificationSubType =
+    "Auto Closed – Received Payment";
+const String kSuperVisorVisitNotificationType = "SR_VISIT_COMPLETE";
 const String kAllocatedAccountsScreen = "Allocated Accounts Screen";
 const String kNPA = "NPA";
 const String kPNPA = "PNPA";
@@ -584,3 +589,8 @@ const String kVisitRequestsValue = "Supervisor Visit Needed";
 const String kRepoSuggestedValue = "Repo Suggested";
 const String kLegalSuggestedValue = "Legal Suggested";
 const String kSuccessText = "Success";
+
+//Deposition: ReasonType pis
+const String kShortAmountSubmitted = "SHORT_AMOUNT_SUBMITTED";
+const String kExcessAmountSubmitted = "EXCESS_AMOUNT_SUBMITTED";
+const String kUnclearAck = "UNCLEAR_ACKNOWLEDGEMENT";

@@ -4,6 +4,7 @@ enum DepositionStatus {
   initial,
   unBatchedSuccess,
   createPayInSlipSuccess,
+  createPayInSlipFailure,
   permissionCheck,
   failure,
   none,
@@ -15,25 +16,35 @@ enum DepositionListener {
 }
 
 class DepositionDataState extends Equatable {
-  DepositionDataState copyWith({
-    Key? key,
-    final DepositionStatus? depositionState,
-    final String? errorMessage,
-    final UnBatchedPaymentEntity? unBatchedPaymentEntity,
-    final CreatePayInSlipEntity? createPayInSlipEntity,
-    List<RestrictionType>? restriction,
-    DepositionListener? depositionListener,
-  }) {
+  DepositionDataState copyWith(
+      {Key? key,
+      final DepositionStatus? depositionState,
+      final String? errorMessage,
+      final UnBatchedPaymentEntity? unBatchedPaymentEntity,
+      final CreatePayInSlipEntity? createPayInSlipEntity,
+      List<RestrictionType>? restriction,
+      DepositionListener? depositionListener,
+      final PISDetailsEntity? rejectedPisDetailsEntity,
+      //final RectifyPisEntity? rectifyPisEntity,
+      final bool? isRectify,
+      final BankBranchDepositionEntity? bankBranchDepositionEntity,
+      final DepositionNavigatePage? navigateTo}) {
     return DepositionDataState(
-      key: key ?? this.key,
-      depositionState: depositionState ?? this.depositionState,
-      unBatchedPaymentEntity:
-          unBatchedPaymentEntity?.copyWith() ?? this.unBatchedPaymentEntity,
-      createPayInSlipEntity:
-          createPayInSlipEntity?.copyWith() ?? this.createPayInSlipEntity,
-      restriction: restriction ?? null,
-      depositionListener: depositionListener ?? null,
-    );
+        key: key ?? this.key,
+        depositionState: depositionState ?? this.depositionState,
+        unBatchedPaymentEntity:
+            unBatchedPaymentEntity?.copyWith() ?? this.unBatchedPaymentEntity,
+        createPayInSlipEntity:
+            createPayInSlipEntity?.copyWith() ?? this.createPayInSlipEntity,
+        restriction: restriction ?? null,
+        depositionListener: depositionListener ?? null,
+        rejectedPisDetailsEntity: rejectedPisDetailsEntity?.copyWith() ??
+            this.rejectedPisDetailsEntity,
+        //rectifyPisEntity: rectifyPisEntity?.copyWith() ?? this.rectifyPisEntity,
+        isRectify: isRectify ?? false,
+        bankBranchDepositionEntity:
+            bankBranchDepositionEntity ?? this.bankBranchDepositionEntity,
+        navigateTo: navigateTo ?? this.navigateTo);
   }
 
   final DepositionStatus depositionState;
@@ -43,16 +54,25 @@ class DepositionDataState extends Equatable {
   final CreatePayInSlipEntity? createPayInSlipEntity;
   final List<RestrictionType>? restriction;
   final DepositionListener? depositionListener;
+  final PISDetailsEntity? rejectedPisDetailsEntity;
+  //final RectifyPisEntity? rectifyPisEntity;
+  final bool isRectify;
+  final BankBranchDepositionEntity? bankBranchDepositionEntity;
+  final DepositionNavigatePage? navigateTo;
 
-  const DepositionDataState({
-    this.depositionState = DepositionStatus.initial,
-    this.key,
-    this.errorMessage,
-    this.unBatchedPaymentEntity,
-    this.createPayInSlipEntity,
-    this.restriction,
-    this.depositionListener,
-  });
+  const DepositionDataState(
+      {this.depositionState = DepositionStatus.initial,
+      this.key,
+      this.errorMessage,
+      this.unBatchedPaymentEntity,
+      this.createPayInSlipEntity,
+      this.restriction,
+      this.depositionListener,
+      this.rejectedPisDetailsEntity,
+      // this.rectifyPisEntity,
+      this.isRectify = false,
+      this.bankBranchDepositionEntity,
+      this.navigateTo});
 
   @override
   List<Object?> get props => [
@@ -61,5 +81,10 @@ class DepositionDataState extends Equatable {
         unBatchedPaymentEntity,
         createPayInSlipEntity,
         restriction,
+        rejectedPisDetailsEntity,
+        //rectifyPisEntity,
+        isRectify,
+        bankBranchDepositionEntity,
+        navigateTo
       ];
 }

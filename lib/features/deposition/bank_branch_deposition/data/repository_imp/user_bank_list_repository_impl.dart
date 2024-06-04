@@ -29,10 +29,10 @@ class UserBankListRepositoryImpl extends UserBankListRepository {
     try {
       UserMappedBankResponseModel responseModel = await _userBankListApi
           .getBankListMappedToUser(branchCode: branchCode);
-      final listMappedBaknDetails = _mapUserMappedBankDetails(responseModel);
+      final listMappedBankDetails = _mapUserMappedBankDetails(responseModel);
       switch (checkResponseStatus(responseModel.status.toLowerCase())) {
         case APIStatus.success:
-          return Result.success(listMappedBaknDetails);
+          return Result.success(listMappedBankDetails);
         case APIStatus.failure:
           return Result.failure(responseModel.errorResponse);
       }

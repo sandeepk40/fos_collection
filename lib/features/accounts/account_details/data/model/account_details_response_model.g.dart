@@ -89,6 +89,9 @@ AccountDetailsData _$AccountDetailsDataFromJson(Map<String, dynamic> json) =>
           ? null
           : LoanBankAccount.fromJson(
               json['loanBankAccount'] as Map<String, dynamic>),
+      srVisitReqStat: json['srVisitReqStat'] as String? ?? '',
+      srVisitStatusDspDate: json['srVisitStatusDspDate'] as String? ?? '',
+      srVisitStatusExpDate: json['srVisitStatusExpDate'] as String? ?? '',
     );
 
 Map<String, dynamic> _$AccountDetailsDataToJson(AccountDetailsData instance) =>
@@ -111,6 +114,9 @@ Map<String, dynamic> _$AccountDetailsDataToJson(AccountDetailsData instance) =>
       'isSettlementApproved': instance.isSettlementApproved,
       'settlementvalidtill': instance.settlementValidTill,
       'loanBankAccount': instance.loanBankAccount,
+      'srVisitReqStat': instance.srVisitReqStat,
+      'srVisitStatusDspDate': instance.srVisitStatusDspDate,
+      'srVisitStatusExpDate': instance.srVisitStatusExpDate,
     };
 
 PrimaryBorrower _$PrimaryBorrowerFromJson(Map<String, dynamic> json) =>
@@ -184,6 +190,7 @@ Map<String, dynamic> _$ContactNumberToJson(ContactNumber instance) =>
 Address _$AddressFromJson(Map<String, dynamic> json) => Address(
       addressLine1: json['addressLine1'] as String? ?? '',
       addressLine2: json['addressLine2'] as String? ?? '',
+      addressLine3: json['addressLine3'] as String? ?? '',
       city: json['city'] as String? ?? '',
       state: json['state'] as String? ?? '',
       type: json['type'] as String? ?? '',
@@ -194,6 +201,7 @@ Address _$AddressFromJson(Map<String, dynamic> json) => Address(
 Map<String, dynamic> _$AddressToJson(Address instance) => <String, dynamic>{
       'addressLine1': instance.addressLine1,
       'addressLine2': instance.addressLine2,
+      'addressLine3': instance.addressLine3,
       'city': instance.city,
       'state': instance.state,
       'type': instance.type,

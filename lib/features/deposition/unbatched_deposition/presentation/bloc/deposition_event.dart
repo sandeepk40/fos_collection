@@ -10,7 +10,10 @@ abstract class DepositionEvent extends Equatable {
 
 class GetDepositionUnBatchedPaymentsEvent extends DepositionEvent {
   final DepositionChipFilterType? depositionChipFilterType;
-  const GetDepositionUnBatchedPaymentsEvent({this.depositionChipFilterType});
+  final DepositionNavigatePage? navigateTo;
+
+  const GetDepositionUnBatchedPaymentsEvent(
+      {this.depositionChipFilterType, this.navigateTo});
 }
 
 class OnTapDepositionChipFilterTypeEvent extends DepositionEvent {
@@ -26,3 +29,8 @@ class ConfirmDepositionUnBatchedPaymentsEvent extends DepositionEvent {
 }
 
 class GetBatteryLevelDepositionEvent extends DepositionEvent {}
+
+class FromRectifyClickEvent extends DepositionEvent {
+  final RectifyPisEntity? rectifyPisEntity;
+  FromRectifyClickEvent({this.rectifyPisEntity});
+}

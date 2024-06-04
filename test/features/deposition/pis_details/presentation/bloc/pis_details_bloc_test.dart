@@ -1,5 +1,6 @@
 import "package:dio/dio.dart";
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/features/deposition/bank_branch_deposition/domain/entities/bank_branch_ack_pis_entity.dart";
 import "package:fos_collection/features/deposition/pis_details/data/datasource/remote/pis_details_api.dart";
 import "package:fos_collection/features/deposition/pis_details/data/model/pis_details_request_model.dart";
 import "package:fos_collection/features/deposition/pis_details/data/repository_imp/pis_details_repository_impl.dart";
@@ -51,8 +52,9 @@ void main() {
       branchOfDeposit: "HDFC - CA - 57500000466620",
       pisCreationDate: "24 May 2023",
       payInSlipNo: "75628889423176129",
-      imgSlip: "",
-      imgSlipName: "img1",
+      listAckPisEntity: [
+        AckPisEntity(acknowledgementSlipName: "", acknowledgementSlip: ""),
+      ],
       totalAmount: 20000,
       paymentMode: "cash",
       status: "completed",

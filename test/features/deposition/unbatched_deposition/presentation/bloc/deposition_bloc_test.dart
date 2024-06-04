@@ -3,15 +3,17 @@ import "package:flutter/foundation.dart";
 import "package:flutter/services.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/collection_enums.dart";
+import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
 import "package:fos_collection/features/common/services/domain/repository/battery_manager.dart";
 import "package:fos_collection/features/common/user_location/data/local/user_location_db_data_source.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/data/datasource/remote/create_pay_in_slip_api.dart";
-import "package:fos_collection/features/deposition/unbatched_deposition/data/datasource/remote/unbatched_deposition_api.dart";
+import "package:fos_collection/features/deposition/unbatched_deposition/data/datasource/remote/payment_deposition_api.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/data/model/create_pay_in_slip_request_model.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/data/repository_imp/create_pay_in_slip_repository_impl.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/data/repository_imp/deposition_repository_impl.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/domain/entities/create_pay_in_slip_entity.dart";
+import "package:fos_collection/features/deposition/unbatched_deposition/domain/entities/deposition_entity.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/presentation/bloc/deposition_bloc.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
@@ -23,8 +25,7 @@ import "package:network/utils/connectivity_info.dart";
 class MockNetworkConnectivityInfo extends Mock
     implements NetworkConnectivityInfo {}
 
-class MockUnBatchedDepositionApi extends Mock
-    implements UnBatchedDepositionApi {
+class MockUnBatchedDepositionApi extends Mock implements DepositionPaymentApi {
   MockUnBatchedDepositionApi(MockDio mockDio);
 }
 
@@ -148,6 +149,9 @@ void main() {
     ),
   );
 
+  DepositionEntity depostionEntity =
+      DepositionEntity(unBatchedPaymentEntity: unBatchedPaymentEntity);
+
   CreatePayInSlipEntity createPayInSlipEntity = CreatePayInSlipEntity(
       status: "success", message: "Pay-in slip generated successfully");
 
@@ -173,28 +177,29 @@ void main() {
         "emits DepositionCompletedState when GetDepositionUnBatchedPaymentsEvent is added and verify function called",
         () async {
       // Arrange
-      when(() => mockDepositionRepositoryImpl.fetchUnBatchedPayments())
-          .thenAnswer((_) => Future.value(Success(unBatchedPaymentEntity)));
+      when(() => mockDepositionRepositoryImpl.fetchDepositionPayment())
+          .thenAnswer((_) => Future.value(Success(depostionEntity)));
       // Act
       depositionBloc.add(GetDepositionUnBatchedPaymentsEvent());
       await untilCalled(
-          () => mockDepositionRepositoryImpl.fetchUnBatchedPayments());
+          () => mockDepositionRepositoryImpl.fetchDepositionPayment());
       // Assert
-      verify(() => mockDepositionRepositoryImpl.fetchUnBatchedPayments());
+      verify(() => mockDepositionRepositoryImpl.fetchDepositionPayment());
     });
 
     test(
         "emits DepositionCompletedState when GetDepositionUnBatchedPaymentsEvent is added",
         () async {
       // Arrange
-      when(() => mockDepositionRepositoryImpl.fetchUnBatchedPayments())
-          .thenAnswer((_) => Future.value(Success(unBatchedPaymentEntity)));
+      when(() => mockDepositionRepositoryImpl.fetchDepositionPayment())
+          .thenAnswer((_) => Future.value(Success(depostionEntity)));
 
       var initialState = depositionBloc.state
           .copyWith(depositionState: DepositionStatus.initial);
       var unBatchedSuccessState = depositionBloc.state.copyWith(
           depositionState: DepositionStatus.unBatchedSuccess,
-          unBatchedPaymentEntity: unBatchedPaymentEntity);
+          unBatchedPaymentEntity: unBatchedPaymentEntity,
+          navigateTo: DepositionNavigatePage.rejectedPisPage);
       //assert Later
       final expectedStates = [initialState, unBatchedSuccessState];
       expectLater(depositionBloc.stream, emitsInOrder(expectedStates));
@@ -202,14 +207,14 @@ void main() {
       // Act
       depositionBloc.add(GetDepositionUnBatchedPaymentsEvent());
       await untilCalled(
-          () => mockDepositionRepositoryImpl.fetchUnBatchedPayments());
+          () => mockDepositionRepositoryImpl.fetchDepositionPayment());
     });
 
     test(
         "emits DepositionFailedState when GetDepositionUnBatchedPaymentsEvent is added and Failed",
         () async {
       // Arrange
-      when(() => mockDepositionRepositoryImpl.fetchUnBatchedPayments())
+      when(() => mockDepositionRepositoryImpl.fetchDepositionPayment())
           .thenAnswer((_) => Future.value(Fail(ErrorResponse("", ["Error"]))));
       var initialState = depositionBloc.state
           .copyWith(depositionState: DepositionStatus.initial);
@@ -225,20 +230,21 @@ void main() {
       // Act
       depositionBloc.add(GetDepositionUnBatchedPaymentsEvent());
       await untilCalled(
-          () => mockDepositionRepositoryImpl.fetchUnBatchedPayments());
+          () => mockDepositionRepositoryImpl.fetchDepositionPayment());
     });
 
     test(
         "emits DepositionCompletedState when OnTapDepositionChipFilterTypeEvent triggered with cash type",
         () async {
       // Arrange
-      when(() => mockDepositionRepositoryImpl.fetchUnBatchedPayments())
-          .thenAnswer((_) => Future.value(Success(unBatchedPaymentEntity)));
+      when(() => mockDepositionRepositoryImpl.fetchDepositionPayment())
+          .thenAnswer((_) => Future.value(Success(depostionEntity)));
       var initialState = depositionBloc.state
           .copyWith(depositionState: DepositionStatus.initial);
       var unBatchedSuccessState = depositionBloc.state.copyWith(
           depositionState: DepositionStatus.unBatchedSuccess,
-          unBatchedPaymentEntity: unBatchedPaymentEntity);
+          unBatchedPaymentEntity: unBatchedPaymentEntity,
+          navigateTo: DepositionNavigatePage.rejectedPisPage);
       //assert Later
       final expectedStates = [initialState, unBatchedSuccessState];
       expectLater(depositionBloc.stream, emitsInOrder(expectedStates));
@@ -246,7 +252,7 @@ void main() {
       //action
       depositionBloc.add(GetDepositionUnBatchedPaymentsEvent());
       await untilCalled(
-          () => mockDepositionRepositoryImpl.fetchUnBatchedPayments());
+          () => mockDepositionRepositoryImpl.fetchDepositionPayment());
       depositionBloc.add(OnTapDepositionChipFilterTypeEvent(
           depositionChipFilterType: DepositionChipFilterType.cash));
     });

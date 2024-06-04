@@ -5,6 +5,7 @@ import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
+import "../../../../../core/utils/network_helper.dart";
 import "../../../../../network/network_service.dart";
 import "../../data/datasource/remote/pis_details_api.dart";
 import "../../data/model/pis_details_request_model.dart";
@@ -24,9 +25,11 @@ class PISDetailsBloc extends Bloc<PISDetailsEvent, PISDetailsState> {
         PISDetailsRepositoryImpl(
           networkInfo: NetworkConnectivityInfo(),
           pisDetailsApi: PISDetailsApi(CollectionNetworkClient().dio),
+          //pisDetailsApi: PISDetailsApi(DioHelper.getDioClientMockoon()),
         );
 
     on<GetPISDetailsEvent>(_getPISDetailsEvent);
+    on<ShowRejectedPISDetailsEvent>(_showRejectedPISDetailsEvent);
   }
 
   FutureOr<void> _getPISDetailsEvent(
@@ -49,9 +52,17 @@ class PISDetailsBloc extends Bloc<PISDetailsEvent, PISDetailsState> {
   }
 
   void _handleSuccess(
-      Emitter<PISDetailsState> emit, PISDetailsEntity pisDetailsEntity) {
-    PISDetailsEntity entity = pisDetailsEntity;
+      Emitter<PISDetailsState> emit, PISDetailsEntity? pisDetailsEntity) {
+    PISDetailsEntity? entity = pisDetailsEntity;
     emit(state.copyWith(
         pisDetailsState: PISDetailsStatus.success, pisDetailsEntity: entity));
+  }
+
+  FutureOr<void> _showRejectedPISDetailsEvent(
+      ShowRejectedPISDetailsEvent event, Emitter<PISDetailsState> emit) async {
+    emit(state.copyWith(pisDetailsState: PISDetailsStatus.initial));
+
+    pisDetailsEntity = event.rejectedPisDetailsEntity;
+    _handleSuccess(emit, event.rejectedPisDetailsEntity);
   }
 }

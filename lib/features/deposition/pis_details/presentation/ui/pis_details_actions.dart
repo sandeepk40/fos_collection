@@ -1,9 +1,22 @@
 import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
 
+import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_constants.dart";
+import "../../../../../core/constants/app_route.dart";
 import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
 import "../../../bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
 import "../../../bank_branch_deposition/presentation/ui/bank_branch_deposition_screen.dart";
+import "../../../cancel_pay_in_slip/presentation/bloc/cancel_pis_bloc.dart";
+import "../../../cancel_pay_in_slip/presentation/ui/cancel_pay_in_slip_screen.dart";
+import "../../../remove_receipt_error/presentation/bloc/remove_error_receipts_bloc.dart";
+import "../../../remove_receipt_error/presentation/ui/remove_error_receipts_screen.dart";
+import "../../../report_error_on_receipt/presentation/bloc/report_error_on_receipt_bloc.dart";
+import "../../../report_error_on_receipt/presentation/ui/report_error_on_receipt_screen.dart";
+import "../../../unbatched_deposition/presentation/bloc/deposition_bloc.dart";
+import "../../../unbatched_deposition/presentation/ui/unbatched_deposition_screen.dart";
+import "../../../view_pay_in_slip/presentation/bloc/view_pay_in_slip_bloc.dart";
+import "../../../view_pay_in_slip/presentation/ui/view_pay_in_slip_screen.dart";
 import "../bloc/pis_details_state.dart";
 
 class PISDetailsActions {
@@ -44,5 +57,97 @@ class PISDetailsActions {
         ),
       );
     }
+  }
+
+  Future<void> navigateToDepositionScreen(
+      BuildContext context, PISDetailsState state) async {
+    if (state.rectifyPisEntity != null) {
+      collectionGlobalNavigatorKey.currentState?.push(
+        MaterialPageRoute(
+          builder: (context) {
+            return BlocProvider(
+              create: (context) => DepositionBloc()
+                ..add(FromRectifyClickEvent(
+                    rectifyPisEntity: state.rectifyPisEntity)),
+              child: DepositionScreen(),
+            );
+          },
+        ),
+      );
+    }
+  }
+
+  Future<void> onReportErrorKebabMenuTap(context) async {
+    collectionGlobalNavigatorKey.currentState
+        ?.push(MaterialPageRoute(builder: (context) {
+      return BlocProvider(
+        create: (context) =>
+            ReportErrorOnReceiptBloc()..add(GetReportErrorOnReceiptsEvent()),
+        child: ReportErrorOnReceiptScreen(),
+      );
+    })).then((value) {
+      if (value != null && (value is bool)) {
+        BlocProvider.of<DepositionBloc>(context).add(
+            GetDepositionUnBatchedPaymentsEvent(
+                depositionChipFilterType:
+                    DepositionChipFilterType.receiptsWithError,
+                navigateTo: DepositionNavigatePage.unBatchedDepositionScreen));
+      }
+    });
+    ;
+  }
+
+  Future<void> onViewPISKebabMenuTap() async {
+    collectionGlobalNavigatorKey.currentState?.push(
+      MaterialPageRoute(
+        settings: RouteSettings(name: AppRouteNames.viewPayInSlip),
+        builder: (context) {
+          return BlocProvider(
+            create: (context) =>
+                ViewPayInSlipBloc()..add(GetViewPaySlipEvent()),
+            child: ViewPayInSlipScreen(),
+          );
+        },
+      ),
+    );
+  }
+
+  Future<void> onCancelPISKebabMenuTap(context) async {
+    collectionGlobalNavigatorKey.currentState?.push(
+      MaterialPageRoute(
+        builder: (context) {
+          return BlocProvider(
+            create: (context) => CancelPISBloc()..add(GetPISListEvent()),
+            child: CancelPayInSlipScreen(),
+          );
+        },
+      ),
+    ).then((value) {
+      if (value as bool) {
+        BlocProvider.of<DepositionBloc>(context).add(
+            GetDepositionUnBatchedPaymentsEvent(
+                navigateTo: DepositionNavigatePage.unBatchedDepositionScreen));
+      }
+    });
+  }
+
+  Future<void> onRemoveErrReceiptsKebabMenuTap(context) async {
+    collectionGlobalNavigatorKey.currentState?.push(
+      MaterialPageRoute(
+        builder: (context) {
+          return BlocProvider(
+            create: (context) =>
+                RemoveErrorReceiptsBloc()..add(GetErrorReceiptsEvent()),
+            child: RemoveErrorReceiptsScreen(),
+          );
+        },
+      ),
+    ).then((value) {
+      if (value as bool) {
+        BlocProvider.of<DepositionBloc>(context).add(
+            GetDepositionUnBatchedPaymentsEvent(
+                navigateTo: DepositionNavigatePage.unBatchedDepositionScreen));
+      }
+    });
   }
 }

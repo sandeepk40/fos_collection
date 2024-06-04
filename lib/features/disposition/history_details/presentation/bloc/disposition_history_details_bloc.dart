@@ -62,7 +62,7 @@ class DispositionHistoryDetailsBloc extends Bloc<PtpMomHistoryDetailsEvent,
           showLoader: false,
           fileType: event.fileType,
           fileName: event.fileName,
-          attachmentData: result.data.convertStatCardToBase64(),
+          attachmentData: result.data.attachmentData,
           ptpMomHistoryDetailsStatus:
               DispositionHistoryDetailsStatus.ptpMomHistoryDetailsSuccess));
     } else if (result is Fail) {

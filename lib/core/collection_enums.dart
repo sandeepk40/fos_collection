@@ -17,10 +17,7 @@ enum ContactActionItemType {
   paymentLink
 }
 
-enum ContactsHpaSearchType {
-  contactAddress,
-  contactNumber
-}
+enum ContactsHpaSearchType { contactAddress, contactNumber }
 
 enum AccAccordionType {
   borrowerDetails,
@@ -83,7 +80,11 @@ enum PtpMomHistoryAttachmentTypes {
   fir,
   vehicleDocument,
   insuranceClaim,
-  imageProof
+  imageProof,
+  medicalReport,
+  notaryAgreement,
+  vehicleSeizeDocument,
+  consentLetter,
 }
 
 enum DispositionHistoryFilterType { ptpHistory, allMom }
@@ -93,6 +94,7 @@ enum DispositionHistoryActionCodes {
   ptpWalkInBr("PTP_WALKIN_BR");
 
   final String actionCode;
+
   const DispositionHistoryActionCodes(this.actionCode);
 }
 
@@ -140,6 +142,7 @@ enum DocSubTypes {
   arbNotice("ARBNOTICE");
 
   const DocSubTypes(this.typeName);
+
   final String typeName;
 }
 

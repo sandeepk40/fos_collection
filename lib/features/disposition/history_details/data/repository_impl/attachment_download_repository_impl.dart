@@ -30,10 +30,8 @@ class AttachmentDownloadRepositoryImpl extends AttachmentDownloadRepository {
           await _attachmentDownloadApi.attachmentDownload(documentVersionId);
       switch (checkResponseStatus(response.status.toLowerCase())) {
         case APIStatus.success:
-          final pdfToList =
-              json.decode(response.data?.content ?? "").cast<int>().toList();
           return Result.success(AttachmentDownloadEntity(
-            attachmentData: Uint8List.fromList(pdfToList),
+            attachmentData: response.data?.content.toString() ?? "",
           ));
         case APIStatus.failure:
           return Result.failure(response.errorResponse);

@@ -81,69 +81,78 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
   //tODO - RAMPAL - REVISIT US
   List<AllocatedAccountDB> buildSortDefaultQuery({bool? is3BrokenPTP}) {
     List<AllocatedAccountDB> listAllocatedAccounts = [];
-    String buildQuery = "";
 
-    buildQuery = "$kColumnUnpaidMonth = true";
+    String buildQuery1 = "$kColumnUnpaidMonth = true";
     if (is3BrokenPTP != null) {
-      buildQuery = "$buildQuery AND $kColumnIs3BrokenPTP = $is3BrokenPTP";
+      buildQuery1 = "$buildQuery1 AND $kColumnIs3BrokenPTP = $is3BrokenPTP";
     }
-    var accountListUnpaid = dbSource.getAllocatedAccounts(buildQuery);
+    final accountListUnpaid = dbSource.getAllocatedAccounts(buildQuery1);
     listAllocatedAccounts.addAll(sortByDateAmount(accountListUnpaid));
 
-    buildQuery =
+    String buildQuery2 =
         '$kColumnPartiallyPaid = true AND $kColumnFrequency = "$kMonthly"';
     if (is3BrokenPTP != null) {
-      buildQuery = "$buildQuery AND $kColumnIs3BrokenPTP = $is3BrokenPTP";
+      buildQuery2 = "$buildQuery2 AND $kColumnIs3BrokenPTP = $is3BrokenPTP";
     }
-    var accountListPartially = dbSource.getAllocatedAccounts(buildQuery);
+    final accountListPartially = dbSource.getAllocatedAccounts(buildQuery2);
     listAllocatedAccounts.addAll(sortByDateAmount(accountListPartially));
 
-    buildQuery =
+    String buildQuery3 =
         '$kColumnPartiallyPaid = true AND $kColumnFrequency = "$kQuarterly"';
     if (is3BrokenPTP != null) {
-      buildQuery = "$buildQuery AND $kColumnIs3BrokenPTP = $is3BrokenPTP";
+      buildQuery3 = "$buildQuery3 AND $kColumnIs3BrokenPTP = $is3BrokenPTP";
     }
-    var accountListPartiallyQuarterly =
-        dbSource.getAllocatedAccounts(buildQuery);
+    final accountListPartiallyQuarterly =
+        dbSource.getAllocatedAccounts(buildQuery3);
     listAllocatedAccounts
         .addAll(sortByDateAmount(accountListPartiallyQuarterly));
 
-    buildQuery =
+    String buildQuery4 =
         '$kColumnPartiallyPaid = true AND $kColumnFrequency = "$kHalfYearly"';
     if (is3BrokenPTP != null) {
-      buildQuery = "$buildQuery AND $kColumnIs3BrokenPTP = $is3BrokenPTP";
+      buildQuery4 = "$buildQuery4 AND $kColumnIs3BrokenPTP = $is3BrokenPTP";
     }
-    var accountListPartiallyHalfYearly =
-        dbSource.getAllocatedAccounts(buildQuery);
+    final accountListPartiallyHalfYearly =
+        dbSource.getAllocatedAccounts(buildQuery4);
     listAllocatedAccounts
         .addAll(sortByDateAmount(accountListPartiallyHalfYearly));
 
-    buildQuery = '$kColumnFullyPaid = true AND $kColumnFrequency = "$kMonthly"';
+    String buildQuery5 =
+        '$kColumnFullyPaid = true AND $kColumnFrequency = "$kMonthly"';
     if (is3BrokenPTP != null) {
-      buildQuery = "$buildQuery AND $kColumnIs3BrokenPTP = $is3BrokenPTP";
+      buildQuery5 = "$buildQuery5 AND $kColumnIs3BrokenPTP = $is3BrokenPTP";
     }
-    var accountListFullyPaid = dbSource.getAllocatedAccounts(buildQuery);
+    final accountListFullyPaid = dbSource.getAllocatedAccounts(buildQuery5);
     listAllocatedAccounts.addAll(sortByDateAmount(accountListFullyPaid));
 
-    buildQuery =
+    String buildQuery6 =
         '$kColumnFullyPaid = true AND $kColumnFrequency = "$kQuarterly"';
     if (is3BrokenPTP != null) {
-      buildQuery = "$buildQuery AND $kColumnIs3BrokenPTP = $is3BrokenPTP";
+      buildQuery6 = "$buildQuery6 AND $kColumnIs3BrokenPTP = $is3BrokenPTP";
     }
-    var accountListFullyPaidQuarterly =
-        dbSource.getAllocatedAccounts(buildQuery);
+    final accountListFullyPaidQuarterly =
+        dbSource.getAllocatedAccounts(buildQuery6);
     listAllocatedAccounts
         .addAll(sortByDateAmount(accountListFullyPaidQuarterly));
 
-    buildQuery =
+    String buildQuery7 =
         '$kColumnFullyPaid = true AND $kColumnFrequency = "$kHalfYearly"';
     if (is3BrokenPTP != null) {
-      buildQuery = "$buildQuery AND $kColumnIs3BrokenPTP = $is3BrokenPTP";
+      buildQuery7 = "$buildQuery7 AND $kColumnIs3BrokenPTP = $is3BrokenPTP";
     }
-    var accountListFullyPaidHalfYearly =
-        dbSource.getAllocatedAccounts(buildQuery);
+    final accountListFullyPaidHalfYearly =
+        dbSource.getAllocatedAccounts(buildQuery7);
     listAllocatedAccounts
         .addAll(sortByDateAmount(accountListFullyPaidHalfYearly));
+
+    String buildQuery8 =
+        "$kColumnUnpaidMonth != true AND $kColumnPartiallyPaid != true AND $kColumnFullyPaid != true";
+    if (is3BrokenPTP != null) {
+      buildQuery8 = "$buildQuery8 AND $kColumnIs3BrokenPTP = $is3BrokenPTP";
+    }
+    final accountListOther = dbSource.getAllocatedAccounts(buildQuery8);
+    listAllocatedAccounts.addAll(sortByDateAmount(accountListOther));
+
     return listAllocatedAccounts;
   }
 
@@ -187,8 +196,9 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
           } else {
             if (dbEntries.contains(elementValue)) {
               var columName = dbColumnName(elementValue);
-              if(columName == kColumnAIC){
-                buildQuery += "$columName > 0 AND amount <=0 AND currentDemand <=0 OR ";
+              if (columName == kColumnAIC) {
+                buildQuery +=
+                    "$columName > 0 AND amount <=0 AND currentDemand <=0 OR ";
               } else {
                 buildQuery += "$columName = true OR ";
               }
@@ -202,14 +212,11 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
 
         buildQuery += " AND ";
       }
-
     });
-
 
     if (buildQuery.trim().endsWith("AND")) {
       buildQuery = buildQuery.substring(0, buildQuery.length - 4);
     }
-
 
     var valueOfSortBy = query?["sortby"] as String?;
     buildQuery = buildQuery.trim();

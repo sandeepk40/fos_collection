@@ -1,6 +1,5 @@
 import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/constants.dart";
-import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/colors/app_color.dart";
 import "package:dls/colors/app_theme_context_extension.dart";
 import "package:dls/widgets/appbar/appbar_widget_fullscreen.dart";
@@ -102,7 +101,6 @@ class DepositionScreen extends StatelessWidget {
               )
             : UnBatchedDepositionScreen(
                 unbatchedDepositionActions: unbatchedDepositionActions,
-                isRectify: state.isRectify,
               ),
       );
     });
@@ -216,13 +214,11 @@ class DepositionScreen extends StatelessWidget {
 }
 
 class UnBatchedDepositionScreen extends StatelessWidget {
-  UnBatchedDepositionScreen(
-      {Key? key, this.unbatchedDepositionActions, this.isRectify});
+  UnBatchedDepositionScreen({Key? key, this.unbatchedDepositionActions});
 
   UnBatchedPaymentTypeEntity? unBatchedPaymentListEntity;
   CreatePayInSlipEntity? createPayInSlipEntity;
   final UnbatchedDepositionActions? unbatchedDepositionActions;
-  final bool? isRectify;
   @override
   Widget build(BuildContext context) {
     return VisibilityDetector(
@@ -282,19 +278,6 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                   }
                 })
           ],
-          leadingIcon: (isRectify ?? false)
-              ? IconButton(
-                  icon: Icon(
-                    FOSIcons.back_icon,
-                    size: Constants.kSize16,
-                    color: context.getColor(AppColor.primary_dark_grey),
-                    semanticLabel: "backButton",
-                  ),
-                  onPressed: () {
-                    unbatchedDepositionActions?.onBackButtonTap();
-                  },
-                )
-              : null,
         ),
         body: BlocBuilder<DepositionBloc, DepositionDataState>(
           builder: (context, state) {
@@ -315,6 +298,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                         .toList() ??
                     []
               ];
+
               return Stack(
                 children: [
                   Column(
@@ -337,7 +321,8 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                               (DepositionChipFilterType option) => null,
                           defaultSelection: selectedFilter,
                           onChipSelection: (DepositionChipFilterType? val) {
-                            if (!state.isRectify) {
+                            if (state.depositionState !=
+                                DepositionStatus.rectifyPisSuccess) {
                               context.read<DepositionBloc>().add(
                                     OnTapDepositionChipFilterTypeEvent(
                                         depositionChipFilterType: val ??
@@ -448,7 +433,9 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                                   ),
                                 )
                               : state.depositionState ==
-                                      DepositionStatus.unBatchedSuccess
+                                          DepositionStatus.unBatchedSuccess ||
+                                      state.depositionState ==
+                                          DepositionStatus.rectifyPisSuccess
                                   ? Center(child: NoDataFoundWidget())
                                   : IgnorePointer()
                     ],

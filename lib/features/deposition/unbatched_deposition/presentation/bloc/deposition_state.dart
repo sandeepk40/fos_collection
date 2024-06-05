@@ -6,6 +6,7 @@ enum DepositionStatus {
   createPayInSlipSuccess,
   createPayInSlipFailure,
   permissionCheck,
+  rectifyPisSuccess,
   failure,
   none,
 }
@@ -25,7 +26,7 @@ class DepositionDataState extends Equatable {
       List<RestrictionType>? restriction,
       DepositionListener? depositionListener,
       final PISDetailsEntity? rejectedPisDetailsEntity,
-      //final RectifyPisEntity? rectifyPisEntity,
+      final RectifyPisEntity? rectifyPisEntity,
       final bool? isRectify,
       final BankBranchDepositionEntity? bankBranchDepositionEntity,
       final DepositionNavigatePage? navigateTo}) {
@@ -40,7 +41,7 @@ class DepositionDataState extends Equatable {
         depositionListener: depositionListener ?? null,
         rejectedPisDetailsEntity: rejectedPisDetailsEntity?.copyWith() ??
             this.rejectedPisDetailsEntity,
-        //rectifyPisEntity: rectifyPisEntity?.copyWith() ?? this.rectifyPisEntity,
+        rectifyPisEntity: rectifyPisEntity?.copyWith() ?? this.rectifyPisEntity,
         isRectify: isRectify ?? false,
         bankBranchDepositionEntity:
             bankBranchDepositionEntity ?? this.bankBranchDepositionEntity,
@@ -55,7 +56,7 @@ class DepositionDataState extends Equatable {
   final List<RestrictionType>? restriction;
   final DepositionListener? depositionListener;
   final PISDetailsEntity? rejectedPisDetailsEntity;
-  //final RectifyPisEntity? rectifyPisEntity;
+  final RectifyPisEntity? rectifyPisEntity;
   final bool isRectify;
   final BankBranchDepositionEntity? bankBranchDepositionEntity;
   final DepositionNavigatePage? navigateTo;
@@ -69,7 +70,7 @@ class DepositionDataState extends Equatable {
       this.restriction,
       this.depositionListener,
       this.rejectedPisDetailsEntity,
-      // this.rectifyPisEntity,
+      this.rectifyPisEntity,
       this.isRectify = false,
       this.bankBranchDepositionEntity,
       this.navigateTo});
@@ -82,7 +83,7 @@ class DepositionDataState extends Equatable {
         createPayInSlipEntity,
         restriction,
         rejectedPisDetailsEntity,
-        //rectifyPisEntity,
+        rectifyPisEntity,
         isRectify,
         bankBranchDepositionEntity,
         navigateTo

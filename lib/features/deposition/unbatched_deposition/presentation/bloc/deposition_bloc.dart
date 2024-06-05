@@ -9,10 +9,12 @@ import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/utils/common_utils.dart";
+import "../../../../../core/utils/functions_utils.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/services/data/respository_impl/battery_manager_impl.dart";
 import "../../../../common/services/domain/repository/battery_manager.dart";
 import "../../../../common/user_location/data/local/user_location_db_data_source.dart";
+import "../../../bank_branch_deposition/domain/entities/bank_branch_ack_pis_entity.dart";
 import "../../../bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
 import "../../../pis_details/domain/entities/pis_details_entity.dart";
 import "../../../rectify_pis/short_excess_amount/domain/enitities/rectify_pis_entity.dart";
@@ -34,6 +36,8 @@ part "deposition_state.dart";
 class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
   UnBatchedPaymentEntity? depositionUnBatchedPaymentEntity;
   CreatePayInSlipEntity? createPayInSlipEntity;
+  RectifyPisEntity? _rectifyPisEntity;
+
   late DepositionPaymentRepository depositionUnBatchedPaymentRepository;
   late CreatePayInSlipRepository createPayInSlipRepository;
   late SystemStatusManager systemStatusManager;
@@ -83,6 +87,7 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
     on<GetBatteryLevelDepositionEvent>(_getGetBatteryLevel);
     on<OnTapDepositionChipFilterTypeEvent>(_onTapDepositionChipFilterTypeEvent);
     on<ConfirmDepositionUnBatchedPaymentsEvent>(_onCheckAllDeniedRestriction);
+    on<FromRectifyClickEvent>(_fromRectifyClickEvent);
   }
 
   FutureOr<void> _onCheckAllDeniedRestriction(
@@ -199,5 +204,67 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
     } else if (result is Fail) {
       _handleDepositionFailure(emit, result as Fail);
     }
+  }
+
+  FutureOr<void> _fromRectifyClickEvent(
+      FromRectifyClickEvent event, Emitter<DepositionDataState> emit) {
+    _rectifyPisEntity = event.rectifyPisEntity;
+    emit(state.copyWith(
+      depositionState: DepositionStatus.initial,
+    ));
+    emit(state.copyWith(
+        depositionState: DepositionStatus.rectifyPisSuccess,
+        rectifyPisEntity: _rectifyPisEntity,
+        bankBranchDepositionEntity: _getBankBranchDepositionEntity(),
+        navigateTo: DepositionNavigatePage.rectifiedDepositionScreen,
+        isRectify: true));
+  }
+
+  BankBranchDepositionEntity _getBankBranchDepositionEntity() {
+    final cashListDetails =
+        _rectifyPisEntity?.unBatchedPaymentEntity?.cashListDetails;
+    final totalAmount = cashListDetails?.totalAmount ?? 0;
+    final totalReceipts = cashListDetails?.paymentTypeList?.length ?? 0;
+    final rejectedPIS = _rectifyPisEntity?.pisDetailsEntityList;
+    List<AckPisEntity> listAckPisEntity = [];
+    rejectedPIS?.forEach((e) {
+      listAckPisEntity.addAll(e.listAckPisEntity ?? []);
+    });
+
+    PISDetailsEntity? oldPisDetails = _getOldestPis(rejectedPIS ?? []);
+
+    final bankBranchDepositionEntity = BankBranchDepositionEntity(
+      payInSlipAmount: totalAmount,
+      totalNoOfReceipts: totalReceipts,
+      payInSlipNo: oldPisDetails?.payInSlipNo ?? "",
+      paymentMode: oldPisDetails?.paymentMode?.toUpperCase() ??
+          DepositionChipFilterType.cash.name.toUpperCase(),
+      listAckPisEntity: listAckPisEntity,
+      receiptDetails: _rectifyPisEntity
+          ?.unBatchedPaymentEntity?.cashListDetails?.paymentTypeList,
+      placeOfDepositType: PlaceOfDepositType.bank,
+      isRectify: true,
+      reason: oldPisDetails?.reason,
+      reasonType: oldPisDetails?.reasonType,
+      cancelPisNumbers:
+          rejectedPIS?.map((e) => e.payInSlipNo ?? "").toList() ?? [],
+    );
+    return bankBranchDepositionEntity;
+  }
+
+  PISDetailsEntity? _getOldestPis(List<PISDetailsEntity> rejectedPIS) {
+    if (rejectedPIS.isNotEmpty) {
+      return rejectedPIS.reduce((current, next) {
+        final currentOldDate =
+            tryFunction(() => DateTime.parse(current.pisCreationDate ?? ""));
+        final nextDate =
+            tryFunction(() => DateTime.parse(next.pisCreationDate ?? ""));
+        if (currentOldDate != null && nextDate != null) {
+          return nextDate.isBefore(currentOldDate) ? next : current;
+        }
+        return current;
+      });
+    }
+    return null;
   }
 }

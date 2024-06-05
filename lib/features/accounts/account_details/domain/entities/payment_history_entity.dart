@@ -184,6 +184,7 @@ class PaymentReceiptEntity {
   String? gstinNo;
   String? branchAddr;
   String? qrCodeData;
+  String? accountType;
 
   PaymentReceiptEntity({
     this.branch,
@@ -208,6 +209,7 @@ class PaymentReceiptEntity {
     this.gstinNo,
     this.branchAddr,
     this.qrCodeData,
+    this.accountType,
   });
 
   PaymentReceiptEntity copy(
@@ -244,6 +246,7 @@ class PaymentReceiptEntity {
       asOnDate: DateFormat(DateFormater.ddMMyyyyHHmmss).format(DateTime.now()),
       gstinNo: paymentHistoryEntity.gstinnumber,
       branchAddr: paymentHistoryEntity.mahindraFinanceBranchAddress,
+      accountType: accountEntity.accountType,
     );
   }
 }

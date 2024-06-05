@@ -482,3 +482,6 @@ const String kCallCompleted = "COMPLETED";
 const String kMahindraNumber = "(27366843287473847)";
 const String kEvolutePrefix = "ES";
 const String kVisiontekPrefix = "97";
+const String kHDR = "HDR";
+const String kMahindraFinanceWebsiteInformation =
+    "*** Kindly login to www.mahindrafinance.com for detailed Bill of Supply/Tax Invoice";

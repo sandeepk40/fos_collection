@@ -7,6 +7,7 @@ import "package:dls/widgets/cards/deferred_card/kebab_menu_button.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 
+import "../../../../../core/collection_enums.dart";
 import "../../../../../core/components/custom_loading_indicator.dart";
 import "../../../../../core/components/no_data_found_widget.dart";
 import "../../../../../core/extensions/collection_localization_extension.dart";
@@ -79,12 +80,20 @@ class DispositionHistoryView extends StatelessWidget {
       body: BlocConsumer<DispositionHistoryDetailsBloc,
           DispositionHistoryDetailsDataState>(
         listener: (context, state) {
-          if (state.ptpMomHistoryDetailsStatus ==
-              DispositionHistoryDetailsStatus.noInternet) {
+          if ((state.errorMessage ?? "").isNotEmpty) {
             context.showSnackBarView(
                 key: DispositionHistoryDetailsWidgetKeys.snackbar,
                 state.errorMessage ??
                     context.collectionCommonLocalization.failureText);
+          }
+          if (state.attachmentData != null &&
+              state.attachmentData!.isNotEmpty &&
+              state.ptpMomHistoryDetailsStatus ==
+                  DispositionHistoryDetailsStatus.ptpMomHistoryDetailsSuccess) {
+            dispositionHistoryDetailsActions?.openAttachmentScreenView(
+                state.fileType ?? FileType.image,
+                state.attachmentData ?? "",
+                state.fileName ?? "");
           }
         },
         builder: (context, state) {
@@ -109,7 +118,8 @@ class DispositionHistoryView extends StatelessWidget {
                         state.ptpMomHistoryDetailsEntity!)
               ],
               if (state.ptpMomHistoryDetailsStatus ==
-                  DispositionHistoryDetailsStatus.loading)
+                      DispositionHistoryDetailsStatus.loading ||
+                  (state.showLoader ?? false))
                 Container(
                   padding: const EdgeInsets.only(bottom: kToolbarHeight),
                   key: DispositionHistoryDetailsWidgetKeys.loader,

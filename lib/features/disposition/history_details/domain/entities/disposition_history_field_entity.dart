@@ -3,11 +3,13 @@ import "package:equatable/equatable.dart";
 class DispositionHistoryFieldEntity extends Equatable {
   String name;
   String createdDate;
-  List<int> content;
+  String documentVersionId;
 
   DispositionHistoryFieldEntity(
-      {required this.createdDate, required this.name, required this.content});
+      {required this.createdDate,
+      required this.name,
+      required this.documentVersionId});
 
   @override
-  List<Object?> get props => [name, createdDate, content];
+  List<Object?> get props => [name, createdDate, documentVersionId];
 }

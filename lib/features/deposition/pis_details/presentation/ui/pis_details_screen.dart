@@ -27,6 +27,7 @@ import "../../../bank_branch_deposition/domain/entities/bank_branch_deposition_e
 import "../../../bank_branch_deposition/domain/entities/mapped_bank_detail_entity.dart";
 import "../../../common/components/deposition_card_widget.dart";
 import "../../../rectify_pis/update_bank_unclear_ack/presentation/ui/components/update_bank_unclear_ack_widget.dart";
+import "../../../unbatched_deposition/presentation/bloc/deposition_bloc.dart";
 import "../../../view_pay_in_slip/domain/entities/view_pay_in_slip_entity.dart";
 import "../bloc/pis_details_bloc.dart";
 import "../bloc/pis_details_state.dart";
@@ -83,7 +84,7 @@ class PISDetailsScreen extends StatelessWidget {
                     onItemSelected: (value) {
                       switch (value) {
                         case 0:
-                          pisDetailsActions?.onReportErrorKebabMenuTap();
+                          pisDetailsActions?.onReportErrorKebabMenuTap(context);
                           break;
                         case 1:
                           pisDetailsActions
@@ -337,7 +338,11 @@ class PISDetailsScreen extends StatelessWidget {
                       onButtonPress: () {
                         switch (state.pisDetailsEntity?.reasonType) {
                           case kUnclearAck:
-                            _showUpdateBankUnclearAckWidget(context, state);
+                            _showUpdateBankUnclearAckWidget(
+                                pisDetailScreenContext: context,
+                                mainContext:
+                                    collectionGlobalNavigatorKey.currentContext,
+                                state: state);
                             break;
                           case kShortAmountSubmitted:
                           case kExcessAmountSubmitted:
@@ -419,7 +424,9 @@ class PISDetailsScreen extends StatelessWidget {
   }
 
   void _showUpdateBankUnclearAckWidget(
-      BuildContext context, PISDetailsState state) {
+      {required BuildContext? mainContext,
+      required BuildContext pisDetailScreenContext,
+      required PISDetailsState state}) {
     showModalBottomSheet(
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
@@ -428,12 +435,12 @@ class PISDetailsScreen extends StatelessWidget {
       ),
       isScrollControlled: true,
       useSafeArea: true,
-      context: context,
+      context: mainContext ?? pisDetailScreenContext,
       builder: (updateBankUnclearAckContext) {
         return UpdateBankUnclearAckWidget(
           onSuccessSubmitPIS: (title) {
             Navigator.pop(updateBankUnclearAckContext);
-            _showSuccessDialog(title);
+            _showSuccessDialog(title, pisDetailScreenContext);
           },
           bankBranchDepositionEntity: BankBranchDepositionEntity(
             payInSlipNo: state.pisDetailsEntity?.payInSlipNo ?? "",
@@ -551,7 +558,7 @@ class PISDetailsScreen extends StatelessWidget {
     );
   }
 
-  void _showSuccessDialog(String title) {
+  void _showSuccessDialog(String title, BuildContext pisDetailScreenContext) {
     showDialog(
       context: collectionGlobalNavigatorKey.currentContext!,
       builder: (context) {
@@ -565,13 +572,9 @@ class PISDetailsScreen extends StatelessWidget {
           },
           onPrimaryButtonClick: () {
             Navigator.pop(context);
-            collectionGlobalNavigatorKey.currentState
-                ?.popUntil((route) => route.isFirst);
-            if (depositionNavigatorKey.currentContext != null) {
-              depositionNavigatorKey.currentContext
-                  ?.read<CollectionDashboardBloc>()
-                  .add(TabChangeEvent(tabIndex: 3));
-            }
+            pisDetailScreenContext
+                .read<DepositionBloc>()
+                .add(GetDepositionUnBatchedPaymentsEvent());
           },
           title: title,
         );

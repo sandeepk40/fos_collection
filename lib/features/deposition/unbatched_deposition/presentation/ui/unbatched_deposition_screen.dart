@@ -38,8 +38,10 @@ import "components/receipts_with_error_widget.dart";
 import "unbatched_deposition_actions.dart";
 
 class DepositionScreen extends StatelessWidget {
-  DepositionScreen({Key? key, UnbatchedDepositionActions? actions})
-      : super(key: key) {
+  DepositionScreen({
+    Key? key,
+    UnbatchedDepositionActions? actions,
+  }) : super(key: key) {
     unbatchedDepositionActions = actions ?? UnbatchedDepositionActions();
   }
 
@@ -83,13 +85,20 @@ class DepositionScreen extends StatelessWidget {
       }
     }, builder: (context, state) {
       return Container(
-        child: (state.rejectedPisDetailsEntity?.payInSlipNo != null)
+        child: (state.rejectedPisDetailsEntity?.payInSlipNo != null &&
+                state.navigateTo == DepositionNavigatePage.rejectedPisPage)
             ? BlocProvider(
                 create: (context) => PISDetailsBloc()
                   ..add(
                     ShowRejectedPISDetailsEvent(state.rejectedPisDetailsEntity),
                   ),
-                child: PISDetailsScreen(showRectifyPage: true),
+                child: Stack(
+                  children: [
+                    PISDetailsScreen(showRectifyPage: true),
+                    showLoaderWidget(
+                        state.depositionState == DepositionStatus.initial)
+                  ],
+                ),
               )
             : UnBatchedDepositionScreen(
                 unbatchedDepositionActions: unbatchedDepositionActions,
@@ -444,15 +453,8 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                                   : IgnorePointer()
                     ],
                   ),
-                  if (state.depositionState == DepositionStatus.initial)
-                    Container(
-                      padding: const EdgeInsets.only(bottom: kToolbarHeight),
-                      key: ValueKey("k_showLoader_ImageViewWidget"),
-                      color: Colors.transparent,
-                      child: Center(
-                        child: CustomLoadingIndicator(),
-                      ),
-                    )
+                  showLoaderWidget(
+                      state.depositionState == DepositionStatus.initial),
                 ],
               );
             } else if (state.depositionState == DepositionStatus.failure) {
@@ -526,4 +528,18 @@ class UnBatchedDepositionScreen extends StatelessWidget {
         unBatchedPaymentListEntity?.totalAmount != null &&
         (receiptsList != null && receiptsList.isNotEmpty);
   }
+}
+
+Widget showLoaderWidget(bool showLoader) {
+  if (showLoader) {
+    return Container(
+      padding: const EdgeInsets.only(bottom: kToolbarHeight),
+      key: ValueKey("k_showLoader_ImageViewWidget"),
+      color: Colors.transparent,
+      child: Center(
+        child: CustomLoadingIndicator(),
+      ),
+    );
+  }
+  return IgnorePointer();
 }

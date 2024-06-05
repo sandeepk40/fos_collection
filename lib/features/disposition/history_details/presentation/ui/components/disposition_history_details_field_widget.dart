@@ -1,11 +1,14 @@
 import "package:dls/assets/constants.dart";
 import "package:dls/fonts/app_fonts.dart";
 import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../../core/collection_enums.dart";
 import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../common/attachments_viewer/attachment_view_screen.dart";
 
+import "../../../../../helpdesk/helpdesk/helpdesk_constants.dart";
 import "../../../domain/entities/disposition_history_field_entity.dart";
+import "../../bloc/disposition_history_details_bloc.dart";
 import "attachment_widget.dart";
 
 class DispositionHistoryDetailsFieldWidget extends StatelessWidget {
@@ -48,20 +51,21 @@ class DispositionHistoryDetailsFieldWidget extends StatelessWidget {
                         return Padding(
                           padding: const EdgeInsets.only(top: Constants.kSize5),
                           child: AttachmentWidget(
-                            onTapAttachment: (imageName, imagePath) {
-                              collectionGlobalNavigatorKey.currentState
-                                  ?.push(MaterialPageRoute(builder: (context) {
-                                return AttachmentViewerScreen(
-                                  fileType: imageName.contains("pdf")
-                                      ? FileType.pdf
-                                      : FileType.image,
-                                  base64Data: imagePath,
-                                  fileName: imageName,
-                                );
-                              }));
+                            onTapAttachment: (imageName, documentVersionId) {
+                              BlocProvider.of<DispositionHistoryDetailsBloc>(
+                                      context)
+                                  .add(
+                                AttachmentDownloadApiEvent(
+                                    fileType: imageName
+                                            .contains(HelpdeskConstants.kPdf)
+                                        ? FileType.pdf
+                                        : FileType.image,
+                                    fileName: imageName,
+                                    documentVersionId: documentVersionId),
+                              );
                             },
                             imageName: attachments![index].name,
-                            imagePath: attachments![index].name,
+                            imagePath: attachments![index].documentVersionId,
                           ),
                         );
                       },

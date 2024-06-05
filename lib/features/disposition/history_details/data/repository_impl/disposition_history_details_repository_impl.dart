@@ -85,7 +85,9 @@ class DispositionHistoryDetailsRepositoryImpl
           break;
         case kPtpDate:
           listFields.add(DispositionHistoryFieldData(
-              title: control, titleValue: DateTimeHelper.changeDateFormat(ptpMomHistoryDetailsModel.ptpDate)));
+              title: control,
+              titleValue: DateTimeHelper.changeDateFormat(
+                  ptpMomHistoryDetailsModel.ptpDate)));
           break;
         case kTime:
           listFields.add(DispositionHistoryFieldData(
@@ -99,6 +101,34 @@ class DispositionHistoryDetailsRepositoryImpl
         case kAddComments:
           listFields.add(DispositionHistoryFieldData(
               title: control, titleValue: ptpMomHistoryDetailsModel.comments));
+          break;
+        case kCustomerCriticallyIll:
+          listFields.add(DispositionHistoryFieldData(
+              title: control,
+              attachmentEnity: getDispositionDocuments(
+                  ptpMomHistoryDetailsModel.dispositionDocuments,
+                  PtpMomHistoryAttachmentTypes.medicalReport)));
+          break;
+        case kVehicleInsurance:
+          listFields.add(DispositionHistoryFieldData(
+              title: control,
+              attachmentEnity: getDispositionDocuments(
+                  ptpMomHistoryDetailsModel.dispositionDocuments,
+                  PtpMomHistoryAttachmentTypes.insuranceClaim)));
+          break;
+        case kVehicleSeizedByGovt:
+          listFields.add(DispositionHistoryFieldData(
+              title: control,
+              attachmentEnity: getDispositionDocuments(
+                  ptpMomHistoryDetailsModel.dispositionDocuments,
+                  PtpMomHistoryAttachmentTypes.vehicleSeizeDocument)));
+          break;
+        case kCustomerHasSubleasedTheVehicle:
+          listFields.add(DispositionHistoryFieldData(
+              title: control,
+              attachmentEnity: getDispositionDocuments(
+                  ptpMomHistoryDetailsModel.dispositionDocuments,
+                  PtpMomHistoryAttachmentTypes.notaryAgreement)));
           break;
         case kRequestSuperVisorVisit:
           if(ptpMomHistoryDetailsModel.enableSRVisit == true){
@@ -205,7 +235,7 @@ class DispositionHistoryDetailsRepositoryImpl
               DispositionHistoryFieldEntity(
                   createdDate: document.createdDate,
                   name: document.name,
-                  content: document.content);
+                  documentVersionId: document.documentVersionId);
           attachmentEntities.add(attachmentEntity);
         }
         break;

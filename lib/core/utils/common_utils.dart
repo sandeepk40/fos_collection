@@ -180,6 +180,27 @@ class CommonUtils {
         uiControlsFields.add(kRequestSuperVisorVisit);
       }
 
+      if (subDisposition.toLowerCase() ==
+          "${kCustomerCriticallyIll.toLowerCase()}") {
+        uiControlsFields.add(kCustomerCriticallyIll);
+      }
+
+      if (subDisposition.toLowerCase() ==
+          "${kCustomerHasSubleasedTheVehicle.toLowerCase()}") {
+        uiControlsFields.add(kCustomerHasSubleasedTheVehicle);
+      }
+
+      if (subDisposition.toLowerCase() == "${kVehicleAccident.toLowerCase()}" ||
+          subDisposition.toLowerCase() ==
+              "${kInsuranceClaimRejected.toLowerCase()}") {
+        uiControlsFields.add(kVehicleInsurance);
+      }
+
+      if (subDisposition.toLowerCase() ==
+          "${kVehicleSeizedByGovt.toLowerCase()}") {
+        uiControlsFields.add(kVehicleSeizedByGovt);
+      }
+
       if (subDisposition == kDoorLocked) {
         uiControlsFields.add(kProofOfVisitType);
         uiControlsFields.add(kImageProof);
@@ -204,6 +225,17 @@ class CommonUtils {
           subDisposition.toLowerCase() !=
               "${kWillNotPayVehicleTheftStolen.toLowerCase()}") {
         uiControlsFields.add(kHaveYouSeenFIR);
+      }
+
+      if (disposition == kCanNotPay &&
+          subDisposition.toLowerCase() !=
+              "${kCanNotPayVehicleTheftStolen.toLowerCase()}") {
+        uiControlsFields.add(kHaveYouSeenFIR);
+      }
+
+      if (subDisposition.toLowerCase() ==
+          "${kCanNotPayVehicleTheftStolen.toLowerCase()}") {
+        uiControlsFields.add(kVehicleInsurance);
       }
     }
     return uiControlsFields;

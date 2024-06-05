@@ -1,6 +1,7 @@
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 
+import "../../../../../core/collection_enums.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_route.dart";
 import "../../../../helpdesk/raise_ticket/presentation/ui/raise_a_ticket_screen.dart";
@@ -76,7 +77,7 @@ class PISDetailsActions {
     }
   }
 
-  Future<void> onReportErrorKebabMenuTap() async {
+  Future<void> onReportErrorKebabMenuTap(context) async {
     collectionGlobalNavigatorKey.currentState
         ?.push(MaterialPageRoute(builder: (context) {
       return BlocProvider(
@@ -84,7 +85,16 @@ class PISDetailsActions {
             ReportErrorOnReceiptBloc()..add(GetReportErrorOnReceiptsEvent()),
         child: ReportErrorOnReceiptScreen(),
       );
-    }));
+    })).then((value) {
+      if (value != null && (value is bool)) {
+        BlocProvider.of<DepositionBloc>(context).add(
+            GetDepositionUnBatchedPaymentsEvent(
+                depositionChipFilterType:
+                    DepositionChipFilterType.receiptsWithError,
+                navigateTo: DepositionNavigatePage.unBatchedDepositionScreen));
+      }
+    });
+    ;
   }
 
   Future<void> onViewPISKebabMenuTap() async {
@@ -114,8 +124,9 @@ class PISDetailsActions {
       ),
     ).then((value) {
       if (value as bool) {
-        BlocProvider.of<DepositionBloc>(context)
-            .add(GetDepositionUnBatchedPaymentsEvent());
+        BlocProvider.of<DepositionBloc>(context).add(
+            GetDepositionUnBatchedPaymentsEvent(
+                navigateTo: DepositionNavigatePage.unBatchedDepositionScreen));
       }
     });
   }
@@ -133,8 +144,9 @@ class PISDetailsActions {
       ),
     ).then((value) {
       if (value as bool) {
-        BlocProvider.of<DepositionBloc>(context)
-            .add(GetDepositionUnBatchedPaymentsEvent());
+        BlocProvider.of<DepositionBloc>(context).add(
+            GetDepositionUnBatchedPaymentsEvent(
+                navigateTo: DepositionNavigatePage.unBatchedDepositionScreen));
       }
     });
   }

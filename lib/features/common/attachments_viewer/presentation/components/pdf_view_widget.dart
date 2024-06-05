@@ -2,7 +2,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_pdfview/flutter_pdfview.dart";
 
-import "../bloc/attachments_bloc.dart";
+import '../bloc/attachments_bloc.dart';
 
 class PdfViewWidget extends StatelessWidget {
   const PdfViewWidget({Key? key}) : super(key: key);

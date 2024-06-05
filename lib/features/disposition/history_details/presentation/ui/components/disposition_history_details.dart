@@ -128,6 +128,15 @@ class DispositionHistoryDetails extends StatelessWidget {
         return context.dispositionAndDepositionLocalization.addressVisited;
       case kAddComments:
         return context.dispositionAndDepositionLocalization.comments;
+      case kCustomerCriticallyIll:
+        return context.dispositionAndDepositionLocalization.medicalReportText;
+      case kCustomerHasSubleasedTheVehicle:
+        return context.dispositionAndDepositionLocalization.notaryAgreementText;
+      case kVehicleSeizedByGovt:
+        return context
+            .dispositionAndDepositionLocalization.govtLetterForVehicleSeizeText;
+      case kVehicleInsurance:
+        return context.dispositionAndDepositionLocalization.insuranceImage;
       case kRequestSuperVisorVisit:
         return context
             .dispositionAndDepositionLocalization.requestForSupervisorVisit;

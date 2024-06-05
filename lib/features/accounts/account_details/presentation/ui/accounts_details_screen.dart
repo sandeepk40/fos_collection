@@ -528,7 +528,11 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                                     fileName: state.fileName ?? "");
                               },
                             ),
-                          );
+                          ).then((value) {
+                            context
+                                .read<AccountDetailsBloc>()
+                                .add(ResetStateEvent());
+                          });
                         } else if (state.status ==
                             AccountDetailStatus.getStatCardFailure) {
                           Navigator.pop(context);

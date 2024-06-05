@@ -204,11 +204,19 @@ class AccountDetailsBloc
     on<GetLegalHistoryEvent>(_getLegalHistory);
     on<ViewMoreOrLessEvent>(_toggleViewMoreLessAlerts);
     on<PennyDropEvent>(_pennyDrop);
+    on<ResetStateEvent>(_resetStateStatusEvent);
   }
 
   int uniqueStateCounter() {
     stateCounter = stateCounter + 1;
     return stateCounter;
+  }
+
+  FutureOr<void> _resetStateStatusEvent(
+      ResetStateEvent event, Emitter<AccountDetailsDataState> emit) async {
+    emit(state.copyWith(
+      status: AccountDetailStatus.accountDetailsSuccess,
+    ));
   }
 
   FutureOr<void> _getAccountDetails(GetAccountDetailsEvent event,

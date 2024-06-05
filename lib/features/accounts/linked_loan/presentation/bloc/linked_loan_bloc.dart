@@ -172,6 +172,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
           status: LinkedLoanStatus.success));
       await _getExecutivesList(
           clusterId: accountDetail.customerDetailsEntity?.clusterId ?? "",
+          userId: userInfoEntity.empCode ?? "",
           emit: emit);
     }
     _updateFilterAndLinkedLoansData(emit, LinkedLoanStatus.success);
@@ -198,6 +199,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
       await _getExecutivesList(
           clusterId:
               event.accountDetailsEntity.customerDetailsEntity?.clusterId ?? "",
+          userId: userInfoEntity.empCode ?? "",
           emit: emit);
       _updateFilterAndLinkedLoansData(emit, LinkedLoanStatus.success);
     } else {
@@ -229,6 +231,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
 
   Future<void> _getExecutivesList(
       {required String clusterId,
+      required String userId,
       required Emitter<LinkedLoanState> emit}) async {
     emit(state.copyWith(status: LinkedLoanStatus.loading));
     final Result<LinkedLoanExecutiveListEntity> result =
@@ -240,7 +243,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
       List<SubCategoryEntity> subFilterList = [];
       subFilterList.add(SubCategoryEntity(name: kSelectAll));
       subFilterList
-          .add(SubCategoryEntity(name: kMyContracts, value: clusterId));
+          .add(SubCategoryEntity(name: kMyContracts, value: userId));
       final executivesList = linkedLoanExecutiveList
           .map((e) => SubCategoryEntity(
               name: e.executiveName ?? "-", value: e.executiveSapCode ?? "-"))

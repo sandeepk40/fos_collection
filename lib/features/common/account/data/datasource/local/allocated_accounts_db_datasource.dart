@@ -178,7 +178,7 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
     var dbEntries = mapFilterFieldAndValues.values;
     query?.forEach((key, value) {
       if (value != null) {
-        var valueList = Uri.decodeComponent(value).toString().split(",");
+        var valueList = (value).toString().split(",");
         for (var element in valueList) {
           var elementValue = element.trim();
           if (key.toString().toLowerCase() ==
@@ -193,6 +193,9 @@ class AllocatedAccountsDbDataSourceImpl extends AllocatedAccountsDbDataSource {
             // ignore
           } else if (key.toString().toLowerCase() == "$kCalendarDate") {
             // ignore
+          } else if (key.toString().toLowerCase() == "$kSupervisorReferred") {
+            buildQuery +=
+                "$kColumnSuperVisorReferredStatus = '$elementValue' OR ";
           } else {
             if (dbEntries.contains(elementValue)) {
               var columName = dbColumnName(elementValue);

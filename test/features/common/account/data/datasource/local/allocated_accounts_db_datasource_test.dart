@@ -35,6 +35,14 @@ void main() {
       mockDBSource = MockAllocatedAccountSyncDBSource();
       mockResults = <AllocatedAccountDB>[];
       dataSource = AllocatedAccountsDbDataSourceImpl(dbSource: mockDBSource);
+
+      when(() => mockDBSource.getAllocatedAccounts(
+              "$kColumnUnpaidMonth != true AND $kColumnPartiallyPaid != true AND $kColumnFullyPaid != true"))
+          .thenAnswer((_) => mockResults);
+
+      when(() => mockDBSource.getAllocatedAccounts(
+              "$kColumnUnpaidMonth != true AND $kColumnPartiallyPaid != true AND $kColumnFullyPaid != true AND $kColumnIs3BrokenPTP = false"))
+          .thenAnswer((_) => mockResults);
     });
 
     test("fetchAccountListing should return a list of AllocatedAccountDB", () {

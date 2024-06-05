@@ -16,8 +16,10 @@ class DispositionHistoryApiEvent extends DispositionHistoryEvent {
   DispositionHistoryApiEvent({required this.hpaNumber, this.isSearch = false});
 }
 
-class OnTapDispositionHistoryChipFilterTypeEvent extends DispositionHistoryEvent {
+class OnTapDispositionHistoryChipFilterTypeEvent
+    extends DispositionHistoryEvent {
   final DispositionHistoryFilterType dispositionHistoryFilterType;
 
-  OnTapDispositionHistoryChipFilterTypeEvent({required this.dispositionHistoryFilterType});
+  OnTapDispositionHistoryChipFilterTypeEvent(
+      {required this.dispositionHistoryFilterType});
 }

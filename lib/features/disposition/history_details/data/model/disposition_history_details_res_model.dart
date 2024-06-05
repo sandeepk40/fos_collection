@@ -184,10 +184,10 @@ class Documents {
   @JsonKey(name: "createdDate", defaultValue: "")
   final String createdDate;
 
-  @JsonKey(name: "content", defaultValue: [])
-  final List<int> content;
+  @JsonKey(name: "documentVersionId", defaultValue: "")
+  final String documentVersionId;
 
-  Documents(this.name, this.createdDate, this.content);
+  Documents(this.name, this.createdDate, this.documentVersionId);
 
   factory Documents.fromJson(Map<String, dynamic> json) =>
       _$DocumentsFromJson(json);

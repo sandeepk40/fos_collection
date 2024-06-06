@@ -166,3 +166,5 @@ enum NachCurrentStatusTypes {
   initiated,
   none;
 }
+
+enum RectifyReceiptType { currentReceipt, rejectedReceipt, unBatchedReceipt }

@@ -562,4 +562,13 @@ class DispositionAndDepositionLocalizationsEn extends DispositionAndDepositionLo
 
   @override
   String get updateAckSlip => 'Update Acknowledgment slip';
+
+  @override
+  String get currentReceipts => 'Current receipts';
+
+  @override
+  String get unatchedReceipts => 'Unbatched receipts';
+
+  @override
+  String get rejectedReceiptsTitlePrefix => 'Rejected PIS#';
 }

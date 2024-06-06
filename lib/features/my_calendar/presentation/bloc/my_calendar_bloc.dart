@@ -1,6 +1,5 @@
 import "dart:async";
 import "package:bloc/bloc.dart";
-import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
 import "package:network/repository/models/result.dart";
@@ -9,6 +8,7 @@ import "package:table_calendar/table_calendar.dart";
 import "../../../../core/collection_enums.dart";
 import "../../../../core/constants/app_constants.dart";
 import "../../../../core/utils/date_time_helper.dart";
+import "../../../../core/utils/user_session_info.dart";
 import "../../../../network/network_service.dart";
 import "../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../../common/account/data/datasource/remote/allocated_account_api.dart";
@@ -16,9 +16,7 @@ import "../../../common/account/data/repository_imp/allocated_accounts_repositor
 import "../../../common/account/domain/entities/allocated_account_entity.dart";
 import "../../../common/account/domain/entities/allocated_account_request_entity.dart";
 import "../../../common/account/domain/repositories/allocated_accounts_repository.dart";
-import "../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../common/user/domain/entities/user_info_entity.dart";
-import "../../../common/user/domain/repository/user_info_repository.dart";
 import "../../data/datasource/week_view_calendar_api.dart";
 import "../../data/repository_impl/week_view_calendar_repository_impl.dart";
 import "../../domain/entities/reportee_entity.dart";
@@ -33,12 +31,10 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
   late AllocatedAccountsRepository accountListingRepository;
   late WeekViewCalendarRepository _weekViewCalendarRepository;
   late NetworkConnectivityInfo connectivityInfo;
-  late UserInfoRepository userInfoRepository;
 
   MyCalendarBloc(
       {AllocatedAccountsRepository? accountListingRepo,
       WeekViewCalendarRepository? weekViewCalendarRepository,
-      UserInfoRepository? userInfoRepository,
       NetworkConnectivityInfo? connectivityInfo})
       : super(MyCalendarDataState(
             toggleCalendarFormat: CalendarFormat.week,
@@ -55,10 +51,6 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
             networkInfo: NetworkConnectivityInfo(),
             weekViewCalendarApi:
                 WeekViewCalendarApi(CollectionNetworkClient().dio));
-    this.userInfoRepository = userInfoRepository ??
-        UserInfoRepositoryImpl(
-            userAccountDatabaseConnector: UserAccountDatabaseConnectorImpl(
-                buildNumber: databaseSchemaVersion));
     on<ChangeCalendarFormat>(_changeCalendarFormat);
     on<AllocatedAccountsApiEvent>(_allocatedAccountsApi);
     on<ActivitiesCalendarApiEvent>(_activitiesCalendarApi);
@@ -69,7 +61,7 @@ class MyCalendarBloc extends Bloc<MyCalendarEvent, MyCalendarDataState> {
   FutureOr<void> _intialHeatIntensityApiEvent(IntialHeatIntensityApiEvent event,
       Emitter<MyCalendarDataState> emit) async {
     bool isConnected = await connectivityInfo.isInternetAvailable();
-    UserInfoEntity userInfoEntity = await userInfoRepository.getUserInfo();
+    UserInfoEntity userInfoEntity = UserSessionInfo().userInfoEntity;
     List<ReporteeEntity> reportees = userInfoEntity.reporteesList
             ?.map((obj) =>
                 ReporteeEntity(name: obj.userName, sapCode: obj.sapCode))

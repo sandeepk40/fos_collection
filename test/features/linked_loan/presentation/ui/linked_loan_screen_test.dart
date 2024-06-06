@@ -103,7 +103,6 @@ void main() {
         linkedLoanApi: mockLinkedLoanSuccessApi);
 
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
-        userInfoRepository: userInfoRepository,
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
         linkedLoanRepository: linkedLoanRepositoryImpl,
         latLongRepo: latLongRepositoryImpl,
@@ -186,7 +185,6 @@ void main() {
         linkedLoanApi: mockLinkedLoanSuccessApi);
 
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
-        userInfoRepository: userInfoRepository,
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
         linkedLoanRepository: linkedLoanRepositoryImpl,
         latLongRepo: latLongRepositoryImpl,
@@ -237,7 +235,6 @@ void main() {
         networkInfo: MockNetworkConnectivityInfo(),
         linkedLoanApi: MockLinkedLinkedLoanApi());
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
-        userInfoRepository: userInfoRepository,
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
         linkedLoanRepository: linkedLoanRepositoryImpl,
         latLongRepo: latLongRepositoryImpl,
@@ -305,7 +302,6 @@ void main() {
         networkInfo: MockNetworkConnectivityInfo(),
         linkedLoanApi: mockLinkedLoanSuccessApi);
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
-        userInfoRepository: userInfoRepository,
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
         linkedLoanRepository: linkedLoanRepositoryImpl,
         latLongRepo: latLongRepositoryImpl,
@@ -364,7 +360,6 @@ void main() {
         networkInfo: MockNetworkConnectivityInfo(),
         linkedLoanApi: mockLinkedLoanSuccessApi);
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
-        userInfoRepository: userInfoRepository,
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
         linkedLoanRepository: linkedLoanRepositoryImpl,
         latLongRepo: latLongRepositoryImpl,
@@ -452,7 +447,6 @@ void main() {
         networkInfo: MockNetworkConnectivityInfo(),
         linkedLoanApi: mockLinkedLoanSuccessApi);
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
-        userInfoRepository: userInfoRepository,
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
         linkedLoanRepository: linkedLoanRepositoryImpl,
         latLongRepo: latLongRepositoryImpl,
@@ -539,7 +533,6 @@ void main() {
         networkInfo: MockNetworkConnectivityInfo(),
         linkedLoanApi: mockLinkedLoanSuccessApi);
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
-        userInfoRepository: userInfoRepository,
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
         linkedLoanRepository: linkedLoanRepositoryImpl,
         latLongRepo: latLongRepositoryImpl,
@@ -596,7 +589,6 @@ void main() {
         networkInfo: MockNetworkConnectivityInfo(),
         linkedLoanApi: mockLinkedLoanSuccessApi);
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
-        userInfoRepository: userInfoRepository,
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
         linkedLoanRepository: linkedLoanRepositoryImpl,
         latLongRepo: latLongRepositoryImpl,
@@ -675,7 +667,6 @@ void main() {
         networkInfo: MockNetworkConnectivityInfo(),
         linkedLoanApi: mockLinkedLoanSuccessApi);
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
-        userInfoRepository: userInfoRepository,
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
         linkedLoanRepository: linkedLoanRepositoryImpl,
         latLongRepo: latLongRepositoryImpl,
@@ -732,7 +723,6 @@ void main() {
         networkInfo: MockNetworkConnectivityInfo(),
         linkedLoanApi: mockLinkedLoanSuccessApi);
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
-        userInfoRepository: userInfoRepository,
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
         linkedLoanRepository: linkedLoanRepositoryImpl,
         latLongRepo: latLongRepositoryImpl,
@@ -791,7 +781,6 @@ void main() {
         networkInfo: MockNetworkConnectivityInfo(),
         linkedLoanApi: mockLinkedLoanSuccessApi);
     final LinkedLoanBloc linkedLoanBloc = LinkedLoanBloc(
-        userInfoRepository: userInfoRepository,
         linkedLoanFilterRepository: linkedLoanFilterRepositoryImpl,
         linkedLoanRepository: linkedLoanRepositoryImpl,
         latLongRepo: latLongRepositoryImpl,

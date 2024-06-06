@@ -9,6 +9,7 @@ import "package:image_picker/image_picker.dart";
 import "package:network/repository/models/result.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/utils/common_utils.dart";
+import "../../../../../core/utils/user_session_info.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/master_config.dart";
 import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
@@ -33,17 +34,11 @@ part "helpdesk_create_ticket_state.dart";
 class RaiseTicketHelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
   var data = RaiseATicketData();
   late RaiseTicketHelpdeskRepository repository;
-  late UserInfoRepository userInfoRepository;
   int count = 0;
 
-  RaiseTicketHelpDeskBloc(
-      {RaiseTicketHelpdeskRepository? helpdeskRepository,
-      UserInfoRepository? userInfoRepo})
-      : super(HelpDeskLoadedState()) {
-    userInfoRepository = userInfoRepo ??
-        UserInfoRepositoryImpl(
-            userAccountDatabaseConnector: UserAccountDatabaseConnectorImpl(
-                buildNumber: databaseSchemaVersion));
+  RaiseTicketHelpDeskBloc({
+    RaiseTicketHelpdeskRepository? helpdeskRepository,
+  }) : super(HelpDeskLoadedState()) {
     repository = helpdeskRepository ??
         RaiseTicketHelpdeskRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
@@ -157,7 +152,7 @@ class RaiseTicketHelpDeskBloc extends Bloc<HelpDeskEvent, HelpDeskLoadedState> {
           content: base64Url, extension: fileType, name: fileName));
     }
 
-    UserInfoEntity userInfoEntity = await userInfoRepository.getUserInfo();
+    UserInfoEntity userInfoEntity = UserSessionInfo().userInfoEntity;
 
     if (userInfoEntity.emailId != "") {
       var request = HelpdeskCreateTicketRequestModel(

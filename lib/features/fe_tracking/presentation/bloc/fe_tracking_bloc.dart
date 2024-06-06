@@ -1,17 +1,14 @@
 import "dart:async";
 import "package:bloc/bloc.dart";
-import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:flutter/foundation.dart";
 import "package:geolocator/geolocator.dart";
 import "package:google_maps_flutter/google_maps_flutter.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
-import "../../../../core/constants/app_constants.dart";
 import "../../../../core/utils/location_helper.dart";
+import "../../../../core/utils/user_session_info.dart";
 import "../../../../network/network_service.dart";
-import "../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../common/user/domain/entities/user_info_entity.dart";
-import "../../../common/user/domain/repository/user_info_repository.dart";
 import "../../data/datasource/fe_tracking_api.dart";
 import "../../data/repository_impl/fe_tracking_repository_impl.dart";
 import "../../domain/entities/fe_tracking_entity.dart";
@@ -21,13 +18,11 @@ import "fe_tracking_state.dart";
 
 class FETrackingBloc extends Bloc<FETrackingEvent, FETrackingState> {
   late FETrackingRepository feTrackingRepository;
-  late UserInfoRepository userInfoRepository;
   late LocationHelper locationHelper;
   int counter = 0;
 
   FETrackingBloc({
     FETrackingRepository? feTrackingRepository,
-    UserInfoRepository? userInfoRepository,
     LocationHelper? locationHelper,
   }) : super(FETrackingState(status: FETrackingStatus.initial)) {
     this.locationHelper = locationHelper ?? LocationHelper();
@@ -35,10 +30,6 @@ class FETrackingBloc extends Bloc<FETrackingEvent, FETrackingState> {
         FETrackingRepositoryImpl(
             networkInfo: NetworkConnectivityInfo(),
             feTrackingApi: FETrackingApi(CollectionNetworkClient().dio));
-    this.userInfoRepository = userInfoRepository ??
-        UserInfoRepositoryImpl(
-            userAccountDatabaseConnector: UserAccountDatabaseConnectorImpl(
-                buildNumber: databaseSchemaVersion));
 
     on<FETrackingInitialEvent>(_getFETrackingDetails);
     on<OnFETrackingBottomSheetSwipeEvent>(_onFETrackingBottomSheetSwipeEvent);
@@ -51,7 +42,7 @@ class FETrackingBloc extends Bloc<FETrackingEvent, FETrackingState> {
     emit(state.copyWith(
         key: ValueKey(counter++), status: FETrackingStatus.loading));
     Position? position = await locationHelper.getCurrentPosition();
-    UserInfoEntity userInfoEntity = await userInfoRepository.getUserInfo();
+    UserInfoEntity userInfoEntity = UserSessionInfo().userInfoEntity;
     var reporterList = userInfoEntity.reporteesList ?? [];
     List<String> userIdList = reporterList
         .where((element) =>

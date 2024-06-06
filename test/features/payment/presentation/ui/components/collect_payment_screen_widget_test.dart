@@ -109,7 +109,6 @@ void main() {
   late PTPMOMMasterDataRepositoryImpl ptpmomMasterDataRepositoryImpl;
   late PTPMOMMasterDataDBSource ptpmomMasterDataDBSource;
   late MockMasterDatabaseConnectorImpl mockMasterDatabaseConnectorImpl;
-  late MockUserInfoRepository mockUserInfoRepository;
   late MockUserLocationDbDataSourceImpl mockUserLocationDbDataSourceImpl;
 
   MasterConfig.paymentDropdown.autoFinTransactionList = [
@@ -145,7 +144,6 @@ void main() {
     mockMasterDatabaseConnectorImpl = MockMasterDatabaseConnectorImpl();
     dataSource = MockOutboundSyncEventDBSourceImpl();
     ptpmomMasterDataDBSource = MockPTPMOMMasterDataDBSourceImpl();
-    mockUserInfoRepository = MockUserInfoRepository();
     mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl();
 
     ptpmomMasterDataRepositoryImpl = PTPMOMMasterDataRepositoryImpl(
@@ -194,7 +192,6 @@ void main() {
       (WidgetTester tester) async {
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         paymentRepository: paymentRepositoryImpl,
-        userInfoRepo: mockUserInfoRepository,
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
         recordPtpMomRepository: recordPtpRepositoryImpl);
@@ -215,7 +212,6 @@ void main() {
       (WidgetTester tester) async {
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         paymentRepository: paymentRepositoryImpl,
-        userInfoRepo: mockUserInfoRepository,
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
         recordPtpMomRepository: recordPtpRepositoryImpl);
@@ -240,7 +236,6 @@ void main() {
       (WidgetTester tester) async {
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         paymentRepository: paymentRepositoryImpl,
-        userInfoRepo: mockUserInfoRepository,
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
         recordPtpMomRepository: recordPtpRepositoryImpl);
@@ -266,7 +261,6 @@ void main() {
       (WidgetTester tester) async {
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         paymentRepository: paymentRepositoryImpl,
-        userInfoRepo: mockUserInfoRepository,
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
         recordPtpMomRepository: recordPtpRepositoryImpl);
@@ -297,7 +291,6 @@ void main() {
             kCash, "CNC_NT_ANS_CALL", "Call", 0, false, false, false);
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         paymentRepository: paymentRepositoryImpl,
-        userInfoRepo: mockUserInfoRepository,
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
         recordPtpMomRepository: recordPtpRepositoryImpl);
@@ -321,7 +314,6 @@ void main() {
             kDD, "CNC_NT_ANS_CALL", "Call", 0, false, false, false);
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         paymentRepository: paymentRepositoryImpl,
-        userInfoRepo: mockUserInfoRepository,
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
         recordPtpMomRepository: recordPtpRepositoryImpl);
@@ -346,7 +338,6 @@ void main() {
             kCash, "CNC_NT_ANS_CALL", "Call", 0, false, false, false);
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         paymentRepository: paymentRepositoryImpl,
-        userInfoRepo: mockUserInfoRepository,
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
         recordPtpMomRepository: recordPtpRepositoryImpl);
@@ -376,7 +367,6 @@ void main() {
             kCheque, "CNC_NT_ANS_CALL", "Call", 0, false, false, false);
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         paymentRepository: paymentRepositoryImpl,
-        userInfoRepo: mockUserInfoRepository,
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
         recordPtpMomRepository: recordPtpRepositoryImpl);
@@ -416,7 +406,6 @@ void main() {
             kCash, "CNC_NT_ANS_CALL", "Call", 0, false, false, false);
     final CollectPaymentBloc collectPaymentBloc = CollectPaymentBloc(
         paymentRepository: paymentRepositoryImpl,
-        userInfoRepo: mockUserInfoRepository,
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         allocatedAccountsRepository: MockAllocatedAccountsRepository(),
         recordPtpMomRepository: recordPtpRepositoryImpl);

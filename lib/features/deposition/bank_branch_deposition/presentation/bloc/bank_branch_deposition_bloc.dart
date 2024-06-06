@@ -1,7 +1,6 @@
 import "dart:async";
 import "package:bloc/bloc.dart";
 import "package:connectivity_plus/connectivity_plus.dart";
-import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/material.dart";
 import "package:fos_mobile_common/fos_mobile_common.dart";
@@ -9,13 +8,11 @@ import "package:image_picker/image_picker.dart";
 import "package:network/networkmanager/dio_network_manager.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
-import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/utils/common_utils.dart";
+import "../../../../../core/utils/user_session_info.dart";
 import "../../../../../network/network_service.dart";
-import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
-import "../../../../common/user/domain/repository/user_info_repository.dart";
 import "../../../../common/user_location/data/local/user_location_db_data_source.dart";
 import "../../../../disposition/record_ptp/data/datasource/remote/undeposited_payments_api.dart";
 import "../../../../disposition/record_ptp/data/repository_impl/undeposited_payments_repository_impl.dart";
@@ -46,7 +43,6 @@ class BankBranchDepositionBloc
   late MMFSLBranchListRepository mmfslBranchListRepository;
   late UserBankListRepository userBankListRepository;
   late UnDepositedPaymentsRepository unDepositedPaymentsRepository;
-  late UserInfoRepository userInfoRepository;
   late SystemStatusManager systemStatusManager;
   late List<MMFSLBranchDetailEntity> listMMFSLBranchDetailEntity = [];
   late UserLocationDbDataSourceImpl userLocationDbDataSourceImpl;
@@ -56,7 +52,6 @@ class BankBranchDepositionBloc
       UnDepositedPaymentsRepository? unDepositedPaymentsRepository,
       MMFSLBranchListRepository? mmfslBranchListRepository,
       UserBankListRepository? userBankListRepository,
-      UserInfoRepository? userInfoRepository,
       UserLocationDbDataSourceImpl? userLocationDbDataSourceImpl,
       SystemStatusManager? systemStatusManagerImp})
       : super(BankBranchDepositionState(key: UniqueKey())) {
@@ -87,10 +82,6 @@ class BankBranchDepositionBloc
           unDepositedPaymentsApi:
               UnDepositedPaymentsApi(CollectionNetworkClient().dio),
         );
-    this.userInfoRepository = userInfoRepository ??
-        UserInfoRepositoryImpl(
-            userAccountDatabaseConnector: UserAccountDatabaseConnectorImpl(
-                buildNumber: databaseSchemaVersion));
     this.userLocationDbDataSourceImpl =
         userLocationDbDataSourceImpl ?? UserLocationDbDataSourceImpl();
     systemStatusManager = systemStatusManagerImp ??
@@ -232,8 +223,7 @@ class BankBranchDepositionBloc
           PlaceOfDepositType.mmfslBranch;
     }
 
-    final UserInfoEntity userInfoEntity =
-        await userInfoRepository.getUserInfo();
+    final UserInfoEntity userInfoEntity = UserSessionInfo().userInfoEntity;
     bankBranchDepositionEntity.executiveBranchCode = userInfoEntity.branchCode;
 
     emit(state.copyWith(
@@ -357,8 +347,7 @@ class BankBranchDepositionBloc
     emit(state.copyWith(
         depositionState: BankBranchDepositionStateStatus.loading));
 
-    final UserInfoEntity userInfoEntity =
-        await userInfoRepository.getUserInfo();
+    final UserInfoEntity userInfoEntity = UserSessionInfo().userInfoEntity;
     Result<List<MappedBankDetailEntity>> result =
         await userBankListRepository.getBankListMappedToUser(
       branchCode: userInfoEntity.branchCode ?? "",

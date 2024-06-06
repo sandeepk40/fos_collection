@@ -30,14 +30,12 @@ void main() {
   late MockSystemStatusManager mockSystemStatusManager;
   late MockPaymentRepository mockPaymentRepository;
   late MockRecordPtpRepository mockRecordPtpRepository;
-  late MockUserInfoRepository mockUserInfoRepository;
   late MockUserLocationDbDataSourceImpl mockUserLocationDbDataSourceImpl;
 
   setUp(() => {
         mockSystemStatusManager = MockSystemStatusManager(),
         mockPaymentRepository = MockPaymentRepository(),
         mockRecordPtpRepository = MockRecordPtpRepository(),
-        mockUserInfoRepository = MockUserInfoRepository(),
         mockUserLocationDbDataSourceImpl = MockUserLocationDbDataSourceImpl(),
         collectPaymentBloc = CollectPaymentBloc(
           recordPtpMomRepository: mockRecordPtpRepository,
@@ -45,7 +43,6 @@ void main() {
           paymentRepository: mockPaymentRepository,
           userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
           systemStatusManager: mockSystemStatusManager,
-          userInfoRepo: mockUserInfoRepository,
         )
       });
 

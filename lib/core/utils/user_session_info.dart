@@ -4,7 +4,7 @@ class UserSessionInfo {
   UserSessionInfo._privateConstructor();
 
   static final UserSessionInfo _instance =
-  UserSessionInfo._privateConstructor();
+      UserSessionInfo._privateConstructor();
 
   factory UserSessionInfo() {
     return _instance;
@@ -12,4 +12,5 @@ class UserSessionInfo {
 
   UserRole? loggedInUserRole = UserRole.none;
   String? loggedInUserName = "";
+  UserInfoEntity userInfoEntity = UserInfoEntity();
 }

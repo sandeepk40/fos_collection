@@ -1,6 +1,5 @@
 import "dart:async";
 import "package:bloc/bloc.dart";
-import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:dls/widgets/filter/domain/category_entity.dart";
 import "package:dls/widgets/filter/domain/filter_category_entity.dart";
 import "package:dls/widgets/filter/domain/search_filter_entity.dart";
@@ -9,9 +8,9 @@ import "package:meta/meta.dart";
 import "package:network/repository/models/result.dart";
 import "package:network/utils/connectivity_info.dart";
 import "package:url_launcher/url_launcher.dart";
-import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
+import "../../../../../core/utils/user_session_info.dart";
 import "../../../../common/latlong/data/datasource/remote/lat_long_api.dart";
 import "../../../../common/latlong/data/model/lat_long_response_model.dart";
 import "../../../../common/latlong/data/repository_imp/lat_long_repository_impl.dart";
@@ -45,14 +44,12 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
   late LinkedLoanRequestEntity linkedLoanRequestEntity;
   LinkedLoanDataEntity? linkedLoanDataEntity = LinkedLoanDataEntity();
   late LatLongRepository latLongRepository;
-  late UserInfoRepository userInfoRepository;
 
   LinkedLoanBloc({
     LinkedLoanRepository? linkedLoanRepository,
     LinkedLoanFilterRepository? linkedLoanFilterRepository,
     LinkedLoanExecutiveRepository? linkedLoanExecutiveRepository,
     LatLongRepository? latLongRepo,
-    UserInfoRepository? userInfoRepository,
   }) : super(LinkedLoanState(status: LinkedLoanStatus.initial)) {
     this.linkedLoanRepository = linkedLoanRepository ??
         LinkedLoanRepositoryImpl(
@@ -82,10 +79,6 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
             //DioHelper.getDioClientMockoon(),
           ),
         );
-    this.userInfoRepository = userInfoRepository ??
-        UserInfoRepositoryImpl(
-            userAccountDatabaseConnector: UserAccountDatabaseConnectorImpl(
-                buildNumber: databaseSchemaVersion));
 
     on<LinkedLoanInitialEvent>(_onInitialEvent);
     on<UpdateSelectedChipEvent>(_onCollectionChipTapped);
@@ -165,7 +158,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
         isSearch = true;
       }
 
-      final userInfoEntity = await userInfoRepository.getUserInfo();
+      final userInfoEntity = UserSessionInfo().userInfoEntity;
       await _fetchLinkedLoanAccounts(emit, isSearch: isSearch);
       emit(state.copyWith(
           isSupervisor: userInfoEntity.isSupervisor(),
@@ -191,7 +184,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
       } else if (result is Fail) {
         _handleFailure(emit, result as Fail, LinkedLoanStatus.failure);
       }
-      final userInfoEntity = await userInfoRepository.getUserInfo();
+      final userInfoEntity = UserSessionInfo().userInfoEntity;
       await _fetchLinkedLoanAccounts(emit);
       emit(state.copyWith(
           isSupervisor: userInfoEntity.isSupervisor(),

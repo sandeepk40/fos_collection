@@ -1,6 +1,7 @@
 import "package:collection/collection.dart";
 import "package:dio/dio.dart";
 import "package:flutter_test/flutter_test.dart";
+import "package:fos_collection/core/utils/user_session_info.dart";
 import "package:fos_collection/features/collection_dashboard/domain/entities/collection_summary/collection_summary_type.dart";
 import "package:fos_collection/features/common/collection_summary/domain/repo/collection_summary_repo.dart";
 import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
@@ -32,29 +33,27 @@ class MockCollectionSummaryRepo extends Mock implements CollectionSummaryRepo {}
 void main() {
   late MyTeamsScreenBloc screenBloc;
   late MockMyTeamsRepository mockMyTeamsRepository;
-  late MockUserInfoRepository mockUserInfoRepository;
   late MockCollectionSummaryRepo mockCollectionSummaryRepo;
+  late UserSessionInfo userSessionInfo;
 
   setUp(() => {
         mockMyTeamsRepository = MockMyTeamsRepository(),
-        mockUserInfoRepository = MockUserInfoRepository(),
         mockCollectionSummaryRepo = MockCollectionSummaryRepo(),
+        userSessionInfo = UserSessionInfo(),
         screenBloc = MyTeamsScreenBloc(
           repository: mockMyTeamsRepository,
           collectionSummaryRepo: mockCollectionSummaryRepo,
-          userInfoRepository: mockUserInfoRepository,
         ),
-        when(() => mockUserInfoRepository.getUserInfo())
-            .thenAnswer((_) => Future.value(UserInfoEntity(
-                  name: userInfoEntity.name,
-                  branchCode: "",
-                  designationCode: userInfoEntity.designationCode,
-                  emailId: userInfoEntity.emailId,
-                  mobileNo: userInfoEntity.mobileNo,
-                  empCode: userInfoEntity.empCode,
-                  userRole: userInfoEntity.userRole,
-                  userType: userInfoEntity.userType,
-                ))),
+        userSessionInfo.userInfoEntity = UserInfoEntity(
+          name: userInfoEntity.name,
+          branchCode: "",
+          designationCode: userInfoEntity.designationCode,
+          emailId: userInfoEntity.emailId,
+          mobileNo: userInfoEntity.mobileNo,
+          empCode: userInfoEntity.empCode,
+          userRole: userInfoEntity.userRole,
+          userType: userInfoEntity.userType,
+        )
       });
 
   MyTeamsData myTeamsDataSuccess = MyTeamsData();

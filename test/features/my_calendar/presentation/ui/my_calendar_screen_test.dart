@@ -11,6 +11,7 @@ import "package:fos_collection/core/components/custom_radio_button.dart";
 import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
+import "package:fos_collection/core/utils/user_session_info.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/presentation/bloc/allocated_accounts_bloc.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/presentation/ui/components/allocated_account_list_widget.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/allocated_accounts_repository_impl.dart";
@@ -19,6 +20,7 @@ import "package:fos_collection/features/common/account/data/repository_imp/onlin
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "package:fos_collection/features/common/cloud_telephony/widget/call_widget.dart";
+import "package:fos_collection/features/common/user/data/models/user_info_response_model.dart";
 import "package:fos_collection/features/common/user/user_info_imports.dart";
 import "package:fos_collection/features/my_calendar/data/repository_impl/week_view_calendar_repository_impl.dart";
 import "package:fos_collection/features/my_calendar/domain/repositories/week_view_calendar_repository.dart";
@@ -62,13 +64,14 @@ void main() {
   late CallStatusRepositoryImpl callStatusRepositoryFailImpl;
   late MockCallStatusCompletedApi mockCallStatusCompletedApi;
   late MockCallStatusFailureApi mockCallStatusFailureApi;
+  late UserSessionInfo userSessionInfo;
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     WidgetsFlutterBinding.ensureInitialized();
     registerFallbackValue(FakeRoute());
     checkNetwork();
-
+    userSessionInfo = UserSessionInfo();
     mockOnlineCallApi = MockOnlineCallApi();
     mockOnlineCallFailureApi = MockOnlineCallFailureApi();
     onlineCallRepositoryImpl = OnlineCallRepositoryImpl(
@@ -85,6 +88,10 @@ void main() {
     callStatusRepositoryFailImpl = CallStatusRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfoConnected(),
         callStatusInfoApi: mockCallStatusFailureApi);
+    userSessionInfo.userInfoEntity =  UserInfoEntity(userAccessType: UserAccessType.abmOrACM, reporteesList: [
+      Reportee(userName: "Test", sapCode: "1000005597"),
+      Reportee(userName: "Test1", sapCode: "1000005597")
+    ]);
   });
 
   testWidgets("My Calendar Screen Intial Setup Heat Intensity Calendar",
@@ -115,7 +122,6 @@ void main() {
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
         weekViewCalendarRepository: weekViewCalendarRepository,
-        userInfoRepository: userInfoRepository,
         accountListingRepo: accountsRepositoryImpl);
 
     CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
@@ -170,7 +176,6 @@ void main() {
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
         weekViewCalendarRepository: weekViewCalendarRepository,
-        userInfoRepository: MockUserInfoRepository(),
         accountListingRepo: accountsRepositoryImpl);
 
     CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
@@ -227,7 +232,6 @@ void main() {
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
         weekViewCalendarRepository: weekViewCalendarRepository,
-        userInfoRepository: MockUserInfoRepository(),
         accountListingRepo: accountsRepositoryImpl);
 
     CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
@@ -288,7 +292,6 @@ void main() {
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
         weekViewCalendarRepository: weekViewCalendarRepository,
-        userInfoRepository: MockUserInfoRepository(),
         accountListingRepo: accountsRepositoryImpl);
 
     CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
@@ -350,7 +353,6 @@ void main() {
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
         weekViewCalendarRepository: weekViewCalendarRepository,
-        userInfoRepository: MockUserInfoRepository(),
         accountListingRepo: accountsRepositoryImpl);
 
     CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
@@ -416,7 +418,6 @@ void main() {
         userInfoApi: MockUserInfoApi(MockDio()));
 
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
-        userInfoRepository: userInfoRepository,
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
         weekViewCalendarRepository: weekViewCalendarRepository,
         accountListingRepo: accountsRepositoryImpl);
@@ -474,7 +475,6 @@ void main() {
         userInfoApi: MockUserInfoApi(MockDio()));
 
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
-        userInfoRepository: userInfoRepository,
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
         weekViewCalendarRepository: weekViewCalendarRepository,
         accountListingRepo: accountsRepositoryImpl);
@@ -545,7 +545,6 @@ void main() {
         userInfoApi: MockUserInfoApi(MockDio()));
 
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
-        userInfoRepository: userInfoRepository,
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
         weekViewCalendarRepository: weekViewCalendarRepository,
         accountListingRepo: accountsRepositoryImpl);
@@ -615,7 +614,6 @@ void main() {
         userInfoApi: MockUserInfoApi(MockDio()));
 
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
-        userInfoRepository: userInfoRepository,
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
         weekViewCalendarRepository: weekViewCalendarRepository,
         accountListingRepo: accountsRepositoryImpl);
@@ -685,7 +683,6 @@ void main() {
         userInfoApi: MockUserInfoApi(MockDio()));
 
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
-        userInfoRepository: userInfoRepository,
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
         weekViewCalendarRepository: myCalendarRepository,
         accountListingRepo: accountsRepositoryImpl);
@@ -757,7 +754,6 @@ void main() {
         userInfoApi: MockUserInfoApi(MockDio()));
 
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
-        userInfoRepository: userInfoRepository,
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
         weekViewCalendarRepository: weekViewCalendarRepository,
         accountListingRepo: accountsRepositoryImpl);
@@ -831,7 +827,6 @@ void main() {
         userInfoApi: MockUserInfoApi(MockDio()));
 
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
-        userInfoRepository: userInfoRepository,
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
         weekViewCalendarRepository: weekViewCalendarRepository,
         accountListingRepo: accountsRepositoryImpl);
@@ -903,7 +898,6 @@ void main() {
         userInfoApi: MockUserInfoApi(MockDio()));
 
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
-        userInfoRepository: userInfoRepository,
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
         weekViewCalendarRepository: weekViewCalendarRepository,
         accountListingRepo: accountsRepositoryImpl);
@@ -964,7 +958,6 @@ void main() {
         userInfoApi: MockUserInfoApi(MockDio()));
 
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
-        userInfoRepository: userInfoRepository,
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
         weekViewCalendarRepository: weekViewCalendarRepository,
         accountListingRepo: accountsRepositoryImpl);
@@ -1029,7 +1022,6 @@ void main() {
         userInfoApi: MockUserInfoApi(MockDio()));
 
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
-        userInfoRepository: userInfoRepository,
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
         weekViewCalendarRepository: weekViewCalendarRepository,
         accountListingRepo: accountsRepositoryImpl);
@@ -1111,7 +1103,6 @@ void main() {
         userInfoApi: MockUserInfoApi(MockDio()));
 
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
-        userInfoRepository: userInfoRepository,
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
         weekViewCalendarRepository: weekViewCalendarRepository,
         accountListingRepo: accountsRepositoryImpl);
@@ -1206,7 +1197,6 @@ void main() {
         userInfoApi: MockUserInfoApi(MockDio()));
 
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
-        userInfoRepository: userInfoRepository,
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
         weekViewCalendarRepository: weekViewCalendarRepository,
         accountListingRepo: accountsRepositoryImpl);
@@ -1299,7 +1289,6 @@ void main() {
         userInfoApi: MockUserInfoApi(MockDio()));
 
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
-        userInfoRepository: userInfoRepository,
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
         weekViewCalendarRepository: weekViewCalendarRepository,
         accountListingRepo: accountsRepositoryImpl);
@@ -1413,7 +1402,6 @@ void main() {
         userInfoApi: MockUserInfoApi(MockDio()));
 
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
-        userInfoRepository: userInfoRepository,
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
         weekViewCalendarRepository: weekViewCalendarRepository,
         accountListingRepo: accountsRepositoryImpl);
@@ -1526,7 +1514,6 @@ void main() {
         userInfoApi: MockUserInfoApi(MockDio()));
 
     final MyCalendarBloc myCalendarBloc = MyCalendarBloc(
-        userInfoRepository: userInfoRepository,
         connectivityInfo: MockNetworkConnectivityInfoConnected(),
         weekViewCalendarRepository: weekViewCalendarRepository,
         accountListingRepo: accountsRepositoryImpl);

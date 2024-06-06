@@ -3,7 +3,9 @@ import "package:flutter/cupertino.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dart";
+import "package:fos_collection/core/utils/user_session_info.dart";
 import "package:fos_collection/features/collection_dashboard/domain/mapper/mapper_performance_metric_entity.dart";
+import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 import "package:fos_collection/features/performance/data/datasource/remote/performance_details_api.dart";
 import "package:fos_collection/features/performance/data/repository_imp/performance_details_repository_impl.dart";
 import "package:fos_collection/features/performance/presentation/bloc/performance_details_bloc.dart";
@@ -21,16 +23,27 @@ class MockAMasterDatabaseConnector extends Mock
 
 void main() {
   late PerformanceDetailsRepositoryImpl performanceDetailsRepositoryImpl;
-  late MockAMasterDatabaseConnector mockAMasterDatabaseConnector;
   late MapperPerformanceMetricEntity performanceMetricEntity;
   late MockNavigatorObserver mockNavigatorObserver;
+  late UserSessionInfo userSessionInfo;
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     registerFallbackValue(FakeRoute());
     WidgetsFlutterBinding.ensureInitialized();
-    mockAMasterDatabaseConnector = MockAMasterDatabaseConnector();
     performanceMetricEntity = MapperPerformanceMetricEntity();
+    userSessionInfo = UserSessionInfo();
+    userSessionInfo.userInfoEntity = UserInfoEntity(
+        empCode: "24004088",
+        name: "Amit",
+        designationCode: "L4DH",
+        branchCode: "HO",
+        emailId: "AGARWALLA.ROHIT@MAHINDRA.COM",
+        mobileNo: "9678006780",
+        userRole: UserRole.businessAndCollections,
+        userType: UserType.blm,
+        userAccessType: UserAccessType.fieldExecutive,
+        reporteesList: [reportee]);
   });
 
   testWidgets("Load performance data based on user types",
@@ -46,8 +59,7 @@ void main() {
 
     final PerformanceDetailsScreenBloc performanceDetailsScreenBloc =
         PerformanceDetailsScreenBloc(
-            performanceDetailsRepository: performanceDetailsRepositoryImpl,
-            userInfoRepository: mockUserInfo);
+            performanceDetailsRepository: performanceDetailsRepositoryImpl);
     mockNavigatorObserver = MockNavigatorObserver();
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -64,9 +76,10 @@ void main() {
     expect(find.byType(PerformanceDetailsScreenView), findsWidgets);
   });
 
-  testWidgets("performance details screen api failure", (WidgetTester tester) async{
+  testWidgets("performance details screen api failure",
+      (WidgetTester tester) async {
     MockPerformanceDetailsFailureApi mockPerformanceDetailsFailureApi =
-    MockPerformanceDetailsFailureApi();
+        MockPerformanceDetailsFailureApi();
     MockUserInfo mockUserInfo = MockUserInfo();
 
     performanceDetailsRepositoryImpl = PerformanceDetailsRepositoryImpl(
@@ -75,16 +88,15 @@ void main() {
         performanceMetricEntity: performanceMetricEntity);
 
     final PerformanceDetailsScreenBloc performanceDetailsScreenBloc =
-    PerformanceDetailsScreenBloc(
-        performanceDetailsRepository: performanceDetailsRepositoryImpl,
-        userInfoRepository: mockUserInfo);
+        PerformanceDetailsScreenBloc(
+            performanceDetailsRepository: performanceDetailsRepositoryImpl);
     mockNavigatorObserver = MockNavigatorObserver();
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       mockObserver: mockNavigatorObserver,
       childWidget: BlocProvider<PerformanceDetailsScreenBloc>(
         create: (_) =>
-        performanceDetailsScreenBloc..add(PerformanceDetailsInitialEvent()),
+            performanceDetailsScreenBloc..add(PerformanceDetailsInitialEvent()),
         child: PerformanceDetailsScreenView(),
       ),
     );
@@ -106,8 +118,8 @@ void main() {
 
     final PerformanceDetailsScreenBloc performanceDetailsScreenBloc =
         PerformanceDetailsScreenBloc(
-            performanceDetailsRepository: performanceDetailsRepositoryImpl,
-            userInfoRepository: mockUserInfo);
+      performanceDetailsRepository: performanceDetailsRepositoryImpl,
+    );
     mockNavigatorObserver = MockNavigatorObserver();
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(

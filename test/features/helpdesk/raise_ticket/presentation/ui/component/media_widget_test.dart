@@ -42,7 +42,7 @@ void main() {
 
     RaiseTicketHelpDeskBloc(
         helpdeskRepository: helpdeskRepositoryImpl,
-        userInfoRepo: MockUserInfoRepository());
+        );
     final List<XFile> files = [XFile("test/resources/test_image.png")];
 
     int deletedIndex = -1;

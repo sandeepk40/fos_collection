@@ -207,7 +207,6 @@ void main() {
             userBankListRepository: userBankListRepositoryImpl,
             mmfslBranchListRepository: mmfslBranchListRepositoryImpl,
             unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
-            userInfoRepository: mockUserInfoRepositoryImpl,
             userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
             systemStatusManagerImp: mockSystemStatusManagerNoData);
     mockNavigatorObserver = MockNavigatorObserver();
@@ -282,7 +281,6 @@ void main() {
             userBankListRepository: userBankListRepositoryImpl,
             mmfslBranchListRepository: mmfslBranchListRepositoryImpl,
             unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
-            userInfoRepository: mockUserInfoRepositoryImpl,
             userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
             systemStatusManagerImp: mockSystemStatusManagerNoData);
     mockNavigatorObserver = MockNavigatorObserver();
@@ -333,7 +331,7 @@ void main() {
             mmfslBranchListRepository: mmfslBranchListRepositoryImpl,
             unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
             userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-            userInfoRepository: mockUserInfoRepositoryImpl);
+            );
     mockNavigatorObserver = MockNavigatorObserver();
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
@@ -382,7 +380,7 @@ void main() {
             mmfslBranchListRepository: mmfslBranchListRepositoryImpl,
             unDepositedPaymentsRepository: unDepositedPaymentsRepositoryImpl,
             userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
-            userInfoRepository: mockUserInfoRepositoryImpl);
+        );
     mockNavigatorObserver = MockNavigatorObserver();
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(

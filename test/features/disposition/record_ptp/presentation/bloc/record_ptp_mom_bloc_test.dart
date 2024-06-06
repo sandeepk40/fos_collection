@@ -216,7 +216,7 @@ void main() {
         systemStatusManager: mockSystemStatusManager,
         storage: mockStorage,
         configMasterDataRepository: mockConfigMasterDataRepository,
-        userInfoRepository: mockUserInfoRepository);
+       );
     recordPtpMomBloc.recordPtpMomEntity = RecordPtpEntity();
     recordPtpMomBloc.recordPtpMomEntity.modeOfContact = modeOfContact;
     recordPtpMomBloc.recordPtpMomEntity.longitude = 0.0;

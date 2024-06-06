@@ -209,7 +209,6 @@ void main() async {
     return AccountDetailsBloc(
         legalHistoryRepo: mockLegalHistoryRepository,
         resendReceiptRepo: mockResendReceiptRepository,
-        userInfoRepo: mockUserInfoRepository,
         accountDetailsRepo: accountDetailsRepositoryImpl,
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         paymentHistoryRepo: paymentHistoryRepositoryImpl,
@@ -259,7 +258,6 @@ void main() async {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
         legalHistoryRepo: mockLegalHistoryRepository,
         resendReceiptRepo: mockResendReceiptRepository,
-        userInfoRepo: mockUserInfoRepository,
         accountDetailsRepo: accountDetailsRepositoryImpl,
         userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
         paymentHistoryRepo: paymentHistoryRepositoryImpl,
@@ -307,7 +305,6 @@ void main() async {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
       legalHistoryRepo: mockLegalHistoryRepository,
       resendReceiptRepo: mockResendReceiptRepository,
-      userInfoRepo: mockUserInfoRepository,
       accountDetailsRepo: accountDetailsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
       paymentHistoryRepo: paymentHistoryRepositoryImpl,
@@ -418,7 +415,6 @@ void main() async {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
       legalHistoryRepo: mockLegalHistoryRepository,
       resendReceiptRepo: mockResendReceiptRepository,
-      userInfoRepo: mockUserInfoRepository,
       accountDetailsRepo: accountDetailsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
       paymentHistoryRepo: paymentHistoryRepositoryImpl,
@@ -461,7 +457,6 @@ void main() async {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
       legalHistoryRepo: mockLegalHistoryRepository,
       resendReceiptRepo: mockResendReceiptRepository,
-      userInfoRepo: mockUserInfoRepository,
       accountDetailsRepo: accountDetailsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
       paymentHistoryRepo: paymentHistoryRepositoryImpl,
@@ -504,7 +499,6 @@ void main() async {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
       legalHistoryRepo: mockLegalHistoryRepository,
       resendReceiptRepo: mockResendReceiptRepository,
-      userInfoRepo: mockUserInfoRepository,
       accountDetailsRepo: accountDetailsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
       paymentHistoryRepo: paymentHistoryRepositoryImpl,
@@ -533,7 +527,6 @@ void main() async {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
       legalHistoryRepo: mockLegalHistoryRepository,
       resendReceiptRepo: mockResendReceiptRepository,
-      userInfoRepo: mockUserInfoRepository,
       accountDetailsRepo: accountDetailsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
       paymentHistoryRepo: paymentHistoryRepositoryImpl,
@@ -583,7 +576,6 @@ void main() async {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
       legalHistoryRepo: mockLegalHistoryRepository,
       resendReceiptRepo: mockResendReceiptRepository,
-      userInfoRepo: mockUserInfoRepository,
       accountDetailsRepo: accountDetailsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
       paymentHistoryRepo: paymentHistoryRepositoryImpl,
@@ -646,7 +638,6 @@ void main() async {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
       legalHistoryRepo: mockLegalHistoryRepository,
       resendReceiptRepo: mockResendReceiptRepository,
-      userInfoRepo: mockUserInfoRepository,
       accountDetailsRepo: accountDetailsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
       paymentHistoryRepo: paymentHistoryRepositoryImpl,
@@ -705,7 +696,6 @@ void main() async {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
       legalHistoryRepo: mockLegalHistoryRepository,
       resendReceiptRepo: mockResendReceiptRepository,
-      userInfoRepo: mockUserInfoRepository,
       accountDetailsRepo: accountDetailsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
       paymentHistoryRepo: paymentHistoryRepositoryImpl,
@@ -768,7 +758,6 @@ void main() async {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
       legalHistoryRepo: mockLegalHistoryRepository,
       resendReceiptRepo: mockResendReceiptRepository,
-      userInfoRepo: mockUserInfoRepository,
       accountDetailsRepo: accountDetailsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
       paymentHistoryRepo: paymentHistoryRepositoryImpl,
@@ -829,7 +818,6 @@ void main() async {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
       legalHistoryRepo: mockLegalHistoryRepository,
       resendReceiptRepo: mockResendReceiptRepository,
-      userInfoRepo: mockUserInfoRepository,
       accountDetailsRepo: accountDetailsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
       paymentHistoryRepo: paymentHistoryRepositoryImpl,
@@ -926,7 +914,6 @@ void main() async {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
       legalHistoryRepo: mockLegalHistoryRepository,
       resendReceiptRepo: mockResendReceiptRepository,
-      userInfoRepo: mockUserInfoRepository,
       accountDetailsRepo: accountDetailsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
       paymentHistoryRepo: paymentHistoryRepositoryImpl,
@@ -1030,7 +1017,6 @@ void main() async {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
       legalHistoryRepo: mockLegalHistoryRepository,
       resendReceiptRepo: mockResendReceiptRepository,
-      userInfoRepo: mockUserInfoRepository,
       accountDetailsRepo: accountDetailsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
       paymentHistoryRepo: paymentHistoryRepositoryImpl,
@@ -1131,7 +1117,6 @@ void main() async {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
       legalHistoryRepo: mockLegalHistoryRepository,
       resendReceiptRepo: mockResendReceiptRepository,
-      userInfoRepo: mockUserInfoRepository,
       accountDetailsRepo: accountDetailsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
       paymentHistoryRepo: paymentHistoryRepositoryImpl,
@@ -1259,7 +1244,6 @@ void main() async {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
       legalHistoryRepo: mockLegalHistoryRepository,
       resendReceiptRepo: mockResendReceiptRepository,
-      userInfoRepo: mockUserInfoRepository,
       accountDetailsRepo: accountDetailsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
       paymentHistoryRepo: paymentHistoryRepositoryImpl,
@@ -1386,7 +1370,6 @@ void main() async {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
       legalHistoryRepo: mockLegalHistoryRepository,
       resendReceiptRepo: mockResendReceiptRepository,
-      userInfoRepo: mockUserInfoRepository,
       accountDetailsRepo: accountDetailsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
       paymentHistoryRepo: paymentHistoryRepositoryImpl,
@@ -1513,7 +1496,6 @@ void main() async {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
       legalHistoryRepo: mockLegalHistoryRepository,
       resendReceiptRepo: mockResendReceiptRepository,
-      userInfoRepo: mockUserInfoRepository,
       accountDetailsRepo: accountDetailsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
       paymentHistoryRepo: paymentHistoryRepositoryImpl,
@@ -1593,7 +1575,6 @@ void main() async {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
       legalHistoryRepo: mockLegalHistoryRepository,
       resendReceiptRepo: mockResendReceiptRepository,
-      userInfoRepo: userInfoRepository,
       accountDetailsRepo: accountDetailsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
       paymentHistoryRepo: paymentHistoryRepositoryImpl,
@@ -1661,7 +1642,6 @@ void main() async {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
       legalHistoryRepo: mockLegalHistoryRepository,
       resendReceiptRepo: mockResendReceiptRepository,
-      userInfoRepo: userInfoRepository,
       accountDetailsRepo: accountDetailsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
       paymentHistoryRepo: paymentHistoryRepositoryImpl,
@@ -1729,7 +1709,6 @@ void main() async {
     AccountDetailsBloc accountDetailsBloc = AccountDetailsBloc(
       legalHistoryRepo: mockLegalHistoryRepository,
       resendReceiptRepo: mockResendReceiptRepository,
-      userInfoRepo: userInfoRepository,
       accountDetailsRepo: accountDetailsRepositoryImpl,
       userLocationDbDataSourceImpl: mockUserLocationDbDataSourceImpl,
       paymentHistoryRepo: paymentHistoryRepositoryImpl,

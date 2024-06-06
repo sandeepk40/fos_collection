@@ -55,8 +55,7 @@ void main() {
         storage: MockStorage(),
         systemStatusManager: MockSystemStatusManager(),
         configMasterDataRepository: MockConfigMasterDataRepository(),
-        userLocationDbDataSourceImpl: MockUserLocationDbDataSourceImpl(),
-        userInfoRepository: MockUserInfoRepository());
+        userLocationDbDataSourceImpl: MockUserLocationDbDataSourceImpl());
     SOABloc soaBloc = SOABloc(
         soaRepository: SOARepositoryImpl(
       networkInfo: MockNetworkConnectivityInfo(),

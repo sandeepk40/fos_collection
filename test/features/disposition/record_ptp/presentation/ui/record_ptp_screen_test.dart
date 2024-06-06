@@ -8,7 +8,6 @@ import "package:dls/assets/app_asset.dart";
 import "package:dls/assets/f_o_s_icons_icons.dart";
 import "package:dls/widgets/buttons/filled_buttons/filled_button_widget.dart";
 import "package:dls/widgets/radiobutton/radio_button_v2_widget.dart";
-import "package:dls/widgets/radiobutton/radio_button_widget.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
@@ -34,7 +33,6 @@ import "package:fos_collection/features/disposition/record_ptp/domain/repositori
 import "package:fos_collection/features/disposition/record_ptp/presentation/bloc/record_ptp_bloc.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/consent_letter_image_widget.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/fir_image_copy_widget.dart";
-import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/govt_letter_image_widget.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/have_you_seen_vehicle_widget.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/medical_report_image_widget.dart";
 import "package:fos_collection/features/disposition/record_ptp/presentation/ui/components/mode_of_contact_widget.dart";
@@ -239,7 +237,7 @@ void main() {
         systemStatusManager: MockSystemStatusManagerData(),
         storage: mockStorage,
         configMasterDataRepository: mockConfigMasterDataRepository,
-        userInfoRepository: MockUserInfoRepository());
+        );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -310,7 +308,7 @@ void main() {
         systemStatusManager: MockSystemStatusManagerData(),
         storage: mockStorage,
         configMasterDataRepository: mockConfigMasterDataRepository,
-        userInfoRepository: MockUserInfoRepository());
+        );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -405,7 +403,7 @@ void main() {
         systemStatusManager: MockSystemStatusManagerData(),
         storage: mockStorage,
         configMasterDataRepository: mockConfigMasterDataRepository,
-        userInfoRepository: MockUserInfoRepository());
+        );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -499,7 +497,7 @@ void main() {
         systemStatusManager: MockSystemStatusManagerData(),
         storage: mockStorage,
         configMasterDataRepository: mockConfigMasterDataRepository,
-        userInfoRepository: MockUserInfoRepository());
+        );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -572,7 +570,7 @@ void main() {
         systemStatusManager: MockSystemStatusManagerData(),
         storage: mockStorage,
         configMasterDataRepository: mockConfigMasterDataRepository,
-        userInfoRepository: MockUserInfoRepository());
+        );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -701,7 +699,7 @@ void main() {
         systemStatusManager: MockSystemStatusManagerData(),
         storage: mockStorage,
         configMasterDataRepository: mockConfigMasterDataRepository,
-        userInfoRepository: MockUserInfoRepository());
+        );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -824,7 +822,7 @@ void main() {
         systemStatusManager: MockSystemStatusManagerData(),
         storage: mockStorage,
         configMasterDataRepository: mockConfigMasterDataRepository,
-        userInfoRepository: MockUserInfoRepository());
+        );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -955,7 +953,7 @@ void main() {
         systemStatusManager: MockRecordPtpSystemStatusManagerDataWithOption(),
         storage: mockStorage,
         configMasterDataRepository: mockConfigMasterDataRepository,
-        userInfoRepository: MockUserInfoRepository());
+        );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -1086,7 +1084,7 @@ void main() {
         systemStatusManager: MockRecordPtpSystemStatusManagerData(),
         storage: mockStorage,
         configMasterDataRepository: mockConfigMasterDataRepository,
-        userInfoRepository: MockUserInfoRepository());
+        );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -1250,7 +1248,7 @@ void main() {
         systemStatusManager: MockSystemStatusManagerData(),
         storage: mockStorage,
         configMasterDataRepository: mockConfigMasterDataRepository,
-        userInfoRepository: MockUserInfoRepository());
+        );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -1375,7 +1373,7 @@ void main() {
         systemStatusManager: MockRecordPtpSystemStatusManagerDataWithOption(),
         storage: mockStorage,
         configMasterDataRepository: mockConfigMasterDataRepository,
-        userInfoRepository: MockUserInfoRepository());
+        );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -1497,7 +1495,7 @@ void main() {
         systemStatusManager: MockSystemStatusManagerData(),
         storage: mockStorage,
         configMasterDataRepository: mockConfigMasterDataRepository,
-        userInfoRepository: MockUserInfoRepository());
+        );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -1621,7 +1619,7 @@ void main() {
         systemStatusManager: MockSystemStatusManagerData(),
         storage: mockStorage,
         configMasterDataRepository: mockConfigMasterDataRepository,
-        userInfoRepository: MockUserInfoRepository());
+        );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -1756,7 +1754,7 @@ void main() {
         systemStatusManager: MockSystemStatusManagerData(),
         storage: mockStorage,
         configMasterDataRepository: mockConfigMasterDataRepository,
-        userInfoRepository: MockUserInfoRepository());
+        );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -1870,7 +1868,7 @@ void main() {
         systemStatusManager: MockRecordPtpSystemStatusManagerData(),
         storage: mockStorage,
         configMasterDataRepository: mockConfigMasterDataRepository,
-        userInfoRepository: MockUserInfoRepository());
+        );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -2010,7 +2008,7 @@ void main() {
         systemStatusManager: MockRecordPtpSystemStatusManagerData(),
         storage: mockStorage,
         configMasterDataRepository: mockConfigMasterDataRepository,
-        userInfoRepository: MockUserInfoRepository());
+        );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -2150,7 +2148,7 @@ void main() {
         systemStatusManager: MockRecordPtpSystemStatusManagerData(),
         storage: mockStorage,
         configMasterDataRepository: mockConfigMasterDataRepository,
-        userInfoRepository: MockUserInfoRepository());
+        );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -2291,7 +2289,7 @@ void main() {
         systemStatusManager: MockRecordPtpSystemStatusManagerData(),
         storage: mockStorage,
         configMasterDataRepository: mockConfigMasterDataRepository,
-        userInfoRepository: MockUserInfoRepository());
+        );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -2432,7 +2430,7 @@ void main() {
         systemStatusManager: MockRecordPtpSystemStatusManagerData(),
         storage: mockStorage,
         configMasterDataRepository: mockConfigMasterDataRepository,
-        userInfoRepository: MockUserInfoRepository());
+        );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -2577,7 +2575,7 @@ void main() {
         systemStatusManager: MockRecordPtpSystemStatusManagerData(),
         storage: mockStorage,
         configMasterDataRepository: mockConfigMasterDataRepository,
-        userInfoRepository: MockUserInfoRepository());
+        );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(
@@ -2705,7 +2703,7 @@ void main() {
         systemStatusManager: MockRecordPtpSystemStatusManagerData(),
         storage: mockStorage,
         configMasterDataRepository: mockConfigMasterDataRepository,
-        userInfoRepository: MockUserInfoRepository());
+        );
 
     final TestableWidgetWrapper widget = TestableWidgetWrapper(
       childWidget: BlocProvider<RecordPtpBloc>(

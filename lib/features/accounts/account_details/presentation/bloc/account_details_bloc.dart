@@ -3,7 +3,6 @@ import "dart:convert";
 import "dart:io" show Platform;
 
 import "package:bloc/bloc.dart";
-import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:dls/assets/app_asset.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/foundation.dart";
@@ -17,9 +16,9 @@ import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/entity/contact_number_entity.dart";
 import "../../../../../core/extensions/enum_extensions.dart";
-import "../../../../../core/utils/network_helper.dart";
 import "../../../../../core/utils/printer_utils.dart";
 import "../../../../../core/utils/common_utils.dart";
+import "../../../../../core/utils/user_session_info.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../../../common/account/data/datasource/remote/allocated_account_api.dart";
@@ -33,9 +32,7 @@ import "../../../../common/latlong/data/repository_imp/lat_long_repository_impl.
 import "../../../../common/latlong/domain/repositories/lat_long_repository.dart";
 import "../../../../common/services/data/respository_impl/battery_manager_impl.dart";
 import "../../../../common/services/domain/repository/battery_manager.dart";
-import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
-import "../../../../common/user/domain/repository/user_info_repository.dart";
 import "../../../../common/user_location/data/local/user_location_db_data_source.dart";
 import "../../data/datasource/remote/get_qr_data_api.dart";
 import "../../data/datasource/remote/payment_history_api.dart";
@@ -90,7 +87,6 @@ class AccountDetailsBloc
     extends Bloc<AccountDetailsEvent, AccountDetailsDataState> {
   late AccountDetailsRepository accountDetailsRepository;
   late QrDataRepository qrDataRepository;
-  late UserInfoRepository userInfoRepository;
   late PaymentHistoryRepository paymentHistoryRepository;
   late String hpaNumber;
   late bool hasMultipleContactNumbers;
@@ -118,7 +114,6 @@ class AccountDetailsBloc
     AccountDetailsRepository? accountDetailsRepo,
     PaymentHistoryRepository? paymentHistoryRepo,
     QrDataRepository? qrDataRepo,
-    UserInfoRepository? userInfoRepo,
     RecordPaymentPrintRepository? recordPaymentPrintRepo,
     ResendReceiptRepository? resendReceiptRepo,
     AllocatedAccountsRepository? allocatedAccountsRepository,
@@ -150,10 +145,6 @@ class AccountDetailsBloc
     qrDataRepository = qrDataRepo ??
         QrDataRepositoryImpl(
             getCodeDataApi: QRCodeDataApi(CollectionNetworkClient().dio));
-    userInfoRepository = userInfoRepo ??
-        UserInfoRepositoryImpl(
-            userAccountDatabaseConnector: UserAccountDatabaseConnectorImpl(
-                buildNumber: databaseSchemaVersion));
 
     accountDetailsRepository = accountDetailsRepo ??
         AccountDetailsRepositoryImpl(
@@ -367,7 +358,7 @@ class AccountDetailsBloc
         accountDetailsEntity: accountDetailsEntity.copyWith(
             paymentHistoryEntity:
                 paymentHistoryEntity.copyWith(isLoading: true))));
-    userInfoEntity = await userInfoRepository.getUserInfo();
+    userInfoEntity = UserSessionInfo().userInfoEntity;
     final Result<PaymentHistoryEntity> result =
         await paymentHistoryRepository.fetchPaymentHistory(
             hpaNumber: hpaNumber, branchCode: userInfoEntity?.branchCode ?? "");

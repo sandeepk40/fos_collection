@@ -1,7 +1,6 @@
 import "dart:async";
 import "package:connectivity_plus/connectivity_plus.dart";
 import "package:database/master/tables/bank_master.dart";
-import "package:database/user/user_account_database_connectorImpl.dart";
 import "package:equatable/equatable.dart";
 import "package:flutter/cupertino.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -13,6 +12,7 @@ import "../../../../core/constants/app_constants.dart";
 import "../../../../core/constants/app_strings.dart";
 import "../../../../core/entity/contact_number_entity.dart";
 import "../../../../core/utils/common_utils.dart";
+import "../../../../core/utils/user_session_info.dart";
 import "../../../../network/network_service.dart";
 import "../../../common/account/data/datasource/local/allocated_accounts_db_datasource.dart";
 import "../../../common/account/data/datasource/remote/allocated_account_api.dart";
@@ -20,9 +20,7 @@ import "../../../common/account/data/repository_imp/allocated_accounts_repositor
 import "../../../common/account/domain/entities/contact_address_entity.dart";
 import "../../../common/account/domain/repositories/allocated_accounts_repository.dart";
 import "../../../common/master_config.dart";
-import "../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../common/user/domain/entities/user_info_entity.dart";
-import "../../../common/user/domain/repository/user_info_repository.dart";
 import "../../../common/user_location/data/local/user_location_db_data_source.dart";
 import "../../../disposition/record_ptp/data/datasource/remote/record_ptp_api.dart";
 import "../../../disposition/record_ptp/data/model/record_ptp_response_model.dart";
@@ -51,14 +49,12 @@ class CollectPaymentBloc
   late PaymentRepositoryManager paymentRepository;
   bool isValidIfsc = false;
   late SystemStatusManager systemStatusManager;
-  late UserInfoRepository userInfoRepository;
   late UserLocationDbDataSourceImpl userLocationDbDataSourceImpl;
   late AllocatedAccountsRepository allocatedAccountsRepository;
 
   CollectPaymentBloc(
       {RecordPtpRepositoryManager? recordPtpMomRepository,
       PaymentRepositoryManager? paymentRepository,
-      UserInfoRepository? userInfoRepo,
       UserLocationDbDataSourceImpl? userLocationDbDataSourceImpl,
       AllocatedAccountsRepository? allocatedAccountsRepository,
       SystemStatusManager? systemStatusManager})
@@ -114,10 +110,6 @@ class CollectPaymentBloc
                 timeZoneProvider: DateTimeZoneProviderImpl(
                     platformWrapper: SystemPlatformWrapper(),
                     datetimeSettingWrapper: DatetimeSettingWrapper())));
-    userInfoRepository = userInfoRepo ??
-        UserInfoRepositoryImpl(
-            userAccountDatabaseConnector: UserAccountDatabaseConnectorImpl(
-                buildNumber: databaseSchemaVersion));
     this.userLocationDbDataSourceImpl =
         userLocationDbDataSourceImpl ?? UserLocationDbDataSourceImpl();
   }
@@ -178,7 +170,7 @@ class CollectPaymentBloc
   FutureOr<void> _submitCollectPayment(SubmitCollectPaymentEvent event,
       Emitter<CollectPaymentDataState> emit) async {
     final UserInfoEntity userInfoEntity =
-        await userInfoRepository.getUserInfo();
+        UserSessionInfo().userInfoEntity;
     paymentEntity.branchId = userInfoEntity.branchCode;
     if (paymentEntity.recordPtpEntity.allocatedAccountEntity?.accountType ==
         kAutofin) {

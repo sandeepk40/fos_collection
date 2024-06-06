@@ -190,8 +190,10 @@ class CustomerCardAlertListItemWidget extends StatelessWidget {
         }
         return legalInitated;
       case AlertType.nachStatus:
-        switch (CommonUtils.capitalizeEachWord(
-            alertEntity?.loanBankAccount?.nachStatus ?? kInActive)) {
+        String value = CommonUtils.capitalizeEachWord(
+            (alertEntity?.loanBankAccount?.nachStatus ?? kInActive)
+                .toLowerCase());
+        switch (value) {
           case kPending:
             return "${context.collectionCommonLocalization.nachPending}";
 

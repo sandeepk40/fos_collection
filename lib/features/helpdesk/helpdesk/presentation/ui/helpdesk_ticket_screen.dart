@@ -256,7 +256,7 @@ class _HelpDeskViewState extends State<HelpDeskView> {
                                           );
                                         },
                                       )
-                                    : Expanded(child: NoDataFoundWidget())),
+                                    : NoDataFoundWidget()),
                                 (state.listHelpdeskTicketResolved?.isNotEmpty ??
                                         false
                                     ? ListView.separated(

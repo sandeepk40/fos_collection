@@ -302,6 +302,7 @@ const String kColumnAmount = "amount";
 const String kColumnCcReferred = "ccReferred";
 const String kColumnBranchCode = "loanAccountBranchCode";
 const String kColumnIs3BrokenPTP = "is3BrokenPTP";
+const String kColumnSuperVisorReferredStatus = "srVisitReqStat";
 
 const String kRollback = "Rollback";
 const String kOpenPTP = "Open PTP";
@@ -336,6 +337,7 @@ const String kLast3MonthsNoMovement = "Last 3 months no movement";
 const String kCcReferred = "CC Referred";
 const String kKeyFrequencyOfPayments = "frequencyOfPayments";
 const String kKeyAgeing = "ageing";
+const String kSupervisorReferred = "supervisorreferred";
 
 const String kMonthly = "Monthly";
 const String kQuarterly = "Quarterly";

@@ -99,7 +99,8 @@ class DepositionScreen extends StatelessWidget {
                   children: [
                     PISDetailsScreen(showRectifyPage: true),
                     showLoaderWidget(
-                        state.depositionState == DepositionStatus.initial)
+                        showLoader:
+                            state.depositionState == DepositionStatus.initial)
                   ],
                 ),
               )
@@ -578,7 +579,8 @@ class UnBatchedDepositionScreen extends StatelessWidget {
                     ],
                   ),
                   showLoaderWidget(
-                      state.depositionState == DepositionStatus.initial),
+                      showLoader:
+                          state.depositionState == DepositionStatus.initial),
                 ],
               );
             } else if (state.depositionState == DepositionStatus.failure) {
@@ -715,7 +717,7 @@ class UnBatchedDepositionScreen extends StatelessWidget {
   }
 }
 
-Widget showLoaderWidget(showLoader) {
+Widget showLoaderWidget({required bool showLoader}) {
   if (showLoader) {
     return Container(
       padding: const EdgeInsets.only(bottom: kToolbarHeight),

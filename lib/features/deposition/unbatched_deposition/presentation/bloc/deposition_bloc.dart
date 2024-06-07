@@ -36,7 +36,6 @@ part "deposition_state.dart";
 class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
   UnBatchedPaymentEntity? depositionUnBatchedPaymentEntity;
   CreatePayInSlipEntity? createPayInSlipEntity;
-  RectifyPisEntity? _rectifyPisEntity;
   int stateCounter = 0;
 
   late DepositionPaymentRepository depositionUnBatchedPaymentRepository;
@@ -210,28 +209,28 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
 
   FutureOr<void> _fromRectifyClickEvent(
       FromRectifyClickEvent event, Emitter<DepositionDataState> emit) {
-    _rectifyPisEntity = event.rectifyPisEntity;
+    RectifyPisEntity? rectifyPisEntity = event.rectifyPisEntity;
     emit(state.copyWith(
       depositionState: DepositionStatus.initial,
     ));
     int totalRejectedReceipts = 0;
     for (PISDetailsEntity item
-        in _rectifyPisEntity?.pisDetailsEntityList ?? []) {
+        in rectifyPisEntity?.pisDetailsEntityList ?? []) {
       totalRejectedReceipts =
           totalRejectedReceipts + (item.receiptDataEntity?.length ?? 0);
     }
-    _rectifyPisEntity?.totalCashReceiptsToRectify =
-        (_rectifyPisEntity?.currentPisReceiptsEntity.length ?? 0) +
-            (_rectifyPisEntity
-                    ?.unBatchedPaymentEntity?.cashListDetails?.totalReceipts ??
+    rectifyPisEntity?.totalCashReceiptsToRectify =
+        (rectifyPisEntity.currentPisReceiptsEntity.length) +
+            (rectifyPisEntity
+                    .unBatchedPaymentEntity?.cashListDetails?.totalReceipts ??
                 0) +
             totalRejectedReceipts; // total cash receipts to rectify
     //by default initially current receipt should be selected
     for (ReceiptDataEntity element
-        in _rectifyPisEntity?.currentPisReceiptsEntity ?? []) {
+        in rectifyPisEntity?.currentPisReceiptsEntity ?? []) {
       element.isSelected = true;
     }
-    List<ReceiptDataEntity> currentSelectedReceipts = _rectifyPisEntity
+    List<ReceiptDataEntity> currentSelectedReceipts = rectifyPisEntity
             ?.currentPisReceiptsEntity
             .where((element) => element.isSelected)
             .toList() ??
@@ -239,19 +238,21 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
 
     emit(state.copyWith(
         depositionState: DepositionStatus.rectifyPisSuccess,
-        rectifyPisEntity: _rectifyPisEntity,
-        bankBranchDepositionEntity: _getBankBranchDepositionEntity(),
+        rectifyPisEntity: rectifyPisEntity,
+        bankBranchDepositionEntity:
+            _getBankBranchDepositionEntity(rectifyPisEntity: rectifyPisEntity),
         navigateTo: DepositionNavigatePage.rectifiedDepositionScreen,
         selectedReceiptsToRectify: currentSelectedReceipts,
         isRectify: true));
   }
 
-  BankBranchDepositionEntity _getBankBranchDepositionEntity() {
+  BankBranchDepositionEntity _getBankBranchDepositionEntity(
+      {required RectifyPisEntity? rectifyPisEntity}) {
     final cashListDetails =
-        _rectifyPisEntity?.unBatchedPaymentEntity?.cashListDetails;
+        rectifyPisEntity?.unBatchedPaymentEntity?.cashListDetails;
     final totalAmount = cashListDetails?.totalAmount ?? 0;
     final totalReceipts = cashListDetails?.paymentTypeList?.length ?? 0;
-    final rejectedPIS = _rectifyPisEntity?.pisDetailsEntityList;
+    final rejectedPIS = rectifyPisEntity?.pisDetailsEntityList;
     List<AckPisEntity> listAckPisEntity = [];
     rejectedPIS?.forEach((e) {
       listAckPisEntity.addAll(e.listAckPisEntity ?? []);
@@ -266,7 +267,7 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
       paymentMode: oldPisDetails?.paymentMode?.toUpperCase() ??
           DepositionChipFilterType.cash.name.toUpperCase(),
       listAckPisEntity: listAckPisEntity,
-      receiptDetails: _rectifyPisEntity
+      receiptDetails: rectifyPisEntity
           ?.unBatchedPaymentEntity?.cashListDetails?.paymentTypeList,
       placeOfDepositType: PlaceOfDepositType.bank,
       isRectify: true,

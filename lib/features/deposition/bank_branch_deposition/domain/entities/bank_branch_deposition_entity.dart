@@ -159,16 +159,19 @@ class BankBranchDepositionEntity with EquatableMixin {
       requestModel.branchName = selectedBankDetailEntity?.branchName;
 
       for (var element in listAckPisEntity) {
-        listBankDetailsWithAckSlipModel.add(
-          element.ackIndex == null
-              ? AckSlipModel(
-                  acknowledgementSlip: CommonUtils.getImageToBase64(
-                      element.selectedAckSlipImage),
-                )
-              : AckSlipModel(
-                  ackIndex: element.ackIndex,
-                  ackName: element.acknowledgementSlipName),
-        );
+        if (element.acknowledgementSlipName != null ||
+            element.selectedAckSlipImage != null) {
+          listBankDetailsWithAckSlipModel.add(
+            element.ackIndex == null
+                ? AckSlipModel(
+                    acknowledgementSlip: CommonUtils.getImageToBase64(
+                        element.selectedAckSlipImage),
+                  )
+                : AckSlipModel(
+                    ackIndex: element.ackIndex,
+                    ackName: element.acknowledgementSlipName),
+          );
+        }
       }
       requestModel.ackSlips = listBankDetailsWithAckSlipModel;
 

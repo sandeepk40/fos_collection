@@ -7,6 +7,8 @@ import "package:fos_collection/features/deposition/pis_details/data/repository_i
 import "package:fos_collection/features/deposition/pis_details/domain/entities/pis_details_entity.dart";
 import "package:fos_collection/features/deposition/pis_details/presentation/bloc/pis_details_bloc.dart";
 import "package:fos_collection/features/deposition/pis_details/presentation/bloc/pis_details_state.dart";
+import "package:fos_collection/features/deposition/rectify_pis/short_excess_amount/data/datasource/remote/rectify_pis_api.dart";
+import "package:fos_collection/features/deposition/rectify_pis/short_excess_amount/data/repository_imp/rectify_pis_repository_impl.dart";
 import "package:fos_collection/features/deposition/unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
 import "package:mocktail/mocktail.dart";
 import "package:network/endpoints/common/error_response.dart";
@@ -20,11 +22,23 @@ class MockPISDetailsApi extends Mock implements PISDetailsApi {
   MockPISDetailsApi(MockDio mockDio);
 }
 
+class MockRectifyPisApi extends Mock implements RectifyPisApi {
+  MockRectifyPisApi(MockDio mockDio);
+}
+
 class MockPISDetailsRepositoryImpl extends Mock
     implements PISDetailsRepositoryImpl {
   MockPISDetailsRepositoryImpl(
     MockNetworkConnectivityInfo mockNetworkConnectivityInfo,
     MockPISDetailsApi mockPISDetailsApi,
+  );
+}
+
+class MockRectifyPisRepositoryImpl extends Mock
+    implements RectifyPisRepositoryImpl {
+  MockRectifyPisRepositoryImpl(
+    MockNetworkConnectivityInfo mockNetworkConnectivityInfo,
+    MockRectifyPisApi mockRectifyPisApi,
   );
 }
 
@@ -34,17 +48,26 @@ void main() {
   late PISDetailsBloc pisDetailsBloc;
   late MockNetworkConnectivityInfo mockNetworkConnectivityInfo;
   late MockPISDetailsApi mockPISDetailsApi;
+  late MockRectifyPisApi mockRectifyPisApi;
   late MockDio mockDio;
   late MockPISDetailsRepositoryImpl mockPISDetailsRepositoryImpl;
+  late MockRectifyPisRepositoryImpl mockRectifyPisRepositoryImpl;
   setUp(() => {
         mockDio = MockDio(),
         mockNetworkConnectivityInfo = MockNetworkConnectivityInfo(),
         mockPISDetailsApi = MockPISDetailsApi(mockDio),
+        mockRectifyPisApi = MockRectifyPisApi(mockDio),
         mockPISDetailsRepositoryImpl = MockPISDetailsRepositoryImpl(
           mockNetworkConnectivityInfo,
           mockPISDetailsApi,
         ),
-        pisDetailsBloc = PISDetailsBloc(mockPISDetailsRepositoryImpl)
+        mockRectifyPisRepositoryImpl = MockRectifyPisRepositoryImpl(
+          mockNetworkConnectivityInfo,
+          mockRectifyPisApi,
+        ),
+        pisDetailsBloc = PISDetailsBloc(
+            pisDetailsRepo: mockPISDetailsRepositoryImpl,
+            rectifyPisRepo: mockRectifyPisRepositoryImpl)
       });
 
   PISDetailsEntity pisDetailsEntity = PISDetailsEntity(

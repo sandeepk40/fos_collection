@@ -264,8 +264,8 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
             recordPtpMomEntity.superVisorVisitStatus ==
                 SuperVisorVisitStatusTypes.enable) ||
         (recordPtpMomEntity.selectModeOfContact == kVisit &&
-            recordPtpMomEntity.selectedVehicleSeenOption == kNo &&
             !(recordPtpMomEntity.selectedSupervisorVisitStatus ?? false) &&
+            recordPtpMomEntity.selectedVehicleSeenOption == kNo &&
             recordPtpMomEntity.superVisorVisitStatus ==
                 SuperVisorVisitStatusTypes.enable));
   }

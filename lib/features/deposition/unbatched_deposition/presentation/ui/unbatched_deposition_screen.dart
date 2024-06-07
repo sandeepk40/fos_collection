@@ -700,6 +700,8 @@ class UnBatchedDepositionScreen extends StatelessWidget {
               tcCode: state.rejectedPisDetailsEntity?.tcCode,
               branchKey: state.rejectedPisDetailsEntity?.branchCode,
             ),
+            reason: state.rejectedPisDetailsEntity?.reason,
+            reasonType: state.rejectedPisDetailsEntity?.reasonType,
             isCashCollectedOffline:
                 state.rejectedPisDetailsEntity?.isCashCollectedOffline ?? false,
             toBeAdjustedReceipt: state.selectedReceiptsToRectify

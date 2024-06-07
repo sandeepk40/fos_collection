@@ -260,10 +260,14 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   bool get _showLinkedBottomSheet {
     return ((recordPtpMomEntity.selectModeOfContact == kCall &&
-            !(recordPtpMomEntity.selectedSupervisorVisitStatus ?? false)) ||
+            !(recordPtpMomEntity.selectedSupervisorVisitStatus ?? false) &&
+            recordPtpMomEntity.superVisorVisitStatus ==
+                SuperVisorVisitStatusTypes.enable) ||
         (recordPtpMomEntity.selectModeOfContact == kVisit &&
             !(recordPtpMomEntity.selectedSupervisorVisitStatus ?? false) &&
-            recordPtpMomEntity.selectedVehicleSeenOption == kNo));
+            recordPtpMomEntity.selectedVehicleSeenOption == kNo &&
+            recordPtpMomEntity.superVisorVisitStatus ==
+                SuperVisorVisitStatusTypes.enable));
   }
 
   int uniqueStateCounter() {
@@ -913,7 +917,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           hpaNumber:
               recordPtpMomEntity.allocatedAccountEntity?.loanAccountNumber ??
                   "",
-          superVisorVisitStatus: kSuperVisorStatusDisable);
+          superVisorVisitStatus: kPendingRequest);
     } else {
       await allocatedAccountsRepository.updateAllocatedAccounts(
           hpaNumber:
@@ -924,7 +928,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
               ? kSuperVisorStatusEnable
               : recordPtpMomEntity.superVisorVisitStatus ==
                       SuperVisorVisitStatusTypes.disable
-                  ? kSuperVisorStatusDisable
+                  ? kPendingRequest
                   : kSuperVisorStatusHide);
     }
   }

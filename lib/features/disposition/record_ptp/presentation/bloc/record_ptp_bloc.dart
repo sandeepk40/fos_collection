@@ -260,10 +260,14 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
 
   bool get _showLinkedBottomSheet {
     return ((recordPtpMomEntity.selectModeOfContact == kCall &&
-            !(recordPtpMomEntity.selectedSupervisorVisitStatus ?? false)) ||
+            !(recordPtpMomEntity.selectedSupervisorVisitStatus ?? false) &&
+            recordPtpMomEntity.superVisorVisitStatus ==
+                SuperVisorVisitStatusTypes.enable) ||
         (recordPtpMomEntity.selectModeOfContact == kVisit &&
             !(recordPtpMomEntity.selectedSupervisorVisitStatus ?? false) &&
-            recordPtpMomEntity.selectedVehicleSeenOption == kNo));
+            recordPtpMomEntity.selectedVehicleSeenOption == kNo &&
+            recordPtpMomEntity.superVisorVisitStatus ==
+                SuperVisorVisitStatusTypes.enable));
   }
 
   int uniqueStateCounter() {

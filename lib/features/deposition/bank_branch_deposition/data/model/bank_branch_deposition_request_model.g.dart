@@ -35,7 +35,10 @@ BankBranchDepositionRequestModel _$BankBranchDepositionRequestModelFromJson(
       execBranchCode: json['execBranchCode'] as String?,
       bankCode: json['bankCode'] as String?,
       tcCode: json['tcCode'] as String?,
-    );
+    )..toBeAdjustedReceipts = (json['toBeAdjustedReceipts'] as List<dynamic>?)
+        ?.map((e) => BankBranchAdjustedReceiptRequestModel.fromJson(
+            e as Map<String, dynamic>))
+        .toList();
 
 Map<String, dynamic> _$BankBranchDepositionRequestModelToJson(
         BankBranchDepositionRequestModel instance) =>
@@ -60,6 +63,8 @@ Map<String, dynamic> _$BankBranchDepositionRequestModelToJson(
       'bankCode': instance.bankCode,
       'tcCode': instance.tcCode,
       'execBranchCode': instance.execBranchCode,
+      'toBeAdjustedReceipts':
+          instance.toBeAdjustedReceipts?.map((e) => e.toJson()).toList(),
     };
 
 ReceiptDetailsRequestModel _$ReceiptDetailsRequestModelFromJson(
@@ -99,4 +104,19 @@ Map<String, dynamic> _$AckSlipModelToJson(AckSlipModel instance) =>
       'acknowledgementSlip': instance.acknowledgementSlip,
       'ackName': instance.ackName,
       'ackIndex': instance.ackIndex,
+    };
+
+BankBranchAdjustedReceiptRequestModel
+    _$BankBranchAdjustedReceiptRequestModelFromJson(
+            Map<String, dynamic> json) =>
+        BankBranchAdjustedReceiptRequestModel(
+          receiptNo: json['receiptNo'] as String?,
+          receiptAmount: (json['receiptAmount'] as num?)?.toDouble(),
+        );
+
+Map<String, dynamic> _$BankBranchAdjustedReceiptRequestModelToJson(
+        BankBranchAdjustedReceiptRequestModel instance) =>
+    <String, dynamic>{
+      'receiptNo': instance.receiptNo,
+      'receiptAmount': instance.receiptAmount,
     };

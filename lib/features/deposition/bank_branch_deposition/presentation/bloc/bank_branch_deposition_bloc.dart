@@ -12,6 +12,7 @@ import "package:network/utils/connectivity_info.dart";
 import "../../../../../core/constants/app_constants.dart";
 import "../../../../../core/constants/app_strings.dart";
 import "../../../../../core/utils/common_utils.dart";
+import "../../../../../core/utils/network_helper.dart";
 import "../../../../../network/network_service.dart";
 import "../../../../common/user/data/repository_impl/user_info_repository_impl.dart";
 import "../../../../common/user/domain/entities/user_info_entity.dart";
@@ -65,6 +66,7 @@ class BankBranchDepositionBloc
           networkInfo: NetworkConnectivityInfo(),
           bankBranchDepositionApi: SubmitBankBranchDepositionApi(
             CollectionNetworkClient().dio,
+            // DioHelper.getDioClientMockoon(),
           ),
         );
     this.mmfslBranchListRepository = mmfslBranchListRepository ??
@@ -171,6 +173,7 @@ class BankBranchDepositionBloc
     emit(state.copyWith(
       key: UniqueKey(),
       isSubmitEnable: _validateData(),
+      isAddEnable: _enableAddButton(),
       depositionState: BankBranchDepositionStateStatus.loaded,
       bankBranchDepositionEntity: bankBranchDepositionEntity,
     ));
@@ -184,6 +187,7 @@ class BankBranchDepositionBloc
       emit(state.copyWith(
         key: UniqueKey(),
         isSubmitEnable: _validateData(),
+        isAddEnable: _enableAddButton(),
         bankBranchDepositionEntity: bankBranchDepositionEntity,
       ));
     }
@@ -219,6 +223,7 @@ class BankBranchDepositionBloc
     emit(state.copyWith(
         key: UniqueKey(),
         isSubmitEnable: _validateData(),
+        isAddEnable: _enableAddButton(),
         depositionState: BankBranchDepositionStateStatus.loaded,
         bankBranchDepositionEntity: bankBranchDepositionEntity));
   }
@@ -239,6 +244,7 @@ class BankBranchDepositionBloc
     emit(state.copyWith(
       key: UniqueKey(),
       isSubmitEnable: _validateData(),
+      isAddEnable: _enableAddButton(),
       depositionState: BankBranchDepositionStateStatus.initial,
       bankBranchDepositionEntity: bankBranchDepositionEntity,
     ));
@@ -279,6 +285,7 @@ class BankBranchDepositionBloc
     emit(state.copyWith(
         key: UniqueKey(),
         isSubmitEnable: _validateData(),
+        isAddEnable: _enableAddButton(),
         depositionState: BankBranchDepositionStateStatus.loaded,
         bankBranchDepositionEntity: bankBranchDepositionEntity));
   }
@@ -297,24 +304,33 @@ class BankBranchDepositionBloc
       if (bankBranchDepositionEntity.listAckPisEntity.isEmpty) {
         return false;
       }
-      for (var element in bankBranchDepositionEntity.listAckPisEntity) {
+      if (bankBranchDepositionEntity.listAckPisEntity.isNotEmpty) {
+        final element = bankBranchDepositionEntity.listAckPisEntity.first;
+        if (element.selectedAckSlipImage == null &&
+            element.acknowledgementSlip == null) {
+          return false;
+        } else {
+          return true;
+        }
+      }
+      /*for (var element in bankBranchDepositionEntity.listAckPisEntity) {
         if (element.selectedAckSlipImage == null &&
             element.acknowledgementSlip == null) {
           return false;
         }
-      }
-    }
-
-    if (bankBranchDepositionEntity.placeOfDepositType ==
-        PlaceOfDepositType.mmfslBranch) {
-      if ((bankBranchDepositionEntity.bankBranch?.isEmpty ?? true) ||
-          (bankBranchDepositionEntity.bankBranchCode?.isEmpty ?? true)) {
-        return false;
-      }
-    } else {
-      return true;
+      }*/
     }
     return false;
+  }
+
+  bool _enableAddButton() {
+    for (var element in bankBranchDepositionEntity.listAckPisEntity) {
+      if (element.selectedAckSlipImage == null &&
+          element.acknowledgementSlip == null) {
+        return false;
+      }
+    }
+    return true;
   }
 
   FutureOr<void> _submitBankBranchDeposition(
@@ -397,6 +413,7 @@ class BankBranchDepositionBloc
     emit(state.copyWith(
       key: UniqueKey(),
       isSubmitEnable: _validateData(),
+      isAddEnable: _enableAddButton(),
       depositionState: BankBranchDepositionStateStatus.loaded,
       bankBranchDepositionEntity: bankBranchDepositionEntity,
     ));
@@ -409,6 +426,7 @@ class BankBranchDepositionBloc
     emit(state.copyWith(
       key: UniqueKey(),
       isSubmitEnable: _validateData(),
+      isAddEnable: _enableAddButton(),
       bankBranchDepositionEntity: bankBranchDepositionEntity,
     ));
   }
@@ -420,6 +438,7 @@ class BankBranchDepositionBloc
     emit(state.copyWith(
       key: UniqueKey(),
       isSubmitEnable: _validateData(),
+      isAddEnable: _enableAddButton(),
       bankBranchDepositionEntity: bankBranchDepositionEntity,
     ));
   }
@@ -433,6 +452,7 @@ class BankBranchDepositionBloc
     emit(state.copyWith(
       key: UniqueKey(),
       isSubmitEnable: _validateData(),
+      isAddEnable: _enableAddButton(),
       bankBranchDepositionEntity: bankBranchDepositionEntity,
     ));
   }

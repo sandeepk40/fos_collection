@@ -6,6 +6,7 @@ import "../../../../../core/utils/user_session_info.dart";
 import "../../data/model/bank_branch_deposition_request_model.dart";
 import "../../../unbatched_deposition/domain/entities/unbatched_payment_entity.dart";
 import "bank_branch_ack_pis_entity.dart";
+import "bank_branch_adjusted_receipt_entity.dart";
 import "mapped_bank_detail_entity.dart";
 import "mmfsl_branch_detail_entity.dart";
 
@@ -32,6 +33,7 @@ class BankBranchDepositionEntity with EquatableMixin {
     this.cancelPisNumbers,
     this.executiveBranchCode,
     this.isCashCollectedOffline,
+    this.toBeAdjustedReceipt,
   });
 
   final String payInSlipNo;
@@ -55,6 +57,7 @@ class BankBranchDepositionEntity with EquatableMixin {
   List<String>? cancelPisNumbers;
   String? executiveBranchCode;
   bool? isCashCollectedOffline;
+  List<BankBranchAdjustedReceiptEntity>? toBeAdjustedReceipt;
 
   BankBranchDepositionEntity copyWith({
     String? payInSlipNo,
@@ -79,6 +82,7 @@ class BankBranchDepositionEntity with EquatableMixin {
     List<String>? cancelPisNumbers,
     String? executiveBranchCode,
     bool? isCashCollectedOffline,
+    List<BankBranchAdjustedReceiptEntity>? toBeAdjustedReceipt,
   }) {
     return BankBranchDepositionEntity(
       payInSlipNo: payInSlipNo ?? this.payInSlipNo,
@@ -106,6 +110,7 @@ class BankBranchDepositionEntity with EquatableMixin {
       executiveBranchCode: executiveBranchCode ?? this.executiveBranchCode,
       isCashCollectedOffline:
           isCashCollectedOffline ?? this.isCashCollectedOffline,
+      toBeAdjustedReceipt: toBeAdjustedReceipt ?? this.toBeAdjustedReceipt,
     );
   }
 
@@ -166,6 +171,20 @@ class BankBranchDepositionEntity with EquatableMixin {
         );
       }
       requestModel.ackSlips = listBankDetailsWithAckSlipModel;
+
+      List<BankBranchAdjustedReceiptRequestModel>
+          listBankBranchAdjustedReceiptRequestModel = [];
+      if (isRectify ?? false) {
+        toBeAdjustedReceipt?.forEach((element) {
+          listBankBranchAdjustedReceiptRequestModel
+              .add(BankBranchAdjustedReceiptRequestModel(
+            receiptAmount: element.receiptAmount,
+            receiptNo: element.receiptNo,
+          ));
+        });
+        requestModel.toBeAdjustedReceipts =
+            listBankBranchAdjustedReceiptRequestModel;
+      }
     }
     requestModel.receiptDetails = listReceiptDetailsRequestModel;
     return requestModel;
@@ -212,6 +231,7 @@ class BankBranchDepositionEntity with EquatableMixin {
         listAckPisEntity,
         executiveBranchCode,
         selectedBankDetailEntity,
+        toBeAdjustedReceipt,
       ];
 }
 

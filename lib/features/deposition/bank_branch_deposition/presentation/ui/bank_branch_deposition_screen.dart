@@ -76,8 +76,10 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
         bankBranchDepositionEntity: widget.bankBranchDepositionEntity));
     context.read<BankBranchDepositionBloc>().add(GetLocationDetailsEvent());
     if (widget.bankBranchDepositionEntity.placeOfDepositType != null) {
-      context.read<BankBranchDepositionBloc>().add(SelectPlaceOfDepositEvent(
-          widget.bankBranchDepositionEntity.placeOfDepositType!));
+      if (!(widget.bankBranchDepositionEntity.isRectify ?? false)) {
+        context.read<BankBranchDepositionBloc>().add(SelectPlaceOfDepositEvent(
+            widget.bankBranchDepositionEntity.placeOfDepositType!));
+      }
     } else if (!widget.bankBranchDepositionEntity.isEnablePlaceOfDeposit()) {
       context
           .read<BankBranchDepositionBloc>()
@@ -270,7 +272,10 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                                         .dispositionAndDepositionLocalization
                                         .bankAccountText,
                                     jsonKey: "FC_BankAccount",
-                                    isEditable: true,
+                                    isEditable: !(state
+                                            .bankBranchDepositionEntity
+                                            ?.isRectify ??
+                                        false),
                                     isRemoveFloatingOverlay: true,
                                     onDropDownSelection: (String? value) {
                                       final selectedBankDetailEntity = state
@@ -304,6 +309,7 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                                       itemBuilder: (context, index) {
                                         return AddAckPisWidget(
                                           index: index,
+                                          isMandatory: index == 0,
                                           ackPisEntity: state
                                                       .bankBranchDepositionEntity
                                                       ?.listAckPisEntity
@@ -372,11 +378,13 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                                           Spacer(),
                                           InkWell(
                                             onTap: () {
-                                              BlocProvider.of<
-                                                          BankBranchDepositionBloc>(
-                                                      context)
-                                                  .add(
-                                                      AddBankBranchAckPisWidgetEvent());
+                                              if (state.isAddEnable ?? false) {
+                                                BlocProvider.of<
+                                                            BankBranchDepositionBloc>(
+                                                        context)
+                                                    .add(
+                                                        AddBankBranchAckPisWidgetEvent());
+                                              }
                                             },
                                             child: Padding(
                                               padding:
@@ -386,9 +394,13 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                                                   Icon(
                                                     FOSIcons.plus_icon,
                                                     size: Constants.kSize10,
-                                                    color: context.getColor(
-                                                        AppColor
-                                                            .secondary_blue),
+                                                    color: state.isAddEnable ??
+                                                            false
+                                                        ? context.getColor(
+                                                            AppColor
+                                                                .secondary_blue)
+                                                        : context.getColor(AppColor
+                                                            .primary_disabled_grey),
                                                     semanticLabel: "addButton",
                                                   ),
                                                   SizedBox(
@@ -400,9 +412,14 @@ class _BankBranchDepositionViewState extends State<BankBranchDepositionView> {
                                                           .textTheme
                                                           .titleSmall
                                                           ?.copyWith(
-                                                              color: context
-                                                                  .getColor(AppColor
-                                                                      .secondary_blue)))
+                                                              color: state.isAddEnable ??
+                                                                      false
+                                                                  ? context.getColor(
+                                                                      AppColor
+                                                                          .secondary_blue)
+                                                                  : context.getColor(
+                                                                      AppColor
+                                                                          .primary_disabled_grey)))
                                                 ],
                                               ),
                                             ),

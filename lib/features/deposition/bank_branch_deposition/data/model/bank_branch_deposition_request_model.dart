@@ -23,6 +23,7 @@ class BankBranchDepositionRequestModel {
   String? bankCode;
   String? tcCode;
   String? execBranchCode;
+  List<BankBranchAdjustedReceiptRequestModel>? toBeAdjustedReceipts;
 
   BankBranchDepositionRequestModel(
       {this.pisNumber,
@@ -90,4 +91,21 @@ class AckSlipModel {
       _$AckSlipModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$AckSlipModelToJson(this);
+}
+
+@JsonSerializable()
+class BankBranchAdjustedReceiptRequestModel {
+  String? receiptNo;
+  double? receiptAmount;
+
+  BankBranchAdjustedReceiptRequestModel({
+    this.receiptNo,
+    this.receiptAmount,
+  });
+  factory BankBranchAdjustedReceiptRequestModel.fromJson(
+          Map<String, dynamic> json) =>
+      _$BankBranchAdjustedReceiptRequestModelFromJson(json);
+
+  Map<String, dynamic> toJson() =>
+      _$BankBranchAdjustedReceiptRequestModelToJson(this);
 }

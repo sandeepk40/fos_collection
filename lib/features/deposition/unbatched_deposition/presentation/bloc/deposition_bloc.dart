@@ -37,6 +37,7 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
   UnBatchedPaymentEntity? depositionUnBatchedPaymentEntity;
   CreatePayInSlipEntity? createPayInSlipEntity;
   RectifyPisEntity? _rectifyPisEntity;
+  int stateCounter = 0;
 
   late DepositionPaymentRepository depositionUnBatchedPaymentRepository;
   late CreatePayInSlipRepository createPayInSlipRepository;
@@ -88,6 +89,7 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
     on<OnTapDepositionChipFilterTypeEvent>(_onTapDepositionChipFilterTypeEvent);
     on<ConfirmDepositionUnBatchedPaymentsEvent>(_onCheckAllDeniedRestriction);
     on<FromRectifyClickEvent>(_fromRectifyClickEvent);
+    on<SelectManuallyReceiptsEvent>(_selectManuallyReceiptsEvent);
   }
 
   FutureOr<void> _onCheckAllDeniedRestriction(
@@ -212,6 +214,18 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
     emit(state.copyWith(
       depositionState: DepositionStatus.initial,
     ));
+    int totalRejectedReceipts = 0;
+    for (PISDetailsEntity item
+        in _rectifyPisEntity?.pisDetailsEntityList ?? []) {
+      totalRejectedReceipts =
+          totalRejectedReceipts + (item.receiptDataEntity?.length ?? 0);
+    }
+    _rectifyPisEntity?.totalCashReceiptsToRectify =
+        (_rectifyPisEntity?.currentPisReceiptsEntity.length ?? 0) +
+            (_rectifyPisEntity
+                    ?.unBatchedPaymentEntity?.cashListDetails?.totalReceipts ??
+                0) +
+            totalRejectedReceipts; // total cash receipts to rectify
     emit(state.copyWith(
         depositionState: DepositionStatus.rectifyPisSuccess,
         rectifyPisEntity: _rectifyPisEntity,
@@ -266,5 +280,68 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
       });
     }
     return null;
+  }
+
+  FutureOr<void> _selectManuallyReceiptsEvent(
+      SelectManuallyReceiptsEvent event, Emitter<DepositionDataState> emit) {
+    List<ReceiptDataEntity> selectedReceipts = [];
+    switch (event.rectifyReceiptType) {
+      case RectifyReceiptType.currentReceipt:
+        state.rectifyPisEntity?.currentPisReceiptsEntity[event.index]
+            .isSelected = event.selectedValue ?? false;
+        break;
+      case RectifyReceiptType.rejectedReceipt:
+        if (event.rejectedReceiptIndex != null) {
+          state
+              .rectifyPisEntity
+              ?.pisDetailsEntityList?[event.rejectedReceiptIndex!]
+              .receiptDataEntity?[event.index]
+              .isSelected = event.selectedValue ?? false;
+        }
+
+        break;
+      case RectifyReceiptType.unBatchedReceipt:
+        state
+            .rectifyPisEntity
+            ?.unBatchedPaymentEntity
+            ?.cashListDetails
+            ?.paymentTypeList?[event.index]
+            .isSelected = event.selectedValue ?? false;
+        break;
+    }
+
+    List<ReceiptDataEntity> selectedCurrentReceipts = state
+            .rectifyPisEntity?.currentPisReceiptsEntity
+            .where((element) => element.isSelected)
+            .toList() ??
+        [];
+    List<ReceiptDataEntity> selectedRejectedReceipts = [];
+    for (PISDetailsEntity item
+        in state.rectifyPisEntity?.pisDetailsEntityList ?? []) {
+      var receipts = item.receiptDataEntity
+              ?.where((element) => element.isSelected)
+              .toList() ??
+          [];
+      selectedRejectedReceipts.addAll(receipts);
+    }
+
+    List<ReceiptDataEntity> selectedUnBatchedReceipts = state.rectifyPisEntity
+            ?.unBatchedPaymentEntity?.cashListDetails?.paymentTypeList
+            ?.where((element) => element.isSelected)
+            .toList() ??
+        [];
+    selectedReceipts.addAll(selectedCurrentReceipts +
+        selectedRejectedReceipts +
+        selectedUnBatchedReceipts);
+    emit(state.copyWith(
+      key: ValueKey(_uniqueStateCounter()),
+      depositionState: DepositionStatus.rectifyPisSuccess,
+      selectedReceiptsToRectify: selectedReceipts,
+    ));
+  }
+
+  int _uniqueStateCounter() {
+    stateCounter = stateCounter + 1;
+    return stateCounter;
   }
 }

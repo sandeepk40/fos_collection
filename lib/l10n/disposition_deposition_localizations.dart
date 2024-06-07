@@ -1200,6 +1200,24 @@ abstract class DispositionAndDepositionLocalizations {
   /// In en, this message translates to:
   /// **'Update Acknowledgment slip'**
   String get updateAckSlip;
+
+  /// No description provided for @currentReceipts.
+  ///
+  /// In en, this message translates to:
+  /// **'Current receipts'**
+  String get currentReceipts;
+
+  /// No description provided for @unatchedReceipts.
+  ///
+  /// In en, this message translates to:
+  /// **'Unbatched receipts'**
+  String get unatchedReceipts;
+
+  /// No description provided for @rejectedReceiptsTitlePrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected PIS#'**
+  String get rejectedReceiptsTitlePrefix;
 }
 
 class _DispositionAndDepositionLocalizationsDelegate extends LocalizationsDelegate<DispositionAndDepositionLocalizations> {

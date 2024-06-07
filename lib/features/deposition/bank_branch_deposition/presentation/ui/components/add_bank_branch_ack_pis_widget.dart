@@ -178,17 +178,18 @@ class AddAckPisWidget extends StatelessWidget {
                           .labelMedium
                           ?.copyWith(fontWeight: FontWeight.w600),
                       children: <TextSpan>[
-                        TextSpan(
-                          text: kStar,
-                          style: Theme.of(context)
-                              .textTheme
-                              .labelMedium
-                              ?.copyWith(
-                                fontWeight: FontWeight.w700,
-                                color:
-                                    context.getColor(AppColor.dark_error_red),
-                              ),
-                        ),
+                        if (isMandatory)
+                          TextSpan(
+                            text: kStar,
+                            style: Theme.of(context)
+                                .textTheme
+                                .labelMedium
+                                ?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                  color:
+                                      context.getColor(AppColor.dark_error_red),
+                                ),
+                          ),
                       ],
                     ),
                   ),

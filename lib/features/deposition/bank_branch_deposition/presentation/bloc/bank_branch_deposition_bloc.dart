@@ -449,6 +449,7 @@ class BankBranchDepositionBloc
         .listAckPisEntity[event.index].acknowledgementSlip = null;
     bankBranchDepositionEntity
         .listAckPisEntity[event.index].acknowledgementSlipName = null;
+    bankBranchDepositionEntity.listAckPisEntity[event.index].ackIndex = null;
     emit(state.copyWith(
       key: UniqueKey(),
       isSubmitEnable: _validateData(),

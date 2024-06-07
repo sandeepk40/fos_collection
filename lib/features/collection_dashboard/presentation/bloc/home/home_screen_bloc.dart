@@ -198,11 +198,9 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenCompletedState> {
     bool isNetworkStatus = await _getNetworkStatus();
     //Check if user info entity is null then call local db
     if (userInfoEntity == null) {
-      userInfoEntity = await userInfoRepository.getUserInfo();
+      userInfoEntity = UserSessionInfo().userInfoEntity;
     }
-    //TODO - Remove loggedInUserMobileNumber, loggedInUserEmail variable and directly use from realm table user info
-    loggedInUserMobileNumber = userInfoEntity.mobileNo;
-    loggedInUserEmail = userInfoEntity.emailId;
+
     int? unReadNotificationCount =
         await notificationsRepository.getUnReadNotificationCount();
     emit(state.copyWith(

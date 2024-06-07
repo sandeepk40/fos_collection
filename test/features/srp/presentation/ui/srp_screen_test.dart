@@ -6,12 +6,13 @@ import "package:flutter_test/flutter_test.dart";
 import "package:fos_collection/core/components/contact_list_bottom_sheet.dart";
 import "package:fos_collection/core/components/custom_button.dart";
 import "package:fos_collection/core/components/custom_radio_button.dart";
-import "package:fos_collection/core/constants/app_constants.dart";
+import "package:fos_collection/core/utils/user_session_info.dart";
 import "package:fos_collection/features/accounts/allocated_accounts/presentation/ui/components/allocated_account_card.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
 import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
 import "package:fos_collection/features/common/cloud_telephony/widget/call_widget.dart";
+import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 import "package:fos_collection/features/srp/data/repository_impl/srp_repository_impl.dart";
 import "package:fos_collection/features/srp/presentation/bloc/srp_bloc.dart";
 import "package:fos_collection/features/srp/presentation/ui/components/srp_item_bottom_sheet.dart";
@@ -23,6 +24,7 @@ import "../../../common/testable_widget_wrapper.dart";
 
 void main() {
   late SRPRepositoryImpl srpRepositoryImpl;
+  late UserSessionInfo userSessionInfo;
 
   final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
       onlineCallRepo: OnlineCallRepositoryImpl(
@@ -37,6 +39,10 @@ void main() {
     TestWidgetsFlutterBinding.ensureInitialized();
     registerFallbackValue(FakeRoute());
     WidgetsFlutterBinding.ensureInitialized();
+    userSessionInfo = UserSessionInfo();
+    userSessionInfo.userInfoEntity = UserInfoEntity(
+        mobileNo: "9876543211"
+    );
   });
 
   testWidgets("Load SRP Screen", (WidgetTester tester) async {
@@ -74,7 +80,7 @@ void main() {
   testWidgets(
       "SRP Screen - Cloud Telephony - Multiple Contact - show bottom sheet",
       (WidgetTester tester) async {
-    loggedInUserMobileNumber = "9876543211";
+
 
     final MockOnlineCallApi mockOnlineCallApi = MockOnlineCallApi();
     final MockCallStatusApi mockCallStatusApi = MockCallStatusApi();
@@ -140,7 +146,7 @@ void main() {
 
   testWidgets("SRP Screen - Cloud Telephony - No Data",
       (WidgetTester tester) async {
-    loggedInUserMobileNumber = "9876543211";
+
 
     final MockOnlineCallApi mockOnlineCallApi = MockOnlineCallApi();
     final MockCallStatusApi mockCallStatusApi = MockCallStatusApi();
@@ -201,7 +207,7 @@ void main() {
   testWidgets(
       "SRP Screen - Cloud Telephony - Multiple Contact-Call Started-Call Completed ",
       (WidgetTester tester) async {
-    loggedInUserMobileNumber = "9876543211";
+
 
     final MockOnlineCallApi mockOnlineCallApi = MockOnlineCallApi();
     final MockCallStatusApi mockCallStatusApi = MockCallStatusApi();
@@ -286,7 +292,7 @@ void main() {
   testWidgets(
       "SRP Screen - Cloud Telephony - Multiple Contact-Call Not Connected ",
       (WidgetTester tester) async {
-    loggedInUserMobileNumber = "9876543211";
+
 
     final MockOnlineCallApi mockOnlineCallApi = MockOnlineCallApi();
     final MockCallStatusApiNotConnected mockCallStatusApiNotConnected =
@@ -371,7 +377,7 @@ void main() {
 
   testWidgets("SRP Screen - Cloud Telephony - Multiple Contact-Call Failure ",
       (WidgetTester tester) async {
-    loggedInUserMobileNumber = "9876543211";
+
 
     final MockOnlineCallApi mockOnlineCallApi = MockOnlineCallApi();
     final MockCallStatusFailureApi mockCallStatusFailureApi =
@@ -456,7 +462,7 @@ void main() {
 
   testWidgets("SRP Screen - Cloud Telephony - single Contact-Call Failure ",
       (WidgetTester tester) async {
-    loggedInUserMobileNumber = "9876543211";
+
 
     final MockOnlineCallApi mockOnlineCallApi = MockOnlineCallApi();
     final MockCallStatusFailureApi mockCallStatusFailureApi =

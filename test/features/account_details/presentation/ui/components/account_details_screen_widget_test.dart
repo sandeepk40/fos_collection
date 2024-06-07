@@ -9,8 +9,8 @@ import "package:fos_collection/core/components/contact_list_bottom_sheet.dart";
 import "package:fos_collection/core/components/custom_button.dart";
 import "package:fos_collection/core/components/custom_radio_button.dart";
 import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dart";
-import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
+import "package:fos_collection/core/utils/user_session_info.dart";
 import "package:fos_collection/features/accounts/account_details/data/model/account_details_request_model.dart";
 import "package:fos_collection/features/accounts/account_details/data/repository_imp/account_details_repository_impl.dart";
 import "package:fos_collection/features/accounts/account_details/data/repository_imp/payment_history_repository_impl.dart";
@@ -143,7 +143,6 @@ void main() async {
   late account_details.MockAccountDetailsFailureApi
       mockAccountDetailsFailureApi;
   late account_details.MockPaymentHistoryApi mockPaymentHistoryApi;
-  late MockUserInfoRepository mockUserInfoRepository;
   late MockAllocatedAccountsRepository mockAllocatedAccountsRepository;
   final String hpaNumber = "1234";
   late AllocatedAccountsDbDataSource allocatedAccountsDbDataSource;
@@ -156,6 +155,8 @@ void main() async {
   late MockNavigatorObserver mockNavigatorObserver;
   late MockBatteryManager mockBatteryManager;
   late MockQrDataRepository mockQrDataRepository;
+  late UserSessionInfo userSessionInfo;
+
 
   final CloudTelephonyBloc cloudTelephonyBloc = CloudTelephonyBloc(
       onlineCallRepo: OnlineCallRepositoryImpl(
@@ -178,10 +179,8 @@ void main() async {
     mockAccountDetailsFailureApi =
         account_details.MockAccountDetailsFailureApi();
     mockAllocatedAccountsRepository = MockAllocatedAccountsRepository();
-    mockUserInfoRepository = MockUserInfoRepository();
     mockPaymentHistoryApi = account_details.MockPaymentHistoryApi();
     mockAllocatedAccountSyncDBSource = MockAllocatedAccountSyncDBSource();
-    mockUserInfoRepository = MockUserInfoRepository();
     mockResendReceiptRepository = MockResendReceiptRepository();
     mockLatLongRepository = MockLatLongRepository();
     mockLegalHistoryRepository = MockLegalHistoryRepository();
@@ -190,6 +189,11 @@ void main() async {
     mockGetStatCardRepository = MockGetStatCardRepository();
     mockBatteryManager = MockBatteryManager();
     mockQrDataRepository = MockQrDataRepository();
+    userSessionInfo = UserSessionInfo();
+
+    userSessionInfo.userInfoEntity = UserInfoEntity(
+      mobileNo: "9876543211"
+    );
 
     allocatedAccountsDbDataSource = AllocatedAccountsDbDataSourceImpl(
         dbSource: mockAllocatedAccountSyncDBSource);
@@ -876,7 +880,6 @@ void main() async {
   testWidgets(
       "Account Details Screen - Cloud Telephony- Multiple Contact - show bottom sheet",
       (WidgetTester tester) async {
-    loggedInUserMobileNumber = "9876543211";
 
     final account_details.MockOnlineCallApi mockOnlineCallApi =
         account_details.MockOnlineCallApi();
@@ -981,7 +984,6 @@ void main() async {
 
   testWidgets("Account Details Screen - Cloud Telephony- No Data",
       (WidgetTester tester) async {
-    loggedInUserMobileNumber = "9876543211";
 
     final account_details.MockOnlineCallApi mockOnlineCallApi =
         account_details.MockOnlineCallApi();
@@ -1079,7 +1081,6 @@ void main() async {
   testWidgets(
       "Account Details Screen - Cloud Telephony- Multiple Contact-Call Started-Call Completed",
       (WidgetTester tester) async {
-    loggedInUserMobileNumber = "9876543211";
 
     final account_details.MockOnlineCallApi mockOnlineCallApi =
         account_details.MockOnlineCallApi();
@@ -1205,7 +1206,6 @@ void main() async {
   testWidgets(
       "Account Details Screen - Cloud Telephony- Multiple Contact-Call Not Connected ",
       (WidgetTester tester) async {
-    loggedInUserMobileNumber = "9876543211";
 
     final account_details.MockOnlineCallApi mockOnlineCallApi =
         account_details.MockOnlineCallApi();
@@ -1332,7 +1332,6 @@ void main() async {
   testWidgets(
       "Account Details Screen - Cloud Telephony- Multiple Contact-Call Failure ",
       (WidgetTester tester) async {
-    loggedInUserMobileNumber = "9876543211";
 
     final account_details.MockOnlineCallApi mockOnlineCallApi =
         account_details.MockOnlineCallApi();
@@ -1458,7 +1457,6 @@ void main() async {
   testWidgets(
       "Account Details Screen - Cloud Telephony- Single Contact-Call Failure ",
       (WidgetTester tester) async {
-    loggedInUserMobileNumber = "9876543211";
 
     final account_details.MockOnlineCallApi mockOnlineCallApi =
         account_details.MockOnlineCallApi();

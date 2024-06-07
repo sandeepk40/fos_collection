@@ -6,10 +6,12 @@ import "package:fos_collection/core/components/contact_list_bottom_sheet.dart";
 import "package:fos_collection/core/constants/allocated_accounts_widget_keys.dart";
 import "package:fos_collection/core/constants/app_constants.dart";
 import "package:fos_collection/core/constants/app_strings.dart";
+import "package:fos_collection/core/utils/user_session_info.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/call_status_repository_impl.dart";
 import "package:fos_collection/features/common/account/data/repository_imp/online_call_repository_impl.dart";
 import "package:fos_collection/features/common/account/domain/repositories/allocated_accounts_repository.dart";
 import "package:fos_collection/features/common/cloud_telephony/bloc/cloud_telephony_bloc.dart";
+import "package:fos_collection/features/common/user/domain/entities/user_info_entity.dart";
 import "package:fos_collection/features/payment/presentation/ui/payment_screen.dart";
 import "package:mocktail/mocktail.dart";
 import "../../../common/testable_widget_wrapper.dart";
@@ -32,6 +34,7 @@ void main() {
   late CallStatusRepositoryImpl callStatusRepositoryFailImpl;
   late MockCallStatusCompletedApi mockCallStatusCompletedApi;
   late MockCallStatusFailureApi mockCallStatusFailureApi;
+  late UserSessionInfo userSessionInfo;
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -40,6 +43,7 @@ void main() {
     mockPaymentScreenActions = MockPaymentScreenActions();
     mockOnlineCallApi = MockOnlineCallApi();
     mockOnlineCallFailureApi = MockOnlineCallFailureApi();
+    userSessionInfo = UserSessionInfo();
     onlineCallRepositoryImpl = OnlineCallRepositoryImpl(
         networkInfo: MockNetworkConnectivityInfo(),
         onlineCallApi: mockOnlineCallApi);
@@ -175,7 +179,9 @@ void main() {
           onlineCallRepo: onlineCallRepositoryFailImpl,
           callStatusRepository: callStatusRepositoryFailImpl,
           allocatedAccountsRepository: MockAllocatedAccountsRepository());
-      loggedInUserMobileNumber = "";
+      userSessionInfo.userInfoEntity = UserInfoEntity(
+          mobileNo: ""
+      );
       // Act
       final TestableWidgetWrapper widget = TestableWidgetWrapper(
           mockObserver: mockNavigatorObserver,

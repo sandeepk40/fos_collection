@@ -51,7 +51,6 @@ List<String> kShowPrintReceiptModes = ["cash", "dd", "cheque"];
 String kRequiredFieldMsg = "This field is required.";
 String kAccountDetailsDocFolder = "AccountDetailsDocs";
 //Create Singleton class to hold app level data
-String? loggedInUserMobileNumber = "";
 String? loggedInUserEmail = "";
 bool? isOfflineMode = false;
 

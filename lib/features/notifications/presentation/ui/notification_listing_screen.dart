@@ -296,9 +296,11 @@ class NotificationListingScreenViewState
         await launchUrlString("tel://${item.contactNo}");
         break;
       case kNACHNotificationType:
-        _navigateToAccountDetailsScreen(
-            loanAccountNumber: item.loanAccountNumber ?? "",
-            paymentHistoryExpand: true);
+        if (isOnline == true) {
+          _navigateToAccountDetailsScreen(
+              loanAccountNumber: item.loanAccountNumber ?? "",
+              paymentHistoryExpand: true);
+        }
         break;
       case kSupervisorVisitAbmAcmNotificationType:
         _navigateToAccountDetailsScreen(

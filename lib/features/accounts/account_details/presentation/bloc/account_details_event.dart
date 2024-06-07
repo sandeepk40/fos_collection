@@ -135,3 +135,7 @@ class ViewMoreOrLessEvent extends AccountDetailsEvent {
 
   const ViewMoreOrLessEvent({this.isAlertListExpanded});
 }
+
+class ResetStateEvent extends AccountDetailsEvent {
+  const ResetStateEvent();
+}

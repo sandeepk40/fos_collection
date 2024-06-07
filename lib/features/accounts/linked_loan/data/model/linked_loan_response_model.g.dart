@@ -32,29 +32,31 @@ LinkedLoanDataModel _$LinkedLoanDataModelFromJson(Map<String, dynamic> json) =>
     LinkedLoanDataModel(
       customerName: json['customerName'] as String? ?? '',
       totalNoOfAccounts: json['totalNoOfAccounts'] as int? ?? 0,
+      totalCount: json['totalCount'] as int? ?? 0,
+      linkedLoans: (json['linkedLoanDetails'] as List<dynamic>?)
+              ?.map((e) =>
+                  LinkedLoanItemModel.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          [],
       contactNumberList:
           (json['primaryBorrowerContactNumberList'] as List<dynamic>?)
                   ?.map((e) => PrimaryBorrowerContactNumberList.fromJson(
                       e as Map<String, dynamic>))
                   .toList() ??
               [],
-    )
-      ..linkedLoans = (json['linkedLoanDetails'] as List<dynamic>?)
-              ?.map((e) =>
-                  LinkedLoanItemModel.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          []
-      ..contactAddressList = (json['contactAddress'] as List<dynamic>?)
+      contactAddressList: (json['contactAddress'] as List<dynamic>?)
               ?.map((e) =>
                   ContactAddressModel.fromJson(e as Map<String, dynamic>))
               .toList() ??
-          [];
+          [],
+    );
 
 Map<String, dynamic> _$LinkedLoanDataModelToJson(
         LinkedLoanDataModel instance) =>
     <String, dynamic>{
       'customerName': instance.customerName,
       'totalNoOfAccounts': instance.totalNoOfAccounts,
+      'totalCount': instance.totalCount,
       'linkedLoanDetails': instance.linkedLoans,
       'primaryBorrowerContactNumberList': instance.contactNumberList,
       'contactAddress': instance.contactAddressList,

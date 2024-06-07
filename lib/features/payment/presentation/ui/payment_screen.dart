@@ -246,6 +246,8 @@ class PaymentScreenView extends StatelessWidget {
                             openingDPD: allocatedAccountEntity.openingDPD,
                             currentDPD: allocatedAccountEntity.currentDPD,
                             lastEmiDate: allocatedAccountEntity.lastEmiDate,
+                            is3BrokenPTP:
+                                allocatedAccountEntity.is3BrokenPTP ?? false,
                             caseType:
                                 allocatedAccountEntity.caseType ?? CaseType.pd,
                             riskRatingText:

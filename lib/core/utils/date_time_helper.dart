@@ -17,11 +17,9 @@ class DateTimeHelper {
     return formattedDate;
   }
 
-
   static DateTime? parseDate(String dateString) {
     return tryFunction(() => DateFormat("yyyy-MM-dd").parse(dateString));
   }
-
 
   static DateTime getCalendarDateFromString(String datetime) {
     final outputFormat = DateFormat(DateFormater.yyyyMMdd);
@@ -239,5 +237,10 @@ class DateTimeHelper {
       formattedDate = DateFormat(DateFormater.ddMMMyyyyhhmma).format(dateTime);
     }
     return formattedDate;
+  }
+
+  static bool isNotExpired(
+      {required DateTime currentDate, required DateTime futureDate}) {
+    return currentDate.isBefore(futureDate);
   }
 }

@@ -233,6 +233,8 @@ class _SRPItemBottomSheetState extends State<SRPItemBottomSheet> {
                                               openingDPD: entity.openingDPD,
                                               currentDPD: entity.currentDPD,
                                               lastEmiDate: entity.lastEmiDate,
+                                              is3BrokenPTP:
+                                                  entity.is3BrokenPTP ?? false,
                                               caseType: entity.caseType!,
                                               riskRatingText:
                                                   entity.riskRatingText,

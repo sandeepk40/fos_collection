@@ -913,7 +913,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
           hpaNumber:
               recordPtpMomEntity.allocatedAccountEntity?.loanAccountNumber ??
                   "",
-          superVisorVisitStatus: kSuperVisorStatusDisable);
+          superVisorVisitStatus: kPendingRequest);
     } else {
       await allocatedAccountsRepository.updateAllocatedAccounts(
           hpaNumber:
@@ -924,7 +924,7 @@ class RecordPtpBloc extends Bloc<RecordPtpEvent, RecordPtpDataState> {
               ? kSuperVisorStatusEnable
               : recordPtpMomEntity.superVisorVisitStatus ==
                       SuperVisorVisitStatusTypes.disable
-                  ? kSuperVisorStatusDisable
+                  ? kPendingRequest
                   : kSuperVisorStatusHide);
     }
   }

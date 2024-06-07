@@ -192,6 +192,7 @@ class AccountsListSearchWidget extends StatelessWidget {
             riskRatingText: listAccounts[index].riskRatingText,
             riskRatingColor: listAccounts[index].riskRatingColor!,
             contactNumberEntity: listAccounts[index].contactNumberList ?? [],
+            is3BrokenPTP: listAccounts[index].is3BrokenPTP ?? false,
             key: const ValueKey("k_home_screen_search_account_card"),
             onTapCard: () {
               final listAccount = listAccounts[index];

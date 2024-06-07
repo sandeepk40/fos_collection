@@ -2631,6 +2631,7 @@ void main() {
               clusterId: "12341234");
 
       recordPtpMomBloc.recordPtpMomEntity.selectedSupervisorVisitStatus = false;
+      recordPtpMomBloc.recordPtpMomEntity.superVisorVisitStatus = SuperVisorVisitStatusTypes.enable;
       recordPtpMomBloc.recordPtpMomEntity.linkedLoanCount = 2;
       when(() => mockAllocatedAccountsRepository.updateAllocatedAccounts(
               hpaNumber: "123456",

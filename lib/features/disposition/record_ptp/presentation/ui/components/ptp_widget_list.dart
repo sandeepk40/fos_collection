@@ -3,6 +3,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "../../../../../../core/constants/app_constants.dart";
 import "../../../../../../core/utils/common_utils.dart";
+import "../../../../../../core/utils/date_time_helper.dart";
 import "../../../../../common/add_address/presentation/ui/add_address_screen.dart";
 import "consent_letter_image_widget.dart";
 import "fir_image_copy_widget.dart";
@@ -123,8 +124,9 @@ class PTPWidgetList extends StatelessWidget {
                         "");
               })).then((addAdressEntity) {
                 if (addAdressEntity != null) {
-                  context.read<RecordPtpBloc>().add(UpdateAddContactAddressEvent(
-                      isAllocatedUser: isAllocatedUser ?? false));
+                  context.read<RecordPtpBloc>().add(
+                      UpdateAddContactAddressEvent(
+                          isAllocatedUser: isAllocatedUser ?? false));
                 }
               });
             },
@@ -157,31 +159,27 @@ class PTPWidgetList extends StatelessWidget {
           break;
         case PTPMoMFields.superVisorVisit:
           if (state.recordPtpEntity?.isOffline ?? false) {
-            if (state.recordPtpEntity?.allocatedAccountEntity
-                        ?.superVisorVisitStatus ==
-                    kSuperVisorStatusEnable ||
-                state.recordPtpEntity?.allocatedAccountEntity
-                        ?.superVisorVisitStatus ==
-                    kSuperVisorStatusDisable) {
-              widgetList.add(IgnorePointer(
-                ignoring: state.recordPtpEntity?.allocatedAccountEntity
-                            ?.superVisorVisitStatus ==
-                        kSuperVisorStatusDisable
-                    ? true
-                    : false,
-                child: SuperVisorVisitWidget(
-                  appColor: state.recordPtpEntity?.allocatedAccountEntity
-                              ?.superVisorVisitStatus ==
-                          kSuperVisorStatusDisable
-                      ? AppColor.primary_disabled_grey
-                      : AppColor.secondary_blue,
-                  selectedSupervisorVisitStatus: state.recordPtpEntity
-                              ?.allocatedAccountEntity?.superVisorVisitStatus ==
-                          kSuperVisorStatusDisable
-                      ? true
-                      : state.recordPtpEntity?.selectedSupervisorVisitStatus,
-                ),
-              ));
+            if ((state.recordPtpEntity?.allocatedAccountEntity?.srVisitReqStat
+                        ?.toLowerCase() ==
+                    kPendingRequest.toLowerCase()) ||
+                (((state.recordPtpEntity?.allocatedAccountEntity?.srVisitReqStat
+                                ?.isNotEmpty ??
+                            false) &&
+                        state.recordPtpEntity?.allocatedAccountEntity
+                                ?.srVisitReqStat
+                                ?.toLowerCase() !=
+                            kPendingRequest.toLowerCase()) &&
+                    DateTimeHelper.isNotExpired(
+                        currentDate: DateTime.now(),
+                        futureDate: state
+                                .recordPtpEntity
+                                ?.allocatedAccountEntity
+                                ?.srVisitStatusExpDate ??
+                            DateTime.now()))) {
+              widgetList.add(_getSuperVisorVisitTag(
+                  ignoringStatus: true,
+                  appColor: AppColor.primary_disabled_grey,
+                  selectedSupervisorVisitStatus: true));
             }
           } else {
             if (state.recordPtpEntity?.selectSubDispositionEntity
@@ -191,23 +189,25 @@ class PTPWidgetList extends StatelessWidget {
                       SuperVisorVisitStatusTypes.disable ||
                   state.recordPtpEntity?.superVisorVisitStatus ==
                       SuperVisorVisitStatusTypes.enable) {
-                widgetList.add(IgnorePointer(
-                  ignoring: state.recordPtpEntity?.superVisorVisitStatus ==
-                          SuperVisorVisitStatusTypes.disable
-                      ? true
-                      : false,
-                  child: SuperVisorVisitWidget(
-                    appColor: state.recordPtpEntity?.superVisorVisitStatus ==
-                            SuperVisorVisitStatusTypes.disable
-                        ? AppColor.primary_disabled_grey
-                        : AppColor.secondary_blue,
-                    selectedSupervisorVisitStatus: state
-                                .recordPtpEntity?.superVisorVisitStatus ==
-                            SuperVisorVisitStatusTypes.disable
-                        ? true
-                        : state.recordPtpEntity?.selectedSupervisorVisitStatus,
-                  ),
-                ));
+                widgetList.add(
+                  _getSuperVisorVisitTag(
+                      ignoringStatus:
+                          state.recordPtpEntity?.superVisorVisitStatus ==
+                                  SuperVisorVisitStatusTypes.disable
+                              ? true
+                              : false,
+                      appColor: state.recordPtpEntity?.superVisorVisitStatus ==
+                              SuperVisorVisitStatusTypes.disable
+                          ? AppColor.primary_disabled_grey
+                          : AppColor.secondary_blue,
+                      selectedSupervisorVisitStatus:
+                          state.recordPtpEntity?.superVisorVisitStatus ==
+                                  SuperVisorVisitStatusTypes.disable
+                              ? true
+                              : state.recordPtpEntity
+                                      ?.selectedSupervisorVisitStatus ??
+                                  false),
+                );
               }
             }
           }
@@ -301,5 +301,18 @@ class PTPWidgetList extends StatelessWidget {
       }
     }
     return widgetList;
+  }
+
+  Widget _getSuperVisorVisitTag(
+      {required bool ignoringStatus,
+      required AppColor appColor,
+      required bool selectedSupervisorVisitStatus}) {
+    return IgnorePointer(
+      ignoring: ignoringStatus,
+      child: SuperVisorVisitWidget(
+        appColor: appColor,
+        selectedSupervisorVisitStatus: selectedSupervisorVisitStatus,
+      ),
+    );
   }
 }

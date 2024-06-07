@@ -37,6 +37,9 @@ class LinkedLoanDataModel {
   @JsonKey(name: "totalNoOfAccounts", defaultValue: 0)
   late int? totalNoOfAccounts;
 
+  @JsonKey(name: "totalCount", defaultValue: 0)
+  late int? totalCount;
+
   @JsonKey(name: "linkedLoanDetails", defaultValue: [])
   late List<LinkedLoanItemModel> linkedLoans;
 
@@ -46,8 +49,14 @@ class LinkedLoanDataModel {
   @JsonKey(name: "contactAddress", defaultValue: [])
   late List<ContactAddressModel>? contactAddressList;
 
-  LinkedLoanDataModel(
-      {this.customerName, this.totalNoOfAccounts, this.contactNumberList});
+  LinkedLoanDataModel({
+    this.customerName,
+    this.totalNoOfAccounts,
+    this.totalCount,
+    required this.linkedLoans,
+    this.contactNumberList,
+    this.contactAddressList,
+  });
 
   factory LinkedLoanDataModel.fromJson(Map<String, dynamic> json) =>
       _$LinkedLoanDataModelFromJson(json);
@@ -101,7 +110,7 @@ class LinkedLoanItemModel {
     this.dispositionAlert,
     this.nonDispositionAlert,
     this.allocatedUser,
-    this.isAllocatedToMyReportee
+    this.isAllocatedToMyReportee,
   });
 
   factory LinkedLoanItemModel.fromJson(Map<String, dynamic> json) =>

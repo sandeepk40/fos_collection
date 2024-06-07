@@ -404,6 +404,7 @@ const String kPending = "Pending";
 const String kCompleted = "Completed";
 const String kBank = "Bank";
 const String kSuccess = "success";
+const String kPendingRequest = "Pending request";
 const String kPaymentReciptGeneratedTitle =
     "Payment receipt generated and MOM recorded successfully";
 const String kIssueType1 = "Technical issues";

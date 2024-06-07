@@ -58,7 +58,7 @@ class LinkedLoanRepositoryImpl extends LinkedLoanRepository {
 
   LinkedLoanDataEntity _mapLinkedLoans(LinkedLoanDataModel? dataModel) {
     LinkedLoanDataEntity linkedLoanEntity = LinkedLoanDataEntity(
-        totalNoOfAccountsToDisplay: dataModel?.totalNoOfAccounts,
+        totalNoOfAccountsToDisplay: dataModel?.totalCount,
         totalNoOfAccounts: dataModel?.totalNoOfAccounts,
         customerName: dataModel?.customerName,
         linkedLoans: dataModel?.linkedLoans

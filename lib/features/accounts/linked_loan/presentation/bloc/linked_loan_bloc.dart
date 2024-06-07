@@ -235,8 +235,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
           result.data.linkedLoanExecutiveList;
       List<SubCategoryEntity> subFilterList = [];
       subFilterList.add(SubCategoryEntity(name: kSelectAll));
-      subFilterList
-          .add(SubCategoryEntity(name: kMyContracts, value: userId));
+      subFilterList.add(SubCategoryEntity(name: kMyContracts, value: userId));
       final executivesList = linkedLoanExecutiveList
           .map((e) => SubCategoryEntity(
               name: e.executiveName ?? "-", value: e.executiveSapCode ?? "-"))
@@ -263,6 +262,7 @@ class LinkedLoanBloc extends Bloc<LinkedLoanEvent, LinkedLoanState> {
   void _resetLinkedLoanEntity() {
     linkedLoanDataEntity?.customerName = null;
     linkedLoanDataEntity?.totalNoOfAccounts = null;
+    linkedLoanDataEntity?.totalNoOfAccountsToDisplay = null;
     linkedLoanDataEntity?.linkedLoans = [];
   }
 

@@ -22,6 +22,7 @@ import "../../../../collection_dashboard/presentation/bloc/collection_dashboard_
 import "../../../../common/services/domain/repository/battery_manager.dart";
 import "../../../../common/utils/battery_status_dialog_helper.dart";
 import "../../../../widgets/custom_dialog_box_widget.dart";
+import "../../../bank_branch_deposition/domain/entities/bank_branch_adjusted_receipt_entity.dart";
 import "../../../bank_branch_deposition/domain/entities/bank_branch_deposition_entity.dart";
 import "../../../bank_branch_deposition/domain/entities/mapped_bank_detail_entity.dart";
 import "../../../bank_branch_deposition/presentation/ui/bank_branch_deposition_screen.dart";
@@ -684,29 +685,29 @@ class UnBatchedDepositionScreen extends StatelessWidget {
         ?.push(MaterialPageRoute(builder: (pageRouteContext) {
       return BankBranchDepositionScreen(
         bankBranchDepositionEntity: BankBranchDepositionEntity(
-          payInSlipNo: state.rejectedPisDetailsEntity?.payInSlipNo ?? "",
-          paymentMode: state.rejectedPisDetailsEntity?.paymentMode ?? "",
-          totalNoOfReceipts: state.selectedReceiptsToRectify?.length ?? 0,
-          payInSlipAmount: totalAmountSelectedReceipts,
-          receiptDetails:
-              state.rejectedPisDetailsEntity?.receiptDataEntity ?? [],
-          placeOfDepositType: PlaceOfDepositType.bank,
-          listAckPisEntity:
-              state.rejectedPisDetailsEntity?.listAckPisEntity ?? [],
-          isRectify: true,
-          selectedBankDetailEntity: MappedBankDetailEntity(
-            branchName: state.rejectedPisDetailsEntity?.branchName,
-            tcCode: state.rejectedPisDetailsEntity?.tcCode,
-            branchKey: state.rejectedPisDetailsEntity?.branchCode,
-          ),
-          isCashCollectedOffline:
-              state.rejectedPisDetailsEntity?.isCashCollectedOffline ?? false,
-          //TODO: ask Sanjay to commit the code
-          // toBeAdjustedReceipt: [
-          //   BankBranchAdjustedReceipt(
-          //       receiptAmount: 10000.0, receiptNo: "122342"),
-          // ],
-        ),
+            payInSlipNo: state.rejectedPisDetailsEntity?.payInSlipNo ?? "",
+            paymentMode: state.rejectedPisDetailsEntity?.paymentMode ?? "",
+            totalNoOfReceipts: state.selectedReceiptsToRectify?.length ?? 0,
+            payInSlipAmount: totalAmountSelectedReceipts,
+            receiptDetails:
+                state.rejectedPisDetailsEntity?.receiptDataEntity ?? [],
+            placeOfDepositType: PlaceOfDepositType.bank,
+            listAckPisEntity:
+                state.rejectedPisDetailsEntity?.listAckPisEntity ?? [],
+            isRectify: true,
+            selectedBankDetailEntity: MappedBankDetailEntity(
+              branchName: state.rejectedPisDetailsEntity?.branchName,
+              tcCode: state.rejectedPisDetailsEntity?.tcCode,
+              branchKey: state.rejectedPisDetailsEntity?.branchCode,
+            ),
+            isCashCollectedOffline:
+                state.rejectedPisDetailsEntity?.isCashCollectedOffline ?? false,
+            toBeAdjustedReceipt: state.selectedReceiptsToRectify
+                ?.map(
+                  (e) => BankBranchAdjustedReceiptEntity(
+                      receiptAmount: e.receiptAmount, receiptNo: e.receiptNo),
+                )
+                .toList()),
       );
     }));
   }

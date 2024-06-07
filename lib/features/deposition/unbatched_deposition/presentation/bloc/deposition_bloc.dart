@@ -226,11 +226,23 @@ class DepositionBloc extends Bloc<DepositionEvent, DepositionDataState> {
                     ?.unBatchedPaymentEntity?.cashListDetails?.totalReceipts ??
                 0) +
             totalRejectedReceipts; // total cash receipts to rectify
+    //by default initially current receipt should be selected
+    for (ReceiptDataEntity element
+        in _rectifyPisEntity?.currentPisReceiptsEntity ?? []) {
+      element.isSelected = true;
+    }
+    List<ReceiptDataEntity> currentSelectedReceipts = _rectifyPisEntity
+            ?.currentPisReceiptsEntity
+            .where((element) => element.isSelected)
+            .toList() ??
+        [];
+
     emit(state.copyWith(
         depositionState: DepositionStatus.rectifyPisSuccess,
         rectifyPisEntity: _rectifyPisEntity,
         bankBranchDepositionEntity: _getBankBranchDepositionEntity(),
         navigateTo: DepositionNavigatePage.rectifiedDepositionScreen,
+        selectedReceiptsToRectify: currentSelectedReceipts,
         isRectify: true));
   }
 

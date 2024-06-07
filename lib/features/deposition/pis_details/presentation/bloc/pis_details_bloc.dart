@@ -32,7 +32,6 @@ class PISDetailsBloc extends Bloc<PISDetailsEvent, PISDetailsState> {
         PISDetailsRepositoryImpl(
           networkInfo: NetworkConnectivityInfo(),
           pisDetailsApi: PISDetailsApi(CollectionNetworkClient().dio),
-          //pisDetailsApi: PISDetailsApi(DioHelper.getDioClientMockoon()),
         );
     rectifyPisRepository = rectifyPisRepo ??
         RectifyPisRepositoryImpl(

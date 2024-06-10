@@ -307,7 +307,9 @@ class NotificationListingScreenViewState
             loanAccountNumber: item.loanAccountNumber ?? "");
         break;
       case kSuperVisorVisitNotificationType:
-        _navigateToSelectedScreen(item: item, isOnline: isOnline);
+        if (isOnline == true) {
+          _navigateToSelectedScreen(item: item, isOnline: isOnline);
+        }
         break;
       case kCCReferredNotificationType:
         break;
@@ -353,17 +355,14 @@ class NotificationListingScreenViewState
       {NotificationEntity? item, bool? isOnline}) async {
     switch (item?.srVisitStatus) {
       case kSupervisorReviewCompletedNotificationSubType:
-        if (isOnline == true) {
-          collectionGlobalNavigatorKey.currentState
-              ?.push(MaterialPageRoute(builder: (buildContext) {
-            return BlocProvider(
-              create: (buildContext) => DispositionHistoryBloc()
-                ..add(
-                    IntialDataEvent(hpaNumber: item?.loanAccountNumber ?? "")),
-              child: DispositionHistoryScreen(),
-            );
-          }));
-        }
+        collectionGlobalNavigatorKey.currentState
+            ?.push(MaterialPageRoute(builder: (buildContext) {
+          return BlocProvider(
+            create: (buildContext) => DispositionHistoryBloc()
+              ..add(IntialDataEvent(hpaNumber: item?.loanAccountNumber ?? "")),
+            child: DispositionHistoryScreen(),
+          );
+        }));
         break;
       case kSupervisorJointNotificationSubType:
       case kSupervisorSelfNotificationSubType:
